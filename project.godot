@@ -10,14 +10,23 @@ config_version=5
 
 [application]
 
-config/name="Game"
+config/name="Nova"
+run/main_scene="uid://ba4swk7tkdbtr"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+NovaProject="*uid://ccqve3yh4cqdy"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/NovaTest/plugin.cfg")
 
 [physics]
 
