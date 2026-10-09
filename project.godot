@@ -11,7 +11,9 @@ config_version=5
 [application]
 
 config/name="Nova"
-run/main_scene="uid://ba4swk7tkdbtr"
+run/main_scene="uid://c6krlecln4wuj"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Nova Engine"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -21,12 +23,20 @@ NovaProject="*uid://ccqve3yh4cqdy"
 
 [display]
 
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1280
+window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/NovaTest/plugin.cfg")
+
+[gui]
+
+theme/custom_font="uid://d1sedx07ib1hw"
 
 [physics]
 
@@ -37,3 +47,4 @@ enabled=PackedStringArray("res://addons/NovaTest/plugin.cfg")
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

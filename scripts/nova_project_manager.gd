@@ -1,14 +1,6 @@
 class_name NovaProjectManager
 extends RefCounted
 
-
-# Ruta del zip con la plantilla de addons.
-# El zip debe contener en su raíz la carpeta del addon, por ejemplo:
-#   nova_core/plugin.cfg
-#   nova_core/nova_project_manager.gd
-#   nova_core/...
-# Al descomprimir en <proyecto>/addons/ queda:
-#   <proyecto>/addons/nova_core/...
 const TEMPLATE_ADDONS_ZIP := "res://_templates/nova_core.zip"
 
 var project_path: String = ""
@@ -66,6 +58,8 @@ func _create_project_structure(path: String) -> Error:
 		"data/regions",
 		"data/maps",
 		"data/layouts",
+		"data/locations",
+		"data/groups",
 		"data/pokemon",
 		"data/items",
 		"data/trainers",

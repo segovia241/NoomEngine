@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://6v0bxrpasm15"]
+
+[ext_resource type="Script" uid="uid://cppkrwu5o0xgi" path="res://Main/Title/slide_new_project/slide_new_project.gd" id="1_vuhpu"]
+[ext_resource type="Theme" uid="uid://c5uuda34fqqx6" path="res://themes/input_ui.tres" id="2_hgne2"]
+[ext_resource type="Theme" uid="uid://lqalh0orrc8d" path="res://themes/primary_button.tres" id="2_p3jm8"]
+[ext_resource type="Theme" uid="uid://ddpu0vx3dmsie" path="res://themes/secondary_button.tres" id="3_hgne2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pt0ay"]
+bg_color = Color(0.047058824, 0.050980393, 0.05882353, 1)
+shadow_size = 10
+
+[sub_resource type="Theme" id="Theme_j6r1a"]
+Label/colors/font_color = Color(0.75, 0.75, 0.75, 1)
+Label/font_sizes/font_size = 12
+
+[node name="Control" type="Control" unique_id=313845573]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vuhpu")
+
+[node name="Control" type="Control" parent="." unique_id=1935465561]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=433224134]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1274667093]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="Control/HBoxContainer" unique_id=757967758]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="Panel" type="Panel" parent="Control/HBoxContainer" unique_id=229745116]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.35
+focus_mode = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_pt0ay")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/HBoxContainer/Panel" unique_id=634852102]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer/Panel/MarginContainer" unique_id=1352904814]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="title" type="VBoxContainer" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=271487983]
+layout_mode = 2
+size_flags_stretch_ratio = 0.15
+
+[node name="Label" type="Label" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title" unique_id=20729964]
+layout_mode = 2
+theme = SubResource("Theme_j6r1a")
+text = "POKÉMON NOVA"
+
+[node name="Label2" type="Label" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title" unique_id=1755281748]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "New Project"
+
+[node name="title2" type="VBoxContainer" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=1670289588]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Label" type="Label" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title2" unique_id=217075659]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Project name"
+
+[node name="txtTitle" type="LineEdit" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title2" unique_id=276820294]
+layout_mode = 2
+theme = ExtResource("2_hgne2")
+caret_blink = true
+
+[node name="title3" type="VBoxContainer" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=1554812018]
+layout_mode = 2
+alignment = 1
+
+[node name="Project icon" type="Label" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title3" unique_id=862536339]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Project icon"
+
+[node name="title4" type="VBoxContainer" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=1243919153]
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Button" type="Button" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title4" unique_id=1163669847]
+layout_mode = 2
+theme = ExtResource("2_p3jm8")
+disabled = true
+text = "Create my project"
+
+[node name="Button2" type="Button" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title4" unique_id=1914944377]
+layout_mode = 2
+theme = ExtResource("3_hgne2")
+text = "Cancel"
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=1840025792]
+title = "Open a Directory"
+file_mode = 2
+access = 2
+use_native_dialog = true
+
+[connection signal="gui_input" from="Control/HBoxContainer/Control" to="." method="_on_exit_area_gui_input"]
+[connection signal="text_changed" from="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title2/txtTitle" to="." method="validate_text_title"]
+[connection signal="pressed" from="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title4/Button" to="." method="new_project_pressed"]
+[connection signal="pressed" from="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title4/Button2" to="." method="close"]
+[connection signal="canceled" from="FileDialog" to="." method="show_main_title_emit"]
+[connection signal="dir_selected" from="FileDialog" to="." method="project_created_emit"]

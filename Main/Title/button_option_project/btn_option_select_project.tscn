@@ -1,0 +1,246 @@
+[gd_scene format=3 uid="uid://cg2me7rushevi"]
+
+[ext_resource type="Script" uid="uid://dgsr4brf27yyp" path="res://Main/Title/button_option_project/btn_option_select_project.gd" id="1_fvcqv"]
+[ext_resource type="Texture2D" uid="uid://bmrw5mfhpruwt" path="res://Main/Tool/map/Pixel Art Forest Town Map.png" id="1_stynp"]
+[ext_resource type="Theme" uid="uid://rybpwsctllj5" path="res://themes/sub_title_ui.tres" id="2_f576t"]
+[ext_resource type="Texture2D" uid="uid://clmof3w7sr8hl" path="res://assets/graphics/ui/icon-folder.png" id="2_fvcqv"]
+[ext_resource type="Texture2D" uid="uid://b7qrh5fs8drjb" path="res://assets/graphics/ui/clock-regular.png" id="5_erslx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3l4wj"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2901961, 0.023529412, 0.08627451, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.84313726, 0.023529412, 0.16078432, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aeb06"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2901961, 0.023529412, 0.08627451, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.84313726, 0.023529412, 0.16078432, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v5kqg"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.050980393, 0.05882353, 0.06666667, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.101960786, 0.105882354, 0.11372549, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joorw"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2901961, 0.023529412, 0.08627451, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.84313726, 0.023529412, 0.16078432, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Theme" id="Theme_fvcqv"]
+Button/styles/focus = SubResource("StyleBoxFlat_3l4wj")
+Button/styles/hover = SubResource("StyleBoxFlat_aeb06")
+Button/styles/normal = SubResource("StyleBoxFlat_v5kqg")
+Button/styles/pressed = SubResource("StyleBoxFlat_joorw")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stynp"]
+border_color = Color(0.099, 0.10266667, 0.11, 0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fvcqv"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_color = Color(0.101960786, 0.105882354, 0.11372549, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[node name="BtnOptionSelectProject" type="Control" unique_id=1375367203]
+custom_minimum_size = Vector2(400, -1)
+layout_mode = 3
+anchor_right = 0.231
+anchor_bottom = 0.411
+offset_right = 0.47998047
+offset_bottom = 0.11999512
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fvcqv")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1778967239]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="MainButton" type="Button" parent="MarginContainer" unique_id=1319604677]
+layout_mode = 2
+theme = SubResource("Theme_fvcqv")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MainButton" unique_id=754871187]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainButton/MarginContainer" unique_id=2019942166]
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer" unique_id=1570198976]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/Control2" unique_id=796760865]
+clip_children = 2
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_stynp")
+
+[node name="preview_project" type="TextureRect" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/Control2/PanelContainer" unique_id=1095679966]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("1_stynp")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/Control2" unique_id=1498094247]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fvcqv")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer" unique_id=256741600]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="title_project" type="Label" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer" unique_id=815044362]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(400, 30)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 22
+text = "Pokémon Destiny"
+clip_text = true
+text_overrun_behavior = 3
+max_lines_visible = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer" unique_id=1755048930]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer2" unique_id=262757988]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer2/HBoxContainer" unique_id=834951775]
+self_modulate = Color(0.63529414, 0.6392157, 0.65882355, 1)
+layout_mode = 2
+texture = ExtResource("2_fvcqv")
+expand_mode = 2
+
+[node name="path_project" type="Label" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer2/HBoxContainer" unique_id=660951728]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(360, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme = ExtResource("2_f576t")
+theme_override_font_sizes/font_size = 18
+text = "res://projects/nova"
+clip_text = true
+text_overrun_behavior = 3
+max_lines_visible = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer2" unique_id=1329665498]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer2/HBoxContainer2" unique_id=1129526465]
+self_modulate = Color(0.63529414, 0.6392157, 0.65882355, 1)
+layout_mode = 2
+texture = ExtResource("5_erslx")
+expand_mode = 2
+
+[node name="edit_date" type="Label" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer2/HBoxContainer2" unique_id=544553710]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(360, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme = ExtResource("2_f576t")
+theme_override_font_sizes/font_size = 18
+text = "5 mar 2025"
+clip_text = true
+text_overrun_behavior = 3
+max_lines_visible = 1
+
+[connection signal="pressed" from="MarginContainer/MainButton" to="." method="project_selected_emit"]

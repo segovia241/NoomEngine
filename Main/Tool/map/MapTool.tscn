@@ -1,0 +1,456 @@
+[gd_scene format=3 uid="uid://b2f1f05iu8gjg"]
+
+[ext_resource type="Script" uid="uid://dqpyyxgr0tkft" path="res://Main/Tool/map/map_tool.gd" id="1_idu0r"]
+[ext_resource type="Texture2D" uid="uid://blattkg8jqh5y" path="res://assets/graphics/ui/earth-oceania-solid.png" id="2_veuwc"]
+[ext_resource type="Theme" uid="uid://cyoaxauwtk1f1" path="res://themes/panel_primary.tres" id="3_1fawb"]
+[ext_resource type="Texture2D" uid="uid://58lkmjys56pc" path="res://assets/graphics/ui/map-regular.png" id="3_xr7pv"]
+[ext_resource type="Theme" uid="uid://dmp8wbh5ayhmp" path="res://themes/button_ui.tres" id="4_pxa2y"]
+[ext_resource type="Texture2D" uid="uid://bcfhxd8vu2c0g" path="res://assets/graphics/ui/plus-solid.png" id="5_alke6"]
+[ext_resource type="Texture2D" uid="uid://ntnw5tda2dlh" path="res://assets/graphics/ui/trash-can-regular.png" id="6_idu0r"]
+[ext_resource type="Theme" uid="uid://c5uuda34fqqx6" path="res://themes/input_ui.tres" id="7_7r0d6"]
+[ext_resource type="Script" uid="uid://bbnf0m5pddesc" path="res://Main/Tool/map/map_container_tool.gd" id="7_idu0r"]
+[ext_resource type="Texture2D" uid="uid://ddooyoqmddqes" path="res://assets/graphics/ui/icon-browser.png" id="8_gtai6"]
+[ext_resource type="PackedScene" uid="uid://djv23wy14l3l3" path="res://Main/Tool/map/MapButtonList/LayoutOption.tscn" id="9_alke6"]
+[ext_resource type="Theme" uid="uid://lqalh0orrc8d" path="res://themes/primary_button.tres" id="12_xlxp6"]
+[ext_resource type="Theme" uid="uid://ddpu0vx3dmsie" path="res://themes/secondary_button.tres" id="13_xexgl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_orpit"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.16470589, 0.047058824, 0.07058824, 1)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6fitb"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.16, 0.046400003, 0.069120035, 0)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4q0ff"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.16, 0.046400003, 0.069120035, 0)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xwmm"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v3xt0"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wt33y"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.16470589, 0.047058824, 0.07058824, 1)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oco2j"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.16, 0.046400003, 0.069120035, 0)
+border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Theme" id="Theme_ciedu"]
+TabBar/constants/h_separation = 16
+TabBar/constants/icon_max_width = 24
+TabBar/font_sizes/font_size = 16
+TabBar/styles/button_highlight = SubResource("StyleBoxFlat_orpit")
+TabBar/styles/button_pressed = SubResource("StyleBoxFlat_6fitb")
+TabBar/styles/tab_disabled = SubResource("StyleBoxFlat_4q0ff")
+TabBar/styles/tab_focus = SubResource("StyleBoxFlat_0xwmm")
+TabBar/styles/tab_hovered = SubResource("StyleBoxFlat_v3xt0")
+TabBar/styles/tab_selected = SubResource("StyleBoxFlat_wt33y")
+TabBar/styles/tab_unselected = SubResource("StyleBoxFlat_oco2j")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rwn84"]
+bg_color = Color(0.047058824, 0.050980393, 0.05882353, 1)
+shadow_size = 10
+
+[sub_resource type="Theme" id="Theme_jtguq"]
+Label/colors/font_color = Color(0.75, 0.75, 0.75, 1)
+Label/font_sizes/font_size = 12
+
+[node name="MapTool" type="Control" unique_id=632968537]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_idu0r")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=578096302]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=1823639531]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LayoutEditorTab" type="Control" parent="VBoxContainer/Control" unique_id=963445992]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab" unique_id=1546553526]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+
+[node name="Panel" type="Panel" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer" unique_id=385971161]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.25
+theme = ExtResource("3_1fawb")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel" unique_id=1501345851]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer" unique_id=1720148484]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=247684571]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1902259750]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 5.5
+theme_override_font_sizes/font_size = 32
+text = "Maps"
+
+[node name="BtnCreateRegion" type="Button" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=605230441]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("4_pxa2y")
+icon = ExtResource("5_alke6")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button3" type="Button" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=260224694]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("4_pxa2y")
+icon = ExtResource("6_idu0r")
+icon_alignment = 1
+expand_icon = true
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=435627136]
+visible = false
+layout_mode = 2
+theme = ExtResource("7_7r0d6")
+theme_override_font_sizes/font_size = 18
+placeholder_text = "Search regions..."
+caret_blink = true
+right_icon = ExtResource("8_gtai6")
+icon_expand_mode = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=1719297658]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MapsContainer" type="VBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1671638318]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+script = ExtResource("7_idu0r")
+
+[node name="LayoutOption" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer/ScrollContainer/MapsContainer" unique_id=1322468881 instance=ExtResource("9_alke6")]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer" unique_id=676468851]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="TabBarManagerTool" type="TabBar" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer" unique_id=1166441717]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_ciedu")
+theme_override_constants/tab_separation = 8
+current_tab = 0
+tab_count = 3
+tab_0/title = "Layout Editor"
+tab_0/icon = ExtResource("2_veuwc")
+tab_1/title = "Locations / Groups"
+tab_1/icon = ExtResource("3_xr7pv")
+tab_2/title = "Overworlds"
+
+[node name="Control" type="Control" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer" unique_id=1651438968]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LayoutEditor" type="Control" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control" unique_id=398803437]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor" unique_id=1459945420]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/VBoxContainer" unique_id=694450852]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="Panel" type="Panel" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/VBoxContainer/HBoxContainer" unique_id=1628221765]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 4.0
+theme = ExtResource("3_1fawb")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/VBoxContainer/HBoxContainer" unique_id=810781574]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
+
+[node name="Panel2" type="Panel" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1892916388]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("3_1fawb")
+
+[node name="Panel3" type="Panel" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=143207481]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("3_1fawb")
+
+[node name="Panel" type="Panel" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/VBoxContainer" unique_id=2076898269]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_1fawb")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor" unique_id=965856959]
+
+[node name="Control" type="Control" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer" unique_id=1533051304]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control" unique_id=138841820]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control" unique_id=1510648816]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control" unique_id=1268559363]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer" unique_id=1113965183]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="Panel" type="Panel" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer" unique_id=1033739113]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.35
+focus_mode = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_rwn84")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel" unique_id=826459088]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer" unique_id=1935015308]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="title" type="VBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=1911221030]
+layout_mode = 2
+size_flags_stretch_ratio = 0.15
+
+[node name="Label" type="Label" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title" unique_id=973058072]
+layout_mode = 2
+theme = SubResource("Theme_jtguq")
+text = "POKÉMON NOVA"
+
+[node name="Label2" type="Label" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title" unique_id=29769691]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "New Project"
+
+[node name="title2" type="VBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=560123069]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title2" unique_id=753737641]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Project name"
+
+[node name="txtTitle" type="LineEdit" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title2" unique_id=796682220]
+layout_mode = 2
+theme = ExtResource("7_7r0d6")
+caret_blink = true
+
+[node name="title3" type="VBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=197723651]
+layout_mode = 2
+alignment = 1
+
+[node name="Project icon" type="Label" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title3" unique_id=1867009066]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Project icon"
+
+[node name="title4" type="VBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=384317409]
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title4" unique_id=180723680]
+layout_mode = 2
+theme = ExtResource("12_xlxp6")
+disabled = true
+text = "Create my project"
+
+[node name="Button2" type="Button" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title4" unique_id=1936760708]
+layout_mode = 2
+theme = ExtResource("13_xexgl")
+text = "Cancel"
+
+[node name="FileDialog" type="FileDialog" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control" unique_id=199564046]
+title = "Open a Directory"
+file_mode = 2
+access = 2
+use_native_dialog = true

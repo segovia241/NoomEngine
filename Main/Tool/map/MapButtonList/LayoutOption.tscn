@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://djv23wy14l3l3"]
+
+[ext_resource type="Script" uid="uid://bpea2dh1mkjn5" path="res://Main/Tool/map/MapButtonList/layout_option_map.gd" id="1_2foli"]
+[ext_resource type="Texture2D" uid="uid://bmrw5mfhpruwt" path="res://Main/Tool/map/Pixel Art Forest Town Map.png" id="1_kghnv"]
+[ext_resource type="Theme" uid="uid://rybpwsctllj5" path="res://themes/sub_title_ui.tres" id="2_2foli"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3l4wj"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2901961, 0.023529412, 0.08627451, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.84313726, 0.023529412, 0.16078432, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aeb06"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2901961, 0.023529412, 0.08627451, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.84313726, 0.023529412, 0.16078432, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v5kqg"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.050980393, 0.05882353, 0.06666667, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.101960786, 0.105882354, 0.11372549, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joorw"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2901961, 0.023529412, 0.08627451, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.84313726, 0.023529412, 0.16078432, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Theme" id="Theme_aeb06"]
+Button/styles/focus = SubResource("StyleBoxFlat_3l4wj")
+Button/styles/hover = SubResource("StyleBoxFlat_aeb06")
+Button/styles/normal = SubResource("StyleBoxFlat_v5kqg")
+Button/styles/pressed = SubResource("StyleBoxFlat_joorw")
+
+[node name="LayoutOption" type="Control" unique_id=1322468881]
+custom_minimum_size = Vector2(0, 124)
+layout_mode = 3
+anchor_right = 0.187
+anchor_bottom = 0.115
+offset_right = 0.95999146
+offset_bottom = -0.20000458
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2foli")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=310945106]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Button" type="Button" parent="MarginContainer" unique_id=1860312568]
+layout_mode = 2
+theme = SubResource("Theme_aeb06")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Button" unique_id=619181293]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Button/MarginContainer" unique_id=41179695]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/Button/MarginContainer/HBoxContainer" unique_id=1133490616]
+custom_minimum_size = Vector2(97, 97)
+layout_mode = 2
+texture = ExtResource("1_kghnv")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Button/MarginContainer/HBoxContainer" unique_id=2054037020]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Button/MarginContainer/HBoxContainer/MarginContainer" unique_id=1417921305]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="TitleMap" type="Label" parent="MarginContainer/Button/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=2142123514]
+custom_maximum_size = Vector2(200, 30)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 18
+text = "Aspertia City"
+clip_text = true
+text_overrun_behavior = 3
+max_lines_visible = 1
+
+[node name="Group" type="Label" parent="MarginContainer/Button/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=352973982]
+custom_maximum_size = Vector2(200, 30)
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("2_2foli")
+theme_override_font_sizes/font_size = 14
+text = "Group: Unova"
+clip_text = true
+text_overrun_behavior = 3
+max_lines_visible = 1
+
+[node name="Location" type="Label" parent="MarginContainer/Button/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=34026121]
+custom_maximum_size = Vector2(200, 30)
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("2_2foli")
+theme_override_font_sizes/font_size = 14
+text = "Location: City"
+clip_text = true
+text_overrun_behavior = 3
+max_lines_visible = 1
+
+[node name="Size" type="Label" parent="MarginContainer/Button/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=1023877032]
+custom_maximum_size = Vector2(200, 30)
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("2_2foli")
+theme_override_font_sizes/font_size = 14
+text = "Size: 40 x 28"
+clip_text = true
+text_overrun_behavior = 3
+max_lines_visible = 1

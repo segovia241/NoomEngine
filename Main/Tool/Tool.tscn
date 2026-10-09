@@ -1,0 +1,241 @@
+[gd_scene format=3 uid="uid://dvi4y4ppelfg6"]
+
+[ext_resource type="Script" uid="uid://h62xi0wrun8u" path="res://Main/Tool/tool_manager.gd" id="1_orpit"]
+[ext_resource type="Texture2D" uid="uid://7vq140pvv6nj" path="res://assets/graphics/icon.png" id="1_wt33y"]
+[ext_resource type="Script" uid="uid://bp6f16d4fxcom" path="res://Main/Tool/tool_data.gd" id="2_6fitb"]
+[ext_resource type="Texture2D" uid="uid://58lkmjys56pc" path="res://assets/graphics/ui/map-regular.png" id="2_blfm3"]
+[ext_resource type="Texture2D" uid="uid://blattkg8jqh5y" path="res://assets/graphics/ui/earth-oceania-solid.png" id="2_bru4y"]
+[ext_resource type="PackedScene" uid="uid://dw7s3hcjit8of" path="res://Main/Tool/region/region_tool.tscn" id="4_v3xt0"]
+[ext_resource type="PackedScene" uid="uid://b2f1f05iu8gjg" path="res://Main/Tool/map/MapTool.tscn" id="7_4q0ff"]
+
+[sub_resource type="Resource" id="Resource_v3xt0"]
+script = ExtResource("2_6fitb")
+title = "Regions"
+icon = ExtResource("2_bru4y")
+scene = ExtResource("4_v3xt0")
+metadata/_custom_type_script = "uid://bp6f16d4fxcom"
+
+[sub_resource type="Resource" id="Resource_jul46"]
+script = ExtResource("2_6fitb")
+title = "Maps"
+icon = ExtResource("2_blfm3")
+scene = ExtResource("7_4q0ff")
+metadata/_custom_type_script = "uid://bp6f16d4fxcom"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_blfm3"]
+bg_color = Color(0.050980393, 0.05882353, 0.06666667, 1)
+border_width_bottom = 3
+border_color = Color(0.101960786, 0.105882354, 0.11372549, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bru4y"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.16470589, 0.047058824, 0.07058824, 1)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r476y"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.16, 0.046400003, 0.069120035, 0)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i2vla"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.16, 0.046400003, 0.069120035, 0)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3i7a0"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xwmm"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8phsh"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.16470589, 0.047058824, 0.07058824, 1)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s06wu"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.16, 0.046400003, 0.069120035, 0)
+border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Theme" id="Theme_wt33y"]
+TabBar/constants/h_separation = 16
+TabBar/constants/icon_max_width = 24
+TabBar/font_sizes/font_size = 16
+TabBar/styles/button_highlight = SubResource("StyleBoxFlat_bru4y")
+TabBar/styles/button_pressed = SubResource("StyleBoxFlat_r476y")
+TabBar/styles/tab_disabled = SubResource("StyleBoxFlat_i2vla")
+TabBar/styles/tab_focus = SubResource("StyleBoxFlat_3i7a0")
+TabBar/styles/tab_hovered = SubResource("StyleBoxFlat_0xwmm")
+TabBar/styles/tab_selected = SubResource("StyleBoxFlat_8phsh")
+TabBar/styles/tab_unselected = SubResource("StyleBoxFlat_s06wu")
+
+[node name="Tool" type="Control" unique_id=1696038385]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_orpit")
+tools = Array[ExtResource("2_6fitb")]([SubResource("Resource_v3xt0"), SubResource("Resource_jul46")])
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1962096861]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.047058824, 0.050980393, 0.05882353, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2127453919]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="VBoxContainer" unique_id=484210736]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.09
+theme_override_styles/panel = SubResource("StyleBoxFlat_blfm3")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Panel" unique_id=824168077]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Panel/MarginContainer" unique_id=1859153223]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=611926827]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.2
+theme_override_constants/separation = 10
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer/HBoxContainer" unique_id=768859368]
+layout_mode = 2
+texture = ExtResource("1_wt33y")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1479667259]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Pokémon Nova"
+
+[node name="TabBarManagerTool" type="TabBar" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1979605252]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_wt33y")
+theme_override_constants/tab_separation = 8
+current_tab = 0
+tab_count = 2
+tab_0/title = "Regions"
+tab_0/icon = ExtResource("2_bru4y")
+tab_1/title = "Maps"
+tab_1/icon = ExtResource("2_blfm3")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=998426026]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 32
+
+[node name="ToolContainer" type="Control" parent="VBoxContainer/MarginContainer" unique_id=1583167933]
+unique_name_in_owner = true
+layout_mode = 2
+
+[connection signal="tab_changed" from="VBoxContainer/Panel/MarginContainer/HBoxContainer/TabBarManagerTool" to="." method="_on_tab_bar_manager_tool_tab_changed"]
