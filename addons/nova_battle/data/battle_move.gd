@@ -27,8 +27,12 @@ var volatile_status: String = ""
 var boosts: Dictionary = {}
 var self_boost: Dictionary = {}
 var multihit: Variant = null
+## Movimiento Z / Max. En Showdown `isZ` es el id del cristal Z y `isMax` el
+## nombre del Pokémon Gigamax (o true para los Max genéricos).
 var is_z: bool = false
+var z_crystal: String = ""
 var is_max: bool = false
+var max_pokemon: String = ""
 var is_nonstandard: String = ""
 var raw: Dictionary = {}
 
@@ -61,8 +65,12 @@ static func from_dict(key: String, d: Dictionary) -> BattleMove:
 	m.boosts = d.get("boosts", {})
 	m.self_boost = d.get("self", {}).get("boosts", {}) if d.get("self") is Dictionary else {}
 	m.multihit = d.get("multihit", null)
-	m.is_z = bool(d.get("isZ", false))
-	m.is_max = bool(d.get("isMax", false))
+	var z: Variant = d.get("isZ", false)
+	m.is_z = z is String or (z is bool and z)
+	m.z_crystal = z if z is String else ""
+	var mx: Variant = d.get("isMax", false)
+	m.is_max = mx is String or (mx is bool and mx)
+	m.max_pokemon = mx if mx is String else ""
 	m.is_nonstandard = str(d.get("isNonstandard", "")) if d.get("isNonstandard") != null else ""
 	return m
 

@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://d14b17v8e725q" path="res://main/Tool/layout/layout_editor.tscn" id="6_i2vla"]
 [ext_resource type="PackedScene" uid="uid://b2f1f05iu8gjg" path="res://main/Tool/map/MapTool.tscn" id="7_4q0ff"]
 [ext_resource type="Theme" uid="uid://dovcrfqk0dixa" path="res://themes/tab_bar.tres" id="8_blfm3"]
+[ext_resource type="PackedScene" path="res://main/Tool/battle_test/BattleTest.tscn" id="9_battle"]
+[ext_resource type="Texture2D" uid="uid://c7tm6epqiv5dv" path="res://assets/graphics/ui/dice-six.png" id="10_dice"]
 
 [sub_resource type="Resource" id="Resource_v3xt0"]
 script = ExtResource("2_6fitb")
@@ -32,6 +34,13 @@ icon = ExtResource("2_blfm3")
 scene = ExtResource("7_4q0ff")
 metadata/_custom_type_script = "uid://bp6f16d4fxcom"
 
+[sub_resource type="Resource" id="Resource_battle"]
+script = ExtResource("2_6fitb")
+title = "Battle Test"
+icon = ExtResource("10_dice")
+scene = ExtResource("9_battle")
+metadata/_custom_type_script = "uid://bp6f16d4fxcom"
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_blfm3"]
 bg_color = Color(0.050980393, 0.05882353, 0.06666667, 1)
 border_width_bottom = 3
@@ -45,7 +54,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_orpit")
-tools = Array[ExtResource("2_6fitb")]([SubResource("Resource_v3xt0"), SubResource("Resource_xlxp6"), SubResource("Resource_jul46")])
+tools = Array[ExtResource("2_6fitb")]([SubResource("Resource_v3xt0"), SubResource("Resource_xlxp6"), SubResource("Resource_jul46"), SubResource("Resource_battle")])
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1962096861]
 layout_mode = 1

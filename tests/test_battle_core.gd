@@ -107,6 +107,24 @@ func _ready() -> void:
 	check("onBasePower" in BattleDex.get_callback_names("abilities", "technician"), "manifiesto de callbacks")
 	section("Dex: especie, movimiento, habilidad, objeto, condición", f)
 
+	f = failures
+	var counts: Dictionary = {"species": 1416, "moves": 935, "abilities": 318, "items": 585, "conditions": 35}
+	for table: String in counts:
+		var ids: Array = BattleDex.get_all_ids(table)
+		check(ids.size() == counts[table], "%s: %d entradas" % [table, ids.size()])
+		for id: String in ids:
+			var entry: Variant = null
+			match table:
+				"species": entry = BattleDex.get_species(id)
+				"moves": entry = BattleDex.get_move(id)
+				"abilities": entry = BattleDex.get_ability(id)
+				"items": entry = BattleDex.get_item(id)
+				"conditions": entry = BattleDex.get_condition(id)
+			check(entry != null and entry.id == id, "construir %s/%s" % [table, id])
+	check(BattleDex.get_move("firiumz") == null and BattleDex.get_move("inferno overdrive").is_z, "movimiento Z (isZ string)")
+	check(BattleDex.get_move("gmaxwildfire").is_max, "movimiento G-Max (isMax string)")
+	section("construir TODAS las entradas del Dex", f)
+
 	print("\nRESULTADO: %s (%d fallos)" % ["PASA" if failures == 0 else "FALLA", failures])
 	get_tree().quit(1 if failures > 0 else 0)
 
