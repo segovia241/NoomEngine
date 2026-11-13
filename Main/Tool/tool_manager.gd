@@ -151,8 +151,6 @@ func _hide_current_tool() -> void:
 
 	tool.hide()
 
-
-
 func save_project_path(project_path: String) -> void:
 	var path := project_path.strip_edges().replace("\\", "/").trim_suffix("/")
 
@@ -161,28 +159,28 @@ func save_project_path(project_path: String) -> void:
 
 	# Verificar que no esté guardado
 	if FileAccess.file_exists(NovaProject.PROJECTS_SAVE_PATH):
-		var file := FileAccess.open(NovaProject.PROJECTS_SAVE_PATH, FileAccess.READ)
+		var read_file := FileAccess.open(NovaProject.PROJECTS_SAVE_PATH, FileAccess.READ)
 
-		if file == null:
+		if read_file == null:
 			return
 
-		while not file.eof_reached():
-			if file.get_line().strip_edges() == path:
-				file.close()
+		while not read_file.eof_reached():
+			if read_file.get_line().strip_edges() == path:
+				read_file.close()
 				return
 
-		file.close()
+		read_file.close()
 
 	# Agregar sin sobrescribir
-	var file := FileAccess.open(NovaProject.PROJECTS_SAVE_PATH, FileAccess.READ_WRITE)
+	var write_file := FileAccess.open(NovaProject.PROJECTS_SAVE_PATH, FileAccess.READ_WRITE)
 
-	if file == null:
-		file = FileAccess.open(NovaProject.PROJECTS_SAVE_PATH, FileAccess.WRITE)
+	if write_file == null:
+		write_file = FileAccess.open(NovaProject.PROJECTS_SAVE_PATH, FileAccess.WRITE)
 
-	if file == null:
+	if write_file == null:
 		push_error("Error al guardar proyecto.")
 		return
 
-	file.seek_end()
-	file.store_line(path)
-	file.close()
+	write_file.seek_end()
+	write_file.store_line(path)
+	write_file.close()

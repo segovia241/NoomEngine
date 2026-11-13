@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c4i3iuuiagt8x"]
+
+[ext_resource type="Script" uid="uid://bior4tytlx6ph" path="res://main/Tool/layout/layout_board/layout_board.gd" id="1_evbyp"]
+
+[node name="Layout_Board" type="Control" unique_id=377859190]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_evbyp")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1712582483]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=2117328467]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="ContainerNode" type="Node2D" parent="SubViewportContainer/SubViewport" unique_id=665226110]

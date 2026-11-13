@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://bbonhkepemqbg"]
+
+[ext_resource type="Theme" uid="uid://cyoaxauwtk1f1" path="res://themes/panel_primary.tres" id="1_dg0kk"]
+[ext_resource type="Script" uid="uid://by0vtenw8iemx" path="res://main/Tool/layout/option_selection_layer/option_selection_layer.gd" id="2_vae35"]
+[ext_resource type="Texture2D" uid="uid://dewgq3l755brf" path="res://assets/graphics/ui/eye-solid.png" id="3_igh05"]
+[ext_resource type="Texture2D" uid="uid://g0c4qs6ahrjx" path="res://assets/graphics/ui/lock-solid.png" id="4_kif30"]
+[ext_resource type="Texture2D" uid="uid://cmt3dsa68hgns" path="res://assets/graphics/ui/chevron-up-solid.png" id="5_r1wh0"]
+[ext_resource type="Texture2D" uid="uid://dh7i8vtvd816i" path="res://assets/graphics/ui/chevron-down-solid.png" id="6_gp3fg"]
+[ext_resource type="Texture2D" uid="uid://c7tm6epqiv5dv" path="res://assets/graphics/ui/dice-six.png" id="7_537w3"]
+
+[node name="option_selection_layer" type="Panel" unique_id=234620599]
+custom_minimum_size = Vector2(0, 32)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme = ExtResource("1_dg0kk")
+script = ExtResource("2_vae35")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=560718689]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1562209428]
+layout_mode = 2
+
+[node name="TitleLayerOption" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1028113333]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+text = "Capa 1"
+text_overrun_behavior = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1395042886]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="BtnView" type="TextureRect" parent="MarginContainer/HBoxContainer/HBoxContainer" unique_id=965133913]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+texture = ExtResource("3_igh05")
+expand_mode = 1
+
+[node name="BtnLock" type="TextureRect" parent="MarginContainer/HBoxContainer/HBoxContainer" unique_id=2137074314]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+texture = ExtResource("4_kif30")
+expand_mode = 1
+
+[node name="BtnUp" type="TextureRect" parent="MarginContainer/HBoxContainer/HBoxContainer" unique_id=687859617]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+texture = ExtResource("5_r1wh0")
+expand_mode = 1
+
+[node name="BtnDown" type="TextureRect" parent="MarginContainer/HBoxContainer/HBoxContainer" unique_id=779632642]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+texture = ExtResource("6_gp3fg")
+expand_mode = 1
+
+[node name="BtnMove" type="TextureRect" parent="MarginContainer/HBoxContainer/HBoxContainer" unique_id=965835915]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+texture = ExtResource("7_537w3")
+expand_mode = 1
+
+[connection signal="gui_input" from="MarginContainer/HBoxContainer/HBoxContainer/BtnView" to="." method="_on_btn_view_gui_input"]
+[connection signal="mouse_entered" from="MarginContainer/HBoxContainer/HBoxContainer/BtnView" to="." method="_on_btn_view_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/HBoxContainer/HBoxContainer/BtnView" to="." method="_on_btn_view_mouse_exited"]
+[connection signal="gui_input" from="MarginContainer/HBoxContainer/HBoxContainer/BtnLock" to="." method="_on_btn_lock_gui_input"]
+[connection signal="mouse_entered" from="MarginContainer/HBoxContainer/HBoxContainer/BtnLock" to="." method="_on_btn_lock_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/HBoxContainer/HBoxContainer/BtnLock" to="." method="_on_btn_lock_mouse_exited"]
+[connection signal="gui_input" from="MarginContainer/HBoxContainer/HBoxContainer/BtnUp" to="." method="_on_btn_up_gui_input"]
+[connection signal="mouse_entered" from="MarginContainer/HBoxContainer/HBoxContainer/BtnUp" to="." method="_on_btn_up_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/HBoxContainer/HBoxContainer/BtnUp" to="." method="_on_btn_up_mouse_exited"]
+[connection signal="gui_input" from="MarginContainer/HBoxContainer/HBoxContainer/BtnDown" to="." method="_on_btn_down_gui_input"]
+[connection signal="mouse_entered" from="MarginContainer/HBoxContainer/HBoxContainer/BtnDown" to="." method="_on_btn_down_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/HBoxContainer/HBoxContainer/BtnDown" to="." method="_on_btn_down_mouse_exited"]
+[connection signal="gui_input" from="MarginContainer/HBoxContainer/HBoxContainer/BtnMove" to="." method="_on_btn_move_gui_input"]
+[connection signal="mouse_entered" from="MarginContainer/HBoxContainer/HBoxContainer/BtnMove" to="." method="_on_btn_move_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/HBoxContainer/HBoxContainer/BtnMove" to="." method="_on_btn_move_mouse_exited"]

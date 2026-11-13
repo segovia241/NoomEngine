@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b2f1f05iu8gjg"]
 
-[ext_resource type="Script" uid="uid://dqpyyxgr0tkft" path="res://Main/Tool/map/map_tool.gd" id="1_idu0r"]
+[ext_resource type="Script" uid="uid://dqpyyxgr0tkft" path="res://main/Tool/map/map_tool.gd" id="1_idu0r"]
 [ext_resource type="Texture2D" uid="uid://blattkg8jqh5y" path="res://assets/graphics/ui/earth-oceania-solid.png" id="2_veuwc"]
 [ext_resource type="Theme" uid="uid://cyoaxauwtk1f1" path="res://themes/panel_primary.tres" id="3_1fawb"]
 [ext_resource type="Texture2D" uid="uid://58lkmjys56pc" path="res://assets/graphics/ui/map-regular.png" id="3_xr7pv"]
@@ -8,11 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://bcfhxd8vu2c0g" path="res://assets/graphics/ui/plus-solid.png" id="5_alke6"]
 [ext_resource type="Texture2D" uid="uid://ntnw5tda2dlh" path="res://assets/graphics/ui/trash-can-regular.png" id="6_idu0r"]
 [ext_resource type="Theme" uid="uid://c5uuda34fqqx6" path="res://themes/input_ui.tres" id="7_7r0d6"]
-[ext_resource type="Script" uid="uid://bbnf0m5pddesc" path="res://Main/Tool/map/map_container_tool.gd" id="7_idu0r"]
+[ext_resource type="Script" uid="uid://bbnf0m5pddesc" path="res://main/Tool/map/map_container_tool.gd" id="7_idu0r"]
 [ext_resource type="Texture2D" uid="uid://ddooyoqmddqes" path="res://assets/graphics/ui/icon-browser.png" id="8_gtai6"]
-[ext_resource type="PackedScene" uid="uid://djv23wy14l3l3" path="res://Main/Tool/map/MapButtonList/LayoutOption.tscn" id="9_alke6"]
-[ext_resource type="Theme" uid="uid://lqalh0orrc8d" path="res://themes/primary_button.tres" id="12_xlxp6"]
-[ext_resource type="Theme" uid="uid://ddpu0vx3dmsie" path="res://themes/secondary_button.tres" id="13_xexgl"]
+[ext_resource type="PackedScene" uid="uid://djv23wy14l3l3" path="res://main/Tool/map/MapButtonList/LayoutOption.tscn" id="9_alke6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_orpit"]
 content_margin_left = 32.0
@@ -134,14 +132,6 @@ TabBar/styles/tab_hovered = SubResource("StyleBoxFlat_v3xt0")
 TabBar/styles/tab_selected = SubResource("StyleBoxFlat_wt33y")
 TabBar/styles/tab_unselected = SubResource("StyleBoxFlat_oco2j")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rwn84"]
-bg_color = Color(0.047058824, 0.050980393, 0.05882353, 1)
-shadow_size = 10
-
-[sub_resource type="Theme" id="Theme_jtguq"]
-Label/colors/font_color = Color(0.75, 0.75, 0.75, 1)
-Label/font_sizes/font_size = 12
-
 [node name="MapTool" type="Control" unique_id=632968537]
 layout_mode = 3
 anchors_preset = 15
@@ -224,6 +214,7 @@ icon_alignment = 1
 expand_icon = true
 
 [node name="Button3" type="Button" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=260224694]
+visible = false
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 theme = ExtResource("4_pxa2y")
@@ -277,180 +268,3 @@ tab_2/title = "Overworlds"
 [node name="Control" type="Control" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer" unique_id=1651438968]
 layout_mode = 2
 size_flags_vertical = 3
-
-[node name="LayoutEditor" type="Control" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control" unique_id=398803437]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor" unique_id=1459945420]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 16
-
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/VBoxContainer" unique_id=694450852]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 24
-
-[node name="Panel" type="Panel" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/VBoxContainer/HBoxContainer" unique_id=1628221765]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 4.0
-theme = ExtResource("3_1fawb")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/VBoxContainer/HBoxContainer" unique_id=810781574]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 24
-
-[node name="Panel2" type="Panel" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1892916388]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("3_1fawb")
-
-[node name="Panel3" type="Panel" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=143207481]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("3_1fawb")
-
-[node name="Panel" type="Panel" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/VBoxContainer" unique_id=2076898269]
-layout_mode = 2
-size_flags_vertical = 3
-theme = ExtResource("3_1fawb")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor" unique_id=965856959]
-
-[node name="Control" type="Control" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer" unique_id=1533051304]
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Control" type="Control" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control" unique_id=138841820]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control" unique_id=1510648816]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.5882353)
-
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control" unique_id=1268559363]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Control" type="Control" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer" unique_id=1113965183]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 1.5
-
-[node name="Panel" type="Panel" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer" unique_id=1033739113]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.35
-focus_mode = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_rwn84")
-
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel" unique_id=826459088]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 32
-
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer" unique_id=1935015308]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="title" type="VBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=1911221030]
-layout_mode = 2
-size_flags_stretch_ratio = 0.15
-
-[node name="Label" type="Label" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title" unique_id=973058072]
-layout_mode = 2
-theme = SubResource("Theme_jtguq")
-text = "POKÉMON NOVA"
-
-[node name="Label2" type="Label" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title" unique_id=29769691]
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "New Project"
-
-[node name="title2" type="VBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=560123069]
-layout_mode = 2
-theme_override_constants/separation = 10
-alignment = 1
-
-[node name="Label" type="Label" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title2" unique_id=753737641]
-layout_mode = 2
-theme_override_font_sizes/font_size = 19
-text = "Project name"
-
-[node name="txtTitle" type="LineEdit" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title2" unique_id=796682220]
-layout_mode = 2
-theme = ExtResource("7_7r0d6")
-caret_blink = true
-
-[node name="title3" type="VBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=197723651]
-layout_mode = 2
-alignment = 1
-
-[node name="Project icon" type="Label" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title3" unique_id=1867009066]
-visible = false
-layout_mode = 2
-theme_override_font_sizes/font_size = 19
-text = "Project icon"
-
-[node name="title4" type="VBoxContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=384317409]
-layout_mode = 2
-size_flags_vertical = 10
-size_flags_stretch_ratio = 0.2
-theme_override_constants/separation = 16
-alignment = 1
-
-[node name="Button" type="Button" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title4" unique_id=180723680]
-layout_mode = 2
-theme = ExtResource("12_xlxp6")
-disabled = true
-text = "Create my project"
-
-[node name="Button2" type="Button" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control/Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title4" unique_id=1936760708]
-layout_mode = 2
-theme = ExtResource("13_xexgl")
-text = "Cancel"
-
-[node name="FileDialog" type="FileDialog" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer/Control/LayoutEditor/CanvasLayer/Control" unique_id=199564046]
-title = "Open a Directory"
-file_mode = 2
-access = 2
-use_native_dialog = true

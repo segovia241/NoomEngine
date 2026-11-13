@@ -1,0 +1,47 @@
+[gd_resource type="Theme" format=3 uid="uid://cjtpgcif0h6w5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i2vla"]
+bg_color = Color(0.06, 0.06, 0.06, 0)
+border_width_top = 8
+border_width_bottom = 8
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3i7a0"]
+bg_color = Color(0.3764706, 0.039215688, 0.09803922, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bru4y"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r476y"]
+bg_color = Color(0.3764706, 0.039215688, 0.09803922, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[resource]
+ItemList/colors/font_color = Color(0.54, 0.54, 0.54, 1)
+ItemList/colors/font_hovered_color = Color(1, 1, 1, 1)
+ItemList/colors/font_selected_color = Color(1, 1, 1, 1)
+ItemList/colors/guide_color = Color(0.7, 0.7, 0.7, 0)
+ItemList/constants/h_separation = 80
+ItemList/constants/v_separation = 60
+ItemList/font_sizes/font_size = 20
+ItemList/styles/hovered = SubResource("StyleBoxFlat_i2vla")
+ItemList/styles/hovered_selected = SubResource("StyleBoxFlat_3i7a0")
+ItemList/styles/panel = SubResource("StyleBoxFlat_bru4y")
+ItemList/styles/selected = SubResource("StyleBoxFlat_r476y")

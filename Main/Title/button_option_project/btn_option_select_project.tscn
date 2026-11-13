@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cg2me7rushevi"]
 
-[ext_resource type="Script" uid="uid://dgsr4brf27yyp" path="res://Main/Title/button_option_project/btn_option_select_project.gd" id="1_fvcqv"]
-[ext_resource type="Texture2D" uid="uid://bmrw5mfhpruwt" path="res://Main/Tool/map/Pixel Art Forest Town Map.png" id="1_stynp"]
+[ext_resource type="Script" uid="uid://dgsr4brf27yyp" path="res://main/Title/button_option_project/btn_option_select_project.gd" id="1_fvcqv"]
+[ext_resource type="Texture2D" uid="uid://bmrw5mfhpruwt" path="res://main/Tool/map/Pixel Art Forest Town Map.png" id="1_stynp"]
 [ext_resource type="Theme" uid="uid://rybpwsctllj5" path="res://themes/sub_title_ui.tres" id="2_f576t"]
 [ext_resource type="Texture2D" uid="uid://clmof3w7sr8hl" path="res://assets/graphics/ui/icon-folder.png" id="2_fvcqv"]
 [ext_resource type="Texture2D" uid="uid://b7qrh5fs8drjb" path="res://assets/graphics/ui/clock-regular.png" id="5_erslx"]

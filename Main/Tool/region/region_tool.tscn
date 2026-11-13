@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dw7s3hcjit8of"]
 
 [ext_resource type="Theme" uid="uid://cyoaxauwtk1f1" path="res://themes/panel_primary.tres" id="1_k8m5x"]
-[ext_resource type="Script" uid="uid://dcgtufmfndsia" path="res://Main/Tool/region/region_tool.gd" id="1_vb515"]
+[ext_resource type="Script" uid="uid://dcgtufmfndsia" path="res://main/Tool/region/region_tool.gd" id="1_vb515"]
 [ext_resource type="Theme" uid="uid://dmp8wbh5ayhmp" path="res://themes/button_ui.tres" id="2_vb515"]
 [ext_resource type="Texture2D" uid="uid://bcfhxd8vu2c0g" path="res://assets/graphics/ui/plus-solid.png" id="3_l4ugw"]
 [ext_resource type="Texture2D" uid="uid://ntnw5tda2dlh" path="res://assets/graphics/ui/trash-can-regular.png" id="4_buwfb"]
@@ -9,54 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://ddooyoqmddqes" path="res://assets/graphics/ui/icon-browser.png" id="6_ly1th"]
 [ext_resource type="Theme" uid="uid://svcf4dq065ri" path="res://themes/title_ui.tres" id="7_caxjj"]
 [ext_resource type="Theme" uid="uid://rybpwsctllj5" path="res://themes/sub_title_ui.tres" id="8_j8xrq"]
+[ext_resource type="Theme" uid="uid://cjtpgcif0h6w5" path="res://themes/list_ui.tres" id="8_l4ugw"]
 [ext_resource type="Theme" uid="uid://lqalh0orrc8d" path="res://themes/primary_button.tres" id="9_t5bi7"]
 [ext_resource type="Texture2D" uid="uid://cmi5hesgecwnb" path="res://assets/graphics/ui/floppy-disk-regular.png" id="10_in0rc"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i2vla"]
-bg_color = Color(0.06, 0.06, 0.06, 0)
-border_width_top = 8
-border_width_bottom = 8
-border_color = Color(0.8, 0.8, 0.8, 0)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3i7a0"]
-bg_color = Color(0.3764706, 0.039215688, 0.09803922, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bru4y"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r476y"]
-bg_color = Color(0.3764706, 0.039215688, 0.09803922, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="Theme" id="Theme_bru4y"]
-ItemList/colors/font_color = Color(0.54, 0.54, 0.54, 1)
-ItemList/colors/font_hovered_color = Color(1, 1, 1, 1)
-ItemList/colors/font_selected_color = Color(1, 1, 1, 1)
-ItemList/colors/guide_color = Color(0.7, 0.7, 0.7, 0)
-ItemList/constants/h_separation = 80
-ItemList/constants/v_separation = 60
-ItemList/font_sizes/font_size = 20
-ItemList/styles/hovered = SubResource("StyleBoxFlat_i2vla")
-ItemList/styles/hovered_selected = SubResource("StyleBoxFlat_3i7a0")
-ItemList/styles/panel = SubResource("StyleBoxFlat_bru4y")
-ItemList/styles/selected = SubResource("StyleBoxFlat_r476y")
+[ext_resource type="Theme" uid="uid://d0p8c41v8fa7q" path="res://themes/list_ui_b.tres" id="13_buwfb"]
+[ext_resource type="Script" uid="uid://c6li4gsgs0hxr" path="res://main/Tool/region/btn_create_location.gd" id="13_p67pm"]
 
 [node name="RegionTool" type="Control" unique_id=457660510]
 layout_mode = 3
@@ -118,7 +75,8 @@ icon = ExtResource("3_l4ugw")
 icon_alignment = 1
 expand_icon = true
 
-[node name="Button3" type="Button" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1612558951]
+[node name="BtnDeleteRegion" type="Button" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1612558951]
+visible = false
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 theme = ExtResource("2_vb515")
@@ -126,7 +84,7 @@ icon = ExtResource("4_buwfb")
 icon_alignment = 1
 expand_icon = true
 
-[node name="LineEdit" type="LineEdit" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=430658839]
+[node name="SearchInput" type="LineEdit" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=430658839]
 visible = false
 layout_mode = 2
 theme = ExtResource("5_p67pm")
@@ -140,7 +98,7 @@ icon_expand_mode = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme = SubResource("Theme_bru4y")
+theme = ExtResource("8_l4ugw")
 item_count = 11
 item_0/text = "Unova"
 item_1/text = "Kanto"
@@ -281,7 +239,66 @@ theme_override_constants/separation = 20
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer" unique_id=208197618]
 layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1490993570]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 32
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1089880477]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/HBoxContainer" unique_id=2038825161]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Locations"
+
+[node name="BtnCreateLocation" type="Button" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/HBoxContainer" unique_id=976693741]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("2_vb515")
+icon = ExtResource("3_l4ugw")
+expand_icon = true
+script = ExtResource("13_p67pm")
+
+[node name="ItemLocationList" type="ItemList" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1507179328]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+theme = ExtResource("13_buwfb")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=733940676]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 32
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1319705172]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/HBoxContainer" unique_id=2101705438]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Groups"
+
+[node name="BtnCreateGroup" type="Button" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/HBoxContainer" unique_id=84820318]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+theme = ExtResource("2_vb515")
+icon = ExtResource("3_l4ugw")
+expand_icon = true
+
+[node name="ItemGroupList" type="ItemList" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1394116883]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 340)
+layout_mode = 2
+theme = ExtResource("13_buwfb")
 
 [connection signal="pressed" from="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateRegion" to="." method="_on_btn_create_region_pressed"]
 [connection signal="item_selected" from="HBoxContainer/Panel/MarginContainer/VBoxContainer/ListRegionControl" to="." method="_render_selected_region"]
 [connection signal="pressed" from="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer/BtnSaveRegion" to="." method="_save_selected_region"]
+[connection signal="location_created" from="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/HBoxContainer/BtnCreateLocation" to="." method="_add_location"]
+[connection signal="pressed" from="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/HBoxContainer/BtnCreateLocation" to="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/HBoxContainer/BtnCreateLocation" method="_on_btn_create_location_pressed"]

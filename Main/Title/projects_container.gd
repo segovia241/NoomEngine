@@ -16,8 +16,6 @@ func load_saved_projects() -> void:
 	if file == null:
 		return
 
-	var index := 0
-
 	while not file.eof_reached():
 		var path := file.get_line().strip_edges()
 
@@ -28,7 +26,6 @@ func load_saved_projects() -> void:
 			continue
 
 		add_project_option(path)
-		index += 1
 
 	file.close()
 

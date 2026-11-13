@@ -5,8 +5,8 @@ class_name tool_region
 @onready var region_name_input: LineEdit = %RegionNameInput
 @onready var region_name_display_input: LineEdit = %RegionNameDisplayInput
 @onready var region_description_input: LineEdit = %RegionDescriptionInput
-
-const PATH_REGION: String = "regions"
+@onready var item_location_list: ItemList = %ItemLocationList
+@onready var item_group_list: ItemList = %ItemGroupList
 
 var database_region: db_region = db_region.new()
 
@@ -22,7 +22,7 @@ func _ready() -> void:
 
 
 func _load_regions() -> void:
-	var resources: Array[Resource] = NovaProject.load_resources_from_folder(PATH_REGION)
+	var resources: Array[Resource] = NovaProject.load_resources_from_folder(NovaProject.PATH_REGION)
 	var regions: Array[region_entity] = []
 
 	for resource: Resource in resources:
@@ -49,6 +49,25 @@ func _render_selected_region(index: int) -> void:
 	region_name_display_input.text = region_selected.get_region_display_name()
 	region_description_input.text = region_selected.get_region_description()
 
+	item_location_list.clear()
+	item_group_list.clear()
+
+	# Renderizar locations
+	var locations: Array[location_entity] = region_selected.get_locations()
+
+	for location: location_entity in locations:
+		if location == null:
+			continue
+
+		item_location_list.add_item(location.get_location_name())
+
+	var groups: Array[group_map_entity] = region_selected.get_groups()
+
+	for group: group_map_entity in groups:
+		if group == null:
+			continue
+
+		item_group_list.add_item(group.get_group_name())
 
 func _save_selected_region() -> void:
 	var selected_items: PackedInt32Array = list_region_control.get_selected_items()
@@ -95,8 +114,8 @@ func _on_btn_create_region_pressed() -> void:
 	file_dialog.use_native_dialog = true
 	file_dialog.title = "Guardar nueva región"
 
-	file_dialog.current_dir = NovaProject.get_path_data().path_join(PATH_REGION)
-	file_dialog.current_file = "new_region.tres"
+	file_dialog.current_dir = NovaProject.get_path_region()
+	file_dialog.current_file = "REGION_NAME.tres"
 
 	file_dialog.add_filter(
 		"*.tres",
@@ -174,3 +193,54 @@ func _on_list_region_control_item_selected(index: int) -> void:
 
 func _on_btn_save_region_pressed() -> void:
 	_save_selected_region()
+
+func _add_location(location: location_entity) -> void:
+	if location == null:
+		return
+
+	var selected_items: PackedInt32Array = list_region_control.get_selected_items()
+
+	if selected_items.is_empty():
+		return
+
+	var index: int = selected_items[0]
+	var region_selected: region_entity = database_region.database_region[index]
+
+	region_selected.add_location(location)
+
+	var error: Error = ResourceSaver.save(
+		region_selected,
+		region_selected.resource_path
+	)
+
+	if error != OK:
+		push_error("Error guardando location: " + str(error))
+		return
+
+	_render_selected_region(index)
+
+
+func _add_group(group: group_map_entity) -> void:
+	if group == null:
+		return
+
+	var selected_items: PackedInt32Array = list_region_control.get_selected_items()
+
+	if selected_items.is_empty():
+		return
+
+	var index: int = selected_items[0]
+	var region_selected: region_entity = database_region.database_region[index]
+
+	region_selected.add_group(group)
+
+	var error: Error = ResourceSaver.save(
+		region_selected,
+		region_selected.resource_path
+	)
+
+	if error != OK:
+		push_error("Error guardando group: " + str(error))
+		return
+
+	_render_selected_region(index)

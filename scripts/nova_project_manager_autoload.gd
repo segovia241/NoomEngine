@@ -1,8 +1,18 @@
 extends Node
 const PROJECTS_SAVE_PATH: String = "user://projects.sav"
+const PROJECTS_TMP_PATH: String = "user://tmp"
+const PROJECTS_TMP_TILESETS_PATH: String = "user://tmp/tilesets"
 
 var manager := NovaProjectManager.new()
 var path_project: String = ""
+
+
+const PATH_MAP: String = "maps"
+const PATH_REGION: String = "regions"
+const PATH_GROUP: String = "groups"
+const PATH_LAYOUT: String = "layouts"
+const PATH_LAYOUT_SCENE: String = "scenes/layouts"
+const PATH_LOCATION: String = "locations"
 
 func get_path_data() -> String:
 	if path_project.is_empty():
@@ -65,3 +75,87 @@ func load_project_texture(resource_path: String) -> Texture2D:
 	return ImageTexture.create_from_image(
 		image
 	)
+
+func _resource_exists(file_name: String, folder: String) -> bool:
+	var file_path: String = get_path_data() \
+		.path_join(folder) \
+		.path_join(file_name + ".tres")
+
+	return FileAccess.file_exists(file_path)
+
+func map_exists(file_name: String) -> bool:
+	return _resource_exists(file_name, PATH_MAP)
+
+
+func group_exists(file_name: String) -> bool:
+	return _resource_exists(file_name, PATH_GROUP)
+
+
+func layout_exists(file_name: String) -> bool:
+	return _resource_exists(file_name, PATH_LAYOUT)
+
+
+func location_exists(file_name: String) -> bool:
+	return _resource_exists(file_name, PATH_LOCATION)
+
+func get_path_map() -> String:
+	return get_path_data().path_join(PATH_MAP)
+
+func get_path_region() -> String:
+	return get_path_data().path_join(PATH_REGION)
+
+
+func get_path_group() -> String:
+	return get_path_data().path_join(PATH_GROUP)
+
+
+func get_path_layout() -> String:
+	return get_path_data().path_join(PATH_LAYOUT)
+
+
+func get_path_layout_scene() -> String:
+	return get_path_data().path_join(PATH_LAYOUT_SCENE)
+
+
+func get_path_location() -> String:
+	return get_path_data().path_join(PATH_LOCATION)
+
+func layout_scene_folder_exists(folder_name: String) -> bool:
+	if path_project.is_empty() or folder_name.is_empty():
+		return false
+
+	var folder_path: String = get_path_layout_scene().path_join(folder_name)
+
+	return DirAccess.dir_exists_absolute(folder_path)
+
+
+func to_resource_path(absolute_path: String) -> String:
+	if path_project.is_empty() or absolute_path.is_empty():
+		return ""
+
+	var project_root: String = path_project.replace("\\", "/").simplify_path().trim_suffix("/")
+	var normalized_path: String = absolute_path.replace("\\", "/").simplify_path()
+
+	if not normalized_path.begins_with(project_root + "/"):
+		return ""
+
+	var relative_path: String = normalized_path.trim_prefix(project_root + "/")
+
+	return "res://" + relative_path
+
+func to_absolute_path(resource_path: String) -> String:
+	if path_project.is_empty() or resource_path.is_empty():
+		return ""
+
+	if not resource_path.begins_with("res://"):
+		return ""
+
+	var relative_path: String = resource_path.trim_prefix("res://")
+	var project_root: String = path_project.replace("\\", "/").simplify_path()
+
+	var absolute_path: String = project_root.path_join(relative_path).simplify_path()
+
+	if not absolute_path.begins_with(project_root.trim_suffix("/") + "/"):
+		return ""
+
+	return absolute_path

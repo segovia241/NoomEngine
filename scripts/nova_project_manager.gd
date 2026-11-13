@@ -55,6 +55,8 @@ func _create_project_structure(path: String) -> Error:
 	var folders: Array[String] = [
 		"addons",
 		"data",
+		"data/scenes",
+		"data/scenes/layouts",
 		"data/regions",
 		"data/maps",
 		"data/layouts",

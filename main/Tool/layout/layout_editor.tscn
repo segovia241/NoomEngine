@@ -1,0 +1,306 @@
+[gd_scene format=3 uid="uid://d14b17v8e725q"]
+
+[ext_resource type="Theme" uid="uid://cyoaxauwtk1f1" path="res://themes/panel_primary.tres" id="1_mqf1r"]
+[ext_resource type="Script" uid="uid://ce00ch1ht6bxq" path="res://main/Tool/layout/layout_editor.gd" id="1_rms3n"]
+[ext_resource type="Theme" uid="uid://dmp8wbh5ayhmp" path="res://themes/button_ui.tres" id="2_mqf1r"]
+[ext_resource type="Theme" uid="uid://c5uuda34fqqx6" path="res://themes/input_ui.tres" id="2_rms3n"]
+[ext_resource type="Texture2D" uid="uid://bcfhxd8vu2c0g" path="res://assets/graphics/ui/plus-solid.png" id="3_rms3n"]
+[ext_resource type="Script" uid="uid://va25tqi7fbhl" path="res://main/Tool/layout/btn_create_layout.gd" id="5_rms3n"]
+[ext_resource type="PackedScene" uid="uid://deyabeiaw3u6l" path="res://main/Tool/layout/button_layout_option/button_layout_option.tscn" id="6_nf1bv"]
+[ext_resource type="Script" uid="uid://dnik4kjjakgey" path="res://main/Tool/layout/layouts_container.gd" id="7_l16fu"]
+[ext_resource type="Script" uid="uid://ktfobgn6d5iv" path="res://main/Tool/layout/board_area.gd" id="9_3f5ih"]
+[ext_resource type="PackedScene" uid="uid://c4i3iuuiagt8x" path="res://main/Tool/layout/layout_board.tscn" id="9_5mccl"]
+[ext_resource type="Script" uid="uid://bnhydibyy2a26" path="res://main/Tool/layout/selection_layer_container.gd" id="11_kbyvf"]
+
+[node name="LayoutEditor" type="Control" unique_id=469369829]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rms3n")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1297659435]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Panel" type="Panel" parent="HBoxContainer" unique_id=538142794]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25
+theme = ExtResource("1_mqf1r")
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/Panel" unique_id=359071576]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Panel/MarginContainer" unique_id=1890684884]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=207583194]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=315493093]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 5.5
+theme_override_font_sizes/font_size = 32
+text = "Layouts"
+
+[node name="BtnCreateLayout" type="Button" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1982616187]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("2_mqf1r")
+icon = ExtResource("3_rms3n")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("5_rms3n")
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout" unique_id=1990958988]
+oversampling_override = 1.0
+title = "Layout Name"
+initial_position = 2
+size = Vector2i(360, 258)
+force_native = true
+theme = ExtResource("1_mqf1r")
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout/ConfirmationDialog" unique_id=1921348331]
+custom_minimum_size = Vector2(300, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -54.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout/ConfirmationDialog/MarginContainer" unique_id=1401570660]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout/ConfirmationDialog/MarginContainer/VBoxContainer4" unique_id=1240064607]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout/ConfirmationDialog/MarginContainer/VBoxContainer4/VBoxContainer" unique_id=161332193]
+layout_mode = 2
+text = "Layout Name :"
+
+[node name="TxtLayoutName" type="LineEdit" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout/ConfirmationDialog/MarginContainer/VBoxContainer4/VBoxContainer" unique_id=1601681268]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_rms3n")
+text = "LAYOUT_NAME"
+select_all_on_focus = true
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout/ConfirmationDialog/MarginContainer/VBoxContainer4" unique_id=934540300]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout/ConfirmationDialog/MarginContainer/VBoxContainer4/VBoxContainer2" unique_id=322292247]
+layout_mode = 2
+text = "Dimensiones :"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout/ConfirmationDialog/MarginContainer/VBoxContainer4/VBoxContainer2" unique_id=380426249]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout/ConfirmationDialog/MarginContainer/VBoxContainer4/VBoxContainer2/HBoxContainer" unique_id=546869075]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout/ConfirmationDialog/MarginContainer/VBoxContainer4/VBoxContainer2/HBoxContainer/HBoxContainer" unique_id=788618217]
+layout_mode = 2
+text = "X"
+
+[node name="DimensionX" type="SpinBox" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout/ConfirmationDialog/MarginContainer/VBoxContainer4/VBoxContainer2/HBoxContainer/HBoxContainer" unique_id=993011982]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_rms3n")
+min_value = 5.0
+max_value = 900.0
+value = 5.0
+rounded = true
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout/ConfirmationDialog/MarginContainer/VBoxContainer4/VBoxContainer2/HBoxContainer" unique_id=485322258]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout/ConfirmationDialog/MarginContainer/VBoxContainer4/VBoxContainer2/HBoxContainer/HBoxContainer2" unique_id=1050714601]
+layout_mode = 2
+text = "Y"
+
+[node name="DimensionY" type="SpinBox" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout/ConfirmationDialog/MarginContainer/VBoxContainer4/VBoxContainer2/HBoxContainer/HBoxContainer2" unique_id=1635537728]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_rms3n")
+min_value = 5.0
+max_value = 900.0
+value = 5.0
+rounded = true
+
+[node name="AcceptDialog" type="AcceptDialog" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout" unique_id=1868816787]
+oversampling_override = 1.0
+position = Vector2i(0, 36)
+size = Vector2i(246, 110)
+force_native = true
+theme = ExtResource("1_mqf1r")
+dialog_text = "El nombre del archivo ya existe."
+
+[node name="LayoutsContainer" type="ScrollContainer" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=1256996594]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/scrollbar_h_separation = 10
+script = ExtResource("7_l16fu")
+layout_button_scene = ExtResource("6_nf1bv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/LayoutsContainer" unique_id=2033967663]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1699464438]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=1077764762]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Panel" type="Panel" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1674647375]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 4.0
+theme = ExtResource("1_mqf1r")
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer/Panel" unique_id=208098704]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="BoardArea" type="Control" parent="HBoxContainer/VBoxContainer/HBoxContainer/Panel/MarginContainer" unique_id=1236224124]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("9_3f5ih")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer/Panel/MarginContainer/BoardArea" unique_id=1589291331]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ZoomContainer" type="Control" parent="HBoxContainer/VBoxContainer/HBoxContainer/Panel/MarginContainer/BoardArea/ScrollContainer" unique_id=446268918]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+mouse_filter = 1
+
+[node name="Layout_Board" parent="HBoxContainer/VBoxContainer/HBoxContainer/Panel/MarginContainer/BoardArea/ScrollContainer/ZoomContainer" unique_id=377859190 instance=ExtResource("9_5mccl")]
+unique_name_in_owner = true
+layout_mode = 1
+mouse_filter = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=369253260]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Panel2" type="Panel" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1287040626]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_mqf1r")
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/Panel2" unique_id=741248919]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/Panel2/MarginContainer" unique_id=46945708]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/Panel2/MarginContainer/VBoxContainer" unique_id=141307140]
+layout_mode = 2
+text = "Layers"
+
+[node name="SelectionLayerContainer" type="ScrollContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/Panel2/MarginContainer/VBoxContainer" unique_id=1574678402]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("11_kbyvf")
+
+[node name="VBoxSelectionLayerContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/Panel2/MarginContainer/VBoxContainer/SelectionLayerContainer" unique_id=3876524]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Panel3" type="Panel" parent="HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1467607105]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_mqf1r")
+
+[node name="Panel" type="Panel" parent="HBoxContainer/VBoxContainer" unique_id=897531485]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.74
+theme = ExtResource("1_mqf1r")
+
+[connection signal="layout_created" from="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout" to="." method="_on_btn_create_layout_layout_created"]
+[connection signal="pressed" from="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout" to="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout" method="open_confirmation_dialog"]
+[connection signal="confirmed" from="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout/ConfirmationDialog" to="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout" method="_on_confirmation_dialog_confirmed"]
+[connection signal="confirmed" from="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout/AcceptDialog" to="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateLayout" method="open_confirmation_dialog"]
+[connection signal="mouse_entered" from="HBoxContainer/VBoxContainer/HBoxContainer/Panel/MarginContainer/BoardArea" to="HBoxContainer/VBoxContainer/HBoxContainer/Panel/MarginContainer/BoardArea" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="HBoxContainer/VBoxContainer/HBoxContainer/Panel/MarginContainer/BoardArea" to="HBoxContainer/VBoxContainer/HBoxContainer/Panel/MarginContainer/BoardArea" method="_on_mouse_exited"]
+[connection signal="layers_created" from="HBoxContainer/VBoxContainer/HBoxContainer/Panel/MarginContainer/BoardArea/ScrollContainer/ZoomContainer/Layout_Board" to="." method="_on_layout_board_layers_created"]
