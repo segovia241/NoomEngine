@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmrw5mfhpruwt"
-path="res://.godot/imported/Pixel Art Forest Town Map.png-0e0e8456c0734f77fe8dad3a16ac8c55.ctex"
+path="res://.godot/imported/Pixel Art Forest Town Map.png-125a74dc8a2b24a2625be7e9bf48b6bd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://main/Tool/map/Pixel Art Forest Town Map.png"
-dest_files=["res://.godot/imported/Pixel Art Forest Town Map.png-0e0e8456c0734f77fe8dad3a16ac8c55.ctex"]
+source_file="res://Main/Tool/map/Pixel Art Forest Town Map.png"
+dest_files=["res://.godot/imported/Pixel Art Forest Town Map.png-125a74dc8a2b24a2625be7e9bf48b6bd.ctex"]
 
 [params]
 
