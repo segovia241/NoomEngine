@@ -1,11 +1,17 @@
 @tool
 extends EditorScript
 
-const SOURCE_ADDON_DIR := "res://addons/NovaTest"
+## Addons que se instalan en cada proyecto nuevo (cada uno queda como
+## addons/<nombre>/ dentro del proyecto destino).
+const SOURCE_ADDON_DIRS: Array[String] = [
+	"res://addons/NovaTest",
+	"res://addons/nova_battle",
+]
 const OUTPUT_ZIP := "res://_templates/nova_core.zip"
 
 const INCLUDED_EXTENSIONS: Array[String] = [
-	"gd"
+	"gd",
+	"json", # datos de nova_battle (res://addons/nova_battle/data/)
 ]
 
 
@@ -15,9 +21,10 @@ func _run() -> void:
 	print(" Nova Core - Build Template ZIP")
 	print("========================================")
 
-	if not DirAccess.dir_exists_absolute(SOURCE_ADDON_DIR):
-		push_error("No existe la carpeta fuente: %s" % SOURCE_ADDON_DIR)
-		return
+	for source_dir in SOURCE_ADDON_DIRS:
+		if not DirAccess.dir_exists_absolute(source_dir):
+			push_error("No existe la carpeta fuente: %s" % source_dir)
+			return
 
 	var output_dir := OUTPUT_ZIP.get_base_dir()
 
@@ -50,22 +57,15 @@ func _run() -> void:
 		)
 		return
 
-	var root_folder_name := SOURCE_ADDON_DIR.trim_suffix("/").get_file()
+	for source_dir in SOURCE_ADDON_DIRS:
+		var root_folder_name := source_dir.trim_suffix("/").get_file()
 
-	err = _add_directory_recursive(
-		packer,
-		SOURCE_ADDON_DIR,
-		root_folder_name
-	)
+		err = _add_directory_recursive(packer, source_dir, root_folder_name)
 
-	if err != OK:
-		packer.close()
-
-		push_error(
-			"Error empaquetando '%s'. Error: %d"
-			% [SOURCE_ADDON_DIR, err]
-		)
-		return
+		if err != OK:
+			packer.close()
+			push_error("Error empaquetando '%s'. Error: %d" % [source_dir, err])
+			return
 
 	err = packer.close()
 	if err != OK:
@@ -83,7 +83,8 @@ func _run() -> void:
 	print("  %s" % ", ".join(INCLUDED_EXTENSIONS))
 	print("")
 	print("Contenido raíz:")
-	print("  %s/" % root_folder_name)
+	for source_dir in SOURCE_ADDON_DIRS:
+		print("  %s/" % source_dir.trim_suffix("/").get_file())
 	print("")
 	print("Listo para usar desde NovaProjectManager.")
 	print("========================================")

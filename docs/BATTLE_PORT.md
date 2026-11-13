@@ -35,9 +35,11 @@ Un port "completo" son ~100k líneas, se hace por fases y cada fase se verifica.
 
 ## Fases
 
-1. **Fundaciones** (hecho): `BattlePRNG` + pruebas con vectores independientes.
-2. **Datos**: exportador a JSON (requiere Node, ver abajo) + `BattleDex` con
-   `get_species/get_move/get_ability/get_item/get_type_effectiveness`.
+1. **Fundaciones** (hecho): `BattlePRNG` + `BattleUtils` (`trunc`, `modify`, `chain`).
+2. **Datos** (hecho): `tools/battle/export_data.js` exporta Gen 9 a
+   `addons/nova_battle/data/gen9/*.json`; `BattleDex` + clases `BattleType`,
+   `BattleNature`, `BattleStats`, `BattleSpecies`, `BattleMove`, `BattleAbility`,
+   `BattleItem`, `BattleCondition`.
 3. **Modelo**: `BattlePokemon` (stats, boosts, estados, volátiles), `BattleSide`,
    `BattleField`.
 4. **Motor de eventos**: `Battle.single_event/run_event/each_event`, prioridad y
@@ -51,13 +53,50 @@ Un port "completo" son ~100k líneas, se hace por fases y cada fase se verifica.
    Godot, comparar los logs línea a línea. Es la prueba definitiva.
 9. **Integración con Nova**: UI de combate y entidades del proyecto.
 
+## Estructura del addon y distribución a proyectos nuevos
+
+```
+addons/nova_battle/
+  sim/   battle_prng.gd  battle_utils.gd          (motor; irá creciendo)
+  data/  battle_dex.gd  battle_type.gd  battle_nature.gd  battle_stats.gd
+         battle_species.gd  battle_move.gd  battle_ability.gd  battle_item.gd
+         battle_condition.gd
+         gen9/  types natures species moves abilities items conditions callbacks (.json)
+```
+
+`scripts/executable/prepare_zip.gd` empaqueta `NovaTest` y `nova_battle`
+(extensiones `gd` y `json`) en `_templates/nova_core.zip`, y
+`NovaProjectManager.create_project` lo descomprime en `addons/` de cada proyecto
+nuevo. **Tras cambiar el addon hay que regenerar el zip:**
+
+```
+godot --headless --editor --path . --script res://tools/battle/build_template.gd
+```
+
+Los proyectos ya creados no reciben el addon automáticamente (hay que copiarlo
+o regenerarlos).
+
+## Regenerar datos y fixtures (requiere Node)
+
+```
+node tools/battle/export_data.js        # datos Gen 9 -> addons/nova_battle/data/gen9
+node tools/battle/gen_fixtures.js       # valores de referencia de Showdown real
+```
+
+Showdown debe estar compilado (`npm install && node build` en su carpeta).
+Nota: `gen9customgame` usa `Math.trunc`; los formatos reales (`gen9ou`) usan
+`>>> 0`. El port y los fixtures siguen el comportamiento de los formatos reales.
+
 ## Requisitos que faltan en esta máquina
 
-- `node` (>= 18) y `npm`: para exportar datos (fase 2) y para el test
-  diferencial (fase 8). Instalar con `sudo pacman -S nodejs npm`.
+- Node ya está instalado (v26). Showdown compilado en `../pokemon-showdown/dist`.
 
 ## Pruebas
 
 ```
-godot --headless --path . res://tests/test_battle_prng.tscn
+tests/run_all.sh        # prng, núcleo vs Showdown, importador, proyecto nuevo
 ```
+
+`test_battle_core` compara contra Showdown real: 5 510 combinaciones de tipos,
+400 sets de stats (naturaleza y boosts), 500 casos de `modify`/`chain` y 5
+semillas del PRNG.
