@@ -16,6 +16,7 @@ var is_setting_up_tabs: bool = false
 
 
 func _ready() -> void:
+	_add_run_button()
 	_initialize_tool_instances()
 	_setup_tabs()
 
@@ -26,6 +27,14 @@ func _ready() -> void:
 	if(NovaProject.path_project != ''):
 		save_project_path(NovaProject.path_project)
 
+
+
+## Run / Stop al extremo derecho de la barra superior (siempre visible).
+func _add_run_button() -> void:
+	var top_bar: Control = tab_bar_manager_tool.get_parent()
+	var runner := ProjectRunner.new()
+	runner.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	top_bar.add_child(runner)
 
 
 func _setup_tabs() -> void:

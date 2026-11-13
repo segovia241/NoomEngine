@@ -14,7 +14,7 @@ func add_map_option(map_data: map_entity, index: int) -> option_map_button:
 	maps_container.add_child(option)
 
 	option.index_button = index
-	option.render_inf_map(map_data, 1)
+	option.render_inf_map(map_data, index)
 
 	return option
 

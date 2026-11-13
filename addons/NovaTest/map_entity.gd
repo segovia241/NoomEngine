@@ -50,3 +50,11 @@ func get_location() -> location_entity:
 
 func set_location(value: location_entity) -> void:
 	location = value
+
+
+func get_preview_image_path() -> String:
+	return preview_image_path
+
+
+func set_preview_image_path(value: String) -> void:
+	preview_image_path = value

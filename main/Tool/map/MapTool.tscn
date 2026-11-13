@@ -205,7 +205,8 @@ size_flags_stretch_ratio = 5.5
 theme_override_font_sizes/font_size = 32
 text = "Maps"
 
-[node name="BtnCreateRegion" type="Button" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=605230441]
+[node name="BtnCreateMap" type="Button" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=605230441]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 theme = ExtResource("4_pxa2y")
@@ -213,8 +214,8 @@ icon = ExtResource("5_alke6")
 icon_alignment = 1
 expand_icon = true
 
-[node name="Button3" type="Button" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=260224694]
-visible = false
+[node name="BtnDeleteMap" type="Button" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=260224694]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 theme = ExtResource("4_pxa2y")
@@ -222,12 +223,12 @@ icon = ExtResource("6_idu0r")
 icon_alignment = 1
 expand_icon = true
 
-[node name="LineEdit" type="LineEdit" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=435627136]
-visible = false
+[node name="SearchMaps" type="LineEdit" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=435627136]
+unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("7_7r0d6")
 theme_override_font_sizes/font_size = 18
-placeholder_text = "Search regions..."
+placeholder_text = "Search maps..."
 caret_blink = true
 right_icon = ExtResource("8_gtai6")
 icon_expand_mode = 1
@@ -266,5 +267,6 @@ tab_1/icon = ExtResource("3_xr7pv")
 tab_2/title = "Overworlds"
 
 [node name="Control" type="Control" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/VBoxContainer" unique_id=1651438968]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3

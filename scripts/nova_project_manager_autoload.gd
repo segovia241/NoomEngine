@@ -13,6 +13,8 @@ const PATH_GROUP: String = "groups"
 const PATH_LAYOUT: String = "layouts"
 const PATH_LAYOUT_SCENE: String = "scenes/layouts"
 const PATH_LOCATION: String = "locations"
+const PATH_TILESET: String = "tilesets"
+const PATH_TILESET_GRAPHICS: String = "graphics/tilesets"
 
 func get_path_data() -> String:
 	if path_project.is_empty():
@@ -115,6 +117,14 @@ func get_path_layout() -> String:
 
 func get_path_layout_scene() -> String:
 	return get_path_data().path_join(PATH_LAYOUT_SCENE)
+
+
+func get_path_tileset() -> String:
+	return get_path_data().path_join(PATH_TILESET)
+
+
+func get_path_tileset_graphics() -> String:
+	return path_project.path_join(PATH_TILESET_GRAPHICS)
 
 
 func get_path_location() -> String:

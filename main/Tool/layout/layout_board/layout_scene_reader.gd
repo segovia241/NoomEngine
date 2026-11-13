@@ -44,6 +44,7 @@ func read_scene(scene_path: String) -> Dictionary:
 			if 'type="TileMapLayer"' in line:
 				current_layer = NovaLayerData.new()
 				current_layer.name_layer = _get_attribute(line, "name")
+				current_layer.saved_name = current_layer.name_layer
 				current_layer.index = layer_index
 				current_layer.unique_id = _get_numeric_attribute(line, "unique_id")
 
@@ -64,6 +65,9 @@ func read_scene(scene_path: String) -> Dictionary:
 		layers_data.append(current_layer)
 
 	file.close()
+
+	for layer_data: NovaLayerData in layers_data:
+		layer_data.tile_set_path = tile_set_paths.get(layer_data.tile_set_id, "")
 
 	return {
 		"tile_set_paths": tile_set_paths,

@@ -77,6 +77,7 @@ Button/styles/normal = SubResource("StyleBoxFlat_v5kqg")
 Button/styles/pressed = SubResource("StyleBoxFlat_joorw")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stynp"]
+bg_color = Color(0.6, 0.6, 0, 0)
 border_color = Color(0.099, 0.10266667, 0.11, 0)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
@@ -134,12 +135,14 @@ layout_mode = 2
 
 [node name="Control2" type="Control" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer" unique_id=1570198976]
 custom_minimum_size = Vector2(0, 160)
+clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 1
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/Control2" unique_id=796760865]
 clip_children = 2
+custom_maximum_size = Vector2(436, -1)
 clip_contents = true
 layout_mode = 1
 anchors_preset = 15
@@ -155,6 +158,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_stynp")
 
 [node name="preview_project" type="TextureRect" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/Control2/PanelContainer" unique_id=1095679966]
 unique_name_in_owner = true
+custom_maximum_size = Vector2(436, 216)
 layout_mode = 2
 texture = ExtResource("1_stynp")
 expand_mode = 1
@@ -176,38 +180,41 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
+theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 16
 
-[node name="title_project" type="Label" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer" unique_id=815044362]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer" unique_id=547992729]
+layout_mode = 2
+
+[node name="title_project" type="Label" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=815044362]
 unique_name_in_owner = true
 custom_maximum_size = Vector2(400, 30)
 layout_mode = 2
-size_flags_vertical = 0
+size_flags_vertical = 3
 theme_override_font_sizes/font_size = 22
 text = "Pokémon Destiny"
 clip_text = true
 text_overrun_behavior = 3
 max_lines_visible = 1
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer" unique_id=1755048930]
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1755048930]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
 theme_override_constants/separation = 8
 alignment = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer2" unique_id=262757988]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=262757988]
 layout_mode = 2
 size_flags_vertical = 10
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer2/HBoxContainer" unique_id=834951775]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=834951775]
 self_modulate = Color(0.63529414, 0.6392157, 0.65882355, 1)
 layout_mode = 2
 texture = ExtResource("2_fvcqv")
 expand_mode = 2
 
-[node name="path_project" type="Label" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer2/HBoxContainer" unique_id=660951728]
+[node name="path_project" type="Label" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=660951728]
 unique_name_in_owner = true
 custom_maximum_size = Vector2(360, 30)
 layout_mode = 2
@@ -220,17 +227,17 @@ clip_text = true
 text_overrun_behavior = 3
 max_lines_visible = 1
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer2" unique_id=1329665498]
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1329665498]
 layout_mode = 2
 size_flags_vertical = 10
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer2/HBoxContainer2" unique_id=1129526465]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer2" unique_id=1129526465]
 self_modulate = Color(0.63529414, 0.6392157, 0.65882355, 1)
 layout_mode = 2
 texture = ExtResource("5_erslx")
 expand_mode = 2
 
-[node name="edit_date" type="Label" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer2/HBoxContainer2" unique_id=544553710]
+[node name="edit_date" type="Label" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer2" unique_id=544553710]
 unique_name_in_owner = true
 custom_maximum_size = Vector2(360, 30)
 layout_mode = 2

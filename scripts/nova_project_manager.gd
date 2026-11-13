@@ -61,6 +61,7 @@ func _create_project_structure(path: String) -> Error:
 		"data/maps",
 		"data/layouts",
 		"data/locations",
+		"data/tilesets",
 		"data/groups",
 		"data/pokemon",
 		"data/items",

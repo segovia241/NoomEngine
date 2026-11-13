@@ -12,7 +12,7 @@ var last_mouse_position: Vector2
 
 var scroll_speed: int = 64
 var zoom_step: float = 0.25
-var min_zoom: float = 0.5
+var min_zoom: float = 0.25
 var max_zoom: float = 8.0
 
 
@@ -116,6 +116,31 @@ func _handle_zoom(direction: float) -> void:
 	)
 
 	_update_zoom_container()
+
+
+func set_zoom(value: float) -> void:
+	value = clampf(value, min_zoom, max_zoom)
+	layout_board.scale = Vector2(value, value)
+	_update_zoom_container()
+
+
+func get_zoom() -> float:
+	return layout_board.scale.x
+
+
+## Ajusta el zoom para que el mapa quepa en el área visible.
+func fit_to_view() -> void:
+	if layout_board.size.x <= 0.0 or layout_board.size.y <= 0.0:
+		return
+
+	var available: Vector2 = scroll_container.size - Vector2(24, 24)
+	var factor: float = minf(
+		available.x / layout_board.size.x,
+		available.y / layout_board.size.y
+	)
+
+	# Redondeado hacia abajo a múltiplos de 0.25 para mantener píxeles nítidos
+	set_zoom(maxf(min_zoom, floorf(factor * 4.0) / 4.0))
 
 
 func _update_zoom_container() -> void:
