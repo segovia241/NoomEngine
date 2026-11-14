@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_g5y06")]({
 weight_kg = 55.0
 height_m = 1.5
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Grass")
 tags = PackedStringArray()
-base_species = "Ludicolo"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Lombre"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Water Stone"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1", "3L1"),
 &"amnesia": PackedStringArray("9M", "8M"),
@@ -146,8 +143,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("9M", "8M", "4M"),
 &"zenheadbutt": PackedStringArray("9M", "9L1", "8M", "8L1", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["swiftswim"],
+"generation": 5.0,
+"level": 50.0,
+"moves": ["fakeout", "hydropump", "icebeam", "gigadrain"],
+"pokeball": "cherishball",
+"shiny": 1.0
+}, {
+"abilities": ["swiftswim"],
+"gender": "M",
+"generation": 5.0,
+"level": 30.0,
+"moves": ["scald", "gigadrain", "icebeam", "sunnyday"],
+"nature": "Calm",
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"ludicolo"
 name = "Ludicolo"
 num = 272
-gen = 3
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

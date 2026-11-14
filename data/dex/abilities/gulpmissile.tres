@@ -1,14 +1,17 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://wngbrq41mlud"]
+[gd_resource type="Resource" format=3 uid="uid://wngbrq41mlud"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_keqmu"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_3tcu5"]
+[ext_resource type="Script" uid="uid://md7gvqut76i7" path="res://addons/nova_battle/dex/abilities/gulpmissile.gd" id="2_3tcu5"]
 
 [resource]
 script = ExtResource("2_3tcu5")
 rating = 2.5
 flags = PackedStringArray("cantsuppress", "notransform")
-pending_callbacks = PackedStringArray("onDamagingHit", "onSourceTryPrimaryHit")
+pending_callbacks = PackedStringArray()
 id = &"gulpmissile"
 name = "Gulp Missile"
 num = 241
-gen = 8
+key_order = {
+"flags": PackedStringArray("cantsuppress", "notransform")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -24,10 +24,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 180
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"icehammer"
 name = "Ice Hammer"
 num = 665
-gen = 7
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "punch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "target", "type", "contestType")

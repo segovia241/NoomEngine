@@ -26,17 +26,13 @@ weight_kg = 82.5
 height_m = 1.5
 color = "Purple"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Mythical")
-base_species = "Genesect"
 other_formes = PackedStringArray("Genesect-Douse", "Genesect-Shock", "Genesect-Burn", "Genesect-Chill")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -121,9 +117,50 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("8L70", "7L66", "6L66", "5L66"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T", "5T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 50.0,
+"moves": ["technoblast", "magnetbomb", "solarbeam", "signalbeam"],
+"pokeball": "cherishball"
+}, {
+"generation": 5.0,
+"level": 15.0,
+"moves": ["technoblast", "magnetbomb", "solarbeam", "signalbeam"],
+"pokeball": "cherishball"
+}, {
+"generation": 5.0,
+"ivs": {
+"atk": 31.0,
+"spe": 31.0
+},
+"level": 100.0,
+"moves": ["extremespeed", "technoblast", "blazekick", "shiftgear"],
+"nature": "Hasty",
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["technoblast", "magnetbomb", "solarbeam", "signalbeam"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 60.0,
+"moves": ["technoblast", "xscissor", "metalclaw", "fellstinger"],
+"pokeball": "cherishball"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"genesect"
 name = "Genesect"
 num = 649
-gen = 5
 is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Genesect", "Genesect-Douse", "Genesect-Shock", "Genesect-Burn", "Genesect-Chill"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags", "otherFormes", "formeOrder")

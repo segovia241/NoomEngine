@@ -18,14 +18,20 @@ base_power = 120
 accuracy = 50
 flags = PackedStringArray("protect", "mirror", "metronome", "bullet")
 secondaries = Array[ExtResource("3_bmrd5")]([SubResource("Resource_8mfla")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 190
-max_move_power = 140
 pending_callbacks = PackedStringArray()
 id = &"zapcannon"
 name = "Zap Cannon"
 num = 192
-gen = 2
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "bullet"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

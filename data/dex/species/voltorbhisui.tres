@@ -30,19 +30,16 @@ weight_kg = 13.0
 height_m = 0.5
 color = "Red"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
 base_species = "Voltorb"
 forme = "Hisui"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Electrode-Hisui")
-nfe = true
+tier = "NFE"
+doubles_tier = "LC"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"bulletseed": PackedStringArray("9M", "9L9"),
@@ -96,7 +93,8 @@ pending_callbacks = PackedStringArray()
 id = &"voltorbhisui"
 name = "Voltorb-Hisui"
 num = 100
-gen = 8
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

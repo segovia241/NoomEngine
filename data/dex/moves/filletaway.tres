@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bvnvw4xkli20s"]
+[gd_resource type="Resource" format=3 uid="uid://bvnvw4xkli20s"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_812ay"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_kgtxr"]
+[ext_resource type="Script" uid="uid://coganxrb8j2c6" path="res://addons/nova_battle/dex/moves/filletaway.gd" id="2_kgtxr"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_s03im"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_a62mc"]
 
@@ -22,11 +22,11 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-pending_callbacks = PackedStringArray("onHit", "onTry", "onTryHit")
+pending_callbacks = PackedStringArray()
 id = &"filletaway"
 name = "Fillet Away"
 num = 868
-gen = 9
-extra = {
-"ignoreImmunity": true
+key_order = {
+"boosts": PackedStringArray("atk", "spa", "spe")
 }
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "boosts", "target", "type")

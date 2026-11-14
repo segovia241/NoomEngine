@@ -26,17 +26,14 @@ abilities = Dictionary[String, ExtResource("1_bj82x")]({
 weight_kg = 82.8
 height_m = 2.0
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Passimian"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M", "7M"),
 &"aerialace": PackedStringArray("7M"),
@@ -130,11 +127,27 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"vitalthrow": PackedStringArray("8E", "7E"),
 &"workup": PackedStringArray("8M", "7M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 1.0,
+"moves": ["bestow", "fling", "feint"],
+"pokeball": "cherishball",
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["closecombat", "uturn", "knockoff", "gunkshot"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"passimian"
 name = "Passimian"
 num = 766
-gen = 7
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

@@ -26,20 +26,14 @@ abilities = Dictionary[String, ExtResource("1_e2721")]({
 weight_kg = 16.5
 height_m = 4.0
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Dragon")
 tags = PackedStringArray()
-base_species = "Dragonair"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Dratini"
 evos = PackedStringArray("Dragonite")
 evo_level = 30
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L20", "8M", "8L20", "8V", "7L25", "7V", "6L25", "5L25", "4L25", "3L38"),
 &"aquatail": PackedStringArray("9L33", "8L33", "7T", "7L39", "6T", "6L39", "5T", "5L39", "4T", "4L33"),
@@ -126,8 +120,31 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wrap": PackedStringArray("9L1", "8L1", "8V", "7L1", "7V", "6L1", "5L1", "4L1", "3L1"),
 &"zapcannon": PackedStringArray("7V")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 15.0
+}, {
+"generation": 2.0,
+"level": 10.0
+}, {
+"generation": 3.0,
+"level": 25.0,
+"pokeball": "safariball"
+}, {
+"generation": 4.0,
+"level": 15.0
+}, {
+"generation": 7.0,
+"level": 10.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"dragonair"
 name = "Dragonair"
 num = 148
-gen = 1
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

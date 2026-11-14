@@ -29,21 +29,16 @@ abilities = Dictionary[String, ExtResource("1_xtitv")]({
 weight_kg = 2.0
 height_m = 0.3
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Fairy", "Grass")
 tags = PackedStringArray()
-base_species = "Roselia"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Budew"
 evos = PackedStringArray("Roserade")
 evo_type = "levelFriendship"
 evo_condition = "during the day"
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("8L1", "7L1", "6L1", "5L1", "4L1", "3L1", "3S0"),
 &"aromatherapy": PackedStringArray("8L50", "7L43", "6L43", "5L43", "4L43", "3L53"),
@@ -121,12 +116,29 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("8M"),
 &"worryseed": PackedStringArray("8L1", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["absorb", "growth", "poisonsting"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 22.0,
+"moves": ["sweetkiss", "magicalleaf", "leechseed", "grasswhistle"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"roselia"
 name = "Roselia"
 num = 315
-gen = 3
 is_nonstandard = "Past"
 extra = {
 "canHatch": true
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "evos", "eggGroups", "canHatch")

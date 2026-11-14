@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b7c8vslyk5x6b"]
+[gd_resource type="Resource" format=3 uid="uid://b7c8vslyk5x6b"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_5lex8"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_blvxp"]
+[ext_resource type="Script" uid="uid://bjbeulxap0d0a" path="res://addons/nova_battle/dex/moves/clearsmog.gd" id="2_blvxp"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_w5t2i"]
 [ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://data/dex/types/poison.tres" id="4_tbtjx"]
 
@@ -18,10 +18,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 75
-pending_callbacks = PackedStringArray("onHit")
+pending_callbacks = PackedStringArray()
 id = &"clearsmog"
 name = "Clear Smog"
 num = 499
-gen = 5
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

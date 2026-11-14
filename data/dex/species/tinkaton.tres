@@ -30,19 +30,16 @@ weight_kg = 112.8
 height_m = 0.7
 color = "Pink"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Fairy")
 tags = PackedStringArray()
-base_species = "Tinkaton"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Tinkatuff"
 evos = PackedStringArray()
 evo_level = 38
+tier = "UU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"astonish": PackedStringArray("9L1"),
 &"babydolleyes": PackedStringArray("9L5"),
@@ -98,4 +95,8 @@ pending_callbacks = PackedStringArray()
 id = &"tinkaton"
 name = "Tinkaton"
 num = 959
-gen = 9
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

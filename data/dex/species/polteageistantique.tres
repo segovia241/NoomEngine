@@ -27,16 +27,11 @@ weight_kg = 0.4
 height_m = 0.2
 color = "Purple"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
 base_species = "Polteageist"
 forme = "Antique"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Sinistea-Antique"
 evos = PackedStringArray()
@@ -102,4 +97,8 @@ pending_callbacks = PackedStringArray()
 id = &"polteageistantique"
 name = "Polteageist-Antique"
 num = 855
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

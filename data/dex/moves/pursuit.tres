@@ -1,15 +1,16 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://p3680duwch0m"]
+[gd_resource type="Resource" format=3 uid="uid://p3680duwch0m"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_mjlir"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_l7gi4"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_ea8sf"]
+[ext_resource type="Script" uid="uid://biyf2m4htbtl" path="res://addons/nova_battle/dex/moves/pursuit.gd" id="3_ea8sf"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_gmlyp"]
 [ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://data/dex/types/dark.tres" id="5_nqjow"]
 
 [sub_resource type="Resource" id="Resource_8soyn"]
 script = ExtResource("2_l7gi4")
 duration = 1
-pending_callbacks = PackedStringArray("onFoeBeforeSwitchOut")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration")
 
 [resource]
 script = ExtResource("3_ea8sf")
@@ -23,11 +24,15 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 condition = SubResource("Resource_8soyn")
-z_move_power = 100
-max_move_power = 90
-pending_callbacks = PackedStringArray("basePowerCallback", "beforeTurnCallback", "onModifyMove")
+pending_callbacks = PackedStringArray()
 id = &"pursuit"
 name = "Pursuit"
 num = 228
-gen = 2
 is_nonstandard = "Past"
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "condition", "target", "type", "contestType")

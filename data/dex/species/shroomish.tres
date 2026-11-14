@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_v6vu4")]({
 weight_kg = 4.5
 height_m = 0.4
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Fairy", "Grass")
 tags = PackedStringArray()
-base_species = "Shroomish"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Breloom")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "7L1", "6L1", "5L1", "4L1", "3L1"),
 &"attract": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -105,11 +99,20 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("9E", "7T", "7L22", "7E", "6T", "6L22", "6E", "5T", "5L29", "5E", "4T", "4L29", "4E"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["effectspore"],
+"generation": 3.0,
+"level": 15.0,
+"moves": ["refresh", "falseswipe", "megadrain", "stunspore"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"shroomish"
 name = "Shroomish"
 num = 285
-gen = 3
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

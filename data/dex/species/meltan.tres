@@ -25,17 +25,13 @@ weight_kg = 8.0
 height_m = 0.2
 color = "Gray"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Mythical")
-base_species = "Meltan"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9S0", "8L32", "8V", "7L36"),
 &"endure": PackedStringArray("8M"),
@@ -58,9 +54,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"thunderwave": PackedStringArray("9S0", "8M", "8L24", "8V", "7M", "7L18"),
 &"toxic": PackedStringArray("8V", "7M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"ivs": {
+"atk": 31.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 20.0,
+"spd": 20.0,
+"spe": 20.0
+},
+"level": 50.0,
+"moves": ["headbutt", "acidarmor", "thunderwave", "flashcannon"],
+"nature": "Adamant",
+"pokeball": "cherishball",
+"shiny": true
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"meltan"
 name = "Meltan"
 num = 808
-gen = 7
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

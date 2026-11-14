@@ -20,14 +20,17 @@ base_power = 80
 pp = 10
 flags = PackedStringArray("protect", "mirror")
 secondaries = Array[ExtResource("3_5bfhd")]([SubResource("Resource_tgfty")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 160
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"appleacid"
 name = "Apple Acid"
 num = 787
-gen = 8
+key_order = {
+"flags": PackedStringArray("protect", "mirror"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

@@ -28,17 +28,14 @@ weight_kg = 5.7
 height_m = 0.3
 color = "Gray"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Fairy", "Mineral")
 tags = PackedStringArray()
-base_species = "Carbink"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "6T"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -124,7 +121,8 @@ pending_callbacks = PackedStringArray()
 id = &"carbink"
 name = "Carbink"
 num = 703
-gen = 6
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

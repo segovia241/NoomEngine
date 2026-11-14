@@ -32,14 +32,15 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Sylveon"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Eevee"
 evos = PackedStringArray()
 evo_type = "levelExtra"
 evo_condition = "with a Fairy-type move and two levels of Affection"
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"attract": PackedStringArray("8M", "7M", "6M"),
@@ -123,8 +124,43 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M", "8M"),
 &"workup": PackedStringArray("8M", "7M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 6.0,
+"level": 10.0,
+"moves": ["celebrate", "helpinghand", "sandattack", "fairywind"],
+"pokeball": "cherishball"
+}, {
+"gender": "F",
+"generation": 6.0,
+"level": 10.0,
+"moves": ["disarmingvoice", "babydolleyes", "quickattack", "drainingkiss"],
+"pokeball": "cherishball"
+}, {
+"gender": "F",
+"generation": 7.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["hyperbeam", "drainingkiss", "psyshock", "calmmind"],
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 9.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["hypervoice", "terablast", "hyperbeam", "sleeptalk"],
+"nature": "Modest",
+"perfectIVs": 6.0,
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"sylveon"
 name = "Sylveon"
 num = 700
-gen = 6
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups")

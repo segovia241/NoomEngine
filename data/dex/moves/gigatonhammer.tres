@@ -15,10 +15,11 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 200
-max_move_power = 150
 pending_callbacks = PackedStringArray()
 id = &"gigatonhammer"
 name = "Gigaton Hammer"
 num = 893
-gen = 9
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "cantusetwice")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

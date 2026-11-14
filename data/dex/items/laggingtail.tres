@@ -18,3 +18,7 @@ id = &"laggingtail"
 name = "Lagging Tail"
 num = 279
 gen = 4
+extra = {
+"spritenum": 237.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onFractionalPriority", "num", "gen")

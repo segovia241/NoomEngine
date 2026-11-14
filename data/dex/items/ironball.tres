@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://bni7gvwipxy8o"]
+[gd_resource type="Resource" format=3 uid="uid://bni7gvwipxy8o"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_2fbnk"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_6jo0p"]
+[ext_resource type="Script" uid="uid://ugc8y2dro7yf" path="res://addons/nova_battle/dex/items/ironball.gd" id="2_6jo0p"]
 
 [resource]
 script = ExtResource("2_6jo0p")
@@ -10,8 +10,12 @@ fling = {
 }
 item_user = PackedStringArray()
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onEffectiveness", "onModifySpe")
+pending_callbacks = PackedStringArray()
 id = &"ironball"
 name = "Iron Ball"
 num = 278
 gen = 4
+extra = {
+"spritenum": 224.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

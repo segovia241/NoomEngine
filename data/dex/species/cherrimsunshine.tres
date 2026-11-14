@@ -24,17 +24,11 @@ abilities = Dictionary[String, ExtResource("1_0sbq8")]({
 weight_kg = 9.3
 height_m = 0.5
 color = "Pink"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Fairy", "Grass")
 tags = PackedStringArray()
 base_species = "Cherrim"
 forme = "Sunshine"
 other_formes = PackedStringArray()
-changes_from = "Cherrim"
-battle_only = PackedStringArray("Cherrim")
 required_items = PackedStringArray()
 required_ability = "Flower Gift"
 evos = PackedStringArray()
@@ -42,8 +36,11 @@ pending_callbacks = PackedStringArray()
 id = &"cherrimsunshine"
 name = "Cherrim-Sunshine"
 num = 421
-gen = 4
 is_nonstandard = "Past"
 extra = {
-"canHatch": true
+"battleOnly": "Cherrim"
 }
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredAbility", "battleOnly")

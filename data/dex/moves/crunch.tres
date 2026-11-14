@@ -20,14 +20,20 @@ base_power = 80
 pp = 15
 flags = PackedStringArray("contact", "protect", "mirror", "metronome", "bite")
 secondaries = Array[ExtResource("3_u0ifi")]([SubResource("Resource_1fbwr")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 160
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"crunch"
 name = "Crunch"
 num = 242
-gen = 2
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "bite"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

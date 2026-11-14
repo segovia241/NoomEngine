@@ -23,10 +23,15 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 190
-max_move_power = 95
 pending_callbacks = PackedStringArray()
 id = &"superpower"
 name = "Superpower"
 num = 276
-gen = 3
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome"),
+"self.boosts": PackedStringArray("atk", "def")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "target", "type", "contestType")

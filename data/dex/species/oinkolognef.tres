@@ -29,20 +29,18 @@ weight_kg = 120.0
 height_m = 1.0
 color = "Brown"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
 base_species = "Oinkologne"
 forme = "F"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Lechonk"
 evos = PackedStringArray()
 evo_level = 18
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"belch": PackedStringArray("9L51"),
 &"bodypress": PackedStringArray("9M"),
@@ -96,4 +94,8 @@ pending_callbacks = PackedStringArray()
 id = &"oinkolognef"
 name = "Oinkologne-F"
 num = 916
-gen = 9
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

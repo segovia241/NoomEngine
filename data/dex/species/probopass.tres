@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_3qo25")]({
 weight_kg = 340.0
 height_m = 1.4
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Probopass"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Nosepass"
 evos = PackedStringArray()
 evo_type = "levelExtra"
 evo_condition = "near a special magnetic field"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("7T"),
 &"ancientpower": PackedStringArray("4T"),
@@ -136,4 +133,8 @@ pending_callbacks = PackedStringArray()
 id = &"probopass"
 name = "Probopass"
 num = 476
-gen = 4
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups")

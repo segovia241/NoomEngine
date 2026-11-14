@@ -28,20 +28,14 @@ weight_kg = 202.5
 height_m = 1.2
 color = "Blue"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Metang"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Beldum"
 evos = PackedStringArray("Metagross")
 evo_level = 20
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "9L66", "8M", "8L66", "7L41", "6L38", "5L38", "4L44", "3L56"),
@@ -138,8 +132,20 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trick": PackedStringArray("9M", "8M", "7T", "6T", "5T", "4T"),
 &"zenheadbutt": PackedStringArray("9M", "9L6", "8M", "8L6", "7T", "7L32", "6T", "6L29", "5T", "5L29", "4T", "4L52")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 30.0,
+"moves": ["takedown", "confusion", "metalclaw", "refresh"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"metang"
 name = "Metang"
 num = 375
-gen = 3
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

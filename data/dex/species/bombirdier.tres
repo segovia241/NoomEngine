@@ -29,17 +29,14 @@ abilities = Dictionary[String, ExtResource("1_cmorw")]({
 weight_kg = 42.9
 height_m = 1.5
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Bombirdier"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M"),
@@ -103,11 +100,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlwind": PackedStringArray("9L16"),
 &"wingattack": PackedStringArray("9L1", "9S0")
 })
+learnset_data = {
+"eventData": [{
+"gender": "F",
+"generation": 9.0,
+"isHidden": true,
+"ivs": {
+"atk": 30.0,
+"def": 30.0,
+"hp": 30.0,
+"spa": 30.0,
+"spd": 30.0,
+"spe": 30.0
+},
+"level": 20.0,
+"moves": ["rockthrow", "wingattack", "pluck", "torment"],
+"nature": "Jolly"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"bombirdier"
 name = "Bombirdier"
 num = 962
-gen = 9
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

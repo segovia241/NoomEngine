@@ -29,19 +29,15 @@ abilities = Dictionary[String, ExtResource("1_r7cok")]({
 weight_kg = 15.0
 height_m = 1.5
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Xatu"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Natu"
 evos = PackedStringArray()
 evo_level = 25
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"aircutter": PackedStringArray("4T"),
@@ -135,9 +131,41 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wish": PackedStringArray("8L48", "7L29", "6L29", "5L30", "4L30", "3L35"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 2.0,
+"level": 15.0
+}, {
+"abilities": ["synchronize"],
+"gender": "M",
+"generation": 4.0,
+"ivs": {
+"atk": 20.0,
+"def": 15.0,
+"hp": 15.0,
+"spa": 20.0,
+"spd": 20.0,
+"spe": 20.0
+},
+"level": 16.0,
+"nature": "Modest",
+"pokeball": "pokeball"
+}, {
+"generation": 6.0,
+"level": 24.0,
+"maxEggMoves": 1.0
+}, {
+"generation": 7.0,
+"level": 21.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"xatu"
 name = "Xatu"
 num = 178
-gen = 2
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

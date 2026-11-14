@@ -24,20 +24,14 @@ abilities = Dictionary[String, ExtResource("1_vd5sd")]({
 weight_kg = 46.5
 height_m = 1.4
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Vigoroth"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Slakoth"
 evos = PackedStringArray("Slaking")
 evo_level = 18
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
@@ -154,4 +148,7 @@ pending_callbacks = PackedStringArray()
 id = &"vigoroth"
 name = "Vigoroth"
 num = 288
-gen = 3
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

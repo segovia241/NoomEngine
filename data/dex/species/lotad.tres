@@ -29,18 +29,12 @@ abilities = Dictionary[String, ExtResource("1_jvivg")]({
 weight_kg = 2.6
 height_m = 0.5
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Grass")
 tags = PackedStringArray()
-base_species = "Lotad"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Lombre")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L3", "8L3", "7L6", "6L5", "5L5", "5D", "4L5", "3L7", "3S0"),
 &"astonish": PackedStringArray("9L1", "8L1", "7L1", "6L1", "5L1", "4L1", "3L1", "3S0"),
@@ -115,11 +109,25 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("9M", "8M", "4M"),
 &"zenheadbutt": PackedStringArray("9M", "9L38", "8M", "8L38", "7T", "7L33", "6T", "6L31", "5T", "5L31", "4T", "4L27")
 })
+learnset_data = {
+"encounters": [{
+"generation": 3.0,
+"level": 3.0
+}],
+"eventData": [{
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["astonish", "growl", "absorb"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"lotad"
 name = "Lotad"
 num = 270
-gen = 3
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

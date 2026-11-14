@@ -34,14 +34,14 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Machamp"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Chi Strike"
 prevo = "Machoke"
 evos = PackedStringArray()
 evo_type = "trade"
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"assurance": PackedStringArray("8M"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -145,9 +145,76 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wideguard": PackedStringArray("8L1", "7L1", "6L1", "6S1", "5L1"),
 &"workup": PackedStringArray("8M", "7M", "5M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 16.0
+}, {
+"generation": 2.0,
+"level": 5.0
+}],
+"eventData": [{
+"abilities": ["guts"],
+"gender": "M",
+"generation": 3.0,
+"ivs": {
+"atk": 23.0,
+"def": 25.0,
+"hp": 9.0,
+"spa": 20.0,
+"spd": 15.0,
+"spe": 10.0
+},
+"level": 38.0,
+"moves": ["seismictoss", "foresight", "revenge", "vitalthrow"],
+"nature": "Quiet",
+"pokeball": "pokeball"
+}, {
+"abilities": ["noguard"],
+"gender": "M",
+"generation": 6.0,
+"ivs": {
+"atk": 31.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["dynamicpunch", "stoneedge", "wideguard", "knockoff"],
+"nature": "Adamant",
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"abilities": ["noguard"],
+"gender": "M",
+"generation": 6.0,
+"level": 39.0,
+"moves": ["seismictoss", "dynamicpunch", "dig", "focusenergy"],
+"nature": "Hardy",
+"pokeball": "cherishball"
+}, {
+"abilities": ["guts"],
+"gender": "F",
+"generation": 7.0,
+"ivs": {
+"atk": 31.0
+},
+"level": 34.0,
+"moves": ["strength", "bulkup", "quickguard", "doubleedge"],
+"nature": "Brave",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"machamp"
 name = "Machamp"
 num = 68
-gen = 1
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "eggGroups", "canGigantamax")

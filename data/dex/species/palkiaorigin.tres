@@ -28,22 +28,28 @@ weight_kg = 660.0
 height_m = 6.3
 color = "Purple"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Restricted Legendary")
+tags = PackedStringArray()
 base_species = "Palkia"
 forme = "Origin"
 other_formes = PackedStringArray()
 changes_from = "Palkia"
-battle_only = PackedStringArray()
 required_item = "Lustrous Globe"
-required_items = PackedStringArray("Lustrous Globe")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
+learnset_data = {
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"palkiaorigin"
 name = "Palkia-Origin"
 num = 484
 gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "changesFrom", "gen")

@@ -26,20 +26,16 @@ weight_kg = 230.0
 height_m = 7.5
 color = "Yellow"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Restricted Legendary")
+tags = PackedStringArray()
 base_species = "Necrozma"
 forme = "Ultra"
 other_formes = PackedStringArray()
-changes_from = "Necrozma-Dawn-Wings"
-battle_only = PackedStringArray("Necrozma-Dawn-Wings", "Necrozma-Dusk-Mane")
 required_item = "Ultranecrozium Z"
-required_items = PackedStringArray("Ultranecrozium Z")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"moongeistbeam": PackedStringArray("9R", "8R", "7R"),
 &"sunsteelstrike": PackedStringArray("9R", "8R", "7R")
@@ -48,5 +44,11 @@ pending_callbacks = PackedStringArray()
 id = &"necrozmaultra"
 name = "Necrozma-Ultra"
 num = 800
-gen = 7
 is_nonstandard = "Past"
+extra = {
+"battleOnly": ["Necrozma-Dawn-Wings", "Necrozma-Dusk-Mane"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "battleOnly")

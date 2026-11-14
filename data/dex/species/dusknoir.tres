@@ -26,20 +26,17 @@ abilities = Dictionary[String, ExtResource("1_q85o5")]({
 weight_kg = 106.6
 height_m = 2.2
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Dusknoir"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Dusclops"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Reaper Cloth"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T"),
 &"astonish": PackedStringArray("9L1", "8L1", "7L1", "6L1", "5L14", "4L14"),
@@ -147,4 +144,8 @@ pending_callbacks = PackedStringArray()
 id = &"dusknoir"
 name = "Dusknoir"
 num = 477
-gen = 4
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

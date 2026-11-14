@@ -27,18 +27,16 @@ weight_kg = 6.0
 height_m = 0.4
 color = "Yellow"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
 base_species = "Pikachu"
 forme = "World"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L24", "8M", "8L24"),
 &"attract": PackedStringArray("8M"),
@@ -110,8 +108,37 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M", "8M"),
 &"wish": PackedStringArray("8E")
 })
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"level": 25.0,
+"moves": ["thunderbolt", "quickattack", "irontail", "electroweb", "volttackle"],
+"nature": "Hardy",
+"pokeball": "pokeball"
+}, {
+"generation": 8.0,
+"ivs": {
+"atk": 30.0,
+"def": 30.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 30.0,
+"spe": 31.0
+},
+"level": 80.0,
+"moves": ["thunderbolt", "quickattack", "irontail", "electroweb"],
+"nature": "Hardy",
+"pokeball": "pokeball"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"pikachuworld"
 name = "Pikachu-World"
 num = 25
 gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "gen")

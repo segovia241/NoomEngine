@@ -24,26 +24,24 @@ abilities = Dictionary[String, ExtResource("1_3fcyq")]({
 })
 height_m = 20.0
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
 base_species = "Gengar"
 forme = "Gmax"
 other_formes = PackedStringArray()
 changes_from = "Gengar"
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"gengargmax"
 name = "Gengar-Gmax"
 num = 94
-gen = 8
 is_nonstandard = "Past"
 extra = {
-"canHatch": true,
 "placeholderFor": "Gengar"
 }
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

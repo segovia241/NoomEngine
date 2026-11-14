@@ -32,12 +32,10 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Monster", "Water 1")
 tags = PackedStringArray()
-base_species = "Totodile"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Croconaw")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"ancientpower": PackedStringArray("9E", "7E", "7V", "6E", "5E", "4T", "4E", "3E"),
@@ -139,11 +137,32 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("9M", "7V", "4M"),
 &"workup": PackedStringArray("7M")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["scratch", "leer", "rage"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 5.0,
+"moves": ["scratch", "leer", "crunch", "hydrocannon"],
+"pokeball": "pokeball"
+}, {
+"generation": 6.0,
+"level": 5.0,
+"moves": ["scratch", "leer"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"totodile"
 name = "Totodile"
 num = 158
-gen = 2
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

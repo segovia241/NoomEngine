@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_3j3l7")]({
 weight_kg = 40.8
 height_m = 1.6
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Noctowl"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Hoothoot"
 evos = PackedStringArray()
 evo_level = 20
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
@@ -137,8 +134,24 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "7M", "5M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "7L16", "6T", "6L42", "5T", "5L42", "4T", "4L37")
 })
+learnset_data = {
+"encounters": [{
+"generation": 2.0,
+"level": 7.0
+}, {
+"generation": 4.0,
+"level": 5.0
+}, {
+"generation": 7.0,
+"level": 19.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"noctowl"
 name = "Noctowl"
 num = 164
-gen = 2
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

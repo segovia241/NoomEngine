@@ -27,20 +27,17 @@ abilities = Dictionary[String, ExtResource("1_2bhsy")]({
 weight_kg = 120.0
 height_m = 2.0
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Exeggutor"
 other_formes = PackedStringArray("Exeggutor-Alola")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Exeggcute"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Leaf Stone"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1"),
 &"ancientpower": PackedStringArray("4T", "3S0"),
@@ -144,8 +141,22 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("9L1", "8L1", "7T", "6T", "5T", "4T"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 46.0,
+"moves": ["refresh", "psychic", "hypnosis", "ancientpower"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"exeggutor"
 name = "Exeggutor"
 num = 103
-gen = 1
+extra = {
+"formeOrder": ["Exeggutor", "Exeggutor-Alola"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "otherFormes", "formeOrder")

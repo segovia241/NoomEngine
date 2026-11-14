@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c1lnnsnl4mog1"]
+[gd_resource type="Resource" format=3 uid="uid://c1lnnsnl4mog1"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ve5yi"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_rm8c2"]
+[ext_resource type="Script" uid="uid://eu8rf1igunof" path="res://addons/nova_battle/dex/moves/magnitude.gd" id="2_rm8c2"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_8topo"]
 [ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://data/dex/types/ground.tres" id="4_k85if"]
 
@@ -17,10 +17,17 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 z_move_power = 140
+has_z_move_data = true
 max_move_power = 140
-pending_callbacks = PackedStringArray("onModifyMove", "onUseMoveMessage")
+pending_callbacks = PackedStringArray()
 id = &"magnitude"
 name = "Magnitude"
 num = 222
-gen = 2
 is_nonstandard = "Past"
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "nonsky", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "zMove", "maxMove", "contestType")

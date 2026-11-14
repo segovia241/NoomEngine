@@ -31,12 +31,13 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Oricorio"
 base_forme = "Baile"
 other_formes = PackedStringArray("Oricorio-Pom-Pom", "Oricorio-Pa\'u", "Oricorio-Sensu")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "9L23", "7M"),
 &"aerialace": PackedStringArray("9M", "7M"),
@@ -108,7 +109,11 @@ pending_callbacks = PackedStringArray()
 id = &"oricorio"
 name = "Oricorio"
 num = 741
-gen = 7
 extra = {
-"canHatch": true
+"formeOrder": ["Oricorio", "Oricorio-Pom-Pom", "Oricorio-Pa'u", "Oricorio-Sensu"]
 }
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

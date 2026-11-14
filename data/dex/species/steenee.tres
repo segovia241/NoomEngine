@@ -29,20 +29,14 @@ weight_kg = 8.2
 height_m = 0.7
 color = "Purple"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Steenee"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Bounsweet"
 evos = PackedStringArray("Tsareena")
 evo_level = 18
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aromatherapy": PackedStringArray("8L46", "7L41"),
 &"aromaticmist": PackedStringArray("9L40", "8L40", "7L33"),
@@ -110,8 +104,28 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("7T"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["leafguard"],
+"generation": 7.0,
+"level": 20.0,
+"moves": ["magicalleaf", "doubleslap", "sweetscent"],
+"nature": "Naive",
+"pokeball": "cherishball"
+}, {
+"abilities": ["leafguard"],
+"generation": 9.0,
+"level": 50.0,
+"moves": ["celebrate", "sunnyday", "splash", "dazzlinggleam"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"steenee"
 name = "Steenee"
 num = 762
-gen = 7
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

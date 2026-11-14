@@ -26,16 +26,11 @@ weight_kg = 40.0
 height_m = 1.5
 color = "Blue"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
 base_species = "Greninja"
 forme = "Bond"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
 learnset = Dictionary[StringName, PackedStringArray]({
@@ -125,8 +120,29 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M"),
 &"workup": PackedStringArray("7M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"ivs": {
+"atk": 31.0,
+"def": 20.0,
+"hp": 20.0,
+"spa": 31.0,
+"spd": 20.0,
+"spe": 31.0
+},
+"level": 36.0,
+"moves": ["watershuriken", "aerialace", "doubleteam", "nightslash"],
+"pokeball": "pokeball"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"greninjabond"
 name = "Greninja-Bond"
 num = 658
 gen = 7
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "gen")

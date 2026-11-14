@@ -27,18 +27,15 @@ abilities = Dictionary[String, ExtResource("1_o5os4")]({
 weight_kg = 8.0
 height_m = 0.3
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 2")
 tags = PackedStringArray()
-base_species = "Tatsugiri"
 base_forme = "Curly"
 other_formes = PackedStringArray("Tatsugiri-Droopy", "Tatsugiri-Stretchy", "Tatsugiri-Curly-Mega", "Tatsugiri-Droopy-Mega", "Tatsugiri-Stretchy-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"batonpass": PackedStringArray("9M", "9E"),
 &"chillingwater": PackedStringArray("9M"),
@@ -77,11 +74,32 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("9M", "9L17"),
 &"whirlpool": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 9.0,
+"ivs": {
+"atk": 30.0,
+"def": 30.0,
+"hp": 30.0,
+"spa": 30.0,
+"spd": 30.0,
+"spe": 30.0
+},
+"level": 57.0,
+"moves": ["muddywater", "icywind", "taunt", "dragonpulse"],
+"nature": "Quiet"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"tatsugiri"
 name = "Tatsugiri"
 num = 978
-gen = 9
 extra = {
-"canHatch": true
+"formeOrder": ["Tatsugiri", "Tatsugiri-Droopy", "Tatsugiri-Stretchy", "Tatsugiri-Curly-Mega", "Tatsugiri-Droopy-Mega", "Tatsugiri-Stretchy-Mega"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

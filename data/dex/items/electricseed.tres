@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://b5jv1bgpd6for"]
+[gd_resource type="Resource" format=3 uid="uid://b5jv1bgpd6for"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_mkt2r"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_jiadj"]
+[ext_resource type="Script" uid="uid://dmt6r2jgawgft" path="res://addons/nova_battle/dex/items/electricseed.gd" id="2_jiadj"]
 
 [resource]
 script = ExtResource("2_jiadj")
@@ -16,8 +16,12 @@ tags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onSwitchInPriority": -1
 })
-pending_callbacks = PackedStringArray("onStart", "onTerrainChange")
+pending_callbacks = PackedStringArray()
 id = &"electricseed"
 name = "Electric Seed"
 num = 881
 gen = 7
+extra = {
+"spritenum": 664.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onSwitchInPriority", "boosts", "num", "gen")

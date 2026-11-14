@@ -26,17 +26,14 @@ weight_kg = 4.9
 height_m = 0.4
 color = "Red"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Chi-Yu"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DOU"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bounce": PackedStringArray("9L55", "9S0"),
 &"burningjealousy": PackedStringArray("9M"),
@@ -85,8 +82,34 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"willowisp": PackedStringArray("9M", "9L15"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 60.0,
+"moves": ["lavaplume", "ruination", "bounce", "swagger"]
+}, {
+"generation": 9.0,
+"ivs": {
+"atk": 20.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 75.0,
+"moves": ["heatwave", "darkpulse", "snarl", "flamethrower"],
+"nature": "Modest",
+"pokeball": "cherishball",
+"shiny": true
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"chiyu"
 name = "Chi-Yu"
 num = 1004
-gen = 9
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

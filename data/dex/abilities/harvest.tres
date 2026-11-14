@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://caf14si7p1nvw"]
+[gd_resource type="Resource" format=3 uid="uid://caf14si7p1nvw"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_1dbkv"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_tmpld"]
+[ext_resource type="Script" uid="uid://vi1somkpuqq7" path="res://addons/nova_battle/dex/abilities/harvest.gd" id="2_tmpld"]
 
 [resource]
 script = ExtResource("2_tmpld")
@@ -11,8 +11,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onResidualOrder": 28,
 &"onResidualSubOrder": 2
 })
-pending_callbacks = PackedStringArray("onResidual")
+pending_callbacks = PackedStringArray()
 id = &"harvest"
 name = "Harvest"
 num = 139
-gen = 5
+raw_keys = PackedStringArray("onResidualOrder", "onResidualSubOrder", "flags", "name", "rating", "num")

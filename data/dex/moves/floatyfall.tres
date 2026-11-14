@@ -19,15 +19,21 @@ accuracy = 95
 pp = 15
 flags = PackedStringArray("contact", "protect", "mirror", "gravity")
 secondaries = Array[ExtResource("3_aftq2")]([SubResource("Resource_8bb8x")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 175
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"floatyfall"
 name = "Floaty Fall"
 num = 731
-gen = 7
 is_nonstandard = "LGPE"
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "gravity"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

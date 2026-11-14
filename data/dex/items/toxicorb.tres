@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://bj36b8sos8dq0"]
+[gd_resource type="Resource" format=3 uid="uid://bj36b8sos8dq0"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_o3hg8"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_j1gh4"]
+[ext_resource type="Script" uid="uid://cjs42y55qt7q4" path="res://addons/nova_battle/dex/items/toxicorb.gd" id="2_j1gh4"]
 
 [resource]
 script = ExtResource("2_j1gh4")
@@ -15,8 +15,15 @@ event_priorities = Dictionary[StringName, int]({
 &"onResidualOrder": 28,
 &"onResidualSubOrder": 3
 })
-pending_callbacks = PackedStringArray("onResidual")
+pending_callbacks = PackedStringArray()
 id = &"toxicorb"
 name = "Toxic Orb"
 num = 272
 gen = 4
+extra = {
+"spritenum": 515.0
+}
+key_order = {
+"fling": PackedStringArray("basePower", "status")
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onResidualOrder", "onResidualSubOrder", "num", "gen")

@@ -29,20 +29,17 @@ weight_kg = 8.5
 height_m = 0.6
 color = "Blue"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Meowstic"
 base_forme = "M"
 other_formes = PackedStringArray("Meowstic-F", "Meowstic-M-Mega", "Meowstic-F-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Espurr"
 evos = PackedStringArray()
 evo_level = 25
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -138,4 +135,11 @@ pending_callbacks = PackedStringArray()
 id = &"meowstic"
 name = "Meowstic"
 num = 678
-gen = 6
+extra = {
+"formeOrder": ["Meowstic", "Meowstic-F", "Meowstic-M-Mega", "Meowstic-F-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

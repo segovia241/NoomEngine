@@ -27,24 +27,23 @@ abilities = Dictionary[String, ExtResource("1_cinyc")]({
 weight_kg = 570.0
 height_m = 2.8
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
 base_species = "Heatran"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Heatran"
-battle_only = PackedStringArray("Heatran")
-is_mega = true
 required_item = "Heatranite"
-required_items = PackedStringArray("Heatranite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"heatranmega"
 name = "Heatran-Mega"
 num = 485
 gen = 9
 is_nonstandard = "Future"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "requiredItem", "gen")

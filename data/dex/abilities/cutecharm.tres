@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://ngtscxnlv3a"]
+[gd_resource type="Resource" format=3 uid="uid://ngtscxnlv3a"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_akpst"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_kyc3y"]
+[ext_resource type="Script" uid="uid://bkvp17d07tidr" path="res://addons/nova_battle/dex/abilities/cutecharm.gd" id="2_kyc3y"]
 
 [resource]
 script = ExtResource("2_kyc3y")
 rating = 0.5
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onDamagingHit")
+pending_callbacks = PackedStringArray()
 id = &"cutecharm"
 name = "Cute Charm"
 num = 56
-gen = 3
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

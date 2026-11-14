@@ -24,18 +24,14 @@ abilities = Dictionary[String, ExtResource("1_qhhna")]({
 weight_kg = 28.0
 height_m = 1.2
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Furfrou"
 base_forme = "Natural"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("7M", "6M"),
 &"babydolleyes": PackedStringArray("7L9", "6L9"),
@@ -99,8 +95,12 @@ pending_callbacks = PackedStringArray()
 id = &"furfrou"
 name = "Furfrou"
 num = 676
-gen = 6
 is_nonstandard = "Past"
 extra = {
-"canHatch": true
+"cosmeticFormes": ["Furfrou-Dandy", "Furfrou-Debutante", "Furfrou-Diamond", "Furfrou-Heart", "Furfrou-Kabuki", "Furfrou-La Reine", "Furfrou-Matron", "Furfrou-Pharaoh", "Furfrou-Star"],
+"formeOrder": ["Furfrou", "Furfrou-Heart", "Furfrou-Star", "Furfrou-Diamond", "Furfrou-Debutante", "Furfrou-Matron", "Furfrou-Dandy", "Furfrou-La Reine", "Furfrou-Kabuki", "Furfrou-Pharaoh"]
 }
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "cosmeticFormes", "formeOrder")

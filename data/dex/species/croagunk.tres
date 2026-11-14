@@ -29,18 +29,12 @@ abilities = Dictionary[String, ExtResource("1_uytf5")]({
 weight_kg = 23.0
 height_m = 0.7
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Croagunk"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Toxicroak")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"acupressure": PackedStringArray("7E", "6E", "5E"),
@@ -153,11 +147,27 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "7M", "5M"),
 &"xscissor": PackedStringArray("9M", "8M", "7M", "6M", "5M", "4M")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 10.0,
+"moves": ["astonish", "mudslap", "poisonsting", "taunt"]
+}, {
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 10.0,
+"moves": ["mudslap", "poisonsting", "taunt", "poisonjab"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"croagunk"
 name = "Croagunk"
 num = 453
-gen = 4
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

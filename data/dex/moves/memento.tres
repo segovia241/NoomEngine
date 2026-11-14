@@ -20,11 +20,16 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 selfdestruct = "ifHit"
 z_move_effect = "healreplacement"
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"memento"
 name = "Memento"
 num = 262
-gen = 3
 extra = {
-"ignoreImmunity": true
+"contestType": "Tough"
 }
+key_order = {
+"boosts": PackedStringArray("atk", "spa"),
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "boosts", "selfdestruct", "target", "type", "zMove", "contestType")

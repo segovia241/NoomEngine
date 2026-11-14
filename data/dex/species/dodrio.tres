@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_f3pna")]({
 weight_kg = 85.2
 height_m = 1.8
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Dodrio"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Doduo"
 evos = PackedStringArray()
 evo_level = 31
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"acupressure": PackedStringArray("9L30", "7L34", "6L28", "5L28", "4L28"),
@@ -126,8 +123,49 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlwind": PackedStringArray("7V"),
 &"workup": PackedStringArray("7M", "5M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 29.0
+}, {
+"gender": "F",
+"generation": 2.0,
+"level": 10.0
+}, {
+"generation": 2.0,
+"level": 30.0
+}, {
+"generation": 3.0,
+"level": 29.0,
+"pokeball": "safariball"
+}, {
+"abilities": ["runaway"],
+"gender": "F",
+"generation": 4.0,
+"ivs": {
+"atk": 20.0,
+"def": 20.0,
+"hp": 20.0,
+"spa": 15.0,
+"spd": 15.0,
+"spe": 15.0
+},
+"level": 15.0,
+"nature": "Impish",
+"pokeball": "pokeball"
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 34.0,
+"moves": ["batonpass", "drillpeck", "agility", "triattack"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"dodrio"
 name = "Dodrio"
 num = 85
-gen = 1
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

@@ -17,10 +17,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 160
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"dragonpulse"
 name = "Dragon Pulse"
 num = 406
-gen = 4
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "distance", "metronome", "pulse")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

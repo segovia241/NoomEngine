@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://imjcaw73wtw4"]
+[gd_resource type="Resource" format=3 uid="uid://imjcaw73wtw4"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4lepj"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_cs5cw"]
+[ext_resource type="Script" uid="uid://c5tmf0fcjmjtn" path="res://addons/nova_battle/dex/moves/splash.gd" id="2_cs5cw"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_fi87f"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_stgq1"]
 
@@ -20,11 +20,15 @@ multihit = PackedInt32Array()
 z_move_boosts = Dictionary[String, int]({
 "atk": 3
 })
-pending_callbacks = PackedStringArray("onTry", "onTryHit")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"splash"
 name = "Splash"
 num = 150
-gen = 1
 extra = {
-"ignoreImmunity": true
+"contestType": "Cute"
 }
+key_order = {
+"flags": PackedStringArray("gravity", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://4pajkeorycah"]
+[gd_resource type="Resource" format=3 uid="uid://4pajkeorycah"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_mco18"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_bdan4"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_xykf1"]
+[ext_resource type="Script" uid="uid://bho57atel2fvc" path="res://addons/nova_battle/dex/moves/grassyterrain.gd" id="3_xykf1"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_jvqfb"]
 [ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="5_1lwck"]
 
@@ -17,7 +17,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onResidualOrder": 5,
 &"onResidualSubOrder": 2
 })
-pending_callbacks = PackedStringArray("durationCallback", "onBasePower", "onFieldEnd", "onFieldStart", "onResidual")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("effectType", "duration", "onBasePowerPriority", "onResidualOrder", "onResidualSubOrder", "onFieldResidualOrder", "onFieldResidualSubOrder")
 
 [resource]
 script = ExtResource("3_xykf1")
@@ -36,11 +37,16 @@ condition = SubResource("Resource_0jrhg")
 z_move_boosts = Dictionary[String, int]({
 "def": 1
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"grassyterrain"
 name = "Grassy Terrain"
 num = 580
-gen = 6
 extra = {
-"ignoreImmunity": true
+"contestType": "Beautiful"
 }
+key_order = {
+"condition": PackedStringArray("effectType", "duration", "onBasePowerPriority", "onResidualOrder", "onResidualSubOrder", "onFieldResidualOrder", "onFieldResidualSubOrder"),
+"flags": PackedStringArray("nonsky", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "terrain", "condition", "target", "type", "zMove", "contestType")

@@ -26,18 +26,15 @@ weight_kg = 6.5
 height_m = 0.6
 color = "White"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Mythical")
-base_species = "Meloetta"
 base_forme = "Aria"
 other_formes = PackedStringArray("Meloetta-Pirouette")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "9L26", "7M", "7L26", "6M", "6L26", "5M", "5L26"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -146,8 +143,57 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("7M", "5M"),
 &"zenheadbutt": PackedStringArray("9M", "7T", "6T", "5T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 15.0,
+"moves": ["quickattack", "confusion", "round"],
+"pokeball": "cherishball"
+}, {
+"generation": 5.0,
+"level": 50.0,
+"moves": ["round", "teeterdance", "psychic", "closecombat"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 15.0,
+"moves": ["sing", "psychic", "closecombat"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 50.0,
+"moves": ["sing", "celebrate", "round", "relicsong"],
+"pokeball": "cherishball"
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["relicsong", "hypervoice", "sing", "psychic"]
+}, {
+"generation": 9.0,
+"ivs": {
+"atk": 20.0,
+"def": 20.0,
+"hp": 20.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["relicsong", "echoedvoice", "psybeam", "sing"],
+"nature": "Modest",
+"pokeball": "cherishball",
+"shiny": true
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"meloetta"
 name = "Meloetta"
 num = 648
-gen = 5
+extra = {
+"formeOrder": ["Meloetta", "Meloetta-Pirouette"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags", "otherFormes", "formeOrder")

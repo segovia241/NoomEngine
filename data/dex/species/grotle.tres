@@ -32,14 +32,12 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Monster", "Grass")
 tags = PackedStringArray()
-base_species = "Grotle"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Turtwig"
 evos = PackedStringArray("Torterra")
 evo_level = 18
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "7L1", "6L9", "5L9", "4L9"),
 &"amnesia": PackedStringArray("9M"),
@@ -119,4 +117,9 @@ pending_callbacks = PackedStringArray()
 id = &"grotle"
 name = "Grotle"
 num = 388
-gen = 4
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

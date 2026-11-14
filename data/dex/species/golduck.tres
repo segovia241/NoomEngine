@@ -28,19 +28,16 @@ abilities = Dictionary[String, ExtResource("1_vsvlc")]({
 weight_kg = 76.6
 height_m = 1.7
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Field")
 tags = PackedStringArray()
-base_species = "Golduck"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Psyduck"
 evos = PackedStringArray()
 evo_level = 33
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"amnesia": PackedStringArray("9M", "9L36", "8M", "8L36", "8V", "7L41", "6L49", "5L49", "4L50"),
@@ -165,8 +162,49 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("8V"),
 &"zenheadbutt": PackedStringArray("9M", "9L18", "8M", "8L18", "7T", "7L25", "6T", "6L25", "5T", "5L29", "4T", "4L44")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 15.0
+}, {
+"generation": 2.0,
+"level": 10.0
+}, {
+"generation": 3.0,
+"level": 25.0,
+"pokeball": "safariball"
+}, {
+"generation": 4.0,
+"level": 10.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 33.0,
+"moves": ["charm", "waterfall", "psychup", "brickbreak"]
+}, {
+"gender": "M",
+"generation": 7.0,
+"isHidden": true,
+"ivs": {
+"atk": 30.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["hydropump", "scald", "encore", "protect"],
+"nature": "Timid",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"golduck"
 name = "Golduck"
 num = 55
-gen = 1
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

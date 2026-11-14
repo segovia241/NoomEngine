@@ -28,19 +28,16 @@ abilities = Dictionary[String, ExtResource("1_s8tl6")]({
 weight_kg = 33.3
 height_m = 0.7
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Dugtrio"
 other_formes = PackedStringArray("Dugtrio-Alola")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Diglett"
 evos = PackedStringArray()
 evo_level = 26
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "8M", "8V"),
@@ -128,8 +125,32 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("9M", "8M", "5T"),
 &"workup": PackedStringArray("8M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 15.0
+}, {
+"generation": 2.0,
+"level": 5.0
+}, {
+"generation": 4.0,
+"level": 19.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 40.0,
+"moves": ["charm", "earthquake", "sandstorm", "triattack"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"dugtrio"
 name = "Dugtrio"
 num = 51
-gen = 1
+extra = {
+"formeOrder": ["Dugtrio", "Dugtrio-Alola"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

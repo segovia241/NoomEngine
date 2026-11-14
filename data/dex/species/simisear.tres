@@ -32,14 +32,14 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Simisear"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Pansear"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Fire Stone"
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("7M", "6M", "5M"),
 &"attract": PackedStringArray("7M", "6M", "5M"),
@@ -108,9 +108,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"willowisp": PackedStringArray("7M", "6M", "5M"),
 &"workup": PackedStringArray("7M", "6S0", "5M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 6.0,
+"level": 5.0,
+"moves": ["workup", "honeclaws", "poweruppunch", "gigaimpact"],
+"perfectIVs": 2.0,
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"simisear"
 name = "Simisear"
 num = 514
-gen = 5
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

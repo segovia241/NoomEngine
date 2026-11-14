@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dfxjcdynfeopu"]
+[gd_resource type="Resource" format=3 uid="uid://dfxjcdynfeopu"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_jv12q"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_lnkj7"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_58kbm"]
+[ext_resource type="Script" uid="uid://cmtll0cqo2moa" path="res://addons/nova_battle/dex/moves/watersport.gd" id="3_58kbm"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_5gdww"]
 [ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="5_jsl1w"]
 
@@ -14,7 +14,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onFieldResidualOrder": 27,
 &"onFieldResidualSubOrder": 3
 })
-pending_callbacks = PackedStringArray("onBasePower", "onFieldEnd", "onFieldStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onBasePowerPriority", "onFieldResidualOrder", "onFieldResidualSubOrder")
 
 [resource]
 script = ExtResource("3_58kbm")
@@ -33,12 +34,17 @@ condition = SubResource("Resource_do23e")
 z_move_boosts = Dictionary[String, int]({
 "spd": 1
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"watersport"
 name = "Water Sport"
 num = 346
-gen = 3
 is_nonstandard = "Past"
 extra = {
-"ignoreImmunity": true
+"contestType": "Cute"
 }
+key_order = {
+"condition": PackedStringArray("duration", "onBasePowerPriority", "onFieldResidualOrder", "onFieldResidualSubOrder"),
+"flags": PackedStringArray("nonsky", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "pseudoWeather", "condition", "target", "type", "zMove", "contestType")

@@ -26,19 +26,17 @@ weight_kg = 325.0
 height_m = 3.3
 color = "Gray"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Restricted Legendary")
+tags = PackedStringArray()
 base_species = "Kyurem"
 forme = "Black"
 other_formes = PackedStringArray()
 changes_from = "Kyurem"
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"ancientpower": PackedStringArray("9L1", "8L1", "7L15", "6L15", "5L15"),
@@ -128,8 +126,49 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M", "8M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 75.0,
+"moves": ["freezeshock", "dragonpulse", "imprison", "endeavor"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 70.0,
+"moves": ["fusionbolt", "freezeshock", "dragonpulse", "imprison"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["dragonbreath", "slash", "fusionbolt", "freezeshock"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["freezeshock", "fusionbolt", "dracometeor", "ironhead"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["slash", "fusionbolt", "freezeshock", "dragonpulse"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["icebeam", "hypervoice", "shadowball", "fusionbolt"],
+"shiny": 1.0
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["imprison", "blizzard", "fusionbolt", "hypervoice"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"kyuremblack"
 name = "Kyurem-Black"
 num = 646
-gen = 5
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")

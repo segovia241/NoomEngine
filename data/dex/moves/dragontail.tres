@@ -19,10 +19,14 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 force_switch = true
-z_move_power = 120
-max_move_power = 110
 pending_callbacks = PackedStringArray()
 id = &"dragontail"
 name = "Dragon Tail"
 num = 525
-gen = 5
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "noassist", "failcopycat")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "forceSwitch", "target", "type", "contestType")

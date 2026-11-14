@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_psm2k")]({
 weight_kg = 30.6
 height_m = 0.7
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Spoink"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Grumpig")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("7T"),
 &"amnesia": PackedStringArray("9M", "9E", "7E", "6E", "5E", "4E"),
@@ -134,11 +128,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlwind": PackedStringArray("9E", "7E", "6E", "5E"),
 &"zenheadbutt": PackedStringArray("9M", "9E", "7T", "7L26", "7E", "6T", "6L26", "6E", "5T", "5L26", "5E", "4T", "4L26", "4E")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["owntempo"],
+"emeraldEventEgg": true,
+"generation": 3.0,
+"level": 5.0,
+"moves": ["splash", "uproar"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"spoink"
 name = "Spoink"
 num = 325
-gen = 3
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

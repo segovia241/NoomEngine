@@ -26,20 +26,17 @@ abilities = Dictionary[String, ExtResource("1_lgn3n")]({
 weight_kg = 30.0
 height_m = 0.8
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Fairy")
 tags = PackedStringArray()
-base_species = "Raichu"
 other_formes = PackedStringArray("Raichu-Alola", "Raichu-Mega-X", "Raichu-Mega-Y")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Pikachu"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Thunder Stone"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L1", "8M", "8L1"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -156,4 +153,11 @@ pending_callbacks = PackedStringArray()
 id = &"raichu"
 name = "Raichu"
 num = 26
-gen = 1
+extra = {
+"formeOrder": ["Raichu", "Raichu-Alola", "Raichu-Mega-X", "Raichu-Mega-Y"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "otherFormes", "formeOrder")

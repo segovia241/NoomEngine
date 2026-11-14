@@ -25,17 +25,13 @@ weight_kg = 44.5
 height_m = 1.5
 color = "Yellow"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Mythical")
-base_species = "Zeraora"
 other_formes = PackedStringArray("Zeraora-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M", "7M"),
 &"aerialace": PackedStringArray("7M"),
@@ -121,9 +117,39 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("8M", "8L72", "7M", "7L36"),
 &"workup": PackedStringArray("8M", "7M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 50.0,
+"moves": ["plasmafists", "thunderpunch", "closecombat", "thunder"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"ivs": {
+"atk": 31.0,
+"def": 30.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 100.0,
+"moves": ["plasmafists", "closecombat", "blazekick", "outrage"],
+"nature": "Hasty",
+"pokeball": "cherishball",
+"shiny": true
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"zeraora"
 name = "Zeraora"
 num = 807
-gen = 7
 is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Zeraora", "Zeraora-Mega"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

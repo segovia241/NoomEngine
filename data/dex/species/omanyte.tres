@@ -35,12 +35,11 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Water 1", "Water 3")
 tags = PackedStringArray()
-base_species = "Omanyte"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Omastar")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("8L30", "7L37", "7V", "6L37", "5L37", "4T", "4L37", "3L49"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -123,12 +122,28 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"withdraw": PackedStringArray("8L1", "8V", "7L1", "7V", "6L1", "5L1", "5S0", "4L1", "3L1"),
 &"wringout": PackedStringArray("7E", "6E", "5E", "4E")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 30.0
+}],
+"eventData": [{
+"abilities": ["swiftswim"],
+"gender": "M",
+"generation": 5.0,
+"level": 15.0,
+"moves": ["bubblebeam", "supersonic", "withdraw", "bite"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"omanyte"
 name = "Omanyte"
 num = 138
-gen = 1
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

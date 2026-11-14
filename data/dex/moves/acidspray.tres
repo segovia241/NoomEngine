@@ -20,14 +20,20 @@ base_power = 40
 pp = 20
 flags = PackedStringArray("protect", "mirror", "metronome", "bullet")
 secondaries = Array[ExtResource("3_dukm5")]([SubResource("Resource_opnkq")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 70
 pending_callbacks = PackedStringArray()
 id = &"acidspray"
 name = "Acid Spray"
 num = 491
-gen = 5
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "bullet"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

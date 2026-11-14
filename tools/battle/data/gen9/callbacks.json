@@ -1115,6 +1115,14 @@
 		"zerotohero": [
 			"onSwitchIn",
 			"onSwitchOut"
+		],
+		"mountaineer": [
+			"onDamage",
+			"onTryHit"
+		],
+		"rebound": [
+			"onAllyTryHitSide",
+			"onTryHit"
 		]
 	},
 	"items": {
@@ -2233,6 +2241,13 @@
 		"psncureberry": [
 			"onEat",
 			"onUpdate"
+		],
+		"crucibellite": [
+			"onTakeItem"
+		],
+		"vilevial": [
+			"onBasePower",
+			"onTakeItem"
 		]
 	},
 	"moves": {
@@ -2246,7 +2261,6 @@
 			"onHit"
 		],
 		"alluringvoice": [
-			"secondaries.onHit",
 			"secondary.onHit"
 		],
 		"allyswitch": [
@@ -2256,7 +2270,6 @@
 			"onPrepareHit"
 		],
 		"anchorshot": [
-			"secondaries.onHit",
 			"secondary.onHit"
 		],
 		"aquaring": [
@@ -2376,7 +2389,6 @@
 			"onPrepareHit"
 		],
 		"burningjealousy": [
-			"secondaries.onHit",
 			"secondary.onHit"
 		],
 		"burnup": [
@@ -2496,7 +2508,6 @@
 			"onTryMove"
 		],
 		"direclaw": [
-			"secondaries.onHit",
 			"secondary.onHit"
 		],
 		"disable": [
@@ -2539,7 +2550,6 @@
 			"onTryMove"
 		],
 		"eeriespell": [
-			"secondaries.onHit",
 			"secondary.onHit"
 		],
 		"electricterrain": [
@@ -2722,7 +2732,6 @@
 			"onHitSide"
 		],
 		"genesissupernova": [
-			"secondaries.self.onHit",
 			"secondary.self.onHit"
 		],
 		"geomancy": [
@@ -3619,7 +3628,6 @@
 			"onPrepareHit"
 		],
 		"spiritshackle": [
-			"secondaries.onHit",
 			"secondary.onHit"
 		],
 		"spite": [
@@ -3790,7 +3798,6 @@
 			"condition.onEnd",
 			"condition.onModifyMove",
 			"condition.onStart",
-			"secondaries.onHit",
 			"secondary.onHit"
 		],
 		"thunder": [
@@ -3819,7 +3826,6 @@
 			"onHit"
 		],
 		"triattack": [
-			"secondaries.onHit",
 			"secondary.onHit"
 		],
 		"trick": [
@@ -3924,6 +3930,9 @@
 			"condition.onEnd",
 			"condition.onStart",
 			"onTryHit"
+		],
+		"polarflare": [
+			"onAfterMoveSecondarySelf"
 		]
 	},
 	"conditions": {
@@ -4109,126 +4118,5 @@
 			"onBasePower"
 		]
 	},
-	"species": {
-		"arceus": [
-			"onType"
-		],
-		"arceusbug": [
-			"onType"
-		],
-		"arceusdark": [
-			"onType"
-		],
-		"arceusdragon": [
-			"onType"
-		],
-		"arceuselectric": [
-			"onType"
-		],
-		"arceusfairy": [
-			"onType"
-		],
-		"arceusfighting": [
-			"onType"
-		],
-		"arceusfire": [
-			"onType"
-		],
-		"arceusflying": [
-			"onType"
-		],
-		"arceusghost": [
-			"onType"
-		],
-		"arceusgrass": [
-			"onType"
-		],
-		"arceusground": [
-			"onType"
-		],
-		"arceusice": [
-			"onType"
-		],
-		"arceuspoison": [
-			"onType"
-		],
-		"arceuspsychic": [
-			"onType"
-		],
-		"arceusrock": [
-			"onType"
-		],
-		"arceussteel": [
-			"onType"
-		],
-		"arceuswater": [
-			"onType"
-		],
-		"silvally": [
-			"onType"
-		],
-		"silvallybug": [
-			"onType"
-		],
-		"silvallydark": [
-			"onType"
-		],
-		"silvallydragon": [
-			"onType"
-		],
-		"silvallyelectric": [
-			"onType"
-		],
-		"silvallyfairy": [
-			"onType"
-		],
-		"silvallyfighting": [
-			"onType"
-		],
-		"silvallyfire": [
-			"onType"
-		],
-		"silvallyflying": [
-			"onType"
-		],
-		"silvallyghost": [
-			"onType"
-		],
-		"silvallygrass": [
-			"onType"
-		],
-		"silvallyground": [
-			"onType"
-		],
-		"silvallyice": [
-			"onType"
-		],
-		"silvallypoison": [
-			"onType"
-		],
-		"silvallypsychic": [
-			"onType"
-		],
-		"silvallyrock": [
-			"onType"
-		],
-		"silvallysteel": [
-			"onType"
-		],
-		"silvallywater": [
-			"onType"
-		],
-		"zacian": [
-			"onBattleStart"
-		],
-		"zaciancrowned": [
-			"onBattleStart"
-		],
-		"zamazenta": [
-			"onBattleStart"
-		],
-		"zamazentacrowned": [
-			"onBattleStart"
-		]
-	}
+	"species": {}
 }

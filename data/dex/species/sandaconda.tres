@@ -28,20 +28,17 @@ abilities = Dictionary[String, ExtResource("1_brpnt")]({
 weight_kg = 65.5
 height_m = 3.8
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Dragon")
 tags = PackedStringArray()
-base_species = "Sandaconda"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Sandblast"
 prevo = "Silicobra"
 evos = PackedStringArray()
 evo_level = 36
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M"),
 &"bodypress": PackedStringArray("9M", "8M"),
@@ -101,4 +98,8 @@ pending_callbacks = PackedStringArray()
 id = &"sandaconda"
 name = "Sandaconda"
 num = 844
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "canGigantamax")

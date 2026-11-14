@@ -27,18 +27,15 @@ weight_kg = 63.0
 height_m = 1.5
 color = "Green"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Tornadus"
 base_forme = "Incarnate"
 other_formes = PackedStringArray("Tornadus-Therian")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "NU"
+doubles_tier = "DOU"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"aerialace": PackedStringArray("7M", "6M", "5M"),
@@ -123,8 +120,65 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uturn": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"weatherball": PackedStringArray("9M", "8M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 40.0,
+"moves": ["revenge", "aircutter", "extrasensory", "agility"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"isHidden": true,
+"level": 5.0,
+"moves": ["uproar", "astonish", "gust"],
+"pokeball": "dreamball"
+}, {
+"generation": 5.0,
+"level": 70.0,
+"moves": ["hurricane", "hammerarm", "airslash", "hiddenpower"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["extrasensory", "agility", "airslash", "crunch"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["airslash", "crunch", "tailwind", "raindance"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["airslash", "crunch", "tailwind", "raindance"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 100.0,
+"moves": ["hurricane", "heatwave", "grassknot", "tailwind"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["hurricane", "agility", "icywind", "heatwave"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["extrasensory", "crunch", "hurricane", "bleakwindstorm"],
+"source": "gen8legends"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"tornadus"
 name = "Tornadus"
 num = 641
-gen = 5
+extra = {
+"formeOrder": ["Tornadus", "Tornadus-Therian"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ydtdgf70my0k"]
+[gd_resource type="Resource" format=3 uid="uid://ydtdgf70my0k"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_by3t0"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_of6s2"]
+[ext_resource type="Script" uid="uid://d10da5i4fp75t" path="res://addons/nova_battle/dex/moves/mistyexplosion.gd" id="2_of6s2"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_dga8e"]
 [ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="4_of875"]
 
@@ -17,10 +17,11 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 selfdestruct = "always"
-z_move_power = 180
-max_move_power = 130
-pending_callbacks = PackedStringArray("onBasePower")
+pending_callbacks = PackedStringArray()
 id = &"mistyexplosion"
 name = "Misty Explosion"
 num = 802
-gen = 8
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "selfdestruct", "target", "type")

@@ -13,3 +13,4 @@ name = "Peat Block"
 num = 1692
 gen = 8
 is_nonstandard = "Legends"
+raw_keys = PackedStringArray("name", "num", "gen", "isNonstandard")

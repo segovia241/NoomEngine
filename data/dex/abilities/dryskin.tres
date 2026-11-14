@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://cple7011obiga"]
+[gd_resource type="Resource" format=3 uid="uid://cple7011obiga"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_kidfw"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_kuw4p"]
+[ext_resource type="Script" uid="uid://ca5qrylreg2wb" path="res://addons/nova_battle/dex/abilities/dryskin.gd" id="2_kuw4p"]
 
 [resource]
 script = ExtResource("2_kuw4p")
@@ -10,8 +10,8 @@ flags = PackedStringArray("breakable")
 event_priorities = Dictionary[StringName, int]({
 &"onSourceBasePowerPriority": 17
 })
-pending_callbacks = PackedStringArray("onSourceBasePower", "onTryHit", "onWeather")
+pending_callbacks = PackedStringArray()
 id = &"dryskin"
 name = "Dry Skin"
 num = 87
-gen = 4
+raw_keys = PackedStringArray("onSourceBasePowerPriority", "flags", "name", "rating", "num")

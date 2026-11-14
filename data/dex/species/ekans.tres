@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_pj0cg")]({
 weight_kg = 6.9
 height_m = 2.0
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Dragon")
 tags = PackedStringArray()
-base_species = "Ekans"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Arbok")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("9L20", "8V", "7L20", "7V", "6L20", "5L20", "4L20", "3L32"),
 &"acidspray": PackedStringArray("9M", "9L28", "7L28", "6L28", "5L28"),
@@ -137,11 +131,44 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("9M", "7M", "6M", "5M"),
 &"wrap": PackedStringArray("9L1", "8V", "7L1", "7V", "6L1", "5L1", "4L1", "3L1", "3S0", "3S1")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 6.0
+}, {
+"generation": 2.0,
+"level": 4.0
+}],
+"eventData": [{
+"abilities": ["shedskin"],
+"gender": "F",
+"generation": 3.0,
+"ivs": {
+"atk": 28.0,
+"def": 6.0,
+"hp": 26.0,
+"spa": 14.0,
+"spd": 30.0,
+"spe": 11.0
+},
+"level": 14.0,
+"moves": ["leer", "wrap", "poisonsting", "bite"],
+"nature": "Docile",
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["wrap", "leer", "poisonsting"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"ekans"
 name = "Ekans"
 num = 23
-gen = 1
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

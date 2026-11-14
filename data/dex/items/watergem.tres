@@ -1,16 +1,20 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://q3xgl8pfgu4h"]
+[gd_resource type="Resource" format=3 uid="uid://q3xgl8pfgu4h"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_mcvrm"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_ta0hv"]
+[ext_resource type="Script" uid="uid://djtlovok6mgjr" path="res://addons/nova_battle/dex/items/watergem.gd" id="2_ta0hv"]
 
 [resource]
 script = ExtResource("2_ta0hv")
 is_gem = true
 item_user = PackedStringArray()
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onSourceTryPrimaryHit")
+pending_callbacks = PackedStringArray()
 id = &"watergem"
 name = "Water Gem"
 num = 549
 gen = 5
 is_nonstandard = "Past"
+extra = {
+"spritenum": 528.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "isGem", "num", "gen", "isNonstandard")

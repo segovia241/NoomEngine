@@ -27,20 +27,17 @@ abilities = Dictionary[String, ExtResource("1_tybhf")]({
 weight_kg = 15.5
 height_m = 1.7
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Victreebel"
 other_formes = PackedStringArray("Victreebel-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Weepinbell"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Leaf Stone"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("8V", "7V"),
 &"acidspray": PackedStringArray("9M"),
@@ -132,4 +129,11 @@ pending_callbacks = PackedStringArray()
 id = &"victreebel"
 name = "Victreebel"
 num = 71
-gen = 1
+extra = {
+"formeOrder": ["Victreebel", "Victreebel-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "otherFormes", "formeOrder")

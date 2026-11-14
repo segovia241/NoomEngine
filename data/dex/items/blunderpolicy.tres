@@ -15,3 +15,7 @@ id = &"blunderpolicy"
 name = "Blunder Policy"
 num = 1121
 gen = 8
+extra = {
+"spritenum": 716.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

@@ -34,18 +34,18 @@ tags = PackedStringArray()
 base_species = "Meganium"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Meganium"
-battle_only = PackedStringArray("Meganium")
-is_mega = true
 required_item = "Meganiumite"
-required_items = PackedStringArray("Meganiumite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"meganiummega"
 name = "Meganium-Mega"
 num = 154
 gen = 9
 is_nonstandard = "Future"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

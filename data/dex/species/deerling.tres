@@ -29,19 +29,13 @@ abilities = Dictionary[String, ExtResource("1_n3324")]({
 weight_kg = 19.5
 height_m = 0.6
 color = "Pink"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Deerling"
 base_forme = "Spring"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Sawsbuck")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9E", "7E", "6E", "5E"),
 &"aromatherapy": PackedStringArray("7L28", "6L28", "5L28", "5S0"),
@@ -115,11 +109,25 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("9E", "7T", "7E", "6T", "6E", "5T", "5E"),
 &"zenheadbutt": PackedStringArray("9M", "9L24")
 })
+learnset_data = {
+"eventData": [{
+"gender": "F",
+"generation": 5.0,
+"isHidden": true,
+"level": 30.0,
+"moves": ["feintattack", "takedown", "jumpkick", "aromatherapy"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"deerling"
 name = "Deerling"
 num = 585
-gen = 5
 extra = {
-"canHatch": true
+"cosmeticFormes": ["Deerling-Summer", "Deerling-Autumn", "Deerling-Winter"],
+"formeOrder": ["Deerling", "Deerling-Summer", "Deerling-Autumn", "Deerling-Winter"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "cosmeticFormes", "formeOrder")

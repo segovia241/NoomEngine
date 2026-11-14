@@ -27,17 +27,14 @@ weight_kg = 175.0
 height_m = 1.8
 color = "Blue"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Regice"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "9L36", "8M", "8L36", "8S7", "7L37", "6L37", "6S4", "6S5", "5L41", "5S3", "4L41", "3L41"),
 &"ancientpower": PackedStringArray("9L12", "8L12", "7L31", "6L31", "6S4", "5L33", "4T", "4L33", "3L33", "3S0", "3S1"),
@@ -123,8 +120,64 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"toxic": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"zapcannon": PackedStringArray("9L66", "8L66", "8S7", "7L55", "7S6", "6L1", "5L65", "5S3", "4L65", "3L49")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 40.0,
+"moves": ["icywind", "curse", "superpower", "ancientpower"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 40.0,
+"moves": ["curse", "superpower", "ancientpower", "hyperbeam"],
+"pokeball": "pokeball"
+}, {
+"generation": 4.0,
+"level": 30.0,
+"moves": ["stomp", "icywind", "curse", "superpower"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 65.0,
+"moves": ["amnesia", "chargebeam", "lockon", "zapcannon"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"level": 40.0,
+"moves": ["bulldoze", "curse", "ancientpower", "amnesia"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["thunderbolt", "amnesia", "icebeam", "hail"],
+"pokeball": "pokeball"
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["icebeam", "hammerarm", "lockon", "zapcannon"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["icebeam", "zapcannon", "amnesia", "icywind"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"isHidden": true,
+"level": 70.0,
+"moves": ["zapcannon", "lockon", "superpower", "blizzard"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"regice"
 name = "Regice"
 num = 378
-gen = 3
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

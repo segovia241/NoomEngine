@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://b0mxxpp0lvmid"]
+[gd_resource type="Resource" format=3 uid="uid://b0mxxpp0lvmid"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_pia2s"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_k46xv"]
+[ext_resource type="Script" uid="uid://vu3gok1vf4dk" path="res://addons/nova_battle/dex/abilities/furcoat.gd" id="2_k46xv"]
 
 [resource]
 script = ExtResource("2_k46xv")
@@ -10,8 +10,8 @@ flags = PackedStringArray("breakable")
 event_priorities = Dictionary[StringName, int]({
 &"onModifyDefPriority": 6
 })
-pending_callbacks = PackedStringArray("onModifyDef")
+pending_callbacks = PackedStringArray()
 id = &"furcoat"
 name = "Fur Coat"
 num = 169
-gen = 6
+raw_keys = PackedStringArray("onModifyDefPriority", "flags", "name", "rating", "num")

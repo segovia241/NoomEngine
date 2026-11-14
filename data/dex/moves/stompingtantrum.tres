@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://d24ytfry3btl8"]
+[gd_resource type="Resource" format=3 uid="uid://d24ytfry3btl8"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_lirfi"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_1twlt"]
+[ext_resource type="Script" uid="uid://3g7u2823ay0u" path="res://addons/nova_battle/dex/moves/stompingtantrum.gd" id="2_1twlt"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_2ywuj"]
 [ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://data/dex/types/ground.tres" id="4_lnlwo"]
 
@@ -16,10 +16,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 140
-max_move_power = 130
-pending_callbacks = PackedStringArray("basePowerCallback")
+pending_callbacks = PackedStringArray()
 id = &"stompingtantrum"
 name = "Stomping Tantrum"
 num = 707
-gen = 7
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

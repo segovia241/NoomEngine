@@ -29,26 +29,25 @@ abilities = Dictionary[String, ExtResource("1_3v6n5")]({
 height_m = 26.0
 color = "Pink"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Fairy")
 tags = PackedStringArray()
 base_species = "Hatterene"
 forme = "Gmax"
 other_formes = PackedStringArray()
 changes_from = "Hatterene"
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"hatterenegmax"
 name = "Hatterene-Gmax"
 num = 858
-gen = 8
 is_nonstandard = "Past"
 extra = {
-"canHatch": true,
 "placeholderFor": "Hatterene"
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

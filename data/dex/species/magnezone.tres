@@ -30,20 +30,17 @@ weight_kg = 180.0
 height_m = 1.2
 color = "Gray"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Magnezone"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Magneton"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Thunder Stone"
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T"),
 &"barrier": PackedStringArray("7L1", "6L1", "5L1", "4L1"),
@@ -131,4 +128,8 @@ pending_callbacks = PackedStringArray()
 id = &"magnezone"
 name = "Magnezone"
 num = 462
-gen = 4
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

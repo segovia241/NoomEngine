@@ -16,3 +16,7 @@ name = "Fossilized Fish"
 num = 1106
 gen = 8
 is_nonstandard = "Past"
+extra = {
+"spritenum": 701.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen", "isNonstandard")

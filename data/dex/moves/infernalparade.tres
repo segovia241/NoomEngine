@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://3ntatb55mivl"]
+[gd_resource type="Resource" format=3 uid="uid://3ntatb55mivl"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_lahng"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_5dx7x"]
+[ext_resource type="Script" uid="uid://o5jmhoew8k8l" path="res://addons/nova_battle/dex/moves/infernalparade.gd" id="2_5dx7x"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_xkd8p"]
 [ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="4_rmh8a"]
 
@@ -18,14 +18,17 @@ base_power = 60
 pp = 15
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_xkd8p")]([SubResource("Resource_f7wna")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 120
-max_move_power = 110
-pending_callbacks = PackedStringArray("basePowerCallback")
+pending_callbacks = PackedStringArray()
 id = &"infernalparade"
 name = "Infernal Parade"
 num = 844
-gen = 9
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

@@ -1,15 +1,16 @@
-[gd_resource type="Resource" script_class="BattleCondition" format=3 uid="uid://bmythgk5m4lnx"]
+[gd_resource type="Resource" format=3 uid="uid://bmythgk5m4lnx"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_mrlp1"]
-[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_50djm"]
+[ext_resource type="Script" uid="uid://ba3f0c3d6bcof" path="res://addons/nova_battle/dex/conditions/commanded.gd" id="2_50djm"]
 
 [resource]
 script = ExtResource("2_50djm")
-effect_type = "Condition"
+no_copy = true
 event_priorities = Dictionary[StringName, int]({
 &"onDragOutPriority": 2,
 &"onTrapPokemonPriority": -11
 })
-pending_callbacks = PackedStringArray("onDragOut", "onStart", "onTrapPokemon")
+pending_callbacks = PackedStringArray()
 id = &"commanded"
 name = "Commanded"
+raw_keys = PackedStringArray("name", "noCopy", "onDragOutPriority", "onTrapPokemonPriority")

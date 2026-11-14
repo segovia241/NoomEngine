@@ -28,19 +28,16 @@ abilities = Dictionary[String, ExtResource("1_ym6ww")]({
 weight_kg = 75.6
 height_m = 1.6
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Hypno"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Drowzee"
 evos = PackedStringArray()
 evo_level = 26
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("7T"),
 &"attract": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
@@ -160,8 +157,27 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("7V"),
 &"zenheadbutt": PackedStringArray("9M", "9L32", "7T", "7L41", "6T", "6L41", "5T", "5L41", "4T", "4L64")
 })
+learnset_data = {
+"encounters": [{
+"generation": 2.0,
+"level": 16.0
+}, {
+"generation": 4.0,
+"level": 16.0
+}],
+"eventData": [{
+"abilities": ["insomnia"],
+"generation": 3.0,
+"level": 34.0,
+"moves": ["batonpass", "psychic", "meditate", "shadowball"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"hypno"
 name = "Hypno"
 num = 97
-gen = 1
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

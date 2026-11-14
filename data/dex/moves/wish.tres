@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://driuawb6a3ygc"]
+[gd_resource type="Resource" format=3 uid="uid://driuawb6a3ygc"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_7v6xq"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_w45bb"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_3ml3q"]
+[ext_resource type="Script" uid="uid://bqstk6hv1lyj" path="res://addons/nova_battle/dex/moves/wish.gd" id="3_3ml3q"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_da7xi"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_0xpsi"]
 
@@ -11,7 +11,8 @@ script = ExtResource("2_w45bb")
 event_priorities = Dictionary[StringName, int]({
 &"onResidualOrder": 4
 })
-pending_callbacks = PackedStringArray("onEnd", "onResidual", "onRestart", "onStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("onResidualOrder")
 
 [resource]
 script = ExtResource("3_3ml3q")
@@ -30,11 +31,15 @@ condition = SubResource("Resource_stn0t")
 z_move_boosts = Dictionary[String, int]({
 "spd": 1
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"wish"
 name = "Wish"
 num = 273
-gen = 3
 extra = {
-"ignoreImmunity": true
+"contestType": "Cute"
 }
+key_order = {
+"flags": PackedStringArray("snatch", "heal", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "slotCondition", "condition", "target", "type", "zMove", "contestType")

@@ -25,27 +25,22 @@ abilities = Dictionary[String, ExtResource("1_lb811")]({
 weight_kg = 161.0
 height_m = 0.5
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
 base_species = "Sableye"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Sableye"
-battle_only = PackedStringArray("Sableye")
-is_mega = true
 required_item = "Sablenite"
-required_items = PackedStringArray("Sablenite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "UU"
 pending_callbacks = PackedStringArray()
 id = &"sableyemega"
 name = "Sableye-Mega"
 num = 302
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

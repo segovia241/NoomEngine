@@ -18,17 +18,21 @@ base_power = 110
 accuracy = 95
 flags = PackedStringArray("protect", "mirror", "defrost")
 secondaries = Array[ExtResource("3_r36s4")]([SubResource("Resource_er83m")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 185
-max_move_power = 140
 pending_callbacks = PackedStringArray()
 id = &"steameruption"
 name = "Steam Eruption"
 num = 592
-gen = 6
 extra = {
+"contestType": "Beautiful",
 "thawsTarget": true
 }
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "defrost"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "thawsTarget", "secondary", "target", "type", "contestType")

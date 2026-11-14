@@ -18,14 +18,20 @@ base_power = 120
 pp = 15
 flags = PackedStringArray("contact", "protect", "mirror", "defrost", "metronome")
 secondaries = Array[ExtResource("3_1gtc7")]([SubResource("Resource_wtk4t")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array(33, 100)
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 190
-max_move_power = 140
 pending_callbacks = PackedStringArray()
 id = &"flareblitz"
 name = "Flare Blitz"
 num = 394
-gen = 4
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "defrost", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "recoil", "secondary", "target", "type", "contestType")

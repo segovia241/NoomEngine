@@ -25,18 +25,15 @@ weight_kg = 320.0
 height_m = 3.2
 color = "White"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Mythical")
-base_species = "Arceus"
 base_forme = "Normal"
 other_formes = PackedStringArray("Arceus-Bug", "Arceus-Dark", "Arceus-Dragon", "Arceus-Electric", "Arceus-Fairy", "Arceus-Fighting", "Arceus-Fire", "Arceus-Flying", "Arceus-Ghost", "Arceus-Grass", "Arceus-Ground", "Arceus-Ice", "Arceus-Poison", "Arceus-Psychic", "Arceus-Rock", "Arceus-Steel", "Arceus-Water")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
@@ -214,11 +211,55 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"xscissor": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
 &"zenheadbutt": PackedStringArray("9M", "7T", "6T", "5T", "4T")
 })
-event_priorities = Dictionary[StringName, int]({
-&"onTypePriority": 1
-})
-pending_callbacks = PackedStringArray("onType")
+learnset_data = {
+"eventData": [{
+"generation": 4.0,
+"level": 100.0,
+"moves": ["judgment", "roaroftime", "spacialrend", "shadowforce"],
+"pokeball": "cherishball"
+}, {
+"generation": 5.0,
+"level": 100.0,
+"moves": ["recover", "hyperbeam", "perishsong", "judgment"]
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["judgment", "blastburn", "hydrocannon", "earthpower"],
+"pokeball": "cherishball",
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["judgment", "perishsong", "hyperbeam", "recover"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 100.0,
+"moves": ["judgment", "extremespeed", "recover", "hyperbeam"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 80.0,
+"moves": ["healingwish", "futuresight", "recover", "hyperbeam"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 8.0,
+"level": 75.0,
+"moves": ["recover", "calmmind", "judgment", "hyperbeam"],
+"pokeball": "pokeball",
+"source": "gen8legends"
+}],
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
 id = &"arceus"
 name = "Arceus"
 num = 493
-gen = 4
+extra = {
+"formeOrder": ["Arceus", "Arceus-Fighting", "Arceus-Flying", "Arceus-Poison", "Arceus-Ground", "Arceus-Rock", "Arceus-Bug", "Arceus-Ghost", "Arceus-Steel", "Arceus-Fire", "Arceus-Water", "Arceus-Grass", "Arceus-Electric", "Arceus-Psychic", "Arceus-Ice", "Arceus-Dragon", "Arceus-Dark", "Arceus-Fairy"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

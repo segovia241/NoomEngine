@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://15anohagej6r"]
+[gd_resource type="Resource" format=3 uid="uid://15anohagej6r"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_413n6"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_apoov"]
+[ext_resource type="Script" uid="uid://cyr74l1w70gnx" path="res://addons/nova_battle/dex/abilities/klutz.gd" id="2_apoov"]
 
 [resource]
 script = ExtResource("2_apoov")
@@ -10,8 +10,8 @@ flags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onSwitchInPriority": 1
 })
-pending_callbacks = PackedStringArray("onStart")
+pending_callbacks = PackedStringArray()
 id = &"klutz"
 name = "Klutz"
 num = 103
-gen = 4
+raw_keys = PackedStringArray("onSwitchInPriority", "flags", "name", "rating", "num")

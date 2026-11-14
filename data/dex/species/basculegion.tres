@@ -30,21 +30,18 @@ weight_kg = 110.0
 height_m = 3.0
 color = "Green"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Water 2")
 tags = PackedStringArray()
-base_species = "Basculegion"
 base_forme = "M"
 other_formes = PackedStringArray("Basculegion-F")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Basculin-White-Striped"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "Receive 294+ recoil without fainting"
+tier = "NU"
+doubles_tier = "DUber"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"aquajet": PackedStringArray("9L12"),
@@ -107,4 +104,11 @@ pending_callbacks = PackedStringArray()
 id = &"basculegion"
 name = "Basculegion"
 num = 902
-gen = 8
+extra = {
+"formeOrder": ["Basculegion", "Basculegion-F"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups", "otherFormes", "formeOrder")

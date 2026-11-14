@@ -26,17 +26,14 @@ abilities = Dictionary[String, ExtResource("1_1r1uo")]({
 weight_kg = 310.0
 height_m = 2.5
 color = "Pink"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Orthworm"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bodypress": PackedStringArray("9M"),
 &"bodyslam": PackedStringArray("9M"),
@@ -84,11 +81,29 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"terablast": PackedStringArray("9M"),
 &"wrap": PackedStringArray("9L1", "9S0")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 9.0,
+"ivs": {
+"atk": 30.0,
+"def": 30.0,
+"hp": 30.0,
+"spa": 30.0,
+"spd": 30.0,
+"spe": 30.0
+},
+"level": 29.0,
+"moves": ["irontail", "headbutt", "wrap", "sandstorm"],
+"nature": "Quirky"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"orthworm"
 name = "Orthworm"
 num = 968
-gen = 9
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

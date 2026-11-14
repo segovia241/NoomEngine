@@ -27,17 +27,14 @@ abilities = Dictionary[String, ExtResource("1_wiu22")]({
 weight_kg = 3.0
 height_m = 0.2
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Klefki"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"astonish": PackedStringArray("9L1", "8L1", "7L8", "6L8"),
 &"attract": PackedStringArray("8M", "7M", "6M"),
@@ -109,7 +106,8 @@ pending_callbacks = PackedStringArray()
 id = &"klefki"
 name = "Klefki"
 num = 707
-gen = 6
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

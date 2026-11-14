@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dwvq20x4bj0ax"]
+[gd_resource type="Resource" format=3 uid="uid://dwvq20x4bj0ax"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_vbwvl"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_6w516"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_ohb6m"]
+[ext_resource type="Script" uid="uid://6gi6oetl1h76" path="res://addons/nova_battle/dex/moves/gmaxwildfire.gd" id="3_ohb6m"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_na8vq"]
 [ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="5_wnggx"]
 
@@ -15,7 +15,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onSideResidualOrder": 26,
 &"onSideResidualSubOrder": 11
 })
-pending_callbacks = PackedStringArray("onResidual", "onSideEnd", "onSideStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onResidualOrder", "onResidualSubOrder", "onSideResidualOrder", "onSideResidualSubOrder")
 
 [sub_resource type="Resource" id="Resource_fxy8b"]
 script = ExtResource("4_na8vq")
@@ -38,10 +39,15 @@ multihit = PackedInt32Array()
 condition = SubResource("Resource_tqhna")
 is_max = true
 max_pokemon = "Charizard"
-max_move_power = 1
-pending_callbacks = PackedStringArray("self.onHit")
+pending_callbacks = PackedStringArray()
 id = &"gmaxwildfire"
 name = "G-Max Wildfire"
 num = 1000
-gen = 8
 is_nonstandard = "Gmax"
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onResidualOrder", "onResidualSubOrder", "onSideResidualOrder", "onSideResidualSubOrder")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "condition", "target", "type", "contestType")

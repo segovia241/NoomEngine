@@ -26,17 +26,13 @@ weight_kg = 55.5
 height_m = 1.2
 color = "White"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Ultra Beast")
-base_species = "Nihilego"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("8L5", "7L1"),
 &"acidspray": PackedStringArray("8L15", "8S2", "7L47", "7S0", "7S1"),
@@ -111,9 +107,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wrap": PackedStringArray("8L1"),
 &"zenheadbutt": PackedStringArray("8M", "7T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 55.0,
+"moves": ["powergem", "mirrorcoat", "acidspray", "venomdrench"]
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["powergem", "acidspray", "stealthrock", "mirrorcoat"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["wonderroom", "sludgewave", "brutalswing", "acidspray"],
+"shiny": 1.0
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"nihilego"
 name = "Nihilego"
 num = 793
-gen = 7
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

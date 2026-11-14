@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ctrnpyaeo3wdo"]
+[gd_resource type="Resource" format=3 uid="uid://ctrnpyaeo3wdo"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_nxp5o"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_4pv3m"]
+[ext_resource type="Script" uid="uid://blsnub4lsc05p" path="res://addons/nova_battle/dex/moves/crushgrip.gd" id="2_4pv3m"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_njhry"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_1ny6o"]
 
@@ -15,9 +15,16 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 z_move_power = 190
+has_z_move_data = true
 max_move_power = 140
-pending_callbacks = PackedStringArray("basePowerCallback")
+pending_callbacks = PackedStringArray()
 id = &"crushgrip"
 name = "Crush Grip"
 num = 462
-gen = 4
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "maxMove", "contestType")

@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_fd1it")]({
 weight_kg = 32.8
 height_m = 1.1
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Water 3")
 tags = PackedStringArray()
-base_species = "Crawdaunt"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Corphish"
 evos = PackedStringArray()
 evo_level = 30
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"ancientpower": PackedStringArray("4T"),
@@ -139,8 +136,29 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("9M", "8M", "4M"),
 &"xscissor": PackedStringArray("9M", "8M", "7M", "6M", "5M", "4M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 7.0,
+"level": 10.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 100.0,
+"moves": ["taunt", "crabhammer", "swordsdance", "guillotine"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 50.0,
+"moves": ["knockoff", "taunt", "crabhammer", "swordsdance"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"crawdaunt"
 name = "Crawdaunt"
 num = 342
-gen = 3
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

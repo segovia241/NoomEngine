@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_8ged2")]({
 weight_kg = 78.2
 height_m = 1.6
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Dragon")
 tags = PackedStringArray()
-base_species = "Kommo-o"
 other_formes = PackedStringArray("Kommo-o-Totem")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Hakamo-o"
 evos = PackedStringArray()
 evo_level = 45
+tier = "UUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "UUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M"),
 &"aquatail": PackedStringArray("7T"),
@@ -149,8 +146,21 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("9L20", "8M", "8L20", "7M", "7L29"),
 &"xscissor": PackedStringArray("9M", "8M", "7M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 7.0,
+"level": 41.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"kommoo"
 name = "Kommo-o"
 num = 784
-gen = 7
+extra = {
+"formeOrder": ["Kommo-o", "Kommo-o-Totem"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

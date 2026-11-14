@@ -26,23 +26,26 @@ weight_kg = 610.0
 height_m = 4.5
 color = "Black"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Restricted Legendary")
+tags = PackedStringArray()
 base_species = "Zygarde"
 forme = "Complete"
 other_formes = PackedStringArray()
-changes_from = "Zygarde"
-battle_only = PackedStringArray("Zygarde", "Zygarde-10%")
 required_items = PackedStringArray()
 required_ability = "Power Construct"
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "Uber"
 pending_callbacks = PackedStringArray()
 id = &"zygardecomplete"
 name = "Zygarde-Complete"
 num = 718
 gen = 7
 is_nonstandard = "Past"
+extra = {
+"battleOnly": ["Zygarde", "Zygarde-10%"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredAbility", "battleOnly", "gen")

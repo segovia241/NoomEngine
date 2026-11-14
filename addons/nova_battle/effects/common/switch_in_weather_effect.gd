@@ -10,7 +10,7 @@ extends BattleEffect
 
 func on_start(battle, _source) -> Variant:
 	if not weather.is_empty():
-		battle.field.set_weather(weather)
+		battle.field.setWeather(weather)
 	if not terrain.is_empty():
-		battle.field.set_terrain(terrain)
+		battle.field.setTerrain(terrain)
 	return null

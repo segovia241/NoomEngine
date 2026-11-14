@@ -32,12 +32,10 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Water 1")
 tags = PackedStringArray()
-base_species = "Froakie"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Frogadier")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "7M", "6M"),
 &"aerialace": PackedStringArray("9M", "7M", "6M"),
@@ -117,11 +115,21 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"watersport": PackedStringArray("7E", "6E"),
 &"workup": PackedStringArray("7M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 6.0,
+"level": 7.0,
+"moves": ["pound", "growl", "bubble", "return"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"froakie"
 name = "Froakie"
 num = 656
-gen = 6
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

@@ -28,3 +28,7 @@ damage_taken = Dictionary[String, int]({
 })
 id = &"dark"
 name = "Dark"
+key_order = {
+"damageTaken": PackedStringArray("prankster", "Bug", "Dark", "Dragon", "Electric", "Fairy", "Fighting", "Fire", "Flying", "Ghost", "Grass", "Ground", "Ice", "Normal", "Poison", "Psychic", "Rock", "Steel", "Stellar", "Water")
+}
+raw_keys = PackedStringArray("damageTaken", "HPivs")

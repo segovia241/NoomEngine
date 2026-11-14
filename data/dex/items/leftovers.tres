@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://btsplfkgma80r"]
+[gd_resource type="Resource" format=3 uid="uid://btsplfkgma80r"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_fprat"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_iud8p"]
+[ext_resource type="Script" uid="uid://b52ys0lxh6ekk" path="res://addons/nova_battle/dex/items/leftovers.gd" id="2_iud8p"]
 
 [resource]
 script = ExtResource("2_iud8p")
@@ -14,8 +14,12 @@ event_priorities = Dictionary[StringName, int]({
 &"onResidualOrder": 5,
 &"onResidualSubOrder": 4
 })
-pending_callbacks = PackedStringArray("onResidual")
+pending_callbacks = PackedStringArray()
 id = &"leftovers"
 name = "Leftovers"
 num = 234
 gen = 2
+extra = {
+"spritenum": 242.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onResidualOrder", "onResidualSubOrder", "num", "gen")

@@ -1,20 +1,24 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://2n10ujart8wl"]
+[gd_resource type="Resource" format=3 uid="uid://2n10ujart8wl"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_y88w4"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_inj2e"]
+[ext_resource type="Script" uid="uid://djwavc62036ya" path="res://addons/nova_battle/dex/items/iapapaberry.gd" id="2_inj2e"]
 
 [resource]
 script = ExtResource("2_inj2e")
 is_berry = true
-fling = {
-"basePower": 10.0
-}
 natural_gift_power = 80
 natural_gift_type = "Dark"
 item_user = PackedStringArray()
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onEat", "onTryEatItem", "onUpdate")
+pending_callbacks = PackedStringArray()
 id = &"iapapaberry"
 name = "Iapapa Berry"
 num = 163
 gen = 3
+extra = {
+"spritenum": 217.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

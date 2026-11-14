@@ -29,21 +29,18 @@ abilities = Dictionary[String, ExtResource("1_jq807")]({
 weight_kg = 42.5
 height_m = 2.0
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Gliscor"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Gligar"
 evos = PackedStringArray()
 evo_type = "levelHold"
 evo_item = "Razor Fang"
 evo_condition = "at night"
+tier = "OU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "9L22", "7M", "7L22", "6M", "6L22", "5M", "5L22"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
@@ -152,4 +149,8 @@ pending_callbacks = PackedStringArray()
 id = &"gliscor"
 name = "Gliscor"
 num = 472
-gen = 4
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "evoCondition", "eggGroups")

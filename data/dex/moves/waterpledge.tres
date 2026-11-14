@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://r487js3ge6rk"]
+[gd_resource type="Resource" format=3 uid="uid://r487js3ge6rk"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_87kk8"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_cya21"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_sgjim"]
+[ext_resource type="Script" uid="uid://61wiawkx45wu" path="res://addons/nova_battle/dex/moves/waterpledge.gd" id="3_sgjim"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_afqgc"]
 [ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="5_y4ue0"]
 
@@ -13,7 +13,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onSideResidualOrder": 26,
 &"onSideResidualSubOrder": 7
 })
-pending_callbacks = PackedStringArray("onModifyMove", "onSideEnd", "onSideStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onSideResidualOrder", "onSideResidualSubOrder")
 
 [resource]
 script = ExtResource("3_sgjim")
@@ -27,10 +28,15 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 condition = SubResource("Resource_lvjlj")
-z_move_power = 160
-max_move_power = 130
-pending_callbacks = PackedStringArray("basePowerCallback", "onModifyMove", "onPrepareHit")
+pending_callbacks = PackedStringArray()
 id = &"waterpledge"
 name = "Water Pledge"
 num = 518
-gen = 5
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onSideResidualOrder", "onSideResidualSubOrder"),
+"flags": PackedStringArray("protect", "mirror", "nonsky", "metronome", "pledgecombo")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "condition", "target", "type", "contestType")

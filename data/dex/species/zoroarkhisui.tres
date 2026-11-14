@@ -34,11 +34,13 @@ tags = PackedStringArray()
 base_species = "Zoroark"
 forme = "Hisui"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Zorua-Hisui"
 evos = PackedStringArray()
 evo_level = 30
+tier = "RUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"agility": PackedStringArray("9M", "9L34"),
@@ -110,8 +112,21 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uturn": PackedStringArray("9M", "9L1"),
 &"willowisp": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 50.0,
+"moves": ["happyhour", "bittermalice", "nastyplot", "terablast"],
+"perfectIVs": 3.0,
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"zoroarkhisui"
 name = "Zoroark-Hisui"
 num = 571
-gen = 8
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

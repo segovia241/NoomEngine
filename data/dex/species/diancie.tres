@@ -26,17 +26,14 @@ weight_kg = 8.8
 height_m = 0.7
 color = "Pink"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Mythical")
-base_species = "Diancie"
 other_formes = PackedStringArray("Diancie-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "RU"
+doubles_tier = "DOU"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "6T"),
 &"allyswitch": PackedStringArray("8M"),
@@ -129,8 +126,34 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trickroom": PackedStringArray("9M", "8M", "7M", "7L46", "6M", "6L46"),
 &"wonderroom": PackedStringArray("8M", "7T", "6T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 6.0,
+"level": 50.0,
+"moves": ["diamondstorm", "reflect", "return", "moonblast"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["diamondstorm", "moonblast", "reflect", "return"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["diamondstorm", "moonblast", "stealthrock", "drainingkiss"],
+"source": "gen9legends"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"diancie"
 name = "Diancie"
 num = 719
-gen = 6
+extra = {
+"formeOrder": ["Diancie", "Diancie-Mega"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags", "otherFormes", "formeOrder")

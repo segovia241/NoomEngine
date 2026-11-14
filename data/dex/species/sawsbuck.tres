@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_oarst")]({
 weight_kg = 92.5
 height_m = 1.9
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Sawsbuck"
 base_forme = "Spring"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Deerling"
 evos = PackedStringArray()
 evo_level = 34
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"aromatherapy": PackedStringArray("7L28", "6L28", "5L28"),
@@ -125,8 +122,22 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("7T", "6T", "5T"),
 &"zenheadbutt": PackedStringArray("9M", "9L24")
 })
+learnset_data = {
+"encounters": [{
+"generation": 6.0,
+"level": 30.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"sawsbuck"
 name = "Sawsbuck"
 num = 586
-gen = 5
+extra = {
+"cosmeticFormes": ["Sawsbuck-Summer", "Sawsbuck-Autumn", "Sawsbuck-Winter"],
+"formeOrder": ["Sawsbuck", "Sawsbuck-Summer", "Sawsbuck-Autumn", "Sawsbuck-Winter"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "cosmeticFormes", "formeOrder")

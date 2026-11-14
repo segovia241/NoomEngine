@@ -28,19 +28,16 @@ abilities = Dictionary[String, ExtResource("1_w6jha")]({
 weight_kg = 30.0
 height_m = 1.2
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Muk"
 other_formes = PackedStringArray("Muk-Alola")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Grimer"
 evos = PackedStringArray()
 evo_level = 38
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9L46", "8V", "7L46", "7V", "6L43", "5L42", "4L44", "3L34"),
 &"acidspray": PackedStringArray("9M"),
@@ -145,8 +142,40 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("7V"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 25.0
+}, {
+"generation": 2.0,
+"level": 5.0
+}, {
+"generation": 3.0,
+"level": 32.0
+}, {
+"generation": 4.0,
+"level": 15.0
+}, {
+"generation": 5.0,
+"level": 5.0
+}, {
+"generation": 5.0,
+"isHidden": true,
+"level": 35.0
+}, {
+"generation": 6.0,
+"level": 30.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"muk"
 name = "Muk"
 num = 89
-gen = 1
+extra = {
+"formeOrder": ["Muk", "Muk-Alola"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

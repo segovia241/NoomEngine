@@ -26,18 +26,12 @@ abilities = Dictionary[String, ExtResource("1_f42fv")]({
 weight_kg = 10.9
 height_m = 0.3
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Mineral")
 tags = PackedStringArray()
-base_species = "Fidough"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Dachsbun")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -88,11 +82,20 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("9L22"),
 &"yawn": PackedStringArray("9E")
 })
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 5.0,
+"moves": ["playrough", "charm", "lick", "tailwhip"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"fidough"
 name = "Fidough"
 num = 926
-gen = 9
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

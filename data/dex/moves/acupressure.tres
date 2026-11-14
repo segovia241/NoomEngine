@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ju4p6p5q86p"]
+[gd_resource type="Resource" format=3 uid="uid://ju4p6p5q86p"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_lcjjh"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_2ig2a"]
+[ext_resource type="Script" uid="uid://dqds7jhy66n8m" path="res://addons/nova_battle/dex/moves/acupressure.gd" id="2_2ig2a"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_kcnyy"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_jsfx7"]
 
@@ -18,11 +18,12 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 z_move_effect = "crit2"
-pending_callbacks = PackedStringArray("onHit")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"acupressure"
 name = "Acupressure"
 num = 367
-gen = 4
 extra = {
-"ignoreImmunity": true
+"contestType": "Tough"
 }
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

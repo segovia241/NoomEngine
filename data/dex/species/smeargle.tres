@@ -28,17 +28,14 @@ abilities = Dictionary[String, ExtResource("1_gwcnp")]({
 weight_kg = 58.0
 height_m = 1.2
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Smeargle"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"captivate": PackedStringArray("5D"),
 &"doubleslap": PackedStringArray("3S1"),
@@ -54,11 +51,47 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"spore": PackedStringArray("5S2"),
 &"tailwhip": PackedStringArray("3S1")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["owntempo"],
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["sketch"],
+"pokeball": "pokeball"
+}, {
+"abilities": ["owntempo"],
+"generation": 3.0,
+"level": 45.0,
+"moves": ["sketch", "tailwhip", "doubleslap", "irontail"]
+}, {
+"abilities": ["technician"],
+"gender": "F",
+"generation": 5.0,
+"ivs": {
+"atk": 31.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["falseswipe", "spore", "odorsleuth", "meanlook"],
+"nature": "Jolly",
+"pokeball": "cherishball"
+}, {
+"abilities": ["owntempo"],
+"gender": "M",
+"generation": 6.0,
+"level": 40.0,
+"moves": ["sketch", "furyswipes", "seismictoss", "flamethrower"],
+"nature": "Jolly",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"smeargle"
 name = "Smeargle"
 num = 235
-gen = 2
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

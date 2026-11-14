@@ -1,24 +1,23 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://csfmkt2iovu5n"]
+[gd_resource type="Resource" format=3 uid="uid://csfmkt2iovu5n"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0r7tk"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_7dep4"]
+[ext_resource type="Script" uid="uid://cknlad612571y" path="res://addons/nova_battle/dex/items/skyplate.gd" id="2_7dep4"]
 
 [resource]
 script = ExtResource("2_7dep4")
-fling = {
-"basePower": 90.0
-}
 item_user = PackedStringArray()
 forced_forme = "Arceus-Flying"
 tags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onBasePowerPriority": 15
 })
-pending_callbacks = PackedStringArray("onBasePower", "onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"skyplate"
 name = "Sky Plate"
 num = 306
 gen = 4
 extra = {
-"onPlate": "Flying"
+"onPlate": "Flying",
+"spritenum": 450.0
 }
+raw_keys = PackedStringArray("name", "spritenum", "onPlate", "onBasePowerPriority", "forcedForme", "num", "gen")

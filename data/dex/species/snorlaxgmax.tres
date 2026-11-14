@@ -37,16 +37,20 @@ base_species = "Snorlax"
 forme = "Gmax"
 other_formes = PackedStringArray()
 changes_from = "Snorlax"
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"snorlaxgmax"
 name = "Snorlax-Gmax"
 num = 143
-gen = 8
 is_nonstandard = "Past"
 extra = {
-"canHatch": true,
 "placeholderFor": "Snorlax"
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

@@ -25,17 +25,14 @@ weight_kg = 44.5
 height_m = 2.0
 color = "Black"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Spectrier"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "(DUU)"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L48", "9S1", "8M", "8L48"),
 &"assurance": PackedStringArray("8M"),
@@ -88,8 +85,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("8M"),
 &"willowisp": PackedStringArray("9M", "8M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"level": 75.0,
+"moves": ["thrash", "doubleedge", "disable", "nastyplot"]
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["doubleedge", "disable", "thrash", "agility"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"spectrier"
 name = "Spectrier"
 num = 897
-gen = 8
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

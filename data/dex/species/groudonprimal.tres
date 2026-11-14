@@ -26,24 +26,22 @@ weight_kg = 999.7
 height_m = 5.0
 color = "Red"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Restricted Legendary")
+tags = PackedStringArray()
 base_species = "Groudon"
 forme = "Primal"
 other_formes = PackedStringArray()
-changes_from = "Groudon"
-battle_only = PackedStringArray("Groudon")
-is_primal = true
 required_item = "Red Orb"
-required_items = PackedStringArray("Red Orb")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "Uber"
 pending_callbacks = PackedStringArray()
 id = &"groudonprimal"
 name = "Groudon-Primal"
 num = 383
-gen = 6
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

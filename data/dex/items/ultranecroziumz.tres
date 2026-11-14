@@ -19,3 +19,7 @@ name = "Ultranecrozium Z"
 num = 923
 gen = 7
 is_nonstandard = "Past"
+extra = {
+"spritenum": 687.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onTakeItem", "zMove", "zMoveFrom", "itemUser", "num", "gen", "isNonstandard")

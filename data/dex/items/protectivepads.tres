@@ -15,3 +15,7 @@ id = &"protectivepads"
 name = "Protective Pads"
 num = 880
 gen = 7
+extra = {
+"spritenum": 663.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

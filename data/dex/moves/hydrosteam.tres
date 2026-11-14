@@ -16,13 +16,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 160
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"hydrosteam"
 name = "Hydro Steam"
 num = 876
-gen = 9
 extra = {
 "thawsTarget": true
 }
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "defrost", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "thawsTarget", "target", "type")

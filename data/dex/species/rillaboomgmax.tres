@@ -35,16 +35,20 @@ base_species = "Rillaboom"
 forme = "Gmax"
 other_formes = PackedStringArray()
 changes_from = "Rillaboom"
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"rillaboomgmax"
 name = "Rillaboom-Gmax"
 num = 812
-gen = 8
 is_nonstandard = "Past"
 extra = {
-"canHatch": true,
 "placeholderFor": "Rillaboom"
 }
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_42yl4")]({
 weight_kg = 15.0
 height_m = 0.9
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Scovillain"
 other_formes = PackedStringArray("Scovillain-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Capsakid"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Fire Stone"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bite": PackedStringArray("9L4"),
 &"bulletseed": PackedStringArray("9M", "9L21"),
@@ -96,4 +93,11 @@ pending_callbacks = PackedStringArray()
 id = &"scovillain"
 name = "Scovillain"
 num = 952
-gen = 9
+extra = {
+"formeOrder": ["Scovillain", "Scovillain-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "otherFormes", "formeOrder")

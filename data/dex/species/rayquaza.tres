@@ -26,17 +26,14 @@ weight_kg = 206.5
 height_m = 7.0
 color = "Green"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Rayquaza"
 other_formes = PackedStringArray("Rayquaza-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"airslash": PackedStringArray("9M", "9L1", "8M", "8L1", "7L30", "6L30", "5L35", "4L35", "4S1"),
@@ -146,8 +143,81 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("9M", "8M", "4M"),
 &"wildcharge": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 70.0,
+"moves": ["fly", "rest", "extremespeed", "outrage"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["rest", "airslash", "ancientpower", "outrage"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 70.0,
+"moves": ["dragonpulse", "ancientpower", "outrage", "dragondance"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 5.0,
+"level": 100.0,
+"moves": ["extremespeed", "hyperbeam", "dragonpulse", "vcreate"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 70.0,
+"moves": ["extremespeed", "dragonpulse", "dragondance", "dragonascent"]
+}, {
+"generation": 6.0,
+"level": 70.0,
+"moves": ["dragonpulse", "thunder", "twister", "extremespeed"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 6.0,
+"level": 70.0,
+"moves": ["dragonascent", "dragonclaw", "extremespeed", "dragondance"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["dragonascent", "dracometeor", "fly", "celebrate"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["rest", "extremespeed", "dragonpulse", "dragondance"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["dragonascent", "brutalswing", "extremespeed", "twister"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["fly", "rest", "hypervoice", "dragonpulse"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["fly", "rest", "hypervoice", "dragonpulse"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"rayquaza"
 name = "Rayquaza"
 num = 384
-gen = 3
+extra = {
+"formeOrder": ["Rayquaza", "Rayquaza-Mega"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dbt4l5nn5ys3x"]
+[gd_resource type="Resource" format=3 uid="uid://dbt4l5nn5ys3x"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_jx76v"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_p6iu4"]
+[ext_resource type="Script" uid="uid://bwelae2o7a2hx" path="res://addons/nova_battle/dex/moves/struggle.gd" id="2_p6iu4"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_daxbj"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_7j7up"]
 
@@ -20,11 +20,15 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-pending_callbacks = PackedStringArray("onModifyMove")
+pending_callbacks = PackedStringArray()
 id = &"struggle"
 name = "Struggle"
 num = 165
-gen = 1
 extra = {
+"contestType": "Tough",
 "struggleRecoil": true
 }
+key_order = {
+"flags": PackedStringArray("contact", "protect", "failencore", "failmefirst", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct", "nosketch")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "noPPBoosts", "priority", "flags", "struggleRecoil", "target", "type", "contestType")

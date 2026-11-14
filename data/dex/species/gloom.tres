@@ -27,20 +27,14 @@ abilities = Dictionary[String, ExtResource("1_43n2v")]({
 weight_kg = 8.6
 height_m = 0.8
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Gloom"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Oddish"
 evos = PackedStringArray("Vileplume", "Bellossom")
 evo_level = 21
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1", "8V", "7L1", "7V", "6L1", "5L1", "4L1", "3L1"),
 &"acid": PackedStringArray("9L1", "8L1", "8V", "7L1", "7V", "6L1", "5L1", "4L1", "3L24", "3S0"),
@@ -115,8 +109,31 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"worryseed": PackedStringArray("7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 2.0,
+"level": 14.0
+}, {
+"generation": 4.0,
+"level": 14.0
+}, {
+"generation": 6.0,
+"level": 18.0,
+"maxEggMoves": 1.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 50.0,
+"moves": ["sleeppowder", "acid", "moonlight", "petaldance"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"gloom"
 name = "Gloom"
 num = 44
-gen = 1
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

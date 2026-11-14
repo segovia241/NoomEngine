@@ -26,19 +26,16 @@ weight_kg = 120.0
 height_m = 4.0
 color = "Purple"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Lunala"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Cosmoem"
 evos = PackedStringArray()
 evo_level = 53
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M", "7M"),
 &"aerialace": PackedStringArray("9M", "7M"),
@@ -126,8 +123,37 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("8M", "7T"),
 &"workup": PackedStringArray("8M", "7M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 55.0,
+"moves": ["moongeistbeam", "cosmicpower", "nightdaze", "shadowball"]
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["moongeistbeam", "cosmicpower", "nightdaze", "shadowball"]
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["moongeistbeam", "psyshock", "moonblast", "moonlight"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["shadowball", "moonblast", "magiccoat", "swift"],
+"shiny": 1.0
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["dreameater", "phantomforce", "moonblast", "psychic"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"lunala"
 name = "Lunala"
 num = 792
-gen = 7
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "prevo", "evoLevel", "eggGroups")

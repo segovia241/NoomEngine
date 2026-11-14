@@ -27,17 +27,14 @@ abilities = Dictionary[String, ExtResource("1_wc831")]({
 weight_kg = 108.0
 height_m = 1.0
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Spiritomb"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("9E", "8M", "7T"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
@@ -125,11 +122,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"willowisp": PackedStringArray("9M", "8M", "7M", "6M", "5M", "4M"),
 &"wonderroom": PackedStringArray("8M", "7T", "6T", "5T")
 })
+learnset_data = {
+"eventData": [{
+"gender": "F",
+"generation": 5.0,
+"ivs": {
+"atk": 30.0,
+"def": 30.0,
+"hp": 30.0,
+"spa": 30.0,
+"spd": 30.0,
+"spe": 30.0
+},
+"level": 61.0,
+"moves": ["darkpulse", "psychic", "silverwind", "embargo"],
+"nature": "Quiet",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"spiritomb"
 name = "Spiritomb"
 num = 442
-gen = 4
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

@@ -18,15 +18,21 @@ base_power = 60
 pp = 25
 flags = PackedStringArray("contact", "protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_8j21f")]([SubResource("Resource_eujat")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 120
-max_move_power = 110
 pending_callbacks = PackedStringArray()
 id = &"heartstamp"
 name = "Heart Stamp"
 num = 531
-gen = 5
 is_nonstandard = "Past"
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

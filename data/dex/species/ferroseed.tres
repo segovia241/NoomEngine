@@ -25,18 +25,13 @@ abilities = Dictionary[String, ExtResource("1_3uo22")]({
 weight_kg = 18.8
 height_m = 0.6
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass", "Mineral")
 tags = PackedStringArray()
-base_species = "Ferroseed"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Ferrothorn")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("8E", "7E", "6E"),
 &"assurance": PackedStringArray("8M"),
@@ -103,8 +98,8 @@ pending_callbacks = PackedStringArray()
 id = &"ferroseed"
 name = "Ferroseed"
 num = 597
-gen = 5
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

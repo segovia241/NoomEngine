@@ -35,13 +35,14 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Pyroar"
 other_formes = PackedStringArray("Pyroar-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Litleo"
 evos = PackedStringArray()
 evo_level = 35
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"attract": PackedStringArray("7M", "6M"),
@@ -114,8 +115,31 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"willowisp": PackedStringArray("9M", "7M", "6M"),
 &"workup": PackedStringArray("9L1", "7M", "7L1", "6L8")
 })
+learnset_data = {
+"encounters": [{
+"generation": 6.0,
+"level": 30.0
+}],
+"eventData": [{
+"abilities": ["unnerve"],
+"gender": "M",
+"generation": 6.0,
+"level": 49.0,
+"moves": ["hypervoice", "fireblast", "darkpulse"],
+"perfectIVs": 2.0,
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"pyroar"
 name = "Pyroar"
 num = 668
-gen = 6
+extra = {
+"formeOrder": ["Pyroar", "Pyroar-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

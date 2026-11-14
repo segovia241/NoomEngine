@@ -32,14 +32,15 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Leafeon"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Eevee"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Leaf Stone"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -131,8 +132,34 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("7T", "6T", "5T", "4T"),
 &"xscissor": PackedStringArray("9M", "8M", "7M", "6M", "5M", "4M")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 10.0,
+"moves": ["tailwhip", "tackle", "helpinghand", "sandattack"]
+}, {
+"generation": 6.0,
+"level": 10.0,
+"moves": ["celebrate", "tailwhip", "sandattack", "razorleaf"],
+"pokeball": "cherishball"
+}, {
+"gender": "F",
+"generation": 7.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["leafblade", "swordsdance", "sunnyday", "synthesis"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"leafeon"
 name = "Leafeon"
 num = 470
-gen = 4
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dwct2i8exc7pe"]
+[gd_resource type="Resource" format=3 uid="uid://dwct2i8exc7pe"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_lrswv"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_td2xi"]
+[ext_resource type="Script" uid="uid://d36g7px0cdwi5" path="res://addons/nova_battle/dex/abilities/vesselofruin.gd" id="2_td2xi"]
 
 [resource]
 script = ExtResource("2_td2xi")
 rating = 4.5
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onAnyModifySpA", "onStart")
+pending_callbacks = PackedStringArray()
 id = &"vesselofruin"
 name = "Vessel of Ruin"
 num = 284
-gen = 9
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

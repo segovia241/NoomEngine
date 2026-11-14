@@ -28,20 +28,17 @@ abilities = Dictionary[String, ExtResource("1_6ujew")]({
 weight_kg = 14.2
 height_m = 0.7
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Gumshoos"
 other_formes = PackedStringArray("Gumshoos-Totem")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Yungoos"
 evos = PackedStringArray()
 evo_level = 20
 evo_condition = "during the day"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("7M"),
 &"bide": PackedStringArray("7L16"),
@@ -124,8 +121,21 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("9L43", "7L47"),
 &"zenheadbutt": PackedStringArray("9M", "7T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 7.0,
+"level": 17.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"gumshoos"
 name = "Gumshoos"
 num = 735
-gen = 7
+extra = {
+"formeOrder": ["Gumshoos", "Gumshoos-Totem"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evoCondition", "eggGroups", "otherFormes", "formeOrder")

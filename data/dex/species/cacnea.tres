@@ -26,18 +26,12 @@ abilities = Dictionary[String, ExtResource("1_2ytmt")]({
 weight_kg = 51.3
 height_m = 0.4
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass", "Human-Like")
 tags = PackedStringArray()
-base_species = "Cacnea"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Cacturne")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L4", "7L4", "6L4", "5L5", "5D", "4L5", "3L5", "3S0"),
 &"acid": PackedStringArray("9E", "7E", "6E", "5E", "4E", "3E"),
@@ -143,11 +137,22 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("9M", "7M", "6M", "5M"),
 &"worryseed": PackedStringArray("7T", "7E", "6T", "6E", "5T", "5E", "4T")
 })
+learnset_data = {
+"eventData": [{
+"emeraldEventEgg": true,
+"generation": 3.0,
+"level": 5.0,
+"moves": ["poisonsting", "leer", "absorb", "encore"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"cacnea"
 name = "Cacnea"
 num = 331
-gen = 3
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

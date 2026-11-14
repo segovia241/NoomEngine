@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_4a15i")]({
 weight_kg = 3.0
 height_m = 0.8
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Fairy", "Grass")
 tags = PackedStringArray()
-base_species = "Jumpluff"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Skiploom"
 evos = PackedStringArray()
 evo_level = 27
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "7L1"),
 &"acrobatics": PackedStringArray("9M", "9L30", "7M", "7L34", "6M", "6L34", "5M", "5L34"),
@@ -123,8 +120,21 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uturn": PackedStringArray("9M", "9L39", "7M", "7L49", "6M", "6L49", "5M", "5L49", "4M", "4L36"),
 &"worryseed": PackedStringArray("7T", "7L54", "6T", "6L54", "5T", "5L54", "4T", "4L40")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 27.0,
+"moves": ["falseswipe", "sleeppowder", "bulletseed", "leechseed"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"jumpluff"
 name = "Jumpluff"
 num = 189
-gen = 2
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

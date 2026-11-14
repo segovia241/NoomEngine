@@ -28,19 +28,16 @@ weight_kg = 38.5
 height_m = 1.2
 color = "Yellow"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Vespiquen"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Combee"
 evos = PackedStringArray()
 evo_level = 21
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
@@ -140,4 +137,8 @@ pending_callbacks = PackedStringArray()
 id = &"vespiquen"
 name = "Vespiquen"
 num = 416
-gen = 4
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

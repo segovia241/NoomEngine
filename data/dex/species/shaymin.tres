@@ -25,18 +25,15 @@ weight_kg = 2.1
 height_m = 0.2
 color = "Green"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Mythical")
-base_species = "Shaymin"
 base_forme = "Land"
 other_formes = PackedStringArray("Shaymin-Sky")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aircutter": PackedStringArray("9M", "4T"),
 &"airslash": PackedStringArray("9M", "9L64", "7L64", "6L64", "6S3", "5L64", "4L64"),
@@ -111,8 +108,60 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("9L55", "7T", "7L55", "6T", "6L55", "5T", "5L55", "4T", "4L55"),
 &"zenheadbutt": PackedStringArray("9M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 4.0,
+"level": 50.0,
+"moves": ["seedflare", "aromatherapy", "substitute", "energyball"],
+"pokeball": "cherishball"
+}, {
+"generation": 4.0,
+"level": 30.0,
+"moves": ["growth", "magicalleaf", "leechseed", "synthesis"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 50.0,
+"moves": ["seedflare", "leechseed", "synthesis", "sweetscent"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 15.0,
+"moves": ["growth", "magicalleaf", "seedflare", "airslash"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["seedflare", "aromatherapy", "substitute", "energyball"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 20.0,
+"moves": ["return", "growth", "seedflare", "celebrate"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 30.0,
+"moves": ["growth", "magicalleaf", "leechseed", "synthesis"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["seedflare", "energyball", "airslash", "earthpower"],
+"source": "gen8legends"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"shaymin"
 name = "Shaymin"
 num = 492
-gen = 4
+extra = {
+"formeOrder": ["Shaymin", "Shaymin-Sky"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags", "otherFormes", "formeOrder")

@@ -26,17 +26,13 @@ weight_kg = 168.0
 height_m = 1.0
 color = "Yellow"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Lunatone"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M", "7M", "6M", "5M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -133,12 +129,29 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("8M"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 10.0,
+"moves": ["tackle", "harden", "confusion"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 25.0,
+"moves": ["batonpass", "psychic", "raindance", "rocktomb"]
+}, {
+"generation": 7.0,
+"level": 30.0,
+"moves": ["cosmicpower", "hiddenpower", "moonblast", "powergem"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"lunatone"
 name = "Lunatone"
 num = 337
-gen = 3
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

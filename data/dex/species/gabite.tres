@@ -27,20 +27,14 @@ abilities = Dictionary[String, ExtResource("1_ctw0x")]({
 weight_kg = 56.0
 height_m = 1.4
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster", "Dragon")
 tags = PackedStringArray()
-base_species = "Gabite"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Gible"
 evos = PackedStringArray("Garchomp")
 evo_level = 24
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
@@ -128,4 +122,8 @@ pending_callbacks = PackedStringArray()
 id = &"gabite"
 name = "Gabite"
 num = 444
-gen = 4
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

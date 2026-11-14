@@ -29,18 +29,13 @@ abilities = Dictionary[String, ExtResource("1_i8et1")]({
 weight_kg = 2.1
 height_m = 0.5
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Murkrow"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Honchkrow")
-nfe = true
+tier = "NFE"
+doubles_tier = "DUU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
@@ -139,11 +134,22 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlwind": PackedStringArray("9E", "7E", "7V", "6E", "5E", "4E", "3E"),
 &"wingattack": PackedStringArray("9L15", "7L15", "7E", "7V", "6L15", "6E", "5L15", "5E", "4L15", "4E", "3E")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["insomnia"],
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["peck", "astonish"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"murkrow"
 name = "Murkrow"
 num = 198
-gen = 2
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

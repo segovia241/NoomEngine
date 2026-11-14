@@ -29,19 +29,15 @@ abilities = Dictionary[String, ExtResource("1_mav38")]({
 weight_kg = 360.0
 height_m = 2.1
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster")
 tags = PackedStringArray()
-base_species = "Aggron"
 other_formes = PackedStringArray("Aggron-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Lairon"
 evos = PackedStringArray()
 evo_level = 42
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"ancientpower": PackedStringArray("4T"),
@@ -166,9 +162,36 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("7T", "6T", "4M", "3M"),
 &"whirlpool": PackedStringArray("8M", "4M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 100.0,
+"moves": ["irontail", "protect", "metalsound", "doubleedge"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 50.0,
+"moves": ["takedown", "irontail", "protect", "metalsound"],
+"pokeball": "pokeball"
+}, {
+"abilities": ["rockhead"],
+"generation": 6.0,
+"level": 50.0,
+"moves": ["ironhead", "earthquake", "headsmash", "rockslide"],
+"nature": "Brave",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"aggron"
 name = "Aggron"
 num = 306
-gen = 3
 is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Aggron", "Aggron-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

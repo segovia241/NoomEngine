@@ -28,19 +28,16 @@ abilities = Dictionary[String, ExtResource("1_fmcw2")]({
 weight_kg = 65.0
 height_m = 3.5
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Dragon")
 tags = PackedStringArray()
-base_species = "Arbok"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Ekans"
 evos = PackedStringArray()
 evo_level = 22
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("9L20", "8V", "7L20", "7V", "6L20", "5L20", "4L20", "3L38"),
 &"acidspray": PackedStringArray("9M", "9L32", "7L32", "6L32", "5L32"),
@@ -143,8 +140,26 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("9M", "7M", "6M", "5M"),
 &"wrap": PackedStringArray("9L1", "8V", "7L1", "7V", "6L1", "5L1", "4L1", "3L1")
 })
+learnset_data = {
+"encounters": [{
+"generation": 2.0,
+"level": 10.0
+}, {
+"generation": 4.0,
+"level": 10.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 33.0,
+"moves": ["refresh", "sludgebomb", "glare", "bite"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"arbok"
 name = "Arbok"
 num = 24
-gen = 1
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

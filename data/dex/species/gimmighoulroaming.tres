@@ -25,21 +25,19 @@ weight_kg = 0.1
 height_m = 0.1
 color = "Gray"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
 base_species = "Gimmighoul"
 forme = "Roaming"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Gholdengo")
-nfe = true
+tier = "LC"
 pending_callbacks = PackedStringArray()
 id = &"gimmighoulroaming"
 name = "Gimmighoul-Roaming"
 num = 999
-gen = 9
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

@@ -26,18 +26,13 @@ abilities = Dictionary[String, ExtResource("1_5fcv0")]({
 weight_kg = 0.5
 height_m = 0.2
 color = "Pink"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Fairy")
 tags = PackedStringArray()
-base_species = "Spritzee"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Aromatisse")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("8E", "7T", "6T"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -107,8 +102,9 @@ pending_callbacks = PackedStringArray()
 id = &"spritzee"
 name = "Spritzee"
 num = 682
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

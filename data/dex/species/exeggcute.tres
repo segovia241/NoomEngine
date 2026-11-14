@@ -27,18 +27,12 @@ abilities = Dictionary[String, ExtResource("1_bnl51")]({
 weight_kg = 2.5
 height_m = 0.4
 color = "Pink"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Exeggcute"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Exeggutor", "Exeggutor-Alola")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1"),
 &"ancientpower": PackedStringArray("9E", "8E", "7E", "7V", "6E", "5E", "4T", "4E", "3E"),
@@ -131,11 +125,25 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("9L50", "8L50", "7T", "7L33", "6T", "6L33", "5T", "5L33", "4T", "4L33"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 20.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 5.0,
+"moves": ["sweetscent", "wish"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"exeggcute"
 name = "Exeggcute"
 num = 102
-gen = 1
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

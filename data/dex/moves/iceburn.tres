@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://d1xarpid3382p"]
+[gd_resource type="Resource" format=3 uid="uid://d1xarpid3382p"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_t2smb"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_coh6l"]
+[ext_resource type="Script" uid="uid://dv5e3lem7elle" path="res://addons/nova_battle/dex/moves/iceburn.gd" id="2_coh6l"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_vqgty"]
 [ext_resource type="Resource" uid="uid://dat4geo2ajbv8" path="res://data/dex/types/ice.tres" id="4_pbjnh"]
 
@@ -18,14 +18,20 @@ base_power = 140
 accuracy = 90
 flags = PackedStringArray("charge", "protect", "mirror", "nosleeptalk", "failinstruct")
 secondaries = Array[ExtResource("3_vqgty")]([SubResource("Resource_k1l5s")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 200
-max_move_power = 140
-pending_callbacks = PackedStringArray("onTryMove")
+pending_callbacks = PackedStringArray()
 id = &"iceburn"
 name = "Ice Burn"
 num = 554
-gen = 5
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("charge", "protect", "mirror", "nosleeptalk", "failinstruct"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

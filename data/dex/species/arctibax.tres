@@ -27,20 +27,14 @@ abilities = Dictionary[String, ExtResource("1_ijchg")]({
 weight_kg = 30.0
 height_m = 0.8
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Dragon", "Mineral")
 tags = PackedStringArray()
-base_species = "Arctibax"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Frigibax"
 evos = PackedStringArray("Baxcalibur")
 evo_level = 35
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"avalanche": PackedStringArray("9M"),
@@ -83,4 +77,8 @@ pending_callbacks = PackedStringArray()
 id = &"arctibax"
 name = "Arctibax"
 num = 997
-gen = 9
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

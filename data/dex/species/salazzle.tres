@@ -28,19 +28,16 @@ weight_kg = 22.2
 height_m = 1.2
 color = "Black"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Monster", "Dragon")
 tags = PackedStringArray()
-base_species = "Salazzle"
 other_formes = PackedStringArray("Salazzle-Totem")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Salandit"
 evos = PackedStringArray()
 evo_level = 33
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"acrobatics": PackedStringArray("9M", "8M", "7M"),
@@ -136,8 +133,27 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("9M", "9L37", "8M", "8L37", "7M", "7L39"),
 &"willowisp": PackedStringArray("9M", "8M", "7M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 7.0,
+"level": 16.0
+}],
+"eventData": [{
+"generation": 7.0,
+"level": 50.0,
+"moves": ["fakeout", "toxic", "sludgebomb", "flamethrower"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"salazzle"
 name = "Salazzle"
 num = 758
-gen = 7
+extra = {
+"formeOrder": ["Salazzle", "Salazzle-Totem"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

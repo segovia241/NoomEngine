@@ -15,3 +15,7 @@ id = &"moonstone"
 name = "Moon Stone"
 num = 81
 gen = 1
+extra = {
+"spritenum": 295.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

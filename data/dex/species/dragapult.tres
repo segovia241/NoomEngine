@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_5g231")]({
 weight_kg = 50.0
 height_m = 3.0
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous", "Dragon")
 tags = PackedStringArray()
-base_species = "Dragapult"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Drakloak"
 evos = PackedStringArray()
 evo_level = 60
+tier = "OU"
+doubles_tier = "DUU"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M"),
 &"agility": PackedStringArray("9M", "9L24", "8M", "8L24"),
@@ -114,8 +111,24 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uturn": PackedStringArray("9M", "9L36", "9S0", "8M", "8L36"),
 &"willowisp": PackedStringArray("9M", "8M")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["clearbody"],
+"gender": "M",
+"generation": 9.0,
+"level": 50.0,
+"moves": ["dragondarts", "phantomforce", "uturn", "terablast"],
+"nature": "Jolly",
+"perfectIVs": 6.0,
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"dragapult"
 name = "Dragapult"
 num = 887
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

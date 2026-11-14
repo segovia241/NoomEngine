@@ -32,12 +32,10 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Monster", "Dragon")
 tags = PackedStringArray()
-base_species = "Charmander"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Charmeleon")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M", "5S6"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -150,11 +148,80 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wingattack": PackedStringArray("8E"),
 &"workup": PackedStringArray("8M", "7M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 5.0
+}],
+"eventData": [{
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["scratch", "growl", "ember"],
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 40.0,
+"moves": ["return", "hiddenpower", "quickattack", "howl"],
+"nature": "Mild",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 40.0,
+"moves": ["return", "hiddenpower", "quickattack", "howl"],
+"nature": "Naive",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 40.0,
+"moves": ["return", "hiddenpower", "quickattack", "howl"],
+"nature": "Naughty",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 10.0,
+"moves": ["scratch", "growl", "ember", "smokescreen"]
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 40.0,
+"moves": ["return", "hiddenpower", "quickattack", "howl"],
+"nature": "Hardy",
+"pokeball": "cherishball"
+}, {
+"generation": 5.0,
+"ivs": {
+"spe": 31.0
+},
+"level": 1.0,
+"moves": ["falseswipe", "block", "blastburn", "acrobatics"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"level": 5.0,
+"moves": ["growl", "ember", "smokescreen", "dragonrage"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 5.0,
+"moves": ["scratch", "growl", "celebrate"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"charmander"
 name = "Charmander"
 num = 4
-gen = 1
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

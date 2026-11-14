@@ -33,12 +33,11 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Monster", "Dragon")
 tags = PackedStringArray()
-base_species = "Tyrunt"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Tyrantrum")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M"),
 &"ancientpower": PackedStringArray("8L8", "7L26", "6L26"),
@@ -116,12 +115,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"toxic": PackedStringArray("7M", "6M"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 6.0,
+"isHidden": true,
+"level": 10.0,
+"moves": ["tailwhip", "tackle", "roar", "stomp"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"tyrunt"
 name = "Tyrunt"
 num = 696
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

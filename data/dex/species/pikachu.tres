@@ -26,21 +26,17 @@ abilities = Dictionary[String, ExtResource("1_alg78")]({
 weight_kg = 6.0
 height_m = 0.4
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Fairy")
 tags = PackedStringArray()
-base_species = "Pikachu"
 other_formes = PackedStringArray("Pikachu-Cosplay", "Pikachu-Rock-Star", "Pikachu-Belle", "Pikachu-Pop-Star", "Pikachu-PhD", "Pikachu-Libre", "Pikachu-Original", "Pikachu-Hoenn", "Pikachu-Sinnoh", "Pikachu-Unova", "Pikachu-Kalos", "Pikachu-Alola", "Pikachu-Partner", "Pikachu-Starter", "Pikachu-World")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Volt Crash"
 prevo = "Pichu"
 evos = PackedStringArray("Raichu", "Raichu-Alola")
 evo_type = "levelFriendship"
-nfe = true
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L24", "8M", "8L24", "8V", "7L45", "7V", "6L37", "6S41", "5L37", "4L34", "3L33", "3S0", "3S8"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -164,8 +160,379 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("4S19"),
 &"zapcannon": PackedStringArray("7V")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 3.0
+}, {
+"generation": 2.0,
+"level": 4.0
+}, {
+"generation": 3.0,
+"level": 3.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 50.0,
+"moves": ["thunderbolt", "agility", "thunder", "lightscreen"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 10.0,
+"moves": ["thundershock", "growl", "tailwhip", "thunderwave"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 10.0,
+"moves": ["fly", "tailwhip", "growl", "thunderwave"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 5.0,
+"moves": ["surf", "growl", "tailwhip", "thunderwave"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 10.0,
+"moves": ["fly", "growl", "tailwhip", "thunderwave"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 10.0,
+"moves": ["thundershock", "growl", "thunderwave", "surf"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 70.0,
+"moves": ["thunderbolt", "thunder", "lightscreen", "fly"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 70.0,
+"moves": ["thunderbolt", "thunder", "lightscreen", "surf"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 70.0,
+"moves": ["thunderbolt", "thunder", "lightscreen", "agility"],
+"pokeball": "pokeball"
+}, {
+"gender": "F",
+"generation": 4.0,
+"level": 10.0,
+"moves": ["surf", "volttackle", "tailwhip", "thunderwave"],
+"nature": "Hardy",
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["thundershock", "growl", "tailwhip", "thunderwave"],
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 50.0,
+"moves": ["surf", "thunderbolt", "lightscreen", "quickattack"],
+"nature": "Hardy",
+"pokeball": "cherishball"
+}, {
+"gender": "F",
+"generation": 4.0,
+"level": 20.0,
+"moves": ["present", "quickattack", "thundershock", "tailwhip"],
+"nature": "Bashful",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 20.0,
+"moves": ["grassknot", "thunderbolt", "flash", "doubleteam"],
+"nature": "Jolly",
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 40.0,
+"moves": ["surf", "thunder", "protect"],
+"nature": "Modest",
+"pokeball": "cherishball"
+}, {
+"gender": "F",
+"generation": 4.0,
+"level": 20.0,
+"moves": ["quickattack", "thundershock", "tailwhip", "present"],
+"nature": "Bashful",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 40.0,
+"moves": ["surf", "thunder", "protect"],
+"nature": "Mild",
+"pokeball": "cherishball"
+}, {
+"gender": "F",
+"generation": 4.0,
+"level": 20.0,
+"moves": ["present", "quickattack", "thunderwave", "tailwhip"],
+"nature": "Bashful",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 30.0,
+"moves": ["lastresort", "present", "thunderbolt", "quickattack"],
+"nature": "Naughty",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 50.0,
+"moves": ["rest", "sleeptalk", "yawn", "snore"],
+"nature": "Relaxed",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 20.0,
+"moves": ["present", "quickattack", "thundershock", "tailwhip"],
+"nature": "Docile",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 50.0,
+"moves": ["volttackle", "irontail", "quickattack", "thunderbolt"],
+"nature": "Naughty",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 20.0,
+"moves": ["present", "quickattack", "thundershock", "tailwhip"],
+"nature": "Bashful",
+"pokeball": "cherishball"
+}, {
+"gender": "F",
+"generation": 5.0,
+"isHidden": true,
+"level": 30.0,
+"moves": ["sing", "teeterdance", "encore", "electroball"],
+"pokeball": "cherishball"
+}, {
+"generation": 5.0,
+"level": 50.0,
+"moves": ["fly", "irontail", "electroball", "quickattack"],
+"pokeball": "cherishball"
+}, {
+"gender": "F",
+"generation": 5.0,
+"level": 100.0,
+"moves": ["thunder", "volttackle", "grassknot", "quickattack"],
+"pokeball": "cherishball",
+"shiny": 1.0
+}, {
+"gender": "F",
+"generation": 5.0,
+"level": 50.0,
+"moves": ["extremespeed", "thunderbolt", "grassknot", "brickbreak"],
+"pokeball": "cherishball",
+"shiny": 1.0
+}, {
+"gender": "F",
+"generation": 5.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["fly", "thunderbolt", "grassknot", "protect"],
+"nature": "Timid",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 10.0,
+"moves": ["thundershock", "tailwhip", "thunderwave", "headbutt"]
+}, {
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 100.0,
+"moves": ["volttackle", "quickattack", "feint", "voltswitch"],
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 5.0,
+"level": 50.0,
+"moves": ["thunderbolt", "quickattack", "irontail", "electroball"],
+"nature": "Brave",
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 10.0,
+"moves": ["celebrate", "growl", "playnice", "quickattack"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 22.0,
+"moves": ["quickattack", "electroball", "doubleteam", "megakick"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 10.0,
+"moves": ["thunderbolt", "quickattack", "surf", "holdhands"],
+"pokeball": "cherishball"
+}, {
+"gender": "F",
+"generation": 6.0,
+"level": 10.0,
+"moves": ["thunderbolt", "quickattack", "heartstamp", "holdhands"],
+"pokeball": "healball"
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 36.0,
+"moves": ["thunder", "substitute", "playnice", "holdhands"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"gender": "F",
+"generation": 6.0,
+"level": 10.0,
+"moves": ["playnice", "charm", "nuzzle", "sweetkiss"],
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 6.0,
+"level": 50.0,
+"moves": ["thunderbolt", "quickattack", "irontail", "electroball"],
+"nature": "Naughty",
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 10.0,
+"moves": ["teeterdance", "playnice", "tailwhip", "nuzzle"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 10.0,
+"moves": ["fakeout", "encore", "volttackle", "endeavor"],
+"perfectIVs": 2.0,
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 99.0,
+"moves": ["happyhour", "playnice", "holdhands", "flash"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 10.0,
+"moves": ["fly", "surf", "agility", "celebrate"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 10.0,
+"moves": ["bestow", "holdhands", "return", "playnice"],
+"pokeball": "healball"
+}, {
+"generation": 7.0,
+"level": 10.0,
+"moves": ["celebrate", "growl", "playnice", "quickattack"],
+"nature": "Jolly",
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 10.0,
+"moves": ["bestow", "holdhands", "return", "playnice"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 10.0,
+"moves": ["holdhands", "playnice", "teeterdance", "happyhour"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 10.0,
+"moves": ["growl", "quickattack", "thundershock", "happyhour"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 40.0,
+"moves": ["nuzzle", "discharge", "slam", "surf"],
+"perfectIVs": 3.0,
+"pokeball": "pokeball",
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 5.0,
+"moves": ["celebrate", "sweetscent", "counter", "refresh"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 10.0,
+"moves": ["fly", "surf", "thunderbolt", "quickattack"],
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 8.0,
+"level": 5.0,
+"moves": ["celebrate", "playnice", "thundershock", "quickattack"],
+"nature": "Serious",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 8.0,
+"level": 21.0,
+"moves": ["thunderbolt", "swift", "wish", "celebrate"],
+"nature": "Brave",
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"isHidden": true,
+"level": 25.0,
+"moves": ["sing", "encore", "celebrate", "electroball"],
+"pokeball": "cherishball"
+}, {
+"generation": 9.0,
+"level": 5.0,
+"moves": ["fly", "tailwhip", "thundershock", "quickattack"],
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 9.0,
+"isHidden": true,
+"level": 100.0,
+"moves": ["thunder", "surf", "playrough", "irontail"],
+"nature": "Quiet",
+"perfectIVs": 6.0,
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 9.0,
+"ivs": {
+"atk": 25.0,
+"def": 25.0,
+"hp": 25.0,
+"spa": 25.0,
+"spd": 25.0,
+"spe": 25.0
+},
+"level": 25.0,
+"moves": ["celebrate", "playnice", "present", "thunderbolt"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"pikachu"
 name = "Pikachu"
 num = 25
-gen = 1
+extra = {
+"formeOrder": ["Pikachu", "Pikachu-Original", "Pikachu-Hoenn", "Pikachu-Sinnoh", "Pikachu-Unova", "Pikachu-Kalos", "Pikachu-Alola", "Pikachu-Partner", "Pikachu-Starter", "Pikachu-World", "Pikachu-Rock-Star", "Pikachu-Belle", "Pikachu-Pop-Star", "Pikachu-PhD", "Pikachu-Libre", "Pikachu-Cosplay"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evos", "eggGroups", "otherFormes", "formeOrder", "canGigantamax")

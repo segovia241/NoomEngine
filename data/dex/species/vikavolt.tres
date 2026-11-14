@@ -25,20 +25,17 @@ abilities = Dictionary[String, ExtResource("1_vv0c5")]({
 weight_kg = 45.0
 height_m = 1.5
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Vikavolt"
 other_formes = PackedStringArray("Vikavolt-Totem")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Charjabug"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Thunder Stone"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "7L19"),
 &"agility": PackedStringArray("9M", "9L57", "8M", "8L57", "7L49"),
@@ -119,4 +116,10 @@ pending_callbacks = PackedStringArray()
 id = &"vikavolt"
 name = "Vikavolt"
 num = 738
-gen = 7
+extra = {
+"formeOrder": ["Vikavolt", "Vikavolt-Totem"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "otherFormes", "formeOrder")

@@ -25,18 +25,13 @@ abilities = Dictionary[String, ExtResource("1_eaxsa")]({
 weight_kg = 12.0
 height_m = 0.5
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug", "Water 3")
 tags = PackedStringArray()
-base_species = "Wimpod"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Golisopod")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquajet": PackedStringArray("8E", "7E"),
 &"assurance": PackedStringArray("8M"),
@@ -81,8 +76,8 @@ pending_callbacks = PackedStringArray()
 id = &"wimpod"
 name = "Wimpod"
 num = 767
-gen = 7
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cgf5so82ky01p"]
+[gd_resource type="Resource" format=3 uid="uid://cgf5so82ky01p"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_2kxwq"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_i2rs8"]
+[ext_resource type="Script" uid="uid://bbotpy7vap5om" path="res://addons/nova_battle/dex/moves/metalburst.gd" id="2_i2rs8"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_m07bu"]
 [ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="4_niv3u"]
 
@@ -16,10 +16,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 100
-pending_callbacks = PackedStringArray("damageCallback", "onModifyTarget", "onTry")
+pending_callbacks = PackedStringArray()
 id = &"metalburst"
 name = "Metal Burst"
 num = 368
-gen = 4
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "failmefirst")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

@@ -14,14 +14,18 @@ flags = PackedStringArray("contact", "protect", "mirror", "punch")
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
-multihit = PackedInt32Array(3, 3)
+multihit = PackedInt32Array(3)
 z_move_power = 140
+has_z_move_data = true
 max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"surgingstrikes"
 name = "Surging Strikes"
 num = 818
-gen = 8
 extra = {
 "willCrit": true
 }
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "punch")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "willCrit", "multihit", "target", "type", "zMove", "maxMove")

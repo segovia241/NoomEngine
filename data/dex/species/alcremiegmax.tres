@@ -26,26 +26,25 @@ abilities = Dictionary[String, ExtResource("1_46kxj")]({
 height_m = 30.0
 color = "Yellow"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Fairy", "Amorphous")
 tags = PackedStringArray()
 base_species = "Alcremie"
 forme = "Gmax"
 other_formes = PackedStringArray()
 changes_from = "Alcremie"
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"alcremiegmax"
 name = "Alcremie-Gmax"
 num = 869
-gen = 8
 is_nonstandard = "Past"
 extra = {
-"canHatch": true,
 "placeholderFor": "Alcremie"
 }
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

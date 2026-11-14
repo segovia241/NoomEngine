@@ -32,12 +32,10 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Fuecoco"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Crocalor")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"belch": PackedStringArray("9E"),
 &"bite": PackedStringArray("9L12"),
@@ -85,11 +83,31 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("9L17"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 9.0,
+"ivs": {
+"atk": 20.0,
+"def": 20.0,
+"hp": 30.0,
+"spa": 20.0,
+"spd": 20.0,
+"spe": 20.0
+},
+"level": 5.0,
+"moves": ["tackle", "ember"],
+"nature": "Hardy",
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"fuecoco"
 name = "Fuecoco"
 num = 909
-gen = 9
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

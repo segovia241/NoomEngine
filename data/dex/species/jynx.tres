@@ -30,19 +30,15 @@ weight_kg = 40.6
 height_m = 1.4
 color = "Red"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Jynx"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Smoochum"
 evos = PackedStringArray()
 evo_level = 30
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -166,9 +162,42 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wringout": PackedStringArray("7L49", "6L49", "5L49", "4L44"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 15.0
+}, {
+"generation": 2.0,
+"level": 10.0
+}, {
+"abilities": ["oblivious"],
+"generation": 3.0,
+"ivs": {
+"atk": 17.0,
+"def": 18.0,
+"hp": 18.0,
+"spa": 22.0,
+"spd": 25.0,
+"spe": 21.0
+},
+"level": 20.0,
+"nature": "Mild",
+"pokeball": "pokeball"
+}, {
+"generation": 4.0,
+"level": 22.0
+}, {
+"generation": 7.0,
+"level": 9.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"jynx"
 name = "Jynx"
 num = 124
-gen = 1
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

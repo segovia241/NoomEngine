@@ -15,3 +15,7 @@ id = &"starsweet"
 name = "Star Sweet"
 num = 1114
 gen = 8
+extra = {
+"spritenum": 709.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

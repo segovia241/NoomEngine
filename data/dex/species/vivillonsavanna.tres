@@ -1,50 +1,24 @@
 [gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cuhgi7p61gmtt"]
 
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_72alg"]
-[ext_resource type="Resource" uid="uid://x8h6rkwurdrc" path="res://data/dex/abilities/shielddust.tres" id="2_xdwjc"]
-[ext_resource type="Resource" uid="uid://c7e8fn7qhqy2s" path="res://data/dex/abilities/compoundeyes.tres" id="3_10dpg"]
-[ext_resource type="Resource" uid="uid://cixk04gsqf6x2" path="res://data/dex/abilities/friendguard.tres" id="4_1lv1c"]
-[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_gdn0e"]
-[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_jyw7s"]
-[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_ddbve"]
-[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="8_vmvw7"]
-[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="9_un5s0"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_h3map"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="2_s28m8"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="3_gc3r2"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="4_87am1"]
 
 [resource]
-script = ExtResource("6_jyw7s")
-types = Array[ExtResource("7_ddbve")]([ExtResource("8_vmvw7"), ExtResource("9_un5s0")])
-base_stats = Dictionary[String, int]({
-"atk": 52,
-"def": 50,
-"hp": 80,
-"spa": 90,
-"spd": 50,
-"spe": 89
-})
-abilities = Dictionary[String, ExtResource("1_72alg")]({
-"0": ExtResource("2_xdwjc"),
-"1": ExtResource("3_10dpg"),
-"H": ExtResource("4_1lv1c")
-})
-weight_kg = 17.0
-height_m = 1.2
+script = ExtResource("3_gc3r2")
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
-egg_groups = PackedStringArray("Bug")
+egg_groups = PackedStringArray()
 tags = PackedStringArray()
 base_species = "Vivillon"
 forme = "Savanna"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
-prevo = "Spewpa"
 evos = PackedStringArray()
-evo_level = 12
 pending_callbacks = PackedStringArray()
 id = &"vivillonsavanna"
 name = "Vivillon-Savanna"
-num = 666
-gen = 6
+extra = {
+"isCosmeticForme": true
+}
+raw_keys = PackedStringArray("isCosmeticForme", "name", "baseSpecies", "forme", "color")

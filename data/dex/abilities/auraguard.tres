@@ -1,15 +1,15 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://btxdpnvew4ppk"]
+[gd_resource type="Resource" format=3 uid="uid://btxdpnvew4ppk"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_pthwe"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_tvvv1"]
+[ext_resource type="Script" uid="uid://cpm2b2wp2h12i" path="res://addons/nova_battle/dex/abilities/auraguard.gd" id="2_tvvv1"]
 
 [resource]
 script = ExtResource("2_tvvv1")
 rating = 3.5
 flags = PackedStringArray("breakable")
-pending_callbacks = PackedStringArray("onSourceModifyDamage")
+pending_callbacks = PackedStringArray()
 id = &"auraguard"
 name = "Aura Guard"
 num = 319
-gen = 9
 is_nonstandard = "Future"
+raw_keys = PackedStringArray("isNonstandard", "flags", "name", "rating", "num")

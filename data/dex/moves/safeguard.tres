@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cpw7y1a4wpms0"]
+[gd_resource type="Resource" format=3 uid="uid://cpw7y1a4wpms0"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0nlop"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_o31pe"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_di38h"]
+[ext_resource type="Script" uid="uid://osp6k6bxbu3t" path="res://addons/nova_battle/dex/moves/safeguard.gd" id="3_di38h"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_pes2u"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_841qj"]
 
@@ -13,7 +13,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onSideResidualOrder": 26,
 &"onSideResidualSubOrder": 3
 })
-pending_callbacks = PackedStringArray("durationCallback", "onSetStatus", "onSideEnd", "onSideStart", "onTryAddVolatile")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onSideResidualOrder", "onSideResidualSubOrder")
 
 [resource]
 script = ExtResource("3_di38h")
@@ -32,11 +33,16 @@ condition = SubResource("Resource_bfqwp")
 z_move_boosts = Dictionary[String, int]({
 "spe": 1
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"safeguard"
 name = "Safeguard"
 num = 219
-gen = 2
 extra = {
-"ignoreImmunity": true
+"contestType": "Beautiful"
 }
+key_order = {
+"condition": PackedStringArray("duration", "onSideResidualOrder", "onSideResidualSubOrder"),
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "sideCondition", "condition", "target", "type", "zMove", "contestType")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ta3jepeaosou"]
+[gd_resource type="Resource" format=3 uid="uid://ta3jepeaosou"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_jltww"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_4rv6n"]
+[ext_resource type="Script" uid="uid://bhqiqn7cyoq5i" path="res://addons/nova_battle/dex/moves/defog.gd" id="2_4rv6n"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_isof8"]
 [ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="4_1pgtr"]
 
@@ -19,11 +19,15 @@ multihit = PackedInt32Array()
 z_move_boosts = Dictionary[String, int]({
 "accuracy": 1
 })
-pending_callbacks = PackedStringArray("onHit")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"defog"
 name = "Defog"
 num = 432
-gen = 4
 extra = {
-"ignoreImmunity": true
+"contestType": "Cool"
 }
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "bypasssub", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

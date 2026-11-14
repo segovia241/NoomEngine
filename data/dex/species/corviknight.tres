@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_tfikw")]({
 weight_kg = 75.0
 height_m = 2.2
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Corviknight"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Wind Rage"
 prevo = "Corvisquire"
 evos = PackedStringArray()
 evo_level = 38
+tier = "OU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"agility": PackedStringArray("9M", "8M"),
@@ -112,4 +109,8 @@ pending_callbacks = PackedStringArray()
 id = &"corviknight"
 name = "Corviknight"
 num = 823
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "canGigantamax")

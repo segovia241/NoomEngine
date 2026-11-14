@@ -33,13 +33,14 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Emboar"
 other_formes = PackedStringArray("Emboar-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Pignite"
 evos = PackedStringArray()
 evo_level = 36
+tier = "ZUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"armthrust": PackedStringArray("9L1", "7L1", "6L17", "5L17"),
 &"assurance": PackedStringArray("9L38", "7L38", "6L38", "5L38"),
@@ -142,8 +143,31 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("7M", "5M"),
 &"zenheadbutt": PackedStringArray("9M", "7T", "6T")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 5.0,
+"level": 100.0,
+"moves": ["flareblitz", "hammerarm", "wildcharge", "headsmash"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["flareblitz", "holdback", "headsmash", "takedown"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"emboar"
 name = "Emboar"
 num = 500
-gen = 5
+extra = {
+"formeOrder": ["Emboar", "Emboar-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

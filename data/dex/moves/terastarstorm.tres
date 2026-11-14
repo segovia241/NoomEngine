@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cp2tsf3i0qlr1"]
+[gd_resource type="Resource" format=3 uid="uid://cp2tsf3i0qlr1"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4voxg"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_8bc37"]
+[ext_resource type="Script" uid="uid://rlab5rpahcrh" path="res://addons/nova_battle/dex/moves/terastarstorm.gd" id="2_8bc37"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_faql5"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_t6v3p"]
 
@@ -15,10 +15,11 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 190
-max_move_power = 140
-pending_callbacks = PackedStringArray("onModifyMove", "onModifyType")
+pending_callbacks = PackedStringArray()
 id = &"terastarstorm"
 name = "Tera Starstorm"
 num = 906
-gen = 9
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "noassist", "failcopycat", "failmimic", "nosketch")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

@@ -17,9 +17,15 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 z_move_power = 120
-max_move_power = 90
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"megadrain"
 name = "Mega Drain"
 num = 72
-gen = 1
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "heal", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "drain", "target", "type", "zMove", "contestType")

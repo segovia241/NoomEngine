@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_4ka4a")]({
 weight_kg = 11.5
 height_m = 0.8
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Aipom"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Ambipom")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "7M", "6M", "5M"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
@@ -155,11 +149,21 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("7M", "5M"),
 &"zapcannon": PackedStringArray("7V")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["scratch", "tailwhip", "sandattack"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"aipom"
 name = "Aipom"
 num = 190
-gen = 2
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

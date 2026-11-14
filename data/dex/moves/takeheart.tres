@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cxuk0cmqaktx1"]
+[gd_resource type="Resource" format=3 uid="uid://cxuk0cmqaktx1"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_50pht"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_42cgh"]
+[ext_resource type="Script" uid="uid://cd76i1rsp31br" path="res://addons/nova_battle/dex/moves/takeheart.gd" id="2_42cgh"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_4l6v0"]
 [ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="4_88c6d"]
 
@@ -17,11 +17,11 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-pending_callbacks = PackedStringArray("onHit")
+pending_callbacks = PackedStringArray()
 id = &"takeheart"
 name = "Take Heart"
 num = 850
-gen = 9
-extra = {
-"ignoreImmunity": true
+key_order = {
+"flags": PackedStringArray("snatch", "metronome")
 }
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

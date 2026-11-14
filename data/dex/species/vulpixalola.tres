@@ -35,10 +35,9 @@ tags = PackedStringArray()
 base_species = "Vulpix"
 forme = "Alola"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Ninetales-Alola")
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "8M", "7E"),
 &"aquatail": PackedStringArray("7T"),
@@ -128,11 +127,28 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M", "8M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 10.0,
+"moves": ["celebrate", "tailwhip", "babydolleyes", "iceshard"],
+"pokeball": "cherishball"
+}, {
+"gender": "F",
+"generation": 7.0,
+"level": 10.0,
+"moves": ["powdersnow"],
+"nature": "Modest",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"vulpixalola"
 name = "Vulpix-Alola"
 num = 37
-gen = 7
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

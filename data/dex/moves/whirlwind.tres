@@ -21,11 +21,15 @@ force_switch = true
 z_move_boosts = Dictionary[String, int]({
 "spd": 1
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"whirlwind"
 name = "Whirlwind"
 num = 18
-gen = 1
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"flags": PackedStringArray("reflectable", "mirror", "bypasssub", "allyanim", "metronome", "noassist", "failcopycat", "wind")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "forceSwitch", "target", "type", "zMove", "contestType")

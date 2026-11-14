@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bsj4j0gbtcrsf"]
+[gd_resource type="Resource" format=3 uid="uid://bsj4j0gbtcrsf"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ev1cf"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_c6mlg"]
+[ext_resource type="Script" uid="uid://bmvmcrdp6fg17" path="res://addons/nova_battle/dex/moves/futuresight.gd" id="2_c6mlg"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_m5whj"]
 [ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="4_8l0qg"]
 
@@ -16,13 +16,15 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 190
-max_move_power = 140
-pending_callbacks = PackedStringArray("onTry")
+pending_callbacks = PackedStringArray()
 id = &"futuresight"
 name = "Future Sight"
 num = 248
-gen = 2
 extra = {
+"contestType": "Clever",
 "ignoreImmunity": true
 }
+key_order = {
+"flags": PackedStringArray("allyanim", "metronome", "futuremove")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "ignoreImmunity", "target", "type", "contestType")

@@ -26,18 +26,13 @@ abilities = Dictionary[String, ExtResource("1_cwdg5")]({
 weight_kg = 14.0
 height_m = 0.6
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
-base_species = "Wynaut"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Wobbuffet")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("8M", "8L1"),
 &"charm": PackedStringArray("8M", "8L1", "7L1", "6L1", "5L1", "4L1", "3L1", "3S0"),
@@ -49,12 +44,26 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"splash": PackedStringArray("8L1", "7L1", "6L1", "5L1", "4L1", "3L1", "3S0"),
 &"tickle": PackedStringArray("3S0")
 })
+learnset_data = {
+"eventData": [{
+"emeraldEventEgg": true,
+"generation": 3.0,
+"level": 5.0,
+"moves": ["splash", "charm", "encore", "tickle"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"wynaut"
 name = "Wynaut"
 num = 360
-gen = 3
 is_nonstandard = "Past"
 extra = {
 "canHatch": true
 }
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "canHatch")

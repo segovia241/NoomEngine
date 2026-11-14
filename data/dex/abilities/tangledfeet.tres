@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://ds3y26r6qyj4t"]
+[gd_resource type="Resource" format=3 uid="uid://ds3y26r6qyj4t"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_e2ooi"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_uivab"]
+[ext_resource type="Script" uid="uid://bl3giqsxjvyf1" path="res://addons/nova_battle/dex/abilities/tangledfeet.gd" id="2_uivab"]
 
 [resource]
 script = ExtResource("2_uivab")
@@ -10,8 +10,8 @@ flags = PackedStringArray("breakable")
 event_priorities = Dictionary[StringName, int]({
 &"onModifyAccuracyPriority": -1
 })
-pending_callbacks = PackedStringArray("onModifyAccuracy")
+pending_callbacks = PackedStringArray()
 id = &"tangledfeet"
 name = "Tangled Feet"
 num = 77
-gen = 4
+raw_keys = PackedStringArray("onModifyAccuracyPriority", "flags", "name", "rating", "num")

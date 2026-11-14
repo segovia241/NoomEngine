@@ -11,4 +11,7 @@ pending_callbacks = PackedStringArray()
 id = &"multitype"
 name = "Multitype"
 num = 121
-gen = 4
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

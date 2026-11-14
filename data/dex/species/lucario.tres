@@ -35,14 +35,15 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field", "Human-Like")
 tags = PackedStringArray()
-base_species = "Lucario"
 other_formes = PackedStringArray("Lucario-Mega", "Lucario-Mega-Z")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Riolu"
 evos = PackedStringArray()
 evo_type = "levelFriendship"
 evo_condition = "during the day"
+tier = "NUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"agility": PackedStringArray("9M", "8M"),
@@ -159,8 +160,100 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("9L16", "8M", "8L1", "7M", "7L42", "5M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["steadfast"],
+"gender": "M",
+"generation": 4.0,
+"level": 50.0,
+"moves": ["aurasphere", "darkpulse", "dragonpulse", "waterpulse"],
+"nature": "Modest",
+"pokeball": "cherishball"
+}, {
+"abilities": ["innerfocus"],
+"gender": "M",
+"generation": 4.0,
+"level": 30.0,
+"moves": ["forcepalm", "bonerush", "sunnyday", "blazekick"],
+"nature": "Adamant",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 10.0,
+"moves": ["detect", "metalclaw", "counter", "bulletpunch"]
+}, {
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"ivs": {
+"atk": 31.0
+},
+"level": 50.0,
+"moves": ["bulletpunch", "closecombat", "stoneedge", "shadowclaw"],
+"nature": "Naughty",
+"pokeball": "cherishball"
+}, {
+"abilities": ["innerfocus"],
+"generation": 6.0,
+"level": 100.0,
+"moves": ["closecombat", "aurasphere", "flashcannon", "quickattack"],
+"nature": "Jolly",
+"pokeball": "cherishball"
+}, {
+"abilities": ["steadfast"],
+"gender": "M",
+"generation": 7.0,
+"level": 40.0,
+"moves": ["aurasphere", "highjumpkick", "dragonpulse", "extremespeed"],
+"nature": "Serious",
+"pokeball": "pokeball"
+}, {
+"abilities": ["innerfocus"],
+"gender": "M",
+"generation": 8.0,
+"ivs": {
+"atk": 30.0,
+"def": 30.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 30.0,
+"spe": 31.0
+},
+"level": 80.0,
+"moves": ["aurasphere", "bulletpunch", "reversal", "steelbeam"],
+"nature": "Serious",
+"pokeball": "pokeball"
+}, {
+"abilities": ["innerfocus"],
+"gender": "M",
+"generation": 9.0,
+"ivs": {
+"atk": 31.0,
+"def": 20.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 20.0,
+"spe": 31.0
+},
+"level": 75.0,
+"moves": ["flashcannon", "bulletpunch", "aurasphere", "icepunch"],
+"nature": "Naive",
+"pokeball": "cherishball",
+"shiny": true
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"lucario"
 name = "Lucario"
 num = 448
-gen = 4
+extra = {
+"formeOrder": ["Lucario", "Lucario-Mega", "Lucario-Mega-Z"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups", "otherFormes", "formeOrder")

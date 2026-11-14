@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_x5mdl")]({
 weight_kg = 29.8
 height_m = 0.8
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Blitzle"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Zebstrika")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L33", "7L36", "6L36", "5L36"),
 &"attract": PackedStringArray("7M", "6M", "5M"),
@@ -111,7 +105,8 @@ pending_callbacks = PackedStringArray()
 id = &"blitzle"
 name = "Blitzle"
 num = 522
-gen = 5
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

@@ -25,17 +25,14 @@ weight_kg = 420.0
 height_m = 3.7
 color = "White"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Regigigas"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
 &"ancientpower": PackedStringArray("4T"),
@@ -122,8 +119,71 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wideguard": PackedStringArray("9L48", "8L48", "7L40", "6L40", "6S4", "5L40", "5S3"),
 &"zenheadbutt": PackedStringArray("9M", "9L54", "8M", "8L54", "8S8", "7T", "7L50", "7S5", "7S6", "7S7", "6T", "6L50", "6S4", "5T", "5L50", "5S3", "4T", "4L50", "4S0")
 })
+learnset_data = {
+"eventData": [{
+"generation": 4.0,
+"level": 70.0,
+"moves": ["confuseray", "stomp", "superpower", "zenheadbutt"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 1.0,
+"moves": ["dizzypunch", "knockoff", "foresight", "confuseray"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 100.0,
+"moves": ["ironhead", "rockslide", "icywind", "crushgrip"],
+"pokeball": "cherishball"
+}, {
+"generation": 5.0,
+"level": 68.0,
+"moves": ["revenge", "wideguard", "zenheadbutt", "payback"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["foresight", "revenge", "wideguard", "zenheadbutt"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["zenheadbutt", "revenge", "dizzypunch", "confuseray"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["zenheadbutt", "revenge", "dizzypunch", "confuseray"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 100.0,
+"moves": ["crushgrip", "drainpunch", "zenheadbutt", "heavyslam"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 100.0,
+"moves": ["gigaimpact", "zenheadbutt", "hammerarm", "crushgrip"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["crushgrip", "gigaimpact", "hammerarm", "heavyslam"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["zenheadbutt", "ironhead", "crushgrip", "gigaimpact"],
+"source": "gen8legends"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"regigigas"
 name = "Regigigas"
 num = 486
-gen = 4
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

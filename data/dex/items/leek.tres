@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://urux3x1325g1"]
+[gd_resource type="Resource" format=3 uid="uid://urux3x1325g1"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ysxo2"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_bwgqy"]
+[ext_resource type="Script" uid="uid://drvcjohbi2umd" path="res://addons/nova_battle/dex/items/leek.gd" id="2_bwgqy"]
 
 [resource]
 script = ExtResource("2_bwgqy")
@@ -10,9 +10,13 @@ fling = {
 }
 item_user = PackedStringArray("Farfetch’d", "Farfetch’d-Galar", "Sirfetch’d")
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onModifyCritRatio")
+pending_callbacks = PackedStringArray()
 id = &"leek"
 name = "Leek"
 num = 259
 gen = 8
 is_nonstandard = "Past"
+extra = {
+"spritenum": 475.0
+}
+raw_keys = PackedStringArray("name", "fling", "spritenum", "itemUser", "num", "gen", "isNonstandard")

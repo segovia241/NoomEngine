@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://c8dopx2kw2265"]
+[gd_resource type="Resource" format=3 uid="uid://c8dopx2kw2265"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_c77gc"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_bvuio"]
+[ext_resource type="Script" uid="uid://dd4hxc6mposk2" path="res://addons/nova_battle/dex/abilities/thickfat.gd" id="2_bvuio"]
 
 [resource]
 script = ExtResource("2_bvuio")
@@ -11,8 +11,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onSourceModifyAtkPriority": 6,
 &"onSourceModifySpAPriority": 5
 })
-pending_callbacks = PackedStringArray("onSourceModifyAtk", "onSourceModifySpA")
+pending_callbacks = PackedStringArray()
 id = &"thickfat"
 name = "Thick Fat"
 num = 47
-gen = 3
+raw_keys = PackedStringArray("onSourceModifyAtkPriority", "onSourceModifySpAPriority", "flags", "name", "rating", "num")

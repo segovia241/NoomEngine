@@ -35,10 +35,10 @@ tags = PackedStringArray()
 base_species = "Corsola"
 forme = "Galar"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Cursola")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("8M"),
 &"ancientpower": PackedStringArray("8L20"),
@@ -108,12 +108,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("8M"),
 &"willowisp": PackedStringArray("8M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"isHidden": true,
+"level": 15.0,
+"moves": ["tackle", "astonish", "disable", "spite"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"corsolagalar"
 name = "Corsola-Galar"
 num = 222
-gen = 8
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

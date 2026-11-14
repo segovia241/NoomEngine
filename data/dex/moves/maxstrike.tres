@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dnfgfmelg0po5"]
+[gd_resource type="Resource" format=3 uid="uid://dnfgfmelg0po5"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_w1ciu"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_w2ehi"]
+[ext_resource type="Script" uid="uid://bqu7n74wxk1i8" path="res://addons/nova_battle/dex/moves/maxstrike.gd" id="2_w2ehi"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_ywv0g"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_iijgj"]
 
@@ -24,10 +24,12 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 is_max = true
-max_move_power = 1
-pending_callbacks = PackedStringArray("self.onHit")
+pending_callbacks = PackedStringArray()
 id = &"maxstrike"
 name = "Max Strike"
 num = 760
-gen = 8
 is_nonstandard = "Past"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

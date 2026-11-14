@@ -26,18 +26,15 @@ weight_kg = 48.5
 height_m = 1.4
 color = "Yellow"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Mythical")
-base_species = "Keldeo"
 base_forme = "Ordinary"
 other_formes = PackedStringArray("Keldeo-Resolute")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "UU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M"),
 &"airslash": PackedStringArray("9M", "8M"),
@@ -121,8 +118,63 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("9L1", "8M", "8L1", "7M", "7L61", "6L61", "5M", "5L61"),
 &"xscissor": PackedStringArray("9M", "8M", "7M", "6M", "5M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 15.0,
+"moves": ["aquajet", "leer", "doublekick", "bubblebeam"],
+"pokeball": "cherishball"
+}, {
+"generation": 5.0,
+"level": 50.0,
+"moves": ["sacredsword", "hydropump", "aquajet", "swordsdance"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 15.0,
+"moves": ["aquajet", "leer", "doublekick", "hydropump"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["aquajet", "leer", "doublekick", "bubblebeam"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 65.0,
+"moves": ["secretsword", "sacredsword", "swordsdance", "hydropump"]
+}, {
+"generation": 9.0,
+"level": 50.0,
+"moves": ["retaliate", "aquatail", "takedown", "sacredsword"],
+"nature": "Docile",
+"pokeball": "cherishball"
+}, {
+"generation": 9.0,
+"ivs": {
+"atk": 20.0,
+"def": 20.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 20.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["quickguard", "doublekick", "aquatail", "sacredsword"],
+"nature": "Modest",
+"pokeball": "cherishball",
+"shiny": true
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"keldeo"
 name = "Keldeo"
 num = 647
-gen = 5
+extra = {
+"formeOrder": ["Keldeo", "Keldeo-Resolute"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags", "otherFormes", "formeOrder")

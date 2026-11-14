@@ -29,20 +29,14 @@ abilities = Dictionary[String, ExtResource("1_gyvgb")]({
 weight_kg = 11.0
 height_m = 1.4
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous", "Dragon")
 tags = PackedStringArray()
-base_species = "Drakloak"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Dreepy"
 evos = PackedStringArray("Dragapult")
 evo_level = 50
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M"),
 &"agility": PackedStringArray("9M", "9L24", "8M", "8L24"),
@@ -109,4 +103,8 @@ pending_callbacks = PackedStringArray()
 id = &"drakloak"
 name = "Drakloak"
 num = 886
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

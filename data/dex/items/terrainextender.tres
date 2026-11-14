@@ -15,3 +15,7 @@ id = &"terrainextender"
 name = "Terrain Extender"
 num = 879
 gen = 7
+extra = {
+"spritenum": 662.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

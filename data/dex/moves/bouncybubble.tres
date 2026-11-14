@@ -16,11 +16,15 @@ drain = PackedInt32Array(1, 2)
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 120
-max_move_power = 110
 pending_callbacks = PackedStringArray()
 id = &"bouncybubble"
 name = "Bouncy Bubble"
 num = 733
-gen = 7
 is_nonstandard = "LGPE"
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "heal")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "drain", "target", "type", "contestType")

@@ -29,18 +29,12 @@ abilities = Dictionary[String, ExtResource("1_x5m0b")]({
 weight_kg = 7.0
 height_m = 0.4
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass", "Amorphous")
 tags = PackedStringArray()
-base_species = "Phantump"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Trevenant")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("9E", "8M", "7T"),
 &"astonish": PackedStringArray("9L1", "8L1", "7L5", "6L5"),
@@ -131,7 +125,8 @@ pending_callbacks = PackedStringArray()
 id = &"phantump"
 name = "Phantump"
 num = 708
-gen = 6
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

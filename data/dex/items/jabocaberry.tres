@@ -1,20 +1,24 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://bcan5h7ne7n58"]
+[gd_resource type="Resource" format=3 uid="uid://bcan5h7ne7n58"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ecft7"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_g7gs6"]
+[ext_resource type="Script" uid="uid://cq03f6yneir1o" path="res://addons/nova_battle/dex/items/jabocaberry.gd" id="2_g7gs6"]
 
 [resource]
 script = ExtResource("2_g7gs6")
 is_berry = true
-fling = {
-"basePower": 10.0
-}
 natural_gift_power = 100
 natural_gift_type = "Dragon"
 item_user = PackedStringArray()
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onDamagingHit", "onEat")
+pending_callbacks = PackedStringArray()
 id = &"jabocaberry"
 name = "Jaboca Berry"
 num = 211
 gen = 4
+extra = {
+"spritenum": 230.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://bmvy521edg3a2"]
+[gd_resource type="Resource" format=3 uid="uid://bmvy521edg3a2"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_qb281"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_r6mlb"]
+[ext_resource type="Script" uid="uid://j6kggbw67to7" path="res://addons/nova_battle/dex/abilities/illuminate.gd" id="2_r6mlb"]
 
 [resource]
 script = ExtResource("2_r6mlb")
 rating = 0.5
 flags = PackedStringArray("breakable")
-pending_callbacks = PackedStringArray("onModifyMove", "onTryBoost")
+pending_callbacks = PackedStringArray()
 id = &"illuminate"
 name = "Illuminate"
 num = 35
-gen = 3
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://bbpjv1is36elk"]
+[gd_resource type="Resource" format=3 uid="uid://bbpjv1is36elk"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_voh6n"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_0nevd"]
+[ext_resource type="Script" uid="uid://qjuoimaagv43" path="res://addons/nova_battle/dex/abilities/sweetveil.gd" id="2_0nevd"]
 
 [resource]
 script = ExtResource("2_0nevd")
 rating = 2.0
 flags = PackedStringArray("breakable")
-pending_callbacks = PackedStringArray("onAllySetStatus", "onAllyTryAddVolatile")
+pending_callbacks = PackedStringArray()
 id = &"sweetveil"
 name = "Sweet Veil"
 num = 175
-gen = 6
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

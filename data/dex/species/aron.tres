@@ -29,18 +29,13 @@ abilities = Dictionary[String, ExtResource("1_kae6w")]({
 weight_kg = 60.0
 height_m = 0.4
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster")
 tags = PackedStringArray()
-base_species = "Aron"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Lairon")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"ancientpower": PackedStringArray("4T"),
@@ -121,8 +116,9 @@ pending_callbacks = PackedStringArray()
 id = &"aron"
 name = "Aron"
 num = 304
-gen = 3
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

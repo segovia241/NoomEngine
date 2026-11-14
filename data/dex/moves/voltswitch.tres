@@ -17,10 +17,14 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 self_switch = "true"
-z_move_power = 140
-max_move_power = 120
 pending_callbacks = PackedStringArray()
 id = &"voltswitch"
 name = "Volt Switch"
 num = 521
-gen = 5
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "selfSwitch", "target", "type", "contestType")

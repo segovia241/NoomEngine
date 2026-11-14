@@ -23,10 +23,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 195
-max_move_power = 140
 pending_callbacks = PackedStringArray()
 id = &"fleurcannon"
 name = "Fleur Cannon"
 num = 705
-gen = 7
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "target", "type", "contestType")

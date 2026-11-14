@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://erdjtjyb4n68"]
+[gd_resource type="Resource" format=3 uid="uid://erdjtjyb4n68"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_eqo42"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_t68oq"]
+[ext_resource type="Script" uid="uid://chfq7yu1oii88" path="res://addons/nova_battle/dex/abilities/terashift.gd" id="2_t68oq"]
 
 [resource]
 script = ExtResource("2_t68oq")
@@ -10,8 +10,11 @@ flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", 
 event_priorities = Dictionary[StringName, int]({
 &"onSwitchInPriority": 2
 })
-pending_callbacks = PackedStringArray("onSwitchIn")
+pending_callbacks = PackedStringArray()
 id = &"terashift"
 name = "Tera Shift"
 num = 307
-gen = 9
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress", "notransform")
+}
+raw_keys = PackedStringArray("onSwitchInPriority", "flags", "name", "rating", "num")

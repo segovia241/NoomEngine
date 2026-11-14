@@ -27,19 +27,16 @@ abilities = Dictionary[String, ExtResource("1_v2cd1")]({
 weight_kg = 10.5
 height_m = 0.6
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Amoonguss"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Foongus"
 evos = PackedStringArray()
 evo_level = 39
+tier = "ZU"
+doubles_tier = "DOU"
+nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1", "7L1", "6L1", "5L1"),
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
@@ -100,8 +97,40 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"worryseed": PackedStringArray("7T", "6T", "5T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 5.0,
+"level": 37.0
+}, {
+"generation": 5.0,
+"isHidden": true,
+"level": 35.0
+}],
+"eventData": [{
+"gender": "F",
+"generation": 8.0,
+"isHidden": true,
+"ivs": {
+"atk": 0.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 0.0
+},
+"level": 50.0,
+"moves": ["clearsmog", "spore", "protect", "ragepowder"],
+"nature": "Sassy",
+"pokeball": "cherishball",
+"shiny": true
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"amoonguss"
 name = "Amoonguss"
 num = 591
-gen = 5
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

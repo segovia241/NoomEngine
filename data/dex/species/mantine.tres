@@ -29,20 +29,16 @@ abilities = Dictionary[String, ExtResource("1_dpnvs")]({
 weight_kg = 220.0
 height_m = 2.1
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1")
 tags = PackedStringArray()
-base_species = "Mantine"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Mantyke"
 evos = PackedStringArray()
 evo_type = "levelExtra"
 evo_condition = "with a Remoraid in party"
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M", "7M", "6M", "5M"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -132,12 +128,25 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wideguard": PackedStringArray("8L16", "7L23", "7E", "6L23", "6E", "5L23", "5E"),
 &"wingattack": PackedStringArray("8L1", "7L14", "7V", "6L14", "5L14", "4L22", "3L36")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["tackle", "bubble", "supersonic"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"mantine"
 name = "Mantine"
 num = 226
-gen = 2
 is_nonstandard = "Past"
 extra = {
 "canHatch": true
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups", "canHatch")

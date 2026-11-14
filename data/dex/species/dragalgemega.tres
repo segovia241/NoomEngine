@@ -25,27 +25,22 @@ abilities = Dictionary[String, ExtResource("1_jlbcw")]({
 weight_kg = 100.3
 height_m = 2.1
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Dragon")
 tags = PackedStringArray()
 base_species = "Dragalge"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Dragalge"
-battle_only = PackedStringArray("Dragalge")
-is_mega = true
 required_item = "Dragalgite"
-required_items = PackedStringArray("Dragalgite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"dragalgemega"
 name = "Dragalge-Mega"
 num = 691
 gen = 9
 is_nonstandard = "Future"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

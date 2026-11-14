@@ -26,18 +26,12 @@ abilities = Dictionary[String, ExtResource("1_2efec")]({
 weight_kg = 7.2
 height_m = 0.6
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Pineco"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Forretress")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
 &"bide": PackedStringArray("7L20", "7V", "6L20", "5L20", "4L17", "3L29"),
@@ -118,11 +112,25 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"toxicspikes": PackedStringArray("9M", "9E", "7E", "6E", "5E", "5D", "4E"),
 &"venoshock": PackedStringArray("9M", "7M", "6M", "5M")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["tackle", "protect", "selfdestruct"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 20.0,
+"moves": ["refresh", "pinmissile", "spikes", "counter"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"pineco"
 name = "Pineco"
 num = 204
-gen = 2
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

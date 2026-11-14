@@ -22,14 +22,20 @@ pp = 15
 target = "allAdjacentFoes"
 flags = PackedStringArray("protect", "mirror", "sound", "bypasssub")
 secondaries = Array[ExtResource("3_mgpqc")]([SubResource("Resource_q0yxj")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 110
 pending_callbacks = PackedStringArray()
 id = &"snarl"
 name = "Snarl"
 num = 555
-gen = 5
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "sound", "bypasssub"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

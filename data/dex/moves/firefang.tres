@@ -28,10 +28,16 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 120
-max_move_power = 120
 pending_callbacks = PackedStringArray()
 id = &"firefang"
 name = "Fire Fang"
 num = 424
-gen = 4
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "bite"),
+"secondaries.0": PackedStringArray("chance", "status"),
+"secondaries.1": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondaries", "target", "type", "contestType")

@@ -30,19 +30,13 @@ abilities = Dictionary[String, ExtResource("1_nx81u")]({
 weight_kg = 9.2
 height_m = 0.5
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Rockruff"
 base_forme = "Midday"
 other_formes = PackedStringArray("Rockruff-Dusk")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Lycanroc", "Lycanroc-Midnight")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M"),
 &"bite": PackedStringArray("9L20", "8L20", "7L7"),
@@ -113,7 +107,11 @@ pending_callbacks = PackedStringArray()
 id = &"rockruff"
 name = "Rockruff"
 num = 744
-gen = 7
 extra = {
-"canHatch": true
+"formeOrder": ["Rockruff", "Rockruff-Dusk"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H", "S"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "otherFormes", "formeOrder")

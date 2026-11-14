@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://doeuhnbwjtya"]
+[gd_resource type="Resource" format=3 uid="uid://doeuhnbwjtya"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_vjtck"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_g1q2w"]
+[ext_resource type="Script" uid="uid://bxvxdbc1fijyy" path="res://addons/nova_battle/dex/items/metalpowder.gd" id="2_g1q2w"]
 
 [resource]
 script = ExtResource("2_g1q2w")
@@ -13,9 +13,13 @@ tags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onModifyDefPriority": 2
 })
-pending_callbacks = PackedStringArray("onModifyDef")
+pending_callbacks = PackedStringArray()
 id = &"metalpowder"
 name = "Metal Powder"
 num = 257
 gen = 2
 is_nonstandard = "Past"
+extra = {
+"spritenum": 287.0
+}
+raw_keys = PackedStringArray("name", "fling", "spritenum", "onModifyDefPriority", "itemUser", "num", "gen", "isNonstandard")

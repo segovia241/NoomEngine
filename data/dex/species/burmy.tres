@@ -26,19 +26,14 @@ abilities = Dictionary[String, ExtResource("1_dsw4w")]({
 weight_kg = 3.4
 height_m = 0.2
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Burmy"
 base_forme = "Plant"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Wormadam", "Wormadam-Sandy", "Wormadam-Trash", "Mothim")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bugbite": PackedStringArray("7T", "7L15", "6T", "6L15", "5T", "5L15", "5D", "4T", "4L15"),
 &"electroweb": PackedStringArray("7T", "6T", "5T"),
@@ -52,8 +47,13 @@ pending_callbacks = PackedStringArray()
 id = &"burmy"
 name = "Burmy"
 num = 412
-gen = 4
 is_nonstandard = "Past"
 extra = {
-"canHatch": true
+"cosmeticFormes": ["Burmy-Sandy", "Burmy-Trash"],
+"formeOrder": ["Burmy", "Burmy-Sandy", "Burmy-Trash"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "cosmeticFormes", "formeOrder")

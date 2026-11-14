@@ -25,17 +25,14 @@ weight_kg = 3.1
 height_m = 0.4
 color = "Blue"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Water 1", "Fairy")
 tags = PackedStringArray("Mythical")
-base_species = "Phione"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9L31", "7L31", "6L31", "5L31", "4L31"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -104,11 +101,19 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("9M", "9L39", "7L39", "6L39", "5L39", "4M", "4L39"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 4.0,
+"level": 50.0,
+"moves": ["grassknot", "raindance", "rest", "surf"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"phione"
 name = "Phione"
 num = 489
-gen = 4
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

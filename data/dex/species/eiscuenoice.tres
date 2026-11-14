@@ -24,17 +24,11 @@ abilities = Dictionary[String, ExtResource("1_kvdyr")]({
 weight_kg = 89.0
 height_m = 1.4
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Field")
 tags = PackedStringArray()
 base_species = "Eiscue"
 forme = "Noice"
 other_formes = PackedStringArray()
-changes_from = "Eiscue"
-battle_only = PackedStringArray("Eiscue")
 required_items = PackedStringArray()
 required_ability = "Ice Face"
 evos = PackedStringArray()
@@ -42,7 +36,10 @@ pending_callbacks = PackedStringArray()
 id = &"eiscuenoice"
 name = "Eiscue-Noice"
 num = 875
-gen = 8
 extra = {
-"canHatch": true
+"battleOnly": "Eiscue"
 }
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredAbility", "battleOnly")

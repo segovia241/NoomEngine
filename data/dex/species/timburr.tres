@@ -34,12 +34,10 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Timburr"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Gurdurr")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "6M", "5M"),
 &"bide": PackedStringArray("7L8", "6L8", "5L8"),
@@ -126,7 +124,9 @@ pending_callbacks = PackedStringArray()
 id = &"timburr"
 name = "Timburr"
 num = 532
-gen = 5
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

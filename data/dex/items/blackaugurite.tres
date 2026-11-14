@@ -13,3 +13,4 @@ name = "Black Augurite"
 num = 1691
 gen = 8
 is_nonstandard = "Legends"
+raw_keys = PackedStringArray("name", "num", "gen", "isNonstandard")

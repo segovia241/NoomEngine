@@ -21,11 +21,15 @@ force_switch = true
 z_move_boosts = Dictionary[String, int]({
 "def": 1
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"roar"
 name = "Roar"
 num = 46
-gen = 1
 extra = {
-"ignoreImmunity": true
+"contestType": "Cool"
 }
+key_order = {
+"flags": PackedStringArray("reflectable", "mirror", "sound", "bypasssub", "allyanim", "metronome", "noassist", "failcopycat")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "forceSwitch", "target", "type", "zMove", "contestType")

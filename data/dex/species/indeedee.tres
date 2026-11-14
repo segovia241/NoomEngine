@@ -30,18 +30,15 @@ weight_kg = 28.0
 height_m = 0.9
 color = "Purple"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Fairy")
 tags = PackedStringArray()
-base_species = "Indeedee"
 base_forme = "M"
 other_formes = PackedStringArray("Indeedee-F")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "PUBL"
+doubles_tier = "DUU"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("9L25", "8L25"),
 &"allyswitch": PackedStringArray("8M"),
@@ -105,8 +102,12 @@ pending_callbacks = PackedStringArray()
 id = &"indeedee"
 name = "Indeedee"
 num = 876
-gen = 8
 extra = {
-"canHatch": true,
+"formeOrder": ["Indeedee", "Indeedee-F"],
 "mother": "indeedeef"
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder", "mother")

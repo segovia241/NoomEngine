@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://bbybiu5tkw0dr"]
+[gd_resource type="Resource" format=3 uid="uid://bbybiu5tkw0dr"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_erbu2"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_pt878"]
+[ext_resource type="Script" uid="uid://bjobajedvnxuu" path="res://addons/nova_battle/dex/abilities/superluck.gd" id="2_pt878"]
 
 [resource]
 script = ExtResource("2_pt878")
 rating = 1.5
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onModifyCritRatio")
+pending_callbacks = PackedStringArray()
 id = &"superluck"
 name = "Super Luck"
 num = 105
-gen = 4
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

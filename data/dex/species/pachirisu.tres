@@ -28,17 +28,14 @@ abilities = Dictionary[String, ExtResource("1_2nev1")]({
 weight_kg = 3.9
 height_m = 0.4
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Fairy")
 tags = PackedStringArray()
-base_species = "Pachirisu"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"agility": PackedStringArray("9M"),
@@ -131,11 +128,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"voltswitch": PackedStringArray("9M", "7M", "6M", "5M"),
 &"wildcharge": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 6.0,
+"isHidden": true,
+"ivs": {
+"atk": 31.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 14.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["nuzzle", "superfang", "followme", "protect"],
+"nature": "Impish",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"pachirisu"
 name = "Pachirisu"
 num = 417
-gen = 4
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

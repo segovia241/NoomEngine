@@ -26,19 +26,16 @@ abilities = Dictionary[String, ExtResource("1_shirw")]({
 weight_kg = 14.9
 height_m = 0.5
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Mineral")
 tags = PackedStringArray()
-base_species = "Dachsbun"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Fidough"
 evos = PackedStringArray()
 evo_level = 26
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -93,4 +90,8 @@ pending_callbacks = PackedStringArray()
 id = &"dachsbun"
 name = "Dachsbun"
 num = 927
-gen = 9
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

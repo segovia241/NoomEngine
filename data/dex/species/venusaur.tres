@@ -33,14 +33,15 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Monster", "Grass")
 tags = PackedStringArray()
-base_species = "Venusaur"
 other_formes = PackedStringArray("Venusaur-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Vine Lash"
 prevo = "Ivysaur"
 evos = PackedStringArray()
 evo_level = 32
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"amnesia": PackedStringArray("9M", "8M", "8V"),
@@ -138,8 +139,25 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "7M"),
 &"worryseed": PackedStringArray("9L44", "8L44", "7T", "7L39", "6T", "6L39", "5T", "5L39", "4T", "4L39")
 })
+learnset_data = {
+"eventData": [{
+"generation": 6.0,
+"isHidden": true,
+"level": 100.0,
+"moves": ["solarbeam", "frenzyplant", "synthesis", "grasspledge"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"venusaur"
 name = "Venusaur"
 num = 3
-gen = 1
+extra = {
+"formeOrder": ["Venusaur", "Venusaur-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder", "canGigantamax")

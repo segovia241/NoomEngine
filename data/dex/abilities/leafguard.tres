@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://1q64n2jcve61"]
+[gd_resource type="Resource" format=3 uid="uid://1q64n2jcve61"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_dnjyp"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_k1v25"]
+[ext_resource type="Script" uid="uid://d0s864xnsi6ba" path="res://addons/nova_battle/dex/abilities/leafguard.gd" id="2_k1v25"]
 
 [resource]
 script = ExtResource("2_k1v25")
 rating = 0.5
 flags = PackedStringArray("breakable")
-pending_callbacks = PackedStringArray("onSetStatus", "onTryAddVolatile")
+pending_callbacks = PackedStringArray()
 id = &"leafguard"
 name = "Leaf Guard"
 num = 102
-gen = 4
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

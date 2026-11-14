@@ -26,23 +26,26 @@ weight_kg = 82.5
 height_m = 1.5
 color = "Purple"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Mythical")
+tags = PackedStringArray()
 base_species = "Genesect"
 forme = "Chill"
 other_formes = PackedStringArray()
 changes_from = "Genesect"
-battle_only = PackedStringArray()
 required_item = "Chill Drive"
-required_items = PackedStringArray("Chill Drive")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "Uber"
+learnset_data = {
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"genesectchill"
 name = "Genesect-Chill"
 num = 649
-gen = 5
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "changesFrom")

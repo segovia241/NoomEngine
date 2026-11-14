@@ -27,19 +27,16 @@ abilities = Dictionary[String, ExtResource("1_juyq1")]({
 weight_kg = 82.0
 height_m = 1.8
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Bug")
 tags = PackedStringArray()
-base_species = "Araquanid"
 other_formes = PackedStringArray("Araquanid-Totem")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Dewpider"
 evos = PackedStringArray()
 evo_level = 22
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquaring": PackedStringArray("9L16", "8L16", "7L26"),
 &"attract": PackedStringArray("8M", "7M"),
@@ -112,4 +109,11 @@ pending_callbacks = PackedStringArray()
 id = &"araquanid"
 name = "Araquanid"
 num = 752
-gen = 7
+extra = {
+"formeOrder": ["Araquanid", "Araquanid-Totem"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

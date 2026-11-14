@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_i5rhw")]({
 weight_kg = 0.5
 height_m = 0.2
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug", "Fairy")
 tags = PackedStringArray()
-base_species = "Ribombee"
 other_formes = PackedStringArray("Ribombee-Totem")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Cutiefly"
 evos = PackedStringArray()
 evo_level = 25
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1", "7L1"),
 &"acrobatics": PackedStringArray("9M", "8M", "7M"),
@@ -131,4 +128,11 @@ pending_callbacks = PackedStringArray()
 id = &"ribombee"
 name = "Ribombee"
 num = 743
-gen = 7
+extra = {
+"formeOrder": ["Ribombee", "Ribombee-Totem"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

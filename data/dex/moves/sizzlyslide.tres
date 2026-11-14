@@ -18,15 +18,21 @@ base_power = 60
 pp = 20
 flags = PackedStringArray("contact", "protect", "mirror", "defrost")
 secondaries = Array[ExtResource("3_44k0x")]([SubResource("Resource_evp87")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 120
-max_move_power = 110
 pending_callbacks = PackedStringArray()
 id = &"sizzlyslide"
 name = "Sizzly Slide"
 num = 735
-gen = 7
 is_nonstandard = "LGPE"
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "defrost"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

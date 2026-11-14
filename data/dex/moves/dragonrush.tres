@@ -19,14 +19,20 @@ accuracy = 75
 pp = 10
 flags = PackedStringArray("contact", "protect", "mirror", "metronome", "minimize")
 secondaries = Array[ExtResource("3_gb2yn")]([SubResource("Resource_5kjun")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 180
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"dragonrush"
 name = "Dragon Rush"
 num = 407
-gen = 4
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "minimize"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

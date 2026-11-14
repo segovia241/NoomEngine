@@ -32,14 +32,15 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Electivire"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Electabuzz"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Electirizer"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
 &"bodyslam": PackedStringArray("9M", "8M"),
@@ -135,8 +136,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M", "8M"),
 &"wildcharge": PackedStringArray("9M", "8M", "7M", "6M", "5M")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 4.0,
+"level": 50.0,
+"moves": ["thunderpunch", "icepunch", "crosschop", "earthquake"],
+"nature": "Adamant",
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 50.0,
+"moves": ["lightscreen", "thunderpunch", "discharge", "thunderbolt"],
+"nature": "Serious",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"electivire"
 name = "Electivire"
 num = 466
-gen = 4
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

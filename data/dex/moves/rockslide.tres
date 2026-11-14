@@ -20,14 +20,20 @@ pp = 10
 target = "allAdjacentFoes"
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_lhovd")]([SubResource("Resource_5l3e7")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 140
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"rockslide"
 name = "Rock Slide"
 num = 157
-gen = 1
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

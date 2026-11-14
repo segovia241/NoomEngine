@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_j1iog")]({
 weight_kg = 56.0
 height_m = 1.2
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Annihilape"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Primeape"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "Use Rage Fist 20 times and level-up"
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"assurance": PackedStringArray("9L26"),
@@ -127,4 +124,8 @@ pending_callbacks = PackedStringArray()
 id = &"annihilape"
 name = "Annihilape"
 num = 979
-gen = 9
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups")

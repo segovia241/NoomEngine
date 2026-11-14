@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://d0x17j1w0wbii"]
+[gd_resource type="Resource" format=3 uid="uid://d0x17j1w0wbii"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_hfjon"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_r4smg"]
+[ext_resource type="Script" uid="uid://dk8roogwiyf7d" path="res://addons/nova_battle/dex/moves/sparklyswirl.gd" id="2_r4smg"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_keun7"]
 [ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="4_tu7l8"]
 
@@ -20,11 +20,15 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 190
-max_move_power = 140
-pending_callbacks = PackedStringArray("self.onHit")
+pending_callbacks = PackedStringArray()
 id = &"sparklyswirl"
 name = "Sparkly Swirl"
 num = 740
-gen = 7
 is_nonstandard = "LGPE"
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "self", "target", "type", "contestType")

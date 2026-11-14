@@ -26,21 +26,25 @@ weight_kg = 5.2
 height_m = 0.4
 color = "Green"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Mythical")
+tags = PackedStringArray()
 base_species = "Shaymin"
 forme = "Sky"
 other_formes = PackedStringArray()
 changes_from = "Shaymin"
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "(DUU)"
+nat_dex_tier = "Uber"
+learnset_data = {
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"shayminsky"
 name = "Shaymin-Sky"
 num = 492
-gen = 4
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")

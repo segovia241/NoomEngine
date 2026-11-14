@@ -19,10 +19,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 90
 pending_callbacks = PackedStringArray()
 id = &"disarmingvoice"
 name = "Disarming Voice"
 num = 574
-gen = 6
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "sound", "bypasssub", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

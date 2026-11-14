@@ -26,27 +26,22 @@ weight_kg = 80.0
 height_m = 2.3
 color = "Purple"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Water 3")
 tags = PackedStringArray()
 base_species = "Starmie"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Starmie"
-battle_only = PackedStringArray("Starmie")
-is_mega = true
 required_item = "Starminite"
-required_items = PackedStringArray("Starminite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"starmiemega"
 name = "Starmie-Mega"
 num = 121
 gen = 9
 is_nonstandard = "Future"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

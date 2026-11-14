@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://8h87vw1n4aks"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_nol0w"]
+[ext_resource type="Resource" uid="uid://c1lmn0nuujvw5" path="res://data/dex/abilities/wonderguard.tres" id="2_kjmdc"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_5vji1"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_sslib"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_fx3gp"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://data/dex/types/dark.tres" id="6_dfgtq"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="7_rjjev"]
+
+[resource]
+script = ExtResource("4_sslib")
+types = Array[ExtResource("5_fx3gp")]([ExtResource("6_dfgtq"), ExtResource("7_rjjev")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 100,
+"hp": 100,
+"spa": 100,
+"spd": 100,
+"spe": 100
+})
+abilities = Dictionary[String, ExtResource("1_nol0w")]({
+"0": ExtResource("2_kjmdc")
+})
+weight_kg = 61.0
+height_m = 1.5
+color = "White"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Pokestar", "True Past", "Past Unobtainable")
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 99.0,
+"moves": ["crunch", "dualchop", "slackoff", "swordsdance"]
+}]
+}
+pending_callbacks = PackedStringArray()
+id = &"pokestarspirit"
+name = "Pokestar Spirit"
+num = -5011
+gen = 5
+is_nonstandard = "Custom"
+extra = {
+"cosmeticFormes": ["Pokestar Spirit-Prop"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "cosmeticFormes", "gen")

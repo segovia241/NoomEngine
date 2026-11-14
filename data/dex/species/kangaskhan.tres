@@ -29,17 +29,13 @@ weight_kg = 80.0
 height_m = 2.2
 color = "Brown"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Monster")
 tags = PackedStringArray()
-base_species = "Kangaskhan"
 other_formes = PackedStringArray("Kangaskhan-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"aquatail": PackedStringArray("7T", "6T", "5T", "4T"),
@@ -166,12 +162,47 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("3S0"),
 &"zapcannon": PackedStringArray("7V")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 25.0
+}],
+"eventData": [{
+"abilities": ["earlybird"],
+"generation": 3.0,
+"level": 5.0,
+"moves": ["yawn", "wish"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}, {
+"abilities": ["earlybird"],
+"generation": 3.0,
+"level": 10.0,
+"moves": ["cometpunch", "leer", "bite"],
+"pokeball": "pokeball"
+}, {
+"abilities": ["earlybird"],
+"generation": 3.0,
+"level": 35.0,
+"moves": ["sing", "earthquake", "tailwhip", "dizzypunch"]
+}, {
+"abilities": ["scrappy"],
+"generation": 6.0,
+"level": 50.0,
+"moves": ["fakeout", "return", "earthquake", "suckerpunch"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"kangaskhan"
 name = "Kangaskhan"
 num = 115
-gen = 1
 is_nonstandard = "Past"
 extra = {
-"canHatch": true
+"formeOrder": ["Kangaskhan", "Kangaskhan-Mega"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

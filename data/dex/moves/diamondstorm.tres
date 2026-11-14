@@ -24,15 +24,21 @@ accuracy = 95
 target = "allAdjacentFoes"
 flags = PackedStringArray("protect", "mirror")
 secondaries = Array[ExtResource("3_l1kee")]([SubResource("Resource_d02mx")])
+single_secondary = true
 self_effect = SubResource("Resource_xnv61")
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 180
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"diamondstorm"
 name = "Diamond Storm"
 num = 591
-gen = 6
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror"),
+"self": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "secondary", "target", "type", "contestType")

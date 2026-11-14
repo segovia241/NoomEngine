@@ -26,19 +26,16 @@ abilities = Dictionary[String, ExtResource("1_hws6i")]({
 weight_kg = 300.0
 height_m = 2.0
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Hippowdon"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Hippopotas"
 evos = PackedStringArray()
 evo_level = 34
+tier = "UU"
+doubles_tier = "DUU"
+nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "8M"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
@@ -114,4 +111,8 @@ pending_callbacks = PackedStringArray()
 id = &"hippowdon"
 name = "Hippowdon"
 num = 450
-gen = 4
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

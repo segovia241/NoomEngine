@@ -10,10 +10,10 @@ extends BattleEffect
 
 
 func on_residual(battle, pokemon, _source, _effect) -> Variant:
-	if not only_type.is_empty() and not pokemon.has_type(only_type):
+	if not only_type.is_empty() and not pokemon.hasType(only_type):
 		return null
 	if fraction >= 0.0:
-		battle.heal(pokemon.base_maxhp * fraction)
+		battle.heal(pokemon.baseMaxhp * fraction)
 	else:
-		battle.damage(pokemon.base_maxhp * -fraction)
+		battle.damage(pokemon.baseMaxhp * -fraction)
 	return null

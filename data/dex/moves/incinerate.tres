@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bi3cr4g3svbrj"]
+[gd_resource type="Resource" format=3 uid="uid://bi3cr4g3svbrj"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_70jau"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_kbos2"]
+[ext_resource type="Script" uid="uid://d4bygf5qnsmks" path="res://addons/nova_battle/dex/moves/incinerate.gd" id="2_kbos2"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_rnadh"]
 [ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="4_x0tos"]
 
@@ -17,10 +17,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 120
-max_move_power = 110
-pending_callbacks = PackedStringArray("onHit")
+pending_callbacks = PackedStringArray()
 id = &"incinerate"
 name = "Incinerate"
 num = 510
-gen = 5
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

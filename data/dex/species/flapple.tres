@@ -29,21 +29,18 @@ abilities = Dictionary[String, ExtResource("1_de0n2")]({
 weight_kg = 1.0
 height_m = 0.3
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass", "Dragon")
 tags = PackedStringArray()
-base_species = "Flapple"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Tartness"
 prevo = "Applin"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Tart Apple"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M", "9L4", "8L4"),
 &"acrobatics": PackedStringArray("9M", "9L8", "8M", "8L8"),
@@ -102,4 +99,8 @@ pending_callbacks = PackedStringArray()
 id = &"flapple"
 name = "Flapple"
 num = 841
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "canGigantamax")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://jd1clijc21h0"]
+[gd_resource type="Resource" format=3 uid="uid://jd1clijc21h0"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_q8c6e"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_53j8s"]
+[ext_resource type="Script" uid="uid://bovlh2kagfe4g" path="res://addons/nova_battle/dex/abilities/waterbubble.gd" id="2_53j8s"]
 
 [resource]
 script = ExtResource("2_53j8s")
@@ -11,8 +11,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onSourceModifyAtkPriority": 5,
 &"onSourceModifySpAPriority": 5
 })
-pending_callbacks = PackedStringArray("onModifyAtk", "onModifySpA", "onSetStatus", "onSourceModifyAtk", "onSourceModifySpA", "onUpdate")
+pending_callbacks = PackedStringArray()
 id = &"waterbubble"
 name = "Water Bubble"
 num = 199
-gen = 7
+raw_keys = PackedStringArray("onSourceModifyAtkPriority", "onSourceModifySpAPriority", "flags", "name", "rating", "num")

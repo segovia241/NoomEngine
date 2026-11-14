@@ -29,25 +29,20 @@ abilities = Dictionary[String, ExtResource("1_6kaiw")]({
 weight_kg = 7.5
 height_m = 0.5
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
 base_species = "Pumpkaboo"
 forme = "Large"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Gourgeist-Large")
-nfe = true
 pending_callbacks = PackedStringArray()
 id = &"pumpkaboolarge"
 name = "Pumpkaboo-Large"
 num = 710
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

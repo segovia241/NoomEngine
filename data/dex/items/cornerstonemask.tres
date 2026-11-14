@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://404i18betlyf"]
+[gd_resource type="Resource" format=3 uid="uid://404i18betlyf"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4kmkc"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_ma5to"]
+[ext_resource type="Script" uid="uid://87m64p6tbiye" path="res://addons/nova_battle/dex/items/cornerstonemask.gd" id="2_ma5to"]
 
 [resource]
 script = ExtResource("2_ma5to")
@@ -14,8 +14,12 @@ tags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onBasePowerPriority": 15
 })
-pending_callbacks = PackedStringArray("onBasePower", "onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"cornerstonemask"
 name = "Cornerstone Mask"
 num = 2406
 gen = 9
+extra = {
+"spritenum": 758.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "forcedForme", "itemUser", "num", "gen")

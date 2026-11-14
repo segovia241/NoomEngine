@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://7686rk5ext1q"]
+[gd_resource type="Resource" format=3 uid="uid://7686rk5ext1q"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_yf8d2"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_otwrh"]
+[ext_resource type="Script" uid="uid://bb2lobq40ghyk" path="res://addons/nova_battle/dex/abilities/steadfast.gd" id="2_otwrh"]
 
 [resource]
 script = ExtResource("2_otwrh")
 rating = 1.0
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onFlinch")
+pending_callbacks = PackedStringArray()
 id = &"steadfast"
 name = "Steadfast"
 num = 80
-gen = 4
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

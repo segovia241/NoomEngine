@@ -1,15 +1,19 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://jnud8stwocjv"]
+[gd_resource type="Resource" format=3 uid="uid://jnud8stwocjv"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_rk0n6"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_ucofv"]
+[ext_resource type="Script" uid="uid://bod5voq703j0h" path="res://addons/nova_battle/dex/items/normalgem.gd" id="2_ucofv"]
 
 [resource]
 script = ExtResource("2_ucofv")
 is_gem = true
 item_user = PackedStringArray()
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onSourceTryPrimaryHit")
+pending_callbacks = PackedStringArray()
 id = &"normalgem"
 name = "Normal Gem"
 num = 564
 gen = 5
+extra = {
+"spritenum": 307.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "isGem", "num", "gen")

@@ -35,11 +35,11 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Water 1", "Water 3")
 tags = PackedStringArray()
-base_species = "Corsola"
 other_formes = PackedStringArray("Corsola-Galar")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("8M", "7E", "7V", "6E", "5E", "4E", "3E"),
 &"ancientpower": PackedStringArray("8L20", "7L17", "7V", "6L17", "5L20", "4T", "4L32", "3L45"),
@@ -137,12 +137,35 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("8E", "7T", "7E", "6T", "6E", "5E", "4M", "3M"),
 &"whirlpool": PackedStringArray("8M", "7V", "4M")
 })
+learnset_data = {
+"eventData": [{
+"emeraldEventEgg": true,
+"generation": 3.0,
+"level": 5.0,
+"moves": ["tackle", "mudsport"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}, {
+"abilities": ["hustle"],
+"gender": "F",
+"generation": 7.0,
+"level": 50.0,
+"moves": ["tackle", "powergem"],
+"nature": "Serious",
+"pokeball": "ultraball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"corsola"
 name = "Corsola"
 num = 222
-gen = 2
 is_nonstandard = "Past"
 extra = {
-"canHatch": true
+"formeOrder": ["Corsola", "Corsola-Galar"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

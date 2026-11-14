@@ -28,19 +28,14 @@ abilities = Dictionary[String, ExtResource("1_wjw4g")]({
 weight_kg = 36.0
 height_m = 1.2
 color = "Pink"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster", "Water 1")
 tags = PackedStringArray()
 base_species = "Slowpoke"
 forme = "Galar"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Slowbro-Galar", "Slowking-Galar")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("9L6", "8L6"),
 &"amnesia": PackedStringArray("9M", "9L27", "8M", "8L27"),
@@ -125,7 +120,8 @@ pending_callbacks = PackedStringArray()
 id = &"slowpokegalar"
 name = "Slowpoke-Galar"
 num = 79
-gen = 8
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

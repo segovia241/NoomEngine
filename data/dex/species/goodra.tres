@@ -28,20 +28,17 @@ abilities = Dictionary[String, ExtResource("1_ybbm3")]({
 weight_kg = 150.5
 height_m = 2.0
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Dragon")
 tags = PackedStringArray()
-base_species = "Goodra"
 other_formes = PackedStringArray("Goodra-Hisui")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Sliggoo"
 evos = PackedStringArray()
 evo_level = 50
 evo_condition = "during rain"
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1", "7L1", "6L5"),
 &"acidspray": PackedStringArray("9M", "9L1", "8L1"),
@@ -134,4 +131,11 @@ pending_callbacks = PackedStringArray()
 id = &"goodra"
 name = "Goodra"
 num = 706
-gen = 6
+extra = {
+"formeOrder": ["Goodra", "Goodra-Hisui"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evoCondition", "eggGroups", "otherFormes", "formeOrder")

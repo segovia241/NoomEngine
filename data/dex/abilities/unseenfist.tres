@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dhca6ryvg8h4j"]
+[gd_resource type="Resource" format=3 uid="uid://dhca6ryvg8h4j"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_6ufxb"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_2bxnk"]
+[ext_resource type="Script" uid="uid://bao8nwo08oadf" path="res://addons/nova_battle/dex/abilities/unseenfist.gd" id="2_2bxnk"]
 
 [resource]
 script = ExtResource("2_2bxnk")
 rating = 2.0
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onModifyMove")
+pending_callbacks = PackedStringArray()
 id = &"unseenfist"
 name = "Unseen Fist"
 num = 260
-gen = 8
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

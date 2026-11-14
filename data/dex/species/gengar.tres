@@ -25,20 +25,17 @@ abilities = Dictionary[String, ExtResource("1_00bqj")]({
 weight_kg = 40.5
 height_m = 1.5
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Gengar"
 other_formes = PackedStringArray("Gengar-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Terror"
 prevo = "Haunter"
 evos = PackedStringArray()
 evo_type = "trade"
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -165,8 +162,82 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("8M", "7T", "6T", "5T"),
 &"zapcannon": PackedStringArray("7V")
 })
+learnset_data = {
+"eventData": [{
+"gender": "F",
+"generation": 3.0,
+"ivs": {
+"atk": 14.0,
+"def": 0.0,
+"hp": 19.0,
+"spa": 14.0,
+"spd": 17.0,
+"spe": 27.0
+},
+"level": 23.0,
+"moves": ["spite", "curse", "nightshade", "confuseray"],
+"nature": "Hardy",
+"pokeball": "pokeball"
+}, {
+"generation": 6.0,
+"level": 25.0,
+"moves": ["psychic", "confuseray", "suckerpunch", "shadowpunch"],
+"nature": "Timid",
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 25.0,
+"moves": ["nightshade", "confuseray", "suckerpunch", "shadowpunch"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["shadowball", "sludgebomb", "willowisp", "destinybond"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 25.0,
+"moves": ["shadowball", "sludgewave", "confuseray", "astonish"],
+"pokeball": "duskball",
+"shiny": true
+}, {
+"gender": "M",
+"generation": 6.0,
+"level": 50.0,
+"moves": ["meanlook", "hypnosis", "psychic", "hyperbeam"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["meanlook", "hypnosis", "psychic", "hyperbeam"],
+"pokeball": "cherishball"
+}, {
+"abilities": ["cursedbody"],
+"gender": "M",
+"generation": 8.0,
+"ivs": {
+"atk": 30.0,
+"def": 30.0,
+"hp": 30.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 80.0,
+"moves": ["shadowball", "sludgebomb", "dazzlinggleam", "willowisp"],
+"nature": "Naughty",
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"gengar"
 name = "Gengar"
 num = 94
-gen = 1
+extra = {
+"formeOrder": ["Gengar", "Gengar-Mega"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "eggGroups", "otherFormes", "formeOrder", "canGigantamax")

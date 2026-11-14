@@ -34,14 +34,12 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Fairy")
 tags = PackedStringArray()
-base_species = "Clefairy"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Cleffa"
 evos = PackedStringArray("Clefable")
 evo_type = "levelFriendship"
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("9L12", "8L12", "7T", "7L58", "6T", "6L1", "5T", "5L52"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -198,8 +196,45 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("7V"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "8S1", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 8.0
+}],
+"eventData": [{
+"gender": "F",
+"generation": 8.0,
+"isHidden": true,
+"ivs": {
+"atk": 0.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["followme", "icywind", "helpinghand", "protect"],
+"nature": "Bold",
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"abilities": ["cutecharm"],
+"gender": "M",
+"generation": 8.0,
+"level": 15.0,
+"moves": ["metronome", "moonblast", "zenheadbutt", "moonlight"],
+"nature": "Modest",
+"pokeball": "moonball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"clefairy"
 name = "Clefairy"
 num = 35
-gen = 1
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evos", "eggGroups")

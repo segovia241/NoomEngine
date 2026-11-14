@@ -16,10 +16,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array(1, 2)
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 200
-max_move_power = 150
 pending_callbacks = PackedStringArray()
 id = &"headsmash"
 name = "Head Smash"
 num = 457
-gen = 4
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "recoil", "target", "type", "contestType")

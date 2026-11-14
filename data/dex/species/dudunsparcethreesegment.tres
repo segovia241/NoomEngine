@@ -28,16 +28,11 @@ abilities = Dictionary[String, ExtResource("1_g8igb")]({
 weight_kg = 47.4
 height_m = 4.5
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
 base_species = "Dudunsparce"
 forme = "Three-Segment"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Dunsparce"
 evos = PackedStringArray()
@@ -47,4 +42,8 @@ pending_callbacks = PackedStringArray()
 id = &"dudunsparcethreesegment"
 name = "Dudunsparce-Three-Segment"
 num = 982
-gen = 9
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoMove", "eggGroups")

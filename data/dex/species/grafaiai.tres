@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_7rcfv")]({
 weight_kg = 27.2
 height_m = 0.7
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Grafaiai"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Shroodle"
 evos = PackedStringArray()
 evo_level = 28
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M", "9L5"),
 &"acrobatics": PackedStringArray("9M"),
@@ -104,4 +101,8 @@ pending_callbacks = PackedStringArray()
 id = &"grafaiai"
 name = "Grafaiai"
 num = 945
-gen = 9
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

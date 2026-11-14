@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cop6iimnu4gwi"]
+[gd_resource type="Resource" format=3 uid="uid://cop6iimnu4gwi"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_in02l"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_0fvx7"]
+[ext_resource type="Script" uid="uid://hu4ydqrjyh76" path="res://addons/nova_battle/dex/moves/powertrip.gd" id="2_0fvx7"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_cyp37"]
 [ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://data/dex/types/dark.tres" id="4_b6qcd"]
 
@@ -17,9 +17,16 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 z_move_power = 160
+has_z_move_data = true
 max_move_power = 130
-pending_callbacks = PackedStringArray("basePowerCallback")
+pending_callbacks = PackedStringArray()
 id = &"powertrip"
 name = "Power Trip"
 num = 681
-gen = 7
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "maxMove", "contestType")

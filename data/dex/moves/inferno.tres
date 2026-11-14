@@ -18,14 +18,20 @@ base_power = 100
 accuracy = 50
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_qjfw1")]([SubResource("Resource_bsufd")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 180
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"inferno"
 name = "Inferno"
 num = 517
-gen = 5
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

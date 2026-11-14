@@ -1,22 +1,21 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dg0okwmj1qy50"]
+[gd_resource type="Resource" format=3 uid="uid://dg0okwmj1qy50"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_2nlql"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_ssiwd"]
+[ext_resource type="Script" uid="uid://bpkcw7l2gfj8m" path="res://addons/nova_battle/dex/items/chilldrive.gd" id="2_ssiwd"]
 
 [resource]
 script = ExtResource("2_ssiwd")
-fling = {
-"basePower": 70.0
-}
 item_user = PackedStringArray("Genesect-Chill")
 forced_forme = "Genesect-Chill"
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"chilldrive"
 name = "Chill Drive"
 num = 119
 gen = 5
 is_nonstandard = "Past"
 extra = {
-"onDrive": "Ice"
+"onDrive": "Ice",
+"spritenum": 67.0
 }
+raw_keys = PackedStringArray("name", "spritenum", "onDrive", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

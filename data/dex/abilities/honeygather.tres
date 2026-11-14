@@ -10,4 +10,4 @@ pending_callbacks = PackedStringArray()
 id = &"honeygather"
 name = "Honey Gather"
 num = 118
-gen = 4
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_eqlvl")]({
 weight_kg = 132.5
 height_m = 1.5
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 3")
 tags = PackedStringArray()
-base_species = "Cloyster"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Shellder"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Water Stone"
+tier = "NUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
 &"aurorabeam": PackedStringArray("9L1", "8L1", "7L1", "7V", "6L1", "5L1", "4L1", "3L1"),
@@ -133,8 +130,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("9M", "9L1", "8M", "8L1", "7V", "4M"),
 &"withdraw": PackedStringArray("9L1", "8L1", "8V", "7L1", "7V", "6L1", "5L1", "4L1", "3L1")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["skilllink"],
+"gender": "M",
+"generation": 5.0,
+"level": 30.0,
+"moves": ["iciclespear", "rockblast", "hiddenpower", "razorshell"],
+"nature": "Naughty",
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"cloyster"
 name = "Cloyster"
 num = 91
-gen = 1
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

@@ -36,11 +36,13 @@ tags = PackedStringArray()
 base_species = "Samurott"
 forme = "Hisui"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Dewott"
 evos = PackedStringArray()
 evo_level = 36
+tier = "OU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "9L29"),
 &"airslash": PackedStringArray("9M"),
@@ -112,4 +114,9 @@ pending_callbacks = PackedStringArray()
 id = &"samurotthisui"
 name = "Samurott-Hisui"
 num = 503
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

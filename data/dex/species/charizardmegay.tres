@@ -34,18 +34,18 @@ tags = PackedStringArray()
 base_species = "Charizard"
 forme = "Mega-Y"
 other_formes = PackedStringArray()
-changes_from = "Charizard"
-battle_only = PackedStringArray("Charizard")
-is_mega = true
 required_item = "Charizardite Y"
-required_items = PackedStringArray("Charizardite Y")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "OU"
 pending_callbacks = PackedStringArray()
 id = &"charizardmegay"
 name = "Charizard-Mega-Y"
 num = 6
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

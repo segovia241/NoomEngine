@@ -26,27 +26,22 @@ weight_kg = 942.9
 height_m = 2.5
 color = "Blue"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
 base_species = "Metagross"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Metagross"
-battle_only = PackedStringArray("Metagross")
-is_mega = true
 required_item = "Metagrossite"
-required_items = PackedStringArray("Metagrossite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "Uber"
 pending_callbacks = PackedStringArray()
 id = &"metagrossmega"
 name = "Metagross-Mega"
 num = 376
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

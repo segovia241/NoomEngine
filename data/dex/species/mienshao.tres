@@ -28,19 +28,16 @@ abilities = Dictionary[String, ExtResource("1_0noln")]({
 weight_kg = 35.5
 height_m = 1.4
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Human-Like")
 tags = PackedStringArray()
-base_species = "Mienshao"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Mienfoo"
 evos = PackedStringArray()
 evo_level = 50
+tier = "RUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M"),
@@ -133,8 +130,22 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wideguard": PackedStringArray("9L20", "8L20", "7L45", "6L45", "5L45"),
 &"workup": PackedStringArray("8M", "7M", "5M")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["innerfocus"],
+"gender": "M",
+"generation": 7.0,
+"level": 65.0,
+"moves": ["fakeout", "dualchop", "highjumpkick", "uturn"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"mienshao"
 name = "Mienshao"
 num = 620
-gen = 5
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

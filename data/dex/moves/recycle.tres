@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b861v3vlsdfbp"]
+[gd_resource type="Resource" format=3 uid="uid://b861v3vlsdfbp"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0hmhe"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_yive6"]
+[ext_resource type="Script" uid="uid://pymo7tjflc3w" path="res://addons/nova_battle/dex/moves/recycle.gd" id="2_yive6"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_kyj6o"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_ps2v2"]
 
@@ -20,11 +20,15 @@ multihit = PackedInt32Array()
 z_move_boosts = Dictionary[String, int]({
 "spe": 2
 })
-pending_callbacks = PackedStringArray("onHit")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"recycle"
 name = "Recycle"
 num = 278
-gen = 3
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

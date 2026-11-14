@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c0lno8tkkclap"]
+[gd_resource type="Resource" format=3 uid="uid://c0lno8tkkclap"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_5pas4"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_4wswe"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_q51fa"]
+[ext_resource type="Script" uid="uid://ce6ycli3f5q4c" path="res://addons/nova_battle/dex/moves/helpinghand.gd" id="3_q51fa"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_yy8ym"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_8pnuu"]
 
@@ -12,7 +12,8 @@ duration = 1
 event_priorities = Dictionary[StringName, int]({
 &"onBasePowerPriority": 10
 })
-pending_callbacks = PackedStringArray("onBasePower", "onRestart", "onStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onBasePowerPriority")
 
 [resource]
 script = ExtResource("3_q51fa")
@@ -30,11 +31,16 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 condition = SubResource("Resource_blvom")
 z_move_effect = "clearnegativeboost"
-pending_callbacks = PackedStringArray("onTryHit")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"helpinghand"
 name = "Helping Hand"
 num = 270
-gen = 3
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"condition": PackedStringArray("duration", "onBasePowerPriority"),
+"flags": PackedStringArray("bypasssub", "noassist", "failcopycat")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

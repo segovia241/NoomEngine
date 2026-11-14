@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ijhjnvsow80b"]
+[gd_resource type="Resource" format=3 uid="uid://ijhjnvsow80b"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0kd12"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_xd7f7"]
+[ext_resource type="Script" uid="uid://brq0utgp61rna" path="res://addons/nova_battle/dex/moves/trick.gd" id="2_xd7f7"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_cqlcy"]
 [ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="4_umjvu"]
 
@@ -17,11 +17,15 @@ multihit = PackedInt32Array()
 z_move_boosts = Dictionary[String, int]({
 "spe": 2
 })
-pending_callbacks = PackedStringArray("onHit", "onTryImmunity")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"trick"
 name = "Trick"
 num = 271
-gen = 3
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "allyanim", "noassist", "failcopycat")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

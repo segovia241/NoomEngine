@@ -12,13 +12,13 @@ extends BattleEffect
 
 
 func on_try_hit(battle, target, source, move) -> Variant:
-	if target == source or String(move.type) != move_type:
+	if target == source or JS.string(JS.getp(move, "type")) != move_type:
 		return null
 	var absorbed: bool = false
 	if heal_fraction > 0.0:
-		absorbed = bool(battle.heal(target.base_maxhp * heal_fraction))
+		absorbed = bool(battle.heal(target.baseMaxhp * heal_fraction))
 	elif not boosts.is_empty():
 		absorbed = bool(battle.boost(boosts))
 	if not absorbed:
-		battle.add("-immune", target, "[from] ability: %s" % battle.effect.name)
+		battle.add("-immune", target, "[from] ability: %s" % JS.getp(battle.effect, "name"))
 	return BattleEvents.NULL

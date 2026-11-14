@@ -29,20 +29,16 @@ abilities = Dictionary[String, ExtResource("1_ss8wi")]({
 weight_kg = 12.5
 height_m = 0.9
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Gourgeist"
 base_forme = "Average"
 other_formes = PackedStringArray("Gourgeist-Small", "Gourgeist-Large", "Gourgeist-Super")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Pumpkaboo"
 evos = PackedStringArray()
 evo_type = "trade"
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T"),
 &"astonish": PackedStringArray("8L1", "7L1", "6L1"),
@@ -126,5 +122,12 @@ pending_callbacks = PackedStringArray()
 id = &"gourgeist"
 name = "Gourgeist"
 num = 711
-gen = 6
 is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Gourgeist", "Gourgeist-Small", "Gourgeist-Large", "Gourgeist-Super"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "eggGroups", "otherFormes", "formeOrder")

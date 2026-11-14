@@ -1,48 +1,24 @@
 [gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://qr6dahqkb5am"]
 
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_y40k6"]
-[ext_resource type="Resource" uid="uid://d0mlf7fwnvmni" path="res://data/dex/abilities/shieldsdown.tres" id="2_2sun5"]
-[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_ogcja"]
-[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_71lss"]
-[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_51adr"]
-[ext_resource type="Resource" uid="uid://bbjyng05ygfyt" path="res://data/dex/types/rock.tres" id="6_rn83s"]
-[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="7_itor7"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_5duli"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="2_upbb5"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="3_jrwk3"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="4_y40k6"]
 
 [resource]
-script = ExtResource("4_71lss")
-types = Array[ExtResource("5_51adr")]([ExtResource("6_rn83s"), ExtResource("7_itor7")])
-base_stats = Dictionary[String, int]({
-"atk": 100,
-"def": 60,
-"hp": 60,
-"spa": 100,
-"spd": 60,
-"spe": 120
-})
-abilities = Dictionary[String, ExtResource("1_y40k6")]({
-"0": ExtResource("2_2sun5")
-})
-weight_kg = 0.3
-height_m = 0.3
+script = ExtResource("3_jrwk3")
 color = "Green"
-gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
-egg_groups = PackedStringArray("Mineral")
+egg_groups = PackedStringArray()
 tags = PackedStringArray()
 base_species = "Minior"
 forme = "Green"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
 pending_callbacks = PackedStringArray()
 id = &"miniorgreen"
 name = "Minior-Green"
-num = 774
-gen = 7
 extra = {
-"canHatch": true
+"isCosmeticForme": true
 }
+raw_keys = PackedStringArray("isCosmeticForme", "name", "baseSpecies", "forme", "color")

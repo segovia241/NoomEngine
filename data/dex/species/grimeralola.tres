@@ -29,19 +29,14 @@ abilities = Dictionary[String, ExtResource("1_p6k2t")]({
 weight_kg = 42.0
 height_m = 0.7
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
 base_species = "Grimer"
 forme = "Alola"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Muk-Alola")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9L43", "8V", "7L43"),
 &"acidspray": PackedStringArray("9M", "9L15", "7L15"),
@@ -142,11 +137,21 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("9M", "7M"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["poisontouch"],
+"generation": 7.0,
+"level": 10.0,
+"moves": ["bite", "harden", "poisongas", "pound"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"grimeralola"
 name = "Grimer-Alola"
 num = 88
-gen = 7
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

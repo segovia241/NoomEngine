@@ -14,3 +14,7 @@ name = "Strange Ball"
 num = 1785
 gen = 8
 is_nonstandard = "Unobtainable"
+extra = {
+"spritenum": 308.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "num", "gen", "isPokeball", "isNonstandard")

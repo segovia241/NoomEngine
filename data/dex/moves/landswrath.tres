@@ -18,10 +18,16 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 z_move_power = 185
-max_move_power = 130
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"landswrath"
 name = "Land's Wrath"
 num = 616
-gen = 6
 is_nonstandard = "Past"
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "nonsky", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

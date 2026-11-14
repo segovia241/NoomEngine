@@ -26,19 +26,16 @@ abilities = Dictionary[String, ExtResource("1_hp621")]({
 weight_kg = 6.0
 height_m = 0.6
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Greedent"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Skwovet"
 evos = PackedStringArray()
 evo_level = 24
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "8M"),
 &"assurance": PackedStringArray("8M"),
@@ -106,4 +103,8 @@ pending_callbacks = PackedStringArray()
 id = &"greedent"
 name = "Greedent"
 num = 820
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

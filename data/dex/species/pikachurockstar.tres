@@ -25,25 +25,28 @@ weight_kg = 6.0
 height_m = 0.4
 color = "Yellow"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("True Past")
 base_species = "Pikachu"
 forme = "Rock-Star"
 other_formes = PackedStringArray()
 changes_from = "Pikachu-Cosplay"
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"meteormash": PackedStringArray("6R")
 })
+learnset_data = {
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"pikachurockstar"
 name = "Pikachu-Rock-Star"
 num = 25
 gen = 6
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "changesFrom", "gen")

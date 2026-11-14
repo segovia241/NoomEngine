@@ -32,12 +32,10 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field", "Human-Like")
 tags = PackedStringArray()
-base_species = "Chimchar"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Monferno")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "9L39", "7M", "7L39", "6M", "6L39", "5M", "5L39"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
@@ -139,11 +137,47 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("7M"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 4.0,
+"level": 40.0,
+"moves": ["flamethrower", "thunderpunch", "grassknot", "helpinghand"],
+"nature": "Mild",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 10.0,
+"moves": ["scratch", "leer", "ember", "taunt"]
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 40.0,
+"moves": ["flamethrower", "thunderpunch", "grassknot", "helpinghand"],
+"nature": "Hardy",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 10.0,
+"moves": ["leer", "ember", "taunt", "fakeout"]
+}, {
+"generation": 9.0,
+"level": 1.0,
+"moves": ["scratch"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"chimchar"
 name = "Chimchar"
 num = 390
-gen = 4
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

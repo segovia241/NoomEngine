@@ -25,17 +25,14 @@ weight_kg = 950.0
 height_m = 3.5
 color = "Red"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Groudon"
 other_formes = PackedStringArray("Groudon-Primal")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"ancientpower": PackedStringArray("9L1", "8L1", "7L1", "6L1", "5L45", "5S3", "4T", "4L15", "4S2", "3L15"),
@@ -146,8 +143,90 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"willowisp": PackedStringArray("9M"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 45.0,
+"moves": ["slash", "bulkup", "earthquake", "fireblast"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 70.0,
+"moves": ["fireblast", "rest", "fissure", "solarbeam"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["rest", "earthquake", "ancientpower", "eruption"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 80.0,
+"moves": ["earthquake", "ancientpower", "eruption", "solarbeam"],
+"pokeball": "cherishball",
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 100.0,
+"moves": ["eruption", "hammerarm", "earthpower", "solarbeam"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 45.0,
+"moves": ["lavaplume", "rest", "earthquake", "precipiceblades"]
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["firepunch", "solarbeam", "hammerarm", "rockslide"],
+"nature": "Adamant",
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["earthquake", "precipiceblades", "bulkup", "solarbeam"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["earthquake", "precipiceblades", "bulkup", "solarbeam"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["earthquake", "precipiceblades", "bulkup", "solarbeam"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 100.0,
+"moves": ["precipiceblades", "earthpower", "firepunch", "swordsdance"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["earthquake", "scaryface", "lavaplume", "hammerarm"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["precipiceblades", "rest", "fissure", "hammerarm"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["rest", "fissure", "hammerarm", "earthquake"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"groudon"
 name = "Groudon"
 num = 383
-gen = 3
+extra = {
+"formeOrder": ["Groudon", "Groudon-Primal"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

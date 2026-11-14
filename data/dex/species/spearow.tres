@@ -27,18 +27,13 @@ abilities = Dictionary[String, ExtResource("1_djtxc")]({
 weight_kg = 2.0
 height_m = 0.3
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Spearow"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Fearow")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "7L15", "6M", "6L17", "5M", "5L17", "4M", "4L17", "3M", "3L25", "3S0"),
 &"agility": PackedStringArray("8V", "7L25", "7V", "6L25", "5L25", "4L25", "3L43"),
@@ -110,12 +105,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlwind": PackedStringArray("7E", "7V", "6E", "5E", "4E"),
 &"workup": PackedStringArray("7M", "5M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 3.0
+}, {
+"generation": 2.0,
+"level": 2.0
+}, {
+"generation": 3.0,
+"level": 3.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 22.0,
+"moves": ["batonpass", "falseswipe", "leer", "aerialace"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"spearow"
 name = "Spearow"
 num = 21
-gen = 1
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

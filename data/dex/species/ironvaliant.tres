@@ -26,17 +26,14 @@ weight_kg = 35.0
 height_m = 1.4
 color = "White"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Paradox")
-base_species = "Iron Valiant"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "OU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"agility": PackedStringArray("9M"),
@@ -119,8 +116,26 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"xscissor": PackedStringArray("9M"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 52.0,
+"moves": ["psychocut", "nightslash", "leafblade", "dazzlinggleam"],
+"shiny": 1.0
+}, {
+"generation": 9.0,
+"level": 75.0,
+"moves": ["leafblade", "moonblast", "closecombat", "knockoff"],
+"perfectIVs": 3.0,
+"pokeball": "friendball"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"ironvaliant"
 name = "Iron Valiant"
 num = 1006
-gen = 9
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

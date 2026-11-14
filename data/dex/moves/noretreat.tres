@@ -1,14 +1,15 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ce8m1n5nixb1g"]
+[gd_resource type="Resource" format=3 uid="uid://ce8m1n5nixb1g"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_f8yta"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_7wq1n"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_rcnk6"]
+[ext_resource type="Script" uid="uid://du8eifrhssuxy" path="res://addons/nova_battle/dex/moves/noretreat.gd" id="3_rcnk6"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_3kalo"]
 [ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="5_exmul"]
 
 [sub_resource type="Resource" id="Resource_fadde"]
 script = ExtResource("2_7wq1n")
-pending_callbacks = PackedStringArray("onStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray()
 
 [resource]
 script = ExtResource("3_rcnk6")
@@ -30,11 +31,12 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 condition = SubResource("Resource_fadde")
-pending_callbacks = PackedStringArray("onTry")
+pending_callbacks = PackedStringArray()
 id = &"noretreat"
 name = "No Retreat"
 num = 748
-gen = 8
-extra = {
-"ignoreImmunity": true
+key_order = {
+"boosts": PackedStringArray("atk", "def", "spa", "spd", "spe"),
+"flags": PackedStringArray("snatch", "metronome")
 }
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "condition", "boosts", "target", "type")

@@ -26,17 +26,14 @@ weight_kg = 280.0
 height_m = 3.5
 color = "Blue"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Paradox")
-base_species = "Walking Wake"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "OU"
+doubles_tier = "DOU"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"aquajet": PackedStringArray("9L1"),
@@ -92,8 +89,20 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M"),
 &"whirlpool": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 75.0,
+"moves": ["hydrosteam", "dragonpulse", "nobleroar", "flamethrower"],
+"perfectIVs": 3.0
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"walkingwake"
 name = "Walking Wake"
 num = 1009
-gen = 9
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

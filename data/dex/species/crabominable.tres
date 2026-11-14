@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_hj6xw")]({
 weight_kg = 180.0
 height_m = 1.7
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 3")
 tags = PackedStringArray()
-base_species = "Crabominable"
 other_formes = PackedStringArray("Crabominable-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Crabrawler"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Ice Stone"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M"),
 &"attract": PackedStringArray("7M"),
@@ -133,4 +130,11 @@ pending_callbacks = PackedStringArray()
 id = &"crabominable"
 name = "Crabominable"
 num = 740
-gen = 7
+extra = {
+"formeOrder": ["Crabominable", "Crabominable-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "otherFormes", "formeOrder")

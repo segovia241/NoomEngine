@@ -17,10 +17,11 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 self_switch = "true"
-z_move_power = 120
-max_move_power = 110
 pending_callbacks = PackedStringArray()
 id = &"flipturn"
 name = "Flip Turn"
 num = 812
-gen = 8
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "selfSwitch", "target", "type")

@@ -28,18 +28,13 @@ abilities = Dictionary[String, ExtResource("1_nomy3")]({
 weight_kg = 5.5
 height_m = 0.4
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Human-Like")
 tags = PackedStringArray()
-base_species = "Buneary"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Lopunny")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("8L12", "7T", "7L43", "6T", "6L43", "5T", "5L43"),
 &"agility": PackedStringArray("8M", "8L36", "7L33", "6L33", "5L33", "4L33"),
@@ -138,8 +133,9 @@ pending_callbacks = PackedStringArray()
 id = &"buneary"
 name = "Buneary"
 num = 427
-gen = 4
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

@@ -34,18 +34,18 @@ tags = PackedStringArray()
 base_species = "Emboar"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Emboar"
-battle_only = PackedStringArray("Emboar")
-is_mega = true
 required_item = "Emboarite"
-required_items = PackedStringArray("Emboarite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"emboarmega"
 name = "Emboar-Mega"
 num = 500
 gen = 9
 is_nonstandard = "Future"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

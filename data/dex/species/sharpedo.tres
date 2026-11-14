@@ -27,19 +27,15 @@ abilities = Dictionary[String, ExtResource("1_lstsr")]({
 weight_kg = 88.8
 height_m = 1.8
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 2")
 tags = PackedStringArray()
-base_species = "Sharpedo"
 other_formes = PackedStringArray("Sharpedo-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Carvanha"
 evos = PackedStringArray()
 evo_level = 30
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("8M", "8L40", "7L45", "6L45", "5L45", "4L45", "3L53"),
 &"ancientpower": PackedStringArray("4T"),
@@ -125,9 +121,37 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("8M", "4M"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 7.0,
+"level": 10.0
+}],
+"eventData": [{
+"generation": 6.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["aquajet", "crunch", "icefang", "destinybond"],
+"nature": "Adamant",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 6.0,
+"level": 43.0,
+"moves": ["scaryface", "slash", "poisonfang", "crunch"],
+"perfectIVs": 2.0,
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"sharpedo"
 name = "Sharpedo"
 num = 319
-gen = 3
 is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Sharpedo", "Sharpedo-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

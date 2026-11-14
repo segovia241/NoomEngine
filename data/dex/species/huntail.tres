@@ -26,20 +26,16 @@ abilities = Dictionary[String, ExtResource("1_8of63")]({
 weight_kg = 27.0
 height_m = 1.7
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1")
 tags = PackedStringArray()
-base_species = "Huntail"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Clamperl"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Deep Sea Tooth"
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquatail": PackedStringArray("7T", "7L39", "6T", "6L39", "5T", "5L46", "4T", "4L46"),
 &"attract": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -101,5 +97,9 @@ pending_callbacks = PackedStringArray()
 id = &"huntail"
 name = "Huntail"
 num = 367
-gen = 3
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

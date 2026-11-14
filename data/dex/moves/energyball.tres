@@ -20,14 +20,20 @@ base_power = 90
 pp = 10
 flags = PackedStringArray("protect", "mirror", "metronome", "bullet")
 secondaries = Array[ExtResource("3_lgavp")]([SubResource("Resource_lyor1")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 175
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"energyball"
 name = "Energy Ball"
 num = 412
-gen = 4
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "bullet"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

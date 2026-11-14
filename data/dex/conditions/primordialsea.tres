@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleCondition" format=3 uid="uid://cueinxlsjph08"]
+[gd_resource type="Resource" format=3 uid="uid://cueinxlsjph08"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_gxnqc"]
-[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_3sxy0"]
+[ext_resource type="Script" uid="uid://b530o7vsi1tbv" path="res://addons/nova_battle/dex/conditions/primordialsea.gd" id="2_3sxy0"]
 
 [resource]
 script = ExtResource("2_3sxy0")
@@ -10,6 +10,7 @@ event_priorities = Dictionary[StringName, int]({
 &"onFieldResidualOrder": 1,
 &"onTryMovePriority": 1
 })
-pending_callbacks = PackedStringArray("onFieldEnd", "onFieldResidual", "onFieldStart", "onTryMove", "onWeatherModifyDamage")
+pending_callbacks = PackedStringArray()
 id = &"primordialsea"
 name = "PrimordialSea"
+raw_keys = PackedStringArray("name", "effectType", "duration", "onTryMovePriority", "onFieldResidualOrder")

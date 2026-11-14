@@ -1,21 +1,22 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://bha5m8f3ypxah"]
+[gd_resource type="Resource" format=3 uid="uid://bha5m8f3ypxah"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_dspor"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_fgp7n"]
+[ext_resource type="Script" uid="uid://dwacgcb8aa13" path="res://addons/nova_battle/dex/items/beedrillite.gd" id="2_fgp7n"]
 
 [resource]
 script = ExtResource("2_fgp7n")
-fling = {
-"basePower": 80.0
-}
 mega_stone = Dictionary[String, String]({
 "Beedrill": "Beedrill-Mega"
 })
 item_user = PackedStringArray("Beedrill")
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"beedrillite"
 name = "Beedrillite"
 num = 770
 gen = 6
 is_nonstandard = "Past"
+extra = {
+"spritenum": 628.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

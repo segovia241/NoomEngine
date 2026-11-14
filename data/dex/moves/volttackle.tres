@@ -18,14 +18,20 @@ base_power = 120
 pp = 15
 flags = PackedStringArray("contact", "protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_l7sx2")]([SubResource("Resource_7yrpx")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array(33, 100)
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 190
-max_move_power = 140
 pending_callbacks = PackedStringArray()
 id = &"volttackle"
 name = "Volt Tackle"
 num = 344
-gen = 3
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "recoil", "secondary", "target", "type", "contestType")

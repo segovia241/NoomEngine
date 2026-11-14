@@ -26,17 +26,13 @@ weight_kg = 999.9
 height_m = 9.2
 color = "Green"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Ultra Beast")
-base_species = "Celesteela"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("8L1", "7L1"),
 &"acrobatics": PackedStringArray("8M", "7M"),
@@ -104,9 +100,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wideguard": PackedStringArray("8L10", "7L1"),
 &"zenheadbutt": PackedStringArray("8M", "7T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 65.0,
+"moves": ["autotomize", "seedbomb", "skullbash", "irondefense"]
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["autotomize", "seedbomb", "skullbash", "irondefense"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["leechseed", "smackdown", "gyroball", "earthquake"],
+"shiny": 1.0
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"celesteela"
 name = "Celesteela"
 num = 797
-gen = 7
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

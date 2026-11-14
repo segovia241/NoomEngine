@@ -140,3 +140,73 @@ objeto usa `dex/<tabla>/<id>_condition.gd`.
 Distribución: `nova_core.zip` lleva `addons/` (`.gd` + `.gd.uid`, así los UID de los
 scripts coinciden en todos los proyectos) y `nova_project_base.zip` lleva la escena
 de título y `data/dex/` en la misma ruta que en Nova.
+
+## Motor nativo (fase 2): Showdown transpilado a GDScript
+
+El simulador de Showdown (`sim/*.ts`, ~20k líneas) y TODOS los callbacks de datos
+(`data/moves.ts`, `abilities.ts`, `items.ts`, `conditions.ts`, `rulesets.ts`,
+`config/formats.ts`) se convierten automáticamente a GDScript con un transpilador que usa
+el type checker de TypeScript. No se mantiene a mano: si Showdown cambia, se regenera.
+
+```
+tools/battle/transpiler/
+  ts2gd.js        transpilador (TypeScript 5, npm install en esa carpeta)
+  overrides/      métodos escritos a mano (carga de datos desde resources, formatos)
+  check_scripts.gd  compila todos los scripts generados
+  errs.sh         prueba diferencial con errores agrupados (depuración)
+addons/nova_battle/sim/
+  js/             runtime de semántica JS (JS, JSMap, JSSet, JSRegExp, JSFunction, PSObject)
+  hand/           PSPRNG (sobre BattlePRNG), PSUtils, PSDexBridge, PSBattleStream
+  ps/             GENERADO: PSBattle, PSPokemon, PSSide, PSField, PSBattleActions,
+                  PSBattleQueue, PSModdedDex, PSDataMove, PSSpecies, PSFormat, PSRuleTable...
+addons/nova_battle/dex/<tabla>/<id>.gd   GENERADO: callbacks de cada movimiento/habilidad/...
+```
+
+Regenerar el motor:
+```
+cd tools/battle/transpiler && npm install && node ts2gd.js
+godot --headless --editor --path . --quit
+godot --headless --editor --path . --script res://tools/battle/build_dex.gd
+```
+
+### Puntos clave del runtime
+
+- `undefined` = `null` de GDScript; el `null` de JS = `JS.NULL` (centinela falso).
+- Veracidad: nativa para texto, booleanos y objetos; `JS.truthy` para números (NaN),
+  arrays y diccionarios (vacíos son verdaderos en JS).
+- Igualdad: `JS.seq` salvo comparaciones con literales de texto (en GDScript `int == bool`
+  da error en ejecución).
+- Acceso a miembros: directo cuando el receptor es una clase transpilada; dinámico
+  (`JS.getp/setp/call_method`) para interfaces, uniones de clases y casts `as`.
+- Closures que reasignan variables capturadas: se "encajonan" (`[valor]`), porque las
+  lambdas de GDScript capturan por valor.
+- Cortocircuito: las asignaciones/llamadas dentro de `&&`, `||`, `??`, `?:` y cadenas `?.`
+  se bajan a `if` para conservar el orden de evaluación de JS.
+- `JSFunction` mantiene una referencia fuerte a su objeto (un `Callable` no lo hace).
+
+### Datos: resources ⇄ Showdown
+
+`BattleDexSchema` convierte en los dos sentidos entre los datos CRUDOS de `data/*.ts` y los
+resources; `PSDexBridge` construye con él las tablas `dex.data.*` del simulador y enlaza los
+manejadores. Se conserva el orden original de las claves (`key_order`; Godot ordena las
+claves al guardar un `.tres` y Showdown depende de ese orden, p. ej. los boosts de Shell
+Smash) y qué claves existían (`raw_keys`). `test_battle_resources` comprueba que las 3.459
+entradas vuelven EXACTAS a sus datos crudos.
+
+### Verificación diferencial
+
+`node tools/battle/gen_battle_fixtures.js --count N` juega combates reales en Showdown (bots
+que usan Tera) y guarda la entrada exacta de cada jugador, las entradas que Showdown rechaza
+y el log. `tests/test_battle_native.gd` repite cada uno en el motor nativo y exige el MISMO
+log línea a línea y las mismas elecciones rechazadas.
+
+Estado: **80/80 combates de Gen 9 (40 singles, 40 dobles) idénticos a Showdown.**
+
+### Pendiente para el 100 %
+
+1. Mods de generaciones anteriores (`data/mods/gen1..gen8`, ~50k líneas): datos con
+   `inherit` y `scripts.ts` que sobrescriben métodos del simulador. Necesarios para formatos
+   Gen 7 (Mega, Z, Ultra Burst) y Gen 8 (Dynamax) exactos.
+2. Fixtures con Mega/Z (National Dex) y con mods.
+3. Generadores de equipos aleatorios, validador de equipos y la IA de los bots.
+4. Pestaña Battle Sim sobre el motor nativo (hoy usa Node).

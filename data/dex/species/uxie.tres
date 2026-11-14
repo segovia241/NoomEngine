@@ -25,17 +25,14 @@ weight_kg = 0.3
 height_m = 0.3
 color = "Yellow"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Uxie"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"allyswitch": PackedStringArray("9L1", "8M", "7T"),
@@ -135,8 +132,56 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("9L56", "8L56", "7L31", "7S4", "6L31", "6S3", "5L31", "4L31", "4S0", "4S1"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 4.0,
+"level": 50.0,
+"moves": ["confusion", "yawn", "futuresight", "amnesia"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["swift", "yawn", "futuresight", "amnesia"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 65.0,
+"moves": ["futuresight", "amnesia", "extrasensory", "flail"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["yawn", "futuresight", "amnesia", "extrasensory"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["extrasensory", "yawn", "amnesia", "swift"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["psychic", "futuresight", "magicroom", "shadowball"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 50.0,
+"moves": ["psychic", "amnesia", "extrasensory", "imprison"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["swift", "extrasensory", "mysticalpower", "hypnosis"],
+"source": "gen8legends"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"uxie"
 name = "Uxie"
 num = 480
-gen = 4
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

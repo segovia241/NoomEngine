@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dxdwjxxvg4yud"]
+[gd_resource type="Resource" format=3 uid="uid://dxdwjxxvg4yud"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_esjqy"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_igjia"]
+[ext_resource type="Script" uid="uid://wk5t70ywbitc" path="res://addons/nova_battle/dex/items/absorbbulb.gd" id="2_igjia"]
 
 [resource]
 script = ExtResource("2_igjia")
@@ -13,8 +13,12 @@ boosts = Dictionary[String, int]({
 "spa": 1
 })
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onDamagingHit")
+pending_callbacks = PackedStringArray()
 id = &"absorbbulb"
 name = "Absorb Bulb"
 num = 545
 gen = 5
+extra = {
+"spritenum": 2.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "boosts", "num", "gen")

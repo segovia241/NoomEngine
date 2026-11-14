@@ -18,17 +18,20 @@ base_power = 70
 pp = 10
 flags = PackedStringArray("protect", "mirror", "defrost", "metronome")
 secondaries = Array[ExtResource("3_vfg5b")]([SubResource("Resource_getv8")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 140
-max_move_power = 120
 pending_callbacks = PackedStringArray()
 id = &"scorchingsands"
 name = "Scorching Sands"
 num = 815
-gen = 8
 extra = {
 "thawsTarget": true
 }
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "defrost", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "thawsTarget", "secondary", "target", "type")

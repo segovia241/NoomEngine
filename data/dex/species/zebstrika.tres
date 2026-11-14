@@ -28,19 +28,16 @@ abilities = Dictionary[String, ExtResource("1_h3vbl")]({
 weight_kg = 79.5
 height_m = 1.6
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Zebstrika"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Blitzle"
 evos = PackedStringArray()
 evo_level = 27
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L42", "7L42", "6L42", "5L42"),
 &"allyswitch": PackedStringArray("7T"),
@@ -117,4 +114,8 @@ pending_callbacks = PackedStringArray()
 id = &"zebstrika"
 name = "Zebstrika"
 num = 523
-gen = 5
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

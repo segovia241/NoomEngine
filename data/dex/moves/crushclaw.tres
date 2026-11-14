@@ -21,14 +21,20 @@ accuracy = 95
 pp = 10
 flags = PackedStringArray("contact", "protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_ragqi")]([SubResource("Resource_vax3l")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 140
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"crushclaw"
 name = "Crush Claw"
 num = 306
-gen = 3
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

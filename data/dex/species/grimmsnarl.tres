@@ -30,20 +30,17 @@ weight_kg = 61.0
 height_m = 1.5
 color = "Purple"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Fairy", "Human-Like")
 tags = PackedStringArray()
-base_species = "Grimmsnarl"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Snooze"
 prevo = "Morgrem"
 evos = PackedStringArray()
 evo_level = 42
+tier = "PU"
+doubles_tier = "DOU"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"assurance": PackedStringArray("9L16", "8M", "8L16"),
 &"attract": PackedStringArray("8M"),
@@ -121,8 +118,31 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("8M"),
 &"wonderroom": PackedStringArray("8M")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["prankster"],
+"generation": 9.0,
+"ivs": {
+"atk": 0.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["thunderwave", "spiritbreak", "reflect", "lightscreen"],
+"nature": "Calm",
+"pokeball": "cherishball",
+"shiny": true
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"grimmsnarl"
 name = "Grimmsnarl"
 num = 861
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "canGigantamax")

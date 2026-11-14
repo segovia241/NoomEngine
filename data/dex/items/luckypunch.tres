@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://c8bexc2k3vqnx"]
+[gd_resource type="Resource" format=3 uid="uid://c8bexc2k3vqnx"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_k658w"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_evfmu"]
+[ext_resource type="Script" uid="uid://btuh76c5rn1l3" path="res://addons/nova_battle/dex/items/luckypunch.gd" id="2_evfmu"]
 
 [resource]
 script = ExtResource("2_evfmu")
@@ -10,9 +10,13 @@ fling = {
 }
 item_user = PackedStringArray("Chansey")
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onModifyCritRatio")
+pending_callbacks = PackedStringArray()
 id = &"luckypunch"
 name = "Lucky Punch"
 num = 256
 gen = 2
 is_nonstandard = "Past"
+extra = {
+"spritenum": 261.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "itemUser", "num", "gen", "isNonstandard")

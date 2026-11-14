@@ -29,17 +29,13 @@ abilities = Dictionary[String, ExtResource("1_eq5w5")]({
 weight_kg = 185.0
 height_m = 3.0
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster", "Dragon")
 tags = PackedStringArray()
-base_species = "Drampa"
 other_formes = PackedStringArray("Drampa-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("8M"),
 &"attract": PackedStringArray("8M", "7M"),
@@ -130,12 +126,26 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("7T"),
 &"workup": PackedStringArray("8M", "7M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"isHidden": true,
+"level": 1.0,
+"moves": ["playnice", "echoedvoice", "hurricane"],
+"pokeball": "cherishball",
+"shiny": 1.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"drampa"
 name = "Drampa"
 num = 780
-gen = 7
 is_nonstandard = "Past"
 extra = {
-"canHatch": true
+"formeOrder": ["Drampa", "Drampa-Mega"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

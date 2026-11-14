@@ -28,19 +28,13 @@ weight_kg = 1.1
 height_m = 0.1
 color = "Green"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral", "Amorphous")
 tags = PackedStringArray()
-base_species = "Poltchageist"
 base_forme = "Counterfeit"
 other_formes = PackedStringArray("Poltchageist-Artisan")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Sinistcha")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L6"),
 &"astonish": PackedStringArray("9L1"),
@@ -85,7 +79,11 @@ pending_callbacks = PackedStringArray()
 id = &"poltchageist"
 name = "Poltchageist"
 num = 1012
-gen = 9
 extra = {
-"canHatch": true
+"formeOrder": ["Poltchageist", "Poltchageist-Artisan"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "otherFormes", "formeOrder")

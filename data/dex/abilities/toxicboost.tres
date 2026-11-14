@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dgoso8v1buavr"]
+[gd_resource type="Resource" format=3 uid="uid://dgoso8v1buavr"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_n4487"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_xacds"]
+[ext_resource type="Script" uid="uid://du6ucdsbb38ve" path="res://addons/nova_battle/dex/abilities/toxicboost.gd" id="2_xacds"]
 
 [resource]
 script = ExtResource("2_xacds")
@@ -10,8 +10,8 @@ flags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onBasePowerPriority": 19
 })
-pending_callbacks = PackedStringArray("onBasePower")
+pending_callbacks = PackedStringArray()
 id = &"toxicboost"
 name = "Toxic Boost"
 num = 137
-gen = 5
+raw_keys = PackedStringArray("onBasePowerPriority", "flags", "name", "rating", "num")

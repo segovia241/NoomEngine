@@ -34,14 +34,15 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Fairy")
 tags = PackedStringArray()
-base_species = "Clefable"
 other_formes = PackedStringArray("Clefable-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Clefairy"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Moon Stone"
+tier = "OU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("9L1", "8L1", "7T", "6T", "5T"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -204,4 +205,12 @@ pending_callbacks = PackedStringArray()
 id = &"clefable"
 name = "Clefable"
 num = 36
-gen = 1
+extra = {
+"formeOrder": ["Clefable", "Clefable-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "otherFormes", "formeOrder")

@@ -29,17 +29,13 @@ weight_kg = 75.5
 height_m = 1.2
 color = "Pink"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Miltank"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "6S0", "5M", "4M", "3M"),
@@ -141,12 +137,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("7V"),
 &"zenheadbutt": PackedStringArray("8M", "8L30", "7T", "7L29", "6T", "6L29", "5T", "5L29", "4T", "4L29")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["scrappy"],
+"generation": 6.0,
+"level": 20.0,
+"moves": ["rollout", "attract", "stomp", "milkdrink"],
+"perfectIVs": 3.0,
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"miltank"
 name = "Miltank"
 num = 241
-gen = 2
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

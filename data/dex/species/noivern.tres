@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_fgj8t")]({
 weight_kg = 85.0
 height_m = 1.5
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying", "Dragon")
 tags = PackedStringArray()
-base_species = "Noivern"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Noibat"
 evos = PackedStringArray()
 evo_level = 48
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1", "7L1"),
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M"),
@@ -134,4 +131,8 @@ pending_callbacks = PackedStringArray()
 id = &"noivern"
 name = "Noivern"
 num = 715
-gen = 6
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

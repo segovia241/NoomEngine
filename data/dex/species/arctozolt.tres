@@ -30,17 +30,13 @@ weight_kg = 150.0
 height_m = 2.3
 color = "Blue"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
-base_species = "Arctozolt"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("8L21"),
 &"avalanche": PackedStringArray("8M", "8L35"),
@@ -97,9 +93,24 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"thunderwave": PackedStringArray("8M"),
 &"wildcharge": PackedStringArray("8M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"level": 10.0,
+"moves": ["powdersnow", "thundershock", "charge"],
+"perfectIVs": 3.0,
+"pokeball": "pokeball",
+"shiny": 1.0
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"arctozolt"
 name = "Arctozolt"
 num = 881
-gen = 8
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

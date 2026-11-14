@@ -30,20 +30,14 @@ weight_kg = 12.5
 height_m = 0.8
 color = "Pink"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Fairy", "Human-Like")
 tags = PackedStringArray()
-base_species = "Morgrem"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Impidimp"
 evos = PackedStringArray("Grimmsnarl")
 evo_level = 32
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"assurance": PackedStringArray("9L16", "8M", "8L16"),
 &"attract": PackedStringArray("8M"),
@@ -102,4 +96,8 @@ pending_callbacks = PackedStringArray()
 id = &"morgrem"
 name = "Morgrem"
 num = 860
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

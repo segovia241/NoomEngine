@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://grx5w1r0qsye"]
+[gd_resource type="Resource" format=3 uid="uid://grx5w1r0qsye"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_gf1oh"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_ha81o"]
+[ext_resource type="Script" uid="uid://ckr7lpvg2lc0m" path="res://addons/nova_battle/dex/moves/highjumpkick.gd" id="2_ha81o"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_xqk1o"]
 [ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="4_rltic"]
 
@@ -17,13 +17,15 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 195
-max_move_power = 95
-pending_callbacks = PackedStringArray("onMoveFail")
+pending_callbacks = PackedStringArray()
 id = &"highjumpkick"
 name = "High Jump Kick"
 num = 136
-gen = 1
 extra = {
+"contestType": "Cool",
 "hasCrashDamage": true
 }
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "gravity", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "hasCrashDamage", "target", "type", "contestType")

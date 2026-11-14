@@ -26,20 +26,16 @@ abilities = Dictionary[String, ExtResource("1_plmv2")]({
 weight_kg = 22.6
 height_m = 1.8
 color = "Pink"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1")
 tags = PackedStringArray()
-base_species = "Gorebyss"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Clamperl"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Deep Sea Scale"
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("7L9", "6L9", "5L10", "4L10", "3L15"),
 &"amnesia": PackedStringArray("7L16", "6L16", "5L19", "4L19", "3L29"),
@@ -102,5 +98,9 @@ pending_callbacks = PackedStringArray()
 id = &"gorebyss"
 name = "Gorebyss"
 num = 368
-gen = 3
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

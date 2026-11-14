@@ -26,19 +26,16 @@ abilities = Dictionary[String, ExtResource("1_pixq5")]({
 weight_kg = 61.5
 height_m = 1.4
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster", "Field")
 tags = PackedStringArray()
-base_species = "Ampharos"
 other_formes = PackedStringArray("Ampharos-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Flaaffy"
 evos = PackedStringArray()
 evo_level = 30
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
 &"agility": PackedStringArray("9M"),
@@ -145,4 +142,11 @@ pending_callbacks = PackedStringArray()
 id = &"ampharos"
 name = "Ampharos"
 num = 181
-gen = 2
+extra = {
+"formeOrder": ["Ampharos", "Ampharos-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

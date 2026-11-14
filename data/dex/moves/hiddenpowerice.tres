@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bm6k51r4q1s53"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_rnywt"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_j1mnh"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_ep8x1"]
+[ext_resource type="Resource" uid="uid://dat4geo2ajbv8" path="res://data/dex/types/ice.tres" id="4_e5egj"]
+
+[resource]
+script = ExtResource("2_j1mnh")
+type = ExtResource("4_e5egj")
+category = "Special"
+base_power = 60
+pp = 15
+flags = PackedStringArray("protect", "mirror")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"hiddenpowerice"
+name = "Hidden Power Ice"
+num = 237
+is_nonstandard = "Past"
+extra = {
+"contestType": "Clever",
+"placeholderFor": "Hidden Power"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "placeholderFor", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "contestType")

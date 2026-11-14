@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_bhg1p")]({
 weight_kg = 16.8
 height_m = 0.7
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Fairy", "Mineral")
 tags = PackedStringArray()
-base_species = "Snorunt"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Glalie", "Froslass")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"astonish": PackedStringArray("9L1", "8L1"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M", "3M"),
@@ -104,11 +98,20 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("9M", "7T", "6T", "5D", "4M", "3M", "3S0"),
 &"weatherball": PackedStringArray("9M", "9L50", "8M", "7E", "6E", "5E", "5D", "4E")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["innerfocus"],
+"generation": 3.0,
+"level": 20.0,
+"moves": ["sing", "waterpulse", "bite", "icywind"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"snorunt"
 name = "Snorunt"
 num = 361
-gen = 3
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

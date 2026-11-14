@@ -28,17 +28,13 @@ weight_kg = 20.5
 height_m = 1.8
 color = "Yellow"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Tapu Koko"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M", "7M"),
 &"aerialace": PackedStringArray("7M"),
@@ -115,9 +111,39 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"withdraw": PackedStringArray("8L5", "7L1"),
 &"workup": PackedStringArray("8M", "7M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 60.0,
+"moves": ["naturesmadness", "discharge", "agility", "electroball"]
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["naturesmadness", "discharge", "agility", "electroball"],
+"nature": "Timid",
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["thunderbolt", "dazzlinggleam", "voltswitch", "naturesmadness"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["thunderbolt", "quickattack", "bravebird", "taunt"],
+"shiny": 1.0
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"tapukoko"
 name = "Tapu Koko"
 num = 785
-gen = 7
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

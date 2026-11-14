@@ -26,19 +26,17 @@ weight_kg = 53.6
 height_m = 2.4
 color = "Black"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Restricted Legendary")
+tags = PackedStringArray()
 base_species = "Calyrex"
 forme = "Shadow"
 other_formes = PackedStringArray()
 changes_from = "Calyrex"
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "AG"
+doubles_tier = "DUber"
+nat_dex_tier = "AG"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L1", "8M", "8L1", "8S0"),
 &"allyswitch": PackedStringArray("8M"),
@@ -139,8 +137,19 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("8M"),
 &"zenheadbutt": PackedStringArray("9M", "8M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"level": 80.0,
+"moves": ["astralbarrage", "psychic", "agility", "gigadrain"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"calyrexshadow"
 name = "Calyrex-Shadow"
 num = 898
-gen = 8
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")

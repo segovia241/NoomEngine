@@ -29,21 +29,18 @@ abilities = Dictionary[String, ExtResource("1_pcr8p")]({
 weight_kg = 43.0
 height_m = 1.3
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Sneasler"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Sneasel-Hisui"
 evos = PackedStringArray()
 evo_type = "levelHold"
 evo_item = "Razor Claw"
 evo_condition = "during the day"
+tier = "Uber"
+doubles_tier = "DOU"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"acrobatics": PackedStringArray("9M"),
@@ -115,4 +112,8 @@ pending_callbacks = PackedStringArray()
 id = &"sneasler"
 name = "Sneasler"
 num = 903
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "evoCondition", "eggGroups")

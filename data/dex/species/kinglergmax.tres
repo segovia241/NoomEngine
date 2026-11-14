@@ -27,26 +27,25 @@ abilities = Dictionary[String, ExtResource("1_cp62w")]({
 })
 height_m = 19.0
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 3")
 tags = PackedStringArray()
 base_species = "Kingler"
 forme = "Gmax"
 other_formes = PackedStringArray()
 changes_from = "Kingler"
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"kinglergmax"
 name = "Kingler-Gmax"
 num = 99
-gen = 8
 is_nonstandard = "Past"
 extra = {
-"canHatch": true,
 "placeholderFor": "Kingler"
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

@@ -27,19 +27,15 @@ abilities = Dictionary[String, ExtResource("1_mjotc")]({
 weight_kg = 29.5
 height_m = 1.0
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Beedrill"
 other_formes = PackedStringArray("Beedrill-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Kakuna"
 evos = PackedStringArray()
 evo_level = 10
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("7M", "6M", "5M"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -123,9 +119,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("7M", "7L23", "6M", "5M"),
 &"xscissor": PackedStringArray("8V", "7M", "6M", "5M", "4M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 2.0,
+"level": 7.0
+}, {
+"generation": 4.0,
+"level": 6.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 30.0,
+"moves": ["batonpass", "sludgebomb", "twineedle", "swordsdance"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"beedrill"
 name = "Beedrill"
 num = 15
-gen = 1
 is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Beedrill", "Beedrill-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

@@ -26,18 +26,13 @@ abilities = Dictionary[String, ExtResource("1_dh38i")]({
 weight_kg = 3.5
 height_m = 0.4
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Fairy")
 tags = PackedStringArray()
-base_species = "Swirlix"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Slurpuff")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("8E", "7T", "7E", "6T", "6E"),
 &"amnesia": PackedStringArray("8M"),
@@ -102,8 +97,9 @@ pending_callbacks = PackedStringArray()
 id = &"swirlix"
 name = "Swirlix"
 num = 684
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

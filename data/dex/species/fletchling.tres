@@ -27,18 +27,12 @@ abilities = Dictionary[String, ExtResource("1_quolb")]({
 weight_kg = 1.7
 height_m = 0.3
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Fletchling"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Fletchinder")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "9L20", "8M", "8L20", "7M", "7L39", "6M", "6L39"),
 &"aerialace": PackedStringArray("9M", "9L30", "8L30", "7M", "6M"),
@@ -103,7 +97,8 @@ pending_callbacks = PackedStringArray()
 id = &"fletchling"
 name = "Fletchling"
 num = 661
-gen = 6
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

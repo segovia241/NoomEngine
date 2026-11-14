@@ -1,13 +1,13 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://bpxvtg3us4knc"]
+[gd_resource type="Resource" format=3 uid="uid://bpxvtg3us4knc"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_j7dhl"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_75k75"]
+[ext_resource type="Script" uid="uid://otwgso7rymx2" path="res://addons/nova_battle/dex/abilities/flowerveil.gd" id="2_75k75"]
 
 [resource]
 script = ExtResource("2_75k75")
 flags = PackedStringArray("breakable")
-pending_callbacks = PackedStringArray("onAllySetStatus", "onAllyTryAddVolatile", "onAllyTryBoost")
+pending_callbacks = PackedStringArray()
 id = &"flowerveil"
 name = "Flower Veil"
 num = 166
-gen = 6
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -25,17 +25,11 @@ abilities = Dictionary[String, ExtResource("1_x4c5n")]({
 weight_kg = 0.7
 height_m = 0.2
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
 base_species = "Mimikyu"
 forme = "Busted"
 other_formes = PackedStringArray()
-changes_from = "Mimikyu"
-battle_only = PackedStringArray("Mimikyu")
 required_items = PackedStringArray()
 required_ability = "Disguise"
 evos = PackedStringArray()
@@ -43,7 +37,10 @@ pending_callbacks = PackedStringArray()
 id = &"mimikyubusted"
 name = "Mimikyu-Busted"
 num = 778
-gen = 7
 extra = {
-"canHatch": true
+"battleOnly": "Mimikyu"
 }
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredAbility", "battleOnly")

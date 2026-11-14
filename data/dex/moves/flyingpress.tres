@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cng5l663prcxp"]
+[gd_resource type="Resource" format=3 uid="uid://cng5l663prcxp"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_juixo"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_6w3kl"]
+[ext_resource type="Script" uid="uid://c1g5mcdq3y3ca" path="res://addons/nova_battle/dex/moves/flyingpress.gd" id="2_6w3kl"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_8ayox"]
 [ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="4_u2upm"]
 
@@ -19,9 +19,15 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 z_move_power = 170
-max_move_power = 90
-pending_callbacks = PackedStringArray("onEffectiveness")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"flyingpress"
 name = "Flying Press"
 num = 560
-gen = 6
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "gravity", "distance", "nonsky", "metronome", "minimize")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "flags", "priority", "target", "type", "zMove", "contestType")

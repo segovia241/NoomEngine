@@ -27,18 +27,12 @@ abilities = Dictionary[String, ExtResource("1_xy16d")]({
 weight_kg = 11.2
 height_m = 0.6
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Meditite"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Medicham")
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acupressure": PackedStringArray("9L33", "7L33", "6L33", "5L39"),
 &"aerialace": PackedStringArray("9M"),
@@ -150,11 +144,26 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("9L1", "7M", "5M"),
 &"zenheadbutt": PackedStringArray("9M", "9L25", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["bide", "meditate", "confusion"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 20.0,
+"moves": ["dynamicpunch", "confusion", "shadowball", "detect"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"meditite"
 name = "Meditite"
 num = 307
-gen = 3
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

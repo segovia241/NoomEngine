@@ -28,26 +28,25 @@ abilities = Dictionary[String, ExtResource("1_i1ypy")]({
 })
 height_m = 24.0
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass", "Dragon")
 tags = PackedStringArray()
 base_species = "Appletun"
 forme = "Gmax"
 other_formes = PackedStringArray()
 changes_from = "Appletun"
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"appletungmax"
 name = "Appletun-Gmax"
 num = 842
-gen = 8
 is_nonstandard = "Past"
 extra = {
-"canHatch": true,
 "placeholderFor": "Appletun"
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

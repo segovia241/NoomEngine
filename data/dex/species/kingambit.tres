@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_51v1e")]({
 weight_kg = 120.0
 height_m = 2.0
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Kingambit"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Bisharp"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "Defeat 3 Bisharp leading Pawniard and level-up"
+tier = "OU"
+doubles_tier = "DOU"
+nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"airslash": PackedStringArray("9M"),
@@ -107,4 +104,8 @@ pending_callbacks = PackedStringArray()
 id = &"kingambit"
 name = "Kingambit"
 num = 983
-gen = 9
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups")

@@ -27,18 +27,12 @@ abilities = Dictionary[String, ExtResource("1_lsg44")]({
 weight_kg = 3.8
 height_m = 0.3
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Snom"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Frosmoth")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M"),
 &"bugbite": PackedStringArray("9M", "9E", "8E"),
@@ -66,7 +60,8 @@ pending_callbacks = PackedStringArray()
 id = &"snom"
 name = "Snom"
 num = 872
-gen = 8
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

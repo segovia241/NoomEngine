@@ -17,10 +17,14 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 selfdestruct = "always"
-z_move_power = 200
-max_move_power = 150
 pending_callbacks = PackedStringArray()
 id = &"explosion"
 name = "Explosion"
 num = 153
-gen = 1
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "noparentalbond")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "selfdestruct", "target", "type", "contestType")

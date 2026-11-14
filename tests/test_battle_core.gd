@@ -51,10 +51,10 @@ func _ready() -> void:
 		check(species != null, "especie " + row["species"])
 		if species == null:
 			continue
-		check(species.base_stats.hash() == (row["base_stats"] as Dictionary).hash() or _stats_equal(species.base_stats, row["base_stats"]),
+		check(species.resolved().base_stats.hash() == (row["base_stats"] as Dictionary).hash() or _stats_equal(species.resolved().base_stats, row["base_stats"]),
 			"base stats de " + row["species"])
 		var nature: BattleNature = BattleDex.get_nature(row["nature"])
-		var stats: Dictionary = BattleStats.calculate_all(species.base_stats, row["ivs"], row["evs"], int(row["level"]), nature)
+		var stats: Dictionary = BattleStats.calculate_all(species.resolved().base_stats, row["ivs"], row["evs"], int(row["level"]), nature)
 		for s in BattleUtils.STAT_IDS:
 			check(stats[s] == int(row["stats"][s]), "%s L%d %s %s: %d, esperado %d" % [row["species"], row["level"], row["nature"], s, stats[s], int(row["stats"][s])])
 		for s in row["boosts"]:
@@ -104,12 +104,12 @@ func _ready() -> void:
 	check(BattleDex.get_condition("brn").name == "Burn" or BattleDex.get_condition("brn") != null, "condición brn")
 	check(BattleDex.get_species("no existe") == null, "id inexistente -> null")
 	check(BattleDex.get_species("Mr. Mime") == BattleDex.get_species("mrmime"), "caché por id")
-	check("onModifyAccuracy" in BattleDex.get_callback_names("abilities", "sandveil"), "callbacks pendientes de portar")
+	check(BattleDex.get_callback_names("abilities", "sandveil").is_empty(), "sandveil: callbacks portados")
 	check(BattleDex.get_callback_names("abilities", "technician").is_empty(), "technician ya portado")
 	section("Dex: especie, movimiento, habilidad, objeto, condición", f)
 
 	f = failures
-	var counts: Dictionary = {"species": 1416, "moves": 935, "abilities": 318, "items": 585, "conditions": 35}
+	var counts: Dictionary = {"species": 1518, "moves": 954, "abilities": 321, "items": 587, "conditions": 35}
 	for table: String in counts:
 		var ids := BattleDex.get_all_ids(table)
 		check(ids.size() == counts[table], "%s: %d entradas" % [table, ids.size()])

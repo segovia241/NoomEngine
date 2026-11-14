@@ -6,3 +6,4 @@
 script = ExtResource("1_b0hdt")
 id = &"serious"
 name = "Serious"
+raw_keys = PackedStringArray("name")

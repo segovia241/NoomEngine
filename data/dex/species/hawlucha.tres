@@ -29,17 +29,14 @@ abilities = Dictionary[String, ExtResource("1_vslal")]({
 weight_kg = 21.5
 height_m = 0.8
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying", "Human-Like")
 tags = PackedStringArray()
-base_species = "Hawlucha"
 other_formes = PackedStringArray("Hawlucha-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "RUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "UUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M"),
 &"aerialace": PackedStringArray("9M", "9L12", "8L12", "7M", "7L16", "6M", "6L16"),
@@ -154,7 +151,11 @@ pending_callbacks = PackedStringArray()
 id = &"hawlucha"
 name = "Hawlucha"
 num = 701
-gen = 6
 extra = {
-"canHatch": true
+"formeOrder": ["Hawlucha", "Hawlucha-Mega"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

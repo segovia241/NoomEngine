@@ -25,27 +25,22 @@ abilities = Dictionary[String, ExtResource("1_7pwut")]({
 weight_kg = 69.6
 height_m = 2.5
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
 base_species = "Chandelure"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Chandelure"
-battle_only = PackedStringArray("Chandelure")
-is_mega = true
 required_item = "Chandelurite"
-required_items = PackedStringArray("Chandelurite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"chandeluremega"
 name = "Chandelure-Mega"
 num = 609
 gen = 9
 is_nonstandard = "Future"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

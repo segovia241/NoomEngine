@@ -33,13 +33,14 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Decidueye"
 other_formes = PackedStringArray("Decidueye-Hisui")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Dartrix"
 evos = PackedStringArray()
 evo_level = 34
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M", "7M"),
 &"aerialace": PackedStringArray("9M"),
@@ -138,8 +139,25 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "7M"),
 &"worryseed": PackedStringArray("7T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["leafblade", "phantomforce", "shadowsneak", "bravebird"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"decidueye"
 name = "Decidueye"
 num = 724
-gen = 7
+extra = {
+"formeOrder": ["Decidueye", "Decidueye-Hisui"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

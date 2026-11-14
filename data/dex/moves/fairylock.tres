@@ -1,15 +1,16 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://1nk5pfl6yl1p"]
+[gd_resource type="Resource" format=3 uid="uid://1nk5pfl6yl1p"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_pousn"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_pt8gx"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_1cq24"]
+[ext_resource type="Script" uid="uid://yle73yxdpq3w" path="res://addons/nova_battle/dex/moves/fairylock.gd" id="3_1cq24"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_0lyof"]
 [ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="5_5dlal"]
 
 [sub_resource type="Resource" id="Resource_g0o2b"]
 script = ExtResource("2_pt8gx")
 duration = 2
-pending_callbacks = PackedStringArray("onFieldStart", "onTrapPokemon")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration")
 
 [resource]
 script = ExtResource("3_1cq24")
@@ -28,11 +29,15 @@ condition = SubResource("Resource_g0o2b")
 z_move_boosts = Dictionary[String, int]({
 "def": 1
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"fairylock"
 name = "Fairy Lock"
 num = 587
-gen = 6
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"flags": PackedStringArray("mirror", "bypasssub", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "pseudoWeather", "condition", "target", "type", "zMove", "contestType")

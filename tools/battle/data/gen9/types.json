@@ -1,7 +1,6 @@
 {
 	"bug": {
-		"name": "Bug",
-		"damage_taken": {
+		"damageTaken": {
 			"Bug": 0,
 			"Dark": 0,
 			"Dragon": 0,
@@ -22,19 +21,18 @@
 			"Stellar": 0,
 			"Water": 0
 		},
-		"hp_ivs": {
+		"HPivs": {
 			"atk": 30,
 			"def": 30,
 			"spd": 30
 		},
-		"hp_dvs": {
+		"HPdvs": {
 			"atk": 13,
 			"def": 13
 		}
 	},
 	"dark": {
-		"name": "Dark",
-		"damage_taken": {
+		"damageTaken": {
 			"prankster": 3,
 			"Bug": 1,
 			"Dark": 2,
@@ -56,12 +54,10 @@
 			"Stellar": 0,
 			"Water": 0
 		},
-		"hp_ivs": {},
-		"hp_dvs": {}
+		"HPivs": {}
 	},
 	"dragon": {
-		"name": "Dragon",
-		"damage_taken": {
+		"damageTaken": {
 			"Bug": 0,
 			"Dark": 0,
 			"Dragon": 1,
@@ -82,16 +78,15 @@
 			"Stellar": 0,
 			"Water": 2
 		},
-		"hp_ivs": {
+		"HPivs": {
 			"atk": 30
 		},
-		"hp_dvs": {
+		"HPdvs": {
 			"def": 14
 		}
 	},
 	"electric": {
-		"name": "Electric",
-		"damage_taken": {
+		"damageTaken": {
 			"par": 3,
 			"Bug": 0,
 			"Dark": 0,
@@ -113,16 +108,15 @@
 			"Stellar": 0,
 			"Water": 0
 		},
-		"hp_ivs": {
+		"HPivs": {
 			"spa": 30
 		},
-		"hp_dvs": {
+		"HPdvs": {
 			"atk": 14
 		}
 	},
 	"fairy": {
-		"name": "Fairy",
-		"damage_taken": {
+		"damageTaken": {
 			"Bug": 2,
 			"Dark": 2,
 			"Dragon": 3,
@@ -142,13 +136,10 @@
 			"Steel": 1,
 			"Stellar": 0,
 			"Water": 0
-		},
-		"hp_ivs": {},
-		"hp_dvs": {}
+		}
 	},
 	"fighting": {
-		"name": "Fighting",
-		"damage_taken": {
+		"damageTaken": {
 			"Bug": 2,
 			"Dark": 2,
 			"Dragon": 0,
@@ -169,20 +160,19 @@
 			"Stellar": 0,
 			"Water": 0
 		},
-		"hp_ivs": {
+		"HPivs": {
 			"def": 30,
 			"spa": 30,
 			"spd": 30,
 			"spe": 30
 		},
-		"hp_dvs": {
+		"HPdvs": {
 			"atk": 12,
 			"def": 12
 		}
 	},
 	"fire": {
-		"name": "Fire",
-		"damage_taken": {
+		"damageTaken": {
 			"brn": 3,
 			"Bug": 2,
 			"Dark": 0,
@@ -204,19 +194,18 @@
 			"Stellar": 0,
 			"Water": 1
 		},
-		"hp_ivs": {
+		"HPivs": {
 			"atk": 30,
 			"spa": 30,
 			"spe": 30
 		},
-		"hp_dvs": {
+		"HPdvs": {
 			"atk": 14,
 			"def": 12
 		}
 	},
 	"flying": {
-		"name": "Flying",
-		"damage_taken": {
+		"damageTaken": {
 			"Bug": 2,
 			"Dark": 0,
 			"Dragon": 0,
@@ -237,21 +226,20 @@
 			"Stellar": 0,
 			"Water": 0
 		},
-		"hp_ivs": {
+		"HPivs": {
 			"hp": 30,
 			"atk": 30,
 			"def": 30,
 			"spa": 30,
 			"spd": 30
 		},
-		"hp_dvs": {
+		"HPdvs": {
 			"atk": 12,
 			"def": 13
 		}
 	},
 	"ghost": {
-		"name": "Ghost",
-		"damage_taken": {
+		"damageTaken": {
 			"trapped": 3,
 			"Bug": 2,
 			"Dark": 1,
@@ -273,18 +261,17 @@
 			"Stellar": 0,
 			"Water": 0
 		},
-		"hp_ivs": {
+		"HPivs": {
 			"def": 30,
 			"spd": 30
 		},
-		"hp_dvs": {
+		"HPdvs": {
 			"atk": 13,
 			"def": 14
 		}
 	},
 	"grass": {
-		"name": "Grass",
-		"damage_taken": {
+		"damageTaken": {
 			"powder": 3,
 			"Bug": 1,
 			"Dark": 0,
@@ -306,18 +293,17 @@
 			"Stellar": 0,
 			"Water": 2
 		},
-		"hp_ivs": {
+		"HPivs": {
 			"atk": 30,
 			"spa": 30
 		},
-		"hp_dvs": {
+		"HPdvs": {
 			"atk": 14,
 			"def": 14
 		}
 	},
 	"ground": {
-		"name": "Ground",
-		"damage_taken": {
+		"damageTaken": {
 			"sandstorm": 3,
 			"Bug": 0,
 			"Dark": 0,
@@ -339,17 +325,16 @@
 			"Stellar": 0,
 			"Water": 1
 		},
-		"hp_ivs": {
+		"HPivs": {
 			"spa": 30,
 			"spd": 30
 		},
-		"hp_dvs": {
+		"HPdvs": {
 			"atk": 12
 		}
 	},
 	"ice": {
-		"name": "Ice",
-		"damage_taken": {
+		"damageTaken": {
 			"hail": 3,
 			"frz": 3,
 			"Bug": 0,
@@ -372,17 +357,16 @@
 			"Stellar": 0,
 			"Water": 0
 		},
-		"hp_ivs": {
+		"HPivs": {
 			"atk": 30,
 			"def": 30
 		},
-		"hp_dvs": {
+		"HPdvs": {
 			"def": 13
 		}
 	},
 	"normal": {
-		"name": "Normal",
-		"damage_taken": {
+		"damageTaken": {
 			"Bug": 0,
 			"Dark": 0,
 			"Dragon": 0,
@@ -402,13 +386,10 @@
 			"Steel": 0,
 			"Stellar": 0,
 			"Water": 0
-		},
-		"hp_ivs": {},
-		"hp_dvs": {}
+		}
 	},
 	"poison": {
-		"name": "Poison",
-		"damage_taken": {
+		"damageTaken": {
 			"psn": 3,
 			"tox": 3,
 			"Bug": 2,
@@ -431,19 +412,18 @@
 			"Stellar": 0,
 			"Water": 0
 		},
-		"hp_ivs": {
+		"HPivs": {
 			"def": 30,
 			"spa": 30,
 			"spd": 30
 		},
-		"hp_dvs": {
+		"HPdvs": {
 			"atk": 12,
 			"def": 14
 		}
 	},
 	"psychic": {
-		"name": "Psychic",
-		"damage_taken": {
+		"damageTaken": {
 			"Bug": 1,
 			"Dark": 1,
 			"Dragon": 0,
@@ -464,17 +444,16 @@
 			"Stellar": 0,
 			"Water": 0
 		},
-		"hp_ivs": {
+		"HPivs": {
 			"atk": 30,
 			"spe": 30
 		},
-		"hp_dvs": {
+		"HPdvs": {
 			"def": 12
 		}
 	},
 	"rock": {
-		"name": "Rock",
-		"damage_taken": {
+		"damageTaken": {
 			"sandstorm": 3,
 			"Bug": 0,
 			"Dark": 0,
@@ -496,19 +475,18 @@
 			"Stellar": 0,
 			"Water": 1
 		},
-		"hp_ivs": {
+		"HPivs": {
 			"def": 30,
 			"spd": 30,
 			"spe": 30
 		},
-		"hp_dvs": {
+		"HPdvs": {
 			"atk": 13,
 			"def": 12
 		}
 	},
 	"steel": {
-		"name": "Steel",
-		"damage_taken": {
+		"damageTaken": {
 			"psn": 3,
 			"tox": 3,
 			"sandstorm": 3,
@@ -532,16 +510,15 @@
 			"Stellar": 0,
 			"Water": 0
 		},
-		"hp_ivs": {
+		"HPivs": {
 			"spd": 30
 		},
-		"hp_dvs": {
+		"HPdvs": {
 			"atk": 13
 		}
 	},
 	"stellar": {
-		"name": "Stellar",
-		"damage_taken": {
+		"damageTaken": {
 			"Bug": 0,
 			"Dark": 0,
 			"Dragon": 0,
@@ -561,13 +538,10 @@
 			"Steel": 0,
 			"Stellar": 0,
 			"Water": 0
-		},
-		"hp_ivs": {},
-		"hp_dvs": {}
+		}
 	},
 	"water": {
-		"name": "Water",
-		"damage_taken": {
+		"damageTaken": {
 			"Bug": 0,
 			"Dark": 0,
 			"Dragon": 0,
@@ -588,12 +562,12 @@
 			"Stellar": 0,
 			"Water": 2
 		},
-		"hp_ivs": {
+		"HPivs": {
 			"atk": 30,
 			"def": 30,
 			"spa": 30
 		},
-		"hp_dvs": {
+		"HPdvs": {
 			"atk": 14,
 			"def": 13
 		}

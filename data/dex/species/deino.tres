@@ -25,18 +25,12 @@ abilities = Dictionary[String, ExtResource("1_2stv2")]({
 weight_kg = 17.3
 height_m = 0.8
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Dragon")
 tags = PackedStringArray()
-base_species = "Deino"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Zweilous")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquatail": PackedStringArray("7T", "6T", "5T"),
 &"assurance": PackedStringArray("9L16", "8M", "8L16", "7E", "6E", "5E"),
@@ -106,11 +100,20 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("9L24", "8M", "8L24", "7M", "7L38", "6L38", "5M", "5L38"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 1.0,
+"moves": ["tackle", "dragonrage"],
+"pokeball": "pokeball",
+"shiny": true
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"deino"
 name = "Deino"
 num = 633
-gen = 5
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

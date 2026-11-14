@@ -32,12 +32,10 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Flying", "Water 1")
 tags = PackedStringArray()
-base_species = "Quaxly"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Quaxwell")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "9L31"),
 &"aerialace": PackedStringArray("9M"),
@@ -81,11 +79,31 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wingattack": PackedStringArray("9L10"),
 &"workup": PackedStringArray("9L7")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 9.0,
+"ivs": {
+"atk": 20.0,
+"def": 20.0,
+"hp": 20.0,
+"spa": 29.0,
+"spd": 20.0,
+"spe": 20.0
+},
+"level": 5.0,
+"moves": ["pound", "watergun"],
+"nature": "Serious",
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"quaxly"
 name = "Quaxly"
 num = 912
-gen = 9
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

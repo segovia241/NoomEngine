@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://kjuqblkqpg61"]
+[gd_resource type="Resource" format=3 uid="uid://kjuqblkqpg61"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4sgf8"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_pvtwr"]
+[ext_resource type="Script" uid="uid://yjg5ex4iosls" path="res://addons/nova_battle/dex/moves/belch.gd" id="2_pvtwr"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_3t4ll"]
 [ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://data/dex/types/poison.tres" id="4_tx2ta"]
 
@@ -17,10 +17,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 190
-max_move_power = 95
-pending_callbacks = PackedStringArray("onDisableMove", "onTry")
+pending_callbacks = PackedStringArray()
 id = &"belch"
 name = "Belch"
 num = 562
-gen = 6
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "failmefirst", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

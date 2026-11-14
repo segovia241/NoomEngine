@@ -17,13 +17,15 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 120
-max_move_power = 110
 pending_callbacks = PackedStringArray()
 id = &"frostbreath"
 name = "Frost Breath"
 num = 524
-gen = 5
 extra = {
+"contestType": "Beautiful",
 "willCrit": true
 }
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "willCrit", "target", "type", "contestType")

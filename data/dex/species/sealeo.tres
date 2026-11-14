@@ -29,20 +29,15 @@ abilities = Dictionary[String, ExtResource("1_caj3w")]({
 weight_kg = 87.6
 height_m = 1.1
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Field")
 tags = PackedStringArray()
-base_species = "Sealeo"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Spheal"
 evos = PackedStringArray("Walrein")
 evo_level = 32
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquatail": PackedStringArray("7T", "6T", "5T", "4T"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M", "3M"),
@@ -104,9 +99,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("7T", "6T", "4M", "3M"),
 &"whirlpool": PackedStringArray("8M", "4M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 4.0,
+"level": 25.0
+}, {
+"generation": 6.0,
+"level": 28.0,
+"maxEggMoves": 1.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"sealeo"
 name = "Sealeo"
 num = 364
-gen = 3
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

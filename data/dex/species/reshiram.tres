@@ -26,17 +26,14 @@ weight_kg = 330.0
 height_m = 3.2
 color = "White"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Reshiram"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("9L1", "8L1", "7L15", "6L15", "5L15"),
 &"blueflare": PackedStringArray("9L88", "8L88", "7L100", "7S6", "6L100", "5L100", "5S2"),
@@ -131,8 +128,57 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"willowisp": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 50.0,
+"moves": ["dragonbreath", "slash", "extrasensory", "fusionflare"]
+}, {
+"generation": 5.0,
+"level": 70.0,
+"moves": ["extrasensory", "fusionflare", "dragonpulse", "imprison"]
+}, {
+"generation": 5.0,
+"level": 100.0,
+"moves": ["blueflare", "fusionflare", "mist", "dracometeor"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["dragonbreath", "slash", "extrasensory", "fusionflare"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["slash", "extrasensory", "fusionflare", "dragonpulse"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["slash", "extrasensory", "fusionflare", "dragonpulse"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 100.0,
+"moves": ["fusionflare", "blueflare", "dracometeor", "earthpower"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["nobleroar", "extrasensory", "fusionflare", "dragonclaw"],
+"shiny": 1.0
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["fireblast", "hypervoice", "fusionflare", "flamethrower"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"reshiram"
 name = "Reshiram"
 num = 643
-gen = 5
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

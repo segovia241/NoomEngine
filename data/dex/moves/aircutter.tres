@@ -19,10 +19,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 120
-max_move_power = 110
 pending_callbacks = PackedStringArray()
 id = &"aircutter"
 name = "Air Cutter"
 num = 314
-gen = 3
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "slicing", "wind")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "critRatio", "target", "type", "contestType")

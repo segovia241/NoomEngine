@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_i12pa")]({
 weight_kg = 44.4
 height_m = 1.3
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Toxicroak"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Croagunk"
 evos = PackedStringArray()
 evo_level = 37
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M"),
@@ -151,8 +148,22 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "7M", "5M"),
 &"xscissor": PackedStringArray("9M", "8M", "7M", "6M", "5M", "4M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 4.0,
+"level": 22.0,
+"pokeball": "safariball"
+}, {
+"generation": 6.0,
+"level": 30.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"toxicroak"
 name = "Toxicroak"
 num = 454
-gen = 4
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

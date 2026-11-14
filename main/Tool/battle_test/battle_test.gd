@@ -150,7 +150,7 @@ func _on_dex_selected(index: int) -> void:
 			text += "Tipos: %s\n" % ", ".join(entry.get_type_names())
 			var stats: PackedStringArray = []
 			for s in BattleUtils.STAT_IDS:
-				stats.append("%s %d" % [s.to_upper(), int(entry.base_stats.get(s, 0))])
+				stats.append("%s %d" % [s.to_upper(), int(entry.resolved().base_stats.get(s, 0))])
 			text += "Base: %s  (BST %d)\n" % [" / ".join(stats), entry.get_base_stat_total()]
 			text += "Habilidades: %s\n" % ", ".join(entry.abilities.values().map(func(a: BattleAbility) -> String: return a.name))
 			text += "Peso: %s kg   Altura: %s m\n" % [entry.weight_kg, entry.height_m]
@@ -418,15 +418,15 @@ func _refresh_stats() -> void:
 		evs[s] = int(stat_rows[s]["ev"].value)
 		ev_total += evs[s]
 
-	var stats: Dictionary = BattleStats.calculate_all(species.base_stats, ivs, evs, int(stat_level.value), nature)
+	var stats: Dictionary = BattleStats.calculate_all(species.resolved().base_stats, ivs, evs, int(stat_level.value), nature)
 	for s in BattleUtils.STAT_IDS:
 		var row: Dictionary = stat_rows[s]
-		row["base"].text = str(int(species.base_stats[s]))
+		row["base"].text = str(int(species.resolved().base_stats[s]))
 		row["final"].text = str(stats[s])
 		row["boosted"].text = "—" if s == "hp" else str(BattleStats.with_boost(stats[s], int(row["boost"].value)))
 
 	stat_info.text = "%s  [%s]   EVs usados: %d / 510%s" % [
-		species.name, "/".join(species.types), ev_total, "   ⚠ supera el máximo" if ev_total > 510 else ""]
+		species.name, "/".join(species.resolved().get_type_names()), ev_total, "   ⚠ supera el máximo" if ev_total > 510 else ""]
 
 
 # ===========================================================================

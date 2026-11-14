@@ -29,21 +29,18 @@ abilities = Dictionary[String, ExtResource("1_xnaco")]({
 weight_kg = 290.0
 height_m = 2.4
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Ursaluna"
 other_formes = PackedStringArray("Ursaluna-Bloodmoon")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Ursaring"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Peat Block"
 evo_condition = "in Legends: Arceus when there's a full moon"
+tier = "UUBL"
+doubles_tier = "DOU"
+nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"avalanche": PackedStringArray("9M"),
@@ -124,4 +121,11 @@ pending_callbacks = PackedStringArray()
 id = &"ursaluna"
 name = "Ursaluna"
 num = 901
-gen = 8
+extra = {
+"formeOrder": ["Ursaluna", "Ursaluna-Bloodmoon"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "evoCondition", "eggGroups", "otherFormes", "formeOrder")

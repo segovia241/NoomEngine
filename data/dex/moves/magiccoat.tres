@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cvvks3255qvum"]
+[gd_resource type="Resource" format=3 uid="uid://cvvks3255qvum"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_2lr7j"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_y42k2"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_rh8vv"]
+[ext_resource type="Script" uid="uid://bjjbe1sfyfexc" path="res://addons/nova_battle/dex/moves/magiccoat.gd" id="3_rh8vv"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_pkxvy"]
 [ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="5_ou0el"]
 
@@ -12,7 +12,8 @@ duration = 1
 event_priorities = Dictionary[StringName, int]({
 &"onTryHitPriority": 2
 })
-pending_callbacks = PackedStringArray("onAllyTryHitSide", "onStart", "onTryHit")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onTryHitPriority")
 
 [resource]
 script = ExtResource("3_rh8vv")
@@ -32,12 +33,16 @@ condition = SubResource("Resource_c4dgg")
 z_move_boosts = Dictionary[String, int]({
 "spd": 2
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"magiccoat"
 name = "Magic Coat"
 num = 277
-gen = 3
 is_nonstandard = "Past"
 extra = {
-"ignoreImmunity": true
+"contestType": "Beautiful"
 }
+key_order = {
+"condition": PackedStringArray("duration", "onTryHitPriority")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

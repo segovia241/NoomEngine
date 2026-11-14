@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://d4g5m0lnibkfn"]
+[gd_resource type="Resource" format=3 uid="uid://d4g5m0lnibkfn"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_xm7vy"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_v7hdg"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="3_tt30p"]
+[ext_resource type="Script" uid="uid://behgg3i6ywl8m" path="res://addons/nova_battle/dex/abilities/flashfire.gd" id="3_tt30p"]
 
 [sub_resource type="Resource" id="Resource_midho"]
 script = ExtResource("2_v7hdg")
@@ -11,15 +11,19 @@ event_priorities = Dictionary[StringName, int]({
 &"onModifyAtkPriority": 5,
 &"onModifySpAPriority": 5
 })
-pending_callbacks = PackedStringArray("onEnd", "onModifyAtk", "onModifySpA", "onStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("noCopy", "onModifyAtkPriority", "onModifySpAPriority")
 
 [resource]
 script = ExtResource("3_tt30p")
 rating = 3.5
 flags = PackedStringArray("breakable")
 condition = SubResource("Resource_midho")
-pending_callbacks = PackedStringArray("onEnd", "onTryHit")
+pending_callbacks = PackedStringArray()
 id = &"flashfire"
 name = "Flash Fire"
 num = 18
-gen = 3
+key_order = {
+"condition": PackedStringArray("noCopy", "onModifyAtkPriority", "onModifySpAPriority")
+}
+raw_keys = PackedStringArray("condition", "flags", "name", "rating", "num")

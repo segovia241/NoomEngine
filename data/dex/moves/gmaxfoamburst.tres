@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://du0deu7b40n3g"]
+[gd_resource type="Resource" format=3 uid="uid://du0deu7b40n3g"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_1g7uv"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_q5m1e"]
+[ext_resource type="Script" uid="uid://dwwark623ukp3" path="res://addons/nova_battle/dex/moves/gmaxfoamburst.gd" id="2_q5m1e"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_0psvf"]
 [ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="4_jfai4"]
 
@@ -24,10 +24,12 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 is_max = true
 max_pokemon = "Kingler"
-max_move_power = 1
-pending_callbacks = PackedStringArray("self.onHit")
+pending_callbacks = PackedStringArray()
 id = &"gmaxfoamburst"
 name = "G-Max Foam Burst"
 num = 1000
-gen = 8
 is_nonstandard = "Gmax"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

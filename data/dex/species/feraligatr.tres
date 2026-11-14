@@ -32,13 +32,14 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Monster", "Water 1")
 tags = PackedStringArray()
-base_species = "Feraligatr"
 other_formes = PackedStringArray("Feraligatr-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Croconaw"
 evos = PackedStringArray()
 evo_level = 30
+tier = "NUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "9L1", "7L1", "6L30", "5L30", "4L30"),
@@ -156,8 +157,25 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("9M", "7V", "4M"),
 &"workup": PackedStringArray("7M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 6.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["icepunch", "crunch", "waterfall", "screech"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"feraligatr"
 name = "Feraligatr"
 num = 160
-gen = 2
+extra = {
+"formeOrder": ["Feraligatr", "Feraligatr-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

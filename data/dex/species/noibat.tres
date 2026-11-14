@@ -29,18 +29,12 @@ abilities = Dictionary[String, ExtResource("1_jvsqt")]({
 weight_kg = 8.0
 height_m = 0.5
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying", "Dragon")
 tags = PackedStringArray()
-base_species = "Noibat"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Noivern")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1", "7L5"),
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M"),
@@ -119,7 +113,8 @@ pending_callbacks = PackedStringArray()
 id = &"noibat"
 name = "Noibat"
 num = 714
-gen = 6
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

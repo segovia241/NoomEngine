@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c86yhcrbqfnj3"]
+[gd_resource type="Resource" format=3 uid="uid://c86yhcrbqfnj3"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_kwlkw"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_p2b1w"]
+[ext_resource type="Script" uid="uid://cnhfvmoiucumc" path="res://addons/nova_battle/dex/moves/sandsearstorm.gd" id="2_p2b1w"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_ckwbl"]
 [ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://data/dex/types/ground.tres" id="4_yhbl4"]
 
@@ -20,14 +20,17 @@ pp = 10
 target = "allAdjacentFoes"
 flags = PackedStringArray("protect", "mirror", "metronome", "wind")
 secondaries = Array[ExtResource("3_ckwbl")]([SubResource("Resource_7cqy6")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 180
-max_move_power = 130
-pending_callbacks = PackedStringArray("onModifyMove")
+pending_callbacks = PackedStringArray()
 id = &"sandsearstorm"
 name = "Sandsear Storm"
 num = 848
-gen = 9
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "wind"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

@@ -25,18 +25,15 @@ abilities = Dictionary[String, ExtResource("1_kgks0")]({
 weight_kg = 3.0
 height_m = 0.3
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Fairy")
 tags = PackedStringArray()
-base_species = "Morpeko"
 base_forme = "Full-Belly"
 other_formes = PackedStringArray("Morpeko-Hangry")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L40", "8M", "8L40"),
 &"assurance": PackedStringArray("8M"),
@@ -117,7 +114,10 @@ pending_callbacks = PackedStringArray()
 id = &"morpeko"
 name = "Morpeko"
 num = 877
-gen = 8
 extra = {
-"canHatch": true
+"formeOrder": ["Morpeko", "Morpeko-Hangry"]
 }
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

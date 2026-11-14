@@ -5,9 +5,7 @@
 		"minus": "spa"
 	},
 	"bashful": {
-		"name": "Bashful",
-		"plus": "",
-		"minus": ""
+		"name": "Bashful"
 	},
 	"bold": {
 		"name": "Bold",
@@ -30,9 +28,7 @@
 		"minus": "spa"
 	},
 	"docile": {
-		"name": "Docile",
-		"plus": "",
-		"minus": ""
+		"name": "Docile"
 	},
 	"gentle": {
 		"name": "Gentle",
@@ -40,9 +36,7 @@
 		"minus": "def"
 	},
 	"hardy": {
-		"name": "Hardy",
-		"plus": "",
-		"minus": ""
+		"name": "Hardy"
 	},
 	"hasty": {
 		"name": "Hasty",
@@ -95,9 +89,7 @@
 		"minus": "spe"
 	},
 	"quirky": {
-		"name": "Quirky",
-		"plus": "",
-		"minus": ""
+		"name": "Quirky"
 	},
 	"rash": {
 		"name": "Rash",
@@ -115,9 +107,7 @@
 		"minus": "spe"
 	},
 	"serious": {
-		"name": "Serious",
-		"plus": "",
-		"minus": ""
+		"name": "Serious"
 	},
 	"timid": {
 		"name": "Timid",

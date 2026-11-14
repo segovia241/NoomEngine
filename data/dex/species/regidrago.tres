@@ -25,17 +25,14 @@ weight_kg = 200.0
 height_m = 2.1
 color = "Green"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Regidrago"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "NUBL"
+doubles_tier = "DUU"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("9L12", "8L12"),
 &"bite": PackedStringArray("9L6", "8L6"),
@@ -81,8 +78,20 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"twister": PackedStringArray("9L1", "8L1"),
 &"visegrip": PackedStringArray("9L1", "8L1")
 })
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"level": 70.0,
+"moves": ["dragonenergy", "dragonclaw", "hammerarm", "laserfocus"],
+"shiny": 1.0
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"regidrago"
 name = "Regidrago"
 num = 895
-gen = 8
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

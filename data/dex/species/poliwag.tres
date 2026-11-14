@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_fggjq")]({
 weight_kg = 12.4
 height_m = 0.6
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1")
 tags = PackedStringArray()
-base_species = "Poliwag"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Poliwhirl")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "7V"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -120,11 +114,28 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M"),
 &"whirlpool": PackedStringArray("9M", "8M", "7V", "4M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 5.0
+}, {
+"generation": 2.0,
+"level": 3.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 5.0,
+"moves": ["bubble", "sweetkiss"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"poliwag"
 name = "Poliwag"
 num = 60
-gen = 1
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

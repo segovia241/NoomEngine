@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://80rww1locfld"]
+[gd_resource type="Resource" format=3 uid="uid://80rww1locfld"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_e5oij"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_gu6sp"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_2psfv"]
+[ext_resource type="Script" uid="uid://b000wvj6shyuy" path="res://addons/nova_battle/dex/moves/syrupbomb.gd" id="3_2psfv"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_6feer"]
 [ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="5_h2nrp"]
 
@@ -13,7 +13,8 @@ no_copy = true
 event_priorities = Dictionary[StringName, int]({
 &"onResidualOrder": 14
 })
-pending_callbacks = PackedStringArray("onEnd", "onResidual", "onStart", "onUpdate")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("noCopy", "duration", "onResidualOrder")
 
 [sub_resource type="Resource" id="Resource_4gimo"]
 script = ExtResource("4_6feer")
@@ -29,15 +30,19 @@ accuracy = 85
 pp = 10
 flags = PackedStringArray("protect", "mirror", "metronome", "bullet")
 secondaries = Array[ExtResource("4_6feer")]([SubResource("Resource_4gimo")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 condition = SubResource("Resource_bprc5")
-z_move_power = 120
-max_move_power = 110
 pending_callbacks = PackedStringArray()
 id = &"syrupbomb"
 name = "Syrup Bomb"
 num = 903
-gen = 9
+key_order = {
+"condition": PackedStringArray("noCopy", "duration", "onResidualOrder"),
+"flags": PackedStringArray("protect", "mirror", "metronome", "bullet"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "condition", "secondary", "target", "type")

@@ -39,10 +39,10 @@ func on_modify_spe(battle, _spe: int, pokemon) -> Variant:
 func _apply(battle, stat: String, pokemon, move) -> Variant:
 	if not stats.has(stat):
 		return null
-	if not move_type.is_empty() and (move == null or String(move.type) != move_type):
+	if not move_type.is_empty() and (move == null or JS.string(JS.getp(move, "type")) != move_type):
 		return null
 	if hp_threshold > 0.0 and pokemon.hp > pokemon.maxhp * hp_threshold:
 		return null
-	if require_status and String(pokemon.status).is_empty():
+	if require_status and not JS.truthy(pokemon.status):
 		return null
-	return battle.chain_modify(multiplier)
+	return battle.chainModify(multiplier)

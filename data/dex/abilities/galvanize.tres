@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://bu3ytnslhrbu2"]
+[gd_resource type="Resource" format=3 uid="uid://bu3ytnslhrbu2"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_yvgll"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_c7rj0"]
+[ext_resource type="Script" uid="uid://cjybg7i1tj68a" path="res://addons/nova_battle/dex/abilities/galvanize.gd" id="2_c7rj0"]
 
 [resource]
 script = ExtResource("2_c7rj0")
@@ -11,8 +11,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onBasePowerPriority": 23,
 &"onModifyTypePriority": -1
 })
-pending_callbacks = PackedStringArray("onBasePower", "onModifyType")
+pending_callbacks = PackedStringArray()
 id = &"galvanize"
 name = "Galvanize"
 num = 206
-gen = 7
+raw_keys = PackedStringArray("onModifyTypePriority", "onBasePowerPriority", "flags", "name", "rating", "num")

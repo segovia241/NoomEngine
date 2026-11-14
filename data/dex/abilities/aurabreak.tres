@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dukuv76a6fy41"]
+[gd_resource type="Resource" format=3 uid="uid://dukuv76a6fy41"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0q256"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_u45pw"]
+[ext_resource type="Script" uid="uid://br6qnja8tqp2c" path="res://addons/nova_battle/dex/abilities/aurabreak.gd" id="2_u45pw"]
 
 [resource]
 script = ExtResource("2_u45pw")
 rating = 1.0
 flags = PackedStringArray("breakable")
-pending_callbacks = PackedStringArray("onAnyTryPrimaryHit", "onStart")
+pending_callbacks = PackedStringArray()
 id = &"aurabreak"
 name = "Aura Break"
 num = 188
-gen = 6
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

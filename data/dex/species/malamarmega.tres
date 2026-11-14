@@ -25,27 +25,22 @@ abilities = Dictionary[String, ExtResource("1_ugwwd")]({
 weight_kg = 69.8
 height_m = 2.9
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Water 2")
 tags = PackedStringArray()
 base_species = "Malamar"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Malamar"
-battle_only = PackedStringArray("Malamar")
-is_mega = true
 required_item = "Malamarite"
-required_items = PackedStringArray("Malamarite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"malamarmega"
 name = "Malamar-Mega"
 num = 687
 gen = 9
 is_nonstandard = "Future"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

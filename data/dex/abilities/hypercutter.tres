@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dc5iy3c2xojj1"]
+[gd_resource type="Resource" format=3 uid="uid://dc5iy3c2xojj1"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_atkxm"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_r1jwi"]
+[ext_resource type="Script" uid="uid://dohabbndperai" path="res://addons/nova_battle/dex/abilities/hypercutter.gd" id="2_r1jwi"]
 
 [resource]
 script = ExtResource("2_r1jwi")
 rating = 1.5
 flags = PackedStringArray("breakable")
-pending_callbacks = PackedStringArray("onTryBoost")
+pending_callbacks = PackedStringArray()
 id = &"hypercutter"
 name = "Hyper Cutter"
 num = 52
-gen = 3
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

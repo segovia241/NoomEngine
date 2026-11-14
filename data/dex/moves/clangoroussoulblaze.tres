@@ -16,10 +16,10 @@ base_power = 185
 accuracy = 0
 always_hits = true
 pp = 1
-no_pp_boosts = true
 target = "allAdjacentFoes"
 flags = PackedStringArray("sound", "bypasssub")
 secondaries = Array[ExtResource("3_dv4b5")]([SubResource("Resource_jgurn")])
+single_secondary = true
 self_boost = Dictionary[String, int]({
 "atk": 1,
 "def": 1,
@@ -33,10 +33,16 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 is_z = true
 z_crystal = "kommoniumz"
-max_move_power = 1
 pending_callbacks = PackedStringArray()
 id = &"clangoroussoulblaze"
 name = "Clangorous Soulblaze"
 num = 728
-gen = 7
 is_nonstandard = "Past"
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("sound", "bypasssub"),
+"selfBoost.boosts": PackedStringArray("atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "selfBoost", "isZ", "secondary", "target", "type", "contestType")

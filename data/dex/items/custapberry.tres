@@ -1,14 +1,11 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://ciyp40ltglthf"]
+[gd_resource type="Resource" format=3 uid="uid://ciyp40ltglthf"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_omncu"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_dvgbj"]
+[ext_resource type="Script" uid="uid://ctyljhuky6lui" path="res://addons/nova_battle/dex/items/custapberry.gd" id="2_dvgbj"]
 
 [resource]
 script = ExtResource("2_dvgbj")
 is_berry = true
-fling = {
-"basePower": 10.0
-}
 natural_gift_power = 100
 natural_gift_type = "Ghost"
 item_user = PackedStringArray()
@@ -16,8 +13,15 @@ tags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onFractionalPriorityPriority": -2
 })
-pending_callbacks = PackedStringArray("onEat", "onFractionalPriority")
+pending_callbacks = PackedStringArray()
 id = &"custapberry"
 name = "Custap Berry"
 num = 210
 gen = 4
+extra = {
+"spritenum": 86.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "onFractionalPriorityPriority", "num", "gen")

@@ -17,11 +17,16 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array(2, 5)
-z_move_power = 100
 max_move_power = 100
 pending_callbacks = PackedStringArray()
 id = &"cometpunch"
 name = "Comet Punch"
 num = 4
-gen = 1
 is_nonstandard = "Past"
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "punch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "multihit", "target", "type", "maxMove", "contestType")

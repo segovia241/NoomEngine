@@ -27,21 +27,18 @@ weight_kg = 10.0
 height_m = 1.1
 color = "White"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Fairy")
 tags = PackedStringArray()
-base_species = "Florges"
 base_forme = "Red"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Floette"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Shiny Stone"
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "6T"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -118,4 +115,12 @@ pending_callbacks = PackedStringArray()
 id = &"florges"
 name = "Florges"
 num = 671
-gen = 6
+extra = {
+"cosmeticFormes": ["Florges-Blue", "Florges-Orange", "Florges-White", "Florges-Yellow"],
+"formeOrder": ["Florges", "Florges-Yellow", "Florges-Orange", "Florges-Blue", "Florges-White"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "cosmeticFormes", "formeOrder")

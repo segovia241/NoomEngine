@@ -25,19 +25,15 @@ abilities = Dictionary[String, ExtResource("1_w7j3u")]({
 weight_kg = 1.5
 height_m = 0.5
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Mineral", "Amorphous")
 tags = PackedStringArray()
 base_species = "Yamask"
 forme = "Galar"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Runerigus")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M"),
 &"astonish": PackedStringArray("8L1"),
@@ -94,8 +90,8 @@ pending_callbacks = PackedStringArray()
 id = &"yamaskgalar"
 name = "Yamask-Galar"
 num = 562
-gen = 8
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

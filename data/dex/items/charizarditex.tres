@@ -1,21 +1,22 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://trxk045xlg1c"]
+[gd_resource type="Resource" format=3 uid="uid://trxk045xlg1c"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ehtjt"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_bjq28"]
+[ext_resource type="Script" uid="uid://tuqn4ogdsrtp" path="res://addons/nova_battle/dex/items/charizarditex.gd" id="2_bjq28"]
 
 [resource]
 script = ExtResource("2_bjq28")
-fling = {
-"basePower": 80.0
-}
 mega_stone = Dictionary[String, String]({
 "Charizard": "Charizard-Mega-X"
 })
 item_user = PackedStringArray("Charizard")
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"charizarditex"
 name = "Charizardite X"
 num = 660
 gen = 6
 is_nonstandard = "Past"
+extra = {
+"spritenum": 585.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

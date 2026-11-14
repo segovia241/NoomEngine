@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://cg4s5u6xv5n6f"]
+[gd_resource type="Resource" format=3 uid="uid://cg4s5u6xv5n6f"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_j7pxd"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_505mv"]
+[ext_resource type="Script" uid="uid://dg3ee1ao2mhv7" path="res://addons/nova_battle/dex/items/focussash.gd" id="2_505mv"]
 
 [resource]
 script = ExtResource("2_505mv")
@@ -13,8 +13,12 @@ tags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onDamagePriority": -40
 })
-pending_callbacks = PackedStringArray("onDamage")
+pending_callbacks = PackedStringArray()
 id = &"focussash"
 name = "Focus Sash"
 num = 275
 gen = 4
+extra = {
+"spritenum": 151.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onDamagePriority", "num", "gen")

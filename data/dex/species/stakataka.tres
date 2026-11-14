@@ -26,17 +26,13 @@ weight_kg = 820.0
 height_m = 5.5
 color = "Gray"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Ultra Beast")
-base_species = "Stakataka"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T"),
 &"autotomize": PackedStringArray("8L35", "8S1", "7L31"),
@@ -105,9 +101,26 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("8M", "7T"),
 &"zenheadbutt": PackedStringArray("8M", "7T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 60.0,
+"moves": ["irondefense", "ironhead", "rockblast", "wideguard"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["rockslide", "doubleedge", "brutalswing", "autotomize"],
+"shiny": 1.0
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"stakataka"
 name = "Stakataka"
 num = 805
-gen = 7
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_deyom")]({
 weight_kg = 35.0
 height_m = 1.4
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Houndoom"
 other_formes = PackedStringArray("Houndoom-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Houndour"
 evos = PackedStringArray()
 evo_level = 24
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
 &"beatup": PackedStringArray("9L26", "7L26", "6L26", "5L26", "4L28"),
@@ -139,8 +136,29 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("7T", "6T", "5T", "4T"),
 &"willowisp": PackedStringArray("9M", "7M", "6M", "5M", "4M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 4.0,
+"level": 20.0
+}],
+"eventData": [{
+"abilities": ["flashfire"],
+"generation": 6.0,
+"level": 50.0,
+"moves": ["flamethrower", "darkpulse", "solarbeam", "sludgebomb"],
+"nature": "Timid",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"houndoom"
 name = "Houndoom"
 num = 229
-gen = 2
+extra = {
+"formeOrder": ["Houndoom", "Houndoom-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

@@ -21,11 +21,15 @@ multihit = PackedInt32Array()
 z_move_boosts = Dictionary[String, int]({
 "spe": 1
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"sandstorm"
 name = "Sandstorm"
 num = 201
-gen = 2
 extra = {
-"ignoreImmunity": true
+"contestType": "Tough"
 }
+key_order = {
+"flags": PackedStringArray("metronome", "wind")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "weather", "target", "type", "zMove", "contestType")

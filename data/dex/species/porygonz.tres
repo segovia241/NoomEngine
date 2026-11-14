@@ -29,20 +29,17 @@ weight_kg = 34.0
 height_m = 0.9
 color = "Red"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Porygon-Z"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Porygon2"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Dubious Disc"
+tier = "NUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
 &"agility": PackedStringArray("9M", "9L30", "8M", "8L30", "7L12", "6L12", "5L12", "4L12"),
@@ -128,4 +125,8 @@ pending_callbacks = PackedStringArray()
 id = &"porygonz"
 name = "Porygon-Z"
 num = 474
-gen = 4
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

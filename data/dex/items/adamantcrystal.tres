@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://ga13w22yqwwg"]
+[gd_resource type="Resource" format=3 uid="uid://ga13w22yqwwg"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_8ohwd"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_vw5sh"]
+[ext_resource type="Script" uid="uid://rve3yf6sds8h" path="res://addons/nova_battle/dex/items/adamantcrystal.gd" id="2_vw5sh"]
 
 [resource]
 script = ExtResource("2_vw5sh")
@@ -11,8 +11,12 @@ tags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onBasePowerPriority": 15
 })
-pending_callbacks = PackedStringArray("onBasePower", "onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"adamantcrystal"
 name = "Adamant Crystal"
 num = 1777
 gen = 8
+extra = {
+"spritenum": 741.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onBasePowerPriority", "forcedForme", "itemUser", "num", "gen")

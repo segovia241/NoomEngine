@@ -28,18 +28,13 @@ abilities = Dictionary[String, ExtResource("1_3jab4")]({
 weight_kg = 130.0
 height_m = 2.0
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Water 2")
 tags = PackedStringArray()
-base_species = "Wailmer"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Wailord")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("8M", "8L42", "7L37", "6L37", "5L37", "4L37", "3L46"),
 &"aquaring": PackedStringArray("8E", "7E", "6E", "5E", "4E"),
@@ -114,8 +109,9 @@ pending_callbacks = PackedStringArray()
 id = &"wailmer"
 name = "Wailmer"
 num = 320
-gen = 3
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

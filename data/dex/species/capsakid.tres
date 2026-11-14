@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_l3pa8")]({
 weight_kg = 3.0
 height_m = 0.3
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Capsakid"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Scovillain")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bite": PackedStringArray("9L4"),
 &"bulletseed": PackedStringArray("9M", "9L21"),
@@ -85,7 +79,8 @@ pending_callbacks = PackedStringArray()
 id = &"capsakid"
 name = "Capsakid"
 num = 951
-gen = 9
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

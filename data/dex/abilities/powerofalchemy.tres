@@ -1,13 +1,16 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://b0ibdiacibu31"]
+[gd_resource type="Resource" format=3 uid="uid://b0ibdiacibu31"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_v1ey6"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_w2yns"]
+[ext_resource type="Script" uid="uid://cokltsm7cynth" path="res://addons/nova_battle/dex/abilities/powerofalchemy.gd" id="2_w2yns"]
 
 [resource]
 script = ExtResource("2_w2yns")
 flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace")
-pending_callbacks = PackedStringArray("onAllyFaint")
+pending_callbacks = PackedStringArray()
 id = &"powerofalchemy"
 name = "Power of Alchemy"
 num = 223
-gen = 7
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -18,14 +18,20 @@ base_power = 60
 pp = 25
 flags = PackedStringArray("contact", "protect", "mirror", "metronome", "bite")
 secondaries = Array[ExtResource("3_hkkbf")]([SubResource("Resource_ji0vn")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 120
-max_move_power = 110
 pending_callbacks = PackedStringArray()
 id = &"bite"
 name = "Bite"
 num = 44
-gen = 1
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "bite"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

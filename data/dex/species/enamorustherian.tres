@@ -26,21 +26,25 @@ weight_kg = 48.0
 height_m = 1.6
 color = "Pink"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Sub-Legendary")
+tags = PackedStringArray()
 base_species = "Enamorus"
 forme = "Therian"
 other_formes = PackedStringArray()
 changes_from = "Enamorus"
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "RUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset_data = {
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"enamorustherian"
 name = "Enamorus-Therian"
 num = 905
-gen = 8
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")

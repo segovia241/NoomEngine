@@ -24,19 +24,15 @@ abilities = Dictionary[String, ExtResource("1_34q8u")]({
 weight_kg = 76.5
 height_m = 1.7
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Mineral", "Amorphous")
 tags = PackedStringArray()
-base_species = "Cofagrigus"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Yamask"
 evos = PackedStringArray()
 evo_level = 34
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -116,9 +112,26 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("8M", "7T", "6T", "5T"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 6.0,
+"level": 32.0,
+"maxEggMoves": 1.0
+}],
+"eventData": [{
+"gender": "M",
+"generation": 7.0,
+"level": 66.0,
+"moves": ["willowisp", "shadowball", "powersplit", "darkpulse"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"cofagrigus"
 name = "Cofagrigus"
 num = 563
-gen = 5
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

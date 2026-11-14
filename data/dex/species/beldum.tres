@@ -28,18 +28,12 @@ weight_kg = 95.2
 height_m = 0.6
 color = "Blue"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Beldum"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Metang")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"headbutt": PackedStringArray("4T"),
 &"holdback": PackedStringArray("6S0"),
@@ -51,11 +45,21 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"terablast": PackedStringArray("9M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "6S0", "5T", "5D", "4T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 6.0,
+"level": 5.0,
+"moves": ["holdback", "ironhead", "zenheadbutt", "irondefense"],
+"pokeball": "cherishball",
+"shiny": true
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"beldum"
 name = "Beldum"
 num = 374
-gen = 3
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

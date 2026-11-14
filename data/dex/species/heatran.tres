@@ -27,17 +27,14 @@ abilities = Dictionary[String, ExtResource("1_wh4d8")]({
 weight_kg = 430.0
 height_m = 1.7
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Heatran"
 other_formes = PackedStringArray("Heatran-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "UU"
+doubles_tier = "DUU"
+nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("9L12", "8L12", "7L1", "6L1", "5L1", "4T", "4L1", "4S2"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
@@ -126,8 +123,77 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("8M", "7T", "6T", "5T", "4T"),
 &"willowisp": PackedStringArray("9M", "8M", "7M", "6M", "5M", "4M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 4.0,
+"level": 70.0,
+"moves": ["scaryface", "lavaplume", "firespin", "ironhead"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["metalsound", "crunch", "scaryface", "lavaplume"],
+"shiny": 1.0
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 50.0,
+"moves": ["eruption", "magmastorm", "earthpower", "ancientpower"],
+"nature": "Quiet",
+"pokeball": "pokeball"
+}, {
+"generation": 5.0,
+"level": 68.0,
+"moves": ["scaryface", "lavaplume", "firespin", "ironhead"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["metalsound", "crunch", "scaryface", "lavaplume"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["crunch", "scaryface", "lavaplume", "firespin"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["crunch", "scaryface", "lavaplume", "firespin"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 100.0,
+"moves": ["magmastorm", "heatwave", "earthpower", "flashcannon"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["metalsound", "lavaplume", "crunch", "ironhead"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["stoneedge", "heatwave", "earthpower", "metalsound"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["ironhead", "crunch", "earthpower", "magmastorm"],
+"source": "gen8legends"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"heatran"
 name = "Heatran"
 num = 485
-gen = 4
+extra = {
+"formeOrder": ["Heatran", "Heatran-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

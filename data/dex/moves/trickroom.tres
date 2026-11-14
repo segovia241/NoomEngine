@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cq6y4vm8bw03d"]
+[gd_resource type="Resource" format=3 uid="uid://cq6y4vm8bw03d"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_5l4ad"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_3lnxy"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_7337w"]
+[ext_resource type="Script" uid="uid://bi8i8g10daqu" path="res://addons/nova_battle/dex/moves/trickroom.gd" id="3_7337w"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_mnh7s"]
 [ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="5_00voe"]
 
@@ -13,7 +13,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onFieldResidualOrder": 27,
 &"onFieldResidualSubOrder": 1
 })
-pending_callbacks = PackedStringArray("durationCallback", "onFieldEnd", "onFieldRestart", "onFieldStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onFieldResidualOrder", "onFieldResidualSubOrder")
 
 [resource]
 script = ExtResource("3_7337w")
@@ -32,11 +33,16 @@ condition = SubResource("Resource_ps4aj")
 z_move_boosts = Dictionary[String, int]({
 "accuracy": 1
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"trickroom"
 name = "Trick Room"
 num = 433
-gen = 4
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"condition": PackedStringArray("duration", "onFieldResidualOrder", "onFieldResidualSubOrder"),
+"flags": PackedStringArray("mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "pseudoWeather", "condition", "target", "type", "zMove", "contestType")

@@ -1,22 +1,21 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://ulav3t5ssrjp"]
+[gd_resource type="Resource" format=3 uid="uid://ulav3t5ssrjp"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_lj256"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_qfe43"]
+[ext_resource type="Script" uid="uid://cyd76gikdo7v2" path="res://addons/nova_battle/dex/items/poisonmemory.gd" id="2_qfe43"]
 
 [resource]
 script = ExtResource("2_qfe43")
-fling = {
-"basePower": 50.0
-}
 item_user = PackedStringArray("Silvally-Poison")
 forced_forme = "Silvally-Poison"
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"poisonmemory"
 name = "Poison Memory"
 num = 906
 gen = 7
 is_nonstandard = "Past"
 extra = {
-"onMemory": "Poison"
+"onMemory": "Poison",
+"spritenum": 670.0
 }
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

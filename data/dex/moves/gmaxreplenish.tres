@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://coysbt6nmtjsq"]
+[gd_resource type="Resource" format=3 uid="uid://coysbt6nmtjsq"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_xi1q7"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_qqvot"]
+[ext_resource type="Script" uid="uid://rse0qe0fnjjg" path="res://addons/nova_battle/dex/moves/gmaxreplenish.gd" id="2_qqvot"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_bog5d"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_4o22n"]
 
@@ -24,10 +24,12 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 is_max = true
 max_pokemon = "Snorlax"
-max_move_power = 1
-pending_callbacks = PackedStringArray("self.onHit")
+pending_callbacks = PackedStringArray()
 id = &"gmaxreplenish"
 name = "G-Max Replenish"
 num = 1000
-gen = 8
 is_nonstandard = "Gmax"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

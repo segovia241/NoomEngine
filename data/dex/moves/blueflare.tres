@@ -18,14 +18,20 @@ base_power = 130
 accuracy = 85
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_j2d1h")]([SubResource("Resource_armco")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 195
-max_move_power = 140
 pending_callbacks = PackedStringArray()
 id = &"blueflare"
 name = "Blue Flare"
 num = 551
-gen = 5
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

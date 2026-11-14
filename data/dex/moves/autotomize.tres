@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://coiu13hqs52jb"]
+[gd_resource type="Resource" format=3 uid="uid://coiu13hqs52jb"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_sxwm5"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_f4qoh"]
+[ext_resource type="Script" uid="uid://wshbhqw7iiba" path="res://addons/nova_battle/dex/moves/autotomize.gd" id="2_f4qoh"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_8okrq"]
 [ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="4_g6uge"]
 
@@ -21,12 +21,16 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 z_move_effect = "clearnegativeboost"
-pending_callbacks = PackedStringArray("onHit", "onTryHit")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"autotomize"
 name = "Autotomize"
 num = 475
-gen = 5
 is_nonstandard = "Past"
 extra = {
-"ignoreImmunity": true
+"contestType": "Beautiful"
 }
+key_order = {
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "boosts", "target", "type", "zMove", "contestType")

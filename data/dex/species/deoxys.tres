@@ -25,18 +25,15 @@ weight_kg = 60.8
 height_m = 1.7
 color = "Red"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Mythical")
-base_species = "Deoxys"
 base_forme = "Normal"
 other_formes = PackedStringArray("Deoxys-Attack", "Deoxys-Defense", "Deoxys-Speed")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "(DUU)"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "9L55", "7L55", "6L55", "5L73", "4L73", "3L35"),
@@ -168,8 +165,78 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("9L61", "7L61", "6L61", "5L81", "4L81", "4S4", "3L40"),
 &"zenheadbutt": PackedStringArray("9M", "9L49", "9S11", "7T", "7L49", "6T", "6L49", "5T", "5L65", "4T", "4L65")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 30.0,
+"moves": ["taunt", "pursuit", "psychic", "superpower"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 30.0,
+"moves": ["knockoff", "spikes", "psychic", "snatch"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 30.0,
+"moves": ["knockoff", "pursuit", "psychic", "swift"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 70.0,
+"moves": ["cosmicpower", "recover", "psychoboost", "hyperbeam"],
+"pokeball": "pokeball"
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["psychoboost", "zapcannon", "irondefense", "extremespeed"],
+"pokeball": "cherishball"
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["psychoboost", "swift", "doubleteam", "extremespeed"],
+"pokeball": "pokeball"
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["psychoboost", "detect", "counter", "mirrorcoat"],
+"pokeball": "pokeball"
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["psychoboost", "meteormash", "superpower", "hyperbeam"],
+"pokeball": "pokeball"
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["psychoboost", "leer", "wrap", "nightshade"],
+"pokeball": "pokeball"
+}, {
+"generation": 5.0,
+"level": 100.0,
+"moves": ["nastyplot", "darkpulse", "recover", "psychoboost"],
+"pokeball": "duskball"
+}, {
+"generation": 6.0,
+"level": 80.0,
+"moves": ["cosmicpower", "recover", "psychoboost", "hyperbeam"]
+}, {
+"generation": 9.0,
+"level": 50.0,
+"moves": ["psychic", "gravity", "skillswap", "zenheadbutt"],
+"nature": "Serious",
+"pokeball": "cherishball"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"deoxys"
 name = "Deoxys"
 num = 386
-gen = 3
+extra = {
+"formeOrder": ["Deoxys", "Deoxys-Attack", "Deoxys-Defense", "Deoxys-Speed"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags", "otherFormes", "formeOrder")

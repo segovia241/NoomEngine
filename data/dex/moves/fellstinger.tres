@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b3o5c4mady4v2"]
+[gd_resource type="Resource" format=3 uid="uid://b3o5c4mady4v2"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ifuo3"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_5hwvq"]
+[ext_resource type="Script" uid="uid://4gxgxu5aco3t" path="res://addons/nova_battle/dex/moves/fellstinger.gd" id="2_5hwvq"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_ei7oy"]
 [ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="4_t1xld"]
 
@@ -16,10 +16,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 100
-pending_callbacks = PackedStringArray("onAfterMoveSecondarySelf")
+pending_callbacks = PackedStringArray()
 id = &"fellstinger"
 name = "Fell Stinger"
 num = 565
-gen = 6
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

@@ -29,20 +29,14 @@ abilities = Dictionary[String, ExtResource("1_sod15")]({
 weight_kg = 20.2
 height_m = 0.8
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Human-Like", "Amorphous")
 tags = PackedStringArray()
-base_species = "Kirlia"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Ralts"
 evos = PackedStringArray("Gardevoir", "Gallade")
 evo_level = 20
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"allyswitch": PackedStringArray("8M", "7T", "5M"),
@@ -143,8 +137,18 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("8M", "7T", "6T", "5T"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 4.0,
+"level": 6.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"kirlia"
 name = "Kirlia"
 num = 281
-gen = 3
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

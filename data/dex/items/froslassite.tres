@@ -1,21 +1,22 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://vgbooyp2xjve"]
+[gd_resource type="Resource" format=3 uid="uid://vgbooyp2xjve"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_paycd"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_i7q17"]
+[ext_resource type="Script" uid="uid://gghu8y6wmy10" path="res://addons/nova_battle/dex/items/froslassite.gd" id="2_i7q17"]
 
 [resource]
 script = ExtResource("2_i7q17")
-fling = {
-"basePower": 80.0
-}
 mega_stone = Dictionary[String, String]({
 "Froslass": "Froslass-Mega"
 })
 item_user = PackedStringArray("Froslass")
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"froslassite"
 name = "Froslassite"
 num = 2566
 gen = 9
 is_nonstandard = "Future"
+extra = {
+"spritenum": 551.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

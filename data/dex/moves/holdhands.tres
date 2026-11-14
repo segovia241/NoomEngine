@@ -24,12 +24,17 @@ z_move_boosts = Dictionary[String, int]({
 "spd": 1,
 "spe": 1
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"holdhands"
 name = "Hold Hands"
 num = 607
-gen = 6
 is_nonstandard = "Unobtainable"
 extra = {
-"ignoreImmunity": true
+"contestType": "Cute"
 }
+key_order = {
+"flags": PackedStringArray("bypasssub", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct"),
+"zMove.boost": PackedStringArray("atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

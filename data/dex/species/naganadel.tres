@@ -26,20 +26,16 @@ weight_kg = 150.0
 height_m = 3.6
 color = "Purple"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Ultra Beast")
-base_species = "Naganadel"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Poipole"
 evos = PackedStringArray()
 evo_type = "levelMove"
 evo_move = "Dragon Pulse"
+tier = "Illegal"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("8L1", "7L1"),
 &"acrobatics": PackedStringArray("8M", "7M"),
@@ -123,5 +119,8 @@ pending_callbacks = PackedStringArray()
 id = &"naganadel"
 name = "Naganadel"
 num = 804
-gen = 7
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "prevo", "evoType", "evoMove", "eggGroups")

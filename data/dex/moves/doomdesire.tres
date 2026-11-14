@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://qhn1pjnpen7x"]
+[gd_resource type="Resource" format=3 uid="uid://qhn1pjnpen7x"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0wjpf"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_4577g"]
+[ext_resource type="Script" uid="uid://b7c6ay8fhp5y3" path="res://addons/nova_battle/dex/moves/doomdesire.gd" id="2_4577g"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_1paji"]
 [ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="4_3rhpy"]
 
@@ -15,10 +15,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 200
-max_move_power = 140
-pending_callbacks = PackedStringArray("onTry")
+pending_callbacks = PackedStringArray()
 id = &"doomdesire"
 name = "Doom Desire"
 num = 353
-gen = 3
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("metronome", "futuremove")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

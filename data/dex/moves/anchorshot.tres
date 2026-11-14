@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dpqpt3okisgxv"]
+[gd_resource type="Resource" format=3 uid="uid://dpqpt3okisgxv"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_rb01m"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_7fbjk"]
+[ext_resource type="Script" uid="uid://copktymw2ids6" path="res://addons/nova_battle/dex/moves/anchorshot.gd" id="2_7fbjk"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_gtb58"]
 [ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="4_8h2sb"]
 
@@ -17,15 +17,20 @@ base_power = 80
 pp = 20
 flags = PackedStringArray("contact", "protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_gtb58")]([SubResource("Resource_jc6ga")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 160
-max_move_power = 130
-pending_callbacks = PackedStringArray("secondaries.onHit", "secondary.onHit")
+pending_callbacks = PackedStringArray()
 id = &"anchorshot"
 name = "Anchor Shot"
 num = 677
-gen = 7
 is_nonstandard = "Past"
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

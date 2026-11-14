@@ -25,24 +25,25 @@ weight_kg = 100.8
 height_m = 0.2
 color = "White"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
 base_species = "Floette"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Floette-Eternal"
-battle_only = PackedStringArray("Floette-Eternal")
-is_mega = true
 required_item = "Floettite"
-required_items = PackedStringArray("Floettite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"floettemega"
 name = "Floette-Mega"
 num = 670
 gen = 9
 is_nonstandard = "Future"
+extra = {
+"battleOnly": "Floette-Eternal"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "battleOnly", "gen")

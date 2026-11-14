@@ -28,20 +28,14 @@ abilities = Dictionary[String, ExtResource("1_encjp")]({
 weight_kg = 25.0
 height_m = 1.2
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Dragon")
 tags = PackedStringArray()
-base_species = "Seadra"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Horsea"
 evos = PackedStringArray("Kingdra")
 evo_level = 32
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L30", "8M", "8L30", "8V", "7L38", "7V", "6L23", "5L23", "4L23", "3L40", "3S0"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -114,8 +108,34 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M"),
 &"whirlpool": PackedStringArray("9M", "8M", "7V", "4M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 20.0
+}, {
+"generation": 2.0,
+"level": 20.0
+}, {
+"generation": 3.0,
+"level": 25.0
+}, {
+"generation": 4.0,
+"level": 15.0
+}],
+"eventData": [{
+"abilities": ["poisonpoint"],
+"generation": 3.0,
+"level": 45.0,
+"moves": ["leer", "watergun", "twister", "agility"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"seadra"
 name = "Seadra"
 num = 117
-gen = 1
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

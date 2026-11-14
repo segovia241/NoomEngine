@@ -16,10 +16,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array(33, 100)
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 190
-max_move_power = 140
 pending_callbacks = PackedStringArray()
 id = &"woodhammer"
 name = "Wood Hammer"
 num = 452
-gen = 4
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "recoil", "target", "type", "contestType")

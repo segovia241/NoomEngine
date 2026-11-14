@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://bjlssomha3wu5"]
+[gd_resource type="Resource" format=3 uid="uid://bjlssomha3wu5"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_024l8"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_prinp"]
+[ext_resource type="Script" uid="uid://cpuckxrnmhu5a" path="res://addons/nova_battle/dex/abilities/voltabsorb.gd" id="2_prinp"]
 
 [resource]
 script = ExtResource("2_prinp")
 rating = 3.5
 flags = PackedStringArray("breakable")
-pending_callbacks = PackedStringArray("onTryHit")
+pending_callbacks = PackedStringArray()
 id = &"voltabsorb"
 name = "Volt Absorb"
 num = 10
-gen = 3
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,15 +1,16 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bbnvjn2oas35t"]
+[gd_resource type="Resource" format=3 uid="uid://bbnvjn2oas35t"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_264of"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_7skp8"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_ih5ya"]
+[ext_resource type="Script" uid="uid://dje3ouhu3etuo" path="res://addons/nova_battle/dex/moves/beakblast.gd" id="3_ih5ya"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_r533b"]
 [ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="5_utnco"]
 
 [sub_resource type="Resource" id="Resource_1ongo"]
 script = ExtResource("2_7skp8")
 duration = 1
-pending_callbacks = PackedStringArray("onHit", "onStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration")
 
 [resource]
 script = ExtResource("3_ih5ya")
@@ -24,10 +25,14 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 condition = SubResource("Resource_1ongo")
-z_move_power = 180
-max_move_power = 130
-pending_callbacks = PackedStringArray("onAfterMove", "priorityChargeCallback")
+pending_callbacks = PackedStringArray()
 id = &"beakblast"
 name = "Beak Blast"
 num = 690
-gen = 7
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "failmefirst", "nosleeptalk", "noassist", "failcopycat", "failinstruct", "bullet")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "condition", "target", "type", "contestType")

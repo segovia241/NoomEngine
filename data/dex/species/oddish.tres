@@ -27,18 +27,12 @@ abilities = Dictionary[String, ExtResource("1_dt6kg")]({
 weight_kg = 5.4
 height_m = 0.5
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Oddish"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Gloom")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1", "8V", "7L1", "7V", "6L1", "5L1", "4L1", "3L1", "3S1"),
 &"acid": PackedStringArray("9L4", "8L4", "8V", "7L9", "7V", "6L9", "5L9", "4L9", "3L23", "3S0"),
@@ -115,11 +109,40 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"worryseed": PackedStringArray("7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 12.0
+}],
+"eventData": [{
+"gender": "M",
+"generation": 3.0,
+"ivs": {
+"atk": 24.0,
+"def": 20.0,
+"hp": 23.0,
+"spa": 21.0,
+"spd": 9.0,
+"spe": 16.0
+},
+"level": 26.0,
+"moves": ["poisonpowder", "stunspore", "sleeppowder", "acid"],
+"nature": "Quirky",
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 5.0,
+"moves": ["absorb", "leechseed"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"oddish"
 name = "Oddish"
 num = 43
-gen = 1
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

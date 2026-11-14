@@ -15,14 +15,16 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 100
 pending_callbacks = PackedStringArray()
 id = &"dragonrage"
 name = "Dragon Rage"
 num = 82
-gen = 1
 is_nonstandard = "Past"
 extra = {
+"contestType": "Cool",
 "damage": 40.0
 }
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "damage", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "contestType")

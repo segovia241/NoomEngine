@@ -1,12 +1,11 @@
 extends BattleAbility
-## Technician (port de data/abilities.ts). Prioridad: onBasePowerPriority = 30
-## (en event_priorities del .tres).
+## GENERADO por ts2gd.js desde pokemon-showdown/data/abilities.ts (technician).
+## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
-
-func on_base_power(battle, base_power: int, _attacker, _defender, _move) -> Variant:
-	var base_power_after_multiplier: int = battle.modify(base_power, battle.event.modifier)
-	battle.debug("Base Power: %d" % base_power_after_multiplier)
-	if base_power_after_multiplier <= 60:
+func on_base_power(battle, basePower = null, attacker = null, defender = null, move = null):
+	var basePowerAfterMultiplier = battle.modify(basePower, JS.getp(battle.event, "modifier"))
+	battle.debug(("Base Power: " + JS.string(basePowerAfterMultiplier)))
+	if (basePowerAfterMultiplier <= 60):
 		battle.debug("Technician boost")
-		return battle.chain_modify(1.5)
-	return null
+		return battle.chainModify(1.5)
+

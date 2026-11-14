@@ -32,14 +32,15 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Magmortar"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Magmar"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Magmarizer"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
@@ -136,8 +137,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M", "8M"),
 &"willowisp": PackedStringArray("9M", "8M", "7M", "6M", "5M", "4M")
 })
+learnset_data = {
+"eventData": [{
+"gender": "F",
+"generation": 4.0,
+"level": 50.0,
+"moves": ["flamethrower", "psychic", "hyperbeam", "solarbeam"],
+"nature": "Modest",
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 50.0,
+"moves": ["confuseray", "firepunch", "lavaplume", "flamethrower"],
+"nature": "Hardy",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"magmortar"
 name = "Magmortar"
 num = 467
-gen = 4
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

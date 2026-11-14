@@ -28,18 +28,15 @@ weight_kg = 68.0
 height_m = 1.5
 color = "Brown"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Landorus"
 base_forme = "Incarnate"
 other_formes = PackedStringArray("Landorus-Therian")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DOU"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "6M", "5M"),
 &"block": PackedStringArray("9L10", "8L10", "7T", "7L1", "6T", "6L1", "5T", "5L1", "5S1"),
@@ -121,8 +118,64 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uturn": PackedStringArray("9M", "8M", "7M", "6M", "6S3", "5M"),
 &"weatherball": PackedStringArray("9M", "8M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 70.0,
+"moves": ["rockslide", "earthquake", "sandstorm", "fissure"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"isHidden": true,
+"level": 5.0,
+"moves": ["block", "mudshot", "rocktomb"],
+"pokeball": "dreamball"
+}, {
+"generation": 6.0,
+"level": 65.0,
+"moves": ["extrasensory", "swordsdance", "earthpower", "rockslide"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"ivs": {
+"atk": 31.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 1.0,
+"spd": 31.0,
+"spe": 24.0
+},
+"level": 50.0,
+"moves": ["earthquake", "knockoff", "uturn", "rocktomb"],
+"nature": "Adamant",
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["earthpower", "rockslide", "earthquake", "sandstorm"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["sandtomb", "rockslide", "bulldoze", "focusblast"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["extrasensory", "crunch", "earthpower", "sandsearstorm"],
+"source": "gen8legends"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"landorus"
 name = "Landorus"
 num = 645
-gen = 5
+extra = {
+"formeOrder": ["Landorus", "Landorus-Therian"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

@@ -33,14 +33,15 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Monster", "Dragon")
 tags = PackedStringArray()
-base_species = "Charizard"
 other_formes = PackedStringArray("Charizard-Mega-X", "Charizard-Mega-Y")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Wildfire"
 prevo = "Charmeleon"
 evos = PackedStringArray()
 evo_level = 36
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "9S11", "8M"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
@@ -172,8 +173,102 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wingattack": PackedStringArray("8V", "7L1", "7V", "6L36", "5L36", "4L36", "3L36", "3S0"),
 &"workup": PackedStringArray("8M", "7M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 70.0,
+"moves": ["wingattack", "slash", "dragonrage", "firespin"],
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 6.0,
+"level": 36.0,
+"moves": ["firefang", "flameburst", "airslash", "inferno"],
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 6.0,
+"level": 36.0,
+"moves": ["firefang", "airslash", "dragonclaw", "dragonrage"],
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 6.0,
+"level": 36.0,
+"moves": ["overheat", "solarbeam", "focusblast", "holdhands"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 100.0,
+"moves": ["flareblitz", "blastburn", "scaryface", "firepledge"],
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 6.0,
+"level": 36.0,
+"moves": ["flamethrower", "ember", "firespin", "flameburst"],
+"nature": "Serious",
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 40.0,
+"moves": ["dragonclaw", "dragonrage", "fly", "flareblitz"],
+"nature": "Jolly",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 7.0,
+"level": 40.0,
+"moves": ["flareblitz", "dragonclaw", "fly", "dragonrage"],
+"nature": "Jolly",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 7.0,
+"level": 40.0,
+"moves": ["flamethrower", "dragonrage", "slash", "seismictoss"],
+"nature": "Adamant",
+"pokeball": "pokeball"
+}, {
+"generation": 7.0,
+"level": 50.0,
+"moves": ["dragondance", "flareblitz", "fly", "earthquake"],
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 8.0,
+"level": 50.0,
+"moves": ["flamethrower", "dragontail", "slash", "seismictoss"],
+"nature": "Adamant",
+"pokeball": "pokeball"
+}, {
+"generation": 9.0,
+"ivs": {
+"atk": 31.0,
+"def": 20.0,
+"hp": 20.0,
+"spa": 20.0,
+"spd": 20.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["crunch", "flareblitz", "acrobatics", "bellydrum"],
+"nature": "Adamant",
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"charizard"
 name = "Charizard"
 num = 6
-gen = 1
+extra = {
+"formeOrder": ["Charizard", "Charizard-Mega-X", "Charizard-Mega-Y"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder", "canGigantamax")

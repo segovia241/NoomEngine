@@ -18,14 +18,20 @@ base_power = 40
 pp = 25
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_c6rt7")]([SubResource("Resource_g7wlu")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 90
 pending_callbacks = PackedStringArray()
 id = &"ember"
 name = "Ember"
 num = 52
-gen = 1
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://4oiddatfwk34"]
+[gd_resource type="Resource" format=3 uid="uid://4oiddatfwk34"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_hpb15"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_edo43"]
+[ext_resource type="Script" uid="uid://bmyygukrib6c7" path="res://addons/nova_battle/dex/moves/rapidspin.gd" id="2_edo43"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_fh28l"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_yy1i2"]
 
@@ -20,14 +20,20 @@ base_power = 50
 pp = 40
 flags = PackedStringArray("contact", "protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_fh28l")]([SubResource("Resource_spemp")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 100
-pending_callbacks = PackedStringArray("onAfterHit", "onAfterSubDamage")
+pending_callbacks = PackedStringArray()
 id = &"rapidspin"
 name = "Rapid Spin"
 num = 229
-gen = 2
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "self")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

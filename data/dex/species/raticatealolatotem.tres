@@ -25,18 +25,14 @@ abilities = Dictionary[String, ExtResource("1_ispb6")]({
 weight_kg = 105.0
 height_m = 1.4
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
 base_species = "Raticate"
 forme = "Alola-Totem"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"assurance": PackedStringArray("7L19", "7S0"),
 &"attract": PackedStringArray("7M"),
@@ -102,12 +98,22 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("7M"),
 &"zenheadbutt": PackedStringArray("7T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 20.0,
+"moves": ["bite", "pursuit", "hyperfang", "assurance"],
+"perfectIVs": 3.0,
+"pokeball": "pokeball"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"raticatealolatotem"
 name = "Raticate-Alola-Totem"
 num = 20
-gen = 7
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

@@ -25,17 +25,13 @@ abilities = Dictionary[String, ExtResource("1_rs7jf")]({
 weight_kg = 212.0
 height_m = 2.0
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster", "Dragon")
 tags = PackedStringArray()
-base_species = "Turtonator"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M"),
 &"block": PackedStringArray("7T"),
@@ -118,12 +114,28 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"willowisp": PackedStringArray("8M", "7M"),
 &"workup": PackedStringArray("8M", "7M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 1.0,
+"moves": ["flamethrower", "bodyslam", "wideguard"],
+"pokeball": "cherishball",
+"shiny": 1.0
+}, {
+"gender": "M",
+"generation": 7.0,
+"level": 30.0,
+"moves": ["flamethrower", "shelltrap", "dragontail"],
+"nature": "Brave",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"turtonator"
 name = "Turtonator"
 num = 776
-gen = 7
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

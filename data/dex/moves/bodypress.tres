@@ -16,13 +16,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 160
-max_move_power = 90
 pending_callbacks = PackedStringArray()
 id = &"bodypress"
 name = "Body Press"
 num = 776
-gen = 8
 extra = {
 "overrideOffensiveStat": "def"
 }
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "overrideOffensiveStat", "target", "type")

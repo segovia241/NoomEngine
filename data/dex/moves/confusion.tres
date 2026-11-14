@@ -18,14 +18,20 @@ base_power = 50
 pp = 25
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_yy072")]([SubResource("Resource_5eu6s")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 100
 pending_callbacks = PackedStringArray()
 id = &"confusion"
 name = "Confusion"
 num = 93
-gen = 1
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

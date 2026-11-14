@@ -23,11 +23,15 @@ multihit = PackedInt32Array()
 z_move_boosts = Dictionary[String, int]({
 "spd": 2
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"aromaticmist"
 name = "Aromatic Mist"
 num = 597
-gen = 6
 extra = {
-"ignoreImmunity": true
+"contestType": "Beautiful"
 }
+key_order = {
+"flags": PackedStringArray("bypasssub", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "boosts", "target", "type", "zMove", "contestType")

@@ -15,14 +15,16 @@ flags = PackedStringArray("protect", "mirror", "metronome", "noparentalbond")
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
-multihit = PackedInt32Array(2, 2)
-z_move_power = 100
+multihit = PackedInt32Array(2)
 max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"dragondarts"
 name = "Dragon Darts"
 num = 751
-gen = 8
 extra = {
 "smartTarget": true
 }
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "noparentalbond")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "multihit", "smartTarget", "target", "type", "maxMove")

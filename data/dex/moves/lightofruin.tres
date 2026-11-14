@@ -16,14 +16,16 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array(1, 2)
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 200
-max_move_power = 140
 pending_callbacks = PackedStringArray()
 id = &"lightofruin"
 name = "Light of Ruin"
 num = 617
-gen = 6
 is_nonstandard = "Past"
 extra = {
+"contestType": "Beautiful",
 "tags": ["Past Unobtainable"]
 }
+key_order = {
+"flags": PackedStringArray("protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "tags", "name", "pp", "priority", "flags", "recoil", "target", "type", "contestType")

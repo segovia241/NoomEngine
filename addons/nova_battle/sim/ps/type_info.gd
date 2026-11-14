@@ -1,0 +1,33 @@
+class_name PSTypeInfo
+extends PSObject
+## GENERADO por tools/battle/transpiler/ts2gd.js desde pokemon-showdown/sim/dex-data.ts (TypeInfo).
+## No editar a mano: cambiar el transpilador o tools/battle/transpiler/overrides/.
+
+var id = null
+var name = null
+var effectType = null
+var exists = null
+var gen = null
+var isNonstandard = null
+var damageTaken = null
+var HPivs = null
+var HPdvs = null
+
+func _init(data = null) -> void:
+	if PSObject._skip_init:
+		return
+	self.name = JS.getp(data, "name")
+	self.id = JS.getp(data, "id")
+	var _t1 = PSUtils.getString(JS.getp(data, "effectType"))
+	self.effectType = (_t1 if (_t1) else "Type")
+	self.exists = ((not not (JS.truthy(self.id))) if JS.nullish(JS.getp(data, "exists")) else JS.getp(data, "exists"))
+	self.gen = (JS.getp(data, "gen") if JS.truthy(JS.getp(data, "gen")) else 0)
+	self.isNonstandard = (JS.getp(data, "isNonstandard") if JS.truthy(JS.getp(data, "isNonstandard")) else JS.NULL)
+	self.damageTaken = (JS.getp(data, "damageTaken") if JS.truthy(JS.getp(data, "damageTaken")) else {})
+	self.HPivs = (JS.getp(data, "HPivs") if JS.truthy(JS.getp(data, "HPivs")) else {})
+	self.HPdvs = (JS.getp(data, "HPdvs") if JS.truthy(JS.getp(data, "HPdvs")) else {})
+	PSDexDataMod.assignMissingFields(self, data)
+
+func toString():
+	return self.name
+

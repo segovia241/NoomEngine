@@ -32,14 +32,15 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Jolteon"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Eevee"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Thunder Stone"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L45", "8M", "8L45", "8V", "7L29", "7V", "6L29", "5L29", "4L64", "3L47"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -140,8 +141,33 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("8V"),
 &"zapcannon": PackedStringArray("7V")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 10.0,
+"moves": ["tailwhip", "tackle", "helpinghand", "sandattack"]
+}, {
+"generation": 6.0,
+"level": 10.0,
+"moves": ["celebrate", "tailwhip", "sandattack", "thundershock"],
+"pokeball": "cherishball"
+}, {
+"gender": "F",
+"generation": 7.0,
+"level": 50.0,
+"moves": ["thunderbolt", "shadowball", "lightscreen", "voltswitch"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"jolteon"
 name = "Jolteon"
 num = 135
-gen = 1
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

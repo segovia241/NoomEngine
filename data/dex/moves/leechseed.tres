@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://derv0pcvdosl7"]
+[gd_resource type="Resource" format=3 uid="uid://derv0pcvdosl7"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_uv3sk"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_c3rbq"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_cxtus"]
+[ext_resource type="Script" uid="uid://cnk5oykrb0hc4" path="res://addons/nova_battle/dex/moves/leechseed.gd" id="3_cxtus"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_2vbgt"]
 [ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="5_n3pow"]
 
@@ -11,7 +11,8 @@ script = ExtResource("2_c3rbq")
 event_priorities = Dictionary[StringName, int]({
 &"onResidualOrder": 8
 })
-pending_callbacks = PackedStringArray("onResidual", "onStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("onResidualOrder")
 
 [resource]
 script = ExtResource("3_cxtus")
@@ -26,11 +27,15 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 condition = SubResource("Resource_ye6yv")
 z_move_effect = "clearnegativeboost"
-pending_callbacks = PackedStringArray("onTryImmunity")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"leechseed"
 name = "Leech Seed"
 num = 73
-gen = 1
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

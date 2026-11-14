@@ -8,3 +8,4 @@ plus = "spa"
 minus = "atk"
 id = &"modest"
 name = "Modest"
+raw_keys = PackedStringArray("name", "plus", "minus")

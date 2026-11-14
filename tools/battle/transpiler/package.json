@@ -1,0 +1,8 @@
+{
+  "name": "nova-ts2gd",
+  "private": true,
+  "description": "Transpilador TypeScript (Showdown) -> GDScript. Solo herramienta de desarrollo.",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://cnr8yftjfoqui"]
+[gd_resource type="Resource" format=3 uid="uid://cnr8yftjfoqui"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_olgpw"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_c10ko"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="3_dhrwr"]
+[ext_resource type="Script" uid="uid://dyt0nv0f0dyar" path="res://addons/nova_battle/dex/abilities/protosynthesis.gd" id="3_dhrwr"]
 
 [sub_resource type="Resource" id="Resource_ggqi0"]
 script = ExtResource("2_c10ko")
@@ -13,7 +13,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onModifySpAPriority": 5,
 &"onModifySpDPriority": 6
 })
-pending_callbacks = PackedStringArray("onEnd", "onModifyAtk", "onModifyDef", "onModifySpA", "onModifySpD", "onModifySpe", "onStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("noCopy", "onModifyAtkPriority", "onModifyDefPriority", "onModifySpAPriority", "onModifySpDPriority")
 
 [resource]
 script = ExtResource("3_dhrwr")
@@ -23,8 +24,12 @@ condition = SubResource("Resource_ggqi0")
 event_priorities = Dictionary[StringName, int]({
 &"onSwitchInPriority": -2
 })
-pending_callbacks = PackedStringArray("onEnd", "onStart", "onWeatherChange")
+pending_callbacks = PackedStringArray()
 id = &"protosynthesis"
 name = "Protosynthesis"
 num = 281
-gen = 9
+key_order = {
+"condition": PackedStringArray("noCopy", "onModifyAtkPriority", "onModifyDefPriority", "onModifySpAPriority", "onModifySpDPriority"),
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "notransform")
+}
+raw_keys = PackedStringArray("onSwitchInPriority", "condition", "flags", "name", "rating", "num")

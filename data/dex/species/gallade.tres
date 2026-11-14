@@ -30,20 +30,17 @@ weight_kg = 52.0
 height_m = 1.6
 color = "White"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Human-Like", "Amorphous")
 tags = PackedStringArray()
-base_species = "Gallade"
 other_formes = PackedStringArray("Gallade-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Kirlia"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Dawn Stone"
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "9L18", "8L18", "7M", "7L17", "6M", "5M", "4M"),
 &"agility": PackedStringArray("9M"),
@@ -196,4 +193,11 @@ pending_callbacks = PackedStringArray()
 id = &"gallade"
 name = "Gallade"
 num = 475
-gen = 4
+extra = {
+"formeOrder": ["Gallade", "Gallade-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "otherFormes", "formeOrder")

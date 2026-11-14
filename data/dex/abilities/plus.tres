@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dnamcwb1c6f08"]
+[gd_resource type="Resource" format=3 uid="uid://dnamcwb1c6f08"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_qxkiw"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_plq4e"]
+[ext_resource type="Script" uid="uid://b81myvar86l8j" path="res://addons/nova_battle/dex/abilities/plus.gd" id="2_plq4e"]
 
 [resource]
 script = ExtResource("2_plq4e")
@@ -9,8 +9,8 @@ flags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onModifySpAPriority": 5
 })
-pending_callbacks = PackedStringArray("onModifySpA")
+pending_callbacks = PackedStringArray()
 id = &"plus"
 name = "Plus"
 num = 57
-gen = 3
+raw_keys = PackedStringArray("onModifySpAPriority", "flags", "name", "rating", "num")

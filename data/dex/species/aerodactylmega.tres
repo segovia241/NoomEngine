@@ -34,18 +34,18 @@ tags = PackedStringArray()
 base_species = "Aerodactyl"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Aerodactyl"
-battle_only = PackedStringArray("Aerodactyl")
-is_mega = true
 required_item = "Aerodactylite"
-required_items = PackedStringArray("Aerodactylite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "UU"
 pending_callbacks = PackedStringArray()
 id = &"aerodactylmega"
 name = "Aerodactyl-Mega"
 num = 142
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

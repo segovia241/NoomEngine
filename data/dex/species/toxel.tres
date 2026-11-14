@@ -29,18 +29,12 @@ abilities = Dictionary[String, ExtResource("1_22tdb")]({
 weight_kg = 11.0
 height_m = 0.4
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
-base_species = "Toxel"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Toxtricity", "Toxtricity-Low-Key")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("9L1", "8L1", "8S0"),
 &"attract": PackedStringArray("8M"),
@@ -64,11 +58,24 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"tearfullook": PackedStringArray("9L1", "8L1"),
 &"terablast": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"isHidden": true,
+"level": 1.0,
+"moves": ["nuzzle", "growl", "flail", "acid"],
+"pokeball": "luxuryball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"toxel"
 name = "Toxel"
 num = 848
-gen = 8
 extra = {
 "canHatch": true
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "canHatch")

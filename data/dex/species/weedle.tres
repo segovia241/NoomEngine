@@ -27,30 +27,38 @@ abilities = Dictionary[String, ExtResource("1_eciwo")]({
 weight_kg = 3.2
 height_m = 0.3
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Weedle"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Kakuna")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bugbite": PackedStringArray("7T", "7L9", "6T", "6L15", "5T", "5L15", "4T", "4L15"),
 &"electroweb": PackedStringArray("7T", "6T", "5T"),
 &"poisonsting": PackedStringArray("8V", "7L1", "7V", "6L1", "5L1", "4L1", "3L1"),
 &"stringshot": PackedStringArray("8V", "7L1", "7V", "6L1", "5L1", "4T", "4L1", "3L1")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 3.0
+}, {
+"generation": 2.0,
+"level": 3.0
+}, {
+"generation": 3.0,
+"level": 3.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"weedle"
 name = "Weedle"
 num = 13
-gen = 1
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

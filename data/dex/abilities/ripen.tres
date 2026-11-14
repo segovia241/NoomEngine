@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dj5x63wx1kkdd"]
+[gd_resource type="Resource" format=3 uid="uid://dj5x63wx1kkdd"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_wgwls"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_11yy2"]
+[ext_resource type="Script" uid="uid://cnhmqtd6vesw3" path="res://addons/nova_battle/dex/abilities/ripen.gd" id="2_11yy2"]
 
 [resource]
 script = ExtResource("2_11yy2")
@@ -11,8 +11,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onSourceModifyDamagePriority": -1,
 &"onTryEatItemPriority": -1
 })
-pending_callbacks = PackedStringArray("onChangeBoost", "onEatItem", "onSourceModifyDamage", "onTryEatItem", "onTryHeal")
+pending_callbacks = PackedStringArray()
 id = &"ripen"
 name = "Ripen"
 num = 247
-gen = 8
+raw_keys = PackedStringArray("onSourceModifyDamagePriority", "onTryEatItemPriority", "flags", "name", "rating", "num")

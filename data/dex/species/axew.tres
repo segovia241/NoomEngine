@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_i1tvh")]({
 weight_kg = 18.0
 height_m = 0.6
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster", "Dragon")
 tags = PackedStringArray()
-base_species = "Axew"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Fraxure")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M"),
 &"aquatail": PackedStringArray("9E", "7T", "6T", "5T"),
@@ -122,11 +116,42 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trailblaze": PackedStringArray("9M"),
 &"xscissor": PackedStringArray("9M", "8M", "7M", "6M", "5M")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["moldbreaker"],
+"gender": "M",
+"generation": 5.0,
+"ivs": {
+"spe": 31.0
+},
+"level": 1.0,
+"moves": ["scratch", "dragonrage"],
+"nature": "Naive",
+"pokeball": "pokeball",
+"shiny": 1.0
+}, {
+"abilities": ["moldbreaker"],
+"gender": "F",
+"generation": 5.0,
+"level": 10.0,
+"moves": ["dragonrage", "return", "endure", "dragonclaw"],
+"pokeball": "cherishball"
+}, {
+"abilities": ["rivalry"],
+"gender": "M",
+"generation": 5.0,
+"level": 30.0,
+"moves": ["dragonrage", "scratch", "outrage", "gigaimpact"],
+"nature": "Naive",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"axew"
 name = "Axew"
 num = 610
-gen = 5
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

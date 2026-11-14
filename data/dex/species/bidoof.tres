@@ -28,18 +28,13 @@ abilities = Dictionary[String, ExtResource("1_1n74d")]({
 weight_kg = 20.0
 height_m = 0.5
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Field")
 tags = PackedStringArray()
-base_species = "Bidoof"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Bibarel")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("7L41", "6L29", "5L29", "4L29"),
 &"aquatail": PackedStringArray("7T", "7E", "6T", "6E", "5T", "5E", "5D", "4T", "4E"),
@@ -112,12 +107,24 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("7M", "5M"),
 &"yawn": PackedStringArray("7L21", "6L25", "5L25", "4L25")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["simple"],
+"gender": "M",
+"generation": 4.0,
+"level": 1.0,
+"moves": ["tackle"],
+"nature": "Lonely",
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"bidoof"
 name = "Bidoof"
 num = 399
-gen = 4
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

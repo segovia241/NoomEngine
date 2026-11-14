@@ -34,13 +34,13 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Purugly"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Glameow"
 evos = PackedStringArray()
 evo_level = 38
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
 &"assist": PackedStringArray("7L29", "6L29", "5L29", "4L29"),
@@ -115,9 +115,21 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("7T", "6T", "4M"),
 &"workup": PackedStringArray("7M", "5M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 6.0,
+"level": 32.0,
+"maxEggMoves": 1.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"purugly"
 name = "Purugly"
 num = 432
-gen = 4
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

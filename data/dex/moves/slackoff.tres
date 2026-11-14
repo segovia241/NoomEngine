@@ -17,11 +17,15 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array(1, 2)
 multihit = PackedInt32Array()
 z_move_effect = "clearnegativeboost"
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"slackoff"
 name = "Slack Off"
 num = 303
-gen = 3
 extra = {
-"ignoreImmunity": true
+"contestType": "Cute"
 }
+key_order = {
+"flags": PackedStringArray("snatch", "heal", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "heal", "target", "type", "zMove", "contestType")

@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://bllmfrlcdq3l4"]
+[gd_resource type="Resource" format=3 uid="uid://bllmfrlcdq3l4"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4y3bt"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_gs1rv"]
+[ext_resource type="Script" uid="uid://cfa1vtpbekcfk" path="res://addons/nova_battle/dex/abilities/toxicdebris.gd" id="2_gs1rv"]
 
 [resource]
 script = ExtResource("2_gs1rv")
 rating = 3.5
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onDamagingHit")
+pending_callbacks = PackedStringArray()
 id = &"toxicdebris"
 name = "Toxic Debris"
 num = 295
-gen = 9
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

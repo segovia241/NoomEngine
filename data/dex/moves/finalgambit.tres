@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://2vogdfcbeg4u"]
+[gd_resource type="Resource" format=3 uid="uid://2vogdfcbeg4u"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_vghyi"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_7xqr4"]
+[ext_resource type="Script" uid="uid://csb30hadsekm4" path="res://addons/nova_battle/dex/moves/finalgambit.gd" id="2_7xqr4"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_n55ou"]
 [ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="4_umo2r"]
 
@@ -16,9 +16,15 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 selfdestruct = "ifHit"
 z_move_power = 180
-max_move_power = 100
-pending_callbacks = PackedStringArray("damageCallback")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"finalgambit"
 name = "Final Gambit"
 num = 515
-gen = 5
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "metronome", "noparentalbond")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "selfdestruct", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

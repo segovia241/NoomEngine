@@ -27,17 +27,14 @@ weight_kg = 187.0
 height_m = 2.0
 color = "Blue"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Suicune"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "8M"),
 &"airslash": PackedStringArray("9M", "8M", "4S4"),
@@ -125,8 +122,76 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M", "8M"),
 &"whirlpool": PackedStringArray("9M", "8M", "7V", "4M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 2.0,
+"level": 40.0
+}, {
+"generation": 3.0,
+"level": 40.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 50.0,
+"moves": ["bubblebeam", "raindance", "gust", "aurorabeam"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 70.0,
+"moves": ["gust", "aurorabeam", "mist", "mirrorcoat"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 40.0,
+"moves": ["raindance", "leer", "gust", "hydropump"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 40.0,
+"moves": ["raindance", "gust", "aurorabeam", "mist"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 30.0,
+"moves": ["sheercold", "airslash", "extremespeed", "aquaring"],
+"nature": "Relaxed",
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["aurorabeam", "mist", "mirrorcoat", "icefang"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["bubblebeam", "aurorabeam", "mist", "raindance"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["liquidation", "extrasensory", "extremespeed", "calmmind"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"isHidden": true,
+"level": 70.0,
+"moves": ["raindance", "mirrorcoat", "surf", "extrasensory"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["raindance", "mirrorcoat", "surf", "extrasensory"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"suicune"
 name = "Suicune"
 num = 245
-gen = 2
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

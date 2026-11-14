@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cub004erppq0e"]
+[gd_resource type="Resource" format=3 uid="uid://cub004erppq0e"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_5xt7r"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_fm2hg"]
+[ext_resource type="Script" uid="uid://5alcri8w8v8e" path="res://addons/nova_battle/dex/moves/upperhand.gd" id="2_fm2hg"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_iw4d0"]
 [ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="4_ab7qk"]
 
@@ -19,14 +19,17 @@ pp = 15
 priority = 3
 flags = PackedStringArray("contact", "protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_iw4d0")]([SubResource("Resource_g76mj")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 120
-max_move_power = 85
-pending_callbacks = PackedStringArray("onTry")
+pending_callbacks = PackedStringArray()
 id = &"upperhand"
 name = "Upper Hand"
 num = 918
-gen = 9
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

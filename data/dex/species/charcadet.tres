@@ -26,18 +26,12 @@ abilities = Dictionary[String, ExtResource("1_m7vlr")]({
 weight_kg = 10.5
 height_m = 0.6
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Charcadet"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Armarouge", "Ceruledge")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"astonish": PackedStringArray("9L1", "9S0"),
 &"celebrate": PackedStringArray("9S0"),
@@ -70,11 +64,20 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"terablast": PackedStringArray("9M", "9S0"),
 &"willowisp": PackedStringArray("9M", "9L16")
 })
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 5.0,
+"moves": ["ember", "astonish", "terablast", "celebrate"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"charcadet"
 name = "Charcadet"
 num = 935
-gen = 9
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

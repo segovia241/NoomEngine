@@ -18,14 +18,20 @@ base_power = 100
 accuracy = 50
 flags = PackedStringArray("contact", "protect", "mirror", "punch", "metronome")
 secondaries = Array[ExtResource("3_sfjig")]([SubResource("Resource_xl12y")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 180
-max_move_power = 90
 pending_callbacks = PackedStringArray()
 id = &"dynamicpunch"
 name = "Dynamic Punch"
 num = 223
-gen = 2
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "punch", "metronome"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

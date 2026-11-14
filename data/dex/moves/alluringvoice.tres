@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://d1778y1wklm1l"]
+[gd_resource type="Resource" format=3 uid="uid://d1778y1wklm1l"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_xalad"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_twf05"]
+[ext_resource type="Script" uid="uid://ddileaoxdrmbk" path="res://addons/nova_battle/dex/moves/alluringvoice.gd" id="2_twf05"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_jwll7"]
 [ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="4_2lsk0"]
 
@@ -17,14 +17,16 @@ base_power = 80
 pp = 10
 flags = PackedStringArray("protect", "mirror", "sound", "bypasssub", "metronome")
 secondaries = Array[ExtResource("3_jwll7")]([SubResource("Resource_8u7kw")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 160
-max_move_power = 130
-pending_callbacks = PackedStringArray("secondaries.onHit", "secondary.onHit")
+pending_callbacks = PackedStringArray()
 id = &"alluringvoice"
 name = "Alluring Voice"
 num = 914
-gen = 9
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "sound", "bypasssub", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

@@ -34,18 +34,18 @@ tags = PackedStringArray()
 base_species = "Sceptile"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Sceptile"
-battle_only = PackedStringArray("Sceptile")
-is_mega = true
 required_item = "Sceptilite"
-required_items = PackedStringArray("Sceptilite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 pending_callbacks = PackedStringArray()
 id = &"sceptilemega"
 name = "Sceptile-Mega"
 num = 254
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

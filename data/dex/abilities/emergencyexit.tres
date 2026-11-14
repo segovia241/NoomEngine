@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://1lkoplaenw0d"]
+[gd_resource type="Resource" format=3 uid="uid://1lkoplaenw0d"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_lod5t"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_xboqg"]
+[ext_resource type="Script" uid="uid://bpwcf1ute3ky2" path="res://addons/nova_battle/dex/abilities/emergencyexit.gd" id="2_xboqg"]
 
 [resource]
 script = ExtResource("2_xboqg")
 rating = 1.0
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onEmergencyExit")
+pending_callbacks = PackedStringArray()
 id = &"emergencyexit"
 name = "Emergency Exit"
 num = 194
-gen = 7
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -26,18 +26,12 @@ abilities = Dictionary[String, ExtResource("1_yayg5")]({
 weight_kg = 1.5
 height_m = 0.3
 color = "Pink"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Fomantis"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Lurantis")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aromatherapy": PackedStringArray("8E", "7E"),
 &"attract": PackedStringArray("8M", "7M"),
@@ -102,7 +96,8 @@ pending_callbacks = PackedStringArray()
 id = &"fomantis"
 name = "Fomantis"
 num = 753
-gen = 7
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

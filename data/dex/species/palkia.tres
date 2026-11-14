@@ -28,17 +28,14 @@ weight_kg = 336.0
 height_m = 4.2
 color = "Purple"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Palkia"
 other_formes = PackedStringArray("Palkia-Origin")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
 &"ancientpower": PackedStringArray("9L16", "8L16", "8S11", "7L10", "6L10", "5L10", "4T", "4L10", "4S0"),
@@ -139,8 +136,108 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("9M", "9L1", "8L1", "7T", "7L6", "6T", "6L6", "5L6", "4M", "4L6", "4S0"),
 &"whirlpool": PackedStringArray("9M", "8M", "4M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 4.0,
+"level": 47.0,
+"moves": ["waterpulse", "ancientpower", "dragonclaw", "spacialrend"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 70.0,
+"moves": ["spacialrend", "healblock", "earthpower", "slash"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 1.0,
+"moves": ["dragonbreath", "scaryface"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"isHidden": true,
+"level": 5.0,
+"moves": ["dragonbreath", "scaryface"],
+"pokeball": "dreamball"
+}, {
+"generation": 5.0,
+"level": 100.0,
+"moves": ["hydropump", "dracometeor", "spacialrend", "aurasphere"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["earthpower", "aurasphere", "spacialrend", "hydropump"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 100.0,
+"moves": ["earthpower", "aurasphere", "spacialrend", "hydropump"],
+"nature": "Timid",
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["aurasphere", "aquatail", "spacialrend", "hydropump"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["aurasphere", "aquatail", "spacialrend", "hydropump"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 100.0,
+"moves": ["spacialrend", "aurasphere", "dracometeor", "hydropump"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 50.0,
+"moves": ["hydropump", "dracometeor", "spacialrend", "aurasphere"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["slash", "surf", "ancientpower", "dragonclaw"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"isHidden": true,
+"level": 70.0,
+"moves": ["spacialrend", "hydropump", "aurasphere", "earthpower"],
+"nature": "Hasty",
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 47.0,
+"moves": ["spacialrend", "aquaring", "slash", "ancientpower"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 8.0,
+"level": 65.0,
+"moves": ["earthpower", "aquatail", "hydropump", "spacialrend"],
+"source": "gen8legends"
+}, {
+"generation": 9.0,
+"isHidden": true,
+"level": 75.0,
+"moves": ["dracometeor", "thunder", "fireblast", "hydropump"],
+"nature": "Modest",
+"perfectIVs": 4.0
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"palkia"
 name = "Palkia"
 num = 484
-gen = 4
+extra = {
+"formeOrder": ["Palkia", "Palkia-Origin"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

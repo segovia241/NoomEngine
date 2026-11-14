@@ -34,12 +34,11 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
-base_species = "Togepi"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Togetic")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("8E"),
 &"afteryou": PackedStringArray("8L28", "7T", "7L53", "6T", "6L53", "5T", "5L53"),
@@ -143,12 +142,31 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("7V"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["serenegrace"],
+"gender": "F",
+"generation": 3.0,
+"level": 20.0,
+"moves": ["metronome", "charm", "sweetkiss", "yawn"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 25.0,
+"moves": ["triattack", "followme", "ancientpower", "helpinghand"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"togepi"
 name = "Togepi"
 num = 175
-gen = 2
 is_nonstandard = "Past"
 extra = {
 "canHatch": true
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "canHatch")

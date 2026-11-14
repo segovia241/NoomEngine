@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://le5pjfwuevkl"]
+[gd_resource type="Resource" format=3 uid="uid://le5pjfwuevkl"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ldsld"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_0y4qs"]
+[ext_resource type="Script" uid="uid://g84uxkltlatn" path="res://addons/nova_battle/dex/items/ejectpack.gd" id="2_0y4qs"]
 
 [resource]
 script = ExtResource("2_0y4qs")
@@ -14,8 +14,12 @@ event_priorities = Dictionary[StringName, int]({
 &"onAnySwitchInPriority": -4,
 &"onResidualOrder": 29
 })
-pending_callbacks = PackedStringArray("onAfterBoost", "onAnyAfterMega", "onAnyAfterMove", "onAnySwitchIn", "onEnd", "onResidual", "onUse", "onUseItem")
+pending_callbacks = PackedStringArray()
 id = &"ejectpack"
 name = "Eject Pack"
 num = 1119
 gen = 8
+extra = {
+"spritenum": 714.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onAnySwitchInPriority", "onResidualOrder", "num", "gen")

@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dap0vwkkvjvsj"]
+[gd_resource type="Resource" format=3 uid="uid://dap0vwkkvjvsj"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ksvgk"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_1wkfk"]
+[ext_resource type="Script" uid="uid://b6w5bfadklasm" path="res://addons/nova_battle/dex/abilities/regenerator.gd" id="2_1wkfk"]
 
 [resource]
 script = ExtResource("2_1wkfk")
 rating = 4.5
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onSwitchOut")
+pending_callbacks = PackedStringArray()
 id = &"regenerator"
 name = "Regenerator"
 num = 144
-gen = 5
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

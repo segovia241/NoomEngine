@@ -27,19 +27,13 @@ weight_kg = 0.2
 height_m = 0.1
 color = "Purple"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
 base_species = "Sinistea"
 forme = "Antique"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Polteageist-Antique")
-nfe = true
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("9E", "8M"),
 &"aromatherapy": PackedStringArray("8L30", "8S0"),
@@ -89,8 +83,21 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"withdraw": PackedStringArray("9L1", "8L1"),
 &"wonderroom": PackedStringArray("8M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["memento", "metronome", "aromatherapy", "celebrate"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"sinisteaantique"
 name = "Sinistea-Antique"
 num = 854
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

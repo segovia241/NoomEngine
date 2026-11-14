@@ -18,14 +18,20 @@ base_power = 120
 accuracy = 80
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_kn13i")]([SubResource("Resource_lgbg5")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 190
-max_move_power = 95
 pending_callbacks = PackedStringArray()
 id = &"gunkshot"
 name = "Gunk Shot"
 num = 441
-gen = 4
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

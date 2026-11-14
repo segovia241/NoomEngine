@@ -29,20 +29,17 @@ weight_kg = 16.3
 height_m = 1.1
 color = "Green"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Lilligant"
 other_formes = PackedStringArray("Lilligant-Hisui")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Petilil"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Sun Stone"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1"),
 &"afteryou": PackedStringArray("9L1", "8L1", "7T", "6T", "5T"),
@@ -116,4 +113,11 @@ pending_callbacks = PackedStringArray()
 id = &"lilligant"
 name = "Lilligant"
 num = 549
-gen = 5
+extra = {
+"formeOrder": ["Lilligant", "Lilligant-Hisui"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "otherFormes", "formeOrder")

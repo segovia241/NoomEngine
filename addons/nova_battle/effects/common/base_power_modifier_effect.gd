@@ -14,10 +14,10 @@ extends BattleEffect
 
 
 func on_base_power(battle, _base_power: int, _user, _target, move) -> Variant:
-	if not move_type.is_empty() and String(move.type) != move_type:
+	if not move_type.is_empty() and JS.string(JS.getp(move, "type")) != move_type:
 		return null
-	if not move_flag.is_empty() and not move.has_flag(move_flag):
+	if not move_flag.is_empty() and not JS.truthy(JS.getp(JS.getp(move, "flags"), move_flag)):
 		return null
-	if not category.is_empty() and move.category != category:
+	if not category.is_empty() and JS.getp(move, "category") != category:
 		return null
-	return battle.chain_modify(multiplier)
+	return battle.chainModify(multiplier)

@@ -34,13 +34,11 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Eevee"
 other_formes = PackedStringArray("Eevee-Starter")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Cuddle"
 evos = PackedStringArray("Vaporeon", "Jolteon", "Flareon", "Espeon", "Umbreon", "Leafeon", "Glaceon", "Sylveon")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "5S2", "4M", "4S0", "3M"),
@@ -119,11 +117,74 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "7M", "5M"),
 &"yawn": PackedStringArray("9E", "8E", "7E", "6E", "5E", "4E")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 25.0
+}],
+"eventData": [{
+"abilities": ["adaptability"],
+"gender": "F",
+"generation": 4.0,
+"level": 10.0,
+"moves": ["covet", "bite", "helpinghand", "attract"],
+"nature": "Lonely",
+"pokeball": "cherishball"
+}, {
+"abilities": ["adaptability"],
+"gender": "M",
+"generation": 4.0,
+"level": 50.0,
+"moves": ["irontail", "trumpcard", "flail", "quickattack"],
+"nature": "Hardy",
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"abilities": ["adaptability"],
+"gender": "F",
+"generation": 5.0,
+"level": 50.0,
+"moves": ["sing", "return", "echoedvoice", "attract"],
+"nature": "Hardy",
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 10.0,
+"moves": ["celebrate", "sandattack", "babydolleyes", "swift"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 15.0,
+"moves": ["swift", "quickattack", "babydolleyes", "helpinghand"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 7.0,
+"level": 10.0,
+"moves": ["celebrate", "sandattack", "babydolleyes"],
+"nature": "Jolly",
+"pokeball": "cherishball"
+}, {
+"abilities": ["runaway"],
+"gender": "M",
+"generation": 8.0,
+"level": 5.0,
+"moves": ["celebrate", "covet", "helpinghand", "tackle"],
+"nature": "Docile",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"eevee"
 name = "Eevee"
 num = 133
-gen = 1
 extra = {
-"canHatch": true
+"formeOrder": ["Eevee", "Eevee-Starter"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "otherFormes", "formeOrder", "canGigantamax")

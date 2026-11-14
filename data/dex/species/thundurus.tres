@@ -28,18 +28,15 @@ weight_kg = 61.0
 height_m = 1.5
 color = "Blue"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Thundurus"
 base_forme = "Incarnate"
 other_formes = PackedStringArray("Thundurus-Therian")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "RUBL"
+doubles_tier = "DUU"
+nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"agility": PackedStringArray("9M", "9L25", "8M", "8L25", "7L31", "6L37", "6S3", "5L37", "5S0"),
@@ -132,8 +129,65 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M", "8M", "7M", "6M", "5M", "5S2"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 40.0,
+"moves": ["revenge", "shockwave", "healblock", "agility"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"isHidden": true,
+"level": 5.0,
+"moves": ["uproar", "astonish", "thundershock"],
+"pokeball": "dreamball"
+}, {
+"generation": 5.0,
+"level": 70.0,
+"moves": ["thunder", "hammerarm", "focusblast", "wildcharge"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["healblock", "agility", "discharge", "crunch"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["discharge", "crunch", "charge", "nastyplot"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["discharge", "crunch", "charge", "nastyplot"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 100.0,
+"moves": ["thunderbolt", "focusblast", "grassknot", "nastyplot"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["thunder", "raindance", "weatherball", "sludgewave"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["extrasensory", "crunch", "thunder", "wildboltstorm"],
+"source": "gen8legends"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"thundurus"
 name = "Thundurus"
 num = 642
-gen = 5
+extra = {
+"formeOrder": ["Thundurus", "Thundurus-Therian"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b4r1owbtdarpv"]
+[gd_resource type="Resource" format=3 uid="uid://b4r1owbtdarpv"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_pnx6g"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_wgwha"]
+[ext_resource type="Script" uid="uid://4rj5torycebf" path="res://addons/nova_battle/dex/moves/shoreup.gd" id="2_wgwha"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_tx5ah"]
 [ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://data/dex/types/ground.tres" id="4_kn1vq"]
 
@@ -17,11 +17,15 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 z_move_effect = "clearnegativeboost"
-pending_callbacks = PackedStringArray("onHit")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"shoreup"
 name = "Shore Up"
 num = 659
-gen = 7
 extra = {
-"ignoreImmunity": true
+"contestType": "Beautiful"
 }
+key_order = {
+"flags": PackedStringArray("snatch", "heal", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

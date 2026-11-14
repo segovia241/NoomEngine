@@ -1,14 +1,15 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dkwjhvgcrosc2"]
+[gd_resource type="Resource" format=3 uid="uid://dkwjhvgcrosc2"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_iscn2"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_fciqf"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_ooilb"]
+[ext_resource type="Script" uid="uid://dcaytv1lcmcja" path="res://addons/nova_battle/dex/moves/powershift.gd" id="3_ooilb"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_pe4ib"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_ef4xi"]
 
 [sub_resource type="Resource" id="Resource_t54bd"]
 script = ExtResource("2_fciqf")
-pending_callbacks = PackedStringArray("onCopy", "onEnd", "onRestart", "onStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray()
 
 [resource]
 script = ExtResource("3_ooilb")
@@ -28,8 +29,5 @@ pending_callbacks = PackedStringArray()
 id = &"powershift"
 name = "Power Shift"
 num = 829
-gen = 9
 is_nonstandard = "Unobtainable"
-extra = {
-"ignoreImmunity": true
-}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type")

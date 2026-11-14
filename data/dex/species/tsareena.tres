@@ -29,20 +29,17 @@ weight_kg = 21.4
 height_m = 1.2
 color = "Purple"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Tsareena"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Steenee"
 evos = PackedStringArray()
 evo_type = "levelMove"
 evo_move = "Stomp"
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M", "7M"),
 &"aromatherapy": PackedStringArray("8L46", "7L41"),
@@ -126,4 +123,8 @@ pending_callbacks = PackedStringArray()
 id = &"tsareena"
 name = "Tsareena"
 num = 763
-gen = 7
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoMove", "eggGroups")

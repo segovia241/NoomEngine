@@ -28,17 +28,14 @@ abilities = Dictionary[String, ExtResource("1_7dwhh")]({
 weight_kg = 80.4
 height_m = 0.5
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Torkoal"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "DOU"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
 &"amnesia": PackedStringArray("9M", "9L52", "8M", "8L52", "7L40", "6L40", "5L49", "4L49", "3L40"),
@@ -129,11 +126,31 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("9E", "8E", "8S0", "7E", "6E", "5E", "4E", "3E"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["drought"],
+"gender": "M",
+"generation": 8.0,
+"ivs": {
+"atk": 12.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 0.0
+},
+"level": 50.0,
+"moves": ["burningjealousy", "bodypress", "yawn", "protect"],
+"nature": "Bold",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"torkoal"
 name = "Torkoal"
 num = 324
-gen = 3
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

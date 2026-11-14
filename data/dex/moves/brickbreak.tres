@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cpbo7h6ufol7h"]
+[gd_resource type="Resource" format=3 uid="uid://cpbo7h6ufol7h"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ydryw"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_vayvt"]
+[ext_resource type="Script" uid="uid://b6fbsm63i3axw" path="res://addons/nova_battle/dex/moves/brickbreak.gd" id="2_vayvt"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_2jvk8"]
 [ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="4_05uhp"]
 
@@ -16,10 +16,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 140
-max_move_power = 90
-pending_callbacks = PackedStringArray("onTryHit")
+pending_callbacks = PackedStringArray()
 id = &"brickbreak"
 name = "Brick Break"
 num = 280
-gen = 3
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

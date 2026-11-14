@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dmb477d7em3ab"]
+[gd_resource type="Resource" format=3 uid="uid://dmb477d7em3ab"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_t234h"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_gkdwm"]
+[ext_resource type="Script" uid="uid://c583suqnbeatk" path="res://addons/nova_battle/dex/moves/ceaselessedge.gd" id="2_gkdwm"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_mb21o"]
 [ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://data/dex/types/dark.tres" id="4_k8r2n"]
 
@@ -17,14 +17,16 @@ accuracy = 90
 pp = 15
 flags = PackedStringArray("contact", "protect", "mirror", "metronome", "slicing")
 secondaries = Array[ExtResource("3_mb21o")]([SubResource("Resource_mioru")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 120
-max_move_power = 120
-pending_callbacks = PackedStringArray("onAfterHit", "onAfterSubDamage")
+pending_callbacks = PackedStringArray()
 id = &"ceaselessedge"
 name = "Ceaseless Edge"
 num = 845
-gen = 9
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "slicing")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

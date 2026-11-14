@@ -25,19 +25,16 @@ weight_kg = 39.8
 height_m = 1.2
 color = "Green"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Ogerpon"
 base_forme = "Teal"
 other_formes = PackedStringArray("Ogerpon-Wellspring", "Ogerpon-Hearthflame", "Ogerpon-Cornerstone", "Ogerpon-Teal-Tera", "Ogerpon-Wellspring-Tera", "Ogerpon-Hearthflame-Tera", "Ogerpon-Cornerstone-Tera")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 required_tera_type = "Grass"
 evos = PackedStringArray()
+tier = "OU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"brickbreak": PackedStringArray("9M"),
 &"bulletseed": PackedStringArray("9M"),
@@ -102,8 +99,44 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"woodhammer": PackedStringArray("9L66"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"ivs": {
+"atk": 31.0,
+"def": 20.0,
+"hp": 31.0,
+"spa": 20.0,
+"spd": 20.0,
+"spe": 31.0
+},
+"level": 20.0,
+"moves": ["ivycudgel", "slam", "growth", "vinewhip"],
+"nature": "Lonely"
+}, {
+"generation": 9.0,
+"ivs": {
+"atk": 31.0,
+"def": 20.0,
+"hp": 31.0,
+"spa": 20.0,
+"spd": 20.0,
+"spe": 31.0
+},
+"level": 70.0,
+"moves": ["ivycudgel", "lowkick", "slam", "grassyterrain"],
+"nature": "Lonely"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"ogerpon"
 name = "Ogerpon"
 num = 1017
-gen = 9
+extra = {
+"formeOrder": ["Ogerpon", "Ogerpon-Wellspring", "Ogerpon-Hearthflame", "Ogerpon-Cornerstone", "Ogerpon-Teal-Tera", "Ogerpon-Wellspring-Tera", "Ogerpon-Hearthflame-Tera", "Ogerpon-Cornerstone-Tera"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder", "requiredTeraType")

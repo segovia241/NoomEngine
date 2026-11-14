@@ -17,10 +17,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 90
 pending_callbacks = PackedStringArray()
 id = &"shadowsneak"
 name = "Shadow Sneak"
 num = 425
-gen = 4
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

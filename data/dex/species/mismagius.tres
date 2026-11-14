@@ -24,20 +24,17 @@ abilities = Dictionary[String, ExtResource("1_gyaok")]({
 weight_kg = 4.4
 height_m = 0.9
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Mismagius"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Misdreavus"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Dusk Stone"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
 &"allyswitch": PackedStringArray("7T"),
@@ -140,4 +137,7 @@ pending_callbacks = PackedStringArray()
 id = &"mismagius"
 name = "Mismagius"
 num = 429
-gen = 4
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

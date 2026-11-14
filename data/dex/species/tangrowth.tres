@@ -28,20 +28,16 @@ abilities = Dictionary[String, ExtResource("1_0t30t")]({
 weight_kg = 128.6
 height_m = 2.0
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Tangrowth"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Tangela"
 evos = PackedStringArray()
 evo_type = "levelMove"
 evo_move = "Ancient Power"
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("8L1", "7L10", "6L10", "5L8", "4L8"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
@@ -127,9 +123,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("7T", "6T", "5T", "4T"),
 &"wringout": PackedStringArray("7L49", "6L49", "5L49", "4L50")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 4.0,
+"level": 50.0,
+"moves": ["sunnyday", "morningsun", "ancientpower", "naturalgift"],
+"nature": "Brave",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"tangrowth"
 name = "Tangrowth"
 num = 465
-gen = 4
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoMove", "eggGroups")

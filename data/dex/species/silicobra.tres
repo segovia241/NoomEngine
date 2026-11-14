@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_vtdtw")]({
 weight_kg = 7.6
 height_m = 2.2
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Dragon")
 tags = PackedStringArray()
-base_species = "Silicobra"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Sandaconda")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M"),
 &"belch": PackedStringArray("9E", "8E"),
@@ -89,7 +83,8 @@ pending_callbacks = PackedStringArray()
 id = &"silicobra"
 name = "Silicobra"
 num = 843
-gen = 8
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

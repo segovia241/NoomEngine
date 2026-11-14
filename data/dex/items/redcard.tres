@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://boe66ty2inqwg"]
+[gd_resource type="Resource" format=3 uid="uid://boe66ty2inqwg"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_pts54"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_wu5s3"]
+[ext_resource type="Script" uid="uid://c6cc2qwyuwc8m" path="res://addons/nova_battle/dex/items/redcard.gd" id="2_wu5s3"]
 
 [resource]
 script = ExtResource("2_wu5s3")
@@ -10,8 +10,12 @@ fling = {
 }
 item_user = PackedStringArray()
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onAfterMoveSecondary")
+pending_callbacks = PackedStringArray()
 id = &"redcard"
 name = "Red Card"
 num = 542
 gen = 5
+extra = {
+"spritenum": 387.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

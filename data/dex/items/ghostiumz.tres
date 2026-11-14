@@ -20,5 +20,7 @@ num = 789
 gen = 7
 is_nonstandard = "Past"
 extra = {
-"onPlate": "Ghost"
+"onPlate": "Ghost",
+"spritenum": 644.0
 }
+raw_keys = PackedStringArray("name", "spritenum", "onPlate", "onTakeItem", "zMove", "zMoveType", "forcedForme", "num", "gen", "isNonstandard")

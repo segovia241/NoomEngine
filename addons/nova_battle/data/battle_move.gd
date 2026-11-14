@@ -27,6 +27,8 @@ const TARGETS := "normal,any,adjacentAlly,adjacentAllyOrSelf,adjacentFoe,allAdja
 
 @export_group("Efectos")
 @export var secondaries: Array[BattleSecondary] = []
+## true si Showdown lo define como `secondary` (uno) en lugar de `secondaries`.
+@export_storage var single_secondary: bool = false
 ## Efectos garantizados sobre el usuario (bloque `self`).
 @export var self_effect: BattleSecondary
 ## Cambios de stats al objetivo (movimientos de estado como Growl).
@@ -60,13 +62,17 @@ const TARGETS := "normal,any,adjacentAlly,adjacentAllyOrSelf,adjacentFoe,allAdja
 @export var is_z: bool = false
 ## Cristal Z requerido (id) si es un movimiento Z exclusivo.
 @export var z_crystal: String = ""
+## 0 = la calcula Showdown a partir de la potencia.
 @export var z_move_power: int = 0
 ## Efecto Z de los movimientos de estado ("heal", "clearnegativeboost", "crit2"...).
 @export var z_move_effect: String = ""
 @export var z_move_boosts: Dictionary[String, int] = {}
+## true si el movimiento define datos Z explícitos (si no, Showdown los calcula).
+@export_storage var has_z_move_data: bool = false
 @export var is_max: bool = false
 ## Pokémon Gigamax del movimiento G-Max (vacío en los Max genéricos).
 @export var max_pokemon: String = ""
+## 0 = la calcula Showdown a partir de la potencia.
 @export var max_move_power: int = 0
 
 

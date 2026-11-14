@@ -27,19 +27,16 @@ abilities = Dictionary[String, ExtResource("1_qby37")]({
 weight_kg = 24.5
 height_m = 1.2
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Talonflame"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Fletchinder"
 evos = PackedStringArray()
 evo_level = 35
+tier = "UU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "9L22", "9S0", "8M", "8L22", "7M", "7L44", "6M", "6L44"),
 &"aerialace": PackedStringArray("9M", "9L38", "8L38", "7M", "6M"),
@@ -112,8 +109,24 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"willowisp": PackedStringArray("9M", "8M", "7M", "6M"),
 &"workup": PackedStringArray("8M", "7M")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 9.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["acrobatics", "tailwind", "protect", "quickguard"],
+"nature": "Adamant",
+"perfectIVs": 6.0,
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"talonflame"
 name = "Talonflame"
 num = 663
-gen = 6
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

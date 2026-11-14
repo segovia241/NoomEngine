@@ -27,19 +27,16 @@ abilities = Dictionary[String, ExtResource("1_oq5aa")]({
 weight_kg = 235.0
 height_m = 6.5
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 2", "Dragon")
 tags = PackedStringArray()
-base_species = "Gyarados"
 other_formes = PackedStringArray("Gyarados-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Magikarp"
 evos = PackedStringArray()
 evo_level = 20
+tier = "RUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "UUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquatail": PackedStringArray("9L32", "8L32", "7T", "7L30", "6T", "6L35", "5T", "5L35", "4T", "4L35"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -143,8 +140,56 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("9M", "9L4", "8M", "8L4", "7V", "4M"),
 &"zapcannon": PackedStringArray("7V")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 15.0
+}, {
+"generation": 2.0,
+"level": 15.0
+}, {
+"generation": 3.0,
+"level": 5.0
+}, {
+"generation": 4.0,
+"level": 10.0
+}, {
+"generation": 5.0,
+"level": 1.0
+}, {
+"generation": 7.0,
+"level": 10.0
+}],
+"eventData": [{
+"generation": 6.0,
+"level": 50.0,
+"moves": ["waterfall", "earthquake", "icefang", "dragondance"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 20.0,
+"moves": ["waterfall", "bite", "icefang", "ironhead"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"gender": "M",
+"generation": 9.0,
+"level": 50.0,
+"moves": ["waterfall", "thunderwave", "taunt", "protect"],
+"nature": "Careful",
+"perfectIVs": 6.0,
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"gyarados"
 name = "Gyarados"
 num = 130
-gen = 1
+extra = {
+"formeOrder": ["Gyarados", "Gyarados-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

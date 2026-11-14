@@ -25,27 +25,22 @@ abilities = Dictionary[String, ExtResource("1_f5iuo")]({
 weight_kg = 40.5
 height_m = 1.4
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
 base_species = "Gengar"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Gengar"
-battle_only = PackedStringArray("Gengar")
-is_mega = true
 required_item = "Gengarite"
-required_items = PackedStringArray("Gengarite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "AG"
 pending_callbacks = PackedStringArray()
 id = &"gengarmega"
 name = "Gengar-Mega"
 num = 94
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

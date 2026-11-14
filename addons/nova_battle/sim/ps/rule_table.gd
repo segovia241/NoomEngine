@@ -1,0 +1,368 @@
+class_name PSRuleTable
+extends JSMap
+## GENERADO por tools/battle/transpiler/ts2gd.js desde pokemon-showdown/sim/dex-formats.ts (RuleTable).
+## No editar a mano: cambiar el transpilador o tools/battle/transpiler/overrides/.
+
+var complexBans = null
+var complexTeamBans = null
+var checkCanLearn = null
+var onChooseTeam = null
+var timer = null
+var tagRules = null
+var valueRules = null
+var minTeamSize = null
+var maxTeamSize = null
+var pickedTeamSize = null
+var maxTotalLevel = null
+var maxMoveCount = null
+var minSourceGen = null
+var minLevel = null
+var maxLevel = null
+var defaultLevel = null
+var adjustLevel = null
+var adjustLevelDown = null
+var evLimit = null
+
+func _init() -> void:
+	if PSObject._skip_init:
+		return
+	super()
+	self.complexBans = JSMap.new()
+	self.complexTeamBans = JSMap.new()
+	self.checkCanLearn = JS.NULL
+	self.onChooseTeam = JS.NULL
+	self.timer = JS.NULL
+	self.tagRules = []
+	self.valueRules = JSMap.new()
+
+func isBanned(thing = null):
+	if JS.call_method(self, "has", [("+" + thing)]):
+		return false
+	return JS.call_method(self, "has", [("-" + thing)])
+
+func isBannedSpecies(species = null, baseSpecies = null):
+	if JS.call_method(self, "has", [("+pokemon:" + JS.string(species.id))]):
+		return false
+	if JS.call_method(self, "has", [("-pokemon:" + JS.string(species.id))]):
+		return true
+	if JS.call_method(self, "has", [("-basepokemon:" + JS.string(PSDexDataMod.toID(species.baseSpecies)))]):
+		return true
+	if JS.call_method(self, "has", [("+basepokemon:" + JS.string(PSDexDataMod.toID(species.baseSpecies)))]):
+		if ((not (baseSpecies)) or (JS.seq(baseSpecies.isNonstandard, species.isNonstandard))):
+			return false
+	var _t1 = JS.call_method(JS.getp(PSTags.Tags, "nonexistent"), "genericFilter", [species])
+	var nonexistentCheck = (self.check("nonexistent") if (_t1) else _t1)
+	var _it2 = self.tagRules
+	var _i3 = 0
+	while _i3 < _it2.size():
+		var _t4 = _it2[_i3]
+		var type = JS.getp(_t4, 0)
+		var match_ = JS.getp(_t4, 1)
+		_i3 += 1
+		if (type == "*"):
+			continue
+		if not (self.matchesTagRule(match_, species)):
+			continue
+		var existenceTag = (((JS.type_of(match_) == "string")) and (JS.includes(PSDexFormatsMod.EXISTENCE_TAGS, match_)))
+		if (type == "+"):
+			if ((not (existenceTag)) and (nonexistentCheck)):
+				continue
+			return false
+		return true
+	if nonexistentCheck:
+		return true
+	return JS.call_method(self, "has", ["-tag:allpokemon"])
+
+func isRestricted(thing = null):
+	if JS.call_method(self, "has", [("+" + thing)]):
+		return false
+	return JS.call_method(self, "has", [("*" + thing)])
+
+func isRestrictedSpecies(species = null):
+	if JS.call_method(self, "has", [("+pokemon:" + JS.string(species.id))]):
+		return false
+	if JS.call_method(self, "has", [("*pokemon:" + JS.string(species.id))]):
+		return true
+	if JS.call_method(self, "has", [("+basepokemon:" + JS.string(PSDexDataMod.toID(species.baseSpecies)))]):
+		return false
+	if JS.call_method(self, "has", [("*basepokemon:" + JS.string(PSDexDataMod.toID(species.baseSpecies)))]):
+		return true
+	var _it1 = self.tagRules
+	var _i2 = 0
+	while _i2 < _it1.size():
+		var _t3 = _it1[_i2]
+		var type = JS.getp(_t3, 0)
+		var match_ = JS.getp(_t3, 1)
+		_i2 += 1
+		if (((not (type == "*"))) and ((not (type == "+")))):
+			continue
+		if not (self.matchesTagRule(match_, species)):
+			continue
+		return (type == "*")
+	return JS.call_method(self, "has", ["*tag:allpokemon"])
+
+func getTagRules():
+	var tagRules = []
+	var _it1 = JS.iter(JS.call_method(self, "keys", []))
+	var _i2 = 0
+	while _i2 < _it1.size():
+		var ruleid = _it1[_i2]
+		_i2 += 1
+		var tagRule = PSRuleTable.parseTagRule(ruleid)
+		if JS.truthy(tagRule):
+			tagRules.append(tagRule)
+	self.tagRules = JS.call_method(tagRules, "reverse", [])
+	return self.tagRules
+
+func getNumericTagValue(_p1 = null, thing = null):
+	var tagid = JS.getp(_p1, 0)
+	var tag = JS.getp(PSTags.Tags, tagid)
+	var _sw2 = JS.getp(thing, "effectType")
+	if JS.seq(_sw2, "Pokemon"):
+		var _t3 = ((JS.getp(tag, "speciesNumCol") if JS.truthy(JS.getp(tag, "speciesNumCol")) else JS.getp(tag, "genericNumCol")))
+		var _t5 = null
+		if not JS.nullish(_t3):
+			var _t4 = (JS.getp(tag, "speciesNumCol") if JS.truthy(JS.getp(tag, "speciesNumCol")) else JS.getp(tag, "genericNumCol"))
+			_t5 = JS.invoke(_t4, [thing])
+		return _t5
+	elif JS.seq(_sw2, "Move"):
+		var _t6 = ((JS.getp(tag, "moveNumCol") if JS.truthy(JS.getp(tag, "moveNumCol")) else JS.getp(tag, "genericNumCol")))
+		var _t8 = null
+		if not JS.nullish(_t6):
+			var _t7 = (JS.getp(tag, "moveNumCol") if JS.truthy(JS.getp(tag, "moveNumCol")) else JS.getp(tag, "genericNumCol"))
+			_t8 = JS.invoke(_t7, [thing])
+		return _t8
+	elif JS.seq(_sw2, "Item") or JS.seq(_sw2, "Ability"):
+		return (null if JS.nullish(JS.getp(tag, "genericNumCol")) else JS.call_method(tag, "genericNumCol", [thing]))
+	else:
+		return null
+
+func matchesTagRule(match_ = null, thing = null):
+	if (JS.type_of(match_) == "string"):
+		var tag = JS.getp(PSTags.Tags, match_)
+		if not (JS.truthy(tag)):
+			return false
+		var _sw1 = JS.getp(thing, "effectType")
+		if JS.seq(_sw1, "Pokemon"):
+			var _t2 = ((JS.getp(tag, "speciesFilter") if JS.truthy(JS.getp(tag, "speciesFilter")) else JS.getp(tag, "genericFilter")))
+			var _t4 = null
+			if not JS.nullish(_t2):
+				var _t3 = (JS.getp(tag, "speciesFilter") if JS.truthy(JS.getp(tag, "speciesFilter")) else JS.getp(tag, "genericFilter"))
+				_t4 = JS.invoke(_t3, [thing])
+			return (not not (_t4))
+		elif JS.seq(_sw1, "Move"):
+			var _t5 = ((JS.getp(tag, "moveFilter") if JS.truthy(JS.getp(tag, "moveFilter")) else JS.getp(tag, "genericFilter")))
+			var _t7 = null
+			if not JS.nullish(_t5):
+				var _t6 = (JS.getp(tag, "moveFilter") if JS.truthy(JS.getp(tag, "moveFilter")) else JS.getp(tag, "genericFilter"))
+				_t7 = JS.invoke(_t6, [thing])
+			return (not not (_t7))
+		elif JS.seq(_sw1, "Item") or JS.seq(_sw1, "Ability"):
+			return (not not ((null if JS.nullish(JS.getp(tag, "genericFilter")) else JS.call_method(tag, "genericFilter", [thing]))))
+		else:
+			return false
+	var value = self.getNumericTagValue(match_, thing)
+	if (value == null):
+		return false
+	var _sw8 = JS.getp(match_, 1)
+	if JS.seq(_sw8, "<"):
+		return (value < JS.getp(match_, 2))
+	elif JS.seq(_sw8, "<="):
+		return (value <= JS.getp(match_, 2))
+	elif JS.seq(_sw8, "="):
+		return JS.seq(value, JS.getp(match_, 2))
+	elif JS.seq(_sw8, ">="):
+		return (value >= JS.getp(match_, 2))
+	elif JS.seq(_sw8, ">"):
+		return (value > JS.getp(match_, 2))
+
+func describeTagRule(match_ = null):
+	if (JS.type_of(match_) == "string"):
+		return ("is tagged " + JS.getp(JS.getp(PSTags.Tags, match_), "name"))
+	return ("has " + JS.getp(JS.getp(PSTags.Tags, JS.getp(match_, 0)), "name") + " " + JS.getp(match_, 1) + " " + JS.string(JS.getp(match_, 2)))
+
+static func parseTagRule(ruleid = null):
+	var type = JS.char_at(ruleid, 0)
+	if (((((not (type == "+"))) and ((not (type == "*"))))) and ((not (type == "-")))):
+		return JS.NULL
+	var id = JS.str_slice(ruleid, 1)
+	if (id == "nonexistent"):
+		return [type, "nonexistent"]
+	var tagMatch = JS.regex("^tag:(.+)", "").exec(id)
+	if JS.truthy(tagMatch):
+		var tagid = JS.getp(tagMatch, 1)
+		if ((((((((JS.seq(tagid, "allpokemon")) or (JS.seq(tagid, "allitems")))) or (JS.seq(tagid, "allmoves")))) or (JS.seq(tagid, "allabilities")))) or (JS.seq(tagid, "allnatures"))):
+			return JS.NULL
+		return [type, tagid]
+	var numTagMatch = JS.regex("^numtag:([a-z0-9]+)(<=|>=|=|<|>)(-?(?:\\d+(?:\\.\\d*)?|\\.\\d+))$", "").exec(id)
+	if not (JS.truthy(numTagMatch)):
+		return JS.NULL
+	return [type, [JS.getp(numTagMatch, 1), JS.getp(numTagMatch, 2), JS.to_num(JS.getp(numTagMatch, 3))]]
+
+func check(thing = null, setHas = null):
+	if setHas == null:
+		setHas = JS.NULL
+	if JS.call_method(self, "has", [("+" + thing)]):
+		return ""
+	if JS.truthy(setHas):
+		JS.setp(setHas, thing, true)
+	return self.getReason(("-" + thing))
+
+func getReason(key = null):
+	var source = JS.call_method(self, "get", [key])
+	if (source == null):
+		return JS.NULL
+	if (((key == "-nonexistent")) or (key.begins_with("obtainable"))):
+		return "not obtainable"
+	return (("banned by " + source) if source else "banned")
+
+func blame(key = null):
+	var source = JS.call_method(self, "get", [key])
+	return ((" from " + source) if source else "")
+
+func addComplexBan(rule = null, source = null, limit = null, bans = null):
+	var ruleId = PSDexDataMod.toID(rule)
+	var _t1 = self.complexBans.get_(ruleId)
+	if JS.seq((null if JS.nullish(_t1) else JS.getp(_t1, 2)), INF):
+		return null
+	self.complexBans.set_(ruleId, [rule, source, limit, bans])
+
+func addComplexTeamBan(rule = null, source = null, limit = null, bans = null):
+	var ruleId = PSDexDataMod.toID(rule)
+	var _t1 = self.complexTeamBans.get_(ruleId)
+	if JS.seq((null if JS.nullish(_t1) else JS.getp(_t1, 2)), INF):
+		return null
+	self.complexTeamBans.set_(ruleId, [rule, source, limit, bans])
+
+func resolveNumbers(format = null, dex = null):
+	var gameTypeMinTeamSize = (3 if JS.includes(["triples", "rotation"], format.gameType) else (2 if (format.gameType == "doubles") else 1))
+	var _t1 = JS.to_num(self.valueRules.get_("minteamsize"))
+	self.minTeamSize = (_t1 if JS.truthy(_t1) else 0)
+	var _t2 = JS.to_num(self.valueRules.get_("maxteamsize"))
+	self.maxTeamSize = (_t2 if JS.truthy(_t2) else 6)
+	var _t3 = JS.to_num(self.valueRules.get_("pickedteamsize"))
+	self.pickedTeamSize = (_t3 if JS.truthy(_t3) else JS.NULL)
+	var _t4 = JS.to_num(self.valueRules.get_("maxtotallevel"))
+	self.maxTotalLevel = (_t4 if JS.truthy(_t4) else JS.NULL)
+	var _t5 = JS.to_num(self.valueRules.get_("maxmovecount"))
+	self.maxMoveCount = (_t5 if JS.truthy(_t5) else 4)
+	self.minSourceGen = JS.to_num(self.valueRules.get_("minsourcegen"))
+	var _t6 = JS.to_num(self.valueRules.get_("minlevel"))
+	self.minLevel = (_t6 if JS.truthy(_t6) else 1)
+	var _t7 = JS.to_num(self.valueRules.get_("maxlevel"))
+	self.maxLevel = (_t7 if JS.truthy(_t7) else 100)
+	var _t8 = JS.to_num(self.valueRules.get_("defaultlevel"))
+	self.defaultLevel = (_t8 if JS.truthy(_t8) else 0)
+	var _t9 = JS.to_num(self.valueRules.get_("adjustlevel"))
+	self.adjustLevel = (_t9 if JS.truthy(_t9) else JS.NULL)
+	var _t10 = JS.to_num(self.valueRules.get_("adjustleveldown"))
+	self.adjustLevelDown = (_t10 if JS.truthy(_t10) else JS.NULL)
+	self.evLimit = JS.to_num(self.valueRules.get_("evlimit"))
+	if JS.is_nan_(self.evLimit):
+		self.evLimit = JS.NULL
+	if not (JS.truthy(self.minSourceGen)):
+		if (((((dex.gen >= 9)) and (JS.call_method(self, "has", ["obtainable"])))) and (not (JS.call_method(self, "has", ["natdexmod"])))):
+			self.minSourceGen = dex.gen
+		else:
+			self.minSourceGen = 1
+	var timer = {}
+	if self.valueRules.has("timerstarting"):
+		JS.setp(timer, "starting", JS.to_num(self.valueRules.get_("timerstarting")))
+	if JS.call_method(self, "has", ["dctimer"]):
+		JS.setp(timer, "dcTimer", true)
+	if JS.call_method(self, "has", ["dctimerbank"]):
+		JS.setp(timer, "dcTimer", true)
+	if self.valueRules.has("timergrace"):
+		JS.setp(timer, "grace", JS.to_num(self.valueRules.get_("timergrace")))
+	if self.valueRules.has("timeraddperturn"):
+		JS.setp(timer, "addPerTurn", JS.to_num(self.valueRules.get_("timeraddperturn")))
+	if self.valueRules.has("timermaxperturn"):
+		JS.setp(timer, "maxPerTurn", JS.to_num(self.valueRules.get_("timermaxperturn")))
+	if self.valueRules.has("timermaxfirstturn"):
+		JS.setp(timer, "maxFirstTurn", JS.to_num(self.valueRules.get_("timermaxfirstturn")))
+	if JS.call_method(self, "has", ["timeoutautochoose"]):
+		JS.setp(timer, "timeoutAutoChoose", true)
+	if JS.call_method(self, "has", ["timeraccelerate"]):
+		JS.setp(timer, "accelerate", true)
+	if JS.truthy(JS.keys(timer).size()):
+		self.timer = [timer, format.name]
+	if JS.seq(self.valueRules.get_("pickedteamsize"), "Auto"):
+		self.pickedTeamSize = ((4 if JS.includes(["doubles", "rotation"], format.gameType) else (6 if (format.gameType == "triples") else 3)))
+	if JS.seq(self.valueRules.get_("evlimit"), "Auto"):
+		self.evLimit = (510 if (dex.gen > 2) else JS.NULL)
+		if (format.mod == "gen7letsgo"):
+			self.evLimit = (0 if JS.call_method(self, "has", ["lgpenormalrules"]) else JS.NULL)
+		if format.mod.begins_with("champions"):
+			self.evLimit = 66
+	if (self.maxTeamSize > 24):
+		JS.throw_error(JS.string(("Max team size " + JS.string(self.maxTeamSize) + self.blame("maxteamsize") + " is unsupported (we only support up to 24).")))
+		return null
+	if (self.maxLevel > 99999):
+		JS.throw_error(JS.string(("Max level " + JS.string(self.maxLevel) + self.blame("maxlevel") + " is unsupported (we only support up to 99999)")))
+		return null
+	if (self.maxMoveCount > 24):
+		JS.throw_error(JS.string(("Max move count " + JS.string(self.maxMoveCount) + self.blame("maxmovecount") + " is unsupported (we only support up to 24)")))
+		return null
+	if not (JS.truthy(self.defaultLevel)):
+		var maxTeamSize = (self.pickedTeamSize if JS.truthy(self.pickedTeamSize) else self.maxTeamSize)
+		if ((((JS.truthy(self.maxTotalLevel)) and ((self.maxLevel > 100)))) and (((self.maxLevel * maxTeamSize) > self.maxTotalLevel))):
+			self.defaultLevel = 100
+		else:
+			self.defaultLevel = self.maxLevel
+	if ((JS.truthy(self.minTeamSize)) and ((self.minTeamSize < gameTypeMinTeamSize))):
+		JS.throw_error(JS.string(("Min team size " + JS.string(self.minTeamSize) + self.blame("minteamsize") + " must be at least " + JS.string(gameTypeMinTeamSize) + " for a " + format.gameType + " game.")))
+		return null
+	if ((JS.truthy(self.pickedTeamSize)) and ((self.pickedTeamSize < gameTypeMinTeamSize))):
+		JS.throw_error(JS.string(("Chosen team size " + JS.string(self.pickedTeamSize) + self.blame("pickedteamsize") + " must be at least " + JS.string(gameTypeMinTeamSize) + " for a " + format.gameType + " game.")))
+		return null
+	if ((((JS.truthy(self.minTeamSize)) and (JS.truthy(self.pickedTeamSize)))) and ((self.minTeamSize < self.pickedTeamSize))):
+		JS.throw_error(JS.string(("Min team size " + JS.string(self.minTeamSize) + self.blame("minteamsize") + " is lower than chosen team size " + JS.string(self.pickedTeamSize) + self.blame("pickedteamsize") + ".")))
+		return null
+	if not (JS.truthy(self.minTeamSize)):
+		self.minTeamSize = JS.max_(gameTypeMinTeamSize, (self.pickedTeamSize if JS.truthy(self.pickedTeamSize) else 0))
+	if (self.maxTeamSize < gameTypeMinTeamSize):
+		JS.throw_error(JS.string(("Max team size " + JS.string(self.maxTeamSize) + self.blame("maxteamsize") + " must be at least " + JS.string(gameTypeMinTeamSize) + " for a " + format.gameType + " game.")))
+		return null
+	if (self.maxTeamSize < self.minTeamSize):
+		JS.throw_error(JS.string(("Max team size " + JS.string(self.maxTeamSize) + self.blame("maxteamsize") + " must be at least min team size " + JS.string(self.minTeamSize) + self.blame("minteamsize") + ".")))
+		return null
+	if (self.minLevel > self.maxLevel):
+		JS.throw_error(JS.string(("Min level " + JS.string(self.minLevel) + self.blame("minlevel") + " should not be above max level " + JS.string(self.maxLevel) + self.blame("maxlevel") + ".")))
+		return null
+	if (self.defaultLevel > self.maxLevel):
+		JS.throw_error(JS.string(("Default level " + JS.string(self.defaultLevel) + self.blame("defaultlevel") + " should not be above max level " + JS.string(self.maxLevel) + self.blame("maxlevel") + ".")))
+		return null
+	if (self.defaultLevel < self.minLevel):
+		JS.throw_error(JS.string(("Default level " + JS.string(self.defaultLevel) + self.blame("defaultlevel") + " should not be below min level " + JS.string(self.minLevel) + self.blame("minlevel") + ".")))
+		return null
+	if ((JS.truthy(self.adjustLevelDown)) and ((self.adjustLevelDown >= self.maxLevel))):
+		JS.throw_error(JS.string(("Adjust Level Down " + JS.string(self.adjustLevelDown) + self.blame("adjustleveldown") + " will have no effect because it's not below max level " + JS.string(self.maxLevel) + self.blame("maxlevel") + ".")))
+		return null
+	if ((JS.truthy(self.adjustLevel)) and (self.valueRules.has("minlevel"))):
+		JS.throw_error(JS.string(("Min Level " + JS.string(self.minLevel) + self.blame("minlevel") + " will have no effect because you're using Adjust Level " + JS.string(self.adjustLevel) + self.blame("adjustlevel") + ".")))
+		return null
+	if ((JS.truthy(self.evLimit)) and ((self.evLimit >= 1512))):
+		JS.throw_error(JS.string(("EV Limit " + JS.string(self.evLimit) + self.blame("evlimit") + " will have no effect because it's not lower than 1512, the maximum possible combination of 252 EVs in every stat (if you currently have an EV limit, use \"! EV Limit\" to remove the limit).")))
+		return null
+	if ((JS.truthy(self.evLimit)) and ((self.evLimit < 0))):
+		JS.throw_error(JS.string(("EV Limit " + JS.string(self.evLimit) + self.blame("evlimit") + " can't be less than 0 (you might have meant: \"! EV Limit\" to remove the limit, or \"EV Limit = 0\" to ban EVs).")))
+		return null
+	if (((not (JS.getp(timer, "starting") == null))) and ((((JS.getp(timer, "starting") < 10)) or ((JS.getp(timer, "starting") > 1200))))):
+		JS.throw_error(JS.string(("Timer starting value " + JS.string(JS.getp(timer, "starting")) + self.blame("timerstarting") + " must be between 10 and 1200 seconds.")))
+		return null
+	if ((JS.truthy(JS.getp(timer, "grace"))) and ((JS.getp(timer, "grace") > 300))):
+		JS.throw_error(JS.string(("Timer grace value " + JS.string(JS.getp(timer, "grace")) + self.blame("timergrace") + " must be at most 300 seconds.")))
+		return null
+	if ((JS.truthy(JS.getp(timer, "addPerTurn"))) and ((JS.getp(timer, "addPerTurn") > 30))):
+		JS.throw_error(JS.string(("Timer add per turn value " + JS.string(JS.getp(timer, "addPerTurn")) + self.blame("timeraddperturn") + " must be at most 30 seconds.")))
+		return null
+	if (((not (JS.getp(timer, "maxPerTurn") == null))) and ((((JS.getp(timer, "maxPerTurn") < 10)) or ((JS.getp(timer, "maxPerTurn") > 1200))))):
+		JS.throw_error(JS.string(("Timer max per turn value " + JS.string(JS.getp(timer, "maxPerTurn")) + self.blame("timermaxperturn") + " must be between 10 and 1200 seconds.")))
+		return null
+	if (((not (JS.getp(timer, "maxFirstTurn") == null))) and ((((JS.getp(timer, "maxFirstTurn") < 10)) or ((JS.getp(timer, "maxFirstTurn") > 1200))))):
+		JS.throw_error(JS.string(("Timer max first turn value " + JS.string(JS.getp(timer, "maxFirstTurn")) + self.blame("timermaxfirstturn") + " must be between 10 and 1200 seconds.")))
+		return null
+
+func hasComplexBans():
+	return (((self.complexBans.size > 0)) or ((self.complexTeamBans.size > 0)))
+

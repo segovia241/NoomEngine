@@ -27,19 +27,16 @@ abilities = Dictionary[String, ExtResource("1_lkluo")]({
 weight_kg = 24.9
 height_m = 1.2
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Staraptor"
 other_formes = PackedStringArray("Staraptor-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Staravia"
 evos = PackedStringArray()
 evo_level = 34
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M", "9L28", "7M", "7L28", "6M", "6L28", "5M", "5L28", "4M", "4L28"),
@@ -110,4 +107,11 @@ pending_callbacks = PackedStringArray()
 id = &"staraptor"
 name = "Staraptor"
 num = 398
-gen = 4
+extra = {
+"formeOrder": ["Staraptor", "Staraptor-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

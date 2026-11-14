@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_nrpe0")]({
 weight_kg = 39.2
 height_m = 1.2
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Fairy", "Grass")
 tags = PackedStringArray()
-base_species = "Breloom"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Shroomish"
 evos = PackedStringArray()
 evo_level = 23
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "7L1", "6L1", "5L1", "4L1", "3L1"),
 &"aerialace": PackedStringArray("9M"),
@@ -151,4 +148,8 @@ pending_callbacks = PackedStringArray()
 id = &"breloom"
 name = "Breloom"
 num = 286
-gen = 3
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

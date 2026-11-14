@@ -16,10 +16,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array(2, 5)
-z_move_power = 100
-max_move_power = 70
 pending_callbacks = PackedStringArray()
 id = &"armthrust"
 name = "Arm Thrust"
 num = 292
-gen = 3
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "multihit", "target", "type", "contestType")

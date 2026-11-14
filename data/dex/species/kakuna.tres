@@ -25,20 +25,15 @@ abilities = Dictionary[String, ExtResource("1_ynvij")]({
 weight_kg = 10.0
 height_m = 0.6
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Kakuna"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Weedle"
 evos = PackedStringArray("Beedrill")
 evo_level = 7
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bugbite": PackedStringArray("7T", "6T", "5T", "4T"),
 &"electroweb": PackedStringArray("7T", "6T", "5T"),
@@ -46,9 +41,33 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"irondefense": PackedStringArray("7T", "6T", "5T", "4T"),
 &"stringshot": PackedStringArray("4T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 4.0
+}, {
+"generation": 2.0,
+"level": 4.0
+}, {
+"generation": 3.0,
+"level": 4.0
+}, {
+"generation": 4.0,
+"level": 3.0
+}, {
+"generation": 6.0,
+"level": 4.0
+}, {
+"generation": 7.0,
+"level": 3.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"kakuna"
 name = "Kakuna"
 num = 14
-gen = 1
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://y434x858wund"]
+[gd_resource type="Resource" format=3 uid="uid://y434x858wund"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_o717a"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_gxldw"]
+[ext_resource type="Script" uid="uid://dxh5bitvgqhrg" path="res://addons/nova_battle/dex/abilities/stamina.gd" id="2_gxldw"]
 
 [resource]
 script = ExtResource("2_gxldw")
 rating = 4.0
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onDamagingHit")
+pending_callbacks = PackedStringArray()
 id = &"stamina"
 name = "Stamina"
 num = 192
-gen = 7
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

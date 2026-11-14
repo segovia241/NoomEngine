@@ -20,14 +20,20 @@ base_power = 50
 pp = 20
 flags = PackedStringArray("contact", "protect", "mirror")
 secondaries = Array[ExtResource("3_3fjup")]([SubResource("Resource_pme12")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 100
 pending_callbacks = PackedStringArray()
 id = &"pounce"
 name = "Pounce"
 num = 884
-gen = 9
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

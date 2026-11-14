@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_jqi08")]({
 weight_kg = 29.9
 height_m = 0.9
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Amorphous")
 tags = PackedStringArray()
-base_species = "Gastrodon"
 base_forme = "West"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Shellos"
 evos = PackedStringArray()
 evo_level = 30
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "8M"),
 &"ancientpower": PackedStringArray("9L20", "8L20", "4T"),
@@ -123,8 +120,39 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M", "8M"),
 &"whirlpool": PackedStringArray("9M", "8M", "4M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 4.0,
+"level": 20.0
+}],
+"eventData": [{
+"abilities": ["stormdrain"],
+"gender": "F",
+"generation": 7.0,
+"ivs": {
+"atk": 0.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["earthpower", "icebeam", "recover", "protect"],
+"nature": "Modest",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"gastrodon"
 name = "Gastrodon"
 num = 423
-gen = 4
+extra = {
+"cosmeticFormes": ["Gastrodon-East"],
+"formeOrder": ["Gastrodon", "Gastrodon-East"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "cosmeticFormes", "formeOrder")

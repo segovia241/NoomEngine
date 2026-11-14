@@ -34,14 +34,12 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Gothorita"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Gothita"
 evos = PackedStringArray("Gothitelle")
 evo_level = 32
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M"),
@@ -129,8 +127,32 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("8M", "7T", "6T", "5T"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 5.0,
+"level": 31.0
+}],
+"eventData": [{
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 32.0,
+"moves": ["psyshock", "flatter", "futuresight", "mirrorcoat"]
+}, {
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 32.0,
+"moves": ["psyshock", "flatter", "futuresight", "imprison"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"gothorita"
 name = "Gothorita"
 num = 575
-gen = 5
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

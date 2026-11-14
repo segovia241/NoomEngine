@@ -28,20 +28,16 @@ abilities = Dictionary[String, ExtResource("1_2e3k7")]({
 weight_kg = 107.3
 height_m = 1.9
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Garbodor"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Malodor"
 prevo = "Trubbish"
 evos = PackedStringArray()
 evo_level = 36
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("8L1", "7L12", "6L12", "5L12"),
 &"amnesia": PackedStringArray("8M", "8L9", "7L46", "6L46", "5L46"),
@@ -110,9 +106,25 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venomdrench": PackedStringArray("8M"),
 &"venoshock": PackedStringArray("8M", "7M", "6M", "5M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 5.0,
+"level": 31.0
+}, {
+"generation": 6.0,
+"level": 30.0
+}, {
+"generation": 7.0,
+"level": 24.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"garbodor"
 name = "Garbodor"
 num = 569
-gen = 5
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "canGigantamax")

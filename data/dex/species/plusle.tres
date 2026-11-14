@@ -26,17 +26,14 @@ abilities = Dictionary[String, ExtResource("1_r66q1")]({
 weight_kg = 4.2
 height_m = 0.4
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Fairy")
 tags = PackedStringArray()
-base_species = "Plusle"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L37", "7L37", "6L37", "5L48", "4L44", "3L47"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -127,11 +124,28 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M", "7M", "6M", "5M"),
 &"wish": PackedStringArray("9E", "7E", "6E", "5E", "4E", "3E")
 })
+learnset_data = {
+"eventData": [{
+"emeraldEventEgg": true,
+"generation": 3.0,
+"level": 5.0,
+"moves": ["growl", "thunderwave", "watersport"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}, {
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["growl", "thunderwave", "quickattack"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"plusle"
 name = "Plusle"
 num = 311
-gen = 3
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

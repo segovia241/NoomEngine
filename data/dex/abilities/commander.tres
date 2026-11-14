@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://b4amcythlkr3c"]
+[gd_resource type="Resource" format=3 uid="uid://b4amcythlkr3c"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_gjwf0"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_qisgy"]
+[ext_resource type="Script" uid="uid://dv8ylscux74aj" path="res://addons/nova_battle/dex/abilities/commander.gd" id="2_qisgy"]
 
 [resource]
 script = ExtResource("2_qisgy")
@@ -9,8 +9,11 @@ flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", 
 event_priorities = Dictionary[StringName, int]({
 &"onAnySwitchInPriority": -2
 })
-pending_callbacks = PackedStringArray("onAnySwitchIn", "onStart", "onUpdate")
+pending_callbacks = PackedStringArray()
 id = &"commander"
 name = "Commander"
 num = 279
-gen = 9
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap")
+}
+raw_keys = PackedStringArray("onAnySwitchInPriority", "flags", "name", "rating", "num")

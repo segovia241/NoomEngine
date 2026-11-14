@@ -17,13 +17,10 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 180
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"nihillight"
 name = "Nihil Light"
 num = 920
-gen = 9
 is_nonstandard = "Future"
 extra = {
 "ignoreDefensive": true,
@@ -32,3 +29,7 @@ extra = {
 "Dragon": true
 }
 }
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "ignoreEvasion", "ignoreDefensive", "ignoreImmunity", "target", "type")

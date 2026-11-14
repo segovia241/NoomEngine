@@ -5,7 +5,8 @@
 
 [resource]
 script = ExtResource("2_0e42u")
-effect_type = "Condition"
+no_copy = true
 pending_callbacks = PackedStringArray()
 id = &"trapper"
 name = "trapper"
+raw_keys = PackedStringArray("name", "noCopy")

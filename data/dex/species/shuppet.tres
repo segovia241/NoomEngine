@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_rq0hp")]({
 weight_kg = 2.3
 height_m = 0.6
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Shuppet"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Banette")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("7T"),
 &"astonish": PackedStringArray("9L1", "7E", "6E", "5E", "4E", "3E"),
@@ -130,11 +124,21 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trickroom": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
 &"willowisp": PackedStringArray("9M", "9L16", "7M", "7L16", "6M", "6L13", "5M", "5L13", "4M", "4L23", "3L32", "3S0")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["insomnia"],
+"generation": 3.0,
+"level": 45.0,
+"moves": ["spite", "willowisp", "feintattack", "shadowball"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"shuppet"
 name = "Shuppet"
 num = 353
-gen = 3
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

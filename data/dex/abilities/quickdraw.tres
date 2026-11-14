@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://clr2u0ocedxxy"]
+[gd_resource type="Resource" format=3 uid="uid://clr2u0ocedxxy"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_dolnc"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_ebngc"]
+[ext_resource type="Script" uid="uid://5q5j24pfa8qf" path="res://addons/nova_battle/dex/abilities/quickdraw.gd" id="2_ebngc"]
 
 [resource]
 script = ExtResource("2_ebngc")
@@ -10,8 +10,8 @@ flags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onFractionalPriorityPriority": -1
 })
-pending_callbacks = PackedStringArray("onFractionalPriority")
+pending_callbacks = PackedStringArray()
 id = &"quickdraw"
 name = "Quick Draw"
 num = 259
-gen = 8
+raw_keys = PackedStringArray("onFractionalPriorityPriority", "flags", "name", "rating", "num")

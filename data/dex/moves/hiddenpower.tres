@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c3e2mk077x04k"]
+[gd_resource type="Resource" format=3 uid="uid://c3e2mk077x04k"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_vmq0t"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_x714j"]
+[ext_resource type="Script" uid="uid://cty4xicdbai8u" path="res://addons/nova_battle/dex/moves/hiddenpower.gd" id="2_x714j"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_phph5"]
-[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="4_ybo3h"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_ybo3h"]
 
 [resource]
 script = ExtResource("2_x714j")
@@ -11,19 +11,20 @@ type = ExtResource("4_ybo3h")
 category = "Special"
 base_power = 60
 pp = 15
-flags = PackedStringArray("protect", "mirror")
+flags = PackedStringArray("protect", "mirror", "metronome")
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 120
-max_move_power = 110
-pending_callbacks = PackedStringArray("onModifyType")
+pending_callbacks = PackedStringArray()
 id = &"hiddenpower"
-name = "Hidden Power Water"
+name = "Hidden Power"
 num = 237
-gen = 2
 is_nonstandard = "Past"
 extra = {
-"placeholderFor": "Hidden Power"
+"contestType": "Clever"
 }
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "contestType")

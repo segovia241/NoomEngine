@@ -32,13 +32,14 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field", "Grass")
 tags = PackedStringArray()
-base_species = "Serperior"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Servine"
 evos = PackedStringArray()
 evo_level = 36
+tier = "RUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M"),
 &"aquatail": PackedStringArray("7T", "6T", "5T"),
@@ -124,8 +125,28 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wrap": PackedStringArray("9L1", "7L1", "6L1", "5L1"),
 &"wringout": PackedStringArray("7L50", "6L50", "6S1", "5L50")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 5.0,
+"level": 100.0,
+"moves": ["leafstorm", "substitute", "gigadrain", "leechseed"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["leafstorm", "holdback", "wringout", "gigadrain"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"serperior"
 name = "Serperior"
 num = 497
-gen = 5
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

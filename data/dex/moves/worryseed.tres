@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cmyk2ymqrppgv"]
+[gd_resource type="Resource" format=3 uid="uid://cmyk2ymqrppgv"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_5dlxf"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_ext45"]
+[ext_resource type="Script" uid="uid://bq3yxygy7ku7i" path="res://addons/nova_battle/dex/moves/worryseed.gd" id="2_ext45"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_a0ymv"]
 [ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_dmycy"]
 
@@ -17,11 +17,15 @@ multihit = PackedInt32Array()
 z_move_boosts = Dictionary[String, int]({
 "spe": 1
 })
-pending_callbacks = PackedStringArray("onHit", "onTryHit", "onTryImmunity")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"worryseed"
 name = "Worry Seed"
 num = 388
-gen = 4
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_fgxwf")]({
 weight_kg = 12.5
 height_m = 1.5
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Venomoth"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Venonat"
 evos = PackedStringArray()
 evo_level = 31
+tier = "ZUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"acrobatics": PackedStringArray("9M", "7M", "6M", "5M"),
@@ -137,8 +134,33 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlwind": PackedStringArray("7V"),
 &"zenheadbutt": PackedStringArray("9M", "9L41", "7T", "7L41", "6T", "6L41", "5T", "5L41", "4T", "4L41")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 30.0
+}, {
+"generation": 2.0,
+"level": 10.0
+}, {
+"generation": 4.0,
+"level": 8.0
+}, {
+"generation": 6.0,
+"level": 30.0
+}],
+"eventData": [{
+"abilities": ["shielddust"],
+"generation": 3.0,
+"level": 32.0,
+"moves": ["refresh", "silverwind", "substitute", "psychic"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"venomoth"
 name = "Venomoth"
 num = 49
-gen = 1
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

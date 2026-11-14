@@ -26,20 +26,17 @@ weight_kg = 30.0
 height_m = 1.2
 color = "Yellow"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
-base_species = "Gholdengo"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Gimmighoul"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "Level up with 999 Coins in the bag"
+tier = "OU"
+doubles_tier = "DOU"
+nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"astonish": PackedStringArray("9L1"),
 &"chargebeam": PackedStringArray("9M"),
@@ -91,4 +88,7 @@ pending_callbacks = PackedStringArray()
 id = &"gholdengo"
 name = "Gholdengo"
 num = 1000
-gen = 9
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups")

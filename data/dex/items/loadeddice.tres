@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dtl1ctgqeo11o"]
+[gd_resource type="Resource" format=3 uid="uid://dtl1ctgqeo11o"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_3fm3v"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_njfuv"]
+[ext_resource type="Script" uid="uid://dvihudpntvf4j" path="res://addons/nova_battle/dex/items/loadeddice.gd" id="2_njfuv"]
 
 [resource]
 script = ExtResource("2_njfuv")
@@ -10,8 +10,12 @@ fling = {
 }
 item_user = PackedStringArray()
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onModifyMove")
+pending_callbacks = PackedStringArray()
 id = &"loadeddice"
 name = "Loaded Dice"
 num = 1886
 gen = 9
+extra = {
+"spritenum": 751.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

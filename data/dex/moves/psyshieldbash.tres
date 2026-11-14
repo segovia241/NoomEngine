@@ -21,14 +21,17 @@ accuracy = 90
 pp = 10
 flags = PackedStringArray("contact", "protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_8r77a")]([SubResource("Resource_rmkob")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 140
-max_move_power = 120
 pending_callbacks = PackedStringArray()
 id = &"psyshieldbash"
 name = "Psyshield Bash"
 num = 828
-gen = 9
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "self")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

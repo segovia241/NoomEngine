@@ -17,9 +17,16 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array(2, 5)
 z_move_power = 140
+has_z_move_data = true
 max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"bulletseed"
 name = "Bullet Seed"
 num = 331
-gen = 3
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "bullet")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "multihit", "target", "type", "zMove", "maxMove", "contestType")

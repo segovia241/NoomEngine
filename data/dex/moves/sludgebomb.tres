@@ -18,14 +18,20 @@ base_power = 90
 pp = 10
 flags = PackedStringArray("protect", "mirror", "metronome", "bullet")
 secondaries = Array[ExtResource("3_5fbip")]([SubResource("Resource_2kxxc")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 175
-max_move_power = 90
 pending_callbacks = PackedStringArray()
 id = &"sludgebomb"
 name = "Sludge Bomb"
 num = 188
-gen = 2
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "bullet"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://b1hxhyu82q00r"]
+[gd_resource type="Resource" format=3 uid="uid://b1hxhyu82q00r"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_klbpm"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_cu5cu"]
+[ext_resource type="Script" uid="uid://dp3sfd77pajxw" path="res://addons/nova_battle/dex/abilities/fluffy.gd" id="2_cu5cu"]
 
 [resource]
 script = ExtResource("2_cu5cu")
 rating = 3.5
 flags = PackedStringArray("breakable")
-pending_callbacks = PackedStringArray("onSourceModifyDamage")
+pending_callbacks = PackedStringArray()
 id = &"fluffy"
 name = "Fluffy"
 num = 218
-gen = 7
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

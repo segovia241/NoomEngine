@@ -34,18 +34,18 @@ tags = PackedStringArray()
 base_species = "Swampert"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Swampert"
-battle_only = PackedStringArray("Swampert")
-is_mega = true
 required_item = "Swampertite"
-required_items = PackedStringArray("Swampertite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "UU"
 pending_callbacks = PackedStringArray()
 id = &"swampertmega"
 name = "Swampert-Mega"
 num = 260
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

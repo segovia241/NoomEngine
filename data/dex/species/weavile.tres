@@ -27,21 +27,18 @@ abilities = Dictionary[String, ExtResource("1_y1jq5")]({
 weight_kg = 34.0
 height_m = 1.1
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Weavile"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Sneasel"
 evos = PackedStringArray()
 evo_type = "levelHold"
 evo_item = "Razor Claw"
 evo_condition = "at night"
+tier = "UU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "UUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
 &"agility": PackedStringArray("9M", "9L1", "8M", "8L1"),
@@ -154,8 +151,29 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("8M", "4M"),
 &"xscissor": PackedStringArray("9M", "8M", "7M", "6M", "6S1", "5M", "4M")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 4.0,
+"level": 30.0,
+"moves": ["fakeout", "iceshard", "nightslash", "brickbreak"],
+"nature": "Jolly",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 6.0,
+"level": 48.0,
+"moves": ["nightslash", "icepunch", "brickbreak", "xscissor"],
+"perfectIVs": 2.0,
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"weavile"
 name = "Weavile"
 num = 461
-gen = 4
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "evoCondition", "eggGroups")

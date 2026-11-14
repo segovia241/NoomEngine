@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dv8kyhqpip86m"]
+[gd_resource type="Resource" format=3 uid="uid://dv8kyhqpip86m"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_8agpd"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_dpy3q"]
+[ext_resource type="Script" uid="uid://cpttekwnpncf1" path="res://addons/nova_battle/dex/abilities/opportunist.gd" id="2_dpy3q"]
 
 [resource]
 script = ExtResource("2_dpy3q")
@@ -11,8 +11,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onAnySwitchInPriority": -3,
 &"onResidualOrder": 29
 })
-pending_callbacks = PackedStringArray("onAnyAfterMega", "onAnyAfterMove", "onAnyAfterTerastallization", "onAnySwitchIn", "onEnd", "onFoeAfterBoost", "onResidual")
+pending_callbacks = PackedStringArray()
 id = &"opportunist"
 name = "Opportunist"
 num = 290
-gen = 9
+raw_keys = PackedStringArray("onAnySwitchInPriority", "onResidualOrder", "flags", "name", "rating", "num")

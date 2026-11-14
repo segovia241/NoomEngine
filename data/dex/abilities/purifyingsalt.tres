@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dw2k1xbws33x8"]
+[gd_resource type="Resource" format=3 uid="uid://dw2k1xbws33x8"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_xdvna"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_ownyj"]
+[ext_resource type="Script" uid="uid://cc7timp5p74hv" path="res://addons/nova_battle/dex/abilities/purifyingsalt.gd" id="2_ownyj"]
 
 [resource]
 script = ExtResource("2_ownyj")
@@ -11,8 +11,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onSourceModifyAtkPriority": 6,
 &"onSourceModifySpAPriority": 5
 })
-pending_callbacks = PackedStringArray("onSetStatus", "onSourceModifyAtk", "onSourceModifySpA", "onTryAddVolatile")
+pending_callbacks = PackedStringArray()
 id = &"purifyingsalt"
 name = "Purifying Salt"
 num = 272
-gen = 9
+raw_keys = PackedStringArray("onSourceModifyAtkPriority", "onSourceModifySpAPriority", "flags", "name", "rating", "num")

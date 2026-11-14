@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://yml2hewmltp"]
+[gd_resource type="Resource" format=3 uid="uid://yml2hewmltp"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0mmyj"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_mguu7"]
+[ext_resource type="Script" uid="uid://cf4nnjffh7o3e" path="res://addons/nova_battle/dex/abilities/seedsower.gd" id="2_mguu7"]
 
 [resource]
 script = ExtResource("2_mguu7")
 rating = 2.5
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onDamagingHit")
+pending_callbacks = PackedStringArray()
 id = &"seedsower"
 name = "Seed Sower"
 num = 269
-gen = 9
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

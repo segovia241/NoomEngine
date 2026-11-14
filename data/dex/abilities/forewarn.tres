@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://82b1wvu3os14"]
+[gd_resource type="Resource" format=3 uid="uid://82b1wvu3os14"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_52qq3"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_q8u71"]
+[ext_resource type="Script" uid="uid://dxups6dv5in57" path="res://addons/nova_battle/dex/abilities/forewarn.gd" id="2_q8u71"]
 
 [resource]
 script = ExtResource("2_q8u71")
 rating = 0.5
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onStart")
+pending_callbacks = PackedStringArray()
 id = &"forewarn"
 name = "Forewarn"
 num = 108
-gen = 4
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

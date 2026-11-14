@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://bdgr10cukoh8t"]
+[gd_resource type="Resource" format=3 uid="uid://bdgr10cukoh8t"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_xv4s2"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_5j65i"]
+[ext_resource type="Script" uid="uid://bkcclfbsas0at" path="res://addons/nova_battle/dex/abilities/marvelscale.gd" id="2_5j65i"]
 
 [resource]
 script = ExtResource("2_5j65i")
@@ -10,8 +10,8 @@ flags = PackedStringArray("breakable")
 event_priorities = Dictionary[StringName, int]({
 &"onModifyDefPriority": 6
 })
-pending_callbacks = PackedStringArray("onModifyDef")
+pending_callbacks = PackedStringArray()
 id = &"marvelscale"
 name = "Marvel Scale"
 num = 63
-gen = 3
+raw_keys = PackedStringArray("onModifyDefPriority", "flags", "name", "rating", "num")

@@ -15,3 +15,7 @@ id = &"bottlecap"
 name = "Bottle Cap"
 num = 795
 gen = 7
+extra = {
+"spritenum": 696.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

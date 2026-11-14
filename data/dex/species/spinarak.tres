@@ -29,18 +29,12 @@ abilities = Dictionary[String, ExtResource("1_yfpfw")]({
 weight_kg = 8.5
 height_m = 0.5
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Spinarak"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Ariados")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L5", "7L5"),
 &"acidspray": PackedStringArray("9M"),
@@ -124,11 +118,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("9M", "7M", "6M", "5M"),
 &"xscissor": PackedStringArray("9M", "7M", "6M", "5M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 2.0,
+"level": 3.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 14.0,
+"moves": ["refresh", "dig", "signalbeam", "nightshade"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"spinarak"
 name = "Spinarak"
 num = 167
-gen = 2
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

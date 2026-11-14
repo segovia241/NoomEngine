@@ -27,18 +27,12 @@ abilities = Dictionary[String, ExtResource("1_x3128")]({
 weight_kg = 8.0
 height_m = 0.7
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Glimmet"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Glimmora")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9L41"),
 &"acidspray": PackedStringArray("9M", "9L7"),
@@ -86,7 +80,8 @@ pending_callbacks = PackedStringArray()
 id = &"glimmet"
 name = "Glimmet"
 num = 969
-gen = 9
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

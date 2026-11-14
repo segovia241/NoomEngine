@@ -13,3 +13,4 @@ name = "Legend Plate"
 num = 1828
 gen = 8
 is_nonstandard = "Legends"
+raw_keys = PackedStringArray("name", "num", "gen", "isNonstandard")

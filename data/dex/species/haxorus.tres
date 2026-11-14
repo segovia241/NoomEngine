@@ -28,19 +28,16 @@ abilities = Dictionary[String, ExtResource("1_p12xu")]({
 weight_kg = 105.5
 height_m = 1.8
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster", "Dragon")
 tags = PackedStringArray()
-base_species = "Haxorus"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Fraxure"
 evos = PackedStringArray()
 evo_level = 48
+tier = "RUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M"),
 &"aquatail": PackedStringArray("7T", "6T", "5T"),
@@ -129,8 +126,31 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trailblaze": PackedStringArray("9M"),
 &"xscissor": PackedStringArray("9M", "8M", "7M", "6M", "5M", "5S0")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["moldbreaker"],
+"gender": "F",
+"generation": 5.0,
+"ivs": {
+"atk": 30.0,
+"def": 30.0,
+"hp": 30.0,
+"spa": 30.0,
+"spd": 30.0,
+"spe": 30.0
+},
+"level": 59.0,
+"moves": ["earthquake", "dualchop", "xscissor", "dragondance"],
+"nature": "Naive",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"haxorus"
 name = "Haxorus"
 num = 612
-gen = 5
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

@@ -15,3 +15,7 @@ id = &"bindingband"
 name = "Binding Band"
 num = 544
 gen = 5
+extra = {
+"spritenum": 31.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

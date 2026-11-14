@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_h632g")]({
 weight_kg = 95.1
 height_m = 1.8
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Wyrdeer"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Stantler"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "Use Agile style Psyshield Bash 20 times"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"astonish": PackedStringArray("9L7"),
@@ -115,4 +112,8 @@ pending_callbacks = PackedStringArray()
 id = &"wyrdeer"
 name = "Wyrdeer"
 num = 899
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups")

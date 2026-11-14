@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cnnql6jwedvfu"]
+[gd_resource type="Resource" format=3 uid="uid://cnnql6jwedvfu"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_cp1ta"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_tcd8j"]
+[ext_resource type="Script" uid="uid://ci6mk650arfah" path="res://addons/nova_battle/dex/moves/steelbeam.gd" id="2_tcd8j"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_3657j"]
 [ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="4_2ub85"]
 
@@ -16,13 +16,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 200
-max_move_power = 140
-pending_callbacks = PackedStringArray("onMoveFail")
+pending_callbacks = PackedStringArray()
 id = &"steelbeam"
 name = "Steel Beam"
 num = 796
-gen = 8
 extra = {
 "mindBlownRecoil": true
 }
+key_order = {
+"flags": PackedStringArray("protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "mindBlownRecoil", "target", "type")

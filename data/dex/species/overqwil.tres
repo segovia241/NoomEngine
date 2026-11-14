@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_fdh0d")]({
 weight_kg = 60.5
 height_m = 2.5
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 2")
 tags = PackedStringArray()
-base_species = "Overqwil"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Qwilfish-Hisui"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "Use Strong style Barb Barrage 20 times"
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"acupressure": PackedStringArray("9L52"),
@@ -113,4 +110,8 @@ pending_callbacks = PackedStringArray()
 id = &"overqwil"
 name = "Overqwil"
 num = 904
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups")

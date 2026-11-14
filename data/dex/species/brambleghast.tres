@@ -27,20 +27,17 @@ abilities = Dictionary[String, ExtResource("1_wdgsb")]({
 weight_kg = 6.0
 height_m = 1.2
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Brambleghast"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Bramblin"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "Walk 1000 steps in Let's Go"
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L5"),
 &"astonish": PackedStringArray("9L1"),
@@ -89,4 +86,8 @@ pending_callbacks = PackedStringArray()
 id = &"brambleghast"
 name = "Brambleghast"
 num = 947
-gen = 9
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups")

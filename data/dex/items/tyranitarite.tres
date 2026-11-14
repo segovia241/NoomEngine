@@ -1,21 +1,22 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://c517evysn26y"]
+[gd_resource type="Resource" format=3 uid="uid://c517evysn26y"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4nbp4"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_v8tkk"]
+[ext_resource type="Script" uid="uid://djtsnpcmc7oi5" path="res://addons/nova_battle/dex/items/tyranitarite.gd" id="2_v8tkk"]
 
 [resource]
 script = ExtResource("2_v8tkk")
-fling = {
-"basePower": 80.0
-}
 mega_stone = Dictionary[String, String]({
 "Tyranitar": "Tyranitar-Mega"
 })
 item_user = PackedStringArray("Tyranitar")
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"tyranitarite"
 name = "Tyranitarite"
 num = 669
 gen = 6
 is_nonstandard = "Past"
+extra = {
+"spritenum": 607.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

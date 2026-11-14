@@ -33,14 +33,12 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field", "Human-Like")
 tags = PackedStringArray()
-base_species = "Monferno"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Chimchar"
 evos = PackedStringArray("Infernape")
 evo_level = 14
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "9L46", "7M", "7L46", "6M", "6L46", "5M", "5L46"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
@@ -148,4 +146,9 @@ pending_callbacks = PackedStringArray()
 id = &"monferno"
 name = "Monferno"
 num = 391
-gen = 4
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" format=3 uid="uid://u6077m1g4ann"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_suk54"]
-[ext_resource type="Script" uid="uid://chqsxkow5isn7" path="res://addons/nova_battle/dex/moves/acrobatics.gd" id="2_u1n0a"]
+[ext_resource type="Script" uid="uid://j8av4scvbr5c" path="res://addons/nova_battle/dex/moves/acrobatics.gd" id="2_u1n0a"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_1duvr"]
 [ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="4_ml8aw"]
 
@@ -17,10 +17,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 110
 pending_callbacks = PackedStringArray()
 id = &"acrobatics"
 name = "Acrobatics"
 num = 512
-gen = 5
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "distance", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

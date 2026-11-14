@@ -34,12 +34,10 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
-base_species = "Cleffa"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Clefairy")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -151,7 +149,12 @@ pending_callbacks = PackedStringArray()
 id = &"cleffa"
 name = "Cleffa"
 num = 173
-gen = 2
 extra = {
 "canHatch": true
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "canHatch")

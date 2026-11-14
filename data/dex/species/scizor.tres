@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_dah6k")]({
 weight_kg = 118.0
 height_m = 1.8
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Scizor"
 other_formes = PackedStringArray("Scizor-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Scyther"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Metal Coat"
+tier = "UU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "6S5", "5M", "4M", "3M"),
@@ -142,8 +139,70 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wingattack": PackedStringArray("9L1", "8L1"),
 &"xscissor": PackedStringArray("9M", "9L40", "8M", "8L40", "7M", "7L41", "6M", "6L41", "6S4", "5M", "5L41", "4M", "4L41", "4S1")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["swarm"],
+"gender": "M",
+"generation": 3.0,
+"level": 50.0,
+"moves": ["furycutter", "metalclaw", "swordsdance", "slash"],
+"pokeball": "pokeball"
+}, {
+"abilities": ["swarm"],
+"gender": "M",
+"generation": 4.0,
+"level": 50.0,
+"moves": ["xscissor", "swordsdance", "irondefense", "agility"],
+"nature": "Adamant",
+"pokeball": "cherishball"
+}, {
+"abilities": ["technician"],
+"gender": "M",
+"generation": 5.0,
+"level": 100.0,
+"moves": ["bulletpunch", "bugbite", "roost", "swordsdance"],
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 10.0,
+"moves": ["leer", "focusenergy", "pursuit", "steelwing"]
+}, {
+"gender": "M",
+"generation": 6.0,
+"level": 50.0,
+"moves": ["xscissor", "nightslash", "doublehit", "ironhead"],
+"pokeball": "cherishball"
+}, {
+"abilities": ["technician"],
+"generation": 6.0,
+"level": 25.0,
+"moves": ["aerialace", "falseswipe", "agility", "furycutter"],
+"nature": "Adamant",
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 25.0,
+"moves": ["metalclaw", "falseswipe", "agility", "furycutter"],
+"pokeball": "cherishball"
+}, {
+"abilities": ["technician"],
+"generation": 6.0,
+"level": 50.0,
+"moves": ["bulletpunch", "swordsdance", "roost", "uturn"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"scizor"
 name = "Scizor"
 num = 212
-gen = 2
+extra = {
+"formeOrder": ["Scizor", "Scizor-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "otherFormes", "formeOrder")

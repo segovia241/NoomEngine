@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bgr3w47q85x56"]
+[gd_resource type="Resource" format=3 uid="uid://bgr3w47q85x56"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_elcpy"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_2ta8c"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_xebyc"]
+[ext_resource type="Script" uid="uid://chtlqsrmd4l87" path="res://addons/nova_battle/dex/moves/iceball.gd" id="3_xebyc"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_1w5ov"]
 [ext_resource type="Resource" uid="uid://dat4geo2ajbv8" path="res://data/dex/types/ice.tres" id="5_e5tjd"]
 
@@ -12,7 +12,8 @@ duration = 1
 event_constants = Dictionary[StringName, Variant]({
 &"onLockMove": "iceball"
 })
-pending_callbacks = PackedStringArray("onResidual", "onStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onLockMove")
 
 [resource]
 script = ExtResource("3_xebyc")
@@ -27,11 +28,16 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 condition = SubResource("Resource_olays")
-z_move_power = 100
-max_move_power = 90
-pending_callbacks = PackedStringArray("basePowerCallback", "onAfterMove", "onModifyMove")
+pending_callbacks = PackedStringArray()
 id = &"iceball"
 name = "Ice Ball"
 num = 301
-gen = 3
 is_nonstandard = "Past"
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onLockMove"),
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "failinstruct", "bullet", "noparentalbond")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "condition", "target", "type", "contestType")

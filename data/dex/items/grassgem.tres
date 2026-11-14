@@ -1,16 +1,20 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://be0p8g4mmqpxw"]
+[gd_resource type="Resource" format=3 uid="uid://be0p8g4mmqpxw"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_nwtqt"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_lteiq"]
+[ext_resource type="Script" uid="uid://dujpsj8kl6amm" path="res://addons/nova_battle/dex/items/grassgem.gd" id="2_lteiq"]
 
 [resource]
 script = ExtResource("2_lteiq")
 is_gem = true
 item_user = PackedStringArray()
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onSourceTryPrimaryHit")
+pending_callbacks = PackedStringArray()
 id = &"grassgem"
 name = "Grass Gem"
 num = 551
 gen = 5
 is_nonstandard = "Past"
+extra = {
+"spritenum": 172.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "isGem", "num", "gen", "isNonstandard")

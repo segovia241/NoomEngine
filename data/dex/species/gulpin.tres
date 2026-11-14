@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_7sbb4")]({
 weight_kg = 10.3
 height_m = 0.4
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Gulpin"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Swalot")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9E", "7E", "6E", "5E", "5D", "4E", "3E"),
 &"acidspray": PackedStringArray("9M", "9L17", "7L17", "6L17", "5L34"),
@@ -128,11 +122,19 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wringout": PackedStringArray("7L44", "6L44", "5L54", "4L49"),
 &"yawn": PackedStringArray("9L5", "7L5", "6L5", "5L6", "4L6", "3L6")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 17.0,
+"moves": ["sing", "shockwave", "sludge", "toxic"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"gulpin"
 name = "Gulpin"
 num = 316
-gen = 3
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

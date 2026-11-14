@@ -29,20 +29,18 @@ abilities = Dictionary[String, ExtResource("1_m3h5n")]({
 weight_kg = 262.4
 height_m = 1.4
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster", "Mineral")
 tags = PackedStringArray()
 base_species = "Avalugg"
 forme = "Hisui"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Bergmite"
 evos = PackedStringArray()
 evo_level = 37
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"avalanche": PackedStringArray("9M", "9L18"),
 &"bite": PackedStringArray("9L21"),
@@ -100,4 +98,8 @@ pending_callbacks = PackedStringArray()
 id = &"avalugghisui"
 name = "Avalugg-Hisui"
 num = 713
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

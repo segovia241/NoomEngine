@@ -26,19 +26,15 @@ abilities = Dictionary[String, ExtResource("1_4qdy3")]({
 weight_kg = 34.0
 height_m = 1.0
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Boltund"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Yamper"
 evos = PackedStringArray()
 evo_level = 25
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("8M"),
 &"attract": PackedStringArray("8M"),
@@ -88,5 +84,9 @@ pending_callbacks = PackedStringArray()
 id = &"boltund"
 name = "Boltund"
 num = 836
-gen = 8
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

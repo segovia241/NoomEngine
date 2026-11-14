@@ -28,19 +28,15 @@ abilities = Dictionary[String, ExtResource("1_kpnyt")]({
 weight_kg = 45.0
 height_m = 1.0
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster")
 tags = PackedStringArray()
-base_species = "Marowak"
 other_formes = PackedStringArray("Marowak-Alola", "Marowak-Alola-Totem")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Cubone"
 evos = PackedStringArray()
 evo_level = 28
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -142,9 +138,33 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("8M", "7T", "6T", "5T", "4T"),
 &"watergun": PackedStringArray("7V")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 24.0
+}, {
+"generation": 2.0,
+"level": 12.0
+}, {
+"generation": 4.0,
+"level": 14.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 44.0,
+"moves": ["sing", "earthquake", "swordsdance", "rockslide"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"marowak"
 name = "Marowak"
 num = 105
-gen = 1
 is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Marowak", "Marowak-Alola", "Marowak-Alola-Totem"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

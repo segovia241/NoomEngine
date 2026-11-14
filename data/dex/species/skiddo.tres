@@ -26,18 +26,12 @@ abilities = Dictionary[String, ExtResource("1_smfcs")]({
 weight_kg = 31.0
 height_m = 0.9
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Skiddo"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Gogoat")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("7M", "6M"),
 &"bodyslam": PackedStringArray("9M"),
@@ -113,7 +107,8 @@ pending_callbacks = PackedStringArray()
 id = &"skiddo"
 name = "Skiddo"
 num = 672
-gen = 6
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

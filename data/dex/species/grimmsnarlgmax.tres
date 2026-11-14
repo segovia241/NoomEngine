@@ -29,26 +29,25 @@ abilities = Dictionary[String, ExtResource("1_ll0tv")]({
 height_m = 32.0
 color = "Purple"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Fairy", "Human-Like")
 tags = PackedStringArray()
 base_species = "Grimmsnarl"
 forme = "Gmax"
 other_formes = PackedStringArray()
 changes_from = "Grimmsnarl"
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"grimmsnarlgmax"
 name = "Grimmsnarl-Gmax"
 num = 861
-gen = 8
 is_nonstandard = "Past"
 extra = {
-"canHatch": true,
 "placeholderFor": "Grimmsnarl"
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

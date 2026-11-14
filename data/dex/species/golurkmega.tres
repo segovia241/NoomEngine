@@ -26,27 +26,22 @@ weight_kg = 330.0
 height_m = 4.0
 color = "Green"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
 base_species = "Golurk"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Golurk"
-battle_only = PackedStringArray("Golurk")
-is_mega = true
 required_item = "Golurkite"
-required_items = PackedStringArray("Golurkite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"golurkmega"
 name = "Golurk-Mega"
 num = 623
 gen = 9
 is_nonstandard = "Future"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

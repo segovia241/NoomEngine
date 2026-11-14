@@ -25,27 +25,22 @@ abilities = Dictionary[String, ExtResource("1_2651r")]({
 weight_kg = 130.3
 height_m = 2.5
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 2")
 tags = PackedStringArray()
 base_species = "Sharpedo"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Sharpedo"
-battle_only = PackedStringArray("Sharpedo")
-is_mega = true
 required_item = "Sharpedonite"
-required_items = PackedStringArray("Sharpedonite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RUBL"
 pending_callbacks = PackedStringArray()
 id = &"sharpedomega"
 name = "Sharpedo-Mega"
 num = 319
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

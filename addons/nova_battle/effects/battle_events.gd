@@ -6,7 +6,8 @@ extends RefCounted
 ## Equivale al `return null` de Showdown, que NO es lo mismo que no devolver nada:
 ## en onTryHit, onSetStatus, onTryMove... bloquea la acción sin mostrar mensaje.
 ## En GDScript, devolver `null` significa "undefined" (el evento sigue igual).
-const NULL: StringName = &"__showdown_null__"
+## (Es el mismo centinela que JS.NULL.)
+static var NULL: PackedByteArray = JS.NULL
 
 const METHODS: Dictionary[StringName, StringName] = {
 	&"basePowerCallback": &"base_power_callback",

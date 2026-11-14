@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_1c5r1")]({
 weight_kg = 59.6
 height_m = 1.3
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Grass")
 tags = PackedStringArray()
-base_species = "Shiftry"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Nuzleaf"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Leaf Stone"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
@@ -182,4 +179,8 @@ pending_callbacks = PackedStringArray()
 id = &"shiftry"
 name = "Shiftry"
 num = 275
-gen = 3
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

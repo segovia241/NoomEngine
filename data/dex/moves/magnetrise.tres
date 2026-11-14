@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://qnp425eamlu6"]
+[gd_resource type="Resource" format=3 uid="uid://qnp425eamlu6"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_c4k8k"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_cddr3"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_g8we7"]
+[ext_resource type="Script" uid="uid://ptu7q8rgq64i" path="res://addons/nova_battle/dex/moves/magnetrise.gd" id="3_g8we7"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_5oklm"]
 [ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="5_okby3"]
 
@@ -12,7 +12,8 @@ duration = 5
 event_priorities = Dictionary[StringName, int]({
 &"onResidualOrder": 18
 })
-pending_callbacks = PackedStringArray("onEnd", "onImmunity", "onStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onResidualOrder")
 
 [resource]
 script = ExtResource("3_g8we7")
@@ -31,11 +32,16 @@ condition = SubResource("Resource_t4t8q")
 z_move_boosts = Dictionary[String, int]({
 "evasion": 1
 })
-pending_callbacks = PackedStringArray("onTry")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"magnetrise"
 name = "Magnet Rise"
 num = 393
-gen = 4
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"condition": PackedStringArray("duration", "onResidualOrder"),
+"flags": PackedStringArray("snatch", "gravity", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://s8gv6h5mgq0g"]
+[gd_resource type="Resource" format=3 uid="uid://s8gv6h5mgq0g"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4xnv8"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_0hv11"]
+[ext_resource type="Script" uid="uid://bfg7nqary5y6f" path="res://addons/nova_battle/dex/items/throatspray.gd" id="2_0hv11"]
 
 [resource]
 script = ExtResource("2_0hv11")
@@ -13,8 +13,12 @@ boosts = Dictionary[String, int]({
 "spa": 1
 })
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onAfterMoveSecondarySelf")
+pending_callbacks = PackedStringArray()
 id = &"throatspray"
 name = "Throat Spray"
 num = 1118
 gen = 8
+extra = {
+"spritenum": 713.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "boosts", "num", "gen")

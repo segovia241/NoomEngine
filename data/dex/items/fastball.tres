@@ -13,3 +13,7 @@ id = &"fastball"
 name = "Fast Ball"
 num = 492
 gen = 2
+extra = {
+"spritenum": 137.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "num", "gen", "isPokeball")

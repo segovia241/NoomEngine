@@ -26,24 +26,22 @@ weight_kg = 70.0
 height_m = 2.3
 color = "Purple"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Sub-Legendary")
+tags = PackedStringArray()
 base_species = "Latios"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Latios"
-battle_only = PackedStringArray("Latios")
-is_mega = true
 required_item = "Latiosite"
-required_items = PackedStringArray("Latiosite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "UUBL"
 pending_callbacks = PackedStringArray()
 id = &"latiosmega"
 name = "Latios-Mega"
 num = 381
-gen = 6
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

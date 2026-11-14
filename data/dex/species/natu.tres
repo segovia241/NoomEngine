@@ -29,18 +29,13 @@ abilities = Dictionary[String, ExtResource("1_sx8mx")]({
 weight_kg = 2.0
 height_m = 0.2
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Natu"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Xatu")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M", "3S0"),
 &"aircutter": PackedStringArray("4T"),
@@ -136,12 +131,20 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wish": PackedStringArray("8L40", "7L28", "6L28", "5L28", "4L28", "3L30"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "7E", "6T", "6E", "5T", "5E", "4T", "4E")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 22.0,
+"moves": ["batonpass", "futuresight", "nightshade", "aerialace"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"natu"
 name = "Natu"
 num = 177
-gen = 2
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

@@ -1,21 +1,22 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://6hyju3csohik"]
+[gd_resource type="Resource" format=3 uid="uid://6hyju3csohik"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_2xsn6"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_xqrc2"]
+[ext_resource type="Script" uid="uid://0d60j6p7hddv" path="res://addons/nova_battle/dex/items/victreebelite.gd" id="2_xqrc2"]
 
 [resource]
 script = ExtResource("2_xqrc2")
-fling = {
-"basePower": 80.0
-}
 mega_stone = Dictionary[String, String]({
 "Victreebel": "Victreebel-Mega"
 })
 item_user = PackedStringArray("Victreebel")
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"victreebelite"
 name = "Victreebelite"
 num = 2560
 gen = 9
 is_nonstandard = "Future"
+extra = {
+"spritenum": 545.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

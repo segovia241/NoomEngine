@@ -17,11 +17,15 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 160
-max_move_power = 90
 pending_callbacks = PackedStringArray()
 id = &"skyuppercut"
 name = "Sky Uppercut"
 num = 327
-gen = 3
 is_nonstandard = "Past"
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "punch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "contestType")

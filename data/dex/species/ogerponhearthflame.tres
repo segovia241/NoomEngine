@@ -26,23 +26,27 @@ weight_kg = 39.8
 height_m = 1.2
 color = "Red"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Sub-Legendary")
+tags = PackedStringArray()
 base_species = "Ogerpon"
 forme = "Hearthflame"
 other_formes = PackedStringArray()
 changes_from = "Ogerpon"
-battle_only = PackedStringArray()
 required_item = "Hearthflame Mask"
-required_items = PackedStringArray("Hearthflame Mask")
+required_items = PackedStringArray()
 required_tera_type = "Fire"
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DOU"
+nat_dex_tier = "Uber"
+learnset_data = {
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"ogerponhearthflame"
 name = "Ogerpon-Hearthflame"
 num = 1017
-gen = 9
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "changesFrom", "requiredTeraType")

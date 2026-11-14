@@ -29,18 +29,13 @@ abilities = Dictionary[String, ExtResource("1_htc7u")]({
 weight_kg = 14.5
 height_m = 0.3
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug", "Mineral")
 tags = PackedStringArray()
-base_species = "Dwebble"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Crustle")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M"),
@@ -107,8 +102,9 @@ pending_callbacks = PackedStringArray()
 id = &"dwebble"
 name = "Dwebble"
 num = 557
-gen = 5
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

@@ -27,21 +27,19 @@ abilities = Dictionary[String, ExtResource("1_rbe28")]({
 weight_kg = 415.6
 height_m = 10.9
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
 base_species = "Exeggutor"
 forme = "Alola"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Exeggcute"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Leaf Stone"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1"),
 &"attract": PackedStringArray("8M", "7M"),
@@ -144,11 +142,26 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("9L1", "8L1", "7T"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 7.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["powerswap", "celebrate", "leafstorm", "dracometeor"],
+"nature": "Modest",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"exeggutoralola"
 name = "Exeggutor-Alola"
 num = 103
-gen = 7
 extra = {
 "evoRegion": "Alola"
 }
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "evoRegion", "eggGroups")

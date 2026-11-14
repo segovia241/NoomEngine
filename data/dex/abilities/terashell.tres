@@ -11,4 +11,7 @@ pending_callbacks = PackedStringArray()
 id = &"terashell"
 name = "Tera Shell"
 num = 308
-gen = 9
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "breakable")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

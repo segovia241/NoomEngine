@@ -25,18 +25,15 @@ abilities = Dictionary[String, ExtResource("1_ljnl6")]({
 weight_kg = 0.7
 height_m = 0.2
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Mimikyu"
 base_forme = "Disguised"
 other_formes = PackedStringArray("Mimikyu-Busted", "Mimikyu-Totem", "Mimikyu-Busted-Totem")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T"),
 &"astonish": PackedStringArray("9L1", "8L1", "7L1", "7S0", "7S1"),
@@ -126,11 +123,39 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "7M"),
 &"xscissor": PackedStringArray("9M", "8M", "7M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 10.0,
+"moves": ["copycat", "babydolleyes", "splash", "astonish"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 10.0,
+"moves": ["astonish", "playrough", "copycat", "substitute"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 7.0,
+"level": 50.0,
+"moves": ["mimic", "snatch", "trick", "destinybond"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 9.0,
+"level": 25.0,
+"moves": ["thunderbolt", "destinybond", "phantomforce", "curse"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"mimikyu"
 name = "Mimikyu"
 num = 778
-gen = 7
 extra = {
-"canHatch": true
+"formeOrder": ["Mimikyu", "Mimikyu-Busted", "Mimikyu-Totem", "Mimikyu-Busted-Totem"]
 }
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

@@ -6,3 +6,4 @@
 script = ExtResource("1_tah1j")
 id = &"bashful"
 name = "Bashful"
+raw_keys = PackedStringArray("name")

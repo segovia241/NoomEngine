@@ -32,13 +32,14 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Typhlosion"
 other_formes = PackedStringArray("Typhlosion-Hisui")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Quilava"
 evos = PackedStringArray()
 evo_level = 36
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"attract": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
@@ -143,8 +144,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("7M"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 70.0,
+"moves": ["quickattack", "flamewheel", "swift", "flamethrower"],
+"pokeball": "pokeball"
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["overheat", "flamewheel", "flamecharge", "swift"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"typhlosion"
 name = "Typhlosion"
 num = 157
-gen = 2
+extra = {
+"formeOrder": ["Typhlosion", "Typhlosion-Hisui"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

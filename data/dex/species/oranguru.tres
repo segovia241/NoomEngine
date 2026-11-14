@@ -29,17 +29,14 @@ abilities = Dictionary[String, ExtResource("1_gbj5m")]({
 weight_kg = 76.0
 height_m = 1.5
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Oranguru"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("9L5", "8L5", "7T", "7L4"),
 &"allyswitch": PackedStringArray("8M", "7T", "7S1"),
@@ -133,11 +130,28 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("9E", "8E"),
 &"zenheadbutt": PackedStringArray("9M", "9L35", "8M", "8L35", "7T", "7L29")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["telepathy"],
+"generation": 7.0,
+"level": 1.0,
+"moves": ["instruct", "psychic", "psychicterrain"],
+"pokeball": "cherishball",
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["instruct", "foulplay", "trickroom", "allyswitch"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"oranguru"
 name = "Oranguru"
 num = 765
-gen = 7
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

@@ -1,21 +1,22 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://b6acv0ekpyvu5"]
+[gd_resource type="Resource" format=3 uid="uid://b6acv0ekpyvu5"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0fbp2"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_csegi"]
+[ext_resource type="Script" uid="uid://ssyrdk73b6j2" path="res://addons/nova_battle/dex/items/venusaurite.gd" id="2_csegi"]
 
 [resource]
 script = ExtResource("2_csegi")
-fling = {
-"basePower": 80.0
-}
 mega_stone = Dictionary[String, String]({
 "Venusaur": "Venusaur-Mega"
 })
 item_user = PackedStringArray("Venusaur")
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"venusaurite"
 name = "Venusaurite"
 num = 659
 gen = 6
 is_nonstandard = "Past"
+extra = {
+"spritenum": 608.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

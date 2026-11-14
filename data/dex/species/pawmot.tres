@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_qbefh")]({
 weight_kg = 41.0
 height_m = 0.9
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Pawmot"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Pawmo"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "walk 1000 steps in Let's Go"
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L54"),
 &"armthrust": PackedStringArray("9L25"),
@@ -116,8 +113,31 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"voltswitch": PackedStringArray("9M"),
 &"wildcharge": PackedStringArray("9M", "9L1")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["voltabsorb"],
+"gender": "F",
+"generation": 9.0,
+"ivs": {
+"atk": 20.0,
+"def": 20.0,
+"hp": 20.0,
+"spa": 20.0,
+"spd": 20.0,
+"spe": 31.0
+},
+"level": 20.0,
+"moves": ["doubleshock", "discharge", "quickattack", "nuzzle"],
+"nature": "Jolly",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"pawmot"
 name = "Pawmot"
 num = 923
-gen = 9
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups")

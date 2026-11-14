@@ -17,13 +17,15 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 90
 pending_callbacks = PackedStringArray()
 id = &"feint"
 name = "Feint"
 num = 364
-gen = 4
 extra = {
-"breaksProtect": true
+"breaksProtect": true,
+"contestType": "Clever"
 }
+key_order = {
+"flags": PackedStringArray("mirror", "noassist", "failcopycat")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "breaksProtect", "target", "type", "contestType")

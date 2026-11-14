@@ -29,18 +29,12 @@ abilities = Dictionary[String, ExtResource("1_mim4i")]({
 weight_kg = 0.6
 height_m = 0.3
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Fairy", "Grass")
 tags = PackedStringArray()
-base_species = "Cottonee"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Whimsicott")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1", "7L1", "6L1", "5L1"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M"),
@@ -108,7 +102,8 @@ pending_callbacks = PackedStringArray()
 id = &"cottonee"
 name = "Cottonee"
 num = 546
-gen = 5
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

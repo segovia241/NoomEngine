@@ -29,21 +29,16 @@ abilities = Dictionary[String, ExtResource("1_p5gcn")]({
 weight_kg = 110.0
 height_m = 1.0
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
 base_species = "Graveler"
 forme = "Alola"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Geodude-Alola"
 evos = PackedStringArray("Golem-Alola")
 evo_level = 25
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("7T"),
 &"attract": PackedStringArray("7M"),
@@ -130,4 +125,8 @@ pending_callbacks = PackedStringArray()
 id = &"graveleralola"
 name = "Graveler-Alola"
 num = 75
-gen = 7
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_k1lff")]({
 weight_kg = 93.0
 height_m = 1.8
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass", "Dragon")
 tags = PackedStringArray()
-base_species = "Hydrapple"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Dipplin"
 evos = PackedStringArray()
 evo_type = "levelMove"
 evo_move = "Dragon Cheer"
+tier = "UU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"astonish": PackedStringArray("9L1"),
 &"bodypress": PackedStringArray("9M"),
@@ -105,4 +102,8 @@ pending_callbacks = PackedStringArray()
 id = &"hydrapple"
 name = "Hydrapple"
 num = 1019
-gen = 9
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoMove", "eggGroups")

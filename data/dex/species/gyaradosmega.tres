@@ -25,27 +25,22 @@ abilities = Dictionary[String, ExtResource("1_8w24w")]({
 weight_kg = 305.0
 height_m = 6.5
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 2", "Dragon")
 tags = PackedStringArray()
 base_species = "Gyarados"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Gyarados"
-battle_only = PackedStringArray("Gyarados")
-is_mega = true
 required_item = "Gyaradosite"
-required_items = PackedStringArray("Gyaradosite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "UUBL"
 pending_callbacks = PackedStringArray()
 id = &"gyaradosmega"
 name = "Gyarados-Mega"
 num = 130
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

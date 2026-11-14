@@ -1,14 +1,17 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://cjau7yxg7pd4a"]
+[gd_resource type="Resource" format=3 uid="uid://cjau7yxg7pd4a"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4foiu"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_frf3e"]
+[ext_resource type="Script" uid="uid://cit65cgsddbwf" path="res://addons/nova_battle/dex/abilities/illusion.gd" id="2_frf3e"]
 
 [resource]
 script = ExtResource("2_frf3e")
 rating = 4.5
 flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap")
-pending_callbacks = PackedStringArray("onBeforeSwitchIn", "onDamagingHit", "onEnd", "onFaint")
+pending_callbacks = PackedStringArray()
 id = &"illusion"
 name = "Illusion"
 num = 149
-gen = 5
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -26,18 +26,15 @@ weight_kg = 950.0
 height_m = 20.0
 color = "Purple"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Eternatus"
 other_formes = PackedStringArray("Eternatus-Eternamax")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 cannot_dynamax = true
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L1", "8M", "8L1"),
 &"assurance": PackedStringArray("8M"),
@@ -93,8 +90,31 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venomdrench": PackedStringArray("8M"),
 &"venoshock": PackedStringArray("9M", "9L16", "8M", "8L16")
 })
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"level": 60.0,
+"moves": ["crosspoison", "dragonpulse", "flamethrower", "dynamaxcannon"],
+"perfectIVs": 3.0
+}, {
+"generation": 8.0,
+"level": 100.0,
+"moves": ["eternabeam", "dynamaxcannon", "sludgebomb", "flamethrower"],
+"nature": "Timid",
+"perfectIVs": 6.0,
+"pokeball": "cherishball",
+"shiny": true
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"eternatus"
 name = "Eternatus"
 num = 890
-gen = 8
+extra = {
+"formeOrder": ["Eternatus", "Eternatus-Eternamax"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags", "otherFormes", "formeOrder", "cannotDynamax")

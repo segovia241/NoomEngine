@@ -30,19 +30,16 @@ weight_kg = 41.0
 height_m = 1.5
 color = "Red"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Braviary"
 other_formes = PackedStringArray("Braviary-Hisui")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Rufflet"
 evos = PackedStringArray()
 evo_level = 54
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M", "9L30", "8L30", "7M", "7L23", "6M", "6L23", "5M", "5L23", "5S0"),
@@ -118,8 +115,28 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "7M", "5M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 6.0,
+"level": 45.0
+}],
+"eventData": [{
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 25.0,
+"moves": ["wingattack", "honeclaws", "scaryface", "aerialace"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"braviary"
 name = "Braviary"
 num = 628
-gen = 5
+extra = {
+"formeOrder": ["Braviary", "Braviary-Hisui"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

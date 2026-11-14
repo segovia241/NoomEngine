@@ -24,20 +24,17 @@ abilities = Dictionary[String, ExtResource("1_6knui")]({
 weight_kg = 1.0
 height_m = 0.6
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Chimecho"
 other_formes = PackedStringArray("Chimecho-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Chingling"
 evos = PackedStringArray()
 evo_type = "levelFriendship"
 evo_condition = "at night"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("7T"),
 &"astonish": PackedStringArray("9L1", "7L1", "6L1", "5L9", "4L9", "3L9", "3S0"),
@@ -140,11 +137,24 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("9L13", "7L13", "6L13", "5L25", "4L25", "3L25"),
 &"zenheadbutt": PackedStringArray("9M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["wrap", "growl", "astonish"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"chimecho"
 name = "Chimecho"
 num = 358
-gen = 3
 extra = {
-"canHatch": true
+"canHatch": true,
+"formeOrder": ["Chimecho", "Chimecho-Mega"]
 }
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups", "canHatch", "otherFormes", "formeOrder")

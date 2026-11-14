@@ -26,19 +26,17 @@ weight_kg = 0.3
 height_m = 0.3
 color = "Red"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
 base_species = "Rotom"
 forme = "Mow"
 other_formes = PackedStringArray()
 changes_from = "Rotom"
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"leafstorm": PackedStringArray("9R", "8R", "7R", "6R", "5R", "4R")
 })
@@ -46,7 +44,7 @@ pending_callbacks = PackedStringArray()
 id = &"rotommow"
 name = "Rotom-Mow"
 num = 479
-gen = 4
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")

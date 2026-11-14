@@ -26,18 +26,14 @@ abilities = Dictionary[String, ExtResource("1_vr3xj")]({
 weight_kg = 6.0
 height_m = 0.4
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
 base_species = "Pikachu"
 forme = "Starter"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L24", "8V", "7L27"),
 &"bodyslam": PackedStringArray("9M"),
@@ -102,9 +98,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M"),
 &"zippyzap": PackedStringArray("8V", "7T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 5.0,
+"moves": ["thundershock", "tailwhip", "growl"],
+"perfectIVs": 6.0,
+"pokeball": "pokeball"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"pikachustarter"
 name = "Pikachu-Starter"
 num = 25
-gen = 7
 is_nonstandard = "LGPE"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

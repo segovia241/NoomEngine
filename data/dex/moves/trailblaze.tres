@@ -20,14 +20,20 @@ base_power = 50
 pp = 20
 flags = PackedStringArray("contact", "protect", "mirror")
 secondaries = Array[ExtResource("3_h1ysp")]([SubResource("Resource_agqt1")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 100
 pending_callbacks = PackedStringArray()
 id = &"trailblaze"
 name = "Trailblaze"
 num = 885
-gen = 9
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror"),
+"secondary": PackedStringArray("chance", "self")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

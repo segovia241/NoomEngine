@@ -29,18 +29,12 @@ abilities = Dictionary[String, ExtResource("1_xgii6")]({
 weight_kg = 20.0
 height_m = 0.4
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Geodude"
 other_formes = PackedStringArray("Geodude-Alola")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Graveler")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("4T"),
 &"attract": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
@@ -129,11 +123,24 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"toxic": PackedStringArray("8V", "7M", "7V", "6M", "5M", "4M", "3M"),
 &"wideguard": PackedStringArray("9E", "7E", "6E")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 7.0
+}, {
+"generation": 2.0,
+"level": 2.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"geodude"
 name = "Geodude"
 num = 74
-gen = 1
 extra = {
-"canHatch": true
+"formeOrder": ["Geodude", "Geodude-Alola"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "otherFormes", "formeOrder")

@@ -1,20 +1,24 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://2ejm7rxne3gd"]
+[gd_resource type="Resource" format=3 uid="uid://2ejm7rxne3gd"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_owodq"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_4dyuk"]
+[ext_resource type="Script" uid="uid://bgxxq127a20mx" path="res://addons/nova_battle/dex/items/pechaberry.gd" id="2_4dyuk"]
 
 [resource]
 script = ExtResource("2_4dyuk")
 is_berry = true
-fling = {
-"basePower": 10.0
-}
 natural_gift_power = 80
 natural_gift_type = "Electric"
 item_user = PackedStringArray()
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onEat", "onUpdate")
+pending_callbacks = PackedStringArray()
 id = &"pechaberry"
 name = "Pecha Berry"
 num = 151
 gen = 3
+extra = {
+"spritenum": 333.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

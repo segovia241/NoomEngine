@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_ly07c")]({
 weight_kg = 19.6
 height_m = 0.8
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Field")
 tags = PackedStringArray()
-base_species = "Psyduck"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Golduck")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"amnesia": PackedStringArray("9M", "9L34", "8M", "8L34", "8V", "7L37", "6L43", "5L43", "4L44"),
@@ -162,11 +156,42 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("9E", "8E", "7E", "6E", "5E", "4E"),
 &"zenheadbutt": PackedStringArray("9M", "9L18", "8M", "8L18", "7T", "7L25", "6T", "6L29", "5T", "5L29", "4T", "4L40")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 15.0
+}],
+"eventData": [{
+"abilities": ["damp"],
+"gender": "M",
+"generation": 3.0,
+"ivs": {
+"atk": 16.0,
+"def": 12.0,
+"hp": 31.0,
+"spa": 29.0,
+"spd": 31.0,
+"spe": 14.0
+},
+"level": 27.0,
+"moves": ["tailwhip", "confusion", "disable", "screech"],
+"nature": "Lax",
+"pokeball": "pokeball"
+}, {
+"emeraldEventEgg": true,
+"generation": 3.0,
+"level": 5.0,
+"moves": ["watersport", "scratch", "tailwhip", "mudsport"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"psyduck"
 name = "Psyduck"
 num = 54
-gen = 1
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

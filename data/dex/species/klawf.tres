@@ -28,17 +28,14 @@ abilities = Dictionary[String, ExtResource("1_45tjh")]({
 weight_kg = 79.0
 height_m = 1.3
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 3")
 tags = PackedStringArray()
-base_species = "Klawf"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("9E"),
 &"block": PackedStringArray("9S0"),
@@ -96,11 +93,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"visegrip": PackedStringArray("9L1", "9S0"),
 &"xscissor": PackedStringArray("9M", "9L29")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["angershell"],
+"gender": "F",
+"generation": 9.0,
+"ivs": {
+"atk": 30.0,
+"def": 30.0,
+"hp": 30.0,
+"spa": 30.0,
+"spd": 30.0,
+"spe": 30.0
+},
+"level": 16.0,
+"moves": ["visegrip", "rocksmash", "block", "rocktomb"],
+"nature": "Gentle"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"klawf"
 name = "Klawf"
 num = 950
-gen = 9
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

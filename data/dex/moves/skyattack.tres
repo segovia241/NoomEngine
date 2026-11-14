@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c3r88tl1i4f6q"]
+[gd_resource type="Resource" format=3 uid="uid://c3r88tl1i4f6q"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_frvxo"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_uja2x"]
+[ext_resource type="Script" uid="uid://c1d2xwosf5ffh" path="res://addons/nova_battle/dex/moves/skyattack.gd" id="2_uja2x"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_70o60"]
 [ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="4_ccxfj"]
 
@@ -20,14 +20,20 @@ target = "any"
 flags = PackedStringArray("charge", "protect", "mirror", "distance", "metronome", "nosleeptalk", "failinstruct")
 crit_ratio = 2
 secondaries = Array[ExtResource("3_70o60")]([SubResource("Resource_swwmk")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 200
-max_move_power = 140
-pending_callbacks = PackedStringArray("onTryMove")
+pending_callbacks = PackedStringArray()
 id = &"skyattack"
 name = "Sky Attack"
 num = 143
-gen = 1
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("charge", "protect", "mirror", "distance", "metronome", "nosleeptalk", "failinstruct"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "critRatio", "secondary", "target", "type", "contestType")

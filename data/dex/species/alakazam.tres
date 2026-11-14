@@ -34,13 +34,13 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Alakazam"
 other_formes = PackedStringArray("Alakazam-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Kadabra"
 evos = PackedStringArray()
 evo_type = "trade"
+tier = "Illegal"
+nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "8L15", "7T", "7L36", "6L24", "5M", "5L24"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -153,9 +153,25 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("7V"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 70.0,
+"moves": ["futuresight", "calmmind", "psychic", "trick"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"alakazam"
 name = "Alakazam"
 num = 65
-gen = 1
 is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Alakazam", "Alakazam-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "eggGroups", "otherFormes", "formeOrder")

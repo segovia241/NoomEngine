@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b82dx5ijejvqg"]
+[gd_resource type="Resource" format=3 uid="uid://b82dx5ijejvqg"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_y7blf"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_0d7y4"]
+[ext_resource type="Script" uid="uid://c3nf8n4g6wa01" path="res://addons/nova_battle/dex/moves/batonpass.gd" id="2_0d7y4"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_wyl43"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_ee33r"]
 
@@ -23,11 +23,12 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 self_switch = "copyvolatile"
 z_move_effect = "clearnegativeboost"
-pending_callbacks = PackedStringArray("onHit", "self.onHit")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"batonpass"
 name = "Baton Pass"
 num = 226
-gen = 2
 extra = {
-"ignoreImmunity": true
+"contestType": "Cute"
 }
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "selfSwitch", "target", "type", "zMove", "contestType")

@@ -1,18 +1,18 @@
-[gd_resource type="Resource" script_class="BattleCondition" format=3 uid="uid://b1cam2tjeobn5"]
+[gd_resource type="Resource" format=3 uid="uid://b1cam2tjeobn5"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_rnaja"]
-[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_y4lnf"]
+[ext_resource type="Script" uid="uid://bpvd4if4ff4mx" path="res://addons/nova_battle/dex/conditions/mustrecharge.gd" id="2_y4lnf"]
 
 [resource]
 script = ExtResource("2_y4lnf")
 duration = 2
-effect_type = "Condition"
 event_priorities = Dictionary[StringName, int]({
 &"onBeforeMovePriority": 11
 })
 event_constants = Dictionary[StringName, Variant]({
 &"onLockMove": "recharge"
 })
-pending_callbacks = PackedStringArray("onBeforeMove", "onStart")
+pending_callbacks = PackedStringArray()
 id = &"mustrecharge"
 name = "mustrecharge"
+raw_keys = PackedStringArray("name", "duration", "onBeforeMovePriority", "onLockMove")

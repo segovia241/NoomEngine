@@ -19,10 +19,14 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 force_switch = true
-z_move_power = 120
-max_move_power = 80
 pending_callbacks = PackedStringArray()
 id = &"circlethrow"
 name = "Circle Throw"
 num = 509
-gen = 5
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "noassist", "failcopycat")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "forceSwitch", "target", "type", "contestType")

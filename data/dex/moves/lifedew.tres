@@ -21,7 +21,7 @@ pending_callbacks = PackedStringArray()
 id = &"lifedew"
 name = "Life Dew"
 num = 791
-gen = 8
-extra = {
-"ignoreImmunity": true
+key_order = {
+"flags": PackedStringArray("snatch", "heal", "bypasssub")
 }
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "heal", "target", "type")

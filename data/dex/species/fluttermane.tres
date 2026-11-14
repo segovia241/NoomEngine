@@ -26,17 +26,14 @@ weight_kg = 4.0
 height_m = 1.4
 color = "Gray"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Paradox")
-base_species = "Flutter Mane"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"astonish": PackedStringArray("9L1"),
 &"calmmind": PackedStringArray("9M"),
@@ -88,8 +85,40 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trickroom": PackedStringArray("9M"),
 &"wish": PackedStringArray("9L28", "9S0")
 })
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 52.0,
+"moves": ["shadowball", "mysticalfire", "wish", "dazzlinggleam"],
+"shiny": 1.0
+}, {
+"generation": 9.0,
+"level": 75.0,
+"moves": ["shadowball", "moonblast", "powergem", "icywind"],
+"perfectIVs": 4.0,
+"shiny": 1.0
+}, {
+"generation": 9.0,
+"ivs": {
+"atk": 0.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["shadowball", "dazzlinggleam", "moonblast", "thunderbolt"],
+"nature": "Timid",
+"pokeball": "cherishball"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"fluttermane"
 name = "Flutter Mane"
 num = 987
-gen = 9
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

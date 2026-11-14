@@ -15,3 +15,7 @@ id = &"gripclaw"
 name = "Grip Claw"
 num = 286
 gen = 4
+extra = {
+"spritenum": 179.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

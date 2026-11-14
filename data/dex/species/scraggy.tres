@@ -29,18 +29,12 @@ abilities = Dictionary[String, ExtResource("1_v6tj0")]({
 weight_kg = 11.8
 height_m = 0.6
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Dragon")
 tags = PackedStringArray()
-base_species = "Scraggy"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Scrafty")
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M", "8E", "7E"),
 &"amnesia": PackedStringArray("9M", "8M", "7E", "6E", "5E"),
@@ -144,11 +138,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "7M", "5M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "7E", "6T", "6E", "5T", "5E")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["moxie"],
+"gender": "M",
+"generation": 5.0,
+"level": 1.0,
+"moves": ["headbutt", "leer", "highjumpkick", "lowkick"],
+"nature": "Adamant",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"scraggy"
 name = "Scraggy"
 num = 559
-gen = 5
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

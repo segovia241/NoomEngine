@@ -35,14 +35,15 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Fairy")
 tags = PackedStringArray()
-base_species = "Wigglytuff"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Jigglypuff"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Moon Stone"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -198,8 +199,19 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("7V"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 22.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"wigglytuff"
 name = "Wigglytuff"
 num = 40
-gen = 1
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

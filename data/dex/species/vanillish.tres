@@ -28,20 +28,15 @@ abilities = Dictionary[String, ExtResource("1_mrybn")]({
 weight_kg = 41.0
 height_m = 1.1
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Vanillish"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Vanillite"
 evos = PackedStringArray("Vanilluxe")
 evo_level = 35
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("8L32", "7L31", "6L31", "5L31"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -95,5 +90,9 @@ pending_callbacks = PackedStringArray()
 id = &"vanillish"
 name = "Vanillish"
 num = 583
-gen = 5
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

@@ -17,15 +17,24 @@ category = "Physical"
 base_power = 60
 flags = PackedStringArray("contact", "protect", "mirror", "punch")
 secondaries = Array[ExtResource("3_33a2c")]([SubResource("Resource_0el7x")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
-multihit = PackedInt32Array(2, 2)
+multihit = PackedInt32Array(2)
 z_move_power = 180
+has_z_move_data = true
 max_move_power = 140
 pending_callbacks = PackedStringArray()
 id = &"doubleironbash"
 name = "Double Iron Bash"
 num = 742
-gen = 7
 is_nonstandard = "Past"
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "punch"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "multihit", "secondary", "target", "type", "zMove", "maxMove", "contestType")

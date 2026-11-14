@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://bb0fdgglblmss"]
+[gd_resource type="Resource" format=3 uid="uid://bb0fdgglblmss"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_n5wpo"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_pxsfo"]
+[ext_resource type="Script" uid="uid://cdexkst7c4ne8" path="res://addons/nova_battle/dex/abilities/stench.gd" id="2_pxsfo"]
 
 [resource]
 script = ExtResource("2_pxsfo")
@@ -10,8 +10,8 @@ flags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onModifyMovePriority": -1
 })
-pending_callbacks = PackedStringArray("onModifyMove")
+pending_callbacks = PackedStringArray()
 id = &"stench"
 name = "Stench"
 num = 1
-gen = 3
+raw_keys = PackedStringArray("onModifyMovePriority", "flags", "name", "rating", "num")

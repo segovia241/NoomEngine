@@ -29,17 +29,13 @@ abilities = Dictionary[String, ExtResource("1_djlqm")]({
 weight_kg = 20.5
 height_m = 0.6
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Shuckle"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("8E", "7E", "6E", "5E"),
 &"acupressure": PackedStringArray("8E", "7E", "6E", "5E", "4E"),
@@ -123,12 +119,29 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"withdraw": PackedStringArray("8L1", "7L1", "7V", "6L1", "5L1", "4L1", "3L1", "3S0"),
 &"wrap": PackedStringArray("8L1", "7L9", "7V", "6L9", "5L9", "4L22", "3L9", "3S0")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["sturdy"],
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["constrict", "withdraw", "wrap"],
+"pokeball": "pokeball"
+}, {
+"abilities": ["sturdy"],
+"generation": 3.0,
+"level": 20.0,
+"moves": ["substitute", "toxic", "sludgebomb", "encore"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"shuckle"
 name = "Shuckle"
 num = 213
-gen = 2
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

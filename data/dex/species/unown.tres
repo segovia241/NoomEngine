@@ -25,24 +25,42 @@ weight_kg = 5.0
 height_m = 0.5
 color = "Black"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
-base_species = "Unown"
 base_forme = "A"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"hiddenpower": PackedStringArray("7M", "7L1", "7V", "6L1", "5L1", "4L1", "3L1")
 })
+learnset_data = {
+"encounters": [{
+"generation": 2.0,
+"level": 5.0
+}, {
+"generation": 3.0,
+"level": 25.0
+}, {
+"generation": 4.0,
+"level": 5.0
+}, {
+"generation": 6.0,
+"level": 32.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"unown"
 name = "Unown"
 num = 201
-gen = 2
 is_nonstandard = "Past"
+extra = {
+"cosmeticFormes": ["Unown-B", "Unown-C", "Unown-D", "Unown-E", "Unown-F", "Unown-G", "Unown-H", "Unown-I", "Unown-J", "Unown-K", "Unown-L", "Unown-M", "Unown-N", "Unown-O", "Unown-P", "Unown-Q", "Unown-R", "Unown-S", "Unown-T", "Unown-U", "Unown-V", "Unown-W", "Unown-X", "Unown-Y", "Unown-Z", "Unown-Exclamation", "Unown-Question"],
+"formeOrder": ["Unown", "Unown-B", "Unown-C", "Unown-D", "Unown-E", "Unown-F", "Unown-G", "Unown-H", "Unown-I", "Unown-J", "Unown-K", "Unown-L", "Unown-M", "Unown-N", "Unown-O", "Unown-P", "Unown-Q", "Unown-R", "Unown-S", "Unown-T", "Unown-U", "Unown-V", "Unown-W", "Unown-X", "Unown-Y", "Unown-Z", "Unown-Exclamation", "Unown-Question"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "cosmeticFormes", "formeOrder")

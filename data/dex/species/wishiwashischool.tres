@@ -24,17 +24,11 @@ abilities = Dictionary[String, ExtResource("1_ro00b")]({
 weight_kg = 78.6
 height_m = 8.2
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 2")
 tags = PackedStringArray()
 base_species = "Wishiwashi"
 forme = "School"
 other_formes = PackedStringArray()
-changes_from = "Wishiwashi"
-battle_only = PackedStringArray("Wishiwashi")
 required_items = PackedStringArray()
 required_ability = "Schooling"
 evos = PackedStringArray()
@@ -42,8 +36,11 @@ pending_callbacks = PackedStringArray()
 id = &"wishiwashischool"
 name = "Wishiwashi-School"
 num = 746
-gen = 7
 is_nonstandard = "Past"
 extra = {
-"canHatch": true
+"battleOnly": "Wishiwashi"
 }
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredAbility", "battleOnly")

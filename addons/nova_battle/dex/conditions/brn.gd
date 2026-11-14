@@ -1,18 +1,15 @@
 extends BattleCondition
-## Quemadura (port de data/conditions.ts). La reducción de daño físico la aplica
-## directamente el cálculo de daño, como en Showdown. onResidualOrder = 10.
+## GENERADO por ts2gd.js desde pokemon-showdown/data/conditions.ts (brn).
+## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
-
-func on_start(battle, target, source, source_effect) -> Variant:
-	if source_effect != null and source_effect.id == &"flameorb":
+func on_start(battle, target = null, source = null, sourceEffect = null):
+	if JS.seq((null if JS.nullish(sourceEffect) else JS.getp(sourceEffect, "id")), "flameorb"):
 		battle.add("-status", target, "brn", "[from] item: Flame Orb")
-	elif source_effect != null and source_effect.get_effect_type() == "Ability":
-		battle.add("-status", target, "brn", "[from] ability: " + source_effect.name, "[of] %s" % source)
+	elif ((null if JS.nullish(sourceEffect) else JS.getp(sourceEffect, "effectType")) == "Ability"):
+		battle.add("-status", target, "brn", ("[from] ability: " + sourceEffect.name), ("[of] " + JS.string(source)))
 	else:
 		battle.add("-status", target, "brn")
-	return null
 
+func on_residual(battle, pokemon = null):
+	battle.damage(JS.div(pokemon.baseMaxhp, 16))
 
-func on_residual(battle, pokemon, _source, _effect) -> Variant:
-	battle.damage(pokemon.base_maxhp / 16.0)
-	return null

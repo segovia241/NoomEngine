@@ -29,16 +29,11 @@ abilities = Dictionary[String, ExtResource("1_hdxix")]({
 weight_kg = 39.0
 height_m = 1.7
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
 base_species = "Gourgeist"
 forme = "Super"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Pumpkaboo-Super"
 evos = PackedStringArray()
@@ -126,5 +121,9 @@ pending_callbacks = PackedStringArray()
 id = &"gourgeistsuper"
 name = "Gourgeist-Super"
 num = 711
-gen = 6
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "eggGroups")

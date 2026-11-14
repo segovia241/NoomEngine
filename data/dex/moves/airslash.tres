@@ -20,14 +20,20 @@ pp = 15
 target = "any"
 flags = PackedStringArray("protect", "mirror", "distance", "metronome", "slicing")
 secondaries = Array[ExtResource("3_1fc3n")]([SubResource("Resource_llsn6")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 140
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"airslash"
 name = "Air Slash"
 num = 403
-gen = 4
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "distance", "metronome", "slicing"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

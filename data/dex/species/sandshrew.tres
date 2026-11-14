@@ -26,18 +26,12 @@ abilities = Dictionary[String, ExtResource("1_muoan")]({
 weight_kg = 12.0
 height_m = 0.6
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Sandshrew"
 other_formes = PackedStringArray("Sandshrew-Alola")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Sandslash")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "9L27", "8M", "8L27"),
@@ -139,11 +133,37 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M"),
 &"xscissor": PackedStringArray("9M", "8M", "8V", "7M", "6M", "5M", "4M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 6.0
+}],
+"eventData": [{
+"gender": "M",
+"generation": 3.0,
+"ivs": {
+"atk": 23.0,
+"def": 8.0,
+"hp": 4.0,
+"spa": 31.0,
+"spd": 1.0,
+"spe": 25.0
+},
+"level": 12.0,
+"moves": ["scratch", "defensecurl", "sandattack", "poisonsting"],
+"nature": "Docile",
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"sandshrew"
 name = "Sandshrew"
 num = 27
-gen = 1
 extra = {
-"canHatch": true
+"formeOrder": ["Sandshrew", "Sandshrew-Alola"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "otherFormes", "formeOrder")

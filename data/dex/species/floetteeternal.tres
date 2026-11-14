@@ -27,18 +27,14 @@ weight_kg = 0.9
 height_m = 0.2
 color = "White"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
 base_species = "Floette"
 forme = "Eternal"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T"),
 &"allyswitch": PackedStringArray("7T"),
@@ -95,9 +91,24 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wish": PackedStringArray("9L20", "6L20"),
 &"worryseed": PackedStringArray("7T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 72.0,
+"moves": ["lightofruin", "energyball", "gigadrain", "synthesis"],
+"nature": "Modest",
+"pokeball": "pokeball",
+"source": "gen9legends"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"floetteeternal"
 name = "Floette-Eternal"
 num = 670
-gen = 6
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

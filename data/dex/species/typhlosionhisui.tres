@@ -36,11 +36,13 @@ tags = PackedStringArray()
 base_species = "Typhlosion"
 forme = "Hisui"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Quilava"
 evos = PackedStringArray()
 evo_level = 36
+tier = "PU"
+doubles_tier = "DUU"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"blastburn": PackedStringArray("9M"),
@@ -116,4 +118,9 @@ pending_callbacks = PackedStringArray()
 id = &"typhlosionhisui"
 name = "Typhlosion-Hisui"
 num = 157
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

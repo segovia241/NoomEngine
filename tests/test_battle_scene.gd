@@ -17,7 +17,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 
 	# Dex
-	check(scene.dex_list.item_count == 1416, "lista de especies: %d" % scene.dex_list.item_count)
+	check(scene.dex_list.item_count == 1518, "lista de especies: %d" % scene.dex_list.item_count)
 	scene.dex_filter.text = "garch"
 	scene._refresh_dex_list()
 	check(scene.dex_list.item_count >= 1, "filtro 'garch' -> %d" % scene.dex_list.item_count)

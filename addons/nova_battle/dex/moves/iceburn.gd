@@ -1,0 +1,13 @@
+extends BattleMove
+## GENERADO por ts2gd.js desde pokemon-showdown/data/moves.ts (iceburn).
+## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
+
+func on_try_move(battle, attacker = null, defender = null, move = null):
+	if attacker.removeVolatile(JS.getp(move, "id")):
+		return null
+	battle.add("-prepare", attacker, JS.getp(move, "name"))
+	if not (JS.truthy(battle.runEvent("ChargeMove", attacker, defender, move))):
+		return null
+	attacker.addVolatile("twoturnmove", defender)
+	return JS.NULL
+

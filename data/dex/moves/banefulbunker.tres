@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cv04dijcpdmy3"]
+[gd_resource type="Resource" format=3 uid="uid://cv04dijcpdmy3"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_smwcc"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_gygsp"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_yl5iq"]
+[ext_resource type="Script" uid="uid://dcj6cnf0d3u1w" path="res://addons/nova_battle/dex/moves/banefulbunker.gd" id="3_yl5iq"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_21y2i"]
 [ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://data/dex/types/poison.tres" id="5_sxyoa"]
 
@@ -12,7 +12,8 @@ duration = 1
 event_priorities = Dictionary[StringName, int]({
 &"onTryHitPriority": 3
 })
-pending_callbacks = PackedStringArray("onHit", "onStart", "onTryHit")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onTryHitPriority")
 
 [resource]
 script = ExtResource("3_yl5iq")
@@ -32,12 +33,17 @@ condition = SubResource("Resource_h88am")
 z_move_boosts = Dictionary[String, int]({
 "def": 1
 })
-pending_callbacks = PackedStringArray("onHit", "onPrepareHit")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"banefulbunker"
 name = "Baneful Bunker"
 num = 661
-gen = 7
 extra = {
-"ignoreImmunity": true,
+"contestType": "Tough",
 "stallingMove": true
 }
+key_order = {
+"condition": PackedStringArray("duration", "onTryHitPriority"),
+"flags": PackedStringArray("noassist", "failcopycat")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "stallingMove", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

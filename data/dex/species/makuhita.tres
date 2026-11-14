@@ -34,12 +34,10 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Makuhita"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Hariyama")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"armthrust": PackedStringArray("9L7", "7L7", "6L7", "5L7", "5D", "4L7", "3L10", "3S0"),
 &"attract": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -142,11 +140,20 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("7M", "5M"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 18.0,
+"moves": ["refresh", "brickbreak", "armthrust", "rocktomb"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"makuhita"
 name = "Makuhita"
 num = 296
-gen = 3
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

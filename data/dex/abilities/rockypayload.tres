@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://c8epiqc4hphoc"]
+[gd_resource type="Resource" format=3 uid="uid://c8epiqc4hphoc"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_p35c8"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_2sj87"]
+[ext_resource type="Script" uid="uid://cwfwpifofr501" path="res://addons/nova_battle/dex/abilities/rockypayload.gd" id="2_2sj87"]
 
 [resource]
 script = ExtResource("2_2sj87")
@@ -11,8 +11,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onModifyAtkPriority": 5,
 &"onModifySpAPriority": 5
 })
-pending_callbacks = PackedStringArray("onModifyAtk", "onModifySpA")
+pending_callbacks = PackedStringArray()
 id = &"rockypayload"
 name = "Rocky Payload"
 num = 276
-gen = 9
+raw_keys = PackedStringArray("onModifyAtkPriority", "onModifySpAPriority", "flags", "name", "rating", "num")

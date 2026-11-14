@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dcqf1htdlwpq2"]
+[gd_resource type="Resource" format=3 uid="uid://dcqf1htdlwpq2"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_b6w1p"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_qsty8"]
+[ext_resource type="Script" uid="uid://xf5cq6u8p2vx" path="res://addons/nova_battle/dex/moves/courtchange.gd" id="2_qsty8"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_y4hkf"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_87w5p"]
 
@@ -15,11 +15,11 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-pending_callbacks = PackedStringArray("onHitField")
+pending_callbacks = PackedStringArray()
 id = &"courtchange"
 name = "Court Change"
 num = 756
-gen = 8
-extra = {
-"ignoreImmunity": true
+key_order = {
+"flags": PackedStringArray("mirror", "metronome")
 }
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

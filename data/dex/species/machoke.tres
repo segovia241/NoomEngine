@@ -34,14 +34,13 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Machoke"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Machop"
 evos = PackedStringArray("Machamp")
 evo_level = 28
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
 &"bide": PackedStringArray("8V", "7V"),
@@ -134,9 +133,29 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wakeupslap": PackedStringArray("7L27", "6L27", "5L40", "4L36"),
 &"workup": PackedStringArray("8M", "7M", "5M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 2.0,
+"level": 14.0
+}, {
+"generation": 4.0,
+"level": 14.0
+}],
+"eventData": [{
+"generation": 5.0,
+"level": 30.0,
+"moves": ["lowsweep", "foresight", "seismictoss", "revenge"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"machoke"
 name = "Machoke"
 num = 67
-gen = 1
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

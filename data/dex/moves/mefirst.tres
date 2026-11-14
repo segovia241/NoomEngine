@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://nb6eyyfndhuj"]
+[gd_resource type="Resource" format=3 uid="uid://nb6eyyfndhuj"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_6gj7f"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_lk53n"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_iahwv"]
+[ext_resource type="Script" uid="uid://bhqv4xrwqgh0b" path="res://addons/nova_battle/dex/moves/mefirst.gd" id="3_iahwv"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_e2y1b"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_1rl4o"]
 
@@ -12,7 +12,8 @@ duration = 1
 event_priorities = Dictionary[StringName, int]({
 &"onBasePowerPriority": 12
 })
-pending_callbacks = PackedStringArray("onBasePower")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onBasePowerPriority")
 
 [resource]
 script = ExtResource("3_iahwv")
@@ -30,13 +31,18 @@ condition = SubResource("Resource_meaoq")
 z_move_boosts = Dictionary[String, int]({
 "spe": 2
 })
-pending_callbacks = PackedStringArray("onTryHit")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"mefirst"
 name = "Me First"
 num = 382
-gen = 4
 is_nonstandard = "Past"
 extra = {
 "callsMove": true,
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"condition": PackedStringArray("duration", "onBasePowerPriority"),
+"flags": PackedStringArray("protect", "bypasssub", "failencore", "failmefirst", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "condition", "callsMove", "target", "type", "zMove", "contestType")

@@ -24,27 +24,22 @@ abilities = Dictionary[String, ExtResource("1_4c08k")]({
 weight_kg = 44.0
 height_m = 1.8
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
 base_species = "Manectric"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Manectric"
-battle_only = PackedStringArray("Manectric")
-is_mega = true
 required_item = "Manectite"
-required_items = PackedStringArray("Manectite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 pending_callbacks = PackedStringArray()
 id = &"manectricmega"
 name = "Manectric-Mega"
 num = 310
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

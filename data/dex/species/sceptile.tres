@@ -32,13 +32,14 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Monster", "Dragon")
 tags = PackedStringArray()
-base_species = "Sceptile"
 other_formes = PackedStringArray("Sceptile-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Grovyle"
 evos = PackedStringArray()
 evo_level = 36
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("7L1", "6L1", "5L1", "4L1", "3L1"),
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
@@ -158,8 +159,25 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("7T", "6T", "5T", "4T"),
 &"xscissor": PackedStringArray("9M", "9L1", "8M", "8L1", "7M", "7L45", "6M", "6L16", "5M", "5L16", "4M", "4L16")
 })
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 50.0,
+"moves": ["leafstorm", "dragonpulse", "focusblast", "rockslide"],
+"pokeball": "cherishball",
+"shiny": 1.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"sceptile"
 name = "Sceptile"
 num = 254
-gen = 3
+extra = {
+"formeOrder": ["Sceptile", "Sceptile-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

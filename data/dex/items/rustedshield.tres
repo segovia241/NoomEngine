@@ -1,14 +1,18 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://ceipp0oknrlq0"]
+[gd_resource type="Resource" format=3 uid="uid://ceipp0oknrlq0"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_j8571"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_bdgwd"]
+[ext_resource type="Script" uid="uid://d3jsx2fo5o0mm" path="res://addons/nova_battle/dex/items/rustedshield.gd" id="2_bdgwd"]
 
 [resource]
 script = ExtResource("2_bdgwd")
 item_user = PackedStringArray("Zamazenta-Crowned")
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"rustedshield"
 name = "Rusted Shield"
 num = 1104
 gen = 8
+extra = {
+"spritenum": 699.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "itemUser", "num", "gen")

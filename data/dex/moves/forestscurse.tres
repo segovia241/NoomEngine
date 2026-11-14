@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dx36ars6pwuuu"]
+[gd_resource type="Resource" format=3 uid="uid://dx36ars6pwuuu"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ycyya"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_fywiv"]
+[ext_resource type="Script" uid="uid://d2qksjhogse71" path="res://addons/nova_battle/dex/moves/forestscurse.gd" id="2_fywiv"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_ic2rp"]
 [ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_gcvf4"]
 
@@ -21,11 +21,16 @@ z_move_boosts = Dictionary[String, int]({
 "spd": 1,
 "spe": 1
 })
-pending_callbacks = PackedStringArray("onHit")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"forestscurse"
 name = "Forest's Curse"
 num = 571
-gen = 6
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome"),
+"zMove.boost": PackedStringArray("atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

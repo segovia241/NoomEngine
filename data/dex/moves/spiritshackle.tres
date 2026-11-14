@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://fp2skm1p7526"]
+[gd_resource type="Resource" format=3 uid="uid://fp2skm1p7526"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_6k2mt"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_0wqp5"]
+[ext_resource type="Script" uid="uid://dcqnrxjlq3xre" path="res://addons/nova_battle/dex/moves/spiritshackle.gd" id="2_0wqp5"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_bh4v1"]
 [ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="4_sjmsv"]
 
@@ -17,14 +17,19 @@ base_power = 80
 pp = 10
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_bh4v1")]([SubResource("Resource_qsvv2")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 160
-max_move_power = 130
-pending_callbacks = PackedStringArray("secondaries.onHit", "secondary.onHit")
+pending_callbacks = PackedStringArray()
 id = &"spiritshackle"
 name = "Spirit Shackle"
 num = 662
-gen = 7
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

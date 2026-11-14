@@ -1,15 +1,16 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://kjwv23hl1ygi"]
+[gd_resource type="Resource" format=3 uid="uid://kjwv23hl1ygi"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_mobwn"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_wy7gy"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_y11i8"]
+[ext_resource type="Script" uid="uid://0fmboo7it2jp" path="res://addons/nova_battle/dex/moves/stockpile.gd" id="3_y11i8"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_nbdhd"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_l231r"]
 
 [sub_resource type="Resource" id="Resource_oqfvn"]
 script = ExtResource("2_wy7gy")
 no_copy = true
-pending_callbacks = PackedStringArray("onEnd", "onRestart", "onStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("noCopy")
 
 [resource]
 script = ExtResource("3_y11i8")
@@ -26,11 +27,15 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 condition = SubResource("Resource_oqfvn")
 z_move_effect = "heal"
-pending_callbacks = PackedStringArray("onTry")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"stockpile"
 name = "Stockpile"
 num = 254
-gen = 3
 extra = {
-"ignoreImmunity": true
+"contestType": "Tough"
 }
+key_order = {
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

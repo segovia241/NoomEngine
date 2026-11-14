@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c42y1div45vnl"]
+[gd_resource type="Resource" format=3 uid="uid://c42y1div45vnl"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ba16g"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_bntxc"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_3bwmg"]
+[ext_resource type="Script" uid="uid://d0xnfopfiggqh" path="res://addons/nova_battle/dex/moves/imprison.gd" id="3_3bwmg"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_yysn4"]
 [ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="5_4j3ia"]
 
@@ -12,7 +12,8 @@ no_copy = true
 event_priorities = Dictionary[StringName, int]({
 &"onFoeBeforeMovePriority": 4
 })
-pending_callbacks = PackedStringArray("onFoeBeforeMove", "onFoeDisableMove", "onStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("noCopy", "onFoeBeforeMovePriority")
 
 [resource]
 script = ExtResource("3_3bwmg")
@@ -31,11 +32,16 @@ condition = SubResource("Resource_h4n6j")
 z_move_boosts = Dictionary[String, int]({
 "spd": 2
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"imprison"
 name = "Imprison"
 num = 286
-gen = 3
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"condition": PackedStringArray("noCopy", "onFoeBeforeMovePriority"),
+"flags": PackedStringArray("snatch", "bypasssub", "metronome", "mustpressure")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

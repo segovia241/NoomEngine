@@ -18,14 +18,20 @@ base_power = 60
 pp = 25
 flags = PackedStringArray("contact", "protect", "mirror", "defrost", "metronome")
 secondaries = Array[ExtResource("3_pn1vi")]([SubResource("Resource_jubcn")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 120
-max_move_power = 110
 pending_callbacks = PackedStringArray()
 id = &"flamewheel"
 name = "Flame Wheel"
 num = 172
-gen = 2
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "defrost", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

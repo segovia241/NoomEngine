@@ -33,12 +33,10 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Combee"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Vespiquen")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aircutter": PackedStringArray("5D", "4T"),
 &"bugbite": PackedStringArray("9M", "9L1", "8L1", "7T", "7L13", "6T", "6L13", "5T", "5L13", "4T", "4L13"),
@@ -63,7 +61,9 @@ pending_callbacks = PackedStringArray()
 id = &"combee"
 name = "Combee"
 num = 415
-gen = 4
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

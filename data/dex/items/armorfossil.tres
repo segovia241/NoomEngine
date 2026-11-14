@@ -16,3 +16,7 @@ name = "Armor Fossil"
 num = 104
 gen = 4
 is_nonstandard = "Past"
+extra = {
+"spritenum": 12.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen", "isNonstandard")

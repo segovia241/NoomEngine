@@ -26,18 +26,12 @@ abilities = Dictionary[String, ExtResource("1_bksha")]({
 weight_kg = 29.5
 height_m = 0.7
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Field")
 tags = PackedStringArray()
-base_species = "Buizel"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Floatzel")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L41", "7L41", "6L41", "5L28", "4L28"),
 &"aquajet": PackedStringArray("9L24", "7L24", "6L24", "5L21", "4L21"),
@@ -130,7 +124,8 @@ pending_callbacks = PackedStringArray()
 id = &"buizel"
 name = "Buizel"
 num = 418
-gen = 4
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

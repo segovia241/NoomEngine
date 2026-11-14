@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dxhciqpcj2x4"]
+[gd_resource type="Resource" format=3 uid="uid://dxhciqpcj2x4"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_cj3iw"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_kixhu"]
+[ext_resource type="Script" uid="uid://ckrb1j7i0jiw" path="res://addons/nova_battle/dex/moves/spitup.gd" id="2_kixhu"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_pf8hc"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_132g4"]
 
@@ -15,10 +15,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 100
-pending_callbacks = PackedStringArray("basePowerCallback", "onAfterMove", "onTry")
+pending_callbacks = PackedStringArray()
 id = &"spitup"
 name = "Spit Up"
 num = 255
-gen = 3
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

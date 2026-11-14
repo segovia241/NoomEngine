@@ -27,17 +27,14 @@ weight_kg = 122.0
 height_m = 2.0
 color = "Purple"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Mewtwo"
 other_formes = PackedStringArray("Mewtwo-Mega-X", "Mewtwo-Mega-Y")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "8M", "8V"),
@@ -208,8 +205,89 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("7V"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 70.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 70.0,
+"moves": ["swift", "recover", "safeguard", "psychic"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 70.0,
+"moves": ["psychocut", "amnesia", "powerswap", "guardswap"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 70.0,
+"moves": ["psystrike", "shadowball", "aurasphere", "electroball"],
+"pokeball": "cherishball"
+}, {
+"generation": 5.0,
+"isHidden": true,
+"ivs": {
+"spa": 31.0,
+"spe": 31.0
+},
+"level": 100.0,
+"moves": ["psystrike", "icebeam", "healpulse", "hurricane"],
+"nature": "Timid",
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 70.0,
+"moves": ["recover", "psychic", "barrier", "aurasphere"]
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 100.0,
+"moves": ["psystrike", "psychic", "recover", "aurasphere"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["psychic", "recover", "swift", "psychocut"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["psychic", "disable", "recover", "blizzard"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"isHidden": true,
+"level": 70.0,
+"moves": ["mist", "guardswap", "powerswap", "psychic"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 9.0,
+"isHidden": true,
+"level": 100.0,
+"moves": ["psystrike", "aurasphere", "icebeam", "calmmind"],
+"nature": "Modest",
+"perfectIVs": 6.0
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["psychic", "aurasphere", "psychocut", "amnesia"],
+"source": "gen9legends"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"mewtwo"
 name = "Mewtwo"
 num = 150
-gen = 1
+extra = {
+"formeOrder": ["Mewtwo", "Mewtwo-Mega-X", "Mewtwo-Mega-Y"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags", "otherFormes", "formeOrder")

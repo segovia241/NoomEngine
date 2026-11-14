@@ -30,20 +30,16 @@ weight_kg = 62.0
 height_m = 1.4
 color = "Purple"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Monster", "Field")
 tags = PackedStringArray()
-base_species = "Nidoking"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Nidorino"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Moon Stone"
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("8M"),
 &"aquatail": PackedStringArray("7T", "7S0", "6T", "5T", "4T"),
@@ -180,9 +176,22 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("7T", "6T", "4M", "3M"),
 &"whirlpool": PackedStringArray("8M", "4M")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["poisonpoint"],
+"generation": 7.0,
+"level": 68.0,
+"moves": ["earthquake", "poisonjab", "throatchop", "aquatail"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"nidoking"
 name = "Nidoking"
 num = 34
-gen = 1
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

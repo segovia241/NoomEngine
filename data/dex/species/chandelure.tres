@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_65xt0")]({
 weight_kg = 34.3
 height_m = 1.0
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Chandelure"
 other_formes = PackedStringArray("Chandelure-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Lampent"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Dusk Stone"
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T"),
 &"astonish": PackedStringArray("9L1", "8L1"),
@@ -117,8 +114,29 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trickroom": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"willowisp": PackedStringArray("9M", "9L1", "8M", "8L1", "7M", "6M", "5M")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["flashfire"],
+"gender": "F",
+"generation": 5.0,
+"ivs": {
+"spa": 31.0
+},
+"level": 50.0,
+"moves": ["heatwave", "shadowball", "energyball", "psychic"],
+"nature": "Modest",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"chandelure"
 name = "Chandelure"
 num = 609
-gen = 5
+extra = {
+"formeOrder": ["Chandelure", "Chandelure-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "otherFormes", "formeOrder")

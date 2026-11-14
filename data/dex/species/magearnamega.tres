@@ -26,24 +26,22 @@ weight_kg = 248.1
 height_m = 1.3
 color = "Gray"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Mythical")
+tags = PackedStringArray()
 base_species = "Magearna"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Magearna"
-battle_only = PackedStringArray("Magearna")
-is_mega = true
 required_item = "Magearnite"
-required_items = PackedStringArray("Magearnite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"magearnamega"
 name = "Magearna-Mega"
 num = 801
 gen = 9
 is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

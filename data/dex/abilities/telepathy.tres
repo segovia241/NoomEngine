@@ -1,13 +1,13 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://mmfecft3ligs"]
+[gd_resource type="Resource" format=3 uid="uid://mmfecft3ligs"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_cmlq5"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_xsql5"]
+[ext_resource type="Script" uid="uid://cllqk740dcqul" path="res://addons/nova_battle/dex/abilities/telepathy.gd" id="2_xsql5"]
 
 [resource]
 script = ExtResource("2_xsql5")
 flags = PackedStringArray("breakable")
-pending_callbacks = PackedStringArray("onTryHit")
+pending_callbacks = PackedStringArray()
 id = &"telepathy"
 name = "Telepathy"
 num = 140
-gen = 5
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c4gtln1crm0be"]
+[gd_resource type="Resource" format=3 uid="uid://c4gtln1crm0be"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4dca2"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_n35td"]
+[ext_resource type="Script" uid="uid://c2hi7srx3wdrh" path="res://addons/nova_battle/dex/moves/grassknot.gd" id="2_n35td"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_y2brx"]
 [ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_ntpwx"]
 
@@ -16,9 +16,16 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 z_move_power = 160
+has_z_move_data = true
 max_move_power = 130
-pending_callbacks = PackedStringArray("basePowerCallback", "onTryHit")
+pending_callbacks = PackedStringArray()
 id = &"grassknot"
 name = "Grass Knot"
 num = 447
-gen = 4
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "nonsky", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "maxMove", "contestType")

@@ -28,20 +28,17 @@ weight_kg = 6.5
 height_m = 0.5
 color = "Red"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
 base_species = "Wormadam"
 forme = "Trash"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Burmy"
 evos = PackedStringArray()
 evo_level = 20
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("7T"),
 &"attract": PackedStringArray("7M", "7L41", "6M", "6L41", "5M", "5L41", "4M", "4L41"),
@@ -107,5 +104,9 @@ pending_callbacks = PackedStringArray()
 id = &"wormadamtrash"
 name = "Wormadam-Trash"
 num = 413
-gen = 4
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

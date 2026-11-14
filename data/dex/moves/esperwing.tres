@@ -21,14 +21,17 @@ pp = 10
 flags = PackedStringArray("protect", "mirror", "metronome")
 crit_ratio = 2
 secondaries = Array[ExtResource("3_bggec")]([SubResource("Resource_l3uet")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 160
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"esperwing"
 name = "Esper Wing"
 num = 840
-gen = 9
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "self")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "critRatio", "secondary", "target", "type")

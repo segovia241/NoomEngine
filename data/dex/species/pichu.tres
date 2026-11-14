@@ -26,18 +26,12 @@ abilities = Dictionary[String, ExtResource("1_co4jo")]({
 weight_kg = 2.0
 height_m = 0.3
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
-base_species = "Pichu"
 other_formes = PackedStringArray("Pichu-Spiky-eared")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Pikachu")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
 &"bestow": PackedStringArray("7E", "6E", "5E"),
@@ -127,11 +121,66 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wish": PackedStringArray("9E", "8E", "7E", "6E", "5E", "4E", "3E", "3S1"),
 &"zapcannon": PackedStringArray("7V")
 })
+learnset_data = {
+"eventData": [{
+"emeraldEventEgg": true,
+"generation": 3.0,
+"level": 5.0,
+"moves": ["thundershock", "charm", "surf"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 5.0,
+"moves": ["thundershock", "charm", "wish"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 5.0,
+"moves": ["thundershock", "charm", "teeterdance"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}, {
+"emeraldEventEgg": true,
+"generation": 3.0,
+"level": 5.0,
+"moves": ["thundershock", "charm", "followme"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 1.0,
+"moves": ["volttackle", "thunderbolt", "grassknot", "return"],
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 30.0,
+"moves": ["charge", "volttackle", "endeavor", "endure"],
+"nature": "Jolly",
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"gender": "M",
+"generation": 9.0,
+"level": 30.0,
+"moves": ["charge", "volttackle", "endure", "helpinghand"],
+"nature": "Jolly",
+"pokeball": "cherishball",
+"shiny": true
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"pichu"
 name = "Pichu"
 num = 172
-gen = 2
 extra = {
-"canHatch": true
+"canHatch": true,
+"formeOrder": ["Pichu", "Pichu-Spiky-eared"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "canHatch", "otherFormes", "formeOrder")

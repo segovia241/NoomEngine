@@ -34,12 +34,10 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
-base_species = "Riolu"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Lucario")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"agility": PackedStringArray("9M", "8M", "7E", "6E", "5E", "4E"),
@@ -139,11 +137,27 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("9L16", "8M", "8L16", "7M", "5M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["steadfast"],
+"gender": "M",
+"generation": 4.0,
+"level": 30.0,
+"moves": ["aurasphere", "shadowclaw", "bulletpunch", "drainpunch"],
+"nature": "Serious",
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"riolu"
 name = "Riolu"
 num = 447
-gen = 4
 extra = {
 "canHatch": true
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "canHatch")

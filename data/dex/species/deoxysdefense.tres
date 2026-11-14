@@ -25,21 +25,25 @@ weight_kg = 60.8
 height_m = 1.7
 color = "Red"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Mythical")
+tags = PackedStringArray()
 base_species = "Deoxys"
 forme = "Defense"
 other_formes = PackedStringArray()
 changes_from = "Deoxys"
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "NUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
+learnset_data = {
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"deoxysdefense"
 name = "Deoxys-Defense"
 num = 386
-gen = 3
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")

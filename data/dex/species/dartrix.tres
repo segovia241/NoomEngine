@@ -33,14 +33,12 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Dartrix"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Rowlet"
 evos = PackedStringArray("Decidueye", "Decidueye-Hisui")
 evo_level = 17
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"aircutter": PackedStringArray("9M"),
@@ -122,4 +120,9 @@ pending_callbacks = PackedStringArray()
 id = &"dartrix"
 name = "Dartrix"
 num = 723
-gen = 7
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

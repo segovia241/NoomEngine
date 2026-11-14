@@ -15,3 +15,7 @@ id = &"dragonscale"
 name = "Dragon Scale"
 num = 235
 gen = 2
+extra = {
+"spritenum": 108.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

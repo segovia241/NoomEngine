@@ -26,20 +26,17 @@ abilities = Dictionary[String, ExtResource("1_6kceu")]({
 weight_kg = 18.5
 height_m = 0.9
 color = "Pink"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Lurantis"
 other_formes = PackedStringArray("Lurantis-Totem")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Fomantis"
 evos = PackedStringArray()
 evo_level = 34
 evo_condition = "during the day"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M"),
 &"attract": PackedStringArray("8M", "7M"),
@@ -117,4 +114,11 @@ pending_callbacks = PackedStringArray()
 id = &"lurantis"
 name = "Lurantis"
 num = 754
-gen = 7
+extra = {
+"formeOrder": ["Lurantis", "Lurantis-Totem"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evoCondition", "eggGroups", "otherFormes", "formeOrder")

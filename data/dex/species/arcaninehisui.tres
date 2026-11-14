@@ -38,12 +38,14 @@ tags = PackedStringArray()
 base_species = "Arcanine"
 forme = "Hisui"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Growlithe-Hisui"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Fire Stone"
+tier = "UU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"agility": PackedStringArray("9M", "9L1"),
@@ -113,4 +115,9 @@ pending_callbacks = PackedStringArray()
 id = &"arcaninehisui"
 name = "Arcanine-Hisui"
 num = 59
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

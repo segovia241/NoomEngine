@@ -28,19 +28,16 @@ weight_kg = 550.0
 height_m = 1.6
 color = "Blue"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Metagross"
 other_formes = PackedStringArray("Metagross-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Metang"
 evos = PackedStringArray()
 evo_level = 45
+tier = "UU"
+doubles_tier = "DUU"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "9L72", "8M", "8L72", "7L41", "6L38", "5L38", "5S4", "4L44", "3L66"),
@@ -146,8 +143,79 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trick": PackedStringArray("9M", "8M", "7T", "6T", "5T", "4T"),
 &"zenheadbutt": PackedStringArray("9M", "9L6", "8M", "8L6", "7T", "7L32", "6T", "6L29", "5T", "5L29", "5S2", "5S3", "4T", "4L62", "4S0")
 })
+learnset_data = {
+"eventData": [{
+"generation": 4.0,
+"level": 62.0,
+"moves": ["bulletpunch", "meteormash", "hammerarm", "zenheadbutt"],
+"nature": "Brave",
+"pokeball": "cherishball"
+}, {
+"generation": 5.0,
+"level": 50.0,
+"moves": ["meteormash", "earthquake", "bulletpunch", "hammerarm"],
+"pokeball": "cherishball",
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 100.0,
+"moves": ["bulletpunch", "zenheadbutt", "hammerarm", "icepunch"],
+"pokeball": "cherishball"
+}, {
+"generation": 5.0,
+"level": 45.0,
+"moves": ["meteormash", "zenheadbutt", "earthquake", "protect"],
+"pokeball": "pokeball",
+"shiny": true
+}, {
+"generation": 5.0,
+"isHidden": true,
+"level": 45.0,
+"moves": ["irondefense", "agility", "hammerarm", "doubleedge"]
+}, {
+"generation": 5.0,
+"isHidden": true,
+"level": 45.0,
+"moves": ["psychic", "meteormash", "hammerarm", "doubleedge"]
+}, {
+"generation": 5.0,
+"ivs": {
+"atk": 30.0,
+"def": 30.0,
+"hp": 30.0,
+"spa": 30.0,
+"spd": 30.0,
+"spe": 30.0
+},
+"level": 58.0,
+"moves": ["earthquake", "hyperbeam", "psychic", "meteormash"],
+"nature": "Serious",
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"ivs": {
+"atk": 31.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["ironhead", "icepunch", "bulletpunch", "stompingtantrum"],
+"nature": "Jolly",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"metagross"
 name = "Metagross"
 num = 376
-gen = 3
+extra = {
+"formeOrder": ["Metagross", "Metagross-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

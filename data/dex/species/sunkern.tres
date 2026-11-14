@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_xovym")]({
 weight_kg = 1.8
 height_m = 0.3
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Sunkern"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Sunflora")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L7", "7L1", "7V", "6L1", "5L1", "4L1", "3L1", "3S0"),
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
@@ -105,11 +99,22 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M"),
 &"worryseed": PackedStringArray("9L19", "7T", "7L19", "6T", "6L19", "5T", "5L19", "4T", "4L25")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["chlorophyll"],
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["absorb", "growth"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"sunkern"
 name = "Sunkern"
 num = 191
-gen = 2
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

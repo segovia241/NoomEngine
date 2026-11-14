@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cd6njiojxct2w"]
+[gd_resource type="Resource" format=3 uid="uid://cd6njiojxct2w"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ux7ld"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_3ke6p"]
+[ext_resource type="Script" uid="uid://c0oo7n68i25qb" path="res://addons/nova_battle/dex/moves/gmaxsweetness.gd" id="2_3ke6p"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_h0f5k"]
 [ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_k2so3"]
 
@@ -25,10 +25,12 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 is_max = true
 max_pokemon = "Appletun"
-max_move_power = 1
-pending_callbacks = PackedStringArray("self.onHit")
+pending_callbacks = PackedStringArray()
 id = &"gmaxsweetness"
 name = "G-Max Sweetness"
 num = 1000
-gen = 8
 is_nonstandard = "Gmax"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

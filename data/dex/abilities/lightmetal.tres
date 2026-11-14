@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://580rqs4hardr"]
+[gd_resource type="Resource" format=3 uid="uid://580rqs4hardr"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_psbhg"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_6bblb"]
+[ext_resource type="Script" uid="uid://bv7jvm47mi25e" path="res://addons/nova_battle/dex/abilities/lightmetal.gd" id="2_6bblb"]
 
 [resource]
 script = ExtResource("2_6bblb")
 rating = 1.0
 flags = PackedStringArray("breakable")
-pending_callbacks = PackedStringArray("onModifyWeight")
+pending_callbacks = PackedStringArray()
 id = &"lightmetal"
 name = "Light Metal"
 num = 135
-gen = 5
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -26,18 +26,12 @@ abilities = Dictionary[String, ExtResource("1_7nafu")]({
 weight_kg = 15.0
 height_m = 0.8
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Duskull"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Dusclops")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T"),
 &"astonish": PackedStringArray("9L1", "8L1", "7L9", "6L9", "5L14", "4L14", "3L16", "3S1"),
@@ -122,11 +116,24 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"willowisp": PackedStringArray("9M", "9L24", "8M", "8L24", "7M", "7L25", "6M", "6L25", "5M", "5L33", "4M", "4L33", "3L38", "3S0"),
 &"wonderroom": PackedStringArray("8M", "7T", "6T", "5T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 45.0,
+"moves": ["pursuit", "curse", "willowisp", "meanlook"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 19.0,
+"moves": ["helpinghand", "shadowball", "astonish", "confuseray"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"duskull"
 name = "Duskull"
 num = 355
-gen = 3
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

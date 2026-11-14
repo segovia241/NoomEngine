@@ -28,17 +28,13 @@ weight_kg = 45.5
 height_m = 1.9
 color = "Red"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Tapu Bulu"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"brickbreak": PackedStringArray("8M", "7M"),
 &"brutalswing": PackedStringArray("8M", "7M"),
@@ -122,9 +118,32 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("7T"),
 &"zenheadbutt": PackedStringArray("8M", "8L45", "7T", "7L48", "7S0", "7S1")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 60.0,
+"moves": ["naturesmadness", "zenheadbutt", "megahorn", "skullbash"]
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["naturesmadness", "zenheadbutt", "megahorn", "skullbash"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["superpower", "megahorn", "woodhammer", "scaryface"],
+"shiny": 1.0
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"tapubulu"
 name = "Tapu Bulu"
 num = 787
-gen = 7
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

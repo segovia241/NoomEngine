@@ -18,7 +18,7 @@ func _ready() -> void:
 	ok = ok and BattleMove.new() != null and BattlePRNG.new("1,2,3,4").next_u32() == 2030470262
 	# Dex como resources dentro del proyecto
 	var counts := [BattleDex.get_all_ids("species").size(), BattleDex.get_all_ids("moves").size(), BattleDex.get_all_ids("abilities").size(), BattleDex.get_all_ids("items").size()]
-	ok = ok and counts == [1416, 935, 318, 585]
+	ok = ok and counts == [1518, 954, 321, 587]
 	ok = ok and BattleDex.get_move("thunderbolt").get_type_name() == "Electric" and BattleDex.get_move("thunderbolt").secondaries[0].status == "par"
 	ok = ok and g.abilities["H"].name == "Rough Skin" and g.can_learn("earthquake")
 	ok = ok and BattleDex.get_ability("technician").has_method("on_base_power") and BattleDex.get_ability("technician").pending_callbacks.is_empty()
@@ -40,13 +40,34 @@ func _ready() -> void:
 	var sp2 := BattleDex.get_species("Novamon")
 	ok = ok and mv2 != null and mv2.base_power == 120 and mv2.get_type_name() == "Dragon" and mv2.effects[0] is StatModifierEffect
 	ok = ok and sp2 != null and sp2.get_type_names() == ["Fire"] and sp2.can_learn("dragonclaw")
-	ok = ok and BattleDex.get_all_ids("species").size() == 1417
+	ok = ok and BattleDex.get_all_ids("species").size() == 1519
 	# Editar un resource base y releerlo
 	var tb := BattleDex.get_move("thunderbolt")
 	tb.base_power = 95
 	ok = ok and ResourceSaver.save(tb) == OK
 	ok = ok and FileAccess.get_file_as_string("res://data/dex/moves/thunderbolt.tres").contains("base_power = 95")
-	print("PROBE ", "OK" if ok else "FAIL", " atk=", stats["atk"], " counts=", counts)
+	# Motor nativo: un combate con el movimiento creado en este proyecto
+	var bs := PSBattleStream.new()
+	bs.write('>start {"formatid":"gen9customgame","seed":"1,2,3,4"}')
+	bs.write('>player p1 {"name":"A","team":"Garchomp|||roughskin|proyectomove|||||||"}')
+	bs.write('>player p2 {"name":"B","team":"Blissey|||naturalcure|softboiled|||||||"}')
+	bs.write(">p1 team 1")
+	bs.write(">p2 team 1")
+	bs.write(">p1 move 1")
+	bs.write(">p2 move 1")
+	var native_log := "\n".join(bs.get_log())
+	var used_new_move := native_log.contains("|move|p1a: Garchomp|Proyecto Move|p2a: Blissey")
+	ok = ok and used_new_move
+	# Y un combate real de Showdown repetido en el proyecto da el mismo log
+	var fx: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://fixture.json"))
+	var rs := PSBattleStream.new()
+	for line in fx["inputLog"]:
+		rs.write(line)
+	var a: Array = rs.get_log().filter(func(l): return not String(l).begins_with("|t:|"))
+	var b: Array = fx["log"].filter(func(l): return not String(l).begins_with("|t:|"))
+	var same := a == b
+	ok = ok and same
+	print("PROBE ", "OK" if ok else "FAIL", " atk=", stats["atk"], " counts=", counts, " nuevo_mov_en_combate=", used_new_move, " fixture_identico=", same)
 	get_tree().quit(0 if ok else 1)
 """
 
@@ -108,6 +129,7 @@ func _ready() -> void:
 			"graphics/titles/title.png", "graphics/titles/start.png", "audio/bgm/title.ogg"]:
 		check(FileAccess.file_exists(proj.path_join(rel)), "copiado: " + rel)
 
+	DirAccess.copy_absolute(ProjectSettings.globalize_path("res://tests/fixtures/battles/doubles_001.json"), proj.path_join("fixture.json"))
 	# Probar que funciona DENTRO del proyecto nuevo
 	var f := FileAccess.open(proj.path_join("probe.gd"), FileAccess.WRITE)
 	f.store_string(PROBE_SCRIPT)
@@ -134,7 +156,7 @@ func _ready() -> void:
 	for l in uid_problems.slice(0, 10):
 		print("      ", l)
 	out = []
-	var code: int = OS.execute("timeout", ["60", exe, "--headless", "--path", proj, "res://probe.tscn"], out, true)
+	var code: int = OS.execute("timeout", ["300", exe, "--headless", "--path", proj, "res://probe.tscn"], out, true)
 	var log_text: String = "".join(out)
 	check(code == 0 and "PROBE OK" in log_text, "el sistema de batalla funciona en el proyecto nuevo (código %d)" % code)
 	if code != 0:

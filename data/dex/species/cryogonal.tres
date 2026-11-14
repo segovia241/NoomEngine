@@ -25,17 +25,14 @@ weight_kg = 148.0
 height_m = 1.1
 color = "Blue"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Cryogonal"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9L52", "8L52", "7L17", "6L29", "5L29"),
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
@@ -108,7 +105,7 @@ pending_callbacks = PackedStringArray()
 id = &"cryogonal"
 name = "Cryogonal"
 num = 615
-gen = 5
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

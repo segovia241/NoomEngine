@@ -29,20 +29,16 @@ abilities = Dictionary[String, ExtResource("1_wcnf0")]({
 weight_kg = 120.0
 height_m = 3.0
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Centiskorch"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Centiferno"
 prevo = "Sizzlipede"
 evos = PackedStringArray()
 evo_level = 28
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M"),
 &"bite": PackedStringArray("8L1"),
@@ -95,5 +91,9 @@ pending_callbacks = PackedStringArray()
 id = &"centiskorch"
 name = "Centiskorch"
 num = 851
-gen = 8
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "canGigantamax")

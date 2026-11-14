@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://codif8y51fpd"]
+[gd_resource type="Resource" format=3 uid="uid://codif8y51fpd"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_h7gj5"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_uhixn"]
+[ext_resource type="Script" uid="uid://bafegjkmxiwk7" path="res://addons/nova_battle/dex/abilities/heavymetal.gd" id="2_uhixn"]
 
 [resource]
 script = ExtResource("2_uhixn")
@@ -9,8 +9,8 @@ flags = PackedStringArray("breakable")
 event_priorities = Dictionary[StringName, int]({
 &"onModifyWeightPriority": 1
 })
-pending_callbacks = PackedStringArray("onModifyWeight")
+pending_callbacks = PackedStringArray()
 id = &"heavymetal"
 name = "Heavy Metal"
 num = 134
-gen = 5
+raw_keys = PackedStringArray("onModifyWeightPriority", "flags", "name", "rating", "num")

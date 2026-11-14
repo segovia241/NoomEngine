@@ -28,17 +28,14 @@ weight_kg = 92.0
 height_m = 1.8
 color = "Black"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Okidogi"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "UUBL"
+doubles_tier = "DOU"
+nat_dex_tier = "UUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bite": PackedStringArray("9L1"),
 &"bodypress": PackedStringArray("9M"),
@@ -106,8 +103,20 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"upperhand": PackedStringArray("9M"),
 &"uproar": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 70.0,
+"moves": ["superpower", "crunch", "brutalswing", "poisonjab"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"okidogi"
 name = "Okidogi"
 num = 1014
-gen = 9
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

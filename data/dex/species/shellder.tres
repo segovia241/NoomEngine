@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_8oxsr")]({
 weight_kg = 4.0
 height_m = 0.3
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 3")
 tags = PackedStringArray()
-base_species = "Shellder"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Cloyster")
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquaring": PackedStringArray("9E", "8E", "7E", "6E", "5E"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -118,11 +112,47 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("9M", "9L16", "8M", "8L16", "7L40", "7V", "6L40", "5L40", "4M", "4L37"),
 &"withdraw": PackedStringArray("9L4", "8L4", "8V", "7L4", "7V", "6L4", "5L4", "5D", "4L4", "3L1", "3S0", "3S1")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 10.0
+}],
+"eventData": [{
+"abilities": ["shellarmor"],
+"gender": "F",
+"generation": 3.0,
+"ivs": {
+"atk": 19.0,
+"def": 18.0,
+"hp": 5.0,
+"spa": 5.0,
+"spd": 11.0,
+"spe": 13.0
+},
+"level": 24.0,
+"moves": ["withdraw", "iciclespear", "supersonic", "aurorabeam"],
+"nature": "Brave",
+"pokeball": "pokeball"
+}, {
+"abilities": ["shellarmor"],
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["tackle", "withdraw", "iciclespear"],
+"pokeball": "pokeball"
+}, {
+"abilities": ["shellarmor"],
+"generation": 3.0,
+"level": 29.0,
+"moves": ["refresh", "takedown", "surf", "aurorabeam"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"shellder"
 name = "Shellder"
 num = 90
-gen = 1
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

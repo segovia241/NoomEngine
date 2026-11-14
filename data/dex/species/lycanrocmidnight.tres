@@ -28,21 +28,19 @@ abilities = Dictionary[String, ExtResource("1_tfbrj")]({
 weight_kg = 25.0
 height_m = 1.1
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
 base_species = "Lycanroc"
 forme = "Midnight"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Rockruff"
 evos = PackedStringArray()
 evo_level = 25
 evo_condition = "at night"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M"),
 &"bite": PackedStringArray("9L20", "8L20", "7L1"),
@@ -134,8 +132,21 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("8M", "7T"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["stoneedge", "firefang", "suckerpunch", "swordsdance"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"lycanrocmidnight"
 name = "Lycanroc-Midnight"
 num = 745
-gen = 7
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evoCondition", "eggGroups")

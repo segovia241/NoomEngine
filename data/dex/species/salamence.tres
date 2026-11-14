@@ -27,19 +27,16 @@ abilities = Dictionary[String, ExtResource("1_inrtm")]({
 weight_kg = 102.6
 height_m = 1.5
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Dragon")
 tags = PackedStringArray()
-base_species = "Salamence"
 other_formes = PackedStringArray("Salamence-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Shelgon"
 evos = PackedStringArray()
 evo_level = 50
+tier = "RUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "5S3", "4M", "3M", "3S1"),
 &"aircutter": PackedStringArray("4T"),
@@ -136,8 +133,44 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"twister": PackedStringArray("4T"),
 &"zenheadbutt": PackedStringArray("9M", "9L39", "8M", "8L39", "7T", "7L35", "6T", "6L35", "5T", "5L37", "4T", "4L37")
 })
+learnset_data = {
+"encounters": [{
+"generation": 7.0,
+"level": 9.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 50.0,
+"moves": ["protect", "dragonbreath", "scaryface", "fly"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 50.0,
+"moves": ["refresh", "dragonclaw", "dragondance", "aerialace"]
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 50.0,
+"moves": ["hydropump", "stoneedge", "fireblast", "dragonclaw"],
+"nature": "Naughty",
+"pokeball": "cherishball"
+}, {
+"generation": 5.0,
+"level": 50.0,
+"moves": ["dragondance", "dragonclaw", "outrage", "aerialace"],
+"pokeball": "cherishball",
+"shiny": 1.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"salamence"
 name = "Salamence"
 num = 373
-gen = 3
+extra = {
+"formeOrder": ["Salamence", "Salamence-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://d5erwbqkgrum"]
+[gd_resource type="Resource" format=3 uid="uid://d5erwbqkgrum"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_pwqlt"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_ri8fv"]
+[ext_resource type="Script" uid="uid://66sodf6ly3bj" path="res://addons/nova_battle/dex/items/razorclaw.gd" id="2_ri8fv"]
 
 [resource]
 script = ExtResource("2_ri8fv")
@@ -10,8 +10,12 @@ fling = {
 }
 item_user = PackedStringArray()
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onModifyCritRatio")
+pending_callbacks = PackedStringArray()
 id = &"razorclaw"
 name = "Razor Claw"
 num = 326
 gen = 4
+extra = {
+"spritenum": 382.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

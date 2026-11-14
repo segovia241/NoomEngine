@@ -29,18 +29,12 @@ weight_kg = 24.4
 height_m = 0.6
 color = "Pink"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
-base_species = "Happiny"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Chansey")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aromatherapy": PackedStringArray("8E", "7E", "6E", "5E", "4E"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
@@ -120,7 +114,11 @@ pending_callbacks = PackedStringArray()
 id = &"happiny"
 name = "Happiny"
 num = 440
-gen = 4
 extra = {
 "canHatch": true
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "canHatch")

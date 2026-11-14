@@ -29,20 +29,16 @@ abilities = Dictionary[String, ExtResource("1_7v2wa")]({
 weight_kg = 21.0
 height_m = 1.0
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster", "Dragon")
 tags = PackedStringArray()
-base_species = "Heliolisk"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Helioptile"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Sun Stone"
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("8M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -126,5 +122,9 @@ pending_callbacks = PackedStringArray()
 id = &"heliolisk"
 name = "Heliolisk"
 num = 695
-gen = 6
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

@@ -32,12 +32,10 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Monster", "Grass")
 tags = PackedStringArray()
-base_species = "Chikorita"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Bayleef")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("9E", "7E", "7V", "6E", "5E", "4T", "4E", "3E", "3S1"),
 &"aromatherapy": PackedStringArray("7L42", "7E", "6L42", "6E", "5L42", "5E", "4L42", "4E"),
@@ -117,11 +115,32 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("7T", "6T", "5T", "4T"),
 &"wringout": PackedStringArray("7E", "6E", "5E", "4E")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["tackle", "growl", "razorleaf"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 5.0,
+"moves": ["tackle", "growl", "ancientpower", "frenzyplant"],
+"pokeball": "pokeball"
+}, {
+"generation": 6.0,
+"level": 5.0,
+"moves": ["tackle", "growl"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"chikorita"
 name = "Chikorita"
 num = 152
-gen = 2
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

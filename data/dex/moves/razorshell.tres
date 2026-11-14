@@ -21,14 +21,20 @@ accuracy = 95
 pp = 10
 flags = PackedStringArray("contact", "protect", "mirror", "metronome", "slicing")
 secondaries = Array[ExtResource("3_eg35g")]([SubResource("Resource_rgxt0")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 140
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"razorshell"
 name = "Razor Shell"
 num = 534
-gen = 5
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "slicing"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

@@ -26,21 +26,25 @@ weight_kg = 68.0
 height_m = 1.3
 color = "Brown"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Sub-Legendary")
+tags = PackedStringArray()
 base_species = "Landorus"
 forme = "Therian"
 other_formes = PackedStringArray()
 changes_from = "Landorus"
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "OU"
+doubles_tier = "DOU"
+nat_dex_tier = "OU"
+learnset_data = {
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"landorustherian"
 name = "Landorus-Therian"
 num = 645
-gen = 5
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")

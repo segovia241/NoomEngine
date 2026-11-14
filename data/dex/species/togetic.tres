@@ -35,14 +35,13 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Flying", "Fairy")
 tags = PackedStringArray()
-base_species = "Togetic"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Togepi"
 evos = PackedStringArray("Togekiss")
 evo_type = "levelFriendship"
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"afteryou": PackedStringArray("8L28", "7T", "7L53", "6T", "6L53", "5T", "5L53"),
@@ -164,5 +163,10 @@ pending_callbacks = PackedStringArray()
 id = &"togetic"
 name = "Togetic"
 num = 176
-gen = 2
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evos", "eggGroups")

@@ -25,17 +25,11 @@ weight_kg = 39.8
 height_m = 1.2
 color = "Green"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Sub-Legendary")
+tags = PackedStringArray()
 base_species = "Ogerpon"
 forme = "Teal-Tera"
 other_formes = PackedStringArray()
-changes_from = "Ogerpon"
-battle_only = PackedStringArray("Ogerpon")
 required_items = PackedStringArray()
 required_tera_type = "Grass"
 evos = PackedStringArray()
@@ -43,4 +37,10 @@ pending_callbacks = PackedStringArray()
 id = &"ogerpontealtera"
 name = "Ogerpon-Teal-Tera"
 num = 1017
-gen = 9
+extra = {
+"battleOnly": "Ogerpon"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "battleOnly", "requiredTeraType")

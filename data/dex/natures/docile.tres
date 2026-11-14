@@ -6,3 +6,4 @@
 script = ExtResource("1_4mga3")
 id = &"docile"
 name = "Docile"
+raw_keys = PackedStringArray("name")

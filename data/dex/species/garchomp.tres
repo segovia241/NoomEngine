@@ -27,19 +27,16 @@ abilities = Dictionary[String, ExtResource("1_bvnuc")]({
 weight_kg = 95.0
 height_m = 1.9
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster", "Dragon")
 tags = PackedStringArray()
-base_species = "Garchomp"
 other_formes = PackedStringArray("Garchomp-Mega", "Garchomp-Mega-Z")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Gabite"
 evos = PackedStringArray()
 evo_level = 48
+tier = "UUBL"
+doubles_tier = "DUU"
+nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
 &"aquatail": PackedStringArray("7T", "6T", "5T", "4T"),
@@ -135,8 +132,49 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"twister": PackedStringArray("4T"),
 &"whirlpool": PackedStringArray("8M", "4M")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 5.0,
+"level": 100.0,
+"moves": ["outrage", "earthquake", "swordsdance", "stoneedge"],
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 48.0,
+"moves": ["dragonclaw", "dig", "crunch", "outrage"]
+}, {
+"gender": "M",
+"generation": 6.0,
+"level": 48.0,
+"moves": ["dracometeor", "dragonclaw", "dig", "crunch"],
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 6.0,
+"level": 50.0,
+"moves": ["slash", "dragonclaw", "dig", "crunch"],
+"pokeball": "cherishball"
+}, {
+"gender": "F",
+"generation": 6.0,
+"level": 66.0,
+"moves": ["dragonrush", "earthquake", "brickbreak", "gigaimpact"],
+"perfectIVs": 3.0,
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"garchomp"
 name = "Garchomp"
 num = 445
-gen = 4
+extra = {
+"formeOrder": ["Garchomp", "Garchomp-Mega", "Garchomp-Mega-Z"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

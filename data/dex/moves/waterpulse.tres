@@ -19,14 +19,20 @@ pp = 20
 target = "any"
 flags = PackedStringArray("protect", "mirror", "distance", "metronome", "pulse")
 secondaries = Array[ExtResource("3_4ohos")]([SubResource("Resource_uvawu")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 120
-max_move_power = 110
 pending_callbacks = PackedStringArray()
 id = &"waterpulse"
 name = "Water Pulse"
 num = 352
-gen = 3
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "distance", "metronome", "pulse"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

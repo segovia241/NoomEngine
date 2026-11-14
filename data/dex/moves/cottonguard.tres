@@ -21,11 +21,15 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 z_move_effect = "clearnegativeboost"
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"cottonguard"
 name = "Cotton Guard"
 num = 538
-gen = 5
 extra = {
-"ignoreImmunity": true
+"contestType": "Cute"
 }
+key_order = {
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "boosts", "target", "type", "zMove", "contestType")

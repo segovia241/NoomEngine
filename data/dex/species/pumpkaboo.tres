@@ -29,19 +29,14 @@ abilities = Dictionary[String, ExtResource("1_ey5un")]({
 weight_kg = 5.0
 height_m = 0.4
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Pumpkaboo"
 base_forme = "Average"
 other_formes = PackedStringArray("Pumpkaboo-Small", "Pumpkaboo-Large", "Pumpkaboo-Super")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Gourgeist")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T"),
 &"astonish": PackedStringArray("8L1", "7L1", "6L1"),
@@ -121,8 +116,12 @@ pending_callbacks = PackedStringArray()
 id = &"pumpkaboo"
 name = "Pumpkaboo"
 num = 710
-gen = 6
 is_nonstandard = "Past"
 extra = {
-"canHatch": true
+"formeOrder": ["Pumpkaboo", "Pumpkaboo-Small", "Pumpkaboo-Large", "Pumpkaboo-Super"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "otherFormes", "formeOrder")

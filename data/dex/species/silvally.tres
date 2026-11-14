@@ -25,20 +25,16 @@ weight_kg = 100.5
 height_m = 2.3
 color = "Gray"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Silvally"
 base_forme = "Normal"
 other_formes = PackedStringArray("Silvally-Bug", "Silvally-Dark", "Silvally-Dragon", "Silvally-Electric", "Silvally-Fairy", "Silvally-Fighting", "Silvally-Fire", "Silvally-Flying", "Silvally-Ghost", "Silvally-Grass", "Silvally-Ground", "Silvally-Ice", "Silvally-Poison", "Silvally-Psychic", "Silvally-Rock", "Silvally-Steel", "Silvally-Water")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Type: Null"
 evos = PackedStringArray()
 evo_type = "levelFriendship"
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("8L1", "7M", "7L20"),
 &"airslash": PackedStringArray("8M", "8L30", "7L60"),
@@ -127,12 +123,24 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"xscissor": PackedStringArray("8M", "8L40", "7M", "7L35"),
 &"zenheadbutt": PackedStringArray("8M", "7T")
 })
-event_priorities = Dictionary[StringName, int]({
-&"onTypePriority": 1
-})
-pending_callbacks = PackedStringArray("onType")
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 100.0,
+"moves": ["multiattack", "partingshot", "punishment", "scaryface"],
+"pokeball": "cherishball",
+"shiny": true
+}]
+}
+pending_callbacks = PackedStringArray()
 id = &"silvally"
 name = "Silvally"
 num = 773
-gen = 7
 is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Silvally", "Silvally-Fighting", "Silvally-Flying", "Silvally-Poison", "Silvally-Ground", "Silvally-Rock", "Silvally-Bug", "Silvally-Ghost", "Silvally-Steel", "Silvally-Fire", "Silvally-Water", "Silvally-Grass", "Silvally-Electric", "Silvally-Psychic", "Silvally-Ice", "Silvally-Dragon", "Silvally-Dark", "Silvally-Fairy"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "prevo", "evoType", "eggGroups", "otherFormes", "formeOrder")

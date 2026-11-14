@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cumj8w7hi0nje"]
+[gd_resource type="Resource" format=3 uid="uid://cumj8w7hi0nje"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_j28id"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_a830r"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_nyqe0"]
+[ext_resource type="Script" uid="uid://deg22csrbfafc" path="res://addons/nova_battle/dex/moves/perishsong.gd" id="3_nyqe0"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_ab2p8"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_umkym"]
 
@@ -12,7 +12,8 @@ duration = 4
 event_priorities = Dictionary[StringName, int]({
 &"onResidualOrder": 24
 })
-pending_callbacks = PackedStringArray("onEnd", "onResidual")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onResidualOrder")
 
 [resource]
 script = ExtResource("3_nyqe0")
@@ -27,11 +28,16 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 condition = SubResource("Resource_d8k48")
 z_move_effect = "clearnegativeboost"
-pending_callbacks = PackedStringArray("onHitField")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"perishsong"
 name = "Perish Song"
 num = 195
-gen = 2
 extra = {
-"ignoreImmunity": true
+"contestType": "Beautiful"
 }
+key_order = {
+"condition": PackedStringArray("duration", "onResidualOrder"),
+"flags": PackedStringArray("sound", "distance", "bypasssub", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "condition", "target", "type", "zMove", "contestType")

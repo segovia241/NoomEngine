@@ -12,3 +12,7 @@ id = &"metalalloy"
 name = "Metal Alloy"
 num = 2482
 gen = 9
+extra = {
+"spritenum": 761.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "num", "gen")

@@ -26,20 +26,14 @@ abilities = Dictionary[String, ExtResource("1_uabhk")]({
 weight_kg = 110.5
 height_m = 1.1
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Dragon")
 tags = PackedStringArray()
-base_species = "Shelgon"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Bagon"
 evos = PackedStringArray("Salamence")
 evo_level = 30
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M", "3M"),
@@ -112,8 +106,18 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"twister": PackedStringArray("4T"),
 &"zenheadbutt": PackedStringArray("9M", "9L39", "8M", "8L39", "7T", "7L35", "6T", "6L35", "5T", "5L37", "4T", "4L37")
 })
+learnset_data = {
+"encounters": [{
+"generation": 7.0,
+"level": 15.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"shelgon"
 name = "Shelgon"
 num = 372
-gen = 3
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

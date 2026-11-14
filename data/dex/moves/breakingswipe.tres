@@ -21,14 +21,17 @@ pp = 15
 target = "allAdjacentFoes"
 flags = PackedStringArray("contact", "protect", "mirror")
 secondaries = Array[ExtResource("3_n7kdn")]([SubResource("Resource_h770u")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 120
-max_move_power = 110
 pending_callbacks = PackedStringArray()
 id = &"breakingswipe"
 name = "Breaking Swipe"
 num = 784
-gen = 8
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

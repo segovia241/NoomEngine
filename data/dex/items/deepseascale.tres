@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://hhwh45n8hir1"]
+[gd_resource type="Resource" format=3 uid="uid://hhwh45n8hir1"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ek5kg"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_kf5dl"]
+[ext_resource type="Script" uid="uid://1r1o8ku5e2wd" path="res://addons/nova_battle/dex/items/deepseascale.gd" id="2_kf5dl"]
 
 [resource]
 script = ExtResource("2_kf5dl")
@@ -13,9 +13,13 @@ tags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onModifySpDPriority": 2
 })
-pending_callbacks = PackedStringArray("onModifySpD")
+pending_callbacks = PackedStringArray()
 id = &"deepseascale"
 name = "Deep Sea Scale"
 num = 227
 gen = 3
 is_nonstandard = "Past"
+extra = {
+"spritenum": 93.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onModifySpDPriority", "itemUser", "num", "gen", "isNonstandard")

@@ -18,14 +18,20 @@ base_power = 65
 pp = 20
 flags = PackedStringArray("contact", "protect", "mirror", "nonsky", "metronome", "minimize")
 secondaries = Array[ExtResource("3_3r6pr")]([SubResource("Resource_mj251")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 120
-max_move_power = 120
 pending_callbacks = PackedStringArray()
 id = &"stomp"
 name = "Stomp"
 num = 23
-gen = 1
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "nonsky", "metronome", "minimize"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

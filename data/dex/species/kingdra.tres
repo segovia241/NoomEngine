@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_d7ufg")]({
 weight_kg = 152.0
 height_m = 1.8
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Dragon")
 tags = PackedStringArray()
-base_species = "Kingdra"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Seadra"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Dragon Scale"
+tier = "ZUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L30", "8M", "8L30", "7L38", "7V", "6L23", "5L23", "4L23", "3L40", "3S0"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -118,8 +115,37 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("9M", "9L1", "8M", "8L1", "7V", "4M"),
 &"yawn": PackedStringArray("9L1", "8L1", "7L1", "6L1", "5L1", "4L1")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["swiftswim"],
+"generation": 3.0,
+"level": 50.0,
+"moves": ["leer", "watergun", "twister", "agility"],
+"pokeball": "pokeball"
+}, {
+"abilities": ["swiftswim"],
+"gender": "M",
+"generation": 5.0,
+"ivs": {
+"atk": 17.0,
+"def": 8.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 11.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["dracometeor", "muddywater", "dragonpulse", "protect"],
+"nature": "Timid",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"kingdra"
 name = "Kingdra"
 num = 230
-gen = 2
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

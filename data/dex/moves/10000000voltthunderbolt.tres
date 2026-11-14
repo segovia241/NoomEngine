@@ -13,7 +13,6 @@ base_power = 195
 accuracy = 0
 always_hits = true
 pp = 1
-no_pp_boosts = true
 flags = PackedStringArray()
 crit_ratio = 3
 drain = PackedInt32Array()
@@ -22,10 +21,12 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 is_z = true
 z_crystal = "pikashuniumz"
-max_move_power = 1
 pending_callbacks = PackedStringArray()
 id = &"10000000voltthunderbolt"
 name = "10,000,000 Volt Thunderbolt"
 num = 719
-gen = 7
 is_nonstandard = "Past"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isZ", "critRatio", "target", "type", "contestType")

@@ -22,14 +22,20 @@ pp = 15
 target = "allAdjacentFoes"
 flags = PackedStringArray("protect", "mirror", "metronome", "wind")
 secondaries = Array[ExtResource("3_btdpd")]([SubResource("Resource_rgmlx")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 110
 pending_callbacks = PackedStringArray()
 id = &"icywind"
 name = "Icy Wind"
 num = 196
-gen = 2
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "wind"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

@@ -1,14 +1,11 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://din60col13cx7"]
+[gd_resource type="Resource" format=3 uid="uid://din60col13cx7"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ktjls"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_wole1"]
+[ext_resource type="Script" uid="uid://dkb7kuumxkbju" path="res://addons/nova_battle/dex/items/berry.gd" id="2_wole1"]
 
 [resource]
 script = ExtResource("2_wole1")
 is_berry = true
-fling = {
-"basePower": 10.0
-}
 natural_gift_power = 80
 natural_gift_type = "Poison"
 item_user = PackedStringArray()
@@ -16,9 +13,16 @@ tags = PackedStringArray("True Past")
 event_priorities = Dictionary[StringName, int]({
 &"onResidualOrder": 10
 })
-pending_callbacks = PackedStringArray("onEat", "onResidual", "onTryEatItem")
+pending_callbacks = PackedStringArray()
 id = &"berry"
 name = "Berry"
 num = 155
 gen = 2
 is_nonstandard = "Past"
+extra = {
+"spritenum": 319.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "onResidualOrder", "num", "gen", "tags", "isNonstandard")

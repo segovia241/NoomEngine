@@ -26,17 +26,13 @@ weight_kg = 5.0
 height_m = 0.6
 color = "Green"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Mythical")
-base_species = "Celebi"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -144,9 +140,67 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("7T", "6T", "5T", "4T"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 2.0,
+"level": 30.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 10.0,
+"moves": ["confusion", "recover", "healbell", "safeguard"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 70.0,
+"moves": ["ancientpower", "futuresight", "batonpass", "perishsong"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 10.0,
+"moves": ["leechseed", "recover", "healbell", "safeguard"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 30.0,
+"moves": ["healbell", "safeguard", "ancientpower", "futuresight"],
+"pokeball": "pokeball"
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["leafstorm", "recover", "nastyplot", "healingwish"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 10.0,
+"moves": ["recover", "healbell", "safeguard", "holdback"],
+"pokeball": "luxuryball"
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["confusion", "recover", "healbell", "safeguard"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 30.0,
+"moves": ["healbell", "safeguard", "ancientpower", "futuresight"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 60.0,
+"moves": ["magicalleaf", "futuresight", "lifedew", "healbell"],
+"nature": "Quirky",
+"pokeball": "cherishball",
+"shiny": true
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"celebi"
 name = "Celebi"
 num = 251
-gen = 2
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

@@ -24,7 +24,7 @@ pending_callbacks = PackedStringArray()
 id = &"decorate"
 name = "Decorate"
 num = 777
-gen = 8
-extra = {
-"ignoreImmunity": true
+key_order = {
+"boosts": PackedStringArray("atk", "spa")
 }
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "boosts", "target", "type")

@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_lwyjf")]({
 weight_kg = 23.6
 height_m = 0.9
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 2")
 tags = PackedStringArray()
-base_species = "Whiscash"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Barboach"
 evos = PackedStringArray()
 evo_level = 30
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "9L18", "8M", "8L18", "7L15", "6L15", "5L18", "4L18", "3L21"),
 &"aquatail": PackedStringArray("9L24", "8L24", "7T", "7L28", "6T", "6L28", "5T", "5L39", "4T", "4L39", "4S0"),
@@ -125,8 +122,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("9M", "8M", "4M"),
 &"zenheadbutt": PackedStringArray("9M", "9L1", "8M", "8L1", "7T", "7L1", "6T", "6L1", "5T", "5L1", "4T", "4L1", "4S0")
 })
+learnset_data = {
+"encounters": [{
+"generation": 4.0,
+"level": 10.0
+}, {
+"generation": 7.0,
+"level": 10.0
+}],
+"eventData": [{
+"abilities": ["oblivious"],
+"gender": "F",
+"generation": 4.0,
+"level": 51.0,
+"moves": ["earthquake", "aquatail", "zenheadbutt", "gigaimpact"],
+"nature": "Gentle",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"whiscash"
 name = "Whiscash"
 num = 340
-gen = 3
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

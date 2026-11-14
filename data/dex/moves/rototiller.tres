@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bm14qifqgn2fh"]
+[gd_resource type="Resource" format=3 uid="uid://bm14qifqgn2fh"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_5ptmt"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_b3l26"]
+[ext_resource type="Script" uid="uid://dqu7oc0co1ky0" path="res://addons/nova_battle/dex/moves/rototiller.gd" id="2_b3l26"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_d802m"]
 [ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://data/dex/types/ground.tres" id="4_tjrm3"]
 
@@ -20,12 +20,16 @@ multihit = PackedInt32Array()
 z_move_boosts = Dictionary[String, int]({
 "atk": 1
 })
-pending_callbacks = PackedStringArray("onHitField")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"rototiller"
 name = "Rototiller"
 num = 563
-gen = 6
 is_nonstandard = "Past"
 extra = {
-"ignoreImmunity": true
+"contestType": "Tough"
 }
+key_order = {
+"flags": PackedStringArray("distance", "nonsky", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

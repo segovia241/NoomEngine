@@ -24,17 +24,14 @@ abilities = Dictionary[String, ExtResource("1_xu7jo")]({
 weight_kg = 520.0
 height_m = 2.5
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Stonjourner"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("9E", "8E"),
 &"assurance": PackedStringArray("8M"),
@@ -96,7 +93,7 @@ pending_callbacks = PackedStringArray()
 id = &"stonjourner"
 name = "Stonjourner"
 num = 874
-gen = 8
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

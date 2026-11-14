@@ -28,20 +28,17 @@ abilities = Dictionary[String, ExtResource("1_2avyr")]({
 weight_kg = 162.0
 height_m = 6.2
 color = "Pink"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Dragon")
 tags = PackedStringArray()
-base_species = "Milotic"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Feebas"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "Prism Scale"
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"aquaring": PackedStringArray("9L12", "8L12", "7L17", "6L21", "5L49", "4L49"),
@@ -130,8 +127,56 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("9M", "8M", "4M"),
 &"wrap": PackedStringArray("9L1", "8L1", "7L1", "6L1", "5L1", "4L1", "3L5")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 35.0,
+"moves": ["waterpulse", "twister", "recover", "raindance"],
+"pokeball": "pokeball"
+}, {
+"gender": "F",
+"generation": 4.0,
+"level": 50.0,
+"moves": ["recover", "raindance", "icebeam", "hydropump"],
+"nature": "Bold",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 50.0,
+"moves": ["raindance", "recover", "hydropump", "icywind"],
+"nature": "Timid",
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 5.0,
+"level": 50.0,
+"moves": ["recover", "hydropump", "icebeam", "mirrorcoat"],
+"pokeball": "cherishball",
+"shiny": 1.0
+}, {
+"gender": "M",
+"generation": 5.0,
+"ivs": {
+"atk": 30.0,
+"def": 30.0,
+"hp": 30.0,
+"spa": 30.0,
+"spd": 30.0,
+"spe": 30.0
+},
+"level": 58.0,
+"moves": ["recover", "surf", "icebeam", "toxic"],
+"nature": "Lax",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"milotic"
 name = "Milotic"
 num = 350
-gen = 3
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

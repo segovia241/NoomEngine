@@ -25,19 +25,16 @@ abilities = Dictionary[String, ExtResource("1_43y4u")]({
 weight_kg = 82.0
 height_m = 2.0
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug", "Dragon")
 tags = PackedStringArray()
-base_species = "Flygon"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Vibrava"
 evos = PackedStringArray()
 evo_level = 45
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
 &"agility": PackedStringArray("9M"),
@@ -150,8 +147,26 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uturn": PackedStringArray("9M", "8M", "7M", "6M", "5M", "4M", "4S1"),
 &"vacuumwave": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 45.0,
+"moves": ["sandtomb", "crunch", "dragonbreath", "screech"],
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 50.0,
+"moves": ["dracometeor", "uturn", "earthquake", "dragonclaw"],
+"nature": "Naive",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"flygon"
 name = "Flygon"
 num = 330
-gen = 3
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

@@ -24,18 +24,15 @@ abilities = Dictionary[String, ExtResource("1_wm5x0")]({
 weight_kg = 6.5
 height_m = 0.2
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Terapagos"
 other_formes = PackedStringArray("Terapagos-Terastal", "Terapagos-Stellar")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 required_tera_type = "Stellar"
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("9L10"),
 &"aurasphere": PackedStringArray("9M"),
@@ -97,8 +94,32 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"withdraw": PackedStringArray("9L1"),
 &"zenheadbutt": PackedStringArray("9M", "9S0")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 9.0,
+"ivs": {
+"atk": 15.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 85.0,
+"moves": ["terastarstorm", "zenheadbutt", "earthpower", "waterpulse"],
+"nature": "Hardy"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"terapagos"
 name = "Terapagos"
 num = 1024
-gen = 9
+extra = {
+"formeOrder": ["Terapagos", "Terapagos-Terastal", "Terapagos-Stellar"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder", "requiredTeraType")

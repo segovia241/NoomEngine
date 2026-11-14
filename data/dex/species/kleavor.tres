@@ -29,21 +29,18 @@ abilities = Dictionary[String, ExtResource("1_ncii7")]({
 weight_kg = 89.0
 height_m = 1.8
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Kleavor"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Scyther"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Black Augurite"
 evo_condition = "in Legends: Arceus or Legends: Z-A"
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M"),
@@ -106,4 +103,8 @@ pending_callbacks = PackedStringArray()
 id = &"kleavor"
 name = "Kleavor"
 num = 900
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "evoCondition", "eggGroups")

@@ -32,14 +32,15 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Glaceon"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Eevee"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Ice Stone"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"aquatail": PackedStringArray("7T", "6T", "5T", "4T"),
@@ -129,8 +130,33 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M", "8M"),
 &"workup": PackedStringArray("8M", "7M", "5M")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 10.0,
+"moves": ["tailwhip", "tackle", "helpinghand", "sandattack"]
+}, {
+"generation": 6.0,
+"level": 10.0,
+"moves": ["celebrate", "tailwhip", "sandattack", "icywind"],
+"pokeball": "cherishball"
+}, {
+"gender": "F",
+"generation": 7.0,
+"level": 50.0,
+"moves": ["blizzard", "shadowball", "hail", "auroraveil"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"glaceon"
 name = "Glaceon"
 num = 471
-gen = 4
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

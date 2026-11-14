@@ -26,20 +26,16 @@ abilities = Dictionary[String, ExtResource("1_y6qys")]({
 weight_kg = 117.0
 height_m = 0.8
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying", "Field")
 tags = PackedStringArray()
-base_species = "Sirfetch’d"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Farfetch’d-Galar"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "Land 3 critical hits in 1 battle"
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"assurance": PackedStringArray("8M"),
 &"attract": PackedStringArray("8M"),
@@ -86,9 +82,32 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"throatchop": PackedStringArray("8M"),
 &"workup": PackedStringArray("8M")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["steadfast"],
+"gender": "M",
+"generation": 8.0,
+"ivs": {
+"atk": 31.0,
+"def": 31.0,
+"hp": 30.0,
+"spa": 30.0,
+"spd": 30.0,
+"spe": 31.0
+},
+"level": 80.0,
+"moves": ["meteorassault", "brutalswing", "furycutter", "detect"],
+"nature": "Brave",
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"sirfetchd"
 name = "Sirfetch’d"
 num = 865
-gen = 8
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups")

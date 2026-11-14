@@ -29,18 +29,12 @@ weight_kg = 6.6
 height_m = 0.5
 color = "Green"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Petilil"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Lilligant", "Lilligant-Hisui")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1", "7L1", "6L1", "5L1"),
 &"afteryou": PackedStringArray("9L27", "8L27", "7T", "7L44", "6T", "6L44", "5T", "5L44"),
@@ -105,7 +99,8 @@ pending_callbacks = PackedStringArray()
 id = &"petilil"
 name = "Petilil"
 num = 548
-gen = 5
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

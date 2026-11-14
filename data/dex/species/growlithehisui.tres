@@ -38,10 +38,9 @@ tags = PackedStringArray()
 base_species = "Growlithe"
 forme = "Hisui"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Arcanine-Hisui")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"bite": PackedStringArray("9L8", "9S0"),
@@ -98,11 +97,31 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M"),
 &"willowisp": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"isHidden": true,
+"ivs": {
+"atk": 31.0,
+"def": 20.0,
+"hp": 31.0,
+"spa": 20.0,
+"spd": 20.0,
+"spe": 31.0
+},
+"level": 15.0,
+"moves": ["flamewheel", "bite", "howl", "ember"],
+"nature": "Jolly",
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"growlithehisui"
 name = "Growlithe-Hisui"
 num = 58
-gen = 8
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

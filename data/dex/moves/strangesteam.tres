@@ -19,14 +19,17 @@ accuracy = 95
 pp = 10
 flags = PackedStringArray("protect", "mirror")
 secondaries = Array[ExtResource("3_ekd0e")]([SubResource("Resource_1btwn")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 175
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"strangesteam"
 name = "Strange Steam"
 num = 790
-gen = 8
+key_order = {
+"flags": PackedStringArray("protect", "mirror"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

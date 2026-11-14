@@ -28,19 +28,15 @@ abilities = Dictionary[String, ExtResource("1_cq3dl")]({
 weight_kg = 398.0
 height_m = 14.5
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Water 2")
 tags = PackedStringArray()
-base_species = "Wailord"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Wailmer"
 evos = PackedStringArray()
 evo_level = 40
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("8M", "8L44", "7L37", "6L37", "5L37", "4L37", "3L52", "3S0"),
 &"astonish": PackedStringArray("8L1", "7L16", "6L16", "5L17", "4L17", "3L23"),
@@ -111,9 +107,39 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("8M", "8L27", "7L13", "6L13", "5L14", "4M", "4L14", "3L19"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T", "5T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 3.0,
+"level": 25.0
+}, {
+"generation": 4.0,
+"level": 35.0
+}, {
+"generation": 5.0,
+"level": 30.0
+}, {
+"generation": 7.0,
+"level": 10.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 100.0,
+"moves": ["rest", "waterspout", "amnesia", "hydropump"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 50.0,
+"moves": ["waterpulse", "mist", "rest", "waterspout"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"wailord"
 name = "Wailord"
 num = 321
-gen = 3
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

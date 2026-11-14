@@ -1,20 +1,24 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dpqss4v7mliiw"]
+[gd_resource type="Resource" format=3 uid="uid://dpqss4v7mliiw"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_yg5fv"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_wnh48"]
+[ext_resource type="Script" uid="uid://6dfyqi6dvi4q" path="res://addons/nova_battle/dex/items/keeberry.gd" id="2_wnh48"]
 
 [resource]
 script = ExtResource("2_wnh48")
 is_berry = true
-fling = {
-"basePower": 10.0
-}
 natural_gift_power = 100
 natural_gift_type = "Fairy"
 item_user = PackedStringArray()
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onAfterMoveSecondary", "onEat")
+pending_callbacks = PackedStringArray()
 id = &"keeberry"
 name = "Kee Berry"
 num = 687
 gen = 6
+extra = {
+"spritenum": 593.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://db7kx8lvdnorq"]
+[gd_resource type="Resource" format=3 uid="uid://db7kx8lvdnorq"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_40upp"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_f8s8h"]
+[ext_resource type="Script" uid="uid://bjpj14li7pimy" path="res://addons/nova_battle/dex/items/quickpowder.gd" id="2_f8s8h"]
 
 [resource]
 script = ExtResource("2_f8s8h")
@@ -10,9 +10,13 @@ fling = {
 }
 item_user = PackedStringArray("Ditto")
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onModifySpe")
+pending_callbacks = PackedStringArray()
 id = &"quickpowder"
 name = "Quick Powder"
 num = 274
 gen = 4
 is_nonstandard = "Past"
+extra = {
+"spritenum": 374.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "itemUser", "num", "gen", "isNonstandard")

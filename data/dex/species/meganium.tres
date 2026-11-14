@@ -32,13 +32,14 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Monster", "Grass")
 tags = PackedStringArray()
-base_species = "Meganium"
 other_formes = PackedStringArray("Meganium-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Bayleef"
 evos = PackedStringArray()
 evo_level = 32
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("4T"),
 &"aromatherapy": PackedStringArray("7L60", "6L60", "5L60", "4L60"),
@@ -129,8 +130,25 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("7T", "6T", "5T", "4T"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 6.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["solarbeam", "sunnyday", "synthesis", "bodyslam"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"meganium"
 name = "Meganium"
 num = 154
-gen = 2
+extra = {
+"formeOrder": ["Meganium", "Meganium-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

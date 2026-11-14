@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://bt6s8tj3yrrhn"]
+[gd_resource type="Resource" format=3 uid="uid://bt6s8tj3yrrhn"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_au3pu"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_x6kqs"]
+[ext_resource type="Script" uid="uid://b4dhu63x2ydl3" path="res://addons/nova_battle/dex/abilities/aftermath.gd" id="2_x6kqs"]
 
 [resource]
 script = ExtResource("2_x6kqs")
@@ -10,8 +10,8 @@ flags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onDamagingHitOrder": 1
 })
-pending_callbacks = PackedStringArray("onDamagingHit")
+pending_callbacks = PackedStringArray()
 id = &"aftermath"
 name = "Aftermath"
 num = 106
-gen = 4
+raw_keys = PackedStringArray("onDamagingHitOrder", "flags", "name", "rating", "num")

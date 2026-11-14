@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://c1o42hc47sjy2"]
+[gd_resource type="Resource" format=3 uid="uid://c1o42hc47sjy2"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_1lth3"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_mshy2"]
+[ext_resource type="Script" uid="uid://onv1ista3j0g" path="res://addons/nova_battle/dex/items/lightball.gd" id="2_mshy2"]
 
 [resource]
 script = ExtResource("2_mshy2")
@@ -15,8 +15,15 @@ event_priorities = Dictionary[StringName, int]({
 &"onModifyAtkPriority": 1,
 &"onModifySpAPriority": 1
 })
-pending_callbacks = PackedStringArray("onModifyAtk", "onModifySpA")
+pending_callbacks = PackedStringArray()
 id = &"lightball"
 name = "Light Ball"
 num = 236
 gen = 2
+extra = {
+"spritenum": 251.0
+}
+key_order = {
+"fling": PackedStringArray("basePower", "status")
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onModifyAtkPriority", "onModifySpAPriority", "itemUser", "num", "gen")

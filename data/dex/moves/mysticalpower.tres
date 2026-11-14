@@ -21,14 +21,17 @@ accuracy = 90
 pp = 10
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_rcey0")]([SubResource("Resource_2j0u4")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 140
-max_move_power = 120
 pending_callbacks = PackedStringArray()
 id = &"mysticalpower"
 name = "Mystical Power"
 num = 832
-gen = 9
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "self")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

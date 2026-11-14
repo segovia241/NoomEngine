@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b8mk0xi5y8p0f"]
+[gd_resource type="Resource" format=3 uid="uid://b8mk0xi5y8p0f"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_m4bi4"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_fsj0d"]
+[ext_resource type="Script" uid="uid://b5tpe2lxlj4rf" path="res://addons/nova_battle/dex/moves/magneticflux.gd" id="2_fsj0d"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_s5pvg"]
 [ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="4_0ol68"]
 
@@ -20,11 +20,15 @@ multihit = PackedInt32Array()
 z_move_boosts = Dictionary[String, int]({
 "spd": 1
 })
-pending_callbacks = PackedStringArray("onHitSide")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"magneticflux"
 name = "Magnetic Flux"
 num = 602
-gen = 6
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"flags": PackedStringArray("snatch", "distance", "bypasssub", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

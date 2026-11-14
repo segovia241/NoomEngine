@@ -21,11 +21,15 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 z_move_effect = "clearnegativeboost"
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"acidarmor"
 name = "Acid Armor"
 num = 151
-gen = 1
 extra = {
-"ignoreImmunity": true
+"contestType": "Tough"
 }
+key_order = {
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "boosts", "target", "type", "zMove", "contestType")

@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://fvuexlaalxdy"]
+[gd_resource type="Resource" format=3 uid="uid://fvuexlaalxdy"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_76c3x"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_c8l5s"]
+[ext_resource type="Script" uid="uid://daou70yxutr1o" path="res://addons/nova_battle/dex/abilities/gluttony.gd" id="2_c8l5s"]
 
 [resource]
 script = ExtResource("2_c8l5s")
 rating = 1.5
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onDamage", "onStart")
+pending_callbacks = PackedStringArray()
 id = &"gluttony"
 name = "Gluttony"
 num = 82
-gen = 4
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

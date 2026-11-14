@@ -27,18 +27,12 @@ weight_kg = 0.3
 height_m = 0.2
 color = "White"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Fairy", "Amorphous")
 tags = PackedStringArray()
-base_species = "Milcery"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Alcremie")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9L30", "8L30"),
 &"aromatherapy": PackedStringArray("8L20"),
@@ -69,11 +63,22 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"tackle": PackedStringArray("9L1", "8L1"),
 &"terablast": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"isHidden": true,
+"level": 5.0,
+"moves": ["celebrate", "lastresort", "entrainment", "attract"],
+"nature": "Hardy",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"milcery"
 name = "Milcery"
 num = 868
-gen = 8
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

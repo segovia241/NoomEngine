@@ -24,18 +24,12 @@ abilities = Dictionary[String, ExtResource("1_x18yv")]({
 weight_kg = 0.6
 height_m = 0.2
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
-base_species = "Chingling"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Chimecho")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("9E", "7T"),
 &"astonish": PackedStringArray("9L7", "7L7", "6L7", "5L9", "4L9"),
@@ -121,7 +115,10 @@ pending_callbacks = PackedStringArray()
 id = &"chingling"
 name = "Chingling"
 num = 433
-gen = 4
 extra = {
 "canHatch": true
 }
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "canHatch")

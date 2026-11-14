@@ -26,27 +26,22 @@ weight_kg = 56.4
 height_m = 1.6
 color = "White"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
 base_species = "Gallade"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Gallade"
-battle_only = PackedStringArray("Gallade")
-is_mega = true
 required_item = "Galladite"
-required_items = PackedStringArray("Galladite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "UUBL"
 pending_callbacks = PackedStringArray()
 id = &"gallademega"
 name = "Gallade-Mega"
 num = 475
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

@@ -26,18 +26,12 @@ abilities = Dictionary[String, ExtResource("1_d06g0")]({
 weight_kg = 100.0
 height_m = 1.2
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Mineral")
 tags = PackedStringArray()
-base_species = "Cufant"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Copperajah")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M"),
 &"belch": PackedStringArray("9E", "8E"),
@@ -101,7 +95,8 @@ pending_callbacks = PackedStringArray()
 id = &"cufant"
 name = "Cufant"
 num = 878
-gen = 8
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

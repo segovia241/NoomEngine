@@ -27,27 +27,25 @@ abilities = Dictionary[String, ExtResource("1_ctslf")]({
 weight_kg = 24.0
 height_m = 0.3
 color = "Pink"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 2")
 tags = PackedStringArray()
 base_species = "Tatsugiri"
 forme = "Droopy-Mega"
 other_formes = PackedStringArray()
-changes_from = "Tatsugiri-Droopy"
-battle_only = PackedStringArray("Tatsugiri-Droopy")
-is_mega = true
 required_item = "Tatsugirinite"
-required_items = PackedStringArray("Tatsugirinite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"tatsugiridroopymega"
 name = "Tatsugiri-Droopy-Mega"
 num = 978
-gen = 9
 is_nonstandard = "Future"
 extra = {
-"canHatch": true
+"battleOnly": "Tatsugiri-Droopy"
 }
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "battleOnly")

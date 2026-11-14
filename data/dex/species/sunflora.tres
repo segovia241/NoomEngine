@@ -28,20 +28,17 @@ abilities = Dictionary[String, ExtResource("1_kl8qc")]({
 weight_kg = 8.5
 height_m = 0.8
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Sunflora"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Sunkern"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Sun Stone"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L7", "7L1", "7V", "6L1", "5L1", "4L1", "3L1"),
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
@@ -117,4 +114,8 @@ pending_callbacks = PackedStringArray()
 id = &"sunflora"
 name = "Sunflora"
 num = 192
-gen = 2
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

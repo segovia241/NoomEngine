@@ -20,14 +20,20 @@ base_power = 20
 pp = 10
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_q7q6l")]([SubResource("Resource_eksy8")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 90
 pending_callbacks = PackedStringArray()
 id = &"mudslap"
 name = "Mud-Slap"
 num = 189
-gen = 2
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

@@ -26,17 +26,14 @@ weight_kg = 125.0
 height_m = 1.5
 color = "Green"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Paradox")
-base_species = "Iron Leaves"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "RUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"agility": PackedStringArray("9M"),
@@ -96,8 +93,20 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("9L1"),
 &"xscissor": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 75.0,
+"moves": ["psyblade", "leafblade", "megahorn", "swordsdance"],
+"perfectIVs": 3.0
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"ironleaves"
 name = "Iron Leaves"
 num = 1010
-gen = 9
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

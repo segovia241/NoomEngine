@@ -28,18 +28,13 @@ abilities = Dictionary[String, ExtResource("1_a5i8y")]({
 weight_kg = 8.0
 height_m = 0.4
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Blipbug"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Dottler")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"infestation": PackedStringArray("8E"),
 &"recover": PackedStringArray("8E"),
@@ -51,8 +46,9 @@ pending_callbacks = PackedStringArray()
 id = &"blipbug"
 name = "Blipbug"
 num = 824
-gen = 8
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

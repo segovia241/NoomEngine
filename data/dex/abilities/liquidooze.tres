@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://cvma0fielqqfq"]
+[gd_resource type="Resource" format=3 uid="uid://cvma0fielqqfq"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_dpik1"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_uhkdd"]
+[ext_resource type="Script" uid="uid://detlmopbvotet" path="res://addons/nova_battle/dex/abilities/liquidooze.gd" id="2_uhkdd"]
 
 [resource]
 script = ExtResource("2_uhkdd")
 rating = 2.5
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onSourceTryHeal")
+pending_callbacks = PackedStringArray()
 id = &"liquidooze"
 name = "Liquid Ooze"
 num = 64
-gen = 3
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

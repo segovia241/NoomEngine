@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_1otdd")]({
 weight_kg = 12.0
 height_m = 0.3
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Rolycoly"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Carkol")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("9L20", "8L20"),
 &"attract": PackedStringArray("8M"),
@@ -89,7 +83,8 @@ pending_callbacks = PackedStringArray()
 id = &"rolycoly"
 name = "Rolycoly"
 num = 837
-gen = 8
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

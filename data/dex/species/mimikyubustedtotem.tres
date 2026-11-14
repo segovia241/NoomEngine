@@ -25,26 +25,24 @@ abilities = Dictionary[String, ExtResource("1_8f0o6")]({
 weight_kg = 2.8
 height_m = 0.4
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
 base_species = "Mimikyu"
 forme = "Busted-Totem"
 other_formes = PackedStringArray()
-changes_from = "Mimikyu-Totem"
-battle_only = PackedStringArray("Mimikyu-Totem")
 required_items = PackedStringArray()
 required_ability = "Disguise"
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"mimikyubustedtotem"
 name = "Mimikyu-Busted-Totem"
 num = 778
-gen = 7
 is_nonstandard = "Past"
 extra = {
-"canHatch": true
+"battleOnly": "Mimikyu-Totem"
 }
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredAbility", "battleOnly")

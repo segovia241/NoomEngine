@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_w4nlv")]({
 weight_kg = 55.0
 height_m = 1.6
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 3")
 tags = PackedStringArray()
-base_species = "Tentacruel"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Tentacool"
 evos = PackedStringArray()
 evo_level = 30
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("9L1", "8L1", "8V", "7L1", "7V", "6L1", "5L12", "4L12", "3L19"),
 &"acidarmor": PackedStringArray("9L34", "8L34"),
@@ -138,8 +135,31 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wrap": PackedStringArray("9L1", "8L1", "8V", "7L19", "7V", "6L19", "5L22", "4L22", "3L30"),
 &"wringout": PackedStringArray("7L1", "6L1", "5L61", "4L55")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 20.0
+}, {
+"generation": 2.0,
+"level": 20.0
+}, {
+"generation": 3.0,
+"level": 20.0
+}, {
+"generation": 4.0,
+"level": 15.0
+}, {
+"generation": 6.0,
+"level": 21.0,
+"maxEggMoves": 1.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"tentacruel"
 name = "Tentacruel"
 num = 73
-gen = 1
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

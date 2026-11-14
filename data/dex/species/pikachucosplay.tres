@@ -25,18 +25,14 @@ weight_kg = 6.0
 height_m = 0.4
 color = "Yellow"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("True Past")
 base_species = "Pikachu"
 forme = "Cosplay"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("6L45"),
 &"attract": PackedStringArray("6M"),
@@ -93,9 +89,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"voltswitch": PackedStringArray("6M"),
 &"wildcharge": PackedStringArray("6M", "6L50")
 })
+learnset_data = {
+"eventData": [{
+"generation": 6.0,
+"level": 20.0,
+"moves": ["quickattack", "electroball", "thunderwave", "thundershock"],
+"perfectIVs": 3.0,
+"pokeball": "pokeball"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"pikachucosplay"
 name = "Pikachu-Cosplay"
 num = 25
 gen = 6
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "gen")

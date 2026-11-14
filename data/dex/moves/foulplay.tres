@@ -16,13 +16,15 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 175
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"foulplay"
 name = "Foul Play"
 num = 492
-gen = 5
 extra = {
+"contestType": "Clever",
 "overrideOffensivePokemon": "target"
 }
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "overrideOffensivePokemon", "target", "type", "contestType")

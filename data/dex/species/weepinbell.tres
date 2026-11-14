@@ -27,20 +27,14 @@ abilities = Dictionary[String, ExtResource("1_4ldjg")]({
 weight_kg = 6.4
 height_m = 1.0
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Weepinbell"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Bellsprout"
 evos = PackedStringArray("Victreebel")
 evo_level = 21
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("9L24", "8V", "7L24", "7V", "6L23", "5L23", "4L23", "3L24"),
 &"acidspray": PackedStringArray("9M"),
@@ -122,8 +116,26 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wrap": PackedStringArray("9L1", "8V", "7L1", "7V", "6L1", "5L1", "4L1", "3L1"),
 &"wringout": PackedStringArray("7L58", "6L47", "5L47", "4L47")
 })
+learnset_data = {
+"encounters": [{
+"generation": 2.0,
+"level": 12.0
+}, {
+"generation": 4.0,
+"level": 10.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 32.0,
+"moves": ["morningsun", "magicalleaf", "sludgebomb", "sweetscent"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"weepinbell"
 name = "Weepinbell"
 num = 70
-gen = 1
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

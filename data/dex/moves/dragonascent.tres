@@ -24,10 +24,15 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 190
-max_move_power = 140
 pending_callbacks = PackedStringArray()
 id = &"dragonascent"
 name = "Dragon Ascent"
 num = 620
-gen = 6
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "distance"),
+"self.boosts": PackedStringArray("def", "spd")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "target", "type", "contestType")

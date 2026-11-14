@@ -25,11 +25,16 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 z_move_effect = "clearnegativeboost"
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"shellsmash"
 name = "Shell Smash"
 num = 504
-gen = 5
 extra = {
-"ignoreImmunity": true
+"contestType": "Tough"
 }
+key_order = {
+"boosts": PackedStringArray("def", "spd", "atk", "spa", "spe"),
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "boosts", "target", "type", "zMove", "contestType")

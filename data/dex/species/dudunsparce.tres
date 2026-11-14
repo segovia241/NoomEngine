@@ -28,21 +28,18 @@ abilities = Dictionary[String, ExtResource("1_ligf0")]({
 weight_kg = 39.2
 height_m = 3.6
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Dudunsparce"
 base_forme = "Two-Segment"
 other_formes = PackedStringArray("Dudunsparce-Three-Segment")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Dunsparce"
 evos = PackedStringArray()
 evo_type = "levelMove"
 evo_move = "Hyper Drill"
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"airslash": PackedStringArray("9M"),
@@ -135,4 +132,11 @@ pending_callbacks = PackedStringArray()
 id = &"dudunsparce"
 name = "Dudunsparce"
 num = 982
-gen = 9
+extra = {
+"formeOrder": ["Dudunsparce", "Dudunsparce-Three-Segment"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoMove", "otherFormes", "formeOrder", "eggGroups")

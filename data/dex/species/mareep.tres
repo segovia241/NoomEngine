@@ -26,18 +26,12 @@ abilities = Dictionary[String, ExtResource("1_7k3k1")]({
 weight_kg = 7.8
 height_m = 0.6
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster", "Field")
 tags = PackedStringArray()
-base_species = "Mareep"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Flaaffy")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("9E", "7T", "7E", "6T", "6E", "5T", "5E"),
 &"agility": PackedStringArray("9M", "9E", "7E", "6E", "5E"),
@@ -112,11 +106,36 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M", "7M", "6M", "5M"),
 &"zapcannon": PackedStringArray("7V")
 })
+learnset_data = {
+"eventData": [{
+"gender": "F",
+"generation": 3.0,
+"level": 37.0,
+"moves": ["thunder", "thundershock", "thunderwave", "cottonspore"],
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["tackle", "growl", "thundershock"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 17.0,
+"moves": ["healbell", "thundershock", "thunderwave", "bodyslam"]
+}, {
+"generation": 6.0,
+"level": 10.0,
+"moves": ["holdback", "tackle", "thunderwave", "thundershock"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"mareep"
 name = "Mareep"
 num = 179
-gen = 2
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

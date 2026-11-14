@@ -25,18 +25,14 @@ weight_kg = 215.0
 height_m = 3.0
 color = "Blue"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Xerneas"
 base_forme = "Active"
 other_formes = PackedStringArray("Xerneas-Neutral")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "AG"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aromatherapy": PackedStringArray("8L25", "7L1", "6L1", "6S1"),
 &"aurorabeam": PackedStringArray("8L10", "7L10", "6L10"),
@@ -108,9 +104,54 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("8M", "7T", "6T"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 6.0,
+"level": 50.0,
+"moves": ["gravity", "geomancy", "moonblast", "megahorn"]
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["geomancy", "moonblast", "aromatherapy", "focusblast"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["geomancy", "hornleech", "nightslash", "moonblast"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["geomancy", "hornleech", "nightslash", "moonblast"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 100.0,
+"moves": ["geomancy", "focusblast", "grassknot", "moonblast"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["ingrain", "dazzlinggleam", "moonblast", "hornleech"],
+"shiny": 1.0
+}, {
+"generation": 9.0,
+"level": 75.0,
+"moves": ["megahorn", "moonblast", "hornleech", "geomancy"],
+"source": "gen9legends"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"xerneas"
 name = "Xerneas"
 num = 716
-gen = 6
 is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Xerneas-Neutral", "Xerneas"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags", "otherFormes", "formeOrder")

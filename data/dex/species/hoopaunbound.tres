@@ -26,21 +26,25 @@ weight_kg = 490.0
 height_m = 6.5
 color = "Purple"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Mythical")
+tags = PackedStringArray()
 base_species = "Hoopa"
 forme = "Unbound"
 other_formes = PackedStringArray()
 changes_from = "Hoopa"
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "UUBL"
+doubles_tier = "DUU"
+nat_dex_tier = "UUBL"
+learnset_data = {
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"hoopaunbound"
 name = "Hoopa-Unbound"
 num = 720
-gen = 6
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")

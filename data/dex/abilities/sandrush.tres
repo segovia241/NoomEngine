@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://byblpvngaxk74"]
+[gd_resource type="Resource" format=3 uid="uid://byblpvngaxk74"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0m71y"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_imq7o"]
+[ext_resource type="Script" uid="uid://ql73jjhbfdhq" path="res://addons/nova_battle/dex/abilities/sandrush.gd" id="2_imq7o"]
 
 [resource]
 script = ExtResource("2_imq7o")
 rating = 3.0
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onImmunity", "onModifySpe")
+pending_callbacks = PackedStringArray()
 id = &"sandrush"
 name = "Sand Rush"
 num = 146
-gen = 5
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

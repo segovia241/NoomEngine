@@ -33,13 +33,13 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Water 3")
 tags = PackedStringArray()
-base_species = "Armaldo"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Anorith"
 evos = PackedStringArray()
 evo_level = 40
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"ancientpower": PackedStringArray("8L16", "7L21", "6L21", "5L31", "4T", "4L31", "3L37"),
@@ -125,5 +125,10 @@ pending_callbacks = PackedStringArray()
 id = &"armaldo"
 name = "Armaldo"
 num = 348
-gen = 3
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

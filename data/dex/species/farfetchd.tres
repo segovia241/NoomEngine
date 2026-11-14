@@ -29,17 +29,13 @@ abilities = Dictionary[String, ExtResource("1_p10sw")]({
 weight_kg = 15.0
 height_m = 0.8
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying", "Field")
 tags = PackedStringArray()
-base_species = "Farfetch’d"
 other_formes = PackedStringArray("Farfetch’d-Galar")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M", "7M", "7L37", "6M", "6L37", "5M", "5L37"),
 &"aerialace": PackedStringArray("8L20", "7M", "7L9", "6M", "6L9", "5M", "5L13", "4M", "4L13", "3M", "3S1"),
@@ -139,12 +135,48 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "7M", "5M"),
 &"yawn": PackedStringArray("3S0")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 3.0
+}, {
+"abilities": ["keeneye"],
+"gender": "M",
+"generation": 3.0,
+"ivs": {
+"atk": 25.0,
+"def": 21.0,
+"hp": 20.0,
+"spa": 24.0,
+"spd": 15.0,
+"spe": 20.0
+},
+"level": 3.0,
+"nature": "Adamant",
+"pokeball": "pokeball"
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 5.0,
+"moves": ["yawn", "wish"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 36.0,
+"moves": ["batonpass", "slash", "swordsdance", "aerialace"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"farfetchd"
 name = "Farfetch’d"
 num = 83
-gen = 1
 is_nonstandard = "Past"
 extra = {
-"canHatch": true
+"formeOrder": ["Farfetch’d", "Farfetch’d-Galar"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

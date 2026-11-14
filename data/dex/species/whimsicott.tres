@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_tykfs")]({
 weight_kg = 6.6
 height_m = 0.7
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Fairy", "Grass")
 tags = PackedStringArray()
-base_species = "Whimsicott"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Cottonee"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Sun Stone"
+tier = "ZU"
+doubles_tier = "DOU"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M"),
@@ -114,8 +111,26 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uturn": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"worryseed": PackedStringArray("7T", "6T", "5T")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["prankster"],
+"gender": "F",
+"generation": 5.0,
+"ivs": {
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["swagger", "gigadrain", "beatup", "helpinghand"],
+"nature": "Timid",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"whimsicott"
 name = "Whimsicott"
 num = 547
-gen = 5
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

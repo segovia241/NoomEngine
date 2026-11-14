@@ -35,14 +35,14 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Flying", "Fairy")
 tags = PackedStringArray()
-base_species = "Togekiss"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Togetic"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Shiny Stone"
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
 &"afteryou": PackedStringArray("8L1", "7T", "7L1", "6T", "6L1"),
@@ -159,9 +159,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("8L1"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 10.0,
+"moves": ["extremespeed", "aurasphere", "airslash", "present"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"togekiss"
 name = "Togekiss"
 num = 468
-gen = 4
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

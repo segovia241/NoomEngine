@@ -35,3 +35,8 @@ hp_dvs = Dictionary[String, int]({
 })
 id = &"ground"
 name = "Ground"
+key_order = {
+"HPivs": PackedStringArray("spa", "spd"),
+"damageTaken": PackedStringArray("sandstorm", "Bug", "Dark", "Dragon", "Electric", "Fairy", "Fighting", "Fire", "Flying", "Ghost", "Grass", "Ground", "Ice", "Normal", "Poison", "Psychic", "Rock", "Steel", "Stellar", "Water")
+}
+raw_keys = PackedStringArray("damageTaken", "HPivs", "HPdvs")

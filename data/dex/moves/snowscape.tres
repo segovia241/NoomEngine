@@ -22,7 +22,4 @@ pending_callbacks = PackedStringArray()
 id = &"snowscape"
 name = "Snowscape"
 num = 883
-gen = 9
-extra = {
-"ignoreImmunity": true
-}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "weather", "target", "type")

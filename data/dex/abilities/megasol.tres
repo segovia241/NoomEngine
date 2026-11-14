@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dw8vfdyrsu70v"]
+[gd_resource type="Resource" format=3 uid="uid://dw8vfdyrsu70v"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_rqwdu"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_d86c6"]
+[ext_resource type="Script" uid="uid://cwmrauvpva0mp" path="res://addons/nova_battle/dex/abilities/megasol.gd" id="2_d86c6"]
 
 [resource]
 script = ExtResource("2_d86c6")
@@ -10,9 +10,9 @@ flags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onWeatherModifyDamagePriority": 1
 })
-pending_callbacks = PackedStringArray("onWeatherModifyDamage")
+pending_callbacks = PackedStringArray()
 id = &"megasol"
 name = "Mega Sol"
 num = 315
-gen = 9
 is_nonstandard = "Future"
+raw_keys = PackedStringArray("isNonstandard", "onWeatherModifyDamagePriority", "flags", "name", "rating", "num")

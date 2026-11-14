@@ -17,14 +17,17 @@ category = "Special"
 base_power = 100
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_t6mio")]([SubResource("Resource_a7mqn")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 180
-max_move_power = 90
 pending_callbacks = PackedStringArray()
 id = &"malignantchain"
 name = "Malignant Chain"
 num = 919
-gen = 9
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

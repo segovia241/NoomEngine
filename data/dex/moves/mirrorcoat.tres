@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://d26qreh5n65v5"]
+[gd_resource type="Resource" format=3 uid="uid://d26qreh5n65v5"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4jnas"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_hnwvf"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_vs4yc"]
+[ext_resource type="Script" uid="uid://ds6mc4iexenfd" path="res://addons/nova_battle/dex/moves/mirrorcoat.gd" id="3_vs4yc"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_d485f"]
 [ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="5_nho5r"]
 
@@ -13,7 +13,8 @@ no_copy = true
 event_priorities = Dictionary[StringName, int]({
 &"onRedirectTargetPriority": -1
 })
-pending_callbacks = PackedStringArray("onDamagingHit", "onRedirectTarget", "onStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "noCopy", "onRedirectTargetPriority")
 
 [resource]
 script = ExtResource("3_vs4yc")
@@ -28,10 +29,15 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 condition = SubResource("Resource_82cf0")
-z_move_power = 100
-max_move_power = 100
-pending_callbacks = PackedStringArray("beforeTurnCallback", "damageCallback", "onTry")
+pending_callbacks = PackedStringArray()
 id = &"mirrorcoat"
 name = "Mirror Coat"
 num = 243
-gen = 2
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"condition": PackedStringArray("duration", "noCopy", "onRedirectTargetPriority"),
+"flags": PackedStringArray("protect", "failmefirst", "noassist")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "condition", "target", "type", "contestType")

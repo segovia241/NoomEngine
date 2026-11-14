@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dn2agljw6oi8y"]
+[gd_resource type="Resource" format=3 uid="uid://dn2agljw6oi8y"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_w4b3s"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_njkh7"]
+[ext_resource type="Script" uid="uid://58ih1lcxqvcw" path="res://addons/nova_battle/dex/items/eviolite.gd" id="2_njkh7"]
 
 [resource]
 script = ExtResource("2_njkh7")
@@ -14,8 +14,12 @@ event_priorities = Dictionary[StringName, int]({
 &"onModifyDefPriority": 2,
 &"onModifySpDPriority": 2
 })
-pending_callbacks = PackedStringArray("onModifyDef", "onModifySpD")
+pending_callbacks = PackedStringArray()
 id = &"eviolite"
 name = "Eviolite"
 num = 538
 gen = 5
+extra = {
+"spritenum": 130.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onModifyDefPriority", "onModifySpDPriority", "num", "gen")

@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cg4fte6dp0vfd"]
+[gd_resource type="Resource" format=3 uid="uid://cg4fte6dp0vfd"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_3tq3v"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_7k1sf"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_tx36j"]
+[ext_resource type="Script" uid="uid://cnjnfv6c0esyo" path="res://addons/nova_battle/dex/moves/rollout.gd" id="3_tx36j"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_gs6so"]
 [ext_resource type="Resource" uid="uid://bbjyng05ygfyt" path="res://data/dex/types/rock.tres" id="5_hgplk"]
 
@@ -12,7 +12,8 @@ duration = 1
 event_constants = Dictionary[StringName, Variant]({
 &"onLockMove": "rollout"
 })
-pending_callbacks = PackedStringArray("onResidual", "onStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onLockMove")
 
 [resource]
 script = ExtResource("3_tx36j")
@@ -27,10 +28,15 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 condition = SubResource("Resource_dnfyb")
-z_move_power = 100
-max_move_power = 90
-pending_callbacks = PackedStringArray("basePowerCallback", "onAfterMove", "onModifyMove")
+pending_callbacks = PackedStringArray()
 id = &"rollout"
 name = "Rollout"
 num = 205
-gen = 2
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onLockMove"),
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "failinstruct", "noparentalbond")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "condition", "target", "type", "contestType")

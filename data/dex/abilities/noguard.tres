@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dayl0lyx2svgu"]
+[gd_resource type="Resource" format=3 uid="uid://dayl0lyx2svgu"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_57l7v"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_j2am5"]
+[ext_resource type="Script" uid="uid://cswhoaxk3w5kp" path="res://addons/nova_battle/dex/abilities/noguard.gd" id="2_j2am5"]
 
 [resource]
 script = ExtResource("2_j2am5")
@@ -10,8 +10,8 @@ flags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onAnyInvulnerabilityPriority": 1
 })
-pending_callbacks = PackedStringArray("onAnyAccuracy", "onAnyInvulnerability")
+pending_callbacks = PackedStringArray()
 id = &"noguard"
 name = "No Guard"
 num = 99
-gen = 4
+raw_keys = PackedStringArray("onAnyInvulnerabilityPriority", "flags", "name", "rating", "num")

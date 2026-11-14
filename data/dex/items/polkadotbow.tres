@@ -1,15 +1,19 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://brictdprvyf7e"]
+[gd_resource type="Resource" format=3 uid="uid://brictdprvyf7e"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_g0w0i"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_dh53s"]
+[ext_resource type="Script" uid="uid://xw50tyiue7qa" path="res://addons/nova_battle/dex/items/polkadotbow.gd" id="2_dh53s"]
 
 [resource]
 script = ExtResource("2_dh53s")
 item_user = PackedStringArray()
 tags = PackedStringArray("True Past")
-pending_callbacks = PackedStringArray("onBasePower")
+pending_callbacks = PackedStringArray()
 id = &"polkadotbow"
 name = "Polkadot Bow"
 num = 251
 gen = 2
 is_nonstandard = "Past"
+extra = {
+"spritenum": 444.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "num", "gen", "tags", "isNonstandard")

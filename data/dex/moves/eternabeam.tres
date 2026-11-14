@@ -21,11 +21,12 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 200
-max_move_power = 150
 pending_callbacks = PackedStringArray()
 id = &"eternabeam"
 name = "Eternabeam"
 num = 795
-gen = 8
 is_nonstandard = "Past"
+key_order = {
+"flags": PackedStringArray("recharge", "protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "self", "target", "type")

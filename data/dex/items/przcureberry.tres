@@ -1,21 +1,25 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dx0ogu41ob85e"]
+[gd_resource type="Resource" format=3 uid="uid://dx0ogu41ob85e"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_s4nrt"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_jdfbf"]
+[ext_resource type="Script" uid="uid://b5wm6ghl2m5jl" path="res://addons/nova_battle/dex/items/przcureberry.gd" id="2_jdfbf"]
 
 [resource]
 script = ExtResource("2_jdfbf")
 is_berry = true
-fling = {
-"basePower": 10.0
-}
 natural_gift_power = 80
 natural_gift_type = "Fire"
 item_user = PackedStringArray()
 tags = PackedStringArray("True Past")
-pending_callbacks = PackedStringArray("onEat", "onUpdate")
+pending_callbacks = PackedStringArray()
 id = &"przcureberry"
 name = "PRZ Cure Berry"
 num = 149
 gen = 2
 is_nonstandard = "Past"
+extra = {
+"spritenum": 63.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen", "tags", "isNonstandard")

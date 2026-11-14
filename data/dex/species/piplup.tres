@@ -32,12 +32,10 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Water 1", "Field")
 tags = PackedStringArray()
-base_species = "Piplup"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Prinplup")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
 &"agility": PackedStringArray("9M", "7E", "6E", "5E", "4E"),
@@ -126,11 +124,57 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("7M"),
 &"yawn": PackedStringArray("9E", "7E", "6E", "5E", "4E")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 10.0,
+"moves": ["pound", "growl", "bubble"]
+}, {
+"generation": 5.0,
+"level": 15.0,
+"moves": ["hydropump", "featherdance", "watersport", "peck"],
+"pokeball": "cherishball",
+"shiny": 1.0
+}, {
+"gender": "M",
+"generation": 5.0,
+"level": 15.0,
+"moves": ["sing", "round", "featherdance", "peck"],
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 10.0,
+"moves": ["pound", "growl", "bubble", "featherdance"]
+}, {
+"generation": 6.0,
+"level": 7.0,
+"moves": ["pound", "growl", "return"],
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 7.0,
+"level": 30.0,
+"moves": ["hydropump", "bubblebeam", "whirlpool", "drillpeck"],
+"nature": "Hardy",
+"pokeball": "pokeball"
+}, {
+"generation": 9.0,
+"level": 1.0,
+"moves": ["pound"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"piplup"
 name = "Piplup"
 num = 393
-gen = 4
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

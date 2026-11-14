@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://bt323aywb062w"]
+[gd_resource type="Resource" format=3 uid="uid://bt323aywb062w"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_jxbrp"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_ey7t1"]
+[ext_resource type="Script" uid="uid://ctbs1wugqs3q3" path="res://addons/nova_battle/dex/abilities/sandspit.gd" id="2_ey7t1"]
 
 [resource]
 script = ExtResource("2_ey7t1")
 rating = 1.0
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onDamagingHit")
+pending_callbacks = PackedStringArray()
 id = &"sandspit"
 name = "Sand Spit"
 num = 245
-gen = 8
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

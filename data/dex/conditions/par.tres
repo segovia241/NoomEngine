@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleCondition" format=3 uid="uid://dosg00c5xiimj"]
+[gd_resource type="Resource" format=3 uid="uid://dosg00c5xiimj"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_fpxmy"]
-[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_dq2g3"]
+[ext_resource type="Script" uid="uid://bjvysfeldye2k" path="res://addons/nova_battle/dex/conditions/par.gd" id="2_dq2g3"]
 
 [resource]
 script = ExtResource("2_dq2g3")
@@ -10,6 +10,7 @@ event_priorities = Dictionary[StringName, int]({
 &"onBeforeMovePriority": 1,
 &"onModifySpePriority": -101
 })
-pending_callbacks = PackedStringArray("onBeforeMove", "onModifySpe", "onStart")
+pending_callbacks = PackedStringArray()
 id = &"par"
 name = "par"
+raw_keys = PackedStringArray("name", "effectType", "onModifySpePriority", "onBeforeMovePriority")

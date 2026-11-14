@@ -29,20 +29,16 @@ abilities = Dictionary[String, ExtResource("1_dt74v")]({
 weight_kg = 120.0
 height_m = 1.9
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster", "Field")
 tags = PackedStringArray()
-base_species = "Rhydon"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Rhyhorn"
 evos = PackedStringArray("Rhyperior")
 evo_level = 42
-nfe = true
+tier = "PU"
+doubles_tier = "NFE"
+nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("4T"),
 &"aquatail": PackedStringArray("7T", "6T", "5T", "4T"),
@@ -179,8 +175,32 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("8M", "4M"),
 &"zapcannon": PackedStringArray("7V")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 15.0
+}, {
+"generation": 2.0,
+"level": 10.0
+}, {
+"generation": 4.0,
+"level": 41.0
+}, {
+"generation": 6.0,
+"level": 30.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 46.0,
+"moves": ["helpinghand", "megahorn", "scaryface", "earthquake"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"rhydon"
 name = "Rhydon"
 num = 112
-gen = 1
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://o11ap5l7odk6"]
+[gd_resource type="Resource" format=3 uid="uid://o11ap5l7odk6"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_w2fki"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_q1fky"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_jmh7q"]
+[ext_resource type="Script" uid="uid://4ln4uaqf2nod" path="res://addons/nova_battle/dex/moves/skydrop.gd" id="3_jmh7q"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_e0e6c"]
 [ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="5_rcdou"]
 
@@ -14,7 +14,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onFoeTrapPokemonPriority": -15,
 &"onRedirectTargetPriority": 99
 })
-pending_callbacks = PackedStringArray("onAnyBasePower", "onAnyDragOut", "onAnyInvulnerability", "onFaint", "onFoeBeforeMove", "onFoeTrapPokemon", "onRedirectTarget")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onFoeTrapPokemonPriority", "onFoeBeforeMovePriority", "onRedirectTargetPriority")
 
 [resource]
 script = ExtResource("3_jmh7q")
@@ -29,14 +30,17 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 condition = SubResource("Resource_5dcnq")
-z_move_power = 120
-max_move_power = 110
-pending_callbacks = PackedStringArray("onHit", "onModifyMove", "onMoveFail", "onTry", "onTryHit")
+pending_callbacks = PackedStringArray()
 id = &"skydrop"
 name = "Sky Drop"
 num = 507
-gen = 5
 is_nonstandard = "Past"
 extra = {
+"contestType": "Tough",
 "tracksTarget": true
 }
+key_order = {
+"condition": PackedStringArray("duration", "onFoeTrapPokemonPriority", "onFoeBeforeMovePriority", "onRedirectTargetPriority"),
+"flags": PackedStringArray("contact", "charge", "protect", "mirror", "gravity", "distance", "metronome", "nosleeptalk", "noassist", "failinstruct")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "tracksTarget", "condition", "target", "type", "contestType")

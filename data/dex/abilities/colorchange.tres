@@ -1,13 +1,13 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://bhgoxt0s2swwd"]
+[gd_resource type="Resource" format=3 uid="uid://bhgoxt0s2swwd"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_jd8tt"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_227wx"]
+[ext_resource type="Script" uid="uid://c3l1thw2f2v5j" path="res://addons/nova_battle/dex/abilities/colorchange.gd" id="2_227wx"]
 
 [resource]
 script = ExtResource("2_227wx")
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onAfterMoveSecondary")
+pending_callbacks = PackedStringArray()
 id = &"colorchange"
 name = "Color Change"
 num = 16
-gen = 3
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dfe0jflcgpf2b"]
+[gd_resource type="Resource" format=3 uid="uid://dfe0jflcgpf2b"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_dqnlu"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_2pap5"]
+[ext_resource type="Script" uid="uid://c2k23ald1w474" path="res://addons/nova_battle/dex/items/stickybarb.gd" id="2_2pap5"]
 
 [resource]
 script = ExtResource("2_2pap5")
@@ -14,8 +14,12 @@ event_priorities = Dictionary[StringName, int]({
 &"onResidualOrder": 28,
 &"onResidualSubOrder": 3
 })
-pending_callbacks = PackedStringArray("onHit", "onResidual")
+pending_callbacks = PackedStringArray()
 id = &"stickybarb"
 name = "Sticky Barb"
 num = 288
 gen = 4
+extra = {
+"spritenum": 476.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onResidualOrder", "onResidualSubOrder", "num", "gen")

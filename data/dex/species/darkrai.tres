@@ -25,17 +25,14 @@ weight_kg = 50.5
 height_m = 1.5
 color = "Black"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Mythical")
-base_species = "Darkrai"
 other_formes = PackedStringArray("Darkrai-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "OU"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
 &"blizzard": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
@@ -134,8 +131,74 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("7T", "6T", "5T"),
 &"xscissor": PackedStringArray("9M", "7M", "6M", "5M", "4M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 4.0,
+"level": 40.0,
+"moves": ["quickattack", "hypnosis", "pursuit", "nightmare"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["roaroftime", "spacialrend", "nightmare", "hypnosis"],
+"pokeball": "cherishball"
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["darkvoid", "darkpulse", "shadowball", "doubleteam"],
+"pokeball": "pokeball"
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["hypnosis", "feintattack", "nightmare", "doubleteam"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 50.0,
+"moves": ["darkvoid", "ominouswind", "feintattack", "nightmare"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["darkvoid", "darkpulse", "phantomforce", "dreameater"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["darkvoid", "ominouswind", "nightmare", "feintattack"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 50.0,
+"moves": ["darkvoid", "feintattack", "nightmare", "ominouswind"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 50.0,
+"moves": ["hypnosis", "suckerpunch", "foulplay", "doubleteam"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["hex", "darkpulse", "psychic", "darkvoid"],
+"source": "gen8legends"
+}, {
+"generation": 9.0,
+"level": 50.0,
+"moves": ["darkpulse", "shadowball", "hypnosis", "dreameater"],
+"pokeball": "cherishball"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"darkrai"
 name = "Darkrai"
 num = 491
-gen = 4
+extra = {
+"formeOrder": ["Darkrai", "Darkrai-Mega"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

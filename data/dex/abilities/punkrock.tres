@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dwtxhuiawp3v5"]
+[gd_resource type="Resource" format=3 uid="uid://dwtxhuiawp3v5"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_6gkco"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_vvo7x"]
+[ext_resource type="Script" uid="uid://combi11gl0xq8" path="res://addons/nova_battle/dex/abilities/punkrock.gd" id="2_vvo7x"]
 
 [resource]
 script = ExtResource("2_vvo7x")
@@ -10,8 +10,8 @@ flags = PackedStringArray("breakable")
 event_priorities = Dictionary[StringName, int]({
 &"onBasePowerPriority": 7
 })
-pending_callbacks = PackedStringArray("onBasePower", "onSourceModifyDamage")
+pending_callbacks = PackedStringArray()
 id = &"punkrock"
 name = "Punk Rock"
 num = 244
-gen = 8
+raw_keys = PackedStringArray("onBasePowerPriority", "flags", "name", "rating", "num")

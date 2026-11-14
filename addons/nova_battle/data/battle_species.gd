@@ -28,10 +28,6 @@ extends BattleEventEffect
 @export var other_formes: PackedStringArray = PackedStringArray()
 ## Forma de combate de la que proviene (Megas, Primal...).
 @export var changes_from: String = ""
-## Forma(s) solo de combate a las que vuelve al terminar.
-@export var battle_only: PackedStringArray = PackedStringArray()
-@export var is_mega: bool = false
-@export var is_primal: bool = false
 @export var required_item: String = ""
 @export var required_items: PackedStringArray = PackedStringArray()
 @export var required_ability: String = ""
@@ -49,13 +45,34 @@ extends BattleEventEffect
 @export var evo_item: String = ""
 @export var evo_move: String = ""
 @export var evo_condition: String = ""
-## true si no es la etapa final.
-@export var nfe: bool = false
+
+@export_group("Formatos")
+## Tier de Showdown (OU, UU, Uber...), de formats-data.ts.
+@export var tier: String = ""
+@export var doubles_tier: String = ""
+@export var nat_dex_tier: String = ""
 
 @export_group("Movimientos")
 ## Movimiento (id) -> fuentes de Showdown: "9L12" (nivel 12 en gen 9), "9M" (MT),
 ## "9E" (huevo), "9T" (tutor), "9S0" (evento)... Vacío en formas que heredan el de su base.
 @export var learnset: Dictionary[StringName, PackedStringArray] = {}
+## Resto de learnsets.ts (eventData, encounters, eventOnly).
+@export var learnset_data: Dictionary = {}
+
+
+## Especie de la que salen los datos que esta forma no define: las formas cosméticas
+## (Minior-Orange, Vivillon-Marine...) solo guardan nombre y forma, y heredan tipos, stats y
+## habilidades de su especie base (como hace Showdown en DexSpecies.getByID).
+func resolved() -> BattleSpecies:
+	if raw_keys.is_empty() or raw_keys.has("baseStats"):
+		return self
+	for parent_name in [base_species, changes_from]:
+		if parent_name.is_empty() or parent_name == name:
+			continue
+		var parent: BattleSpecies = BattleDex.get_species(parent_name)
+		if parent != null and parent != self:
+			return parent.resolved()
+	return self
 
 
 func get_type_names() -> Array[String]:
@@ -68,8 +85,9 @@ func get_type_names() -> Array[String]:
 
 func get_base_stat_total() -> int:
 	var total: int = 0
+	var stats := resolved().base_stats
 	for s in BattleUtils.STAT_IDS:
-		total += int(base_stats.get(s, 0))
+		total += int(stats.get(s, 0))
 	return total
 
 

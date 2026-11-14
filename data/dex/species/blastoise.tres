@@ -32,14 +32,15 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Monster", "Water 1")
 tags = PackedStringArray()
-base_species = "Blastoise"
 other_formes = PackedStringArray("Blastoise-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Cannonade"
 prevo = "Wartortle"
 evos = PackedStringArray()
 evo_level = 36
+tier = "RUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquajet": PackedStringArray("8V"),
 &"aquatail": PackedStringArray("9L30", "8L30", "7T", "7L33", "6T", "6L32", "5T", "5L32", "4T", "4L32"),
@@ -155,8 +156,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "7M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 70.0,
+"moves": ["protect", "raindance", "skullbash", "hydropump"],
+"pokeball": "pokeball"
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 100.0,
+"moves": ["hydropump", "hydrocannon", "irondefense", "waterpledge"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"blastoise"
 name = "Blastoise"
 num = 9
-gen = 1
+extra = {
+"formeOrder": ["Blastoise", "Blastoise-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder", "canGigantamax")

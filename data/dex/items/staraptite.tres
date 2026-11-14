@@ -1,21 +1,22 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://c8e7khkh1v32f"]
+[gd_resource type="Resource" format=3 uid="uid://c8e7khkh1v32f"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_hm20e"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_sq3y6"]
+[ext_resource type="Script" uid="uid://cusjseqhlwcmy" path="res://addons/nova_battle/dex/items/staraptite.gd" id="2_sq3y6"]
 
 [resource]
 script = ExtResource("2_sq3y6")
-fling = {
-"basePower": 80.0
-}
 mega_stone = Dictionary[String, String]({
 "Staraptor": "Staraptor-Mega"
 })
 item_user = PackedStringArray("Staraptor")
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"staraptite"
 name = "Staraptite"
 num = 2639
 gen = 9
 is_nonstandard = "Future"
+extra = {
+"spritenum": 500.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

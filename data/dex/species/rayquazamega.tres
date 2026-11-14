@@ -26,24 +26,22 @@ weight_kg = 392.0
 height_m = 10.8
 color = "Green"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Restricted Legendary")
+tags = PackedStringArray()
 base_species = "Rayquaza"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Rayquaza"
-battle_only = PackedStringArray("Rayquaza")
-is_mega = true
 required_items = PackedStringArray()
 required_move = "Dragon Ascent"
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "AG"
 pending_callbacks = PackedStringArray()
 id = &"rayquazamega"
 name = "Rayquaza-Mega"
 num = 384
-gen = 6
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredMove")

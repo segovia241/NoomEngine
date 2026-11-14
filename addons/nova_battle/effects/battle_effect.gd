@@ -20,14 +20,16 @@ extends Resource
 ##   El `return null` de Showdown (bloquear sin mensaje) es `return BattleEvents.NULL`.
 ## - La lista completa de eventos está en BattleEvents.METHODS.
 ##
-## API del motor que usan los manejadores (mismos nombres que Showdown en snake_case;
-## la implementa el motor nativo, addons/nova_battle/sim/):
-##   battle: chain_modify(mult), modify(valor, mult), add(...), debug(texto), damage(cant,
-##           objetivo, origen, efecto), heal(cant, ...), boost(boosts, objetivo, origen, efecto,
-##           is_secondary), check_move_makes_contact(move, origen, objetivo, ...),
-##           field.set_weather(id), field.set_terrain(id), effect, effect_state, event.modifier
-##   pokemon: hp, maxhp, base_maxhp, status, item, volatiles, has_type(t), adjacent_foes()
-##   move (ActiveMove): type (nombre), category, base_power, has_flag(f), status
+## API del motor: es el simulador de Showdown transpilado (addons/nova_battle/sim/ps), con
+## los MISMOS nombres que en Showdown (camelCase). Los más usados:
+##   battle: chainModify(mult), modify(valor, mult), add(...), debug(texto), damage(cant,
+##           objetivo, origen, efecto), heal(cant, ...), boost(boosts, objetivo, origen, efecto),
+##           checkMoveMakesContact(move, origen, objetivo), randomChance(n, d),
+##           field.setWeather(id), field.setTerrain(id), effect, effectState, event
+##   pokemon: hp, maxhp, baseMaxhp, status, item, volatiles, boosts, hasType(t),
+##            adjacentFoes(), hasAbility(id), getStat(stat), addVolatile(id)
+##   move (ActiveMove, objeto dinámico): JS.getp(move, "type"), "category", "basePower", "flags"
+## Los ports completos de Showdown en addons/nova_battle/dex/ son el mejor ejemplo.
 ##
 ## Para crear un componente nuevo: un script `extends BattleEffect` con `class_name`,
 ## variables `@export` como parámetros y los métodos de evento que necesite.

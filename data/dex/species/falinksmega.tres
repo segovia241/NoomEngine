@@ -25,27 +25,22 @@ weight_kg = 99.0
 height_m = 1.6
 color = "Yellow"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Fairy", "Mineral")
 tags = PackedStringArray()
 base_species = "Falinks"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Falinks"
-battle_only = PackedStringArray("Falinks")
-is_mega = true
 required_item = "Falinksite"
-required_items = PackedStringArray("Falinksite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"falinksmega"
 name = "Falinks-Mega"
 num = 870
 gen = 9
 is_nonstandard = "Future"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

@@ -29,19 +29,15 @@ abilities = Dictionary[String, ExtResource("1_38152")]({
 weight_kg = 40.0
 height_m = 1.8
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Mineral", "Dragon")
 tags = PackedStringArray()
-base_species = "Duraludon"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Depletion"
 evos = PackedStringArray("Archaludon")
-nfe = true
+tier = "NU"
+doubles_tier = "NFE"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M"),
 &"bodypress": PackedStringArray("9M", "8M"),
@@ -108,7 +104,8 @@ pending_callbacks = PackedStringArray()
 id = &"duraludon"
 name = "Duraludon"
 num = 884
-gen = 8
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "canGigantamax")

@@ -29,20 +29,16 @@ abilities = Dictionary[String, ExtResource("1_h8ht4")]({
 weight_kg = 40.8
 height_m = 0.4
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Orbeetle"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Gravitas"
 prevo = "Dottler"
 evos = PackedStringArray()
 evo_level = 30
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("8L40"),
 &"agility": PackedStringArray("8M", "8L12"),
@@ -102,5 +98,9 @@ pending_callbacks = PackedStringArray()
 id = &"orbeetle"
 name = "Orbeetle"
 num = 826
-gen = 8
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "canGigantamax")

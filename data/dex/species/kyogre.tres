@@ -25,17 +25,14 @@ weight_kg = 352.0
 height_m = 4.5
 color = "Blue"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Kyogre"
 other_formes = PackedStringArray("Kyogre-Primal")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("9L1", "8L1", "7L1", "6L1", "5L45", "5S3", "4T", "4L15", "4S2", "3L15"),
 &"aquaring": PackedStringArray("9L54", "9S13", "8L54", "8S11", "7L30", "6L30", "6S5", "5L30", "4L30", "4S2"),
@@ -111,8 +108,90 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterspout": PackedStringArray("9L90", "8L90", "7L90", "7S10", "6L50", "6S6", "5L50", "5S3", "5S4", "4L50", "4S2", "3L75"),
 &"whirlpool": PackedStringArray("9M", "8M", "4M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 45.0,
+"moves": ["bodyslam", "calmmind", "icebeam", "hydropump"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 70.0,
+"moves": ["hydropump", "rest", "sheercold", "doubleedge"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["aquaring", "icebeam", "ancientpower", "waterspout"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 80.0,
+"moves": ["icebeam", "ancientpower", "waterspout", "thunder"],
+"pokeball": "cherishball",
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 100.0,
+"moves": ["waterspout", "thunder", "icebeam", "sheercold"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 45.0,
+"moves": ["bodyslam", "aquaring", "icebeam", "originpulse"]
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["waterspout", "thunder", "sheercold", "icebeam"],
+"nature": "Timid",
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["icebeam", "originpulse", "calmmind", "muddywater"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["icebeam", "originpulse", "calmmind", "muddywater"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["icebeam", "originpulse", "calmmind", "muddywater"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 100.0,
+"moves": ["originpulse", "icebeam", "waterspout", "calmmind"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["surf", "bodyslam", "aquaring", "thunder"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["originpulse", "aquaring", "sheercold", "icebeam"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["aquaring", "sheercold", "icebeam", "muddywater"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"kyogre"
 name = "Kyogre"
 num = 382
-gen = 3
+extra = {
+"formeOrder": ["Kyogre", "Kyogre-Primal"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

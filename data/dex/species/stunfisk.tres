@@ -29,17 +29,13 @@ abilities = Dictionary[String, ExtResource("1_fudyc")]({
 weight_kg = 11.0
 height_m = 0.7
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Amorphous")
 tags = PackedStringArray()
-base_species = "Stunfisk"
 other_formes = PackedStringArray("Stunfisk-Galar")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquatail": PackedStringArray("7T", "6T", "5T"),
 &"astonish": PackedStringArray("8E", "7E", "6E", "5E"),
@@ -120,8 +116,12 @@ pending_callbacks = PackedStringArray()
 id = &"stunfisk"
 name = "Stunfisk"
 num = 618
-gen = 5
 is_nonstandard = "Past"
 extra = {
-"canHatch": true
+"formeOrder": ["Stunfisk", "Stunfisk-Galar"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

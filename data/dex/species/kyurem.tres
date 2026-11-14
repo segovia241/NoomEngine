@@ -26,17 +26,14 @@ weight_kg = 325.0
 height_m = 3.0
 color = "Gray"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Kyurem"
 other_formes = PackedStringArray("Kyurem-Black", "Kyurem-White")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "OU"
+doubles_tier = "DOU"
+nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"ancientpower": PackedStringArray("9L1", "8L1", "7L15", "6L15", "5L15"),
@@ -125,8 +122,52 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M", "8M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 75.0,
+"moves": ["glaciate", "dragonpulse", "imprison", "endeavor"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 70.0,
+"moves": ["scaryface", "glaciate", "dragonpulse", "imprison"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["dragonbreath", "slash", "scaryface", "glaciate"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["glaciate", "scaryface", "dracometeor", "ironhead"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["slash", "scaryface", "glaciate", "dragonpulse"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["icebeam", "hypervoice", "shadowball", "scaryface"],
+"shiny": 1.0
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["imprison", "blizzard", "scaryface", "hypervoice"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"kyurem"
 name = "Kyurem"
 num = 646
-gen = 5
+extra = {
+"formeOrder": ["Kyurem", "Kyurem-White", "Kyurem-Black"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags", "otherFormes", "formeOrder")

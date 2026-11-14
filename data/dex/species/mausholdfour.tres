@@ -29,16 +29,11 @@ weight_kg = 2.8
 height_m = 0.3
 color = "White"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Field", "Fairy")
 tags = PackedStringArray()
 base_species = "Maushold"
 forme = "Four"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Tandemaus"
 evos = PackedStringArray()
@@ -47,4 +42,8 @@ pending_callbacks = PackedStringArray()
 id = &"mausholdfour"
 name = "Maushold-Four"
 num = 925
-gen = 9
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

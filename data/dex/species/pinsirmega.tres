@@ -25,27 +25,22 @@ abilities = Dictionary[String, ExtResource("1_sveya")]({
 weight_kg = 59.0
 height_m = 1.7
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
 base_species = "Pinsir"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Pinsir"
-battle_only = PackedStringArray("Pinsir")
-is_mega = true
 required_item = "Pinsirite"
-required_items = PackedStringArray("Pinsirite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "UUBL"
 pending_callbacks = PackedStringArray()
 id = &"pinsirmega"
 name = "Pinsir-Mega"
 num = 127
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

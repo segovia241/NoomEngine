@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://y7hcte7xlsqf"]
+[gd_resource type="Resource" format=3 uid="uid://y7hcte7xlsqf"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_74fox"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_5r7ff"]
+[ext_resource type="Script" uid="uid://duyq1c8etp66v" path="res://addons/nova_battle/dex/moves/supercellslam.gd" id="2_5r7ff"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_k57im"]
 [ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="4_0pks5"]
 
@@ -17,13 +17,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 180
-max_move_power = 130
-pending_callbacks = PackedStringArray("onMoveFail")
+pending_callbacks = PackedStringArray()
 id = &"supercellslam"
 name = "Supercell Slam"
 num = 916
-gen = 9
 extra = {
 "hasCrashDamage": true
 }
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "minimize")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "hasCrashDamage", "target", "type")

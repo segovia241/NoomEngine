@@ -30,20 +30,17 @@ weight_kg = 5.1
 height_m = 2.1
 color = "Pink"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Fairy")
 tags = PackedStringArray()
-base_species = "Hatterene"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Smite"
 prevo = "Hattrem"
 evos = PackedStringArray()
 evo_level = 42
+tier = "OU"
+doubles_tier = "DOU"
+nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"aromatherapy": PackedStringArray("8L15"),
@@ -116,4 +113,8 @@ pending_callbacks = PackedStringArray()
 id = &"hatterene"
 name = "Hatterene"
 num = 858
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "canGigantamax")

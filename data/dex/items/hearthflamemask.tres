@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://c2hvrv2eqn6hk"]
+[gd_resource type="Resource" format=3 uid="uid://c2hvrv2eqn6hk"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_q2n66"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_fpg23"]
+[ext_resource type="Script" uid="uid://n61agd33vmu8" path="res://addons/nova_battle/dex/items/hearthflamemask.gd" id="2_fpg23"]
 
 [resource]
 script = ExtResource("2_fpg23")
@@ -14,8 +14,12 @@ tags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onBasePowerPriority": 15
 })
-pending_callbacks = PackedStringArray("onBasePower", "onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"hearthflamemask"
 name = "Hearthflame Mask"
 num = 2408
 gen = 9
+extra = {
+"spritenum": 760.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "forcedForme", "itemUser", "num", "gen")

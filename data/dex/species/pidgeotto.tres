@@ -29,20 +29,15 @@ abilities = Dictionary[String, ExtResource("1_eemvy")]({
 weight_kg = 30.0
 height_m = 1.1
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Pidgeotto"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Pidgey"
 evos = PackedStringArray("Pidgeot")
 evo_level = 18
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("8V", "7L32", "7V", "6L32", "5L32", "4L32", "3L43"),
@@ -106,9 +101,34 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wingattack": PackedStringArray("8V", "7L37", "7V", "6L37", "5L37", "4L37", "3L27", "3S0"),
 &"workup": PackedStringArray("7M", "5M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 9.0
+}, {
+"generation": 2.0,
+"level": 7.0
+}, {
+"generation": 3.0,
+"level": 7.0
+}, {
+"generation": 4.0,
+"level": 7.0
+}],
+"eventData": [{
+"abilities": ["keeneye"],
+"generation": 3.0,
+"level": 30.0,
+"moves": ["refresh", "wingattack", "steelwing", "featherdance"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"pidgeotto"
 name = "Pidgeotto"
 num = 17
-gen = 1
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

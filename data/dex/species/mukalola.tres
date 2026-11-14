@@ -29,20 +29,18 @@ abilities = Dictionary[String, ExtResource("1_5bi5g")]({
 weight_kg = 52.0
 height_m = 1.0
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
 base_species = "Muk"
 forme = "Alola"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Grimer-Alola"
 evos = PackedStringArray()
 evo_level = 38
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9L46", "8V", "7L46"),
 &"acidspray": PackedStringArray("9M", "9L15", "7L15"),
@@ -146,4 +144,8 @@ pending_callbacks = PackedStringArray()
 id = &"mukalola"
 name = "Muk-Alola"
 num = 89
-gen = 7
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

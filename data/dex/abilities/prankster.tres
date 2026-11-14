@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://c8juktu16eyqe"]
+[gd_resource type="Resource" format=3 uid="uid://c8juktu16eyqe"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_mqc58"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_3q3yt"]
+[ext_resource type="Script" uid="uid://dw067bkcgd5vt" path="res://addons/nova_battle/dex/abilities/prankster.gd" id="2_3q3yt"]
 
 [resource]
 script = ExtResource("2_3q3yt")
 rating = 4.0
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onModifyPriority")
+pending_callbacks = PackedStringArray()
 id = &"prankster"
 name = "Prankster"
 num = 158
-gen = 5
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

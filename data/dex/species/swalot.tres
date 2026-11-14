@@ -28,19 +28,16 @@ abilities = Dictionary[String, ExtResource("1_7s23r")]({
 weight_kg = 80.0
 height_m = 1.7
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Swalot"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Gulpin"
 evos = PackedStringArray()
 evo_level = 26
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M", "9L17", "7L17", "6L17", "5L38"),
 &"amnesia": PackedStringArray("9M", "9L12", "7L12", "6L12", "5L17", "4L17", "3L17"),
@@ -137,4 +134,8 @@ pending_callbacks = PackedStringArray()
 id = &"swalot"
 name = "Swalot"
 num = 317
-gen = 3
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

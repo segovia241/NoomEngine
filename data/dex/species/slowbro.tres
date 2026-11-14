@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_k3c0j")]({
 weight_kg = 78.5
 height_m = 1.6
 color = "Pink"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster", "Water 1")
 tags = PackedStringArray()
-base_species = "Slowbro"
 other_formes = PackedStringArray("Slowbro-Mega", "Slowbro-Galar")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Slowpoke"
 evos = PackedStringArray()
 evo_level = 37
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M"),
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
@@ -179,8 +176,47 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("7V"),
 &"zenheadbutt": PackedStringArray("9M", "9L24", "8M", "8L24", "7T", "7L32", "6T", "6L32", "5T", "5L32", "4T", "4L34")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 15.0
+}, {
+"generation": 1.0,
+"level": 23.0
+}, {
+"generation": 2.0,
+"level": 20.0
+}, {
+"generation": 3.0,
+"level": 32.0
+}, {
+"generation": 4.0,
+"level": 15.0
+}, {
+"generation": 5.0,
+"level": 35.0
+}, {
+"generation": 7.0,
+"level": 15.0
+}],
+"eventData": [{
+"abilities": ["oblivious"],
+"generation": 6.0,
+"level": 100.0,
+"moves": ["scald", "trickroom", "slackoff", "irontail"],
+"nature": "Quiet",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"slowbro"
 name = "Slowbro"
 num = 80
-gen = 1
+extra = {
+"formeOrder": ["Slowbro", "Slowbro-Mega", "Slowbro-Galar"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

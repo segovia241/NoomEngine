@@ -25,27 +25,22 @@ abilities = Dictionary[String, ExtResource("1_u85oa")]({
 weight_kg = 120.0
 height_m = 2.0
 color = "Pink"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster", "Water 1")
 tags = PackedStringArray()
 base_species = "Slowbro"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Slowbro"
-battle_only = PackedStringArray("Slowbro")
-is_mega = true
 required_item = "Slowbronite"
-required_items = PackedStringArray("Slowbronite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RUBL"
 pending_callbacks = PackedStringArray()
 id = &"slowbromega"
 name = "Slowbro-Mega"
 num = 80
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

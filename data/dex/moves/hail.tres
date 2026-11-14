@@ -21,12 +21,13 @@ multihit = PackedInt32Array()
 z_move_boosts = Dictionary[String, int]({
 "spe": 1
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"hail"
 name = "Hail"
 num = 258
-gen = 3
 is_nonstandard = "Past"
 extra = {
-"ignoreImmunity": true
+"contestType": "Beautiful"
 }
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "weather", "target", "type", "zMove", "contestType")

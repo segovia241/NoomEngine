@@ -33,14 +33,12 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Pignite"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Tepig"
 evos = PackedStringArray("Emboar")
 evo_level = 17
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"armthrust": PackedStringArray("9L0", "7L1", "6L17", "5L17"),
 &"assurance": PackedStringArray("9L36", "7L36", "6L36", "5L36"),
@@ -135,4 +133,9 @@ pending_callbacks = PackedStringArray()
 id = &"pignite"
 name = "Pignite"
 num = 499
-gen = 5
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

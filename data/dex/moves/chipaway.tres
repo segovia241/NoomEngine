@@ -16,15 +16,17 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 140
-max_move_power = 120
 pending_callbacks = PackedStringArray()
 id = &"chipaway"
 name = "Chip Away"
 num = 498
-gen = 5
 is_nonstandard = "Past"
 extra = {
+"contestType": "Tough",
 "ignoreDefensive": true,
 "ignoreEvasion": true
 }
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "ignoreDefensive", "ignoreEvasion", "target", "type", "contestType")

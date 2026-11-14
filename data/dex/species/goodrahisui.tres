@@ -29,21 +29,19 @@ abilities = Dictionary[String, ExtResource("1_kxmyj")]({
 weight_kg = 334.1
 height_m = 1.7
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Dragon")
 tags = PackedStringArray()
 base_species = "Goodra"
 forme = "Hisui"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Sliggoo-Hisui"
 evos = PackedStringArray()
 evo_level = 50
 evo_condition = "during rain"
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1"),
 &"acidspray": PackedStringArray("9M", "9L1"),
@@ -116,4 +114,8 @@ pending_callbacks = PackedStringArray()
 id = &"goodrahisui"
 name = "Goodra-Hisui"
 num = 706
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evoCondition", "eggGroups")

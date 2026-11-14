@@ -24,27 +24,22 @@ abilities = Dictionary[String, ExtResource("1_v1pvv")]({
 weight_kg = 99.0
 height_m = 1.9
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster", "Dragon")
 tags = PackedStringArray()
 base_species = "Garchomp"
 forme = "Mega-Z"
 other_formes = PackedStringArray()
-changes_from = "Garchomp"
-battle_only = PackedStringArray("Garchomp")
-is_mega = true
 required_item = "Garchompite Z"
-required_items = PackedStringArray("Garchompite Z")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"garchompmegaz"
 name = "Garchomp-Mega-Z"
 num = 445
 gen = 9
 is_nonstandard = "Future"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

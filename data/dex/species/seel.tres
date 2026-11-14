@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_jilcf")]({
 weight_kg = 90.0
 height_m = 1.1
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Field")
 tags = PackedStringArray()
-base_species = "Seel"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Dewgong")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aquajet": PackedStringArray("9L31", "8V", "7L31", "6L31", "5L31", "4L31"),
 &"aquaring": PackedStringArray("9L23", "7L23", "6L23", "5L23", "4L23"),
@@ -129,11 +123,24 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M"),
 &"whirlpool": PackedStringArray("9M", "7V", "4M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 22.0
+}],
+"eventData": [{
+"abilities": ["thickfat"],
+"generation": 3.0,
+"level": 23.0,
+"moves": ["helpinghand", "surf", "safeguard", "icebeam"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"seel"
 name = "Seel"
 num = 86
-gen = 1
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

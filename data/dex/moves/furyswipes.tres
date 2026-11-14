@@ -17,10 +17,15 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array(2, 5)
-z_move_power = 100
 max_move_power = 100
 pending_callbacks = PackedStringArray()
 id = &"furyswipes"
 name = "Fury Swipes"
 num = 154
-gen = 1
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "multihit", "target", "type", "maxMove", "contestType")

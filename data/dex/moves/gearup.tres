@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bw615m6ybp0mk"]
+[gd_resource type="Resource" format=3 uid="uid://bw615m6ybp0mk"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_dcafl"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_ku7d1"]
+[ext_resource type="Script" uid="uid://d2b60w14rdqqe" path="res://addons/nova_battle/dex/moves/gearup.gd" id="2_ku7d1"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_0p1qt"]
 [ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="4_33kqb"]
 
@@ -20,12 +20,16 @@ multihit = PackedInt32Array()
 z_move_boosts = Dictionary[String, int]({
 "spa": 1
 })
-pending_callbacks = PackedStringArray("onHitSide")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"gearup"
 name = "Gear Up"
 num = 674
-gen = 7
 is_nonstandard = "Past"
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"flags": PackedStringArray("snatch", "bypasssub", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

@@ -26,17 +26,11 @@ weight_kg = 6.5
 height_m = 0.6
 color = "White"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Mythical")
+tags = PackedStringArray()
 base_species = "Meloetta"
 forme = "Pirouette"
 other_formes = PackedStringArray()
-changes_from = "Meloetta"
-battle_only = PackedStringArray("Meloetta")
 required_items = PackedStringArray()
 required_move = "Relic Song"
 evos = PackedStringArray()
@@ -44,4 +38,10 @@ pending_callbacks = PackedStringArray()
 id = &"meloettapirouette"
 name = "Meloetta-Pirouette"
 num = 648
-gen = 5
+extra = {
+"battleOnly": "Meloetta"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredMove", "battleOnly")

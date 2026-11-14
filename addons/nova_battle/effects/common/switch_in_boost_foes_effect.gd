@@ -8,11 +8,11 @@ extends BattleEffect
 
 func on_start(battle, pokemon) -> Variant:
 	var activated: bool = false
-	for target in pokemon.adjacent_foes():
+	for target in pokemon.adjacentFoes():
 		if not activated:
-			battle.add("-ability", pokemon, battle.effect.name, "boost")
+			battle.add("-ability", pokemon, JS.getp(battle.effect, "name"), "boost")
 			activated = true
-		if target.volatiles.has("substitute"):
+		if JS.truthy(JS.getp(target.volatiles, "substitute")):
 			battle.add("-immune", target)
 		else:
 			battle.boost(boosts, target, pokemon, null, true)

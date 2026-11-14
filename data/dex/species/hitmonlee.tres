@@ -29,20 +29,17 @@ weight_kg = 49.8
 height_m = 1.5
 color = "Brown"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Hitmonlee"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Tyrogue"
 evos = PackedStringArray()
 evo_level = 20
 evo_condition = "with an Atk stat > its Def stat"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
 &"aurasphere": PackedStringArray("9M", "8M"),
@@ -146,8 +143,24 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wideguard": PackedStringArray("9L21", "8L21", "7L41", "6L41", "5L41"),
 &"workup": PackedStringArray("8M", "7M", "5M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 30.0
+}],
+"eventData": [{
+"abilities": ["limber"],
+"generation": 3.0,
+"level": 38.0,
+"moves": ["refresh", "highjumpkick", "mindreader", "megakick"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"hitmonlee"
 name = "Hitmonlee"
 num = 106
-gen = 1
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evoCondition", "eggGroups")

@@ -29,18 +29,12 @@ abilities = Dictionary[String, ExtResource("1_8csmd")]({
 weight_kg = 24.0
 height_m = 0.7
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Numel"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Camerupt")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
 &"amnesia": PackedStringArray("9M", "9L19", "7L19", "6L19", "5L19", "4L25", "3L31"),
@@ -132,11 +126,25 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("9E", "7L36", "7E", "6L36", "6E", "5L36", "5E", "4E"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["oblivious"],
+"generation": 3.0,
+"level": 14.0,
+"moves": ["charm", "takedown", "dig", "ember"]
+}, {
+"generation": 6.0,
+"level": 1.0,
+"moves": ["growl", "tackle", "ironhead"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"numel"
 name = "Numel"
 num = 322
-gen = 3
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

@@ -31,13 +31,13 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Flying", "Water 3")
 tags = PackedStringArray()
-base_species = "Archeops"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Archen"
 evos = PackedStringArray()
 evo_level = 37
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M", "7M", "7L28", "6M", "6L28", "5M", "5L28"),
 &"aerialace": PackedStringArray("7M", "6M", "5M"),
@@ -124,5 +124,9 @@ pending_callbacks = PackedStringArray()
 id = &"archeops"
 name = "Archeops"
 num = 567
-gen = 5
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

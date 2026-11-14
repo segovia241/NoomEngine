@@ -25,10 +25,12 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 is_max = true
 max_pokemon = "Lapras"
-max_move_power = 1
 pending_callbacks = PackedStringArray()
 id = &"gmaxresonance"
 name = "G-Max Resonance"
 num = 1000
-gen = 8
 is_nonstandard = "Gmax"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

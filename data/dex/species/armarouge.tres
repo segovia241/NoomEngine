@@ -27,20 +27,17 @@ abilities = Dictionary[String, ExtResource("1_8ra7v")]({
 weight_kg = 85.0
 height_m = 1.5
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Armarouge"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Charcadet"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Auspicious Armor"
+tier = "RUBL"
+doubles_tier = "DUU"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"allyswitch": PackedStringArray("9L42"),
@@ -105,4 +102,8 @@ pending_callbacks = PackedStringArray()
 id = &"armarouge"
 name = "Armarouge"
 num = 936
-gen = 9
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

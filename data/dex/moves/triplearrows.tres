@@ -30,10 +30,13 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 175
-max_move_power = 90
 pending_callbacks = PackedStringArray()
 id = &"triplearrows"
 name = "Triple Arrows"
 num = 843
-gen = 9
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondaries.0": PackedStringArray("chance", "boosts"),
+"secondaries.1": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "critRatio", "secondaries", "target", "type")

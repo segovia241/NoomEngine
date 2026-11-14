@@ -28,17 +28,14 @@ weight_kg = 199.0
 height_m = 3.8
 color = "Red"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Ho-Oh"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"aircutter": PackedStringArray("9M", "4T"),
@@ -144,8 +141,88 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("7V"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 2.0,
+"level": 40.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 70.0,
+"moves": ["recover", "fireblast", "sunnyday", "swift"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 45.0,
+"moves": ["extrasensory", "sunnyday", "fireblast", "sacredfire"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 70.0,
+"moves": ["sacredfire", "punishment", "ancientpower", "safeguard"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"isHidden": true,
+"level": 5.0,
+"moves": ["whirlwind", "weatherball"],
+"pokeball": "dreamball"
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["sunnyday", "fireblast", "sacredfire", "punishment"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["sacredfire", "bravebird", "recover", "celebrate"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 7.0,
+"level": 100.0,
+"moves": ["sacredfire", "bravebird", "recover", "safeguard"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["burnup", "sacredfire", "extrasensory", "ancientpower"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["burnup", "sacredfire", "extrasensory", "ancientpower"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 100.0,
+"moves": ["sacredfire", "bravebird", "earthquake", "tailwind"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["flareblitz", "extrasensory", "sunnyday", "ancientpower"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"isHidden": true,
+"level": 70.0,
+"moves": ["sunnyday", "sacredfire", "recover", "extrasensory"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["sunnyday", "sacredfire", "recover", "extrasensory"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"hooh"
 name = "Ho-Oh"
 num = 250
-gen = 2
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

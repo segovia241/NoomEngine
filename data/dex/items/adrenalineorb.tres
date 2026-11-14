@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dy3qok8ay84te"]
+[gd_resource type="Resource" format=3 uid="uid://dy3qok8ay84te"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_kewj6"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_5u157"]
+[ext_resource type="Script" uid="uid://b01j2roc8o2b4" path="res://addons/nova_battle/dex/items/adrenalineorb.gd" id="2_5u157"]
 
 [resource]
 script = ExtResource("2_5u157")
@@ -13,8 +13,12 @@ boosts = Dictionary[String, int]({
 "spe": 1
 })
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onAfterBoost")
+pending_callbacks = PackedStringArray()
 id = &"adrenalineorb"
 name = "Adrenaline Orb"
 num = 846
 gen = 7
+extra = {
+"spritenum": 660.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "boosts", "num", "gen")

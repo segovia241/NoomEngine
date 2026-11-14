@@ -18,15 +18,18 @@ base_power = 100
 pp = 10
 flags = PackedStringArray("protect", "failencore", "failmefirst", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct", "nosketch")
 secondaries = Array[ExtResource("3_ytvau")]([SubResource("Resource_d3lvm")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 180
-max_move_power = 90
 pending_callbacks = PackedStringArray()
 id = &"combattorque"
 name = "Combat Torque"
 num = 899
-gen = 9
 is_nonstandard = "Unobtainable"
+key_order = {
+"flags": PackedStringArray("protect", "failencore", "failmefirst", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct", "nosketch"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "secondary", "target", "type")

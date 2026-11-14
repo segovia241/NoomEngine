@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_ctp4y")]({
 weight_kg = 1.0
 height_m = 0.3
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Solosis"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Duosion")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9E", "8E", "7E", "6E", "5E"),
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
@@ -125,7 +119,8 @@ pending_callbacks = PackedStringArray()
 id = &"solosis"
 name = "Solosis"
 num = 577
-gen = 5
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

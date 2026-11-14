@@ -30,19 +30,16 @@ weight_kg = 330.0
 height_m = 2.8
 color = "Green"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Golurk"
 other_formes = PackedStringArray("Golurk-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Golett"
 evos = PackedStringArray()
 evo_level = 43
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T"),
 &"astonish": PackedStringArray("9L1", "8L1", "7L1", "6L1", "5L1"),
@@ -150,8 +147,29 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trick": PackedStringArray("9M", "8M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 6.0,
+"level": 30.0
+}],
+"eventData": [{
+"abilities": ["ironfist"],
+"generation": 5.0,
+"level": 70.0,
+"moves": ["shadowpunch", "hyperbeam", "gyroball", "hammerarm"],
+"pokeball": "cherishball",
+"shiny": true
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"golurk"
 name = "Golurk"
 num = 623
-gen = 5
+extra = {
+"formeOrder": ["Golurk", "Golurk-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

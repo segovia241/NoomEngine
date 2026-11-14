@@ -20,14 +20,20 @@ pp = 10
 target = "allAdjacentFoes"
 flags = PackedStringArray("protect", "mirror", "metronome", "wind")
 secondaries = Array[ExtResource("3_2rsq8")]([SubResource("Resource_sssx4")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 175
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"heatwave"
 name = "Heat Wave"
 num = 257
-gen = 3
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "wind"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

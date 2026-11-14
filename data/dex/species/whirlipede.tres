@@ -29,20 +29,15 @@ abilities = Dictionary[String, ExtResource("1_qk08l")]({
 weight_kg = 58.5
 height_m = 1.2
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Whirlipede"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Venipede"
 evos = PackedStringArray("Scolipede")
 evo_level = 22
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("8M", "8L38", "7L32", "6L32", "5L32"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M"),
@@ -98,5 +93,9 @@ pending_callbacks = PackedStringArray()
 id = &"whirlipede"
 name = "Whirlipede"
 num = 544
-gen = 5
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

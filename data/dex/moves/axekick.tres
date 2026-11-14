@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bvkaui57ffkd5"]
+[gd_resource type="Resource" format=3 uid="uid://bvkaui57ffkd5"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_oryup"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_7whsg"]
+[ext_resource type="Script" uid="uid://cj3nki8sl26jw" path="res://addons/nova_battle/dex/moves/axekick.gd" id="2_7whsg"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_bjtkm"]
 [ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="4_esv4i"]
 
@@ -19,17 +19,20 @@ accuracy = 90
 pp = 10
 flags = PackedStringArray("contact", "protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_bjtkm")]([SubResource("Resource_yr1dg")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 190
-max_move_power = 95
-pending_callbacks = PackedStringArray("onMoveFail")
+pending_callbacks = PackedStringArray()
 id = &"axekick"
 name = "Axe Kick"
 num = 853
-gen = 9
 extra = {
 "hasCrashDamage": true
 }
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "hasCrashDamage", "secondary", "target", "type")

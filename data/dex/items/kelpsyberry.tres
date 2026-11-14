@@ -6,9 +6,6 @@
 [resource]
 script = ExtResource("2_n0epr")
 is_berry = true
-fling = {
-"basePower": 10.0
-}
 natural_gift_power = 90
 natural_gift_type = "Fighting"
 item_user = PackedStringArray()
@@ -21,3 +18,10 @@ id = &"kelpsyberry"
 name = "Kelpsy Berry"
 num = 170
 gen = 3
+extra = {
+"spritenum": 235.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "onEat", "num", "gen")

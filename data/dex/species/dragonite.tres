@@ -27,19 +27,16 @@ abilities = Dictionary[String, ExtResource("1_b0hyr")]({
 weight_kg = 210.0
 height_m = 2.2
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Dragon")
 tags = PackedStringArray()
-base_species = "Dragonite"
 other_formes = PackedStringArray("Dragonite-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Dragonair"
 evos = PackedStringArray()
 evo_level = 55
+tier = "OU"
+doubles_tier = "DOU"
+nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "9L20", "8M", "8L20", "8V", "7L25", "7V", "6L25", "6S8", "5L25", "4L25", "3L38", "3S0"),
@@ -181,8 +178,110 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wrap": PackedStringArray("9L1", "8L1", "8V", "7L1", "7V", "6L1", "5L1", "4L1", "3L1"),
 &"zapcannon": PackedStringArray("7V")
 })
+learnset_data = {
+"encounters": [{
+"generation": 5.0,
+"level": 50.0
+}, {
+"generation": 7.0,
+"level": 10.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 70.0,
+"moves": ["agility", "safeguard", "wingattack", "outrage"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 55.0,
+"moves": ["healbell", "hyperbeam", "dragondance", "earthquake"]
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 50.0,
+"moves": ["dracometeor", "thunderbolt", "outrage", "dragondance"],
+"nature": "Mild",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 100.0,
+"moves": ["extremespeed", "firepunch", "dragondance", "outrage"],
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 55.0,
+"moves": ["dragonrush", "safeguard", "wingattack", "thunderpunch"]
+}, {
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 55.0,
+"moves": ["dragonrush", "safeguard", "wingattack", "extremespeed"]
+}, {
+"gender": "M",
+"generation": 5.0,
+"ivs": {
+"atk": 30.0,
+"def": 30.0,
+"hp": 30.0,
+"spa": 30.0,
+"spd": 30.0,
+"spe": 30.0
+},
+"level": 50.0,
+"moves": ["fireblast", "safeguard", "outrage", "hyperbeam"],
+"nature": "Brave",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 6.0,
+"isHidden": true,
+"level": 55.0,
+"moves": ["dragondance", "outrage", "hurricane", "extremespeed"],
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 6.0,
+"ivs": {
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0
+},
+"level": 62.0,
+"moves": ["agility", "slam", "barrier", "hyperbeam"],
+"pokeball": "cherishball"
+}, {
+"abilities": ["innerfocus"],
+"gender": "F",
+"generation": 8.0,
+"ivs": {
+"atk": 31.0,
+"def": 30.0,
+"hp": 30.0,
+"spa": 30.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 80.0,
+"moves": ["dragonclaw", "dracometeor", "hurricane", "dragondance"],
+"nature": "Jolly",
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"dragonite"
 name = "Dragonite"
 num = 149
-gen = 1
+extra = {
+"formeOrder": ["Dragonite", "Dragonite-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

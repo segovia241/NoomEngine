@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://fe286sybjn8r"]
+[gd_resource type="Resource" format=3 uid="uid://fe286sybjn8r"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_mjqyt"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_wvsfh"]
+[ext_resource type="Script" uid="uid://kvljfmewxsm3" path="res://addons/nova_battle/dex/abilities/multiscale.gd" id="2_wvsfh"]
 
 [resource]
 script = ExtResource("2_wvsfh")
 rating = 3.5
 flags = PackedStringArray("breakable")
-pending_callbacks = PackedStringArray("onSourceModifyDamage")
+pending_callbacks = PackedStringArray()
 id = &"multiscale"
 name = "Multiscale"
 num = 136
-gen = 5
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

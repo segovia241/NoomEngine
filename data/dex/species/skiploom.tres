@@ -29,20 +29,14 @@ abilities = Dictionary[String, ExtResource("1_84wd1")]({
 weight_kg = 1.0
 height_m = 0.6
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Fairy", "Grass")
 tags = PackedStringArray()
-base_species = "Skiploom"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Hoppip"
 evos = PackedStringArray("Jumpluff")
 evo_level = 18
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "7L1"),
 &"acrobatics": PackedStringArray("9M", "9L28", "7M", "7L32", "6M", "6L32", "5M", "5L32"),
@@ -121,8 +115,18 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uturn": PackedStringArray("9M", "9L34", "7M", "7L44", "6M", "6L44", "5M", "5L44", "4M", "4L36"),
 &"worryseed": PackedStringArray("7T", "7L48", "6T", "6L48", "5T", "5L48", "4T", "4L40")
 })
+learnset_data = {
+"encounters": [{
+"generation": 4.0,
+"level": 12.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"skiploom"
 name = "Skiploom"
 num = 188
-gen = 2
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

@@ -33,13 +33,14 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Delphox"
 other_formes = PackedStringArray("Delphox-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Braixen"
 evos = PackedStringArray()
 evo_level = 36
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"allyswitch": PackedStringArray("7T"),
@@ -149,4 +150,12 @@ pending_callbacks = PackedStringArray()
 id = &"delphox"
 name = "Delphox"
 num = 655
-gen = 6
+extra = {
+"formeOrder": ["Delphox", "Delphox-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

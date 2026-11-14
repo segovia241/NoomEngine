@@ -32,14 +32,12 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Electabuzz"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Elekid"
 evos = PackedStringArray("Electivire")
 evo_level = 30
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
 &"bide": PackedStringArray("7V"),
@@ -138,8 +136,58 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"zapcannon": PackedStringArray("7V")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 33.0
+}, {
+"generation": 2.0,
+"level": 15.0
+}, {
+"generation": 4.0,
+"level": 15.0
+}, {
+"generation": 7.0,
+"level": 25.0
+}],
+"eventData": [{
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["quickattack", "leer", "thunderpunch"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 43.0,
+"moves": ["followme", "crosschop", "thunderwave", "thunderbolt"]
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 30.0,
+"moves": ["lowkick", "shockwave", "lightscreen", "thunderpunch"],
+"nature": "Naughty",
+"pokeball": "pokeball"
+}, {
+"generation": 5.0,
+"level": 30.0,
+"moves": ["lowkick", "swift", "shockwave", "lightscreen"],
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 6.0,
+"isHidden": true,
+"level": 30.0,
+"moves": ["lowkick", "shockwave", "lightscreen", "thunderpunch"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"electabuzz"
 name = "Electabuzz"
 num = 125
-gen = 1
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

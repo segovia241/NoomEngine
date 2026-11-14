@@ -18,15 +18,21 @@ base_power = 75
 pp = 15
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_5xarw")]([SubResource("Resource_1opb8")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 140
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"signalbeam"
 name = "Signal Beam"
 num = 324
-gen = 3
 is_nonstandard = "Past"
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

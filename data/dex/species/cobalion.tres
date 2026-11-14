@@ -26,17 +26,14 @@ weight_kg = 250.0
 height_m = 2.1
 color = "Blue"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Cobalion"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "UU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M"),
 &"airslash": PackedStringArray("9M", "8M"),
@@ -121,8 +118,49 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"xscissor": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 42.0,
+"moves": ["helpinghand", "retaliate", "ironhead", "sacredsword"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 45.0,
+"moves": ["helpinghand", "retaliate", "ironhead", "sacredsword"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 65.0,
+"moves": ["sacredsword", "swordsdance", "quickguard", "workup"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["retaliate", "ironhead", "sacredsword", "swordsdance"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["sacredsword", "swordsdance", "quickattack", "ironhead"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["sacredsword", "swordsdance", "ironhead", "closecombat"],
+"shiny": 1.0
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["closecombat", "ironhead", "swordsdance", "sacredsword"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"cobalion"
 name = "Cobalion"
 num = 638
-gen = 5
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

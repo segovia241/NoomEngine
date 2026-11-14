@@ -26,18 +26,16 @@ weight_kg = 66.0
 height_m = 2.0
 color = "Red"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Sub-Legendary")
+tags = PackedStringArray()
 base_species = "Moltres"
 forme = "Galar"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "UUBL"
+doubles_tier = "DOU"
+nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M"),
@@ -94,8 +92,25 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uturn": PackedStringArray("9M", "8M"),
 &"wingattack": PackedStringArray("9L15", "8L15")
 })
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"level": 70.0,
+"moves": ["fierywrath", "hurricane", "suckerpunch", "nastyplot"]
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["fierywrath", "hurricane", "suckerpunch", "nastyplot"],
+"pokeball": "cherishball",
+"shiny": true
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"moltresgalar"
 name = "Moltres-Galar"
 num = 146
-gen = 8
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

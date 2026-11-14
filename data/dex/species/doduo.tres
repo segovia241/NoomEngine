@@ -29,18 +29,12 @@ abilities = Dictionary[String, ExtResource("1_t2hx0")]({
 weight_kg = 39.2
 height_m = 1.4
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Doduo"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Dodrio")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"acupressure": PackedStringArray("9L30", "7L33", "6L28", "5L28", "4L28"),
@@ -119,11 +113,21 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlwind": PackedStringArray("9E", "7V"),
 &"workup": PackedStringArray("7M", "5M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 18.0
+}, {
+"generation": 2.0,
+"level": 4.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"doduo"
 name = "Doduo"
 num = 84
-gen = 1
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

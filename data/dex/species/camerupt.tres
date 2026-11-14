@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_5i52o")]({
 weight_kg = 220.0
 height_m = 1.9
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Camerupt"
 other_formes = PackedStringArray("Camerupt-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Numel"
 evos = PackedStringArray()
 evo_level = 33
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
 &"amnesia": PackedStringArray("9M", "9L19", "7L19", "6L19", "5L19", "4L25", "3L31"),
@@ -134,8 +131,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("9L39", "7L39", "6L39", "6S0", "5L39"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 6.0,
+"level": 30.0
+}],
+"eventData": [{
+"abilities": ["solidrock"],
+"gender": "M",
+"generation": 6.0,
+"level": 43.0,
+"moves": ["curse", "takedown", "rockslide", "yawn"],
+"perfectIVs": 2.0,
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"camerupt"
 name = "Camerupt"
 num = 323
-gen = 3
+extra = {
+"formeOrder": ["Camerupt", "Camerupt-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

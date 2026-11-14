@@ -29,18 +29,12 @@ abilities = Dictionary[String, ExtResource("1_jkykl")]({
 weight_kg = 1.9
 height_m = 0.4
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 2")
 tags = PackedStringArray()
-base_species = "Barboach"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Whiscash")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "9L18", "8M", "8L18", "7L15", "6L15", "5L18", "4L18", "3L21"),
 &"aquatail": PackedStringArray("9L24", "8L24", "7T", "7L28", "6T", "6L28", "5T", "5L35", "4T", "4L35"),
@@ -117,7 +111,8 @@ pending_callbacks = PackedStringArray()
 id = &"barboach"
 name = "Barboach"
 num = 339
-gen = 3
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

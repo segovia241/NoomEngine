@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bonbrywb7paxu"]
+[gd_resource type="Resource" format=3 uid="uid://bonbrywb7paxu"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_w0jam"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_aoiig"]
+[ext_resource type="Script" uid="uid://cue07k517y4mi" path="res://addons/nova_battle/dex/moves/meteorbeam.gd" id="2_aoiig"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_b6v1v"]
 [ext_resource type="Resource" uid="uid://bbjyng05ygfyt" path="res://data/dex/types/rock.tres" id="4_lvf70"]
 
@@ -17,10 +17,11 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 190
-max_move_power = 140
-pending_callbacks = PackedStringArray("onTryMove")
+pending_callbacks = PackedStringArray()
 id = &"meteorbeam"
 name = "Meteor Beam"
 num = 800
-gen = 8
+key_order = {
+"flags": PackedStringArray("charge", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dqghad6kou5wr"]
+[gd_resource type="Resource" format=3 uid="uid://dqghad6kou5wr"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_eduyx"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_qaafn"]
+[ext_resource type="Script" uid="uid://cpojcme2c0otu" path="res://addons/nova_battle/dex/items/roseincense.gd" id="2_qaafn"]
 
 [resource]
 script = ExtResource("2_qaafn")
@@ -13,9 +13,13 @@ tags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onBasePowerPriority": 15
 })
-pending_callbacks = PackedStringArray("onBasePower")
+pending_callbacks = PackedStringArray()
 id = &"roseincense"
 name = "Rose Incense"
 num = 318
 gen = 4
 is_nonstandard = "Past"
+extra = {
+"spritenum": 419.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen", "isNonstandard")

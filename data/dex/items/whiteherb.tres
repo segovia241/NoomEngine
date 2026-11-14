@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://bpv1hovr77obi"]
+[gd_resource type="Resource" format=3 uid="uid://bpv1hovr77obi"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_cpwae"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_6lk80"]
+[ext_resource type="Script" uid="uid://d1vgxgyhcp7ir" path="res://addons/nova_battle/dex/items/whiteherb.gd" id="2_6lk80"]
 
 [resource]
 script = ExtResource("2_6lk80")
@@ -14,8 +14,12 @@ event_priorities = Dictionary[StringName, int]({
 &"onAnySwitchInPriority": -2,
 &"onResidualOrder": 29
 })
-pending_callbacks = PackedStringArray("fling.effect", "onAnyAfterMega", "onAnyAfterMove", "onAnySwitchIn", "onResidual", "onStart", "onUse")
+pending_callbacks = PackedStringArray()
 id = &"whiteherb"
 name = "White Herb"
 num = 214
 gen = 3
+extra = {
+"spritenum": 535.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onAnySwitchInPriority", "onResidualOrder", "num", "gen")

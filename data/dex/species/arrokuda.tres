@@ -26,18 +26,12 @@ abilities = Dictionary[String, ExtResource("1_1rf5n")]({
 weight_kg = 1.0
 height_m = 0.5
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 2")
 tags = PackedStringArray()
-base_species = "Arrokuda"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Barraskewda")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acupressure": PackedStringArray("9E", "8E"),
 &"agility": PackedStringArray("9M", "9L18", "8M", "8L18"),
@@ -90,7 +84,8 @@ pending_callbacks = PackedStringArray()
 id = &"arrokuda"
 name = "Arrokuda"
 num = 846
-gen = 8
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

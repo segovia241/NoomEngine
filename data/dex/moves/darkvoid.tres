@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ynds120mh2k"]
+[gd_resource type="Resource" format=3 uid="uid://ynds120mh2k"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_fb5ph"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_v6wks"]
+[ext_resource type="Script" uid="uid://ethp331j3b1s" path="res://addons/nova_battle/dex/moves/darkvoid.gd" id="2_v6wks"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_twbhp"]
 [ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://data/dex/types/dark.tres" id="4_0ythd"]
 
@@ -18,11 +18,15 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 z_move_effect = "clearnegativeboost"
-pending_callbacks = PackedStringArray("onTry")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"darkvoid"
 name = "Dark Void"
 num = 464
-gen = 4
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "metronome", "nosketch")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "status", "target", "type", "zMove", "contestType")

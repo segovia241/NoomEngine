@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://d4i4804gn4tbe"]
+[gd_resource type="Resource" format=3 uid="uid://d4i4804gn4tbe"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_i3nwk"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_3r0cj"]
+[ext_resource type="Script" uid="uid://dgixb4bs1t0qs" path="res://addons/nova_battle/dex/moves/burningjealousy.gd" id="2_3r0cj"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_x7amk"]
 [ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="4_wfadd"]
 
@@ -17,14 +17,19 @@ base_power = 70
 target = "allAdjacentFoes"
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_x7amk")]([SubResource("Resource_3lbtp")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 140
-max_move_power = 120
-pending_callbacks = PackedStringArray("secondaries.onHit", "secondary.onHit")
+pending_callbacks = PackedStringArray()
 id = &"burningjealousy"
 name = "Burning Jealousy"
 num = 807
-gen = 8
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

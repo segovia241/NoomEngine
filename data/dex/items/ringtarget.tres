@@ -18,3 +18,7 @@ id = &"ringtarget"
 name = "Ring Target"
 num = 543
 gen = 5
+extra = {
+"spritenum": 410.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onNegateImmunity", "num", "gen")

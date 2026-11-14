@@ -29,18 +29,14 @@ abilities = Dictionary[String, ExtResource("1_wqryj")]({
 weight_kg = 56.0
 height_m = 1.5
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Scyther"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Scizor", "Kleavor")
-nfe = true
+tier = "NU"
+doubles_tier = "NFE"
+nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
@@ -132,11 +128,39 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wingattack": PackedStringArray("9L12", "8L12", "8V", "7L21", "7V", "6L21", "5L21", "5S2", "4L21", "3L26"),
 &"xscissor": PackedStringArray("9M", "9L40", "8M", "8L40", "8V", "7M", "7L41", "6M", "6L41", "5M", "5L41", "4M", "4L41")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 15.0
+}, {
+"generation": 1.0,
+"level": 25.0
+}],
+"eventData": [{
+"abilities": ["swarm"],
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["quickattack", "leer", "focusenergy"],
+"pokeball": "pokeball"
+}, {
+"abilities": ["swarm"],
+"generation": 3.0,
+"level": 40.0,
+"moves": ["morningsun", "razorwind", "silverwind", "slash"]
+}, {
+"generation": 5.0,
+"level": 30.0,
+"moves": ["agility", "wingattack", "furycutter", "slash"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"scyther"
 name = "Scyther"
 num = 123
-gen = 1
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

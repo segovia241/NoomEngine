@@ -27,20 +27,17 @@ abilities = Dictionary[String, ExtResource("1_bnp8g")]({
 weight_kg = 62.0
 height_m = 1.6
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Ceruledge"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Charcadet"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Malicious Armor"
+tier = "OU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("9L42"),
 &"astonish": PackedStringArray("9L1"),
@@ -105,4 +102,8 @@ pending_callbacks = PackedStringArray()
 id = &"ceruledge"
 name = "Ceruledge"
 num = 937
-gen = 9
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

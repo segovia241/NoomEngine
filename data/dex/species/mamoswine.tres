@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_ud51g")]({
 weight_kg = 291.0
 height_m = 2.5
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Mamoswine"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Piloswine"
 evos = PackedStringArray()
 evo_type = "levelMove"
 evo_move = "Ancient Power"
+tier = "RUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "9L37", "8M", "8L37"),
 &"ancientpower": PackedStringArray("9L1", "8L1", "7L1", "6L1", "5L1", "4T", "4L1"),
@@ -133,8 +130,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"toxic": PackedStringArray("7M", "6M", "5M", "4M"),
 &"trailblaze": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 34.0,
+"moves": ["hail", "icefang", "takedown", "doublehit"]
+}, {
+"gender": "M",
+"generation": 6.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["iciclespear", "earthquake", "iciclecrash", "rockslide"],
+"nature": "Adamant",
+"pokeball": "pokeball",
+"shiny": true
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"mamoswine"
 name = "Mamoswine"
 num = 473
-gen = 4
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoMove", "eggGroups")

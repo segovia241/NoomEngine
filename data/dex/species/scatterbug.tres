@@ -28,18 +28,12 @@ abilities = Dictionary[String, ExtResource("1_ul6ba")]({
 weight_kg = 2.5
 height_m = 0.3
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Scatterbug"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Spewpa")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bugbite": PackedStringArray("9M", "9L15", "7T", "7L15", "6T", "6L15"),
 &"poisonpowder": PackedStringArray("9E", "7E", "6E"),
@@ -55,7 +49,8 @@ pending_callbacks = PackedStringArray()
 id = &"scatterbug"
 name = "Scatterbug"
 num = 664
-gen = 6
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://xiq8n1ji7kkj"]
+[gd_resource type="Resource" format=3 uid="uid://xiq8n1ji7kkj"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_eq42y"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_3bvm4"]
+[ext_resource type="Script" uid="uid://cw4xblet5585h" path="res://addons/nova_battle/dex/items/silkscarf.gd" id="2_3bvm4"]
 
 [resource]
 script = ExtResource("2_3bvm4")
@@ -13,8 +13,12 @@ tags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onBasePowerPriority": 15
 })
-pending_callbacks = PackedStringArray("onBasePower")
+pending_callbacks = PackedStringArray()
 id = &"silkscarf"
 name = "Silk Scarf"
 num = 251
 gen = 3
+extra = {
+"spritenum": 444.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen")

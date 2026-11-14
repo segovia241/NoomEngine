@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_rpijw")]({
 weight_kg = 28.0
 height_m = 1.2
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Flying")
 tags = PackedStringArray()
-base_species = "Pelipper"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Wingull"
 evos = PackedStringArray()
 evo_level = 25
+tier = "UUBL"
+doubles_tier = "DUU"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
@@ -131,8 +128,40 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wideguard": PackedStringArray("9S0"),
 &"wingattack": PackedStringArray("9L15", "8L15", "7L1", "6L1", "5L1", "4L1", "3L1")
 })
+learnset_data = {
+"encounters": [{
+"generation": 4.0,
+"level": 15.0
+}, {
+"generation": 6.0,
+"level": 18.0,
+"maxEggMoves": 1.0
+}],
+"eventData": [{
+"abilities": ["drizzle"],
+"gender": "M",
+"generation": 9.0,
+"ivs": {
+"atk": 8.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["protect", "weatherball", "hurricane", "wideguard"],
+"nature": "Modest",
+"pokeball": "cherishball",
+"shiny": true
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"pelipper"
 name = "Pelipper"
 num = 279
-gen = 3
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

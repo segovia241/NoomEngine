@@ -19,14 +19,20 @@ pp = 20
 flags = PackedStringArray("contact", "protect", "mirror", "metronome", "slicing")
 crit_ratio = 2
 secondaries = Array[ExtResource("3_l03ii")]([SubResource("Resource_8mk17")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 140
-max_move_power = 85
 pending_callbacks = PackedStringArray()
 id = &"crosspoison"
 name = "Cross Poison"
 num = 440
-gen = 4
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "slicing"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "critRatio", "target", "type", "contestType")

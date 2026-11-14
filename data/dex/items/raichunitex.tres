@@ -1,21 +1,22 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://pcyca51gy4up"]
+[gd_resource type="Resource" format=3 uid="uid://pcyca51gy4up"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_56yjb"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_xdg8y"]
+[ext_resource type="Script" uid="uid://y4r6otqisjt1" path="res://addons/nova_battle/dex/items/raichunitex.gd" id="2_xdg8y"]
 
 [resource]
 script = ExtResource("2_xdg8y")
-fling = {
-"basePower": 80.0
-}
 mega_stone = Dictionary[String, String]({
 "Raichu": "Raichu-Mega-X"
 })
 item_user = PackedStringArray("Raichu")
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"raichunitex"
 name = "Raichunite X"
 num = 2635
 gen = 9
 is_nonstandard = "Future"
+extra = {
+"spritenum": 496.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

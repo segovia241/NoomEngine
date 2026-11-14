@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dvbmwf4symc0j"]
+[gd_resource type="Resource" format=3 uid="uid://dvbmwf4symc0j"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_iuxen"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_6vt4t"]
+[ext_resource type="Script" uid="uid://dxpii0dnh6xqu" path="res://addons/nova_battle/dex/moves/tidyup.gd" id="2_6vt4t"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_tgrkk"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_bh3vy"]
 
@@ -17,11 +17,8 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-pending_callbacks = PackedStringArray("onHit")
+pending_callbacks = PackedStringArray()
 id = &"tidyup"
 name = "Tidy Up"
 num = 882
-gen = 9
-extra = {
-"ignoreImmunity": true
-}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

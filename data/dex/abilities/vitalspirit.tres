@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://di3g4m51kxaq7"]
+[gd_resource type="Resource" format=3 uid="uid://di3g4m51kxaq7"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ddbea"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_3t3lm"]
+[ext_resource type="Script" uid="uid://cgw1ny03nxjhn" path="res://addons/nova_battle/dex/abilities/vitalspirit.gd" id="2_3t3lm"]
 
 [resource]
 script = ExtResource("2_3t3lm")
 rating = 1.5
 flags = PackedStringArray("breakable")
-pending_callbacks = PackedStringArray("onSetStatus", "onTryAddVolatile", "onUpdate")
+pending_callbacks = PackedStringArray()
 id = &"vitalspirit"
 name = "Vital Spirit"
 num = 72
-gen = 3
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

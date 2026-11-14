@@ -34,18 +34,18 @@ tags = PackedStringArray()
 base_species = "Venusaur"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Venusaur"
-battle_only = PackedStringArray("Venusaur")
-is_mega = true
 required_item = "Venusaurite"
-required_items = PackedStringArray("Venusaurite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "UU"
 pending_callbacks = PackedStringArray()
 id = &"venusaurmega"
 name = "Venusaur-Mega"
 num = 3
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

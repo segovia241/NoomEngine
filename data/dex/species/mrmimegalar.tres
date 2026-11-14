@@ -29,22 +29,18 @@ abilities = Dictionary[String, ExtResource("1_pwnpl")]({
 weight_kg = 56.8
 height_m = 1.4
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
 base_species = "Mr. Mime"
 forme = "Galar"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Mime Jr."
 evos = PackedStringArray("Mr. Rime")
 evo_type = "levelMove"
 evo_move = "Mimic"
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "8L16"),
 &"attract": PackedStringArray("8M"),
@@ -136,13 +132,26 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("8M"),
 &"zenheadbutt": PackedStringArray("8M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"isHidden": true,
+"level": 15.0,
+"moves": ["copycat", "encore", "iceshard", "confusion"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"mrmimegalar"
 name = "Mr. Mime-Galar"
 num = 122
-gen = 8
 is_nonstandard = "Past"
 extra = {
 "canHatch": true,
 "evoRegion": "Galar"
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoMove", "evoRegion", "evos", "eggGroups", "canHatch")

@@ -19,14 +19,20 @@ pp = 10
 target = "allAdjacent"
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_gf3qr")]([SubResource("Resource_u45kl")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 175
-max_move_power = 90
 pending_callbacks = PackedStringArray()
 id = &"sludgewave"
 name = "Sludge Wave"
 num = 482
-gen = 5
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

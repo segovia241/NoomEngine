@@ -11,3 +11,4 @@ pending_callbacks = PackedStringArray()
 id = &"noability"
 name = "No Ability"
 is_nonstandard = "Past"
+raw_keys = PackedStringArray("isNonstandard", "flags", "name", "rating", "num")

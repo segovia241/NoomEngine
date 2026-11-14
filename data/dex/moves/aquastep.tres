@@ -20,14 +20,20 @@ base_power = 80
 pp = 10
 flags = PackedStringArray("contact", "protect", "mirror", "dance", "metronome")
 secondaries = Array[ExtResource("3_boxth")]([SubResource("Resource_mih4b")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 160
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"aquastep"
 name = "Aqua Step"
 num = 872
-gen = 9
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "dance", "metronome"),
+"secondary": PackedStringArray("chance", "self")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

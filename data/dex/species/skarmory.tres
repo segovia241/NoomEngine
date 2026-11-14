@@ -29,17 +29,14 @@ abilities = Dictionary[String, ExtResource("1_7isu0")]({
 weight_kg = 50.5
 height_m = 1.7
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Skarmory"
 other_formes = PackedStringArray("Skarmory-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "UU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "9L16", "8M", "8L16", "7L31", "7V", "6L12", "5L12", "4L12", "3L16"),
@@ -136,7 +133,11 @@ pending_callbacks = PackedStringArray()
 id = &"skarmory"
 name = "Skarmory"
 num = 227
-gen = 2
 extra = {
-"canHatch": true
+"formeOrder": ["Skarmory", "Skarmory-Mega"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

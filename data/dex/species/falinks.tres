@@ -27,17 +27,14 @@ weight_kg = 62.0
 height_m = 3.0
 color = "Yellow"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Fairy", "Mineral")
 tags = PackedStringArray()
-base_species = "Falinks"
 other_formes = PackedStringArray("Falinks-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "8M"),
 &"assurance": PackedStringArray("8M"),
@@ -101,7 +98,11 @@ pending_callbacks = PackedStringArray()
 id = &"falinks"
 name = "Falinks"
 num = 870
-gen = 8
 extra = {
-"canHatch": true
+"formeOrder": ["Falinks", "Falinks-Mega"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

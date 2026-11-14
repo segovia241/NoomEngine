@@ -24,18 +24,12 @@ abilities = Dictionary[String, ExtResource("1_ictfc")]({
 weight_kg = 4.4
 height_m = 0.4
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Grubbin"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Charjabug")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M", "7M", "7L19"),
 &"attract": PackedStringArray("8M", "7M"),
@@ -94,7 +88,7 @@ pending_callbacks = PackedStringArray()
 id = &"grubbin"
 name = "Grubbin"
 num = 736
-gen = 7
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

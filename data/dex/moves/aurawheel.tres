@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b0dyly2a55r06"]
+[gd_resource type="Resource" format=3 uid="uid://b0dyly2a55r06"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0u21b"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_o74s3"]
+[ext_resource type="Script" uid="uid://3hx1e3ys8mdh" path="res://addons/nova_battle/dex/moves/aurawheel.gd" id="2_o74s3"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_841bd"]
 [ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="4_dks6a"]
 
@@ -20,14 +20,17 @@ base_power = 110
 pp = 10
 flags = PackedStringArray("protect", "mirror")
 secondaries = Array[ExtResource("3_841bd")]([SubResource("Resource_qmmny")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 185
-max_move_power = 140
-pending_callbacks = PackedStringArray("onModifyType", "onTry")
+pending_callbacks = PackedStringArray()
 id = &"aurawheel"
 name = "Aura Wheel"
 num = 783
-gen = 8
+key_order = {
+"flags": PackedStringArray("protect", "mirror"),
+"secondary": PackedStringArray("chance", "self")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

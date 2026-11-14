@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://jd3iukvuea5v"]
+[gd_resource type="Resource" format=3 uid="uid://jd3iukvuea5v"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_2qyeq"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_4u2q4"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_xoxw4"]
+[ext_resource type="Script" uid="uid://c8opk4lqovkr7" path="res://addons/nova_battle/dex/moves/silktrap.gd" id="3_xoxw4"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_lpxe3"]
 [ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="5_yo4y6"]
 
@@ -12,7 +12,8 @@ duration = 1
 event_priorities = Dictionary[StringName, int]({
 &"onTryHitPriority": 3
 })
-pending_callbacks = PackedStringArray("onHit", "onStart", "onTryHit")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onTryHitPriority")
 
 [resource]
 script = ExtResource("3_xoxw4")
@@ -29,12 +30,14 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 condition = SubResource("Resource_g4kko")
-pending_callbacks = PackedStringArray("onHit", "onPrepareHit")
+pending_callbacks = PackedStringArray()
 id = &"silktrap"
 name = "Silk Trap"
 num = 852
-gen = 9
 extra = {
-"ignoreImmunity": true,
 "stallingMove": true
 }
+key_order = {
+"condition": PackedStringArray("duration", "onTryHitPriority")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "stallingMove", "volatileStatus", "condition", "target", "type")

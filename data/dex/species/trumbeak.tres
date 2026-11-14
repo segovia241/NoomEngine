@@ -29,20 +29,14 @@ abilities = Dictionary[String, ExtResource("1_jup28")]({
 weight_kg = 14.8
 height_m = 0.6
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Trumbeak"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Pikipek"
 evos = PackedStringArray("Toucannon")
 evo_level = 14
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M", "7M"),
@@ -107,4 +101,8 @@ pending_callbacks = PackedStringArray()
 id = &"trumbeak"
 name = "Trumbeak"
 num = 732
-gen = 7
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

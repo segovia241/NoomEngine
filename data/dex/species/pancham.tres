@@ -28,18 +28,13 @@ abilities = Dictionary[String, ExtResource("1_6plb4")]({
 weight_kg = 8.0
 height_m = 0.6
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Human-Like")
 tags = PackedStringArray()
-base_species = "Pancham"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Pangoro")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M"),
 &"armthrust": PackedStringArray("8L4", "7L7", "6L7", "6S0"),
@@ -133,12 +128,24 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "8L20", "7M", "7L10", "6L10"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["moldbreaker"],
+"gender": "M",
+"generation": 6.0,
+"level": 30.0,
+"moves": ["armthrust", "stoneedge", "darkpulse"],
+"nature": "Adamant",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"pancham"
 name = "Pancham"
 num = 674
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

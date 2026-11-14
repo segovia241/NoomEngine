@@ -27,18 +27,12 @@ abilities = Dictionary[String, ExtResource("1_b31gl")]({
 weight_kg = 50.5
 height_m = 1.0
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster", "Grass")
 tags = PackedStringArray()
-base_species = "Snover"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Abomasnow")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
 &"avalanche": PackedStringArray("9M", "8M", "7E", "6E", "5E", "5D", "4M"),
@@ -120,7 +114,8 @@ pending_callbacks = PackedStringArray()
 id = &"snover"
 name = "Snover"
 num = 459
-gen = 4
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

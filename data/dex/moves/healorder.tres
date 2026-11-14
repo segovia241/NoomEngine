@@ -18,12 +18,16 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array(1, 2)
 multihit = PackedInt32Array()
 z_move_effect = "clearnegativeboost"
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"healorder"
 name = "Heal Order"
 num = 456
-gen = 4
 is_nonstandard = "Past"
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"flags": PackedStringArray("snatch", "heal", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "heal", "target", "type", "zMove", "contestType")

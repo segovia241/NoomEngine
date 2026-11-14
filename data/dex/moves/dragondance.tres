@@ -22,11 +22,16 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 z_move_effect = "clearnegativeboost"
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"dragondance"
 name = "Dragon Dance"
 num = 349
-gen = 3
 extra = {
-"ignoreImmunity": true
+"contestType": "Cool"
 }
+key_order = {
+"boosts": PackedStringArray("atk", "spe"),
+"flags": PackedStringArray("snatch", "dance", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "boosts", "target", "type", "zMove", "contestType")

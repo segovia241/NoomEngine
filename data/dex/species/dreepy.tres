@@ -29,18 +29,12 @@ abilities = Dictionary[String, ExtResource("1_43wnh")]({
 weight_kg = 2.0
 height_m = 0.5
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous", "Dragon")
 tags = PackedStringArray()
-base_species = "Dreepy"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Drakloak")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"astonish": PackedStringArray("9L1", "8L1"),
 &"attract": PackedStringArray("8M"),
@@ -73,7 +67,8 @@ pending_callbacks = PackedStringArray()
 id = &"dreepy"
 name = "Dreepy"
 num = 885
-gen = 8
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

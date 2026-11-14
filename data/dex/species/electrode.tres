@@ -29,19 +29,16 @@ weight_kg = 66.6
 height_m = 1.2
 color = "Red"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Electrode"
 other_formes = PackedStringArray("Electrode-Hisui")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Voltorb"
 evos = PackedStringArray()
 evo_level = 30
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"bide": PackedStringArray("7V"),
@@ -117,8 +114,41 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M", "7M", "6M", "5M"),
 &"zapcannon": PackedStringArray("7V")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 3.0
+}, {
+"generation": 2.0,
+"level": 23.0
+}, {
+"abilities": ["static"],
+"generation": 3.0,
+"ivs": {
+"atk": 16.0,
+"def": 18.0,
+"hp": 19.0,
+"spa": 25.0,
+"spd": 25.0,
+"spe": 19.0
+},
+"level": 3.0,
+"nature": "Hasty",
+"pokeball": "pokeball"
+}, {
+"generation": 4.0,
+"level": 23.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"electrode"
 name = "Electrode"
 num = 101
-gen = 1
+extra = {
+"formeOrder": ["Electrode", "Electrode-Hisui"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

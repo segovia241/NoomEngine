@@ -26,19 +26,15 @@ weight_kg = 108.0
 height_m = 1.5
 color = "Black"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Claydol"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Baltoy"
 evos = PackedStringArray()
 evo_level = 36
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T", "5M"),
 &"ancientpower": PackedStringArray("8L18", "7L19", "6L19", "5L21", "4T", "4L25", "3L25"),
@@ -139,5 +135,8 @@ pending_callbacks = PackedStringArray()
 id = &"claydol"
 name = "Claydol"
 num = 344
-gen = 3
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

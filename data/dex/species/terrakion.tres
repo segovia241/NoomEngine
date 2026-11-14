@@ -26,17 +26,14 @@ weight_kg = 260.0
 height_m = 1.9
 color = "Gray"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Terrakion"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M"),
 &"airslash": PackedStringArray("9M", "8M"),
@@ -114,8 +111,49 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"xscissor": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 42.0,
+"moves": ["helpinghand", "retaliate", "rockslide", "sacredsword"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 45.0,
+"moves": ["helpinghand", "retaliate", "rockslide", "sacredsword"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 65.0,
+"moves": ["sacredsword", "swordsdance", "quickguard", "workup"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["retaliate", "rockslide", "sacredsword", "swordsdance"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["sacredsword", "swordsdance", "rockslide", "stoneedge"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["sacredsword", "swordsdance", "stoneedge", "closecombat"],
+"shiny": 1.0
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["closecombat", "stoneedge", "swordsdance", "sacredsword"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"terrakion"
 name = "Terrakion"
 num = 639
-gen = 5
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

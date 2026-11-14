@@ -20,13 +20,13 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 is_max = true
 max_pokemon = "Rillaboom"
-max_move_power = 1
 pending_callbacks = PackedStringArray()
 id = &"gmaxdrumsolo"
 name = "G-Max Drum Solo"
 num = 1000
-gen = 8
 is_nonstandard = "Gmax"
 extra = {
+"contestType": "Cool",
 "ignoreAbility": true
 }
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "ignoreAbility", "target", "type", "contestType")

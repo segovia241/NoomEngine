@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://by74t2p8ojrsp"]
+[gd_resource type="Resource" format=3 uid="uid://by74t2p8ojrsp"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_mnxrj"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_cwy3g"]
+[ext_resource type="Script" uid="uid://4honq0m305xe" path="res://addons/nova_battle/dex/moves/sparklingaria.gd" id="2_cwy3g"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_34h1l"]
 [ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="4_wmxyl"]
 
@@ -19,14 +19,20 @@ pp = 10
 target = "allAdjacent"
 flags = PackedStringArray("protect", "mirror", "sound", "bypasssub", "metronome")
 secondaries = Array[ExtResource("3_34h1l")]([SubResource("Resource_h67q2")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 175
-max_move_power = 130
-pending_callbacks = PackedStringArray("onAfterMove")
+pending_callbacks = PackedStringArray()
 id = &"sparklingaria"
 name = "Sparkling Aria"
 num = 664
-gen = 7
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "sound", "bypasssub", "metronome"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

@@ -28,17 +28,13 @@ abilities = Dictionary[String, ExtResource("1_nh128")]({
 weight_kg = 55.0
 height_m = 1.5
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Pinsir"
 other_formes = PackedStringArray("Pinsir-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
 &"bide": PackedStringArray("7V"),
@@ -126,12 +122,45 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"vitalthrow": PackedStringArray("8L28", "7L18", "6L18", "5L22", "4L25"),
 &"xscissor": PackedStringArray("8M", "8L32", "8V", "7M", "7L29", "6M", "6L29", "6S1", "5M", "5L29", "4M", "4L30")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 15.0
+}, {
+"generation": 1.0,
+"level": 20.0
+}],
+"eventData": [{
+"abilities": ["hypercutter"],
+"generation": 3.0,
+"level": 35.0,
+"moves": ["helpinghand", "guillotine", "falseswipe", "submission"]
+}, {
+"gender": "F",
+"generation": 6.0,
+"level": 50.0,
+"moves": ["xscissor", "earthquake", "stoneedge", "return"],
+"nature": "Adamant",
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["earthquake", "swordsdance", "feint", "quickattack"],
+"nature": "Jolly",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"pinsir"
 name = "Pinsir"
 num = 127
-gen = 1
 is_nonstandard = "Past"
 extra = {
-"canHatch": true
+"formeOrder": ["Pinsir", "Pinsir-Mega"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

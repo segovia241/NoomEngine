@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://o3onq3jwv3a4"]
+[gd_resource type="Resource" format=3 uid="uid://o3onq3jwv3a4"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_u6u07"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_gi1dx"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_6sfni"]
+[ext_resource type="Script" uid="uid://ckjjnwc7i2n23" path="res://addons/nova_battle/dex/moves/maxguard.gd" id="3_6sfni"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_aybcl"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_sr4d4"]
 
@@ -12,7 +12,8 @@ duration = 1
 event_priorities = Dictionary[StringName, int]({
 &"onTryHitPriority": 3
 })
-pending_callbacks = PackedStringArray("onStart", "onTryHit")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onTryHitPriority")
 
 [resource]
 script = ExtResource("3_6sfni")
@@ -30,13 +31,16 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 condition = SubResource("Resource_jxj3c")
 is_max = true
-pending_callbacks = PackedStringArray("onHit", "onPrepareHit")
+pending_callbacks = PackedStringArray()
 id = &"maxguard"
 name = "Max Guard"
 num = 743
-gen = 8
 is_nonstandard = "Past"
 extra = {
-"ignoreImmunity": true,
+"contestType": "Cool",
 "stallingMove": true
 }
+key_order = {
+"condition": PackedStringArray("duration", "onTryHitPriority")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "stallingMove", "volatileStatus", "condition", "target", "type", "contestType")

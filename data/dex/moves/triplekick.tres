@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c6bow7yjh31c8"]
+[gd_resource type="Resource" format=3 uid="uid://c6bow7yjh31c8"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_58j7d"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_oi4ov"]
+[ext_resource type="Script" uid="uid://dt2mjkqsjjxec" path="res://addons/nova_battle/dex/moves/triplekick.gd" id="2_oi4ov"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_75psc"]
 [ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="4_4tfju"]
 
@@ -16,14 +16,19 @@ flags = PackedStringArray("contact", "protect", "mirror", "metronome")
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
-multihit = PackedInt32Array(3, 3)
+multihit = PackedInt32Array(3)
 z_move_power = 120
+has_z_move_data = true
 max_move_power = 80
-pending_callbacks = PackedStringArray("basePowerCallback")
+pending_callbacks = PackedStringArray()
 id = &"triplekick"
 name = "Triple Kick"
 num = 167
-gen = 2
 extra = {
+"contestType": "Cool",
 "multiaccuracy": true
 }
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "multihit", "multiaccuracy", "target", "type", "zMove", "maxMove", "contestType")

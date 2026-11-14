@@ -25,27 +25,21 @@ abilities = Dictionary[String, ExtResource("1_bb1og")]({
 weight_kg = 22.0
 height_m = 1.2
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
 base_species = "Scovillain"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Scovillain"
-battle_only = PackedStringArray("Scovillain")
-is_mega = true
 required_item = "Scovillainite"
-required_items = PackedStringArray("Scovillainite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"scovillainmega"
 name = "Scovillain-Mega"
 num = 952
-gen = 9
 is_nonstandard = "Future"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

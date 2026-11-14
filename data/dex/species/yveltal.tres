@@ -26,17 +26,13 @@ weight_kg = 203.0
 height_m = 5.8
 color = "Red"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Yveltal"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M", "7M", "6M"),
 &"aerialace": PackedStringArray("7M", "6M"),
@@ -105,9 +101,51 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uturn": PackedStringArray("8M", "7M", "6M"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 6.0,
+"level": 50.0,
+"moves": ["snarl", "oblivionwing", "disable", "darkpulse"]
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["oblivionwing", "suckerpunch", "darkpulse", "foulplay"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["oblivionwing", "darkpulse", "phantomforce", "psychic"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["oblivionwing", "darkpulse", "phantomforce", "psychic"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 100.0,
+"moves": ["oblivionwing", "darkpulse", "heatwave", "tailwind"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["taunt", "oblivionwing", "dragonrush", "suckerpunch"],
+"shiny": 1.0
+}, {
+"generation": 9.0,
+"level": 75.0,
+"moves": ["hurricane", "darkpulse", "psychic", "oblivionwing"],
+"source": "gen9legends"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"yveltal"
 name = "Yveltal"
 num = 717
-gen = 6
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

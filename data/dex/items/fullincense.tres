@@ -19,3 +19,7 @@ name = "Full Incense"
 num = 316
 gen = 4
 is_nonstandard = "Past"
+extra = {
+"spritenum": 155.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onFractionalPriority", "num", "gen", "isNonstandard")

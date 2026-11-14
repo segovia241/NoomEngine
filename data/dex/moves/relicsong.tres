@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bjf7gmofp5pud"]
+[gd_resource type="Resource" format=3 uid="uid://bjf7gmofp5pud"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_h5uc3"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_brxxk"]
+[ext_resource type="Script" uid="uid://bpk1bagaiwl0" path="res://addons/nova_battle/dex/moves/relicsong.gd" id="2_brxxk"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_u6fke"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_mwopg"]
 
@@ -19,14 +19,20 @@ pp = 10
 target = "allAdjacentFoes"
 flags = PackedStringArray("protect", "mirror", "sound", "bypasssub")
 secondaries = Array[ExtResource("3_u6fke")]([SubResource("Resource_p2vrm")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 140
-max_move_power = 130
-pending_callbacks = PackedStringArray("onAfterMoveSecondarySelf")
+pending_callbacks = PackedStringArray()
 id = &"relicsong"
 name = "Relic Song"
 num = 547
-gen = 5
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "sound", "bypasssub"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

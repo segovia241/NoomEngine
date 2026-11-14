@@ -27,22 +27,19 @@ weight_kg = 0.5
 height_m = 0.3
 color = "White"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Fairy", "Amorphous")
 tags = PackedStringArray()
-base_species = "Alcremie"
 base_forme = "Vanilla-Cream"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Finale"
 prevo = "Milcery"
 evos = PackedStringArray()
 evo_type = "other"
 evo_condition = "spin while holding a Sweet"
+tier = "ZUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9L30", "8L30"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -102,4 +99,12 @@ pending_callbacks = PackedStringArray()
 id = &"alcremie"
 name = "Alcremie"
 num = 869
-gen = 8
+extra = {
+"cosmeticFormes": ["Alcremie-Ruby-Cream", "Alcremie-Matcha-Cream", "Alcremie-Mint-Cream", "Alcremie-Lemon-Cream", "Alcremie-Salted-Cream", "Alcremie-Ruby-Swirl", "Alcremie-Caramel-Swirl", "Alcremie-Rainbow-Swirl"],
+"formeOrder": ["Alcremie", "Alcremie-Ruby-Cream", "Alcremie-Matcha-Cream", "Alcremie-Mint-Cream", "Alcremie-Lemon-Cream", "Alcremie-Salted-Cream", "Alcremie-Ruby-Swirl", "Alcremie-Caramel-Swirl", "Alcremie-Rainbow-Swirl"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoCondition", "eggGroups", "cosmeticFormes", "formeOrder", "canGigantamax")

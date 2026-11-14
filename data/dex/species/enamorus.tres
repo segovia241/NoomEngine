@@ -28,18 +28,15 @@ weight_kg = 48.0
 height_m = 1.6
 color = "Pink"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Enamorus"
 base_forme = "Incarnate"
 other_formes = PackedStringArray("Enamorus-Therian")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "OU"
+doubles_tier = "DUU"
+nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -93,8 +90,40 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"level": 70.0,
+"moves": ["extrasensory", "crunch", "moonblast", "springtidestorm"],
+"perfectIVs": 3.0,
+"source": "gen8legends"
+}, {
+"generation": 9.0,
+"ivs": {
+"atk": 31.0,
+"def": 20.0,
+"hp": 20.0,
+"spa": 31.0,
+"spd": 20.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["drainingkiss", "extrasensory", "moonblast"],
+"nature": "Naive",
+"pokeball": "cherishball",
+"shiny": true
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"enamorus"
 name = "Enamorus"
 num = 905
-gen = 8
+extra = {
+"formeOrder": ["Enamorus", "Enamorus-Therian"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

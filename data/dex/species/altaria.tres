@@ -27,19 +27,16 @@ abilities = Dictionary[String, ExtResource("1_4mdis")]({
 weight_kg = 20.6
 height_m = 1.1
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying", "Dragon")
 tags = PackedStringArray()
-base_species = "Altaria"
 other_formes = PackedStringArray("Altaria-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Swablu"
 evos = PackedStringArray()
 evo_level = 35
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M", "3S1"),
@@ -142,8 +139,40 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"willowisp": PackedStringArray("9M"),
 &"wonderroom": PackedStringArray("8M", "7T", "6T", "5T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 45.0,
+"moves": ["takedown", "dragonbreath", "dragondance", "refresh"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 36.0,
+"moves": ["healbell", "dragonbreath", "solarbeam", "aerialace"]
+}, {
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 35.0,
+"moves": ["takedown", "naturalgift", "dragonbreath", "falseswipe"]
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 100.0,
+"moves": ["hypervoice", "fireblast", "protect", "agility"],
+"nature": "Modest",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"altaria"
 name = "Altaria"
 num = 334
-gen = 3
+extra = {
+"formeOrder": ["Altaria", "Altaria-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

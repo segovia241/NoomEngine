@@ -25,17 +25,14 @@ weight_kg = 230.0
 height_m = 2.4
 color = "Black"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Necrozma"
 other_formes = PackedStringArray("Necrozma-Dusk-Mane", "Necrozma-Dawn-Wings", "Necrozma-Ultra")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -128,8 +125,41 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wringout": PackedStringArray("7L67", "7S0"),
 &"xscissor": PackedStringArray("9M", "8M", "7M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 75.0,
+"moves": ["stealthrock", "irondefense", "wringout", "prismaticlaser"]
+}, {
+"generation": 7.0,
+"level": 65.0,
+"moves": ["photongeyser", "irondefense", "powergem", "nightslash"]
+}, {
+"generation": 7.0,
+"level": 75.0,
+"moves": ["lightscreen", "substitute", "moonlight"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["psychocut", "chargebeam", "powergem", "autotomize"],
+"shiny": 1.0
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["powergem", "irondefense", "rockblast", "storedpower"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"necrozma"
 name = "Necrozma"
 num = 800
-gen = 7
+extra = {
+"formeOrder": ["Necrozma", "Necrozma-Dusk-Mane", "Necrozma-Dawn-Wings", "Necrozma-Ultra"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

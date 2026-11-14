@@ -1,21 +1,22 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://b53uyc76kxbcd"]
+[gd_resource type="Resource" format=3 uid="uid://b53uyc76kxbcd"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0f2ji"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_mctxa"]
+[ext_resource type="Script" uid="uid://b2ylkiugsbrw6" path="res://addons/nova_battle/dex/items/malamarite.gd" id="2_mctxa"]
 
 [resource]
 script = ExtResource("2_mctxa")
-fling = {
-"basePower": 80.0
-}
 mega_stone = Dictionary[String, String]({
 "Malamar": "Malamar-Mega"
 })
 item_user = PackedStringArray("Malamar")
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"malamarite"
 name = "Malamarite"
 num = 2580
 gen = 9
 is_nonstandard = "Future"
+extra = {
+"spritenum": 563.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

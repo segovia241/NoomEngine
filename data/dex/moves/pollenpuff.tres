@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://d3yyat614y6vm"]
+[gd_resource type="Resource" format=3 uid="uid://d3yyat614y6vm"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_f6p65"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_hrfm1"]
+[ext_resource type="Script" uid="uid://io284kaegu7v" path="res://addons/nova_battle/dex/moves/pollenpuff.gd" id="2_hrfm1"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_nsgm5"]
 [ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="4_llt1q"]
 
@@ -16,10 +16,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 175
-max_move_power = 130
-pending_callbacks = PackedStringArray("onHit", "onTryHit", "onTryMove")
+pending_callbacks = PackedStringArray()
 id = &"pollenpuff"
 name = "Pollen Puff"
 num = 676
-gen = 7
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "allyanim", "metronome", "bullet")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

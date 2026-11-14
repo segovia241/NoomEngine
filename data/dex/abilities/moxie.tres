@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dk3o5ivd7tjo"]
+[gd_resource type="Resource" format=3 uid="uid://dk3o5ivd7tjo"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_b3r1c"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_wo6bl"]
+[ext_resource type="Script" uid="uid://dkenyxd3bfrrj" path="res://addons/nova_battle/dex/abilities/moxie.gd" id="2_wo6bl"]
 
 [resource]
 script = ExtResource("2_wo6bl")
 rating = 3.0
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onSourceAfterFaint")
+pending_callbacks = PackedStringArray()
 id = &"moxie"
 name = "Moxie"
 num = 153
-gen = 5
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

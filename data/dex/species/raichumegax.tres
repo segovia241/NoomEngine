@@ -24,27 +24,22 @@ abilities = Dictionary[String, ExtResource("1_nn0fr")]({
 weight_kg = 38.0
 height_m = 1.2
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Fairy")
 tags = PackedStringArray()
 base_species = "Raichu"
 forme = "Mega-X"
 other_formes = PackedStringArray()
-changes_from = "Raichu"
-battle_only = PackedStringArray("Raichu")
-is_mega = true
 required_item = "Raichunite X"
-required_items = PackedStringArray("Raichunite X")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"raichumegax"
 name = "Raichu-Mega-X"
 num = 26
 gen = 9
 is_nonstandard = "Future"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

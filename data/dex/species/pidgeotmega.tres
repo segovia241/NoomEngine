@@ -25,27 +25,22 @@ abilities = Dictionary[String, ExtResource("1_wgyrk")]({
 weight_kg = 50.5
 height_m = 2.2
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
 base_species = "Pidgeot"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Pidgeot"
-battle_only = PackedStringArray("Pidgeot")
-is_mega = true
 required_item = "Pidgeotite"
-required_items = PackedStringArray("Pidgeotite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 pending_callbacks = PackedStringArray()
 id = &"pidgeotmega"
 name = "Pidgeot-Mega"
 num = 18
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

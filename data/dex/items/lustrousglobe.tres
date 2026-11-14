@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://7d62xuaete1t"]
+[gd_resource type="Resource" format=3 uid="uid://7d62xuaete1t"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ya12x"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_w50bp"]
+[ext_resource type="Script" uid="uid://dalowwney28rb" path="res://addons/nova_battle/dex/items/lustrousglobe.gd" id="2_w50bp"]
 
 [resource]
 script = ExtResource("2_w50bp")
@@ -11,8 +11,12 @@ tags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onBasePowerPriority": 15
 })
-pending_callbacks = PackedStringArray("onBasePower", "onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"lustrousglobe"
 name = "Lustrous Globe"
 num = 1778
 gen = 8
+extra = {
+"spritenum": 742.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onBasePowerPriority", "forcedForme", "itemUser", "num", "gen")

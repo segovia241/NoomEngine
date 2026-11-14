@@ -20,14 +20,20 @@ base_power = 90
 pp = 10
 flags = PackedStringArray("protect", "mirror", "sound", "bypasssub", "metronome")
 secondaries = Array[ExtResource("3_t0fwf")]([SubResource("Resource_kf5ey")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 175
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"bugbuzz"
 name = "Bug Buzz"
 num = 405
-gen = 4
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "sound", "bypasssub", "metronome"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

@@ -19,14 +19,17 @@ accuracy = 85
 pp = 10
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_6nckg")]([SubResource("Resource_5of86")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 180
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"mountaingale"
 name = "Mountain Gale"
 num = 836
-gen = 9
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

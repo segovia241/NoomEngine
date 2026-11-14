@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://djthjg2t4lwhx"]
+[gd_resource type="Resource" format=3 uid="uid://djthjg2t4lwhx"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_r6yod"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_johk3"]
+[ext_resource type="Script" uid="uid://cmn5vfwt18yhy" path="res://addons/nova_battle/dex/moves/synchronoise.gd" id="2_johk3"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_kc5xw"]
 [ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="4_c6ei8"]
 
@@ -17,11 +17,15 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 190
-max_move_power = 140
-pending_callbacks = PackedStringArray("onTryImmunity")
+pending_callbacks = PackedStringArray()
 id = &"synchronoise"
 name = "Synchronoise"
 num = 485
-gen = 5
 is_nonstandard = "Past"
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "contestType")

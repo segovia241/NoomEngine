@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://bpelblam5kqrg"]
+[gd_resource type="Resource" format=3 uid="uid://bpelblam5kqrg"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_5iadj"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_5u4uv"]
+[ext_resource type="Script" uid="uid://ddxedt0vcy2b8" path="res://addons/nova_battle/dex/items/powerlens.gd" id="2_5u4uv"]
 
 [resource]
 script = ExtResource("2_5u4uv")
@@ -11,8 +11,12 @@ fling = {
 }
 item_user = PackedStringArray()
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onModifySpe")
+pending_callbacks = PackedStringArray()
 id = &"powerlens"
 name = "Power Lens"
 num = 291
 gen = 4
+extra = {
+"spritenum": 359.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "ignoreKlutz", "fling", "num", "gen")

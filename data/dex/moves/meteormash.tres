@@ -21,14 +21,20 @@ accuracy = 90
 pp = 10
 flags = PackedStringArray("contact", "protect", "mirror", "punch", "metronome")
 secondaries = Array[ExtResource("3_2ynua")]([SubResource("Resource_ikaav")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 175
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"meteormash"
 name = "Meteor Mash"
 num = 309
-gen = 3
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "punch", "metronome"),
+"secondary": PackedStringArray("chance", "self")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

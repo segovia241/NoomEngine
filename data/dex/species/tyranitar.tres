@@ -27,19 +27,16 @@ abilities = Dictionary[String, ExtResource("1_hrtsu")]({
 weight_kg = 202.0
 height_m = 2.0
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster")
 tags = PackedStringArray()
-base_species = "Tyranitar"
 other_formes = PackedStringArray("Tyranitar-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Pupitar"
 evos = PackedStringArray()
 evo_level = 55
+tier = "UU"
+doubles_tier = "DOU"
+nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"ancientpower": PackedStringArray("4T"),
@@ -176,8 +173,70 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("7T", "6T", "4M", "3M"),
 &"whirlpool": PackedStringArray("8M", "4M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 5.0,
+"level": 50.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 70.0,
+"moves": ["thrash", "scaryface", "crunch", "earthquake"],
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 5.0,
+"level": 100.0,
+"moves": ["fireblast", "icebeam", "stoneedge", "crunch"],
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 55.0,
+"moves": ["payback", "crunch", "earthquake", "seismictoss"]
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["stoneedge", "crunch", "earthquake", "icepunch"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["rockslide", "earthquake", "crunch", "stoneedge"],
+"nature": "Jolly",
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"ivs": {
+"atk": 31.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 14.0,
+"spd": 31.0,
+"spe": 0.0
+},
+"level": 55.0,
+"moves": ["crunch", "rockslide", "lowkick", "protect"],
+"nature": "Adamant",
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["rockslide", "crunch", "icepunch", "lowkick"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"tyranitar"
 name = "Tyranitar"
 num = 248
-gen = 2
+extra = {
+"formeOrder": ["Tyranitar", "Tyranitar-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

@@ -25,27 +25,22 @@ abilities = Dictionary[String, ExtResource("1_nln7l")]({
 weight_kg = 61.5
 height_m = 1.4
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster", "Field")
 tags = PackedStringArray()
 base_species = "Ampharos"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Ampharos"
-battle_only = PackedStringArray("Ampharos")
-is_mega = true
 required_item = "Ampharosite"
-required_items = PackedStringArray("Ampharosite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 pending_callbacks = PackedStringArray()
 id = &"ampharosmega"
 name = "Ampharos-Mega"
 num = 181
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

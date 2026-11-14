@@ -1,20 +1,24 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://b4l15h24x7thc"]
+[gd_resource type="Resource" format=3 uid="uid://b4l15h24x7thc"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_h2y4r"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_n8gy7"]
+[ext_resource type="Script" uid="uid://s74oen8p3h44" path="res://addons/nova_battle/dex/items/sitrusberry.gd" id="2_n8gy7"]
 
 [resource]
 script = ExtResource("2_n8gy7")
 is_berry = true
-fling = {
-"basePower": 10.0
-}
 natural_gift_power = 80
 natural_gift_type = "Psychic"
 item_user = PackedStringArray()
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onEat", "onTryEatItem", "onUpdate")
+pending_callbacks = PackedStringArray()
 id = &"sitrusberry"
 name = "Sitrus Berry"
 num = 158
 gen = 3
+extra = {
+"spritenum": 448.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "num", "gen")

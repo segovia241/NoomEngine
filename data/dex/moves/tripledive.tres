@@ -16,11 +16,12 @@ flags = PackedStringArray("contact", "protect", "mirror", "metronome")
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
-multihit = PackedInt32Array(3, 3)
-z_move_power = 100
-max_move_power = 90
+multihit = PackedInt32Array(3)
 pending_callbacks = PackedStringArray()
 id = &"tripledive"
 name = "Triple Dive"
 num = 865
-gen = 9
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "multihit", "target", "type")

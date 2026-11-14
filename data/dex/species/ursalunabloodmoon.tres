@@ -26,18 +26,16 @@ weight_kg = 333.0
 height_m = 2.7
 color = "Brown"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
 base_species = "Ursaluna"
 forme = "Bloodmoon"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DOU"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"avalanche": PackedStringArray("9M"),
 &"bloodmoon": PackedStringArray("9L70", "9S0"),
@@ -109,11 +107,22 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("9M"),
 &"vacuumwave": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 70.0,
+"moves": ["bloodmoon", "earthpower", "slash", "calmmind"],
+"nature": "Hardy",
+"perfectIVs": 3.0
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"ursalunabloodmoon"
 name = "Ursaluna-Bloodmoon"
 num = 901
 gen = 9
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "gen")

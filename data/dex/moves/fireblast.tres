@@ -18,14 +18,20 @@ base_power = 110
 accuracy = 85
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_u7klm")]([SubResource("Resource_2j6of")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 185
-max_move_power = 140
 pending_callbacks = PackedStringArray()
 id = &"fireblast"
 name = "Fire Blast"
 num = 126
-gen = 1
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

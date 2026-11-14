@@ -1,15 +1,16 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cliwixw5dj1q8"]
+[gd_resource type="Resource" format=3 uid="uid://cliwixw5dj1q8"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_2l7dp"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_r5ufb"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_tbb7f"]
+[ext_resource type="Script" uid="uid://oyd7rk1phipi" path="res://addons/nova_battle/dex/moves/foresight.gd" id="3_tbb7f"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_wxfky"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_jg77g"]
 
 [sub_resource type="Resource" id="Resource_d6lok"]
 script = ExtResource("2_r5ufb")
 no_copy = true
-pending_callbacks = PackedStringArray("onModifyBoost", "onNegateImmunity", "onStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("noCopy")
 
 [resource]
 script = ExtResource("3_tbb7f")
@@ -25,12 +26,16 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 condition = SubResource("Resource_d6lok")
 z_move_effect = "crit2"
-pending_callbacks = PackedStringArray("onTryHit")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"foresight"
 name = "Foresight"
 num = 193
-gen = 2
 is_nonstandard = "Past"
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "bypasssub", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

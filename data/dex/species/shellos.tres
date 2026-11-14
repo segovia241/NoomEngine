@@ -28,19 +28,13 @@ abilities = Dictionary[String, ExtResource("1_701u2")]({
 weight_kg = 6.3
 height_m = 0.3
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Amorphous")
 tags = PackedStringArray()
-base_species = "Shellos"
 base_forme = "West"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Gastrodon")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9E", "8E", "7E", "6E"),
 &"amnesia": PackedStringArray("9M", "8M", "7E", "6E", "5E", "4E"),
@@ -122,7 +116,12 @@ pending_callbacks = PackedStringArray()
 id = &"shellos"
 name = "Shellos"
 num = 422
-gen = 4
 extra = {
-"canHatch": true
+"cosmeticFormes": ["Shellos-East"],
+"formeOrder": ["Shellos", "Shellos-East"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "cosmeticFormes", "formeOrder")

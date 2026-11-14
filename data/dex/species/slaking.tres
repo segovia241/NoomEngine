@@ -24,19 +24,16 @@ abilities = Dictionary[String, ExtResource("1_2vjx7")]({
 weight_kg = 130.5
 height_m = 2.0
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Slaking"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Vigoroth"
 evos = PackedStringArray()
 evo_level = 36
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "4S0", "3M"),
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
@@ -163,8 +160,21 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"yawn": PackedStringArray("9L1", "7L1", "6L1", "5L1", "4L1", "3L1"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 4.0,
+"level": 50.0,
+"moves": ["gigaimpact", "return", "shadowclaw", "aerialace"],
+"nature": "Adamant",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"slaking"
 name = "Slaking"
 num = 289
-gen = 3
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

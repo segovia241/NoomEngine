@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dfxiqsc0mvlxb"]
+[gd_resource type="Resource" format=3 uid="uid://dfxiqsc0mvlxb"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_tl1sf"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_ng28j"]
+[ext_resource type="Script" uid="uid://sx04mchxpyah" path="res://addons/nova_battle/dex/abilities/soundproof.gd" id="2_ng28j"]
 
 [resource]
 script = ExtResource("2_ng28j")
 rating = 2.0
 flags = PackedStringArray("breakable")
-pending_callbacks = PackedStringArray("onAllyTryHitSide", "onTryHit")
+pending_callbacks = PackedStringArray()
 id = &"soundproof"
 name = "Soundproof"
 num = 43
-gen = 3
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

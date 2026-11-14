@@ -23,14 +23,21 @@ category = "Special"
 base_power = 60
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_0kv0o")]([SubResource("Resource_6xxsb")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 120
-max_move_power = 110
 pending_callbacks = PackedStringArray()
 id = &"ancientpower"
 name = "Ancient Power"
 num = 246
-gen = 2
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "self"),
+"secondary.self.boosts": PackedStringArray("atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

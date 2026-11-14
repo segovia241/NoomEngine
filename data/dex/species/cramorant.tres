@@ -25,17 +25,14 @@ abilities = Dictionary[String, ExtResource("1_jww56")]({
 weight_kg = 18.0
 height_m = 0.8
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Flying")
 tags = PackedStringArray()
-base_species = "Cramorant"
 other_formes = PackedStringArray("Cramorant-Gulping", "Cramorant-Gorging")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M", "9E", "8E"),
@@ -103,7 +100,10 @@ pending_callbacks = PackedStringArray()
 id = &"cramorant"
 name = "Cramorant"
 num = 845
-gen = 8
 extra = {
-"canHatch": true
+"formeOrder": ["Cramorant", "Cramorant-Gulping", "Cramorant-Gorging"]
 }
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

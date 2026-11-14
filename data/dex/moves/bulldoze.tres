@@ -21,14 +21,20 @@ pp = 20
 target = "allAdjacent"
 flags = PackedStringArray("protect", "mirror", "nonsky", "metronome")
 secondaries = Array[ExtResource("3_rejyd")]([SubResource("Resource_mhgky")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 120
-max_move_power = 110
 pending_callbacks = PackedStringArray()
 id = &"bulldoze"
 name = "Bulldoze"
 num = 523
-gen = 5
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "nonsky", "metronome"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

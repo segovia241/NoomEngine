@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_ek0mc")]({
 weight_kg = 79.5
 height_m = 2.0
 color = "Pink"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster", "Water 1")
 tags = PackedStringArray()
-base_species = "Slowking"
 other_formes = PackedStringArray("Slowking-Galar")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Slowpoke"
 evos = PackedStringArray()
 evo_type = "trade"
 evo_item = "King's Rock"
+tier = "UU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "6T", "5T"),
 &"allyswitch": PackedStringArray("7T"),
@@ -184,4 +181,11 @@ pending_callbacks = PackedStringArray()
 id = &"slowking"
 name = "Slowking"
 num = 199
-gen = 2
+extra = {
+"formeOrder": ["Slowking", "Slowking-Galar"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "otherFormes", "formeOrder")

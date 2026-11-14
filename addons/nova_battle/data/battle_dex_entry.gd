@@ -16,6 +16,12 @@ extends Resource
 @export var is_nonstandard: String = ""
 ## Campos de Showdown que aún no tienen propiedad propia. Así no se pierde ningún dato.
 @export var extra: Dictionary = {}
+## Orden original de las claves de cada diccionario de los datos de Showdown (ruta -> claves).
+## Godot ordena las claves al guardar un .tres y Showdown depende del orden de escritura
+## (p. ej. Shell Smash: def, spd, atk, spa, spe).
+@export_storage var key_order: Dictionary = {}
+## Claves presentes en los datos crudos de Showdown (vacío = entrada creada en el proyecto).
+@export_storage var raw_keys: PackedStringArray = PackedStringArray()
 
 
 func get_id() -> StringName:

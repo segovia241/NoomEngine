@@ -28,20 +28,14 @@ abilities = Dictionary[String, ExtResource("1_24jki")]({
 weight_kg = 17.5
 height_m = 0.8
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Dragon")
 tags = PackedStringArray()
-base_species = "Sliggoo"
 other_formes = PackedStringArray("Sliggoo-Hisui")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Goomy"
 evos = PackedStringArray("Goodra")
 evo_level = 40
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("9L1", "8L1", "7L1", "6L5"),
 &"acidarmor": PackedStringArray("9L1"),
@@ -95,8 +89,21 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"watergun": PackedStringArray("9L1", "8L1"),
 &"waterpulse": PackedStringArray("9M", "9L25", "8L25", "7T", "6T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 6.0,
+"level": 30.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"sliggoo"
 name = "Sliggoo"
 num = 705
-gen = 6
+extra = {
+"formeOrder": ["Sliggoo", "Sliggoo-Hisui"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups", "otherFormes", "formeOrder")

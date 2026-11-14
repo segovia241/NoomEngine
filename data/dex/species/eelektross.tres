@@ -24,20 +24,17 @@ abilities = Dictionary[String, ExtResource("1_1n717")]({
 weight_kg = 80.5
 height_m = 2.1
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Eelektross"
 other_formes = PackedStringArray("Eelektross-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Eelektrik"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Thunder Stone"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("9L1", "7L1", "6L1", "5L1"),
 &"acidspray": PackedStringArray("9M"),
@@ -141,4 +138,10 @@ pending_callbacks = PackedStringArray()
 id = &"eelektross"
 name = "Eelektross"
 num = 604
-gen = 5
+extra = {
+"formeOrder": ["Eelektross", "Eelektross-Mega"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "otherFormes", "formeOrder")

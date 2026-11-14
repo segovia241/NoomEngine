@@ -26,18 +26,14 @@ weight_kg = 81.0
 height_m = 2.1
 color = "Black"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Monster", "Dragon")
 tags = PackedStringArray("True Past")
 base_species = "Salazzle"
 forme = "Totem"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("7M"),
 &"attract": PackedStringArray("7M"),
@@ -97,12 +93,22 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("7M", "7L39"),
 &"willowisp": PackedStringArray("7M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 30.0,
+"moves": ["smog", "doubleslap", "flameburst", "toxic"],
+"perfectIVs": 3.0,
+"pokeball": "pokeball"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"salazzletotem"
 name = "Salazzle-Totem"
 num = 758
-gen = 7
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "tags", "color", "eggGroups")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://cyxeej78exe7p"]
+[gd_resource type="Resource" format=3 uid="uid://cyxeej78exe7p"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_n0mc6"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_umvj7"]
+[ext_resource type="Script" uid="uid://cfs6c34hxmd4l" path="res://addons/nova_battle/dex/abilities/megalauncher.gd" id="2_umvj7"]
 
 [resource]
 script = ExtResource("2_umvj7")
@@ -10,8 +10,8 @@ flags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onBasePowerPriority": 19
 })
-pending_callbacks = PackedStringArray("onBasePower")
+pending_callbacks = PackedStringArray()
 id = &"megalauncher"
 name = "Mega Launcher"
 num = 178
-gen = 6
+raw_keys = PackedStringArray("onBasePowerPriority", "flags", "name", "rating", "num")

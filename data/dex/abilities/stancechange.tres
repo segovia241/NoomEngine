@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://lpyb5qrgennf"]
+[gd_resource type="Resource" format=3 uid="uid://lpyb5qrgennf"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_h6et7"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_fmc3d"]
+[ext_resource type="Script" uid="uid://dn0nppxls0iv2" path="res://addons/nova_battle/dex/abilities/stancechange.gd" id="2_fmc3d"]
 
 [resource]
 script = ExtResource("2_fmc3d")
@@ -10,8 +10,11 @@ flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", 
 event_priorities = Dictionary[StringName, int]({
 &"onModifyMovePriority": 1
 })
-pending_callbacks = PackedStringArray("onModifyMove")
+pending_callbacks = PackedStringArray()
 id = &"stancechange"
 name = "Stance Change"
 num = 176
-gen = 6
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
+}
+raw_keys = PackedStringArray("onModifyMovePriority", "flags", "name", "rating", "num")

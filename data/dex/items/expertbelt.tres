@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://ccupakfmx34wc"]
+[gd_resource type="Resource" format=3 uid="uid://ccupakfmx34wc"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_6aeq5"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_5giwa"]
+[ext_resource type="Script" uid="uid://ps1k5m6jntsv" path="res://addons/nova_battle/dex/items/expertbelt.gd" id="2_5giwa"]
 
 [resource]
 script = ExtResource("2_5giwa")
@@ -10,8 +10,12 @@ fling = {
 }
 item_user = PackedStringArray()
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onModifyDamage")
+pending_callbacks = PackedStringArray()
 id = &"expertbelt"
 name = "Expert Belt"
 num = 268
 gen = 4
+extra = {
+"spritenum": 132.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

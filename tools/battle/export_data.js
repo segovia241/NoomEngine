@@ -20,81 +20,58 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const callbackManifest = { abilities: {}, items: {}, moves: {}, conditions: {}, species: {} };
 
-/** Copia el objeto sin funciones; registra los nombres de las funciones. */
-function strip(obj, drop, prefix = '', cbs = []) {
+// Se exportan los datos CRUDOS de data/*.ts (dex.data.<Tabla>), no los objetos ya
+// construidos: el simulador transpilado (constructores de Species, DataMove...) calcula
+// los campos derivados igual que Showdown, también cuando se edita un resource.
+// Las funciones (callbacks) no son serializables: se anotan en callbacks.json y se
+// transpilan a GDScript con tools/battle/transpiler/ts2gd.js.
+function strip(obj, prefix, cbs) {
+	if (Array.isArray(obj)) return obj.map((x, i) => (x && typeof x === 'object') ? strip(x, `${prefix}${i}.`, cbs) : x);
 	const out = {};
 	for (const [k, v] of Object.entries(obj)) {
-		if (drop.has(k) || v === undefined) continue;
+		if (v === undefined) continue;
 		if (typeof v === 'function') { cbs.push(prefix + k); continue; }
-		if (Array.isArray(v)) {
-			out[k] = v.map(x => (x && typeof x === 'object') ? strip(x, new Set(), prefix + k + '.', cbs) : x);
-		} else if (v && typeof v === 'object') {
-			out[k] = strip(v, new Set(), prefix + k + '.', cbs);
-		} else {
-			out[k] = v;
-		}
+		out[k] = (v && typeof v === 'object') ? strip(v, prefix + k + '.', cbs) : v;
 	}
 	return out;
 }
 
-const COMMON_DROP = new Set(['fullname', 'exists', 'effectType', 'noCopy', 'affectsFainted', 'sourceEffect', 'unreleasedHidden', 'maleOnlyHidden']);
-
-function exportEffects(list, drop, key) {
+function exportTable(table, key) {
 	const result = {};
-	for (const e of list) {
-		if (!e.exists || e.id === '') continue;
+	for (const [id, entry] of Object.entries(table)) {
 		const cbs = [];
-		result[e.id] = strip(e, new Set([...COMMON_DROP, ...drop]), '', cbs);
-		if (cbs.length) callbackManifest[key][e.id] = cbs.sort();
+		result[id] = strip(entry, '', cbs);
+		if (key && cbs.length) callbackManifest[key][id] = cbs.sort();
 	}
 	return result;
 }
 
-// --- Tipos (damageTaken: 0 normal, 1 débil x2, 2 resiste x0.5, 3 inmune) ---
-const types = {};
-for (const t of dex.types.all()) {
-	types[t.id] = { name: t.name, damage_taken: t.damageTaken, hp_ivs: t.HPivs, hp_dvs: t.HPdvs };
-}
-// --- Naturalezas ---
-const natures = {};
-for (const n of dex.natures.all()) natures[n.id] = { name: n.name, plus: n.plus || '', minus: n.minus || '' };
+const data = dex.data;
+const types = exportTable(data.TypeChart);
+const natures = exportTable(data.Natures);
+const species = exportTable(data.Pokedex, 'species');
+const formatsData = exportTable(data.FormatsData);
+const moves = exportTable(data.Moves, 'moves');
+const abilities = exportTable(data.Abilities, 'abilities');
+const items = exportTable(data.Items, 'items');
+const conditions = exportTable(data.Conditions, 'conditions');
 
-const species = exportEffects(dex.species.all().filter(s => s.gen <= 9 && !['CAP', 'Custom'].includes(s.isNonstandard)),
-	['spriteid', 'formeOrder', 'cosmeticFormes', 'pokemonGoData', 'isCosmeticForme', 'tier', 'doublesTier', 'natDexTier', 'bst', 'weighthg'], 'species');
-const moves = exportEffects(dex.moves.all().filter(m => !['CAP', 'Custom'].includes(m.isNonstandard)),
-	['contestType', 'fullname', 'hasSheerForceBoost', 'baseMoveType'], 'moves');
-const abilities = exportEffects(dex.abilities.all().filter(a => !['CAP', 'Custom'].includes(a.isNonstandard)), [], 'abilities');
-const items = exportEffects(dex.items.all().filter(i => !['CAP', 'Custom'].includes(i.isNonstandard)), ['spritenum'], 'items');
-
-const conditions = {};
-for (const id of Object.keys(dex.data.Conditions)) {
-	const c = dex.conditions.get(id);
-	const cbs = [];
-	// effectType se conserva: el motor distingue Status / Weather / Terrain...
-	conditions[id] = strip(c, new Set([...COMMON_DROP].filter(k => k !== 'effectType')), '', cbs);
-	if (cbs.length) callbackManifest.conditions[id] = cbs.sort();
-}
-
-const write = (name, data) => {
-	fs.writeFileSync(path.join(outDir, name + '.json'), JSON.stringify(data, null, '\t') + '\n');
-	console.log(name.padEnd(12), Object.keys(data).length);
+const write = (name, d) => {
+	fs.writeFileSync(path.join(outDir, name + '.json'), JSON.stringify(d, null, '\t') + '\n');
+	console.log(name.padEnd(12), Object.keys(d).length);
 };
 write('types', types);
 write('natures', natures);
 write('species', species);
+write('formats_data', formatsData);
 write('moves', moves);
 write('abilities', abilities);
 write('items', items);
 write('conditions', conditions);
 write('callbacks', callbackManifest);
 
-// --- Learnsets: especie -> movimiento -> fuentes ("9L12", "8M", "7E"...) ---
-const learnsets = {};
-for (const id of Object.keys(species)) {
-	const data = dex.data.Learnsets[id];
-	if (data && data.learnset) learnsets[id] = data.learnset;
-}
-write('learnsets', learnsets);
+// --- Learnsets crudos (learnset, eventData, encounters, eventOnly...) ---
+write('learnsets', exportTable(data.Learnsets));
 
 // --- Nombres de evento válidos: todo manejador declarado en las interfaces de sim/dex-*.ts
 // (EventMethods, ConditionData, AbilityEventMethods, ItemData, MoveEventMethods...) más los

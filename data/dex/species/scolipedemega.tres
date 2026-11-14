@@ -25,27 +25,22 @@ abilities = Dictionary[String, ExtResource("1_qyqbn")]({
 weight_kg = 230.5
 height_m = 3.2
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
 base_species = "Scolipede"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Scolipede"
-battle_only = PackedStringArray("Scolipede")
-is_mega = true
 required_item = "Scolipite"
-required_items = PackedStringArray("Scolipite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"scolipedemega"
 name = "Scolipede-Mega"
 num = 545
 gen = 9
 is_nonstandard = "Future"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

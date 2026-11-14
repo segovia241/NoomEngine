@@ -29,20 +29,16 @@ abilities = Dictionary[String, ExtResource("1_qkhdv")]({
 weight_kg = 136.0
 height_m = 2.1
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Human-Like")
 tags = PackedStringArray()
-base_species = "Pangoro"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Pancham"
 evos = PackedStringArray()
 evo_level = 32
 evo_condition = "with a Dark-type in the party"
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M"),
 &"armthrust": PackedStringArray("8L1", "7L1", "6L7"),
@@ -157,9 +153,19 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"xscissor": PackedStringArray("8M", "7M", "6M"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 7.0,
+"level": 24.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"pangoro"
 name = "Pangoro"
 num = 675
-gen = 6
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evoCondition", "eggGroups")

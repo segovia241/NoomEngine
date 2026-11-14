@@ -26,19 +26,15 @@ weight_kg = 1.2
 height_m = 0.8
 color = "Brown"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Shedinja"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Nincada"
 evos = PackedStringArray()
 evo_level = 20
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("8L23", "7L1"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -111,12 +107,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"willowisp": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
 &"xscissor": PackedStringArray("8M", "7M", "6M", "5M", "4M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 50.0,
+"moves": ["spite", "confuseray", "shadowball", "grudge"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"shedinja"
 name = "Shedinja"
 num = 292
-gen = 3
 is_nonstandard = "Past"
 extra = {
 "maxHP": 1.0
 }
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "maxHP", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

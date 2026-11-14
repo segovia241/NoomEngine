@@ -25,24 +25,22 @@ weight_kg = 320.0
 height_m = 3.2
 color = "White"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Mythical")
+tags = PackedStringArray()
 base_species = "Arceus"
 forme = "Rock"
 other_formes = PackedStringArray()
 changes_from = "Arceus"
-battle_only = PackedStringArray()
 required_items = PackedStringArray("Stone Plate", "Rockium Z")
 evos = PackedStringArray()
-event_priorities = Dictionary[StringName, int]({
-&"onTypePriority": 1
-})
-pending_callbacks = PackedStringArray("onType")
+learnset_data = {
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
 id = &"arceusrock"
 name = "Arceus-Rock"
 num = 493
-gen = 4
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItems", "changesFrom")

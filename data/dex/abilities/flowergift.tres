@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://cx5qlcpawxucf"]
+[gd_resource type="Resource" format=3 uid="uid://cx5qlcpawxucf"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_o6oxj"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_mlv2e"]
+[ext_resource type="Script" uid="uid://dxfxygedk8vis" path="res://addons/nova_battle/dex/abilities/flowergift.gd" id="2_mlv2e"]
 
 [resource]
 script = ExtResource("2_mlv2e")
@@ -12,8 +12,11 @@ event_priorities = Dictionary[StringName, int]({
 &"onAllyModifySpDPriority": 4,
 &"onSwitchInPriority": -2
 })
-pending_callbacks = PackedStringArray("onAllyModifyAtk", "onAllyModifySpD", "onStart", "onWeatherChange")
+pending_callbacks = PackedStringArray()
 id = &"flowergift"
 name = "Flower Gift"
 num = 122
-gen = 4
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "breakable")
+}
+raw_keys = PackedStringArray("onSwitchInPriority", "onAllyModifyAtkPriority", "onAllyModifySpDPriority", "flags", "name", "rating", "num")

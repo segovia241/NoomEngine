@@ -17,10 +17,14 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 self_switch = "true"
-z_move_power = 140
-max_move_power = 120
 pending_callbacks = PackedStringArray()
 id = &"uturn"
 name = "U-turn"
 num = 369
-gen = 4
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "selfSwitch", "target", "type", "contestType")

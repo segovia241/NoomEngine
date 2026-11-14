@@ -29,19 +29,15 @@ abilities = Dictionary[String, ExtResource("1_cy508")]({
 weight_kg = 135.0
 height_m = 2.1
 color = "Pink"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Bewear"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Stufful"
 evos = PackedStringArray()
 evo_level = 27
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M"),
 &"attract": PackedStringArray("8M", "7M"),
@@ -114,9 +110,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "7M"),
 &"zenheadbutt": PackedStringArray("8M", "7T")
 })
+learnset_data = {
+"eventData": [{
+"gender": "F",
+"generation": 7.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["babydolleyes", "brutalswing", "superpower", "bind"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"bewear"
 name = "Bewear"
 num = 760
-gen = 7
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

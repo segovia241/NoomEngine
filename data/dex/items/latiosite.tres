@@ -1,21 +1,22 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://crqhrtdyj0slf"]
+[gd_resource type="Resource" format=3 uid="uid://crqhrtdyj0slf"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_usffd"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_5x6cq"]
+[ext_resource type="Script" uid="uid://dnx08rvpt824s" path="res://addons/nova_battle/dex/items/latiosite.gd" id="2_5x6cq"]
 
 [resource]
 script = ExtResource("2_5x6cq")
-fling = {
-"basePower": 80.0
-}
 mega_stone = Dictionary[String, String]({
 "Latios": "Latios-Mega"
 })
 item_user = PackedStringArray("Latios")
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"latiosite"
 name = "Latiosite"
 num = 685
 gen = 6
 is_nonstandard = "Past"
+extra = {
+"spritenum": 630.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

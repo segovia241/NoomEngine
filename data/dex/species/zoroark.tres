@@ -30,13 +30,14 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Zoroark"
 other_formes = PackedStringArray("Zoroark-Hisui")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Zorua"
 evos = PackedStringArray()
 evo_level = 30
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M"),
 &"agility": PackedStringArray("9M", "9L34", "8M", "8L34", "7L39", "6L39", "5L39", "5S0"),
@@ -133,8 +134,41 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("8M", "7T", "6T", "5T"),
 &"uturn": PackedStringArray("9M", "9L1", "8M", "8L1", "7M", "7L1", "6M", "6L1", "5M", "5L1")
 })
+learnset_data = {
+"encounters": [{
+"generation": 5.0,
+"level": 25.0
+}],
+"eventData": [{
+"gender": "M",
+"generation": 5.0,
+"level": 50.0,
+"moves": ["agility", "embargo", "punishment", "snarl"],
+"nature": "Quirky",
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["sludgebomb", "darkpulse", "flamethrower", "suckerpunch"],
+"pokeball": "ultraball"
+}, {
+"gender": "M",
+"generation": 6.0,
+"level": 45.0,
+"moves": ["scaryface", "furyswipes", "nastyplot", "punishment"],
+"nature": "Naughty",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"zoroark"
 name = "Zoroark"
 num = 571
-gen = 5
+extra = {
+"formeOrder": ["Zoroark", "Zoroark-Hisui"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

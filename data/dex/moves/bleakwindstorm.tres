@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bhcfrg40ovfi7"]
+[gd_resource type="Resource" format=3 uid="uid://bhcfrg40ovfi7"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_diuu3"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_tiyjn"]
+[ext_resource type="Script" uid="uid://brtmb5amwa66m" path="res://addons/nova_battle/dex/moves/bleakwindstorm.gd" id="2_tiyjn"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_gvh3t"]
 [ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="4_pogwu"]
 
@@ -22,14 +22,17 @@ pp = 10
 target = "allAdjacentFoes"
 flags = PackedStringArray("protect", "mirror", "metronome", "wind")
 secondaries = Array[ExtResource("3_gvh3t")]([SubResource("Resource_12ekr")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 180
-max_move_power = 130
-pending_callbacks = PackedStringArray("onModifyMove")
+pending_callbacks = PackedStringArray()
 id = &"bleakwindstorm"
 name = "Bleakwind Storm"
 num = 846
-gen = 9
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "wind"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

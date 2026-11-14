@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bq4ns26y3l8k7"]
+[gd_resource type="Resource" format=3 uid="uid://bq4ns26y3l8k7"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_rij4n"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_k02g4"]
+[ext_resource type="Script" uid="uid://dag8uauljn43x" path="res://addons/nova_battle/dex/moves/psychoshift.gd" id="2_k02g4"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_38ake"]
 [ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="4_xh3jx"]
 
@@ -21,12 +21,16 @@ multihit = PackedInt32Array()
 z_move_boosts = Dictionary[String, int]({
 "spa": 2
 })
-pending_callbacks = PackedStringArray("onTryHit", "self.onHit")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"psychoshift"
 name = "Psycho Shift"
 num = 375
-gen = 4
 is_nonstandard = "Past"
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "self", "target", "type", "zMove", "contestType")

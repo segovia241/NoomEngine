@@ -26,17 +26,14 @@ weight_kg = 40.0
 height_m = 1.4
 color = "Red"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Latias"
 other_formes = PackedStringArray("Latias-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "UUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "8M"),
@@ -162,8 +159,89 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wish": PackedStringArray("9L30", "8L30", "7L1", "7S7", "7S8", "6L1", "5L5", "4L5", "3L5"),
 &"zenheadbutt": PackedStringArray("9M", "9L40", "8M", "8L40", "8S10", "7T", "7L41", "6T", "6L40", "5T", "5L40", "4T", "4L40", "4S4")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 40.0,
+"moves": ["watersport", "refresh", "mistball", "psychic"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 50.0,
+"moves": ["mistball", "psychic", "recover", "charm"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 70.0,
+"moves": ["mistball", "psychic", "recover", "charm"],
+"pokeball": "pokeball"
+}, {
+"generation": 4.0,
+"level": 35.0,
+"moves": ["dragonbreath", "watersport", "refresh", "mistball"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 40.0,
+"moves": ["watersport", "refresh", "mistball", "zenheadbutt"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 68.0,
+"moves": ["psychoshift", "charm", "psychic", "healpulse"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"level": 30.0,
+"moves": ["healpulse", "dragonbreath", "mistball", "psychoshift"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["mistball", "dragonpulse", "psychoshift", "wish"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["mistball", "dragonpulse", "psychoshift", "wish"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 100.0,
+"moves": ["mistball", "psychic", "dracometeor", "tailwind"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["reflecttype", "dragonbreath", "zenheadbutt", "surf"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["mistball", "dragonpulse", "dive", "sweetkiss"],
+"nature": "Bashful",
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["healingwish", "guardsplit", "psychic", "reflecttype"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["healingwish", "guardsplit", "psychic", "reflecttype"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"latias"
 name = "Latias"
 num = 380
-gen = 3
+extra = {
+"formeOrder": ["Latias", "Latias-Mega"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

@@ -29,20 +29,14 @@ abilities = Dictionary[String, ExtResource("1_ff2we")]({
 weight_kg = 6.5
 height_m = 0.4
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Pawmo"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Pawmi"
 evos = PackedStringArray("Pawmot")
 evo_level = 18
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L46"),
 &"armthrust": PackedStringArray("9L0"),
@@ -102,4 +96,8 @@ pending_callbacks = PackedStringArray()
 id = &"pawmo"
 name = "Pawmo"
 num = 922
-gen = 9
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

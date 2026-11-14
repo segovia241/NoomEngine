@@ -29,21 +29,18 @@ abilities = Dictionary[String, ExtResource("1_54hub")]({
 weight_kg = 40.0
 height_m = 1.6
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Toxtricity"
 base_forme = "Amped"
 other_formes = PackedStringArray("Toxtricity-Low-Key")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Stun Shock"
 prevo = "Toxel"
 evos = PackedStringArray()
 evo_level = 30
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("9L1", "8L1"),
 &"acidspray": PackedStringArray("9M", "9L1", "8L1"),
@@ -126,8 +123,26 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"voltswitch": PackedStringArray("9M", "8M"),
 &"wildcharge": PackedStringArray("9M", "8M")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["punkrock"],
+"generation": 8.0,
+"level": 50.0,
+"moves": ["overdrive", "sludgewave", "boomburst", "risingvoltage"],
+"nature": "Rash",
+"pokeball": "cherishball",
+"shiny": true
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"toxtricity"
 name = "Toxtricity"
 num = 849
-gen = 8
+extra = {
+"formeOrder": ["Toxtricity", "Toxtricity-Low-Key"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder", "canGigantamax")

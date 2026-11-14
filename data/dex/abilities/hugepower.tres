@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dhwv2ulsytbh"]
+[gd_resource type="Resource" format=3 uid="uid://dhwv2ulsytbh"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_fqpxu"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_035m3"]
+[ext_resource type="Script" uid="uid://upxye87gyhre" path="res://addons/nova_battle/dex/abilities/hugepower.gd" id="2_035m3"]
 
 [resource]
 script = ExtResource("2_035m3")
@@ -10,8 +10,8 @@ flags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onModifyAtkPriority": 5
 })
-pending_callbacks = PackedStringArray("onModifyAtk")
+pending_callbacks = PackedStringArray()
 id = &"hugepower"
 name = "Huge Power"
 num = 37
-gen = 3
+raw_keys = PackedStringArray("onModifyAtkPriority", "flags", "name", "rating", "num")

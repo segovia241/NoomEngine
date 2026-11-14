@@ -34,14 +34,14 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field", "Fairy")
 tags = PackedStringArray()
-base_species = "Delcatty"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Skitty"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Moon Stone"
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("7M", "7L1", "6M", "6L1", "5M", "5L1", "4M", "4L1", "3M", "3L1", "3S0"),
 &"blizzard": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -116,9 +116,22 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("7M", "5M"),
 &"zenheadbutt": PackedStringArray("7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["cutecharm"],
+"generation": 3.0,
+"level": 18.0,
+"moves": ["sweetkiss", "secretpower", "attract", "shockwave"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"delcatty"
 name = "Delcatty"
 num = 301
-gen = 3
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

@@ -29,16 +29,11 @@ abilities = Dictionary[String, ExtResource("1_0ximx")]({
 weight_kg = 40.0
 height_m = 1.6
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
 base_species = "Toxtricity"
 forme = "Low-Key"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Stun Shock"
 prevo = "Toxel"
@@ -131,4 +126,8 @@ pending_callbacks = PackedStringArray()
 id = &"toxtricitylowkey"
 name = "Toxtricity-Low-Key"
 num = 849
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "canGigantamax")

@@ -34,12 +34,10 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
-base_species = "Munchlax"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Snorlax")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T", "7E", "6T", "6E", "5T", "5E"),
 &"amnesia": PackedStringArray("9M", "9L36", "8M", "8L36", "7L9", "6L9", "5L9", "4L9"),
@@ -148,11 +146,46 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "7M", "5M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "7E", "6T", "6E", "5T", "5E", "4T", "4E")
 })
+learnset_data = {
+"eventData": [{
+"generation": 4.0,
+"level": 5.0,
+"moves": ["metronome", "tackle", "defensecurl", "selfdestruct"]
+}, {
+"abilities": ["thickfat"],
+"gender": "F",
+"generation": 4.0,
+"level": 5.0,
+"moves": ["metronome", "odorsleuth", "tackle", "curse"],
+"nature": "Relaxed",
+"pokeball": "cherishball"
+}, {
+"abilities": ["thickfat"],
+"generation": 7.0,
+"level": 5.0,
+"moves": ["tackle", "metronome", "holdback", "happyhour"],
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 9.0,
+"isHidden": true,
+"level": 1.0,
+"moves": ["lick", "tackle"],
+"nature": "Impish",
+"pokeball": "pokeball",
+"shiny": true
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"munchlax"
 name = "Munchlax"
 num = 446
-gen = 4
 extra = {
 "canHatch": true
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "canHatch")

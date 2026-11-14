@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://c8kxf6jbxudxn"]
+[gd_resource type="Resource" format=3 uid="uid://c8kxf6jbxudxn"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_uo1bx"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_2usb0"]
+[ext_resource type="Script" uid="uid://dkwtp0m1se4na" path="res://addons/nova_battle/dex/abilities/effectspore.gd" id="2_2usb0"]
 
 [resource]
 script = ExtResource("2_2usb0")
 rating = 2.0
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onDamagingHit")
+pending_callbacks = PackedStringArray()
 id = &"effectspore"
 name = "Effect Spore"
 num = 27
-gen = 3
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

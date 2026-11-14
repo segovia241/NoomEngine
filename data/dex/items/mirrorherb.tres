@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://b6i3jjlq3dgki"]
+[gd_resource type="Resource" format=3 uid="uid://b6i3jjlq3dgki"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_o3118"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_42qft"]
+[ext_resource type="Script" uid="uid://craywwa34ajb4" path="res://addons/nova_battle/dex/items/mirrorherb.gd" id="2_42qft"]
 
 [resource]
 script = ExtResource("2_42qft")
@@ -14,8 +14,12 @@ event_priorities = Dictionary[StringName, int]({
 &"onAnySwitchInPriority": -3,
 &"onResidualOrder": 29
 })
-pending_callbacks = PackedStringArray("onAnyAfterMega", "onAnyAfterMove", "onAnyAfterTerastallization", "onAnySwitchIn", "onEnd", "onFoeAfterBoost", "onResidual", "onUse")
+pending_callbacks = PackedStringArray()
 id = &"mirrorherb"
 name = "Mirror Herb"
 num = 1883
 gen = 9
+extra = {
+"spritenum": 748.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onAnySwitchInPriority", "onResidualOrder", "num", "gen")

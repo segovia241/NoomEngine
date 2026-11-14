@@ -26,10 +26,17 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 z_move_power = 220
-max_move_power = 150
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"vcreate"
 name = "V-create"
 num = 557
-gen = 5
 is_nonstandard = "Unobtainable"
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror"),
+"self.boosts": PackedStringArray("spe", "def", "spd")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "self", "target", "type", "zMove", "contestType")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bieuxpl5ggmih"]
+[gd_resource type="Resource" format=3 uid="uid://bieuxpl5ggmih"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_i7hy1"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_bhdp2"]
+[ext_resource type="Script" uid="uid://dl84t3jh368g5" path="res://addons/nova_battle/dex/moves/fakeout.gd" id="2_bhdp2"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_mptg8"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_kkgyc"]
 
@@ -19,14 +19,20 @@ pp = 10
 priority = 3
 flags = PackedStringArray("contact", "protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_mptg8")]([SubResource("Resource_e3o2q")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 90
-pending_callbacks = PackedStringArray("onTry")
+pending_callbacks = PackedStringArray()
 id = &"fakeout"
 name = "Fake Out"
 num = 252
-gen = 3
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

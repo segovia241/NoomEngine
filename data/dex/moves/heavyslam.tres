@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://d2m1wve8klhqe"]
+[gd_resource type="Resource" format=3 uid="uid://d2m1wve8klhqe"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_5qcvp"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_87wgr"]
+[ext_resource type="Script" uid="uid://g7uvdwy0dgsi" path="res://addons/nova_battle/dex/moves/heavyslam.gd" id="2_87wgr"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_mjvq6"]
 [ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="4_xe17g"]
 
@@ -16,9 +16,16 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 z_move_power = 160
+has_z_move_data = true
 max_move_power = 130
-pending_callbacks = PackedStringArray("basePowerCallback", "onTryHit")
+pending_callbacks = PackedStringArray()
 id = &"heavyslam"
 name = "Heavy Slam"
 num = 484
-gen = 5
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "nonsky", "metronome", "minimize")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "maxMove", "contestType")

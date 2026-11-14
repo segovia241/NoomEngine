@@ -25,27 +25,21 @@ abilities = Dictionary[String, ExtResource("1_jx05g")]({
 weight_kg = 77.0
 height_m = 2.8
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
 base_species = "Glimmora"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Glimmora"
-battle_only = PackedStringArray("Glimmora")
-is_mega = true
 required_item = "Glimmoranite"
-required_items = PackedStringArray("Glimmoranite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"glimmoramega"
 name = "Glimmora-Mega"
 num = 970
-gen = 9
 is_nonstandard = "Future"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

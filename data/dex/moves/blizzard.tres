@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c62l5fg3c3jpu"]
+[gd_resource type="Resource" format=3 uid="uid://c62l5fg3c3jpu"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_3ahuu"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_cqd3n"]
+[ext_resource type="Script" uid="uid://c37en1xrxx22o" path="res://addons/nova_battle/dex/moves/blizzard.gd" id="2_cqd3n"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_ixxy6"]
 [ext_resource type="Resource" uid="uid://dat4geo2ajbv8" path="res://data/dex/types/ice.tres" id="4_afhik"]
 
@@ -19,14 +19,20 @@ accuracy = 70
 target = "allAdjacentFoes"
 flags = PackedStringArray("protect", "mirror", "metronome", "wind")
 secondaries = Array[ExtResource("3_ixxy6")]([SubResource("Resource_ln8hq")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 185
-max_move_power = 140
-pending_callbacks = PackedStringArray("onModifyMove")
+pending_callbacks = PackedStringArray()
 id = &"blizzard"
 name = "Blizzard"
 num = 59
-gen = 1
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "wind"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

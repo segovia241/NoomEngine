@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3 uid="uid://kel2bmnavm6t"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_824wm"]
+[ext_resource type="Script" uid="uid://ddrqxtiw30igv" path="res://addons/nova_battle/dex/abilities/mountaineer.gd" id="2_wk31i"]
+
+[resource]
+script = ExtResource("2_wk31i")
+rating = 3.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"mountaineer"
+name = "Mountaineer"
+num = -1
+is_nonstandard = "CAP"
+raw_keys = PackedStringArray("isNonstandard", "flags", "name", "rating", "num")

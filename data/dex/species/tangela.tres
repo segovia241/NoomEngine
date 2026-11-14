@@ -28,18 +28,13 @@ abilities = Dictionary[String, ExtResource("1_4bm6m")]({
 weight_kg = 35.0
 height_m = 1.0
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass")
 tags = PackedStringArray()
-base_species = "Tangela"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Tangrowth")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("8L1", "8V", "7L10", "7V", "6L10", "5L8", "4L8", "3L10"),
 &"amnesia": PackedStringArray("8M", "8V", "7E", "7V", "6E", "5E", "4E", "3E"),
@@ -122,12 +117,25 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"worryseed": PackedStringArray("7T", "6T", "5T", "4T"),
 &"wringout": PackedStringArray("7L46", "6L46", "5L49", "4L50")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 13.0
+}],
+"eventData": [{
+"abilities": ["chlorophyll"],
+"generation": 3.0,
+"level": 30.0,
+"moves": ["morningsun", "solarbeam", "sunnyday", "ingrain"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"tangela"
 name = "Tangela"
 num = 114
-gen = 1
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

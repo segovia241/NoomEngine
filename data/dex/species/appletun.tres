@@ -29,21 +29,18 @@ abilities = Dictionary[String, ExtResource("1_14fic")]({
 weight_kg = 13.0
 height_m = 0.4
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Grass", "Dragon")
 tags = PackedStringArray()
-base_species = "Appletun"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Sweetness"
 prevo = "Applin"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Sweet Apple"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "8M"),
 &"appleacid": PackedStringArray("9L28", "8L28"),
@@ -110,4 +107,8 @@ pending_callbacks = PackedStringArray()
 id = &"appletun"
 name = "Appletun"
 num = 842
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "canGigantamax")

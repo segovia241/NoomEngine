@@ -28,17 +28,14 @@ weight_kg = 55.4
 height_m = 1.7
 color = "Blue"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Articuno"
 other_formes = PackedStringArray("Articuno-Galar")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "9L20", "8M", "8L20", "8V", "7L36", "7V", "6L36", "5L36", "4L36", "4S3", "4S4", "3L25", "3S0", "3S1"),
@@ -131,8 +128,78 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M", "8M"),
 &"whirlwind": PackedStringArray("7V")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 50.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 50.0,
+"moves": ["mist", "agility", "mindreader", "icebeam"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 70.0,
+"moves": ["agility", "mindreader", "icebeam", "reflect"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 50.0,
+"moves": ["icebeam", "healbell", "extrasensory", "haze"]
+}, {
+"generation": 4.0,
+"level": 60.0,
+"moves": ["agility", "icebeam", "reflect", "roost"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["mist", "agility", "mindreader", "icebeam"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"level": 70.0,
+"moves": ["icebeam", "reflect", "hail", "tailwind"]
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 70.0,
+"moves": ["freezedry", "icebeam", "hail", "reflect"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["ancientpower", "freezedry", "reflect", "hail"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["icebeam", "freezedry", "hurricane", "mist"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"isHidden": true,
+"level": 70.0,
+"moves": ["sheercold", "blizzard", "mindreader", "hurricane"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["sheercold", "blizzard", "hurricane", "haze"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"articuno"
 name = "Articuno"
 num = 144
-gen = 1
+extra = {
+"formeOrder": ["Articuno", "Articuno-Galar"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

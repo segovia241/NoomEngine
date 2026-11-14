@@ -26,17 +26,13 @@ weight_kg = 4.0
 height_m = 0.4
 color = "Yellow"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Mythical")
-base_species = "Victini"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"batonpass": PackedStringArray("8M"),
 &"blazekick": PackedStringArray("8M"),
@@ -139,9 +135,57 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "8L7", "8S7", "7M", "5M"),
 &"zenheadbutt": PackedStringArray("8M", "8L42", "8S7", "7T", "7L49", "6T", "6L49", "5T", "5L49")
 })
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 15.0,
+"moves": ["quickattack", "incinerate", "confusion", "endure"]
+}, {
+"generation": 5.0,
+"level": 50.0,
+"moves": ["vcreate", "fusionflare", "fusionbolt", "searingshot"],
+"pokeball": "cherishball"
+}, {
+"generation": 5.0,
+"level": 100.0,
+"moves": ["vcreate", "blueflare", "boltstrike", "glaciate"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 15.0,
+"moves": ["confusion", "quickattack", "vcreate", "searingshot"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["incinerate", "quickattack", "endure", "confusion"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 15.0,
+"moves": ["quickattack", "swagger", "vcreate"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 15.0,
+"moves": ["vcreate", "reversal", "storedpower", "celebrate"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 50.0,
+"moves": ["vcreate", "zenheadbutt", "workup", "flamecharge"],
+"nature": "Brave",
+"perfectIVs": 6.0,
+"pokeball": "cherishball"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"victini"
 name = "Victini"
 num = 494
-gen = 5
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

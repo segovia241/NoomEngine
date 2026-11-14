@@ -28,19 +28,15 @@ abilities = Dictionary[String, ExtResource("1_f7wlw")]({
 weight_kg = 33.3
 height_m = 1.2
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Human-Like")
 tags = PackedStringArray()
-base_species = "Lopunny"
 other_formes = PackedStringArray("Lopunny-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Buneary"
 evos = PackedStringArray()
 evo_type = "levelFriendship"
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M"),
 &"afteryou": PackedStringArray("8L12", "7T", "7L43", "6T", "6L43", "5T", "5L43"),
@@ -146,5 +142,12 @@ pending_callbacks = PackedStringArray()
 id = &"lopunny"
 name = "Lopunny"
 num = 428
-gen = 4
 is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Lopunny", "Lopunny-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "eggGroups", "otherFormes", "formeOrder")

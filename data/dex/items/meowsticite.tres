@@ -1,22 +1,26 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://ccbbpr8d2t8bt"]
+[gd_resource type="Resource" format=3 uid="uid://ccbbpr8d2t8bt"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_nf4xt"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_jupij"]
+[ext_resource type="Script" uid="uid://cxkryoserhvu7" path="res://addons/nova_battle/dex/items/meowsticite.gd" id="2_jupij"]
 
 [resource]
 script = ExtResource("2_jupij")
-fling = {
-"basePower": 80.0
-}
 mega_stone = Dictionary[String, String]({
 "Meowstic": "Meowstic-M-Mega",
 "Meowstic-F": "Meowstic-F-Mega"
 })
 item_user = PackedStringArray("Meowstic", "Meowstic-F")
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"meowsticite"
 name = "Meowsticite"
 num = 2643
 gen = 9
 is_nonstandard = "Future"
+extra = {
+"spritenum": 506.0
+}
+key_order = {
+"megaStone": PackedStringArray("Meowstic", "Meowstic-F")
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

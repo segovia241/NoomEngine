@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://de232jcrbqvdg"]
+[gd_resource type="Resource" format=3 uid="uid://de232jcrbqvdg"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_87i5a"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_3mbw3"]
+[ext_resource type="Script" uid="uid://0argdrjy0q7y" path="res://addons/nova_battle/dex/moves/electroshot.gd" id="2_3mbw3"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_7m0k2"]
 [ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="4_08vka"]
 
@@ -16,10 +16,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 195
-max_move_power = 140
-pending_callbacks = PackedStringArray("onTryMove")
+pending_callbacks = PackedStringArray()
 id = &"electroshot"
 name = "Electro Shot"
 num = 905
-gen = 9
+extra = {
+"hasSheerForceBoost": true
+}
+key_order = {
+"flags": PackedStringArray("charge", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "hasSheerForceBoost", "target", "type")

@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dkyv8nkq78yc8"]
+[gd_resource type="Resource" format=3 uid="uid://dkyv8nkq78yc8"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_cvhbl"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_nih03"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_6w2vq"]
+[ext_resource type="Script" uid="uid://bew1rqc1ea4kh" path="res://addons/nova_battle/dex/moves/charge.gd" id="3_6w2vq"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_8pkis"]
 [ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="5_c58in"]
 
@@ -11,7 +11,8 @@ script = ExtResource("2_nih03")
 event_priorities = Dictionary[StringName, int]({
 &"onBasePowerPriority": 9
 })
-pending_callbacks = PackedStringArray("onAfterMove", "onBasePower", "onEnd", "onMoveAborted", "onRestart", "onStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("onBasePowerPriority")
 
 [resource]
 script = ExtResource("3_6w2vq")
@@ -33,11 +34,15 @@ condition = SubResource("Resource_sv81i")
 z_move_boosts = Dictionary[String, int]({
 "spd": 1
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"charge"
 name = "Charge"
 num = 268
-gen = 3
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "condition", "boosts", "target", "type", "zMove", "contestType")

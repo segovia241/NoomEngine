@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cbbemlld5gjyf"]
+[gd_resource type="Resource" format=3 uid="uid://cbbemlld5gjyf"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_k7cfb"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_sfbj0"]
+[ext_resource type="Script" uid="uid://c5wxbnvxx0ar0" path="res://addons/nova_battle/dex/moves/sketch.gd" id="2_sfbj0"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_gkbb3"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_rkf1e"]
 
@@ -24,11 +24,16 @@ z_move_boosts = Dictionary[String, int]({
 "spd": 1,
 "spe": 1
 })
-pending_callbacks = PackedStringArray("onHit")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"sketch"
 name = "Sketch"
 num = 166
-gen = 2
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"flags": PackedStringArray("bypasssub", "allyanim", "failencore", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct", "nosketch"),
+"zMove.boost": PackedStringArray("atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "noPPBoosts", "priority", "flags", "target", "type", "zMove", "contestType")

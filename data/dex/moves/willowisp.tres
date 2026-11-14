@@ -19,11 +19,15 @@ multihit = PackedInt32Array()
 z_move_boosts = Dictionary[String, int]({
 "atk": 1
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"willowisp"
 name = "Will-O-Wisp"
 num = 261
-gen = 3
 extra = {
-"ignoreImmunity": true
+"contestType": "Beautiful"
 }
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "status", "target", "type", "zMove", "contestType")

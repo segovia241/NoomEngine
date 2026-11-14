@@ -25,27 +25,21 @@ abilities = Dictionary[String, ExtResource("1_kproc")]({
 weight_kg = 315.0
 height_m = 2.1
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Dragon", "Mineral")
 tags = PackedStringArray()
 base_species = "Baxcalibur"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Baxcalibur"
-battle_only = PackedStringArray("Baxcalibur")
-is_mega = true
 required_item = "Baxcalibrite"
-required_items = PackedStringArray("Baxcalibrite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"baxcaliburmega"
 name = "Baxcalibur-Mega"
 num = 998
-gen = 9
 is_nonstandard = "Future"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

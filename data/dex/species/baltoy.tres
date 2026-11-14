@@ -26,18 +26,13 @@ weight_kg = 21.5
 height_m = 0.5
 color = "Brown"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Baltoy"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Claydol")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T", "5M"),
 &"ancientpower": PackedStringArray("8L18", "7L19", "6L19", "5L21", "4T", "4L25", "3L25"),
@@ -124,12 +119,19 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("8M", "7T", "6T", "5T"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T", "5T", "5D", "4T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 17.0,
+"moves": ["refresh", "rocktomb", "mudslap", "psybeam"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"baltoy"
 name = "Baltoy"
 num = 343
-gen = 3
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

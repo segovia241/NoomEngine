@@ -25,17 +25,13 @@ weight_kg = 100.0
 height_m = 3.8
 color = "Black"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Ultra Beast")
-base_species = "Xurkitree"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "UUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bind": PackedStringArray("7T"),
 &"brutalswing": PackedStringArray("8M", "8S2", "7M"),
@@ -96,9 +92,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wrap": PackedStringArray("8L1", "7L1"),
 &"zapcannon": PackedStringArray("8L70", "7L73")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 65.0,
+"moves": ["hypnosis", "discharge", "electricterrain", "powerwhip"]
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["hypnosis", "discharge", "electricterrain", "powerwhip"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["powerwhip", "discharge", "eerieimpulse", "brutalswing"],
+"shiny": 1.0
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"xurkitree"
 name = "Xurkitree"
 num = 796
-gen = 7
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

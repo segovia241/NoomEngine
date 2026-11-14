@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ceoqg0nqdiprr"]
+[gd_resource type="Resource" format=3 uid="uid://ceoqg0nqdiprr"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_e85ly"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_3h8sl"]
+[ext_resource type="Script" uid="uid://bbj3vyp0o3l42" path="res://addons/nova_battle/dex/moves/clangoroussoul.gd" id="2_3h8sl"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_px2o2"]
 [ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="4_503cc"]
 
@@ -21,11 +21,12 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-pending_callbacks = PackedStringArray("onHit", "onTry", "onTryHit")
+pending_callbacks = PackedStringArray()
 id = &"clangoroussoul"
 name = "Clangorous Soul"
 num = 775
-gen = 8
-extra = {
-"ignoreImmunity": true
+key_order = {
+"boosts": PackedStringArray("atk", "def", "spa", "spd", "spe"),
+"flags": PackedStringArray("snatch", "sound", "dance")
 }
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "boosts", "target", "type")

@@ -27,19 +27,16 @@ abilities = Dictionary[String, ExtResource("1_huvse")]({
 weight_kg = 3.6
 height_m = 0.8
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Bug")
 tags = PackedStringArray()
-base_species = "Masquerain"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Surskit"
 evos = PackedStringArray()
 evo_level = 22
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
@@ -131,8 +128,19 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M"),
 &"whirlwind": PackedStringArray("9L1", "7L1", "6L1", "5L54", "4L54", "3L53")
 })
+learnset_data = {
+"encounters": [{
+"generation": 6.0,
+"level": 21.0,
+"maxEggMoves": 1.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"masquerain"
 name = "Masquerain"
 num = 284
-gen = 3
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

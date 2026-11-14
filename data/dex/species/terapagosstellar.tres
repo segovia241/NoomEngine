@@ -24,22 +24,25 @@ abilities = Dictionary[String, ExtResource("1_tj41a")]({
 weight_kg = 77.0
 height_m = 1.7
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Restricted Legendary")
+tags = PackedStringArray()
 base_species = "Terapagos"
 forme = "Stellar"
 other_formes = PackedStringArray()
-changes_from = "Terapagos"
-battle_only = PackedStringArray("Terapagos")
 required_items = PackedStringArray()
 required_tera_type = "Stellar"
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
 pending_callbacks = PackedStringArray()
 id = &"terapagosstellar"
 name = "Terapagos-Stellar"
 num = 1024
-gen = 9
+extra = {
+"battleOnly": "Terapagos"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "battleOnly", "requiredTeraType")

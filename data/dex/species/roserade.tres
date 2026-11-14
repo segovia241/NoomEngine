@@ -29,20 +29,16 @@ abilities = Dictionary[String, ExtResource("1_373t7")]({
 weight_kg = 14.5
 height_m = 0.9
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Fairy", "Grass")
 tags = PackedStringArray()
-base_species = "Roserade"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Roselia"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Shiny Stone"
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("8L1"),
 &"aromatherapy": PackedStringArray("8L1"),
@@ -118,5 +114,9 @@ pending_callbacks = PackedStringArray()
 id = &"roserade"
 name = "Roserade"
 num = 407
-gen = 4
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups")

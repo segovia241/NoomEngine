@@ -29,16 +29,11 @@ abilities = Dictionary[String, ExtResource("1_qgok5")]({
 weight_kg = 17.0
 height_m = 1.2
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
 base_species = "Vivillon"
 forme = "Pokeball"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
 learnset = Dictionary[StringName, PackedStringArray]({
@@ -108,11 +103,21 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"toxic": PackedStringArray("7M", "6M"),
 &"uturn": PackedStringArray("9M", "7M", "6M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 6.0,
+"level": 12.0,
+"moves": ["stunspore", "gust", "lightscreen", "strugglebug"],
+"pokeball": "pokeball"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"vivillonpokeball"
 name = "Vivillon-Pokeball"
 num = 666
-gen = 6
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

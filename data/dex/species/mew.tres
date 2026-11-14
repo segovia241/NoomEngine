@@ -25,17 +25,14 @@ weight_kg = 4.0
 height_m = 0.4
 color = "Pink"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Mythical")
-base_species = "Mew"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "RU"
+doubles_tier = "DUU"
+nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
@@ -413,8 +410,157 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("7V", "3S12", "3S13"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 30.0,
+"moves": ["pound", "transform", "megapunch", "metronome"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 10.0,
+"moves": ["pound", "transform"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 30.0,
+"moves": ["fakeout"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 10.0,
+"moves": ["fakeout"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 30.0,
+"moves": ["feintattack"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 10.0,
+"moves": ["feintattack"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 30.0,
+"moves": ["hypnosis"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 10.0,
+"moves": ["hypnosis"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 30.0,
+"moves": ["nightshade"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 10.0,
+"moves": ["nightshade"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 30.0,
+"moves": ["roleplay"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 10.0,
+"moves": ["roleplay"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 30.0,
+"moves": ["zapcannon"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 10.0,
+"moves": ["zapcannon"],
+"pokeball": "pokeball"
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["ancientpower", "metronome", "teleport", "aurasphere"],
+"pokeball": "cherishball"
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["barrier", "metronome", "teleport", "aurasphere"],
+"pokeball": "cherishball"
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["megapunch", "metronome", "teleport", "aurasphere"],
+"pokeball": "cherishball"
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["amnesia", "metronome", "teleport", "aurasphere"],
+"pokeball": "cherishball"
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["transform", "metronome", "teleport", "aurasphere"],
+"pokeball": "cherishball"
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["psychic", "metronome", "teleport", "aurasphere"],
+"pokeball": "cherishball"
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["synthesis", "return", "hypnosis", "teleport"],
+"pokeball": "cherishball"
+}, {
+"generation": 4.0,
+"level": 5.0,
+"moves": ["pound"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["pound"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 5.0,
+"moves": ["pound"],
+"perfectIVs": 5.0,
+"pokeball": "pokeball"
+}, {
+"generation": 7.0,
+"level": 50.0,
+"moves": ["psychic", "barrier", "metronome", "transform"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 1.0,
+"moves": ["pound"],
+"pokeball": "pokeball"
+}, {
+"generation": 8.0,
+"level": 1.0,
+"moves": ["pound", "reflecttype"],
+"pokeball": "pokeball",
+"source": "gen8bdsp"
+}, {
+"generation": 9.0,
+"level": 5.0,
+"moves": ["pollenpuff", "darkpulse", "dragonpulse", "thunderbolt", "dazzlinggleam", "aurasphere", "flamethrower", "airslash", "shadowball", "energyball", "earthpower", "icebeam", "hypervoice", "sludgebomb", "psyshock", "powergem", "flashcannon", "surf", "swift", "lightscreen", "lifedew"],
+"pokeball": "pokeball"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"mew"
 name = "Mew"
 num = 151
-gen = 1
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

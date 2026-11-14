@@ -1,0 +1,315 @@
+class_name PSDexSpecies
+extends PSObject
+## GENERADO por tools/battle/transpiler/ts2gd.js desde pokemon-showdown/sim/dex-species.ts (DexSpecies).
+## No editar a mano: cambiar el transpilador o tools/battle/transpiler/overrides/.
+
+var dex = null
+var speciesCache = null
+var learnsetCache = null
+var allCache = null
+
+func _init(dex = null) -> void:
+	if PSObject._skip_init:
+		return
+	self.speciesCache = JSMap.new()
+	self.learnsetCache = JSMap.new()
+	self.allCache = JS.NULL
+	self.dex = dex
+
+func get_(name_ = null):
+	if ((name_) and ((not (JS.type_of(name_) == "string")))):
+		return name_
+	var id = ""
+	if name_:
+		name_ = name_.strip_edges()
+		id = PSDexDataMod.toID(name_)
+		if ((JS.seq(id, "nidoran")) and (name_.ends_with("♀"))):
+			id = "nidoranf"
+		elif ((JS.seq(id, "nidoran")) and (name_.ends_with("♂"))):
+			id = "nidoranm"
+	return self.getByID(id)
+
+func getByID(id = null):
+	if ((JS.seq(id, "")) or (JS.seq(id, "constructor"))):
+		return PSDexSpeciesMod.EMPTY_SPECIES
+	var species = [self.speciesCache.get_(id)]
+	if JS.truthy(species[0]):
+		return species[0]
+	var alias = self.dex.getAlias(id)
+	if JS.truthy(alias):
+		if JS.call_method(JS.getp(self.dex.data, "FormatsData"), "hasOwnProperty", [id]):
+			species[0] = PSSpecies.new(JS.merge([JS.getp(JS.getp(self.dex.data, "Pokedex"), alias), JS.getp(JS.getp(self.dex.data, "FormatsData"), id), {"name": id}]))
+			JS.setp(species[0], "abilities", {"0": JS.getp(JS.getp(species[0], "abilities"), "S")})
+		else:
+			species[0] = self.get_(alias)
+			if (null if JS.nullish(JS.getp(self.dex.data, "Pokedex")) else (null if JS.nullish(JS.getp(JS.getp(self.dex.data, "Pokedex"), id)) else JS.getp(JS.getp(JS.getp(self.dex.data, "Pokedex"), id), "isCosmeticForme"))):
+				var cosmeticForme = JS.getp(JS.getp(self.dex.data, "Pokedex"), id)
+				species[0] = PSSpecies.new(JS.merge([species[0], cosmeticForme, {"name": ((JS.getp(species[0], "baseSpecies") + "-") + JS.getp(cosmeticForme, "forme")), "baseForme": "", "otherFormes": JS.NULL, "cosmeticFormes": JS.NULL}]))
+			if JS.truthy(JS.getp(species[0], "cosmeticFormes")):
+				var _it1 = JS.getp(species[0], "cosmeticFormes")
+				var _i2 = 0
+				while _i2 < _it1.size():
+					var forme = _it1[_i2]
+					_i2 += 1
+					if JS.call_method(JS.getp(self.dex.data, "Pokedex"), "hasOwnProperty", [PSDexDataMod.toID(forme)]):
+						continue
+					if JS.seq(PSDexDataMod.toID(forme), id):
+						species[0] = PSSpecies.new(JS.merge([species[0], {"name": forme, "forme": JS.str_slice(forme, (JS.getp(species[0], "name").length() + 1)), "baseSpecies": JS.getp(species[0], "name"), "baseForme": "", "isCosmeticForme": true, "otherFormes": JS.NULL, "cosmeticFormes": JS.NULL}]))
+						break
+		self.speciesCache.set_(id, JS.call_fn(self.dex.deepFreeze, self.dex, [species[0]]))
+		return species[0]
+	if not (JS.call_method(JS.getp(self.dex.data, "Pokedex"), "hasOwnProperty", [id])):
+		var aliasTo = ""
+		var formeNames = {"alola": ["a", "alola", "alolan"], "galar": ["g", "galar", "galarian"], "hisui": ["h", "hisui", "hisuian"], "paldea": ["p", "paldea", "paldean"], "mega": ["m", "mega"], "primal": ["p", "primal"]}
+		for _k3 in JS.keys(formeNames):
+			var forme_2 = _k3
+			var pokeName = ""
+			var _it4 = JS.getp(formeNames, forme_2)
+			var _i5 = 0
+			while _i5 < _it4.size():
+				var i = _it4[_i5]
+				_i5 += 1
+				if JS.call_method(id, "startsWith", [i]):
+					pokeName = JS.call_method(id, "slice", [i.length()])
+				elif JS.call_method(id, "endsWith", [i]):
+					pokeName = JS.call_method(id, "slice", [0, (-i.length())])
+			var _t6 = self.dex.getAlias(pokeName)
+			pokeName = (_t6 if JS.truthy(_t6) else pokeName)
+			if JS.truthy(JS.getp(JS.getp(self.dex.data, "Pokedex"), (pokeName + forme_2))):
+				aliasTo = (pokeName + forme_2)
+				break
+		if aliasTo:
+			species[0] = self.get_(aliasTo)
+			if JS.getp(species[0], "exists"):
+				self.speciesCache.set_(id, species[0])
+				return species[0]
+	if ((JS.truthy(id)) and (JS.call_method(JS.getp(self.dex.data, "Pokedex"), "hasOwnProperty", [id]))):
+		var pokedexData = JS.getp(JS.getp(self.dex.data, "Pokedex"), id)
+		var baseSpeciesTags = (JS.getp(JS.getp(JS.getp(self.dex.data, "Pokedex"), PSDexDataMod.toID(JS.getp(pokedexData, "baseSpecies"))), "tags") if (JS.getp(pokedexData, "baseSpecies")) else JS.getp(pokedexData, "baseSpecies"))
+		species[0] = PSSpecies.new(JS.merge([{"tags": baseSpeciesTags}, pokedexData, JS.getp(JS.getp(self.dex.data, "FormatsData"), id)]))
+		var baseSpeciesStatuses = JS.getp(JS.getp(self.dex.data, "Conditions"), PSDexDataMod.toID(JS.getp(species[0], "baseSpecies")))
+		if (not (baseSpeciesStatuses == null)):
+			for _k7 in JS.keys(baseSpeciesStatuses):
+				var key = _k7
+				if not (JS.has_key(species[0], key)):
+					JS.setp((species[0]), key, JS.getp((baseSpeciesStatuses), key))
+		if ((((((not (JS.getp(species[0], "tier"))) and (not (JS.getp(species[0], "doublesTier"))))) and (not (JS.getp(species[0], "natDexTier"))))) and ((not JS.seq(JS.getp(species[0], "baseSpecies"), JS.getp(species[0], "name"))))):
+			if (JS.getp(species[0], "baseSpecies") == "Mimikyu"):
+				var _t8 = JS.getp(JS.getp(JS.getp(self.dex.data, "FormatsData"), PSDexDataMod.toID(JS.getp(species[0], "baseSpecies"))), "tier")
+				JS.setp(species[0], "tier", (_t8 if (_t8) else "Illegal"))
+				var _t9 = JS.getp(JS.getp(JS.getp(self.dex.data, "FormatsData"), PSDexDataMod.toID(JS.getp(species[0], "baseSpecies"))), "doublesTier")
+				JS.setp(species[0], "doublesTier", (_t9 if (_t9) else JS.getp(species[0], "tier")))
+				var _t10 = JS.getp(JS.getp(JS.getp(self.dex.data, "FormatsData"), PSDexDataMod.toID(JS.getp(species[0], "baseSpecies"))), "natDexTier")
+				JS.setp(species[0], "natDexTier", (_t10 if (_t10) else JS.getp(species[0], "tier")))
+			elif JS.call_method(JS.getp(species[0], "id"), "endsWith", ["totem"]):
+				var _t11 = JS.getp(JS.getp(JS.getp(self.dex.data, "FormatsData"), JS.call_method(JS.getp(species[0], "id"), "slice", [0, -5])), "tier")
+				JS.setp(species[0], "tier", (_t11 if (_t11) else "Illegal"))
+				var _t12 = JS.getp(JS.getp(JS.getp(self.dex.data, "FormatsData"), JS.call_method(JS.getp(species[0], "id"), "slice", [0, -5])), "doublesTier")
+				JS.setp(species[0], "doublesTier", (_t12 if (_t12) else JS.getp(species[0], "tier")))
+				var _t13 = JS.getp(JS.getp(JS.getp(self.dex.data, "FormatsData"), JS.call_method(JS.getp(species[0], "id"), "slice", [0, -5])), "natDexTier")
+				JS.setp(species[0], "natDexTier", (_t13 if (_t13) else JS.getp(species[0], "tier")))
+			elif JS.truthy(JS.getp(species[0], "battleOnly")):
+				var _t14 = JS.getp(JS.getp(self.dex.data, "FormatsData"), PSDexDataMod.toID(JS.getp(species[0], "battleOnly")))
+				var _t15 = (null if JS.nullish(_t14) else JS.getp(_t14, "tier"))
+				JS.setp(species[0], "tier", (_t15 if (_t15) else "Illegal"))
+				var _t16 = JS.getp(JS.getp(self.dex.data, "FormatsData"), PSDexDataMod.toID(JS.getp(species[0], "battleOnly")))
+				var _t17 = (null if JS.nullish(_t16) else JS.getp(_t16, "doublesTier"))
+				JS.setp(species[0], "doublesTier", (_t17 if (_t17) else JS.getp(species[0], "tier")))
+				var _t18 = JS.getp(JS.getp(self.dex.data, "FormatsData"), PSDexDataMod.toID(JS.getp(species[0], "battleOnly")))
+				var _t19 = (null if JS.nullish(_t18) else JS.getp(_t18, "natDexTier"))
+				JS.setp(species[0], "natDexTier", (_t19 if (_t19) else JS.getp(species[0], "tier")))
+			else:
+				var baseFormatsData = JS.getp(JS.getp(self.dex.data, "FormatsData"), PSDexDataMod.toID(JS.getp(species[0], "baseSpecies")))
+				if not (JS.truthy(baseFormatsData)):
+					JS.throw_error(JS.string((JS.getp(species[0], "baseSpecies") + " has no formats-data entry")))
+					return null
+				JS.setp(species[0], "tier", (JS.getp(baseFormatsData, "tier") if (JS.getp(baseFormatsData, "tier")) else "Illegal"))
+				JS.setp(species[0], "doublesTier", (JS.getp(baseFormatsData, "doublesTier") if (JS.getp(baseFormatsData, "doublesTier")) else JS.getp(species[0], "tier")))
+				JS.setp(species[0], "natDexTier", (JS.getp(baseFormatsData, "natDexTier") if (JS.getp(baseFormatsData, "natDexTier")) else JS.getp(species[0], "tier")))
+		if not (JS.getp(species[0], "tier")):
+			JS.setp(species[0], "tier", "Illegal")
+		if not (JS.getp(species[0], "doublesTier")):
+			JS.setp(species[0], "doublesTier", JS.getp(species[0], "tier"))
+		if not (JS.getp(species[0], "natDexTier")):
+			JS.setp(species[0], "natDexTier", JS.getp(species[0], "tier"))
+		if (JS.getp(species[0], "gen") > self.dex.gen):
+			JS.setp(species[0], "tier", "Illegal")
+			JS.setp(species[0], "doublesTier", "Illegal")
+			JS.setp(species[0], "natDexTier", "Illegal")
+			JS.setp(species[0], "isNonstandard", "Future")
+		if (((self.dex.currentMod == "gen7letsgo")) and (not (JS.getp(species[0], "isNonstandard")))):
+			var isLetsGo = ((((((JS.getp(species[0], "gen") <= 7)) and ((((JS.getp(species[0], "num") <= 151)) or (JS.includes(["Meltan", "Melmetal"], JS.getp(species[0], "name"))))))) and (((((not (JS.getp(species[0], "forme"))) or (JS.getp(species[0], "isMega")))) or (((JS.includes(["Alola", "Starter"], JS.getp(species[0], "forme"))) and ((not (JS.getp(species[0], "name") == "Pikachu-Alola")))))))))
+			if not (isLetsGo):
+				JS.setp(species[0], "isNonstandard", "Past")
+		if (((self.dex.currentMod == "gen8bdsp")) and (((not (JS.getp(species[0], "isNonstandard"))) or ((JS.getp(species[0], "isNonstandard") == "CAP"))))):
+			if (((((JS.getp(species[0], "gen") > 4)) or ((((JS.getp(species[0], "num") < 1)) and ((not JS.seq(JS.getp(species[0], "isNonstandard"), "CAP"))))))) or (JS.seq(JS.getp(species[0], "id"), "pichuspikyeared"))):
+				JS.setp(species[0], "isNonstandard", "Future")
+				JS.setp(species[0], "natDexTier", "Illegal")
+				JS.setp(species[0], "doublesTier", JS.getp(species[0], "natDexTier"))
+				JS.setp(species[0], "tier", JS.getp(species[0], "doublesTier"))
+		var _f20 = func(evo = null):
+			var evoSpecies = self.get_(evo)
+			return ((((not (evoSpecies.isNonstandard)) or (JS.seq(evoSpecies.isNonstandard, (null if JS.nullish(species[0]) else JS.getp(species[0], "isNonstandard")))))) or ((evoSpecies.isNonstandard == "Unobtainable")))
+		JS.setp(species[0], "nfe", JS.some(JS.getp(species[0], "evos"), _f20))
+		JS.setp(species[0], "canHatch", ((JS.getp(species[0], "canHatch")) or (((((not (JS.includes(["Ditto", "Undiscovered"], JS.getp(JS.getp(species[0], "eggGroups"), 0)))) and (not (JS.getp(species[0], "prevo"))))) and ((not (JS.getp(species[0], "name") == "Manaphy")))))))
+		if JS.seq(self.dex.gen, 1):
+			JS.setp(species[0], "bst", JS.getp(species[0], "bst") - JS.getp(JS.getp(species[0], "baseStats"), "spd"))
+		if (self.dex.gen < 5):
+			JS.setp(species[0], "abilities", JS.call_fn(self.dex.deepClone, self.dex, [JS.getp(species[0], "abilities")]))
+			JS.del(JS.getp(species[0], "abilities"), "H")
+		if ((JS.seq(self.dex.gen, 3)) and (JS.seq(self.dex.abilities.get_(JS.getp(JS.getp(species[0], "abilities"), "1")).gen, 4))):
+			JS.del(JS.getp(species[0], "abilities"), "1")
+		if self.dex.parentMod:
+			var parentMod = self.dex.mod(self.dex.parentMod)
+			if JS.seq(JS.getp(JS.getp(self.dex.data, "Pokedex"), id), JS.getp(JS.getp(parentMod.data, "Pokedex"), id)):
+				var parentSpecies = parentMod.species.getByID(id)
+				if ((JS.seq(JS.getp(species[0], "tier"), parentSpecies.tier)) and (JS.invoke(JS.deep_equal, [species[0], parentSpecies]))):
+					species[0] = parentSpecies
+	else:
+		species[0] = PSSpecies.new({"id": id, "name": id, "exists": false, "tier": "Illegal", "doublesTier": "Illegal", "natDexTier": "Illegal", "isNonstandard": "Custom"})
+	if JS.getp(species[0], "exists"):
+		self.speciesCache.set_(id, JS.call_fn(self.dex.deepFreeze, self.dex, [species[0]]))
+	return species[0]
+
+func getMovePool(id = null, isNatDex = null):
+	if isNatDex == null:
+		isNatDex = false
+	var eggMovesOnly = false
+	var maxGen = [self.dex.gen]
+	var gen3HMMoves = ["cut", "fly", "surf", "strength", "flash", "rocksmash", "waterfall", "dive"]
+	var gen4HMMoves = ["cut", "fly", "surf", "strength", "rocksmash", "waterfall", "rockclimb"]
+	var movePool = JSSet.new()
+	var _it1 = self.getFullLearnset(id)
+	var _i2 = 0
+	while _i2 < _it1.size():
+		var _t3 = _it1[_i2]
+		var species = JS.getp(_t3, "species")
+		var learnset = JS.getp(_t3, "learnset")
+		_i2 += 1
+		if not (eggMovesOnly):
+			eggMovesOnly = self.eggMovesOnly(species, self.get_(id))
+		for _k4 in JS.keys(learnset):
+			var moveid = _k4
+			if (not JS.seq(species.isNonstandard, "CAP")):
+				if ((JS.includes(gen4HMMoves, moveid)) and ((self.dex.gen >= 5))):
+					var _f5 = func(source = null):
+						return (((JS.parse_int(JS.char_at(source, 0)) >= 5)) and ((JS.parse_int(JS.char_at(source, 0)) <= self.dex.gen)))
+					if not (JS.some(JS.getp(learnset, moveid), _f5)):
+						continue
+				else:
+					var _f7 = func(source_3 = null):
+						return (((JS.parse_int(JS.char_at(source_3, 0)) >= 4)) and ((JS.parse_int(JS.char_at(source_3, 0)) <= self.dex.gen)))
+					if ((((JS.includes(gen3HMMoves, moveid)) and ((self.dex.gen >= 4)))) and (not (JS.some(JS.getp(learnset, moveid), _f7)))):
+						continue
+			if eggMovesOnly:
+				var _f8 = func(source_4 = null):
+					return source_4.begins_with("9E")
+				if JS.some(JS.getp(learnset, moveid), _f8):
+					movePool.add(moveid)
+			elif (maxGen[0] >= 9):
+				var _f9 = func(source_5 = null):
+					return source_5.begins_with("9")
+				if ((isNatDex) or (JS.some(JS.getp(learnset, moveid), _f9))):
+					movePool.add(moveid)
+			else:
+				var _f10 = func(source_6 = null):
+					return (JS.parse_int(JS.char_at(source_6, 0)) <= maxGen[0])
+				if JS.some(JS.getp(learnset, moveid), _f10):
+					movePool.add(moveid)
+			if (((moveid == "sketch")) and (movePool.has("sketch"))):
+				if JS.seq(species.isNonstandard, "CAP"):
+					continue
+				var _f11 = func(m = null):
+					return ((not (JS.truthy(JS.getp(JS.getp(m, "flags"), "nosketch")))) and (not (JS.getp(m, "isNonstandard"))))
+				var sketchables = JS.filter(self.dex.moves.all(), _f11)
+				var _it12 = sketchables
+				var _i13 = 0
+				while _i13 < _it12.size():
+					var move = _it12[_i13]
+					_i13 += 1
+					movePool.add(JS.getp(move, "id"))
+				break
+		if species.evoRegion:
+			if (self.dex.gen >= 9):
+				eggMovesOnly = true
+			if ((JS.seq(self.dex.gen, 8)) and ((species.evoRegion == "Alola"))):
+				maxGen[0] = 7
+	return movePool
+
+func getFullLearnset(id = null):
+	var originalSpecies = self.get_(id)
+	var species = originalSpecies
+	var out = []
+	var alreadyChecked = {}
+	while (((null if JS.nullish(species) else species.name)) and (not (JS.getp(alreadyChecked, species.id)))):
+		JS.setp(alreadyChecked, species.id, true)
+		var learnset = self.getLearnsetData(species.id)
+		if JS.truthy(learnset.learnset):
+			out.append(learnset)
+			species = self.learnsetParent(species, true)
+			continue
+		if (not JS.seq(((species.changesFrom if (species.changesFrom) else species.baseSpecies)), species.name)):
+			species = self.get_((species.changesFrom if (species.changesFrom) else species.baseSpecies))
+			continue
+		if species.isNonstandard:
+			return out
+		if ((species.prevo) and (JS.truthy(self.getLearnsetData(PSDexDataMod.toID(species.prevo)).learnset))):
+			species = self.get_(PSDexDataMod.toID(species.prevo))
+			continue
+		JS.throw_error(JS.string(("Species with no learnset data: " + JS.string(species.id))))
+		return null
+	return out
+
+func learnsetParent(species = null, checkingMoves = null):
+	if checkingMoves == null:
+		checkingMoves = false
+	if ((not (JS.truthy(self.getLearnsetData(species.id).learnset))) and (species.forme)):
+		return self.get_((species.changesFrom if (species.changesFrom) else species.baseSpecies))
+	elif species.prevo:
+		if self.dex.currentMod.begins_with("champions"):
+			return JS.NULL
+		species = self.get_(species.prevo)
+		if (species.gen > JS.max_(2, self.dex.gen)):
+			return JS.NULL
+		return species
+	elif ((species.changesFrom) and ((not (species.baseSpecies == "Kyurem")))):
+		return self.get_(species.changesFrom)
+	elif ((((((checkingMoves) and (not (species.prevo)))) and (species.baseSpecies))) and (self.get_(species.baseSpecies).prevo)):
+		var baseEvo = self.get_(species.baseSpecies)
+		while baseEvo.prevo:
+			baseEvo = self.get_(baseEvo.prevo)
+		return baseEvo
+	return JS.NULL
+
+func getLearnsetData(id = null):
+	var learnsetData = self.learnsetCache.get_(id)
+	if learnsetData:
+		return learnsetData
+	if not (JS.call_method(JS.getp(self.dex.data, "Learnsets"), "hasOwnProperty", [id])):
+		return PSLearnset.new({"exists": false}, self.get_(id))
+	learnsetData = PSLearnset.new(JS.getp(JS.getp(self.dex.data, "Learnsets"), id), self.get_(id))
+	self.learnsetCache.set_(id, JS.call_fn(self.dex.deepFreeze, self.dex, [learnsetData]))
+	return learnsetData
+
+func getPokemonGoData(id = null):
+	return JS.getp(JS.getp(self.dex.data, "PokemonGoData"), id)
+
+func all():
+	if JS.truthy(self.allCache):
+		return self.allCache
+	var species = []
+	for _k1 in JS.keys(JS.getp(self.dex.data, "Pokedex")):
+		var id = _k1
+		species.append(self.getByID(id))
+	self.allCache = species
+	return self.allCache
+
+func eggMovesOnly(child = null, father = null):
+	if JS.seq(child.baseSpecies, (null if JS.nullish(father) else father.baseSpecies)):
+		return false
+	while father:
+		if JS.seq(father.name, child.name):
+			return false
+		father = self.learnsetParent(father)
+	return true
+

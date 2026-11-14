@@ -28,18 +28,14 @@ weight_kg = 305.0
 height_m = 5.0
 color = "Green"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Zygarde"
 base_forme = "50%"
 other_formes = PackedStringArray("Zygarde-10%", "Zygarde-Complete", "Zygarde-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bind": PackedStringArray("8L1", "8S9", "7T", "7L18", "7S2", "7S3", "7S4", "6T", "6L18"),
 &"bite": PackedStringArray("8L1", "7L1", "6L1"),
@@ -112,9 +108,74 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"toxic": PackedStringArray("7M", "6M"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 6.0,
+"level": 70.0,
+"moves": ["crunch", "earthquake", "camouflage", "dragonpulse"]
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["landswrath", "extremespeed", "glare", "outrage"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 30.0,
+"moves": ["safeguard", "dig", "bind", "landswrath"]
+}, {
+"generation": 7.0,
+"level": 50.0,
+"moves": ["bind", "landswrath", "sandstorm", "haze"]
+}, {
+"generation": 7.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["bind", "landswrath", "sandstorm", "haze"]
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["landswrath", "glare", "safeguard", "dragonbreath"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 7.0,
+"isHidden": true,
+"level": 60.0,
+"moves": ["landswrath", "glare", "safeguard", "dragonbreath"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 7.0,
+"level": 100.0,
+"moves": ["thousandarrows", "outrage", "extremespeed", "dragondance"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 7.0,
+"isHidden": true,
+"level": 100.0,
+"moves": ["thousandarrows", "outrage", "extremespeed", "dragondance"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 8.0,
+"isHidden": true,
+"level": 70.0,
+"moves": ["thousandarrows", "landswrath", "dragonpulse", "bind"],
+"shiny": 1.0
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"zygarde"
 name = "Zygarde"
 num = 718
-gen = 6
 is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Zygarde", "Zygarde-10%", "Zygarde-10%", "Zygarde", "Zygarde-Complete", "Zygarde-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "S"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

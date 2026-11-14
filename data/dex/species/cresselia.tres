@@ -25,17 +25,14 @@ weight_kg = 85.6
 height_m = 1.5
 color = "Yellow"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Cresselia"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "NUBL"
+doubles_tier = "DOU"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("9L24", "8M", "7T"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
@@ -118,8 +115,56 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trickroom": PackedStringArray("9M", "8M", "7M", "6M", "5M", "4M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 4.0,
+"level": 50.0,
+"moves": ["mist", "aurorabeam", "futuresight", "slash"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 68.0,
+"moves": ["futuresight", "slash", "moonlight", "psychocut"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"level": 68.0,
+"moves": ["icebeam", "psyshock", "energyball", "hiddenpower"],
+"nature": "Modest"
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["mist", "aurorabeam", "futuresight", "slash"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["aurorabeam", "futuresight", "slash", "moonlight"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["icywind", "moonblast", "psychocut", "psyshock"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 50.0,
+"moves": ["safeguard", "moonlight", "psychocut", "slash"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["psychocut", "psychic", "moonblast", "lunarblessing"],
+"source": "gen8legends"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"cresselia"
 name = "Cresselia"
 num = 488
-gen = 4
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

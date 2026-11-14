@@ -1,48 +1,20 @@
 [gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://mlbp3ho1ufo4"]
 
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_hatet"]
-[ext_resource type="Resource" uid="uid://1ahkfnmdq7tw" path="res://data/dex/abilities/stickyhold.tres" id="2_5sxk1"]
-[ext_resource type="Resource" uid="uid://c4ory3iv5syi7" path="res://data/dex/abilities/stormdrain.tres" id="3_pu7p2"]
-[ext_resource type="Resource" uid="uid://dv6cdrx3nvrb1" path="res://data/dex/abilities/sandforce.tres" id="4_owbmn"]
-[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_3pice"]
-[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_33aac"]
-[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_vc0a2"]
-[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="8_t2aeh"]
-[ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://data/dex/types/ground.tres" id="9_tqp8r"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_oe5n6"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="2_3drdw"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="3_ongvg"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="4_gnvv4"]
 
 [resource]
-script = ExtResource("6_33aac")
-types = Array[ExtResource("7_vc0a2")]([ExtResource("8_t2aeh"), ExtResource("9_tqp8r")])
-base_stats = Dictionary[String, int]({
-"atk": 83,
-"def": 68,
-"hp": 111,
-"spa": 92,
-"spd": 82,
-"spe": 39
-})
-abilities = Dictionary[String, ExtResource("1_hatet")]({
-"0": ExtResource("2_5sxk1"),
-"1": ExtResource("3_pu7p2"),
-"H": ExtResource("4_owbmn")
-})
-weight_kg = 29.9
-height_m = 0.9
+script = ExtResource("3_ongvg")
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
-egg_groups = PackedStringArray("Water 1", "Amorphous")
+egg_groups = PackedStringArray()
 tags = PackedStringArray()
 base_species = "Gastrodon"
 forme = "East"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
-prevo = "Shellos"
 evos = PackedStringArray()
-evo_level = 30
 learnset = Dictionary[StringName, PackedStringArray]({
 &"amnesia": PackedStringArray("9M", "8M"),
 &"ancientpower": PackedStringArray("9L20", "8L20", "4T"),
@@ -124,8 +96,81 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("9M", "8M", "4M"),
 &"yawn": PackedStringArray("9S2", "9S3", "8S1")
 })
+learnset_data = {
+"encounters": [{
+"generation": 4.0,
+"level": 20.0
+}],
+"eventData": [{
+"abilities": ["stormdrain"],
+"gender": "F",
+"generation": 8.0,
+"ivs": {
+"atk": 2.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 0.0
+},
+"level": 50.0,
+"moves": ["protect", "surf", "icebeam", "earthpower"],
+"nature": "Quiet",
+"pokeball": "cherishball"
+}, {
+"abilities": ["stormdrain"],
+"gender": "F",
+"generation": 8.0,
+"ivs": {
+"atk": 0.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 0.0
+},
+"level": 50.0,
+"moves": ["protect", "yawn", "icebeam", "earthpower"],
+"nature": "Sassy",
+"pokeball": "cherishball"
+}, {
+"abilities": ["stormdrain"],
+"gender": "M",
+"generation": 9.0,
+"ivs": {
+"atk": 0.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 8.0
+},
+"level": 50.0,
+"moves": ["protect", "yawn", "icebeam", "earthpower"],
+"nature": "Bold",
+"pokeball": "cherishball"
+}, {
+"abilities": ["stormdrain"],
+"gender": "F",
+"generation": 9.0,
+"ivs": {
+"atk": 0.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 31.0,
+"spe": 8.0
+},
+"level": 50.0,
+"moves": ["protect", "yawn", "icywind", "earthpower"],
+"nature": "Calm",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"gastrodoneast"
 name = "Gastrodon-East"
-num = 423
-gen = 4
+extra = {
+"isCosmeticForme": true
+}
+raw_keys = PackedStringArray("isCosmeticForme", "name", "baseSpecies", "forme", "color")

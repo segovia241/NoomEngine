@@ -16,14 +16,15 @@ flags = PackedStringArray("contact", "protect", "mirror", "slicing")
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
-multihit = PackedInt32Array(10, 10)
-z_move_power = 100
-max_move_power = 90
+multihit = PackedInt32Array(10)
 pending_callbacks = PackedStringArray()
 id = &"populationbomb"
 name = "Population Bomb"
 num = 860
-gen = 9
 extra = {
 "multiaccuracy": true
 }
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "slicing")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "multihit", "multiaccuracy", "target", "type")

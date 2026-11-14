@@ -25,27 +25,22 @@ abilities = Dictionary[String, ExtResource("1_orrqk")]({
 weight_kg = 25.0
 height_m = 1.0
 color = "Green"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying", "Human-Like")
 tags = PackedStringArray()
 base_species = "Hawlucha"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Hawlucha"
-battle_only = PackedStringArray("Hawlucha")
-is_mega = true
 required_item = "Hawluchanite"
-required_items = PackedStringArray("Hawluchanite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"hawluchamega"
 name = "Hawlucha-Mega"
 num = 701
 gen = 9
 is_nonstandard = "Future"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

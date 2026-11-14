@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://p67qvbls8v7v"]
+[gd_resource type="Resource" format=3 uid="uid://p67qvbls8v7v"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_isgdg"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_f6bsn"]
+[ext_resource type="Script" uid="uid://ds0nny7xap5q1" path="res://addons/nova_battle/dex/moves/junglehealing.gd" id="2_f6bsn"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_7eisv"]
 [ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_8kt67"]
 
@@ -17,11 +17,11 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-pending_callbacks = PackedStringArray("onHit")
+pending_callbacks = PackedStringArray()
 id = &"junglehealing"
 name = "Jungle Healing"
 num = 816
-gen = 8
-extra = {
-"ignoreImmunity": true
+key_order = {
+"flags": PackedStringArray("heal", "bypasssub", "allyanim")
 }
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dr7qx5h23150h"]
+[gd_resource type="Resource" format=3 uid="uid://dr7qx5h23150h"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_07rgj"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_1k0jd"]
+[ext_resource type="Script" uid="uid://cxvhfofkouk3w" path="res://addons/nova_battle/dex/moves/teleport.gd" id="2_1k0jd"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_0flnm"]
 [ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="4_hjkx2"]
 
@@ -20,11 +20,12 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 self_switch = "true"
 z_move_effect = "heal"
-pending_callbacks = PackedStringArray("onTry")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"teleport"
 name = "Teleport"
 num = 100
-gen = 1
 extra = {
-"ignoreImmunity": true
+"contestType": "Cool"
 }
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "selfSwitch", "target", "type", "zMove", "contestType")

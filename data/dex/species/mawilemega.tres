@@ -25,27 +25,22 @@ abilities = Dictionary[String, ExtResource("1_02p2u")]({
 weight_kg = 23.5
 height_m = 1.0
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Fairy")
 tags = PackedStringArray()
 base_species = "Mawile"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Mawile"
-battle_only = PackedStringArray("Mawile")
-is_mega = true
 required_item = "Mawilite"
-required_items = PackedStringArray("Mawilite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "UUBL"
 pending_callbacks = PackedStringArray()
 id = &"mawilemega"
 name = "Mawile-Mega"
 num = 303
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

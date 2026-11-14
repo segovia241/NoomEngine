@@ -28,17 +28,14 @@ weight_kg = 30.1
 height_m = 1.4
 color = "Black"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Fezandipiti"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "UU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"acrobatics": PackedStringArray("9M"),
@@ -104,8 +101,20 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("9M"),
 &"wingattack": PackedStringArray("9L24")
 })
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 70.0,
+"moves": ["roost", "flatter", "swagger", "beatup"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"fezandipiti"
 name = "Fezandipiti"
 num = 1016
-gen = 9
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

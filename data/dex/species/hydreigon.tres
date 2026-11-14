@@ -25,19 +25,16 @@ abilities = Dictionary[String, ExtResource("1_g7av3")]({
 weight_kg = 160.0
 height_m = 1.8
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Dragon")
 tags = PackedStringArray()
-base_species = "Hydreigon"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Zweilous"
 evos = PackedStringArray()
 evo_level = 64
+tier = "UU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "UU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"aquatail": PackedStringArray("7T", "6T", "5T"),
@@ -144,8 +141,32 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("9L24", "8M", "8L24", "7M", "7L38", "6L38", "5M", "5L38"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 6.0,
+"level": 59.0
+}],
+"eventData": [{
+"gender": "M",
+"generation": 5.0,
+"level": 70.0,
+"moves": ["hypervoice", "dragonbreath", "flamethrower", "focusblast"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"gender": "M",
+"generation": 6.0,
+"level": 52.0,
+"moves": ["dragonrush", "crunch", "rockslide", "frustration"],
+"perfectIVs": 2.0,
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"hydreigon"
 name = "Hydreigon"
 num = 635
-gen = 5
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

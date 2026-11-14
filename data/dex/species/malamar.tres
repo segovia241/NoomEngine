@@ -29,20 +29,17 @@ abilities = Dictionary[String, ExtResource("1_lx6co")]({
 weight_kg = 47.0
 height_m = 1.5
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Water 2")
 tags = PackedStringArray()
-base_species = "Malamar"
 other_formes = PackedStringArray("Malamar-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Inkay"
 evos = PackedStringArray()
 evo_level = 30
 evo_condition = "with the console turned upside-down"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -133,8 +130,29 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trickroom": PackedStringArray("9M", "8M", "7M", "6M"),
 &"wrap": PackedStringArray("9L1", "8L1")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["contrary"],
+"generation": 6.0,
+"ivs": {
+"atk": 31.0,
+"hp": 31.0
+},
+"level": 50.0,
+"moves": ["superpower", "knockoff", "facade", "rockslide"],
+"nature": "Adamant",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"malamar"
 name = "Malamar"
 num = 687
-gen = 6
+extra = {
+"formeOrder": ["Malamar", "Malamar-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evoCondition", "eggGroups", "otherFormes", "formeOrder")

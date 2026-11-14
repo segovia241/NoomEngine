@@ -29,17 +29,14 @@ abilities = Dictionary[String, ExtResource("1_pn6al")]({
 weight_kg = 3.9
 height_m = 0.5
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 2")
 tags = PackedStringArray()
-base_species = "Qwilfish"
 other_formes = PackedStringArray("Qwilfish-Hisui")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M", "9E", "8E", "7E", "6E", "5E"),
 &"acupressure": PackedStringArray("9L52", "8L60"),
@@ -141,11 +138,24 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("9M", "9E", "8E", "7T", "7E", "6T", "6E", "5E", "4M", "3M"),
 &"whirlpool": PackedStringArray("9M", "8M", "7V", "4M")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["tackle", "poisonsting", "harden", "minimize"],
+"pokeball": "pokeball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"qwilfish"
 name = "Qwilfish"
 num = 211
-gen = 2
 extra = {
-"canHatch": true
+"formeOrder": ["Qwilfish", "Qwilfish-Hisui"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

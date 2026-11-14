@@ -26,17 +26,13 @@ weight_kg = 154.0
 height_m = 1.2
 color = "Red"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Solrock"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M", "7M", "6M", "5M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -137,12 +133,29 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("8M", "8L45", "7T", "7L49", "6T", "6L1", "5T", "5L53"),
 &"zenheadbutt": PackedStringArray("8M", "8L20", "7T", "6T", "5T", "5D", "4T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 10.0,
+"moves": ["tackle", "harden", "confusion"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 41.0,
+"moves": ["batonpass", "psychic", "sunnyday", "cosmicpower"]
+}, {
+"generation": 7.0,
+"level": 30.0,
+"moves": ["cosmicpower", "hiddenpower", "solarbeam", "stoneedge"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"solrock"
 name = "Solrock"
 num = 338
-gen = 3
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

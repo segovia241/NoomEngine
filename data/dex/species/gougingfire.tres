@@ -26,17 +26,14 @@ weight_kg = 590.0
 height_m = 3.5
 color = "Brown"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
-base_species = "Gouging Fire"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DOU"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("9L1"),
 &"bite": PackedStringArray("9L21"),
@@ -100,8 +97,27 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"thunderfang": PackedStringArray("9M"),
 &"weatherball": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"ivs": {
+"atk": 20.0,
+"def": 20.0,
+"hp": 20.0,
+"spa": 20.0,
+"spd": 20.0,
+"spe": 20.0
+},
+"level": 75.0,
+"moves": ["lavaplume", "fireblast", "dragonrush", "burningbulwark"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"gougingfire"
 name = "Gouging Fire"
 num = 1020
-gen = 9
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

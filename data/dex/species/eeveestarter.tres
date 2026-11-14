@@ -37,9 +37,9 @@ tags = PackedStringArray()
 base_species = "Eevee"
 forme = "Starter"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"babydolleyes": PackedStringArray("9L15"),
@@ -97,9 +97,24 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wish": PackedStringArray("9E"),
 &"yawn": PackedStringArray("9E")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 5.0,
+"moves": ["tackle", "tailwhip", "growl"],
+"perfectIVs": 6.0,
+"pokeball": "pokeball"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"eeveestarter"
 name = "Eevee-Starter"
 num = 133
-gen = 7
 is_nonstandard = "LGPE"
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

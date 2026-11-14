@@ -25,24 +25,22 @@ weight_kg = 240.0
 height_m = 3.0
 color = "Black"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Mythical")
 base_species = "Darkrai"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Darkrai"
-battle_only = PackedStringArray("Darkrai")
-is_mega = true
 required_item = "Darkranite"
-required_items = PackedStringArray("Darkranite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"darkraimega"
 name = "Darkrai-Mega"
 num = 491
 gen = 9
 is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "requiredItem", "gen")

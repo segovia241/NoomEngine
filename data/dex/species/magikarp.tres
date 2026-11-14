@@ -26,18 +26,12 @@ abilities = Dictionary[String, ExtResource("1_ogrh3")]({
 weight_kg = 10.0
 height_m = 0.9
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 2", "Dragon")
 tags = PackedStringArray()
-base_species = "Magikarp"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Gyarados")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bounce": PackedStringArray("8M", "7T", "7S7", "6T", "5T", "5D", "5S5", "4T"),
 &"celebrate": PackedStringArray("6S6"),
@@ -47,11 +41,73 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"splash": PackedStringArray("9L1", "8L1", "8V", "7L1", "7V", "7S7", "6L1", "6S6", "5L1", "5D", "5S5", "4L1", "4S0", "4S1", "4S2", "4S3", "4S4", "3L1"),
 &"tackle": PackedStringArray("9L15", "8L15", "8V", "7L15", "7V", "6L15", "5L15", "4L15", "3L15")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 5.0
+}],
+"eventData": [{
+"gender": "M",
+"generation": 4.0,
+"level": 5.0,
+"moves": ["splash"],
+"nature": "Relaxed",
+"pokeball": "pokeball"
+}, {
+"gender": "F",
+"generation": 4.0,
+"level": 6.0,
+"moves": ["splash"],
+"nature": "Rash",
+"pokeball": "pokeball"
+}, {
+"gender": "F",
+"generation": 4.0,
+"level": 7.0,
+"moves": ["splash"],
+"nature": "Hardy",
+"pokeball": "pokeball"
+}, {
+"gender": "F",
+"generation": 4.0,
+"level": 5.0,
+"moves": ["splash"],
+"nature": "Lonely",
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 4.0,
+"level": 4.0,
+"moves": ["splash"],
+"nature": "Modest",
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 5.0,
+"level": 99.0,
+"moves": ["flail", "hydropump", "bounce", "splash"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 6.0,
+"level": 1.0,
+"moves": ["splash", "celebrate", "happyhour"],
+"pokeball": "cherishball",
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 19.0,
+"moves": ["splash", "bounce"],
+"pokeball": "cherishball",
+"shiny": true
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"magikarp"
 name = "Magikarp"
 num = 129
-gen = 1
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

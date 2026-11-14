@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://biwmthua540hr"]
+[gd_resource type="Resource" format=3 uid="uid://biwmthua540hr"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_nhkmj"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_w8c2j"]
+[ext_resource type="Script" uid="uid://crh7qxq42kptv" path="res://addons/nova_battle/dex/abilities/gorillatactics.gd" id="2_w8c2j"]
 
 [resource]
 script = ExtResource("2_w8c2j")
@@ -10,8 +10,8 @@ flags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onModifyAtkPriority": 1
 })
-pending_callbacks = PackedStringArray("onBeforeMove", "onDisableMove", "onEnd", "onModifyAtk", "onModifyMove", "onStart")
+pending_callbacks = PackedStringArray()
 id = &"gorillatactics"
 name = "Gorilla Tactics"
 num = 255
-gen = 8
+raw_keys = PackedStringArray("onModifyAtkPriority", "flags", "name", "rating", "num")

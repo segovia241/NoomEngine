@@ -25,21 +25,15 @@ weight_kg = 10.1
 height_m = 0.8
 color = "Blue"
 gender = "M"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 1.0
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
 base_species = "Meowstic"
 forme = "M-Mega"
 other_formes = PackedStringArray()
-changes_from = "Meowstic"
-battle_only = PackedStringArray("Meowstic")
-is_mega = true
 required_item = "Meowsticite"
-required_items = PackedStringArray("Meowsticite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"meowsticmmega"
 name = "Meowstic-M-Mega"
@@ -47,5 +41,9 @@ num = 678
 gen = 9
 is_nonstandard = "Future"
 extra = {
-"canHatch": true
+"battleOnly": "Meowstic"
 }
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "battleOnly", "gen")

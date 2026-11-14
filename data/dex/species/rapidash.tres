@@ -28,19 +28,15 @@ abilities = Dictionary[String, ExtResource("1_tyxqs")]({
 weight_kg = 95.0
 height_m = 1.7
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Rapidash"
 other_formes = PackedStringArray("Rapidash-Galar")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Ponyta"
 evos = PackedStringArray()
 evo_level = 40
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("8M", "8L20", "8V", "7L37", "7V", "6L37", "5L37", "4L33", "3L38"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -120,9 +116,31 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("8M", "7M", "6M", "5M"),
 &"willowisp": PackedStringArray("8M", "8V", "7M", "6M", "5M", "4M")
 })
+learnset_data = {
+"encounters": [{
+"gender": "M",
+"generation": 2.0,
+"level": 14.0
+}, {
+"generation": 3.0,
+"level": 37.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 40.0,
+"moves": ["batonpass", "solarbeam", "sunnyday", "flamethrower"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"rapidash"
 name = "Rapidash"
 num = 78
-gen = 1
 is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Rapidash", "Rapidash-Galar"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

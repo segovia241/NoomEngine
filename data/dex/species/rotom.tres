@@ -26,17 +26,14 @@ weight_kg = 0.3
 height_m = 0.3
 color = "Red"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Rotom"
 other_formes = PackedStringArray("Rotom-Heat", "Rotom-Wash", "Rotom-Frost", "Rotom-Fan", "Rotom-Mow")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M", "7T"),
 &"astonish": PackedStringArray("9L1", "8L1", "7L1", "6L1", "6S1", "5L1", "5S0", "4L1"),
@@ -106,11 +103,34 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"voltswitch": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"willowisp": PackedStringArray("9M", "8M", "7M", "6M", "5M", "4M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 5.0,
+"level": 10.0,
+"moves": ["uproar", "astonish", "trick", "thundershock"],
+"nature": "Naughty",
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 10.0,
+"moves": ["shockwave", "astonish", "trick", "thunderwave"],
+"nature": "Quirky",
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 10.0,
+"moves": ["uproar", "confide", "disarmingvoice"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"rotom"
 name = "Rotom"
 num = 479
-gen = 4
 extra = {
-"canHatch": true
+"formeOrder": ["Rotom", "Rotom-Heat", "Rotom-Wash", "Rotom-Frost", "Rotom-Fan", "Rotom-Mow"]
 }
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

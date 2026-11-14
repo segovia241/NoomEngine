@@ -26,17 +26,14 @@ weight_kg = 70.0
 height_m = 1.8
 color = "Black"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Mythical")
-base_species = "Zarude"
 other_formes = PackedStringArray("Zarude-Dada")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "UUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "8M"),
 &"aerialace": PackedStringArray("9M"),
@@ -121,8 +118,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uturn": PackedStringArray("9M", "9L48", "9S1", "8M", "8L48"),
 &"vinewhip": PackedStringArray("9L12", "8L12")
 })
+learnset_data = {
+"eventData": [{
+"generation": 8.0,
+"level": 60.0,
+"moves": ["closecombat", "powerwhip", "swagger", "snarl"],
+"nature": "Sassy",
+"pokeball": "cherishball"
+}, {
+"generation": 9.0,
+"level": 50.0,
+"moves": ["scaryface", "grassknot", "bite", "uturn"],
+"nature": "Quirky",
+"pokeball": "cherishball"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"zarude"
 name = "Zarude"
 num = 893
-gen = 8
+extra = {
+"formeOrder": ["Zarude", "Zarude-Dada"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags", "otherFormes", "formeOrder")

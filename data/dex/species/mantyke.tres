@@ -29,18 +29,13 @@ abilities = Dictionary[String, ExtResource("1_acinf")]({
 weight_kg = 65.0
 height_m = 1.0
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray()
-base_species = "Mantyke"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Mantine")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("8M", "7M", "6M", "5M"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
@@ -111,8 +106,12 @@ pending_callbacks = PackedStringArray()
 id = &"mantyke"
 name = "Mantyke"
 num = 458
-gen = 4
 is_nonstandard = "Past"
 extra = {
 "canHatch": true
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "canHatch")

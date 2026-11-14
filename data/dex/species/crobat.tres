@@ -27,19 +27,15 @@ abilities = Dictionary[String, ExtResource("1_pc7td")]({
 weight_kg = 75.0
 height_m = 1.8
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Crobat"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Golbat"
 evos = PackedStringArray()
 evo_type = "levelFriendship"
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("8L1", "7L1"),
 &"acrobatics": PackedStringArray("8M", "7M", "6M", "6L33", "5M", "5L33"),
@@ -121,9 +117,29 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"xscissor": PackedStringArray("8M", "7M", "6M", "5M", "4M"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 4.0,
+"level": 30.0,
+"moves": ["heatwave", "airslash", "sludgebomb", "superfang"],
+"nature": "Timid",
+"pokeball": "cherishball"
+}, {
+"gender": "M",
+"generation": 7.0,
+"level": 64.0,
+"moves": ["airslash", "toxic", "darkpulse", "sludgebomb"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"crobat"
 name = "Crobat"
 num = 169
-gen = 2
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "eggGroups")

@@ -1,14 +1,15 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ktiliosyt4d5"]
+[gd_resource type="Resource" format=3 uid="uid://ktiliosyt4d5"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_mdby8"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_kmt3g"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_xca5i"]
+[ext_resource type="Script" uid="uid://c0nj46fx4heas" path="res://addons/nova_battle/dex/moves/focusenergy.gd" id="3_xca5i"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_c5i0t"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_jl434"]
 
 [sub_resource type="Resource" id="Resource_2j10j"]
 script = ExtResource("2_kmt3g")
-pending_callbacks = PackedStringArray("onModifyCritRatio", "onStart")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray()
 
 [resource]
 script = ExtResource("3_xca5i")
@@ -27,11 +28,15 @@ condition = SubResource("Resource_2j10j")
 z_move_boosts = Dictionary[String, int]({
 "accuracy": 1
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"focusenergy"
 name = "Focus Energy"
 num = 116
-gen = 1
 extra = {
-"ignoreImmunity": true
+"contestType": "Cool"
 }
+key_order = {
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

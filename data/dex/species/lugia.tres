@@ -28,17 +28,14 @@ weight_kg = 216.0
 height_m = 5.2
 color = "White"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Lugia"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
@@ -160,8 +157,93 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("7V"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 2.0,
+"level": 40.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 70.0,
+"moves": ["recover", "hydropump", "raindance", "swift"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 50.0,
+"moves": ["psychoboost", "earthquake", "hydropump", "featherdance"]
+}, {
+"generation": 4.0,
+"level": 45.0,
+"moves": ["extrasensory", "raindance", "hydropump", "aeroblast"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 70.0,
+"moves": ["aeroblast", "punishment", "ancientpower", "safeguard"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"isHidden": true,
+"level": 5.0,
+"moves": ["whirlwind", "weatherball"],
+"pokeball": "dreamball"
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["raindance", "hydropump", "aeroblast", "punishment"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["aeroblast", "hydropump", "dragonrush", "icebeam"],
+"nature": "Timid",
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["skillswap", "aeroblast", "extrasensory", "ancientpower"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"isHidden": true,
+"level": 100.0,
+"moves": ["aeroblast", "hurricane", "defog", "tailwind"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["skillswap", "aeroblast", "extrasensory", "ancientpower"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 100.0,
+"moves": ["aeroblast", "earthpower", "psychic", "tailwind"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["dragonpulse", "extrasensory", "whirlpool", "ancientpower"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"isHidden": true,
+"level": 70.0,
+"moves": ["raindance", "aeroblast", "recover", "extrasensory"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["raindance", "aeroblast", "recover", "extrasensory"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"lugia"
 name = "Lugia"
 num = 249
-gen = 2
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

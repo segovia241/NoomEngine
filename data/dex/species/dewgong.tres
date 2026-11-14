@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_8serp")]({
 weight_kg = 120.0
 height_m = 1.7
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Field")
 tags = PackedStringArray()
-base_species = "Dewgong"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Seel"
 evos = PackedStringArray()
 evo_level = 34
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"aquajet": PackedStringArray("9L31", "8V", "7L31", "6L31", "5L31", "4L31"),
@@ -129,8 +126,31 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M"),
 &"whirlpool": PackedStringArray("9M", "7V", "4M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 15.0
+}, {
+"generation": 2.0,
+"level": 5.0
+}, {
+"generation": 3.0,
+"level": 32.0
+}, {
+"generation": 5.0,
+"level": 30.0
+}, {
+"generation": 6.0,
+"level": 30.0,
+"maxEggMoves": 1.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"dewgong"
 name = "Dewgong"
 num = 87
-gen = 1
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

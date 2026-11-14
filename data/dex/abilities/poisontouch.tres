@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://bce63vklvjm4w"]
+[gd_resource type="Resource" format=3 uid="uid://bce63vklvjm4w"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_tsnvk"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_ndrd6"]
+[ext_resource type="Script" uid="uid://2s17qpgahvk0" path="res://addons/nova_battle/dex/abilities/poisontouch.gd" id="2_ndrd6"]
 
 [resource]
 script = ExtResource("2_ndrd6")
 rating = 2.0
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onSourceDamagingHit")
+pending_callbacks = PackedStringArray()
 id = &"poisontouch"
 name = "Poison Touch"
 num = 143
-gen = 5
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

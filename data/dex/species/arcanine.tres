@@ -34,14 +34,15 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Arcanine"
 other_formes = PackedStringArray("Arcanine-Hisui")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Growlithe"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Fire Stone"
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M", "9L1", "8M", "8L1"),
@@ -134,8 +135,48 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"willowisp": PackedStringArray("9M", "9S2", "8M", "8V", "7M", "7S1", "6M", "5M", "4M")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["intimidate"],
+"generation": 4.0,
+"level": 50.0,
+"moves": ["flareblitz", "thunderfang", "crunch", "extremespeed"],
+"pokeball": "cherishball"
+}, {
+"abilities": ["intimidate"],
+"generation": 7.0,
+"level": 50.0,
+"moves": ["flareblitz", "extremespeed", "willowisp", "protect"],
+"pokeball": "cherishball"
+}, {
+"abilities": ["intimidate"],
+"gender": "F",
+"generation": 9.0,
+"ivs": {
+"atk": 31.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 8.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 50.0,
+"moves": ["flareblitz", "extremespeed", "willowisp", "protect"],
+"nature": "Adamant",
+"pokeball": "cherishball",
+"shiny": true
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"arcanine"
 name = "Arcanine"
 num = 59
-gen = 1
+extra = {
+"formeOrder": ["Arcanine", "Arcanine-Hisui"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "otherFormes", "formeOrder")

@@ -27,17 +27,14 @@ weight_kg = 178.0
 height_m = 1.9
 color = "Yellow"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Raikou"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "NU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "8M"),
 &"aurasphere": PackedStringArray("9M", "8M", "4S3"),
@@ -126,8 +123,81 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"zapcannon": PackedStringArray("9L78", "8L78", "7V", "4S3")
 })
+learnset_data = {
+"encounters": [{
+"generation": 2.0,
+"level": 40.0
+}, {
+"generation": 3.0,
+"level": 40.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 50.0,
+"moves": ["thundershock", "roar", "quickattack", "spark"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 70.0,
+"moves": ["quickattack", "spark", "reflect", "crunch"],
+"pokeball": "pokeball"
+}, {
+"generation": 4.0,
+"level": 40.0,
+"moves": ["roar", "quickattack", "spark", "reflect"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 30.0,
+"moves": ["zapcannon", "aurasphere", "extremespeed", "weatherball"],
+"nature": "Rash",
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["spark", "reflect", "crunch", "thunderfang"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["reflect", "crunch", "thunderfang", "discharge"],
+"shiny": 1.0
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["reflect", "crunch", "thunderfang", "discharge"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 100.0,
+"moves": ["thunderbolt", "voltswitch", "extrasensory", "calmmind"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["thunderbolt", "howl", "extremespeed", "weatherball"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"isHidden": true,
+"level": 70.0,
+"moves": ["raindance", "reflect", "discharge", "extrasensory"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["raindance", "reflect", "discharge", "extrasensory"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"raikou"
 name = "Raikou"
 num = 243
-gen = 2
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

@@ -28,17 +28,14 @@ weight_kg = 60.0
 height_m = 2.0
 color = "Yellow"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Moltres"
 other_formes = PackedStringArray("Moltres-Galar")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "OU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
@@ -125,8 +122,78 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"willowisp": PackedStringArray("9M", "8M", "8V", "7M", "6M", "5M", "4M", "3S2"),
 &"wingattack": PackedStringArray("9L15", "8L15", "8V", "8S8", "7L1", "7V", "6L1", "5L1", "4L1", "3L1")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 50.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 50.0,
+"moves": ["firespin", "agility", "endure", "flamethrower"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 70.0,
+"moves": ["agility", "endure", "flamethrower", "safeguard"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 50.0,
+"moves": ["extrasensory", "morningsun", "willowisp", "flamethrower"]
+}, {
+"generation": 4.0,
+"level": 60.0,
+"moves": ["flamethrower", "safeguard", "airslash", "roost"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["firespin", "agility", "endure", "flamethrower"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"level": 70.0,
+"moves": ["safeguard", "airslash", "sunnyday", "heatwave"]
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 70.0,
+"moves": ["skyattack", "heatwave", "sunnyday", "safeguard"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["ancientpower", "flamethrower", "airslash", "sunnyday"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["heatwave", "wingattack", "leer", "firespin"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"isHidden": true,
+"level": 70.0,
+"moves": ["skyattack", "burnup", "endure", "hurricane"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["skyattack", "overheat", "endure", "hurricane"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"moltres"
 name = "Moltres"
 num = 146
-gen = 1
+extra = {
+"formeOrder": ["Moltres", "Moltres-Galar"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

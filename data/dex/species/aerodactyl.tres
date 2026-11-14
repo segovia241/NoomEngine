@@ -35,11 +35,11 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Aerodactyl"
 other_formes = PackedStringArray("Aerodactyl-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("8M", "8L50", "8V", "7L17", "7V", "6L17", "5L17", "4L17", "3L8"),
@@ -141,12 +141,37 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wideguard": PackedStringArray("8E", "7E", "7S1", "6E"),
 &"wingattack": PackedStringArray("8L10", "8V", "7L1", "7V", "6L1", "5L1", "4L1", "3L1")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 30.0
+}],
+"eventData": [{
+"abilities": ["pressure"],
+"gender": "M",
+"generation": 5.0,
+"level": 15.0,
+"moves": ["steelwing", "icefang", "firefang", "thunderfang"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["ancientpower", "rockpolish", "wideguard", "celebrate"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"aerodactyl"
 name = "Aerodactyl"
 num = 142
-gen = 1
 is_nonstandard = "Past"
 extra = {
-"canHatch": true
+"formeOrder": ["Aerodactyl", "Aerodactyl-Mega"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

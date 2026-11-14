@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://bolki3sxv0oy1"]
+[gd_resource type="Resource" format=3 uid="uid://bolki3sxv0oy1"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_tcaca"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_cl0jf"]
+[ext_resource type="Script" uid="uid://uc013fc5twie" path="res://addons/nova_battle/dex/abilities/refrigerate.gd" id="2_cl0jf"]
 
 [resource]
 script = ExtResource("2_cl0jf")
@@ -11,8 +11,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onBasePowerPriority": 23,
 &"onModifyTypePriority": -1
 })
-pending_callbacks = PackedStringArray("onBasePower", "onModifyType")
+pending_callbacks = PackedStringArray()
 id = &"refrigerate"
 name = "Refrigerate"
 num = 174
-gen = 6
+raw_keys = PackedStringArray("onModifyTypePriority", "onBasePowerPriority", "flags", "name", "rating", "num")

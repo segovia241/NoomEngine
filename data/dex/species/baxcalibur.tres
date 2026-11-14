@@ -27,19 +27,16 @@ abilities = Dictionary[String, ExtResource("1_xucn3")]({
 weight_kg = 210.0
 height_m = 2.1
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Dragon", "Mineral")
 tags = PackedStringArray()
-base_species = "Baxcalibur"
 other_formes = PackedStringArray("Baxcalibur-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Arctibax"
 evos = PackedStringArray()
 evo_level = 54
+tier = "Uber"
+doubles_tier = "DUU"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"avalanche": PackedStringArray("9M"),
@@ -95,8 +92,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"thunderfang": PackedStringArray("9M"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"level": 54.0,
+"moves": ["glaiverush", "scaleshot", "iciclespear", "iceshard"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"baxcalibur"
 name = "Baxcalibur"
 num = 998
-gen = 9
+extra = {
+"formeOrder": ["Baxcalibur", "Baxcalibur-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

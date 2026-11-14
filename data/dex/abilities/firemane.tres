@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://b3l8nwfg44vnp"]
+[gd_resource type="Resource" format=3 uid="uid://b3l8nwfg44vnp"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_pl5j7"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_6b5qk"]
+[ext_resource type="Script" uid="uid://bq2et7td8sssd" path="res://addons/nova_battle/dex/abilities/firemane.gd" id="2_6b5qk"]
 
 [resource]
 script = ExtResource("2_6b5qk")
@@ -11,9 +11,9 @@ event_priorities = Dictionary[StringName, int]({
 &"onModifyAtkPriority": 5,
 &"onModifySpAPriority": 5
 })
-pending_callbacks = PackedStringArray("onModifyAtk", "onModifySpA")
+pending_callbacks = PackedStringArray()
 id = &"firemane"
 name = "Fire Mane"
 num = 316
-gen = 9
 is_nonstandard = "Future"
+raw_keys = PackedStringArray("isNonstandard", "onModifyAtkPriority", "onModifySpAPriority", "flags", "name", "rating", "num")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://c2u82pt6cw52m"]
+[gd_resource type="Resource" format=3 uid="uid://c2u82pt6cw52m"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_yihyg"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_m4aii"]
+[ext_resource type="Script" uid="uid://bncqnybostjob" path="res://addons/nova_battle/dex/abilities/hydration.gd" id="2_m4aii"]
 
 [resource]
 script = ExtResource("2_m4aii")
@@ -11,8 +11,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onResidualOrder": 5,
 &"onResidualSubOrder": 3
 })
-pending_callbacks = PackedStringArray("onResidual")
+pending_callbacks = PackedStringArray()
 id = &"hydration"
 name = "Hydration"
 num = 93
-gen = 4
+raw_keys = PackedStringArray("onResidualOrder", "onResidualSubOrder", "flags", "name", "rating", "num")

@@ -25,20 +25,14 @@ abilities = Dictionary[String, ExtResource("1_4ysph")]({
 weight_kg = 152.0
 height_m = 1.2
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster")
 tags = PackedStringArray()
-base_species = "Pupitar"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Larvitar"
 evos = PackedStringArray("Tyranitar")
 evo_level = 30
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M"),
 &"ancientpower": PackedStringArray("4T"),
@@ -126,4 +120,7 @@ pending_callbacks = PackedStringArray()
 id = &"pupitar"
 name = "Pupitar"
 num = 247
-gen = 2
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

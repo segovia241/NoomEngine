@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cqokx2dlaapx8"]
+[gd_resource type="Resource" format=3 uid="uid://cqokx2dlaapx8"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_5x3u8"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_m3r1l"]
+[ext_resource type="Script" uid="uid://dnp47uebs1j3f" path="res://addons/nova_battle/dex/moves/growth.gd" id="2_m3r1l"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_ihhmi"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_jeobx"]
 
@@ -24,11 +24,16 @@ multihit = PackedInt32Array()
 z_move_boosts = Dictionary[String, int]({
 "spa": 1
 })
-pending_callbacks = PackedStringArray("onModifyMove")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"growth"
 name = "Growth"
 num = 74
-gen = 1
 extra = {
-"ignoreImmunity": true
+"contestType": "Beautiful"
 }
+key_order = {
+"boosts": PackedStringArray("atk", "spa"),
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "boosts", "target", "type", "zMove", "contestType")

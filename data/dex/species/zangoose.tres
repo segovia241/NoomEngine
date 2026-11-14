@@ -26,17 +26,14 @@ abilities = Dictionary[String, ExtResource("1_36pk2")]({
 weight_kg = 40.3
 height_m = 1.3
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Zangoose"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M"),
@@ -163,11 +160,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"xscissor": PackedStringArray("9M", "9L40", "7M", "7L40", "6M", "6L36", "5M", "5L36", "4M", "4L48"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 18.0,
+"moves": ["leer", "quickattack", "swordsdance", "furycutter"],
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["scratch", "leer", "quickattack", "swordsdance"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 28.0,
+"moves": ["refresh", "brickbreak", "counter", "crushclaw"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"zangoose"
 name = "Zangoose"
 num = 335
-gen = 3
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups")

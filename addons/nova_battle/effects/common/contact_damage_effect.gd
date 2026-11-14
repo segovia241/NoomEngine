@@ -8,6 +8,6 @@ extends BattleEffect
 
 
 func on_damaging_hit(battle, _damage: int, target, source, move) -> Variant:
-	if battle.check_move_makes_contact(move, source, target, true):
-		battle.damage(source.base_maxhp * fraction, source, target)
+	if battle.checkMoveMakesContact(move, source, target, true):
+		battle.damage(source.baseMaxhp * fraction, source, target)
 	return null

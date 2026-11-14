@@ -25,27 +25,22 @@ abilities = Dictionary[String, ExtResource("1_d63pc")]({
 weight_kg = 125.0
 height_m = 2.0
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
 base_species = "Scizor"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Scizor"
-battle_only = PackedStringArray("Scizor")
-is_mega = true
 required_item = "Scizorite"
-required_items = PackedStringArray("Scizorite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "OU"
 pending_callbacks = PackedStringArray()
 id = &"scizormega"
 name = "Scizor-Mega"
 num = 212
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

@@ -1,21 +1,22 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://mcq8odbbg6ux"]
+[gd_resource type="Resource" format=3 uid="uid://mcq8odbbg6ux"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_mxo12"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_rwts8"]
+[ext_resource type="Script" uid="uid://c0h5ai5p2s7d5" path="res://addons/nova_battle/dex/items/gengarite.gd" id="2_rwts8"]
 
 [resource]
 script = ExtResource("2_rwts8")
-fling = {
-"basePower": 80.0
-}
 mega_stone = Dictionary[String, String]({
 "Gengar": "Gengar-Mega"
 })
 item_user = PackedStringArray("Gengar")
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"gengarite"
 name = "Gengarite"
 num = 656
 gen = 6
 is_nonstandard = "Past"
+extra = {
+"spritenum": 588.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

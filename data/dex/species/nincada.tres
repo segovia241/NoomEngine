@@ -27,18 +27,13 @@ abilities = Dictionary[String, ExtResource("1_durmc")]({
 weight_kg = 5.5
 height_m = 0.5
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Nincada"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Ninjask", "Shedinja")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"absorb": PackedStringArray("8L21", "7L5"),
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -99,8 +94,9 @@ pending_callbacks = PackedStringArray()
 id = &"nincada"
 name = "Nincada"
 num = 290
-gen = 3
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

@@ -29,16 +29,11 @@ weight_kg = 8.5
 height_m = 0.6
 color = "White"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
 base_species = "Meowstic"
 forme = "F"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Espurr"
 evos = PackedStringArray()
@@ -137,4 +132,8 @@ pending_callbacks = PackedStringArray()
 id = &"meowsticf"
 name = "Meowstic-F"
 num = 678
-gen = 6
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://ld5juuyyxftq"]
+[gd_resource type="Resource" format=3 uid="uid://ld5juuyyxftq"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_hbt2e"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_d2l2h"]
+[ext_resource type="Script" uid="uid://csmjba2nbou02" path="res://addons/nova_battle/dex/abilities/intimidate.gd" id="2_d2l2h"]
 
 [resource]
 script = ExtResource("2_d2l2h")
 rating = 3.5
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onStart")
+pending_callbacks = PackedStringArray()
 id = &"intimidate"
 name = "Intimidate"
 num = 22
-gen = 3
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

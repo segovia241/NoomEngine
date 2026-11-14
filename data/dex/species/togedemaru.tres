@@ -29,17 +29,13 @@ abilities = Dictionary[String, ExtResource("1_k5wxf")]({
 weight_kg = 3.3
 height_m = 0.3
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field", "Fairy")
 tags = PackedStringArray()
-base_species = "Togedemaru"
 other_formes = PackedStringArray("Togedemaru-Totem")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T"),
 &"agility": PackedStringArray("8M"),
@@ -124,8 +120,12 @@ pending_callbacks = PackedStringArray()
 id = &"togedemaru"
 name = "Togedemaru"
 num = 777
-gen = 7
 is_nonstandard = "Past"
 extra = {
-"canHatch": true
+"formeOrder": ["Togedemaru", "Togedemaru-Totem"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

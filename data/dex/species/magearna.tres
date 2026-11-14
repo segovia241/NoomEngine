@@ -26,17 +26,14 @@ weight_kg = 80.5
 height_m = 1.0
 color = "Gray"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Mythical")
-base_species = "Magearna"
 other_formes = PackedStringArray("Magearna-Original", "Magearna-Mega", "Magearna-Original-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"afteryou": PackedStringArray("7T"),
 &"agility": PackedStringArray("9M", "8M"),
@@ -143,8 +140,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"zapcannon": PackedStringArray("9L84", "8L84"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 50.0,
+"moves": ["fleurcannon", "flashcannon", "luckychant", "helpinghand"],
+"pokeball": "cherishball"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"magearna"
 name = "Magearna"
 num = 801
-gen = 7
+extra = {
+"formeOrder": ["Magearna", "Magearna-Original", "Magearna-Mega", "Magearna-Original-Mega"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags", "otherFormes", "formeOrder")

@@ -27,19 +27,16 @@ abilities = Dictionary[String, ExtResource("1_m3846")]({
 weight_kg = 120.0
 height_m = 1.8
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Revavroom"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Varoom"
 evos = PackedStringArray()
 evo_level = 40
+tier = "UU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidspray": PackedStringArray("9M"),
 &"assurance": PackedStringArray("9L10"),
@@ -97,8 +94,31 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("9M"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["clearbody"],
+"gender": "F",
+"generation": 9.0,
+"ivs": {
+"atk": 31.0,
+"def": 20.0,
+"hp": 20.0,
+"spa": 20.0,
+"spd": 20.0,
+"spe": 20.0
+},
+"level": 50.0,
+"moves": ["ironhead", "swagger", "poisonjab", "terablast"],
+"nature": "Naughty",
+"pokeball": "healball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"revavroom"
 name = "Revavroom"
 num = 966
-gen = 9
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

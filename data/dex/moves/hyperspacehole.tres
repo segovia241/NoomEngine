@@ -17,13 +17,15 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 160
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"hyperspacehole"
 name = "Hyperspace Hole"
 num = 593
-gen = 6
 extra = {
-"breaksProtect": true
+"breaksProtect": true,
+"contestType": "Clever"
 }
+key_order = {
+"flags": PackedStringArray("mirror", "bypasssub")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "breaksProtect", "target", "type", "contestType")

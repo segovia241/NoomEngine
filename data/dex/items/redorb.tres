@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://did06v5pxkvoc"]
+[gd_resource type="Resource" format=3 uid="uid://did06v5pxkvoc"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4gvha"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_o8533"]
+[ext_resource type="Script" uid="uid://8sk813he72rn" path="res://addons/nova_battle/dex/items/redorb.gd" id="2_o8533"]
 
 [resource]
 script = ExtResource("2_o8533")
@@ -11,9 +11,13 @@ tags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onSwitchInPriority": -1
 })
-pending_callbacks = PackedStringArray("onSwitchIn", "onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"redorb"
 name = "Red Orb"
 num = 534
 gen = 6
 is_nonstandard = "Past"
+extra = {
+"spritenum": 390.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onSwitchInPriority", "itemUser", "isPrimalOrb", "num", "gen", "isNonstandard")

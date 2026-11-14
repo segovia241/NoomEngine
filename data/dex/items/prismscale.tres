@@ -15,3 +15,7 @@ id = &"prismscale"
 name = "Prism Scale"
 num = 537
 gen = 5
+extra = {
+"spritenum": 365.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

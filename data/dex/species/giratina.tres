@@ -28,18 +28,15 @@ weight_kg = 750.0
 height_m = 4.5
 color = "Black"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Giratina"
 base_forme = "Altered"
 other_formes = PackedStringArray("Giratina-Origin")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "Uber"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M"),
 &"aircutter": PackedStringArray("4T"),
@@ -139,8 +136,79 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"twister": PackedStringArray("4T"),
 &"willowisp": PackedStringArray("9M", "8M", "7M", "6M", "5M", "4M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 4.0,
+"level": 70.0,
+"moves": ["shadowforce", "healblock", "earthpower", "slash"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 47.0,
+"moves": ["ominouswind", "ancientpower", "dragonclaw", "shadowforce"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 1.0,
+"moves": ["dragonbreath", "scaryface"],
+"shiny": 1.0
+}, {
+"generation": 5.0,
+"isHidden": true,
+"level": 5.0,
+"moves": ["dragonbreath", "scaryface"],
+"pokeball": "dreamball"
+}, {
+"generation": 5.0,
+"level": 100.0,
+"moves": ["dragonpulse", "dragonclaw", "aurasphere", "shadowforce"],
+"pokeball": "cherishball",
+"shiny": true
+}, {
+"generation": 6.0,
+"level": 50.0,
+"moves": ["aurasphere", "shadowclaw", "shadowforce", "hex"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 100.0,
+"moves": ["aurasphere", "dracometeor", "shadowforce", "ironhead"],
+"nature": "Brave",
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["shadowforce", "aurasphere", "earthpower", "dragonclaw"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["dragonclaw", "scaryface", "shadowball", "ancientpower"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["dragonclaw", "aurasphere", "painsplit", "shadowforce"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["dragonclaw", "dragonpulse", "earthpower", "shadowforce"],
+"source": "gen8legends"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"giratina"
 name = "Giratina"
 num = 487
-gen = 4
+extra = {
+"formeOrder": ["Giratina", "Giratina-Origin"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "tags", "otherFormes", "formeOrder")

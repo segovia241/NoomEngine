@@ -27,21 +27,18 @@ weight_kg = 0.4
 height_m = 0.2
 color = "Purple"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral", "Amorphous")
 tags = PackedStringArray()
-base_species = "Polteageist"
 base_forme = "Phony"
 other_formes = PackedStringArray("Polteageist-Antique")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Sinistea"
 evos = PackedStringArray()
 evo_type = "useItem"
 evo_item = "Cracked Pot"
+tier = "UUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("8M"),
 &"aromatherapy": PackedStringArray("8L30"),
@@ -102,4 +99,11 @@ pending_callbacks = PackedStringArray()
 id = &"polteageist"
 name = "Polteageist"
 num = 855
-gen = 8
+extra = {
+"formeOrder": ["Polteageist", "Polteageist-Antique"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoType", "evoItem", "eggGroups", "otherFormes", "formeOrder")

@@ -29,20 +29,14 @@ abilities = Dictionary[String, ExtResource("1_7jc0b")]({
 weight_kg = 47.0
 height_m = 1.2
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Dragon")
 tags = PackedStringArray()
-base_species = "Hakamo-o"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Jangmo-o"
 evos = PackedStringArray("Kommo-o")
 evo_level = 35
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M"),
 &"aquatail": PackedStringArray("7T"),
@@ -127,4 +121,8 @@ pending_callbacks = PackedStringArray()
 id = &"hakamoo"
 name = "Hakamo-o"
 num = 783
-gen = 7
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evos", "eggGroups")

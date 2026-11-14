@@ -25,20 +25,14 @@ weight_kg = 999.9
 height_m = 0.1
 color = "Blue"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Cosmoem"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Cosmog"
 evos = PackedStringArray("Solgaleo", "Lunala")
 evo_level = 43
-nfe = true
+tier = "NFE"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"cosmicpower": PackedStringArray("9L0", "8M", "8L0", "7L1"),
 &"teleport": PackedStringArray("9L1", "8L1", "7L1")
@@ -47,4 +41,7 @@ pending_callbacks = PackedStringArray()
 id = &"cosmoem"
 name = "Cosmoem"
 num = 790
-gen = 7
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "prevo", "evoLevel", "evos", "eggGroups")

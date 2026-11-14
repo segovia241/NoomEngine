@@ -25,24 +25,34 @@ weight_kg = 0.1
 height_m = 0.2
 color = "Blue"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Cosmog"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Cosmoem")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"splash": PackedStringArray("9L1", "8L1", "8S1", "7L1", "7S0"),
 &"teleport": PackedStringArray("9L1", "8L1", "8S1", "7L23")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 5.0,
+"moves": ["splash"]
+}, {
+"generation": 8.0,
+"level": 5.0,
+"moves": ["splash", "teleport"],
+"pokeball": "pokeball"
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"cosmog"
 name = "Cosmog"
 num = 789
-gen = 7
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "tags", "eggGroups")

@@ -29,19 +29,15 @@ abilities = Dictionary[String, ExtResource("1_yuxry")]({
 weight_kg = 96.0
 height_m = 1.3
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 3")
 tags = PackedStringArray()
-base_species = "Barbaracle"
 other_formes = PackedStringArray("Barbaracle-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Binacle"
 evos = PackedStringArray()
 evo_level = 39
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M"),
 &"ancientpower": PackedStringArray("8L20", "7L28", "6L28"),
@@ -142,9 +138,22 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"withdraw": PackedStringArray("8L1", "7L7", "6L7"),
 &"xscissor": PackedStringArray("8M", "7M", "6M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 6.0,
+"level": 30.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"barbaracle"
 name = "Barbaracle"
 num = 689
-gen = 6
 is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Barbaracle", "Barbaracle-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://cwnd0b0iicwv2"]
+[gd_resource type="Resource" format=3 uid="uid://cwnd0b0iicwv2"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_jo20k"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_0p65v"]
+[ext_resource type="Script" uid="uid://lloru5c41k7o" path="res://addons/nova_battle/dex/items/zoomlens.gd" id="2_0p65v"]
 
 [resource]
 script = ExtResource("2_0p65v")
@@ -13,8 +13,12 @@ tags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onSourceModifyAccuracyPriority": -2
 })
-pending_callbacks = PackedStringArray("onSourceModifyAccuracy")
+pending_callbacks = PackedStringArray()
 id = &"zoomlens"
 name = "Zoom Lens"
 num = 276
 gen = 4
+extra = {
+"spritenum": 574.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onSourceModifyAccuracyPriority", "num", "gen")

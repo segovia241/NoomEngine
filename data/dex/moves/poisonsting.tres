@@ -18,14 +18,20 @@ base_power = 15
 pp = 35
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_bqkcd")]([SubResource("Resource_3aaoi")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 100
-max_move_power = 70
 pending_callbacks = PackedStringArray()
 id = &"poisonsting"
 name = "Poison Sting"
 num = 40
-gen = 1
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

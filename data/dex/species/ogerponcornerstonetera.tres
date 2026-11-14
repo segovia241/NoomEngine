@@ -26,23 +26,23 @@ weight_kg = 39.8
 height_m = 1.2
 color = "Gray"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Sub-Legendary")
+tags = PackedStringArray()
 base_species = "Ogerpon"
 forme = "Cornerstone-Tera"
 other_formes = PackedStringArray()
-changes_from = "Ogerpon-Cornerstone"
-battle_only = PackedStringArray("Ogerpon-Cornerstone")
 required_item = "Cornerstone Mask"
-required_items = PackedStringArray("Cornerstone Mask")
+required_items = PackedStringArray()
 required_tera_type = "Rock"
 evos = PackedStringArray()
 pending_callbacks = PackedStringArray()
 id = &"ogerponcornerstonetera"
 name = "Ogerpon-Cornerstone-Tera"
 num = 1017
-gen = 9
+extra = {
+"battleOnly": "Ogerpon-Cornerstone"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "battleOnly", "requiredTeraType")

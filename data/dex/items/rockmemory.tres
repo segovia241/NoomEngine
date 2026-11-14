@@ -1,22 +1,21 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dqjjqd5txnbf8"]
+[gd_resource type="Resource" format=3 uid="uid://dqjjqd5txnbf8"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_cq8ln"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_ty5mu"]
+[ext_resource type="Script" uid="uid://4o5esuhx1m65" path="res://addons/nova_battle/dex/items/rockmemory.gd" id="2_ty5mu"]
 
 [resource]
 script = ExtResource("2_ty5mu")
-fling = {
-"basePower": 50.0
-}
 item_user = PackedStringArray("Silvally-Rock")
 forced_forme = "Silvally-Rock"
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"rockmemory"
 name = "Rock Memory"
 num = 908
 gen = 7
 is_nonstandard = "Past"
 extra = {
-"onMemory": "Rock"
+"onMemory": "Rock",
+"spritenum": 672.0
 }
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

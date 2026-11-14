@@ -24,11 +24,16 @@ multihit = PackedInt32Array()
 z_move_boosts = Dictionary[String, int]({
 "atk": 1
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"honeclaws"
 name = "Hone Claws"
 num = 468
-gen = 5
 extra = {
-"ignoreImmunity": true
+"contestType": "Cute"
 }
+key_order = {
+"boosts": PackedStringArray("atk", "accuracy"),
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "boosts", "target", "type", "zMove", "contestType")

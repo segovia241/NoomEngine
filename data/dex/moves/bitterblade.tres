@@ -16,10 +16,11 @@ drain = PackedInt32Array(1, 2)
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 175
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"bitterblade"
 name = "Bitter Blade"
 num = 891
-gen = 9
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "heal", "metronome", "slicing")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "drain", "target", "type")

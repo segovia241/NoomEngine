@@ -34,18 +34,18 @@ tags = PackedStringArray()
 base_species = "Lucario"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Lucario"
-battle_only = PackedStringArray("Lucario")
-is_mega = true
 required_item = "Lucarionite"
-required_items = PackedStringArray("Lucarionite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "Uber"
 pending_callbacks = PackedStringArray()
 id = &"lucariomega"
 name = "Lucario-Mega"
 num = 448
-gen = 6
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

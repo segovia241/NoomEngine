@@ -24,19 +24,14 @@ abilities = Dictionary[String, ExtResource("1_cc4oc")]({
 weight_kg = 9.2
 height_m = 0.5
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
 base_species = "Rockruff"
 forme = "Dusk"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Lycanroc-Dusk")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M"),
 &"bite": PackedStringArray("9L20", "8L20", "7L7", "7S1", "7S0"),
@@ -104,11 +99,24 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trailblaze": PackedStringArray("9M"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T")
 })
+learnset_data = {
+"eventData": [{
+"generation": 7.0,
+"level": 10.0,
+"moves": ["tackle", "bite", "firefang", "happyhour"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 10.0,
+"moves": ["tackle", "bite", "thunderfang", "happyhour"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"rockruffdusk"
 name = "Rockruff-Dusk"
 num = 744
-gen = 7
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

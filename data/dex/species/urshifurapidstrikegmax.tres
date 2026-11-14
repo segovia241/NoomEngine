@@ -29,20 +29,25 @@ gender_ratio = Dictionary[String, float]({
 "M": 0.875
 })
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Sub-Legendary")
+tags = PackedStringArray()
 base_species = "Urshifu"
 forme = "Rapid-Strike-Gmax"
 other_formes = PackedStringArray()
 changes_from = "Urshifu-Rapid-Strike"
-battle_only = PackedStringArray("Urshifu-Rapid-Strike")
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"urshifurapidstrikegmax"
 name = "Urshifu-Rapid-Strike-Gmax"
 num = 892
-gen = 8
 is_nonstandard = "Past"
 extra = {
+"battleOnly": "Urshifu-Rapid-Strike",
 "placeholderFor": "Urshifu-Rapid-Strike"
 }
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "battleOnly", "changesFrom", "placeholderFor")

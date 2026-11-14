@@ -18,14 +18,20 @@ base_power = 100
 accuracy = 95
 flags = PackedStringArray("protect", "mirror", "defrost", "metronome")
 secondaries = Array[ExtResource("3_loq4c")]([SubResource("Resource_ov6sv")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 180
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"sacredfire"
 name = "Sacred Fire"
 num = 221
-gen = 2
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "defrost", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

@@ -18,14 +18,17 @@ base_power = 120
 accuracy = 90
 flags = PackedStringArray("protect", "mirror", "defrost", "bullet")
 secondaries = Array[ExtResource("3_w203h")]([SubResource("Resource_3eome")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 190
-max_move_power = 140
 pending_callbacks = PackedStringArray()
 id = &"pyroball"
 name = "Pyro Ball"
 num = 780
-gen = 8
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "defrost", "bullet"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

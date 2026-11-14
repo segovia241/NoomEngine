@@ -14,4 +14,4 @@ pending_callbacks = PackedStringArray()
 id = &"shellarmor"
 name = "Shell Armor"
 num = 75
-gen = 3
+raw_keys = PackedStringArray("onCriticalHit", "flags", "name", "rating", "num")

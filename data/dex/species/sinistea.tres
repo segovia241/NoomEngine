@@ -27,19 +27,13 @@ weight_kg = 0.2
 height_m = 0.1
 color = "Purple"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral", "Amorphous")
 tags = PackedStringArray()
-base_species = "Sinistea"
 base_forme = "Phony"
 other_formes = PackedStringArray("Sinistea-Antique")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Polteageist")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("9E", "8M"),
 &"aromatherapy": PackedStringArray("8L30"),
@@ -92,7 +86,11 @@ pending_callbacks = PackedStringArray()
 id = &"sinistea"
 name = "Sinistea"
 num = 854
-gen = 8
 extra = {
-"canHatch": true
+"formeOrder": ["Sinistea", "Sinistea-Antique"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "otherFormes", "formeOrder")

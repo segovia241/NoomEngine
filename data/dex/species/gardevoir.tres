@@ -29,19 +29,16 @@ abilities = Dictionary[String, ExtResource("1_va22w")]({
 weight_kg = 48.4
 height_m = 1.6
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Human-Like", "Amorphous")
 tags = PackedStringArray()
-base_species = "Gardevoir"
 other_formes = PackedStringArray("Gardevoir-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Kirlia"
 evos = PackedStringArray()
 evo_level = 30
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"alluringvoice": PackedStringArray("9M"),
 &"allyswitch": PackedStringArray("8M", "7T", "5M"),
@@ -158,8 +155,33 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wonderroom": PackedStringArray("8M", "7T", "6T", "5T"),
 &"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "5T", "4T")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["trace"],
+"generation": 5.0,
+"level": 50.0,
+"moves": ["hypnosis", "thunderbolt", "focusblast", "psychic"],
+"pokeball": "cherishball",
+"shiny": 1.0
+}, {
+"abilities": ["synchronize"],
+"gender": "F",
+"generation": 6.0,
+"level": 50.0,
+"moves": ["dazzlinggleam", "moonblast", "storedpower", "calmmind"],
+"pokeball": "cherishball",
+"shiny": true
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"gardevoir"
 name = "Gardevoir"
 num = 282
-gen = 3
+extra = {
+"formeOrder": ["Gardevoir", "Gardevoir-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

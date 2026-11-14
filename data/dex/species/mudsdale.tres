@@ -28,19 +28,16 @@ abilities = Dictionary[String, ExtResource("1_jovt6")]({
 weight_kg = 920.0
 height_m = 2.5
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Mudsdale"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Mudbray"
 evos = PackedStringArray()
 evo_level = 30
+tier = "PU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M"),
 &"bide": PackedStringArray("7L22"),
@@ -105,8 +102,18 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"terablast": PackedStringArray("9M"),
 &"toxic": PackedStringArray("7M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 7.0,
+"level": 29.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"mudsdale"
 name = "Mudsdale"
 num = 750
-gen = 7
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

@@ -29,18 +29,12 @@ abilities = Dictionary[String, ExtResource("1_ko824")]({
 weight_kg = 7.3
 height_m = 0.5
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 1", "Dragon")
 tags = PackedStringArray()
-base_species = "Skrelp"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Dragalge")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("9L5", "8L5", "7L15", "6L15"),
 &"acidarmor": PackedStringArray("9E", "8E", "7E", "6E"),
@@ -116,7 +110,8 @@ pending_callbacks = PackedStringArray()
 id = &"skrelp"
 name = "Skrelp"
 num = 690
-gen = 6
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

@@ -18,14 +18,20 @@ base_power = 75
 pp = 15
 flags = PackedStringArray("contact", "protect", "mirror", "punch", "metronome")
 secondaries = Array[ExtResource("3_t72td")]([SubResource("Resource_jse3k")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 140
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"thunderpunch"
 name = "Thunder Punch"
 num = 9
-gen = 1
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "punch", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

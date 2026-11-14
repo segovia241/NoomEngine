@@ -29,18 +29,13 @@ weight_kg = 7.0
 height_m = 0.4
 color = "Blue"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Monster", "Field")
 tags = PackedStringArray()
-base_species = "Nidoran-F"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Nidorina")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -122,12 +117,19 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"venoshock": PackedStringArray("8M", "7M", "6M", "5M"),
 &"waterpulse": PackedStringArray("7T", "6T", "4M", "3M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 2.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"nidoranf"
 name = "Nidoran-F"
 num = 29
-gen = 1
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

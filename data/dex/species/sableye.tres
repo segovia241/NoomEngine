@@ -29,17 +29,14 @@ abilities = Dictionary[String, ExtResource("1_wuswc")]({
 weight_kg = 11.0
 height_m = 0.5
 color = "Purple"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Human-Like")
 tags = PackedStringArray()
-base_species = "Sableye"
 other_formes = PackedStringArray("Sableye-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"allyswitch": PackedStringArray("8M", "7T"),
@@ -179,11 +176,55 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"xscissor": PackedStringArray("9M"),
 &"zenheadbutt": PackedStringArray("9M", "9L42", "8M", "8L42", "7T", "7L34", "6T", "6L1", "5T", "5L53", "4T", "4L50")
 })
+learnset_data = {
+"eventData": [{
+"abilities": ["keeneye"],
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["leer", "scratch", "foresight", "nightshade"],
+"pokeball": "pokeball"
+}, {
+"abilities": ["keeneye"],
+"generation": 3.0,
+"level": 33.0,
+"moves": ["helpinghand", "shadowball", "feintattack", "recover"]
+}, {
+"gender": "M",
+"generation": 5.0,
+"isHidden": true,
+"level": 50.0,
+"moves": ["foulplay", "octazooka", "tickle", "trick"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"isHidden": true,
+"ivs": {
+"hp": 31.0,
+"spa": 31.0
+},
+"level": 50.0,
+"moves": ["calmmind", "willowisp", "recover", "shadowball"],
+"nature": "Relaxed",
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 100.0,
+"moves": ["willowisp", "recover", "taunt", "shockwave"],
+"nature": "Bold",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"sableye"
 name = "Sableye"
 num = 302
-gen = 3
 extra = {
-"canHatch": true
+"formeOrder": ["Sableye", "Sableye-Mega"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "otherFormes", "formeOrder")

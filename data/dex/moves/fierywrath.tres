@@ -19,14 +19,17 @@ pp = 10
 target = "allAdjacentFoes"
 flags = PackedStringArray("protect", "mirror")
 secondaries = Array[ExtResource("3_16j7l")]([SubResource("Resource_n7nk6")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 175
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"fierywrath"
 name = "Fiery Wrath"
 num = 822
-gen = 8
+key_order = {
+"flags": PackedStringArray("protect", "mirror"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

@@ -26,17 +26,14 @@ weight_kg = 303.0
 height_m = 2.5
 color = "Red"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Restricted Legendary")
-base_species = "Koraidon"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Uber"
+doubles_tier = "DUber"
+nat_dex_tier = "AG"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"agility": PackedStringArray("9M", "9L35"),
@@ -111,8 +108,57 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 9.0,
+"ivs": {
+"atk": 31.0,
+"def": 28.0,
+"hp": 31.0,
+"spa": 31.0,
+"spd": 28.0,
+"spe": 31.0
+},
+"level": 68.0,
+"moves": ["flamethrower", "collisioncourse", "endure", "terablast"],
+"nature": "Quirky",
+"pokeball": "pokeball"
+}, {
+"generation": 9.0,
+"ivs": {
+"atk": 31.0,
+"def": 25.0,
+"hp": 25.0,
+"spa": 31.0,
+"spd": 25.0,
+"spe": 31.0
+},
+"level": 72.0,
+"moves": ["gigaimpact", "bulkup", "collisioncourse", "flamethrower"],
+"nature": "Adamant"
+}, {
+"generation": 9.0,
+"ivs": {
+"atk": 31.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 20.0,
+"spd": 31.0,
+"spe": 31.0
+},
+"level": 100.0,
+"moves": ["collisioncourse", "closecombat", "flareblitz", "gigaimpact"],
+"nature": "Adamant",
+"pokeball": "cherishball",
+"shiny": true
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"koraidon"
 name = "Koraidon"
 num = 1007
-gen = 9
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

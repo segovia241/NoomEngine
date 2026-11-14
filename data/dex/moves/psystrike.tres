@@ -16,13 +16,15 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 180
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"psystrike"
 name = "Psystrike"
 num = 540
-gen = 5
 extra = {
+"contestType": "Cool",
 "overrideDefensiveStat": "def"
 }
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "overrideDefensiveStat", "name", "pp", "priority", "flags", "target", "type", "contestType")

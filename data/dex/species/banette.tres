@@ -28,19 +28,16 @@ abilities = Dictionary[String, ExtResource("1_fgixl")]({
 weight_kg = 12.5
 height_m = 1.1
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Banette"
 other_formes = PackedStringArray("Banette-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Shuppet"
 evos = PackedStringArray()
 evo_level = 37
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"allyswitch": PackedStringArray("7T"),
 &"attract": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
@@ -137,8 +134,33 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"trickroom": PackedStringArray("9M", "7M", "6M", "5M", "4M"),
 &"willowisp": PackedStringArray("9M", "9L16", "7M", "7L16", "6M", "6L13", "5M", "5L13", "4M", "4L23", "3L32")
 })
+learnset_data = {
+"encounters": [{
+"generation": 5.0,
+"level": 32.0
+}],
+"eventData": [{
+"abilities": ["insomnia"],
+"generation": 3.0,
+"level": 37.0,
+"moves": ["helpinghand", "feintattack", "shadowball", "curse"]
+}, {
+"gender": "F",
+"generation": 5.0,
+"isHidden": true,
+"level": 37.0,
+"moves": ["feintattack", "hex", "shadowball", "cottonguard"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"banette"
 name = "Banette"
 num = 354
-gen = 3
+extra = {
+"formeOrder": ["Banette", "Banette-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

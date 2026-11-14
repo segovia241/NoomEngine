@@ -28,17 +28,14 @@ weight_kg = 52.6
 height_m = 1.6
 color = "Yellow"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Sub-Legendary")
-base_species = "Zapdos"
 other_formes = PackedStringArray("Zapdos-Galar")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "OU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "OU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M"),
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
@@ -129,8 +126,78 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"zapcannon": PackedStringArray("9L70", "9S10", "8L70", "7L99", "7V", "6L1", "5L92")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 50.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 50.0,
+"moves": ["thunderwave", "agility", "detect", "drillpeck"],
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 70.0,
+"moves": ["agility", "detect", "drillpeck", "charge"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 50.0,
+"moves": ["thunderbolt", "extrasensory", "batonpass", "metalsound"]
+}, {
+"generation": 4.0,
+"level": 60.0,
+"moves": ["charge", "agility", "discharge", "roost"],
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["thunderwave", "agility", "detect", "drillpeck"],
+"shiny": 1.0
+}, {
+"generation": 6.0,
+"level": 70.0,
+"moves": ["agility", "discharge", "raindance", "lightscreen"]
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 70.0,
+"moves": ["discharge", "thundershock", "raindance", "agility"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 60.0,
+"moves": ["ancientpower", "discharge", "pluck", "raindance"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"level": 70.0,
+"moves": ["thunder", "drillpeck", "bravebird", "agility"],
+"shiny": 1.0
+}, {
+"generation": 8.0,
+"isHidden": true,
+"level": 70.0,
+"moves": ["zapcannon", "magneticflux", "detect", "thunder"],
+"shiny": 1.0,
+"source": "gen8bdsp"
+}, {
+"generation": 9.0,
+"level": 70.0,
+"moves": ["zapcannon", "magneticflux", "detect", "thunder"]
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"zapdos"
 name = "Zapdos"
 num = 145
-gen = 1
+extra = {
+"formeOrder": ["Zapdos", "Zapdos-Galar"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "otherFormes", "formeOrder")

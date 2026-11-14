@@ -16,3 +16,7 @@ name = "Sachet"
 num = 647
 gen = 6
 is_nonstandard = "Past"
+extra = {
+"spritenum": 691.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen", "isNonstandard")

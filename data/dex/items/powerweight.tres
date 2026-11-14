@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://cpdr05hixkdqh"]
+[gd_resource type="Resource" format=3 uid="uid://cpdr05hixkdqh"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_gjmmn"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_fyat8"]
+[ext_resource type="Script" uid="uid://4nb7msu1mklb" path="res://addons/nova_battle/dex/items/powerweight.gd" id="2_fyat8"]
 
 [resource]
 script = ExtResource("2_fyat8")
@@ -11,8 +11,12 @@ fling = {
 }
 item_user = PackedStringArray()
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onModifySpe")
+pending_callbacks = PackedStringArray()
 id = &"powerweight"
 name = "Power Weight"
 num = 294
 gen = 4
+extra = {
+"spritenum": 360.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "ignoreKlutz", "fling", "num", "gen")

@@ -27,19 +27,15 @@ abilities = Dictionary[String, ExtResource("1_p53ok")]({
 weight_kg = 19.8
 height_m = 0.7
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Swellow"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Taillow"
 evos = PackedStringArray()
 evo_level = 22
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "7L21", "6M", "6L21", "5M", "5L38", "4M", "4L38", "3M", "3L38"),
 &"agility": PackedStringArray("7L33", "6L33", "5L49", "4L49", "3L49", "3S0"),
@@ -99,9 +95,24 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wingattack": PackedStringArray("7L13", "6L13", "5L13", "4L13", "3L13"),
 &"workup": PackedStringArray("7M", "5M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 4.0,
+"level": 20.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 43.0,
+"moves": ["batonpass", "skyattack", "agility", "facade"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"swellow"
 name = "Swellow"
 num = 277
-gen = 3
 is_nonstandard = "Past"
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

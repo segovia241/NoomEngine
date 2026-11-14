@@ -26,27 +26,22 @@ weight_kg = 29.6
 height_m = 2.6
 color = "White"
 gender = "F"
-gender_ratio = Dictionary[String, float]({
-"F": 1.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Fairy", "Mineral")
 tags = PackedStringArray()
 base_species = "Froslass"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Froslass"
-battle_only = PackedStringArray("Froslass")
-is_mega = true
 required_item = "Froslassite"
-required_items = PackedStringArray("Froslassite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"froslassmega"
 name = "Froslass-Mega"
 num = 478
 gen = 9
 is_nonstandard = "Future"
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

@@ -29,18 +29,13 @@ abilities = Dictionary[String, ExtResource("1_1joqx")]({
 weight_kg = 210.0
 height_m = 8.8
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Onix"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Steelix")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"ancientpower": PackedStringArray("4T"),
 &"attract": PackedStringArray("8M", "7M", "7V", "6M", "5M", "4M", "3M"),
@@ -132,12 +127,19 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"twister": PackedStringArray("4T"),
 &"wideguard": PackedStringArray("8E", "7E")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 13.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"onix"
 name = "Onix"
 num = 95
-gen = 1
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

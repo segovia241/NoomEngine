@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://d1gp7sm77q2kg"]
+[gd_resource type="Resource" format=3 uid="uid://d1gp7sm77q2kg"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_7d028"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_fngo4"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_xdhve"]
+[ext_resource type="Script" uid="uid://cgx2uhru3lpgf" path="res://addons/nova_battle/dex/moves/phantomforce.gd" id="3_xdhve"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_jb1xc"]
 [ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="5_mkmo4"]
 
@@ -13,6 +13,7 @@ event_constants = Dictionary[StringName, Variant]({
 &"onInvulnerability": false
 })
 pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onInvulnerability")
 
 [resource]
 script = ExtResource("3_xdhve")
@@ -26,13 +27,16 @@ recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
 condition = SubResource("Resource_bcm0k")
-z_move_power = 175
-max_move_power = 130
-pending_callbacks = PackedStringArray("onTryMove")
+pending_callbacks = PackedStringArray()
 id = &"phantomforce"
 name = "Phantom Force"
 num = 566
-gen = 6
 extra = {
-"breaksProtect": true
+"breaksProtect": true,
+"contestType": "Cool"
 }
+key_order = {
+"condition": PackedStringArray("duration", "onInvulnerability"),
+"flags": PackedStringArray("contact", "charge", "mirror", "metronome", "nosleeptalk", "noassist", "failinstruct")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "breaksProtect", "condition", "target", "type", "contestType")

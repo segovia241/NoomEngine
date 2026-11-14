@@ -1,14 +1,17 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://c7irxr6eq5gpv"]
+[gd_resource type="Resource" format=3 uid="uid://c7irxr6eq5gpv"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_06pm1"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_l8vs1"]
+[ext_resource type="Script" uid="uid://tg116t185dc" path="res://addons/nova_battle/dex/abilities/comatose.gd" id="2_l8vs1"]
 
 [resource]
 script = ExtResource("2_l8vs1")
 rating = 4.0
 flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
-pending_callbacks = PackedStringArray("onSetStatus", "onStart")
+pending_callbacks = PackedStringArray()
 id = &"comatose"
 name = "Comatose"
 num = 213
-gen = 7
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

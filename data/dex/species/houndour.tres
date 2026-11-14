@@ -29,18 +29,12 @@ abilities = Dictionary[String, ExtResource("1_i3y7p")]({
 weight_kg = 10.8
 height_m = 0.6
 color = "Black"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Houndour"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Houndoom")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("7M", "7V", "6M", "5M", "4M", "3M"),
 &"beatup": PackedStringArray("9L25", "7L25", "7E", "7V", "6L25", "6E", "5L25", "5E", "4L27", "4E", "3E"),
@@ -138,11 +132,25 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uproar": PackedStringArray("7T", "6T", "5T", "4T"),
 &"willowisp": PackedStringArray("9M", "7M", "6M", "5M", "4M", "4E", "3E")
 })
+learnset_data = {
+"eventData": [{
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["leer", "ember", "howl"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 17.0,
+"moves": ["charm", "feintattack", "ember", "roar"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"houndour"
 name = "Houndour"
 num = 228
-gen = 2
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

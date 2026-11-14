@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://6hdow4dthdgm"]
+[gd_resource type="Resource" format=3 uid="uid://6hdow4dthdgm"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_moaws"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_eyjsi"]
+[ext_resource type="Script" uid="uid://bnm31sn0b6sq" path="res://addons/nova_battle/dex/moves/burnup.gd" id="2_eyjsi"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_vw8ex"]
 [ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="4_tiaea"]
 
@@ -19,11 +19,15 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 195
-max_move_power = 140
-pending_callbacks = PackedStringArray("onTryMove", "self.onHit")
+pending_callbacks = PackedStringArray()
 id = &"burnup"
 name = "Burn Up"
 num = 682
-gen = 7
 is_nonstandard = "Unobtainable"
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "defrost", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "self", "target", "type", "contestType")

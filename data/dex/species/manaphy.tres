@@ -25,17 +25,14 @@ weight_kg = 1.4
 height_m = 0.3
 color = "Blue"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Water 1", "Fairy")
 tags = PackedStringArray("Mythical")
-base_species = "Manaphy"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "UUBL"
+doubles_tier = "(DUU)"
+nat_dex_tier = "UUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acidarmor": PackedStringArray("9L31", "9S9", "7L31", "6L31", "5L31", "4L31", "4S2"),
 &"alluringvoice": PackedStringArray("9M"),
@@ -119,8 +116,77 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"whirlpool": PackedStringArray("9M", "9L39", "9S9", "7L39", "6L39", "5L39", "4M", "4L39", "4S2"),
 &"zenheadbutt": PackedStringArray("9M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 4.0,
+"level": 5.0,
+"moves": ["tailglow", "bubble", "watersport"]
+}, {
+"generation": 4.0,
+"level": 1.0,
+"moves": ["tailglow", "bubble", "watersport"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["heartswap", "waterpulse", "whirlpool", "acidarmor"],
+"pokeball": "cherishball"
+}, {
+"generation": 4.0,
+"level": 50.0,
+"moves": ["aquaring", "waterpulse", "watersport", "heartswap"],
+"nature": "Impish",
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 1.0,
+"moves": ["tailglow", "bubble", "watersport", "heartswap"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"level": 100.0,
+"moves": ["tailglow", "bubble", "watersport"],
+"pokeball": "cherishball"
+}, {
+"generation": 7.0,
+"level": 15.0,
+"moves": ["tailglow", "waterpulse", "aquaring", "heartswap"],
+"pokeball": "cherishball"
+}, {
+"generation": 8.0,
+"level": 1.0,
+"moves": ["tailglow", "watergun"],
+"pokeball": "pokeball",
+"source": "gen8bdsp"
+}, {
+"generation": 8.0,
+"level": 50.0,
+"moves": ["waterpulse", "zenheadbutt", "moonblast", "bubble"],
+"source": "gen8legends"
+}, {
+"generation": 9.0,
+"ivs": {
+"atk": 20.0,
+"def": 31.0,
+"hp": 31.0,
+"spa": 20.0,
+"spd": 31.0,
+"spe": 20.0
+},
+"level": 50.0,
+"moves": ["bubblebeam", "acidarmor", "whirlpool", "waterpulse"],
+"nature": "Calm",
+"pokeball": "cherishball",
+"shiny": true
+}],
+"eventOnly": true
+}
 pending_callbacks = PackedStringArray()
 id = &"manaphy"
 name = "Manaphy"
 num = 490
-gen = 4
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups")

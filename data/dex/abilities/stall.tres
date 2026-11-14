@@ -14,4 +14,4 @@ pending_callbacks = PackedStringArray()
 id = &"stall"
 name = "Stall"
 num = 100
-gen = 4
+raw_keys = PackedStringArray("onFractionalPriority", "flags", "name", "rating", "num")

@@ -20,14 +20,20 @@ base_power = 90
 pp = 10
 flags = PackedStringArray("protect", "mirror", "nonsky", "metronome")
 secondaries = Array[ExtResource("3_jmo7o")]([SubResource("Resource_a6chg")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 175
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"earthpower"
 name = "Earth Power"
 num = 414
-gen = 4
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "nonsky", "metronome"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

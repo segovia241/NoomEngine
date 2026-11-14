@@ -30,18 +30,12 @@ weight_kg = 6.0
 height_m = 0.3
 color = "Gray"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Mineral")
 tags = PackedStringArray()
-base_species = "Magnemite"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Magneton")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bide": PackedStringArray("7V"),
 &"charge": PackedStringArray("9M"),
@@ -118,11 +112,18 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wildcharge": PackedStringArray("9M", "8M", "7M", "6M", "5M"),
 &"zapcannon": PackedStringArray("9L52", "8L52", "7L49", "7V", "6L49", "5L57", "4L54", "3L50")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 16.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"magnemite"
 name = "Magnemite"
 num = 81
-gen = 1
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

@@ -29,19 +29,15 @@ abilities = Dictionary[String, ExtResource("1_slsco")]({
 weight_kg = 200.5
 height_m = 2.5
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Scolipede"
 other_formes = PackedStringArray("Scolipede-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Whirlipede"
 evos = PackedStringArray()
 evo_level = 30
+tier = "Illegal"
+nat_dex_tier = "RUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("8M", "8L42", "7L33", "6L33", "5L33"),
 &"aquatail": PackedStringArray("7T", "6T", "5T"),
@@ -119,5 +115,12 @@ pending_callbacks = PackedStringArray()
 id = &"scolipede"
 name = "Scolipede"
 num = 545
-gen = 5
 is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Scolipede", "Scolipede-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

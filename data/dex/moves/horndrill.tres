@@ -17,9 +17,16 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 ohko = "true"
 z_move_power = 180
+has_z_move_data = true
 max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"horndrill"
 name = "Horn Drill"
 num = 32
-gen = 1
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "ohko", "target", "type", "zMove", "maxMove", "contestType")

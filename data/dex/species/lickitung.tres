@@ -28,18 +28,13 @@ abilities = Dictionary[String, ExtResource("1_ukrkd")]({
 weight_kg = 65.5
 height_m = 1.2
 color = "Pink"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Monster")
 tags = PackedStringArray()
-base_species = "Lickitung"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Lickilicky")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acid": PackedStringArray("8V"),
 &"amnesia": PackedStringArray("8M", "7E", "6E", "5E", "4E"),
@@ -160,12 +155,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wringout": PackedStringArray("7L57", "6L57", "5L57", "4L53"),
 &"zenheadbutt": PackedStringArray("8M", "7T", "7E", "6T", "6E", "5T", "5E", "4T")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 15.0
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 5.0,
+"moves": ["healbell", "wish"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 38.0,
+"moves": ["helpinghand", "doubleedge", "defensecurl", "rollout"]
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"lickitung"
 name = "Lickitung"
 num = 108
-gen = 1
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

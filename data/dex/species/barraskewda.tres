@@ -26,19 +26,16 @@ abilities = Dictionary[String, ExtResource("1_dgjmd")]({
 weight_kg = 30.0
 height_m = 1.3
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Water 2")
 tags = PackedStringArray()
-base_species = "Barraskewda"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Arrokuda"
 evos = PackedStringArray()
 evo_level = 26
+tier = "RU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L18", "8M", "8L18"),
 &"aquajet": PackedStringArray("9L1", "8L1"),
@@ -92,4 +89,8 @@ pending_callbacks = PackedStringArray()
 id = &"barraskewda"
 name = "Barraskewda"
 num = 847
-gen = 8
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups")

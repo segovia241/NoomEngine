@@ -24,18 +24,12 @@ abilities = Dictionary[String, ExtResource("1_6pacm")]({
 weight_kg = 0.3
 height_m = 0.2
 color = "White"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Amorphous")
 tags = PackedStringArray()
-base_species = "Tynamo"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Eelektrik")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"charge": PackedStringArray("9M"),
 &"chargebeam": PackedStringArray("9M", "9L1", "7M", "7L1", "6M", "6L1", "5L1"),
@@ -50,7 +44,7 @@ pending_callbacks = PackedStringArray()
 id = &"tynamo"
 name = "Tynamo"
 num = 602
-gen = 5
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

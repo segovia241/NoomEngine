@@ -27,18 +27,13 @@ abilities = Dictionary[String, ExtResource("1_lywan")]({
 weight_kg = 2.3
 height_m = 0.3
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Taillow"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Swellow")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "7L21", "6M", "6L21", "5M", "5L34", "4M", "4L34", "3M", "3L34"),
 &"agility": PackedStringArray("7L29", "6L29", "5L43", "4L43", "3L43"),
@@ -103,12 +98,27 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wingattack": PackedStringArray("7L13", "6L13", "5L13", "4L13", "3L13"),
 &"workup": PackedStringArray("7M", "5M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 3.0,
+"level": 4.0
+}],
+"eventData": [{
+"emeraldEventEgg": true,
+"generation": 3.0,
+"level": 5.0,
+"moves": ["peck", "growl", "focusenergy", "featherdance"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"taillow"
 name = "Taillow"
 num = 276
-gen = 3
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

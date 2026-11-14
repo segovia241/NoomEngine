@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bi0ajq2fnbpca"]
+[gd_resource type="Resource" format=3 uid="uid://bi0ajq2fnbpca"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_v0fu0"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_4wa7s"]
+[ext_resource type="Script" uid="uid://dm2ngxb6o3ark" path="res://addons/nova_battle/dex/moves/shedtail.gd" id="2_4wa7s"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_t0oqp"]
 [ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_2ktov"]
 
@@ -24,11 +24,9 @@ heal = PackedInt32Array()
 multihit = PackedInt32Array()
 self_switch = "shedtail"
 z_move_effect = "clearnegativeboost"
-pending_callbacks = PackedStringArray("onHit", "onTryHit", "self.onHit")
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
 id = &"shedtail"
 name = "Shed Tail"
 num = 880
-gen = 9
-extra = {
-"ignoreImmunity": true
-}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "self", "selfSwitch", "target", "type", "zMove")

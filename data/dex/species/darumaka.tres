@@ -26,18 +26,13 @@ abilities = Dictionary[String, ExtResource("1_rfqye")]({
 weight_kg = 37.5
 height_m = 0.6
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Darumaka"
 other_formes = PackedStringArray("Darumaka-Galar")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Darmanitan")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"attract": PackedStringArray("8M", "7M", "6M", "5M"),
 &"bellydrum": PackedStringArray("8L36", "7L30", "6L30", "5L30"),
@@ -112,8 +107,12 @@ pending_callbacks = PackedStringArray()
 id = &"darumaka"
 name = "Darumaka"
 num = 554
-gen = 5
 is_nonstandard = "Past"
 extra = {
-"canHatch": true
+"formeOrder": ["Darumaka", "Darumaka-Galar"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "otherFormes", "formeOrder")

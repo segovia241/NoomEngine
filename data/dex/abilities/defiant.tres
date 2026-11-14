@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://uw1tfm4nw1r5"]
+[gd_resource type="Resource" format=3 uid="uid://uw1tfm4nw1r5"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_admvw"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_q4pt8"]
+[ext_resource type="Script" uid="uid://b30vfnh3j1i30" path="res://addons/nova_battle/dex/abilities/defiant.gd" id="2_q4pt8"]
 
 [resource]
 script = ExtResource("2_q4pt8")
 rating = 3.0
 flags = PackedStringArray()
-pending_callbacks = PackedStringArray("onAfterEachBoost")
+pending_callbacks = PackedStringArray()
 id = &"defiant"
 name = "Defiant"
 num = 128
-gen = 5
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

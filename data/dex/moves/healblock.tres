@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://lbxmulpt1nlc"]
+[gd_resource type="Resource" format=3 uid="uid://lbxmulpt1nlc"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_lggwv"]
 [ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_t1yb1"]
-[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_3pwyf"]
+[ext_resource type="Script" uid="uid://2i52ehqevebv" path="res://addons/nova_battle/dex/moves/healblock.gd" id="3_3pwyf"]
 [ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_hwbf0"]
 [ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="5_mgixw"]
 
@@ -13,7 +13,8 @@ event_priorities = Dictionary[StringName, int]({
 &"onBeforeMovePriority": 6,
 &"onResidualOrder": 20
 })
-pending_callbacks = PackedStringArray("durationCallback", "onBeforeMove", "onDisableMove", "onEnd", "onModifyMove", "onRestart", "onStart", "onTryHeal")
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onBeforeMovePriority", "onResidualOrder")
 
 [resource]
 script = ExtResource("3_3pwyf")
@@ -30,12 +31,17 @@ condition = SubResource("Resource_11h5n")
 z_move_boosts = Dictionary[String, int]({
 "spa": 2
 })
+has_z_move_data = true
 pending_callbacks = PackedStringArray()
 id = &"healblock"
 name = "Heal Block"
 num = 377
-gen = 4
 is_nonstandard = "Past"
 extra = {
-"ignoreImmunity": true
+"contestType": "Clever"
 }
+key_order = {
+"condition": PackedStringArray("duration", "onBeforeMovePriority", "onResidualOrder"),
+"flags": PackedStringArray("protect", "reflectable", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

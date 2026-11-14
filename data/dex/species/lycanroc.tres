@@ -28,21 +28,18 @@ abilities = Dictionary[String, ExtResource("1_yf7d7")]({
 weight_kg = 25.0
 height_m = 0.8
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Lycanroc"
 base_forme = "Midday"
 other_formes = PackedStringArray("Lycanroc-Midnight", "Lycanroc-Dusk")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Rockruff"
 evos = PackedStringArray()
 evo_level = 25
 evo_condition = "during the day"
+tier = "ZU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"accelerock": PackedStringArray("9L1", "8L1", "7L1"),
 &"agility": PackedStringArray("9M", "8M"),
@@ -125,4 +122,11 @@ pending_callbacks = PackedStringArray()
 id = &"lycanroc"
 name = "Lycanroc"
 num = 745
-gen = 7
+extra = {
+"formeOrder": ["Lycanroc", "Lycanroc-Midnight", "Lycanroc-Dusk"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseForme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "evoCondition", "eggGroups", "otherFormes", "formeOrder")

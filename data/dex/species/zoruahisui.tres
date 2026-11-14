@@ -34,10 +34,9 @@ tags = PackedStringArray()
 base_species = "Zorua"
 forme = "Hisui"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Zoroark-Hisui")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("9M", "9L32"),
 &"bittermalice": PackedStringArray("9L40"),
@@ -100,7 +99,8 @@ pending_callbacks = PackedStringArray()
 id = &"zoruahisui"
 name = "Zorua-Hisui"
 num = 570
-gen = 8
-extra = {
-"canHatch": true
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
 }
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

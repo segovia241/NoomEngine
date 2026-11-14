@@ -35,13 +35,14 @@ gender_ratio = Dictionary[String, float]({
 })
 egg_groups = PackedStringArray("Water 1")
 tags = PackedStringArray()
-base_species = "Greninja"
 other_formes = PackedStringArray("Greninja-Bond", "Greninja-Ash", "Greninja-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Frogadier"
 evos = PackedStringArray()
 evo_level = 36
+tier = "UU"
+doubles_tier = "(DUU)"
+nat_dex_tier = "UUBL"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"acrobatics": PackedStringArray("9M", "7M", "6M"),
 &"aerialace": PackedStringArray("9M", "9L33", "7M", "6M"),
@@ -135,8 +136,34 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"weatherball": PackedStringArray("9M"),
 &"workup": PackedStringArray("7M")
 })
+learnset_data = {
+"eventData": [{
+"generation": 6.0,
+"isHidden": true,
+"ivs": {
+"spe": 31.0
+},
+"level": 36.0,
+"moves": ["watershuriken", "shadowsneak", "hydropump", "substitute"],
+"pokeball": "cherishball"
+}, {
+"generation": 6.0,
+"isHidden": true,
+"level": 100.0,
+"moves": ["hydrocannon", "gunkshot", "matblock", "happyhour"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"greninja"
 name = "Greninja"
 num = 658
-gen = 6
+extra = {
+"formeOrder": ["Greninja", "Greninja-Bond", "Greninja-Ash", "Greninja-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "H", "S"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

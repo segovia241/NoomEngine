@@ -28,19 +28,13 @@ abilities = Dictionary[String, ExtResource("1_7fu3j")]({
 weight_kg = 4.2
 height_m = 0.4
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Meowth"
 other_formes = PackedStringArray("Meowth-Alola", "Meowth-Galar")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 can_gigantamax = "G-Max Gold Rush"
 evos = PackedStringArray("Persian")
-nfe = true
+tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("9M", "7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("9M"),
@@ -155,11 +149,87 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("8M", "7M", "5M"),
 &"zapcannon": PackedStringArray("7V")
 })
+learnset_data = {
+"encounters": [{
+"generation": 1.0,
+"level": 10.0
+}, {
+"abilities": ["pickup"],
+"gender": "M",
+"generation": 3.0,
+"ivs": {
+"atk": 5.0,
+"def": 4.0,
+"hp": 4.0,
+"spa": 5.0,
+"spd": 4.0,
+"spe": 4.0
+},
+"level": 3.0,
+"nature": "Naive",
+"pokeball": "pokeball"
+}],
+"eventData": [{
+"generation": 3.0,
+"level": 5.0,
+"moves": ["scratch", "growl", "petaldance"],
+"pokeball": "pokeball",
+"shiny": 1.0
+}, {
+"generation": 3.0,
+"level": 5.0,
+"moves": ["scratch", "growl"],
+"pokeball": "pokeball"
+}, {
+"gender": "M",
+"generation": 3.0,
+"level": 10.0,
+"moves": ["scratch", "growl", "bite"],
+"pokeball": "pokeball"
+}, {
+"generation": 3.0,
+"level": 22.0,
+"moves": ["sing", "slash", "payday", "bite"]
+}, {
+"abilities": ["pickup"],
+"gender": "F",
+"generation": 4.0,
+"level": 21.0,
+"moves": ["bite", "fakeout", "furyswipes", "screech"],
+"nature": "Jolly",
+"pokeball": "cherishball"
+}, {
+"abilities": ["pickup"],
+"gender": "M",
+"generation": 4.0,
+"level": 10.0,
+"moves": ["fakeout", "payday", "assist", "scratch"],
+"nature": "Jolly",
+"pokeball": "cherishball"
+}, {
+"abilities": ["pickup"],
+"gender": "M",
+"generation": 5.0,
+"level": 15.0,
+"moves": ["furyswipes", "sing", "nastyplot", "snatch"],
+"pokeball": "cherishball"
+}, {
+"abilities": ["pickup"],
+"generation": 6.0,
+"level": 20.0,
+"moves": ["happyhour", "screech", "bite", "fakeout"],
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"meowth"
 name = "Meowth"
 num = 52
-gen = 1
 extra = {
-"canHatch": true
+"formeOrder": ["Meowth", "Meowth-Alola", "Meowth-Galar"]
 }
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups", "otherFormes", "formeOrder", "canGigantamax")

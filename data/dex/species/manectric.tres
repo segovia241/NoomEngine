@@ -28,19 +28,15 @@ abilities = Dictionary[String, ExtResource("1_rpcfo")]({
 weight_kg = 40.2
 height_m = 1.5
 color = "Yellow"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
-base_species = "Manectric"
 other_formes = PackedStringArray("Manectric-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Electrike"
 evos = PackedStringArray()
 evo_level = 26
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"agility": PackedStringArray("8M"),
 &"attract": PackedStringArray("8M", "7M", "6M", "5M", "4M", "3M"),
@@ -113,9 +109,30 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"voltswitch": PackedStringArray("8M", "7M", "6M", "6S1", "5M"),
 &"wildcharge": PackedStringArray("8M", "8L48", "7M", "7L42", "6M", "6L42", "5M", "5L61")
 })
+learnset_data = {
+"eventData": [{
+"generation": 3.0,
+"level": 44.0,
+"moves": ["refresh", "thunder", "raindance", "bite"]
+}, {
+"abilities": ["lightningrod"],
+"generation": 6.0,
+"level": 50.0,
+"moves": ["overheat", "thunderbolt", "voltswitch", "protect"],
+"nature": "Timid",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"manectric"
 name = "Manectric"
 num = 310
-gen = 3
 is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Manectric", "Manectric-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

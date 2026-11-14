@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://cffloqss62xft"]
+[gd_resource type="Resource" format=3 uid="uid://cffloqss62xft"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_lbxn8"]
-[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_r15h6"]
+[ext_resource type="Script" uid="uid://bqstn7la2ih1v" path="res://addons/nova_battle/dex/abilities/mirrorarmor.gd" id="2_r15h6"]
 
 [resource]
 script = ExtResource("2_r15h6")
 rating = 2.0
 flags = PackedStringArray("breakable")
-pending_callbacks = PackedStringArray("onTryBoost")
+pending_callbacks = PackedStringArray()
 id = &"mirrorarmor"
 name = "Mirror Armor"
 num = 240
-gen = 8
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

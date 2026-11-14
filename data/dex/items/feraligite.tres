@@ -1,21 +1,22 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://2i7no0uly0bh"]
+[gd_resource type="Resource" format=3 uid="uid://2i7no0uly0bh"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_6jl63"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_nkaus"]
+[ext_resource type="Script" uid="uid://jul52vnyoxdl" path="res://addons/nova_battle/dex/items/feraligite.gd" id="2_nkaus"]
 
 [resource]
 script = ExtResource("2_nkaus")
-fling = {
-"basePower": 80.0
-}
 mega_stone = Dictionary[String, String]({
 "Feraligatr": "Feraligatr-Mega"
 })
 item_user = PackedStringArray("Feraligatr")
 tags = PackedStringArray()
-pending_callbacks = PackedStringArray("onTakeItem")
+pending_callbacks = PackedStringArray()
 id = &"feraligite"
 name = "Feraligite"
 num = 2564
 gen = 9
 is_nonstandard = "Future"
+extra = {
+"spritenum": 549.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

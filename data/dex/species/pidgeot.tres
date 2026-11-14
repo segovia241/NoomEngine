@@ -29,19 +29,15 @@ abilities = Dictionary[String, ExtResource("1_13dma")]({
 weight_kg = 39.5
 height_m = 1.5
 color = "Brown"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Flying")
 tags = PackedStringArray()
-base_species = "Pidgeot"
 other_formes = PackedStringArray("Pidgeot-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Pidgeotto"
 evos = PackedStringArray()
 evo_level = 36
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M", "6M", "5M", "4M", "3M"),
 &"agility": PackedStringArray("8V", "7L32", "7V", "6L32", "5L32", "4L32", "3L48"),
@@ -107,9 +103,39 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wingattack": PackedStringArray("8V", "7L38", "7V", "6L38", "5L38", "5S0", "4L38", "3L27"),
 &"workup": PackedStringArray("7M", "5M")
 })
+learnset_data = {
+"encounters": [{
+"generation": 7.0,
+"level": 29.0
+}],
+"eventData": [{
+"abilities": ["keeneye"],
+"gender": "M",
+"generation": 5.0,
+"ivs": {
+"atk": 30.0,
+"def": 30.0,
+"hp": 30.0,
+"spa": 30.0,
+"spd": 30.0,
+"spe": 30.0
+},
+"level": 61.0,
+"moves": ["whirlwind", "wingattack", "skyattack", "mirrormove"],
+"nature": "Naughty",
+"pokeball": "cherishball"
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"pidgeot"
 name = "Pidgeot"
 num = 18
-gen = 1
 is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Pidgeot", "Pidgeot-Mega"]
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

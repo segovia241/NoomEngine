@@ -25,19 +25,15 @@ abilities = Dictionary[String, ExtResource("1_t3mqr")]({
 weight_kg = 108.0
 height_m = 2.0
 color = "Gray"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug", "Water 3")
 tags = PackedStringArray()
-base_species = "Golisopod"
 other_formes = PackedStringArray("Golisopod-Mega")
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 prevo = "Wimpod"
 evos = PackedStringArray()
 evo_level = 30
+tier = "Illegal"
+nat_dex_tier = "RU"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"aerialace": PackedStringArray("7M"),
 &"assurance": PackedStringArray("8M"),
@@ -125,5 +121,11 @@ pending_callbacks = PackedStringArray()
 id = &"golisopod"
 name = "Golisopod"
 num = 768
-gen = 7
 is_nonstandard = "Past"
+extra = {
+"formeOrder": ["Golisopod", "Golisopod-Mega"]
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "prevo", "evoLevel", "eggGroups", "otherFormes", "formeOrder")

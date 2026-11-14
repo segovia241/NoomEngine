@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://b7lr4gn4o7n8q"]
+[gd_resource type="Resource" format=3 uid="uid://b7lr4gn4o7n8q"]
 
 [ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_i7wy1"]
-[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_if7br"]
+[ext_resource type="Script" uid="uid://bwq4lm7o3dj6s" path="res://addons/nova_battle/dex/items/sharpbeak.gd" id="2_if7br"]
 
 [resource]
 script = ExtResource("2_if7br")
@@ -13,8 +13,12 @@ tags = PackedStringArray()
 event_priorities = Dictionary[StringName, int]({
 &"onBasePowerPriority": 15
 })
-pending_callbacks = PackedStringArray("onBasePower")
+pending_callbacks = PackedStringArray()
 id = &"sharpbeak"
 name = "Sharp Beak"
 num = 244
 gen = 2
+extra = {
+"spritenum": 436.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen")

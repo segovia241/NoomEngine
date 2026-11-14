@@ -25,17 +25,11 @@ abilities = Dictionary[String, ExtResource("1_asqcj")]({
 weight_kg = 92.9
 height_m = 1.3
 color = "Blue"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Field")
 tags = PackedStringArray()
 base_species = "Darmanitan"
 forme = "Zen"
 other_formes = PackedStringArray()
-changes_from = "Darmanitan"
-battle_only = PackedStringArray("Darmanitan")
 required_items = PackedStringArray()
 required_ability = "Zen Mode"
 evos = PackedStringArray()
@@ -43,8 +37,11 @@ pending_callbacks = PackedStringArray()
 id = &"darmanitanzen"
 name = "Darmanitan-Zen"
 num = 555
-gen = 5
 is_nonstandard = "Past"
 extra = {
-"canHatch": true
+"battleOnly": "Darmanitan"
 }
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredAbility", "battleOnly")

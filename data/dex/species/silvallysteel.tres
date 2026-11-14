@@ -25,26 +25,23 @@ weight_kg = 100.5
 height_m = 2.3
 color = "Gray"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
-tags = PackedStringArray("Sub-Legendary")
+tags = PackedStringArray()
 base_species = "Silvally"
 forme = "Steel"
 other_formes = PackedStringArray()
 changes_from = "Silvally"
-battle_only = PackedStringArray()
 required_item = "Steel Memory"
-required_items = PackedStringArray("Steel Memory")
+required_items = PackedStringArray()
 evos = PackedStringArray()
-event_priorities = Dictionary[StringName, int]({
-&"onTypePriority": 1
-})
-pending_callbacks = PackedStringArray("onType")
+tier = "Illegal"
+nat_dex_tier = "RU"
+pending_callbacks = PackedStringArray()
 id = &"silvallysteel"
 name = "Silvally-Steel"
 num = 773
-gen = 7
 is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "changesFrom")

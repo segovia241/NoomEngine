@@ -17,11 +17,18 @@ flags = PackedStringArray("protect", "mirror", "metronome", "slicing")
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
-multihit = PackedInt32Array(2, 2)
+multihit = PackedInt32Array(2)
 z_move_power = 180
+has_z_move_data = true
 max_move_power = 140
 pending_callbacks = PackedStringArray()
 id = &"tachyoncutter"
 name = "Tachyon Cutter"
 num = 911
-gen = 9
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "slicing")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "multihit", "target", "type", "zMove", "maxMove", "contestType")

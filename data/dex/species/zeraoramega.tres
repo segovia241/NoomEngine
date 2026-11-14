@@ -25,24 +25,22 @@ weight_kg = 44.5
 height_m = 1.5
 color = "Yellow"
 gender = "N"
-gender_ratio = Dictionary[String, float]({
-"F": 0.0,
-"M": 0.0
-})
 egg_groups = PackedStringArray("Undiscovered")
 tags = PackedStringArray("Mythical")
 base_species = "Zeraora"
 forme = "Mega"
 other_formes = PackedStringArray()
-changes_from = "Zeraora"
-battle_only = PackedStringArray("Zeraora")
-is_mega = true
 required_item = "Zeraorite"
-required_items = PackedStringArray("Zeraorite")
+required_items = PackedStringArray()
 evos = PackedStringArray()
+tier = "Illegal"
 pending_callbacks = PackedStringArray()
 id = &"zeraoramega"
 name = "Zeraora-Mega"
 num = 807
 gen = 9
 is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "tags", "eggGroups", "requiredItem", "gen")

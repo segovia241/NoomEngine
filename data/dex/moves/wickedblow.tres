@@ -15,13 +15,14 @@ drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 140
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"wickedblow"
 name = "Wicked Blow"
 num = 817
-gen = 8
 extra = {
 "willCrit": true
 }
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "punch")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "willCrit", "target", "type")

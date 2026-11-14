@@ -38,3 +38,9 @@ hp_dvs = Dictionary[String, int]({
 })
 id = &"poison"
 name = "Poison"
+key_order = {
+"HPdvs": PackedStringArray("atk", "def"),
+"HPivs": PackedStringArray("def", "spa", "spd"),
+"damageTaken": PackedStringArray("psn", "tox", "Bug", "Dark", "Dragon", "Electric", "Fairy", "Fighting", "Fire", "Flying", "Ghost", "Grass", "Ground", "Ice", "Normal", "Poison", "Psychic", "Rock", "Steel", "Stellar", "Water")
+}
+raw_keys = PackedStringArray("damageTaken", "HPivs", "HPdvs")

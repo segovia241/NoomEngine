@@ -20,14 +20,20 @@ base_power = 80
 pp = 10
 flags = PackedStringArray("protect", "mirror", "metronome")
 secondaries = Array[ExtResource("3_a6btx")]([SubResource("Resource_8rdpw")])
+single_secondary = true
 drain = PackedInt32Array()
 recoil = PackedInt32Array()
 heal = PackedInt32Array()
 multihit = PackedInt32Array()
-z_move_power = 160
-max_move_power = 130
 pending_callbacks = PackedStringArray()
 id = &"flashcannon"
 name = "Flash Cannon"
 num = 430
-gen = 4
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

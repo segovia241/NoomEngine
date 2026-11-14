@@ -26,18 +26,13 @@ abilities = Dictionary[String, ExtResource("1_jadx7")]({
 weight_kg = 3.6
 height_m = 0.3
 color = "Red"
-gender_ratio = Dictionary[String, float]({
-"F": 0.5,
-"M": 0.5
-})
 egg_groups = PackedStringArray("Bug")
 tags = PackedStringArray()
-base_species = "Wurmple"
 other_formes = PackedStringArray()
-battle_only = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Silcoon", "Cascoon")
-nfe = true
+tier = "Illegal"
+nat_dex_tier = "LC"
 learnset = Dictionary[StringName, PackedStringArray]({
 &"bugbite": PackedStringArray("7T", "7L15", "6T", "6L15", "5T", "5L15", "5D", "4T", "4L15"),
 &"electroweb": PackedStringArray("7T", "6T", "5T"),
@@ -46,12 +41,19 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"stringshot": PackedStringArray("7L1", "6L1", "5L1", "4T", "4L1", "3L1"),
 &"tackle": PackedStringArray("7L1", "6L1", "5L1", "4L1", "3L1")
 })
+learnset_data = {
+"encounters": [{
+"generation": 3.0,
+"level": 2.0
+}]
+}
 pending_callbacks = PackedStringArray()
 id = &"wurmple"
 name = "Wurmple"
 num = 265
-gen = 3
 is_nonstandard = "Past"
-extra = {
-"canHatch": true
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
 }
+raw_keys = PackedStringArray("num", "name", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "evos", "eggGroups")

@@ -6,9 +6,6 @@
 [resource]
 script = ExtResource("2_qvmgi")
 is_berry = true
-fling = {
-"basePower": 10.0
-}
 natural_gift_power = 90
 natural_gift_type = "Ghost"
 item_user = PackedStringArray()
@@ -22,3 +19,10 @@ name = "Rabuta Berry"
 num = 177
 gen = 3
 is_nonstandard = "Past"
+extra = {
+"spritenum": 375.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "onEat", "num", "gen", "isNonstandard")
