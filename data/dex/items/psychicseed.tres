@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://cnxm5b02qi4is"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_dsxjj"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_pa324"]
+
+[resource]
+script = ExtResource("2_pa324")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+boosts = Dictionary[String, int]({
+"spd": 1
+})
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onSwitchInPriority": -1
+})
+pending_callbacks = PackedStringArray("onStart", "onTerrainChange")
+id = &"psychicseed"
+name = "Psychic Seed"
+num = 882
+gen = 7

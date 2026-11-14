@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c6bany4fqxala"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_obdjx"]
+[ext_resource type="Resource" uid="uid://dayl0lyx2svgu" path="res://data/dex/abilities/noguard.tres" id="2_xbapf"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_svqns"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_kj4lw"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_k6dxc"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="6_22qtm"]
+
+[resource]
+script = ExtResource("4_kj4lw")
+types = Array[ExtResource("5_k6dxc")]([ExtResource("6_22qtm")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 55,
+"hp": 60,
+"spa": 160,
+"spd": 80,
+"spe": 130
+})
+abilities = Dictionary[String, ExtResource("1_obdjx")]({
+"0": ExtResource("2_xbapf")
+})
+weight_kg = 26.0
+height_m = 1.0
+color = "Yellow"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Field", "Fairy")
+tags = PackedStringArray()
+base_species = "Raichu"
+forme = "Mega-Y"
+other_formes = PackedStringArray()
+changes_from = "Raichu"
+battle_only = PackedStringArray("Raichu")
+is_mega = true
+required_item = "Raichunite Y"
+required_items = PackedStringArray("Raichunite Y")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"raichumegay"
+name = "Raichu-Mega-Y"
+num = 26
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"canHatch": true
+}

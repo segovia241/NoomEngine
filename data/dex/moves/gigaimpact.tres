@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://n472yj7rkowa"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_7qdns"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_3fj35"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_ul1dn"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_wdroe"]
+
+[sub_resource type="Resource" id="Resource_jd8vu"]
+script = ExtResource("3_ul1dn")
+volatile_status = "mustrecharge"
+
+[resource]
+script = ExtResource("2_3fj35")
+type = ExtResource("4_wdroe")
+category = "Physical"
+base_power = 150
+accuracy = 90
+flags = PackedStringArray("contact", "recharge", "protect", "mirror", "metronome")
+self_effect = SubResource("Resource_jd8vu")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 200
+max_move_power = 150
+pending_callbacks = PackedStringArray()
+id = &"gigaimpact"
+name = "Giga Impact"
+num = 416
+gen = 4

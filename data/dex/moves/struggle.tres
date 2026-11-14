@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dbt4l5nn5ys3x"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_jx76v"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_p6iu4"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_daxbj"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_7j7up"]
+
+[resource]
+script = ExtResource("2_p6iu4")
+type = ExtResource("4_7j7up")
+category = "Physical"
+base_power = 50
+accuracy = 0
+always_hits = true
+pp = 1
+no_pp_boosts = true
+target = "randomNormal"
+flags = PackedStringArray("contact", "protect", "failencore", "failmefirst", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct", "nosketch")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray("onModifyMove")
+id = &"struggle"
+name = "Struggle"
+num = 165
+gen = 1
+extra = {
+"struggleRecoil": true
+}

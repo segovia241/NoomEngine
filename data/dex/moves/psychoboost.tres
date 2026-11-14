@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bg47707wgq6a1"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_wies4"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_d1at0"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_cy4ff"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="4_08eve"]
+
+[sub_resource type="Resource" id="Resource_niyx0"]
+script = ExtResource("3_cy4ff")
+boosts = Dictionary[String, int]({
+"spa": -2
+})
+
+[resource]
+script = ExtResource("2_d1at0")
+type = ExtResource("4_08eve")
+category = "Special"
+base_power = 140
+accuracy = 90
+flags = PackedStringArray("protect", "mirror", "metronome")
+self_effect = SubResource("Resource_niyx0")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 200
+max_move_power = 140
+pending_callbacks = PackedStringArray()
+id = &"psychoboost"
+name = "Psycho Boost"
+num = 354
+gen = 3

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dusahj5c4baeg"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_fy8t0"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_u5tt7"]
+
+[resource]
+script = ExtResource("2_u5tt7")
+rating = 3.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray("onModifyMove", "onStart")
+id = &"moldbreaker"
+name = "Mold Breaker"
+num = 104
+gen = 4

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bgx3p7glwc2np"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_ptem8"]
+[ext_resource type="Resource" uid="uid://b1wfmfau3kktf" path="res://data/dex/abilities/speedboost.tres" id="2_wo7aj"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_7ccqf"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_s0gpx"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_5w3w5"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="6_uacrh"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="7_x3xqx"]
+
+[resource]
+script = ExtResource("4_s0gpx")
+types = Array[ExtResource("5_5w3w5")]([ExtResource("6_uacrh"), ExtResource("7_x3xqx")])
+base_stats = Dictionary[String, int]({
+"atk": 160,
+"def": 80,
+"hp": 80,
+"spa": 130,
+"spd": 80,
+"spe": 100
+})
+abilities = Dictionary[String, ExtResource("1_ptem8")]({
+"0": ExtResource("2_wo7aj")
+})
+weight_kg = 52.0
+height_m = 1.9
+color = "Red"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Blaziken"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Blaziken"
+battle_only = PackedStringArray("Blaziken")
+is_mega = true
+required_item = "Blazikenite"
+required_items = PackedStringArray("Blazikenite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"blazikenmega"
+name = "Blaziken-Mega"
+num = 257
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

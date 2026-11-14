@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://culrmge5ur1r1"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_s56xi"]
+[ext_resource type="Resource" uid="uid://bqvwvoax2cayx" path="res://data/dex/abilities/swarm.tres" id="2_eiim5"]
+[ext_resource type="Resource" uid="uid://bgmtrkd7epd5b" path="res://data/dex/abilities/frisk.tres" id="3_1whef"]
+[ext_resource type="Resource" uid="uid://mmfecft3ligs" path="res://data/dex/abilities/telepathy.tres" id="4_2cpxh"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_gt5cv"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_lguuv"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_ya27p"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="8_sxoup"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="9_ty0kq"]
+
+[resource]
+script = ExtResource("6_lguuv")
+types = Array[ExtResource("7_ya27p")]([ExtResource("8_sxoup"), ExtResource("9_ty0kq")])
+base_stats = Dictionary[String, int]({
+"atk": 45,
+"def": 110,
+"hp": 60,
+"spa": 80,
+"spd": 120,
+"spe": 90
+})
+abilities = Dictionary[String, ExtResource("1_s56xi")]({
+"0": ExtResource("2_eiim5"),
+"1": ExtResource("3_1whef"),
+"H": ExtResource("4_2cpxh")
+})
+height_m = 14.0
+color = "Red"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+base_species = "Orbeetle"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Orbeetle"
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"orbeetlegmax"
+name = "Orbeetle-Gmax"
+num = 826
+gen = 8
+is_nonstandard = "Past"
+extra = {
+"canHatch": true,
+"placeholderFor": "Orbeetle"
+}

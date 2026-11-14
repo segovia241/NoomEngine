@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b7qn15fbmfpgb"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_g7g76"]
+[ext_resource type="Resource" uid="uid://dk5cro3l1fi7b" path="res://data/dex/abilities/lightningrod.tres" id="2_nhcfs"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_j4qjc"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_guqt8"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_veidw"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="6_3vlmm"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="7_t1p2a"]
+
+[resource]
+script = ExtResource("4_guqt8")
+types = Array[ExtResource("5_veidw")]([ExtResource("6_3vlmm"), ExtResource("7_t1p2a")])
+base_stats = Dictionary[String, int]({
+"atk": 110,
+"def": 75,
+"hp": 70,
+"spa": 145,
+"spd": 85,
+"spe": 145
+})
+abilities = Dictionary[String, ExtResource("1_g7g76")]({
+"0": ExtResource("2_nhcfs")
+})
+weight_kg = 55.2
+height_m = 1.9
+color = "Green"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Monster", "Dragon")
+tags = PackedStringArray()
+base_species = "Sceptile"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Sceptile"
+battle_only = PackedStringArray("Sceptile")
+is_mega = true
+required_item = "Sceptilite"
+required_items = PackedStringArray("Sceptilite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"sceptilemega"
+name = "Sceptile-Mega"
+num = 254
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

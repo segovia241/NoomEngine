@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b48hltebu03fw"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_2gwpa"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_p6sdw"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_ugody"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_oi5qq"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="5_pffga"]
+
+[sub_resource type="Resource" id="Resource_5bq61"]
+script = ExtResource("2_p6sdw")
+duration = 1
+event_priorities = Dictionary[StringName, int]({
+&"onTryHitPriority": 3
+})
+pending_callbacks = PackedStringArray("onSideStart", "onTryHit")
+
+[resource]
+script = ExtResource("3_ugody")
+type = ExtResource("5_pffga")
+accuracy = 0
+always_hits = true
+pp = 10
+priority = 3
+target = "allySide"
+flags = PackedStringArray()
+side_condition = "craftyshield"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_5bq61")
+z_move_boosts = Dictionary[String, int]({
+"spd": 1
+})
+pending_callbacks = PackedStringArray("onTry")
+id = &"craftyshield"
+name = "Crafty Shield"
+num = 578
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"ignoreImmunity": true
+}

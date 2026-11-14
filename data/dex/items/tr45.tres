@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://ccqxlh7bpwefl"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ldom8"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_b782b"]
+
+[resource]
+script = ExtResource("2_b782b")
+fling = {
+"basePower": 90.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"tr45"
+name = "TR45"
+num = 1175
+gen = 8
+is_nonstandard = "Past"

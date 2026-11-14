@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ymvyeqbtdxhe"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_lm3pu"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_htu0n"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_3d71j"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_v260b"]
+
+[resource]
+script = ExtResource("2_htu0n")
+type = ExtResource("4_v260b")
+category = "Physical"
+base_power = 70
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 140
+max_move_power = 120
+pending_callbacks = PackedStringArray("onBasePower")
+id = &"retaliate"
+name = "Retaliate"
+num = 514
+gen = 5

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dnpt6pm8li3gg"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_71en5"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_6halx"]
+
+[resource]
+script = ExtResource("2_6halx")
+fling = {
+"basePower": 50.0
+}
+item_user = PackedStringArray("Silvally-Fairy")
+forced_forme = "Silvally-Fairy"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onTakeItem")
+id = &"fairymemory"
+name = "Fairy Memory"
+num = 920
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Fairy"
+}

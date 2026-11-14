@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://lwoacqkthvp5"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_43wnh"]
+[ext_resource type="Resource" uid="uid://b2rhcv1x32r20" path="res://data/dex/abilities/clearbody.tres" id="2_87n4j"]
+[ext_resource type="Resource" uid="uid://doyqyu7mggf03" path="res://data/dex/abilities/infiltrator.tres" id="3_xsgja"]
+[ext_resource type="Resource" uid="uid://btqv5ytj01ao5" path="res://data/dex/abilities/cursedbody.tres" id="4_ufbav"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_63fah"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_b73qn"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_5ovcs"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="8_hpc8h"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="9_nh24s"]
+
+[resource]
+script = ExtResource("6_b73qn")
+types = Array[ExtResource("7_5ovcs")]([ExtResource("8_hpc8h"), ExtResource("9_nh24s")])
+base_stats = Dictionary[String, int]({
+"atk": 60,
+"def": 30,
+"hp": 28,
+"spa": 40,
+"spd": 30,
+"spe": 82
+})
+abilities = Dictionary[String, ExtResource("1_43wnh")]({
+"0": ExtResource("2_87n4j"),
+"1": ExtResource("3_xsgja"),
+"H": ExtResource("4_ufbav")
+})
+weight_kg = 2.0
+height_m = 0.5
+color = "Green"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Amorphous", "Dragon")
+tags = PackedStringArray()
+base_species = "Dreepy"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Drakloak")
+nfe = true
+learnset = Dictionary[StringName, PackedStringArray]({
+&"astonish": PackedStringArray("9L1", "8L1"),
+&"attract": PackedStringArray("8M"),
+&"batonpass": PackedStringArray("9M", "8M"),
+&"bite": PackedStringArray("9L1", "8L1"),
+&"confuseray": PackedStringArray("9M", "9E", "8E"),
+&"curse": PackedStringArray("9M", "9E", "8E"),
+&"disable": PackedStringArray("9E", "8E"),
+&"doubleteam": PackedStringArray("9E", "8E"),
+&"dracometeor": PackedStringArray("9M", "8T"),
+&"dragontail": PackedStringArray("9M", "9E", "8E"),
+&"endure": PackedStringArray("9M", "8M"),
+&"facade": PackedStringArray("9M", "8M"),
+&"grudge": PackedStringArray("8E"),
+&"helpinghand": PackedStringArray("9M", "8M"),
+&"infestation": PackedStringArray("9L1", "8L1"),
+&"protect": PackedStringArray("9M", "8M"),
+&"quickattack": PackedStringArray("9L1", "8L1"),
+&"rest": PackedStringArray("9M", "8M"),
+&"round": PackedStringArray("8M"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"suckerpunch": PackedStringArray("9E", "8E"),
+&"swift": PackedStringArray("9M", "8M"),
+&"terablast": PackedStringArray("9M"),
+&"thunderwave": PackedStringArray("9M", "8M")
+})
+pending_callbacks = PackedStringArray()
+id = &"dreepy"
+name = "Dreepy"
+num = 885
+gen = 8
+extra = {
+"canHatch": true
+}

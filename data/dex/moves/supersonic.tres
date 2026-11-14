@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c48j640yjnfmq"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_b2a31"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_4thrr"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_vhxgc"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_psfa4"]
+
+[resource]
+script = ExtResource("2_4thrr")
+type = ExtResource("4_psfa4")
+accuracy = 55
+pp = 20
+flags = PackedStringArray("protect", "reflectable", "mirror", "sound", "bypasssub", "metronome")
+volatile_status = "confusion"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spe": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"supersonic"
+name = "Supersonic"
+num = 48
+gen = 1
+extra = {
+"ignoreImmunity": true
+}

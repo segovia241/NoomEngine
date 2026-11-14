@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bb17djj2icwh4"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_moxih"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_8sajj"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_36own"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="4_b4ep7"]
+
+[resource]
+script = ExtResource("2_8sajj")
+type = ExtResource("4_b4ep7")
+category = "Special"
+base_power = 100
+accuracy = 95
+flags = PackedStringArray("protect", "mirror", "metronome")
+crit_ratio = 2
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 180
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"spacialrend"
+name = "Spacial Rend"
+num = 460
+gen = 4

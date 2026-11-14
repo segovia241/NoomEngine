@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dfxcd2y427kku"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_a5m0o"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_cmnwq"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_yrsvj"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="4_lg78w"]
+
+[resource]
+script = ExtResource("2_cmnwq")
+type = ExtResource("4_lg78w")
+category = "Physical"
+base_power = 80
+pp = 15
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 160
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"dragonclaw"
+name = "Dragon Claw"
+num = 337
+gen = 3

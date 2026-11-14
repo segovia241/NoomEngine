@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://rq3elv7wnash"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_yviob"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_7qi0b"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_f0sl7"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_286wx"]
+
+[sub_resource type="Resource" id="Resource_km6ra"]
+script = ExtResource("3_f0sl7")
+chance = 30
+volatile_status = "flinch"
+
+[resource]
+script = ExtResource("2_7qi0b")
+type = ExtResource("4_286wx")
+category = "Physical"
+base_power = 60
+pp = 15
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_f0sl7")]([SubResource("Resource_km6ra")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 120
+max_move_power = 110
+pending_callbacks = PackedStringArray()
+id = &"needlearm"
+name = "Needle Arm"
+num = 302
+gen = 3
+is_nonstandard = "Past"

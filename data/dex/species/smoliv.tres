@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bll4dqdoc3lr7"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_tfcb5"]
+[ext_resource type="Resource" uid="uid://c8mbpcov6bkk5" path="res://data/dex/abilities/earlybird.tres" id="2_bbcrm"]
+[ext_resource type="Resource" uid="uid://caf14si7p1nvw" path="res://data/dex/abilities/harvest.tres" id="3_61vrl"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_fbk5h"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_jp8lm"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_5j066"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="7_5o8cj"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="8_slqpc"]
+
+[resource]
+script = ExtResource("5_jp8lm")
+types = Array[ExtResource("6_5j066")]([ExtResource("7_5o8cj"), ExtResource("8_slqpc")])
+base_stats = Dictionary[String, int]({
+"atk": 35,
+"def": 45,
+"hp": 41,
+"spa": 58,
+"spd": 51,
+"spe": 30
+})
+abilities = Dictionary[String, ExtResource("1_tfcb5")]({
+"0": ExtResource("2_bbcrm"),
+"H": ExtResource("3_61vrl")
+})
+weight_kg = 6.5
+height_m = 0.3
+color = "Green"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Grass")
+tags = PackedStringArray()
+base_species = "Smoliv"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Dolliv")
+nfe = true
+learnset = Dictionary[StringName, PackedStringArray]({
+&"absorb": PackedStringArray("9L5"),
+&"bulletseed": PackedStringArray("9M"),
+&"charm": PackedStringArray("9M"),
+&"earthpower": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M", "9L30"),
+&"facade": PackedStringArray("9M"),
+&"flail": PackedStringArray("9L16"),
+&"gigadrain": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"grassyterrain": PackedStringArray("9M", "9L23"),
+&"growth": PackedStringArray("9L7"),
+&"helpinghand": PackedStringArray("9M", "9L13"),
+&"leafstorm": PackedStringArray("9M"),
+&"leechseed": PackedStringArray("9L34"),
+&"magicalleaf": PackedStringArray("9M"),
+&"megadrain": PackedStringArray("9L20"),
+&"memento": PackedStringArray("9E"),
+&"protect": PackedStringArray("9M"),
+&"razorleaf": PackedStringArray("9L10"),
+&"rest": PackedStringArray("9M"),
+&"seedbomb": PackedStringArray("9M", "9L27"),
+&"sleeptalk": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
+&"solarblade": PackedStringArray("9M"),
+&"strengthsap": PackedStringArray("9E"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"sweetscent": PackedStringArray("9L1"),
+&"swift": PackedStringArray("9M"),
+&"synthesis": PackedStringArray("9E"),
+&"tackle": PackedStringArray("9L1"),
+&"terablast": PackedStringArray("9M"),
+&"terrainpulse": PackedStringArray("9L38"),
+&"trailblaze": PackedStringArray("9M"),
+&"weatherball": PackedStringArray("9M", "9E")
+})
+pending_callbacks = PackedStringArray()
+id = &"smoliv"
+name = "Smoliv"
+num = 928
+gen = 9
+extra = {
+"canHatch": true
+}

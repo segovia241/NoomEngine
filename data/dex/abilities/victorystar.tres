@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://chlxe3t1aa6a7"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4lt07"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_6y737"]
+
+[resource]
+script = ExtResource("2_6y737")
+rating = 2.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onAnyModifyAccuracyPriority": -1
+})
+pending_callbacks = PackedStringArray("onAnyModifyAccuracy")
+id = &"victorystar"
+name = "Victory Star"
+num = 162
+gen = 5

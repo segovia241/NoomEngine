@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ckfiyfy6ha3v3"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_k3ffr"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_yycnq"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_dv4b5"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="4_vriyn"]
+
+[sub_resource type="Resource" id="Resource_jgurn"]
+script = ExtResource("3_dv4b5")
+
+[resource]
+script = ExtResource("2_yycnq")
+type = ExtResource("4_vriyn")
+category = "Special"
+base_power = 185
+accuracy = 0
+always_hits = true
+pp = 1
+no_pp_boosts = true
+target = "allAdjacentFoes"
+flags = PackedStringArray("sound", "bypasssub")
+secondaries = Array[ExtResource("3_dv4b5")]([SubResource("Resource_jgurn")])
+self_boost = Dictionary[String, int]({
+"atk": 1,
+"def": 1,
+"spa": 1,
+"spd": 1,
+"spe": 1
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_z = true
+z_crystal = "kommoniumz"
+max_move_power = 1
+pending_callbacks = PackedStringArray()
+id = &"clangoroussoulblaze"
+name = "Clangorous Soulblaze"
+num = 728
+gen = 7
+is_nonstandard = "Past"

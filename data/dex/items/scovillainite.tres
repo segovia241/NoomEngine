@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://gsokpaiy31xv"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_x4i4x"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_6vxxm"]
+
+[resource]
+script = ExtResource("2_6vxxm")
+fling = {
+"basePower": 80.0
+}
+mega_stone = Dictionary[String, String]({
+"Scovillain": "Scovillain-Mega"
+})
+item_user = PackedStringArray("Scovillain")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onTakeItem")
+id = &"scovillainite"
+name = "Scovillainite"
+num = 2647
+gen = 9
+is_nonstandard = "Future"

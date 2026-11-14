@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c7n8opkptp3re"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_6qasx"]
+[ext_resource type="Resource" uid="uid://bb0fdgglblmss" path="res://data/dex/abilities/stench.tres" id="2_3qh5d"]
+[ext_resource type="Resource" uid="uid://sgcpkpetxvlr" path="res://data/dex/abilities/weakarmor.tres" id="3_rr67o"]
+[ext_resource type="Resource" uid="uid://bt6s8tj3yrrhn" path="res://data/dex/abilities/aftermath.tres" id="4_v7ksp"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_80pq6"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_aucxx"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_nfmbu"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://data/dex/types/poison.tres" id="8_i6jsc"]
+
+[resource]
+script = ExtResource("6_aucxx")
+types = Array[ExtResource("7_nfmbu")]([ExtResource("8_i6jsc")])
+base_stats = Dictionary[String, int]({
+"atk": 95,
+"def": 82,
+"hp": 80,
+"spa": 60,
+"spd": 82,
+"spe": 75
+})
+abilities = Dictionary[String, ExtResource("1_6qasx")]({
+"0": ExtResource("2_3qh5d"),
+"1": ExtResource("3_rr67o"),
+"H": ExtResource("4_v7ksp")
+})
+height_m = 21.0
+color = "Green"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Mineral")
+tags = PackedStringArray()
+base_species = "Garbodor"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Garbodor"
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"garbodorgmax"
+name = "Garbodor-Gmax"
+num = 569
+gen = 8
+is_nonstandard = "Past"
+extra = {
+"canHatch": true,
+"placeholderFor": "Garbodor"
+}

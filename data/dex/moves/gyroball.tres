@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b51fhp2kkiieg"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_pvafy"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_hbb4r"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_sfjej"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="4_os7dr"]
+
+[resource]
+script = ExtResource("2_hbb4r")
+type = ExtResource("4_os7dr")
+category = "Physical"
+flags = PackedStringArray("contact", "protect", "mirror", "metronome", "bullet")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 160
+max_move_power = 130
+pending_callbacks = PackedStringArray("basePowerCallback")
+id = &"gyroball"
+name = "Gyro Ball"
+num = 360
+gen = 4

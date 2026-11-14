@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://bs41fimu0huap"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_31ulw"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_kunab"]
+
+[resource]
+script = ExtResource("2_kunab")
+rating = 4.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray("onSourceDamagingHit")
+id = &"toxicchain"
+name = "Toxic Chain"
+num = 305
+gen = 9

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ddao55ifvs4ar"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_c5fqp"]
+[ext_resource type="Resource" uid="uid://ld5juuyyxftq" path="res://data/dex/abilities/intimidate.tres" id="2_846c4"]
+[ext_resource type="Resource" uid="uid://dd04ffrr1v87x" path="res://data/dex/abilities/hustle.tres" id="3_bn640"]
+[ext_resource type="Resource" uid="uid://cpcld7mdks0rb" path="res://data/dex/abilities/sheerforce.tres" id="4_3bgxq"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_4sh71"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_7cfs8"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_xvrkn"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="8_442vh"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="9_jn4ti"]
+
+[resource]
+script = ExtResource("6_7cfs8")
+types = Array[ExtResource("7_xvrkn")]([ExtResource("8_442vh"), ExtResource("9_jn4ti")])
+base_stats = Dictionary[String, int]({
+"atk": 96,
+"def": 51,
+"hp": 82,
+"spa": 45,
+"spd": 51,
+"spe": 92
+})
+abilities = Dictionary[String, ExtResource("1_c5fqp")]({
+"0": ExtResource("2_846c4"),
+"1": ExtResource("3_bn640"),
+"H": ExtResource("4_3bgxq")
+})
+weight_kg = 2.4
+height_m = 0.6
+color = "White"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Flying")
+tags = PackedStringArray()
+base_species = "Squawkabilly"
+forme = "White"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"squawkabillywhite"
+name = "Squawkabilly-White"
+num = 931
+gen = 9
+extra = {
+"canHatch": true
+}

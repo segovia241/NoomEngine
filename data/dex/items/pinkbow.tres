@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dfv130fy5uuey"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_8dusc"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_yta35"]
+
+[resource]
+script = ExtResource("2_yta35")
+item_user = PackedStringArray()
+tags = PackedStringArray("True Past")
+pending_callbacks = PackedStringArray("onBasePower")
+id = &"pinkbow"
+name = "Pink Bow"
+num = 251
+gen = 2
+is_nonstandard = "Past"

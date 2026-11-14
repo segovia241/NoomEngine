@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dnbfiflmvnc65"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_1jxfs"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_m38p3"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_o1xdl"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_tb3ye"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_mrdqh"]
+
+[sub_resource type="Resource" id="Resource_h0wnk"]
+script = ExtResource("2_m38p3")
+duration = 2
+pending_callbacks = PackedStringArray("onFieldRestart", "onFieldStart")
+
+[resource]
+script = ExtResource("3_o1xdl")
+type = ExtResource("5_mrdqh")
+category = "Special"
+base_power = 40
+pp = 15
+flags = PackedStringArray("protect", "mirror", "sound", "bypasssub", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_h0wnk")
+z_move_power = 100
+max_move_power = 90
+pending_callbacks = PackedStringArray("basePowerCallback", "onTryMove")
+id = &"echoedvoice"
+name = "Echoed Voice"
+num = 497
+gen = 5

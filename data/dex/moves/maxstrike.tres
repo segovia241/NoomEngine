@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dnfgfmelg0po5"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_w1ciu"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_w2ehi"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_ywv0g"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_iijgj"]
+
+[sub_resource type="Resource" id="Resource_4fedo"]
+script = ExtResource("3_ywv0g")
+
+[resource]
+script = ExtResource("2_w2ehi")
+type = ExtResource("4_iijgj")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+pp = 10
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_4fedo")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+max_move_power = 1
+pending_callbacks = PackedStringArray("self.onHit")
+id = &"maxstrike"
+name = "Max Strike"
+num = 760
+gen = 8
+is_nonstandard = "Past"

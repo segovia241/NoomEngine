@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://cd6vaamuv3vq"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_2dswn"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_ckorp"]
+
+[resource]
+script = ExtResource("2_ckorp")
+rating = 4.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 21
+})
+pending_callbacks = PackedStringArray("onBasePower", "onEnd", "onStart")
+id = &"supremeoverlord"
+name = "Supreme Overlord"
+num = 293
+gen = 9

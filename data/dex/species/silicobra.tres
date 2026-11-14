@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bkidf6w8qqb4p"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_vtdtw"]
+[ext_resource type="Resource" uid="uid://bt323aywb062w" path="res://data/dex/abilities/sandspit.tres" id="2_bsx0c"]
+[ext_resource type="Resource" uid="uid://b6bq6h1vtgscx" path="res://data/dex/abilities/shedskin.tres" id="3_ulif5"]
+[ext_resource type="Resource" uid="uid://gvvv5f2da0iv" path="res://data/dex/abilities/sandveil.tres" id="4_sefgs"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_ejyuf"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_uw4gp"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_bpalv"]
+[ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://data/dex/types/ground.tres" id="8_c5wvu"]
+
+[resource]
+script = ExtResource("6_uw4gp")
+types = Array[ExtResource("7_bpalv")]([ExtResource("8_c5wvu")])
+base_stats = Dictionary[String, int]({
+"atk": 57,
+"def": 75,
+"hp": 52,
+"spa": 35,
+"spd": 50,
+"spe": 46
+})
+abilities = Dictionary[String, ExtResource("1_vtdtw")]({
+"0": ExtResource("2_bsx0c"),
+"1": ExtResource("3_ulif5"),
+"H": ExtResource("4_sefgs")
+})
+weight_kg = 7.6
+height_m = 2.2
+color = "Green"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Field", "Dragon")
+tags = PackedStringArray()
+base_species = "Silicobra"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Sandaconda")
+nfe = true
+learnset = Dictionary[StringName, PackedStringArray]({
+&"attract": PackedStringArray("8M"),
+&"belch": PackedStringArray("9E", "8E"),
+&"bodyslam": PackedStringArray("9M"),
+&"brutalswing": PackedStringArray("9L10", "8M", "8L10"),
+&"bulldoze": PackedStringArray("9M", "9L15", "8M", "8L15"),
+&"coil": PackedStringArray("9L45", "8L45"),
+&"dig": PackedStringArray("9M", "9L30", "8M", "8L30"),
+&"dragonrush": PackedStringArray("9E", "8E"),
+&"drillrun": PackedStringArray("9M", "8M"),
+&"earthpower": PackedStringArray("9M", "8M"),
+&"earthquake": PackedStringArray("9M", "8M"),
+&"endure": PackedStringArray("9M", "8M"),
+&"facade": PackedStringArray("9M", "8M"),
+&"glare": PackedStringArray("9L25", "8L25"),
+&"headbutt": PackedStringArray("9L20", "8L20"),
+&"lastresort": PackedStringArray("9E", "8E"),
+&"minimize": PackedStringArray("9L5", "8L5"),
+&"mudshot": PackedStringArray("9M", "8M"),
+&"mudslap": PackedStringArray("9M", "9E", "8E"),
+&"poisontail": PackedStringArray("9M", "9E", "8E"),
+&"protect": PackedStringArray("9M", "8M"),
+&"rest": PackedStringArray("9M", "8M"),
+&"rockblast": PackedStringArray("9M"),
+&"rockslide": PackedStringArray("9M"),
+&"rocktomb": PackedStringArray("9M"),
+&"round": PackedStringArray("8M"),
+&"sandattack": PackedStringArray("9L1", "8L1"),
+&"sandstorm": PackedStringArray("9M", "9L35", "8M", "8L35"),
+&"sandtomb": PackedStringArray("9M", "9L50", "8M", "8L50"),
+&"scaleshot": PackedStringArray("9M", "8T"),
+&"scaryface": PackedStringArray("9M"),
+&"scorchingsands": PackedStringArray("9M", "8T"),
+&"screech": PackedStringArray("8M"),
+&"skittersmack": PackedStringArray("9M", "8T"),
+&"slam": PackedStringArray("9L40", "8L40"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"stealthrock": PackedStringArray("9M"),
+&"stoneedge": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"wrap": PackedStringArray("9L1", "8L1")
+})
+pending_callbacks = PackedStringArray()
+id = &"silicobra"
+name = "Silicobra"
+num = 843
+gen = 8
+extra = {
+"canHatch": true
+}

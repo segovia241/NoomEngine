@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://csyq8b5l1ui33"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_8prso"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_c0i7q"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_afekw"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="4_wsv3l"]
+
+[sub_resource type="Resource" id="Resource_2j52p"]
+script = ExtResource("3_afekw")
+volatile_status = "mustrecharge"
+
+[resource]
+script = ExtResource("2_c0i7q")
+type = ExtResource("4_wsv3l")
+category = "Special"
+base_power = 150
+accuracy = 90
+flags = PackedStringArray("recharge", "protect", "mirror", "metronome")
+self_effect = SubResource("Resource_2j52p")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 200
+max_move_power = 150
+pending_callbacks = PackedStringArray()
+id = &"roaroftime"
+name = "Roar of Time"
+num = 459
+gen = 4

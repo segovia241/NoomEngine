@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://ib33kr4f5vfg"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_6h2t3"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_0t6ml"]
+
+[resource]
+script = ExtResource("2_0t6ml")
+fling = {
+"basePower": 80.0
+}
+mega_stone = Dictionary[String, String]({
+"Kangaskhan": "Kangaskhan-Mega"
+})
+item_user = PackedStringArray("Kangaskhan")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onTakeItem")
+id = &"kangaskhanite"
+name = "Kangaskhanite"
+num = 675
+gen = 6
+is_nonstandard = "Past"

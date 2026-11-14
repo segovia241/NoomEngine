@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://381woo01dc4u"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_fn5rc"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_ey6t0"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_3oxfx"]
+[ext_resource type="Resource" uid="uid://dat4geo2ajbv8" path="res://data/dex/types/ice.tres" id="4_qxo2y"]
+
+[resource]
+script = ExtResource("2_ey6t0")
+type = ExtResource("4_qxo2y")
+category = "Physical"
+base_power = 20
+accuracy = 90
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array(3, 3)
+z_move_power = 120
+max_move_power = 140
+pending_callbacks = PackedStringArray("basePowerCallback")
+id = &"tripleaxel"
+name = "Triple Axel"
+num = 813
+gen = 8
+extra = {
+"multiaccuracy": true
+}

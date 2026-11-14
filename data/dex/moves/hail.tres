@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dg83mte3b53qb"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_nntun"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_4q18s"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_fb1sw"]
+[ext_resource type="Resource" uid="uid://dat4geo2ajbv8" path="res://data/dex/types/ice.tres" id="4_2t8m4"]
+
+[resource]
+script = ExtResource("2_4q18s")
+type = ExtResource("4_2t8m4")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "all"
+flags = PackedStringArray("metronome")
+weather = "hail"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spe": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"hail"
+name = "Hail"
+num = 258
+gen = 3
+is_nonstandard = "Past"
+extra = {
+"ignoreImmunity": true
+}

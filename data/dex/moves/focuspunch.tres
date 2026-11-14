@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bpp3otjbelica"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_7mmjd"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_rjl0e"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_eob8c"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_ebglb"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="5_xboti"]
+
+[sub_resource type="Resource" id="Resource_23jfa"]
+script = ExtResource("2_rjl0e")
+duration = 1
+pending_callbacks = PackedStringArray("onHit", "onStart", "onTryAddVolatile")
+
+[resource]
+script = ExtResource("3_eob8c")
+type = ExtResource("5_xboti")
+category = "Physical"
+base_power = 150
+pp = 20
+priority = -3
+flags = PackedStringArray("contact", "protect", "punch", "failmefirst", "nosleeptalk", "noassist", "failcopycat", "failinstruct")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_23jfa")
+z_move_power = 200
+max_move_power = 100
+pending_callbacks = PackedStringArray("beforeMoveCallback", "priorityChargeCallback")
+id = &"focuspunch"
+name = "Focus Punch"
+num = 264
+gen = 3

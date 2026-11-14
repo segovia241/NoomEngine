@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b2bncpvqv06i4"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_a5i8y"]
+[ext_resource type="Resource" uid="uid://bqvwvoax2cayx" path="res://data/dex/abilities/swarm.tres" id="2_78262"]
+[ext_resource type="Resource" uid="uid://c7e8fn7qhqy2s" path="res://data/dex/abilities/compoundeyes.tres" id="3_y1uqf"]
+[ext_resource type="Resource" uid="uid://mmfecft3ligs" path="res://data/dex/abilities/telepathy.tres" id="4_r60nr"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_a7hc1"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_u7yky"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_xmsab"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="8_lk8we"]
+
+[resource]
+script = ExtResource("6_u7yky")
+types = Array[ExtResource("7_xmsab")]([ExtResource("8_lk8we")])
+base_stats = Dictionary[String, int]({
+"atk": 20,
+"def": 20,
+"hp": 25,
+"spa": 25,
+"spd": 45,
+"spe": 45
+})
+abilities = Dictionary[String, ExtResource("1_a5i8y")]({
+"0": ExtResource("2_78262"),
+"1": ExtResource("3_y1uqf"),
+"H": ExtResource("4_r60nr")
+})
+weight_kg = 8.0
+height_m = 0.4
+color = "Blue"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+base_species = "Blipbug"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Dottler")
+nfe = true
+learnset = Dictionary[StringName, PackedStringArray]({
+&"infestation": PackedStringArray("8E"),
+&"recover": PackedStringArray("8E"),
+&"stickyweb": PackedStringArray("8E"),
+&"strugglebug": PackedStringArray("8L1"),
+&"supersonic": PackedStringArray("8E")
+})
+pending_callbacks = PackedStringArray()
+id = &"blipbug"
+name = "Blipbug"
+num = 824
+gen = 8
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

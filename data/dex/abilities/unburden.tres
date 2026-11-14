@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://ibnh41bjie8i"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_7uw4f"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_ttc03"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="3_atisp"]
+
+[sub_resource type="Resource" id="Resource_36ff4"]
+script = ExtResource("2_ttc03")
+pending_callbacks = PackedStringArray("onModifySpe")
+
+[resource]
+script = ExtResource("3_atisp")
+rating = 3.5
+flags = PackedStringArray()
+condition = SubResource("Resource_36ff4")
+pending_callbacks = PackedStringArray("onAfterUseItem", "onEnd", "onTakeItem")
+id = &"unburden"
+name = "Unburden"
+num = 84
+gen = 4

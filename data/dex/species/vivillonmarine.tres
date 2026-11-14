@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://no1kmq1nquvc"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_hd4y0"]
+[ext_resource type="Resource" uid="uid://x8h6rkwurdrc" path="res://data/dex/abilities/shielddust.tres" id="2_cbqhi"]
+[ext_resource type="Resource" uid="uid://c7e8fn7qhqy2s" path="res://data/dex/abilities/compoundeyes.tres" id="3_obt5m"]
+[ext_resource type="Resource" uid="uid://cixk04gsqf6x2" path="res://data/dex/abilities/friendguard.tres" id="4_pwopm"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_2y5oj"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_2g7l5"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_aonwk"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="8_4o7q1"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="9_ugbjd"]
+
+[resource]
+script = ExtResource("6_2g7l5")
+types = Array[ExtResource("7_aonwk")]([ExtResource("8_4o7q1"), ExtResource("9_ugbjd")])
+base_stats = Dictionary[String, int]({
+"atk": 52,
+"def": 50,
+"hp": 80,
+"spa": 90,
+"spd": 50,
+"spe": 89
+})
+abilities = Dictionary[String, ExtResource("1_hd4y0")]({
+"0": ExtResource("2_cbqhi"),
+"1": ExtResource("3_obt5m"),
+"H": ExtResource("4_pwopm")
+})
+weight_kg = 17.0
+height_m = 1.2
+color = "Blue"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+base_species = "Vivillon"
+forme = "Marine"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Spewpa"
+evos = PackedStringArray()
+evo_level = 12
+pending_callbacks = PackedStringArray()
+id = &"vivillonmarine"
+name = "Vivillon-Marine"
+num = 666
+gen = 6

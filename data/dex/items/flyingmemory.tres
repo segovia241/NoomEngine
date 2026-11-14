@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://y3812ce5ppv8"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_lfa6p"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_grrvn"]
+
+[resource]
+script = ExtResource("2_grrvn")
+fling = {
+"basePower": 50.0
+}
+item_user = PackedStringArray("Silvally-Flying")
+forced_forme = "Silvally-Flying"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onTakeItem")
+id = &"flyingmemory"
+name = "Flying Memory"
+num = 905
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Flying"
+}

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://blfpqvs1wy8in"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_afvjx"]
+[ext_resource type="Resource" uid="uid://lm52ph28hadr" path="res://data/dex/abilities/stalwart.tres" id="2_avpt6"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_c6q0b"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_g0ww1"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_u7snu"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="6_ybugc"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="7_0di41"]
+
+[resource]
+script = ExtResource("4_g0ww1")
+types = Array[ExtResource("5_u7snu")]([ExtResource("6_ybugc"), ExtResource("7_0di41")])
+base_stats = Dictionary[String, int]({
+"atk": 140,
+"def": 110,
+"hp": 65,
+"spa": 40,
+"spd": 100,
+"spe": 110
+})
+abilities = Dictionary[String, ExtResource("1_afvjx")]({
+"0": ExtResource("2_avpt6")
+})
+weight_kg = 40.4
+height_m = 1.7
+color = "Gray"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Flying")
+tags = PackedStringArray()
+base_species = "Skarmory"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Skarmory"
+battle_only = PackedStringArray("Skarmory")
+is_mega = true
+required_item = "Skarmorite"
+required_items = PackedStringArray("Skarmorite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"skarmorymega"
+name = "Skarmory-Mega"
+num = 227
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"canHatch": true
+}

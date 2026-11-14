@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cdfjtdkk8kj3e"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_pa5wi"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_6xvlw"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_l4a6x"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_b8rgr"]
+
+[sub_resource type="Resource" id="Resource_3tjtw"]
+script = ExtResource("3_l4a6x")
+chance = 40
+boosts = Dictionary[String, int]({
+"spd": -2
+})
+
+[resource]
+script = ExtResource("2_6xvlw")
+type = ExtResource("4_b8rgr")
+category = "Special"
+base_power = 120
+accuracy = 85
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_l4a6x")]([SubResource("Resource_3tjtw")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 190
+max_move_power = 140
+pending_callbacks = PackedStringArray()
+id = &"seedflare"
+name = "Seed Flare"
+num = 465
+gen = 4

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dcwaldeypfdhu"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_7h8k7"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_udv7s"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_cplgy"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_k5ytw"]
+
+[resource]
+script = ExtResource("2_udv7s")
+type = ExtResource("4_k5ytw")
+category = "Physical"
+base_power = 1
+accuracy = 0
+always_hits = true
+pp = 1
+no_pp_boosts = true
+flags = PackedStringArray()
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_z = true
+z_crystal = "normaliumz"
+max_move_power = 1
+pending_callbacks = PackedStringArray()
+id = &"breakneckblitz"
+name = "Breakneck Blitz"
+num = 622
+gen = 7
+is_nonstandard = "Past"

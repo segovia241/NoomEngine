@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bb8o5lqkayl7j"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_h74lw"]
+[ext_resource type="Resource" uid="uid://crklwat1lxcxv" path="res://data/dex/abilities/embodyaspecthearthflame.tres" id="2_m3s3q"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_6bwqv"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_7yuey"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_764fc"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="6_bonb0"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="7_0ey2e"]
+
+[resource]
+script = ExtResource("4_7yuey")
+types = Array[ExtResource("5_764fc")]([ExtResource("6_bonb0"), ExtResource("7_0ey2e")])
+base_stats = Dictionary[String, int]({
+"atk": 120,
+"def": 84,
+"hp": 80,
+"spa": 60,
+"spd": 96,
+"spe": 110
+})
+abilities = Dictionary[String, ExtResource("1_h74lw")]({
+"0": ExtResource("2_m3s3q")
+})
+weight_kg = 39.8
+height_m = 1.2
+color = "Red"
+gender = "F"
+gender_ratio = Dictionary[String, float]({
+"F": 1.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Sub-Legendary")
+base_species = "Ogerpon"
+forme = "Hearthflame-Tera"
+other_formes = PackedStringArray()
+changes_from = "Ogerpon-Hearthflame"
+battle_only = PackedStringArray("Ogerpon-Hearthflame")
+required_item = "Hearthflame Mask"
+required_items = PackedStringArray("Hearthflame Mask")
+required_tera_type = "Fire"
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"ogerponhearthflametera"
+name = "Ogerpon-Hearthflame-Tera"
+num = 1017
+gen = 9

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c8ecqwq6ikytr"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_r7qt4"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_f45rt"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_yow3l"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_xpvvg"]
+
+[resource]
+script = ExtResource("2_f45rt")
+type = ExtResource("4_xpvvg")
+category = "Special"
+base_power = 75
+pp = 10
+flags = PackedStringArray("protect", "mirror", "heal", "metronome")
+drain = PackedInt32Array(1, 2)
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 140
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"gigadrain"
+name = "Giga Drain"
+num = 202
+gen = 2

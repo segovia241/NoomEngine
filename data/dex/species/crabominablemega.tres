@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dauo3mce7u7mx"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_vgok5"]
+[ext_resource type="Resource" uid="uid://dtkaa12lvjh5a" path="res://data/dex/abilities/ironfist.tres" id="2_0f6mr"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_cwdli"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_4nfm5"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_t2xno"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="6_q5foc"]
+[ext_resource type="Resource" uid="uid://dat4geo2ajbv8" path="res://data/dex/types/ice.tres" id="7_vfpxa"]
+
+[resource]
+script = ExtResource("4_4nfm5")
+types = Array[ExtResource("5_t2xno")]([ExtResource("6_q5foc"), ExtResource("7_vfpxa")])
+base_stats = Dictionary[String, int]({
+"atk": 157,
+"def": 122,
+"hp": 97,
+"spa": 62,
+"spd": 107,
+"spe": 33
+})
+abilities = Dictionary[String, ExtResource("1_vgok5")]({
+"0": ExtResource("2_0f6mr")
+})
+weight_kg = 252.8
+height_m = 2.6
+color = "White"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Water 3")
+tags = PackedStringArray()
+base_species = "Crabominable"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Crabominable"
+battle_only = PackedStringArray("Crabominable")
+is_mega = true
+required_item = "Crabominite"
+required_items = PackedStringArray("Crabominite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"crabominablemega"
+name = "Crabominable-Mega"
+num = 740
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"canHatch": true
+}

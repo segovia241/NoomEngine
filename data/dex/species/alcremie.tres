@@ -1,0 +1,105 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://di1e3cg0yij1t"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_dstri"]
+[ext_resource type="Resource" uid="uid://bbpjv1is36elk" path="res://data/dex/abilities/sweetveil.tres" id="2_1ckgh"]
+[ext_resource type="Resource" uid="uid://b3io56c522me6" path="res://data/dex/abilities/aromaveil.tres" id="3_3t7xm"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_7yvi5"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_2okwe"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_82gxd"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="7_sorap"]
+
+[resource]
+script = ExtResource("5_2okwe")
+types = Array[ExtResource("6_82gxd")]([ExtResource("7_sorap")])
+base_stats = Dictionary[String, int]({
+"atk": 60,
+"def": 75,
+"hp": 65,
+"spa": 110,
+"spd": 121,
+"spe": 64
+})
+abilities = Dictionary[String, ExtResource("1_dstri")]({
+"0": ExtResource("2_1ckgh"),
+"H": ExtResource("3_3t7xm")
+})
+weight_kg = 0.5
+height_m = 0.3
+color = "White"
+gender = "F"
+gender_ratio = Dictionary[String, float]({
+"F": 1.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Fairy", "Amorphous")
+tags = PackedStringArray()
+base_species = "Alcremie"
+base_forme = "Vanilla-Cream"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+can_gigantamax = "G-Max Finale"
+prevo = "Milcery"
+evos = PackedStringArray()
+evo_type = "other"
+evo_condition = "spin while holding a Sweet"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acidarmor": PackedStringArray("9L30", "8L30"),
+&"alluringvoice": PackedStringArray("9M"),
+&"aromatherapy": PackedStringArray("8L20"),
+&"aromaticmist": PackedStringArray("9L1", "8L1"),
+&"attract": PackedStringArray("9L25", "8M", "8L25"),
+&"calmmind": PackedStringArray("9M", "8M"),
+&"charm": PackedStringArray("9M", "9L20", "8M"),
+&"dazzlinggleam": PackedStringArray("9M", "9L35", "8M", "8L35"),
+&"decorate": PackedStringArray("9L0", "8L0"),
+&"disarmingvoice": PackedStringArray("9M"),
+&"drainingkiss": PackedStringArray("9M", "9L15", "8M", "8L15"),
+&"drainpunch": PackedStringArray("9M", "8M"),
+&"encore": PackedStringArray("9M", "8M"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M", "8M"),
+&"energyball": PackedStringArray("9M", "8M"),
+&"entrainment": PackedStringArray("9L50", "8L50"),
+&"facade": PackedStringArray("9M", "8M"),
+&"faketears": PackedStringArray("9M", "8M"),
+&"fling": PackedStringArray("9M", "8M"),
+&"gigadrain": PackedStringArray("9M", "8M"),
+&"gigaimpact": PackedStringArray("9M", "8M"),
+&"helpinghand": PackedStringArray("9M", "8M"),
+&"hyperbeam": PackedStringArray("9M", "8M"),
+&"imprison": PackedStringArray("9M", "8M"),
+&"lightscreen": PackedStringArray("9M", "8M"),
+&"magicalleaf": PackedStringArray("9M", "8M"),
+&"magicroom": PackedStringArray("8M"),
+&"metronome": PackedStringArray("9M", "8M"),
+&"mistyexplosion": PackedStringArray("9M", "8T"),
+&"mistyterrain": PackedStringArray("9M", "9L45", "8M", "8L45"),
+&"mysticalfire": PackedStringArray("8M"),
+&"painsplit": PackedStringArray("9M"),
+&"playrough": PackedStringArray("9M", "8M"),
+&"protect": PackedStringArray("9M", "8M"),
+&"psychic": PackedStringArray("9M", "8M"),
+&"psychup": PackedStringArray("9M"),
+&"psyshock": PackedStringArray("9M", "8M"),
+&"recover": PackedStringArray("9L40", "8L40"),
+&"rest": PackedStringArray("9M", "8M"),
+&"round": PackedStringArray("8M"),
+&"safeguard": PackedStringArray("8M"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"solarbeam": PackedStringArray("9M", "8M"),
+&"storedpower": PackedStringArray("9M", "8M"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"sweetkiss": PackedStringArray("9L1", "8L1"),
+&"sweetscent": PackedStringArray("9L1", "8L1"),
+&"tackle": PackedStringArray("9L1", "8L1"),
+&"terablast": PackedStringArray("9M"),
+&"triattack": PackedStringArray("8M"),
+&"wonderroom": PackedStringArray("8M")
+})
+pending_callbacks = PackedStringArray()
+id = &"alcremie"
+name = "Alcremie"
+num = 869
+gen = 8

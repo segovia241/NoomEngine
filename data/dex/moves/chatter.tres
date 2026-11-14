@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://daimf3bdv3lsf"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ofds7"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_myof5"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_3wj2m"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="4_thfb6"]
+
+[sub_resource type="Resource" id="Resource_tk78w"]
+script = ExtResource("3_3wj2m")
+chance = 100
+volatile_status = "confusion"
+
+[resource]
+script = ExtResource("2_myof5")
+type = ExtResource("4_thfb6")
+category = "Special"
+base_power = 65
+pp = 20
+target = "any"
+flags = PackedStringArray("protect", "mirror", "sound", "distance", "bypasssub", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct")
+secondaries = Array[ExtResource("3_3wj2m")]([SubResource("Resource_tk78w")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 120
+max_move_power = 120
+pending_callbacks = PackedStringArray()
+id = &"chatter"
+name = "Chatter"
+num = 448
+gen = 4
+is_nonstandard = "Past"

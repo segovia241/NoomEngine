@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ctihfb8ov0q53"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_08q31"]
+[ext_resource type="Resource" uid="uid://b6bq6h1vtgscx" path="res://data/dex/abilities/shedskin.tres" id="2_ds8it"]
+[ext_resource type="Resource" uid="uid://cixk04gsqf6x2" path="res://data/dex/abilities/friendguard.tres" id="3_yt280"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_eh17r"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_prr8a"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_yly1b"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="7_ik76m"]
+
+[resource]
+script = ExtResource("5_prr8a")
+types = Array[ExtResource("6_yly1b")]([ExtResource("7_ik76m")])
+base_stats = Dictionary[String, int]({
+"atk": 22,
+"def": 60,
+"hp": 45,
+"spa": 27,
+"spd": 30,
+"spe": 29
+})
+abilities = Dictionary[String, ExtResource("1_08q31")]({
+"0": ExtResource("2_ds8it"),
+"H": ExtResource("3_yt280")
+})
+weight_kg = 8.4
+height_m = 0.3
+color = "Black"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+base_species = "Spewpa"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Scatterbug"
+evos = PackedStringArray("Vivillon", "Vivillon-Fancy")
+evo_level = 9
+nfe = true
+learnset = Dictionary[StringName, PackedStringArray]({
+&"bugbite": PackedStringArray("9M", "7T", "6T"),
+&"electroweb": PackedStringArray("7T", "6T"),
+&"harden": PackedStringArray("9L1", "7L1", "6L1"),
+&"irondefense": PackedStringArray("9M", "7T", "6T"),
+&"pounce": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M", "9L0", "7M", "7L1", "6M", "6L9"),
+&"strugglebug": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"spewpa"
+name = "Spewpa"
+num = 665
+gen = 6

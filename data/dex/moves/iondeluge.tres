@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://oo7oved34x2"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_p242u"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_qiyd8"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_ene8o"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_k40i1"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="5_y7b70"]
+
+[sub_resource type="Resource" id="Resource_ar6q5"]
+script = ExtResource("2_qiyd8")
+duration = 1
+event_priorities = Dictionary[StringName, int]({
+&"onModifyTypePriority": -2
+})
+pending_callbacks = PackedStringArray("onFieldStart", "onModifyType")
+
+[resource]
+script = ExtResource("3_ene8o")
+type = ExtResource("5_y7b70")
+accuracy = 0
+always_hits = true
+pp = 25
+priority = 1
+target = "all"
+flags = PackedStringArray("metronome")
+pseudo_weather = "iondeluge"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_ar6q5")
+z_move_boosts = Dictionary[String, int]({
+"spa": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"iondeluge"
+name = "Ion Deluge"
+num = 569
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"ignoreImmunity": true
+}

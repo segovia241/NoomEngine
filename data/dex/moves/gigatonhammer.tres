@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://857t54sgh22o"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_xd5cc"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_7vmcr"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_g4wd8"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="4_4mx2i"]
+
+[resource]
+script = ExtResource("2_7vmcr")
+type = ExtResource("4_4mx2i")
+category = "Physical"
+base_power = 160
+flags = PackedStringArray("protect", "mirror", "metronome", "cantusetwice")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 200
+max_move_power = 150
+pending_callbacks = PackedStringArray()
+id = &"gigatonhammer"
+name = "Gigaton Hammer"
+num = 893
+gen = 9

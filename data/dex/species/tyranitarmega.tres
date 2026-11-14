@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://o0s24yweo3xc"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_xbgkb"]
+[ext_resource type="Resource" uid="uid://cslso4s48aibs" path="res://data/dex/abilities/sandstream.tres" id="2_3cxod"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_k4tlt"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_3obwm"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_u5ey5"]
+[ext_resource type="Resource" uid="uid://bbjyng05ygfyt" path="res://data/dex/types/rock.tres" id="6_gv4g0"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://data/dex/types/dark.tres" id="7_uyhid"]
+
+[resource]
+script = ExtResource("4_3obwm")
+types = Array[ExtResource("5_u5ey5")]([ExtResource("6_gv4g0"), ExtResource("7_uyhid")])
+base_stats = Dictionary[String, int]({
+"atk": 164,
+"def": 150,
+"hp": 100,
+"spa": 95,
+"spd": 120,
+"spe": 71
+})
+abilities = Dictionary[String, ExtResource("1_xbgkb")]({
+"0": ExtResource("2_3cxod")
+})
+weight_kg = 255.0
+height_m = 2.5
+color = "Green"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Monster")
+tags = PackedStringArray()
+base_species = "Tyranitar"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Tyranitar"
+battle_only = PackedStringArray("Tyranitar")
+is_mega = true
+required_item = "Tyranitarite"
+required_items = PackedStringArray("Tyranitarite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"tyranitarmega"
+name = "Tyranitar-Mega"
+num = 248
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

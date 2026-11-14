@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cv68de4r2x0mw"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_sogh6"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_dla6y"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_hvdfb"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="4_xm6w0"]
+
+[resource]
+script = ExtResource("2_dla6y")
+type = ExtResource("4_xm6w0")
+accuracy = 0
+always_hits = true
+pp = 10
+flags = PackedStringArray("protect", "reflectable", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"def": 1
+})
+pending_callbacks = PackedStringArray("onHit")
+id = &"spiderweb"
+name = "Spider Web"
+num = 169
+gen = 2
+is_nonstandard = "Past"
+extra = {
+"ignoreImmunity": true
+}

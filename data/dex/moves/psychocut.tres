@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://138xusf2lkpk"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4axuf"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_2ccnv"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_gcwi7"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="4_73b5i"]
+
+[resource]
+script = ExtResource("2_2ccnv")
+type = ExtResource("4_73b5i")
+category = "Physical"
+base_power = 70
+pp = 20
+flags = PackedStringArray("protect", "mirror", "metronome", "slicing")
+crit_ratio = 2
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 140
+max_move_power = 120
+pending_callbacks = PackedStringArray()
+id = &"psychocut"
+name = "Psycho Cut"
+num = 427
+gen = 4

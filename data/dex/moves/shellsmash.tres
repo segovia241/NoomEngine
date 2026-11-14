@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c17t1an6qp3kr"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_2nwai"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_itkqo"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_6qlcy"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_ho8q5"]
+
+[resource]
+script = ExtResource("2_itkqo")
+type = ExtResource("4_ho8q5")
+accuracy = 0
+always_hits = true
+pp = 15
+target = "self"
+flags = PackedStringArray("snatch", "metronome")
+boosts = Dictionary[String, int]({
+"atk": 2,
+"def": -1,
+"spa": 2,
+"spd": -1,
+"spe": 2
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_effect = "clearnegativeboost"
+pending_callbacks = PackedStringArray()
+id = &"shellsmash"
+name = "Shell Smash"
+num = 504
+gen = 5
+extra = {
+"ignoreImmunity": true
+}

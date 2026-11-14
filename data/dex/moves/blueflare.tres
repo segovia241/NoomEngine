@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cm32gk5ehhroh"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_01jmf"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_qfbk1"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_j2d1h"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="4_7x1dg"]
+
+[sub_resource type="Resource" id="Resource_armco"]
+script = ExtResource("3_j2d1h")
+chance = 20
+status = "brn"
+
+[resource]
+script = ExtResource("2_qfbk1")
+type = ExtResource("4_7x1dg")
+category = "Special"
+base_power = 130
+accuracy = 85
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_j2d1h")]([SubResource("Resource_armco")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 195
+max_move_power = 140
+pending_callbacks = PackedStringArray()
+id = &"blueflare"
+name = "Blue Flare"
+num = 551
+gen = 5

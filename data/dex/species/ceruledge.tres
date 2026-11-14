@@ -1,0 +1,108 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://7xfdhpt8xby6"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_bnp8g"]
+[ext_resource type="Resource" uid="uid://d4g5m0lnibkfn" path="res://data/dex/abilities/flashfire.tres" id="2_6uog4"]
+[ext_resource type="Resource" uid="uid://sgcpkpetxvlr" path="res://data/dex/abilities/weakarmor.tres" id="3_bvyil"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_mmjwq"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_vei1d"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_gi70m"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="7_kyggp"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="8_rncr3"]
+
+[resource]
+script = ExtResource("5_vei1d")
+types = Array[ExtResource("6_gi70m")]([ExtResource("7_kyggp"), ExtResource("8_rncr3")])
+base_stats = Dictionary[String, int]({
+"atk": 125,
+"def": 80,
+"hp": 75,
+"spa": 60,
+"spd": 100,
+"spe": 85
+})
+abilities = Dictionary[String, ExtResource("1_bnp8g")]({
+"0": ExtResource("2_6uog4"),
+"H": ExtResource("3_bvyil")
+})
+weight_kg = 62.0
+height_m = 1.6
+color = "Purple"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Human-Like")
+tags = PackedStringArray()
+base_species = "Ceruledge"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Charcadet"
+evos = PackedStringArray()
+evo_type = "useItem"
+evo_item = "Malicious Armor"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"allyswitch": PackedStringArray("9L42"),
+&"astonish": PackedStringArray("9L1"),
+&"bitterblade": PackedStringArray("9L48"),
+&"brickbreak": PackedStringArray("9M"),
+&"bulkup": PackedStringArray("9M"),
+&"clearsmog": PackedStringArray("9L8"),
+&"closecombat": PackedStringArray("9M"),
+&"confuseray": PackedStringArray("9M"),
+&"curse": PackedStringArray("9M"),
+&"dragonclaw": PackedStringArray("9M"),
+&"ember": PackedStringArray("9L1"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"falseswipe": PackedStringArray("9M"),
+&"fireblast": PackedStringArray("9M"),
+&"firespin": PackedStringArray("9M", "9L12"),
+&"flamecharge": PackedStringArray("9M", "9L24"),
+&"flamethrower": PackedStringArray("9M"),
+&"flareblitz": PackedStringArray("9M", "9L62"),
+&"fling": PackedStringArray("9M"),
+&"heatwave": PackedStringArray("9M"),
+&"helpinghand": PackedStringArray("9M"),
+&"hex": PackedStringArray("9M"),
+&"incinerate": PackedStringArray("9L28"),
+&"irondefense": PackedStringArray("9M"),
+&"ironhead": PackedStringArray("9M"),
+&"lavaplume": PackedStringArray("9L32"),
+&"leer": PackedStringArray("9L1"),
+&"lightscreen": PackedStringArray("9M"),
+&"nightshade": PackedStringArray("9M", "9L20"),
+&"nightslash": PackedStringArray("9L1"),
+&"overheat": PackedStringArray("9M"),
+&"phantomforce": PackedStringArray("9M"),
+&"poisonjab": PackedStringArray("9M"),
+&"poltergeist": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"psychocut": PackedStringArray("9L56"),
+&"psychup": PackedStringArray("9M"),
+&"quickguard": PackedStringArray("9L1"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"shadowball": PackedStringArray("9M"),
+&"shadowclaw": PackedStringArray("9M", "9L0"),
+&"shadowsneak": PackedStringArray("9L1"),
+&"sleeptalk": PackedStringArray("9M"),
+&"solarblade": PackedStringArray("9M", "9L1"),
+&"spite": PackedStringArray("9M"),
+&"storedpower": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"swordsdance": PackedStringArray("9M", "9L37"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M"),
+&"vacuumwave": PackedStringArray("9M"),
+&"willowisp": PackedStringArray("9M", "9L16"),
+&"xscissor": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"ceruledge"
+name = "Ceruledge"
+num = 937
+gen = 9

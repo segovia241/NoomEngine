@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://jrx3cn2bae3b"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_wkw72"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_wap8r"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_4fm4r"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_e1ll6"]
+
+[resource]
+script = ExtResource("2_wap8r")
+type = ExtResource("4_e1ll6")
+category = "Special"
+base_power = 140
+pp = 10
+target = "allAdjacent"
+flags = PackedStringArray("protect", "mirror", "sound", "bypasssub", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 200
+max_move_power = 140
+pending_callbacks = PackedStringArray()
+id = &"boomburst"
+name = "Boomburst"
+num = 586
+gen = 6

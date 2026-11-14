@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://co8q2p23gdi2e"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_rfqnx"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_876vm"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_44nx2"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="4_5jtgi"]
+
+[sub_resource type="Resource" id="Resource_ilai3"]
+script = ExtResource("3_44nx2")
+chance = 30
+volatile_status = "confusion"
+
+[resource]
+script = ExtResource("2_876vm")
+type = ExtResource("4_5jtgi")
+category = "Special"
+base_power = 110
+accuracy = 70
+pp = 10
+target = "any"
+flags = PackedStringArray("protect", "mirror", "distance", "metronome", "wind")
+secondaries = Array[ExtResource("3_44nx2")]([SubResource("Resource_ilai3")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 185
+max_move_power = 140
+pending_callbacks = PackedStringArray("onModifyMove")
+id = &"hurricane"
+name = "Hurricane"
+num = 542
+gen = 5

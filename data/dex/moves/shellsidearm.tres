@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b6uwtgy876ga7"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_d4gon"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_v0wu8"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_krt44"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://data/dex/types/poison.tres" id="4_y2unk"]
+
+[sub_resource type="Resource" id="Resource_vbcvh"]
+script = ExtResource("3_krt44")
+chance = 20
+status = "psn"
+
+[resource]
+script = ExtResource("2_v0wu8")
+type = ExtResource("4_y2unk")
+category = "Special"
+base_power = 90
+pp = 10
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_krt44")]([SubResource("Resource_vbcvh")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 175
+max_move_power = 90
+pending_callbacks = PackedStringArray("onAfterSubDamage", "onHit", "onModifyMove", "onPrepareHit")
+id = &"shellsidearm"
+name = "Shell Side Arm"
+num = 801
+gen = 8

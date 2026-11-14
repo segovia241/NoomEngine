@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://hlhqr0ocqcop"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_lx2mi"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_ljgr5"]
+
+[resource]
+script = ExtResource("2_ljgr5")
+rating = 1.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyTypePriority": -1
+})
+pending_callbacks = PackedStringArray("onModifyType")
+id = &"liquidvoice"
+name = "Liquid Voice"
+num = 204
+gen = 7

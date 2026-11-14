@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bcajcw87wf4s3"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_shmml"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_2i4q3"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_c6rt7"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="4_uio4k"]
+
+[sub_resource type="Resource" id="Resource_g7wlu"]
+script = ExtResource("3_c6rt7")
+chance = 10
+status = "brn"
+
+[resource]
+script = ExtResource("2_2i4q3")
+type = ExtResource("4_uio4k")
+category = "Special"
+base_power = 40
+pp = 25
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_c6rt7")]([SubResource("Resource_g7wlu")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 100
+max_move_power = 90
+pending_callbacks = PackedStringArray()
+id = &"ember"
+name = "Ember"
+num = 52
+gen = 1

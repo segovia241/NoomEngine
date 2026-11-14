@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BattleCondition" format=3 uid="uid://btw4pr75w4jui"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_7kdq2"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_ghx7x"]
+
+[resource]
+script = ExtResource("2_ghx7x")
+duration = 5
+effect_type = "Weather"
+event_priorities = Dictionary[StringName, int]({
+&"onFieldResidualOrder": 1
+})
+pending_callbacks = PackedStringArray("durationCallback", "onFieldEnd", "onFieldResidual", "onFieldStart", "onImmunity", "onWeatherModifyDamage")
+id = &"sunnyday"
+name = "SunnyDay"

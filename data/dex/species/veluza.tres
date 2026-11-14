@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ewqb6pkmcna4"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_v222b"]
+[ext_resource type="Resource" uid="uid://dusahj5c4baeg" path="res://data/dex/abilities/moldbreaker.tres" id="2_np41d"]
+[ext_resource type="Resource" uid="uid://l2uwhijh1u2s" path="res://data/dex/abilities/sharpness.tres" id="3_76k8e"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_ms5qe"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_cqsyo"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_io8m1"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="7_4ebcf"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="8_f1enu"]
+
+[resource]
+script = ExtResource("5_cqsyo")
+types = Array[ExtResource("6_io8m1")]([ExtResource("7_4ebcf"), ExtResource("8_f1enu")])
+base_stats = Dictionary[String, int]({
+"atk": 102,
+"def": 73,
+"hp": 90,
+"spa": 78,
+"spd": 65,
+"spe": 70
+})
+abilities = Dictionary[String, ExtResource("1_v222b")]({
+"0": ExtResource("2_np41d"),
+"H": ExtResource("3_76k8e")
+})
+weight_kg = 90.0
+height_m = 2.5
+color = "Gray"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Water 2")
+tags = PackedStringArray()
+base_species = "Veluza"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"agility": PackedStringArray("9M"),
+&"aquacutter": PackedStringArray("9L25"),
+&"aquajet": PackedStringArray("9L1"),
+&"blizzard": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"chillingwater": PackedStringArray("9M"),
+&"crunch": PackedStringArray("9M", "9L50"),
+&"doubleedge": PackedStringArray("9M"),
+&"drillrun": PackedStringArray("9M"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"expandingforce": PackedStringArray("9M"),
+&"filletaway": PackedStringArray("9L30"),
+&"finalgambit": PackedStringArray("9L55"),
+&"flipturn": PackedStringArray("9M"),
+&"focusenergy": PackedStringArray("9L15"),
+&"gigaimpact": PackedStringArray("9M"),
+&"hydropump": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icebeam": PackedStringArray("9M"),
+&"icefang": PackedStringArray("9M"),
+&"icywind": PackedStringArray("9M"),
+&"liquidation": PackedStringArray("9M", "9L45"),
+&"nightslash": PackedStringArray("9L35"),
+&"painsplit": PackedStringArray("9M"),
+&"pluck": PackedStringArray("9L7"),
+&"protect": PackedStringArray("9M"),
+&"psychic": PackedStringArray("9M"),
+&"psychicfangs": PackedStringArray("9M"),
+&"psychicterrain": PackedStringArray("9M"),
+&"psychocut": PackedStringArray("9L40"),
+&"raindance": PackedStringArray("9M"),
+&"recover": PackedStringArray("9E"),
+&"rest": PackedStringArray("9M"),
+&"scaleshot": PackedStringArray("9M"),
+&"slash": PackedStringArray("9L20"),
+&"sleeptalk": PackedStringArray("9M"),
+&"snowscape": PackedStringArray("9M"),
+&"storedpower": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"surf": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thrash": PackedStringArray("9E"),
+&"waterfall": PackedStringArray("9M"),
+&"waterpulse": PackedStringArray("9M", "9L11"),
+&"zenheadbutt": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"veluza"
+name = "Veluza"
+num = 976
+gen = 9
+extra = {
+"canHatch": true
+}

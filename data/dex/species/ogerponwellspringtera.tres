@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dye3i4ohsgfkv"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_c3578"]
+[ext_resource type="Resource" uid="uid://c75agooipen2k" path="res://data/dex/abilities/embodyaspectwellspring.tres" id="2_ymby5"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_fcjex"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_ucw8f"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_pekcd"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="6_avuym"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="7_wegri"]
+
+[resource]
+script = ExtResource("4_ucw8f")
+types = Array[ExtResource("5_pekcd")]([ExtResource("6_avuym"), ExtResource("7_wegri")])
+base_stats = Dictionary[String, int]({
+"atk": 120,
+"def": 84,
+"hp": 80,
+"spa": 60,
+"spd": 96,
+"spe": 110
+})
+abilities = Dictionary[String, ExtResource("1_c3578")]({
+"0": ExtResource("2_ymby5")
+})
+weight_kg = 39.8
+height_m = 1.2
+color = "Blue"
+gender = "F"
+gender_ratio = Dictionary[String, float]({
+"F": 1.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Sub-Legendary")
+base_species = "Ogerpon"
+forme = "Wellspring-Tera"
+other_formes = PackedStringArray()
+changes_from = "Ogerpon-Wellspring"
+battle_only = PackedStringArray("Ogerpon-Wellspring")
+required_item = "Wellspring Mask"
+required_items = PackedStringArray("Wellspring Mask")
+required_tera_type = "Water"
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"ogerponwellspringtera"
+name = "Ogerpon-Wellspring-Tera"
+num = 1017
+gen = 9

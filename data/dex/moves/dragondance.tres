@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b7gedudx3fn0a"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_n451i"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_h216n"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_ais3i"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="4_e2mjs"]
+
+[resource]
+script = ExtResource("2_h216n")
+type = ExtResource("4_e2mjs")
+accuracy = 0
+always_hits = true
+pp = 20
+target = "self"
+flags = PackedStringArray("snatch", "dance", "metronome")
+boosts = Dictionary[String, int]({
+"atk": 1,
+"spe": 1
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_effect = "clearnegativeboost"
+pending_callbacks = PackedStringArray()
+id = &"dragondance"
+name = "Dragon Dance"
+num = 349
+gen = 3
+extra = {
+"ignoreImmunity": true
+}

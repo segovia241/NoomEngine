@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://cr3ckdpwvyji2"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_txj8b"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_ffn8g"]
+
+[resource]
+script = ExtResource("2_ffn8g")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray("onBasePower")
+id = &"spelltag"
+name = "Spell Tag"
+num = 247
+gen = 2

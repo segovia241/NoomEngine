@@ -1,0 +1,108 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://uwg7bqq7iua4"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_ntwkb"]
+[ext_resource type="Resource" uid="uid://dpaat67cf1af" path="res://data/dex/abilities/overgrow.tres" id="2_td4t3"]
+[ext_resource type="Resource" uid="uid://dksmd00ciiwhe" path="res://data/dex/abilities/grassysurge.tres" id="3_gxo3l"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_bwydf"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_ju1g2"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_0t3n5"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="7_rkjly"]
+
+[resource]
+script = ExtResource("5_ju1g2")
+types = Array[ExtResource("6_0t3n5")]([ExtResource("7_rkjly")])
+base_stats = Dictionary[String, int]({
+"atk": 65,
+"def": 50,
+"hp": 50,
+"spa": 40,
+"spd": 40,
+"spe": 65
+})
+abilities = Dictionary[String, ExtResource("1_ntwkb")]({
+"0": ExtResource("2_td4t3"),
+"H": ExtResource("3_gxo3l")
+})
+weight_kg = 5.0
+height_m = 0.3
+color = "Green"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Field", "Grass")
+tags = PackedStringArray()
+base_species = "Grookey"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Thwackey")
+nfe = true
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("9M", "8M"),
+&"assurance": PackedStringArray("8M"),
+&"attract": PackedStringArray("8M"),
+&"bodyslam": PackedStringArray("9M"),
+&"branchpoke": PackedStringArray("9L6", "8L6"),
+&"bulletseed": PackedStringArray("9M"),
+&"drainpunch": PackedStringArray("9M", "8M"),
+&"endeavor": PackedStringArray("9M", "9L36", "8L36"),
+&"endure": PackedStringArray("9M", "8M"),
+&"energyball": PackedStringArray("9M", "8M"),
+&"facade": PackedStringArray("9M", "8M"),
+&"fakeout": PackedStringArray("9E", "8E"),
+&"falseswipe": PackedStringArray("9M", "8M"),
+&"fling": PackedStringArray("9M", "8M"),
+&"focusenergy": PackedStringArray("8M"),
+&"gigadrain": PackedStringArray("9M", "8M"),
+&"grassknot": PackedStringArray("9M", "8M"),
+&"grasspledge": PackedStringArray("9M", "8T"),
+&"grassyglide": PackedStringArray("9M", "8T"),
+&"grassyterrain": PackedStringArray("9M"),
+&"growl": PackedStringArray("9L1", "8L1"),
+&"growth": PackedStringArray("9E", "8E"),
+&"hammerarm": PackedStringArray("9E", "8E"),
+&"knockoff": PackedStringArray("9M", "9L20", "8L20"),
+&"leafstorm": PackedStringArray("9M"),
+&"leechseed": PackedStringArray("9E", "8E"),
+&"lowkick": PackedStringArray("9M", "8M"),
+&"magicalleaf": PackedStringArray("9M", "8M"),
+&"megakick": PackedStringArray("8M"),
+&"megapunch": PackedStringArray("8M"),
+&"naturepower": PackedStringArray("8E"),
+&"protect": PackedStringArray("9M", "8M"),
+&"razorleaf": PackedStringArray("9L12", "8L12"),
+&"rest": PackedStringArray("9M", "8M"),
+&"round": PackedStringArray("8M"),
+&"scratch": PackedStringArray("9L1", "8L1"),
+&"screech": PackedStringArray("9L17", "8M", "8L17"),
+&"seedbomb": PackedStringArray("9M"),
+&"slam": PackedStringArray("9L24", "8L24"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"solarbeam": PackedStringArray("9M", "8M"),
+&"solarblade": PackedStringArray("9M", "8M"),
+&"strength": PackedStringArray("9E", "8E"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"sunnyday": PackedStringArray("9M", "8M"),
+&"swift": PackedStringArray("9M", "8M"),
+&"swordsdance": PackedStringArray("9M", "8M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M", "9L8", "8M", "8L8"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"uproar": PackedStringArray("9M", "9L28", "8M", "8L28"),
+&"uturn": PackedStringArray("9M", "8M"),
+&"woodhammer": PackedStringArray("9L32", "8L32"),
+&"workup": PackedStringArray("8M"),
+&"worryseed": PackedStringArray("9E", "8E")
+})
+pending_callbacks = PackedStringArray()
+id = &"grookey"
+name = "Grookey"
+num = 810
+gen = 8
+extra = {
+"canHatch": true
+}

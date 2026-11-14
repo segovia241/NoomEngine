@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://gcvwdr77bcxs"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_viwti"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_ahm4m"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_feiby"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://data/dex/types/poison.tres" id="4_4b1xa"]
+
+[resource]
+script = ExtResource("2_ahm4m")
+type = ExtResource("4_4b1xa")
+accuracy = 0
+always_hits = true
+pp = 20
+target = "self"
+flags = PackedStringArray("snatch", "metronome")
+boosts = Dictionary[String, int]({
+"accuracy": 1,
+"atk": 1,
+"def": 1
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_effect = "clearnegativeboost"
+pending_callbacks = PackedStringArray()
+id = &"coil"
+name = "Coil"
+num = 489
+gen = 5
+extra = {
+"ignoreImmunity": true
+}

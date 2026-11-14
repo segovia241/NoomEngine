@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dq6dw8tfldvmm"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_px3va"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_kmwi8"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_0dqnh"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="4_isdgh"]
+
+[sub_resource type="Resource" id="Resource_mjq7p"]
+script = ExtResource("3_0dqnh")
+
+[resource]
+script = ExtResource("2_kmwi8")
+type = ExtResource("4_isdgh")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+pp = 10
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_mjq7p")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+max_pokemon = "Toxtricity"
+max_move_power = 1
+pending_callbacks = PackedStringArray("self.onHit")
+id = &"gmaxstunshock"
+name = "G-Max Stun Shock"
+num = 1000
+gen = 8
+is_nonstandard = "Gmax"

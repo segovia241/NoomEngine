@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ceoqg0nqdiprr"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_e85ly"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_3h8sl"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_px2o2"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="4_503cc"]
+
+[resource]
+script = ExtResource("2_3h8sl")
+type = ExtResource("4_503cc")
+target = "self"
+flags = PackedStringArray("snatch", "sound", "dance")
+boosts = Dictionary[String, int]({
+"atk": 1,
+"def": 1,
+"spa": 1,
+"spd": 1,
+"spe": 1
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray("onHit", "onTry", "onTryHit")
+id = &"clangoroussoul"
+name = "Clangorous Soul"
+num = 775
+gen = 8
+extra = {
+"ignoreImmunity": true
+}

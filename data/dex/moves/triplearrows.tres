@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cn4ndhfhiaatl"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_fwhoe"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_ikmsn"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_ppjxo"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="4_1t8is"]
+
+[sub_resource type="Resource" id="Resource_xajbx"]
+script = ExtResource("3_ppjxo")
+chance = 50
+boosts = Dictionary[String, int]({
+"def": -1
+})
+
+[sub_resource type="Resource" id="Resource_6g5o4"]
+script = ExtResource("3_ppjxo")
+chance = 30
+volatile_status = "flinch"
+
+[resource]
+script = ExtResource("2_ikmsn")
+type = ExtResource("4_1t8is")
+category = "Physical"
+base_power = 90
+pp = 10
+flags = PackedStringArray("protect", "mirror", "metronome")
+crit_ratio = 2
+secondaries = Array[ExtResource("3_ppjxo")]([SubResource("Resource_xajbx"), SubResource("Resource_6g5o4")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 175
+max_move_power = 90
+pending_callbacks = PackedStringArray()
+id = &"triplearrows"
+name = "Triple Arrows"
+num = 843
+gen = 9

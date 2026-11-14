@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b32qq7dsgirfb"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_wiat6"]
+[ext_resource type="Resource" uid="uid://bk3jhpbm64hah" path="res://data/dex/abilities/serenegrace.tres" id="2_u0ebl"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_0pyf7"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_l6nai"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_w5ump"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="6_vwpju"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="7_tul2k"]
+
+[resource]
+script = ExtResource("4_l6nai")
+types = Array[ExtResource("5_w5ump")]([ExtResource("6_vwpju"), ExtResource("7_tul2k")])
+base_stats = Dictionary[String, int]({
+"atk": 128,
+"def": 90,
+"hp": 100,
+"spa": 77,
+"spd": 77,
+"spe": 128
+})
+abilities = Dictionary[String, ExtResource("1_wiat6")]({
+"0": ExtResource("2_u0ebl")
+})
+weight_kg = 6.5
+height_m = 0.6
+color = "White"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Mythical")
+base_species = "Meloetta"
+forme = "Pirouette"
+other_formes = PackedStringArray()
+changes_from = "Meloetta"
+battle_only = PackedStringArray("Meloetta")
+required_items = PackedStringArray()
+required_move = "Relic Song"
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"meloettapirouette"
+name = "Meloetta-Pirouette"
+num = 648
+gen = 5

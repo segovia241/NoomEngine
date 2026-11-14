@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://mjbjr7ijocr4"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_t0lcq"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_q3aia"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_04eeu"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="4_5up85"]
+
+[resource]
+script = ExtResource("2_q3aia")
+type = ExtResource("4_5up85")
+accuracy = 75
+pp = 10
+flags = PackedStringArray("protect", "reflectable", "mirror", "metronome")
+volatile_status = "confusion"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spa": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"sweetkiss"
+name = "Sweet Kiss"
+num = 186
+gen = 2
+extra = {
+"ignoreImmunity": true
+}

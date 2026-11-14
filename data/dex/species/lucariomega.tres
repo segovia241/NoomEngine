@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://blnjkcvsj1x7r"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_28mn5"]
+[ext_resource type="Resource" uid="uid://cw5ji4l5wkyvq" path="res://data/dex/abilities/adaptability.tres" id="2_lmgjq"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_lnu1n"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_1i1w2"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_bnash"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="6_cl861"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="7_ty5e1"]
+
+[resource]
+script = ExtResource("4_1i1w2")
+types = Array[ExtResource("5_bnash")]([ExtResource("6_cl861"), ExtResource("7_ty5e1")])
+base_stats = Dictionary[String, int]({
+"atk": 145,
+"def": 88,
+"hp": 70,
+"spa": 140,
+"spd": 70,
+"spe": 112
+})
+abilities = Dictionary[String, ExtResource("1_28mn5")]({
+"0": ExtResource("2_lmgjq")
+})
+weight_kg = 57.5
+height_m = 1.3
+color = "Blue"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Field", "Human-Like")
+tags = PackedStringArray()
+base_species = "Lucario"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Lucario"
+battle_only = PackedStringArray("Lucario")
+is_mega = true
+required_item = "Lucarionite"
+required_items = PackedStringArray("Lucarionite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"lucariomega"
+name = "Lucario-Mega"
+num = 448
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

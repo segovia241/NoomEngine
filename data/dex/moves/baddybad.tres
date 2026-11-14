@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cqwy5yitmvj12"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_7hbge"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_1rqyj"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_be421"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://data/dex/types/dark.tres" id="4_ts0f5"]
+
+[sub_resource type="Resource" id="Resource_58n6q"]
+script = ExtResource("3_be421")
+side_condition = "reflect"
+
+[resource]
+script = ExtResource("2_1rqyj")
+type = ExtResource("4_ts0f5")
+category = "Special"
+base_power = 80
+accuracy = 95
+pp = 15
+flags = PackedStringArray("protect", "mirror")
+self_effect = SubResource("Resource_58n6q")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 160
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"baddybad"
+name = "Baddy Bad"
+num = 737
+gen = 7
+is_nonstandard = "LGPE"

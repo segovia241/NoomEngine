@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://bpelblam5kqrg"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_5iadj"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_5u4uv"]
+
+[resource]
+script = ExtResource("2_5u4uv")
+ignore_klutz = true
+fling = {
+"basePower": 70.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onModifySpe")
+id = &"powerlens"
+name = "Power Lens"
+num = 291
+gen = 4

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dtxq0a8mukwst"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_hcb2u"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_7k7cd"]
+
+[resource]
+script = ExtResource("2_7k7cd")
+rating = 2.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray("onFoeTryMove")
+id = &"queenlymajesty"
+name = "Queenly Majesty"
+num = 214
+gen = 7

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cpthubqhwcq8f"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_igmdt"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_yi03d"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_6g37o"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="4_g5rc3"]
+
+[resource]
+script = ExtResource("2_yi03d")
+type = ExtResource("4_g5rc3")
+category = "Special"
+base_power = 200
+accuracy = 0
+always_hits = true
+pp = 1
+no_pp_boosts = true
+flags = PackedStringArray()
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_z = true
+z_crystal = "lunaliumz"
+max_move_power = 1
+pending_callbacks = PackedStringArray()
+id = &"menacingmoonrazemaelstrom"
+name = "Menacing Moonraze Maelstrom"
+num = 725
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"ignoreAbility": true
+}

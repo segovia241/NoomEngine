@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://1p8has2iax5j"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_dmc04"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_5ypvm"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_fulnk"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="4_f68f6"]
+
+[sub_resource type="Resource" id="Resource_xexgq"]
+script = ExtResource("3_fulnk")
+chance = 20
+boosts = Dictionary[String, int]({
+"def": -1
+})
+
+[resource]
+script = ExtResource("2_5ypvm")
+type = ExtResource("4_f68f6")
+category = "Physical"
+base_power = 85
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_fulnk")]([SubResource("Resource_xexgq")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 160
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"liquidation"
+name = "Liquidation"
+num = 710
+gen = 7

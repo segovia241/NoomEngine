@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://c7476dca8aqh8"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_3ixbl"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_g1m7h"]
+
+[resource]
+script = ExtResource("2_g1m7h")
+fling = {
+"basePower": 30.0,
+"volatileStatus": "flinch"
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyMovePriority": -1
+})
+pending_callbacks = PackedStringArray("onModifyMove")
+id = &"kingsrock"
+name = "King's Rock"
+num = 221
+gen = 2

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cuv1jgumjhd53"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_h3g57"]
+[ext_resource type="Resource" uid="uid://bwmjru1nbkglp" path="res://data/dex/abilities/blaze.tres" id="2_5s5ux"]
+[ext_resource type="Resource" uid="uid://cm3p3bu3h0tlw" path="res://data/dex/abilities/libero.tres" id="3_o8x4i"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_ol5q0"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_8gxdn"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_p6b7a"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="7_mlsf8"]
+
+[resource]
+script = ExtResource("5_8gxdn")
+types = Array[ExtResource("6_p6b7a")]([ExtResource("7_mlsf8")])
+base_stats = Dictionary[String, int]({
+"atk": 116,
+"def": 75,
+"hp": 80,
+"spa": 65,
+"spd": 75,
+"spe": 119
+})
+abilities = Dictionary[String, ExtResource("1_h3g57")]({
+"0": ExtResource("2_5s5ux"),
+"H": ExtResource("3_o8x4i")
+})
+height_m = 27.0
+color = "White"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Field", "Human-Like")
+tags = PackedStringArray()
+base_species = "Cinderace"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Cinderace"
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"cinderacegmax"
+name = "Cinderace-Gmax"
+num = 815
+gen = 8
+is_nonstandard = "Past"
+extra = {
+"canHatch": true,
+"placeholderFor": "Cinderace"
+}

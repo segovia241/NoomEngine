@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c4lj8tmjlqop6"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_5lq8q"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_qv41d"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_51d2o"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="4_o66h3"]
+
+[resource]
+script = ExtResource("2_qv41d")
+type = ExtResource("4_o66h3")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "self"
+flags = PackedStringArray("snatch", "metronome")
+boosts = Dictionary[String, int]({
+"def": 2
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"shelter"
+name = "Shelter"
+num = 842
+gen = 9
+extra = {
+"ignoreImmunity": true
+}

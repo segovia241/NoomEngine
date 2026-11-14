@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dptbjhq3j575e"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_vxbm0"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_kfsui"]
+
+[resource]
+script = ExtResource("2_kfsui")
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifySpAPriority": 5
+})
+pending_callbacks = PackedStringArray("onModifySpA")
+id = &"minus"
+name = "Minus"
+num = 58
+gen = 3

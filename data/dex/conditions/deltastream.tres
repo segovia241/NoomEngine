@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BattleCondition" format=3 uid="uid://c5ymwqj6m2nud"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_rueyr"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_orbpq"]
+
+[resource]
+script = ExtResource("2_orbpq")
+effect_type = "Weather"
+event_priorities = Dictionary[StringName, int]({
+&"onEffectivenessPriority": -1,
+&"onFieldResidualOrder": 1
+})
+pending_callbacks = PackedStringArray("onEffectiveness", "onFieldEnd", "onFieldResidual", "onFieldStart")
+id = &"deltastream"
+name = "DeltaStream"

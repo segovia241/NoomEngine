@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dmsi5ixysre7s"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_d1rrg"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_g0ftp"]
+
+[resource]
+script = ExtResource("2_g0ftp")
+fling = {
+"basePower": 70.0
+}
+item_user = PackedStringArray("Genesect-Shock")
+forced_forme = "Genesect-Shock"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onTakeItem")
+id = &"shockdrive"
+name = "Shock Drive"
+num = 117
+gen = 5
+is_nonstandard = "Past"
+extra = {
+"onDrive": "Electric"
+}

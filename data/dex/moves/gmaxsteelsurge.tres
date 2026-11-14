@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ddiwqe7cg1jig"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ocyfg"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_m2ihd"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_fo35p"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_tpca5"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="5_o7nq8"]
+
+[sub_resource type="Resource" id="Resource_5ti2w"]
+script = ExtResource("2_m2ihd")
+pending_callbacks = PackedStringArray("onSideStart", "onSwitchIn")
+
+[sub_resource type="Resource" id="Resource_ojjif"]
+script = ExtResource("4_tpca5")
+
+[resource]
+script = ExtResource("3_fo35p")
+type = ExtResource("5_o7nq8")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_ojjif")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_5ti2w")
+is_max = true
+max_pokemon = "Copperajah"
+max_move_power = 1
+pending_callbacks = PackedStringArray("self.onHit")
+id = &"gmaxsteelsurge"
+name = "G-Max Steelsurge"
+num = 1000
+gen = 8
+is_nonstandard = "Gmax"

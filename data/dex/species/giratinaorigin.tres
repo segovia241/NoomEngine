@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b8vndajq620pi"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_lahji"]
+[ext_resource type="Resource" uid="uid://dn63nmjgcqnlq" path="res://data/dex/abilities/levitate.tres" id="2_m5rao"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_qm1sl"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_1dhlu"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_6jxdo"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="6_myrlp"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="7_4uunl"]
+
+[resource]
+script = ExtResource("4_1dhlu")
+types = Array[ExtResource("5_6jxdo")]([ExtResource("6_myrlp"), ExtResource("7_4uunl")])
+base_stats = Dictionary[String, int]({
+"atk": 120,
+"def": 100,
+"hp": 150,
+"spa": 120,
+"spd": 100,
+"spe": 90
+})
+abilities = Dictionary[String, ExtResource("1_lahji")]({
+"0": ExtResource("2_m5rao")
+})
+weight_kg = 650.0
+height_m = 6.9
+color = "Black"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Restricted Legendary")
+base_species = "Giratina"
+forme = "Origin"
+other_formes = PackedStringArray()
+changes_from = "Giratina"
+battle_only = PackedStringArray()
+required_item = "Griseous Core"
+required_items = PackedStringArray("Griseous Core")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"giratinaorigin"
+name = "Giratina-Origin"
+num = 487
+gen = 4

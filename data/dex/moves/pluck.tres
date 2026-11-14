@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b6rjlnkfymrmd"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_a2v3d"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_a6rto"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_1gpe0"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="4_q0cfo"]
+
+[resource]
+script = ExtResource("2_a6rto")
+type = ExtResource("4_q0cfo")
+category = "Physical"
+base_power = 60
+pp = 20
+target = "any"
+flags = PackedStringArray("contact", "protect", "mirror", "distance", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 120
+max_move_power = 110
+pending_callbacks = PackedStringArray("onHit")
+id = &"pluck"
+name = "Pluck"
+num = 365
+gen = 4

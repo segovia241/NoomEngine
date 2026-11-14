@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://df85udisxpxog"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_g5pra"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_l5naf"]
+
+[resource]
+script = ExtResource("2_l5naf")
+rating = 4.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray("onAnySetWeather", "onEnd", "onStart")
+id = &"deltastream"
+name = "Delta Stream"
+num = 191
+gen = 6

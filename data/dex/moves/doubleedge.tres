@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bblhp4o3yj3x2"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ltsti"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_d0qty"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_i4asi"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_7i30l"]
+
+[resource]
+script = ExtResource("2_d0qty")
+type = ExtResource("4_7i30l")
+category = "Physical"
+base_power = 120
+pp = 15
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array(33, 100)
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 190
+max_move_power = 140
+pending_callbacks = PackedStringArray()
+id = &"doubleedge"
+name = "Double-Edge"
+num = 38
+gen = 1

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ccmkfacjgmalm"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_edw5t"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_nc7vo"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_1bxjv"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_53kf7"]
+
+[resource]
+script = ExtResource("2_nc7vo")
+type = ExtResource("4_53kf7")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "self"
+flags = PackedStringArray("failencore", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray("onHit")
+id = &"metronome"
+name = "Metronome"
+num = 118
+gen = 1
+extra = {
+"callsMove": true,
+"ignoreImmunity": true
+}

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bpcr6ahf6d62i"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_8ogmb"]
+[ext_resource type="Resource" uid="uid://bbpjv1is36elk" path="res://data/dex/abilities/sweetveil.tres" id="2_3vn1g"]
+[ext_resource type="Resource" uid="uid://b3io56c522me6" path="res://data/dex/abilities/aromaveil.tres" id="3_t67pl"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_q824m"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_cx218"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_iuqnw"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="7_7e7rd"]
+
+[resource]
+script = ExtResource("5_cx218")
+types = Array[ExtResource("6_iuqnw")]([ExtResource("7_7e7rd")])
+base_stats = Dictionary[String, int]({
+"atk": 60,
+"def": 75,
+"hp": 65,
+"spa": 110,
+"spd": 121,
+"spe": 64
+})
+abilities = Dictionary[String, ExtResource("1_8ogmb")]({
+"0": ExtResource("2_3vn1g"),
+"H": ExtResource("3_t67pl")
+})
+weight_kg = 0.5
+height_m = 0.3
+color = "Yellow"
+gender = "F"
+gender_ratio = Dictionary[String, float]({
+"F": 1.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Fairy", "Amorphous")
+tags = PackedStringArray()
+base_species = "Alcremie"
+forme = "Caramel-Swirl"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+can_gigantamax = "G-Max Finale"
+prevo = "Milcery"
+evos = PackedStringArray()
+evo_type = "other"
+evo_condition = "spin while holding a Sweet"
+pending_callbacks = PackedStringArray()
+id = &"alcremiecaramelswirl"
+name = "Alcremie-Caramel-Swirl"
+num = 869
+gen = 8

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://wy7vh0pwtd1j"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_66pcu"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_fjhs0"]
+
+[resource]
+script = ExtResource("2_fjhs0")
+is_berry = true
+fling = {
+"basePower": 10.0
+}
+natural_gift_power = 100
+natural_gift_type = "Poison"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onEat", "onUpdate")
+id = &"petayaberry"
+name = "Petaya Berry"
+num = 204
+gen = 3

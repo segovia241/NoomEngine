@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://60pi4bt3i8kf"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4nxur"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_ngurf"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_o74un"]
+[ext_resource type="Resource" uid="uid://dat4geo2ajbv8" path="res://data/dex/types/ice.tres" id="4_qhxad"]
+
+[sub_resource type="Resource" id="Resource_ldo6j"]
+script = ExtResource("3_o74un")
+chance = 30
+status = "par"
+
+[resource]
+script = ExtResource("2_ngurf")
+type = ExtResource("4_qhxad")
+category = "Physical"
+base_power = 140
+accuracy = 90
+flags = PackedStringArray("charge", "protect", "mirror", "nosleeptalk", "failinstruct")
+secondaries = Array[ExtResource("3_o74un")]([SubResource("Resource_ldo6j")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 200
+max_move_power = 140
+pending_callbacks = PackedStringArray("onTryMove")
+id = &"freezeshock"
+name = "Freeze Shock"
+num = 553
+gen = 5

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bi1r4kn2plk8j"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_1e4uu"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_thwjk"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_378yc"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="4_66vi8"]
+
+[resource]
+script = ExtResource("2_thwjk")
+type = ExtResource("4_66vi8")
+category = "Special"
+base_power = 70
+priority = 1
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 140
+max_move_power = 120
+pending_callbacks = PackedStringArray("onTry")
+id = &"thunderclap"
+name = "Thunderclap"
+num = 909
+gen = 9

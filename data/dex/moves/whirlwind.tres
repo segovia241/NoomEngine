@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dci8iko2moh5m"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_kli6m"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_v2ljs"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_rw2ki"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_cgkjd"]
+
+[resource]
+script = ExtResource("2_v2ljs")
+type = ExtResource("4_cgkjd")
+accuracy = 0
+always_hits = true
+pp = 20
+priority = -6
+flags = PackedStringArray("reflectable", "mirror", "bypasssub", "allyanim", "metronome", "noassist", "failcopycat", "wind")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+force_switch = true
+z_move_boosts = Dictionary[String, int]({
+"spd": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"whirlwind"
+name = "Whirlwind"
+num = 18
+gen = 1
+extra = {
+"ignoreImmunity": true
+}

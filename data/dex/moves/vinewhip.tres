@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cau4gunlmtcx4"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_is2sn"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_v4p3a"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_b21o1"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_t8wef"]
+
+[resource]
+script = ExtResource("2_v4p3a")
+type = ExtResource("4_t8wef")
+category = "Physical"
+base_power = 45
+pp = 25
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 100
+max_move_power = 100
+pending_callbacks = PackedStringArray()
+id = &"vinewhip"
+name = "Vine Whip"
+num = 22
+gen = 1

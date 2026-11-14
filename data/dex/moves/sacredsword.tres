@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://pv1lqrcfuj1h"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_lv822"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_u0ggr"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_bn5w8"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="4_x7sma"]
+
+[resource]
+script = ExtResource("2_u0ggr")
+type = ExtResource("4_x7sma")
+category = "Physical"
+base_power = 90
+pp = 15
+flags = PackedStringArray("contact", "protect", "mirror", "metronome", "slicing")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 175
+max_move_power = 90
+pending_callbacks = PackedStringArray()
+id = &"sacredsword"
+name = "Sacred Sword"
+num = 533
+gen = 5
+extra = {
+"ignoreDefensive": true,
+"ignoreEvasion": true
+}

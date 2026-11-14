@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://ivobw6a1m0gs"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_153co"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_48s4w"]
+
+[resource]
+script = ExtResource("2_48s4w")
+fling = {
+"basePower": 80.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onImmunity", "onTryHit")
+id = &"safetygoggles"
+name = "Safety Goggles"
+num = 650
+gen = 6

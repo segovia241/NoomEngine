@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c0a5xkhf01ytm"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_e25nc"]
+[ext_resource type="Resource" uid="uid://b6bq6h1vtgscx" path="res://data/dex/abilities/shedskin.tres" id="2_4o0vy"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_aq6l3"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_112nm"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_ets27"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="6_r6ewp"]
+
+[resource]
+script = ExtResource("4_112nm")
+types = Array[ExtResource("5_ets27")]([ExtResource("6_r6ewp")])
+base_stats = Dictionary[String, int]({
+"atk": 35,
+"def": 55,
+"hp": 50,
+"spa": 25,
+"spd": 25,
+"spe": 15
+})
+abilities = Dictionary[String, ExtResource("1_e25nc")]({
+"0": ExtResource("2_4o0vy")
+})
+weight_kg = 10.0
+height_m = 0.6
+color = "White"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+base_species = "Silcoon"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Wurmple"
+evos = PackedStringArray("Beautifly")
+evo_level = 7
+nfe = true
+learnset = Dictionary[StringName, PackedStringArray]({
+&"bugbite": PackedStringArray("7T", "6T", "5T", "4T"),
+&"electroweb": PackedStringArray("7T", "6T", "5T"),
+&"harden": PackedStringArray("7L1", "6L1", "5L1", "4L1", "3L1"),
+&"irondefense": PackedStringArray("7T", "6T", "5T", "4T"),
+&"stringshot": PackedStringArray("4T")
+})
+pending_callbacks = PackedStringArray()
+id = &"silcoon"
+name = "Silcoon"
+num = 266
+gen = 3
+is_nonstandard = "Past"

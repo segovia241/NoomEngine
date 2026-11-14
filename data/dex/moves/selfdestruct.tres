@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://t2y4cfx3fpqv"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_p1msq"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_5uohr"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_3yl5d"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_3m8q4"]
+
+[resource]
+script = ExtResource("2_5uohr")
+type = ExtResource("4_3m8q4")
+category = "Physical"
+base_power = 200
+target = "allAdjacent"
+flags = PackedStringArray("protect", "mirror", "metronome", "noparentalbond")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+selfdestruct = "always"
+z_move_power = 200
+max_move_power = 150
+pending_callbacks = PackedStringArray()
+id = &"selfdestruct"
+name = "Self-Destruct"
+num = 120
+gen = 1

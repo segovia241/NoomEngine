@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ctpe15ih0m1pp"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_u4qef"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_gmkta"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_luq1x"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_byiqs"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="5_6c8vs"]
+
+[sub_resource type="Resource" id="Resource_7phtc"]
+script = ExtResource("2_gmkta")
+duration = 1
+pending_callbacks = PackedStringArray("onHit", "onStart")
+
+[resource]
+script = ExtResource("3_luq1x")
+type = ExtResource("5_6c8vs")
+category = "Special"
+base_power = 150
+priority = -3
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "failmefirst", "nosleeptalk", "noassist", "failcopycat", "failinstruct")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_7phtc")
+z_move_power = 200
+max_move_power = 150
+pending_callbacks = PackedStringArray("onTryMove", "priorityChargeCallback")
+id = &"shelltrap"
+name = "Shell Trap"
+num = 704
+gen = 7
+is_nonstandard = "Past"

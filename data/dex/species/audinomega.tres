@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://du40rki7n4joa"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_hn1l0"]
+[ext_resource type="Resource" uid="uid://bduyi1ypeivcb" path="res://data/dex/abilities/healer.tres" id="2_pk7jd"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_2g50e"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_gisrh"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_ae84c"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="6_pksew"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="7_vosqs"]
+
+[resource]
+script = ExtResource("4_gisrh")
+types = Array[ExtResource("5_ae84c")]([ExtResource("6_pksew"), ExtResource("7_vosqs")])
+base_stats = Dictionary[String, int]({
+"atk": 60,
+"def": 126,
+"hp": 103,
+"spa": 80,
+"spd": 126,
+"spe": 50
+})
+abilities = Dictionary[String, ExtResource("1_hn1l0")]({
+"0": ExtResource("2_pk7jd")
+})
+weight_kg = 32.0
+height_m = 1.5
+color = "White"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Fairy")
+tags = PackedStringArray()
+base_species = "Audino"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Audino"
+battle_only = PackedStringArray("Audino")
+is_mega = true
+required_item = "Audinite"
+required_items = PackedStringArray("Audinite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"audinomega"
+name = "Audino-Mega"
+num = 531
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

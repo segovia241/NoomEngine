@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dqta0ytf60iev"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_qlc7p"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_thius"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_td1tb"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_7yq2t"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="5_4kfjr"]
+
+[sub_resource type="Resource" id="Resource_olle5"]
+script = ExtResource("2_thius")
+no_copy = true
+pending_callbacks = PackedStringArray("onModifyBoost", "onNegateImmunity", "onStart")
+
+[resource]
+script = ExtResource("3_td1tb")
+type = ExtResource("5_4kfjr")
+accuracy = 0
+always_hits = true
+pp = 40
+flags = PackedStringArray("protect", "reflectable", "mirror", "bypasssub", "metronome")
+volatile_status = "miracleeye"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_olle5")
+z_move_boosts = Dictionary[String, int]({
+"spa": 1
+})
+pending_callbacks = PackedStringArray("onTryHit")
+id = &"miracleeye"
+name = "Miracle Eye"
+num = 357
+gen = 4
+is_nonstandard = "Past"
+extra = {
+"ignoreImmunity": true
+}

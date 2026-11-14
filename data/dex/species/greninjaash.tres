@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://m126d345rics"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_t7d8p"]
+[ext_resource type="Resource" uid="uid://bcy5xjmuomqs3" path="res://data/dex/abilities/battlebond.tres" id="2_nswu5"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_k6lro"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_17qof"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_oipx0"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="6_ev4oo"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://data/dex/types/dark.tres" id="7_q2njw"]
+
+[resource]
+script = ExtResource("4_17qof")
+types = Array[ExtResource("5_oipx0")]([ExtResource("6_ev4oo"), ExtResource("7_q2njw")])
+base_stats = Dictionary[String, int]({
+"atk": 145,
+"def": 67,
+"hp": 72,
+"spa": 153,
+"spd": 71,
+"spe": 132
+})
+abilities = Dictionary[String, ExtResource("1_t7d8p")]({
+"0": ExtResource("2_nswu5")
+})
+weight_kg = 40.0
+height_m = 1.5
+color = "Blue"
+gender = "M"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 1.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Greninja"
+forme = "Ash"
+other_formes = PackedStringArray()
+changes_from = "Greninja-Bond"
+battle_only = PackedStringArray("Greninja-Bond")
+required_items = PackedStringArray()
+required_ability = "Battle Bond"
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"greninjaash"
+name = "Greninja-Ash"
+num = 658
+gen = 7
+is_nonstandard = "Past"

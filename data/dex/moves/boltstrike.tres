@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://h1s3ps3bwcsx"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_rjjuh"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_fqhpb"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_e4ie4"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="4_bgkx0"]
+
+[sub_resource type="Resource" id="Resource_2c2i3"]
+script = ExtResource("3_e4ie4")
+chance = 20
+status = "par"
+
+[resource]
+script = ExtResource("2_fqhpb")
+type = ExtResource("4_bgkx0")
+category = "Physical"
+base_power = 130
+accuracy = 85
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_e4ie4")]([SubResource("Resource_2c2i3")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 195
+max_move_power = 140
+pending_callbacks = PackedStringArray()
+id = &"boltstrike"
+name = "Bolt Strike"
+num = 550
+gen = 5

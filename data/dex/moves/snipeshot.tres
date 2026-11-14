@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bjm52mgka4w65"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_hx6tf"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_flx5a"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_lrrne"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="4_6kgxj"]
+
+[resource]
+script = ExtResource("2_flx5a")
+type = ExtResource("4_6kgxj")
+category = "Special"
+base_power = 80
+pp = 15
+flags = PackedStringArray("protect", "mirror", "metronome")
+crit_ratio = 2
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 160
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"snipeshot"
+name = "Snipe Shot"
+num = 745
+gen = 8
+extra = {
+"tracksTarget": true
+}

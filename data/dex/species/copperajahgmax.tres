@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ckfudegt8wb2q"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_vi10p"]
+[ext_resource type="Resource" uid="uid://cpcld7mdks0rb" path="res://data/dex/abilities/sheerforce.tres" id="2_f330p"]
+[ext_resource type="Resource" uid="uid://codif8y51fpd" path="res://data/dex/abilities/heavymetal.tres" id="3_f3py4"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_mksgv"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_8pkqn"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_1y1qh"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="7_eihke"]
+
+[resource]
+script = ExtResource("5_8pkqn")
+types = Array[ExtResource("6_1y1qh")]([ExtResource("7_eihke")])
+base_stats = Dictionary[String, int]({
+"atk": 130,
+"def": 69,
+"hp": 122,
+"spa": 80,
+"spd": 69,
+"spe": 30
+})
+abilities = Dictionary[String, ExtResource("1_vi10p")]({
+"0": ExtResource("2_f330p"),
+"H": ExtResource("3_f3py4")
+})
+height_m = 23.0
+color = "Green"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Field", "Mineral")
+tags = PackedStringArray()
+base_species = "Copperajah"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Copperajah"
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"copperajahgmax"
+name = "Copperajah-Gmax"
+num = 879
+gen = 8
+is_nonstandard = "Past"
+extra = {
+"canHatch": true,
+"placeholderFor": "Copperajah"
+}

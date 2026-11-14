@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c707flc2h61ra"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_p2hmo"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_i2sec"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_f11hy"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_7l33n"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="5_h84rq"]
+
+[sub_resource type="Resource" id="Resource_ddnm5"]
+script = ExtResource("2_i2sec")
+pending_callbacks = PackedStringArray("onSwap", "onSwitchIn")
+
+[resource]
+script = ExtResource("3_f11hy")
+type = ExtResource("5_h84rq")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "self"
+flags = PackedStringArray("snatch", "dance", "heal", "metronome")
+slot_condition = "lunardance"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+selfdestruct = "ifHit"
+condition = SubResource("Resource_ddnm5")
+pending_callbacks = PackedStringArray("onTryHit")
+id = &"lunardance"
+name = "Lunar Dance"
+num = 461
+gen = 4
+extra = {
+"ignoreImmunity": true
+}

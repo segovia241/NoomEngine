@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dpfr8d1g6c7ts"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0e7fi"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_lgvr5"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_p2x1u"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_aw4jn"]
+
+[resource]
+script = ExtResource("2_lgvr5")
+type = ExtResource("4_aw4jn")
+accuracy = 0
+always_hits = true
+target = "allyTeam"
+flags = PackedStringArray("snatch", "sound", "distance", "bypasssub", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_effect = "heal"
+pending_callbacks = PackedStringArray("onHit")
+id = &"healbell"
+name = "Heal Bell"
+num = 215
+gen = 2
+extra = {
+"ignoreImmunity": true
+}

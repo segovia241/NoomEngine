@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://d3vpaiu8arpxc"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_rlser"]
+[ext_resource type="Resource" uid="uid://dlmf213aiyoxm" path="res://data/dex/abilities/rkssystem.tres" id="2_746ra"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_p500o"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_bphkn"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_1dana"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://data/dex/types/poison.tres" id="6_tl0op"]
+
+[resource]
+script = ExtResource("4_bphkn")
+types = Array[ExtResource("5_1dana")]([ExtResource("6_tl0op")])
+base_stats = Dictionary[String, int]({
+"atk": 95,
+"def": 95,
+"hp": 95,
+"spa": 95,
+"spd": 95,
+"spe": 95
+})
+abilities = Dictionary[String, ExtResource("1_rlser")]({
+"0": ExtResource("2_746ra")
+})
+weight_kg = 100.5
+height_m = 2.3
+color = "Gray"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Sub-Legendary")
+base_species = "Silvally"
+forme = "Poison"
+other_formes = PackedStringArray()
+changes_from = "Silvally"
+battle_only = PackedStringArray()
+required_item = "Poison Memory"
+required_items = PackedStringArray("Poison Memory")
+evos = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onTypePriority": 1
+})
+pending_callbacks = PackedStringArray("onType")
+id = &"silvallypoison"
+name = "Silvally-Poison"
+num = 773
+gen = 7
+is_nonstandard = "Past"

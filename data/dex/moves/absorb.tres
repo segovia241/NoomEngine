@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dyumn5cmtyr77"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_1hb8y"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_5gyx2"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_pt7pk"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_df16q"]
+
+[resource]
+script = ExtResource("2_5gyx2")
+type = ExtResource("4_df16q")
+category = "Special"
+base_power = 20
+pp = 25
+flags = PackedStringArray("protect", "mirror", "heal", "metronome")
+drain = PackedInt32Array(1, 2)
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 100
+max_move_power = 90
+pending_callbacks = PackedStringArray()
+id = &"absorb"
+name = "Absorb"
+num = 71
+gen = 1

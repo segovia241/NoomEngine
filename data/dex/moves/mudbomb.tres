@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://jerb1b0svor6"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_gtc25"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_fmodo"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_f7pyi"]
+[ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://data/dex/types/ground.tres" id="4_jf5nm"]
+
+[sub_resource type="Resource" id="Resource_pcyuk"]
+script = ExtResource("3_f7pyi")
+chance = 30
+boosts = Dictionary[String, int]({
+"accuracy": -1
+})
+
+[resource]
+script = ExtResource("2_fmodo")
+type = ExtResource("4_jf5nm")
+category = "Special"
+base_power = 65
+accuracy = 85
+pp = 10
+flags = PackedStringArray("protect", "mirror", "metronome", "bullet")
+secondaries = Array[ExtResource("3_f7pyi")]([SubResource("Resource_pcyuk")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 120
+max_move_power = 120
+pending_callbacks = PackedStringArray()
+id = &"mudbomb"
+name = "Mud Bomb"
+num = 426
+gen = 4
+is_nonstandard = "Past"

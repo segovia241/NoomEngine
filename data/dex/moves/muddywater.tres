@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://urnop8p1puqi"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4a7s3"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_wlmf5"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_y8pui"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="4_oqcu4"]
+
+[sub_resource type="Resource" id="Resource_qxdib"]
+script = ExtResource("3_y8pui")
+chance = 30
+boosts = Dictionary[String, int]({
+"accuracy": -1
+})
+
+[resource]
+script = ExtResource("2_wlmf5")
+type = ExtResource("4_oqcu4")
+category = "Special"
+base_power = 90
+accuracy = 85
+pp = 10
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror", "nonsky", "metronome")
+secondaries = Array[ExtResource("3_y8pui")]([SubResource("Resource_qxdib")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 175
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"muddywater"
+name = "Muddy Water"
+num = 330
+gen = 3

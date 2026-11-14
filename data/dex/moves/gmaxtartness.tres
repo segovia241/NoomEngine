@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bohehn6grhf6"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_w7mqo"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_bmh60"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_7786g"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_mh2di"]
+
+[sub_resource type="Resource" id="Resource_f84aa"]
+script = ExtResource("3_7786g")
+
+[resource]
+script = ExtResource("2_bmh60")
+type = ExtResource("4_mh2di")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+pp = 10
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_f84aa")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+max_pokemon = "Flapple"
+max_move_power = 1
+pending_callbacks = PackedStringArray("self.onHit")
+id = &"gmaxtartness"
+name = "G-Max Tartness"
+num = 1000
+gen = 8
+is_nonstandard = "Gmax"

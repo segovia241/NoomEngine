@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dwvq20x4bj0ax"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_vbwvl"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_6w516"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_ohb6m"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_na8vq"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="5_wnggx"]
+
+[sub_resource type="Resource" id="Resource_tqhna"]
+script = ExtResource("2_6w516")
+duration = 4
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 5,
+&"onResidualSubOrder": 1,
+&"onSideResidualOrder": 26,
+&"onSideResidualSubOrder": 11
+})
+pending_callbacks = PackedStringArray("onResidual", "onSideEnd", "onSideStart")
+
+[sub_resource type="Resource" id="Resource_fxy8b"]
+script = ExtResource("4_na8vq")
+
+[resource]
+script = ExtResource("3_ohb6m")
+type = ExtResource("5_wnggx")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+pp = 10
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_fxy8b")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_tqhna")
+is_max = true
+max_pokemon = "Charizard"
+max_move_power = 1
+pending_callbacks = PackedStringArray("self.onHit")
+id = &"gmaxwildfire"
+name = "G-Max Wildfire"
+num = 1000
+gen = 8
+is_nonstandard = "Gmax"

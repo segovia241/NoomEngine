@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bt3operwskwj5"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_v0car"]
+[ext_resource type="Resource" uid="uid://dxff3xptgpedl" path="res://data/dex/abilities/scrappy.tres" id="2_kq1sy"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_ejijt"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_a4tp6"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_yeeo0"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="6_qy0c2"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="7_8ddv0"]
+
+[resource]
+script = ExtResource("4_a4tp6")
+types = Array[ExtResource("5_yeeo0")]([ExtResource("6_qy0c2"), ExtResource("7_8ddv0")])
+base_stats = Dictionary[String, int]({
+"atk": 136,
+"def": 94,
+"hp": 65,
+"spa": 54,
+"spd": 96,
+"spe": 135
+})
+abilities = Dictionary[String, ExtResource("1_v0car")]({
+"0": ExtResource("2_kq1sy")
+})
+weight_kg = 28.3
+height_m = 1.3
+color = "Brown"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Field", "Human-Like")
+tags = PackedStringArray()
+base_species = "Lopunny"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Lopunny"
+battle_only = PackedStringArray("Lopunny")
+is_mega = true
+required_item = "Lopunnite"
+required_items = PackedStringArray("Lopunnite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"lopunnymega"
+name = "Lopunny-Mega"
+num = 428
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

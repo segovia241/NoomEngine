@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bjcst34otixyx"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_chone"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_hp0s7"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_48fce"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="4_ovwfu"]
+
+[sub_resource type="Resource" id="Resource_r3eij"]
+script = ExtResource("3_48fce")
+chance = 30
+status = "brn"
+
+[resource]
+script = ExtResource("2_hp0s7")
+type = ExtResource("4_ovwfu")
+category = "Special"
+base_power = 80
+pp = 15
+target = "allAdjacent"
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_48fce")]([SubResource("Resource_r3eij")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 160
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"lavaplume"
+name = "Lava Plume"
+num = 436
+gen = 4

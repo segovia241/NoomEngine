@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://c3ypyoqr2ylse"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_x8xew"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_16qq3"]
+
+[resource]
+script = ExtResource("2_16qq3")
+fling = {
+"basePower": 50.0
+}
+item_user = PackedStringArray("Silvally-Fire")
+forced_forme = "Silvally-Fire"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onTakeItem")
+id = &"firememory"
+name = "Fire Memory"
+num = 912
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Fire"
+}

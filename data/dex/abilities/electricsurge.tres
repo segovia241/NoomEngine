@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://xbdkdg8w1q45"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ede20"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_wp4ri"]
+
+[resource]
+script = ExtResource("2_wp4ri")
+rating = 4.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray("onStart")
+id = &"electricsurge"
+name = "Electric Surge"
+num = 226
+gen = 7

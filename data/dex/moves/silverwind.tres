@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dkxhwy0gx0kdd"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_kspgh"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_6tvyr"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_pqaag"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="4_d3mo6"]
+
+[sub_resource type="Resource" id="Resource_kf3dc"]
+script = ExtResource("3_pqaag")
+chance = 10
+self_boosts = Dictionary[String, int]({
+"atk": 1,
+"def": 1,
+"spa": 1,
+"spd": 1,
+"spe": 1
+})
+
+[resource]
+script = ExtResource("2_6tvyr")
+type = ExtResource("4_d3mo6")
+category = "Special"
+base_power = 60
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_pqaag")]([SubResource("Resource_kf3dc")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 120
+max_move_power = 110
+pending_callbacks = PackedStringArray()
+id = &"silverwind"
+name = "Silver Wind"
+num = 318
+gen = 3
+is_nonstandard = "Past"

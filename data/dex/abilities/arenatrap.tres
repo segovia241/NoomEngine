@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://by4pcb3rjqq0o"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_8b37r"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_822lt"]
+
+[resource]
+script = ExtResource("2_822lt")
+rating = 5.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray("onFoeMaybeTrapPokemon", "onFoeTrapPokemon")
+id = &"arenatrap"
+name = "Arena Trap"
+num = 71
+gen = 3

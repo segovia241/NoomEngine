@@ -1,0 +1,99 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c47ofqmknav52"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_42yl4"]
+[ext_resource type="Resource" uid="uid://cgu8k5b265j5x" path="res://data/dex/abilities/chlorophyll.tres" id="2_uyoh7"]
+[ext_resource type="Resource" uid="uid://bfymo4fu0m4b3" path="res://data/dex/abilities/insomnia.tres" id="3_2vfrp"]
+[ext_resource type="Resource" uid="uid://tk7isdb4djh5" path="res://data/dex/abilities/moody.tres" id="4_1d6bj"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_rbi1j"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_c7hqs"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_brwbn"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="8_i2ogi"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="9_ig5dj"]
+
+[resource]
+script = ExtResource("6_c7hqs")
+types = Array[ExtResource("7_brwbn")]([ExtResource("8_i2ogi"), ExtResource("9_ig5dj")])
+base_stats = Dictionary[String, int]({
+"atk": 108,
+"def": 65,
+"hp": 65,
+"spa": 108,
+"spd": 65,
+"spe": 75
+})
+abilities = Dictionary[String, ExtResource("1_42yl4")]({
+"0": ExtResource("2_uyoh7"),
+"1": ExtResource("3_2vfrp"),
+"H": ExtResource("4_1d6bj")
+})
+weight_kg = 15.0
+height_m = 0.9
+color = "Green"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Grass")
+tags = PackedStringArray()
+base_species = "Scovillain"
+other_formes = PackedStringArray("Scovillain-Mega")
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Capsakid"
+evos = PackedStringArray()
+evo_type = "useItem"
+evo_item = "Fire Stone"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"bite": PackedStringArray("9L4"),
+&"bulletseed": PackedStringArray("9M", "9L21"),
+&"burningjealousy": PackedStringArray("9M"),
+&"crunch": PackedStringArray("9M", "9L38"),
+&"endeavor": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"fireblast": PackedStringArray("9M"),
+&"firefang": PackedStringArray("9M", "9L1"),
+&"flamethrower": PackedStringArray("9M", "9L0"),
+&"gigadrain": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"grassyglide": PackedStringArray("9M"),
+&"grassyterrain": PackedStringArray("9M"),
+&"growth": PackedStringArray("9L10"),
+&"headbutt": PackedStringArray("9L24"),
+&"helpinghand": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"lashout": PackedStringArray("9M"),
+&"leafage": PackedStringArray("9L1"),
+&"leafstorm": PackedStringArray("9M"),
+&"leer": PackedStringArray("9L1"),
+&"magicalleaf": PackedStringArray("9M"),
+&"overheat": PackedStringArray("9M", "9L48"),
+&"protect": PackedStringArray("9M"),
+&"razorleaf": PackedStringArray("9L13"),
+&"rest": PackedStringArray("9M"),
+&"sandstorm": PackedStringArray("9M"),
+&"scaryface": PackedStringArray("9M"),
+&"seedbomb": PackedStringArray("9M", "9L44"),
+&"sleeptalk": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M", "9L48"),
+&"spicyextract": PackedStringArray("9L0"),
+&"stompingtantrum": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M", "9L17"),
+&"superfang": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"temperflare": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"willowisp": PackedStringArray("9M"),
+&"worryseed": PackedStringArray("9L33"),
+&"zenheadbutt": PackedStringArray("9M", "9L28")
+})
+pending_callbacks = PackedStringArray()
+id = &"scovillain"
+name = "Scovillain"
+num = 952
+gen = 9

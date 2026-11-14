@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://brt1el6m8ceap"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_7b1fs"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_ytmfv"]
+
+[resource]
+script = ExtResource("2_ytmfv")
+rating = 3.0
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap")
+pending_callbacks = PackedStringArray("onAfterTerastallization")
+id = &"teraformzero"
+name = "Teraform Zero"
+num = 309
+gen = 9

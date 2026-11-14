@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://kf3x5b71cm6u"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_wv5o0"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_xqrne"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_eqc32"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_skgya"]
+
+[resource]
+script = ExtResource("2_xqrne")
+type = ExtResource("4_skgya")
+category = "Physical"
+base_power = 120
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 185
+max_move_power = 95
+pending_callbacks = PackedStringArray("onModifyType")
+id = &"multiattack"
+name = "Multi-Attack"
+num = 718
+gen = 7
+is_nonstandard = "Past"

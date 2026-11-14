@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b6avij6mb7x78"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_8uudc"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_a3pal"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_0ivc8"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="4_oyhby"]
+
+[resource]
+script = ExtResource("2_a3pal")
+type = ExtResource("4_oyhby")
+accuracy = 0
+always_hits = true
+pp = 20
+target = "adjacentAlly"
+flags = PackedStringArray("bypasssub", "metronome")
+boosts = Dictionary[String, int]({
+"spd": 1
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spd": 2
+})
+pending_callbacks = PackedStringArray()
+id = &"aromaticmist"
+name = "Aromatic Mist"
+num = 597
+gen = 6
+extra = {
+"ignoreImmunity": true
+}

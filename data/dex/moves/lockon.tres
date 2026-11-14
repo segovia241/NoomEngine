@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bfjsbvb51tu7l"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_nwfux"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_2x3mn"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_lupfh"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_fxud2"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_kkiqx"]
+
+[sub_resource type="Resource" id="Resource_3uosk"]
+script = ExtResource("2_2x3mn")
+duration = 2
+no_copy = true
+event_priorities = Dictionary[StringName, int]({
+&"onSourceInvulnerabilityPriority": 1
+})
+pending_callbacks = PackedStringArray("onSourceAccuracy", "onSourceInvulnerability")
+
+[resource]
+script = ExtResource("3_lupfh")
+type = ExtResource("5_kkiqx")
+accuracy = 0
+always_hits = true
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_3uosk")
+z_move_boosts = Dictionary[String, int]({
+"spe": 1
+})
+pending_callbacks = PackedStringArray("onHit", "onTryHit")
+id = &"lockon"
+name = "Lock-On"
+num = 199
+gen = 2
+extra = {
+"ignoreImmunity": true
+}

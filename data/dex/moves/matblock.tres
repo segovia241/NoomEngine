@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bp5lihki074sh"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_fhknb"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_5w64q"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_x38xf"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_guf3e"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="5_vfd50"]
+
+[sub_resource type="Resource" id="Resource_sfwlj"]
+script = ExtResource("2_5w64q")
+duration = 1
+event_priorities = Dictionary[StringName, int]({
+&"onTryHitPriority": 3
+})
+pending_callbacks = PackedStringArray("onSideStart", "onTryHit")
+
+[resource]
+script = ExtResource("3_x38xf")
+type = ExtResource("5_vfd50")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "allySide"
+flags = PackedStringArray("snatch", "nonsky", "noassist", "failcopycat")
+side_condition = "matblock"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_sfwlj")
+z_move_boosts = Dictionary[String, int]({
+"def": 1
+})
+pending_callbacks = PackedStringArray("onTry")
+id = &"matblock"
+name = "Mat Block"
+num = 561
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"ignoreImmunity": true,
+"stallingMove": true
+}

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cbbemlld5gjyf"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_k7cfb"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_sfbj0"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_gkbb3"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_rkf1e"]
+
+[resource]
+script = ExtResource("2_sfbj0")
+type = ExtResource("4_rkf1e")
+accuracy = 0
+always_hits = true
+pp = 1
+no_pp_boosts = true
+flags = PackedStringArray("bypasssub", "allyanim", "failencore", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct", "nosketch")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"atk": 1,
+"def": 1,
+"spa": 1,
+"spd": 1,
+"spe": 1
+})
+pending_callbacks = PackedStringArray("onHit")
+id = &"sketch"
+name = "Sketch"
+num = 166
+gen = 2
+extra = {
+"ignoreImmunity": true
+}

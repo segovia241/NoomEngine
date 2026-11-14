@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://buks4l3uxoe16"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_jnmjp"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_dns3l"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="3_jbglg"]
+
+[sub_resource type="Resource" id="Resource_ytpbr"]
+script = ExtResource("2_dns3l")
+duration = 2
+pending_callbacks = PackedStringArray("onSourceAccuracy")
+
+[resource]
+script = ExtResource("3_jbglg")
+is_berry = true
+fling = {
+"basePower": 10.0
+}
+natural_gift_power = 100
+natural_gift_type = "Rock"
+item_user = PackedStringArray()
+condition = SubResource("Resource_ytpbr")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onEat", "onResidual")
+id = &"micleberry"
+name = "Micle Berry"
+num = 209
+gen = 4

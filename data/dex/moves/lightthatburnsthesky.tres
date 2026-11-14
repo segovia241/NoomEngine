@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://d8an0fk6xg20"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_gpn8c"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_yp5wf"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_s2t06"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="4_lpb46"]
+
+[resource]
+script = ExtResource("2_yp5wf")
+type = ExtResource("4_lpb46")
+category = "Special"
+base_power = 200
+accuracy = 0
+always_hits = true
+pp = 1
+no_pp_boosts = true
+flags = PackedStringArray()
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_z = true
+z_crystal = "ultranecroziumz"
+max_move_power = 1
+pending_callbacks = PackedStringArray("onModifyMove")
+id = &"lightthatburnsthesky"
+name = "Light That Burns the Sky"
+num = 723
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"ignoreAbility": true
+}

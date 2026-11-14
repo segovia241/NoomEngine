@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BattleNature" format=3 uid="uid://b0b566gyt03ki"]
+
+[ext_resource type="Script" uid="uid://cr0djrhcr8bt4" path="res://addons/nova_battle/data/battle_nature.gd" id="1_b0hdt"]
+
+[resource]
+script = ExtResource("1_b0hdt")
+id = &"serious"
+name = "Serious"

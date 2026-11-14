@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b45q6rsdy8m7l"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_x0uf1"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_8ri5b"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_xa5dm"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_ehnsi"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="5_vgjpc"]
+
+[sub_resource type="Resource" id="Resource_f00mq"]
+script = ExtResource("2_8ri5b")
+duration = 2
+pending_callbacks = PackedStringArray("onInvulnerability", "onSourceBasePower")
+
+[sub_resource type="Resource" id="Resource_r0u3b"]
+script = ExtResource("4_ehnsi")
+chance = 30
+status = "par"
+
+[resource]
+script = ExtResource("3_xa5dm")
+type = ExtResource("5_vgjpc")
+category = "Physical"
+base_power = 85
+accuracy = 85
+target = "any"
+flags = PackedStringArray("contact", "charge", "protect", "mirror", "gravity", "distance", "metronome", "nosleeptalk", "noassist", "failinstruct")
+secondaries = Array[ExtResource("4_ehnsi")]([SubResource("Resource_r0u3b")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_f00mq")
+z_move_power = 160
+max_move_power = 130
+pending_callbacks = PackedStringArray("onTryMove")
+id = &"bounce"
+name = "Bounce"
+num = 340
+gen = 3

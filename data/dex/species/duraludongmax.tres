@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://da4gpaubto1rm"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_e51iy"]
+[ext_resource type="Resource" uid="uid://580rqs4hardr" path="res://data/dex/abilities/lightmetal.tres" id="2_lfdw3"]
+[ext_resource type="Resource" uid="uid://codif8y51fpd" path="res://data/dex/abilities/heavymetal.tres" id="3_jhs8x"]
+[ext_resource type="Resource" uid="uid://lm52ph28hadr" path="res://data/dex/abilities/stalwart.tres" id="4_kkql0"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_y4tmw"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_syipg"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_ota45"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="8_nly1c"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="9_3syi5"]
+
+[resource]
+script = ExtResource("6_syipg")
+types = Array[ExtResource("7_ota45")]([ExtResource("8_nly1c"), ExtResource("9_3syi5")])
+base_stats = Dictionary[String, int]({
+"atk": 95,
+"def": 115,
+"hp": 70,
+"spa": 120,
+"spd": 50,
+"spe": 85
+})
+abilities = Dictionary[String, ExtResource("1_e51iy")]({
+"0": ExtResource("2_lfdw3"),
+"1": ExtResource("3_jhs8x"),
+"H": ExtResource("4_kkql0")
+})
+height_m = 43.0
+color = "White"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Mineral", "Dragon")
+tags = PackedStringArray()
+base_species = "Duraludon"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Duraludon"
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"duraludongmax"
+name = "Duraludon-Gmax"
+num = 884
+gen = 8
+is_nonstandard = "Past"
+extra = {
+"canHatch": true,
+"placeholderFor": "Duraludon"
+}

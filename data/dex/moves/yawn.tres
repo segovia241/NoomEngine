@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bnfo7sqkwk6dc"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_dgkje"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_rlt4h"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_v47cd"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_bvcjk"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_imjxe"]
+
+[sub_resource type="Resource" id="Resource_c7tx4"]
+script = ExtResource("2_rlt4h")
+duration = 2
+no_copy = true
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 23
+})
+pending_callbacks = PackedStringArray("onEnd", "onStart")
+
+[resource]
+script = ExtResource("3_v47cd")
+type = ExtResource("5_imjxe")
+accuracy = 0
+always_hits = true
+pp = 10
+flags = PackedStringArray("protect", "reflectable", "mirror", "metronome")
+volatile_status = "yawn"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_c7tx4")
+z_move_boosts = Dictionary[String, int]({
+"spe": 1
+})
+pending_callbacks = PackedStringArray("onTryHit")
+id = &"yawn"
+name = "Yawn"
+num = 281
+gen = 3
+extra = {
+"ignoreImmunity": true
+}

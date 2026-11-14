@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://m5c37ekolq0p"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_gwryt"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_1port"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_jmo7o"]
+[ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://data/dex/types/ground.tres" id="4_bg173"]
+
+[sub_resource type="Resource" id="Resource_a6chg"]
+script = ExtResource("3_jmo7o")
+chance = 10
+boosts = Dictionary[String, int]({
+"spd": -1
+})
+
+[resource]
+script = ExtResource("2_1port")
+type = ExtResource("4_bg173")
+category = "Special"
+base_power = 90
+pp = 10
+flags = PackedStringArray("protect", "mirror", "nonsky", "metronome")
+secondaries = Array[ExtResource("3_jmo7o")]([SubResource("Resource_a6chg")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 175
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"earthpower"
+name = "Earth Power"
+num = 414
+gen = 4

@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://djfdysgwtq3hu"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_r6k1k"]
+[ext_resource type="Resource" uid="uid://dshpva6gqd8a2" path="res://data/dex/abilities/runaway.tres" id="2_2lbgu"]
+[ext_resource type="Resource" uid="uid://cw5ji4l5wkyvq" path="res://data/dex/abilities/adaptability.tres" id="3_3ow4s"]
+[ext_resource type="Resource" uid="uid://c4a3b12hleinj" path="res://data/dex/abilities/anticipation.tres" id="4_kgfw5"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_5872g"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_lk4a5"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_ile2r"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="8_ntex4"]
+
+[resource]
+script = ExtResource("6_lk4a5")
+types = Array[ExtResource("7_ile2r")]([ExtResource("8_ntex4")])
+base_stats = Dictionary[String, int]({
+"atk": 55,
+"def": 50,
+"hp": 55,
+"spa": 45,
+"spd": 65,
+"spe": 55
+})
+abilities = Dictionary[String, ExtResource("1_r6k1k")]({
+"0": ExtResource("2_2lbgu"),
+"1": ExtResource("3_3ow4s"),
+"H": ExtResource("4_kgfw5")
+})
+height_m = 18.0
+color = "Brown"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Eevee"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Eevee"
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"eeveegmax"
+name = "Eevee-Gmax"
+num = 133
+gen = 8
+is_nonstandard = "Past"
+extra = {
+"canHatch": true,
+"placeholderFor": "Eevee"
+}

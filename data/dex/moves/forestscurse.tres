@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dx36ars6pwuuu"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ycyya"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_fywiv"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_ic2rp"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_gcvf4"]
+
+[resource]
+script = ExtResource("2_fywiv")
+type = ExtResource("4_gcvf4")
+pp = 20
+flags = PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"atk": 1,
+"def": 1,
+"spa": 1,
+"spd": 1,
+"spe": 1
+})
+pending_callbacks = PackedStringArray("onHit")
+id = &"forestscurse"
+name = "Forest's Curse"
+num = 571
+gen = 6
+extra = {
+"ignoreImmunity": true
+}

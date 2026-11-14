@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://cwnd0b0iicwv2"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_jo20k"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_0p65v"]
+
+[resource]
+script = ExtResource("2_0p65v")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onSourceModifyAccuracyPriority": -2
+})
+pending_callbacks = PackedStringArray("onSourceModifyAccuracy")
+id = &"zoomlens"
+name = "Zoom Lens"
+num = 276
+gen = 4

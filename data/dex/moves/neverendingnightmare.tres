@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dlfx3lhsms4q8"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0paxa"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_f0p2q"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_qi2rq"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="4_jd53n"]
+
+[resource]
+script = ExtResource("2_f0p2q")
+type = ExtResource("4_jd53n")
+category = "Physical"
+base_power = 1
+accuracy = 0
+always_hits = true
+pp = 1
+no_pp_boosts = true
+flags = PackedStringArray()
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_z = true
+z_crystal = "ghostiumz"
+max_move_power = 1
+pending_callbacks = PackedStringArray()
+id = &"neverendingnightmare"
+name = "Never-Ending Nightmare"
+num = 636
+gen = 7
+is_nonstandard = "Past"

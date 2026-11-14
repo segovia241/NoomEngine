@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://ykv1txc5dlrd"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_omlka"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_se0oq"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="3_a6276"]
+
+[sub_resource type="Resource" id="Resource_fhxi1"]
+script = ExtResource("2_se0oq")
+no_copy = true
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 5,
+&"onModifyDefPriority": 6,
+&"onModifySpAPriority": 5,
+&"onModifySpDPriority": 6
+})
+pending_callbacks = PackedStringArray("onEnd", "onModifyAtk", "onModifyDef", "onModifySpA", "onModifySpD", "onModifySpe", "onStart")
+
+[resource]
+script = ExtResource("3_a6276")
+rating = 3.0
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "notransform")
+condition = SubResource("Resource_fhxi1")
+event_priorities = Dictionary[StringName, int]({
+&"onSwitchInPriority": -2
+})
+pending_callbacks = PackedStringArray("onEnd", "onStart", "onTerrainChange")
+id = &"quarkdrive"
+name = "Quark Drive"
+num = 282
+gen = 9

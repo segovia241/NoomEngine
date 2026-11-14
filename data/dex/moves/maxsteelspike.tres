@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://db86fg7pher8a"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ofvpn"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_l0yhp"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_hnqs2"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="4_jdb35"]
+
+[sub_resource type="Resource" id="Resource_it4gr"]
+script = ExtResource("3_hnqs2")
+
+[resource]
+script = ExtResource("2_l0yhp")
+type = ExtResource("4_jdb35")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+pp = 10
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_it4gr")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+max_move_power = 1
+pending_callbacks = PackedStringArray("self.onHit")
+id = &"maxsteelspike"
+name = "Max Steelspike"
+num = 774
+gen = 8
+is_nonstandard = "Past"

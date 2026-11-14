@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bke4c0ms55r0q"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_x1c2h"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_sqpob"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_68h58"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="4_36bo0"]
+
+[sub_resource type="Resource" id="Resource_fjk4f"]
+script = ExtResource("3_68h58")
+chance = 30
+volatile_status = "flinch"
+
+[resource]
+script = ExtResource("2_sqpob")
+type = ExtResource("4_36bo0")
+category = "Physical"
+base_power = 80
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_68h58")]([SubResource("Resource_fjk4f")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 160
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"zingzap"
+name = "Zing Zap"
+num = 716
+gen = 7

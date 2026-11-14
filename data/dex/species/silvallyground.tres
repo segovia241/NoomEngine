@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cj1lyi4wfx3fi"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_qn7wm"]
+[ext_resource type="Resource" uid="uid://dlmf213aiyoxm" path="res://data/dex/abilities/rkssystem.tres" id="2_jy4so"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_0v73m"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_3j5ao"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_jdxux"]
+[ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://data/dex/types/ground.tres" id="6_vlc2g"]
+
+[resource]
+script = ExtResource("4_3j5ao")
+types = Array[ExtResource("5_jdxux")]([ExtResource("6_vlc2g")])
+base_stats = Dictionary[String, int]({
+"atk": 95,
+"def": 95,
+"hp": 95,
+"spa": 95,
+"spd": 95,
+"spe": 95
+})
+abilities = Dictionary[String, ExtResource("1_qn7wm")]({
+"0": ExtResource("2_jy4so")
+})
+weight_kg = 100.5
+height_m = 2.3
+color = "Gray"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Sub-Legendary")
+base_species = "Silvally"
+forme = "Ground"
+other_formes = PackedStringArray()
+changes_from = "Silvally"
+battle_only = PackedStringArray()
+required_item = "Ground Memory"
+required_items = PackedStringArray("Ground Memory")
+evos = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onTypePriority": 1
+})
+pending_callbacks = PackedStringArray("onType")
+id = &"silvallyground"
+name = "Silvally-Ground"
+num = 773
+gen = 7
+is_nonstandard = "Past"

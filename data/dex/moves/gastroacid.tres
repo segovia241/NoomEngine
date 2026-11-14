@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://6hie1wmtuvky"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_r5ffe"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_0hi1m"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_awc2h"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_2qsxq"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://data/dex/types/poison.tres" id="5_64at6"]
+
+[sub_resource type="Resource" id="Resource_tceb1"]
+script = ExtResource("2_0hi1m")
+pending_callbacks = PackedStringArray("onCopy", "onStart")
+
+[resource]
+script = ExtResource("3_awc2h")
+type = ExtResource("5_64at6")
+pp = 10
+flags = PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome")
+volatile_status = "gastroacid"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_tceb1")
+z_move_boosts = Dictionary[String, int]({
+"spe": 1
+})
+pending_callbacks = PackedStringArray("onTryHit")
+id = &"gastroacid"
+name = "Gastro Acid"
+num = 380
+gen = 4
+extra = {
+"ignoreImmunity": true
+}

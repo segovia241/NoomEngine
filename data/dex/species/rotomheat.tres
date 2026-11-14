@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bkf17701cy7hj"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_53h0d"]
+[ext_resource type="Resource" uid="uid://dn63nmjgcqnlq" path="res://data/dex/abilities/levitate.tres" id="2_bjew0"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_jcb7u"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_uv312"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_fux2u"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="6_2jict"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="7_ou4ly"]
+
+[resource]
+script = ExtResource("4_uv312")
+types = Array[ExtResource("5_fux2u")]([ExtResource("6_2jict"), ExtResource("7_ou4ly")])
+base_stats = Dictionary[String, int]({
+"atk": 65,
+"def": 107,
+"hp": 50,
+"spa": 105,
+"spd": 107,
+"spe": 86
+})
+abilities = Dictionary[String, ExtResource("1_53h0d")]({
+"0": ExtResource("2_bjew0")
+})
+weight_kg = 0.3
+height_m = 0.3
+color = "Red"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Amorphous")
+tags = PackedStringArray()
+base_species = "Rotom"
+forme = "Heat"
+other_formes = PackedStringArray()
+changes_from = "Rotom"
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"overheat": PackedStringArray("9R", "8R", "7R", "6R", "5R", "4R")
+})
+pending_callbacks = PackedStringArray()
+id = &"rotomheat"
+name = "Rotom-Heat"
+num = 479
+gen = 4
+extra = {
+"canHatch": true
+}

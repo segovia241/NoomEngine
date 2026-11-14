@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://cdwhvqaouswla"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4h67q"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_7awfq"]
+
+[resource]
+script = ExtResource("2_7awfq")
+rating = 3.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onAllyBasePowerPriority": 22
+})
+pending_callbacks = PackedStringArray("onAllyBasePower")
+id = &"steelyspirit"
+name = "Steely Spirit"
+num = 252
+gen = 8

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cts06yoos3exj"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_h211m"]
+[ext_resource type="Resource" uid="uid://qsi1e770le71" path="res://data/dex/abilities/toughclaws.tres" id="2_no87w"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_nsuyv"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_rvurx"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_4q7sb"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="6_hlite"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="7_gcy5q"]
+
+[resource]
+script = ExtResource("4_rvurx")
+types = Array[ExtResource("5_4q7sb")]([ExtResource("6_hlite"), ExtResource("7_gcy5q")])
+base_stats = Dictionary[String, int]({
+"atk": 150,
+"def": 175,
+"hp": 75,
+"spa": 70,
+"spd": 120,
+"spe": 40
+})
+abilities = Dictionary[String, ExtResource("1_h211m")]({
+"0": ExtResource("2_no87w")
+})
+weight_kg = 148.0
+height_m = 2.3
+color = "Gray"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Bug", "Water 3")
+tags = PackedStringArray()
+base_species = "Golisopod"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Golisopod"
+battle_only = PackedStringArray("Golisopod")
+is_mega = true
+required_item = "Golisopite"
+required_items = PackedStringArray("Golisopite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"golisopodmega"
+name = "Golisopod-Mega"
+num = 768
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"canHatch": true
+}

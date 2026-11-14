@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://cqfxfrl5fiu4j"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_14g7p"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_82qth"]
+
+[resource]
+script = ExtResource("2_82qth")
+rating = 1.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onSwitchInPriority": 1
+})
+pending_callbacks = PackedStringArray("onEnd", "onFoeTryEatItem", "onStart")
+id = &"unnerve"
+name = "Unnerve"
+num = 127
+gen = 5

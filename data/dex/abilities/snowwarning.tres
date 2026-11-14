@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://do1iwp5vogv0r"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_cb4v3"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_6kx7a"]
+
+[resource]
+script = ExtResource("2_6kx7a")
+rating = 4.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray("onStart")
+id = &"snowwarning"
+name = "Snow Warning"
+num = 117
+gen = 4

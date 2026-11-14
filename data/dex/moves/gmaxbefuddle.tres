@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cpsba1gcqpfxi"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ctdpx"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_wfik4"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_v14nq"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="4_kqk1o"]
+
+[sub_resource type="Resource" id="Resource_fbs02"]
+script = ExtResource("3_v14nq")
+
+[resource]
+script = ExtResource("2_wfik4")
+type = ExtResource("4_kqk1o")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_fbs02")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+max_pokemon = "Butterfree"
+max_move_power = 1
+pending_callbacks = PackedStringArray("self.onHit")
+id = &"gmaxbefuddle"
+name = "G-Max Befuddle"
+num = 1000
+gen = 8
+is_nonstandard = "Gmax"

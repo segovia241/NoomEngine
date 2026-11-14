@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bnjmihiawdtov"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_52j2p"]
+[ext_resource type="Resource" uid="uid://dghvkq07avlq3" path="res://data/dex/abilities/baddreams.tres" id="2_pxjrt"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_kbhbh"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_lblhf"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_dapuj"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://data/dex/types/dark.tres" id="6_aw33a"]
+
+[resource]
+script = ExtResource("4_lblhf")
+types = Array[ExtResource("5_dapuj")]([ExtResource("6_aw33a")])
+base_stats = Dictionary[String, int]({
+"atk": 120,
+"def": 130,
+"hp": 70,
+"spa": 165,
+"spd": 130,
+"spe": 85
+})
+abilities = Dictionary[String, ExtResource("1_52j2p")]({
+"0": ExtResource("2_pxjrt")
+})
+weight_kg = 240.0
+height_m = 3.0
+color = "Black"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Mythical")
+base_species = "Darkrai"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Darkrai"
+battle_only = PackedStringArray("Darkrai")
+is_mega = true
+required_item = "Darkranite"
+required_items = PackedStringArray("Darkranite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"darkraimega"
+name = "Darkrai-Mega"
+num = 491
+gen = 9
+is_nonstandard = "Future"

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://j3xdvdqqnkp4"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_02p2u"]
+[ext_resource type="Resource" uid="uid://dhwv2ulsytbh" path="res://data/dex/abilities/hugepower.tres" id="2_v6imb"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_gahn4"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_otmb7"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_1sjyx"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="6_hfg8e"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="7_8el33"]
+
+[resource]
+script = ExtResource("4_otmb7")
+types = Array[ExtResource("5_1sjyx")]([ExtResource("6_hfg8e"), ExtResource("7_8el33")])
+base_stats = Dictionary[String, int]({
+"atk": 105,
+"def": 125,
+"hp": 50,
+"spa": 55,
+"spd": 95,
+"spe": 50
+})
+abilities = Dictionary[String, ExtResource("1_02p2u")]({
+"0": ExtResource("2_v6imb")
+})
+weight_kg = 23.5
+height_m = 1.0
+color = "Black"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Field", "Fairy")
+tags = PackedStringArray()
+base_species = "Mawile"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Mawile"
+battle_only = PackedStringArray("Mawile")
+is_mega = true
+required_item = "Mawilite"
+required_items = PackedStringArray("Mawilite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"mawilemega"
+name = "Mawile-Mega"
+num = 303
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

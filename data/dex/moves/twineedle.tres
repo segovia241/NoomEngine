@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bm3ebbgv0r4a4"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_sk6bw"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_ffofo"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_bb5an"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="4_rpwx5"]
+
+[sub_resource type="Resource" id="Resource_yjbma"]
+script = ExtResource("3_bb5an")
+chance = 20
+status = "psn"
+
+[resource]
+script = ExtResource("2_ffofo")
+type = ExtResource("4_rpwx5")
+category = "Physical"
+base_power = 25
+pp = 20
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_bb5an")]([SubResource("Resource_yjbma")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array(2, 2)
+z_move_power = 100
+max_move_power = 100
+pending_callbacks = PackedStringArray()
+id = &"twineedle"
+name = "Twineedle"
+num = 41
+gen = 1
+is_nonstandard = "Past"

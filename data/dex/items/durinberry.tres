@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://cm7djgcjs7k1u"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_607yk"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_sl4bn"]
+
+[resource]
+script = ExtResource("2_sl4bn")
+is_berry = true
+fling = {
+"basePower": 10.0
+}
+natural_gift_power = 100
+natural_gift_type = "Water"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onEat": false
+})
+pending_callbacks = PackedStringArray()
+id = &"durinberry"
+name = "Durin Berry"
+num = 182
+gen = 3
+is_nonstandard = "Past"

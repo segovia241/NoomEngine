@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://c1o42hc47sjy2"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_1lth3"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_mshy2"]
+
+[resource]
+script = ExtResource("2_mshy2")
+fling = {
+"basePower": 30.0,
+"status": "par"
+}
+item_user = PackedStringArray("Pikachu", "Pikachu-Cosplay", "Pikachu-Rock-Star", "Pikachu-Belle", "Pikachu-Pop-Star", "Pikachu-PhD", "Pikachu-Libre", "Pikachu-Original", "Pikachu-Hoenn", "Pikachu-Sinnoh", "Pikachu-Unova", "Pikachu-Kalos", "Pikachu-Alola", "Pikachu-Partner", "Pikachu-Starter", "Pikachu-World")
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 1,
+&"onModifySpAPriority": 1
+})
+pending_callbacks = PackedStringArray("onModifyAtk", "onModifySpA")
+id = &"lightball"
+name = "Light Ball"
+num = 236
+gen = 2

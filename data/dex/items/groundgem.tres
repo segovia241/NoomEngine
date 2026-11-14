@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://crq8klk2ykv7t"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_2sodx"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_0r5q6"]
+
+[resource]
+script = ExtResource("2_0r5q6")
+is_gem = true
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onSourceTryPrimaryHit")
+id = &"groundgem"
+name = "Ground Gem"
+num = 555
+gen = 5
+is_nonstandard = "Past"

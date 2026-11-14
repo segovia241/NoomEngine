@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c0jypcn70ruj4"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_61wpf"]
+[ext_resource type="Resource" uid="uid://b3yi2c2p220ly" path="res://data/dex/abilities/parentalbond.tres" id="2_u53at"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_bwt12"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_0swm1"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_0b1vi"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="6_vqqrj"]
+
+[resource]
+script = ExtResource("4_0swm1")
+types = Array[ExtResource("5_0b1vi")]([ExtResource("6_vqqrj")])
+base_stats = Dictionary[String, int]({
+"atk": 125,
+"def": 100,
+"hp": 105,
+"spa": 60,
+"spd": 100,
+"spe": 100
+})
+abilities = Dictionary[String, ExtResource("1_61wpf")]({
+"0": ExtResource("2_u53at")
+})
+weight_kg = 100.0
+height_m = 2.2
+color = "Brown"
+gender = "F"
+gender_ratio = Dictionary[String, float]({
+"F": 1.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Monster")
+tags = PackedStringArray()
+base_species = "Kangaskhan"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Kangaskhan"
+battle_only = PackedStringArray("Kangaskhan")
+is_mega = true
+required_item = "Kangaskhanite"
+required_items = PackedStringArray("Kangaskhanite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"kangaskhanmega"
+name = "Kangaskhan-Mega"
+num = 115
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

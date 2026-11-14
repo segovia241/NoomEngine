@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bbrai3n8er8ic"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_y5rn1"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_806ns"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_11lqf"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="4_h6nya"]
+
+[sub_resource type="Resource" id="Resource_1370p"]
+script = ExtResource("3_11lqf")
+volatile_status = "mustrecharge"
+
+[resource]
+script = ExtResource("2_806ns")
+type = ExtResource("4_h6nya")
+category = "Special"
+base_power = 150
+accuracy = 90
+flags = PackedStringArray("recharge", "protect", "mirror", "metronome")
+self_effect = SubResource("Resource_1370p")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 200
+max_move_power = 150
+pending_callbacks = PackedStringArray()
+id = &"blastburn"
+name = "Blast Burn"
+num = 307
+gen = 3

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bb623r12hfw5j"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_nt24g"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_l5haf"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_lrd7u"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_m5t2h"]
+[ext_resource type="Resource" uid="uid://dat4geo2ajbv8" path="res://data/dex/types/ice.tres" id="5_ubhrk"]
+
+[sub_resource type="Resource" id="Resource_73ybx"]
+script = ExtResource("2_l5haf")
+duration = 5
+event_priorities = Dictionary[StringName, int]({
+&"onSideResidualOrder": 26,
+&"onSideResidualSubOrder": 10
+})
+pending_callbacks = PackedStringArray("durationCallback", "onAnyModifyDamage", "onSideEnd", "onSideStart")
+
+[resource]
+script = ExtResource("3_lrd7u")
+type = ExtResource("5_ubhrk")
+accuracy = 0
+always_hits = true
+pp = 20
+target = "allySide"
+flags = PackedStringArray("snatch", "metronome")
+side_condition = "auroraveil"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_73ybx")
+z_move_boosts = Dictionary[String, int]({
+"spe": 1
+})
+pending_callbacks = PackedStringArray("onTry")
+id = &"auroraveil"
+name = "Aurora Veil"
+num = 694
+gen = 7
+extra = {
+"ignoreImmunity": true
+}

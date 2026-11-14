@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://byif0ghna2sid"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_w6qtk"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_crg7e"]
+
+[resource]
+script = ExtResource("2_crg7e")
+rating = -1.0
+flags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onFractionalPriority": -0.1
+})
+pending_callbacks = PackedStringArray()
+id = &"stall"
+name = "Stall"
+num = 100
+gen = 4

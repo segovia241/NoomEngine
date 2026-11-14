@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://4yag8v1ype31"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_r50o0"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_ko0ec"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_s3s38"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="4_d1tdb"]
+
+[sub_resource type="Resource" id="Resource_ktgi4"]
+script = ExtResource("3_s3s38")
+chance = 70
+self_boosts = Dictionary[String, int]({
+"spa": 1
+})
+
+[resource]
+script = ExtResource("2_ko0ec")
+type = ExtResource("4_d1tdb")
+category = "Special"
+base_power = 50
+accuracy = 90
+pp = 10
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_s3s38")]([SubResource("Resource_ktgi4")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 100
+max_move_power = 100
+pending_callbacks = PackedStringArray()
+id = &"chargebeam"
+name = "Charge Beam"
+num = 451
+gen = 4

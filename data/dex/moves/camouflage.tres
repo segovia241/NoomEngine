@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c62ns3pmp3k7u"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_pcsko"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_sco48"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_3gevt"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_p2wkh"]
+
+[resource]
+script = ExtResource("2_sco48")
+type = ExtResource("4_p2wkh")
+accuracy = 0
+always_hits = true
+pp = 20
+target = "self"
+flags = PackedStringArray("snatch", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"evasion": 1
+})
+pending_callbacks = PackedStringArray("onHit")
+id = &"camouflage"
+name = "Camouflage"
+num = 293
+gen = 3
+is_nonstandard = "Past"
+extra = {
+"ignoreImmunity": true
+}

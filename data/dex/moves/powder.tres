@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://sosn4reb0p4u"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_u8yb1"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_8sqkp"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_8bicm"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_t3v25"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="5_xn75s"]
+
+[sub_resource type="Resource" id="Resource_d40a3"]
+script = ExtResource("2_8sqkp")
+duration = 1
+event_priorities = Dictionary[StringName, int]({
+&"onTryMovePriority": -1
+})
+pending_callbacks = PackedStringArray("onStart", "onTryMove")
+
+[resource]
+script = ExtResource("3_8bicm")
+type = ExtResource("5_xn75s")
+pp = 20
+priority = 1
+flags = PackedStringArray("protect", "reflectable", "mirror", "bypasssub", "metronome", "powder")
+volatile_status = "powder"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_d40a3")
+z_move_boosts = Dictionary[String, int]({
+"spd": 2
+})
+pending_callbacks = PackedStringArray()
+id = &"powder"
+name = "Powder"
+num = 600
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"ignoreImmunity": true
+}

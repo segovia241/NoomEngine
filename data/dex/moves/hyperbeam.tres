@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c26vy7fnwhaw6"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_2hx62"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_jbmqc"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_vjgdf"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_o1fnb"]
+
+[sub_resource type="Resource" id="Resource_0uwgh"]
+script = ExtResource("3_vjgdf")
+volatile_status = "mustrecharge"
+
+[resource]
+script = ExtResource("2_jbmqc")
+type = ExtResource("4_o1fnb")
+category = "Special"
+base_power = 150
+accuracy = 90
+flags = PackedStringArray("recharge", "protect", "mirror", "metronome")
+self_effect = SubResource("Resource_0uwgh")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 200
+max_move_power = 150
+pending_callbacks = PackedStringArray()
+id = &"hyperbeam"
+name = "Hyper Beam"
+num = 63
+gen = 1

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://m7gu77e6lotb"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ych60"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_whh2t"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_x4w6q"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="4_oqjvv"]
+
+[resource]
+script = ExtResource("2_whh2t")
+type = ExtResource("4_oqjvv")
+category = "Physical"
+base_power = 60
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+self_switch = "true"
+z_move_power = 120
+max_move_power = 110
+pending_callbacks = PackedStringArray()
+id = &"flipturn"
+name = "Flip Turn"
+num = 812
+gen = 8

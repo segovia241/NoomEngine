@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cs08k2khk4pc2"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_1mamw"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_ljkon"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_1yq5c"]
+[ext_resource type="Resource" uid="uid://dat4geo2ajbv8" path="res://data/dex/types/ice.tres" id="4_ykxx6"]
+
+[sub_resource type="Resource" id="Resource_2qik0"]
+script = ExtResource("3_1yq5c")
+chance = 10
+status = "frz"
+
+[sub_resource type="Resource" id="Resource_pverf"]
+script = ExtResource("3_1yq5c")
+chance = 10
+volatile_status = "flinch"
+
+[resource]
+script = ExtResource("2_ljkon")
+type = ExtResource("4_ykxx6")
+category = "Physical"
+base_power = 65
+accuracy = 95
+pp = 15
+flags = PackedStringArray("contact", "protect", "mirror", "metronome", "bite")
+secondaries = Array[ExtResource("3_1yq5c")]([SubResource("Resource_2qik0"), SubResource("Resource_pverf")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 120
+max_move_power = 120
+pending_callbacks = PackedStringArray()
+id = &"icefang"
+name = "Ice Fang"
+num = 423
+gen = 4

@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ejv52ykmcd3s"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_uo8e5"]
+[ext_resource type="Resource" uid="uid://dn63nmjgcqnlq" path="res://data/dex/abilities/levitate.tres" id="2_icjil"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_nvlco"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_lyhf3"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_1ddnp"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="6_d1w7v"]
+
+[resource]
+script = ExtResource("4_lyhf3")
+types = Array[ExtResource("5_1ddnp")]([ExtResource("6_d1w7v")])
+base_stats = Dictionary[String, int]({
+"atk": 72,
+"def": 48,
+"hp": 48,
+"spa": 72,
+"spd": 48,
+"spe": 48
+})
+abilities = Dictionary[String, ExtResource("1_uo8e5")]({
+"0": ExtResource("2_icjil")
+})
+weight_kg = 5.0
+height_m = 0.5
+color = "Black"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Unown"
+base_forme = "A"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"hiddenpower": PackedStringArray("7M", "7L1", "7V", "6L1", "5L1", "4L1", "3L1")
+})
+pending_callbacks = PackedStringArray()
+id = &"unown"
+name = "Unown"
+num = 201
+gen = 2
+is_nonstandard = "Past"

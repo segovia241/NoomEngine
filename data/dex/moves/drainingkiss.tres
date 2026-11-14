@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cf6567ub5cl0o"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_f6lb5"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_b5424"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_p2tyg"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="4_avn1b"]
+
+[resource]
+script = ExtResource("2_b5424")
+type = ExtResource("4_avn1b")
+category = "Special"
+base_power = 50
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "heal", "metronome")
+drain = PackedInt32Array(3, 4)
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 100
+max_move_power = 100
+pending_callbacks = PackedStringArray()
+id = &"drainingkiss"
+name = "Draining Kiss"
+num = 577
+gen = 6

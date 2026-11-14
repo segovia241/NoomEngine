@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://cphkonwoodo5n"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_lapb0"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_8gamu"]
+
+[resource]
+script = ExtResource("2_8gamu")
+fling = {
+"basePower": 80.0
+}
+mega_stone = Dictionary[String, String]({
+"Mewtwo": "Mewtwo-Mega-Y"
+})
+item_user = PackedStringArray("Mewtwo")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onTakeItem")
+id = &"mewtwonitey"
+name = "Mewtwonite Y"
+num = 663
+gen = 6
+is_nonstandard = "Past"

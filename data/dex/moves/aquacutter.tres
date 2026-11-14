@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dwcxtqredqh8m"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_pgb7d"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_p4121"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_8uspk"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="4_c4mb3"]
+
+[resource]
+script = ExtResource("2_p4121")
+type = ExtResource("4_c4mb3")
+category = "Physical"
+base_power = 70
+pp = 20
+flags = PackedStringArray("protect", "mirror", "metronome", "slicing")
+crit_ratio = 2
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 140
+max_move_power = 120
+pending_callbacks = PackedStringArray()
+id = &"aquacutter"
+name = "Aqua Cutter"
+num = 895
+gen = 9

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dd0oc81jilxhp"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_l2mb7"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_6bgka"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_1x53i"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_0g83r"]
+
+[resource]
+script = ExtResource("2_6bgka")
+type = ExtResource("4_0g83r")
+category = "Physical"
+base_power = 250
+target = "allAdjacent"
+flags = PackedStringArray("protect", "mirror", "metronome", "noparentalbond")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+selfdestruct = "always"
+z_move_power = 200
+max_move_power = 150
+pending_callbacks = PackedStringArray()
+id = &"explosion"
+name = "Explosion"
+num = 153
+gen = 1

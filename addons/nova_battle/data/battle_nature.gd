@@ -1,22 +1,11 @@
 class_name BattleNature
-extends RefCounted
-## Naturaleza: +10% a una stat y -10% a otra (data/natures.ts).
+extends BattleDexEntry
+## Naturaleza: +10% a una stat y -10% a otra (data/natures.ts). res://data/dex/natures/<id>.tres
 
-var id: String = ""
-var name: String = ""
 ## Stat que sube ("" si es neutra).
-var plus: String = ""
+@export_custom(PROPERTY_HINT_ENUM_SUGGESTION, "atk,def,spa,spd,spe") var plus: String = ""
 ## Stat que baja ("" si es neutra).
-var minus: String = ""
-
-
-static func from_dict(key: String, d: Dictionary) -> BattleNature:
-	var n := BattleNature.new()
-	n.id = key
-	n.name = d.get("name", key)
-	n.plus = d.get("plus", "")
-	n.minus = d.get("minus", "")
-	return n
+@export_custom(PROPERTY_HINT_ENUM_SUGGESTION, "atk,def,spa,spd,spe") var minus: String = ""
 
 
 func is_neutral() -> bool:

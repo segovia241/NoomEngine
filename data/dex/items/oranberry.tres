@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dtpcds6gvpyyc"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_fohqh"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_5j8ob"]
+
+[resource]
+script = ExtResource("2_5j8ob")
+is_berry = true
+fling = {
+"basePower": 10.0
+}
+natural_gift_power = 80
+natural_gift_type = "Poison"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onEat", "onTryEatItem", "onUpdate")
+id = &"oranberry"
+name = "Oran Berry"
+num = 155
+gen = 3

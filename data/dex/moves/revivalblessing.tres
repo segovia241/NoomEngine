@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://demacjp5m1m4r"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_m0huc"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_uoblf"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_0g6rk"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_26r52"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_axtul"]
+
+[sub_resource type="Resource" id="Resource_ehvfk"]
+script = ExtResource("2_uoblf")
+duration = 1
+pending_callbacks = PackedStringArray()
+
+[resource]
+script = ExtResource("3_0g6rk")
+type = ExtResource("5_axtul")
+accuracy = 0
+always_hits = true
+pp = 1
+no_pp_boosts = true
+target = "self"
+flags = PackedStringArray("heal", "nosketch")
+slot_condition = "revivalblessing"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+self_switch = "true"
+condition = SubResource("Resource_ehvfk")
+pending_callbacks = PackedStringArray("onTryHit")
+id = &"revivalblessing"
+name = "Revival Blessing"
+num = 863
+gen = 9
+extra = {
+"ignoreImmunity": true
+}

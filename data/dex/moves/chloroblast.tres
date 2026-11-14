@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bn4spiy1mb6vs"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_blgj8"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_jurdb"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_wqhbt"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_ra3hh"]
+
+[resource]
+script = ExtResource("2_jurdb")
+type = ExtResource("4_ra3hh")
+category = "Special"
+base_power = 150
+accuracy = 95
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 200
+max_move_power = 150
+pending_callbacks = PackedStringArray()
+id = &"chloroblast"
+name = "Chloroblast"
+num = 835
+gen = 9
+extra = {
+"chloroblastRecoil": true
+}

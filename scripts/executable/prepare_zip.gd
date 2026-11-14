@@ -16,10 +16,23 @@ const OUTPUT_ZIP := "res://_templates/nova_core.zip"
 const PROJECT_BASE_DIR := "res://_templates/project_base"
 const PROJECT_BASE_ZIP := "res://_templates/nova_project_base.zip"
 
+## Extensiones de los addons. Los .gd.uid viajan con sus scripts para que los UIDs
+## sean idénticos en Nova y en cada proyecto (los .tres del Dex los referencian).
 const INCLUDED_EXTENSIONS: Array[String] = [
 	"gd",
-	"json", # datos de nova_battle (res://addons/nova_battle/data/)
+	"uid",
+	"json",
 ]
+
+## Carpetas de Nova que se copian tal cual a la misma ruta en cada proyecto nuevo
+## (dentro de nova_project_base.zip): origen -> [ruta en el proyecto, extensiones].
+## El Dex (res://data/dex) está en la misma ruta en Nova y en los proyectos, así las
+## referencias entre .tres funcionan en ambos.
+const PROJECT_SHARED_DIRS: Dictionary = {
+	"res://data/dex": ["data/dex", ["tres"]],
+}
+
+var _quiet: bool = false
 
 
 func _run() -> void:
@@ -104,7 +117,7 @@ func _add_directory_recursive(
 	packer: ZIPPacker,
 	source_dir: String,
 	zip_dir: String,
-	filter_extensions: bool = true
+	extensions: Array = INCLUDED_EXTENSIONS
 ) -> Error:
 	var dir := DirAccess.open(source_dir)
 
@@ -137,7 +150,7 @@ func _add_directory_recursive(
 				packer,
 				source_path,
 				zip_path,
-				filter_extensions
+				extensions
 			)
 
 			if err != OK:
@@ -146,10 +159,11 @@ func _add_directory_recursive(
 
 		else:
 			var skip := entry == ".gdignore"
-			if filter_extensions and not _is_extension_included(source_path):
+			if not extensions.is_empty() and not _is_extension_included(source_path, extensions):
 				skip = true
 			if skip:
-				print(" - Omitido: %s" % zip_path)
+				if not _quiet:
+					print(" - Omitido: %s" % zip_path)
 				entry = dir.get_next()
 				continue
 
@@ -170,10 +184,10 @@ func _add_directory_recursive(
 	return OK
 
 
-func _is_extension_included(file_path: String) -> bool:
+func _is_extension_included(file_path: String, extensions: Array = INCLUDED_EXTENSIONS) -> bool:
 	var extension := file_path.get_extension().to_lower()
 
-	for included_extension in INCLUDED_EXTENSIONS:
+	for included_extension in extensions:
 		if extension == included_extension.to_lower().trim_prefix("."):
 			return true
 
@@ -232,7 +246,8 @@ func _add_file(
 
 		return err
 
-	print(" + %s" % zip_path)
+	if not _quiet:
+		print(" + %s" % zip_path)
 
 	return OK
 
@@ -251,7 +266,17 @@ func _build_project_base_zip() -> bool:
 		return false
 
 	# zip_dir vacío: el contenido queda en la raíz del zip.
-	err = _add_directory_recursive(packer, PROJECT_BASE_DIR, "", false)
+	err = _add_directory_recursive(packer, PROJECT_BASE_DIR, "", [])
+	_quiet = true
+	for src in PROJECT_SHARED_DIRS:
+		if err != OK:
+			break
+		if not DirAccess.dir_exists_absolute(src):
+			push_error("No existe %s (genera el Dex con tools/battle/build_dex.gd)" % src)
+			err = ERR_FILE_NOT_FOUND
+			break
+		err = _add_directory_recursive(packer, src, PROJECT_SHARED_DIRS[src][0], PROJECT_SHARED_DIRS[src][1])
+	_quiet = false
 	packer.close()
 	if err != OK:
 		push_error("Error empaquetando '%s'. Error: %d" % [PROJECT_BASE_DIR, err])

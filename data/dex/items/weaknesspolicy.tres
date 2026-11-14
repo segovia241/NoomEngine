@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://0anpr4jitin8"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_dd7q6"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_bay05"]
+
+[resource]
+script = ExtResource("2_bay05")
+fling = {
+"basePower": 80.0
+}
+item_user = PackedStringArray()
+boosts = Dictionary[String, int]({
+"atk": 2,
+"spa": 2
+})
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onDamagingHit")
+id = &"weaknesspolicy"
+name = "Weakness Policy"
+num = 639
+gen = 6

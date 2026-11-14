@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://d14vrjcf4jjsr"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_7pwut"]
+[ext_resource type="Resource" uid="uid://doyqyu7mggf03" path="res://data/dex/abilities/infiltrator.tres" id="2_6x7my"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_a1eg1"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_cwvy7"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_7i3tf"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="6_adrei"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="7_yymml"]
+
+[resource]
+script = ExtResource("4_cwvy7")
+types = Array[ExtResource("5_7i3tf")]([ExtResource("6_adrei"), ExtResource("7_yymml")])
+base_stats = Dictionary[String, int]({
+"atk": 75,
+"def": 110,
+"hp": 60,
+"spa": 175,
+"spd": 110,
+"spe": 90
+})
+abilities = Dictionary[String, ExtResource("1_7pwut")]({
+"0": ExtResource("2_6x7my")
+})
+weight_kg = 69.6
+height_m = 2.5
+color = "Black"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Amorphous")
+tags = PackedStringArray()
+base_species = "Chandelure"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Chandelure"
+battle_only = PackedStringArray("Chandelure")
+is_mega = true
+required_item = "Chandelurite"
+required_items = PackedStringArray("Chandelurite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"chandeluremega"
+name = "Chandelure-Mega"
+num = 609
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"canHatch": true
+}

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://b6b6rii6qicug"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_5450l"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_76ciu"]
+
+[resource]
+script = ExtResource("2_76ciu")
+rating = 3.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray("onTryHit")
+id = &"bulletproof"
+name = "Bulletproof"
+num = 171
+gen = 6

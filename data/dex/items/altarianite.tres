@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://do5s7i46uunys"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_t4pbg"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_gujry"]
+
+[resource]
+script = ExtResource("2_gujry")
+fling = {
+"basePower": 80.0
+}
+mega_stone = Dictionary[String, String]({
+"Altaria": "Altaria-Mega"
+})
+item_user = PackedStringArray("Altaria")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onTakeItem")
+id = &"altarianite"
+name = "Altarianite"
+num = 755
+gen = 6
+is_nonstandard = "Past"

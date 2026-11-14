@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dwbv6kodeefbb"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_gqyox"]
+[ext_resource type="Resource" uid="uid://c54gwp5spcqpi" path="res://data/dex/abilities/soulheart.tres" id="2_v7oir"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_g2oy7"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_aeqyf"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_0xe8d"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="6_la25s"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="7_w6cdx"]
+
+[resource]
+script = ExtResource("4_aeqyf")
+types = Array[ExtResource("5_0xe8d")]([ExtResource("6_la25s"), ExtResource("7_w6cdx")])
+base_stats = Dictionary[String, int]({
+"atk": 125,
+"def": 115,
+"hp": 80,
+"spa": 170,
+"spd": 115,
+"spe": 95
+})
+abilities = Dictionary[String, ExtResource("1_gqyox")]({
+"0": ExtResource("2_v7oir")
+})
+weight_kg = 248.1
+height_m = 1.3
+color = "Gray"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Mythical")
+base_species = "Magearna"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Magearna"
+battle_only = PackedStringArray("Magearna")
+is_mega = true
+required_item = "Magearnite"
+required_items = PackedStringArray("Magearnite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"magearnamega"
+name = "Magearna-Mega"
+num = 801
+gen = 9
+is_nonstandard = "Future"

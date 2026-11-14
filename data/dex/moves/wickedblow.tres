@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dv71bl5sybwo2"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_adces"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_jre42"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_cdf3b"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://data/dex/types/dark.tres" id="4_sug43"]
+
+[resource]
+script = ExtResource("2_jre42")
+type = ExtResource("4_sug43")
+category = "Physical"
+base_power = 75
+flags = PackedStringArray("contact", "protect", "mirror", "punch")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 140
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"wickedblow"
+name = "Wicked Blow"
+num = 817
+gen = 8
+extra = {
+"willCrit": true
+}

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cndagw2u2wm8e"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_e0p7i"]
+[ext_resource type="Resource" uid="uid://c8dopx2kw2265" path="res://data/dex/abilities/thickfat.tres" id="2_qrrer"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_6t2dt"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_jagkb"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_xg2go"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="6_ysdw7"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://data/dex/types/poison.tres" id="7_86nhx"]
+
+[resource]
+script = ExtResource("4_jagkb")
+types = Array[ExtResource("5_xg2go")]([ExtResource("6_ysdw7"), ExtResource("7_86nhx")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 123,
+"hp": 80,
+"spa": 122,
+"spd": 120,
+"spe": 80
+})
+abilities = Dictionary[String, ExtResource("1_e0p7i")]({
+"0": ExtResource("2_qrrer")
+})
+weight_kg = 155.5
+height_m = 2.4
+color = "Green"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Monster", "Grass")
+tags = PackedStringArray()
+base_species = "Venusaur"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Venusaur"
+battle_only = PackedStringArray("Venusaur")
+is_mega = true
+required_item = "Venusaurite"
+required_items = PackedStringArray("Venusaurite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"venusaurmega"
+name = "Venusaur-Mega"
+num = 3
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

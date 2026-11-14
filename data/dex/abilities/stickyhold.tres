@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://1ahkfnmdq7tw"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_osx1b"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_3y2vm"]
+
+[resource]
+script = ExtResource("2_3y2vm")
+rating = 1.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray("onTakeItem")
+id = &"stickyhold"
+name = "Sticky Hold"
+num = 60
+gen = 3

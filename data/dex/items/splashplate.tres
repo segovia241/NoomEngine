@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://buneug82o26qj"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_1asgd"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_cdgai"]
+
+[resource]
+script = ExtResource("2_cdgai")
+fling = {
+"basePower": 90.0
+}
+item_user = PackedStringArray()
+forced_forme = "Arceus-Water"
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray("onBasePower", "onTakeItem")
+id = &"splashplate"
+name = "Splash Plate"
+num = 299
+gen = 4
+extra = {
+"onPlate": "Water"
+}

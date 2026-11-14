@@ -11,6 +11,10 @@ const BOOST_TABLE: Array[float] = [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0]
 
 ## toID de Showdown: minúsculas y solo [a-z0-9].
 static func to_id(text: Variant) -> String:
+	if text is BattleDexEntry:
+		return String((text as BattleDexEntry).get_id())
+	if text is StringName:
+		text = String(text)
 	if text is Dictionary:
 		text = text.get("id", text.get("name", ""))
 	elif text is int or text is float:

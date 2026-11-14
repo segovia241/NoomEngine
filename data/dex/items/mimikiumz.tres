@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://ddto505il841y"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_idino"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_e0h1g"]
+
+[resource]
+script = ExtResource("2_e0h1g")
+item_user = PackedStringArray("Mimikyu", "Mimikyu-Busted", "Mimikyu-Totem", "Mimikyu-Busted-Totem")
+z_move = "Let's Snuggle Forever"
+is_z_crystal = true
+z_move_from = "Play Rough"
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onTakeItem": false
+})
+pending_callbacks = PackedStringArray()
+id = &"mimikiumz"
+name = "Mimikium Z"
+num = 924
+gen = 7
+is_nonstandard = "Past"

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dfog4ailjge7f"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_sq5i4"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_1rh4g"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_qs08t"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_64tne"]
+
+[resource]
+script = ExtResource("2_1rh4g")
+type = ExtResource("4_64tne")
+accuracy = 0
+always_hits = true
+pp = 30
+target = "allySide"
+flags = PackedStringArray("metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"atk": 1,
+"def": 1,
+"spa": 1,
+"spd": 1,
+"spe": 1
+})
+pending_callbacks = PackedStringArray("onTryHit")
+id = &"happyhour"
+name = "Happy Hour"
+num = 603
+gen = 6
+extra = {
+"ignoreImmunity": true
+}

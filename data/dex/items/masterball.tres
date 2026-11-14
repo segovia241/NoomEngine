@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://c3g0tnntx1su1"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_wckrl"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_eykno"]
+
+[resource]
+script = ExtResource("2_eykno")
+is_pokeball = true
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"masterball"
+name = "Master Ball"
+num = 1
+gen = 1

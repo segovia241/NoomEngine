@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cq6y4vm8bw03d"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_5l4ad"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_3lnxy"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_7337w"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_mnh7s"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="5_00voe"]
+
+[sub_resource type="Resource" id="Resource_ps4aj"]
+script = ExtResource("2_3lnxy")
+duration = 5
+event_priorities = Dictionary[StringName, int]({
+&"onFieldResidualOrder": 27,
+&"onFieldResidualSubOrder": 1
+})
+pending_callbacks = PackedStringArray("durationCallback", "onFieldEnd", "onFieldRestart", "onFieldStart")
+
+[resource]
+script = ExtResource("3_7337w")
+type = ExtResource("5_00voe")
+accuracy = 0
+always_hits = true
+priority = -7
+target = "all"
+flags = PackedStringArray("mirror", "metronome")
+pseudo_weather = "trickroom"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_ps4aj")
+z_move_boosts = Dictionary[String, int]({
+"accuracy": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"trickroom"
+name = "Trick Room"
+num = 433
+gen = 4
+extra = {
+"ignoreImmunity": true
+}

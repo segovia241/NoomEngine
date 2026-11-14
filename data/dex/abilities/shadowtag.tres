@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dpu0w00856sig"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_m066j"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_qlgt4"]
+
+[resource]
+script = ExtResource("2_qlgt4")
+rating = 5.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray("onFoeMaybeTrapPokemon", "onFoeTrapPokemon")
+id = &"shadowtag"
+name = "Shadow Tag"
+num = 23
+gen = 3

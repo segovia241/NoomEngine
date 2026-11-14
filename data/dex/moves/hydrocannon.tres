@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://of540sv8drsq"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_h0q3b"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_4rtld"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_66l1n"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="4_58sxm"]
+
+[sub_resource type="Resource" id="Resource_pt0ra"]
+script = ExtResource("3_66l1n")
+volatile_status = "mustrecharge"
+
+[resource]
+script = ExtResource("2_4rtld")
+type = ExtResource("4_58sxm")
+category = "Special"
+base_power = 150
+accuracy = 90
+flags = PackedStringArray("recharge", "protect", "mirror", "metronome")
+self_effect = SubResource("Resource_pt0ra")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 200
+max_move_power = 150
+pending_callbacks = PackedStringArray()
+id = &"hydrocannon"
+name = "Hydro Cannon"
+num = 308
+gen = 3

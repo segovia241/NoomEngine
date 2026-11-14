@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://q1xbedipolyg"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_cp7eu"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_0ij18"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_a5jfd"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_sys87"]
+
+[resource]
+script = ExtResource("2_0ij18")
+type = ExtResource("4_sys87")
+category = "Physical"
+base_power = 210
+accuracy = 0
+always_hits = true
+pp = 1
+no_pp_boosts = true
+flags = PackedStringArray("contact")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_z = true
+z_crystal = "snorliumz"
+max_move_power = 1
+pending_callbacks = PackedStringArray()
+id = &"pulverizingpancake"
+name = "Pulverizing Pancake"
+num = 701
+gen = 7
+is_nonstandard = "Past"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://ysct4r5lq6eq"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_yhbdc"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_v0ybt"]
+
+[resource]
+script = ExtResource("2_v0ybt")
+ignore_klutz = true
+fling = {
+"basePower": 60.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onModifySpe")
+id = &"machobrace"
+name = "Macho Brace"
+num = 215
+gen = 3
+is_nonstandard = "Past"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://c0titoninv38q"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ahwer"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_88x4y"]
+
+[resource]
+script = ExtResource("2_88x4y")
+is_pokeball = true
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"cherishball"
+name = "Cherish Ball"
+num = 16
+gen = 4
+is_nonstandard = "Unobtainable"

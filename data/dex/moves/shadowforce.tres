@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://brixgq7so7ktj"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_eutrd"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_is7kn"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_yjn0f"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_povjd"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="5_4vjs8"]
+
+[sub_resource type="Resource" id="Resource_ubfnf"]
+script = ExtResource("2_is7kn")
+duration = 2
+event_constants = Dictionary[StringName, Variant]({
+&"onInvulnerability": false
+})
+pending_callbacks = PackedStringArray()
+
+[resource]
+script = ExtResource("3_yjn0f")
+type = ExtResource("5_4vjs8")
+category = "Physical"
+base_power = 120
+flags = PackedStringArray("contact", "charge", "mirror", "metronome", "nosleeptalk", "noassist", "failinstruct")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_ubfnf")
+z_move_power = 190
+max_move_power = 140
+pending_callbacks = PackedStringArray("onTryMove")
+id = &"shadowforce"
+name = "Shadow Force"
+num = 467
+gen = 4
+extra = {
+"breaksProtect": true
+}

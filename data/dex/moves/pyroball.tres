@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://tqjjtm65oyoo"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_m0p4h"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_khr3a"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_w203h"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="4_xt6pf"]
+
+[sub_resource type="Resource" id="Resource_3eome"]
+script = ExtResource("3_w203h")
+chance = 10
+status = "brn"
+
+[resource]
+script = ExtResource("2_khr3a")
+type = ExtResource("4_xt6pf")
+category = "Physical"
+base_power = 120
+accuracy = 90
+flags = PackedStringArray("protect", "mirror", "defrost", "bullet")
+secondaries = Array[ExtResource("3_w203h")]([SubResource("Resource_3eome")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 190
+max_move_power = 140
+pending_callbacks = PackedStringArray()
+id = &"pyroball"
+name = "Pyro Ball"
+num = 780
+gen = 8

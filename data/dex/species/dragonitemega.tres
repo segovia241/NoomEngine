@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://q6057fcm6ftd"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_v1apr"]
+[ext_resource type="Resource" uid="uid://fe286sybjn8r" path="res://data/dex/abilities/multiscale.tres" id="2_pjaep"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_y7pxc"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_lt0uq"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_03mlp"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="6_ts31g"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="7_r2bfk"]
+
+[resource]
+script = ExtResource("4_lt0uq")
+types = Array[ExtResource("5_03mlp")]([ExtResource("6_ts31g"), ExtResource("7_r2bfk")])
+base_stats = Dictionary[String, int]({
+"atk": 124,
+"def": 115,
+"hp": 91,
+"spa": 145,
+"spd": 125,
+"spe": 100
+})
+abilities = Dictionary[String, ExtResource("1_v1apr")]({
+"0": ExtResource("2_pjaep")
+})
+weight_kg = 290.0
+height_m = 2.2
+color = "Brown"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Water 1", "Dragon")
+tags = PackedStringArray()
+base_species = "Dragonite"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Dragonite"
+battle_only = PackedStringArray("Dragonite")
+is_mega = true
+required_item = "Dragoninite"
+required_items = PackedStringArray("Dragoninite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"dragonitemega"
+name = "Dragonite-Mega"
+num = 149
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"canHatch": true
+}

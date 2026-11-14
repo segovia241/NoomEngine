@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dss2wc8gjq7fl"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_2rhkb"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_dbgak"]
+
+[resource]
+script = ExtResource("2_dbgak")
+rating = 4.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray("onAnyModifyAtk", "onStart")
+id = &"tabletsofruin"
+name = "Tablets of Ruin"
+num = 284
+gen = 9

@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cd8flwwofowr4"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_qhnb4"]
+[ext_resource type="Resource" uid="uid://cgu8k5b265j5x" path="res://data/dex/abilities/chlorophyll.tres" id="2_huor3"]
+[ext_resource type="Resource" uid="uid://cbl4esn8pk2xu" path="res://data/dex/abilities/sapsipper.tres" id="3_h4gl8"]
+[ext_resource type="Resource" uid="uid://bk3jhpbm64hah" path="res://data/dex/abilities/serenegrace.tres" id="4_74se5"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_6faty"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_jbidk"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_dfjot"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="8_4tass"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="9_hkimx"]
+
+[resource]
+script = ExtResource("6_jbidk")
+types = Array[ExtResource("7_dfjot")]([ExtResource("8_4tass"), ExtResource("9_hkimx")])
+base_stats = Dictionary[String, int]({
+"atk": 60,
+"def": 50,
+"hp": 60,
+"spa": 40,
+"spd": 50,
+"spe": 75
+})
+abilities = Dictionary[String, ExtResource("1_qhnb4")]({
+"0": ExtResource("2_huor3"),
+"1": ExtResource("3_h4gl8"),
+"H": ExtResource("4_74se5")
+})
+weight_kg = 19.5
+height_m = 0.6
+color = "Brown"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Deerling"
+forme = "Winter"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Sawsbuck")
+nfe = true
+pending_callbacks = PackedStringArray()
+id = &"deerlingwinter"
+name = "Deerling-Winter"
+num = 585
+gen = 5
+extra = {
+"canHatch": true
+}

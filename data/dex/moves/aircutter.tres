@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bppqil4d1yba3"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_fgctj"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_vltqb"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_q7c20"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="4_fijri"]
+
+[resource]
+script = ExtResource("2_vltqb")
+type = ExtResource("4_fijri")
+category = "Special"
+base_power = 60
+accuracy = 95
+pp = 25
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror", "metronome", "slicing", "wind")
+crit_ratio = 2
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 120
+max_move_power = 110
+pending_callbacks = PackedStringArray()
+id = &"aircutter"
+name = "Air Cutter"
+num = 314
+gen = 3

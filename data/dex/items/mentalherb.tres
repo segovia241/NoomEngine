@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://fuoam12dd306"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_o4fvf"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_olb3g"]
+
+[resource]
+script = ExtResource("2_olb3g")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("fling.effect", "onUpdate")
+id = &"mentalherb"
+name = "Mental Herb"
+num = 219
+gen = 3

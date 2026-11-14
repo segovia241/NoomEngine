@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cxcu7hdxkadgt"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_tjb7b"]
+[ext_resource type="Resource" uid="uid://dwt0y4jxm2v3c" path="res://data/dex/abilities/pressure.tres" id="2_8v0ac"]
+[ext_resource type="Resource" uid="uid://cqfxfrl5fiu4j" path="res://data/dex/abilities/unnerve.tres" id="3_mkuwj"]
+[ext_resource type="Resource" uid="uid://cffloqss62xft" path="res://data/dex/abilities/mirrorarmor.tres" id="4_w0mei"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_g8ecb"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_i077l"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_6gf50"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="8_8bjx8"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="9_nbhol"]
+
+[resource]
+script = ExtResource("6_i077l")
+types = Array[ExtResource("7_6gf50")]([ExtResource("8_8bjx8"), ExtResource("9_nbhol")])
+base_stats = Dictionary[String, int]({
+"atk": 87,
+"def": 105,
+"hp": 98,
+"spa": 53,
+"spd": 85,
+"spe": 67
+})
+abilities = Dictionary[String, ExtResource("1_tjb7b")]({
+"0": ExtResource("2_8v0ac"),
+"1": ExtResource("3_mkuwj"),
+"H": ExtResource("4_w0mei")
+})
+height_m = 14.0
+color = "Purple"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Flying")
+tags = PackedStringArray()
+base_species = "Corviknight"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Corviknight"
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"corviknightgmax"
+name = "Corviknight-Gmax"
+num = 823
+gen = 8
+is_nonstandard = "Past"
+extra = {
+"canHatch": true,
+"placeholderFor": "Corviknight"
+}

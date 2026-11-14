@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ta3jepeaosou"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_jltww"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_4rv6n"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_isof8"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="4_1pgtr"]
+
+[resource]
+script = ExtResource("2_4rv6n")
+type = ExtResource("4_1pgtr")
+accuracy = 0
+always_hits = true
+pp = 15
+flags = PackedStringArray("protect", "reflectable", "mirror", "bypasssub", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"accuracy": 1
+})
+pending_callbacks = PackedStringArray("onHit")
+id = &"defog"
+name = "Defog"
+num = 432
+gen = 4
+extra = {
+"ignoreImmunity": true
+}

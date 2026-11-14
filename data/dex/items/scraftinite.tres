@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://cc42vpnvlburm"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_m4qq5"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_ejr6n"]
+
+[resource]
+script = ExtResource("2_ejr6n")
+fling = {
+"basePower": 80.0
+}
+mega_stone = Dictionary[String, String]({
+"Scrafty": "Scrafty-Mega"
+})
+item_user = PackedStringArray("Scrafty")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onTakeItem")
+id = &"scraftinite"
+name = "Scraftinite"
+num = 2572
+gen = 9
+is_nonstandard = "Future"

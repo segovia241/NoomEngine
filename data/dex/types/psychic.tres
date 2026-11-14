@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="BattleType" format=3 uid="uid://dw4klbcoglbdy"]
+
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="1_3fv4w"]
+
+[resource]
+script = ExtResource("1_3fv4w")
+damage_taken = Dictionary[String, int]({
+"Bug": 1,
+"Dark": 1,
+"Dragon": 0,
+"Electric": 0,
+"Fairy": 0,
+"Fighting": 2,
+"Fire": 0,
+"Flying": 0,
+"Ghost": 1,
+"Grass": 0,
+"Ground": 0,
+"Ice": 0,
+"Normal": 0,
+"Poison": 0,
+"Psychic": 2,
+"Rock": 0,
+"Steel": 0,
+"Stellar": 0,
+"Water": 0
+})
+hp_ivs = Dictionary[String, int]({
+"atk": 30,
+"spe": 30
+})
+hp_dvs = Dictionary[String, int]({
+"def": 12
+})
+id = &"psychic"
+name = "Psychic"

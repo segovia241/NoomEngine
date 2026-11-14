@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://d4i62eaev088e"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_e0sp8"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_dy2eg"]
+
+[resource]
+script = ExtResource("2_dy2eg")
+rating = 2.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray("onSetStatus", "onUpdate")
+id = &"waterveil"
+name = "Water Veil"
+num = 41
+gen = 3

@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bo3fvdq7a70xt"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_qrimd"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_h86mh"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_fwq1j"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_mboga"]
+[ext_resource type="Resource" uid="uid://bbjyng05ygfyt" path="res://data/dex/types/rock.tres" id="5_vo7yy"]
+
+[sub_resource type="Resource" id="Resource_3qnrg"]
+script = ExtResource("2_h86mh")
+duration = 4
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 5,
+&"onResidualSubOrder": 1,
+&"onSideResidualOrder": 26,
+&"onSideResidualSubOrder": 11
+})
+pending_callbacks = PackedStringArray("onResidual", "onSideEnd", "onSideStart")
+
+[sub_resource type="Resource" id="Resource_6xav8"]
+script = ExtResource("4_mboga")
+
+[resource]
+script = ExtResource("3_fwq1j")
+type = ExtResource("5_vo7yy")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+pp = 10
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_6xav8")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_3qnrg")
+is_max = true
+max_pokemon = "Coalossal"
+max_move_power = 1
+pending_callbacks = PackedStringArray("self.onHit")
+id = &"gmaxvolcalith"
+name = "G-Max Volcalith"
+num = 1000
+gen = 8
+is_nonstandard = "Gmax"

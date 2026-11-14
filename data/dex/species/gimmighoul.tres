@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://lei7glxiw0ky"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_vdtjn"]
+[ext_resource type="Resource" uid="uid://ck5u4u84pcu5k" path="res://data/dex/abilities/rattled.tres" id="2_saqd4"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_xmond"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_0yl1r"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_oddca"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="6_urxgo"]
+
+[resource]
+script = ExtResource("4_0yl1r")
+types = Array[ExtResource("5_oddca")]([ExtResource("6_urxgo")])
+base_stats = Dictionary[String, int]({
+"atk": 30,
+"def": 70,
+"hp": 45,
+"spa": 75,
+"spd": 70,
+"spe": 10
+})
+abilities = Dictionary[String, ExtResource("1_vdtjn")]({
+"0": ExtResource("2_saqd4")
+})
+weight_kg = 5.0
+height_m = 0.3
+color = "Red"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Gimmighoul"
+base_forme = "Chest"
+other_formes = PackedStringArray("Gimmighoul-Roaming")
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Gholdengo")
+nfe = true
+learnset = Dictionary[StringName, PackedStringArray]({
+&"astonish": PackedStringArray("9L1", "9S2", "9S0"),
+&"confuseray": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"hex": PackedStringArray("9M", "9S1"),
+&"lightscreen": PackedStringArray("9M"),
+&"nastyplot": PackedStringArray("9M"),
+&"nightshade": PackedStringArray("9M"),
+&"powergem": PackedStringArray("9M", "9S1"),
+&"protect": PackedStringArray("9M"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"shadowball": PackedStringArray("9M", "9S1"),
+&"sleeptalk": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1", "9S2", "9S0"),
+&"takedown": PackedStringArray("9M", "9S1"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"gimmighoul"
+name = "Gimmighoul"
+num = 999
+gen = 9

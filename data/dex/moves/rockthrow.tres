@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b2fgyenh25ruu"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_pe80j"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_2oxjr"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_bx3to"]
+[ext_resource type="Resource" uid="uid://bbjyng05ygfyt" path="res://data/dex/types/rock.tres" id="4_h2n8f"]
+
+[resource]
+script = ExtResource("2_2oxjr")
+type = ExtResource("4_h2n8f")
+category = "Physical"
+base_power = 50
+accuracy = 90
+pp = 15
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 100
+max_move_power = 100
+pending_callbacks = PackedStringArray()
+id = &"rockthrow"
+name = "Rock Throw"
+num = 88
+gen = 1

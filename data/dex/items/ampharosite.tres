@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://cgyjw760nq2kj"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_we60f"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_sf1dl"]
+
+[resource]
+script = ExtResource("2_sf1dl")
+fling = {
+"basePower": 80.0
+}
+mega_stone = Dictionary[String, String]({
+"Ampharos": "Ampharos-Mega"
+})
+item_user = PackedStringArray("Ampharos")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onTakeItem")
+id = &"ampharosite"
+name = "Ampharosite"
+num = 658
+gen = 6
+is_nonstandard = "Past"

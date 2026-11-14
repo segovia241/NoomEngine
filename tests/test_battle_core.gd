@@ -94,9 +94,9 @@ func _ready() -> void:
 
 	f = failures
 	var garchomp: BattleSpecies = BattleDex.get_species("Garchomp")
-	check(garchomp.types == ["Dragon", "Ground"] and garchomp.get_base_stat_total() == 600, "Garchomp")
+	check(garchomp.get_type_names() == ["Dragon", "Ground"] and garchomp.get_base_stat_total() == 600, "Garchomp")
 	var tb: BattleMove = BattleDex.get_move("Thunderbolt")
-	check(tb.type == "Electric" and tb.base_power == 90 and tb.category == "Special" and tb.accuracy == 100 and tb.pp == 15, "Thunderbolt")
+	check(tb.get_type_name() == "Electric" and tb.base_power == 90 and tb.category == "Special" and tb.accuracy == 100 and tb.pp == 15, "Thunderbolt")
 	check(tb.get_max_pp() == 24, "PP máx Thunderbolt = 24")
 	check(BattleDex.get_move("Swift").always_hits and BattleDex.get_move("swift").accuracy == 0, "Swift nunca falla")
 	check(BattleDex.get_ability("Intimidate").name == "Intimidate", "Intimidate")
@@ -104,13 +104,14 @@ func _ready() -> void:
 	check(BattleDex.get_condition("brn").name == "Burn" or BattleDex.get_condition("brn") != null, "condición brn")
 	check(BattleDex.get_species("no existe") == null, "id inexistente -> null")
 	check(BattleDex.get_species("Mr. Mime") == BattleDex.get_species("mrmime"), "caché por id")
-	check("onBasePower" in BattleDex.get_callback_names("abilities", "technician"), "manifiesto de callbacks")
+	check("onModifyAccuracy" in BattleDex.get_callback_names("abilities", "sandveil"), "callbacks pendientes de portar")
+	check(BattleDex.get_callback_names("abilities", "technician").is_empty(), "technician ya portado")
 	section("Dex: especie, movimiento, habilidad, objeto, condición", f)
 
 	f = failures
 	var counts: Dictionary = {"species": 1416, "moves": 935, "abilities": 318, "items": 585, "conditions": 35}
 	for table: String in counts:
-		var ids: Array = BattleDex.get_all_ids(table)
+		var ids := BattleDex.get_all_ids(table)
 		check(ids.size() == counts[table], "%s: %d entradas" % [table, ids.size()])
 		for id: String in ids:
 			var entry: Variant = null

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dhrder1xs7vul"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_papds"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_805d2"]
+
+[resource]
+script = ExtResource("2_805d2")
+is_berry = true
+fling = {
+"basePower": 10.0
+}
+natural_gift_power = 90
+natural_gift_type = "Rock"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onEat": false
+})
+pending_callbacks = PackedStringArray()
+id = &"magostberry"
+name = "Magost Berry"
+num = 176
+gen = 3
+is_nonstandard = "Past"

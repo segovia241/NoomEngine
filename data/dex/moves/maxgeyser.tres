@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://541qwhdhgsix"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ch8s1"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_dctlp"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_5f73c"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="4_qorsu"]
+
+[sub_resource type="Resource" id="Resource_8ntqe"]
+script = ExtResource("3_5f73c")
+
+[resource]
+script = ExtResource("2_dctlp")
+type = ExtResource("4_qorsu")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+pp = 10
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_8ntqe")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+max_move_power = 1
+pending_callbacks = PackedStringArray("self.onHit")
+id = &"maxgeyser"
+name = "Max Geyser"
+num = 765
+gen = 8
+is_nonstandard = "Past"

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://djbhmeve5j8u0"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_6bgpv"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_b0udv"]
+
+[resource]
+script = ExtResource("2_b0udv")
+is_berry = true
+fling = {
+"basePower": 10.0
+}
+natural_gift_power = 80
+natural_gift_type = "Ice"
+item_user = PackedStringArray()
+tags = PackedStringArray("True Past")
+pending_callbacks = PackedStringArray("onEat", "onUpdate")
+id = &"burntberry"
+name = "Burnt Berry"
+num = 153
+gen = 2
+is_nonstandard = "Past"

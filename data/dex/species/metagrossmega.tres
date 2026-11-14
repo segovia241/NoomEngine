@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cuip24k2ueufo"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_r8p37"]
+[ext_resource type="Resource" uid="uid://qsi1e770le71" path="res://data/dex/abilities/toughclaws.tres" id="2_pocrf"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_h2np5"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_3w6k1"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_icmdy"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="6_fxkb6"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="7_euplb"]
+
+[resource]
+script = ExtResource("4_3w6k1")
+types = Array[ExtResource("5_icmdy")]([ExtResource("6_fxkb6"), ExtResource("7_euplb")])
+base_stats = Dictionary[String, int]({
+"atk": 145,
+"def": 150,
+"hp": 80,
+"spa": 105,
+"spd": 110,
+"spe": 110
+})
+abilities = Dictionary[String, ExtResource("1_r8p37")]({
+"0": ExtResource("2_pocrf")
+})
+weight_kg = 942.9
+height_m = 2.5
+color = "Blue"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Mineral")
+tags = PackedStringArray()
+base_species = "Metagross"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Metagross"
+battle_only = PackedStringArray("Metagross")
+is_mega = true
+required_item = "Metagrossite"
+required_items = PackedStringArray("Metagrossite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"metagrossmega"
+name = "Metagross-Mega"
+num = 376
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

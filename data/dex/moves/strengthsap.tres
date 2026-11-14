@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bg0ihhqyijil7"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_irlgk"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_kok2g"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_vhk1c"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_iwqwg"]
+
+[resource]
+script = ExtResource("2_kok2g")
+type = ExtResource("4_iwqwg")
+pp = 10
+flags = PackedStringArray("protect", "reflectable", "mirror", "heal", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"def": 1
+})
+pending_callbacks = PackedStringArray("onHit")
+id = &"strengthsap"
+name = "Strength Sap"
+num = 668
+gen = 7
+extra = {
+"ignoreImmunity": true
+}

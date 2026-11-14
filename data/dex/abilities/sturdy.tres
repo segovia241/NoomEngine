@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://bypwb1fq5hth3"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_jygyd"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_iaf3r"]
+
+[resource]
+script = ExtResource("2_iaf3r")
+rating = 3.0
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onDamagePriority": -30
+})
+pending_callbacks = PackedStringArray("onDamage", "onTryHit")
+id = &"sturdy"
+name = "Sturdy"
+num = 5
+gen = 3

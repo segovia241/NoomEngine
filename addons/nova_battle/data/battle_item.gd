@@ -1,31 +1,42 @@
 class_name BattleItem
-extends RefCounted
-## Datos estáticos de un objeto (data/items.ts).
+extends BattleEventEffect
+## Objeto (data/items.ts). res://data/dex/items/<id>.tres
+##
+## Comportamiento: script propio (`extends BattleItem`) y/o componentes en `effects`
+## (p. ej. ResidualHealEffect para Leftovers).
 
-var id: String = ""
-var name: String = ""
-var num: int = 0
-var is_berry: bool = false
-var is_gem: bool = false
-var is_pokeball: bool = false
-var fling: Dictionary = {}
-var natural_gift: Dictionary = {}
-var mega_stone: Variant = null
-var is_nonstandard: String = ""
-var raw: Dictionary = {}
+@export_group("Tipo de objeto")
+@export var is_berry: bool = false
+@export var is_gem: bool = false
+@export var is_pokeball: bool = false
+@export var is_choice: bool = false
+@export var is_primal_orb: bool = false
+@export var ignore_klutz: bool = false
+
+@export_group("Fling / Natural Gift")
+## Fling: basePower, status, volatileStatus.
+@export var fling: Dictionary = {}
+@export var natural_gift_power: int = 0
+@export var natural_gift_type: String = ""
+
+@export_group("Formas y mecánicas")
+## Especie base -> Mega (o forma) que produce: {"Charizard": "Charizard-Mega-X"}.
+@export var mega_stone: Dictionary[String, String] = {}
+## Especies que pueden usarlo (Orbes, Memorias...).
+@export var item_user: PackedStringArray = PackedStringArray()
+## Forma que obliga a tomar (Rusted Sword, Griseous Core...).
+@export var forced_forme: String = ""
+## Cristal Z: nombre del movimiento Z exclusivo, o vacío si es un cristal de tipo (`z_move_type`).
+@export var z_move: String = ""
+@export var is_z_crystal: bool = false
+@export var z_move_from: String = ""
+@export var z_move_type: String = ""
+## Boosts que da al consumirse (semillas de terreno, etc.).
+@export var boosts: Dictionary[String, int] = {}
+## Condición (volátil) que crea el objeto, p. ej. Micle Berry.
+@export var condition: BattleCondition
+@export var tags: PackedStringArray = PackedStringArray()
 
 
-static func from_dict(key: String, d: Dictionary) -> BattleItem:
-	var i := BattleItem.new()
-	i.raw = d
-	i.id = key
-	i.name = d.get("name", key)
-	i.num = int(d.get("num", 0))
-	i.is_berry = bool(d.get("isBerry", false))
-	i.is_gem = bool(d.get("isGem", false))
-	i.is_pokeball = bool(d.get("isPokeball", false))
-	i.fling = d.get("fling", {})
-	i.natural_gift = d.get("naturalGift", {})
-	i.mega_stone = d.get("megaStone", null)
-	i.is_nonstandard = str(d.get("isNonstandard", "")) if d.get("isNonstandard") != null else ""
-	return i
+func get_effect_type() -> String:
+	return "Item"

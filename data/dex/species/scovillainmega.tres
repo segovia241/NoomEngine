@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ddwu1ln5e3arx"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_bb1og"]
+[ext_resource type="Resource" uid="uid://cgxkh3hxib65o" path="res://data/dex/abilities/spicyspray.tres" id="2_tlfeu"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_6bs1o"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_xkaja"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_am4lb"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="6_fjc8v"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="7_7xrdq"]
+
+[resource]
+script = ExtResource("4_xkaja")
+types = Array[ExtResource("5_am4lb")]([ExtResource("6_fjc8v"), ExtResource("7_7xrdq")])
+base_stats = Dictionary[String, int]({
+"atk": 138,
+"def": 85,
+"hp": 65,
+"spa": 138,
+"spd": 85,
+"spe": 75
+})
+abilities = Dictionary[String, ExtResource("1_bb1og")]({
+"0": ExtResource("2_tlfeu")
+})
+weight_kg = 22.0
+height_m = 1.2
+color = "Green"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Grass")
+tags = PackedStringArray()
+base_species = "Scovillain"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Scovillain"
+battle_only = PackedStringArray("Scovillain")
+is_mega = true
+required_item = "Scovillainite"
+required_items = PackedStringArray("Scovillainite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"scovillainmega"
+name = "Scovillain-Mega"
+num = 952
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"canHatch": true
+}

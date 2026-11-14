@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://h2j4a4qtoqdl"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_guuoh"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_h4sii"]
+
+[resource]
+script = ExtResource("2_h4sii")
+fling = {
+"basePower": 80.0
+}
+mega_stone = Dictionary[String, String]({
+"Chesnaught": "Chesnaught-Mega"
+})
+item_user = PackedStringArray("Chesnaught")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onTakeItem")
+id = &"chesnaughtite"
+name = "Chesnaughtite"
+num = 2575
+gen = 9
+is_nonstandard = "Future"

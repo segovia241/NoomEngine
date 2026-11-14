@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://blodhijk7rgwt"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4eom8"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_yucbb"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_886le"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="4_y4tct"]
+
+[resource]
+script = ExtResource("2_yucbb")
+type = ExtResource("4_y4tct")
+category = "Physical"
+base_power = 50
+accuracy = 85
+pp = 15
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array(2, 2)
+z_move_power = 180
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"geargrind"
+name = "Gear Grind"
+num = 544
+gen = 5
+is_nonstandard = "Past"

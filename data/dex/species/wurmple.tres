@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bno5urytr4n5o"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_jadx7"]
+[ext_resource type="Resource" uid="uid://x8h6rkwurdrc" path="res://data/dex/abilities/shielddust.tres" id="2_wift8"]
+[ext_resource type="Resource" uid="uid://dshpva6gqd8a2" path="res://data/dex/abilities/runaway.tres" id="3_ykbu4"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_ayoao"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_6cp05"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_khxjl"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="7_86rcy"]
+
+[resource]
+script = ExtResource("5_6cp05")
+types = Array[ExtResource("6_khxjl")]([ExtResource("7_86rcy")])
+base_stats = Dictionary[String, int]({
+"atk": 45,
+"def": 35,
+"hp": 45,
+"spa": 20,
+"spd": 30,
+"spe": 20
+})
+abilities = Dictionary[String, ExtResource("1_jadx7")]({
+"0": ExtResource("2_wift8"),
+"H": ExtResource("3_ykbu4")
+})
+weight_kg = 3.6
+height_m = 0.3
+color = "Red"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+base_species = "Wurmple"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Silcoon", "Cascoon")
+nfe = true
+learnset = Dictionary[StringName, PackedStringArray]({
+&"bugbite": PackedStringArray("7T", "7L15", "6T", "6L15", "5T", "5L15", "5D", "4T", "4L15"),
+&"electroweb": PackedStringArray("7T", "6T", "5T"),
+&"poisonsting": PackedStringArray("7L5", "6L5", "5L5", "5D", "4L5", "3L5"),
+&"snore": PackedStringArray("7T", "6T", "5T", "5D", "4T"),
+&"stringshot": PackedStringArray("7L1", "6L1", "5L1", "4T", "4L1", "3L1"),
+&"tackle": PackedStringArray("7L1", "6L1", "5L1", "4L1", "3L1")
+})
+pending_callbacks = PackedStringArray()
+id = &"wurmple"
+name = "Wurmple"
+num = 265
+gen = 3
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

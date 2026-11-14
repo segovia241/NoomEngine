@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://252iwp2ikgt8"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_r60yl"]
+[ext_resource type="Resource" uid="uid://b3l8nwfg44vnp" path="res://data/dex/abilities/firemane.tres" id="2_7jth5"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_2h3pr"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_5lrdr"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_l4f7i"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="6_s2xqa"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="7_sd1gx"]
+
+[resource]
+script = ExtResource("4_5lrdr")
+types = Array[ExtResource("5_l4f7i")]([ExtResource("6_s2xqa"), ExtResource("7_sd1gx")])
+base_stats = Dictionary[String, int]({
+"atk": 88,
+"def": 92,
+"hp": 86,
+"spa": 129,
+"spd": 86,
+"spe": 126
+})
+abilities = Dictionary[String, ExtResource("1_r60yl")]({
+"0": ExtResource("2_7jth5")
+})
+weight_kg = 93.3
+height_m = 1.5
+color = "Brown"
+gender_ratio = Dictionary[String, float]({
+"F": 0.875,
+"M": 0.125
+})
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Pyroar"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Pyroar"
+battle_only = PackedStringArray("Pyroar")
+is_mega = true
+required_item = "Pyroarite"
+required_items = PackedStringArray("Pyroarite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"pyroarmega"
+name = "Pyroar-Mega"
+num = 668
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"canHatch": true
+}

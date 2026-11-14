@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://d3pyunprpp10s"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_sakvn"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_c0tm8"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_3gyoi"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://data/dex/types/dark.tres" id="4_mqave"]
+
+[resource]
+script = ExtResource("2_c0tm8")
+type = ExtResource("4_mqave")
+category = "Physical"
+base_power = 180
+accuracy = 0
+always_hits = true
+pp = 1
+no_pp_boosts = true
+flags = PackedStringArray("contact", "minimize")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_z = true
+z_crystal = "inciniumz"
+max_move_power = 1
+pending_callbacks = PackedStringArray()
+id = &"maliciousmoonsault"
+name = "Malicious Moonsault"
+num = 696
+gen = 7
+is_nonstandard = "Past"

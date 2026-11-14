@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ceebpnvptnwl5"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_i45r3"]
+[ext_resource type="Resource" uid="uid://dv6cdrx3nvrb1" path="res://data/dex/abilities/sandforce.tres" id="2_amwd8"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_aegu7"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_v1h2p"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_misbg"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="6_vgsaq"]
+[ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://data/dex/types/ground.tres" id="7_0s633"]
+
+[resource]
+script = ExtResource("4_v1h2p")
+types = Array[ExtResource("5_misbg")]([ExtResource("6_vgsaq"), ExtResource("7_0s633")])
+base_stats = Dictionary[String, int]({
+"atk": 125,
+"def": 230,
+"hp": 75,
+"spa": 55,
+"spd": 95,
+"spe": 30
+})
+abilities = Dictionary[String, ExtResource("1_i45r3")]({
+"0": ExtResource("2_amwd8")
+})
+weight_kg = 740.0
+height_m = 10.5
+color = "Gray"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Mineral")
+tags = PackedStringArray()
+base_species = "Steelix"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Steelix"
+battle_only = PackedStringArray("Steelix")
+is_mega = true
+required_item = "Steelixite"
+required_items = PackedStringArray("Steelixite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"steelixmega"
+name = "Steelix-Mega"
+num = 208
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

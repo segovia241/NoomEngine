@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://d0mlf7fwnvmni"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_a670c"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_0wyy5"]
+
+[resource]
+script = ExtResource("2_0wyy5")
+rating = 3.0
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 29,
+&"onSwitchInPriority": -1
+})
+pending_callbacks = PackedStringArray("onResidual", "onSetStatus", "onStart", "onTryAddVolatile")
+id = &"shieldsdown"
+name = "Shields Down"
+num = 197
+gen = 7

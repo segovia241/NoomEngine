@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b0p87k055x1ki"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_bdunc"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_6soig"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_f4rsq"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="4_36l21"]
+
+[sub_resource type="Resource" id="Resource_j11rs"]
+script = ExtResource("3_f4rsq")
+chance = 50
+boosts = Dictionary[String, int]({
+"spd": -1
+})
+
+[resource]
+script = ExtResource("2_6soig")
+type = ExtResource("4_36l21")
+category = "Special"
+base_power = 95
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_f4rsq")]([SubResource("Resource_j11rs")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 175
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"lusterpurge"
+name = "Luster Purge"
+num = 295
+gen = 3

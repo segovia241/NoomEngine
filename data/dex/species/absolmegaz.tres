@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cidl6j8ad1aab"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_jgeqa"]
+[ext_resource type="Resource" uid="uid://l2uwhijh1u2s" path="res://data/dex/abilities/sharpness.tres" id="2_sunxp"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_n0gq6"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_1kypc"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_ytxmq"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://data/dex/types/dark.tres" id="6_mktqg"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="7_p2l0b"]
+
+[resource]
+script = ExtResource("4_1kypc")
+types = Array[ExtResource("5_ytxmq")]([ExtResource("6_mktqg"), ExtResource("7_p2l0b")])
+base_stats = Dictionary[String, int]({
+"atk": 154,
+"def": 60,
+"hp": 65,
+"spa": 75,
+"spd": 60,
+"spe": 151
+})
+abilities = Dictionary[String, ExtResource("1_jgeqa")]({
+"0": ExtResource("2_sunxp")
+})
+weight_kg = 49.0
+height_m = 1.2
+color = "Black"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Absol"
+forme = "Mega-Z"
+other_formes = PackedStringArray()
+changes_from = "Absol"
+battle_only = PackedStringArray("Absol")
+is_mega = true
+required_item = "Absolite Z"
+required_items = PackedStringArray("Absolite Z")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"absolmegaz"
+name = "Absol-Mega-Z"
+num = 359
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"canHatch": true
+}

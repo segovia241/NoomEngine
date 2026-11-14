@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bfambh7v88itd"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_7abjk"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_sapqg"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_sk154"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_ifrdx"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_wm32y"]
+
+[sub_resource type="Resource" id="Resource_efpum"]
+script = ExtResource("2_sapqg")
+event_priorities = Dictionary[StringName, int]({
+&"onBeforeMovePriority": 100
+})
+pending_callbacks = PackedStringArray("onBeforeMove", "onHit", "onStart")
+
+[sub_resource type="Resource" id="Resource_hilxg"]
+script = ExtResource("4_ifrdx")
+volatile_status = "rage"
+
+[resource]
+script = ExtResource("3_sk154")
+type = ExtResource("5_wm32y")
+category = "Physical"
+base_power = 20
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+self_effect = SubResource("Resource_hilxg")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_efpum")
+z_move_power = 100
+max_move_power = 90
+pending_callbacks = PackedStringArray()
+id = &"rage"
+name = "Rage"
+num = 99
+gen = 1
+is_nonstandard = "Past"

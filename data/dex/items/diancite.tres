@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://rjobe3a2uxnc"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_shhdi"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_4hp5s"]
+
+[resource]
+script = ExtResource("2_4hp5s")
+fling = {
+"basePower": 80.0
+}
+mega_stone = Dictionary[String, String]({
+"Diancie": "Diancie-Mega"
+})
+item_user = PackedStringArray("Diancie")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onTakeItem")
+id = &"diancite"
+name = "Diancite"
+num = 764
+gen = 6
+is_nonstandard = "Past"

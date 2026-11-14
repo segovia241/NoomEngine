@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://o11ap5l7odk6"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_w2fki"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_q1fky"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_jmh7q"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_e0e6c"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="5_rcdou"]
+
+[sub_resource type="Resource" id="Resource_5dcnq"]
+script = ExtResource("2_q1fky")
+duration = 2
+event_priorities = Dictionary[StringName, int]({
+&"onFoeBeforeMovePriority": 12,
+&"onFoeTrapPokemonPriority": -15,
+&"onRedirectTargetPriority": 99
+})
+pending_callbacks = PackedStringArray("onAnyBasePower", "onAnyDragOut", "onAnyInvulnerability", "onFaint", "onFoeBeforeMove", "onFoeTrapPokemon", "onRedirectTarget")
+
+[resource]
+script = ExtResource("3_jmh7q")
+type = ExtResource("5_rcdou")
+category = "Physical"
+base_power = 60
+pp = 10
+target = "any"
+flags = PackedStringArray("contact", "charge", "protect", "mirror", "gravity", "distance", "metronome", "nosleeptalk", "noassist", "failinstruct")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_5dcnq")
+z_move_power = 120
+max_move_power = 110
+pending_callbacks = PackedStringArray("onHit", "onModifyMove", "onMoveFail", "onTry", "onTryHit")
+id = &"skydrop"
+name = "Sky Drop"
+num = 507
+gen = 5
+is_nonstandard = "Past"
+extra = {
+"tracksTarget": true
+}

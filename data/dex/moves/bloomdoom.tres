@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cw88oor6m4ujp"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_28h7k"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_rv8hj"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_ixlay"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_j7pxn"]
+
+[resource]
+script = ExtResource("2_rv8hj")
+type = ExtResource("4_j7pxn")
+category = "Physical"
+base_power = 1
+accuracy = 0
+always_hits = true
+pp = 1
+no_pp_boosts = true
+flags = PackedStringArray()
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_z = true
+z_crystal = "grassiumz"
+max_move_power = 1
+pending_callbacks = PackedStringArray()
+id = &"bloomdoom"
+name = "Bloom Doom"
+num = 644
+gen = 7
+is_nonstandard = "Past"

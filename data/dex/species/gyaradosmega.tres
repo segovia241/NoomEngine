@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dvdqim5ffxrj1"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_8w24w"]
+[ext_resource type="Resource" uid="uid://dusahj5c4baeg" path="res://data/dex/abilities/moldbreaker.tres" id="2_on3rn"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_ilxut"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_d762c"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_2jeo2"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="6_1iopl"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://data/dex/types/dark.tres" id="7_vgjwx"]
+
+[resource]
+script = ExtResource("4_d762c")
+types = Array[ExtResource("5_2jeo2")]([ExtResource("6_1iopl"), ExtResource("7_vgjwx")])
+base_stats = Dictionary[String, int]({
+"atk": 155,
+"def": 109,
+"hp": 95,
+"spa": 70,
+"spd": 130,
+"spe": 81
+})
+abilities = Dictionary[String, ExtResource("1_8w24w")]({
+"0": ExtResource("2_on3rn")
+})
+weight_kg = 305.0
+height_m = 6.5
+color = "Blue"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Water 2", "Dragon")
+tags = PackedStringArray()
+base_species = "Gyarados"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Gyarados"
+battle_only = PackedStringArray("Gyarados")
+is_mega = true
+required_item = "Gyaradosite"
+required_items = PackedStringArray("Gyaradosite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"gyaradosmega"
+name = "Gyarados-Mega"
+num = 130
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

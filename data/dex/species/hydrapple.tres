@@ -1,0 +1,108 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cxusm4q0mgpxi"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_k1lff"]
+[ext_resource type="Resource" uid="uid://c4gyl1ca2k7d" path="res://data/dex/abilities/supersweetsyrup.tres" id="2_h8hvm"]
+[ext_resource type="Resource" uid="uid://dap0vwkkvjvsj" path="res://data/dex/abilities/regenerator.tres" id="3_vmmum"]
+[ext_resource type="Resource" uid="uid://1ahkfnmdq7tw" path="res://data/dex/abilities/stickyhold.tres" id="4_ptmv1"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_xhipb"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_mbu68"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_wc87r"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="8_x4e7u"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="9_0u2pj"]
+
+[resource]
+script = ExtResource("6_mbu68")
+types = Array[ExtResource("7_wc87r")]([ExtResource("8_x4e7u"), ExtResource("9_0u2pj")])
+base_stats = Dictionary[String, int]({
+"atk": 80,
+"def": 110,
+"hp": 106,
+"spa": 120,
+"spd": 80,
+"spe": 44
+})
+abilities = Dictionary[String, ExtResource("1_k1lff")]({
+"0": ExtResource("2_h8hvm"),
+"1": ExtResource("3_vmmum"),
+"H": ExtResource("4_ptmv1")
+})
+weight_kg = 93.0
+height_m = 1.8
+color = "Green"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Grass", "Dragon")
+tags = PackedStringArray()
+base_species = "Hydrapple"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Dipplin"
+evos = PackedStringArray()
+evo_type = "levelMove"
+evo_move = "Dragon Cheer"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"astonish": PackedStringArray("9L1"),
+&"bodypress": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"breakingswipe": PackedStringArray("9M"),
+&"bugbite": PackedStringArray("9M"),
+&"bulletseed": PackedStringArray("9M", "9L20"),
+&"curse": PackedStringArray("9M"),
+&"doubleedge": PackedStringArray("9M"),
+&"doublehit": PackedStringArray("9L1"),
+&"dracometeor": PackedStringArray("9M"),
+&"dragonbreath": PackedStringArray("9L12"),
+&"dragoncheer": PackedStringArray("9M"),
+&"dragonpulse": PackedStringArray("9M", "9L32"),
+&"dragontail": PackedStringArray("9M", "9L4"),
+&"earthpower": PackedStringArray("9M"),
+&"earthquake": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M", "9L40"),
+&"facade": PackedStringArray("9M"),
+&"ficklebeam": PackedStringArray("9L0"),
+&"gigadrain": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"grassyglide": PackedStringArray("9M"),
+&"grassyterrain": PackedStringArray("9M"),
+&"growth": PackedStringArray("9L8"),
+&"gyroball": PackedStringArray("9M"),
+&"heavyslam": PackedStringArray("9M"),
+&"hydropump": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"infestation": PackedStringArray("9L1"),
+&"leafstorm": PackedStringArray("9M"),
+&"magicalleaf": PackedStringArray("9M"),
+&"nastyplot": PackedStringArray("9M"),
+&"outrage": PackedStringArray("9M"),
+&"pollenpuff": PackedStringArray("9M"),
+&"pounce": PackedStringArray("9M"),
+&"powerwhip": PackedStringArray("9L54"),
+&"protect": PackedStringArray("9M", "9L16"),
+&"raindance": PackedStringArray("9M"),
+&"recover": PackedStringArray("9L36"),
+&"recycle": PackedStringArray("9L1"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"seedbomb": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M", "9L44"),
+&"sunnyday": PackedStringArray("9M"),
+&"sweetscent": PackedStringArray("9L1"),
+&"syrupbomb": PackedStringArray("9L28"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"uproar": PackedStringArray("9M"),
+&"withdraw": PackedStringArray("9L1"),
+&"yawn": PackedStringArray("9L1")
+})
+pending_callbacks = PackedStringArray()
+id = &"hydrapple"
+name = "Hydrapple"
+num = 1019
+gen = 9

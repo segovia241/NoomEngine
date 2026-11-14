@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://7ayndgoo6nvr"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_k8kgx"]
+[ext_resource type="Resource" uid="uid://dj5x63wx1kkdd" path="res://data/dex/abilities/ripen.tres" id="2_b5kqk"]
+[ext_resource type="Resource" uid="uid://fvuexlaalxdy" path="res://data/dex/abilities/gluttony.tres" id="3_mb0ib"]
+[ext_resource type="Resource" uid="uid://b6b6rii6qicug" path="res://data/dex/abilities/bulletproof.tres" id="4_ex05v"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_vrdki"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_p8ekc"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_wq1qd"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="8_ksmrj"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="9_lstro"]
+
+[resource]
+script = ExtResource("6_p8ekc")
+types = Array[ExtResource("7_wq1qd")]([ExtResource("8_ksmrj"), ExtResource("9_lstro")])
+base_stats = Dictionary[String, int]({
+"atk": 40,
+"def": 80,
+"hp": 40,
+"spa": 40,
+"spd": 40,
+"spe": 20
+})
+abilities = Dictionary[String, ExtResource("1_k8kgx")]({
+"0": ExtResource("2_b5kqk"),
+"1": ExtResource("3_mb0ib"),
+"H": ExtResource("4_ex05v")
+})
+weight_kg = 0.5
+height_m = 0.2
+color = "Green"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Grass", "Dragon")
+tags = PackedStringArray()
+base_species = "Applin"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Flapple", "Appletun", "Dipplin")
+nfe = true
+learnset = Dictionary[StringName, PackedStringArray]({
+&"astonish": PackedStringArray("9L1", "8L1"),
+&"attract": PackedStringArray("8M"),
+&"defensecurl": PackedStringArray("9E", "8E"),
+&"dracometeor": PackedStringArray("8T"),
+&"grassyglide": PackedStringArray("8T"),
+&"pounce": PackedStringArray("9M"),
+&"recycle": PackedStringArray("9E", "8E"),
+&"rollout": PackedStringArray("9E", "8E"),
+&"suckerpunch": PackedStringArray("9E", "8E"),
+&"terablast": PackedStringArray("9M"),
+&"withdraw": PackedStringArray("9L1", "8L1")
+})
+pending_callbacks = PackedStringArray()
+id = &"applin"
+name = "Applin"
+num = 840
+gen = 8
+extra = {
+"canHatch": true
+}

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://bgi1pxnnlbuj8"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_lxjhs"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_dbka2"]
+
+[resource]
+script = ExtResource("2_dbka2")
+fling = {
+"basePower": 80.0
+}
+mega_stone = Dictionary[String, String]({
+"Barbaracle": "Barbaracle-Mega"
+})
+item_user = PackedStringArray("Barbaracle")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onTakeItem")
+id = &"barbaracite"
+name = "Barbaracite"
+num = 2581
+gen = 9
+is_nonstandard = "Future"

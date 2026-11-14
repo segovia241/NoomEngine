@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dfirqy0pq4hvp"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_jrdyx"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_wfw2u"]
+
+[resource]
+script = ExtResource("2_wfw2u")
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onAllyBasePowerPriority": 22
+})
+pending_callbacks = PackedStringArray("onAllyBasePower")
+id = &"powerspot"
+name = "Power Spot"
+num = 249
+gen = 8

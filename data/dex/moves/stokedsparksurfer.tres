@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dbpnuduees60l"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ml3gq"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_h7134"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_0en7p"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="4_btth7"]
+
+[sub_resource type="Resource" id="Resource_5r4nl"]
+script = ExtResource("3_0en7p")
+chance = 100
+status = "par"
+
+[resource]
+script = ExtResource("2_h7134")
+type = ExtResource("4_btth7")
+category = "Special"
+base_power = 175
+accuracy = 0
+always_hits = true
+pp = 1
+no_pp_boosts = true
+flags = PackedStringArray()
+secondaries = Array[ExtResource("3_0en7p")]([SubResource("Resource_5r4nl")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_z = true
+z_crystal = "aloraichiumz"
+max_move_power = 1
+pending_callbacks = PackedStringArray()
+id = &"stokedsparksurfer"
+name = "Stoked Sparksurfer"
+num = 700
+gen = 7
+is_nonstandard = "Past"

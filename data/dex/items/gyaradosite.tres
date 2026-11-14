@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://7u410yotopbc"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_qu380"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_end3j"]
+
+[resource]
+script = ExtResource("2_end3j")
+fling = {
+"basePower": 80.0
+}
+mega_stone = Dictionary[String, String]({
+"Gyarados": "Gyarados-Mega"
+})
+item_user = PackedStringArray("Gyarados")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onTakeItem")
+id = &"gyaradosite"
+name = "Gyaradosite"
+num = 676
+gen = 6
+is_nonstandard = "Past"

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://jd3iukvuea5v"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_2qyeq"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_4u2q4"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_xoxw4"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_lpxe3"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="5_yo4y6"]
+
+[sub_resource type="Resource" id="Resource_g4kko"]
+script = ExtResource("2_4u2q4")
+duration = 1
+event_priorities = Dictionary[StringName, int]({
+&"onTryHitPriority": 3
+})
+pending_callbacks = PackedStringArray("onHit", "onStart", "onTryHit")
+
+[resource]
+script = ExtResource("3_xoxw4")
+type = ExtResource("5_yo4y6")
+accuracy = 0
+always_hits = true
+pp = 10
+priority = 4
+target = "self"
+flags = PackedStringArray()
+volatile_status = "silktrap"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_g4kko")
+pending_callbacks = PackedStringArray("onHit", "onPrepareHit")
+id = &"silktrap"
+name = "Silk Trap"
+num = 852
+gen = 9
+extra = {
+"ignoreImmunity": true,
+"stallingMove": true
+}

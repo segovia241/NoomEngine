@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cn3wwrc826kvr"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ccgye"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_sg7g1"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_btdpd"]
+[ext_resource type="Resource" uid="uid://dat4geo2ajbv8" path="res://data/dex/types/ice.tres" id="4_chlku"]
+
+[sub_resource type="Resource" id="Resource_rgmlx"]
+script = ExtResource("3_btdpd")
+chance = 100
+boosts = Dictionary[String, int]({
+"spe": -1
+})
+
+[resource]
+script = ExtResource("2_sg7g1")
+type = ExtResource("4_chlku")
+category = "Special"
+base_power = 55
+accuracy = 95
+pp = 15
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror", "metronome", "wind")
+secondaries = Array[ExtResource("3_btdpd")]([SubResource("Resource_rgmlx")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 100
+max_move_power = 110
+pending_callbacks = PackedStringArray()
+id = &"icywind"
+name = "Icy Wind"
+num = 196
+gen = 2

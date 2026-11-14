@@ -114,7 +114,7 @@ func _build_dex_tab() -> Control:
 func _refresh_dex_list() -> void:
 	var table: String = DEX_TABLES[dex_table.selected]
 	var query: String = BattleUtils.to_id(dex_filter.text)
-	dex_ids = BattleDex.get_all_ids(table).filter(func(id: String) -> bool: return query.is_empty() or id.contains(query))
+	dex_ids = Array(BattleDex.get_all_ids(table)).filter(func(id: String) -> bool: return query.is_empty() or id.contains(query))
 	dex_ids.sort()
 
 	dex_list.clear()
@@ -147,24 +147,24 @@ func _on_dex_selected(index: int) -> void:
 
 	match table:
 		"species":
-			text += "Tipos: %s\n" % ", ".join(entry.types)
+			text += "Tipos: %s\n" % ", ".join(entry.get_type_names())
 			var stats: PackedStringArray = []
 			for s in BattleUtils.STAT_IDS:
 				stats.append("%s %d" % [s.to_upper(), int(entry.base_stats.get(s, 0))])
 			text += "Base: %s  (BST %d)\n" % [" / ".join(stats), entry.get_base_stat_total()]
-			text += "Habilidades: %s\n" % ", ".join(entry.abilities.values())
+			text += "Habilidades: %s\n" % ", ".join(entry.abilities.values().map(func(a: BattleAbility) -> String: return a.name))
 			text += "Peso: %s kg   Altura: %s m\n" % [entry.weight_kg, entry.height_m]
 			if not entry.prevo.is_empty():
 				text += "Evoluciona de: %s\n" % entry.prevo
 			if not entry.evos.is_empty():
 				text += "Evoluciona a: %s\n" % ", ".join(entry.evos)
 		"moves":
-			text += "Tipo: %s   Categoría: %s\n" % [entry.type, entry.category]
+			text += "Tipo: %s   Categoría: %s\n" % [entry.get_type_name(), entry.category]
 			text += "Poder: %d   Precisión: %s   PP: %d (máx %d)\n" % [entry.base_power, "—" if entry.always_hits else str(entry.accuracy), entry.pp, entry.get_max_pp()]
 			text += "Prioridad: %d   Objetivo: %s   Crítico: %d\n" % [entry.priority, entry.target, entry.crit_ratio]
-			text += "Flags: %s\n" % ", ".join(entry.flags.keys())
-			if not entry.secondary.is_empty():
-				text += "Secundario: %s\n" % JSON.stringify(entry.secondary)
+			text += "Flags: %s\n" % ", ".join(entry.flags)
+			for sec: BattleSecondary in entry.secondaries:
+				text += "Secundario: %d%% %s %s %s\n" % [sec.chance, sec.status, sec.volatile_status, JSON.stringify(sec.boosts) if not sec.boosts.is_empty() else ""]
 			if not entry.boosts.is_empty():
 				text += "Boosts: %s\n" % JSON.stringify(entry.boosts)
 		"abilities":
@@ -176,10 +176,17 @@ func _on_dex_selected(index: int) -> void:
 		"conditions":
 			text += "Duración: %d\n" % entry.duration
 
-	var callbacks: Array = BattleDex.get_callback_names(table, id)
+	var callbacks := BattleDex.get_callback_names(table, id)
 	text += "\n[b]Callbacks de Showdown (%d)[/b] [color=gray]— lo que falta portar a GDScript[/color]\n" % callbacks.size()
 	text += "[color=orange]%s[/color]\n" % (", ".join(callbacks) if not callbacks.is_empty() else "ninguno")
-	text += "\n[color=gray]Datos crudos:[/color]\n[code]%s[/code]" % JSON.stringify(entry.raw, "  ")
+	var script_path: String = entry.get_script().resource_path
+	if not script_path.begins_with("res://addons/nova_battle/data/"):
+		text += "\n[b]Script propio:[/b] %s\n" % script_path
+	if not entry.effects.is_empty():
+		text += "[b]Componentes:[/b] %s\n" % ", ".join(entry.effects.map(func(e: BattleEffect) -> String: return e.describe()))
+	if not entry.extra.is_empty():
+		text += "\n[color=gray]Otros datos de Showdown:[/color]\n[code]%s[/code]\n" % JSON.stringify(entry.extra, "  ")
+	text += "\n[color=gray]Resource: %s[/color]" % entry.resource_path
 	dex_details.text = text
 
 

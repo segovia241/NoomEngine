@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://clu88mhtb614r"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_315go"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_gy8g4"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_g32qs"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_omv6q"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_hrq61"]
+
+[sub_resource type="Resource" id="Resource_wc4et"]
+script = ExtResource("2_gy8g4")
+duration = 3
+event_priorities = Dictionary[StringName, int]({
+&"onDamagePriority": -101
+})
+event_constants = Dictionary[StringName, Variant]({
+&"onLockMove": "bide"
+})
+pending_callbacks = PackedStringArray("onBeforeMove", "onDamage", "onEnd", "onMoveAborted", "onStart")
+
+[resource]
+script = ExtResource("3_g32qs")
+type = ExtResource("5_hrq61")
+category = "Physical"
+accuracy = 0
+always_hits = true
+pp = 10
+priority = 1
+target = "self"
+flags = PackedStringArray("contact", "protect", "metronome", "nosleeptalk", "failinstruct")
+volatile_status = "bide"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_wc4et")
+z_move_power = 100
+max_move_power = 100
+pending_callbacks = PackedStringArray("beforeMoveCallback")
+id = &"bide"
+name = "Bide"
+num = 117
+gen = 1
+is_nonstandard = "Past"
+extra = {
+"ignoreImmunity": true
+}

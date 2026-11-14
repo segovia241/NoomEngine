@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dg30r20iuy4u7"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_pge7j"]
+[ext_resource type="Resource" uid="uid://d0mlf7fwnvmni" path="res://data/dex/abilities/shieldsdown.tres" id="2_hq1aq"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_8q7tb"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_4xlxl"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_pex52"]
+[ext_resource type="Resource" uid="uid://bbjyng05ygfyt" path="res://data/dex/types/rock.tres" id="6_xn837"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="7_hft17"]
+
+[resource]
+script = ExtResource("4_4xlxl")
+types = Array[ExtResource("5_pex52")]([ExtResource("6_xn837"), ExtResource("7_hft17")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 60,
+"hp": 60,
+"spa": 100,
+"spd": 60,
+"spe": 120
+})
+abilities = Dictionary[String, ExtResource("1_pge7j")]({
+"0": ExtResource("2_hq1aq")
+})
+weight_kg = 0.3
+height_m = 0.3
+color = "Yellow"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Mineral")
+tags = PackedStringArray()
+base_species = "Minior"
+forme = "Yellow"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"minioryellow"
+name = "Minior-Yellow"
+num = 774
+gen = 7
+extra = {
+"canHatch": true
+}

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://cfh73026qx12c"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0ukqc"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_yn0bm"]
+
+[resource]
+script = ExtResource("2_yn0bm")
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"blackaugurite"
+name = "Black Augurite"
+num = 1691
+gen = 8
+is_nonstandard = "Legends"

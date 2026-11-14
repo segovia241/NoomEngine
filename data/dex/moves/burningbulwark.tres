@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://5c6rsyyv8oi4"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0mwlk"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_r6c5b"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_dnphk"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_vjkv3"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="5_4bp5o"]
+
+[sub_resource type="Resource" id="Resource_gd64u"]
+script = ExtResource("2_r6c5b")
+duration = 1
+event_priorities = Dictionary[StringName, int]({
+&"onTryHitPriority": 3
+})
+pending_callbacks = PackedStringArray("onHit", "onStart", "onTryHit")
+
+[resource]
+script = ExtResource("3_dnphk")
+type = ExtResource("5_4bp5o")
+accuracy = 0
+always_hits = true
+pp = 10
+priority = 4
+target = "self"
+flags = PackedStringArray("metronome", "noassist", "failcopycat")
+volatile_status = "burningbulwark"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_gd64u")
+pending_callbacks = PackedStringArray("onHit", "onPrepareHit")
+id = &"burningbulwark"
+name = "Burning Bulwark"
+num = 908
+gen = 9
+extra = {
+"ignoreImmunity": true,
+"stallingMove": true
+}

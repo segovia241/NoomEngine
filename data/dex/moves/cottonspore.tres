@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c6jn6wclyanx0"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_uqqn1"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_ft0xq"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_crhg4"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_se6pk"]
+
+[resource]
+script = ExtResource("2_ft0xq")
+type = ExtResource("4_se6pk")
+pp = 40
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "reflectable", "mirror", "metronome", "powder")
+boosts = Dictionary[String, int]({
+"spe": -2
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_effect = "clearnegativeboost"
+pending_callbacks = PackedStringArray()
+id = &"cottonspore"
+name = "Cotton Spore"
+num = 178
+gen = 2
+extra = {
+"ignoreImmunity": true
+}

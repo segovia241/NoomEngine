@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ds4ylmklee6cm"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_tkns3"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_xkdce"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_kn13i"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://data/dex/types/poison.tres" id="4_60jno"]
+
+[sub_resource type="Resource" id="Resource_lgbg5"]
+script = ExtResource("3_kn13i")
+chance = 30
+status = "psn"
+
+[resource]
+script = ExtResource("2_xkdce")
+type = ExtResource("4_60jno")
+category = "Physical"
+base_power = 120
+accuracy = 80
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_kn13i")]([SubResource("Resource_lgbg5")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 190
+max_move_power = 95
+pending_callbacks = PackedStringArray()
+id = &"gunkshot"
+name = "Gunk Shot"
+num = 441
+gen = 4

@@ -1,0 +1,118 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b7d8uo04u5v3k"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_pcr8p"]
+[ext_resource type="Resource" uid="uid://dwt0y4jxm2v3c" path="res://data/dex/abilities/pressure.tres" id="2_pcn7w"]
+[ext_resource type="Resource" uid="uid://ibnh41bjie8i" path="res://data/dex/abilities/unburden.tres" id="3_d2we7"]
+[ext_resource type="Resource" uid="uid://bce63vklvjm4w" path="res://data/dex/abilities/poisontouch.tres" id="4_00rrl"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_r0o7s"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_lv00c"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_77pn5"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="8_1oke4"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://data/dex/types/poison.tres" id="9_p7pik"]
+
+[resource]
+script = ExtResource("6_lv00c")
+types = Array[ExtResource("7_77pn5")]([ExtResource("8_1oke4"), ExtResource("9_p7pik")])
+base_stats = Dictionary[String, int]({
+"atk": 130,
+"def": 60,
+"hp": 80,
+"spa": 40,
+"spd": 80,
+"spe": 120
+})
+abilities = Dictionary[String, ExtResource("1_pcr8p")]({
+"0": ExtResource("2_pcn7w"),
+"1": ExtResource("3_d2we7"),
+"H": ExtResource("4_00rrl")
+})
+weight_kg = 43.0
+height_m = 1.3
+color = "Blue"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Sneasler"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+prevo = "Sneasel-Hisui"
+evos = PackedStringArray()
+evo_type = "levelHold"
+evo_item = "Razor Claw"
+evo_condition = "during the day"
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acidspray": PackedStringArray("9M"),
+&"acrobatics": PackedStringArray("9M"),
+&"aerialace": PackedStringArray("9M"),
+&"agility": PackedStringArray("9M", "9L48"),
+&"brickbreak": PackedStringArray("9M", "9L30"),
+&"bulkup": PackedStringArray("9M"),
+&"calmmind": PackedStringArray("9M"),
+&"closecombat": PackedStringArray("9M", "9L60"),
+&"coaching": PackedStringArray("9M"),
+&"dig": PackedStringArray("9M"),
+&"direclaw": PackedStringArray("9L0"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"falseswipe": PackedStringArray("9M"),
+&"firepunch": PackedStringArray("9M"),
+&"fling": PackedStringArray("9M", "9L1"),
+&"focusblast": PackedStringArray("9M"),
+&"focuspunch": PackedStringArray("9M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"grassknot": PackedStringArray("9M"),
+&"gunkshot": PackedStringArray("9M"),
+&"honeclaws": PackedStringArray("9L36"),
+&"hyperbeam": PackedStringArray("9M"),
+&"lashout": PackedStringArray("9M"),
+&"leer": PackedStringArray("9L1"),
+&"lowkick": PackedStringArray("9M"),
+&"lowsweep": PackedStringArray("9M"),
+&"metalclaw": PackedStringArray("9M", "9L18"),
+&"nastyplot": PackedStringArray("9M"),
+&"poisonjab": PackedStringArray("9M", "9L24"),
+&"poisontail": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"quickattack": PackedStringArray("9L12"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"reversal": PackedStringArray("9M"),
+&"rockslide": PackedStringArray("9M"),
+&"rocksmash": PackedStringArray("9L1"),
+&"rocktomb": PackedStringArray("9M"),
+&"scratch": PackedStringArray("9L1"),
+&"screech": PackedStringArray("9L54"),
+&"shadowball": PackedStringArray("9M"),
+&"shadowclaw": PackedStringArray("9M"),
+&"slash": PackedStringArray("9L42"),
+&"sleeptalk": PackedStringArray("9M"),
+&"sludgebomb": PackedStringArray("9M"),
+&"sludgewave": PackedStringArray("9M"),
+&"spite": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M"),
+&"swift": PackedStringArray("9M"),
+&"swordsdance": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M", "9L6"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M"),
+&"toxic": PackedStringArray("9M"),
+&"toxicspikes": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"upperhand": PackedStringArray("9M"),
+&"uturn": PackedStringArray("9M"),
+&"vacuumwave": PackedStringArray("9M"),
+&"venoshock": PackedStringArray("9M"),
+&"xscissor": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"sneasler"
+name = "Sneasler"
+num = 903
+gen = 8

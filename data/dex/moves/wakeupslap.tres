@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dtpjdu2gn2mqo"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ev68q"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_gfyxk"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_thre8"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="4_bj4ti"]
+
+[resource]
+script = ExtResource("2_gfyxk")
+type = ExtResource("4_bj4ti")
+category = "Physical"
+base_power = 70
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 140
+max_move_power = 85
+pending_callbacks = PackedStringArray("basePowerCallback", "onHit")
+id = &"wakeupslap"
+name = "Wake-Up Slap"
+num = 358
+gen = 4
+is_nonstandard = "Past"

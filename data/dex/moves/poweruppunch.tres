@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cckwtrnyh6nin"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_urmri"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_ene01"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_tcbct"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="4_odm1u"]
+
+[sub_resource type="Resource" id="Resource_m00oq"]
+script = ExtResource("3_tcbct")
+chance = 100
+self_boosts = Dictionary[String, int]({
+"atk": 1
+})
+
+[resource]
+script = ExtResource("2_ene01")
+type = ExtResource("4_odm1u")
+category = "Physical"
+base_power = 40
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror", "punch", "metronome")
+secondaries = Array[ExtResource("3_tcbct")]([SubResource("Resource_m00oq")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 100
+max_move_power = 70
+pending_callbacks = PackedStringArray()
+id = &"poweruppunch"
+name = "Power-Up Punch"
+num = 612
+gen = 6
+is_nonstandard = "Past"

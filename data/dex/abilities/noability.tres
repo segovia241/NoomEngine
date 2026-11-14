@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dpy2vok2w6wu8"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_be657"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_jcgf0"]
+
+[resource]
+script = ExtResource("2_jcgf0")
+rating = 0.1
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"noability"
+name = "No Ability"
+is_nonstandard = "Past"

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://6vdwltvddg0t"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_kco8p"]
+[ext_resource type="Resource" uid="uid://cltn1garygbkg" path="res://data/dex/abilities/trace.tres" id="2_nfc2g"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_ooquo"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_5coyt"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_ysqqy"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="6_jhlbv"]
+
+[resource]
+script = ExtResource("4_5coyt")
+types = Array[ExtResource("5_ysqqy")]([ExtResource("6_jhlbv")])
+base_stats = Dictionary[String, int]({
+"atk": 48,
+"def": 76,
+"hp": 74,
+"spa": 143,
+"spd": 101,
+"spe": 124
+})
+abilities = Dictionary[String, ExtResource("1_kco8p")]({
+"0": ExtResource("2_nfc2g")
+})
+weight_kg = 10.1
+height_m = 0.8
+color = "White"
+gender = "F"
+gender_ratio = Dictionary[String, float]({
+"F": 1.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Meowstic"
+forme = "F-Mega"
+other_formes = PackedStringArray()
+changes_from = "Meowstic-F"
+battle_only = PackedStringArray("Meowstic-F")
+is_mega = true
+required_item = "Meowsticite"
+required_items = PackedStringArray("Meowsticite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"meowsticfmega"
+name = "Meowstic-F-Mega"
+num = 678
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"canHatch": true
+}

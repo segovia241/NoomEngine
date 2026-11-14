@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://buxmo45fr2i83"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_eoi1n"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_e2hcy"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_m48vd"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="4_c6npk"]
+
+[sub_resource type="Resource" id="Resource_nr8ei"]
+script = ExtResource("3_m48vd")
+chance = 100
+boosts = Dictionary[String, int]({
+"spa": -1
+})
+
+[resource]
+script = ExtResource("2_e2hcy")
+type = ExtResource("4_c6npk")
+category = "Special"
+base_power = 50
+pp = 20
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_m48vd")]([SubResource("Resource_nr8ei")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 100
+max_move_power = 100
+pending_callbacks = PackedStringArray()
+id = &"strugglebug"
+name = "Struggle Bug"
+num = 522
+gen = 5

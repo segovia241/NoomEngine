@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://d1lbm7v24tlgt"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_c3ncq"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_lcmn1"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_3r6pr"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_s4734"]
+
+[sub_resource type="Resource" id="Resource_mj251"]
+script = ExtResource("3_3r6pr")
+chance = 30
+volatile_status = "flinch"
+
+[resource]
+script = ExtResource("2_lcmn1")
+type = ExtResource("4_s4734")
+category = "Physical"
+base_power = 65
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror", "nonsky", "metronome", "minimize")
+secondaries = Array[ExtResource("3_3r6pr")]([SubResource("Resource_mj251")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 120
+max_move_power = 120
+pending_callbacks = PackedStringArray()
+id = &"stomp"
+name = "Stomp"
+num = 23
+gen = 1

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://d7jphpg3t60"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_d4xx5"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_s2pfi"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_q7ave"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="4_01vc5"]
+
+[resource]
+script = ExtResource("2_s2pfi")
+type = ExtResource("4_01vc5")
+category = "Physical"
+base_power = 60
+accuracy = 0
+always_hits = true
+pp = 20
+flags = PackedStringArray("protect", "mirror", "metronome", "bullet")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 120
+max_move_power = 110
+pending_callbacks = PackedStringArray()
+id = &"magnetbomb"
+name = "Magnet Bomb"
+num = 443
+gen = 4
+is_nonstandard = "Past"

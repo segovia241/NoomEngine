@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dbhcj8ajef80o"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_72uk6"]
+[ext_resource type="Resource" uid="uid://dsvr0tv6nefpr" path="res://data/dex/abilities/prismarmor.tres" id="2_m8rpu"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_oy0nt"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_cp452"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_b2w8n"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="6_yy60k"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="7_yduv6"]
+
+[resource]
+script = ExtResource("4_cp452")
+types = Array[ExtResource("5_b2w8n")]([ExtResource("6_yy60k"), ExtResource("7_yduv6")])
+base_stats = Dictionary[String, int]({
+"atk": 157,
+"def": 127,
+"hp": 97,
+"spa": 113,
+"spd": 109,
+"spe": 77
+})
+abilities = Dictionary[String, ExtResource("1_72uk6")]({
+"0": ExtResource("2_m8rpu")
+})
+weight_kg = 460.0
+height_m = 3.8
+color = "Yellow"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Restricted Legendary")
+base_species = "Necrozma"
+forme = "Dusk-Mane"
+other_formes = PackedStringArray()
+changes_from = "Necrozma"
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"sunsteelstrike": PackedStringArray("9R", "8R", "7R")
+})
+pending_callbacks = PackedStringArray()
+id = &"necrozmaduskmane"
+name = "Necrozma-Dusk-Mane"
+num = 800
+gen = 7

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://vsi4h4jipbq2"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_m53fr"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_u5cod"]
+
+[resource]
+script = ExtResource("2_u5cod")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onModifySecondaries")
+id = &"covertcloak"
+name = "Covert Cloak"
+num = 1885
+gen = 9

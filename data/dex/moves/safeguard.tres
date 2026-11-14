@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cpw7y1a4wpms0"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0nlop"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_o31pe"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_di38h"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_pes2u"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_841qj"]
+
+[sub_resource type="Resource" id="Resource_bfqwp"]
+script = ExtResource("2_o31pe")
+duration = 5
+event_priorities = Dictionary[StringName, int]({
+&"onSideResidualOrder": 26,
+&"onSideResidualSubOrder": 3
+})
+pending_callbacks = PackedStringArray("durationCallback", "onSetStatus", "onSideEnd", "onSideStart", "onTryAddVolatile")
+
+[resource]
+script = ExtResource("3_di38h")
+type = ExtResource("5_841qj")
+accuracy = 0
+always_hits = true
+pp = 25
+target = "allySide"
+flags = PackedStringArray("snatch", "metronome")
+side_condition = "safeguard"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_bfqwp")
+z_move_boosts = Dictionary[String, int]({
+"spe": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"safeguard"
+name = "Safeguard"
+num = 219
+gen = 2
+extra = {
+"ignoreImmunity": true
+}

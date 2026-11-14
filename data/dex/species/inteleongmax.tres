@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bgi3bdkagu5r2"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_5mafe"]
+[ext_resource type="Resource" uid="uid://bmia0gvy5v8ha" path="res://data/dex/abilities/torrent.tres" id="2_6dmvv"]
+[ext_resource type="Resource" uid="uid://jnb5tsaqnqww" path="res://data/dex/abilities/sniper.tres" id="3_7h115"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_ckr4x"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_tvwro"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_m6o32"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="7_0mdus"]
+
+[resource]
+script = ExtResource("5_tvwro")
+types = Array[ExtResource("6_m6o32")]([ExtResource("7_0mdus")])
+base_stats = Dictionary[String, int]({
+"atk": 85,
+"def": 65,
+"hp": 70,
+"spa": 125,
+"spd": 65,
+"spe": 120
+})
+abilities = Dictionary[String, ExtResource("1_5mafe")]({
+"0": ExtResource("2_6dmvv"),
+"H": ExtResource("3_7h115")
+})
+height_m = 40.0
+color = "Blue"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Water 1", "Field")
+tags = PackedStringArray()
+base_species = "Inteleon"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Inteleon"
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"inteleongmax"
+name = "Inteleon-Gmax"
+num = 818
+gen = 8
+is_nonstandard = "Past"
+extra = {
+"canHatch": true,
+"placeholderFor": "Inteleon"
+}

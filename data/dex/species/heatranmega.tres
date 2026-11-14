@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://6syeyvxww22b"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_cinyc"]
+[ext_resource type="Resource" uid="uid://d4g5m0lnibkfn" path="res://data/dex/abilities/flashfire.tres" id="2_annnc"]
+[ext_resource type="Resource" uid="uid://cycp5ody5y1od" path="res://data/dex/abilities/flamebody.tres" id="3_u6uxf"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_asi3e"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_3saji"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_bg4iv"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="7_y3xrp"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="8_5hk72"]
+
+[resource]
+script = ExtResource("5_3saji")
+types = Array[ExtResource("6_bg4iv")]([ExtResource("7_y3xrp"), ExtResource("8_5hk72")])
+base_stats = Dictionary[String, int]({
+"atk": 120,
+"def": 106,
+"hp": 91,
+"spa": 175,
+"spd": 141,
+"spe": 67
+})
+abilities = Dictionary[String, ExtResource("1_cinyc")]({
+"0": ExtResource("2_annnc"),
+"H": ExtResource("3_u6uxf")
+})
+weight_kg = 570.0
+height_m = 2.8
+color = "Brown"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Sub-Legendary")
+base_species = "Heatran"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Heatran"
+battle_only = PackedStringArray("Heatran")
+is_mega = true
+required_item = "Heatranite"
+required_items = PackedStringArray("Heatranite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"heatranmega"
+name = "Heatran-Mega"
+num = 485
+gen = 9
+is_nonstandard = "Future"

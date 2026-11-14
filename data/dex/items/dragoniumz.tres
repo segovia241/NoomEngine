@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://vch4527l7wgy"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_eeqlh"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_2diop"]
+
+[resource]
+script = ExtResource("2_2diop")
+item_user = PackedStringArray()
+forced_forme = "Arceus-Dragon"
+is_z_crystal = true
+z_move_type = "Dragon"
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onTakeItem": false
+})
+pending_callbacks = PackedStringArray()
+id = &"dragoniumz"
+name = "Dragonium Z"
+num = 790
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onPlate": "Dragon"
+}

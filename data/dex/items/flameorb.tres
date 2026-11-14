@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://c002gahjafc3d"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0nieh"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_3cbii"]
+
+[resource]
+script = ExtResource("2_3cbii")
+fling = {
+"basePower": 30.0,
+"status": "brn"
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 28,
+&"onResidualSubOrder": 3
+})
+pending_callbacks = PackedStringArray("onResidual")
+id = &"flameorb"
+name = "Flame Orb"
+num = 273
+gen = 4

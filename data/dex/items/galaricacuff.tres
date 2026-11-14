@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://natw36gf0e5k"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_7hcd3"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_g82y1"]
+
+[resource]
+script = ExtResource("2_g82y1")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"galaricacuff"
+name = "Galarica Cuff"
+num = 1582
+gen = 8

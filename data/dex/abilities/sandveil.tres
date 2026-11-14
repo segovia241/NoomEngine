@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://gvvv5f2da0iv"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_qihg0"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_tayvl"]
+
+[resource]
+script = ExtResource("2_tayvl")
+rating = 1.5
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAccuracyPriority": -1
+})
+pending_callbacks = PackedStringArray("onImmunity", "onModifyAccuracy")
+id = &"sandveil"
+name = "Sand Veil"
+num = 8
+gen = 3

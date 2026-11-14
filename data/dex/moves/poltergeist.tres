@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cwcu7ilvx0hst"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_un1oh"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_mnphh"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_mib1m"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="4_lsmbj"]
+
+[resource]
+script = ExtResource("2_mnphh")
+type = ExtResource("4_lsmbj")
+category = "Physical"
+base_power = 110
+accuracy = 90
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 185
+max_move_power = 140
+pending_callbacks = PackedStringArray("onTry", "onTryHit")
+id = &"poltergeist"
+name = "Poltergeist"
+num = 809
+gen = 8

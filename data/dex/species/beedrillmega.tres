@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c0kvyebxb4ia0"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_mhsfa"]
+[ext_resource type="Resource" uid="uid://cw5ji4l5wkyvq" path="res://data/dex/abilities/adaptability.tres" id="2_nmuvb"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_t15dg"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_7k1o1"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_x2lg5"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="6_4qoek"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://data/dex/types/poison.tres" id="7_ohcl0"]
+
+[resource]
+script = ExtResource("4_7k1o1")
+types = Array[ExtResource("5_x2lg5")]([ExtResource("6_4qoek"), ExtResource("7_ohcl0")])
+base_stats = Dictionary[String, int]({
+"atk": 150,
+"def": 40,
+"hp": 65,
+"spa": 15,
+"spd": 80,
+"spe": 145
+})
+abilities = Dictionary[String, ExtResource("1_mhsfa")]({
+"0": ExtResource("2_nmuvb")
+})
+weight_kg = 40.5
+height_m = 1.4
+color = "Yellow"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+base_species = "Beedrill"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Beedrill"
+battle_only = PackedStringArray("Beedrill")
+is_mega = true
+required_item = "Beedrillite"
+required_items = PackedStringArray("Beedrillite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"beedrillmega"
+name = "Beedrill-Mega"
+num = 15
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

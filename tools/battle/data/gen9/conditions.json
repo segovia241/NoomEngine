@@ -1,0 +1,336 @@
+{
+	"brn": {
+		"name": "brn",
+		"id": "brn",
+		"effectType": "Status",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"onResidualOrder": 10
+	},
+	"par": {
+		"name": "par",
+		"id": "par",
+		"effectType": "Status",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"onModifySpePriority": -101,
+		"onBeforeMovePriority": 1
+	},
+	"slp": {
+		"name": "slp",
+		"id": "slp",
+		"effectType": "Status",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"onBeforeMovePriority": 10
+	},
+	"frz": {
+		"name": "frz",
+		"id": "frz",
+		"effectType": "Status",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"onBeforeMovePriority": 10
+	},
+	"psn": {
+		"name": "psn",
+		"id": "psn",
+		"effectType": "Status",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"onResidualOrder": 9
+	},
+	"tox": {
+		"name": "tox",
+		"id": "tox",
+		"effectType": "Status",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"onResidualOrder": 9
+	},
+	"confusion": {
+		"name": "confusion",
+		"id": "confusion",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"onBeforeMovePriority": 3
+	},
+	"flinch": {
+		"name": "flinch",
+		"id": "flinch",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"duration": 1,
+		"onBeforeMovePriority": 8
+	},
+	"trapped": {
+		"name": "trapped",
+		"id": "trapped",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null
+	},
+	"trapper": {
+		"name": "trapper",
+		"id": "trapper",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null
+	},
+	"partiallytrapped": {
+		"name": "partiallytrapped",
+		"id": "partiallytrapped",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"duration": 5,
+		"onResidualOrder": 13
+	},
+	"lockedmove": {
+		"name": "lockedmove",
+		"id": "lockedmove",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"duration": 2
+	},
+	"twoturnmove": {
+		"name": "twoturnmove",
+		"id": "twoturnmove",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"duration": 2
+	},
+	"choicelock": {
+		"name": "choicelock",
+		"id": "choicelock",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null
+	},
+	"mustrecharge": {
+		"name": "mustrecharge",
+		"id": "mustrecharge",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"duration": 2,
+		"onBeforeMovePriority": 11,
+		"onLockMove": "recharge"
+	},
+	"futuremove": {
+		"name": "futuremove",
+		"id": "futuremove",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"onResidualOrder": 3
+	},
+	"healreplacement": {
+		"name": "healreplacement",
+		"id": "healreplacement",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null
+	},
+	"stall": {
+		"name": "stall",
+		"id": "stall",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"duration": 2,
+		"counterMax": 729
+	},
+	"gem": {
+		"name": "gem",
+		"id": "gem",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"duration": 1,
+		"onBasePowerPriority": 14
+	},
+	"raindance": {
+		"name": "RainDance",
+		"id": "raindance",
+		"effectType": "Weather",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"duration": 5,
+		"onFieldResidualOrder": 1
+	},
+	"primordialsea": {
+		"name": "PrimordialSea",
+		"id": "primordialsea",
+		"effectType": "Weather",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"duration": 0,
+		"onTryMovePriority": 1,
+		"onFieldResidualOrder": 1
+	},
+	"sunnyday": {
+		"name": "SunnyDay",
+		"id": "sunnyday",
+		"effectType": "Weather",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"duration": 5,
+		"onFieldResidualOrder": 1
+	},
+	"desolateland": {
+		"name": "DesolateLand",
+		"id": "desolateland",
+		"effectType": "Weather",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"duration": 0,
+		"onTryMovePriority": 1,
+		"onFieldResidualOrder": 1
+	},
+	"sandstorm": {
+		"name": "Sandstorm",
+		"id": "sandstorm",
+		"effectType": "Weather",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"duration": 5,
+		"onModifySpDPriority": 10,
+		"onFieldResidualOrder": 1
+	},
+	"hail": {
+		"name": "Hail",
+		"id": "hail",
+		"effectType": "Weather",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"duration": 5,
+		"onFieldResidualOrder": 1
+	},
+	"snowscape": {
+		"name": "Snowscape",
+		"id": "snowscape",
+		"effectType": "Weather",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"duration": 5,
+		"onModifyDefPriority": 10,
+		"onFieldResidualOrder": 1
+	},
+	"deltastream": {
+		"name": "DeltaStream",
+		"id": "deltastream",
+		"effectType": "Weather",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"duration": 0,
+		"onEffectivenessPriority": -1,
+		"onFieldResidualOrder": 1
+	},
+	"dynamax": {
+		"name": "Dynamax",
+		"id": "dynamax",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"onBeforeSwitchOutPriority": -1,
+		"onDragOutPriority": 2,
+		"onResidualPriority": -100
+	},
+	"commanded": {
+		"name": "Commanded",
+		"id": "commanded",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"onDragOutPriority": 2,
+		"onTrapPokemonPriority": -11
+	},
+	"commanding": {
+		"name": "Commanding",
+		"id": "commanding",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"onDragOutPriority": 2,
+		"onTrapPokemonPriority": -11,
+		"onInvulnerability": false
+	},
+	"arceus": {
+		"name": "Arceus",
+		"id": "arceus",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"onTypePriority": 1
+	},
+	"silvally": {
+		"name": "Silvally",
+		"id": "silvally",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"onTypePriority": 1
+	},
+	"zacian": {
+		"name": "Zacian",
+		"id": "zacian",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null
+	},
+	"zamazenta": {
+		"name": "Zamazenta",
+		"id": "zamazenta",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null
+	},
+	"rolloutstorage": {
+		"name": "rolloutstorage",
+		"id": "rolloutstorage",
+		"effectType": "Condition",
+		"num": 0,
+		"gen": 0,
+		"isNonstandard": null,
+		"duration": 2
+	}
+}

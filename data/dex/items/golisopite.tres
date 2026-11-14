@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://bpskw8xleq6r2"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_jmmjt"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_3t4x6"]
+
+[resource]
+script = ExtResource("2_3t4x6")
+fling = {
+"basePower": 80.0
+}
+mega_stone = Dictionary[String, String]({
+"Golisopod": "Golisopod-Mega"
+})
+item_user = PackedStringArray("Golisopod")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onTakeItem")
+id = &"golisopite"
+name = "Golisopite"
+num = 2645
+gen = 9
+is_nonstandard = "Future"

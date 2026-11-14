@@ -1,0 +1,111 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://d02tiwy8tfp6c"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_kpax8"]
+[ext_resource type="Resource" uid="uid://dgl4x313pit1w" path="res://data/dex/abilities/owntempo.tres" id="2_gt3dw"]
+[ext_resource type="Resource" uid="uid://wgrvsmoiqux8" path="res://data/dex/abilities/synchronize.tres" id="3_pjlwc"]
+[ext_resource type="Resource" uid="uid://dim85lmbpjsx4" path="res://data/dex/abilities/psychicsurge.tres" id="4_7d4ji"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_1lkna"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_2yeey"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_3tg0s"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="8_t6px1"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="9_glyeg"]
+
+[resource]
+script = ExtResource("6_2yeey")
+types = Array[ExtResource("7_3tg0s")]([ExtResource("8_t6px1"), ExtResource("9_glyeg")])
+base_stats = Dictionary[String, int]({
+"atk": 55,
+"def": 65,
+"hp": 70,
+"spa": 95,
+"spd": 105,
+"spe": 85
+})
+abilities = Dictionary[String, ExtResource("1_kpax8")]({
+"0": ExtResource("2_gt3dw"),
+"1": ExtResource("3_pjlwc"),
+"H": ExtResource("4_7d4ji")
+})
+weight_kg = 28.0
+height_m = 0.9
+color = "Purple"
+gender = "F"
+gender_ratio = Dictionary[String, float]({
+"F": 1.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Fairy")
+tags = PackedStringArray()
+base_species = "Indeedee"
+forme = "F"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"alluringvoice": PackedStringArray("9M"),
+&"allyswitch": PackedStringArray("8M"),
+&"aromatherapy": PackedStringArray("8L30"),
+&"attract": PackedStringArray("8M"),
+&"batonpass": PackedStringArray("9M", "9L5", "8M", "8L5"),
+&"bodyslam": PackedStringArray("9M"),
+&"calmmind": PackedStringArray("9M", "9L40", "8M", "8L40"),
+&"charm": PackedStringArray("9M"),
+&"dazzlinggleam": PackedStringArray("9M", "8M"),
+&"disarmingvoice": PackedStringArray("9M", "9L10", "8L10"),
+&"drainingkiss": PackedStringArray("9M", "8M"),
+&"drainpunch": PackedStringArray("9M", "8M"),
+&"endure": PackedStringArray("9M", "8M"),
+&"energyball": PackedStringArray("9M", "8M"),
+&"expandingforce": PackedStringArray("8T"),
+&"facade": PackedStringArray("9M", "8M"),
+&"fakeout": PackedStringArray("9E", "8E"),
+&"followme": PackedStringArray("9L25", "8L25"),
+&"futuresight": PackedStringArray("8M"),
+&"guardsplit": PackedStringArray("9L45", "8L45"),
+&"guardswap": PackedStringArray("8M"),
+&"healingwish": PackedStringArray("9L30", "8L55"),
+&"healpulse": PackedStringArray("9E", "8E"),
+&"helpinghand": PackedStringArray("9M", "9L20", "8M", "8L20"),
+&"hypervoice": PackedStringArray("9M", "9S0", "8M"),
+&"imprison": PackedStringArray("9M", "8M"),
+&"lightscreen": PackedStringArray("9M", "8M"),
+&"magicalleaf": PackedStringArray("9M", "8M"),
+&"metronome": PackedStringArray("9M", "8M"),
+&"mysticalfire": PackedStringArray("8M"),
+&"payday": PackedStringArray("8M"),
+&"playnice": PackedStringArray("9L1", "8L1"),
+&"playrough": PackedStringArray("9M", "8M"),
+&"protect": PackedStringArray("9M", "8M"),
+&"psybeam": PackedStringArray("9M", "9L15", "8L15"),
+&"psychic": PackedStringArray("9M", "9L35", "9S0", "8M", "8L35"),
+&"psychicterrain": PackedStringArray("9M", "9L50", "8M", "8L50"),
+&"psychoshift": PackedStringArray("8E"),
+&"psychup": PackedStringArray("9M", "9E", "8E"),
+&"psyshock": PackedStringArray("9M", "8M"),
+&"reflect": PackedStringArray("9M", "8M"),
+&"rest": PackedStringArray("9M", "8M"),
+&"round": PackedStringArray("8M"),
+&"safeguard": PackedStringArray("8M"),
+&"shadowball": PackedStringArray("9M", "9S0", "8M"),
+&"skillswap": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"storedpower": PackedStringArray("9M", "9L1", "8M", "8L1"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"swift": PackedStringArray("9M", "8M"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"terrainpulse": PackedStringArray("8T"),
+&"trick": PackedStringArray("9M", "8M"),
+&"trickroom": PackedStringArray("9M", "9S0"),
+&"zenheadbutt": PackedStringArray("9M", "8M")
+})
+pending_callbacks = PackedStringArray()
+id = &"indeedeef"
+name = "Indeedee-F"
+num = 876
+gen = 8
+extra = {
+"canHatch": true
+}

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://b4n81ul43nfis"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_wscjj"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_kk7j5"]
+
+[resource]
+script = ExtResource("2_kk7j5")
+is_berry = true
+fling = {
+"basePower": 10.0
+}
+natural_gift_power = 80
+natural_gift_type = "Psychic"
+item_user = PackedStringArray()
+tags = PackedStringArray("True Past")
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 10
+})
+pending_callbacks = PackedStringArray("onEat", "onResidual", "onTryEatItem")
+id = &"goldberry"
+name = "Gold Berry"
+num = 158
+gen = 2
+is_nonstandard = "Past"

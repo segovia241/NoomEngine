@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://djdl2pgowp2l5"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_lw42f"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_7fvbl"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_ro8ac"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_7okim"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="5_urc3a"]
+
+[sub_resource type="Resource" id="Resource_0uenb"]
+script = ExtResource("2_7fvbl")
+no_copy = true
+pending_callbacks = PackedStringArray("onModifyCritRatio", "onRestart", "onStart")
+
+[sub_resource type="Resource" id="Resource_vdris"]
+script = ExtResource("4_7okim")
+
+[resource]
+script = ExtResource("3_ro8ac")
+type = ExtResource("5_urc3a")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_vdris")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_0uenb")
+is_max = true
+max_pokemon = "Machamp"
+max_move_power = 1
+pending_callbacks = PackedStringArray("self.onHit")
+id = &"gmaxchistrike"
+name = "G-Max Chi Strike"
+num = 1000
+gen = 8
+is_nonstandard = "Gmax"

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://2dcd26y1a5fs"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_kkthl"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_rwxem"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_aw4eo"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_kaxir"]
+
+[resource]
+script = ExtResource("2_rwxem")
+type = ExtResource("4_kaxir")
+accuracy = 55
+pp = 15
+flags = PackedStringArray("protect", "reflectable", "mirror", "sound", "bypasssub", "metronome")
+status = "slp"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spe": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"grasswhistle"
+name = "Grass Whistle"
+num = 320
+gen = 3
+is_nonstandard = "Past"
+extra = {
+"ignoreImmunity": true
+}

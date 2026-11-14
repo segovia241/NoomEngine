@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://ct4i4upe2lt8r"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_nf4c8"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_saxgs"]
+
+[resource]
+script = ExtResource("2_saxgs")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onTryBoostPriority": 1
+})
+pending_callbacks = PackedStringArray("onTryBoost")
+id = &"clearamulet"
+name = "Clear Amulet"
+num = 1882
+gen = 9

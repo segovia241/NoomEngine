@@ -1,18 +1,20 @@
 class_name BattleCondition
-extends RefCounted
-## Condición: estado (brn, par...), clima, volátil, etc. (data/conditions.ts).
+extends BattleEventEffect
+## Condición (data/conditions.ts): estados (brn, par...), clima, terreno, volátiles,
+## condiciones de lado/campo. res://data/dex/conditions/<id>.tres
+##
+## También se usa como sub-resource dentro de movimientos, habilidades y objetos
+## (el `condition` de Showdown: el volátil de Substitute, el de Flash Fire...).
 
-var id: String = ""
-var name: String = ""
 ## Duración en turnos (0 = indefinida).
-var duration: int = 0
-var raw: Dictionary = {}
+@export var duration: int = 0
+## Máximo del contador (Protect/Stall: 729).
+@export var counter_max: int = 0
+## Tipo de efecto cuando es una condición embebida: "", "Weather", "Terrain"...
+@export var effect_type: String = ""
+## true si Baton Pass / Shed Tail no la copian.
+@export var no_copy: bool = false
 
 
-static func from_dict(key: String, d: Dictionary) -> BattleCondition:
-	var c := BattleCondition.new()
-	c.raw = d
-	c.id = key
-	c.name = d.get("name", key)
-	c.duration = int(d.get("duration", 0))
-	return c
+func get_effect_type() -> String:
+	return effect_type if not effect_type.is_empty() else "Condition"

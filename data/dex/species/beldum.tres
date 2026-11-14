@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://rm0ymdbhqs44"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_e0sr5"]
+[ext_resource type="Resource" uid="uid://b2rhcv1x32r20" path="res://data/dex/abilities/clearbody.tres" id="2_27jim"]
+[ext_resource type="Resource" uid="uid://580rqs4hardr" path="res://data/dex/abilities/lightmetal.tres" id="3_aekwl"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_hc6s3"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_o61gc"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_1xciu"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="7_4581p"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="8_krg5y"]
+
+[resource]
+script = ExtResource("5_o61gc")
+types = Array[ExtResource("6_1xciu")]([ExtResource("7_4581p"), ExtResource("8_krg5y")])
+base_stats = Dictionary[String, int]({
+"atk": 55,
+"def": 80,
+"hp": 40,
+"spa": 35,
+"spd": 60,
+"spe": 30
+})
+abilities = Dictionary[String, ExtResource("1_e0sr5")]({
+"0": ExtResource("2_27jim"),
+"H": ExtResource("3_aekwl")
+})
+weight_kg = 95.2
+height_m = 0.6
+color = "Blue"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Mineral")
+tags = PackedStringArray()
+base_species = "Beldum"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Metang")
+nfe = true
+learnset = Dictionary[StringName, PackedStringArray]({
+&"headbutt": PackedStringArray("4T"),
+&"holdback": PackedStringArray("6S0"),
+&"irondefense": PackedStringArray("9M", "8M", "7T", "6T", "6S0", "5T", "4T"),
+&"ironhead": PackedStringArray("9M", "8M", "7T", "6T", "6S0", "5T", "5D", "4T"),
+&"steelbeam": PackedStringArray("9M", "8T"),
+&"tackle": PackedStringArray("9L1", "8L1"),
+&"takedown": PackedStringArray("9M", "7L1", "6L1", "5L1", "5D", "4L1", "3L1"),
+&"terablast": PackedStringArray("9M"),
+&"zenheadbutt": PackedStringArray("9M", "8M", "7T", "6T", "6S0", "5T", "5D", "4T")
+})
+pending_callbacks = PackedStringArray()
+id = &"beldum"
+name = "Beldum"
+num = 374
+gen = 3
+extra = {
+"canHatch": true
+}

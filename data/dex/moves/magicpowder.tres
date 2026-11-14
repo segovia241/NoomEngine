@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bdn1xp07eys4p"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_qyafc"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_xtl0u"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_tv1mq"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="4_hwob3"]
+
+[resource]
+script = ExtResource("2_xtl0u")
+type = ExtResource("4_hwob3")
+pp = 20
+flags = PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome", "powder")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray("onHit")
+id = &"magicpowder"
+name = "Magic Powder"
+num = 750
+gen = 8
+extra = {
+"ignoreImmunity": true
+}

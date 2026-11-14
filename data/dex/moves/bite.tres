@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://vtqivyaq6wsb"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_sy3it"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_brpht"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_hkkbf"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://data/dex/types/dark.tres" id="4_gqkhb"]
+
+[sub_resource type="Resource" id="Resource_ji0vn"]
+script = ExtResource("3_hkkbf")
+chance = 30
+volatile_status = "flinch"
+
+[resource]
+script = ExtResource("2_brpht")
+type = ExtResource("4_gqkhb")
+category = "Physical"
+base_power = 60
+pp = 25
+flags = PackedStringArray("contact", "protect", "mirror", "metronome", "bite")
+secondaries = Array[ExtResource("3_hkkbf")]([SubResource("Resource_ji0vn")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 120
+max_move_power = 110
+pending_callbacks = PackedStringArray()
+id = &"bite"
+name = "Bite"
+num = 44
+gen = 1

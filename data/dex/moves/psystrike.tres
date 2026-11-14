@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://e3xat6kt0si1"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4dx2f"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_mq8pd"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_da8ew"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="4_tte8h"]
+
+[resource]
+script = ExtResource("2_mq8pd")
+type = ExtResource("4_tte8h")
+category = "Special"
+base_power = 100
+pp = 10
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 180
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"psystrike"
+name = "Psystrike"
+num = 540
+gen = 5
+extra = {
+"overrideDefensiveStat": "def"
+}

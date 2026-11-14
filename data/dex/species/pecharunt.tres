@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b4uvqd2vmnvi8"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_5er2x"]
+[ext_resource type="Resource" uid="uid://brvvmr3jksmts" path="res://data/dex/abilities/poisonpuppeteer.tres" id="2_52adr"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_l0u27"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_uerni"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_mfmfq"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://data/dex/types/poison.tres" id="6_d3aqo"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="7_m1m3x"]
+
+[resource]
+script = ExtResource("4_uerni")
+types = Array[ExtResource("5_mfmfq")]([ExtResource("6_d3aqo"), ExtResource("7_m1m3x")])
+base_stats = Dictionary[String, int]({
+"atk": 88,
+"def": 160,
+"hp": 88,
+"spa": 88,
+"spd": 88,
+"spe": 88
+})
+abilities = Dictionary[String, ExtResource("1_5er2x")]({
+"0": ExtResource("2_52adr")
+})
+weight_kg = 0.3
+height_m = 0.3
+color = "Purple"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Mythical")
+base_species = "Pecharunt"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acidspray": PackedStringArray("9M"),
+&"astonish": PackedStringArray("9L1"),
+&"curse": PackedStringArray("9M"),
+&"defensecurl": PackedStringArray("9L1"),
+&"destinybond": PackedStringArray("9L16"),
+&"endure": PackedStringArray("9M"),
+&"faketears": PackedStringArray("9M", "9L24"),
+&"foulplay": PackedStringArray("9M"),
+&"gunkshot": PackedStringArray("9M"),
+&"hex": PackedStringArray("9M"),
+&"imprison": PackedStringArray("9M"),
+&"malignantchain": PackedStringArray("9L48", "9S0"),
+&"meanlook": PackedStringArray("9L1"),
+&"memento": PackedStringArray("9L1"),
+&"nastyplot": PackedStringArray("9M", "9L64", "9S0"),
+&"nightshade": PackedStringArray("9M"),
+&"partingshot": PackedStringArray("9L32"),
+&"phantomforce": PackedStringArray("9M"),
+&"poisongas": PackedStringArray("9L1"),
+&"poltergeist": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"recover": PackedStringArray("9L72"),
+&"rest": PackedStringArray("9M"),
+&"rollout": PackedStringArray("9L1"),
+&"shadowball": PackedStringArray("9M", "9L40", "9S0"),
+&"sleeptalk": PackedStringArray("9M"),
+&"sludgebomb": PackedStringArray("9M"),
+&"sludgewave": PackedStringArray("9M"),
+&"smog": PackedStringArray("9L1"),
+&"spite": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"toxic": PackedStringArray("9M", "9L56", "9S0"),
+&"venoshock": PackedStringArray("9M"),
+&"withdraw": PackedStringArray("9L8")
+})
+pending_callbacks = PackedStringArray()
+id = &"pecharunt"
+name = "Pecharunt"
+num = 1025
+gen = 9

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dnvuk6wtdecuw"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4wbak"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_vu2j7"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_h0p1h"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="4_452ml"]
+
+[resource]
+script = ExtResource("2_vu2j7")
+type = ExtResource("4_452ml")
+accuracy = 0
+always_hits = true
+pp = 20
+flags = PackedStringArray("failencore", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"atk": 2
+})
+pending_callbacks = PackedStringArray("onTryHit")
+id = &"mirrormove"
+name = "Mirror Move"
+num = 119
+gen = 1
+is_nonstandard = "Past"
+extra = {
+"callsMove": true,
+"ignoreImmunity": true
+}

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleCondition" format=3 uid="uid://b7kc7q6rfo1ym"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_5ubvg"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_xjxgj"]
+
+[resource]
+script = ExtResource("2_xjxgj")
+effect_type = "Condition"
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 3
+})
+pending_callbacks = PackedStringArray("onEnd", "onResidual", "onRestart", "onStart")
+id = &"futuremove"
+name = "futuremove"

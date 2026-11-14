@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://do5jp4uy8u10i"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0fe13"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_b2mxy"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_7apqp"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://data/dex/types/poison.tres" id="4_5fiug"]
+
+[resource]
+script = ExtResource("2_b2mxy")
+type = ExtResource("4_5fiug")
+pp = 40
+target = "allAdjacent"
+flags = PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray("onHit")
+id = &"corrosivegas"
+name = "Corrosive Gas"
+num = 810
+gen = 8
+is_nonstandard = "Unobtainable"
+extra = {
+"ignoreImmunity": true
+}

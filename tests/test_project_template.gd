@@ -16,7 +16,37 @@ func _ready() -> void:
 	var stats: Dictionary = BattleStats.calculate_all(g.base_stats, {}, {"hp": 0}, 100, n)
 	ok = ok and stats["atk"] == 325 and stats["hp"] == 357
 	ok = ok and BattleMove.new() != null and BattlePRNG.new("1,2,3,4").next_u32() == 2030470262
-	print("PROBE ", "OK" if ok else "FAIL", " atk=", stats["atk"])
+	# Dex como resources dentro del proyecto
+	var counts := [BattleDex.get_all_ids("species").size(), BattleDex.get_all_ids("moves").size(), BattleDex.get_all_ids("abilities").size(), BattleDex.get_all_ids("items").size()]
+	ok = ok and counts == [1416, 935, 318, 585]
+	ok = ok and BattleDex.get_move("thunderbolt").get_type_name() == "Electric" and BattleDex.get_move("thunderbolt").secondaries[0].status == "par"
+	ok = ok and g.abilities["H"].name == "Rough Skin" and g.can_learn("earthquake")
+	ok = ok and BattleDex.get_ability("technician").has_method("on_base_power") and BattleDex.get_ability("technician").pending_callbacks.is_empty()
+	# Crear resources nuevos en el proyecto, como se haría desde el editor
+	var mv := BattleMove.new()
+	mv.name = "Proyecto Move"
+	mv.type = BattleDex.get_type("dragon")
+	mv.base_power = 120
+	var blaze := StatModifierEffect.new()
+	mv.effects.append(blaze)
+	ok = ok and ResourceSaver.save(mv, "res://data/dex/moves/proyectomove.tres") == OK
+	var sp: BattleSpecies = BattleDex.get_species("gible").duplicate()
+	sp.id = &"novamon"
+	sp.name = "Novamon"
+	sp.types = [BattleDex.get_type("fire")]
+	ok = ok and ResourceSaver.save(sp, "res://data/dex/species/novamon.tres") == OK
+	BattleDex.clear_cache()
+	var mv2 := BattleDex.get_move("proyectomove")
+	var sp2 := BattleDex.get_species("Novamon")
+	ok = ok and mv2 != null and mv2.base_power == 120 and mv2.get_type_name() == "Dragon" and mv2.effects[0] is StatModifierEffect
+	ok = ok and sp2 != null and sp2.get_type_names() == ["Fire"] and sp2.can_learn("dragonclaw")
+	ok = ok and BattleDex.get_all_ids("species").size() == 1417
+	# Editar un resource base y releerlo
+	var tb := BattleDex.get_move("thunderbolt")
+	tb.base_power = 95
+	ok = ok and ResourceSaver.save(tb) == OK
+	ok = ok and FileAccess.get_file_as_string("res://data/dex/moves/thunderbolt.tres").contains("base_power = 95")
+	print("PROBE ", "OK" if ok else "FAIL", " atk=", stats["atk"], " counts=", counts)
 	get_tree().quit(0 if ok else 1)
 """
 
@@ -67,8 +97,10 @@ func _ready() -> void:
 	for rel in ["addons/nova_battle/sim/battle_prng.gd", "addons/nova_battle/sim/battle_utils.gd",
 			"addons/nova_battle/data/battle_dex.gd", "addons/nova_battle/data/battle_type.gd",
 			"addons/nova_battle/data/battle_nature.gd", "addons/nova_battle/data/battle_stats.gd",
-			"addons/nova_battle/data/gen9/species.json", "addons/nova_battle/data/gen9/moves.json",
-			"addons/nova_battle/data/gen9/types.json", "addons/nova_battle/data/gen9/natures.json",
+			"addons/nova_battle/data/battle_move.gd", "addons/nova_battle/data/battle_move.gd.uid",
+			"addons/nova_battle/effects/battle_events.gd", "addons/nova_battle/effects/common/stat_modifier_effect.gd",
+			"addons/nova_battle/dex/abilities/technician.gd", "data/dex/species/garchomp.tres",
+			"data/dex/moves/thunderbolt.tres", "data/dex/types/fire.tres", "data/dex/conditions/brn.tres",
 			"addons/NovaTest/map_entity.gd"]:
 		check(FileAccess.file_exists(proj.path_join(rel)), "copiado: " + rel)
 
@@ -92,7 +124,15 @@ func _ready() -> void:
 
 	var exe: String = OS.get_executable_path()
 	var out: Array = []
-	OS.execute("timeout", ["120", exe, "--headless", "--editor", "--path", proj, "--quit"], out, true)  # importa y registra clases
+	OS.execute("timeout", ["300", exe, "--headless", "--editor", "--path", proj, "--quit"], out, true)  # importa y registra clases
+	var editor_log: String = "".join(out)
+	var uid_problems: PackedStringArray = []
+	for line in editor_log.split("\n"):
+		if "UID" in line or "SCRIPT ERROR" in line or "Parse Error" in line or "Failed loading resource" in line:
+			uid_problems.append(line)
+	check(uid_problems.is_empty(), "el editor abre el proyecto sin errores de UID/scripts")
+	for l in uid_problems.slice(0, 10):
+		print("      ", l)
 	out = []
 	var code: int = OS.execute("timeout", ["60", exe, "--headless", "--path", proj, "res://probe.tscn"], out, true)
 	var log_text: String = "".join(out)

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cq1sts324g8ga"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_f0rvo"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_mbuo8"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_c3tcv"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="4_8av1r"]
+
+[resource]
+script = ExtResource("2_mbuo8")
+type = ExtResource("4_8av1r")
+accuracy = 0
+always_hits = true
+pp = 10
+flags = PackedStringArray("bypasssub", "allyanim", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spe": 1
+})
+pending_callbacks = PackedStringArray("onHit", "onTryHit")
+id = &"roleplay"
+name = "Role Play"
+num = 272
+gen = 3
+extra = {
+"ignoreImmunity": true
+}

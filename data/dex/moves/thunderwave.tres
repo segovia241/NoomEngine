@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://k0y1ceut6k41"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_n7jg3"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_bfm8m"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_ny58f"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="4_gdni8"]
+
+[resource]
+script = ExtResource("2_bfm8m")
+type = ExtResource("4_gdni8")
+accuracy = 90
+pp = 20
+flags = PackedStringArray("protect", "reflectable", "mirror", "metronome")
+status = "par"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spd": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"thunderwave"
+name = "Thunder Wave"
+num = 86
+gen = 1

@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cvqcuyikl40je"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_hfsaw"]
+[ext_resource type="Resource" uid="uid://bdpnof8n6y3lj" path="res://data/dex/abilities/download.tres" id="2_jdi3h"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_6dqce"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_rqb7v"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_c2422"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="6_52cim"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="7_72krh"]
+
+[resource]
+script = ExtResource("4_rqb7v")
+types = Array[ExtResource("5_c2422")]([ExtResource("6_52cim"), ExtResource("7_72krh")])
+base_stats = Dictionary[String, int]({
+"atk": 120,
+"def": 95,
+"hp": 71,
+"spa": 120,
+"spd": 95,
+"spe": 99
+})
+abilities = Dictionary[String, ExtResource("1_hfsaw")]({
+"0": ExtResource("2_jdi3h")
+})
+weight_kg = 82.5
+height_m = 1.5
+color = "Purple"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Mythical")
+base_species = "Genesect"
+forme = "Burn"
+other_formes = PackedStringArray()
+changes_from = "Genesect"
+battle_only = PackedStringArray()
+required_item = "Burn Drive"
+required_items = PackedStringArray("Burn Drive")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"genesectburn"
+name = "Genesect-Burn"
+num = 649
+gen = 5
+is_nonstandard = "Past"

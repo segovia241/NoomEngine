@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cdxxpgh75vm3d"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_43qrq"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_njl37"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_87cw8"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="4_jseu7"]
+
+[resource]
+script = ExtResource("2_njl37")
+type = ExtResource("4_jseu7")
+accuracy = 0
+always_hits = true
+pp = 10
+flags = PackedStringArray("protect", "mirror", "bypasssub", "allyanim", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_effect = "crit2"
+pending_callbacks = PackedStringArray("onHit")
+id = &"heartswap"
+name = "Heart Swap"
+num = 391
+gen = 4
+extra = {
+"ignoreImmunity": true
+}

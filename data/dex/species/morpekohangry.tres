@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://x2dc03uivv6d"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_hmm2w"]
+[ext_resource type="Resource" uid="uid://2e8f67ajhl3v" path="res://data/dex/abilities/hungerswitch.tres" id="2_g7kai"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_04174"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_lr11m"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_84nti"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="6_bwexd"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://data/dex/types/dark.tres" id="7_ilir8"]
+
+[resource]
+script = ExtResource("4_lr11m")
+types = Array[ExtResource("5_84nti")]([ExtResource("6_bwexd"), ExtResource("7_ilir8")])
+base_stats = Dictionary[String, int]({
+"atk": 95,
+"def": 58,
+"hp": 58,
+"spa": 70,
+"spd": 58,
+"spe": 97
+})
+abilities = Dictionary[String, ExtResource("1_hmm2w")]({
+"0": ExtResource("2_g7kai")
+})
+weight_kg = 3.0
+height_m = 0.3
+color = "Purple"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Field", "Fairy")
+tags = PackedStringArray()
+base_species = "Morpeko"
+forme = "Hangry"
+other_formes = PackedStringArray()
+changes_from = "Morpeko"
+battle_only = PackedStringArray("Morpeko")
+required_items = PackedStringArray()
+required_ability = "Hunger Switch"
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"morpekohangry"
+name = "Morpeko-Hangry"
+num = 877
+gen = 8
+extra = {
+"canHatch": true
+}

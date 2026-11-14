@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://o18rcm4vx6xh"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_anq7j"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_oq4fu"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_i1dsm"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="4_jh412"]
+
+[resource]
+script = ExtResource("2_oq4fu")
+type = ExtResource("4_jh412")
+category = "Physical"
+base_power = 60
+accuracy = 0
+always_hits = true
+pp = 20
+target = "any"
+flags = PackedStringArray("contact", "protect", "mirror", "distance", "metronome", "slicing")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 120
+max_move_power = 110
+pending_callbacks = PackedStringArray()
+id = &"aerialace"
+name = "Aerial Ace"
+num = 332
+gen = 3

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bhr4k8stomqy"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_f5iuo"]
+[ext_resource type="Resource" uid="uid://dpu0w00856sig" path="res://data/dex/abilities/shadowtag.tres" id="2_g5ht4"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_sr4jq"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_is8to"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_xu6yk"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="6_c84wg"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://data/dex/types/poison.tres" id="7_42n3t"]
+
+[resource]
+script = ExtResource("4_is8to")
+types = Array[ExtResource("5_xu6yk")]([ExtResource("6_c84wg"), ExtResource("7_42n3t")])
+base_stats = Dictionary[String, int]({
+"atk": 65,
+"def": 80,
+"hp": 60,
+"spa": 170,
+"spd": 95,
+"spe": 130
+})
+abilities = Dictionary[String, ExtResource("1_f5iuo")]({
+"0": ExtResource("2_g5ht4")
+})
+weight_kg = 40.5
+height_m = 1.4
+color = "Purple"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Amorphous")
+tags = PackedStringArray()
+base_species = "Gengar"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Gengar"
+battle_only = PackedStringArray("Gengar")
+is_mega = true
+required_item = "Gengarite"
+required_items = PackedStringArray("Gengarite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"gengarmega"
+name = "Gengar-Mega"
+num = 94
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

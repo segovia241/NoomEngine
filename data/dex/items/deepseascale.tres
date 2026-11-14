@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://hhwh45n8hir1"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ek5kg"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_kf5dl"]
+
+[resource]
+script = ExtResource("2_kf5dl")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray("Clamperl")
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifySpDPriority": 2
+})
+pending_callbacks = PackedStringArray("onModifySpD")
+id = &"deepseascale"
+name = "Deep Sea Scale"
+num = 227
+gen = 3
+is_nonstandard = "Past"

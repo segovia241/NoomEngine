@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://oalufpvgqojv"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_po611"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_gg6pc"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_yohnl"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="4_6dxom"]
+
+[resource]
+script = ExtResource("2_gg6pc")
+type = ExtResource("4_6dxom")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "all"
+flags = PackedStringArray("distance", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"def": 1
+})
+pending_callbacks = PackedStringArray("onHitField")
+id = &"flowershield"
+name = "Flower Shield"
+num = 579
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"ignoreImmunity": true
+}

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://bnk3ym1y37c3a"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_u1f2o"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_8b6t7"]
+
+[resource]
+script = ExtResource("2_8b6t7")
+is_berry = true
+fling = {
+"basePower": 10.0
+}
+natural_gift_power = 90
+natural_gift_type = "Ice"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onEat": false
+})
+pending_callbacks = PackedStringArray()
+id = &"pomegberry"
+name = "Pomeg Berry"
+num = 169
+gen = 3

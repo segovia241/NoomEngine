@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dj1nwct7jaas4"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_i1kll"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_gp4i2"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_k5i64"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_ajfw4"]
+[ext_resource type="Resource" uid="uid://bbjyng05ygfyt" path="res://data/dex/types/rock.tres" id="5_6fhyu"]
+
+[sub_resource type="Resource" id="Resource_3aija"]
+script = ExtResource("2_gp4i2")
+duration = 1
+event_priorities = Dictionary[StringName, int]({
+&"onTryHitPriority": 4
+})
+pending_callbacks = PackedStringArray("onSideStart", "onTryHit")
+
+[resource]
+script = ExtResource("3_k5i64")
+type = ExtResource("5_6fhyu")
+accuracy = 0
+always_hits = true
+pp = 10
+priority = 3
+target = "allySide"
+flags = PackedStringArray("snatch")
+side_condition = "wideguard"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_3aija")
+z_move_boosts = Dictionary[String, int]({
+"def": 1
+})
+pending_callbacks = PackedStringArray("onHitSide", "onTry")
+id = &"wideguard"
+name = "Wide Guard"
+num = 469
+gen = 5
+extra = {
+"ignoreImmunity": true
+}

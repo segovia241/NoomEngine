@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://crko5oikbmdlp"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_fctrx"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_uhvem"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_dm3ja"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://data/dex/types/poison.tres" id="4_0r0kg"]
+
+[sub_resource type="Resource" id="Resource_3sji7"]
+script = ExtResource("3_dm3ja")
+chance = 30
+status = "psn"
+
+[resource]
+script = ExtResource("2_uhvem")
+type = ExtResource("4_0r0kg")
+category = "Physical"
+base_power = 100
+pp = 10
+flags = PackedStringArray("protect", "failencore", "failmefirst", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct", "nosketch")
+secondaries = Array[ExtResource("3_dm3ja")]([SubResource("Resource_3sji7")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 180
+max_move_power = 90
+pending_callbacks = PackedStringArray()
+id = &"noxioustorque"
+name = "Noxious Torque"
+num = 898
+gen = 9
+is_nonstandard = "Unobtainable"

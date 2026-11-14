@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://bufxhqs18kp6a"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_3ppyw"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_akprb"]
+
+[resource]
+script = ExtResource("2_akprb")
+rating = 0.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray("onTryBoost")
+id = &"bigpecks"
+name = "Big Pecks"
+num = 145
+gen = 5

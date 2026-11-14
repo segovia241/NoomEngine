@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bgxfg3ci6yvwd"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_hmh6d"]
+[ext_resource type="Resource" uid="uid://bqvwvoax2cayx" path="res://data/dex/abilities/swarm.tres" id="2_51xvc"]
+[ext_resource type="Resource" uid="uid://dtcdgrxbslunc" path="res://data/dex/abilities/tintedlens.tres" id="3_aljsa"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_bqqd4"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_kk5r7"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_43uv5"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="7_6df7g"]
+
+[resource]
+script = ExtResource("5_kk5r7")
+types = Array[ExtResource("6_43uv5")]([ExtResource("7_6df7g")])
+base_stats = Dictionary[String, int]({
+"atk": 46,
+"def": 40,
+"hp": 33,
+"spa": 21,
+"spd": 25,
+"spe": 45
+})
+abilities = Dictionary[String, ExtResource("1_hmh6d")]({
+"0": ExtResource("2_51xvc"),
+"H": ExtResource("3_aljsa")
+})
+weight_kg = 1.0
+height_m = 0.2
+color = "Gray"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+base_species = "Nymble"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Lokix")
+nfe = true
+learnset = Dictionary[StringName, PackedStringArray]({
+&"agility": PackedStringArray("9M", "9L30"),
+&"assurance": PackedStringArray("9L9"),
+&"astonish": PackedStringArray("9L6"),
+&"bugbite": PackedStringArray("9M", "9L22"),
+&"bugbuzz": PackedStringArray("9M"),
+&"counter": PackedStringArray("9E"),
+&"doublekick": PackedStringArray("9L11"),
+&"endure": PackedStringArray("9M", "9L18"),
+&"facade": PackedStringArray("9M"),
+&"feint": PackedStringArray("9L26"),
+&"firstimpression": PackedStringArray("9L41"),
+&"leechlife": PackedStringArray("9M"),
+&"leer": PackedStringArray("9L1"),
+&"pounce": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"screech": PackedStringArray("9L14"),
+&"skittersmack": PackedStringArray("9M", "9E"),
+&"sleeptalk": PackedStringArray("9M"),
+&"strugglebug": PackedStringArray("9M", "9L4"),
+&"substitute": PackedStringArray("9M"),
+&"suckerpunch": PackedStringArray("9L38"),
+&"sunnyday": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"trailblaze": PackedStringArray("9M"),
+&"uturn": PackedStringArray("9M"),
+&"xscissor": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"nymble"
+name = "Nymble"
+num = 919
+gen = 9
+extra = {
+"canHatch": true
+}

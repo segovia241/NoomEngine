@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bo3bgab6lqm1q"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_1k38p"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_md6cc"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_371e4"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_eksju"]
+
+[resource]
+script = ExtResource("2_md6cc")
+type = ExtResource("4_eksju")
+category = "Physical"
+base_power = 55
+accuracy = 95
+pp = 25
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror", "metronome", "slicing")
+crit_ratio = 2
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 100
+max_move_power = 110
+pending_callbacks = PackedStringArray()
+id = &"razorleaf"
+name = "Razor Leaf"
+num = 75
+gen = 1

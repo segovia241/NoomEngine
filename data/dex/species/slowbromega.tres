@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://damcu2phl3oab"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_u85oa"]
+[ext_resource type="Resource" uid="uid://gtmnrcjt8yvl" path="res://data/dex/abilities/shellarmor.tres" id="2_0ymsc"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_fosjv"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_x2yhw"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_1ir0a"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="6_t7hoh"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="7_ay2o1"]
+
+[resource]
+script = ExtResource("4_x2yhw")
+types = Array[ExtResource("5_1ir0a")]([ExtResource("6_t7hoh"), ExtResource("7_ay2o1")])
+base_stats = Dictionary[String, int]({
+"atk": 75,
+"def": 180,
+"hp": 95,
+"spa": 130,
+"spd": 80,
+"spe": 30
+})
+abilities = Dictionary[String, ExtResource("1_u85oa")]({
+"0": ExtResource("2_0ymsc")
+})
+weight_kg = 120.0
+height_m = 2.0
+color = "Pink"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Monster", "Water 1")
+tags = PackedStringArray()
+base_species = "Slowbro"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Slowbro"
+battle_only = PackedStringArray("Slowbro")
+is_mega = true
+required_item = "Slowbronite"
+required_items = PackedStringArray("Slowbronite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"slowbromega"
+name = "Slowbro-Mega"
+num = 80
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

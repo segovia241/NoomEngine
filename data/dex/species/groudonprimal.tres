@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://d0dgrijp7k2a6"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_8ur6b"]
+[ext_resource type="Resource" uid="uid://fq11usro3xv0" path="res://data/dex/abilities/desolateland.tres" id="2_ugm4w"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_35iij"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_aqpj4"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_j43xx"]
+[ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://data/dex/types/ground.tres" id="6_82tfh"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="7_n872x"]
+
+[resource]
+script = ExtResource("4_aqpj4")
+types = Array[ExtResource("5_j43xx")]([ExtResource("6_82tfh"), ExtResource("7_n872x")])
+base_stats = Dictionary[String, int]({
+"atk": 180,
+"def": 160,
+"hp": 100,
+"spa": 150,
+"spd": 90,
+"spe": 90
+})
+abilities = Dictionary[String, ExtResource("1_8ur6b")]({
+"0": ExtResource("2_ugm4w")
+})
+weight_kg = 999.7
+height_m = 5.0
+color = "Red"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Restricted Legendary")
+base_species = "Groudon"
+forme = "Primal"
+other_formes = PackedStringArray()
+changes_from = "Groudon"
+battle_only = PackedStringArray("Groudon")
+is_primal = true
+required_item = "Red Orb"
+required_items = PackedStringArray("Red Orb")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"groudonprimal"
+name = "Groudon-Primal"
+num = 383
+gen = 6
+is_nonstandard = "Past"

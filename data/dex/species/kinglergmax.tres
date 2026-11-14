@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://d4hn06ujhr1si"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_cp62w"]
+[ext_resource type="Resource" uid="uid://dc5iy3c2xojj1" path="res://data/dex/abilities/hypercutter.tres" id="2_6pghl"]
+[ext_resource type="Resource" uid="uid://gtmnrcjt8yvl" path="res://data/dex/abilities/shellarmor.tres" id="3_x45eh"]
+[ext_resource type="Resource" uid="uid://cpcld7mdks0rb" path="res://data/dex/abilities/sheerforce.tres" id="4_xl3uy"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_gr5f1"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_ctcpy"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_bkuu3"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="8_kxfl0"]
+
+[resource]
+script = ExtResource("6_ctcpy")
+types = Array[ExtResource("7_bkuu3")]([ExtResource("8_kxfl0")])
+base_stats = Dictionary[String, int]({
+"atk": 130,
+"def": 115,
+"hp": 55,
+"spa": 50,
+"spd": 50,
+"spe": 75
+})
+abilities = Dictionary[String, ExtResource("1_cp62w")]({
+"0": ExtResource("2_6pghl"),
+"1": ExtResource("3_x45eh"),
+"H": ExtResource("4_xl3uy")
+})
+height_m = 19.0
+color = "Red"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Water 3")
+tags = PackedStringArray()
+base_species = "Kingler"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Kingler"
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"kinglergmax"
+name = "Kingler-Gmax"
+num = 99
+gen = 8
+is_nonstandard = "Past"
+extra = {
+"canHatch": true,
+"placeholderFor": "Kingler"
+}

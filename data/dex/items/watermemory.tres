@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://bka8hajgb74xw"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_gmup1"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_bqg34"]
+
+[resource]
+script = ExtResource("2_bqg34")
+fling = {
+"basePower": 50.0
+}
+item_user = PackedStringArray("Silvally-Water")
+forced_forme = "Silvally-Water"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onTakeItem")
+id = &"watermemory"
+name = "Water Memory"
+num = 913
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Water"
+}

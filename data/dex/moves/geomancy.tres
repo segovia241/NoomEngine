@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c6wbx6dreidqw"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_dlgvs"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_ktplg"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_tdxgm"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="4_rvsu2"]
+
+[resource]
+script = ExtResource("2_ktplg")
+type = ExtResource("4_rvsu2")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "self"
+flags = PackedStringArray("charge", "nonsky", "metronome", "nosleeptalk", "failinstruct")
+boosts = Dictionary[String, int]({
+"spa": 2,
+"spd": 2,
+"spe": 2
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"atk": 1,
+"def": 1,
+"spa": 1,
+"spd": 1,
+"spe": 1
+})
+pending_callbacks = PackedStringArray("onTryMove")
+id = &"geomancy"
+name = "Geomancy"
+num = 601
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"ignoreImmunity": true
+}

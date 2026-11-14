@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://moixgr46qos4"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_s3h0m"]
+[ext_resource type="Resource" uid="uid://dk5cro3l1fi7b" path="res://data/dex/abilities/lightningrod.tres" id="2_e0lvu"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_q7oj4"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_d6xks"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_jskvh"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="6_uwyvt"]
+
+[resource]
+script = ExtResource("4_d6xks")
+types = Array[ExtResource("5_jskvh")]([ExtResource("6_uwyvt")])
+base_stats = Dictionary[String, int]({
+"atk": 55,
+"def": 40,
+"hp": 35,
+"spa": 50,
+"spd": 50,
+"spe": 90
+})
+abilities = Dictionary[String, ExtResource("1_s3h0m")]({
+"0": ExtResource("2_e0lvu")
+})
+weight_kg = 6.0
+height_m = 0.4
+color = "Yellow"
+gender = "F"
+gender_ratio = Dictionary[String, float]({
+"F": 1.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("True Past")
+base_species = "Pikachu"
+forme = "Pop-Star"
+other_formes = PackedStringArray()
+changes_from = "Pikachu-Cosplay"
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"drainingkiss": PackedStringArray("6R")
+})
+pending_callbacks = PackedStringArray()
+id = &"pikachupopstar"
+name = "Pikachu-Pop-Star"
+num = 25
+gen = 6
+is_nonstandard = "Past"

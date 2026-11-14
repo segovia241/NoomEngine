@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://cheuxr3emxsyi"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ttm66"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_kyhv3"]
+
+[resource]
+script = ExtResource("2_kyhv3")
+is_berry = true
+fling = {
+"basePower": 10.0
+}
+natural_gift_power = 80
+natural_gift_type = "Flying"
+item_user = PackedStringArray()
+tags = PackedStringArray("True Past")
+pending_callbacks = PackedStringArray("onEat", "onUpdate")
+id = &"miracleberry"
+name = "Miracle Berry"
+num = 157
+gen = 2
+is_nonstandard = "Past"

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://hootwuylvvr4"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_pdu0k"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_bf8jx"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_33a2c"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="4_c5tg8"]
+
+[sub_resource type="Resource" id="Resource_0el7x"]
+script = ExtResource("3_33a2c")
+chance = 30
+volatile_status = "flinch"
+
+[resource]
+script = ExtResource("2_bf8jx")
+type = ExtResource("4_c5tg8")
+category = "Physical"
+base_power = 60
+flags = PackedStringArray("contact", "protect", "mirror", "punch")
+secondaries = Array[ExtResource("3_33a2c")]([SubResource("Resource_0el7x")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array(2, 2)
+z_move_power = 180
+max_move_power = 140
+pending_callbacks = PackedStringArray()
+id = &"doubleironbash"
+name = "Double Iron Bash"
+num = 742
+gen = 7
+is_nonstandard = "Past"

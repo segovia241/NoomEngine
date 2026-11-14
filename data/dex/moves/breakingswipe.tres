@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dui1po5b1n20m"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_hv3rx"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_v6x23"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_n7kdn"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="4_7mv6v"]
+
+[sub_resource type="Resource" id="Resource_h770u"]
+script = ExtResource("3_n7kdn")
+chance = 100
+boosts = Dictionary[String, int]({
+"atk": -1
+})
+
+[resource]
+script = ExtResource("2_v6x23")
+type = ExtResource("4_7mv6v")
+category = "Physical"
+base_power = 60
+pp = 15
+target = "allAdjacentFoes"
+flags = PackedStringArray("contact", "protect", "mirror")
+secondaries = Array[ExtResource("3_n7kdn")]([SubResource("Resource_h770u")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 120
+max_move_power = 110
+pending_callbacks = PackedStringArray()
+id = &"breakingswipe"
+name = "Breaking Swipe"
+num = 784
+gen = 8

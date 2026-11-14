@@ -1,0 +1,120 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c0qrlk8fo82bd"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_h7j26"]
+[ext_resource type="Resource" uid="uid://c7irxr6eq5gpv" path="res://data/dex/abilities/comatose.tres" id="2_dl06u"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_6getq"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_lnpcu"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_nwuke"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="6_sb0b1"]
+
+[resource]
+script = ExtResource("4_lnpcu")
+types = Array[ExtResource("5_nwuke")]([ExtResource("6_sb0b1")])
+base_stats = Dictionary[String, int]({
+"atk": 115,
+"def": 65,
+"hp": 65,
+"spa": 75,
+"spd": 95,
+"spe": 65
+})
+abilities = Dictionary[String, ExtResource("1_h7j26")]({
+"0": ExtResource("2_dl06u")
+})
+weight_kg = 19.9
+height_m = 0.4
+color = "Blue"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Komala"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("9M", "7M"),
+&"attract": PackedStringArray("7M"),
+&"bodyslam": PackedStringArray("9M"),
+&"brickbreak": PackedStringArray("9M", "7M"),
+&"bulkup": PackedStringArray("9M", "7M"),
+&"bulldoze": PackedStringArray("9M", "7M"),
+&"calmmind": PackedStringArray("9M", "7M"),
+&"charm": PackedStringArray("9M", "9E", "7E"),
+&"confide": PackedStringArray("7M"),
+&"curse": PackedStringArray("9M"),
+&"defensecurl": PackedStringArray("9L1", "7L1"),
+&"doubleedge": PackedStringArray("9M"),
+&"doubleteam": PackedStringArray("7M"),
+&"earthquake": PackedStringArray("9M", "7M"),
+&"endeavor": PackedStringArray("9M", "7T"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M", "7M"),
+&"flail": PackedStringArray("9L26", "7L26"),
+&"fling": PackedStringArray("9M"),
+&"frustration": PackedStringArray("7M"),
+&"gigaimpact": PackedStringArray("9M"),
+&"gunkshot": PackedStringArray("9M"),
+&"hiddenpower": PackedStringArray("7M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"icespinner": PackedStringArray("9M"),
+&"ironhead": PackedStringArray("9M", "7T"),
+&"knockoff": PackedStringArray("9M", "7T"),
+&"lastresort": PackedStringArray("7T"),
+&"lowkick": PackedStringArray("9M"),
+&"lowsweep": PackedStringArray("9M", "7M"),
+&"metalclaw": PackedStringArray("9M"),
+&"payback": PackedStringArray("7M"),
+&"playrough": PackedStringArray("9M", "9E", "7E"),
+&"protect": PackedStringArray("9M", "7M"),
+&"psychup": PackedStringArray("9M", "9L36", "7M", "7L36"),
+&"quash": PackedStringArray("7M"),
+&"raindance": PackedStringArray("9M"),
+&"rapidspin": PackedStringArray("9L11", "7L11"),
+&"return": PackedStringArray("7M"),
+&"reversal": PackedStringArray("9M"),
+&"rockslide": PackedStringArray("9M", "7M"),
+&"rocktomb": PackedStringArray("9M"),
+&"rollout": PackedStringArray("9L1", "7L1"),
+&"round": PackedStringArray("7M"),
+&"seedbomb": PackedStringArray("9M"),
+&"shadowclaw": PackedStringArray("9M", "7M"),
+&"sing": PackedStringArray("9E", "7E"),
+&"slam": PackedStringArray("9L21", "7L21"),
+&"sleeptalk": PackedStringArray("9M", "7M"),
+&"snore": PackedStringArray("7T"),
+&"spitup": PackedStringArray("9L6", "7L6"),
+&"stockpile": PackedStringArray("9L6", "7L6"),
+&"stompingtantrum": PackedStringArray("9M", "7T"),
+&"substitute": PackedStringArray("9M", "7M"),
+&"suckerpunch": PackedStringArray("9L31", "7L31"),
+&"sunnyday": PackedStringArray("9M", "7M"),
+&"superfang": PackedStringArray("9M"),
+&"superpower": PackedStringArray("9E", "7T"),
+&"swagger": PackedStringArray("7M"),
+&"swallow": PackedStringArray("9L6", "7L6"),
+&"swordsdance": PackedStringArray("9M", "7M"),
+&"takedown": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M"),
+&"thrash": PackedStringArray("9L46", "7L46"),
+&"toxic": PackedStringArray("7M"),
+&"trailblaze": PackedStringArray("9M"),
+&"uturn": PackedStringArray("9M", "7M"),
+&"wish": PackedStringArray("9E", "7E"),
+&"woodhammer": PackedStringArray("9L41", "7L41"),
+&"workup": PackedStringArray("7M"),
+&"yawn": PackedStringArray("9L16", "7L16"),
+&"zenheadbutt": PackedStringArray("9M", "7T")
+})
+pending_callbacks = PackedStringArray()
+id = &"komala"
+name = "Komala"
+num = 775
+gen = 7
+extra = {
+"canHatch": true
+}

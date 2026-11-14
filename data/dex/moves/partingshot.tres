@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bbbwwjhw7rku7"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_mjh2n"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_5xvhn"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_0dnkg"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://data/dex/types/dark.tres" id="4_5qnkx"]
+
+[resource]
+script = ExtResource("2_5xvhn")
+type = ExtResource("4_5qnkx")
+pp = 20
+flags = PackedStringArray("protect", "reflectable", "mirror", "sound", "bypasssub", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+self_switch = "true"
+z_move_effect = "healreplacement"
+pending_callbacks = PackedStringArray("onHit")
+id = &"partingshot"
+name = "Parting Shot"
+num = 575
+gen = 6
+extra = {
+"ignoreImmunity": true
+}

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c4o3wpa4yuy2k"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_skp6f"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_nhspm"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_0d5hn"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="4_pclv1"]
+
+[sub_resource type="Resource" id="Resource_jytna"]
+script = ExtResource("3_0d5hn")
+chance = 10
+self_boosts = Dictionary[String, int]({
+"atk": 1
+})
+
+[resource]
+script = ExtResource("2_nhspm")
+type = ExtResource("4_pclv1")
+category = "Physical"
+base_power = 50
+accuracy = 95
+pp = 35
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_0d5hn")]([SubResource("Resource_jytna")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 100
+max_move_power = 100
+pending_callbacks = PackedStringArray()
+id = &"metalclaw"
+name = "Metal Claw"
+num = 232
+gen = 2

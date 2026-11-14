@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://b6bq6h1vtgscx"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_2vcub"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_8812d"]
+
+[resource]
+script = ExtResource("2_8812d")
+rating = 3.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 5,
+&"onResidualSubOrder": 3
+})
+pending_callbacks = PackedStringArray("onResidual")
+id = &"shedskin"
+name = "Shed Skin"
+num = 61
+gen = 3

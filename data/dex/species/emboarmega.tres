@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ctca0mthacoyv"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_6vsv3"]
+[ext_resource type="Resource" uid="uid://dusahj5c4baeg" path="res://data/dex/abilities/moldbreaker.tres" id="2_kl18y"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_v5tgo"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_nboc6"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_d7va3"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="6_0awba"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="7_74x02"]
+
+[resource]
+script = ExtResource("4_nboc6")
+types = Array[ExtResource("5_d7va3")]([ExtResource("6_0awba"), ExtResource("7_74x02")])
+base_stats = Dictionary[String, int]({
+"atk": 148,
+"def": 75,
+"hp": 110,
+"spa": 110,
+"spd": 110,
+"spe": 75
+})
+abilities = Dictionary[String, ExtResource("1_6vsv3")]({
+"0": ExtResource("2_kl18y")
+})
+weight_kg = 180.3
+height_m = 1.8
+color = "Red"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Emboar"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Emboar"
+battle_only = PackedStringArray("Emboar")
+is_mega = true
+required_item = "Emboarite"
+required_items = PackedStringArray("Emboarite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"emboarmega"
+name = "Emboar-Mega"
+num = 500
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"canHatch": true
+}

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cpwl50f2duvg0"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_mymbq"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_wclk6"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_m10qs"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="4_57vfm"]
+
+[resource]
+script = ExtResource("2_wclk6")
+type = ExtResource("4_57vfm")
+accuracy = 85
+pp = 15
+flags = PackedStringArray("protect", "reflectable", "mirror", "metronome")
+status = "brn"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"atk": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"willowisp"
+name = "Will-O-Wisp"
+num = 261
+gen = 3
+extra = {
+"ignoreImmunity": true
+}

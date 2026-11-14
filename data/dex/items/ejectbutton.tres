@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://c8urux6arbsg7"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_q6e28"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_mskrf"]
+
+[resource]
+script = ExtResource("2_mskrf")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onAfterMoveSecondaryPriority": 2
+})
+pending_callbacks = PackedStringArray("onAfterMoveSecondary")
+id = &"ejectbutton"
+name = "Eject Button"
+num = 547
+gen = 5

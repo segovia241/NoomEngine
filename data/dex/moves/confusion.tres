@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dbgjxx50mwbuj"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_8utqo"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_df4pj"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_yy072"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="4_sdcid"]
+
+[sub_resource type="Resource" id="Resource_5eu6s"]
+script = ExtResource("3_yy072")
+chance = 10
+volatile_status = "confusion"
+
+[resource]
+script = ExtResource("2_df4pj")
+type = ExtResource("4_sdcid")
+category = "Special"
+base_power = 50
+pp = 25
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_yy072")]([SubResource("Resource_5eu6s")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 100
+max_move_power = 100
+pending_callbacks = PackedStringArray()
+id = &"confusion"
+name = "Confusion"
+num = 93
+gen = 1

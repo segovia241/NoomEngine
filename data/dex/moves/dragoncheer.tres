@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://gou8owl4wqi4"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_7hk6u"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_ixui0"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_utgx1"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_qbp8s"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="5_m1k26"]
+
+[sub_resource type="Resource" id="Resource_ieqbv"]
+script = ExtResource("2_ixui0")
+pending_callbacks = PackedStringArray("onModifyCritRatio", "onStart")
+
+[resource]
+script = ExtResource("3_utgx1")
+type = ExtResource("5_m1k26")
+accuracy = 0
+always_hits = true
+pp = 15
+target = "adjacentAlly"
+flags = PackedStringArray("bypasssub", "allyanim", "metronome")
+volatile_status = "dragoncheer"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_ieqbv")
+pending_callbacks = PackedStringArray()
+id = &"dragoncheer"
+name = "Dragon Cheer"
+num = 913
+gen = 9
+extra = {
+"ignoreImmunity": true
+}

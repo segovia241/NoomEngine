@@ -1,23 +1,23 @@
 class_name BattleAbility
-extends RefCounted
-## Datos estáticos de una habilidad (data/abilities.ts).
+extends BattleEventEffect
+## Habilidad (data/abilities.ts). res://data/dex/abilities/<id>.tres
+##
+## Comportamiento: script propio (`extends BattleAbility`, p. ej. dex/abilities/technician.gd)
+## y/o componentes en `effects` (p. ej. TypePowerModifierEffect para Blaze).
 
-var id: String = ""
-var name: String = ""
-var num: int = 0
-var rating: float = 0.0
-var flags: Dictionary = {}
-var is_nonstandard: String = ""
-var raw: Dictionary = {}
+## Valoración de Showdown (-1 a 5), útil para IA.
+@export var rating: float = 0.0
+## Banderas: "breakable", "cantsuppress", "failroleplay", "noreceiver", "noentrain",
+## "notrace", "failskillswap", "notransform".
+@export var flags: PackedStringArray = PackedStringArray()
+@export var suppress_weather: bool = false
+## Condición (volátil) que crea la habilidad, p. ej. Flash Fire.
+@export var condition: BattleCondition
 
 
-static func from_dict(key: String, d: Dictionary) -> BattleAbility:
-	var a := BattleAbility.new()
-	a.raw = d
-	a.id = key
-	a.name = d.get("name", key)
-	a.num = int(d.get("num", 0))
-	a.rating = float(d.get("rating", 0.0))
-	a.flags = d.get("flags", {})
-	a.is_nonstandard = str(d.get("isNonstandard", "")) if d.get("isNonstandard") != null else ""
-	return a
+func has_flag(flag: String) -> bool:
+	return flags.has(flag)
+
+
+func get_effect_type() -> String:
+	return "Ability"

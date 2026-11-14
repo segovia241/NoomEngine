@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bgrabg4og53v2"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_nrbg7"]
+[ext_resource type="Resource" uid="uid://cmqubrcbf4oup" path="res://data/dex/abilities/magicbounce.tres" id="2_feuu8"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_1ofec"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_hxunt"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_sykm2"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="6_n6vqu"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="7_2vfjb"]
+
+[resource]
+script = ExtResource("4_hxunt")
+types = Array[ExtResource("5_sykm2")]([ExtResource("6_n6vqu"), ExtResource("7_2vfjb")])
+base_stats = Dictionary[String, int]({
+"atk": 80,
+"def": 93,
+"hp": 95,
+"spa": 135,
+"spd": 110,
+"spe": 70
+})
+abilities = Dictionary[String, ExtResource("1_nrbg7")]({
+"0": ExtResource("2_feuu8")
+})
+weight_kg = 42.3
+height_m = 1.7
+color = "Pink"
+gender_ratio = Dictionary[String, float]({
+"F": 0.75,
+"M": 0.25
+})
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Clefable"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Clefable"
+battle_only = PackedStringArray("Clefable")
+is_mega = true
+required_item = "Clefablite"
+required_items = PackedStringArray("Clefablite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"clefablemega"
+name = "Clefable-Mega"
+num = 36
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"canHatch": true
+}

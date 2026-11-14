@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b0g7jm6uhax7m"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_77aoe"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_q4f5p"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_ha7iq"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="4_dooxr"]
+
+[resource]
+script = ExtResource("2_q4f5p")
+type = ExtResource("4_dooxr")
+category = "Physical"
+base_power = 125
+pp = 10
+flags = PackedStringArray("contact", "charge", "protect", "mirror", "metronome", "nosleeptalk", "failinstruct", "slicing")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 190
+max_move_power = 140
+pending_callbacks = PackedStringArray("onBasePower", "onTryMove")
+id = &"solarblade"
+name = "Solar Blade"
+num = 669
+gen = 7

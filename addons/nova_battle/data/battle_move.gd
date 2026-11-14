@@ -1,78 +1,77 @@
 class_name BattleMove
-extends RefCounted
-## Datos estáticos de un movimiento (data/moves.ts). La lógica (callbacks) vive
-## en BattleMoveCallbacks / BattleEffects y se enlaza por `id`.
+extends BattleEventEffect
+## Movimiento (data/moves.ts). res://data/dex/moves/<id>.tres
+##
+## Los efectos simples son datos: `secondaries` (probabilidad de quemar, bajar stats...),
+## `self_effect`, `drain`, `recoil`, `heal`, `boosts`, `status`... Para lógica propia,
+## script `extends BattleMove` (p. ej. dex/moves/acrobatics.gd con base_power_callback)
+## y/o componentes en `effects`.
 
-var id: String = ""
-var name: String = ""
-var num: int = 0
-var type: String = "Normal"
-var category: String = "Status" # Physical | Special | Status
-var base_power: int = 0
+const TARGETS := "normal,any,adjacentAlly,adjacentAllyOrSelf,adjacentFoe,allAdjacent,allAdjacentFoes,allies,allySide,allyTeam,foeSide,all,randomNormal,scripted,self"
+
+@export_group("Básico")
+@export var type: BattleType
+@export_enum("Physical", "Special", "Status") var category: String = "Status"
+@export var base_power: int = 0
 ## 0 = nunca falla ("true" en Showdown), si no el porcentaje.
-var accuracy: int = 100
-var always_hits: bool = false
-var pp: int = 5
-var priority: int = 0
-var target: String = "normal"
-var flags: Dictionary = {}
-var crit_ratio: int = 1
-var secondary: Dictionary = {}
-var secondaries: Array = []
-var drain: Array = []
-var recoil: Array = []
-var heal: Array = []
-var status: String = ""
-var volatile_status: String = ""
-var boosts: Dictionary = {}
-var self_boost: Dictionary = {}
-var multihit: Variant = null
-## Movimiento Z / Max. En Showdown `isZ` es el id del cristal Z y `isMax` el
-## nombre del Pokémon Gigamax (o true para los Max genéricos).
-var is_z: bool = false
-var z_crystal: String = ""
-var is_max: bool = false
-var max_pokemon: String = ""
-var is_nonstandard: String = ""
-var raw: Dictionary = {}
+@export_range(0, 100) var accuracy: int = 100
+@export var always_hits: bool = false
+@export var pp: int = 5
+## true: los PP Up no suben sus PP.
+@export var no_pp_boosts: bool = false
+@export_range(-7, 5) var priority: int = 0
+@export_custom(PROPERTY_HINT_ENUM_SUGGESTION, TARGETS) var target: String = "normal"
+## Banderas: contact, protect, mirror, sound, punch, bite, bullet, powder...
+@export var flags: PackedStringArray = PackedStringArray()
+@export var crit_ratio: int = 1
+
+@export_group("Efectos")
+@export var secondaries: Array[BattleSecondary] = []
+## Efectos garantizados sobre el usuario (bloque `self`).
+@export var self_effect: BattleSecondary
+## Cambios de stats al objetivo (movimientos de estado como Growl).
+@export var boosts: Dictionary[String, int] = {}
+## Cambios de stats al usuario garantizados (selfBoost, p. ej. Clangorous Soul).
+@export var self_boost: Dictionary[String, int] = {}
+@export var status: String = ""
+@export var volatile_status: String = ""
+@export var side_condition: String = ""
+@export var slot_condition: String = ""
+@export var pseudo_weather: String = ""
+@export var weather: String = ""
+@export var terrain: String = ""
+## Fracciones [numerador, denominador].
+@export var drain: PackedInt32Array = PackedInt32Array()
+@export var recoil: PackedInt32Array = PackedInt32Array()
+@export var heal: PackedInt32Array = PackedInt32Array()
+## Golpes: [n, n] fijo o [min, max]. Vacío = 1 golpe.
+@export var multihit: PackedInt32Array = PackedInt32Array()
+## "" | "true" (cambia) | "copyvolatile" (Baton Pass) | "shedtail".
+@export var self_switch: String = ""
+@export var force_switch: bool = false
+## "" | "always" | "ifHit".
+@export var selfdestruct: String = ""
+## "" | "true" | "Ice" (Sheer Cold).
+@export var ohko: String = ""
+## Condición propia del movimiento (el volátil de Substitute, Protect...).
+@export var condition: BattleCondition
+
+@export_group("Z / Max")
+@export var is_z: bool = false
+## Cristal Z requerido (id) si es un movimiento Z exclusivo.
+@export var z_crystal: String = ""
+@export var z_move_power: int = 0
+## Efecto Z de los movimientos de estado ("heal", "clearnegativeboost", "crit2"...).
+@export var z_move_effect: String = ""
+@export var z_move_boosts: Dictionary[String, int] = {}
+@export var is_max: bool = false
+## Pokémon Gigamax del movimiento G-Max (vacío en los Max genéricos).
+@export var max_pokemon: String = ""
+@export var max_move_power: int = 0
 
 
-static func from_dict(key: String, d: Dictionary) -> BattleMove:
-	var m := BattleMove.new()
-	m.raw = d
-	m.id = key
-	m.name = d.get("name", key)
-	m.num = int(d.get("num", 0))
-	m.type = d.get("type", "Normal")
-	m.category = d.get("category", "Status")
-	m.base_power = int(d.get("basePower", 0))
-	# accuracy: true (nunca falla) | número
-	var acc: Variant = d.get("accuracy", 100)
-	m.always_hits = acc is bool and acc
-	m.accuracy = 0 if m.always_hits else int(acc)
-	m.pp = int(d.get("pp", 5))
-	m.priority = int(d.get("priority", 0))
-	m.target = d.get("target", "normal")
-	m.flags = d.get("flags", {})
-	m.crit_ratio = int(d.get("critRatio", 1))
-	m.secondary = d.get("secondary", {}) if d.get("secondary") is Dictionary else {}
-	m.secondaries = d.get("secondaries", []) if d.get("secondaries") is Array else []
-	m.drain = d.get("drain", [])
-	m.recoil = d.get("recoil", [])
-	m.heal = d.get("heal", [])
-	m.status = d.get("status", "")
-	m.volatile_status = d.get("volatileStatus", "")
-	m.boosts = d.get("boosts", {})
-	m.self_boost = d.get("self", {}).get("boosts", {}) if d.get("self") is Dictionary else {}
-	m.multihit = d.get("multihit", null)
-	var z: Variant = d.get("isZ", false)
-	m.is_z = z is String or (z is bool and z)
-	m.z_crystal = z if z is String else ""
-	var mx: Variant = d.get("isMax", false)
-	m.is_max = mx is String or (mx is bool and mx)
-	m.max_pokemon = mx if mx is String else ""
-	m.is_nonstandard = str(d.get("isNonstandard", "")) if d.get("isNonstandard") != null else ""
-	return m
+func get_type_name() -> String:
+	return type.name if type != null else "???"
 
 
 func has_flag(flag: String) -> bool:
@@ -85,6 +84,10 @@ func is_status() -> bool:
 
 ## PP máximos con 3 PP Ups (como Pokemon.baseMoveSlots).
 func get_max_pp(pp_ups: int = 3) -> int:
-	if raw.get("noPPBoosts", false):
+	if no_pp_boosts:
 		return pp
 	return int(pp * (5 + pp_ups) / 5.0)
+
+
+func get_effect_type() -> String:
+	return "Move"

@@ -1,0 +1,99 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b0d7g61o6m1nn"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_g2hwy"]
+[ext_resource type="Resource" uid="uid://dshjljxt0bgcw" path="res://data/dex/abilities/keeneye.tres" id="2_wcu2w"]
+[ext_resource type="Resource" uid="uid://cqfxfrl5fiu4j" path="res://data/dex/abilities/unnerve.tres" id="3_dhqax"]
+[ext_resource type="Resource" uid="uid://bufxhqs18kp6a" path="res://data/dex/abilities/bigpecks.tres" id="4_tmca2"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="5_4c03u"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="6_s0508"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="7_4pc32"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="8_hnmvo"]
+
+[resource]
+script = ExtResource("6_s0508")
+types = Array[ExtResource("7_4pc32")]([ExtResource("8_hnmvo")])
+base_stats = Dictionary[String, int]({
+"atk": 47,
+"def": 35,
+"hp": 38,
+"spa": 33,
+"spd": 35,
+"spe": 57
+})
+abilities = Dictionary[String, ExtResource("1_g2hwy")]({
+"0": ExtResource("2_wcu2w"),
+"1": ExtResource("3_dhqax"),
+"H": ExtResource("4_tmca2")
+})
+weight_kg = 1.8
+height_m = 0.2
+color = "Blue"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Flying")
+tags = PackedStringArray()
+base_species = "Rookidee"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Corvisquire")
+nfe = true
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aerialace": PackedStringArray("9M"),
+&"agility": PackedStringArray("9M", "8M"),
+&"aircutter": PackedStringArray("9M"),
+&"airslash": PackedStringArray("9M", "8M"),
+&"assurance": PackedStringArray("8M"),
+&"attract": PackedStringArray("8M"),
+&"bravebird": PackedStringArray("9M", "9L36", "8M", "8L36"),
+&"defog": PackedStringArray("9E", "8E"),
+&"drillpeck": PackedStringArray("9L28", "8L28"),
+&"dualwingbeat": PackedStringArray("9M", "8T"),
+&"endure": PackedStringArray("9M", "8M"),
+&"facade": PackedStringArray("9M", "8M"),
+&"faketears": PackedStringArray("9M", "8M"),
+&"fly": PackedStringArray("9M", "8M"),
+&"focusenergy": PackedStringArray("8M"),
+&"furyattack": PackedStringArray("9L12", "8L12"),
+&"honeclaws": PackedStringArray("9L8", "8L8"),
+&"leer": PackedStringArray("9L1", "8L1"),
+&"nastyplot": PackedStringArray("9M", "8M"),
+&"payback": PackedStringArray("8M"),
+&"peck": PackedStringArray("9L1", "8L1"),
+&"pluck": PackedStringArray("9L16", "8L16"),
+&"powertrip": PackedStringArray("9L4", "8L4"),
+&"protect": PackedStringArray("9M", "8M"),
+&"rest": PackedStringArray("9M", "8M"),
+&"retaliate": PackedStringArray("8M"),
+&"revenge": PackedStringArray("8M"),
+&"reversal": PackedStringArray("9M", "8M"),
+&"rocksmash": PackedStringArray("9E", "8E"),
+&"roost": PackedStringArray("9E", "8E"),
+&"round": PackedStringArray("8M"),
+&"sandattack": PackedStringArray("9E", "8E"),
+&"scaryface": PackedStringArray("9M", "9L24", "8M", "8L24"),
+&"skyattack": PackedStringArray("9E", "8E"),
+&"sleeptalk": PackedStringArray("9M", "8M"),
+&"snore": PackedStringArray("8M"),
+&"spite": PackedStringArray("9M", "9E", "8E"),
+&"substitute": PackedStringArray("9M", "8M"),
+&"swagger": PackedStringArray("9L32", "8L32"),
+&"swift": PackedStringArray("9M", "8M"),
+&"tailwind": PackedStringArray("9M", "9E", "8E"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M", "9L20", "8M", "8L20"),
+&"terablast": PackedStringArray("9M"),
+&"thief": PackedStringArray("9M", "8M"),
+&"uturn": PackedStringArray("9M", "8M"),
+&"workup": PackedStringArray("8M")
+})
+pending_callbacks = PackedStringArray()
+id = &"rookidee"
+name = "Rookidee"
+num = 821
+gen = 8
+extra = {
+"canHatch": true
+}

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cap77uelierjq"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_hs6y5"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_r65hj"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_rvro2"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_031nt"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="5_6ne24"]
+
+[sub_resource type="Resource" id="Resource_p5e2i"]
+script = ExtResource("2_r65hj")
+no_copy = true
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 11
+})
+pending_callbacks = PackedStringArray("onResidual", "onStart")
+
+[resource]
+script = ExtResource("3_rvro2")
+type = ExtResource("5_6ne24")
+pp = 15
+flags = PackedStringArray("protect", "mirror", "metronome")
+volatile_status = "nightmare"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_p5e2i")
+z_move_boosts = Dictionary[String, int]({
+"spa": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"nightmare"
+name = "Nightmare"
+num = 171
+gen = 2
+is_nonstandard = "Past"
+extra = {
+"ignoreImmunity": true
+}

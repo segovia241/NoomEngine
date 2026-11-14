@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://eye626lyu6ww"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ndg32"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_ihbwv"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_sr10g"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="4_3hbnw"]
+
+[sub_resource type="Resource" id="Resource_44gwq"]
+script = ExtResource("3_sr10g")
+volatile_status = "mustrecharge"
+
+[resource]
+script = ExtResource("2_ihbwv")
+type = ExtResource("4_3hbnw")
+category = "Special"
+base_power = 160
+accuracy = 90
+flags = PackedStringArray("recharge", "protect", "mirror")
+self_effect = SubResource("Resource_44gwq")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 200
+max_move_power = 150
+pending_callbacks = PackedStringArray()
+id = &"eternabeam"
+name = "Eternabeam"
+num = 795
+gen = 8
+is_nonstandard = "Past"

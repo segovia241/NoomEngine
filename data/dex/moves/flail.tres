@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://lwlgqn713bmh"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_kh4u1"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_k0tbl"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_4nmpg"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="4_xr08t"]
+
+[resource]
+script = ExtResource("2_k0tbl")
+type = ExtResource("4_xr08t")
+category = "Physical"
+pp = 15
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 160
+max_move_power = 130
+pending_callbacks = PackedStringArray("basePowerCallback")
+id = &"flail"
+name = "Flail"
+num = 175
+gen = 2

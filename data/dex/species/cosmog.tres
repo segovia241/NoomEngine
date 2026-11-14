@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dc41g4gkw6fip"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_n26qi"]
+[ext_resource type="Resource" uid="uid://clag3ih10gssm" path="res://data/dex/abilities/unaware.tres" id="2_7ufet"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_qqxhr"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_g2v3d"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_q1kii"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="6_ab0qq"]
+
+[resource]
+script = ExtResource("4_g2v3d")
+types = Array[ExtResource("5_q1kii")]([ExtResource("6_ab0qq")])
+base_stats = Dictionary[String, int]({
+"atk": 29,
+"def": 31,
+"hp": 43,
+"spa": 29,
+"spd": 31,
+"spe": 37
+})
+abilities = Dictionary[String, ExtResource("1_n26qi")]({
+"0": ExtResource("2_7ufet")
+})
+weight_kg = 0.1
+height_m = 0.2
+color = "Blue"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Restricted Legendary")
+base_species = "Cosmog"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Cosmoem")
+nfe = true
+learnset = Dictionary[StringName, PackedStringArray]({
+&"splash": PackedStringArray("9L1", "8L1", "8S1", "7L1", "7S0"),
+&"teleport": PackedStringArray("9L1", "8L1", "8S1", "7L23")
+})
+pending_callbacks = PackedStringArray()
+id = &"cosmog"
+name = "Cosmog"
+num = 789
+gen = 7

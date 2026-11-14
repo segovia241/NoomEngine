@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ibfgvarbqpvu"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_c42rk"]
+[ext_resource type="Resource" uid="uid://b6bq6h1vtgscx" path="res://data/dex/abilities/shedskin.tres" id="2_flfbl"]
+[ext_resource type="Resource" uid="uid://jw4qffn0sapj" path="res://data/dex/abilities/overcoat.tres" id="3_vysa7"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_ie2ay"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_22jg7"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_e1wu5"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="7_8aw5h"]
+
+[resource]
+script = ExtResource("5_22jg7")
+types = Array[ExtResource("6_e1wu5")]([ExtResource("7_8aw5h")])
+base_stats = Dictionary[String, int]({
+"atk": 29,
+"def": 45,
+"hp": 40,
+"spa": 29,
+"spd": 45,
+"spe": 36
+})
+abilities = Dictionary[String, ExtResource("1_c42rk")]({
+"0": ExtResource("2_flfbl"),
+"H": ExtResource("3_vysa7")
+})
+weight_kg = 3.4
+height_m = 0.2
+color = "Red"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+base_species = "Burmy"
+forme = "Trash"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Wormadam", "Wormadam-Sandy", "Wormadam-Trash", "Mothim")
+nfe = true
+pending_callbacks = PackedStringArray()
+id = &"burmytrash"
+name = "Burmy-Trash"
+num = 412
+gen = 4
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

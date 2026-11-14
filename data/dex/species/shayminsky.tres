@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bnng2jj661dd7"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_fcgde"]
+[ext_resource type="Resource" uid="uid://bk3jhpbm64hah" path="res://data/dex/abilities/serenegrace.tres" id="2_evss4"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_nn3t4"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_txs2h"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_mjsrw"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="6_xx6pu"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="7_orfn3"]
+
+[resource]
+script = ExtResource("4_txs2h")
+types = Array[ExtResource("5_mjsrw")]([ExtResource("6_xx6pu"), ExtResource("7_orfn3")])
+base_stats = Dictionary[String, int]({
+"atk": 103,
+"def": 75,
+"hp": 100,
+"spa": 120,
+"spd": 75,
+"spe": 127
+})
+abilities = Dictionary[String, ExtResource("1_fcgde")]({
+"0": ExtResource("2_evss4")
+})
+weight_kg = 5.2
+height_m = 0.4
+color = "Green"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Mythical")
+base_species = "Shaymin"
+forme = "Sky"
+other_formes = PackedStringArray()
+changes_from = "Shaymin"
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"shayminsky"
+name = "Shaymin-Sky"
+num = 492
+gen = 4

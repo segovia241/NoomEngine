@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://batiikrd21fmp"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_rmx62"]
+[ext_resource type="Resource" uid="uid://f2f41nq0mmr7" path="res://data/dex/abilities/contrary.tres" id="2_1hxfn"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_38tnf"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_4dh0g"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_0hhdt"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="6_1u5lq"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="7_y4006"]
+
+[resource]
+script = ExtResource("4_4dh0g")
+types = Array[ExtResource("5_0hhdt")]([ExtResource("6_1u5lq"), ExtResource("7_y4006")])
+base_stats = Dictionary[String, int]({
+"atk": 140,
+"def": 100,
+"hp": 85,
+"spa": 60,
+"spd": 90,
+"spe": 110
+})
+abilities = Dictionary[String, ExtResource("1_rmx62")]({
+"0": ExtResource("2_1hxfn")
+})
+weight_kg = 50.0
+height_m = 1.9
+color = "Gray"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Flying")
+tags = PackedStringArray()
+base_species = "Staraptor"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Staraptor"
+battle_only = PackedStringArray("Staraptor")
+is_mega = true
+required_item = "Staraptite"
+required_items = PackedStringArray("Staraptite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"staraptormega"
+name = "Staraptor-Mega"
+num = 398
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"canHatch": true
+}

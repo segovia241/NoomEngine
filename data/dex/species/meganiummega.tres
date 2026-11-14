@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ny70knhbsgn3"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_gvcu6"]
+[ext_resource type="Resource" uid="uid://dw8vfdyrsu70v" path="res://data/dex/abilities/megasol.tres" id="2_erf64"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_4edf2"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_06k6m"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_3a4wg"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="6_rryic"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="7_vkdf5"]
+
+[resource]
+script = ExtResource("4_06k6m")
+types = Array[ExtResource("5_3a4wg")]([ExtResource("6_rryic"), ExtResource("7_vkdf5")])
+base_stats = Dictionary[String, int]({
+"atk": 92,
+"def": 115,
+"hp": 80,
+"spa": 143,
+"spd": 115,
+"spe": 80
+})
+abilities = Dictionary[String, ExtResource("1_gvcu6")]({
+"0": ExtResource("2_erf64")
+})
+weight_kg = 201.0
+height_m = 2.4
+color = "Green"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Monster", "Grass")
+tags = PackedStringArray()
+base_species = "Meganium"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Meganium"
+battle_only = PackedStringArray("Meganium")
+is_mega = true
+required_item = "Meganiumite"
+required_items = PackedStringArray("Meganiumite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"meganiummega"
+name = "Meganium-Mega"
+num = 154
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"canHatch": true
+}

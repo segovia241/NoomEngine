@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://s5tpo0mct5a4"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_5i7vj"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_le24g"]
+
+[resource]
+script = ExtResource("2_le24g")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+boosts = Dictionary[String, int]({
+"spd": 1
+})
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onDamagingHit")
+id = &"luminousmoss"
+name = "Luminous Moss"
+num = 648
+gen = 6

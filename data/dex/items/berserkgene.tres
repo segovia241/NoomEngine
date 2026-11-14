@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dh1gbc71abge3"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_bs53y"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_3qfcv"]
+
+[resource]
+script = ExtResource("2_3qfcv")
+item_user = PackedStringArray()
+boosts = Dictionary[String, int]({
+"atk": 2
+})
+tags = PackedStringArray("True Past")
+pending_callbacks = PackedStringArray("onUpdate")
+id = &"berserkgene"
+name = "Berserk Gene"
+gen = 2
+is_nonstandard = "Past"

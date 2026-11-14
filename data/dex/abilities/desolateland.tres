@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://fq11usro3xv0"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_73fhl"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_gkawx"]
+
+[resource]
+script = ExtResource("2_gkawx")
+rating = 4.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray("onAnySetWeather", "onEnd", "onStart")
+id = &"desolateland"
+name = "Desolate Land"
+num = 190
+gen = 6

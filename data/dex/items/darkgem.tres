@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://b32e2owa7di2y"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_4wg3v"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_7y8rs"]
+
+[resource]
+script = ExtResource("2_7y8rs")
+is_gem = true
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onSourceTryPrimaryHit")
+id = &"darkgem"
+name = "Dark Gem"
+num = 562
+gen = 5
+is_nonstandard = "Past"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BattleCondition" format=3 uid="uid://4erknvbmwx4h"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_cfb54"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_o0fo6"]
+
+[resource]
+script = ExtResource("2_o0fo6")
+effect_type = "Condition"
+pending_callbacks = PackedStringArray("onStart", "onTrapPokemon")
+id = &"trapped"
+name = "trapped"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://brxsw2k2tricg"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_tu87g"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_ptbmm"]
+
+[resource]
+script = ExtResource("2_ptbmm")
+rating = 4.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifySpAPriority": 5
+})
+pending_callbacks = PackedStringArray("onModifySpA", "onStart")
+id = &"hadronengine"
+name = "Hadron Engine"
+num = 289
+gen = 9

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c0hnxfxnffsqc"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_uy6b5"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_q6w68"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_1gtc7"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="4_dlguv"]
+
+[sub_resource type="Resource" id="Resource_wtk4t"]
+script = ExtResource("3_1gtc7")
+chance = 10
+status = "brn"
+
+[resource]
+script = ExtResource("2_q6w68")
+type = ExtResource("4_dlguv")
+category = "Physical"
+base_power = 120
+pp = 15
+flags = PackedStringArray("contact", "protect", "mirror", "defrost", "metronome")
+secondaries = Array[ExtResource("3_1gtc7")]([SubResource("Resource_wtk4t")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array(33, 100)
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 190
+max_move_power = 140
+pending_callbacks = PackedStringArray()
+id = &"flareblitz"
+name = "Flare Blitz"
+num = 394
+gen = 4

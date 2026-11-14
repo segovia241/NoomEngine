@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dvbivns4g8j5w"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_gqv30"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_ie2qo"]
+
+[resource]
+script = ExtResource("2_ie2qo")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onNegateImmunity": false
+})
+pending_callbacks = PackedStringArray()
+id = &"ringtarget"
+name = "Ring Target"
+num = 543
+gen = 5

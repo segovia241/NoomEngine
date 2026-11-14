@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bf0lf5quhikj5"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0c3x3"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_bta8l"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_v1yts"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_jovby"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="5_w0ucg"]
+
+[sub_resource type="Resource" id="Resource_311an"]
+script = ExtResource("2_bta8l")
+no_copy = true
+event_priorities = Dictionary[StringName, int]({
+&"onBeforeMovePriority": 100
+})
+pending_callbacks = PackedStringArray("onAccuracy", "onBeforeMove", "onSourceModifyDamage", "onStart")
+
+[sub_resource type="Resource" id="Resource_eq2l6"]
+script = ExtResource("4_jovby")
+volatile_status = "glaiverush"
+
+[resource]
+script = ExtResource("3_v1yts")
+type = ExtResource("5_w0ucg")
+category = "Physical"
+base_power = 120
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+self_effect = SubResource("Resource_eq2l6")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_311an")
+z_move_power = 190
+max_move_power = 140
+pending_callbacks = PackedStringArray()
+id = &"glaiverush"
+name = "Glaive Rush"
+num = 862
+gen = 9

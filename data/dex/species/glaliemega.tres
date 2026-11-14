@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bgs7pfrbeekr6"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_8iwxi"]
+[ext_resource type="Resource" uid="uid://bolki3sxv0oy1" path="res://data/dex/abilities/refrigerate.tres" id="2_j6mp1"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_grj1y"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_ann5r"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_d3dej"]
+[ext_resource type="Resource" uid="uid://dat4geo2ajbv8" path="res://data/dex/types/ice.tres" id="6_368bx"]
+
+[resource]
+script = ExtResource("4_ann5r")
+types = Array[ExtResource("5_d3dej")]([ExtResource("6_368bx")])
+base_stats = Dictionary[String, int]({
+"atk": 120,
+"def": 80,
+"hp": 80,
+"spa": 120,
+"spd": 80,
+"spe": 100
+})
+abilities = Dictionary[String, ExtResource("1_8iwxi")]({
+"0": ExtResource("2_j6mp1")
+})
+weight_kg = 350.2
+height_m = 2.1
+color = "Gray"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Fairy", "Mineral")
+tags = PackedStringArray()
+base_species = "Glalie"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Glalie"
+battle_only = PackedStringArray("Glalie")
+is_mega = true
+required_item = "Glalitite"
+required_items = PackedStringArray("Glalitite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"glaliemega"
+name = "Glalie-Mega"
+num = 362
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

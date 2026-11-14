@@ -1,0 +1,86 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bcc4gwbr78sg8"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_i2tsj"]
+[ext_resource type="Resource" uid="uid://dnrrbd2mrvq4w" path="res://data/dex/abilities/thermalexchange.tres" id="2_e2ggy"]
+[ext_resource type="Resource" uid="uid://pe5fbcpan3br" path="res://data/dex/abilities/icebody.tres" id="3_kei6g"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_kycd4"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_vesp8"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_ohqox"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="7_xod8n"]
+[ext_resource type="Resource" uid="uid://dat4geo2ajbv8" path="res://data/dex/types/ice.tres" id="8_8jhln"]
+
+[resource]
+script = ExtResource("5_vesp8")
+types = Array[ExtResource("6_ohqox")]([ExtResource("7_xod8n"), ExtResource("8_8jhln")])
+base_stats = Dictionary[String, int]({
+"atk": 75,
+"def": 45,
+"hp": 65,
+"spa": 35,
+"spd": 45,
+"spe": 55
+})
+abilities = Dictionary[String, ExtResource("1_i2tsj")]({
+"0": ExtResource("2_e2ggy"),
+"H": ExtResource("3_kei6g")
+})
+weight_kg = 17.0
+height_m = 0.5
+color = "Gray"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Dragon", "Mineral")
+tags = PackedStringArray()
+base_species = "Frigibax"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Arctibax")
+nfe = true
+learnset = Dictionary[StringName, PackedStringArray]({
+&"aquatail": PackedStringArray("9E"),
+&"avalanche": PackedStringArray("9M"),
+&"bite": PackedStringArray("9L24"),
+&"blizzard": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"crunch": PackedStringArray("9M", "9L44"),
+&"dig": PackedStringArray("9M"),
+&"dracometeor": PackedStringArray("9M"),
+&"dragonbreath": PackedStringArray("9L12"),
+&"dragonclaw": PackedStringArray("9M", "9L32"),
+&"dragonpulse": PackedStringArray("9M"),
+&"dragonrush": PackedStringArray("9E"),
+&"dragontail": PackedStringArray("9M", "9L1"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"focusenergy": PackedStringArray("9L18"),
+&"freezedry": PackedStringArray("9E"),
+&"helpinghand": PackedStringArray("9M"),
+&"icebeam": PackedStringArray("9M", "9L40"),
+&"icefang": PackedStringArray("9M", "9L29"),
+&"iciclecrash": PackedStringArray("9L48"),
+&"iciclespear": PackedStringArray("9M", "9E"),
+&"icywind": PackedStringArray("9M", "9L6"),
+&"leer": PackedStringArray("9L1"),
+&"outrage": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"raindance": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"snowscape": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"swordsdance": PackedStringArray("9M"),
+&"tackle": PackedStringArray("9L1"),
+&"takedown": PackedStringArray("9M", "9L36"),
+&"terablast": PackedStringArray("9M")
+})
+pending_callbacks = PackedStringArray()
+id = &"frigibax"
+name = "Frigibax"
+num = 996
+gen = 9
+extra = {
+"canHatch": true
+}

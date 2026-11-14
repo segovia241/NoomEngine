@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dlyb87ac1y17b"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_d63pc"]
+[ext_resource type="Resource" uid="uid://besptjhmr35cj" path="res://data/dex/abilities/technician.tres" id="2_8oqcj"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_j0c6d"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_870h2"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_dho1u"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="6_kw8o6"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://data/dex/types/steel.tres" id="7_f3pq7"]
+
+[resource]
+script = ExtResource("4_870h2")
+types = Array[ExtResource("5_dho1u")]([ExtResource("6_kw8o6"), ExtResource("7_f3pq7")])
+base_stats = Dictionary[String, int]({
+"atk": 150,
+"def": 140,
+"hp": 70,
+"spa": 65,
+"spd": 100,
+"spe": 75
+})
+abilities = Dictionary[String, ExtResource("1_d63pc")]({
+"0": ExtResource("2_8oqcj")
+})
+weight_kg = 125.0
+height_m = 2.0
+color = "Red"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+base_species = "Scizor"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Scizor"
+battle_only = PackedStringArray("Scizor")
+is_mega = true
+required_item = "Scizorite"
+required_items = PackedStringArray("Scizorite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"scizormega"
+name = "Scizor-Mega"
+num = 212
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

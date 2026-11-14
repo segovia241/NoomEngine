@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://r08lab2funr3"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_a8doq"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_xiv0m"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="3_ku4rm"]
+
+[sub_resource type="Resource" id="Resource_uc0an"]
+script = ExtResource("2_xiv0m")
+pending_callbacks = PackedStringArray()
+
+[resource]
+script = ExtResource("3_ku4rm")
+rating = -1.0
+flags = PackedStringArray()
+condition = SubResource("Resource_uc0an")
+event_priorities = Dictionary[StringName, int]({
+&"onBeforeMovePriority": 9
+})
+pending_callbacks = PackedStringArray("onBeforeMove", "onStart")
+id = &"truant"
+name = "Truant"
+num = 54
+gen = 3

@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://835d841gvkru"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_dp68s"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_awplw"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_4cvj4"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_0leir"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="5_eptqv"]
+
+[sub_resource type="Resource" id="Resource_3c6fk"]
+script = ExtResource("2_awplw")
+duration = 5
+effect_type = "Terrain"
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 6,
+&"onFieldResidualOrder": 27,
+&"onFieldResidualSubOrder": 7,
+&"onTryHitPriority": 4
+})
+pending_callbacks = PackedStringArray("durationCallback", "onBasePower", "onFieldEnd", "onFieldStart", "onTryHit")
+
+[resource]
+script = ExtResource("3_4cvj4")
+type = ExtResource("5_eptqv")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "all"
+flags = PackedStringArray("nonsky", "metronome")
+terrain = "psychicterrain"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_3c6fk")
+z_move_boosts = Dictionary[String, int]({
+"spa": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"psychicterrain"
+name = "Psychic Terrain"
+num = 678
+gen = 7
+extra = {
+"ignoreImmunity": true
+}

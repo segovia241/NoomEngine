@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://ctosbwlqn7ejt"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_53j2f"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_4gtp0"]
+
+[resource]
+script = ExtResource("2_4gtp0")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+boosts = Dictionary[String, int]({
+"atk": 1
+})
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onDamagingHit")
+id = &"cellbattery"
+name = "Cell Battery"
+num = 546
+gen = 5

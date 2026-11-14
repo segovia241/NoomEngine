@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://ejdbans68n7a"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ws08e"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_l2aph"]
+
+[resource]
+script = ExtResource("2_l2aph")
+fling = {
+"basePower": 50.0
+}
+item_user = PackedStringArray("Silvally-Ice")
+forced_forme = "Silvally-Ice"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onTakeItem")
+id = &"icememory"
+name = "Ice Memory"
+num = 917
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Ice"
+}

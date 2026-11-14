@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://fj2x2kw4q8px"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_bpw3b"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_534cq"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_3jp5a"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_roe0o"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_8ilqd"]
+
+[sub_resource type="Resource" id="Resource_jc1e6"]
+script = ExtResource("2_534cq")
+duration = 1
+event_priorities = Dictionary[StringName, int]({
+&"onTryHitPriority": 3
+})
+pending_callbacks = PackedStringArray("onStart", "onTryHit")
+
+[resource]
+script = ExtResource("3_3jp5a")
+type = ExtResource("5_8ilqd")
+accuracy = 0
+always_hits = true
+pp = 10
+priority = 4
+target = "self"
+flags = PackedStringArray("noassist", "failcopycat")
+volatile_status = "protect"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_jc1e6")
+z_move_effect = "clearnegativeboost"
+pending_callbacks = PackedStringArray("onHit", "onPrepareHit")
+id = &"protect"
+name = "Protect"
+num = 182
+gen = 2
+extra = {
+"ignoreImmunity": true,
+"stallingMove": true
+}

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dodaqhk632s2t"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0mvt1"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_cf1tp"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_u7klm"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="4_0lcex"]
+
+[sub_resource type="Resource" id="Resource_2j6of"]
+script = ExtResource("3_u7klm")
+chance = 10
+status = "brn"
+
+[resource]
+script = ExtResource("2_cf1tp")
+type = ExtResource("4_0lcex")
+category = "Special"
+base_power = 110
+accuracy = 85
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_u7klm")]([SubResource("Resource_2j6of")])
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 185
+max_move_power = 140
+pending_callbacks = PackedStringArray()
+id = &"fireblast"
+name = "Fire Blast"
+num = 126
+gen = 1

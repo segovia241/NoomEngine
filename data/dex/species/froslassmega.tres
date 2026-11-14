@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://3somlxmqfugb"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_vf2cx"]
+[ext_resource type="Resource" uid="uid://do1iwp5vogv0r" path="res://data/dex/abilities/snowwarning.tres" id="2_a2qv1"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_fgh4m"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_muo81"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_gucp1"]
+[ext_resource type="Resource" uid="uid://dat4geo2ajbv8" path="res://data/dex/types/ice.tres" id="6_y1bo1"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="7_4c8v5"]
+
+[resource]
+script = ExtResource("4_muo81")
+types = Array[ExtResource("5_gucp1")]([ExtResource("6_y1bo1"), ExtResource("7_4c8v5")])
+base_stats = Dictionary[String, int]({
+"atk": 80,
+"def": 70,
+"hp": 70,
+"spa": 140,
+"spd": 100,
+"spe": 120
+})
+abilities = Dictionary[String, ExtResource("1_vf2cx")]({
+"0": ExtResource("2_a2qv1")
+})
+weight_kg = 29.6
+height_m = 2.6
+color = "White"
+gender = "F"
+gender_ratio = Dictionary[String, float]({
+"F": 1.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Fairy", "Mineral")
+tags = PackedStringArray()
+base_species = "Froslass"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Froslass"
+battle_only = PackedStringArray("Froslass")
+is_mega = true
+required_item = "Froslassite"
+required_items = PackedStringArray("Froslassite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"froslassmega"
+name = "Froslass-Mega"
+num = 478
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"canHatch": true
+}

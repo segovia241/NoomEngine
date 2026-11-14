@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c3x0ttfyx0kec"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_jkys7"]
+[ext_resource type="Resource" uid="uid://djm455y4vpv5q" path="res://data/dex/abilities/solarpower.tres" id="2_vdk5s"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_ddo6t"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_cc42m"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_mifim"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://data/dex/types/dark.tres" id="6_p5s86"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://data/dex/types/fire.tres" id="7_xngyf"]
+
+[resource]
+script = ExtResource("4_cc42m")
+types = Array[ExtResource("5_mifim")]([ExtResource("6_p5s86"), ExtResource("7_xngyf")])
+base_stats = Dictionary[String, int]({
+"atk": 90,
+"def": 90,
+"hp": 75,
+"spa": 140,
+"spd": 90,
+"spe": 115
+})
+abilities = Dictionary[String, ExtResource("1_jkys7")]({
+"0": ExtResource("2_vdk5s")
+})
+weight_kg = 49.5
+height_m = 1.9
+color = "Black"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Houndoom"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Houndoom"
+battle_only = PackedStringArray("Houndoom")
+is_mega = true
+required_item = "Houndoominite"
+required_items = PackedStringArray("Houndoominite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"houndoommega"
+name = "Houndoom-Mega"
+num = 229
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://cah4ouud7wt12"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_meod6"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_oeop6"]
+
+[resource]
+script = ExtResource("2_oeop6")
+is_gem = true
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray("onSourceTryPrimaryHit")
+id = &"icegem"
+name = "Ice Gem"
+num = 552
+gen = 5
+is_nonstandard = "Past"

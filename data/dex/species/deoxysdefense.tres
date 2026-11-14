@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bioos5qqa1m4t"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_ntlyl"]
+[ext_resource type="Resource" uid="uid://dwt0y4jxm2v3c" path="res://data/dex/abilities/pressure.tres" id="2_14plk"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_3ufrp"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_0o0ft"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_qfvdw"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="6_sghfd"]
+
+[resource]
+script = ExtResource("4_0o0ft")
+types = Array[ExtResource("5_qfvdw")]([ExtResource("6_sghfd")])
+base_stats = Dictionary[String, int]({
+"atk": 70,
+"def": 160,
+"hp": 50,
+"spa": 70,
+"spd": 160,
+"spe": 90
+})
+abilities = Dictionary[String, ExtResource("1_ntlyl")]({
+"0": ExtResource("2_14plk")
+})
+weight_kg = 60.8
+height_m = 1.7
+color = "Red"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Mythical")
+base_species = "Deoxys"
+forme = "Defense"
+other_formes = PackedStringArray()
+changes_from = "Deoxys"
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"deoxysdefense"
+name = "Deoxys-Defense"
+num = 386
+gen = 3

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://1aidu67s2sjs"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_bhcka"]
+[ext_resource type="Resource" uid="uid://c76u24d0wlbty" path="res://data/dex/abilities/pixilate.tres" id="2_be2bi"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_aqbmd"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_far6r"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_audrq"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="6_dptfe"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="7_yc8st"]
+
+[resource]
+script = ExtResource("4_far6r")
+types = Array[ExtResource("5_audrq")]([ExtResource("6_dptfe"), ExtResource("7_yc8st")])
+base_stats = Dictionary[String, int]({
+"atk": 110,
+"def": 110,
+"hp": 75,
+"spa": 110,
+"spd": 105,
+"spe": 80
+})
+abilities = Dictionary[String, ExtResource("1_bhcka")]({
+"0": ExtResource("2_be2bi")
+})
+weight_kg = 20.6
+height_m = 1.5
+color = "Blue"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Flying", "Dragon")
+tags = PackedStringArray()
+base_species = "Altaria"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Altaria"
+battle_only = PackedStringArray("Altaria")
+is_mega = true
+required_item = "Altarianite"
+required_items = PackedStringArray("Altarianite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"altariamega"
+name = "Altaria-Mega"
+num = 334
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

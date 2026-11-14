@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c284131hxin4p"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_0sd4d"]
+[ext_resource type="Resource" uid="uid://dc81jtqg1t5aq" path="res://data/dex/abilities/dragonize.tres" id="2_hwl25"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_cukjn"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_ecxr2"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_auyjs"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://data/dex/types/water.tres" id="6_h1vbd"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="7_gai7m"]
+
+[resource]
+script = ExtResource("4_ecxr2")
+types = Array[ExtResource("5_auyjs")]([ExtResource("6_h1vbd"), ExtResource("7_gai7m")])
+base_stats = Dictionary[String, int]({
+"atk": 160,
+"def": 125,
+"hp": 85,
+"spa": 89,
+"spd": 93,
+"spe": 78
+})
+abilities = Dictionary[String, ExtResource("1_0sd4d")]({
+"0": ExtResource("2_hwl25")
+})
+weight_kg = 108.8
+height_m = 2.3
+color = "Blue"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Monster", "Water 1")
+tags = PackedStringArray()
+base_species = "Feraligatr"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Feraligatr"
+battle_only = PackedStringArray("Feraligatr")
+is_mega = true
+required_item = "Feraligite"
+required_items = PackedStringArray("Feraligite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"feraligatrmega"
+name = "Feraligatr-Mega"
+num = 160
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"canHatch": true
+}

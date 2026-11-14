@@ -1,0 +1,114 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bsa61jgqljmo1"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_v2ifj"]
+[ext_resource type="Resource" uid="uid://cnr8yftjfoqui" path="res://data/dex/abilities/protosynthesis.tres" id="2_gs2n7"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_nra6o"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_ckf3l"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_dxskh"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="6_w11oh"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://data/dex/types/dark.tres" id="7_i8dmh"]
+
+[resource]
+script = ExtResource("4_ckf3l")
+types = Array[ExtResource("5_dxskh")]([ExtResource("6_w11oh"), ExtResource("7_i8dmh")])
+base_stats = Dictionary[String, int]({
+"atk": 139,
+"def": 71,
+"hp": 105,
+"spa": 55,
+"spd": 101,
+"spe": 119
+})
+abilities = Dictionary[String, ExtResource("1_v2ifj")]({
+"0": ExtResource("2_gs2n7")
+})
+weight_kg = 380.0
+height_m = 2.0
+color = "Blue"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray("Paradox")
+base_species = "Roaring Moon"
+other_formes = PackedStringArray()
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+learnset = Dictionary[StringName, PackedStringArray]({
+&"acrobatics": PackedStringArray("9M"),
+&"aerialace": PackedStringArray("9M"),
+&"airslash": PackedStringArray("9M"),
+&"bite": PackedStringArray("9L1"),
+&"bodypress": PackedStringArray("9M"),
+&"bodyslam": PackedStringArray("9M"),
+&"breakingswipe": PackedStringArray("9M", "9L1"),
+&"brickbreak": PackedStringArray("9M"),
+&"crunch": PackedStringArray("9M"),
+&"darkpulse": PackedStringArray("9M"),
+&"dig": PackedStringArray("9M"),
+&"doubleedge": PackedStringArray("9M", "9L91"),
+&"dracometeor": PackedStringArray("9M"),
+&"dragonbreath": PackedStringArray("9L1"),
+&"dragoncheer": PackedStringArray("9M"),
+&"dragonclaw": PackedStringArray("9M", "9L28", "9S0"),
+&"dragondance": PackedStringArray("9M", "9L56", "9S1"),
+&"dragonpulse": PackedStringArray("9M"),
+&"dragonrush": PackedStringArray("9L63", "9S1"),
+&"dragontail": PackedStringArray("9M"),
+&"earthquake": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"facade": PackedStringArray("9M"),
+&"fireblast": PackedStringArray("9M"),
+&"firefang": PackedStringArray("9M"),
+&"firespin": PackedStringArray("9M"),
+&"flamethrower": PackedStringArray("9M", "9L42", "9S0"),
+&"fly": PackedStringArray("9M", "9L70", "9S1"),
+&"focusenergy": PackedStringArray("9L1"),
+&"gigaimpact": PackedStringArray("9M"),
+&"headbutt": PackedStringArray("9L14"),
+&"heatwave": PackedStringArray("9M"),
+&"hurricane": PackedStringArray("9M"),
+&"hydropump": PackedStringArray("9M"),
+&"hyperbeam": PackedStringArray("9M"),
+&"hypervoice": PackedStringArray("9M"),
+&"incinerate": PackedStringArray("9L7"),
+&"ironhead": PackedStringArray("9M"),
+&"jawlock": PackedStringArray("9L1"),
+&"knockoff": PackedStringArray("9M"),
+&"lashout": PackedStringArray("9M"),
+&"leer": PackedStringArray("9L1"),
+&"metalclaw": PackedStringArray("9M"),
+&"nightslash": PackedStringArray("9L49", "9S1", "9S0"),
+&"outrage": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"roar": PackedStringArray("9M"),
+&"rockslide": PackedStringArray("9M"),
+&"roost": PackedStringArray("9L84"),
+&"scaleshot": PackedStringArray("9M", "9L1"),
+&"scaryface": PackedStringArray("9M", "9L21"),
+&"shadowclaw": PackedStringArray("9M"),
+&"sleeptalk": PackedStringArray("9M"),
+&"snarl": PackedStringArray("9M"),
+&"stompingtantrum": PackedStringArray("9M"),
+&"stoneedge": PackedStringArray("9M"),
+&"substitute": PackedStringArray("9M"),
+&"sunnyday": PackedStringArray("9M", "9L1"),
+&"tailwind": PackedStringArray("9M"),
+&"takedown": PackedStringArray("9M"),
+&"taunt": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"throatchop": PackedStringArray("9M", "9L77"),
+&"thunderfang": PackedStringArray("9M"),
+&"uturn": PackedStringArray("9M"),
+&"xscissor": PackedStringArray("9M"),
+&"zenheadbutt": PackedStringArray("9M", "9L35", "9S0")
+})
+pending_callbacks = PackedStringArray()
+id = &"roaringmoon"
+name = "Roaring Moon"
+num = 1005
+gen = 9

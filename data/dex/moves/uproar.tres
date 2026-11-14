@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bu4lfpwnfkfwf"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ytv8p"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_nicdj"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_kahc6"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_5ulql"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_b3pmp"]
+
+[sub_resource type="Resource" id="Resource_7bw1k"]
+script = ExtResource("2_nicdj")
+duration = 3
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 28,
+&"onResidualSubOrder": 1
+})
+event_constants = Dictionary[StringName, Variant]({
+&"onLockMove": "uproar"
+})
+pending_callbacks = PackedStringArray("onAnySetStatus", "onEnd", "onResidual", "onStart")
+
+[sub_resource type="Resource" id="Resource_n0crb"]
+script = ExtResource("4_5ulql")
+volatile_status = "uproar"
+
+[resource]
+script = ExtResource("3_kahc6")
+type = ExtResource("5_b3pmp")
+category = "Special"
+base_power = 90
+pp = 10
+target = "randomNormal"
+flags = PackedStringArray("protect", "mirror", "sound", "bypasssub", "metronome", "nosleeptalk", "failinstruct")
+self_effect = SubResource("Resource_n0crb")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_7bw1k")
+z_move_power = 175
+max_move_power = 130
+pending_callbacks = PackedStringArray("onTryHit")
+id = &"uproar"
+name = "Uproar"
+num = 253
+gen = 3

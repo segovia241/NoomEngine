@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://yrh6g03mks7t"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_pgvil"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_no6qr"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_rfxpf"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="4_rm3v1"]
+
+[resource]
+script = ExtResource("2_no6qr")
+type = ExtResource("4_rm3v1")
+category = "Physical"
+base_power = 100
+pp = 15
+flags = PackedStringArray("contact", "protect", "mirror", "punch")
+pseudo_weather = "iondeluge"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 180
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"plasmafists"
+name = "Plasma Fists"
+num = 721
+gen = 7
+is_nonstandard = "Past"

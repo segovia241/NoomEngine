@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://brcuxe6623ffw"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_n448e"]
+[ext_resource type="Resource" uid="uid://c7e8fn7qhqy2s" path="res://data/dex/abilities/compoundeyes.tres" id="2_12aug"]
+[ext_resource type="Resource" uid="uid://dtcdgrxbslunc" path="res://data/dex/abilities/tintedlens.tres" id="3_37ru2"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_p5slw"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_vtb3o"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_f6ue5"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="7_26av0"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="8_ilqmm"]
+
+[resource]
+script = ExtResource("5_vtb3o")
+types = Array[ExtResource("6_f6ue5")]([ExtResource("7_26av0"), ExtResource("8_ilqmm")])
+base_stats = Dictionary[String, int]({
+"atk": 45,
+"def": 50,
+"hp": 60,
+"spa": 90,
+"spd": 80,
+"spe": 70
+})
+abilities = Dictionary[String, ExtResource("1_n448e")]({
+"0": ExtResource("2_12aug"),
+"H": ExtResource("3_37ru2")
+})
+height_m = 17.0
+color = "White"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+base_species = "Butterfree"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Butterfree"
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"butterfreegmax"
+name = "Butterfree-Gmax"
+num = 12
+gen = 8
+is_nonstandard = "Past"
+extra = {
+"canHatch": true,
+"placeholderFor": "Butterfree"
+}

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c5gxk35sx8wu"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_y8nda"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_vtb5f"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_yhrpd"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://data/dex/types/psychic.tres" id="4_jhx4i"]
+
+[resource]
+script = ExtResource("2_vtb5f")
+type = ExtResource("4_jhx4i")
+accuracy = 60
+pp = 20
+flags = PackedStringArray("protect", "reflectable", "mirror", "metronome")
+status = "slp"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spe": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"hypnosis"
+name = "Hypnosis"
+num = 95
+gen = 1
+extra = {
+"ignoreImmunity": true
+}

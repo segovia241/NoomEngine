@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c4ur1ys13nrfq"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_cl654"]
+[ext_resource type="Resource" uid="uid://dfp3u4d5j31ag" path="res://data/dex/abilities/hospitality.tres" id="2_vky0h"]
+[ext_resource type="Resource" uid="uid://dce5850tg6kw6" path="res://data/dex/abilities/heatproof.tres" id="3_j2mye"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_ybunf"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_ex2r5"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_tfkkf"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="7_10eb5"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://data/dex/types/ghost.tres" id="8_7ktxc"]
+
+[resource]
+script = ExtResource("5_ex2r5")
+types = Array[ExtResource("6_tfkkf")]([ExtResource("7_10eb5"), ExtResource("8_7ktxc")])
+base_stats = Dictionary[String, int]({
+"atk": 45,
+"def": 45,
+"hp": 40,
+"spa": 74,
+"spd": 54,
+"spe": 50
+})
+abilities = Dictionary[String, ExtResource("1_cl654")]({
+"0": ExtResource("2_vky0h"),
+"H": ExtResource("3_j2mye")
+})
+weight_kg = 1.1
+height_m = 0.1
+color = "Green"
+gender = "N"
+gender_ratio = Dictionary[String, float]({
+"F": 0.0,
+"M": 0.0
+})
+egg_groups = PackedStringArray("Mineral", "Amorphous")
+tags = PackedStringArray()
+base_species = "Poltchageist"
+base_forme = "Counterfeit"
+other_formes = PackedStringArray("Poltchageist-Artisan")
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray("Sinistcha")
+nfe = true
+learnset = Dictionary[StringName, PackedStringArray]({
+&"absorb": PackedStringArray("9L6"),
+&"astonish": PackedStringArray("9L1"),
+&"calmmind": PackedStringArray("9M"),
+&"curse": PackedStringArray("9M"),
+&"endure": PackedStringArray("9M"),
+&"energyball": PackedStringArray("9M"),
+&"foulplay": PackedStringArray("9M", "9L18"),
+&"gigadrain": PackedStringArray("9M", "9L42"),
+&"grassyterrain": PackedStringArray("9M"),
+&"hex": PackedStringArray("9M", "9L30"),
+&"imprison": PackedStringArray("9M"),
+&"irondefense": PackedStringArray("9M"),
+&"leafstorm": PackedStringArray("9M", "9L60"),
+&"lifedew": PackedStringArray("9L12"),
+&"magicalleaf": PackedStringArray("9M"),
+&"megadrain": PackedStringArray("9L24"),
+&"memento": PackedStringArray("9L54"),
+&"nastyplot": PackedStringArray("9M"),
+&"nightshade": PackedStringArray("9M"),
+&"painsplit": PackedStringArray("9M"),
+&"phantomforce": PackedStringArray("9M"),
+&"poltergeist": PackedStringArray("9M"),
+&"protect": PackedStringArray("9M"),
+&"psychup": PackedStringArray("9M"),
+&"ragepowder": PackedStringArray("9L36"),
+&"reflect": PackedStringArray("9M"),
+&"rest": PackedStringArray("9M"),
+&"scald": PackedStringArray("9M"),
+&"shadowball": PackedStringArray("9M", "9L48"),
+&"sleeptalk": PackedStringArray("9M"),
+&"solarbeam": PackedStringArray("9M"),
+&"spite": PackedStringArray("9M"),
+&"stunspore": PackedStringArray("9L1"),
+&"substitute": PackedStringArray("9M"),
+&"terablast": PackedStringArray("9M"),
+&"trickroom": PackedStringArray("9M"),
+&"uproar": PackedStringArray("9M"),
+&"withdraw": PackedStringArray("9L1")
+})
+pending_callbacks = PackedStringArray()
+id = &"poltchageist"
+name = "Poltchageist"
+num = 1012
+gen = 9
+extra = {
+"canHatch": true
+}

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://dmi8qhvg75e6x"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_mqdw2"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://addons/nova_battle/data/battle_item.gd" id="2_702sc"]
+
+[resource]
+script = ExtResource("2_702sc")
+item_user = PackedStringArray()
+forced_forme = "Arceus-Fairy"
+is_z_crystal = true
+z_move_type = "Fairy"
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onTakeItem": false
+})
+pending_callbacks = PackedStringArray()
+id = &"fairiumz"
+name = "Fairium Z"
+num = 793
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onPlate": "Fairy"
+}

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dygsjf68wisnd"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_ph72u"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_8biyy"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_jlipk"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://data/dex/types/fairy.tres" id="4_m5ja1"]
+
+[resource]
+script = ExtResource("2_8biyy")
+type = ExtResource("4_m5ja1")
+category = "Special"
+base_power = 40
+accuracy = 0
+always_hits = true
+pp = 15
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror", "sound", "bypasssub", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 100
+max_move_power = 90
+pending_callbacks = PackedStringArray()
+id = &"disarmingvoice"
+name = "Disarming Voice"
+num = 574
+gen = 6

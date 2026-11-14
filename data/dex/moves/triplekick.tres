@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c6bow7yjh31c8"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_58j7d"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_oi4ov"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_75psc"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="4_4tfju"]
+
+[resource]
+script = ExtResource("2_oi4ov")
+type = ExtResource("4_4tfju")
+category = "Physical"
+base_power = 10
+accuracy = 90
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array(3, 3)
+z_move_power = 120
+max_move_power = 80
+pending_callbacks = PackedStringArray("basePowerCallback")
+id = &"triplekick"
+name = "Triple Kick"
+num = 167
+gen = 2
+extra = {
+"multiaccuracy": true
+}

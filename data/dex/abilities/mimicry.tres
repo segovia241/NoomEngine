@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dukara1xqr4ni"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_3hrxn"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="2_iho6s"]
+
+[resource]
+script = ExtResource("2_iho6s")
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onSwitchInPriority": -1
+})
+pending_callbacks = PackedStringArray("onStart", "onTerrainChange")
+id = &"mimicry"
+name = "Mimicry"
+num = 250
+gen = 8

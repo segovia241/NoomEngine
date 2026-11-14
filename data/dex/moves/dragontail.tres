@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://baaefm8advpr7"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_fdj8j"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_qvvxd"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_a5fj5"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://data/dex/types/dragon.tres" id="4_wvw0e"]
+
+[resource]
+script = ExtResource("2_qvvxd")
+type = ExtResource("4_wvw0e")
+category = "Physical"
+base_power = 60
+accuracy = 90
+pp = 10
+priority = -6
+flags = PackedStringArray("contact", "protect", "mirror", "metronome", "noassist", "failcopycat")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+force_switch = true
+z_move_power = 120
+max_move_power = 110
+pending_callbacks = PackedStringArray()
+id = &"dragontail"
+name = "Dragon Tail"
+num = 525
+gen = 5

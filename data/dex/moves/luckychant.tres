@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dxwrs06q5x3ry"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_gkh0m"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_my7at"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="3_3ytmp"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="4_6fi8k"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://data/dex/types/normal.tres" id="5_cbkr0"]
+
+[sub_resource type="Resource" id="Resource_d1d7h"]
+script = ExtResource("2_my7at")
+duration = 5
+event_priorities = Dictionary[StringName, int]({
+&"onSideResidualOrder": 26,
+&"onSideResidualSubOrder": 6
+})
+event_constants = Dictionary[StringName, Variant]({
+&"onCriticalHit": false
+})
+pending_callbacks = PackedStringArray("onSideEnd", "onSideStart")
+
+[resource]
+script = ExtResource("3_3ytmp")
+type = ExtResource("5_cbkr0")
+accuracy = 0
+always_hits = true
+pp = 30
+target = "allySide"
+flags = PackedStringArray("snatch", "metronome")
+side_condition = "luckychant"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_d1d7h")
+z_move_boosts = Dictionary[String, int]({
+"evasion": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"luckychant"
+name = "Lucky Chant"
+num = 381
+gen = 4
+is_nonstandard = "Past"
+extra = {
+"ignoreImmunity": true
+}

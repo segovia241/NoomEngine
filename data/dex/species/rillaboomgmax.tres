@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dv44b7aog7fh2"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_im0yr"]
+[ext_resource type="Resource" uid="uid://dpaat67cf1af" path="res://data/dex/abilities/overgrow.tres" id="2_bsjdj"]
+[ext_resource type="Resource" uid="uid://dksmd00ciiwhe" path="res://data/dex/abilities/grassysurge.tres" id="3_8r38w"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="4_twb0n"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="5_8g0wp"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="6_o65vj"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://data/dex/types/grass.tres" id="7_i3ast"]
+
+[resource]
+script = ExtResource("5_8g0wp")
+types = Array[ExtResource("6_o65vj")]([ExtResource("7_i3ast")])
+base_stats = Dictionary[String, int]({
+"atk": 125,
+"def": 90,
+"hp": 100,
+"spa": 60,
+"spd": 70,
+"spe": 85
+})
+abilities = Dictionary[String, ExtResource("1_im0yr")]({
+"0": ExtResource("2_bsjdj"),
+"H": ExtResource("3_8r38w")
+})
+height_m = 28.0
+color = "Green"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Field", "Grass")
+tags = PackedStringArray()
+base_species = "Rillaboom"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Rillaboom"
+battle_only = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"rillaboomgmax"
+name = "Rillaboom-Gmax"
+num = 812
+gen = 8
+is_nonstandard = "Past"
+extra = {
+"canHatch": true,
+"placeholderFor": "Rillaboom"
+}

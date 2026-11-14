@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BattleCondition" format=3 uid="uid://euqyjstb1exj"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_1syxm"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://addons/nova_battle/data/battle_condition.gd" id="2_loyad"]
+
+[resource]
+script = ExtResource("2_loyad")
+effect_type = "Condition"
+event_priorities = Dictionary[StringName, int]({
+&"onDragOutPriority": 2,
+&"onTrapPokemonPriority": -11
+})
+event_constants = Dictionary[StringName, Variant]({
+&"onInvulnerability": false
+})
+pending_callbacks = PackedStringArray("onBeforeTurn", "onDragOut", "onTrapPokemon")
+id = &"commanding"
+name = "Commanding"

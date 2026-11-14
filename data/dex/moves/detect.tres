@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ch0kjexxlxytu"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_0cuuq"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_8ch87"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_dnksk"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://data/dex/types/fighting.tres" id="4_1plng"]
+
+[resource]
+script = ExtResource("2_8ch87")
+type = ExtResource("4_1plng")
+accuracy = 0
+always_hits = true
+priority = 4
+target = "self"
+flags = PackedStringArray("noassist", "failcopycat")
+volatile_status = "protect"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"evasion": 1
+})
+pending_callbacks = PackedStringArray("onHit", "onPrepareHit")
+id = &"detect"
+name = "Detect"
+num = 197
+gen = 2
+extra = {
+"ignoreImmunity": true,
+"stallingMove": true
+}

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dj4its0d1cnin"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://addons/nova_battle/data/battle_ability.gd" id="1_sveya"]
+[ext_resource type="Resource" uid="uid://c15wi7r34pbei" path="res://data/dex/abilities/aerilate.tres" id="2_f5iht"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="3_sui2r"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://addons/nova_battle/data/battle_species.gd" id="4_hygt0"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://addons/nova_battle/data/battle_type.gd" id="5_qibxd"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://data/dex/types/bug.tres" id="6_cmci8"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://data/dex/types/flying.tres" id="7_ncwdr"]
+
+[resource]
+script = ExtResource("4_hygt0")
+types = Array[ExtResource("5_qibxd")]([ExtResource("6_cmci8"), ExtResource("7_ncwdr")])
+base_stats = Dictionary[String, int]({
+"atk": 155,
+"def": 120,
+"hp": 65,
+"spa": 65,
+"spd": 90,
+"spe": 105
+})
+abilities = Dictionary[String, ExtResource("1_sveya")]({
+"0": ExtResource("2_f5iht")
+})
+weight_kg = 59.0
+height_m = 1.7
+color = "Brown"
+gender_ratio = Dictionary[String, float]({
+"F": 0.5,
+"M": 0.5
+})
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+base_species = "Pinsir"
+forme = "Mega"
+other_formes = PackedStringArray()
+changes_from = "Pinsir"
+battle_only = PackedStringArray("Pinsir")
+is_mega = true
+required_item = "Pinsirite"
+required_items = PackedStringArray("Pinsirite")
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"pinsirmega"
+name = "Pinsir-Mega"
+num = 127
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"canHatch": true
+}

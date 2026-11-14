@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b8mk0xi5y8p0f"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://addons/nova_battle/effects/battle_effect.gd" id="1_m4bi4"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://addons/nova_battle/data/battle_move.gd" id="2_fsj0d"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://addons/nova_battle/data/battle_secondary.gd" id="3_s5pvg"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://data/dex/types/electric.tres" id="4_0ol68"]
+
+[resource]
+script = ExtResource("2_fsj0d")
+type = ExtResource("4_0ol68")
+accuracy = 0
+always_hits = true
+pp = 20
+target = "allySide"
+flags = PackedStringArray("snatch", "distance", "bypasssub", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spd": 1
+})
+pending_callbacks = PackedStringArray("onHitSide")
+id = &"magneticflux"
+name = "Magnetic Flux"
+num = 602
+gen = 6
+extra = {
+"ignoreImmunity": true
+}
