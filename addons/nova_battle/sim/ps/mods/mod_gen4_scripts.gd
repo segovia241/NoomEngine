@@ -6,7 +6,8 @@ static var Scripts: Dictionary = {
 	"inherit": "gen5",
 	"gen": 4,
 	"pokemon": {"inherit": true, "getActionSpeed": JSFunction.new(PSModGen4Scripts._pokemon_getActionSpeed_1, true)},
-	"actions": {"inherit": true, "modifyDamage": JSFunction.new(PSModGen4Scripts._actions_modifyDamage_2, true), "hitStepInvulnerabilityEvent": JSFunction.new(PSModGen4Scripts._actions_hitStepInvulnerabilityEvent_3, true), "hitStepAccuracy": JSFunction.new(PSModGen4Scripts._actions_hitStepAccuracy_4, true), "applyRecoilDamage": JSFunction.new(PSModGen4Scripts._actions_applyRecoilDamage_5, true)},
+	"checkFainted": JSFunction.new(PSModGen4Scripts._Scripts_checkFainted_2, true),
+	"actions": {"inherit": true, "modifyDamage": JSFunction.new(PSModGen4Scripts._actions_modifyDamage_3, true), "hitStepInvulnerabilityEvent": JSFunction.new(PSModGen4Scripts._actions_hitStepInvulnerabilityEvent_4, true), "hitStepAccuracy": JSFunction.new(PSModGen4Scripts._actions_hitStepAccuracy_5, true), "applyRecoilDamage": JSFunction.new(PSModGen4Scripts._actions_applyRecoilDamage_6, true)},
 }
 
 static func _pokemon_getActionSpeed_1(this_):
@@ -16,7 +17,25 @@ static func _pokemon_getActionSpeed_1(this_):
 		speed = (-speed)
 	return speed
 
-static func _actions_modifyDamage_2(this_, baseDamage = null, pokemon = null, target = null, move = null, suppressMessages = null):
+static func _Scripts_checkFainted_2(this_):
+	var _it1 = this_.sides
+	var _i2 = 0
+	while _i2 < _it1.size():
+		var side = _it1[_i2]
+		_i2 += 1
+		if not (JS.truthy(this_.canSwitch(side))):
+			continue
+		var _it3 = side.active
+		var _i4 = 0
+		while _i4 < _it3.size():
+			var pokemon = _it3[_i4]
+			_i4 += 1
+			if pokemon.fainted:
+				pokemon.status = "fnt"
+				pokemon.switchFlag = true
+				break
+
+static func _actions_modifyDamage_3(this_, baseDamage = null, pokemon = null, target = null, move = null, suppressMessages = null):
 	if suppressMessages == null:
 		suppressMessages = false
 	if not (JS.getp(move, "type")):
@@ -66,7 +85,7 @@ static func _actions_modifyDamage_2(this_, baseDamage = null, pokemon = null, ta
 		return 1
 	return JS.floor_(baseDamage)
 
-static func _actions_hitStepInvulnerabilityEvent_3(this_, targets = null, pokemon = null, move = null):
+static func _actions_hitStepInvulnerabilityEvent_4(this_, targets = null, pokemon = null, move = null):
 	var hitResults = this_.battle.runEvent("Invulnerability", targets, pokemon, move)
 	var _it1 = JS.iter(JS.entries_of(targets))
 	var _i2 = 0
@@ -81,7 +100,7 @@ static func _actions_hitStepInvulnerabilityEvent_3(this_, targets = null, pokemo
 			this_.battle.add("-miss", pokemon, target)
 	return hitResults
 
-static func _actions_hitStepAccuracy_4(this_, targets = null, pokemon = null, move = null):
+static func _actions_hitStepAccuracy_5(this_, targets = null, pokemon = null, move = null):
 	var hitResults = []
 	var _it1 = JS.iter(JS.entries_of(targets))
 	var _i2 = 0
@@ -132,7 +151,7 @@ static func _actions_hitStepAccuracy_4(this_, targets = null, pokemon = null, mo
 		JS.setp(hitResults, i, true)
 	return hitResults
 
-static func _actions_applyRecoilDamage_5(this_, damageDealt = null, move = null, pokemon = null):
+static func _actions_applyRecoilDamage_6(this_, damageDealt = null, move = null, pokemon = null):
 	var recoilDamage = 0
 	if JS.getp(move, "struggleRecoil"):
 		recoilDamage = JS.call_fn(this_.battle.clampIntRange, this_.battle, [JS.floor_(JS.div(pokemon.baseMaxhp, 4)), 1])

@@ -200,13 +200,16 @@ que usan Tera) y guarda la entrada exacta de cada jugador, las entradas que Show
 y el log. `tests/test_battle_native.gd` repite cada uno en el motor nativo y exige el MISMO
 log línea a línea y las mismas elecciones rechazadas.
 
-Estado: **80/80 combates de Gen 9 (40 singles, 40 dobles) idénticos a Showdown.**
+Estado: **198/198 combates idénticos a Showdown**: Gen 9 singles y dobles (Tera), Gen 8
+(Dynamax, Gigamax), Gen 7 (Mega, Z, Ultra Burst, Primal), Gen 1-6, en singles y dobles.
+
+Mods portados: gen1-gen8 (`data/mods/genN/*.ts` -> `addons/nova_battle/sim/ps/mods/`, sin
+learnsets). Los métodos de las clases que un mod puede sustituir (Battle, Pokemon, Side,
+Field, BattleActions, BattleQueue) comprueban primero si la instancia tiene su propia versión
+(`Object.assign(this, scripts)` en Showdown).
 
 ### Pendiente para el 100 %
 
-1. Mods de generaciones anteriores (`data/mods/gen1..gen8`, ~50k líneas): datos con
-   `inherit` y `scripts.ts` que sobrescriben métodos del simulador. Necesarios para formatos
-   Gen 7 (Mega, Z, Ultra Burst) y Gen 8 (Dynamax) exactos.
-2. Fixtures con Mega/Z (National Dex) y con mods.
-3. Generadores de equipos aleatorios, validador de equipos y la IA de los bots.
-4. Pestaña Battle Sim sobre el motor nativo (hoy usa Node).
+1. Mods de formatos especiales (Let's Go, BDSP, Champions, DLC...).
+2. Generadores de equipos aleatorios, validador de equipos y la IA de los bots.
+3. Pestaña Battle Sim sobre el motor nativo (hoy usa Node).

@@ -12,7 +12,7 @@ static func table(mod: String, data_type: String) -> Variant:
 		["gen1", "FormatsData"]: return PSModGen1FormatsData.FormatsData
 		["gen1", "TypeChart"]: return PSModGen1TypeChart.TypeChart
 		["gen1", "Rulesets"]: return PSModGen1Rulesets.Rulesets
-		["gen1", "Scripts"]: return PSModGen1Scripts.SKIP_LASTDAMAGE
+		["gen1", "Scripts"]: return PSModGen1Scripts.Scripts
 		["gen2", "Conditions"]: return PSModGen2Conditions.Conditions
 		["gen2", "Items"]: return PSModGen2Items.Items
 		["gen2", "Moves"]: return PSModGen2Moves.Moves

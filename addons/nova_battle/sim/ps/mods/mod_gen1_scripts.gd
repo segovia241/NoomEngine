@@ -7,15 +7,24 @@ static var TWO_TURN_MOVES = null
 static var Scripts: Dictionary = {
 	"inherit": "gen2",
 	"gen": 1,
-	"pokemon": {"inherit": true, "deductPP": JSFunction.new(PSModGen1Scripts._pokemon_deductPP_1, true), "getStat": JSFunction.new(PSModGen1Scripts._pokemon_getStat_2, true), "modifyStat": JSFunction.new(PSModGen1Scripts._pokemon_modifyStat_3, true), "boostBy": JSFunction.new(PSModGen1Scripts._pokemon_boostBy_4, true), "clearBoosts": JSFunction.new(PSModGen1Scripts._pokemon_clearBoosts_5, true)},
-	"actions": {"inherit": true, "runMove": JSFunction.new(PSModGen1Scripts._actions_runMove_6, true), "useMove": JSFunction.new(PSModGen1Scripts._actions_useMove_7, true), "useMoveInner": JSFunction.new(PSModGen1Scripts._actions_useMoveInner_8, true), "tryMoveHit": JSFunction.new(PSModGen1Scripts._actions_tryMoveHit_9, true), "moveHit": JSFunction.new(PSModGen1Scripts._actions_moveHit_10, true), "getDamage": JSFunction.new(PSModGen1Scripts._actions_getDamage_11, true)},
+	"init": JSFunction.new(PSModGen1Scripts._Scripts_init_1, true),
+	"pokemon": {"inherit": true, "deductPP": JSFunction.new(PSModGen1Scripts._pokemon_deductPP_2, true), "getStat": JSFunction.new(PSModGen1Scripts._pokemon_getStat_3, true), "modifyStat": JSFunction.new(PSModGen1Scripts._pokemon_modifyStat_4, true), "boostBy": JSFunction.new(PSModGen1Scripts._pokemon_boostBy_5, true), "clearBoosts": JSFunction.new(PSModGen1Scripts._pokemon_clearBoosts_6, true)},
+	"actions": {"inherit": true, "runMove": JSFunction.new(PSModGen1Scripts._actions_runMove_7, true), "useMove": JSFunction.new(PSModGen1Scripts._actions_useMove_8, true), "useMoveInner": JSFunction.new(PSModGen1Scripts._actions_useMoveInner_9, true), "tryMoveHit": JSFunction.new(PSModGen1Scripts._actions_tryMoveHit_10, true), "moveHit": JSFunction.new(PSModGen1Scripts._actions_moveHit_11, true), "getDamage": JSFunction.new(PSModGen1Scripts._actions_getDamage_12, true)},
+	"boost": JSFunction.new(PSModGen1Scripts._Scripts_boost_13, true),
 }
 
 static func _static_init() -> void:
 	SKIP_LASTDAMAGE = JSSet.new(["confuseray", "conversion", "counter", "focusenergy", "glare", "haze", "leechseed", "lightscreen", "mimic", "mist", "poisongas", "poisonpowder", "recover", "reflect", "rest", "softboiled", "splash", "stunspore", "substitute", "supersonic", "teleport", "thunderwave", "toxic", "transform"])
 	TWO_TURN_MOVES = ["dig", "fly", "razorwind", "skullbash", "skyattack", "solarbeam"]
 
-static func _pokemon_deductPP_1(this_, move = null, amount = null):
+static func _Scripts_init_1(this_):
+	for _k1 in JS.keys(JS.getp(this_.data, "Pokedex")):
+		var i = _k1
+		var poke = this_.modData("Pokedex", i)
+		JS.setp(poke, "gender", "N")
+		JS.setp(poke, "eggGroups", JS.NULL)
+
+static func _pokemon_deductPP_2(this_, move = null, amount = null):
 	var ppData = this_.getMoveSlot(this_.side.lastSelectedMoveSlot)
 	if not (JS.truthy(ppData)):
 		return 0
@@ -30,7 +39,7 @@ static func _pokemon_deductPP_1(this_, move = null, amount = null):
 		JS.setp(JS.getp(this_.baseMoveSlots, this_.side.lastSelectedMoveSlot), "pp", JS.getp(ppData, "pp"))
 	return amount
 
-static func _pokemon_getStat_2(this_, statName = null, unmodified = null):
+static func _pokemon_getStat_3(this_, statName = null, unmodified = null):
 	if (statName == "hp"):
 		JS.throw_error(JS.string("Please read `maxhp` directly"))
 		return null
@@ -38,14 +47,14 @@ static func _pokemon_getStat_2(this_, statName = null, unmodified = null):
 		return JS.getp(this_.baseStoredStats, statName)
 	return JS.getp(this_.modifiedStats, statName)
 
-static func _pokemon_modifyStat_3(this_, statName = null, modifier = null):
+static func _pokemon_modifyStat_4(this_, statName = null, modifier = null):
 	if not (JS.has_key(this_.storedStats, statName)):
 		JS.throw_error(JS.string("Invalid `statName` passed to `modifyStat`"))
 		return null
 	var modifiedStats = JS.call_fn(this_.battle.clampIntRange, this_.battle, [JS.floor_((JS.getp(this_.modifiedStats, statName) * modifier)), 1])
 	JS.setp(this_.modifiedStats, statName, modifiedStats)
 
-static func _pokemon_boostBy_4(this_, boost = null):
+static func _pokemon_boostBy_5(this_, boost = null):
 	var changed = false
 	var i = null
 	for _k1 in JS.keys(boost):
@@ -99,7 +108,7 @@ static func _pokemon_boostBy_4(this_, boost = null):
 				JS.setp(this_.modifiedStats, i, 999)
 	return changed
 
-static func _pokemon_clearBoosts_5(this_):
+static func _pokemon_clearBoosts_6(this_):
 	var i = null
 	for _k1 in JS.keys(this_.boosts):
 		i = _k1
@@ -108,7 +117,7 @@ static func _pokemon_clearBoosts_5(this_):
 			continue
 		JS.setp(this_.modifiedStats, i, JS.getp(this_.storedStats, i))
 
-static func _actions_runMove_6(this_, moveOrMoveName = null, pokemon = null, targetLoc = null, options = null):
+static func _actions_runMove_7(this_, moveOrMoveName = null, pokemon = null, targetLoc = null, options = null):
 	var sourceEffect = (null if JS.nullish(options) else JS.getp(options, "sourceEffect"))
 	var target = this_.battle.getTarget(pokemon, moveOrMoveName, targetLoc)
 	var move = [this_.battle.dex.getActiveMove(moveOrMoveName)]
@@ -156,7 +165,7 @@ static func _actions_runMove_6(this_, moveOrMoveName = null, pokemon = null, tar
 		move[0] = JS.assign(this_.battle.dex.getActiveMove("fissure"), {"basePower": 102, "ohko": false, "flags": {}, "type": "???", "category": "Special", "accuracy": JS.div((100 * 81), 256), "pp": 10})
 	this_.useMove(move[0], pokemon, {"target": target, "sourceEffect": sourceEffect})
 
-static func _actions_useMove_7(this_, moveOrMoveName = null, pokemon = null, options = null):
+static func _actions_useMove_8(this_, moveOrMoveName = null, pokemon = null, options = null):
 	var sourceEffect = (null if JS.nullish(options) else JS.getp(options, "sourceEffect"))
 	var target = (null if JS.nullish(options) else JS.getp(options, "target"))
 	if ((not (JS.truthy(sourceEffect))) and (JS.truthy(JS.getp(this_.battle.effect, "id")))):
@@ -195,7 +204,7 @@ static func _actions_useMove_7(this_, moveOrMoveName = null, pokemon = null, opt
 				this_.battle.runEvent("AfterMoveSelf", pokemon, target, move)
 	return moveResult
 
-static func _actions_useMoveInner_8(this_, moveOrMoveName = null, pokemon = null, options = null):
+static func _actions_useMoveInner_9(this_, moveOrMoveName = null, pokemon = null, options = null):
 	var sourceEffect = (null if JS.nullish(options) else JS.getp(options, "sourceEffect"))
 	var target = (null if JS.nullish(options) else JS.getp(options, "target"))
 	if ((not (JS.truthy(sourceEffect))) and (JS.truthy(JS.getp(this_.battle.effect, "id")))):
@@ -248,7 +257,7 @@ static func _actions_useMoveInner_8(this_, moveOrMoveName = null, pokemon = null
 	this_.battle.runEvent("AfterMoveSecondarySelf", pokemon, target, move)
 	return true
 
-static func _actions_tryMoveHit_9(this_, target = null, pokemon = null, move = null):
+static func _actions_tryMoveHit_10(this_, target = null, pokemon = null, move = null):
 	var damage = 0
 	if JS.seq((null if JS.nullish(move) else (null if JS.nullish(JS.getp(move, "self")) else JS.getp(JS.getp(move, "self"), "volatileStatus"))), "lockedmove"):
 		if JS.truthy(JS.getp(pokemon.volatiles, "lockedmove")):
@@ -354,7 +363,7 @@ static func _actions_tryMoveHit_9(this_, target = null, pokemon = null, move = n
 	this_.battle.runEvent("AfterMoveSecondary", target, pokemon, move)
 	return damage
 
-static func _actions_moveHit_10(this_, target = null, pokemon = null, move = null, moveData = null, isSecondary = null, isSelf = null):
+static func _actions_moveHit_11(this_, target = null, pokemon = null, move = null, moveData = null, isSecondary = null, isSelf = null):
 	var damage = 0
 	if ((not (isSecondary)) and (not (isSelf))):
 		this_.battle.setActiveMove(move, pokemon, target)
@@ -489,7 +498,7 @@ static func _actions_moveHit_10(this_, target = null, pokemon = null, move = nul
 		pokemon.switchFlag = JS.getp(move, "id")
 	return damage
 
-static func _actions_getDamage_11(this_, source = null, target = null, move = null, suppressMessages = null):
+static func _actions_getDamage_12(this_, source = null, target = null, move = null, suppressMessages = null):
 	if (JS.type_of(move) == "string"):
 		move = this_.battle.dex.getActiveMove(move)
 	elif (JS.type_of(move) == "number"):
@@ -611,4 +620,60 @@ static func _actions_getDamage_11(this_, source = null, target = null, move = nu
 		damage = damage * this_.battle.random(217, 256)
 		damage = JS.floor_(JS.div(damage, 255))
 	return JS.floor_(damage)
+
+static func _Scripts_boost_13(this_, boost = null, target = null, source = null, effect = null):
+	if source == null:
+		source = JS.NULL
+	if effect == null:
+		effect = JS.NULL
+	if JS.truthy(this_.event):
+		if not (target):
+			target = JS.getp(this_.event, "target")
+		if not (source):
+			source = JS.getp(this_.event, "source")
+		if not (JS.truthy(effect)):
+			effect = this_.effect
+	if (JS.type_of(effect) == "string"):
+		effect = this_.dex.conditions.get_(effect)
+	if not (JS.truthy((null if JS.nullish(target) else target.hp))):
+		return 0
+	var success = JS.NULL
+	boost = this_.runEvent("TryBoost", target, source, effect, JS.merge([boost]))
+	var i = null
+	for _k1 in JS.keys(boost):
+		i = _k1
+		var currentBoost = {}
+		JS.setp(currentBoost, i, JS.getp(boost, i))
+		if (not JS.seq(JS.getp(boost, i), 0)):
+			var boostResult = target.boostBy(currentBoost)
+			if JS.truthy(boostResult):
+				success = true
+				var msg = "-boost"
+				if (JS.getp(boost, i) < 0):
+					msg = "-unboost"
+					JS.setp(boost, i, (-JS.getp(boost, i)))
+				if ((not (JS.truthy(effect))) or ((JS.getp(effect, "effectType") == "Move"))):
+					this_.add(msg, target, i, JS.getp(boost, i))
+				else:
+					this_.add(msg, target, i, JS.getp(boost, i), ("[from] " + JS.getp(effect, "fullname")))
+				this_.runEvent("AfterEachBoost", target, source, effect, currentBoost)
+			if JS.seq(boostResult, 0):
+				var msg_2 = "-boost"
+				var secondmsg = "-unboost"
+				if (JS.getp(boost, i) < 0):
+					msg_2 = "-unboost"
+					secondmsg = "-boost"
+					JS.setp(boost, i, (-JS.getp(boost, i)))
+				if ((not (JS.truthy(effect))) or ((JS.getp(effect, "effectType") == "Move"))):
+					this_.add(msg_2, target, i, JS.getp(boost, i))
+				else:
+					this_.add(msg_2, target, i, JS.getp(boost, i), ("[from] " + JS.getp(effect, "fullname")))
+				this_.add(secondmsg, target, i, 1)
+				if (msg_2 == "-boost"):
+					this_.hint("In Gen 1, boosting a stat at 999 will apply a -1 drop afterwards, and the stat remains at 999.", true)
+				else:
+					this_.hint("In Gen 1, dropping a stat at 1 will apply a +1 boost afterwards, and the stat remains at 1.", true)
+				this_.runEvent("AfterEachBoost", target, source, effect, currentBoost)
+	this_.runEvent("AfterBoost", target, source, effect, boost)
+	return success
 

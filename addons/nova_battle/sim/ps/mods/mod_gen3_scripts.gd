@@ -5,11 +5,55 @@ extends RefCounted
 static var Scripts: Dictionary = {
 	"inherit": "gen4",
 	"gen": 3,
-	"pokemon": {"inherit": true, "getActionSpeed": JSFunction.new(PSModGen3Scripts._pokemon_getActionSpeed_1, true)},
-	"actions": {"inherit": true, "modifyDamage": JSFunction.new(PSModGen3Scripts._actions_modifyDamage_2, true), "useMoveInner": JSFunction.new(PSModGen3Scripts._actions_useMoveInner_3, true), "tryMoveHit": JSFunction.new(PSModGen3Scripts._actions_tryMoveHit_4, true)},
+	"init": JSFunction.new(PSModGen3Scripts._Scripts_init_1, true),
+	"checkFainted": JSFunction.new(PSModGen3Scripts._Scripts_checkFainted_2, true),
+	"pokemon": {"inherit": true, "getActionSpeed": JSFunction.new(PSModGen3Scripts._pokemon_getActionSpeed_3, true)},
+	"actions": {"inherit": true, "modifyDamage": JSFunction.new(PSModGen3Scripts._actions_modifyDamage_4, true), "useMoveInner": JSFunction.new(PSModGen3Scripts._actions_useMoveInner_5, true), "tryMoveHit": JSFunction.new(PSModGen3Scripts._actions_tryMoveHit_6, true)},
 }
 
-static func _pokemon_getActionSpeed_1(this_):
+static func _Scripts_init_1(this_):
+	var specialTypes = ["Fire", "Water", "Grass", "Ice", "Electric", "Dark", "Psychic", "Dragon"]
+	var newCategory = ""
+	for _k1 in JS.keys(JS.getp(this_.data, "Moves")):
+		var i = _k1
+		if not (JS.truthy(JS.getp(JS.getp(this_.data, "Moves"), i))):
+			print(JS.string(i))
+		if (JS.getp(JS.getp(JS.getp(this_.data, "Moves"), i), "category") == "Status"):
+			continue
+		newCategory = ("Special" if JS.includes(specialTypes, JS.getp(JS.getp(JS.getp(this_.data, "Moves"), i), "type")) else "Physical")
+		if (not JS.seq(newCategory, JS.getp(JS.getp(JS.getp(this_.data, "Moves"), i), "category"))):
+			JS.setp(this_.modData("Moves", i), "category", newCategory)
+
+static func _Scripts_checkFainted_2(this_):
+	var _f1 = func(action = null):
+		return JS.getp(action, "pokemon")
+	var queuedSwitchOuts = JS.map(this_.queue.getSwitches(), _f1)
+	var _f2 = func(side = null):
+		return this_.canSwitch(side)
+	var _f4 = func(side_2 = null):
+		var _f3 = func(pokemon = null):
+			return ((pokemon.fainted) and (not (JS.includes(queuedSwitchOuts, pokemon))))
+		return JS.filter(side_2.active, _f3)
+	var _f5 = func(candidates = null):
+		return candidates.size()
+	var candidatesBySide = JS.filter(JS.map(JS.filter(this_.sides, _f2), _f4), _f5)
+	var onePerSide = JS.seq(candidatesBySide.size(), 1)
+	var _it6 = candidatesBySide
+	var _i7 = 0
+	while _i7 < _it6.size():
+		var candidates_2 = _it6[_i7]
+		_i7 += 1
+		var _it8 = candidates_2
+		var _i9 = 0
+		while _i9 < _it8.size():
+			var pokemon_2 = _it8[_i9]
+			_i9 += 1
+			pokemon_2.status = "fnt"
+			pokemon_2.switchFlag = true
+			if onePerSide:
+				break
+
+static func _pokemon_getActionSpeed_3(this_):
 	var speed = this_.getStat("spe", false, false)
 	var trickRoomCheck = ((not this_.battle.field.getPseudoWeather("trickroom")) if JS.call_method(this_.battle.ruleTable, "has", ["twisteddimensionmod"]) else this_.battle.field.getPseudoWeather("trickroom"))
 	if trickRoomCheck:
@@ -18,7 +62,7 @@ static func _pokemon_getActionSpeed_1(this_):
 		speed = 65535
 	return speed
 
-static func _actions_modifyDamage_2(this_, baseDamage = null, pokemon = null, target = null, move = null, suppressMessages = null):
+static func _actions_modifyDamage_4(this_, baseDamage = null, pokemon = null, target = null, move = null, suppressMessages = null):
 	if suppressMessages == null:
 		suppressMessages = false
 	if not (JS.getp(move, "type")):
@@ -70,7 +114,7 @@ static func _actions_modifyDamage_2(this_, baseDamage = null, pokemon = null, ta
 		return 1
 	return JS.floor_(baseDamage)
 
-static func _actions_useMoveInner_3(this_, moveOrMoveName = null, pokemon = null, options = null):
+static func _actions_useMoveInner_5(this_, moveOrMoveName = null, pokemon = null, options = null):
 	var sourceEffect = (null if JS.nullish(options) else JS.getp(options, "sourceEffect"))
 	var target = (null if JS.nullish(options) else JS.getp(options, "target"))
 	if ((not (JS.truthy(sourceEffect))) and (JS.truthy(JS.getp(this_.battle.effect, "id")))):
@@ -193,7 +237,7 @@ static func _actions_useMoveInner_3(this_, moveOrMoveName = null, pokemon = null
 		this_.battle.runEvent("AfterMoveSecondarySelf", pokemon, target, move)
 	return true
 
-static func _actions_tryMoveHit_4(this_, target = null, pokemon = null, move = null):
+static func _actions_tryMoveHit_6(this_, target = null, pokemon = null, move = null):
 	this_.battle.setActiveMove(move, pokemon, target)
 	var naturalImmunity = false
 	var accPass = true

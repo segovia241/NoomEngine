@@ -2145,6 +2145,12 @@ function emitModuleData(file, className) {
 			if (ts.isObjectLiteralExpression(init)) {
 				const entries = [];
 				for (const p of init.properties) {
+					if (ts.isMethodDeclaration(p)) {
+						// p. ej. Scripts.init(): se emite como una entrada más (JSFunction)
+						const one = dataExpr(ts.factory.createObjectLiteralExpression([p]), d.name.text);
+						entries.push(`${IND}${one.slice(1, -1)},`);
+						continue;
+					}
 					if (!ts.isPropertyAssignment(p)) continue;
 					const key = p.name.text;
 					entries.push(`${IND}${lit(key)}: ${dataExpr(p.initializer, key)},`);
@@ -2220,7 +2226,8 @@ function main() {
 			const m = /^data\/mods\/([^/]+)\/([^/]+)\.ts$/.exec(file);
 			if (!m) continue;
 			const sf = program.getSourceFile(path.join(PS, file));
-			const exp = sf.statements.filter(ts.isVariableStatement).flatMap(st => st.declarationList.declarations).map(d => d.name.text)[0];
+			const exp = sf.statements.filter(st => ts.isVariableStatement(st) && st.modifiers?.some(mm => mm.kind === ts.SyntaxKind.ExportKeyword))
+				.flatMap(st => st.declarationList.declarations).map(d => d.name.text)[0];
 			reg.push(`${IND}${IND}[${lit(m[1])}, ${lit(MOD_FILES[m[2]])}]: return ${cls}.${exp}`);
 		}
 		reg.push(`${IND}return null`);

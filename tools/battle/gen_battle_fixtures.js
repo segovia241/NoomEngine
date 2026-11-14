@@ -38,18 +38,72 @@ class MechBot extends RandomPlayerAI {
 	}
 }
 
+// Equipos fijos para mecánicas poco frecuentes en equipos aleatorios.
+const SPECIAL_TEAMS = {
+	ultra: `Necrozma-Dusk-Mane @ Ultranecrozium Z
+Ability: Prism Armor
+- Sunsteel Strike
+- Photon Geyser
+- Earthquake
+- Swords Dance
+
+Rayquaza @ Life Orb
+Ability: Air Lock
+- Dragon Ascent
+- Extreme Speed
+- Earthquake
+- Swords Dance
+
+Groudon @ Red Orb
+Ability: Drought
+- Precipice Blades
+- Fire Punch
+- Stone Edge
+- Swords Dance
+
+Kyogre @ Blue Orb
+Ability: Drizzle
+- Origin Pulse
+- Ice Beam
+- Thunder
+- Calm Mind`,
+	gmax: `Charizard @ Life Orb
+Ability: Blaze
+Gigantamax: Yes
+- Fire Blast
+- Air Slash
+- Focus Blast
+- Roost
+
+Urshifu-Rapid-Strike @ Choice Band
+Ability: Unseen Fist
+Gigantamax: Yes
+- Surging Strikes
+- Close Combat
+- U-turn
+- Aqua Jet
+
+Gengar @ Focus Sash
+Ability: Cursed Body
+Gigantamax: Yes
+- Shadow Ball
+- Sludge Bomb
+- Focus Blast
+- Will-O-Wisp`,
+};
+
 async function run(format, teamFormat, seedNum) {
 	const seed = `${seedNum},${seedNum * 7 + 1},${seedNum * 13 + 2},${seedNum * 31 + 3}`;
 	const prng = new PRNG(seed);
 	const stream = new BattleStream();
 	const streams = getPlayerStreams(stream);
-	const p1 = new MechBot(streams.p1, { mega: 0.5, seed: `${seedNum + 100},1,1,1` });
+	const p1 = new MechBot(streams.p1, { mega: SPECIAL_TEAMS[teamFormat] ? 0.9 : 0.5, seed: `${seedNum + 100},1,1,1` });
 	const p2 = new MechBot(streams.p2, { mega: 0.5, seed: `${seedNum + 200},2,2,2` });
 	p1.side = 'p1'; p2.side = 'p2';
 	recorded = [];
 	void p1.start(); void p2.start();
-	const t1 = Teams.pack(Teams.generate(teamFormat, { seed: prng }));
-	const t2 = Teams.pack(Teams.generate(teamFormat, { seed: prng }));
+	const t1 = SPECIAL_TEAMS[teamFormat] ? Teams.pack(Teams.import(SPECIAL_TEAMS[teamFormat])) : Teams.pack(Teams.generate(teamFormat, { seed: prng }));
+	const t2 = SPECIAL_TEAMS[teamFormat] ? Teams.pack(Teams.generate(format.startsWith('gen8') ? 'gen8randombattle' : 'gen7randombattle', { seed: prng })) : Teams.pack(Teams.generate(teamFormat, { seed: prng }));
 	const head = [`>start ${JSON.stringify({ formatid: format, seed })}`,
 		`>player p1 ${JSON.stringify({ name: 'Bot 1', team: t1 })}`, `>player p2 ${JSON.stringify({ name: 'Bot 2', team: t2 })}`];
 	void streams.omniscient.write(head.join('\n'));
@@ -72,9 +126,29 @@ async function run(format, teamFormat, seedNum) {
 	return { format, seed, inputLog, rejected, log: battle.log, turns: battle.turn, winner: battle.winner };
 }
 
+// Tipos de combate: nombre -> [formato, generador de equipos].
+const KINDS = {
+	singles: ['gen9customgame', 'gen9randombattle'],
+	doubles: ['gen9doublescustomgame', 'gen9randomdoublesbattle'],
+	gen8: ['gen8customgame', 'gen8randombattle'],             // Dynamax / Gigamax
+	gen8doubles: ['gen8doublescustomgame', 'gen8randombattle'],
+	gen7: ['gen7customgame', 'gen7randombattle'],             // Mega, Z, Ultra Burst
+	gen7doubles: ['gen7doublescustomgame', 'gen7randombattle'],
+	gen6: ['gen6customgame', 'gen6randombattle'],
+	gen5: ['gen5customgame', 'gen5randombattle'],
+	gen4: ['gen4customgame', 'gen4randombattle'],
+	gen3: ['gen3customgame', 'gen3randombattle'],
+	gen2: ['gen2customgame', 'gen2randombattle'],
+	gen1: ['gen1customgame', 'gen1randombattle'],
+	ultra: ['gen7customgame', 'ultra'],                       // Ultra Burst, Mega Rayquaza, Primal
+	ultradoubles: ['gen7doublescustomgame', 'ultra'],
+	gmax: ['gen8customgame', 'gmax'],                         // Gigamax
+};
+
 (async () => {
-	const kinds = [['gen9customgame', 'gen9randombattle', 'singles'], ['gen9doublescustomgame', 'gen9randomdoublesbattle', 'doubles']];
-	for (const [format, teamFormat, name] of kinds) {
+	const kinds = (args.kinds || 'singles,doubles').split(',');
+	for (const name of kinds) {
+		const [format, teamFormat] = KINDS[name];
 		for (let i = 1; i <= count; i++) {
 			const r = await run(format, teamFormat, i);
 			fs.writeFileSync(path.join(out, `${name}_${String(i).padStart(3, '0')}.json`), JSON.stringify(r));

@@ -622,9 +622,25 @@ static func getp(o: Variant, k: Variant) -> Variant:
 	return null
 
 
+static var _prop_cache: Dictionary = {}
+
+
+## ¿`k` es una PROPIEDAD de `o`? (en GDScript `k in o` también es verdadero para métodos)
+static func has_prop(o: Object, k: String) -> bool:
+	var s: Variant = o.get_script()
+	var cache_key: Variant = s if s != null else o.get_class()
+	var props: Variant = _prop_cache.get(cache_key)
+	if props == null:
+		props = {}
+		for p in o.get_property_list():
+			props[p["name"]] = true
+		_prop_cache[cache_key] = props
+	return props.has(k)
+
+
 static func _obj_get(o: Object, k: String) -> Variant:
 	k = RENAMED.get(k, k)
-	if k in o:
+	if has_prop(o, k):
 		return o.get(k)
 	var dyn: Variant = o.get(&"_dyn")
 	if dyn is Dictionary and dyn.has(k):
@@ -644,7 +660,7 @@ static func setp(o: Variant, k: Variant, v: Variant) -> Variant:
 				_type_error("Cannot set properties of undefined (setting '%s')" % string(k))
 				return v
 			var ks: String = member(key(k))
-			if ks in o:
+			if has_prop(o, ks):
 				o.set(ks, v)
 			else:
 				var dyn: Variant = o.get(&"_dyn")
@@ -676,7 +692,7 @@ static func del(o: Variant, k: Variant) -> bool:
 				var dyn: Variant = o.get(&"_dyn")
 				if dyn is Dictionary and dyn.has(ks):
 					dyn.erase(ks)
-				elif ks in o:
+				elif has_prop(o, ks):
 					o.set(ks, null)
 		TYPE_ARRAY:
 			var i := int(to_num(k))
@@ -697,7 +713,7 @@ static func has_key(o: Variant, k: Variant) -> bool:
 			var dyn: Variant = o.get(&"_dyn")
 			if dyn is Dictionary and dyn.has(ks):
 				return true
-			return ks in o and o.get(ks) != null or o.has_method(ks)
+			return has_prop(o, ks) and o.get(ks) != null or o.has_method(ks)
 		TYPE_ARRAY:
 			var i := int(to_num(k))
 			return string(k) == "length" or (i >= 0 and i < o.size())
