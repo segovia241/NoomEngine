@@ -2,6 +2,15 @@ class_name NovaProjectManager
 extends RefCounted
 
 const TEMPLATE_ADDONS_ZIP := "res://_templates/nova_core.zip"
+## Escena principal, gráficos y audio base; se descomprime en la raíz del proyecto.
+const TEMPLATE_PROJECT_BASE_ZIP := "res://_templates/nova_project_base.zip"
+const MAIN_SCENE_PATH := "res://scenes/system/title_screen.tscn"
+
+## Resolución interna de los proyectos (pixel art, 16:9).
+const GAME_WIDTH := 640
+const GAME_HEIGHT := 360
+## Tamaño inicial de la ventana (escala x2).
+const WINDOW_SCALE := 2
 
 var project_path: String = ""
 var project_name: String = ""
@@ -25,6 +34,10 @@ func create_project(parent_path: String, name: String) -> Error:
 		return error
 
 	error = _install_template_addons(new_project_path)
+	if error != OK:
+		return error
+
+	error = _install_project_base(new_project_path)
 	if error != OK:
 		return error
 
@@ -99,6 +112,13 @@ func _create_godot_project(path: String, name: String) -> Error:
 
 	var plugins_section := _build_enabled_plugins_section(path)
 
+	var main_scene_line := ""
+	var main_scene_file := path.path_join(MAIN_SCENE_PATH.trim_prefix("res://"))
+	if FileAccess.file_exists(main_scene_file):
+		main_scene_line = "run/main_scene=\"%s\"\n" % MAIN_SCENE_PATH
+
+	# Configuración pensada para pixel art: resolución interna 640x360,
+	# escalado por enteros del viewport y filtro de texturas Nearest.
 	var content := """; Engine configuration file.
 
 config_version=5
@@ -106,19 +126,38 @@ config_version=5
 [application]
 
 config/name="%s"
-config/features=PackedStringArray("%s", "GL Compatibility")
+%sconfig/features=PackedStringArray("%s", "GL Compatibility")
 
 [display]
 
-window/size/viewport_width=1280
-window/size/viewport_height=720
+window/size/viewport_width=%d
+window/size/viewport_height=%d
+window/size/window_width_override=%d
+window/size/window_height_override=%d
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+window/stretch/scale_mode="integer"
+%s
+[importer_defaults]
+
+texture={
+"compress/mode": 0,
+"detect_3d/compress_to": 0,
+"mipmaps/generate": false
+}
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-%s
-""" % [name, version_string, plugins_section]
+""" % [
+		name, main_scene_line, version_string,
+		GAME_WIDTH, GAME_HEIGHT, GAME_WIDTH * WINDOW_SCALE, GAME_HEIGHT * WINDOW_SCALE,
+		plugins_section,
+	]
 
 	file.store_string(content)
 	file.close()
@@ -208,6 +247,17 @@ func _install_template_addons(target_project_path: String) -> Error:
 		return err
 
 	return OK
+
+func _install_project_base(target_project_path: String) -> Error:
+	if not FileAccess.file_exists(TEMPLATE_PROJECT_BASE_ZIP):
+		print("[NovaProjectManager] No hay plantilla en %s, se omite." % TEMPLATE_PROJECT_BASE_ZIP)
+		return OK
+
+	var err := _unzip_to(TEMPLATE_PROJECT_BASE_ZIP, target_project_path)
+	if err != OK:
+		push_error("[NovaProjectManager] Error descomprimiendo base del proyecto: %d" % err)
+	return err
+
 
 func _unzip_to(zip_path: String, dest_dir: String) -> Error:
 	var reader := ZIPReader.new()

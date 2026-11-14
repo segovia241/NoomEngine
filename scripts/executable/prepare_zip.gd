@@ -9,6 +9,13 @@ const SOURCE_ADDON_DIRS: Array[String] = [
 ]
 const OUTPUT_ZIP := "res://_templates/nova_core.zip"
 
+## Archivos base del proyecto (escena principal, gráficos, audio...). Se
+## descomprimen en la raíz de cada proyecto nuevo. La carpeta lleva .gdignore
+## para que Nova no importe esos recursos; se copian tal cual (todas las
+## extensiones).
+const PROJECT_BASE_DIR := "res://_templates/project_base"
+const PROJECT_BASE_ZIP := "res://_templates/nova_project_base.zip"
+
 const INCLUDED_EXTENSIONS: Array[String] = [
 	"gd",
 	"json", # datos de nova_battle (res://addons/nova_battle/data/)
@@ -86,6 +93,9 @@ func _run() -> void:
 	for source_dir in SOURCE_ADDON_DIRS:
 		print("  %s/" % source_dir.trim_suffix("/").get_file())
 	print("")
+	if not _build_project_base_zip():
+		return
+	print("")
 	print("Listo para usar desde NovaProjectManager.")
 	print("========================================")
 
@@ -93,7 +103,8 @@ func _run() -> void:
 func _add_directory_recursive(
 	packer: ZIPPacker,
 	source_dir: String,
-	zip_dir: String
+	zip_dir: String,
+	filter_extensions: bool = true
 ) -> Error:
 	var dir := DirAccess.open(source_dir)
 
@@ -125,7 +136,8 @@ func _add_directory_recursive(
 			var err := _add_directory_recursive(
 				packer,
 				source_path,
-				zip_path
+				zip_path,
+				filter_extensions
 			)
 
 			if err != OK:
@@ -133,7 +145,10 @@ func _add_directory_recursive(
 				return err
 
 		else:
-			if not _is_extension_included(source_path):
+			var skip := entry == ".gdignore"
+			if filter_extensions and not _is_extension_included(source_path):
+				skip = true
+			if skip:
 				print(" - Omitido: %s" % zip_path)
 				entry = dir.get_next()
 				continue
@@ -220,3 +235,27 @@ func _add_file(
 	print(" + %s" % zip_path)
 
 	return OK
+
+
+func _build_project_base_zip() -> bool:
+	if not DirAccess.dir_exists_absolute(PROJECT_BASE_DIR):
+		push_error("No existe la carpeta fuente: %s" % PROJECT_BASE_DIR)
+		return false
+	if FileAccess.file_exists(PROJECT_BASE_ZIP):
+		DirAccess.remove_absolute(PROJECT_BASE_ZIP)
+
+	var packer := ZIPPacker.new()
+	var err := packer.open(PROJECT_BASE_ZIP)
+	if err != OK:
+		push_error("No se pudo crear el ZIP '%s'. Error: %d" % [PROJECT_BASE_ZIP, err])
+		return false
+
+	# zip_dir vacío: el contenido queda en la raíz del zip.
+	err = _add_directory_recursive(packer, PROJECT_BASE_DIR, "", false)
+	packer.close()
+	if err != OK:
+		push_error("Error empaquetando '%s'. Error: %d" % [PROJECT_BASE_DIR, err])
+		return false
+
+	print("ZIP base de proyecto creado: %s" % PROJECT_BASE_ZIP)
+	return true
