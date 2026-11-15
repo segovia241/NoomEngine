@@ -190,12 +190,23 @@ func _start_battle() -> void:
 	runner.request.connect(func(side: String, rq: Variant) -> void:
 		if side == "p1" and rq is Dictionary:
 			pending_request = rq)
+	# Generar los equipos y empezar el combate lleva un momento: en un hilo, con la pantalla viva.
+	var task := WorkerThreadPool.add_task(_init_battle.bind(seed))
+	var dots := 0
+	while not WorkerThreadPool.is_task_completed(task):
+		dots = (dots + 1) % 40
+		_say("Cargando el combate" + ".".repeat(1 + dots / 10))
+		await get_tree().process_frame
+	WorkerThreadPool.wait_for_task_completion(task)
+	mode = Mode.MESSAGES
+	message_timer = 0
+
+
+func _init_battle(seed: String) -> void:
 	runner.start(FORMAT, seed, {"p1": "", "p2": ""}, {"p1": "Tú", "p2": "Rival"})
 	var parts := seed.split(",")
 	runner.set_bot("p2", "%s,%s,%s,%s" % [parts[3], parts[2], parts[1], parts[0]])
 	runner.run()
-	mode = Mode.MESSAGES
-	message_timer = 0
 
 
 func _on_lines(lines: PackedStringArray) -> void:

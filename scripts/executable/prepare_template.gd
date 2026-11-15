@@ -25,7 +25,7 @@ const PROJECT_BASE_DIR := "res://_templates/project_base"
 ## El Dex (res://data/dex) está en la misma ruta en Nova y en los proyectos, así las
 ## referencias entre .tres funcionan en ambos.
 const PROJECT_SHARED_DIRS: Dictionary = {
-	"res://data/dex": ["data/dex", ["tres"]],
+	"res://data/dex": ["data/dex", ["tres", "res"]],
 }
 
 const OUTPUT := "res://_templates/nova_template." + NovaTemplateArchive.EXTENSION

@@ -737,6 +737,9 @@ static func setp(o: Variant, k: Variant, v: Variant) -> Variant:
 			if o == null:
 				_type_error("Cannot set properties of undefined (setting '%s')" % string(k))
 				return v
+			if o.has_method(&"_js_set"):
+				o.call(&"_js_set", key(k), v)
+				return v
 			var ks: String = member(key(k))
 			if has_prop(o, ks):
 				o.set(ks, v)
@@ -771,7 +774,9 @@ static func del(o: Variant, k: Variant) -> bool:
 		TYPE_DICTIONARY:
 			o.erase(key(k))
 		TYPE_OBJECT:
-			if o != null:
+			if o != null and o.has_method(&"_js_del"):
+				o.call(&"_js_del", key(k))
+			elif o != null:
 				var ks: String = member(key(k))
 				var dyn: Variant = o.get(&"_dyn")
 				if dyn is Dictionary and dyn.has(ks):
@@ -796,6 +801,8 @@ static func has_key(o: Variant, k: Variant) -> bool:
 		TYPE_OBJECT:
 			if o == null:
 				return false
+			if o.has_method(&"_js_has"):
+				return o.call(&"_js_has", key(k))
 			var ks: String = member(key(k))
 			var dyn: Variant = o.get(&"_dyn")
 			if dyn is Dictionary and dyn.has(ks):

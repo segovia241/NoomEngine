@@ -17,42 +17,141 @@ const TABLE_NAMES := {
 static var _base_tables: Dictionary = {}
 
 
-## Tablas del mod base (gen 9). Se construyen una vez y se comparten entre combates.
+## Tablas del mod base (gen 9). Se crean una vez y se comparten entre combates. Son perezosas
+## (PSLazyTable): cada entrada se lee de su .tres la primera vez que Showdown la pide, así que un
+## combate carga solo lo que usa. `load_all_base_tables()` las devuelve completas como
+## Dictionary (herramientas y pruebas que recorren el Dex entero).
 static func load_base_tables() -> Dictionary:
 	if not _base_tables.is_empty():
 		return _base_tables.duplicate()
-	var t: Dictionary = {
-		"Abilities": {}, "Items": {}, "Moves": {}, "Conditions": {}, "TypeChart": {}, "Natures": {},
-		"Pokedex": {}, "FormatsData": {}, "Learnsets": {}, "Scripts": {"gen": 9}, "PokemonGoData": {},
-	}
+	var t: Dictionary = {"Scripts": {"gen": 9}}
 	for table in TABLE_NAMES:
-		var out: Dictionary = t[TABLE_NAMES[table]]
-		for id in BattleDex.get_all_ids(table):
-			var res := BattleDex._fetch(table, id)
-			if res == null:
-				continue
-			out[String(res.get_id())] = entry_data(table, res)
-			if table == "species":
-				var fd := BattleDexSchema.formats_data_out(res)
-				if not fd.is_empty():
-					t["FormatsData"][String(res.get_id())] = fd
-				var sp := res as BattleSpecies
-				if not sp.learnset.is_empty() or not sp.learnset_data.is_empty():
-					var ls: Dictionary = sp.learnset_data.duplicate(true)
-					if not sp.learnset.is_empty():
-						var plain: Dictionary = {}
-						for mv in sp.learnset:
-							plain[String(mv)] = Array(sp.learnset[mv])
-						ls["learnset"] = plain
-					t["Learnsets"][String(res.get_id())] = ls
-				if not sp.pokemon_go.is_empty():
-					t["PokemonGoData"][String(res.get_id())] = sp.pokemon_go.duplicate(true)
-				for lid in sp.orphan_learnsets:
-					t["Learnsets"][String(lid)] = sp.orphan_learnsets[lid].duplicate(true)
-				for fid in sp.pokemon_go_cosmetic:
-					t["PokemonGoData"][String(fid)] = sp.pokemon_go_cosmetic[fid].duplicate(true)
+		t[TABLE_NAMES[table]] = PSLazyTable.new(_entry_loader(table), Array(BattleDex.get_all_ids(table)).map(func(x): return String(x)))
+	var species_ids: Array = Array(BattleDex.get_all_ids("species")).map(func(x): return String(x))
+	t["FormatsData"] = PSLazyTable.new(_derived_loader("FormatsData", _formats_data_of), null, func() -> Array: return species_ids)
+	t["Learnsets"] = PSLazyTable.new(_derived_loader("Learnsets", _learnset_of), null, _derived_ids("Learnsets", _all_learnset_ids))
+	t["PokemonGoData"] = PSLazyTable.new(_derived_loader("PokemonGoData", _pokemon_go_of), null, _derived_ids("PokemonGoData", _all_pokemon_go_ids))
 	_base_tables = t
 	return t.duplicate()
+
+
+## Las mismas tablas, completas y como Dictionary (carga todo el Dex).
+static func load_all_base_tables() -> Dictionary:
+	var lazy := load_base_tables()
+	var out: Dictionary = {}
+	for k in lazy:
+		if lazy[k] is PSLazyTable:
+			var d: Dictionary = {}
+			for id in (lazy[k] as PSLazyTable)._js_keys():
+				d[id] = (lazy[k] as PSLazyTable)._js_get(id)
+			out[k] = d
+		else:
+			out[k] = lazy[k]
+	return out
+
+
+static func _entry_loader(table: String) -> Callable:
+	return func(id: String) -> Variant:
+		var idx := PSDexIndex.get_index()
+		if idx != null:
+			var v: Variant = idx.get_entry(TABLE_NAMES[table], table, id)
+			if v != null:
+				return v
+		var res := BattleDex._fetch(table, id)
+		return entry_data(table, res) if res != null else null
+
+
+## Cargador de una tabla derivada de las especies: primero el índice, si no la especie.
+static func _derived_loader(name: String, slow: Callable) -> Callable:
+	return func(id: String) -> Variant:
+		var idx := PSDexIndex.get_index()
+		if idx != null:
+			var v: Variant = idx.get_entry(name, "species", id)
+			if v != null:
+				return v
+		return slow.call(id)
+
+
+static func _species(id: String) -> BattleSpecies:
+	return BattleDex._fetch("species", id) as BattleSpecies
+
+
+static func _formats_data_of(id: String) -> Variant:
+	var sp := _species(id)
+	if sp == null:
+		return null
+	var fd := BattleDexSchema.formats_data_out(sp)
+	return fd if not fd.is_empty() else null
+
+
+static func _learnset_of(id: String) -> Variant:
+	var sp := _species(id)
+	if sp != null:
+		if sp.learnset.is_empty() and sp.learnset_data.is_empty():
+			return null
+		var ls: Dictionary = sp.learnset_data.duplicate(true)
+		if not sp.learnset.is_empty():
+			var plain: Dictionary = {}
+			for mv in sp.learnset:
+				plain[String(mv)] = Array(sp.learnset[mv])
+			ls["learnset"] = plain
+		return ls
+	# Learnset sin especie propia: lo guarda la especie de id más largo que es prefijo del suyo.
+	var owner := _prefix_owner(id)
+	if owner != null and owner.orphan_learnsets.has(id):
+		return owner.orphan_learnsets[id].duplicate(true)
+	return null
+
+
+static func _pokemon_go_of(id: String) -> Variant:
+	var sp := _species(id)
+	if sp != null and not sp.pokemon_go.is_empty():
+		return sp.pokemon_go.duplicate(true)
+	var owner := _prefix_owner(id)
+	if owner != null and owner.pokemon_go_cosmetic.has(id):
+		return owner.pokemon_go_cosmetic[id].duplicate(true)
+	return null
+
+
+static func _prefix_owner(id: String) -> BattleSpecies:
+	var best := ""
+	for sid in BattleDex.get_all_ids("species"):
+		var s := String(sid)
+		if s != id and id.begins_with(s) and s.length() > best.length():
+			best = s
+	return _species(best) if not best.is_empty() else null
+
+
+## Claves de una tabla derivada: las del índice si existe (sin cargar especies).
+static func _derived_ids(name: String, slow: Callable) -> Callable:
+	return func() -> Array:
+		var idx := PSDexIndex.get_index()
+		if idx != null and idx.tables.has(name):
+			return (idx.tables[name] as Dictionary).keys()
+		return slow.call()
+
+
+## Claves de las tablas derivadas (cargan todas las especies).
+static func _all_learnset_ids() -> Array:
+	var out: Array = []
+	for sid in BattleDex.get_all_ids("species"):
+		var sp := _species(String(sid))
+		if not sp.learnset.is_empty() or not sp.learnset_data.is_empty():
+			out.append(String(sid))
+		for lid in sp.orphan_learnsets:
+			out.append(String(lid))
+	return out
+
+
+static func _all_pokemon_go_ids() -> Array:
+	var out: Array = []
+	for sid in BattleDex.get_all_ids("species"):
+		var sp := _species(String(sid))
+		if not sp.pokemon_go.is_empty():
+			out.append(String(sid))
+		for fid in sp.pokemon_go_cosmetic:
+			out.append(String(fid))
+	return out
 
 
 ## Una tabla del mod base para ModdedDex.loadDataFile (la lógica de loadData es la de

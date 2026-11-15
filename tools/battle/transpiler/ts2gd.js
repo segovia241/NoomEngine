@@ -2371,8 +2371,13 @@ function main() {
 			writeFile(path.join(dir, snake(cls.slice(2)) + '.gd'), emitModuleData(file, cls));
 		}
 		// PSRequireRegistry: módulos que se pueden pedir con require() en tiempo de ejecución
-		const rq = ['class_name PSRequireRegistry', 'extends RefCounted', '## GENERADO por ts2gd.js: módulos de Showdown disponibles para JS.require().', '',
-			'static func module(path: String) -> Variant:', `${IND}match path:`];
+		const LAZY_CLS = ['', '## Carga perezosa por nombre de clase: nombrar la clase aquí haría que Godot compilase',
+			'## todos los módulos al cargar este registro (segundos); así solo se compila el que se pide.',
+			'static var _paths: Dictionary = {}', '', 'static func _cls(name: String) -> Script:',
+			`${IND}if _paths.is_empty():`, `${IND}${IND}for c in ProjectSettings.get_global_class_list():`,
+			`${IND}${IND}${IND}_paths[String(c["class"])] = c["path"]`, `${IND}return load(_paths[name])`, ''];
+		const rq = ['class_name PSRequireRegistry', 'extends RefCounted', '## GENERADO por ts2gd.js: módulos de Showdown disponibles para JS.require().',
+			...LAZY_CLS, 'static func module(path: String) -> Variant:', `${IND}match path:`];
 		const byFile = new Map();
 		for (const info of classes.values()) {
 			if (!info.file.startsWith('data/random-battles/') && !/^data\/mods\/[^/]+\/random-teams\.ts$/.test(info.file)) continue;
@@ -2384,14 +2389,14 @@ function main() {
 			const def = sf.statements.find(ts.isExportAssignment);
 			const defName = def ? def.expression.getText() : infos[0].name;
 			const defInfo = infos.find(i => i.name === defName) || infos[0];
-			const entries = [`"default": ${defInfo.gdName}`, ...infos.map(i => `${lit(i.name)}: ${i.gdName}`)];
+			const entries = [`"default": _cls(${lit(defInfo.gdName)})`, ...infos.map(i => `${lit(i.name)}: _cls(${lit(i.gdName)})`)];
 			rq.push(`${IND}${IND}${lit(file.replace(/\.ts$/, ''))}: return {${entries.join(', ')}}`);
 		}
 		rq.push(`${IND}return null`);
 		writeFile(path.join(OUT_SIM, 'require_registry.gd'), rq.join('\n') + '\n');
 		// PSModsRegistry: mod -> tipo de dato -> tabla
 		const reg = ['class_name PSModsRegistry', 'extends RefCounted', '## GENERADO por ts2gd.js: tablas de datos de cada mod de Showdown portado.', '',
-			`const MODS: Array = [${MODS.map(m => lit(m)).join(', ')}]`, '', 'static func table(mod: String, data_type: String) -> Variant:', `${IND}match [mod, data_type]:`];
+			`const MODS: Array = [${MODS.map(m => lit(m)).join(', ')}]`, ...LAZY_CLS, 'static func table(mod: String, data_type: String) -> Variant:', `${IND}match [mod, data_type]:`];
 		for (const [file, cls] of Object.entries(MODULE_DATA_FILES)) {
 			const m = /^data\/mods\/([^/]+)\/([^/]+)\.ts$/.exec(file);
 			if (!m) continue;
@@ -2399,7 +2404,7 @@ function main() {
 			const exp = sf.statements.filter(st => ts.isVariableStatement(st) && st.modifiers?.some(mm => mm.kind === ts.SyntaxKind.ExportKeyword))
 				.flatMap(st => st.declarationList.declarations).map(d => d.name.text)
 				.sort((a, b) => (b === MOD_FILES[m[2]]) - (a === MOD_FILES[m[2]]))[0];   // el export con el nombre de la tabla
-			reg.push(`${IND}${IND}[${lit(m[1])}, ${lit(MOD_FILES[m[2]])}]: return ${cls}.${exp}`);
+			reg.push(`${IND}${IND}[${lit(m[1])}, ${lit(MOD_FILES[m[2]])}]: return _cls(${lit(cls)}).get(${lit(exp)})`);
 		}
 		reg.push(`${IND}return null`);
 		writeFile(path.join(OUT_SIM, 'mods', 'mods_registry.gd'), reg.join('\n') + '\n');

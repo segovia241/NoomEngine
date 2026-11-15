@@ -12,7 +12,7 @@ func _ready() -> void:
 	var filter := ""
 	for a in OS.get_cmdline_user_args():
 		filter = a
-	var files := Array(DirAccess.get_files_at(DIR)).filter(func(f: String) -> bool: return f.ends_with(".json") and f.contains(filter))
+	var files := Array(DirAccess.get_files_at(DIR)).filter(func(f: String) -> bool: return f.ends_with(".json") and (filter.is_empty() or f.contains(filter)))
 	files.sort()
 	var ok := 0
 	var t0 := Time.get_ticks_msec()

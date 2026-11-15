@@ -20,12 +20,16 @@ func _ready() -> void:
 	start_menu_items = PackedStringArray([MENU_BATTLE, MENU_EXIT])
 	start_menu_selected.connect(_on_start_menu_selected)
 	GameState.restore_player(self)
+	# Se prepara la escena de combate (y el motor que usa) en segundo plano mientras se juega,
+	# para que entrar al combate desde el menú sea inmediato.
+	ResourceLoader.load_threaded_request(BATTLE_SCENE)
 
 
 func _on_start_menu_selected(_index: int, label: String) -> void:
 	if label == MENU_BATTLE:
 		GameState.save_player(self)
-		get_tree().change_scene_to_file(BATTLE_SCENE)
+		var scene: PackedScene = ResourceLoader.load_threaded_get(BATTLE_SCENE)
+		get_tree().change_scene_to_packed(scene)
 
 
 func _on_object_interacted(obj: ObjectEvent) -> void:
