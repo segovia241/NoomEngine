@@ -18,7 +18,7 @@ static var Abilities: Dictionary = {
 }
 
 static func _disguise_onDamage_1(battle, damage = null, target = null, source = null, effect = null):
-	if ((((((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Move")) and (JS.includes(["mimikyu", "mimikyutotem"], target.species.id)))) and (not (target.transformed))):
+	if ((((((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Move")) and (JS.includes(["mimikyu", "mimikyutotem"], JS.getp(target.species, "id"))))) and (not (target.transformed))):
 		if JS.includes(["rollout", "iceball"], JS.getp(effect, "id")):
 			JS.setp(JS.getp(source.volatiles, JS.getp(effect, "id")), "contactHitCount", JS.to_num(JS.getp(JS.getp(source.volatiles, JS.getp(effect, "id")), "contactHitCount")) - 1)
 		battle.add("-activate", target, "ability: Disguise")
@@ -26,8 +26,8 @@ static func _disguise_onDamage_1(battle, damage = null, target = null, source = 
 		return 0
 
 static func _disguise_onUpdate_2(battle, pokemon = null):
-	if ((JS.includes(["mimikyu", "mimikyutotem"], pokemon.species.id)) and (JS.truthy(JS.getp(battle.effectState, "busted")))):
-		var speciesid = ("Mimikyu-Busted-Totem" if JS.seq(pokemon.species.id, "mimikyutotem") else "Mimikyu-Busted")
+	if ((JS.includes(["mimikyu", "mimikyutotem"], JS.getp(pokemon.species, "id"))) and (JS.truthy(JS.getp(battle.effectState, "busted")))):
+		var speciesid = ("Mimikyu-Busted-Totem" if JS.seq(JS.getp(pokemon.species, "id"), "mimikyutotem") else "Mimikyu-Busted")
 		pokemon.formeChange(speciesid, battle.effect, true)
 		pokemon.formeRegression = true
 
@@ -37,7 +37,7 @@ static func _moody_onResidual_3(battle, pokemon = null):
 	var statPlus = null
 	for _k1 in JS.keys(pokemon.boosts):
 		statPlus = _k1
-		if (JS.getp(pokemon.boosts, statPlus) < 6):
+		if (JS.to_num(JS.getp(pokemon.boosts, statPlus)) < 6):
 			stats.append(statPlus)
 	var randomStat = (battle.sample(stats) if JS.truthy(stats.size()) else null)
 	if randomStat:
@@ -46,7 +46,7 @@ static func _moody_onResidual_3(battle, pokemon = null):
 	var statMinus = null
 	for _k2 in JS.keys(pokemon.boosts):
 		statMinus = _k2
-		if (((JS.getp(pokemon.boosts, statMinus) > -6)) and ((not JS.seq(statMinus, randomStat)))):
+		if (((JS.to_num(JS.getp(pokemon.boosts, statMinus)) > -6)) and ((not JS.seq(statMinus, randomStat)))):
 			stats.append(statMinus)
 	randomStat = (battle.sample(stats) if JS.truthy(stats.size()) else null)
 	if randomStat:

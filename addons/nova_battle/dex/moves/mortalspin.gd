@@ -13,7 +13,7 @@ func on_after_hit(battle, target = null, pokemon = null, move = null):
 			var condition = _it1[_i2]
 			_i2 += 1
 			if pokemon.side.removeSideCondition(condition):
-				battle.add("-sideend", pokemon.side, battle.dex.conditions.get_(condition).name, "[from] move: Mortal Spin", ("[of] " + JS.string(pokemon)))
+				battle.add("-sideend", pokemon.side, JS.getp(battle.dex.conditions.get_(condition), "name"), "[from] move: Mortal Spin", ("[of] " + JS.string(pokemon)))
 		if JS.truthy(JS.getp(pokemon.volatiles, "partiallytrapped")):
 			pokemon.removeVolatile("partiallytrapped")
 
@@ -28,7 +28,7 @@ func on_after_sub_damage(battle, damage = null, target = null, pokemon = null, m
 			var condition = _it1[_i2]
 			_i2 += 1
 			if ((JS.truthy(pokemon.hp)) and (pokemon.side.removeSideCondition(condition))):
-				battle.add("-sideend", pokemon.side, battle.dex.conditions.get_(condition).name, "[from] move: Mortal Spin", ("[of] " + JS.string(pokemon)))
+				battle.add("-sideend", pokemon.side, JS.getp(battle.dex.conditions.get_(condition), "name"), "[from] move: Mortal Spin", ("[of] " + JS.string(pokemon)))
 		if ((JS.truthy(pokemon.hp)) and (JS.truthy(JS.getp(pokemon.volatiles, "partiallytrapped")))):
 			pokemon.removeVolatile("partiallytrapped")
 

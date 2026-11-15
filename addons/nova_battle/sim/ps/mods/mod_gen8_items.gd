@@ -190,7 +190,7 @@ static var Items: Dictionary = {
 }
 
 static func _griseousorb_onTakeItem_1(battle, item = null, pokemon = null, source = null):
-	if ((JS.seq((null if JS.nullish(source) else source.baseSpecies.num), 487)) or (JS.seq(pokemon.baseSpecies.num, 487))):
+	if ((JS.seq((null if JS.nullish(source) else JS.getp(source.baseSpecies, "num")), 487)) or (JS.seq(JS.getp(pokemon.baseSpecies, "num"), 487))):
 		return false
 	return true
 

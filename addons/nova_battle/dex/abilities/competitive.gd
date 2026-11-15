@@ -9,7 +9,7 @@ func on_after_each_boost(battle, boost = null, target = null, source = null, eff
 	var i = null
 	for _k1 in JS.keys(boost):
 		i = _k1
-		if (JS.getp(boost, i) < 0):
+		if (JS.to_num(JS.getp(boost, i)) < 0):
 			statsLowered = true
 	if statsLowered:
 		battle.boost({"spa": 2}, target, target, JS.NULL, false, true)

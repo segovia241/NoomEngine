@@ -7,7 +7,7 @@ func on_hit(battle, target = null):
 	var stat = null
 	for _k1 in JS.keys(target.boosts):
 		stat = _k1
-		if (JS.getp(target.boosts, stat) < 6):
+		if (JS.to_num(JS.getp(target.boosts, stat)) < 6):
 			stats.append(stat)
 	if JS.truthy(stats.size()):
 		var randomStat = battle.sample(stats)

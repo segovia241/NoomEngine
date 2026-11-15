@@ -12,7 +12,7 @@ func on_hit(battle, pokemon = null):
 		if active.removeVolatile("substitute"):
 			success = true
 	var removeAll = ["spikes", "toxicspikes", "stealthrock", "stickyweb", "gmaxsteelsurge"]
-	var sides = ([pokemon.side] + JS.iter(pokemon.side.foeSidesWithConditions()))
+	var sides = ([] + [pokemon.side] + JS.iter(pokemon.side.foeSidesWithConditions()))
 	var _it3 = sides
 	var _i4 = 0
 	while _i4 < _it3.size():
@@ -24,7 +24,7 @@ func on_hit(battle, pokemon = null):
 			var sideCondition = _it5[_i6]
 			_i6 += 1
 			if side.removeSideCondition(sideCondition):
-				battle.add("-sideend", side, battle.dex.conditions.get_(sideCondition).name)
+				battle.add("-sideend", side, JS.getp(battle.dex.conditions.get_(sideCondition), "name"))
 				success = true
 	if success:
 		battle.add("-activate", pokemon, "move: Tidy Up")

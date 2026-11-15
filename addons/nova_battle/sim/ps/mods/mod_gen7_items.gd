@@ -162,26 +162,26 @@ static var Items: Dictionary = {
 
 static func _aguavberry_onEat_1(battle, pokemon = null):
 	battle.heal(JS.div(pokemon.baseMaxhp, 2))
-	if JS.seq(pokemon.getNature().minus, "spd"):
+	if JS.seq(JS.getp(pokemon.getNature(), "minus"), "spd"):
 		pokemon.addVolatile("confusion")
 
 static func _figyberry_onEat_2(battle, pokemon = null):
 	battle.heal(JS.div(pokemon.baseMaxhp, 2))
-	if JS.seq(pokemon.getNature().minus, "atk"):
+	if JS.seq(JS.getp(pokemon.getNature(), "minus"), "atk"):
 		pokemon.addVolatile("confusion")
 
 static func _iapapaberry_onEat_3(battle, pokemon = null):
 	battle.heal(JS.div(pokemon.baseMaxhp, 2))
-	if JS.seq(pokemon.getNature().minus, "def"):
+	if JS.seq(JS.getp(pokemon.getNature(), "minus"), "def"):
 		pokemon.addVolatile("confusion")
 
 static func _magoberry_onEat_4(battle, pokemon = null):
 	battle.heal(JS.div(pokemon.baseMaxhp, 2))
-	if JS.seq(pokemon.getNature().minus, "spe"):
+	if JS.seq(JS.getp(pokemon.getNature(), "minus"), "spe"):
 		pokemon.addVolatile("confusion")
 
 static func _wikiberry_onEat_5(battle, pokemon = null):
 	battle.heal(JS.div(pokemon.baseMaxhp, 2))
-	if JS.seq(pokemon.getNature().minus, "spa"):
+	if JS.seq(JS.getp(pokemon.getNature(), "minus"), "spa"):
 		pokemon.addVolatile("confusion")
 

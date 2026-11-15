@@ -5,7 +5,7 @@ extends BattleMove
 func on_hit(battle, target = null, source = null):
 	var item = target.takeItem(source)
 	if item:
-		battle.add("-enditem", target, item.name, "[from] move: Corrosive Gas", ("[of] " + JS.string(source)))
+		battle.add("-enditem", target, JS.getp(item, "name"), "[from] move: Corrosive Gas", ("[of] " + JS.string(source)))
 	else:
 		battle.add("-fail", target, "move: Corrosive Gas")
 

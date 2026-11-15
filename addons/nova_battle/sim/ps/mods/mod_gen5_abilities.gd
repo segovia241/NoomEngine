@@ -35,7 +35,7 @@ static func _anticipation_onStart_1(battle, pokemon = null):
 static func _frisk_onStart_2(battle, pokemon = null):
 	var target = pokemon.side.randomFoe()
 	if JS.truthy((null if JS.nullish(target) else target.item)):
-		battle.add("-item", "", target.getItem().name, "[from] ability: Frisk", ("[of] " + JS.string(pokemon)))
+		battle.add("-item", "", JS.getp(target.getItem(), "name"), "[from] ability: Frisk", ("[of] " + JS.string(pokemon)))
 
 static func _magicbounce_onAllyTryHitSide_3(battle, target = null, source = null, move = null):
 	if ((((target.isAlly(source)) or (JS.getp(move, "hasBounced")))) or (not (JS.truthy(JS.getp(JS.getp(move, "flags"), "reflectable"))))):

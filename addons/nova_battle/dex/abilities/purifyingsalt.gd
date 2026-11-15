@@ -8,7 +8,7 @@ func on_set_status(battle, status = null, target = null, source = null, effect =
 	return false
 
 func on_try_add_volatile(battle, status = null, target = null):
-	if JS.seq(status.id, "yawn"):
+	if JS.seq(JS.getp(status, "id"), "yawn"):
 		battle.add("-immune", target, "[from] ability: Purifying Salt")
 		return JS.NULL
 

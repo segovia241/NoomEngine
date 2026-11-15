@@ -9,7 +9,7 @@ func condition__on_start(battle, target = null):
 	if ((JS.getp(move, "isMax")) and (JS.truthy(JS.getp(move, "baseMove")))):
 		move = battle.dex.moves.get_(JS.getp(move, "baseMove"))
 	var moveSlot = target.getMoveData(JS.getp(move, "id"))
-	if ((((((((JS.getp(move, "isZ")) or (JS.getp(move, "isMax")))) or (JS.truthy(JS.getp(JS.getp(move, "flags"), "failencore"))))) or (not (JS.truthy(moveSlot))))) or ((JS.getp(moveSlot, "pp") <= 0))):
+	if ((((((((JS.getp(move, "isZ")) or (JS.getp(move, "isMax")))) or (JS.truthy(JS.getp(JS.getp(move, "flags"), "failencore"))))) or (not (JS.truthy(moveSlot))))) or ((JS.to_num(JS.getp(moveSlot, "pp")) <= 0))):
 		return false
 	JS.setp(battle.effectState, "move", JS.getp(move, "id"))
 	battle.add("-start", target, "Encore")
@@ -22,7 +22,7 @@ func condition__on_override_action(battle, pokemon = null, target = null, move =
 
 func condition__on_residual(battle, target = null):
 	var moveSlot = target.getMoveData(JS.getp(battle.effectState, "move"))
-	if ((not (JS.truthy(moveSlot))) or ((JS.getp(moveSlot, "pp") <= 0))):
+	if ((not (JS.truthy(moveSlot))) or ((JS.to_num(JS.getp(moveSlot, "pp")) <= 0))):
 		target.removeVolatile("encore")
 
 func condition__on_end(battle, target = null):

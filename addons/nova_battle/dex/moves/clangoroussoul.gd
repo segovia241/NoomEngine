@@ -3,7 +3,7 @@ extends BattleMove
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_try(battle, source = null):
-	if (((source.hp <= (JS.div((source.maxhp * 33), 100)))) or (JS.seq(source.maxhp, 1))):
+	if (((JS.to_num(source.hp) <= (JS.div((source.maxhp * 33), 100)))) or (JS.seq(source.maxhp, 1))):
 		return false
 
 func on_try_hit(battle, pokemon = null, target = null, move = null):

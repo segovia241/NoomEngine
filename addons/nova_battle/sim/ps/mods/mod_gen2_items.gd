@@ -53,7 +53,7 @@ static var Items: Dictionary = {
 }
 
 static func _berryjuice_onResidual_1(battle, pokemon = null):
-	if (pokemon.hp < JS.div(pokemon.maxhp, 2)):
+	if (JS.to_num(pokemon.hp) < JS.div(pokemon.maxhp, 2)):
 		if ((JS.truthy(battle.runEvent("TryHeal", pokemon, JS.NULL, battle.effect, 20))) and (pokemon.useItem())):
 			battle.heal(20)
 
@@ -80,7 +80,7 @@ static func _dragonscale_onModifyDamage_6(battle, damage = null, source = null, 
 		return (damage * 1.1)
 
 static func _focusband_onDamage_7(battle, damage = null, target = null, source = null, effect = null):
-	if ((((battle.randomChance(30, 256)) and ((damage >= target.hp)))) and (((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Move"))):
+	if ((((battle.randomChance(30, 256)) and ((damage >= JS.to_num(target.hp))))) and (((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Move"))):
 		battle.add("-activate", target, "item: Focus Band")
 		return (target.hp - 1)
 
@@ -96,7 +96,7 @@ static func _kingsrock_onModifyMove_9(battle, move = null):
 		JS.getp(move, "secondaries").append({"chance": 12, "volatileStatus": "flinch", "kingsrock": true})
 
 static func _luckypunch_onModifyCritRatio_10(battle, critRatio = null, user = null):
-	if (user.species.name == "Chansey"):
+	if (JS.getp(user.species, "name") == "Chansey"):
 		return 3
 
 static func _magnet_onModifyDamage_11(battle, damage = null, source = null, target = null, move = null):
@@ -140,7 +140,7 @@ static func _spelltag_onModifyDamage_20(battle, damage = null, source = null, ta
 		return (damage * 1.1)
 
 static func _stick_onModifyCritRatio_21(battle, critRatio = null, user = null):
-	if JS.seq(user.species.id, "farfetchd"):
+	if JS.seq(JS.getp(user.species, "id"), "farfetchd"):
 		return 3
 
 static func _twistedspoon_onModifyDamage_22(battle, damage = null, source = null, target = null, move = null):

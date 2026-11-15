@@ -28,7 +28,7 @@ func getByID(id = null):
 		return item
 	if JS.truthy(self.dex.getAlias(id)):
 		item = self.get_(self.dex.getAlias(id))
-		if item.exists:
+		if JS.getp(item, "exists"):
 			self.itemCache.set_(id, item)
 		return item
 	if ((((JS.truthy(id)) and (not (JS.truthy(JS.getp(JS.getp(self.dex.data, "Items"), id)))))) and (JS.truthy(JS.getp(JS.getp(self.dex.data, "Items"), (JS.string(id) + "berry"))))):
@@ -38,17 +38,17 @@ func getByID(id = null):
 	if ((JS.truthy(id)) and (JS.call_method(JS.getp(self.dex.data, "Items"), "hasOwnProperty", [id]))):
 		var itemData = JS.getp(JS.getp(self.dex.data, "Items"), id)
 		item = PSItem.new(JS.merge([{"name": id}, itemData]))
-		if (item.gen > self.dex.gen):
+		if (JS.to_num(JS.getp(item, "gen")) > JS.to_num(self.dex.gen)):
 			JS.setp((item), "isNonstandard", "Future")
 		if self.dex.parentMod:
 			var parent = self.dex.mod(self.dex.parentMod)
 			if JS.seq(itemData, JS.getp(JS.getp(parent.data, "Items"), id)):
 				var parentItem = parent.items.getByID(id)
-				if JS.seq(item.isNonstandard, parentItem.isNonstandard):
+				if JS.seq(JS.getp(item, "isNonstandard"), JS.getp(parentItem, "isNonstandard")):
 					item = parentItem
 	else:
 		item = PSItem.new({"name": id, "exists": false})
-	if item.exists:
+	if JS.getp(item, "exists"):
 		self.itemCache.set_(id, JS.call_fn(self.dex.deepFreeze, self.dex, [item]))
 	return item
 

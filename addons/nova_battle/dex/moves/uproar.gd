@@ -33,7 +33,7 @@ func condition__on_end(battle, target = null):
 	battle.add("-end", target, "Uproar")
 
 func condition__on_any_set_status(battle, status = null, pokemon = null):
-	if JS.seq(status.id, "slp"):
+	if JS.seq(JS.getp(status, "id"), "slp"):
 		if JS.seq(pokemon, JS.getp(battle.effectState, "target")):
 			battle.add("-fail", pokemon, "slp", "[from] Uproar", "[msg]")
 		else:

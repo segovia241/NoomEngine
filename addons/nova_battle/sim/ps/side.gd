@@ -46,8 +46,8 @@ func _init(name_ = null, battle = null, sideNum = null, team = null) -> void:
 	if JS.truthy(sideScripts):
 		JS.assign(self, sideScripts)
 	self.battle = battle
-	if JS.truthy(self.battle.format.side):
-		JS.assign(self, self.battle.format.side)
+	if JS.truthy(JS.getp(self.battle.format, "side")):
+		JS.assign(self, JS.getp(self.battle.format, "side"))
 	self.id = JS.getp(["p1", "p2", "p3", "p4"], sideNum)
 	self.n = sideNum
 	self.name = name_
@@ -128,8 +128,8 @@ func getChoice():
 			if JS.getp(action_3, "originalChoice"):
 				return JS.getp(action_3, "originalChoice")
 			var details = ""
-			if ((JS.truthy(JS.getp(action_3, "targetLoc"))) and ((self.battle.activePerHalf > 1))):
-				details = details + (" " + ("+" if (JS.getp(action_3, "targetLoc") > 0) else "") + JS.string(JS.getp(action_3, "targetLoc")))
+			if ((JS.truthy(JS.getp(action_3, "targetLoc"))) and ((JS.to_num(self.battle.activePerHalf) > 1))):
+				details = details + (" " + ("+" if (JS.to_num(JS.getp(action_3, "targetLoc")) > 0) else "") + JS.string(JS.getp(action_3, "targetLoc")))
 			if JS.getp(action_3, "mega"):
 				details = details + ((" ultra" if JS.seq(JS.getp(action_3, "pokemon").item, "ultranecroziumz") else " mega"))
 			if JS.getp(action_3, "megax"):
@@ -247,20 +247,20 @@ func addSideCondition(status = null, source = null, sourceEffect = null):
 	if JS.seq(source, "debug"):
 		source = JS.getp(self.active, 0)
 	if not (source):
-		JS.throw_error(JS.string("setting sidecond without a source"))
+		JS.throw_error(JS.error("setting sidecond without a source", "Error"))
 		return null
 	if not (JS.truthy(Callable(source, "getSlot"))):
 		source = JS.getp(JS.getp((source), "active"), 0)
 	status = self.battle.dex.conditions.get_(status)
-	if JS.truthy(JS.getp(self.sideConditions, status.id)):
+	if JS.truthy(JS.getp(self.sideConditions, JS.getp(status, "id"))):
 		if not (JS.truthy(JS.getp((status), "onSideRestart"))):
 			return false
-		return self.battle.singleEvent("SideRestart", status, JS.getp(self.sideConditions, status.id), self, source, sourceEffect)
-	JS.setp(self.sideConditions, status.id, self.battle.initEffectState({"id": status.id, "target": self, "source": source, "sourceSlot": source.getSlot(), "duration": status.duration}))
-	if JS.truthy(status.durationCallback):
-		JS.setp(JS.getp(self.sideConditions, status.id), "duration", JS.call_fn(status.durationCallback, self.battle, [JS.getp(self.active, 0), source, sourceEffect]))
-	if not (JS.truthy(self.battle.singleEvent("SideStart", status, JS.getp(self.sideConditions, status.id), self, source, sourceEffect))):
-		JS.del(self.sideConditions, status.id)
+		return self.battle.singleEvent("SideRestart", status, JS.getp(self.sideConditions, JS.getp(status, "id")), self, source, sourceEffect)
+	JS.setp(self.sideConditions, JS.getp(status, "id"), self.battle.initEffectState({"id": JS.getp(status, "id"), "target": self, "source": source, "sourceSlot": source.getSlot(), "duration": JS.getp(status, "duration")}))
+	if JS.truthy(JS.getp(status, "durationCallback")):
+		JS.setp(JS.getp(self.sideConditions, JS.getp(status, "id")), "duration", JS.call_fn(JS.getp(status, "durationCallback"), self.battle, [JS.getp(self.active, 0), source, sourceEffect]))
+	if not (JS.truthy(self.battle.singleEvent("SideStart", status, JS.getp(self.sideConditions, JS.getp(status, "id")), self, source, sourceEffect))):
+		JS.del(self.sideConditions, JS.getp(status, "id"))
 		return false
 	self.battle.runEvent("SideConditionStart", self, source, status)
 	return true
@@ -303,19 +303,19 @@ func addSlotCondition(target = null, status = null, source = null, sourceEffect 
 	if (target is PSPokemon):
 		target = target.position
 	if not (source):
-		JS.throw_error(JS.string("setting sidecond without a source"))
+		JS.throw_error(JS.error("setting sidecond without a source", "Error"))
 		return null
 	status = self.battle.dex.conditions.get_(status)
-	if JS.truthy(JS.getp(JS.getp(self.slotConditions, target), status.id)):
-		if not (JS.truthy(status.onRestart)):
+	if JS.truthy(JS.getp(JS.getp(self.slotConditions, target), JS.getp(status, "id"))):
+		if not (JS.truthy(JS.getp(status, "onRestart"))):
 			return false
-		return self.battle.singleEvent("Restart", status, JS.getp(JS.getp(self.slotConditions, target), status.id), self, source, sourceEffect)
-	JS.setp(JS.getp(self.slotConditions, target), status.id, self.battle.initEffectState({"id": status.id, "target": self, "source": source, "sourceSlot": source.getSlot(), "isSlotCondition": true, "duration": status.duration}))
-	var conditionState = JS.getp(JS.getp(self.slotConditions, target), status.id)
-	if JS.truthy(status.durationCallback):
-		JS.setp(conditionState, "duration", JS.call_fn(status.durationCallback, self.battle, [JS.getp(self.active, 0), source, sourceEffect]))
+		return self.battle.singleEvent("Restart", status, JS.getp(JS.getp(self.slotConditions, target), JS.getp(status, "id")), self, source, sourceEffect)
+	JS.setp(JS.getp(self.slotConditions, target), JS.getp(status, "id"), self.battle.initEffectState({"id": JS.getp(status, "id"), "target": self, "source": source, "sourceSlot": source.getSlot(), "isSlotCondition": true, "duration": JS.getp(status, "duration")}))
+	var conditionState = JS.getp(JS.getp(self.slotConditions, target), JS.getp(status, "id"))
+	if JS.truthy(JS.getp(status, "durationCallback")):
+		JS.setp(conditionState, "duration", JS.call_fn(JS.getp(status, "durationCallback"), self.battle, [JS.getp(self.active, 0), source, sourceEffect]))
 	if not (JS.truthy(self.battle.singleEvent("Start", status, conditionState, JS.getp(self.active, target), source, sourceEffect))):
-		JS.del(JS.getp(self.slotConditions, target), status.id)
+		JS.del(JS.getp(self.slotConditions, target), JS.getp(status, "id"))
 		return false
 	return true
 
@@ -373,7 +373,7 @@ func emitChoiceError(message = null, update = null):
 	if updated:
 		self.emitRequest(self.activeRequest, true)
 	if self.battle.strictChoices:
-		JS.throw_error(JS.string((type + " " + message)))
+		JS.throw_error(JS.error((type + " " + message), "Error"))
 		return null
 	return false
 
@@ -506,7 +506,7 @@ func chooseMove(moveText = null, targetLoc = null, event = null):
 		if JS.truthy(targetLoc):
 			return self.emitChoiceError(("Can't move: You can't choose a target for " + JS.getp(move_3, "name")))
 	var originalChoice = ("move " + moveid[0])
-	if ((JS.truthy(targetLoc)) and ((self.battle.activePerHalf > 1))):
+	if ((JS.truthy(targetLoc)) and ((JS.to_num(self.battle.activePerHalf) > 1))):
 		originalChoice = originalChoice + (" " + ("+" if (targetLoc > 0) else "") + JS.string(targetLoc))
 	if event:
 		originalChoice = originalChoice + (" " + event)
@@ -527,7 +527,7 @@ func chooseMove(moveText = null, targetLoc = null, event = null):
 		JS.getp(self.choice, "actions").append({"choice": "move", "pokemon": pokemon, "moveid": "fight", "originalChoice": originalChoice})
 		return true
 	elif not (JS.truthy(moves.size())):
-		if (self.battle.gen <= 4):
+		if (JS.to_num(self.battle.gen) <= 4):
 			self.send("-activate", pokemon, "move: Struggle")
 		if pokemon.maybeLocked:
 			JS.setp(self.choice, "cantUndo", true)
@@ -565,7 +565,7 @@ func chooseMove(moveText = null, targetLoc = null, event = null):
 				disabledSource[0] = JS.getp(m, "disabledSource")
 		if not (isEnabled):
 			if autoChoose:
-				JS.throw_error(JS.string("autoChoose chose a disabled move"))
+				JS.throw_error(JS.error("autoChoose chose a disabled move", "Error"))
 				return null
 			var _f19 = func(req_2 = null):
 				var updated = self.updateDisabledRequest(pokemon, req_2)
@@ -584,7 +584,7 @@ func chooseMove(moveText = null, targetLoc = null, event = null):
 						break
 				return updated
 			return self.emitChoiceError(("Can't move: " + pokemon.name + "'s " + JS.getp(move_3, "name") + " is disabled"), {"pokemon": pokemon, "update": _f19})
-	var mixandmega = (self.battle.format.mod == "mixandmega")
+	var mixandmega = (JS.getp(self.battle.format, "mod") == "mixandmega")
 	var mega = ((event == "mega"))
 	var megax = ((event == "megax"))
 	var megay = ((event == "megay"))
@@ -622,10 +622,10 @@ func chooseMove(moveText = null, targetLoc = null, event = null):
 	if ((terastallize) and ((not JS.seq(self.battle.gen, 9)))):
 		return self.emitChoiceError("Can't move: You can only Terastallize in Gen 9.")
 	if (moveSlot == null):
-		JS.throw_error(JS.string("moveSlot should have been set by this point"))
+		JS.throw_error(JS.error("moveSlot should have been set by this point", "Error"))
 		return null
 	JS.getp(self.choice, "actions").append({"choice": "move", "pokemon": pokemon, "targetLoc": targetLoc, "moveid": moveid[0], "moveSlot": moveSlot, "mega": ((mega) or (ultra)), "megax": megax, "megay": megay, "zmove": zMove, "maxMove": (JS.getp(maxMove, "id") if JS.truthy(maxMove) else null), "terastallize": (pokemon.teraType if terastallize else null)})
-	if ((pokemon.maybeDisabled) and ((((self.battle.gameType == "singles")) or ((((self.battle.gen <= 3)) and (not (self.battle.actions.targetTypeChoices(targetType)))))))):
+	if ((pokemon.maybeDisabled) and ((((self.battle.gameType == "singles")) or ((((JS.to_num(self.battle.gen) <= 3)) and (not (self.battle.actions.targetTypeChoices(targetType)))))))):
 		JS.setp(self.choice, "cantUndo", true)
 	if ((((mega) or (megax))) or (megay)):
 		JS.setp(self.choice, "mega", true)
@@ -648,7 +648,7 @@ func updateDisabledRequest(pokemon = null, req = null):
 		JS.del(req, "maybeLocked")
 		updated = true
 	if ((pokemon.maybeDisabled) and ((not (self.battle.gameType == "singles")))):
-		if (self.battle.gen >= 4):
+		if (JS.to_num(self.battle.gen) >= 4):
 			pokemon.maybeDisabled = false
 			JS.del(req, "maybeDisabled")
 			updated = true
@@ -659,7 +659,7 @@ func updateDisabledRequest(pokemon = null, req = null):
 			_i2 += 1
 			var _t3 = pokemon.getMoveData(JS.getp(m, "id"))
 			var disabled = (null if JS.nullish(_t3) else JS.getp(_t3, "disabled"))
-			if ((disabled) and ((((self.battle.gen >= 4)) or (self.battle.actions.targetTypeChoices(JS.getp(m, "target")))))):
+			if ((disabled) and ((((JS.to_num(self.battle.gen) >= 4)) or (self.battle.actions.targetTypeChoices(JS.getp(m, "target")))))):
 				JS.setp(m, "disabled", true)
 				updated = true
 	var _f4 = func(m_2 = null):
@@ -693,11 +693,11 @@ func updateRequestForPokemon(pokemon = null, update = null):
 	if _dyn.has("updateRequestForPokemon"):
 		return JS.call_fn(_dyn["updateRequestForPokemon"], self, [pokemon, update])
 	if not (JS.truthy((null if JS.nullish((self.activeRequest)) else JS.getp((self.activeRequest), "active")))):
-		JS.throw_error(JS.string("Can't update a request without active Pokemon"))
+		JS.throw_error(JS.error("Can't update a request without active Pokemon", "Error"))
 		return null
 	var req = JS.getp(JS.getp((self.activeRequest), "active"), pokemon.position)
 	if not (JS.truthy(req)):
-		JS.throw_error(JS.string("Pokemon not found in request's active field"))
+		JS.throw_error(JS.error("Pokemon not found in request's active field", "Error"))
 		return null
 	var _t1 = JS.invoke(update, [req])
 	return (true if JS.nullish(_t1) else _t1)
@@ -738,7 +738,7 @@ func chooseSwitch(slotText = null):
 			var i = JS.getp(_t3, 0)
 			var mon = JS.getp(_t3, 1)
 			_i2 += 1
-			if ((JS.seq(slotText.to_lower(), mon.name.to_lower())) or (JS.seq(JS.invoke(PSDexMod.toID, [slotText]), mon.species.id))):
+			if ((JS.seq(slotText.to_lower(), mon.name.to_lower())) or (JS.seq(JS.invoke(PSDexMod.toID, [slotText]), JS.getp(mon.species, "id")))):
 				slot = i
 				break
 		if (slot < 0):
@@ -775,7 +775,7 @@ func chooseSwitch(slotText = null):
 			JS.setp(self.choice, "cantUndo", true)
 	elif (self.requestState == "switch"):
 		if not (JS.truthy(JS.getp(self.choice, "forcedSwitchesLeft"))):
-			JS.throw_error(JS.string("Player somehow switched too many Pokemon"))
+			JS.throw_error(JS.error("Player somehow switched too many Pokemon", "Error"))
 			return null
 		JS.setp(self.choice, "forcedSwitchesLeft", JS.to_num(JS.getp(self.choice, "forcedSwitchesLeft")) - 1)
 	JS.getp(self.choice, "switchIns").add(slot)
@@ -800,7 +800,7 @@ func chooseTeam(data = null):
 		teamData = JS.str_slice(data, 1, -1).strip_edges()
 	var _f1 = func(datum = null):
 		return (JS.parse_int(datum) - 1)
-	var positions = (JS.map(JS.split(teamData, ("," if ((((isBracketed) or (teamData.contains(",")))) or ((self.pokemon.size() >= 10))) else "")), _f1) if teamData else (JS.iter(range(self.pokemon.size()))))
+	var positions = (JS.map(JS.split(teamData, ("," if ((((isBracketed) or (teamData.contains(",")))) or ((self.pokemon.size() >= 10))) else "")), _f1) if teamData else ([] + JS.iter(range(self.pokemon.size()))))
 	var pickedTeamSize = self.pickedTeamSize()
 	if not (isBracketed):
 		JS.splice(positions, pickedTeamSize, null, [])
@@ -830,7 +830,7 @@ func chooseTeam(data = null):
 		if (JS.type_of(result) == "string"):
 			return self.emitChoiceError(("Can't choose for Team Preview: " + result))
 		if (result.size() < pickedTeamSize):
-			JS.throw_error(JS.string(("onChooseTeam from " + JS.getp(ruleTable.onChooseTeam, 1) + " returned a team of size " + JS.string(result.size()) + ", which is less than the required size of " + JS.string(pickedTeamSize))))
+			JS.throw_error(JS.error(("onChooseTeam from " + JS.getp(ruleTable.onChooseTeam, 1) + " returned a team of size " + JS.string(result.size()) + ", which is less than the required size of " + JS.string(pickedTeamSize)), "Error"))
 			return null
 		positions = JS.arr_slice(result, 0, pickedTeamSize)
 	var _it5 = JS.iter(JS.entries_of(positions))
@@ -894,7 +894,7 @@ func commitChoices():
 				if JS.includes(["frz", "slp"], pokemon.status):
 					var moveSlot = pokemon.getMoveSlot(self.lastSelectedMoveSlot)
 					if JS.is_null(moveSlot):
-						JS.throw_error(JS.string("moveSlot is null which shouldn't happen"))
+						JS.throw_error(JS.error("moveSlot is null which shouldn't happen", "Error"))
 						return null
 					self.lastEnemySelectedMove = JS.getp(moveSlot, "id")
 				elif JS.truthy(JS.getp(pokemon.volatiles, "partiallytrapped")):
@@ -910,7 +910,7 @@ func commitChoices():
 					self.lastMove = self.battle.dex.moves.get_(move)
 				var moveSlot_2 = pokemon.getMoveSlot(self.lastSelectedMoveSlot)
 				if JS.is_null(moveSlot_2):
-					JS.throw_error(JS.string("moveSlot is null which shouldn't happen"))
+					JS.throw_error(JS.error("moveSlot is null which shouldn't happen", "Error"))
 					return null
 				self.lastEnemySelectedMove = JS.getp(moveSlot_2, "id")
 			JS.setp(choice, "moveid", self.lastSelectedMove)
@@ -1077,21 +1077,21 @@ func autoChoose():
 		var i = 0
 		while not (self.isChoiceDone()):
 			if not (self.chooseSwitch()):
-				JS.throw_error(JS.string(("autoChoose switch crashed: " + JS.getp(self.choice, "error"))))
+				JS.throw_error(JS.error(("autoChoose switch crashed: " + JS.getp(self.choice, "error")), "Error"))
 				return null
 			i = i + 1
 			if (i > 10):
-				JS.throw_error(JS.string("autoChoose failed: infinite looping"))
+				JS.throw_error(JS.error("autoChoose failed: infinite looping", "Error"))
 				return null
 	elif (self.requestState == "move"):
 		var i_2 = 0
 		while not (self.isChoiceDone()):
 			if not (self.chooseMove()):
-				JS.throw_error(JS.string(("autoChoose crashed: " + JS.getp(self.choice, "error"))))
+				JS.throw_error(JS.error(("autoChoose crashed: " + JS.getp(self.choice, "error")), "Error"))
 				return null
 			i_2 = i_2 + 1
 			if (i_2 > 10):
-				JS.throw_error(JS.string("autoChoose failed: infinite looping"))
+				JS.throw_error(JS.error("autoChoose failed: infinite looping", "Error"))
 				return null
 	return true
 

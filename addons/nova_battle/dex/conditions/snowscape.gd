@@ -13,9 +13,9 @@ func on_modify_def(battle, def = null, pokemon = null):
 
 func on_field_start(battle, field = null, source = null, effect = null):
 	if ((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Ability"):
-		if (battle.gen <= 5):
+		if (JS.to_num(battle.gen) <= 5):
 			JS.setp(battle.effectState, "duration", 0)
-		battle.add("-weather", "Snowscape", ("[from] ability: " + effect.name), ("[of] " + JS.string(source)))
+		battle.add("-weather", "Snowscape", ("[from] ability: " + JS.getp(effect, "name")), ("[of] " + JS.string(source)))
 	else:
 		battle.add("-weather", "Snowscape")
 

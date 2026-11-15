@@ -8,6 +8,6 @@ func on_damaging_hit(battle, damage = null, target = null, source = null, move =
 
 func on_side_condition_start(battle, side = null, source = null, sideCondition = null):
 	var pokemon = JS.getp(battle.effectState, "target")
-	if JS.seq(sideCondition.id, "tailwind"):
+	if JS.seq(JS.getp(sideCondition, "id"), "tailwind"):
 		JS.call_method(pokemon, "addVolatile", ["charge"])
 

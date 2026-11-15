@@ -7,7 +7,7 @@ func on_prepare_hit(battle, target = null, source = null, move = null):
 		battle.attrLastMove(("[anim] Ivy Cudgel " + JS.getp(move, "type")))
 
 func on_modify_type(battle, move = null, pokemon = null):
-	var _sw1 = pokemon.species.name
+	var _sw1 = JS.getp(pokemon.species, "name")
 	if JS.seq(_sw1, "Ogerpon-Wellspring") or JS.seq(_sw1, "Ogerpon-Wellspring-Tera"):
 		JS.setp(move, "type", "Water")
 	elif JS.seq(_sw1, "Ogerpon-Hearthflame") or JS.seq(_sw1, "Ogerpon-Hearthflame-Tera"):

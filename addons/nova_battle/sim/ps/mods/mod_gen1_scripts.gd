@@ -32,7 +32,7 @@ static func _pokemon_deductPP_2(this_, move = null, amount = null):
 	if not (JS.truthy(amount)):
 		amount = 1
 	JS.setp(ppData, "pp", JS.getp(ppData, "pp") - amount)
-	if (JS.getp(ppData, "pp") < 0):
+	if (JS.to_num(JS.getp(ppData, "pp")) < 0):
 		this_.battle.hint("In Gen 1, if a Pokémon is forced to use a move with 0 PP, the move will underflow to have 63 PP.", null, this_.side)
 	JS.setp(ppData, "pp", JS.call_fn(this_.battle.trunc, this_.battle, [JS.getp(ppData, "pp"), 6]))
 	if ((JS.getp(ppData, "virtual")) and (not (this_.transformed))):
@@ -41,7 +41,7 @@ static func _pokemon_deductPP_2(this_, move = null, amount = null):
 
 static func _pokemon_getStat_3(this_, statName = null, unmodified = null):
 	if (statName == "hp"):
-		JS.throw_error(JS.string("Please read `maxhp` directly"))
+		JS.throw_error(JS.error("Please read `maxhp` directly", "Error"))
 		return null
 	if unmodified:
 		return JS.getp(this_.baseStoredStats, statName)
@@ -49,7 +49,7 @@ static func _pokemon_getStat_3(this_, statName = null, unmodified = null):
 
 static func _pokemon_modifyStat_4(this_, statName = null, modifier = null):
 	if not (JS.has_key(this_.storedStats, statName)):
-		JS.throw_error(JS.string("Invalid `statName` passed to `modifyStat`"))
+		JS.throw_error(JS.error("Invalid `statName` passed to `modifyStat`", "Error"))
 		return null
 	var modifiedStats = JS.call_fn(this_.battle.clampIntRange, this_.battle, [JS.floor_((JS.getp(this_.modifiedStats, statName) * modifier)), 1])
 	JS.setp(this_.modifiedStats, statName, modifiedStats)
@@ -62,49 +62,49 @@ static func _pokemon_boostBy_5(this_, boost = null):
 		var delta = JS.getp(boost, i)
 		if (delta == null):
 			continue
-		if (((delta > 0)) and ((JS.getp(this_.boosts, i) >= 6))):
+		if (((delta > 0)) and ((JS.to_num(JS.getp(this_.boosts, i)) >= 6))):
 			continue
-		if (((delta < 0)) and ((JS.getp(this_.boosts, i) <= -6))):
+		if (((delta < 0)) and ((JS.to_num(JS.getp(this_.boosts, i)) <= -6))):
 			continue
 		if (((i == "evasion")) or ((i == "accuracy"))):
 			JS.setp(this_.boosts, i, JS.getp(this_.boosts, i) + delta)
-			if (JS.getp(this_.boosts, i) > 6):
+			if (JS.to_num(JS.getp(this_.boosts, i)) > 6):
 				JS.setp(this_.boosts, i, 6)
-			if (JS.getp(this_.boosts, i) < -6):
+			if (JS.to_num(JS.getp(this_.boosts, i)) < -6):
 				JS.setp(this_.boosts, i, -6)
 			changed = true
 			continue
 		if (delta > 0):
 			if JS.seq(JS.getp(this_.modifiedStats, i), 999):
 				JS.setp(this_.boosts, i, JS.getp(this_.boosts, i) + delta)
-				if (JS.getp(this_.boosts, i) > 6):
+				if (JS.to_num(JS.getp(this_.boosts, i)) > 6):
 					JS.setp(this_.boosts, i, 6)
 				JS.setp(this_.boosts, i, JS.to_num(JS.getp(this_.boosts, i)) - 1)
 				changed = 0
 			else:
 				JS.setp(this_.boosts, i, JS.getp(this_.boosts, i) + delta)
-				if (JS.getp(this_.boosts, i) > 6):
+				if (JS.to_num(JS.getp(this_.boosts, i)) > 6):
 					JS.setp(this_.boosts, i, 6)
 				changed = true
 		if (delta < 0):
 			if JS.seq(JS.getp(this_.modifiedStats, i), 1):
 				JS.setp(this_.boosts, i, JS.getp(this_.boosts, i) + delta)
-				if (JS.getp(this_.boosts, i) < -6):
+				if (JS.to_num(JS.getp(this_.boosts, i)) < -6):
 					JS.setp(this_.boosts, i, -6)
 				JS.setp(this_.boosts, i, JS.to_num(JS.getp(this_.boosts, i)) + 1)
 				changed = 0
 			else:
 				JS.setp(this_.boosts, i, JS.getp(this_.boosts, i) + delta)
-				if (JS.getp(this_.boosts, i) < -6):
+				if (JS.to_num(JS.getp(this_.boosts, i)) < -6):
 					JS.setp(this_.boosts, i, -6)
 				changed = true
 		if JS.truthy(changed):
 			JS.setp(this_.modifiedStats, i, JS.getp(this_.storedStats, i))
-			if (JS.getp(this_.boosts, i) >= 0):
+			if (JS.to_num(JS.getp(this_.boosts, i)) >= 0):
 				JS.call_fn(this_.modifyStat, this_, [i, JS.getp([1, 1.5, 2, 2.5, 3, 3.5, 4], JS.getp(this_.boosts, i))])
 			else:
 				JS.call_fn(this_.modifyStat, this_, [i, JS.div(JS.getp([100, 66, 50, 40, 33, 28, 25], (-JS.getp(this_.boosts, i))), 100)])
-			if (((delta > 0)) and ((JS.getp(this_.modifiedStats, i) > 999))):
+			if (((delta > 0)) and ((JS.to_num(JS.getp(this_.modifiedStats, i)) > 999))):
 				JS.setp(this_.modifiedStats, i, 999)
 	return changed
 
@@ -183,7 +183,7 @@ static func _actions_useMove_8(this_, moveOrMoveName = null, pokemon = null, opt
 			var moveSlot = pokemon.getMoveSlot(pokemon.side.lastSelectedMoveSlot)
 			if JS.truthy(moveSlot):
 				pokemon.deductPP(JS.getp(moveSlot, "id"), -1, target)
-		if ((pokemon.transformed) and ((pokemon.side.lastSelectedMoveSlot < pokemon.baseMoveSlots.size()))):
+		if ((pokemon.transformed) and ((JS.to_num(pokemon.side.lastSelectedMoveSlot) < pokemon.baseMoveSlots.size()))):
 			JS.setp(JS.getp(pokemon.baseMoveSlots, pokemon.side.lastSelectedMoveSlot), "pp", JS.getp(JS.getp(pokemon.baseMoveSlots, pokemon.side.lastSelectedMoveSlot), "pp") + 1)
 			JS.setp(JS.getp(pokemon.baseMoveSlots, pokemon.side.lastSelectedMoveSlot), "pp", JS.mod(JS.getp(JS.getp(pokemon.baseMoveSlots, pokemon.side.lastSelectedMoveSlot), "pp"), 64))
 	this_.battle.singleEvent("ModifyMove", move, JS.NULL, pokemon, target, move, move)
@@ -200,7 +200,7 @@ static func _actions_useMove_8(this_, moveOrMoveName = null, pokemon = null, opt
 	if (not JS.seq(JS.getp(move, "id"), "metronome")):
 		if (((not JS.seq(JS.getp(move, "id"), "mirrormove"))) or (((not (JS.truthy((null if JS.nullish(JS.getp(pokemon.side.foe.active, 0)) else JS.getp(pokemon.side.foe.active, 0).lastMove)))) or (JS.seq((null if JS.nullish(JS.getp(pokemon.side.foe.active, 0).lastMove) else JS.getp(JS.getp(pokemon.side.foe.active, 0).lastMove, "id")), "mirrormove"))))):
 			this_.battle.runEvent("AfterMove", pokemon, target, move)
-			if ((not (target)) or ((target.hp > 0))):
+			if ((not (target)) or ((JS.to_num(target.hp) > 0))):
 				this_.battle.runEvent("AfterMoveSelf", pokemon, target, move)
 	return moveResult
 
@@ -247,7 +247,7 @@ static func _actions_useMoveInner_9(this_, moveOrMoveName = null, pokemon = null
 	if not (PSModGen1Scripts.SKIP_LASTDAMAGE.has(JS.getp(move, "id"))):
 		this_.battle.lastDamage = 0
 	damage = this_.tryMoveHit(target, pokemon, move)
-	if (((((JS.getp(target.boosts, "atk") < 6)) and (((JS.getp(move, "selfdestruct")) or (JS.seq(JS.getp(move, "id"), "disable")))))) and (JS.truthy(JS.getp(target.volatiles, "rage")))):
+	if (((((JS.to_num(JS.getp(target.boosts, "atk")) < 6)) and (((JS.getp(move, "selfdestruct")) or (JS.seq(JS.getp(move, "id"), "disable")))))) and (JS.truthy(JS.getp(target.volatiles, "rage")))):
 		this_.battle.boost({"atk": 1}, target, pokemon, this_.dex.conditions.get_("rage"))
 		this_.battle.hint((("In Gen 1, using " + JS.getp(move, "name") + " causes the target to build Rage, ") + "even if it misses or fails"), true)
 	if JS.seq(damage, false):
@@ -402,7 +402,7 @@ static func _actions_moveHit_11(this_, target = null, pokemon = null, move = nul
 	if target:
 		var didSomething = false
 		damage = this_.getDamage(pokemon, target, moveData)
-		if ((JS.truthy(damage)) and ((damage > target.hp))):
+		if ((JS.truthy(damage)) and ((damage > JS.to_num(target.hp)))):
 			damage = target.hp
 		if ((((JS.truthy(damage)) or (JS.seq(damage, 0)))) and (not (target.fainted))):
 			damage = this_.battle.damage(damage, target, pokemon, move)
@@ -478,7 +478,7 @@ static func _actions_moveHit_11(this_, target = null, pokemon = null, move = nul
 	var doSelf = ((((targetHadSub) and (targetHasSub))) or (not (targetHadSub)))
 	if ((((JS.truthy(JS.getp(moveData, "self"))) and ((not JS.seq(JS.getp(JS.getp(moveData, "self"), "volatileStatus"), "lockedmove"))))) and (((doSelf) or (JS.seq(JS.getp(JS.getp(moveData, "self"), "volatileStatus"), "partialtrappinglock"))))):
 		this_.moveHit(pokemon, pokemon, move, JS.getp(moveData, "self"), isSecondary, true)
-	if ((((JS.truthy(JS.getp(moveData, "secondaries"))) and (target))) and ((target.hp > 0))):
+	if ((((JS.truthy(JS.getp(moveData, "secondaries"))) and (target))) and ((JS.to_num(target.hp) > 0))):
 		var _it1 = JS.getp(moveData, "secondaries")
 		var _i2 = 0
 		while _i2 < _it1.size():
@@ -530,7 +530,7 @@ static func _actions_getDamage_12(this_, source = null, target = null, move = nu
 	basePower = JS.call_fn(this_.battle.clampIntRange, this_.battle, [basePower, 1])
 	var isCrit = (JS.getp(move, "willCrit") if (JS.getp(move, "willCrit")) else false)
 	if not (isCrit):
-		var critChance = JS.floor_(JS.div(JS.getp(this_.dex.species.get_(JS.getp(source.set_, "species")).baseStats, "spe"), 2))
+		var critChance = JS.floor_(JS.div(JS.getp(JS.getp(this_.dex.species.get_(JS.getp(source.set_, "species")), "baseStats"), "spe"), 2))
 		if JS.truthy(JS.getp(source.volatiles, "focusenergy")):
 			critChance = JS.floor_(JS.div(critChance, 2))
 		else:
@@ -649,7 +649,7 @@ static func _Scripts_boost_13(this_, boost = null, target = null, source = null,
 			if JS.truthy(boostResult):
 				success = true
 				var msg = "-boost"
-				if (JS.getp(boost, i) < 0):
+				if (JS.to_num(JS.getp(boost, i)) < 0):
 					msg = "-unboost"
 					JS.setp(boost, i, (-JS.getp(boost, i)))
 				if ((not (JS.truthy(effect))) or ((JS.getp(effect, "effectType") == "Move"))):
@@ -660,7 +660,7 @@ static func _Scripts_boost_13(this_, boost = null, target = null, source = null,
 			if JS.seq(boostResult, 0):
 				var msg_2 = "-boost"
 				var secondmsg = "-unboost"
-				if (JS.getp(boost, i) < 0):
+				if (JS.to_num(JS.getp(boost, i)) < 0):
 					msg_2 = "-unboost"
 					secondmsg = "-boost"
 					JS.setp(boost, i, (-JS.getp(boost, i)))

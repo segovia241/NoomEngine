@@ -9,7 +9,7 @@ func on_start(battle, pokemon = null):
 	while _i2 < _it1.size():
 		var sideCondition = _it1[_i2]
 		_i2 += 1
-		var _it3 = ([pokemon.side] + JS.iter(pokemon.side.foeSidesWithConditions()))
+		var _it3 = ([] + [pokemon.side] + JS.iter(pokemon.side.foeSidesWithConditions()))
 		var _i4 = 0
 		while _i4 < _it3.size():
 			var side = _it3[_i4]

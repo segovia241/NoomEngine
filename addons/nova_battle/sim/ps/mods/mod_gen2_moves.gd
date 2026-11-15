@@ -89,9 +89,9 @@ static func _beatup_onModifyMove_1(battle, move = null, pokemon = null):
 	JS.setp(move, "multihit", JS.getp(move, "allies").size())
 
 static func _bellydrum_onHit_2(battle, target = null):
-	if (JS.getp(target.boosts, "atk") >= 6):
+	if (JS.to_num(JS.getp(target.boosts, "atk")) >= 6):
 		return false
-	if (target.hp <= JS.div(target.maxhp, 2)):
+	if (JS.to_num(target.hp) <= JS.div(target.maxhp, 2)):
 		battle.boost({"atk": 2}, JS.NULL, JS.NULL, battle.dex.conditions.get_("bellydrum2"))
 		return false
 	battle.directDamage(JS.div(target.maxhp, 2))
@@ -128,7 +128,7 @@ static func _conversion2_onHit_4(battle, target = null, source = null):
 	while _i2 < _it1.size():
 		var typeName = _it1[_i2]
 		_i2 += 1
-		var typeCheck = JS.getp(battle.dex.types.get_(typeName).damageTaken, attackType)
+		var typeCheck = JS.getp(JS.getp(battle.dex.types.get_(typeName), "damageTaken"), attackType)
 		if ((JS.seq(typeCheck, 2)) or (JS.seq(typeCheck, 3))):
 			possibleTypes.append(typeName)
 	if not (JS.truthy(possibleTypes.size())):
@@ -181,7 +181,7 @@ static func _dig_onSourceBasePower_10(battle, basePower = null, target = null, s
 static func _encore_onStart_11(battle, target = null):
 	var lockedMove = ((null if JS.nullish(target.lastMoveEncore) else JS.getp(target.lastMoveEncore, "id")) if JS.truthy((null if JS.nullish(target.lastMoveEncore) else JS.getp(target.lastMoveEncore, "id"))) else "")
 	var moveSlot = (target.getMoveData(lockedMove) if JS.truthy(lockedMove) else JS.NULL)
-	if ((((not (JS.truthy(moveSlot))) or (JS.truthy((null if JS.nullish(target.lastMoveEncore) else JS.getp(JS.getp(target.lastMoveEncore, "flags"), "failencore")))))) or ((JS.getp(moveSlot, "pp") <= 0))):
+	if ((((not (JS.truthy(moveSlot))) or (JS.truthy((null if JS.nullish(target.lastMoveEncore) else JS.getp(JS.getp(target.lastMoveEncore, "flags"), "failencore")))))) or ((JS.to_num(JS.getp(moveSlot, "pp")) <= 0))):
 		return false
 	JS.setp(battle.effectState, "move", lockedMove)
 	battle.add("-start", target, "Encore")
@@ -230,7 +230,7 @@ static func _highjumpkick_onMoveFail_19(battle, target = null, source = null, mo
 	if target.runImmunity("Fighting"):
 		var damage = battle.actions.getDamage(source, target, move, true)
 		if (not (JS.type_of(damage) == "number")):
-			JS.throw_error(JS.string("Couldn't get High Jump Kick recoil"))
+			JS.throw_error(JS.error("Couldn't get High Jump Kick recoil", "Error"))
 			return null
 		battle.damage(JS.call_fn(battle.clampIntRange, battle, [JS.div(damage, 8), 1]), source, source, move)
 
@@ -238,7 +238,7 @@ static func _jumpkick_onMoveFail_20(battle, target = null, source = null, move =
 	if target.runImmunity("Fighting"):
 		var damage = battle.actions.getDamage(source, target, move, true)
 		if (not (JS.type_of(damage) == "number")):
-			JS.throw_error(JS.string("Couldn't get Jump Kick recoil"))
+			JS.throw_error(JS.error("Couldn't get Jump Kick recoil", "Error"))
 			return null
 		battle.damage(JS.call_fn(battle.clampIntRange, battle, [JS.div(damage, 8), 1]), source, source, move)
 
@@ -246,7 +246,7 @@ static func _leechseed_onAfterMoveSelf_21(battle, pokemon = null):
 	if not (JS.truthy(pokemon.hp)):
 		return null
 	var leecher = battle.getAtSlot(JS.getp(JS.getp(pokemon.volatiles, "leechseed"), "sourceSlot"))
-	if ((((not (leecher)) or (leecher.fainted))) or ((leecher.hp <= 0))):
+	if ((((not (leecher)) or (leecher.fainted))) or ((JS.to_num(leecher.hp) <= 0))):
 		return null
 	var toLeech = JS.call_fn(battle.clampIntRange, battle, [JS.div(pokemon.maxhp, 8), 1])
 	var damage = battle.damage(toLeech, pokemon, leecher)
@@ -295,7 +295,7 @@ static func _mist_onTryBoost_29(battle, boost = null, target = null, source = nu
 		var i = null
 		for _k1 in JS.keys(boost):
 			i = _k1
-			if (JS.getp(boost, i) < 0):
+			if (JS.to_num(JS.getp(boost, i)) < 0):
 				JS.del(boost, i)
 				showMsg = true
 		if ((showMsg) and (not (JS.truthy(JS.getp((effect), "secondaries"))))):
@@ -350,7 +350,7 @@ static func _pursuit_onFoeBeforeSwitchOut_36(battle, pokemon = null):
 				battle.actions.runMegaEvo(source)
 				JS.splice(battle.queue.list, actionIndex, 1, [])
 				break
-	if (((source.speed < pokemon.speed)) or (((JS.seq(source.speed, pokemon.speed)) and (battle.randomChance(1, 2))))):
+	if (((JS.to_num(source.speed) < JS.to_num(pokemon.speed))) or (((JS.seq(source.speed, pokemon.speed)) and (battle.randomChance(1, 2))))):
 		pokemon.removeVolatile("destinybond")
 	battle.actions.runMove("pursuit", source, source.getLocOf(pokemon), {"sourceEffect": JS.getp(battle.effectState, "sourceEffect")})
 
@@ -364,7 +364,7 @@ static func _reflect_onSideEnd_39(battle, side = null):
 	battle.add("-sideend", side, "Reflect")
 
 static func _rest_onTry_40(battle, pokemon = null):
-	if (pokemon.hp < pokemon.maxhp):
+	if (JS.to_num(pokemon.hp) < JS.to_num(pokemon.maxhp)):
 		return null
 	battle.add("-fail", pokemon)
 	return JS.NULL
@@ -463,7 +463,7 @@ static func _substitute_onTryPrimaryHit_49(battle, target = null, source = null,
 	return battle.HIT_SUBSTITUTE
 
 static func _swagger_onTryHit_50(battle, target = null, pokemon = null):
-	if (((JS.getp(target.boosts, "atk") >= 6)) or (JS.seq(target.getStat("atk", false, true), 999))):
+	if (((JS.to_num(JS.getp(target.boosts, "atk")) >= 6)) or (JS.seq(target.getStat("atk", false, true), 999))):
 		battle.add("-miss", pokemon)
 		return JS.NULL
 
@@ -482,7 +482,7 @@ static func _thief_onHit_52(battle, target = null, source = null):
 	if not (yourItem):
 		return null
 	if not (source.setItem(yourItem)):
-		target.item = yourItem.id
+		target.item = JS.getp(yourItem, "id")
 		return null
 	battle.add("-item", source, yourItem, "[from] move: Thief", ("[of] " + JS.string(target)))
 

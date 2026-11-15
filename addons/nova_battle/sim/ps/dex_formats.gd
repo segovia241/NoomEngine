@@ -67,40 +67,40 @@ func load():
 
 func checkDeprecated(format = null):
 	if JS.truthy(JS.getp(format, "cupLevelLimit")):
-		JS.throw_error(JS.string("cupLevelLimit.range[0], cupLevelLimit.range[1], cupLevelLimit.total are now rules, respectively: \"Min Level = NUMBER\", \"Max Level = NUMBER\", and \"Max Total Level = NUMBER\""))
+		JS.throw_error(JS.error("cupLevelLimit.range[0], cupLevelLimit.range[1], cupLevelLimit.total are now rules, respectively: \"Min Level = NUMBER\", \"Max Level = NUMBER\", and \"Max Total Level = NUMBER\"", "Error"))
 		return null
 	if JS.truthy(JS.getp(format, "teamLength")):
-		JS.throw_error(JS.string("teamLength.validate[0], teamLength.validate[1], teamLength.battle are now rules, respectively: \"Min Team Size = NUMBER\", \"Max Team Size = NUMBER\", and \"Picked Team Size = NUMBER\""))
+		JS.throw_error(JS.error("teamLength.validate[0], teamLength.validate[1], teamLength.battle are now rules, respectively: \"Min Team Size = NUMBER\", \"Max Team Size = NUMBER\", and \"Picked Team Size = NUMBER\"", "Error"))
 		return null
 	if JS.truthy(JS.getp(format, "minSourceGen")):
-		JS.throw_error(JS.string("minSourceGen is now a rule: \"Min Source Gen = NUMBER\""))
+		JS.throw_error(JS.error("minSourceGen is now a rule: \"Min Source Gen = NUMBER\"", "Error"))
 		return null
 	if JS.truthy(JS.getp(format, "maxLevel")):
-		JS.throw_error(JS.string("maxLevel is now a rule: \"Max Level = NUMBER\""))
+		JS.throw_error(JS.error("maxLevel is now a rule: \"Max Level = NUMBER\"", "Error"))
 		return null
 	if JS.truthy(JS.getp(format, "defaultLevel")):
-		JS.throw_error(JS.string("defaultLevel is now a rule: \"Default Level = NUMBER\""))
+		JS.throw_error(JS.error("defaultLevel is now a rule: \"Default Level = NUMBER\"", "Error"))
 		return null
 	if JS.truthy(JS.getp(format, "forcedLevel")):
-		JS.throw_error(JS.string("forcedLevel is now a rule: \"Adjust Level = NUMBER\""))
+		JS.throw_error(JS.error("forcedLevel is now a rule: \"Adjust Level = NUMBER\"", "Error"))
 		return null
 	if JS.truthy(JS.getp(format, "maxForcedLevel")):
-		JS.throw_error(JS.string("maxForcedLevel is now a rule: \"Adjust Level Down = NUMBER\""))
+		JS.throw_error(JS.error("maxForcedLevel is now a rule: \"Adjust Level Down = NUMBER\"", "Error"))
 		return null
 
 func validate(name_ = null):
 	if (name_.length() > (32 * 1024)):
-		JS.throw_error(JS.string("Custom formats must be at most 32 KB long."))
+		JS.throw_error(JS.error("Custom formats must be at most 32 KB long.", "Error"))
 		return null
 	var _t1 = JS.split(name_, "@@@", 2)
 	var formatName = JS.getp(_t1, 0)
 	var customRulesString = JS.getp(_t1, 1)
 	var format = self.get_(formatName)
-	if (not (format.effectType == "Format")):
-		JS.throw_error(JS.string(("Unrecognized format \"" + formatName + "\"")))
+	if (not (JS.getp(format, "effectType") == "Format")):
+		JS.throw_error(JS.error(("Unrecognized format \"" + formatName + "\""), "Error"))
 		return null
 	if not (customRulesString):
-		return format.id
+		return JS.getp(format, "id")
 	var ruleTable = self.getRuleTable(format)
 	var hasCustomRules = [false]
 	var hasPokemonRule = [false]
@@ -110,7 +110,7 @@ func validate(name_ = null):
 		if (JS.type_of(ruleSpec) == "string"):
 			if (((ruleSpec == "-tag:allpokemon")) or ((ruleSpec == "+tag:allpokemon"))):
 				if hasPokemonRule[0]:
-					JS.throw_error(JS.string("You can't ban/unban pokemon before banning/unbanning all Pokemon."))
+					JS.throw_error(JS.error("You can't ban/unban pokemon before banning/unbanning all Pokemon.", "Error"))
 					return null
 			if self.isPokemonRule(ruleSpec):
 				hasPokemonRule[0] = true
@@ -119,9 +119,9 @@ func validate(name_ = null):
 		return rule
 	var customRules = JS.map(JS.split(customRulesString, ","), _f2)
 	if not (hasCustomRules[0]):
-		JS.throw_error(JS.string("None of your custom rules change anything"))
+		JS.throw_error(JS.error("None of your custom rules change anything", "Error"))
 		return null
-	var validatedFormatid = ((JS.string(format.id) + "@@@") + JS.join(customRules, ","))
+	var validatedFormatid = ((JS.string(JS.getp(format, "id")) + "@@@") + JS.join(customRules, ","))
 	var moddedFormat = self.get_(validatedFormatid, true)
 	self.getRuleTable(moddedFormat)
 	return validatedFormatid
@@ -181,41 +181,41 @@ func isPokemonRule(ruleSpec = null):
 func getRuleTable(format = null, depth = null, repeals = null):
 	if depth == null:
 		depth = 1
-	if ((format.ruleTable) and (not (JS.truthy(repeals)))):
-		return format.ruleTable
-	if (format.name.length() > 50):
-		JS.throw_error(JS.string(("Format \"" + format.name + "\" has a name longer than 50 characters")))
+	if ((JS.getp(format, "ruleTable")) and (not (JS.truthy(repeals)))):
+		return JS.getp(format, "ruleTable")
+	if (JS.getp(format, "name").length() > 50):
+		JS.throw_error(JS.error(("Format \"" + JS.getp(format, "name") + "\" has a name longer than 50 characters"), "Error"))
 		return null
 	if JS.seq(depth, 1):
-		var dex = self.dex.mod(format.mod)
+		var dex = self.dex.mod(JS.getp(format, "mod"))
 		if (not JS.seq(dex, self.dex)):
 			return dex.formats.getRuleTable(format, 2, repeals)
 	var ruleTable = PSRuleTable.new()
-	var ruleset = JS.arr_slice(format.ruleset)
-	var _it1 = format.banlist
+	var ruleset = JS.arr_slice(JS.getp(format, "ruleset"))
+	var _it1 = JS.getp(format, "banlist")
 	var _i2 = 0
 	while _i2 < _it1.size():
 		var ban = _it1[_i2]
 		_i2 += 1
 		ruleset.append(("-" + ban))
-	var _it3 = format.restricted
+	var _it3 = JS.getp(format, "restricted")
 	var _i4 = 0
 	while _i4 < _it3.size():
 		var ban_2 = _it3[_i4]
 		_i4 += 1
 		ruleset.append(("*" + ban_2))
-	var _it5 = format.unbanlist
+	var _it5 = JS.getp(format, "unbanlist")
 	var _i6 = 0
 	while _i6 < _it5.size():
 		var ban_3 = _it5[_i6]
 		_i6 += 1
 		ruleset.append(("+" + ban_3))
-	if JS.truthy(format.customRules):
-		JS.push(ruleset, JS.iter(format.customRules))
-	if JS.truthy(format.checkCanLearn):
-		ruleTable.checkCanLearn = [format.checkCanLearn, format.name]
-	if JS.truthy(format.onChooseTeam):
-		ruleTable.onChooseTeam = [format.onChooseTeam, format.name]
+	if JS.truthy(JS.getp(format, "customRules")):
+		JS.push(ruleset, JS.iter(JS.getp(format, "customRules")))
+	if JS.truthy(JS.getp(format, "checkCanLearn")):
+		ruleTable.checkCanLearn = [JS.getp(format, "checkCanLearn"), JS.getp(format, "name")]
+	if JS.truthy(JS.getp(format, "onChooseTeam")):
+		ruleTable.onChooseTeam = [JS.getp(format, "onChooseTeam"), JS.getp(format, "name")]
 	var _f7 = func(rule = null):
 		return self.validateRule(rule, format)
 	var ruleSpecs = JS.map(ruleset, _f7)
@@ -236,7 +236,7 @@ func getRuleTable(format = null, depth = null, repeals = null):
 		return JS.seq(r, "+tag:allpokemon")
 	var skipPokemonBans = JS.filter(ruleSpecs, _f10).size()
 	var hasPokemonBans = false
-	var warnForNoPokemonBans = ((not (not (JS.truthy(skipPokemonBans)))) and (not (JS.truthy(format.customRules))))
+	var warnForNoPokemonBans = ((not (not (JS.truthy(skipPokemonBans)))) and (not (JS.truthy(JS.getp(format, "customRules")))))
 	var _f11 = func(r_2 = null):
 		return JS.seq(r_2, "-tag:allpokemon")
 	skipPokemonBans = skipPokemonBans + JS.filter(ruleSpecs, _f11).size()
@@ -253,7 +253,7 @@ func getRuleTable(format = null, depth = null, repeals = null):
 				var complexBan = JS.arr_slice(ruleSpec_2, 1)
 				ruleTable.addComplexBan(JS.getp(complexBan, 0), JS.getp(complexBan, 1), JS.getp(complexBan, 2), JS.getp(complexBan, 3))
 			else:
-				JS.throw_error(JS.string(("Unrecognized rule spec " + JS.join(ruleSpec_2, ","))))
+				JS.throw_error(JS.error(("Unrecognized rule spec " + JS.join(ruleSpec_2, ",")), "Error"))
 				return null
 			continue
 		var noWarn = ruleSpec_2.begins_with("^")
@@ -262,10 +262,10 @@ func getRuleTable(format = null, depth = null, repeals = null):
 		if ((ruleSpec_2.begins_with("!")) and (not (ruleSpec_2.begins_with("!!")))):
 			var repealDepth = repeals.get_(JS.str_slice(ruleSpec_2, 1))
 			if (repealDepth == null):
-				JS.throw_error(JS.string(("Multiple \"" + ruleSpec_2 + "\" rules in " + format.name)))
+				JS.throw_error(JS.error(("Multiple \"" + ruleSpec_2 + "\" rules in " + JS.getp(format, "name")), "Error"))
 				return null
 			if ((JS.seq(repealDepth, depth)) and (not (noWarn))):
-				JS.throw_error(JS.string(("Rule \"" + ruleSpec_2 + "\" did nothing because \"" + JS.str_slice(ruleSpec_2, 1) + "\" is not in effect")))
+				JS.throw_error(JS.error(("Rule \"" + ruleSpec_2 + "\" did nothing because \"" + JS.str_slice(ruleSpec_2, 1) + "\" is not in effect"), "Error"))
 				return null
 			if JS.seq(repealDepth, (-depth)):
 				repeals.delete(JS.str_slice(ruleSpec_2, 1))
@@ -273,14 +273,14 @@ func getRuleTable(format = null, depth = null, repeals = null):
 		if "+*-".contains(JS.char_at(ruleSpec_2, 0)):
 			if JS.call_method(ruleTable, "has", [ruleSpec_2]):
 				var _t14 = JS.call_method(ruleTable, "get", [ruleSpec_2])
-				JS.throw_error(JS.string(("Rule \"" + ruleSpec_2 + "\" in \"" + format.name + "\" already exists in \"" + (_t14 if (_t14) else format.name) + "\"")))
+				JS.throw_error(JS.error(("Rule \"" + ruleSpec_2 + "\" in \"" + JS.getp(format, "name") + "\" already exists in \"" + (_t14 if (_t14) else JS.getp(format, "name")) + "\""), "Error"))
 				return null
 			if JS.truthy(skipPokemonBans):
 				if (((ruleSpec_2 == "-tag:allpokemon")) or ((ruleSpec_2 == "+tag:allpokemon"))):
 					skipPokemonBans = skipPokemonBans - 1
 				elif self.isPokemonRule(ruleSpec_2):
-					if not (JS.truthy(format.customRules)):
-						JS.throw_error(JS.string(("Rule \"" + ruleSpec_2 + "\" must go after any \"All Pokemon\" rule in " + format.name + " (\"+All Pokemon\" should go in ruleset, not unbanlist)")))
+					if not (JS.truthy(JS.getp(format, "customRules"))):
+						JS.throw_error(JS.error(("Rule \"" + ruleSpec_2 + "\" must go after any \"All Pokemon\" rule in " + JS.getp(format, "name") + " (\"+All Pokemon\" should go in ruleset, not unbanlist)"), "Error"))
 						return null
 					continue
 			var _it15 = JS.iter("+*-")
@@ -296,68 +296,68 @@ func getRuleTable(format = null, depth = null, repeals = null):
 		var value = JS.getp(_t17, 1)
 		var subformat = self.get_(formatid)
 		var repealAndReplace = ruleSpec_2.begins_with("!!")
-		if (null if JS.nullish(repeals) else repeals.has(subformat.id)):
-			repeals.set_(subformat.id, (-JS.num(abs(repeals.get_(subformat.id)))))
+		if (null if JS.nullish(repeals) else repeals.has(JS.getp(subformat, "id"))):
+			repeals.set_(JS.getp(subformat, "id"), (-JS.num(abs(repeals.get_(JS.getp(subformat, "id"))))))
 			continue
-		if subformat.hasValue:
+		if JS.getp(subformat, "hasValue"):
 			if (value == null):
-				JS.throw_error(JS.string(("Rule \"" + ruleSpec_2 + "\" should have a value (like \"" + ruleSpec_2 + " = something\")")))
+				JS.throw_error(JS.error(("Rule \"" + ruleSpec_2 + "\" should have a value (like \"" + ruleSpec_2 + " = something\")"), "Error"))
 				return null
 			if (value == "Current Gen"):
 				value = (JS.string(self.dex.gen))
-			if ((((JS.seq(subformat.id, "pickedteamsize")) or (JS.seq(subformat.id, "evlimit")))) and ((value == "Auto"))):
+			if ((((JS.seq(JS.getp(subformat, "id"), "pickedteamsize")) or (JS.seq(JS.getp(subformat, "id"), "evlimit")))) and ((value == "Auto"))):
 				pass
-			elif ((JS.seq(subformat.hasValue, "integer")) or (JS.seq(subformat.hasValue, "positive-integer"))):
+			elif ((JS.seq(JS.getp(subformat, "hasValue"), "integer")) or (JS.seq(JS.getp(subformat, "hasValue"), "positive-integer"))):
 				var intValue = JS.parse_int(value)
 				if ((JS.is_nan_(intValue)) or ((not JS.seq(value, (JS.string(intValue)))))):
-					JS.throw_error(JS.string(("In rule \"" + ruleSpec_2 + "\", \"" + value + "\" must be an integer number.")))
+					JS.throw_error(JS.error(("In rule \"" + ruleSpec_2 + "\", \"" + value + "\" must be an integer number."), "Error"))
 					return null
-			if JS.seq(subformat.hasValue, "positive-integer"):
+			if JS.seq(JS.getp(subformat, "hasValue"), "positive-integer"):
 				if JS.seq(JS.parse_int(value), 0):
-					JS.throw_error(JS.string(("In rule \"" + ruleSpec_2 + "\", \"" + value + "\" must be positive (to remove it, use the rule \"! " + subformat.name + "\").")))
+					JS.throw_error(JS.error(("In rule \"" + ruleSpec_2 + "\", \"" + value + "\" must be positive (to remove it, use the rule \"! " + JS.getp(subformat, "name") + "\")."), "Error"))
 					return null
 				if (JS.parse_int(value) <= 0):
-					JS.throw_error(JS.string(("In rule \"" + ruleSpec_2 + "\", \"" + value + "\" must be positive.")))
+					JS.throw_error(JS.error(("In rule \"" + ruleSpec_2 + "\", \"" + value + "\" must be positive."), "Error"))
 					return null
-			var oldValue = ruleTable.valueRules.get_(subformat.id)
+			var oldValue = ruleTable.valueRules.get_(JS.getp(subformat, "id"))
 			if JS.seq(oldValue, value):
 				if not (noWarn):
-					JS.throw_error(JS.string(("Rule \"" + ruleSpec_2 + "\" is redundant with existing rule \"" + JS.string(subformat.id) + "=" + value + "\"" + ruleTable.blame(subformat.id) + ".")))
+					JS.throw_error(JS.error(("Rule \"" + ruleSpec_2 + "\" is redundant with existing rule \"" + JS.string(JS.getp(subformat, "id")) + "=" + value + "\"" + ruleTable.blame(JS.getp(subformat, "id")) + "."), "Error"))
 					return null
 			elif repealAndReplace:
 				if (oldValue == null):
-					if ((subformat.mutuallyExclusiveWith) and (ruleTable.valueRules.has(subformat.mutuallyExclusiveWith))):
-						if JS.truthy(self.dex.formats.get_(subformat.mutuallyExclusiveWith).ruleset.size()):
-							JS.throw_error(JS.string("This format does not support \"!!\""))
+					if ((JS.getp(subformat, "mutuallyExclusiveWith")) and (ruleTable.valueRules.has(JS.getp(subformat, "mutuallyExclusiveWith")))):
+						if JS.truthy(JS.getp(self.dex.formats.get_(JS.getp(subformat, "mutuallyExclusiveWith")), "ruleset").size()):
+							JS.throw_error(JS.error("This format does not support \"!!\"", "Error"))
 							return null
-						ruleTable.valueRules.delete(subformat.mutuallyExclusiveWith)
-						JS.call_method(ruleTable, "delete", [subformat.mutuallyExclusiveWith])
+						ruleTable.valueRules.delete(JS.getp(subformat, "mutuallyExclusiveWith"))
+						JS.call_method(ruleTable, "delete", [JS.getp(subformat, "mutuallyExclusiveWith")])
 					else:
-						JS.throw_error(JS.string(("Rule \"" + ruleSpec_2 + "\" is not replacing anything (it should not have \"!!\")")))
+						JS.throw_error(JS.error(("Rule \"" + ruleSpec_2 + "\" is not replacing anything (it should not have \"!!\")"), "Error"))
 						return null
 			else:
 				if (not (oldValue == null)):
-					JS.throw_error(JS.string(("Rule \"" + ruleSpec_2 + "\" conflicts with \"" + JS.string(subformat.id) + "=" + oldValue + "\"" + ruleTable.blame(subformat.id) + " (Use \"!! " + ruleSpec_2 + "\" to override \"" + JS.string(subformat.id) + "=" + oldValue + "\".)")))
+					JS.throw_error(JS.error(("Rule \"" + ruleSpec_2 + "\" conflicts with \"" + JS.string(JS.getp(subformat, "id")) + "=" + oldValue + "\"" + ruleTable.blame(JS.getp(subformat, "id")) + " (Use \"!! " + ruleSpec_2 + "\" to override \"" + JS.string(JS.getp(subformat, "id")) + "=" + oldValue + "\".)"), "Error"))
 					return null
-				if ((subformat.mutuallyExclusiveWith) and (ruleTable.valueRules.has(subformat.mutuallyExclusiveWith))):
-					var oldRule = ("\"" + subformat.mutuallyExclusiveWith + "=" + ruleTable.valueRules.get_(subformat.mutuallyExclusiveWith) + "\"")
-					JS.throw_error(JS.string(("Format can't simultaneously have \"" + ruleSpec_2 + "\" and " + oldRule + ruleTable.blame(subformat.mutuallyExclusiveWith) + " (Use \"!! " + ruleSpec_2 + "\" to override " + oldRule + ".)")))
+				if ((JS.getp(subformat, "mutuallyExclusiveWith")) and (ruleTable.valueRules.has(JS.getp(subformat, "mutuallyExclusiveWith")))):
+					var oldRule = ("\"" + JS.getp(subformat, "mutuallyExclusiveWith") + "=" + ruleTable.valueRules.get_(JS.getp(subformat, "mutuallyExclusiveWith")) + "\"")
+					JS.throw_error(JS.error(("Format can't simultaneously have \"" + ruleSpec_2 + "\" and " + oldRule + ruleTable.blame(JS.getp(subformat, "mutuallyExclusiveWith")) + " (Use \"!! " + ruleSpec_2 + "\" to override " + oldRule + ".)"), "Error"))
 					return null
-			ruleTable.valueRules.set_(subformat.id, value)
+			ruleTable.valueRules.set_(JS.getp(subformat, "id"), value)
 		else:
 			if (not (value == null)):
-				JS.throw_error(JS.string(("Rule \"" + ruleSpec_2 + "\" should not have a value (no equals sign)")))
+				JS.throw_error(JS.error(("Rule \"" + ruleSpec_2 + "\" should not have a value (no equals sign)"), "Error"))
 				return null
 			if repealAndReplace:
-				JS.throw_error(JS.string("\"!!\" is not supported for this rule"))
+				JS.throw_error(JS.error("\"!!\" is not supported for this rule", "Error"))
 				return null
-			if ((((JS.call_method(ruleTable, "has", [subformat.id])) and (not (repealAndReplace)))) and (not (noWarn))):
-				var _t18 = JS.call_method(ruleTable, "get", [subformat.id])
-				JS.throw_error(JS.string(("Rule \"" + ruleSpec_2 + "\" in \"" + format.name + "\" already exists in \"" + (_t18 if (_t18) else format.name) + "\"")))
+			if ((((JS.call_method(ruleTable, "has", [JS.getp(subformat, "id")])) and (not (repealAndReplace)))) and (not (noWarn))):
+				var _t18 = JS.call_method(ruleTable, "get", [JS.getp(subformat, "id")])
+				JS.throw_error(JS.error(("Rule \"" + ruleSpec_2 + "\" in \"" + JS.getp(format, "name") + "\" already exists in \"" + (_t18 if (_t18) else JS.getp(format, "name")) + "\""), "Error"))
 				return null
-		JS.call_method(ruleTable, "set", [subformat.id, ""])
+		JS.call_method(ruleTable, "set", [JS.getp(subformat, "id"), ""])
 		if (depth > 16):
-			JS.throw_error(JS.string(("Excessive ruleTable recursion in " + format.name + ": " + ruleSpec_2 + " of " + JS.join(format.ruleset, ","))))
+			JS.throw_error(JS.error(("Excessive ruleTable recursion in " + JS.getp(format, "name") + ": " + ruleSpec_2 + " of " + JS.join(JS.getp(format, "ruleset"), ",")), "Error"))
 			return null
 		var subRuleTable = self.getRuleTable(subformat, (depth + 1), repeals)
 		var _it19 = JS.iter(subRuleTable)
@@ -377,15 +377,15 @@ func getRuleTable(format = null, depth = null, repeals = null):
 			var oldValue_2 = ruleTable.valueRules.get_(ruleid)
 			if (not (newValue == null)):
 				var subSubFormat = self.get_(ruleid)
-				if ((subSubFormat.mutuallyExclusiveWith) and (ruleTable.valueRules.has(subSubFormat.mutuallyExclusiveWith))):
-					JS.throw_error(JS.string(("Rule \"" + ruleid + "=" + newValue + "\" from " + subformat.name + subRuleTable.blame(ruleid) + " conflicts with \"" + subSubFormat.mutuallyExclusiveWith + "=" + ruleTable.valueRules.get_(subSubFormat.mutuallyExclusiveWith) + "\"" + ruleTable.blame(subSubFormat.mutuallyExclusiveWith) + " (Repeal one with ! before adding another)")))
+				if ((JS.getp(subSubFormat, "mutuallyExclusiveWith")) and (ruleTable.valueRules.has(JS.getp(subSubFormat, "mutuallyExclusiveWith")))):
+					JS.throw_error(JS.error(("Rule \"" + ruleid + "=" + newValue + "\" from " + JS.getp(subformat, "name") + subRuleTable.blame(ruleid) + " conflicts with \"" + JS.getp(subSubFormat, "mutuallyExclusiveWith") + "=" + ruleTable.valueRules.get_(JS.getp(subSubFormat, "mutuallyExclusiveWith")) + "\"" + ruleTable.blame(JS.getp(subSubFormat, "mutuallyExclusiveWith")) + " (Repeal one with ! before adding another)"), "Error"))
 					return null
 				if (not JS.seq(newValue, oldValue_2)):
 					if (not (oldValue_2 == null)):
-						JS.throw_error(JS.string(("Rule \"" + ruleid + "=" + newValue + "\" from " + subformat.name + subRuleTable.blame(ruleid) + " conflicts with \"" + ruleid + "=" + oldValue_2 + "\"" + ruleTable.blame(ruleid) + " (Repeal one with ! before adding another)")))
+						JS.throw_error(JS.error(("Rule \"" + ruleid + "=" + newValue + "\" from " + JS.getp(subformat, "name") + subRuleTable.blame(ruleid) + " conflicts with \"" + ruleid + "=" + oldValue_2 + "\"" + ruleTable.blame(ruleid) + " (Repeal one with ! before adding another)"), "Error"))
 						return null
 					ruleTable.valueRules.set_(ruleid, newValue)
-			JS.call_method(ruleTable, "set", [ruleid, (sourceFormat if (sourceFormat) else subformat.name)])
+			JS.call_method(ruleTable, "set", [ruleid, (sourceFormat if (sourceFormat) else JS.getp(subformat, "name"))])
 		var _it22 = JS.iter(subRuleTable.complexBans.values())
 		var _i23 = 0
 		while _i23 < _it22.size():
@@ -395,7 +395,7 @@ func getRuleTable(format = null, depth = null, repeals = null):
 			var limit = JS.getp(_t24, 2)
 			var bans = JS.getp(_t24, 3)
 			_i23 += 1
-			ruleTable.addComplexBan(subRule, (source if (source) else subformat.name), limit, bans)
+			ruleTable.addComplexBan(subRule, (source if (source) else JS.getp(subformat, "name")), limit, bans)
 		var _it25 = JS.iter(subRuleTable.complexTeamBans.values())
 		var _i26 = 0
 		while _i26 < _it25.size():
@@ -405,23 +405,23 @@ func getRuleTable(format = null, depth = null, repeals = null):
 			var limit_2 = JS.getp(_t27, 2)
 			var bans_2 = JS.getp(_t27, 3)
 			_i26 += 1
-			ruleTable.addComplexTeamBan(subRule_2, (source_2 if (source_2) else subformat.name), limit_2, bans_2)
+			ruleTable.addComplexTeamBan(subRule_2, (source_2 if (source_2) else JS.getp(subformat, "name")), limit_2, bans_2)
 		if JS.truthy(subRuleTable.checkCanLearn):
 			if JS.truthy(ruleTable.checkCanLearn):
-				JS.throw_error(JS.string((("\"" + format.name + "\" has conflicting move validation rules from ") + ("\"" + JS.getp(ruleTable.checkCanLearn, 1) + "\" and \"" + JS.getp(subRuleTable.checkCanLearn, 1) + "\""))))
+				JS.throw_error(JS.error((("\"" + JS.getp(format, "name") + "\" has conflicting move validation rules from ") + ("\"" + JS.getp(ruleTable.checkCanLearn, 1) + "\" and \"" + JS.getp(subRuleTable.checkCanLearn, 1) + "\"")), "Error"))
 				return null
 			ruleTable.checkCanLearn = subRuleTable.checkCanLearn
 		if JS.truthy(subRuleTable.onChooseTeam):
 			if JS.truthy(ruleTable.onChooseTeam):
-				JS.throw_error(JS.string((("\"" + format.name + "\" has conflicting team selection rules from ") + ("\"" + JS.getp(ruleTable.onChooseTeam, 1) + "\" and \"" + JS.getp(subRuleTable.onChooseTeam, 1) + "\""))))
+				JS.throw_error(JS.error((("\"" + JS.getp(format, "name") + "\" has conflicting team selection rules from ") + ("\"" + JS.getp(ruleTable.onChooseTeam, 1) + "\" and \"" + JS.getp(subRuleTable.onChooseTeam, 1) + "\"")), "Error"))
 				return null
 			ruleTable.onChooseTeam = subRuleTable.onChooseTeam
 	if ((not (hasPokemonBans)) and (warnForNoPokemonBans)):
-		JS.throw_error(JS.string("\"+All Pokemon\" rule has no effect (no species are banned by default, and it does not override obtainability rules)"))
+		JS.throw_error(JS.error("\"+All Pokemon\" rule has no effect (no species are banned by default, and it does not override obtainability rules)", "Error"))
 		return null
 	ruleTable.getTagRules()
 	ruleTable.resolveNumbers(format, self.dex)
-	var canMegaEvo = (((((self.dex.gen >= 6)) or (JS.call_method(ruleTable, "has", ["+tag:future"])))) and ((((self.dex.gen <= 7)) or (JS.call_method(ruleTable, "has", ["+tag:past"])))))
+	var canMegaEvo = (((((JS.to_num(self.dex.gen) >= 6)) or (JS.call_method(ruleTable, "has", ["+tag:future"])))) and ((((JS.to_num(self.dex.gen) <= 7)) or (JS.call_method(ruleTable, "has", ["+tag:past"])))))
 	if ((((((JS.call_method(ruleTable, "has", ["obtainableformes"])) and (canMegaEvo))) and (ruleTable.isBannedSpecies(self.dex.species.get_("rayquazamega"))))) and (not (ruleTable.isBannedSpecies(self.dex.species.get_("rayquaza"))))):
 		JS.call_method(ruleTable, "set", ["megarayquazaclause", ""])
 	var _it28 = JS.iter(JS.call_method(ruleTable, "keys", []))
@@ -432,19 +432,19 @@ func getRuleTable(format = null, depth = null, repeals = null):
 		if "+*-!".contains(JS.char_at(rule_2, 0)):
 			continue
 		var subFormat = self.dex.formats.get_(rule_2)
-		if subFormat.exists:
-			var value_2 = (null if JS.nullish(subFormat.onValidateRule) else JS.call_fn(subFormat.onValidateRule, {"format": format, "ruleTable": ruleTable, "dex": self.dex}, [ruleTable.valueRules.get_(rule_2)]))
+		if JS.getp(subFormat, "exists"):
+			var value_2 = (null if JS.nullish(JS.getp(subFormat, "onValidateRule")) else JS.call_fn(JS.getp(subFormat, "onValidateRule"), {"format": format, "ruleTable": ruleTable, "dex": self.dex}, [ruleTable.valueRules.get_(rule_2)]))
 			if (JS.type_of(value_2) == "string"):
-				ruleTable.valueRules.set_(subFormat.id, value_2)
+				ruleTable.valueRules.set_(JS.getp(subFormat, "id"), value_2)
 	if not (JS.truthy(repeals)):
-		format.ruleTable = ruleTable
+		JS.setp(format, "ruleTable", ruleTable)
 	return ruleTable
 
 func validateRule(rule = null, format = null):
 	if format == null:
 		format = JS.NULL
 	if (not JS.seq(rule, rule.strip_edges())):
-		JS.throw_error(JS.string(("Rule \"" + rule + "\" should be trimmed")))
+		JS.throw_error(JS.error(("Rule \"" + rule + "\" should be trimmed"), "Error"))
 		return null
 	var _sw1 = JS.char_at(rule, 0)
 	if JS.seq(_sw1, "-") or JS.seq(_sw1, "*") or JS.seq(_sw1, "+"):
@@ -473,7 +473,7 @@ func validateRule(rule = null, format = null):
 				return ["complexTeamBan", innerRule, "", limit, bans]
 			if (((bans.size() > 1)) or ((limit > 0))):
 				return ["complexBan", innerRule, "", limit, bans]
-			JS.throw_error(JS.string(("Confusing rule " + rule)))
+			JS.throw_error(JS.error(("Confusing rule " + rule), "Error"))
 			return null
 		return (JS.char_at(rule, 0) + self.validateBanRule(JS.str_slice(rule, 1)))
 	else:
@@ -482,8 +482,8 @@ func validateRule(rule = null, format = null):
 		var value = JS.getp(_t4, 1)
 		var id = PSDexDataMod.toID(ruleName)
 		var ruleset = self.dex.formats.get_(id)
-		if not (ruleset.exists):
-			JS.throw_error(JS.string(("Unrecognized rule \"" + rule + "\"")))
+		if not (JS.getp(ruleset, "exists")):
+			JS.throw_error(JS.error(("Unrecognized rule \"" + rule + "\""), "Error"))
 			return null
 		if (JS.type_of(value) == "string"):
 			id = (id + "=" + value.strip_edges())
@@ -575,7 +575,7 @@ func validateBanRule(rule = null):
 				matches.append(("tag:" + JS.string(id)))
 			continue
 		else:
-			JS.throw_error(JS.string("Unrecognized match type."))
+			JS.throw_error(JS.error("Unrecognized match type.", "Error"))
 			return null
 		if JS.call_method(table, "hasOwnProperty", [id]):
 			if (matchType_2 == "pokemon"):
@@ -589,10 +589,10 @@ func validateBanRule(rule = null):
 			if JS.call_method(table, "hasOwnProperty", [id]):
 				matches.append(("pokemon:" + JS.string(id)))
 	if (matches.size() > 1):
-		JS.throw_error(JS.string((("More than one thing matches \"" + rule + "\"; please specify one of: ") + JS.join(matches, ", "))))
+		JS.throw_error(JS.error((("More than one thing matches \"" + rule + "\"; please specify one of: ") + JS.join(matches, ", ")), "Error"))
 		return null
 	if (matches.size() < 1):
-		JS.throw_error(JS.string(("Nothing matches \"" + rule + "\"")))
+		JS.throw_error(JS.error(("Nothing matches \"" + rule + "\""), "Error"))
 		return null
 	return JS.getp(matches, 0)
 

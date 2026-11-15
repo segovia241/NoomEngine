@@ -14,14 +14,14 @@ var species = null
 func _init(data = null, species = null) -> void:
 	if PSObject._skip_init:
 		return
-	self.exists = true
-	self.effectType = "Learnset"
-	self.learnset = (JS.getp(data, "learnset") if JS.truthy(JS.getp(data, "learnset")) else null)
-	self.eventOnly = (not not (JS.truthy(JS.getp(data, "eventOnly"))))
-	self.eventData = (JS.getp(data, "eventData") if JS.truthy(JS.getp(data, "eventData")) else null)
-	self.encounters = (JS.getp(data, "encounters") if JS.truthy(JS.getp(data, "encounters")) else null)
-	self.species = species
-	var eventData = PSUtils.deepClone(self.eventData)
+	JS.setp(self, "exists", true)
+	JS.setp(self, "effectType", "Learnset")
+	JS.setp(self, "learnset", (JS.getp(data, "learnset") if JS.truthy(JS.getp(data, "learnset")) else null))
+	JS.setp(self, "eventOnly", (not not (JS.truthy(JS.getp(data, "eventOnly")))))
+	JS.setp(self, "eventData", (JS.getp(data, "eventData") if JS.truthy(JS.getp(data, "eventData")) else null))
+	JS.setp(self, "encounters", (JS.getp(data, "encounters") if JS.truthy(JS.getp(data, "encounters")) else null))
+	JS.setp(self, "species", species)
+	var eventData = PSUtils.deepClone(JS.getp(self, "eventData"))
 	var update = false
 	if JS.truthy(eventData):
 		var _it1 = JS.iter(eventData)
@@ -33,5 +33,5 @@ func _init(data = null, species = null) -> void:
 				JS.setp(eventInfo, "pokeball", "strangeball")
 				update = true
 	if update:
-		self.eventData = PSUtils.deepFreeze(eventData)
+		JS.setp(self, "eventData", PSUtils.deepFreeze(eventData))
 

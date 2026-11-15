@@ -11,7 +11,7 @@ static var Scripts: Dictionary = {
 
 static func _pokemon_getStat_1(this_, statName = null, unboosted = null, unmodified = null, fastReturn = null):
 	if (statName == "hp"):
-		JS.throw_error(JS.string("Please read `maxhp` directly"))
+		JS.throw_error(JS.error("Please read `maxhp` directly", "Error"))
 		return null
 	var stat = JS.getp(this_.storedStats, statName)
 	if not (unboosted):
@@ -37,9 +37,9 @@ static func _pokemon_getStat_1(this_, statName = null, unboosted = null, unmodif
 	if not (unboosted):
 		if (((((statName == "def")) and (JS.truthy(JS.getp(this_.side.sideConditions, "reflect"))))) or ((((statName == "spd")) and (JS.truthy(JS.getp(this_.side.sideConditions, "lightscreen")))))):
 			stat = stat * 2
-	if ((((((JS.includes(["Cubone", "Marowak"], this_.baseSpecies.name)) and (JS.seq(this_.item, "thickclub")))) and ((statName == "atk")))) or ((((((this_.baseSpecies.name == "Pikachu")) and (JS.seq(this_.item, "lightball")))) and ((statName == "spa"))))):
+	if ((((((JS.includes(["Cubone", "Marowak"], JS.getp(this_.baseSpecies, "name"))) and (JS.seq(this_.item, "thickclub")))) and ((statName == "atk")))) or ((((((JS.getp(this_.baseSpecies, "name") == "Pikachu")) and (JS.seq(this_.item, "lightball")))) and ((statName == "spa"))))):
 		stat = stat * 2
-	elif (((((this_.baseSpecies.name == "Ditto")) and (JS.seq(this_.item, "metalpowder")))) and (JS.includes(["def", "spd"], statName))):
+	elif (((((JS.getp(this_.baseSpecies, "name") == "Ditto")) and (JS.seq(this_.item, "metalpowder")))) and (JS.includes(["def", "spd"], statName))):
 		stat = JS.floor_((stat * 1.5))
 	return stat
 
@@ -53,10 +53,10 @@ static func _pokemon_boostBy_2(this_, boost = null):
 			delta = 0
 			continue
 		JS.setp(this_.boosts, i, JS.getp(this_.boosts, i) + delta)
-		if (JS.getp(this_.boosts, i) > 6):
+		if (JS.to_num(JS.getp(this_.boosts, i)) > 6):
 			delta = delta - (JS.getp(this_.boosts, i) - 6)
 			JS.setp(this_.boosts, i, 6)
-		if (JS.getp(this_.boosts, i) < -6):
+		if (JS.to_num(JS.getp(this_.boosts, i)) < -6):
 			delta = delta - (JS.getp(this_.boosts, i) - (-6))
 			JS.setp(this_.boosts, i, -6)
 	return delta
@@ -143,7 +143,7 @@ static func _actions_tryMoveHit_4(this_, target = null, pokemon = null, move = n
 		if JS.seq(hitResult, false):
 			this_.battle.add("-fail", target)
 		return false
-	if ((JS.getp(move, "ohko")) and ((pokemon.level < target.level))):
+	if ((JS.getp(move, "ohko")) and ((JS.to_num(pokemon.level) < JS.to_num(target.level)))):
 		this_.battle.add("-immune", target, "[ohko]")
 		return false
 	var accuracy = JS.getp(move, "accuracy")
@@ -157,14 +157,14 @@ static func _actions_tryMoveHit_4(this_, target = null, pokemon = null, move = n
 			accuracy = accuracy + (((pokemon.level - target.level)) * 2)
 			accuracy = JS.min_(accuracy, 255)
 		if not (JS.getp(move, "ignoreAccuracy")):
-			if (JS.getp(pokemon.boosts, "accuracy") > 0):
+			if (JS.to_num(JS.getp(pokemon.boosts, "accuracy")) > 0):
 				accuracy = accuracy * JS.getp(positiveBoostTable, JS.getp(pokemon.boosts, "accuracy"))
 			else:
 				accuracy = accuracy * JS.getp(negativeBoostTable, (-JS.getp(pokemon.boosts, "accuracy")))
 		if not (JS.getp(move, "ignoreEvasion")):
-			if (((JS.getp(target.boosts, "evasion") > 0)) and (not (JS.getp(move, "ignorePositiveEvasion")))):
+			if (((JS.to_num(JS.getp(target.boosts, "evasion")) > 0)) and (not (JS.getp(move, "ignorePositiveEvasion")))):
 				accuracy = accuracy * JS.getp(negativeBoostTable, JS.getp(target.boosts, "evasion"))
-			elif (JS.getp(target.boosts, "evasion") < 0):
+			elif (JS.to_num(JS.getp(target.boosts, "evasion")) < 0):
 				accuracy = accuracy * JS.getp(positiveBoostTable, (-JS.getp(target.boosts, "evasion")))
 		accuracy = JS.min_(JS.floor_(accuracy), 255)
 		accuracy = JS.max_(accuracy, 1)
@@ -351,7 +351,7 @@ static func _actions_moveHit_5(this_, target = null, pokemon = null, move = null
 					this_.moveHit(target, pokemon, move, secondary, true, isSelf)
 				elif JS.seq(effectChance, 255):
 					this_.battle.hint("In Gen 2, moves with a 100% secondary effect chance will not trigger in 1/256 uses.")
-	if ((((((((target) and ((target.hp > 0)))) and ((pokemon.hp > 0)))) and (JS.getp(moveData, "forceSwitch")))) and (JS.truthy(this_.battle.canSwitch(target.side)))):
+	if ((((((((target) and ((JS.to_num(target.hp) > 0)))) and ((JS.to_num(pokemon.hp) > 0)))) and (JS.getp(moveData, "forceSwitch")))) and (JS.truthy(this_.battle.canSwitch(target.side)))):
 		hitResult = this_.battle.runEvent("DragOut", target, pokemon, move)
 		if JS.truthy(hitResult):
 			this_.dragIn(target.side, target.position)
@@ -394,7 +394,7 @@ static func _actions_getDamage_6(this_, source = null, target = null, move = nul
 	var isCrit = (JS.getp(move, "willCrit") if (JS.getp(move, "willCrit")) else false)
 	if (JS.type_of(JS.getp(move, "willCrit")) == "undefined"):
 		if JS.truthy(critRatio):
-			isCrit = (this_.battle.random(256) < JS.getp(critMult, critRatio))
+			isCrit = (this_.battle.random(256) < JS.to_num(JS.getp(critMult, critRatio)))
 	if ((isCrit) and (JS.truthy(this_.battle.runEvent("CriticalHit", target, JS.NULL, move)))):
 		JS.setp(target.getMoveHitData(move), "crit", true)
 	if JS.truthy(basePower):
@@ -423,15 +423,15 @@ static func _actions_getDamage_6(this_, source = null, target = null, move = nul
 	if isCrit:
 		if not (suppressMessages):
 			this_.battle.add("-crit", target)
-		if (JS.getp(attacker.boosts, atkType) <= JS.getp(defender.boosts, defType)):
+		if (JS.to_num(JS.getp(attacker.boosts, atkType)) <= JS.to_num(JS.getp(defender.boosts, defType))):
 			unboosted = true
 			noburndrop = true
 	var attack = attacker.getStat(atkType, unboosted, noburndrop)
 	var defense = defender.getStat(defType, unboosted)
 	if JS.truthy(JS.getp(move, "allies")):
-		attack = JS.getp(JS.getp(JS.getp(move, "allies"), 0).species.baseStats, "atk")
+		attack = JS.getp(JS.getp(JS.getp(JS.getp(move, "allies"), 0).species, "baseStats"), "atk")
 		JS.getp(move, "allies").pop_front()
-		defense = JS.getp(defender.species.baseStats, "def")
+		defense = JS.getp(JS.getp(defender.species, "baseStats"), "def")
 	if JS.getp(move, "ignoreOffensive"):
 		this_.battle.debug("Negating (sp)atk boost/penalty.")
 		attack = attacker.getStat(atkType, true, true)

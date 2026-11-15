@@ -17,7 +17,7 @@ func on_update(battle, pokemon = null):
 	var ally = JS.getp(pokemon.allies(), 0)
 	if ((JS.truthy(pokemon.switchFlag)) or (JS.truthy((null if JS.nullish(ally) else ally.switchFlag)))):
 		return null
-	if ((((not (ally)) or ((not (pokemon.baseSpecies.baseSpecies == "Tatsugiri"))))) or ((not (ally.baseSpecies.baseSpecies == "Dondozo")))):
+	if ((((not (ally)) or ((not (JS.getp(pokemon.baseSpecies, "baseSpecies") == "Tatsugiri"))))) or ((not (JS.getp(ally.baseSpecies, "baseSpecies") == "Dondozo")))):
 		if JS.truthy(pokemon.getVolatile("commanding")):
 			pokemon.removeVolatile("commanding")
 		return null

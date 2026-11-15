@@ -15,7 +15,7 @@ func on_update(battle, pokemon = null):
 		pokemon.addVolatile("quarkdrive")
 
 func on_take_item(battle, item = null, source = null):
-	if JS.includes(source.baseSpecies.tags, "Paradox"):
+	if JS.includes(JS.getp(source.baseSpecies, "tags"), "Paradox"):
 		return false
 	return true
 

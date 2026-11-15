@@ -11,7 +11,7 @@ func on_foe_after_boost(battle, boost = null, target = null, source = null, effe
 	var i = null
 	for _k1 in JS.keys(boost):
 		i = _k1
-		if (JS.getp(boost, i) > 0):
+		if (JS.to_num(JS.getp(boost, i)) > 0):
 			JS.setp(boostPlus, i, JS.add(((JS.getp(boostPlus, i) if JS.truthy(JS.getp(boostPlus, i)) else 0)), JS.getp(boost, i)))
 			JS.setp(battle.effectState, "ready", true)
 

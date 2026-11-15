@@ -18,7 +18,7 @@ func condition__on_base_power(battle, basePower = null, attacker = null, defende
 
 func condition__on_field_start(battle, field = null, source = null, effect = null):
 	if ((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Ability"):
-		battle.add("-fieldstart", "move: Grassy Terrain", ("[from] ability: " + effect.name), ("[of] " + JS.string(source)))
+		battle.add("-fieldstart", "move: Grassy Terrain", ("[from] ability: " + JS.getp(effect, "name")), ("[of] " + JS.string(source)))
 	else:
 		battle.add("-fieldstart", "move: Grassy Terrain")
 

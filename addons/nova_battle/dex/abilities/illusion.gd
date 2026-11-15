@@ -5,10 +5,10 @@ extends BattleAbility
 func on_before_switch_in(battle, pokemon = null):
 	pokemon.illusion = JS.NULL
 	var i = (pokemon.side.pokemon.size() - 1)
-	while (i > pokemon.position):
+	while (i > JS.to_num(pokemon.position)):
 		var possibleTarget = JS.getp(pokemon.side.pokemon, i)
 		if not (possibleTarget.fainted):
-			if ((not (pokemon.terastallized)) or (not (JS.includes(["Ogerpon", "Terapagos"], possibleTarget.species.baseSpecies)))):
+			if ((not (pokemon.terastallized)) or (not (JS.includes(["Ogerpon", "Terapagos"], JS.getp(possibleTarget.species, "baseSpecies"))))):
 				pokemon.illusion = possibleTarget
 			break
 		i = i - 1

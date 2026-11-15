@@ -7,7 +7,7 @@ func on_damage(battle, damage = null, target = null, source = null, effect = nul
 
 func on_try_eat_item(battle, item = null):
 	var healingItems = ["aguavberry", "enigmaberry", "figyberry", "iapapaberry", "magoberry", "sitrusberry", "wikiberry", "oranberry", "berryjuice"]
-	if JS.includes(healingItems, item.id):
+	if JS.includes(healingItems, JS.getp(item, "id")):
 		return JS.getp(battle.effectState, "checkedBerserk")
 	return true
 
@@ -19,6 +19,6 @@ func on_after_move_secondary(battle, target = null, source = null, move = null):
 	if not (JS.truthy(lastAttackedBy)):
 		return null
 	var damage = (JS.getp(move, "totalDamage") if ((JS.truthy(JS.getp(move, "multihit"))) and (not (JS.getp(move, "smartTarget")))) else JS.getp(lastAttackedBy, "damage"))
-	if (((target.hp <= JS.div(target.maxhp, 2))) and (((target.hp + damage) > JS.div(target.maxhp, 2)))):
+	if (((JS.to_num(target.hp) <= JS.div(target.maxhp, 2))) and (((target.hp + damage) > JS.div(target.maxhp, 2)))):
 		battle.boost({"spa": 1}, target, target)
 

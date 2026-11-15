@@ -24,7 +24,14 @@ const SIM_FILES = [
 	'sim/dex-data.ts', 'sim/dex-abilities.ts', 'sim/dex-items.ts', 'sim/dex-moves.ts', 'sim/dex-species.ts',
 	'sim/dex-conditions.ts', 'sim/dex-formats.ts', 'sim/dex.ts', 'sim/field.ts', 'sim/side.ts', 'sim/pokemon.ts',
 	'sim/battle-queue.ts', 'sim/battle-actions.ts', 'sim/battle.ts', 'sim/teams.ts',
+	// IA de los bots y generador de equipos aleatorios
+	'sim/tools/random-player-ai.ts', 'data/random-battles/gen9/teams.ts',
+	'data/random-battles/gen8/teams.ts', 'data/random-battles/gen7/teams.ts', 'data/random-battles/gen6/teams.ts',
+	'data/random-battles/gen5/teams.ts', 'data/random-battles/gen4/teams.ts', 'data/random-battles/gen3/teams.ts',
+	'data/random-battles/gen2/teams.ts', 'data/random-battles/gen1/teams.ts',
 ];
+// JSON que se cargan con require(): se copian a addons/nova_battle/data/showdown/<ruta>.
+const REQUIRED_JSON_DIR = path.join(ROOT, 'addons/nova_battle/data/showdown');
 // Tablas de datos: archivo -> carpeta de resources / clase base del script por entrada.
 const DATA_FILES = {
 	'data/moves.ts': { table: 'moves', base: 'BattleMove' },
@@ -55,10 +62,11 @@ for (const mod of MODS) {
 
 // Clases/funciones que se escriben a mano en GDScript (sim/ps_hand/).
 const HAND_WRITTEN = {
-	'PRNG': 'PSPRNG', 'Utils': 'PSUtils',
+	'PRNG': 'PSPRNG', 'Utils': 'PSUtils', 'BattlePlayer': 'PSBattlePlayer',
 };
 // Métodos que se sustituyen por código escrito a mano (overrides/<Clase>.<método>.gd).
 const OVERRIDE_DIR = path.join(__dirname, 'overrides');
+const EFFECT_CLASSES = new Set(['BasicEffect', 'Condition', 'Ability', 'Item', 'DataMove', 'Species', 'Format', 'Nature', 'TypeInfo', 'Learnset']);
 // Clases cuyos métodos pueden sustituir los mods (scripts.ts) o los formatos (format.battle...).
 const OVERRIDABLE = new Set(['Battle', 'Pokemon', 'Side', 'Field', 'BattleActions', 'BattleQueue']);
 // Miembros que no se transpilan (dependencias de Node, I/O...).
@@ -116,7 +124,9 @@ const moduleClassOf = new Map(); // archivo -> nombre del script de módulo
 const moduleMembers = new Map(); // ts.Symbol (top-level no clase) -> "PSModulo.nombre"
 
 function gdModuleName(file) {
-	const base = path.basename(file, '.ts').replace(/(^|[-_.])(\w)/g, (_, a, c) => c.toUpperCase());
+	// sim/teams.ts -> PSTeamsMod; data/random-battles/gen9/teams.ts -> PSRandomBattlesGen9TeamsMod
+	const rel = file.startsWith('sim/') ? path.basename(file, '.ts') : file.replace(/^data\//, '').replace(/\.ts$/, '');
+	const base = rel.replace(/(^|[-_./])(\w)/g, (_, a, c) => c.toUpperCase());
 	return 'PS' + base + 'Mod';
 }
 
@@ -205,6 +215,10 @@ function knownClassMember(type, name) {
 	const tsym = type.getSymbol && type.getSymbol();
 	const rtsym = tsym && resolveSymbol(tsym);
 	if (!rtsym || !classes.has(rtsym)) return null;
+	// Las clases de "efecto" (BasicEffect y derivadas: Condition, Ability, Item, DataMove,
+	// Species, Format...) se intercambian en ejecución más de lo que dicen los tipos
+	// (casts, reglas usadas como condiciones...): acceso dinámico.
+	if (EFFECT_CLASSES.has(classes.get(rtsym).name)) return null;
 	const prop = checker.getPropertyOfType(type, name);
 	if (!prop) return null;
 	for (const d of prop.declarations || []) {
@@ -495,8 +509,9 @@ function expr(ctx, node) {
 	case ts.SyntaxKind.Identifier: return idRef(ctx, node);
 	case ts.SyntaxKind.ArrayLiteralExpression: {
 		if (node.elements.some(ts.isSpreadElement)) {
+			// `[...a]` crea un array NUEVO (JS.iter devuelve el mismo array: hay que copiar)
 			const parts = node.elements.map(e => ts.isSpreadElement(e) ? `JS.iter(${expr(ctx, e.expression)})` : `[${expr(ctx, e)}]`);
-			return `(${parts.join(' + ')})`;
+			return `([] + ${parts.join(' + ')})`;
 		}
 		return `[${node.elements.map(e => e.kind === ts.SyntaxKind.OmittedExpression ? 'null' : expr(ctx, e)).join(', ')}]`;
 	}
@@ -834,7 +849,18 @@ function numOf(ctx, n) {
 function cmpOf(ctx, n) {
 	const t = typeOf(n);
 	const e = expr(ctx, n);
-	if ((isNumberT(t) || isStringT(t)) && !maybeNullish(t)) return e;
+	const k = skipParens(n);
+	if (isStringT(t) && !maybeNullish(t) && !ts.isElementAccessExpression(k)) return e;
+	// Solo es seguro dejarlo nativo si no puede ser undefined en ejecución: literales,
+	// variables locales, llamadas y aritmética (los accesos a índices/propiedades pueden
+	// serlo aunque TypeScript diga `number`; en JS `undefined >= 2` es false).
+	if (isNumberT(t) && !maybeNullish(t)) {
+		if (ts.isNumericLiteral(k) || ts.isCallExpression(k)) return e;
+		if (ts.isPrefixUnaryExpression(k) && ts.isNumericLiteral(k.operand)) return e;
+		if (ts.isIdentifier(k)) return e;
+		if (ts.isBinaryExpression(k) && [ts.SyntaxKind.PlusToken, ts.SyntaxKind.MinusToken, ts.SyntaxKind.AsteriskToken, ts.SyntaxKind.SlashToken, ts.SyntaxKind.PercentToken].includes(k.operatorToken.kind)) return e;
+		if (ts.isPropertyAccessExpression(k) && k.name.text === 'length') return e;
+	}
 	return `JS.to_num(${e})`;
 }
 function truthyOf(ctx, node, e) {
@@ -960,11 +986,12 @@ function newExpr(ctx, node) {
 		const n = callee.text;
 		if (n === 'Map') return `JSMap.new(${args.length ? expr(ctx, args[0]) : ''})`;
 		if (n === 'Set') return `JSSet.new(${args.length ? expr(ctx, args[0]) : ''})`;
-		if (/Error$/.test(n)) return args.length ? `JS.string(${expr(ctx, args[0])})` : '""';
+		if (/Error$/.test(n)) return `JS.error(${args.length ? expr(ctx, args[0]) : '""'}, ${lit(n)})`;
 		if (n === 'Array') return `JS.new_array(${arrList(ctx, args)})`;
 		if (n === 'RegExp') return `JS.regex(${args.map(a => expr(ctx, a)).join(', ')})`;
 		if (HAND_WRITTEN[n]) return `${HAND_WRITTEN[n]}.new(${args.map(a => expr(ctx, a)).join(', ')})`;
 	}
+	if (callee.getText() === 'Utils.Multiset') return `PSMultiset.new(${args.map(a => expr(ctx, a)).join(', ')})`;
 	// Constructor dinámico (p. ej. `new this.Foo(...)`) o clase escrita a mano.
 	const c = expr(ctx, callee);
 	return `${c}.new(${args.map(a => expr(ctx, a)).join(', ')})`;
@@ -1029,6 +1056,17 @@ function callExpr(ctx, node) {
 	if (ts.isIdentifier(callee)) {
 		const n = callee.text;
 		const sym = resolveSymbol(checker.getSymbolAtLocation(callee));
+		if (n === 'require' && args.length === 1) {
+			const a0 = skipParens(args[0]);
+			const dir = path.dirname(path.relative(PS, node.getSourceFile().fileName));
+			if (ts.isStringLiteral(a0) || ts.isNoSubstitutionTemplateLiteral(a0)) {
+				const rel = path.normalize(path.join(dir, a0.text)).replace(/\\/g, '/');
+				if (rel.endsWith('.json')) copyJson(rel);
+				return `JS.require(${lit(rel)})`;
+			}
+			// Ruta calculada: relativa al archivo
+			return `JS.require(JS.resolve_path(${lit(dir)}, ${expr(ctx, a0)}))`;
+		}
 		const builtin = globalFunction(ctx, n, args, sym);
 		if (builtin !== undefined) return builtin;
 		if (sym && moduleMembers.has(sym) && sym.declarations?.some(d => ts.isFunctionDeclaration(d))) {
@@ -1043,6 +1081,13 @@ function callExpr(ctx, node) {
 	const f = hoist(ctx, callee);
 	const res = `JS.invoke(${f}, ${arrList(ctx, args)})`;
 	return optionalCall ? `(null if JS.nullish(${f}) else ${res})` : res;
+}
+
+function copyJson(rel) {
+	const src = path.join(PS, rel);
+	const dst = path.join(REQUIRED_JSON_DIR, rel);
+	fs.mkdirSync(path.dirname(dst), { recursive: true });
+	fs.copyFileSync(src, dst);
 }
 
 function wrapOptional(ctx, node, callee, res) {
@@ -1810,6 +1855,38 @@ function emitFunction(ctx, header, fn, isCtor, superCallFirst, fieldInits) {
 	return [hdr, ...ind(body)];
 }
 
+// Parámetros del constructor más cercano en la cadena de herencia transpilada.
+function ancestorCtorParamCount(info) {
+	let h = info.decl.heritageClauses?.find(x => x.token === ts.SyntaxKind.ExtendsKeyword);
+	while (h) {
+		const sym = resolveSymbol(checker.getSymbolAtLocation(h.types[0].expression));
+		const pinfo = sym && classes.get(sym);
+		if (!pinfo) return 0;
+		const ctor = pinfo.decl.members.find(ts.isConstructorDeclaration);
+		if (ctor) return ctor.parameters.length;
+		h = pinfo.decl.heritageClauses?.find(x => x.token === ts.SyntaxKind.ExtendsKeyword);
+	}
+	return 0;
+}
+
+// Máximo número de parámetros de un método con ese nombre en las clases base transpiladas.
+function ancestorParamCount(info, name) {
+	let max = 0;
+	let h = info.decl.heritageClauses?.find(x => x.token === ts.SyntaxKind.ExtendsKeyword);
+	while (h) {
+		const sym = resolveSymbol(checker.getSymbolAtLocation(h.types[0].expression));
+		const pinfo = sym && classes.get(sym);
+		if (!pinfo) break;
+		for (const mm of pinfo.decl.members) {
+			if (ts.isMethodDeclaration(mm) && mm.name && mm.name.getText() === name) {
+				max = Math.max(max, mm.parameters.filter(p => !(ts.isIdentifier(p.name) && p.name.text === 'this')).length);
+			}
+		}
+		h = pinfo.decl.heritageClauses?.find(x => x.token === ts.SyntaxKind.ExtendsKeyword);
+	}
+	return max;
+}
+
 function emitClass(info) {
 	const decl = info.decl;
 	const lines = [];
@@ -1820,6 +1897,8 @@ function emitClass(info) {
 				const sym = resolveSymbol(checker.getSymbolAtLocation(h.types[0].expression));
 				if (sym && classes.has(sym)) ext = classes.get(sym).gdName;
 				else if (h.types[0].expression.getText() === 'Map') ext = 'JSMap';
+				else if (HAND_WRITTEN[h.types[0].expression.getText()]) ext = HAND_WRITTEN[h.types[0].expression.getText()];
+				else if (h.types[0].expression.getText() === 'Utils.Multiset') ext = 'PSMultiset';
 				else warn(h, 'extends de clase desconocida: ' + h.types[0].getText());
 			}
 		}
@@ -1925,11 +2004,15 @@ function emitClass(info) {
 		lines.push(...emitFunction(ctx, 'func _init(PARAMS) -> void:', ctor, true, true, fieldInits));
 		lines.push('');
 	} else if (fields.some(f => f.init)) {
+		// Constructor implícito de JS: constructor(...args) { super(...args); <campos> }.
+		// En GDScript se repiten los parámetros del constructor del ancestro.
 		const sub = new Ctx({ inClass: info, inConstructor: true });
-		const hasParent = ext !== 'PSObject';
 		const body = fieldInits(sub);
-		lines.push(hasParent ? 'func _init(...args) -> void:' : 'func _init() -> void:');
-		if (hasParent) lines.push(`${IND}super.callv(args) if false else null`);
+		const n = ancestorCtorParamCount(info);
+		const ps = Array.from({ length: n }, (_, i) => `a${i + 1}`);
+		lines.push(`func _init(${ps.map(p => p + ' = null').join(', ')}) -> void:`);
+		lines.push(`${IND}if PSObject._skip_init:`, `${IND}${IND}return`);
+		if (ext !== 'PSObject' && n > 0) lines.push(`${IND}super(${ps.join(', ')})`);
 		lines.push(...ind(body.length ? body : ['pass']), '');
 	}
 	for (const [name, a] of accessors) {
@@ -1946,6 +2029,13 @@ function emitClass(info) {
 		if (ov2) { lines.push(ov2, ''); continue; }
 		const sctx = new Ctx({ inClass: info, isStatic: m.isStatic });
 		const fnLines = emitFunction(sctx, `${m.isStatic ? 'static ' : ''}func ${memberName(m.name)}(PARAMS):`, m.node, false);
+		// GDScript exige que un método sobrescrito acepte al menos los parámetros del padre
+		const own = m.node.parameters.filter(p => !(ts.isIdentifier(p.name) && p.name.text === 'this')).length;
+		const inherited = !m.isStatic ? ancestorParamCount(info, m.name) : 0;
+		if (inherited > own && !fnLines[0].includes('...')) {
+			const extra = Array.from({ length: inherited - own }, (_, i) => `_unused${i + 1} = null`);
+			fnLines[0] = fnLines[0].replace(/\):$/, (own ? ', ' : '') + extra.join(', ') + '):').replace('(, ', '(');
+		}
 		if (OVERRIDABLE.has(info.name) && !m.isStatic) {
 			// Los mods y formatos sustituyen métodos con Object.assign(instancia, scripts): si la
 			// instancia tiene su propia versión, se usa esa (como en JS).
@@ -2187,7 +2277,7 @@ function main() {
 	for (const f of SIM_FILES) {
 		if (only) break;
 		const m = emitModule(f);
-		if (m) writeFile(path.join(OUT_SIM, 'mod_' + path.basename(f, '.ts').replace(/-/g, '_') + '.gd'), m);
+		if (m) writeFile(path.join(OUT_SIM, 'mod_' + (f.startsWith('sim/') ? path.basename(f, '.ts') : f.replace(/^data\//, '').replace(/\.ts$/, '')).replace(/[-/]/g, '_') + '.gd'), m);
 	}
 	let dataCount = 0;
 	if (!only || only.has('data')) {
@@ -2219,6 +2309,25 @@ function main() {
 			const dir = file.startsWith('data/mods/') ? path.join(OUT_SIM, 'mods') : OUT_SIM;
 			writeFile(path.join(dir, snake(cls.slice(2)) + '.gd'), emitModuleData(file, cls));
 		}
+		// PSRequireRegistry: módulos que se pueden pedir con require() en tiempo de ejecución
+		const rq = ['class_name PSRequireRegistry', 'extends RefCounted', '## GENERADO por ts2gd.js: módulos de Showdown disponibles para JS.require().', '',
+			'static func module(path: String) -> Variant:', `${IND}match path:`];
+		const byFile = new Map();
+		for (const info of classes.values()) {
+			if (!info.file.startsWith('data/random-battles/')) continue;
+			if (!byFile.has(info.file)) byFile.set(info.file, []);
+			byFile.get(info.file).push(info);
+		}
+		for (const [file, infos] of byFile) {
+			const sf = program.getSourceFile(path.join(PS, file));
+			const def = sf.statements.find(ts.isExportAssignment);
+			const defName = def ? def.expression.getText() : infos[0].name;
+			const defInfo = infos.find(i => i.name === defName) || infos[0];
+			const entries = [`"default": ${defInfo.gdName}`, ...infos.map(i => `${lit(i.name)}: ${i.gdName}`)];
+			rq.push(`${IND}${IND}${lit(file.replace(/\.ts$/, ''))}: return {${entries.join(', ')}}`);
+		}
+		rq.push(`${IND}return null`);
+		writeFile(path.join(OUT_SIM, 'require_registry.gd'), rq.join('\n') + '\n');
 		// PSModsRegistry: mod -> tipo de dato -> tabla
 		const reg = ['class_name PSModsRegistry', 'extends RefCounted', '## GENERADO por ts2gd.js: tablas de datos de cada mod de Showdown portado.', '',
 			`const MODS: Array = [${MODS.map(m => lit(m)).join(', ')}]`, '', 'static func table(mod: String, data_type: String) -> Variant:', `${IND}match [mod, data_type]:`];

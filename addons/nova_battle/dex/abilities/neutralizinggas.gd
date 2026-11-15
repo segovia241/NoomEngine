@@ -21,8 +21,8 @@ func on_switch_in(battle, pokemon = null):
 		if JS.truthy(JS.getp(target.volatiles, "slowstart")):
 			JS.del(target.volatiles, "slowstart")
 			battle.add("-end", target, "Slow Start", "[silent]")
-		if JS.includes(strongWeathers, target.getAbility().id):
-			battle.singleEvent("End", battle.dex.abilities.get_(target.getAbility().id), target.abilityState, target, pokemon, "neutralizinggas")
+		if JS.includes(strongWeathers, JS.getp(target.getAbility(), "id")):
+			battle.singleEvent("End", battle.dex.abilities.get_(JS.getp(target.getAbility(), "id")), target.abilityState, target, pokemon, "neutralizinggas")
 
 func on_end(battle, source = null):
 	if JS.getp(source, "transformed"):
@@ -46,7 +46,7 @@ func on_end(battle, source = null):
 		var pokemon_2 = _it3[_i4]
 		_i4 += 1
 		if (not JS.seq(pokemon_2, source)):
-			if JS.truthy(JS.getp(pokemon_2.getAbility().flags, "cantsuppress")):
+			if JS.truthy(JS.getp(JS.getp(pokemon_2.getAbility(), "flags"), "cantsuppress")):
 				continue
 			if pokemon_2.hasItem("abilityshield"):
 				continue

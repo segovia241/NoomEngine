@@ -9,5 +9,5 @@ func on_start(battle, pokemon = null):
 		var target = _it1[_i2]
 		_i2 += 1
 		if JS.truthy(target.item):
-			battle.add("-item", target, target.getItem().name, "[from] ability: Frisk", ("[of] " + JS.string(pokemon)))
+			battle.add("-item", target, JS.getp(target.getItem(), "name"), "[from] ability: Frisk", ("[of] " + JS.string(pokemon)))
 

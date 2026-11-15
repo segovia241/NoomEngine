@@ -6,6 +6,6 @@ func on_modify_type(battle, move = null, pokemon = null):
 	if pokemon.ignoringItem():
 		return null
 	var item = pokemon.getItem()
-	if ((((JS.truthy(item.id)) and (item.onPlate))) and (not (item.zMove))):
-		JS.setp(move, "type", item.onPlate)
+	if ((((JS.truthy(JS.getp(item, "id"))) and (JS.getp(item, "onPlate")))) and (not (JS.getp(item, "zMove")))):
+		JS.setp(move, "type", JS.getp(item, "onPlate"))
 

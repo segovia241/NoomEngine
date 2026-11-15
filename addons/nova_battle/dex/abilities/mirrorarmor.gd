@@ -8,7 +8,7 @@ func on_try_boost(battle, boost = null, target = null, source = null, effect = n
 	var b = null
 	for _k1 in JS.keys(boost):
 		b = _k1
-		if (JS.getp(boost, b) < 0):
+		if (JS.to_num(JS.getp(boost, b)) < 0):
 			if JS.seq(JS.getp(target.boosts, b), -6):
 				continue
 			var negativeBoost = {}

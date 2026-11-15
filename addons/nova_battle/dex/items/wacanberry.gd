@@ -3,8 +3,8 @@ extends BattleItem
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_source_modify_damage(battle, damage = null, source = null, target = null, move = null):
-	if (((JS.getp(move, "type") == "Electric")) and ((JS.getp(target.getMoveHitData(move), "typeMod") > 0))):
-		var hitSub = ((((JS.truthy(JS.getp(target.volatiles, "substitute"))) and (not (JS.truthy(JS.getp(JS.getp(move, "flags"), "bypasssub")))))) and (not (((JS.getp(move, "infiltrates")) and ((battle.gen >= 6))))))
+	if (((JS.getp(move, "type") == "Electric")) and ((JS.to_num(JS.getp(target.getMoveHitData(move), "typeMod")) > 0))):
+		var hitSub = ((((JS.truthy(JS.getp(target.volatiles, "substitute"))) and (not (JS.truthy(JS.getp(JS.getp(move, "flags"), "bypasssub")))))) and (not (((JS.getp(move, "infiltrates")) and ((JS.to_num(battle.gen) >= 6))))))
 		if hitSub:
 			return null
 		if target.eatItem():

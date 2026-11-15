@@ -9,9 +9,9 @@ func duration_callback(battle, source = null, effect = null):
 
 func on_field_start(battle, field = null, source = null, effect = null):
 	if ((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Ability"):
-		if (battle.gen <= 5):
+		if (JS.to_num(battle.gen) <= 5):
 			JS.setp(battle.effectState, "duration", 0)
-		battle.add("-weather", "Hail", ("[from] ability: " + effect.name), ("[of] " + JS.string(source)))
+		battle.add("-weather", "Hail", ("[from] ability: " + JS.getp(effect, "name")), ("[of] " + JS.string(source)))
 	else:
 		battle.add("-weather", "Hail")
 

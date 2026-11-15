@@ -13,8 +13,8 @@ func condition__on_switch_in(battle, target = null):
 
 func condition__on_swap(battle, target = null):
 	var _f1 = func(moveSlot = null):
-		return (JS.getp(moveSlot, "pp") < JS.getp(moveSlot, "maxpp"))
-	if ((not (target.fainted)) and ((((((target.hp < target.maxhp)) or (JS.truthy(target.status)))) or (JS.some(target.moveSlots, _f1))))):
+		return (JS.to_num(JS.getp(moveSlot, "pp")) < JS.to_num(JS.getp(moveSlot, "maxpp")))
+	if ((not (target.fainted)) and ((((((JS.to_num(target.hp) < JS.to_num(target.maxhp))) or (JS.truthy(target.status)))) or (JS.some(target.moveSlots, _f1))))):
 		target.heal(target.maxhp)
 		target.clearStatus()
 		var _it2 = target.moveSlots

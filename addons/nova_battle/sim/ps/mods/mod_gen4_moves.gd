@@ -144,7 +144,7 @@ static func _acupressure_onHit_1(battle, target = null):
 	var stat = null
 	for _k1 in JS.keys(target.boosts):
 		stat = _k1
-		if (JS.getp(target.boosts, stat) < 6):
+		if (JS.to_num(JS.getp(target.boosts, stat)) < 6):
 			stats.append(stat)
 	if JS.truthy(stats.size()):
 		var randomStat = battle.sample(stats)
@@ -156,7 +156,7 @@ static func _acupressure_onHit_1(battle, target = null):
 
 static func _aromatherapy_onHit_2(battle, target = null, source = null):
 	battle.add("-cureteam", source, "[from] move: Aromatherapy")
-	var allies = (JS.iter(target.side.pokemon) + JS.iter(((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon) if JS.truthy((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon)) else [])))
+	var allies = ([] + JS.iter(target.side.pokemon) + JS.iter(((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon) if JS.truthy((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon)) else [])))
 	var _it1 = allies
 	var _i2 = 0
 	while _i2 < _it1.size():
@@ -208,14 +208,14 @@ static func _beatup_onModifyAtk_6(battle, atk = null, pokemon = null, defender =
 	if not (JS.call_method(battle.ruleTable, "has", ["beatupnicknamesmod"])):
 		battle.add("-activate", pokemon, "move: Beat Up", ("[of] " + JS.getp(JS.getp(move, "allies"), 0).name))
 	JS.setp(battle.event, "modifier", 1)
-	return JS.getp(battle.dex.species.get_(JS.getp(JS.getp(move, "allies").pop_front().set_, "species")).baseStats, "atk")
+	return JS.getp(JS.getp(battle.dex.species.get_(JS.getp(JS.getp(move, "allies").pop_front().set_, "species")), "baseStats"), "atk")
 
 static func _beatup_onFoeModifyDef_7(battle, def = null, pokemon = null):
 	JS.setp(battle.event, "modifier", 1)
-	return JS.getp(battle.dex.species.get_(JS.getp(pokemon.set_, "species")).baseStats, "def")
+	return JS.getp(JS.getp(battle.dex.species.get_(JS.getp(pokemon.set_, "species")), "baseStats"), "def")
 
 static func _bide_onAfterSetStatus_8(battle, status = null, pokemon = null):
-	if ((JS.seq(status.id, "slp")) or (JS.seq(status.id, "frz"))):
+	if ((JS.seq(JS.getp(status, "id"), "slp")) or (JS.seq(JS.getp(status, "id"), "frz"))):
 		pokemon.removeVolatile("bide")
 
 static func _bide_onBeforeMove_9(battle, pokemon = null, target = null, move = null):
@@ -274,7 +274,7 @@ static func _conversion2_onHit_12(battle, target = null, source = null):
 		_i2 += 1
 		if source.hasType(typeName):
 			continue
-		var typeCheck = JS.getp(battle.dex.types.get_(typeName).damageTaken, attackType)
+		var typeCheck = JS.getp(JS.getp(battle.dex.types.get_(typeName), "damageTaken"), attackType)
 		if ((JS.seq(typeCheck, 2)) or (JS.seq(typeCheck, 3))):
 			possibleTypes.append(typeName)
 	if not (JS.truthy(possibleTypes.size())):
@@ -350,7 +350,7 @@ static func _encore_durationCallback_21(battle):
 
 static func _encore_onStart_22(battle, target = null, source = null):
 	var moveSlot = (target.getMoveData(JS.getp(target.lastMove, "id")) if JS.truthy(target.lastMove) else JS.NULL)
-	if ((((((JS.is_null(target.lastMove)) or (JS.truthy(JS.getp(JS.getp(target.lastMove, "flags"), "failencore"))))) or (not (JS.truthy(moveSlot))))) or ((JS.getp(moveSlot, "pp") <= 0))):
+	if ((((((JS.is_null(target.lastMove)) or (JS.truthy(JS.getp(JS.getp(target.lastMove, "flags"), "failencore"))))) or (not (JS.truthy(moveSlot))))) or ((JS.to_num(JS.getp(moveSlot, "pp")) <= 0))):
 		return false
 	JS.setp(battle.effectState, "move", JS.getp(target.lastMove, "id"))
 	battle.add("-start", target, "Encore")
@@ -358,12 +358,12 @@ static func _encore_onStart_22(battle, target = null, source = null):
 		target.addVolatile("pursuit", target, battle.dex.getActiveMove("pursuit"))
 
 static func _endeavor_onTry_23(battle, pokemon = null, target = null):
-	if (pokemon.hp >= target.hp):
+	if (JS.to_num(pokemon.hp) >= JS.to_num(target.hp)):
 		battle.add("-fail", pokemon)
 		return JS.NULL
 
 static func _endure_onDamage_24(battle, damage = null, target = null, source = null, effect = null):
-	if ((((((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Move")) and (not (JS.truthy((null if JS.nullish(effect) else JS.getp(JS.getp(effect, "flags"), "futuremove"))))))) and ((damage >= target.hp))):
+	if ((((((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Move")) and (not (JS.truthy((null if JS.nullish(effect) else JS.getp(JS.getp(effect, "flags"), "futuremove"))))))) and ((damage >= JS.to_num(target.hp)))):
 		battle.add("-activate", target, "move: Endure")
 		return (target.hp - 1)
 
@@ -396,28 +396,28 @@ static func _fling_onPrepareHit_27(battle, target = null, source = null, move = 
 	var item = source.getItem()
 	if not (JS.truthy(battle.singleEvent("TakeItem", item, source.itemState, source, source, move, item))):
 		return false
-	if not (JS.truthy(item.fling)):
+	if not (JS.truthy(JS.getp(item, "fling"))):
 		return false
-	JS.setp(move, "basePower", JS.getp(item.fling, "basePower"))
+	JS.setp(move, "basePower", JS.getp(JS.getp(item, "fling"), "basePower"))
 	battle.debug(("BP: " + JS.string(JS.getp(move, "basePower"))))
-	if item.isBerry:
+	if JS.getp(item, "isBerry"):
 		var _f1 = func(foe = null):
 			if JS.truthy(battle.singleEvent("Eat", item, source.itemState, foe, source, move)):
 				battle.runEvent("EatItem", foe, source, move, item)
-				if JS.seq(item.id, "leppaberry"):
+				if JS.seq(JS.getp(item, "id"), "leppaberry"):
 					foe.staleness = "external"
-			if JS.truthy(item.onEat):
+			if JS.truthy(JS.getp(item, "onEat")):
 				foe.ateBerry = true
 		JS.setp(move, "onHit", _f1)
-	elif JS.truthy(JS.getp(item.fling, "effect")):
-		JS.setp(move, "onHit", JS.getp(item.fling, "effect"))
+	elif JS.truthy(JS.getp(JS.getp(item, "fling"), "effect")):
+		JS.setp(move, "onHit", JS.getp(JS.getp(item, "fling"), "effect"))
 	else:
 		if not (JS.truthy(JS.getp(move, "secondaries"))):
 			JS.setp(move, "secondaries", [])
-		if JS.getp(item.fling, "status"):
-			JS.getp(move, "secondaries").append({"status": JS.getp(item.fling, "status")})
-		elif JS.getp(item.fling, "volatileStatus"):
-			JS.getp(move, "secondaries").append({"volatileStatus": JS.getp(item.fling, "volatileStatus")})
+		if JS.getp(JS.getp(item, "fling"), "status"):
+			JS.getp(move, "secondaries").append({"status": JS.getp(JS.getp(item, "fling"), "status")})
+		elif JS.getp(JS.getp(item, "fling"), "volatileStatus"):
+			JS.getp(move, "secondaries").append({"volatileStatus": JS.getp(JS.getp(item, "fling"), "volatileStatus")})
 	source.addVolatile("fling")
 
 static func _focuspunch_beforeTurnCallback_28(battle, pokemon = null):
@@ -455,7 +455,7 @@ static func _haze_onHitField_32(battle):
 
 static func _healbell_onHit_33(battle, target = null, source = null):
 	battle.add("-activate", source, "move: Heal Bell")
-	var allies = (JS.iter(target.side.pokemon) + JS.iter(((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon) if JS.truthy((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon)) else [])))
+	var allies = ([] + JS.iter(target.side.pokemon) + JS.iter(((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon) if JS.truthy((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon)) else [])))
 	var _it1 = allies
 	var _i2 = 0
 	while _i2 < _it1.size():
@@ -475,7 +475,7 @@ static func _healingwish_onAfterMove_35(battle, pokemon = null):
 	pokemon.switchFlag = true
 
 static func _healingwish_onEntryHazard_36(battle, target = null):
-	if (target.hp > 0):
+	if (JS.to_num(target.hp) > 0):
 		target.heal(target.maxhp)
 		target.clearStatus()
 		battle.add("-heal", target, target.getHealth, "[from] move: Healing Wish")
@@ -520,7 +520,7 @@ static func _knockoff_onAfterHit_40(battle, target = null, source = null, move =
 	if JS.truthy(battle.runEvent("TakeItem", target, source, move, item)):
 		target.item = ""
 		target.itemKnockedOff = true
-		battle.add("-enditem", target, item.name, "[from] move: Knock Off", ("[of] " + JS.string(source)))
+		battle.add("-enditem", target, JS.getp(item, "name"), "[from] move: Knock Off", ("[of] " + JS.string(source)))
 		if JS.seq(battle.gen, 4):
 			battle.hint("In Gen 4, Knock Off makes the Pokémon unable to obtain a new item.", true)
 
@@ -541,7 +541,7 @@ static func _lunardance_onStart_43(battle, target = null):
 static func _lunardance_onEntryHazard_44(battle, target = null):
 	if (not JS.seq(target.getSlot(), JS.getp(battle.effectState, "sourceSlot"))):
 		return null
-	if (target.hp > 0):
+	if (JS.to_num(target.hp) > 0):
 		target.heal(target.maxhp)
 		target.clearStatus()
 		var _it1 = target.moveSlots
@@ -678,7 +678,7 @@ static func _pursuit_onFoeBeforeSwitchOut_58(battle, pokemon = null):
 	var move = battle.dex.getActiveMove("pursuit")
 	source.deductPP(JS.getp(move, "id"))
 	source.moveUsed(move, pokemon.position)
-	if ((JS.truthy(battle.actions.useMove(move, source, {"target": pokemon, "sourceEffect": JS.getp(battle.effectState, "sourceEffect")}))) and (source.getItem().isChoice)):
+	if ((JS.truthy(battle.actions.useMove(move, source, {"target": pokemon, "sourceEffect": JS.getp(battle.effectState, "sourceEffect")}))) and (JS.getp(source.getItem(), "isChoice"))):
 		source.addVolatile("choicelock")
 
 static func _rapidspin_onHit_59(battle, pokemon = null):
@@ -691,7 +691,7 @@ static func _rapidspin_onHit_59(battle, pokemon = null):
 		var condition = _it1[_i2]
 		_i2 += 1
 		if pokemon.side.removeSideCondition(condition):
-			battle.add("-sideend", pokemon.side, battle.dex.conditions.get_(condition).name, "[from] move: Rapid Spin", ("[of] " + JS.string(pokemon)))
+			battle.add("-sideend", pokemon.side, JS.getp(battle.dex.conditions.get_(condition), "name"), "[from] move: Rapid Spin", ("[of] " + JS.string(pokemon)))
 	if JS.truthy(JS.getp(pokemon.volatiles, "partiallytrapped")):
 		pokemon.removeVolatile("partiallytrapped")
 

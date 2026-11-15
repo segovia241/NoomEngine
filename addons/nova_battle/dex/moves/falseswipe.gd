@@ -3,6 +3,6 @@ extends BattleMove
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_damage(battle, damage = null, target = null, source = null, effect = null):
-	if (damage >= target.hp):
+	if (damage >= JS.to_num(target.hp)):
 		return (target.hp - 1)
 

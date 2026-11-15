@@ -117,7 +117,7 @@ static func _confusion_onBeforeMove_19(battle, pokemon = null, target = null, mo
 	move = {"basePower": 40, "type": "???", "baseMoveType": JS.getp(move, "type"), "category": "Physical", "willCrit": false, "isConfusionSelfHit": true, "noDamageVariance": true, "flags": {}, "selfdestruct": JS.getp(move, "selfdestruct")}
 	var damage = battle.actions.getDamage(pokemon, pokemon, move)
 	if (not (JS.type_of(damage) == "number")):
-		JS.throw_error(JS.string("Confusion damage not dealt"))
+		JS.throw_error(JS.error("Confusion damage not dealt", "Error"))
 		return null
 	battle.directDamage(damage)
 	return false

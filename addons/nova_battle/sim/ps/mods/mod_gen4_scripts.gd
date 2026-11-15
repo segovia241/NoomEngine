@@ -113,7 +113,7 @@ static func _actions_hitStepAccuracy_5(this_, targets = null, pokemon = null, mo
 		var accuracy = JS.getp(move, "accuracy")
 		if JS.getp(move, "ohko"):
 			if not (JS.truthy(target.isSemiInvulnerable())):
-				if (pokemon.level < target.level):
+				if (JS.to_num(pokemon.level) < JS.to_num(target.level)):
 					this_.battle.add("-immune", target, "[ohko]")
 					JS.setp(hitResults, i, false)
 					continue

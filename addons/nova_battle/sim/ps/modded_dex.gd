@@ -105,7 +105,7 @@ func forGen(gen = null):
 func forFormat(format = null):
 	if not (self.modsLoaded):
 		self.includeMods()
-	var mod = self.formats.get_(format).mod
+	var mod = JS.getp(self.formats.get_(format), "mod")
 	return JS.getp(PSDexMod.dexes, (mod if (mod) else PSDexMod.BASE_MOD)).includeData()
 
 func modData(dataType = null, id = null, force = null):
@@ -144,7 +144,7 @@ func getImmunity(source = null, target = null):
 				return false
 		return true
 	var typeData = self.types.get_(targetTyping)
-	if JS.seq((null if JS.nullish(typeData) else JS.getp(typeData.damageTaken, sourceType)), 3):
+	if JS.seq((null if JS.nullish(typeData) else JS.getp(JS.getp(typeData, "damageTaken"), sourceType)), 3):
 		return false
 	return true
 
@@ -165,7 +165,7 @@ func getEffectiveness(source = null, target = null):
 	var typeData = self.types.get_(targetTyping)
 	if not (typeData):
 		return 0
-	var _sw5 = JS.getp(typeData.damageTaken, sourceType)
+	var _sw5 = JS.getp(JS.getp(typeData, "damageTaken"), sourceType)
 	if JS.seq(_sw5, 1):
 		return 1
 	elif JS.seq(_sw5, 2):
@@ -205,7 +205,7 @@ func getHiddenPower(ivs = null):
 	var hpTypes = ["Fighting", "Flying", "Poison", "Ground", "Rock", "Bug", "Ghost", "Steel", "Fire", "Water", "Grass", "Electric", "Psychic", "Ice", "Dragon", "Dark"]
 	var tr_ = Callable(self, "trunc")
 	var stats = {"hp": 31, "atk": 31, "def": 31, "spe": 31, "spa": 31, "spd": 31}
-	if (self.gen <= 2):
+	if (JS.to_num(self.gen) <= 2):
 		var atkDV = JS.invoke(tr_, [JS.div(JS.getp(ivs, "atk"), 2)])
 		var defDV = JS.invoke(tr_, [JS.div(JS.getp(ivs, "def"), 2)])
 		var speDV = JS.invoke(tr_, [JS.div(JS.getp(ivs, "spe"), 2)])
@@ -220,7 +220,7 @@ func getHiddenPower(ivs = null):
 			hpTypeX = hpTypeX + (i * (JS.mod(JS.getp(ivs, s), 2)))
 			hpPowerX = hpPowerX + (i * (JS.mod(JS.invoke(tr_, [JS.div(JS.getp(ivs, s), 2)]), 2)))
 			i = i * 2
-		return {"type": JS.getp(hpTypes, JS.invoke(tr_, [JS.div((hpTypeX * 15), 63)])), "power": ((JS.invoke(tr_, [JS.div((hpPowerX * 40), 63)]) + 30) if ((JS.truthy(self.gen)) and ((self.gen < 6))) else 60)}
+		return {"type": JS.getp(hpTypes, JS.invoke(tr_, [JS.div((hpTypeX * 15), 63)])), "power": ((JS.invoke(tr_, [JS.div((hpPowerX * 40), 63)]) + 30) if ((JS.truthy(self.gen)) and ((JS.to_num(self.gen) < 6))) else 60)}
 
 func trunc(num = null, bits = null):
 	if bits == null:
@@ -242,7 +242,7 @@ func dataSearch(target = null, searchIn = null, isInexact = null):
 		var table = _it1[_i2]
 		_i2 += 1
 		var res = JS.call_method(JS.getp(self, JS.getp(searchObjects, table)), "get", [target])
-		if ((JS.getp(res, "exists")) and ((JS.getp(res, "gen") <= self.gen))):
+		if ((JS.getp(res, "exists")) and ((JS.to_num(JS.getp(res, "gen")) <= JS.to_num(self.gen)))):
 			searchResults.append({"isInexact": isInexact, "searchType": JS.getp(searchTypes, table), "name": JS.getp(res, "name")})
 	if JS.truthy(searchResults.size()):
 		return searchResults
@@ -262,7 +262,7 @@ func dataSearch(target = null, searchIn = null, isInexact = null):
 				var alias = _it5[_i6]
 				_i6 += 1
 				var res_2 = JS.call_method(JS.getp(self, JS.getp(searchObjects, table_2)), "get", [alias])
-				if ((JS.getp(res_2, "exists")) and ((JS.getp(res_2, "gen") <= self.gen))):
+				if ((JS.getp(res_2, "exists")) and ((JS.to_num(JS.getp(res_2, "gen")) <= JS.to_num(self.gen)))):
 					searchResults.append({"isInexact": true, "searchType": JS.getp(searchTypes, table_2), "name": JS.getp(res_2, "name")})
 	if JS.truthy(searchResults.size()):
 		return searchResults
@@ -355,9 +355,9 @@ func resolvePokedexTable(englishTable = null, localizedTable = null):
 		var id_3 = _k6
 		var entry_2 = JS.getp(mergedTable, id_3)
 		var species = self.species.get_(id_3)
-		var baseEntry = JS.getp(mergedTable, JS.invoke(PSDexMod.toID, [species.baseSpecies]))
+		var baseEntry = JS.getp(mergedTable, JS.invoke(PSDexMod.toID, [JS.getp(species, "baseSpecies")]))
 		var _t7 = ((null if JS.nullish(baseEntry) else JS.getp(baseEntry, "name")) if JS.nullish((null if JS.nullish(baseEntry) else JS.getp(baseEntry, "baseSpecies"))) else (null if JS.nullish(baseEntry) else JS.getp(baseEntry, "baseSpecies")))
-		JS.setp(table, id_3, JS.merge([entry_2, {"name": (JS.getp(entry_2, "name") if (JS.getp(entry_2, "name")) else species.name), "baseSpecies": (species.baseSpecies if JS.nullish(_t7) else _t7)}]))
+		JS.setp(table, id_3, JS.merge([entry_2, {"name": (JS.getp(entry_2, "name") if (JS.getp(entry_2, "name")) else JS.getp(species, "name")), "baseSpecies": (JS.getp(species, "baseSpecies") if JS.nullish(_t7) else _t7)}]))
 	return table
 
 func resolveTextTable(englishTable = null, localizedTable = null):
@@ -377,7 +377,7 @@ func resolveTextField(localizedEntry = null, englishEntry = null, field = null):
 		var localizedMod = (null if JS.nullish(localizedEntry) else JS.getp(localizedEntry, self.currentMod))
 		return ((null if JS.nullish(localizedMod) else JS.getp(localizedMod, field)) if ((null if JS.nullish(localizedMod) else JS.getp(localizedMod, field))) else (null if JS.nullish(englishMod) else JS.getp(englishMod, field)))
 	var gen = self.gen
-	while (gen < PSDexMod.Dex.gen):
+	while (gen < JS.to_num(PSDexMod.Dex.gen)):
 		var englishGen = JS.getp(englishEntry, ("gen" + JS.string(gen)))
 		if not ((null if JS.nullish(englishGen) else JS.getp(englishGen, field))):
 			gen = gen + 1
@@ -420,7 +420,7 @@ func loadData():
 	if self.parentMod:
 		parentDex = JS.getp(PSDexMod.dexes, self.parentMod)
 		if ((not (parentDex)) or (JS.seq(parentDex, self))):
-			JS.throw_error(JS.string(("Unable to load " + self.currentMod + ". 'inherit' in scripts.ts should specify a parent mod from which to inherit data, or must be not specified.")))
+			JS.throw_error(JS.error(("Unable to load " + self.currentMod + ". 'inherit' in scripts.ts should specify a parent mod from which to inherit data, or must be not specified."), "Error"))
 			return null
 	if not (parentDex):
 		self.includeFormats()
@@ -436,7 +436,7 @@ func loadData():
 			while _i5 < _it4.size():
 				var format = _it4[_i5]
 				_i5 += 1
-				JS.setp(JS.getp(dataCache, "Rulesets"), format.id, JS.merge([format, {"ruleTable": JS.NULL}]))
+				JS.setp(JS.getp(dataCache, "Rulesets"), JS.getp(format, "id"), JS.merge([format, {"ruleTable": JS.NULL}]))
 	if parentDex:
 		var _it6 = PSDexMod.DATA_TYPES
 		var _i7 = 0
@@ -466,7 +466,7 @@ func loadData():
 					JS.setp(childTypedData, entryId, JS.merge([JS.getp(parentTypedData, entryId), JS.getp(childTypedData, entryId)]))
 	self.gen = JS.getp(JS.getp(dataCache, "Scripts"), "gen")
 	if not (JS.truthy(self.gen)):
-		JS.throw_error(JS.string(("Mod " + self.currentMod + " needs a generation number in scripts.js")))
+		JS.throw_error(JS.error(("Mod " + self.currentMod + " needs a generation number in scripts.js"), "Error"))
 		return null
 	self.dataCache = dataCache
 	if JS.truthy(init):

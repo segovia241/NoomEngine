@@ -3,10 +3,10 @@ extends BattleMove
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_try(battle, source = null):
-	if (source.species.name == "Hoopa-Unbound"):
+	if (JS.getp(source.species, "name") == "Hoopa-Unbound"):
 		return null
 	battle.hint("Only a Pokemon whose form is Hoopa Unbound can use this move.")
-	if (source.species.name == "Hoopa"):
+	if (JS.getp(source.species, "name") == "Hoopa"):
 		battle.attrLastMove("[still]")
 		battle.add("-fail", source, "move: Hyperspace Fury", "[forme]")
 		return JS.NULL

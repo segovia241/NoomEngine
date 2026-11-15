@@ -3,11 +3,11 @@ extends BattleItem
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_base_power(battle, basePower = null, user = null, target = null, move = null):
-	if user.baseSpecies.name.begins_with("Ogerpon-Hearthflame"):
+	if JS.getp(user.baseSpecies, "name").begins_with("Ogerpon-Hearthflame"):
 		return battle.chainModify([4915, 4096])
 
 func on_take_item(battle, item = null, source = null):
-	if (source.baseSpecies.baseSpecies == "Ogerpon"):
+	if (JS.getp(source.baseSpecies, "baseSpecies") == "Ogerpon"):
 		return false
 	return true
 

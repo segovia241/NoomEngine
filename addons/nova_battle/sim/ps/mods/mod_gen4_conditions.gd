@@ -67,7 +67,7 @@ static func _confusion_onBeforeMove_5(battle, pokemon = null):
 		return null
 	var damage = battle.actions.getDamage(pokemon, pokemon, 40)
 	if (not (JS.type_of(damage) == "number")):
-		JS.throw_error(JS.string("Confusion damage not dealt"))
+		JS.throw_error(JS.error("Confusion damage not dealt", "Error"))
 		return null
 	battle.damage(damage, pokemon, pokemon, {"id": "confused", "effectType": "Move", "type": "???"})
 	return false
@@ -102,7 +102,7 @@ static func _arceus_onBeforeSwitchIn_10(battle, pokemon = null):
 static func _arceus_onSwitchIn_11(battle, pokemon = null):
 	if JS.seq(pokemon.ability, "multitype"):
 		var item = pokemon.getItem()
-		var targetForme = ((("Arceus-" + item.onPlate) if (null if JS.nullish(item) else item.onPlate) else "Arceus"))
-		if (not JS.seq(pokemon.species.name, targetForme)):
+		var targetForme = ((("Arceus-" + JS.getp(item, "onPlate")) if (null if JS.nullish(item) else JS.getp(item, "onPlate")) else "Arceus"))
+		if (not JS.seq(JS.getp(pokemon.species, "name"), targetForme)):
 			pokemon.formeChange(targetForme)
 

@@ -28,17 +28,17 @@ func getByID(id = null):
 	var alias = self.dex.getAlias(id)
 	if JS.truthy(alias):
 		nature = self.get_(alias)
-		if nature.exists:
+		if JS.getp(nature, "exists"):
 			self.natureCache.set_(id, nature)
 		return nature
 	if ((JS.truthy(id)) and (JS.call_method(JS.getp(self.dex.data, "Natures"), "hasOwnProperty", [id]))):
 		var natureData = JS.getp(JS.getp(self.dex.data, "Natures"), id)
 		nature = PSNature.new(natureData)
-		if (nature.gen > self.dex.gen):
-			nature.isNonstandard = "Future"
+		if (JS.to_num(JS.getp(nature, "gen")) > JS.to_num(self.dex.gen)):
+			JS.setp(nature, "isNonstandard", "Future")
 	else:
 		nature = PSNature.new({"name": id, "exists": false})
-	if nature.exists:
+	if JS.getp(nature, "exists"):
 		self.natureCache.set_(id, JS.call_fn(self.dex.deepFreeze, self.dex, [nature]))
 	return nature
 

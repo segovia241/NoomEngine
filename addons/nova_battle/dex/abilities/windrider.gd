@@ -14,6 +14,6 @@ func on_try_hit(battle, target = null, source = null, move = null):
 
 func on_side_condition_start(battle, side = null, source = null, sideCondition = null):
 	var pokemon = JS.getp(battle.effectState, "target")
-	if JS.seq(sideCondition.id, "tailwind"):
+	if JS.seq(JS.getp(sideCondition, "id"), "tailwind"):
 		battle.boost({"atk": 1}, pokemon, pokemon)
 

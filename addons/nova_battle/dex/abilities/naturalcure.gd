@@ -19,9 +19,9 @@ func on_check_show(battle, pokemon = null):
 		if curPoke.showCure:
 			continue
 		var species = curPoke.species
-		if not (JS.includes(JS.values(species.abilities), "Natural Cure")):
+		if not (JS.includes(JS.values(JS.getp(species, "abilities")), "Natural Cure")):
 			continue
-		if ((not (JS.getp(species.abilities, "1"))) and (not (JS.getp(species.abilities, "H")))):
+		if ((not (JS.getp(JS.getp(species, "abilities"), "1"))) and (not (JS.getp(JS.getp(species, "abilities"), "H")))):
 			continue
 		if (((not JS.seq(curPoke, pokemon))) and (not (JS.truthy(battle.queue.willSwitch(curPoke))))):
 			continue

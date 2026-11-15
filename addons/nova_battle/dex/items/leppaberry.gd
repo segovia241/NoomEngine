@@ -15,7 +15,7 @@ func on_eat(battle, pokemon = null):
 		return JS.seq(JS.getp(move, "pp"), 0)
 	var _t2 = JS.find(pokemon.moveSlots, _f1)
 	var _f3 = func(move_2 = null):
-		return (JS.getp(move_2, "pp") < JS.getp(move_2, "maxpp"))
+		return (JS.to_num(JS.getp(move_2, "pp")) < JS.to_num(JS.getp(move_2, "maxpp")))
 	var moveSlot = (_t2 if JS.truthy(_t2) else JS.find(pokemon.moveSlots, _f3))
 	if not (JS.truthy(moveSlot)):
 		return null

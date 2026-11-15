@@ -11,7 +11,7 @@ func _init(battle = null) -> void:
 		return
 	self.battle = battle
 	self.list = []
-	var queueScripts = (battle.format.queue if JS.truthy(battle.format.queue) else JS.getp(JS.getp(battle.dex.data, "Scripts"), "queue"))
+	var queueScripts = (JS.getp(battle.format, "queue") if JS.truthy(JS.getp(battle.format, "queue")) else JS.getp(JS.getp(battle.dex.data, "Scripts"), "queue"))
 	if JS.truthy(queueScripts):
 		JS.assign(self, queueScripts)
 
@@ -51,7 +51,7 @@ func resolveAction(action = null, midTurn = null):
 	if midTurn == null:
 		midTurn = false
 	if not (JS.truthy(action)):
-		JS.throw_error(JS.string("Action not passed to resolveAction"))
+		JS.throw_error(JS.error("Action not passed to resolveAction", "Error"))
 		return null
 	if (JS.getp(action, "choice") == "pass"):
 		return []
@@ -67,7 +67,7 @@ func resolveAction(action = null, midTurn = null):
 		else:
 			JS.setp(action, "order", 200)
 			if not (JS.includes(["move", "event"], JS.getp(action, "choice"))):
-				JS.throw_error(JS.string(("Unexpected orderless action " + JS.getp(action, "choice"))))
+				JS.throw_error(JS.error(("Unexpected orderless action " + JS.getp(action, "choice")), "Error"))
 				return null
 	if not (midTurn):
 		if (JS.getp(action, "choice") == "move"):

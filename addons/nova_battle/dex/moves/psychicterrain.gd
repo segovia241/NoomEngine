@@ -8,13 +8,13 @@ func condition__duration_callback(battle, source = null, effect = null):
 	return 5
 
 func condition__on_try_hit(battle, target = null, source = null, effect = null):
-	if ((JS.truthy(effect)) and ((((JS.getp(effect, "priority") <= 0.1)) or ((JS.getp(effect, "target") == "self"))))):
+	if ((JS.truthy(effect)) and ((((JS.to_num(JS.getp(effect, "priority")) <= 0.1)) or ((JS.getp(effect, "target") == "self"))))):
 		return null
 	if ((JS.truthy(target.isSemiInvulnerable())) or (target.isAlly(source))):
 		return null
 	if not (target.isGrounded()):
 		var baseMove = battle.dex.moves.get_(JS.getp(effect, "id"))
-		if (JS.getp(baseMove, "priority") > 0):
+		if (JS.to_num(JS.getp(baseMove, "priority")) > 0):
 			battle.hint("Psychic Terrain doesn't affect airborne Pokémon.")
 		return null
 	battle.add("-activate", target, "move: Psychic Terrain")
@@ -27,7 +27,7 @@ func condition__on_base_power(battle, basePower = null, attacker = null, defende
 
 func condition__on_field_start(battle, field = null, source = null, effect = null):
 	if ((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Ability"):
-		battle.add("-fieldstart", "move: Psychic Terrain", ("[from] ability: " + effect.name), ("[of] " + JS.string(source)))
+		battle.add("-fieldstart", "move: Psychic Terrain", ("[from] ability: " + JS.getp(effect, "name")), ("[of] " + JS.string(source)))
 	else:
 		battle.add("-fieldstart", "move: Psychic Terrain")
 

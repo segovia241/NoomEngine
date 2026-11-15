@@ -26,7 +26,7 @@ func condition__on_try_add_volatile(battle, status = null, target = null, source
 		return null
 	if (((((JS.getp(effect, "effectType") == "Move")) and (JS.getp(effect, "infiltrates")))) and (not (target.isAlly(source)))):
 		return null
-	if ((((JS.seq(status.id, "confusion")) or (JS.seq(status.id, "yawn")))) and ((not JS.seq(target, source)))):
+	if ((((JS.seq(JS.getp(status, "id"), "confusion")) or (JS.seq(JS.getp(status, "id"), "yawn")))) and ((not JS.seq(target, source)))):
 		if (((JS.getp(effect, "effectType") == "Move")) and (not (JS.truthy(JS.getp(effect, "secondaries"))))):
 			battle.add("-activate", target, "move: Safeguard")
 		return JS.NULL

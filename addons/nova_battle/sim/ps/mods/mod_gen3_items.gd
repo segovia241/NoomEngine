@@ -51,15 +51,15 @@ static var Items: Dictionary = {
 }
 
 static func _aguavberry_onResidual_1(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 2)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 2)):
 		pokemon.eatItem()
 
 static func _apicotberry_onResidual_2(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 4)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 4)):
 		pokemon.eatItem()
 
 static func _berryjuice_onResidual_3(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 2)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 2)):
 		if ((JS.truthy(battle.runEvent("TryHeal", pokemon, JS.NULL, battle.effect, 20))) and (pokemon.useItem())):
 			battle.heal(20)
 
@@ -80,11 +80,11 @@ static func _dragonfang_onModifySpA_7(battle, spa = null, user = null, target = 
 		return battle.chainModify(1.1)
 
 static func _figyberry_onResidual_8(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 2)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 2)):
 		pokemon.eatItem()
 
 static func _ganlonberry_onResidual_9(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 4)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 4)):
 		pokemon.eatItem()
 
 static func _hardstone_onModifyAtk_10(battle, atk = null, user = null, target = null, move = null):
@@ -92,7 +92,7 @@ static func _hardstone_onModifyAtk_10(battle, atk = null, user = null, target = 
 		return battle.chainModify(1.1)
 
 static func _iapapaberry_onResidual_11(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 2)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 2)):
 		pokemon.eatItem()
 
 static func _kingsrock_onModifyMove_12(battle, move = null):
@@ -103,7 +103,7 @@ static func _kingsrock_onModifyMove_12(battle, move = null):
 		JS.getp(move, "secondaries").append({"chance": 10, "volatileStatus": "flinch"})
 
 static func _lansatberry_onResidual_13(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 4)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 4)):
 		pokemon.eatItem()
 
 static func _laxincense_onModifyAccuracy_14(battle, accuracy = null):
@@ -113,11 +113,11 @@ static func _laxincense_onModifyAccuracy_14(battle, accuracy = null):
 	return (accuracy * 0.95)
 
 static func _liechiberry_onResidual_15(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 4)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 4)):
 		pokemon.eatItem()
 
 static func _lightball_onModifySpA_16(battle, spa = null, pokemon = null):
-	if (pokemon.species.name == "Pikachu"):
+	if (JS.getp(pokemon.species, "name") == "Pikachu"):
 		return battle.chainModify(2)
 
 static func _magnet_onModifySpA_17(battle, spa = null, user = null, target = null, move = null):
@@ -125,7 +125,7 @@ static func _magnet_onModifySpA_17(battle, spa = null, user = null, target = nul
 		return battle.chainModify(1.1)
 
 static func _magoberry_onResidual_18(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 2)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 2)):
 		pokemon.eatItem()
 
 static func _metalcoat_onModifyAtk_19(battle, atk = null, user = null, target = null, move = null):
@@ -145,11 +145,11 @@ static func _nevermeltice_onModifySpA_22(battle, spa = null, user = null, target
 		return battle.chainModify(1.1)
 
 static func _oranberry_onResidual_23(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 2)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 2)):
 		pokemon.eatItem()
 
 static func _petayaberry_onResidual_24(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 4)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 4)):
 		pokemon.eatItem()
 
 static func _poisonbarb_onModifyAtk_25(battle, atk = null, user = null, target = null, move = null):
@@ -157,7 +157,7 @@ static func _poisonbarb_onModifyAtk_25(battle, atk = null, user = null, target =
 		return battle.chainModify(1.1)
 
 static func _salacberry_onResidual_26(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 4)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 4)):
 		pokemon.eatItem()
 
 static func _seaincense_onModifySpA_27(battle, spa = null, user = null, target = null, move = null):
@@ -177,7 +177,7 @@ static func _silverpowder_onModifyAtk_30(battle, atk = null, user = null, target
 		return battle.chainModify(1.1)
 
 static func _sitrusberry_onResidual_31(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 2)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 2)):
 		pokemon.eatItem()
 
 static func _sitrusberry_onEat_32(battle, pokemon = null):
@@ -192,7 +192,7 @@ static func _spelltag_onModifyAtk_34(battle, atk = null, user = null, target = n
 		return battle.chainModify(1.1)
 
 static func _starfberry_onResidual_35(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 4)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 4)):
 		pokemon.eatItem()
 
 static func _twistedspoon_onModifySpA_36(battle, spa = null, user = null, target = null, move = null):
@@ -200,6 +200,6 @@ static func _twistedspoon_onModifySpA_36(battle, spa = null, user = null, target
 		return battle.chainModify(1.1)
 
 static func _wikiberry_onResidual_37(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 2)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 2)):
 		pokemon.eatItem()
 

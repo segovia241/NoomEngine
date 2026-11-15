@@ -14,7 +14,7 @@ func on_stall_move(battle, pokemon = null):
 	return success
 
 func on_restart(battle):
-	if (JS.to_num(JS.getp(battle.effectState, "counter")) < JS.getp((battle.effect), "counterMax")):
+	if (JS.to_num(JS.getp(battle.effectState, "counter")) < JS.to_num(JS.getp((battle.effect), "counterMax"))):
 		JS.setp(battle.effectState, "counter", JS.to_num(JS.getp(battle.effectState, "counter")) * 3)
 	JS.setp(battle.effectState, "duration", 2)
 

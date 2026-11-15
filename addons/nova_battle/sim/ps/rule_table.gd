@@ -41,14 +41,14 @@ func isBanned(thing = null):
 	return JS.call_method(self, "has", [("-" + thing)])
 
 func isBannedSpecies(species = null, baseSpecies = null):
-	if JS.call_method(self, "has", [("+pokemon:" + JS.string(species.id))]):
+	if JS.call_method(self, "has", [("+pokemon:" + JS.string(JS.getp(species, "id")))]):
 		return false
-	if JS.call_method(self, "has", [("-pokemon:" + JS.string(species.id))]):
+	if JS.call_method(self, "has", [("-pokemon:" + JS.string(JS.getp(species, "id")))]):
 		return true
-	if JS.call_method(self, "has", [("-basepokemon:" + JS.string(PSDexDataMod.toID(species.baseSpecies)))]):
+	if JS.call_method(self, "has", [("-basepokemon:" + JS.string(PSDexDataMod.toID(JS.getp(species, "baseSpecies"))))]):
 		return true
-	if JS.call_method(self, "has", [("+basepokemon:" + JS.string(PSDexDataMod.toID(species.baseSpecies)))]):
-		if ((not (baseSpecies)) or (JS.seq(baseSpecies.isNonstandard, species.isNonstandard))):
+	if JS.call_method(self, "has", [("+basepokemon:" + JS.string(PSDexDataMod.toID(JS.getp(species, "baseSpecies"))))]):
+		if ((not (baseSpecies)) or (JS.seq(JS.getp(baseSpecies, "isNonstandard"), JS.getp(species, "isNonstandard")))):
 			return false
 	var _t1 = JS.call_method(JS.getp(PSTags.Tags, "nonexistent"), "genericFilter", [species])
 	var nonexistentCheck = (self.check("nonexistent") if (_t1) else _t1)
@@ -79,13 +79,13 @@ func isRestricted(thing = null):
 	return JS.call_method(self, "has", [("*" + thing)])
 
 func isRestrictedSpecies(species = null):
-	if JS.call_method(self, "has", [("+pokemon:" + JS.string(species.id))]):
+	if JS.call_method(self, "has", [("+pokemon:" + JS.string(JS.getp(species, "id")))]):
 		return false
-	if JS.call_method(self, "has", [("*pokemon:" + JS.string(species.id))]):
+	if JS.call_method(self, "has", [("*pokemon:" + JS.string(JS.getp(species, "id")))]):
 		return true
-	if JS.call_method(self, "has", [("+basepokemon:" + JS.string(PSDexDataMod.toID(species.baseSpecies)))]):
+	if JS.call_method(self, "has", [("+basepokemon:" + JS.string(PSDexDataMod.toID(JS.getp(species, "baseSpecies"))))]):
 		return false
-	if JS.call_method(self, "has", [("*basepokemon:" + JS.string(PSDexDataMod.toID(species.baseSpecies)))]):
+	if JS.call_method(self, "has", [("*basepokemon:" + JS.string(PSDexDataMod.toID(JS.getp(species, "baseSpecies"))))]):
 		return true
 	var _it1 = self.tagRules
 	var _i2 = 0
@@ -166,15 +166,15 @@ func matchesTagRule(match_ = null, thing = null):
 		return false
 	var _sw8 = JS.getp(match_, 1)
 	if JS.seq(_sw8, "<"):
-		return (value < JS.getp(match_, 2))
+		return (value < JS.to_num(JS.getp(match_, 2)))
 	elif JS.seq(_sw8, "<="):
-		return (value <= JS.getp(match_, 2))
+		return (value <= JS.to_num(JS.getp(match_, 2)))
 	elif JS.seq(_sw8, "="):
 		return JS.seq(value, JS.getp(match_, 2))
 	elif JS.seq(_sw8, ">="):
-		return (value >= JS.getp(match_, 2))
+		return (value >= JS.to_num(JS.getp(match_, 2)))
 	elif JS.seq(_sw8, ">"):
-		return (value > JS.getp(match_, 2))
+		return (value > JS.to_num(JS.getp(match_, 2)))
 
 func describeTagRule(match_ = null):
 	if (JS.type_of(match_) == "string"):
@@ -235,7 +235,7 @@ func addComplexTeamBan(rule = null, source = null, limit = null, bans = null):
 	self.complexTeamBans.set_(ruleId, [rule, source, limit, bans])
 
 func resolveNumbers(format = null, dex = null):
-	var gameTypeMinTeamSize = (3 if JS.includes(["triples", "rotation"], format.gameType) else (2 if (format.gameType == "doubles") else 1))
+	var gameTypeMinTeamSize = (3 if JS.includes(["triples", "rotation"], JS.getp(format, "gameType")) else (2 if (JS.getp(format, "gameType") == "doubles") else 1))
 	var _t1 = JS.to_num(self.valueRules.get_("minteamsize"))
 	self.minTeamSize = (_t1 if JS.truthy(_t1) else 0)
 	var _t2 = JS.to_num(self.valueRules.get_("maxteamsize"))
@@ -261,7 +261,7 @@ func resolveNumbers(format = null, dex = null):
 	if JS.is_nan_(self.evLimit):
 		self.evLimit = JS.NULL
 	if not (JS.truthy(self.minSourceGen)):
-		if (((((dex.gen >= 9)) and (JS.call_method(self, "has", ["obtainable"])))) and (not (JS.call_method(self, "has", ["natdexmod"])))):
+		if (((((JS.to_num(dex.gen) >= 9)) and (JS.call_method(self, "has", ["obtainable"])))) and (not (JS.call_method(self, "has", ["natdexmod"])))):
 			self.minSourceGen = dex.gen
 		else:
 			self.minSourceGen = 1
@@ -285,84 +285,84 @@ func resolveNumbers(format = null, dex = null):
 	if JS.call_method(self, "has", ["timeraccelerate"]):
 		JS.setp(timer, "accelerate", true)
 	if JS.truthy(JS.keys(timer).size()):
-		self.timer = [timer, format.name]
+		self.timer = [timer, JS.getp(format, "name")]
 	if JS.seq(self.valueRules.get_("pickedteamsize"), "Auto"):
-		self.pickedTeamSize = ((4 if JS.includes(["doubles", "rotation"], format.gameType) else (6 if (format.gameType == "triples") else 3)))
+		self.pickedTeamSize = ((4 if JS.includes(["doubles", "rotation"], JS.getp(format, "gameType")) else (6 if (JS.getp(format, "gameType") == "triples") else 3)))
 	if JS.seq(self.valueRules.get_("evlimit"), "Auto"):
-		self.evLimit = (510 if (dex.gen > 2) else JS.NULL)
-		if (format.mod == "gen7letsgo"):
+		self.evLimit = (510 if (JS.to_num(dex.gen) > 2) else JS.NULL)
+		if (JS.getp(format, "mod") == "gen7letsgo"):
 			self.evLimit = (0 if JS.call_method(self, "has", ["lgpenormalrules"]) else JS.NULL)
-		if format.mod.begins_with("champions"):
+		if JS.getp(format, "mod").begins_with("champions"):
 			self.evLimit = 66
-	if (self.maxTeamSize > 24):
-		JS.throw_error(JS.string(("Max team size " + JS.string(self.maxTeamSize) + self.blame("maxteamsize") + " is unsupported (we only support up to 24).")))
+	if (JS.to_num(self.maxTeamSize) > 24):
+		JS.throw_error(JS.error(("Max team size " + JS.string(self.maxTeamSize) + self.blame("maxteamsize") + " is unsupported (we only support up to 24)."), "Error"))
 		return null
-	if (self.maxLevel > 99999):
-		JS.throw_error(JS.string(("Max level " + JS.string(self.maxLevel) + self.blame("maxlevel") + " is unsupported (we only support up to 99999)")))
+	if (JS.to_num(self.maxLevel) > 99999):
+		JS.throw_error(JS.error(("Max level " + JS.string(self.maxLevel) + self.blame("maxlevel") + " is unsupported (we only support up to 99999)"), "Error"))
 		return null
-	if (self.maxMoveCount > 24):
-		JS.throw_error(JS.string(("Max move count " + JS.string(self.maxMoveCount) + self.blame("maxmovecount") + " is unsupported (we only support up to 24)")))
+	if (JS.to_num(self.maxMoveCount) > 24):
+		JS.throw_error(JS.error(("Max move count " + JS.string(self.maxMoveCount) + self.blame("maxmovecount") + " is unsupported (we only support up to 24)"), "Error"))
 		return null
 	if not (JS.truthy(self.defaultLevel)):
 		var maxTeamSize = (self.pickedTeamSize if JS.truthy(self.pickedTeamSize) else self.maxTeamSize)
-		if ((((JS.truthy(self.maxTotalLevel)) and ((self.maxLevel > 100)))) and (((self.maxLevel * maxTeamSize) > self.maxTotalLevel))):
+		if ((((JS.truthy(self.maxTotalLevel)) and ((JS.to_num(self.maxLevel) > 100)))) and (((self.maxLevel * maxTeamSize) > JS.to_num(self.maxTotalLevel)))):
 			self.defaultLevel = 100
 		else:
 			self.defaultLevel = self.maxLevel
-	if ((JS.truthy(self.minTeamSize)) and ((self.minTeamSize < gameTypeMinTeamSize))):
-		JS.throw_error(JS.string(("Min team size " + JS.string(self.minTeamSize) + self.blame("minteamsize") + " must be at least " + JS.string(gameTypeMinTeamSize) + " for a " + format.gameType + " game.")))
+	if ((JS.truthy(self.minTeamSize)) and ((JS.to_num(self.minTeamSize) < gameTypeMinTeamSize))):
+		JS.throw_error(JS.error(("Min team size " + JS.string(self.minTeamSize) + self.blame("minteamsize") + " must be at least " + JS.string(gameTypeMinTeamSize) + " for a " + JS.getp(format, "gameType") + " game."), "Error"))
 		return null
-	if ((JS.truthy(self.pickedTeamSize)) and ((self.pickedTeamSize < gameTypeMinTeamSize))):
-		JS.throw_error(JS.string(("Chosen team size " + JS.string(self.pickedTeamSize) + self.blame("pickedteamsize") + " must be at least " + JS.string(gameTypeMinTeamSize) + " for a " + format.gameType + " game.")))
+	if ((JS.truthy(self.pickedTeamSize)) and ((JS.to_num(self.pickedTeamSize) < gameTypeMinTeamSize))):
+		JS.throw_error(JS.error(("Chosen team size " + JS.string(self.pickedTeamSize) + self.blame("pickedteamsize") + " must be at least " + JS.string(gameTypeMinTeamSize) + " for a " + JS.getp(format, "gameType") + " game."), "Error"))
 		return null
-	if ((((JS.truthy(self.minTeamSize)) and (JS.truthy(self.pickedTeamSize)))) and ((self.minTeamSize < self.pickedTeamSize))):
-		JS.throw_error(JS.string(("Min team size " + JS.string(self.minTeamSize) + self.blame("minteamsize") + " is lower than chosen team size " + JS.string(self.pickedTeamSize) + self.blame("pickedteamsize") + ".")))
+	if ((((JS.truthy(self.minTeamSize)) and (JS.truthy(self.pickedTeamSize)))) and ((JS.to_num(self.minTeamSize) < JS.to_num(self.pickedTeamSize)))):
+		JS.throw_error(JS.error(("Min team size " + JS.string(self.minTeamSize) + self.blame("minteamsize") + " is lower than chosen team size " + JS.string(self.pickedTeamSize) + self.blame("pickedteamsize") + "."), "Error"))
 		return null
 	if not (JS.truthy(self.minTeamSize)):
 		self.minTeamSize = JS.max_(gameTypeMinTeamSize, (self.pickedTeamSize if JS.truthy(self.pickedTeamSize) else 0))
-	if (self.maxTeamSize < gameTypeMinTeamSize):
-		JS.throw_error(JS.string(("Max team size " + JS.string(self.maxTeamSize) + self.blame("maxteamsize") + " must be at least " + JS.string(gameTypeMinTeamSize) + " for a " + format.gameType + " game.")))
+	if (JS.to_num(self.maxTeamSize) < gameTypeMinTeamSize):
+		JS.throw_error(JS.error(("Max team size " + JS.string(self.maxTeamSize) + self.blame("maxteamsize") + " must be at least " + JS.string(gameTypeMinTeamSize) + " for a " + JS.getp(format, "gameType") + " game."), "Error"))
 		return null
-	if (self.maxTeamSize < self.minTeamSize):
-		JS.throw_error(JS.string(("Max team size " + JS.string(self.maxTeamSize) + self.blame("maxteamsize") + " must be at least min team size " + JS.string(self.minTeamSize) + self.blame("minteamsize") + ".")))
+	if (JS.to_num(self.maxTeamSize) < JS.to_num(self.minTeamSize)):
+		JS.throw_error(JS.error(("Max team size " + JS.string(self.maxTeamSize) + self.blame("maxteamsize") + " must be at least min team size " + JS.string(self.minTeamSize) + self.blame("minteamsize") + "."), "Error"))
 		return null
-	if (self.minLevel > self.maxLevel):
-		JS.throw_error(JS.string(("Min level " + JS.string(self.minLevel) + self.blame("minlevel") + " should not be above max level " + JS.string(self.maxLevel) + self.blame("maxlevel") + ".")))
+	if (JS.to_num(self.minLevel) > JS.to_num(self.maxLevel)):
+		JS.throw_error(JS.error(("Min level " + JS.string(self.minLevel) + self.blame("minlevel") + " should not be above max level " + JS.string(self.maxLevel) + self.blame("maxlevel") + "."), "Error"))
 		return null
-	if (self.defaultLevel > self.maxLevel):
-		JS.throw_error(JS.string(("Default level " + JS.string(self.defaultLevel) + self.blame("defaultlevel") + " should not be above max level " + JS.string(self.maxLevel) + self.blame("maxlevel") + ".")))
+	if (JS.to_num(self.defaultLevel) > JS.to_num(self.maxLevel)):
+		JS.throw_error(JS.error(("Default level " + JS.string(self.defaultLevel) + self.blame("defaultlevel") + " should not be above max level " + JS.string(self.maxLevel) + self.blame("maxlevel") + "."), "Error"))
 		return null
-	if (self.defaultLevel < self.minLevel):
-		JS.throw_error(JS.string(("Default level " + JS.string(self.defaultLevel) + self.blame("defaultlevel") + " should not be below min level " + JS.string(self.minLevel) + self.blame("minlevel") + ".")))
+	if (JS.to_num(self.defaultLevel) < JS.to_num(self.minLevel)):
+		JS.throw_error(JS.error(("Default level " + JS.string(self.defaultLevel) + self.blame("defaultlevel") + " should not be below min level " + JS.string(self.minLevel) + self.blame("minlevel") + "."), "Error"))
 		return null
-	if ((JS.truthy(self.adjustLevelDown)) and ((self.adjustLevelDown >= self.maxLevel))):
-		JS.throw_error(JS.string(("Adjust Level Down " + JS.string(self.adjustLevelDown) + self.blame("adjustleveldown") + " will have no effect because it's not below max level " + JS.string(self.maxLevel) + self.blame("maxlevel") + ".")))
+	if ((JS.truthy(self.adjustLevelDown)) and ((JS.to_num(self.adjustLevelDown) >= JS.to_num(self.maxLevel)))):
+		JS.throw_error(JS.error(("Adjust Level Down " + JS.string(self.adjustLevelDown) + self.blame("adjustleveldown") + " will have no effect because it's not below max level " + JS.string(self.maxLevel) + self.blame("maxlevel") + "."), "Error"))
 		return null
 	if ((JS.truthy(self.adjustLevel)) and (self.valueRules.has("minlevel"))):
-		JS.throw_error(JS.string(("Min Level " + JS.string(self.minLevel) + self.blame("minlevel") + " will have no effect because you're using Adjust Level " + JS.string(self.adjustLevel) + self.blame("adjustlevel") + ".")))
+		JS.throw_error(JS.error(("Min Level " + JS.string(self.minLevel) + self.blame("minlevel") + " will have no effect because you're using Adjust Level " + JS.string(self.adjustLevel) + self.blame("adjustlevel") + "."), "Error"))
 		return null
-	if ((JS.truthy(self.evLimit)) and ((self.evLimit >= 1512))):
-		JS.throw_error(JS.string(("EV Limit " + JS.string(self.evLimit) + self.blame("evlimit") + " will have no effect because it's not lower than 1512, the maximum possible combination of 252 EVs in every stat (if you currently have an EV limit, use \"! EV Limit\" to remove the limit).")))
+	if ((JS.truthy(self.evLimit)) and ((JS.to_num(self.evLimit) >= 1512))):
+		JS.throw_error(JS.error(("EV Limit " + JS.string(self.evLimit) + self.blame("evlimit") + " will have no effect because it's not lower than 1512, the maximum possible combination of 252 EVs in every stat (if you currently have an EV limit, use \"! EV Limit\" to remove the limit)."), "Error"))
 		return null
-	if ((JS.truthy(self.evLimit)) and ((self.evLimit < 0))):
-		JS.throw_error(JS.string(("EV Limit " + JS.string(self.evLimit) + self.blame("evlimit") + " can't be less than 0 (you might have meant: \"! EV Limit\" to remove the limit, or \"EV Limit = 0\" to ban EVs).")))
+	if ((JS.truthy(self.evLimit)) and ((JS.to_num(self.evLimit) < 0))):
+		JS.throw_error(JS.error(("EV Limit " + JS.string(self.evLimit) + self.blame("evlimit") + " can't be less than 0 (you might have meant: \"! EV Limit\" to remove the limit, or \"EV Limit = 0\" to ban EVs)."), "Error"))
 		return null
-	if (((not (JS.getp(timer, "starting") == null))) and ((((JS.getp(timer, "starting") < 10)) or ((JS.getp(timer, "starting") > 1200))))):
-		JS.throw_error(JS.string(("Timer starting value " + JS.string(JS.getp(timer, "starting")) + self.blame("timerstarting") + " must be between 10 and 1200 seconds.")))
+	if (((not (JS.getp(timer, "starting") == null))) and ((((JS.to_num(JS.getp(timer, "starting")) < 10)) or ((JS.to_num(JS.getp(timer, "starting")) > 1200))))):
+		JS.throw_error(JS.error(("Timer starting value " + JS.string(JS.getp(timer, "starting")) + self.blame("timerstarting") + " must be between 10 and 1200 seconds."), "Error"))
 		return null
-	if ((JS.truthy(JS.getp(timer, "grace"))) and ((JS.getp(timer, "grace") > 300))):
-		JS.throw_error(JS.string(("Timer grace value " + JS.string(JS.getp(timer, "grace")) + self.blame("timergrace") + " must be at most 300 seconds.")))
+	if ((JS.truthy(JS.getp(timer, "grace"))) and ((JS.to_num(JS.getp(timer, "grace")) > 300))):
+		JS.throw_error(JS.error(("Timer grace value " + JS.string(JS.getp(timer, "grace")) + self.blame("timergrace") + " must be at most 300 seconds."), "Error"))
 		return null
-	if ((JS.truthy(JS.getp(timer, "addPerTurn"))) and ((JS.getp(timer, "addPerTurn") > 30))):
-		JS.throw_error(JS.string(("Timer add per turn value " + JS.string(JS.getp(timer, "addPerTurn")) + self.blame("timeraddperturn") + " must be at most 30 seconds.")))
+	if ((JS.truthy(JS.getp(timer, "addPerTurn"))) and ((JS.to_num(JS.getp(timer, "addPerTurn")) > 30))):
+		JS.throw_error(JS.error(("Timer add per turn value " + JS.string(JS.getp(timer, "addPerTurn")) + self.blame("timeraddperturn") + " must be at most 30 seconds."), "Error"))
 		return null
-	if (((not (JS.getp(timer, "maxPerTurn") == null))) and ((((JS.getp(timer, "maxPerTurn") < 10)) or ((JS.getp(timer, "maxPerTurn") > 1200))))):
-		JS.throw_error(JS.string(("Timer max per turn value " + JS.string(JS.getp(timer, "maxPerTurn")) + self.blame("timermaxperturn") + " must be between 10 and 1200 seconds.")))
+	if (((not (JS.getp(timer, "maxPerTurn") == null))) and ((((JS.to_num(JS.getp(timer, "maxPerTurn")) < 10)) or ((JS.to_num(JS.getp(timer, "maxPerTurn")) > 1200))))):
+		JS.throw_error(JS.error(("Timer max per turn value " + JS.string(JS.getp(timer, "maxPerTurn")) + self.blame("timermaxperturn") + " must be between 10 and 1200 seconds."), "Error"))
 		return null
-	if (((not (JS.getp(timer, "maxFirstTurn") == null))) and ((((JS.getp(timer, "maxFirstTurn") < 10)) or ((JS.getp(timer, "maxFirstTurn") > 1200))))):
-		JS.throw_error(JS.string(("Timer max first turn value " + JS.string(JS.getp(timer, "maxFirstTurn")) + self.blame("timermaxfirstturn") + " must be between 10 and 1200 seconds.")))
+	if (((not (JS.getp(timer, "maxFirstTurn") == null))) and ((((JS.to_num(JS.getp(timer, "maxFirstTurn")) < 10)) or ((JS.to_num(JS.getp(timer, "maxFirstTurn")) > 1200))))):
+		JS.throw_error(JS.error(("Timer max first turn value " + JS.string(JS.getp(timer, "maxFirstTurn")) + self.blame("timermaxfirstturn") + " must be between 10 and 1200 seconds."), "Error"))
 		return null
 
 func hasComplexBans():
-	return (((self.complexBans.size > 0)) or ((self.complexTeamBans.size > 0)))
+	return (((JS.to_num(self.complexBans.size) > 0)) or ((JS.to_num(self.complexTeamBans.size) > 0)))
 

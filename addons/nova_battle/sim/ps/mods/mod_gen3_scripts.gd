@@ -297,7 +297,7 @@ static func _actions_tryMoveHit_6(this_, target = null, pokemon = null, move = n
 	if JS.getp(move, "ohko"):
 		if not (JS.truthy(target.isSemiInvulnerable())):
 			accuracy = 30
-			if (((pokemon.level >= target.level)) and (((JS.seq(JS.getp(move, "ohko"), true)) or (not (target.hasType(JS.getp(move, "ohko"))))))):
+			if (((JS.to_num(pokemon.level) >= JS.to_num(target.level))) and (((JS.seq(JS.getp(move, "ohko"), true)) or (not (target.hasType(JS.getp(move, "ohko"))))))):
 				accuracy = accuracy + ((pokemon.level - target.level))
 			else:
 				this_.battle.add("-immune", target, "[ohko]")

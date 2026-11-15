@@ -10,7 +10,7 @@ func on_residual(battle, pokemon = null):
 		statPlus = _k1
 		if (((statPlus == "accuracy")) or ((statPlus == "evasion"))):
 			continue
-		if (JS.getp(pokemon.boosts, statPlus) < 6):
+		if (JS.to_num(JS.getp(pokemon.boosts, statPlus)) < 6):
 			stats.append(statPlus)
 	var randomStat = (battle.sample(stats) if JS.truthy(stats.size()) else null)
 	if randomStat:
@@ -21,7 +21,7 @@ func on_residual(battle, pokemon = null):
 		statMinus = _k2
 		if (((statMinus == "accuracy")) or ((statMinus == "evasion"))):
 			continue
-		if (((JS.getp(pokemon.boosts, statMinus) > -6)) and ((not JS.seq(statMinus, randomStat)))):
+		if (((JS.to_num(JS.getp(pokemon.boosts, statMinus)) > -6)) and ((not JS.seq(statMinus, randomStat)))):
 			stats.append(statMinus)
 	randomStat = (battle.sample(stats) if JS.truthy(stats.size()) else null)
 	if randomStat:

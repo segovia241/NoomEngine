@@ -4,10 +4,10 @@ extends BattleCondition
 
 func on_start(battle, target = null, source = null, sourceEffect = null):
 	if ((null if JS.nullish(sourceEffect) else JS.getp(sourceEffect, "effectType")) == "Ability"):
-		battle.add("-status", target, "frz", ("[from] ability: " + sourceEffect.name), ("[of] " + JS.string(source)))
+		battle.add("-status", target, "frz", ("[from] ability: " + JS.getp(sourceEffect, "name")), ("[of] " + JS.string(source)))
 	else:
 		battle.add("-status", target, "frz")
-	if (((target.species.name == "Shaymin-Sky")) and ((target.baseSpecies.baseSpecies == "Shaymin"))):
+	if (((JS.getp(target.species, "name") == "Shaymin-Sky")) and ((JS.getp(target.baseSpecies, "baseSpecies") == "Shaymin"))):
 		target.formeChange("Shaymin", battle.effect, true)
 
 func on_before_move(battle, pokemon = null, target = null, move = null):

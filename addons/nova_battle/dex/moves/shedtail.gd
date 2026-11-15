@@ -9,7 +9,7 @@ func on_try_hit(battle, source = null):
 	if JS.truthy(JS.getp(source.volatiles, "substitute")):
 		battle.add("-fail", source, "move: Shed Tail")
 		return battle.NOT_FAIL
-	if (source.hp <= JS.ceil_(JS.div(source.maxhp, 2))):
+	if (JS.to_num(source.hp) <= JS.ceil_(JS.div(source.maxhp, 2))):
 		battle.add("-fail", source, "move: Shed Tail", "[weak]")
 		return battle.NOT_FAIL
 

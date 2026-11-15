@@ -7,7 +7,7 @@ func on_start(battle, source = null):
 
 func on_any_set_weather(battle, target = null, source = null, weather = null):
 	var strongWeathers = ["desolateland", "primordialsea", "deltastream"]
-	if ((JS.seq(battle.field.getWeather().id, "desolateland")) and (not (JS.includes(strongWeathers, weather.id)))):
+	if ((JS.seq(JS.getp(battle.field.getWeather(), "id"), "desolateland")) and (not (JS.includes(strongWeathers, JS.getp(weather, "id"))))):
 		return false
 
 func on_end(battle, pokemon = null):

@@ -7,7 +7,7 @@ func on_try_immunity(battle, target = null):
 		return false
 
 func on_try_hit(battle, target = null):
-	if JS.truthy(JS.getp(target.getAbility().flags, "cantsuppress")):
+	if JS.truthy(JS.getp(JS.getp(target.getAbility(), "flags"), "cantsuppress")):
 		return false
 
 func on_hit(battle, target = null, source = null):

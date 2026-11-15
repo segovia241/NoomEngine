@@ -8,38 +8,38 @@ func on_prepare_hit(battle, target = null, source = null, move = null):
 	var item = source.getItem()
 	if not (JS.truthy(battle.singleEvent("TakeItem", item, source.itemState, source, source, move, item))):
 		return false
-	if not (JS.truthy(item.fling)):
+	if not (JS.truthy(JS.getp(item, "fling"))):
 		return false
-	JS.setp(move, "basePower", JS.getp(item.fling, "basePower"))
+	JS.setp(move, "basePower", JS.getp(JS.getp(item, "fling"), "basePower"))
 	battle.debug(("BP: " + JS.string(JS.getp(move, "basePower"))))
-	if item.isBerry:
+	if JS.getp(item, "isBerry"):
 		if source.hasAbility("cudchew"):
 			battle.singleEvent("EatItem", source.getAbility(), source.abilityState, source, source, move, item)
 		var _f1 = func(foe = null):
 			if JS.truthy(battle.singleEvent("Eat", item, source.itemState, foe, source, move)):
 				battle.runEvent("EatItem", foe, source, move, item)
-				if JS.seq(item.id, "leppaberry"):
+				if JS.seq(JS.getp(item, "id"), "leppaberry"):
 					foe.staleness = "external"
-			if JS.truthy(item.onEat):
+			if JS.truthy(JS.getp(item, "onEat")):
 				foe.ateBerry = true
 		JS.setp(move, "onHit", _f1)
-	elif JS.truthy(JS.getp(item.fling, "effect")):
-		JS.setp(move, "onHit", JS.getp(item.fling, "effect"))
+	elif JS.truthy(JS.getp(JS.getp(item, "fling"), "effect")):
+		JS.setp(move, "onHit", JS.getp(JS.getp(item, "fling"), "effect"))
 	else:
 		if not (JS.truthy(JS.getp(move, "secondaries"))):
 			JS.setp(move, "secondaries", [])
-		if JS.getp(item.fling, "status"):
-			JS.getp(move, "secondaries").append({"status": JS.getp(item.fling, "status")})
-		elif JS.getp(item.fling, "volatileStatus"):
-			JS.getp(move, "secondaries").append({"volatileStatus": JS.getp(item.fling, "volatileStatus")})
+		if JS.getp(JS.getp(item, "fling"), "status"):
+			JS.getp(move, "secondaries").append({"status": JS.getp(JS.getp(item, "fling"), "status")})
+		elif JS.getp(JS.getp(item, "fling"), "volatileStatus"):
+			JS.getp(move, "secondaries").append({"volatileStatus": JS.getp(JS.getp(item, "fling"), "volatileStatus")})
 	source.addVolatile("fling")
 
 func condition__on_update(battle, pokemon = null):
 	var item = pokemon.getItem()
 	pokemon.setItem("")
-	pokemon.lastItem = item.id
+	pokemon.lastItem = JS.getp(item, "id")
 	pokemon.usedItemThisTurn = true
-	battle.add("-enditem", pokemon, item.name, "[from] move: Fling")
+	battle.add("-enditem", pokemon, JS.getp(item, "name"), "[from] move: Fling")
 	battle.runEvent("AfterUseItem", pokemon, JS.NULL, JS.NULL, item)
 	pokemon.removeVolatile("fling")
 

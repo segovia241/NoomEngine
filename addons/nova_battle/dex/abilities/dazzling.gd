@@ -7,7 +7,7 @@ func on_foe_try_move(battle, target = null, source = null, move = null):
 	if (((JS.getp(move, "target") == "foeSide")) or ((((JS.getp(move, "target") == "all")) and (not (JS.includes(targetAllExceptions, JS.getp(move, "id"))))))):
 		return null
 	var dazzlingHolder = JS.getp(battle.effectState, "target")
-	if ((((source.isAlly(dazzlingHolder)) or ((JS.getp(move, "target") == "all")))) and ((JS.getp(move, "priority") > 0.1))):
+	if ((((source.isAlly(dazzlingHolder)) or ((JS.getp(move, "target") == "all")))) and ((JS.to_num(JS.getp(move, "priority")) > 0.1))):
 		battle.attrLastMove("[still]")
 		battle.add("cant", dazzlingHolder, "ability: Dazzling", move, ("[of] " + JS.string(target)))
 		return false

@@ -3,6 +3,6 @@ extends BattleItem
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_damaging_hit(battle, damage = null, target = null, source = null, move = null):
-	if ((((not (JS.truthy(JS.getp(move, "damage")))) and (not (JS.truthy(JS.getp(move, "damageCallback")))))) and ((JS.getp(target.getMoveHitData(move), "typeMod") > 0))):
+	if ((((not (JS.truthy(JS.getp(move, "damage")))) and (not (JS.truthy(JS.getp(move, "damageCallback")))))) and ((JS.to_num(JS.getp(target.getMoveHitData(move), "typeMod")) > 0))):
 		target.useItem()
 

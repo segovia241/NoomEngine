@@ -16,7 +16,7 @@ func condition__on_any_modify_damage(battle, damage = null, source = null, targe
 			return null
 		if ((not (JS.getp(target.getMoveHitData(move), "crit"))) and (not (JS.getp(move, "infiltrates")))):
 			battle.debug("Aurora Veil weaken")
-			if (battle.activePerHalf > 1):
+			if (JS.to_num(battle.activePerHalf) > 1):
 				return battle.chainModify([2732, 4096])
 			return battle.chainModify(0.5)
 

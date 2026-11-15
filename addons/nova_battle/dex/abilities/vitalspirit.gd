@@ -8,14 +8,14 @@ func on_update(battle, pokemon = null):
 		pokemon.cureStatus()
 
 func on_set_status(battle, status = null, target = null, source = null, effect = null):
-	if (not JS.seq(status.id, "slp")):
+	if (not JS.seq(JS.getp(status, "id"), "slp")):
 		return null
 	if (null if JS.nullish((effect)) else JS.getp((effect), "status")):
 		battle.add("-immune", target, "[from] ability: Vital Spirit")
 	return false
 
 func on_try_add_volatile(battle, status = null, target = null):
-	if JS.seq(status.id, "yawn"):
+	if JS.seq(JS.getp(status, "id"), "yawn"):
 		battle.add("-immune", target, "[from] ability: Vital Spirit")
 		return JS.NULL
 

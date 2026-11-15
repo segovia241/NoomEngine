@@ -14,6 +14,6 @@ func condition__on_negate_immunity(battle, pokemon = null, type = null):
 		return false
 
 func condition__on_modify_boost(battle, boosts = null):
-	if ((JS.truthy(JS.getp(boosts, "evasion"))) and ((JS.getp(boosts, "evasion") > 0))):
+	if ((JS.truthy(JS.getp(boosts, "evasion"))) and ((JS.to_num(JS.getp(boosts, "evasion")) > 0))):
 		JS.setp(boosts, "evasion", 0)
 

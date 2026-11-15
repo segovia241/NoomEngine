@@ -9,7 +9,7 @@ func on_try_boost(battle, boost = null, target = null, source = null, effect = n
 	var i = null
 	for _k1 in JS.keys(boost):
 		i = _k1
-		if (JS.getp(boost, i) < 0):
+		if (JS.to_num(JS.getp(boost, i)) < 0):
 			JS.del(boost, i)
 			showMsg = true
 	if ((((showMsg) and (not (JS.truthy(JS.getp((effect), "secondaries")))))) and ((not JS.seq(JS.getp(effect, "id"), "octolock")))):

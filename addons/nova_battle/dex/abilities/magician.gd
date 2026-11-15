@@ -17,7 +17,7 @@ func on_after_move_secondary_self(battle, source = null, target = null, move = n
 			if not (yourItem):
 				continue
 			if not (source.setItem(yourItem)):
-				pokemon.item = yourItem.id
+				pokemon.item = JS.getp(yourItem, "id")
 				continue
 			battle.add("-item", source, yourItem, "[from] ability: Magician", ("[of] " + JS.string(pokemon)))
 			return null

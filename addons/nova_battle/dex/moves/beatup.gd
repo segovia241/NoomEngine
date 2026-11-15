@@ -4,8 +4,8 @@ extends BattleMove
 
 func base_power_callback(battle, pokemon = null, target = null, move = null):
 	var setSpecies = battle.dex.species.get_(JS.getp(JS.getp(move, "allies").pop_front().set_, "species"))
-	var bp = (5 + JS.floor_(JS.div(JS.getp(setSpecies.baseStats, "atk"), 10)))
-	battle.debug(("BP for " + setSpecies.name + " hit: " + JS.string(bp)))
+	var bp = (5 + JS.floor_(JS.div(JS.getp(JS.getp(setSpecies, "baseStats"), "atk"), 10)))
+	battle.debug(("BP for " + JS.getp(setSpecies, "name") + " hit: " + JS.string(bp)))
 	return bp
 
 func on_modify_move(battle, move = null, pokemon = null):

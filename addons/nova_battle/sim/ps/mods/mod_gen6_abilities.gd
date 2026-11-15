@@ -64,12 +64,12 @@ static func _roughskin_onDamagingHit_10(battle, damage = null, target = null, so
 		battle.damage(JS.div(source.baseMaxhp, 8), source, target, JS.NULL, true)
 
 static func _stancechange_onBeforeMove_11(battle, attacker = null, defender = null, move = null):
-	if (((not (attacker.species.baseSpecies == "Aegislash"))) or (attacker.transformed)):
+	if (((not (JS.getp(attacker.species, "baseSpecies") == "Aegislash"))) or (attacker.transformed)):
 		return null
 	if (((JS.getp(move, "category") == "Status")) and ((not JS.seq(JS.getp(move, "id"), "kingsshield")))):
 		return null
 	var targetForme = (("Aegislash" if JS.seq(JS.getp(move, "id"), "kingsshield") else "Aegislash-Blade"))
-	if (not JS.seq(attacker.species.name, targetForme)):
+	if (not JS.seq(JS.getp(attacker.species, "name"), targetForme)):
 		attacker.formeChange(targetForme)
 
 static func _symbiosis_onAllyAfterUseItem_12(battle, item = null, pokemon = null):

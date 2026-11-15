@@ -66,7 +66,7 @@ static var Items: Dictionary = {
 }
 
 static func _adamantorb_onBasePower_1(battle, basePower = null, user = null, target = null, move = null):
-	if ((((JS.truthy(move)) and ((user.species.name == "Dialga")))) and ((((JS.getp(move, "type") == "Steel")) or ((JS.getp(move, "type") == "Dragon"))))):
+	if ((((JS.truthy(move)) and ((JS.getp(user.species, "name") == "Dialga")))) and ((((JS.getp(move, "type") == "Steel")) or ((JS.getp(move, "type") == "Dragon"))))):
 		return battle.chainModify(1.2)
 
 static func _bigroot_onTryHeal_2(battle, damage = null, target = null, source = null, effect = null):
@@ -92,7 +92,7 @@ static func _choicespecs_onAfterMove_6(battle, pokemon = null):
 static func _chopleberry_onSourceModifyDamage_7(battle, damage = null, source = null, target = null, move = null):
 	if JS.getp(move, "causedCrashDamage"):
 		return damage
-	if (((JS.getp(move, "type") == "Fighting")) and ((JS.getp(target.getMoveHitData(move), "typeMod") > 0))):
+	if (((JS.getp(move, "type") == "Fighting")) and ((JS.to_num(JS.getp(target.getMoveHitData(move), "typeMod")) > 0))):
 		var hitSub = ((JS.truthy(JS.getp(target.volatiles, "substitute"))) and (not (JS.truthy(JS.getp(JS.getp(move, "flags"), "bypasssub")))))
 		if hitSub:
 			return null
@@ -102,7 +102,7 @@ static func _chopleberry_onSourceModifyDamage_7(battle, damage = null, source = 
 			return battle.chainModify(0.5)
 
 static func _custapberry_onBeforeTurn_8(battle, pokemon = null):
-	if (((pokemon.hp <= JS.div(pokemon.maxhp, 4))) or ((((pokemon.hp <= JS.div(pokemon.maxhp, 2))) and (JS.seq(pokemon.ability, "gluttony"))))):
+	if (((JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 4))) or ((((JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 2))) and (JS.seq(pokemon.ability, "gluttony"))))):
 		var action = battle.queue.willMove(pokemon)
 		if not (JS.truthy(action)):
 			return null
@@ -122,11 +122,11 @@ static func _custapberry_onCustap_9(battle, pokemon = null):
 		battle.runAction(action)
 
 static func _deepseascale_onModifySpD_10(battle, spd = null, pokemon = null):
-	if (pokemon.species.name == "Clamperl"):
+	if (JS.getp(pokemon.species, "name") == "Clamperl"):
 		return battle.chainModify(2)
 
 static func _deepseatooth_onModifySpA_11(battle, spa = null, pokemon = null):
-	if (pokemon.species.name == "Clamperl"):
+	if (JS.getp(pokemon.species, "name") == "Clamperl"):
 		return battle.chainModify(2)
 
 static func _focussash_onTryHit_12(battle, target = null, source = null, move = null):
@@ -134,7 +134,7 @@ static func _focussash_onTryHit_12(battle, target = null, source = null, move = 
 		target.addVolatile("focussash")
 
 static func _focussash_onDamage_13(battle, damage = null, target = null, source = null, effect = null):
-	if ((((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Move")) and ((damage >= target.hp))):
+	if ((((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Move")) and ((damage >= JS.to_num(target.hp)))):
 		JS.setp(battle.effectState, "activated", true)
 		return (target.hp - 1)
 
@@ -144,7 +144,7 @@ static func _focussash_onAfterMoveSecondary_14(battle, target = null):
 	target.removeVolatile("focussash")
 
 static func _griseousorb_onBasePower_15(battle, basePower = null, user = null, target = null, move = null):
-	if ((JS.seq(user.species.num, 487)) and ((((JS.getp(move, "type") == "Ghost")) or ((JS.getp(move, "type") == "Dragon"))))):
+	if ((JS.seq(JS.getp(user.species, "num"), 487)) and ((((JS.getp(move, "type") == "Ghost")) or ((JS.getp(move, "type") == "Dragon"))))):
 		return battle.chainModify(1.2)
 
 static func _kingsrock_onModifyMove_16(battle, move = null):
@@ -175,15 +175,15 @@ static func _lifeorb_onAfterMoveSecondarySelf_20(battle, source = null, target =
 		source.removeVolatile("lifeorb")
 
 static func _lightball_onBasePower_21(battle, basePower = null, pokemon = null):
-	if (pokemon.species.name == "Pikachu"):
+	if (JS.getp(pokemon.species, "name") == "Pikachu"):
 		return battle.chainModify(2)
 
 static func _luckypunch_onModifyCritRatio_22(battle, critRatio = null, user = null):
-	if (user.species.name == "Chansey"):
+	if (JS.getp(user.species, "name") == "Chansey"):
 		return (critRatio + 2)
 
 static func _lustrousorb_onBasePower_23(battle, basePower = null, user = null, target = null, move = null):
-	if ((((JS.truthy(move)) and ((user.species.name == "Palkia")))) and ((((JS.getp(move, "type") == "Water")) or ((JS.getp(move, "type") == "Dragon"))))):
+	if ((((JS.truthy(move)) and ((JS.getp(user.species, "name") == "Palkia")))) and ((((JS.getp(move, "type") == "Water")) or ((JS.getp(move, "type") == "Dragon"))))):
 		return battle.chainModify(1.2)
 
 static func _mentalherb_effect_24(battle, pokemon = null):
@@ -234,7 +234,7 @@ static func _quickclaw_onCustap_30(battle, pokemon = null):
 		battle.runAction(action)
 
 static func _quickpowder_onModifySpe_31(battle, spe = null, pokemon = null):
-	if (pokemon.species.name == "Ditto"):
+	if (JS.getp(pokemon.species, "name") == "Ditto"):
 		return battle.chainModify(2)
 
 static func _razorfang_onModifyMove_32(battle, move = null):
@@ -245,11 +245,11 @@ static func _razorfang_onModifyMove_32(battle, move = null):
 		JS.getp(move, "secondaries").append({"chance": 10, "volatileStatus": "flinch"})
 
 static func _stick_onModifyCritRatio_33(battle, critRatio = null, user = null):
-	if JS.seq(user.species.id, "farfetchd"):
+	if JS.seq(JS.getp(user.species, "id"), "farfetchd"):
 		return (critRatio + 2)
 
 static func _thickclub_onModifyAtk_34(battle, atk = null, pokemon = null):
-	if (((pokemon.species.name == "Cubone")) or ((pokemon.species.name == "Marowak"))):
+	if (((JS.getp(pokemon.species, "name") == "Cubone")) or ((JS.getp(pokemon.species, "name") == "Marowak"))):
 		return battle.chainModify(2)
 
 static func _widelens_onSourceModifyAccuracy_35(battle, accuracy = null):

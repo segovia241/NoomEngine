@@ -3,7 +3,7 @@ extends BattleAbility
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_start(battle, source = null):
-	if ((JS.seq(source.species.id, "kyogre")) and (JS.seq(source.item, "blueorb"))):
+	if ((JS.seq(JS.getp(source.species, "id"), "kyogre")) and (JS.seq(source.item, "blueorb"))):
 		return null
 	battle.field.setWeather("raindance")
 

@@ -28,7 +28,7 @@ static func _confusion_onBeforeMove_3(battle, pokemon = null):
 		return null
 	var damage = battle.actions.getConfusionDamage(pokemon, 40)
 	if (not (JS.type_of(damage) == "number")):
-		JS.throw_error(JS.string("Confusion damage not dealt"))
+		JS.throw_error(JS.error("Confusion damage not dealt", "Error"))
 		return null
 	battle.damage(damage, pokemon, pokemon, {"id": "confused", "effectType": "Move", "type": "???"})
 	return false

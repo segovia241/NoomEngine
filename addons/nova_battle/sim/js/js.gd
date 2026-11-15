@@ -21,13 +21,38 @@ static var global_obj: Dictionary = {"Config": NULL}
 static var modules: Dictionary = {}
 
 
+## `require(ruta)`: ruta relativa a la raíz de Showdown ("data/random-battles/gen9/sets.json").
+## Los .json se leen de addons/nova_battle/data/showdown/; los módulos de PSRequireRegistry.
+static var _json_cache: Dictionary = {}
+
+
 static func require(path: Variant) -> Variant:
-	var p := string(path)
-	for k in modules:
-		if p.ends_with(k):
-			return modules[k]
+	var p := string(path).trim_suffix(".ts").trim_suffix(".js")
+	if modules.has(p):
+		return modules[p]
+	if p.ends_with(".json"):
+		if not _json_cache.has(p):
+			var text := FileAccess.get_file_as_string("res://addons/nova_battle/data/showdown".path_join(p))
+			if text.is_empty():
+				throw_error("require: no existe " + p)
+				return NULL
+			_json_cache[p] = json_parse(text)
+		return _json_cache[p]
+	var m: Variant = PSRequireRegistry.module(p)
+	if m != null:
+		return m
 	throw_error("require: módulo no portado: " + p)
 	return NULL
+
+
+## Ruta de `require(rel)` desde un archivo de la carpeta `dir` (ambas relativas a Showdown).
+static func resolve_path(dir: String, rel: Variant) -> String:
+	return dir.path_join(string(rel)).simplify_path()
+
+
+## `new Error(msg)`: objeto con message/name, como en JS.
+static func error(msg: Variant, name: String = "Error") -> Dictionary:
+	return {"message": string(msg), "name": name}
 
 
 ## isDeepStrictEqual de Node.
@@ -734,7 +759,7 @@ static func call_method(o: Variant, k: String, args: Array) -> Variant:
 				return null
 			k = member(k)
 			if o.has_method(k):
-				return o.callv(k, args)
+				return o.callv(k, fit_args(Callable(o, k), args))
 			var f: Variant = _obj_get(o, k)
 			if f == null:
 				_type_error("%s.%s is not a function" % [o, k])
@@ -780,6 +805,8 @@ static func _builtin_method(o: Variant, k: String, args: Array) -> Variant:
 			"entries": return entries_of(o)
 			"keys": return range(o.size())
 			"toString": return string(o)
+			# Iterador de un solo uso (map.values().next().value): el array hace de iterador.
+			"next": return {"value": o.pop_front() if not o.is_empty() else null, "done": o.is_empty() and true}
 	elif o is String or o is StringName:
 		match k:
 			"slice": return str_slice(o, a0 if a0 != null else 0, a1)
@@ -890,7 +917,7 @@ static var errors: PackedStringArray = PackedStringArray()
 
 
 static func throw_error(msg: Variant) -> void:
-	var m := string(msg)
+	var m := string(msg.get("message", "")) if msg is Dictionary else string(msg)
 	errors.append(m)
 	push_error("Showdown Error: " + m + _where())
 

@@ -146,23 +146,23 @@ func _init(set_ = null, side = null) -> void:
 			var percentage = (_t2 if JS.truthy(_t2) else 1)
 			shared = (JS.string(percentage) + "/100")
 			if JS.seq(percentage, 20):
-				shared = shared + ("y" if ((self.hp * 5) > self.maxhp) else "r")
+				shared = shared + ("y" if ((self.hp * 5) > JS.to_num(self.maxhp)) else "r")
 			elif JS.seq(percentage, 50):
-				shared = shared + ("g" if ((self.hp * 2) > self.maxhp) else "y")
-		elif ((self.battle.reportPercentages) or ((self.battle.gen >= 7))):
+				shared = shared + ("g" if ((self.hp * 2) > JS.to_num(self.maxhp)) else "y")
+		elif ((self.battle.reportPercentages) or ((JS.to_num(self.battle.gen) >= 7))):
 			var percentage_2 = JS.ceil_(JS.div((100 * self.hp), self.maxhp))
-			if ((JS.seq(percentage_2, 100)) and ((self.hp < self.maxhp))):
+			if ((JS.seq(percentage_2, 100)) and ((JS.to_num(self.hp) < JS.to_num(self.maxhp)))):
 				percentage_2 = 99
 			shared = (JS.string(percentage_2) + "/100")
 		else:
 			var _t3 = JS.floor_(JS.div((48 * self.hp), self.maxhp))
 			var pixels = (_t3 if JS.truthy(_t3) else 1)
 			shared = (JS.string(pixels) + "/48")
-			if (self.battle.gen >= 5):
+			if (JS.to_num(self.battle.gen) >= 5):
 				if JS.seq(pixels, 9):
-					shared = shared + ("y" if ((self.hp * 5) > self.maxhp) else "r")
+					shared = shared + ("y" if ((self.hp * 5) > JS.to_num(self.maxhp)) else "r")
 				elif JS.seq(pixels, 24):
-					shared = shared + ("g" if ((self.hp * 2) > self.maxhp) else "y")
+					shared = shared + ("g" if ((self.hp * 2) > JS.to_num(self.maxhp)) else "y")
 		if JS.truthy(self.status):
 			secret = secret + (" " + JS.string(self.status))
 			shared = shared + (" " + JS.string(self.status))
@@ -174,31 +174,31 @@ func _init(set_ = null, side = null) -> void:
 	var pokemonScripts = JS.getp(JS.getp(self.battle.dex.data, "Scripts"), "pokemon")
 	if JS.truthy(pokemonScripts):
 		JS.assign(self, pokemonScripts)
-	if JS.truthy(self.battle.format.pokemon):
-		JS.assign(self, self.battle.format.pokemon)
+	if JS.truthy(JS.getp(self.battle.format, "pokemon")):
+		JS.assign(self, JS.getp(self.battle.format, "pokemon"))
 	if (JS.type_of(set_) == "string"):
 		set_ = {"name": set_}
 	self.baseSpecies = self.battle.dex.species.get_((JS.getp(set_, "species") if JS.truthy(JS.getp(set_, "species")) else JS.getp(set_, "name")))
-	if not (self.baseSpecies.exists):
-		JS.throw_error(JS.string(("Unidentified species: " + self.baseSpecies.name)))
+	if not (JS.getp(self.baseSpecies, "exists")):
+		JS.throw_error(JS.error(("Unidentified species: " + JS.getp(self.baseSpecies, "name")), "Error"))
 		return
 	self.set_ = set_
 	self.species = self.baseSpecies
 	if ((JS.seq(JS.getp(set_, "name"), JS.getp(set_, "species"))) or (not (JS.truthy(JS.getp(set_, "name"))))):
-		JS.setp(set_, "name", self.baseSpecies.baseSpecies)
-	self.speciesState = self.battle.initEffectState({"id": self.species.id})
+		JS.setp(set_, "name", JS.getp(self.baseSpecies, "baseSpecies"))
+	self.speciesState = self.battle.initEffectState({"id": JS.getp(self.species, "id")})
 	self.name = JS.call_method(JS.getp(set_, "name"), "substr", [0, 20])
 	self.fullname = (self.side.id + ": " + self.name)
 	var _t5 = (JS.getp(set_, "adjustLevel") if JS.truthy(JS.getp(set_, "adjustLevel")) else JS.getp(set_, "level"))
 	JS.setp(set_, "level", JS.call_fn(self.battle.clampIntRange, self.battle, [(_t5 if JS.truthy(_t5) else 100), 1, 9999]))
 	self.level = JS.getp(set_, "level")
 	var genders = {"__proto__": JS.NULL, "M": "M", "F": "F", "N": "N"}
-	var _t6 = (JS.getp(genders, JS.getp(set_, "gender")) if (JS.getp(genders, JS.getp(set_, "gender"))) else self.species.gender)
+	var _t6 = (JS.getp(genders, JS.getp(set_, "gender")) if (JS.getp(genders, JS.getp(set_, "gender"))) else JS.getp(self.species, "gender"))
 	self.gender = (_t6 if (_t6) else self.battle.sample(["M", "F"]))
 	if (self.gender == "N"):
 		self.gender = ""
 	self.happiness = (JS.call_fn(self.battle.clampIntRange, self.battle, [JS.getp(set_, "happiness"), 0, 255]) if (JS.type_of(JS.getp(set_, "happiness")) == "number") else 255)
-	if (self.battle.format.mod == "gen7letsgo"):
+	if (JS.getp(self.battle.format, "mod") == "gen7letsgo"):
 		self.happiness = 70
 	var _t7 = JS.invoke(PSDexMod.toID, [JS.getp(self.set_, "pokeball")])
 	self.pokeball = (_t7 if JS.truthy(_t7) else "pokeball")
@@ -208,7 +208,7 @@ func _init(set_ = null, side = null) -> void:
 	self.moveSlots = []
 	self.ppUps = []
 	if not (JS.truthy((null if JS.nullish(JS.getp(self.set_, "moves")) else JS.getp(self.set_, "moves").size()))):
-		JS.throw_error(JS.string(("Set " + self.name + " has no moves")))
+		JS.throw_error(JS.error(("Set " + self.name + " has no moves"), "Error"))
 		return
 	var _it8 = JS.getp(self.set_, "moves")
 	var _i9 = 0
@@ -250,7 +250,7 @@ func _init(set_ = null, side = null) -> void:
 	for _k12 in JS.keys(JS.getp(self.set_, "ivs")):
 		stat = _k12
 		JS.setp(JS.getp(self.set_, "ivs"), stat, JS.call_fn(self.battle.clampIntRange, self.battle, [JS.getp(JS.getp(self.set_, "ivs"), stat), 0, 31]))
-	if ((JS.truthy(self.battle.gen)) and ((self.battle.gen <= 2))):
+	if ((JS.truthy(self.battle.gen)) and ((JS.to_num(self.battle.gen) <= 2))):
 		for _k13 in JS.keys(JS.getp(self.set_, "ivs")):
 			stat = _k13
 			JS.setp(JS.getp(self.set_, "ivs"), stat, JS.bit_and(JS.getp(JS.getp(self.set_, "ivs"), stat), 30))
@@ -281,11 +281,11 @@ func _init(set_ = null, side = null) -> void:
 	self.faintQueued = false
 	self.subFainted = JS.NULL
 	self.formeRegression = false
-	self.types = self.baseSpecies.types
+	self.types = JS.getp(self.baseSpecies, "types")
 	self.baseTypes = self.types
 	self.addedType = ""
 	self.knownType = true
-	self.apparentType = JS.join(self.baseSpecies.types, "/")
+	self.apparentType = JS.join(JS.getp(self.baseSpecies, "types"), "/")
 	self.teraType = (JS.getp(self.set_, "teraType") if (JS.getp(self.set_, "teraType")) else JS.getp(self.types, 0))
 	self.switchFlag = false
 	self.forceSwitchFlag = false
@@ -322,7 +322,7 @@ func _init(set_ = null, side = null) -> void:
 	self.canMegaEvoX = (null if JS.nullish(self.battle.actions.canMegaEvoX) else JS.call_fn(self.battle.actions.canMegaEvoX, self.battle.actions, [self]))
 	self.canMegaEvoY = (null if JS.nullish(self.battle.actions.canMegaEvoY) else JS.call_fn(self.battle.actions.canMegaEvoY, self.battle.actions, [self]))
 	self.canUltraBurst = self.battle.actions.canUltraBurst(self)
-	self.canGigantamax = (self.baseSpecies.canGigantamax if (self.baseSpecies.canGigantamax) else JS.NULL)
+	self.canGigantamax = (JS.getp(self.baseSpecies, "canGigantamax") if (JS.getp(self.baseSpecies, "canGigantamax")) else JS.NULL)
 	self.canTerastallize = self.battle.actions.canTerastallize(self)
 	if JS.seq(self.battle.gen, 1):
 		self.modifiedStats = {"atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0}
@@ -363,9 +363,9 @@ func toString():
 func getUpdatedDetails(level = null):
 	if _dyn.has("getUpdatedDetails"):
 		return JS.call_fn(_dyn["getUpdatedDetails"], self, [level])
-	var name_ = self.species.name
+	var name_ = JS.getp(self.species, "name")
 	if JS.includes(["Greninja-Bond", "Rockruff-Dusk"], name_):
-		name_ = self.species.baseSpecies
+		name_ = JS.getp(self.species, "baseSpecies")
 	if not (JS.truthy(level)):
 		level = self.level
 	return (((name_ + (("" if JS.seq(level, 100) else (", L" + JS.string(level))))) + (("" if (self.gender == "") else (", " + self.gender)))) + ((", shiny" if JS.getp(self.set_, "shiny") else "")))
@@ -380,7 +380,7 @@ func calculateStat(statName = null, boost = null, modifier = null, statUser = nu
 		return JS.call_fn(_dyn["calculateStat"], self, [statName, boost, modifier, statUser])
 	statName = JS.invoke(PSDexMod.toID, [statName])
 	if (statName == "hp"):
-		JS.throw_error(JS.string("Please read `maxhp` directly"))
+		JS.throw_error(JS.error("Please read `maxhp` directly", "Error"))
 		return null
 	var stat = JS.getp(self.storedStats, statName)
 	if JS.has_key(self.battle.field.pseudoWeather, "wonderroom"):
@@ -409,7 +409,7 @@ func getStat(statName = null, unboosted = null, unmodified = null):
 		return JS.call_fn(_dyn["getStat"], self, [statName, unboosted, unmodified])
 	statName = JS.invoke(PSDexMod.toID, [statName])
 	if (statName == "hp"):
-		JS.throw_error(JS.string("Please read `maxhp` directly"))
+		JS.throw_error(JS.error("Please read `maxhp` directly", "Error"))
 		return null
 	var stat = JS.getp(self.storedStats, statName)
 	if ((unmodified) and (JS.has_key(self.battle.field.pseudoWeather, "wonderroom"))):
@@ -434,7 +434,7 @@ func getStat(statName = null, unboosted = null, unmodified = null):
 	if not (unmodified):
 		var statTable = {"atk": "Atk", "def": "Def", "spa": "SpA", "spd": "SpD", "spe": "Spe"}
 		stat = self.battle.runEvent(("Modify" + JS.getp(statTable, statName)), self, JS.NULL, JS.NULL, stat)
-	if (((((statName == "spe")) and ((stat > 10000)))) and (not (JS.truthy((null if JS.nullish(self.battle.format.battle) else JS.getp(self.battle.format.battle, "trunc")))))):
+	if (((((statName == "spe")) and ((stat > 10000)))) and (not (JS.truthy((null if JS.nullish(JS.getp(self.battle.format, "battle")) else JS.getp(JS.getp(self.battle.format, "battle"), "trunc")))))):
 		stat = 10000
 	return stat
 
@@ -528,7 +528,7 @@ func foes(all = null):
 func adjacentFoes():
 	if _dyn.has("adjacentFoes"):
 		return JS.call_fn(_dyn["adjacentFoes"], self, [])
-	if (self.battle.activePerHalf <= 2):
+	if (JS.to_num(self.battle.activePerHalf) <= 2):
 		return self.side.foes()
 	var _f1 = func(foe = null):
 		return self.isAdjacent(foe)
@@ -544,7 +544,7 @@ func isAdjacent(pokemon2 = null):
 		return JS.call_fn(_dyn["isAdjacent"], self, [pokemon2])
 	if ((self.fainted) or (pokemon2.fainted)):
 		return false
-	if (self.battle.activePerHalf <= 2):
+	if (JS.to_num(self.battle.activePerHalf) <= 2):
 		return (not JS.seq(self, pokemon2))
 	if JS.seq(self.side, pokemon2.side):
 		return JS.seq(JS.num(abs((self.position - pokemon2.position))), 1)
@@ -626,7 +626,7 @@ func getMoveTargets(move = null, target = null):
 				if not (possibleTarget):
 					return {"targets": [], "pressureTargets": []}
 				target = possibleTarget
-			if (((self.battle.activePerHalf > 1)) and (not (JS.getp(move, "tracksTarget")))):
+			if (((JS.to_num(self.battle.activePerHalf) > 1)) and (not (JS.getp(move, "tracksTarget")))):
 				target = self.battle.priorityEvent("RedirectTarget", self, self, move, target)
 			if JS.getp(move, "smartTarget"):
 				targets = self.getSmartTargets(target, move)
@@ -650,11 +650,11 @@ func getMoveTargets(move = null, target = null):
 func ignoringAbility():
 	if _dyn.has("ignoringAbility"):
 		return JS.call_fn(_dyn["ignoringAbility"], self, [])
-	if (((self.battle.gen >= 5)) and (not (self.isActive))):
+	if (((JS.to_num(self.battle.gen) >= 5)) and (not (self.isActive))):
 		return true
-	if ((JS.truthy(JS.getp(self.getAbility().flags, "notransform"))) and (self.transformed)):
+	if ((JS.truthy(JS.getp(JS.getp(self.getAbility(), "flags"), "notransform"))) and (self.transformed)):
 		return true
-	if JS.truthy(JS.getp(self.getAbility().flags, "cantsuppress")):
+	if JS.truthy(JS.getp(JS.getp(self.getAbility(), "flags"), "cantsuppress")):
 		return false
 	if JS.truthy(JS.getp(self.volatiles, "gastroacid")):
 		return true
@@ -674,15 +674,15 @@ func ignoringItem(isFling = null):
 		return JS.call_fn(_dyn["ignoringItem"], self, [isFling])
 	if isFling == null:
 		isFling = false
-	if self.getItem().isPrimalOrb:
+	if JS.getp(self.getItem(), "isPrimalOrb"):
 		return false
-	if (((self.battle.gen >= 5)) and (not (self.isActive))):
+	if (((JS.to_num(self.battle.gen) >= 5)) and (not (self.isActive))):
 		return true
 	if ((JS.truthy(JS.getp(self.volatiles, "embargo"))) or (JS.truthy(JS.getp(self.battle.field.pseudoWeather, "magicroom")))):
 		return true
 	if isFling:
-		return (((self.battle.gen >= 5)) and (self.hasAbility("klutz")))
-	return ((not (self.getItem().ignoreKlutz)) and (self.hasAbility("klutz")))
+		return (((JS.to_num(self.battle.gen) >= 5)) and (self.hasAbility("klutz")))
+	return ((not (JS.getp(self.getItem(), "ignoreKlutz"))) and (self.hasAbility("klutz")))
 
 func deductPP(move = null, amount = null, target = null):
 	if _dyn.has("deductPP"):
@@ -697,7 +697,7 @@ func deductPP(move = null, amount = null, target = null):
 	if not (JS.truthy(amount)):
 		amount = 1
 	JS.setp(ppData, "pp", JS.getp(ppData, "pp") - amount)
-	if (JS.getp(ppData, "pp") < 0):
+	if (JS.to_num(JS.getp(ppData, "pp")) < 0):
 		amount = amount + JS.getp(ppData, "pp")
 		JS.setp(ppData, "pp", 0)
 	return amount
@@ -779,7 +779,7 @@ func getMoves(lockedMove = null, restrictData = null):
 		var moveName = JS.getp(moveSlot_2, "move")
 		if JS.seq(JS.getp(moveSlot_2, "id"), "hiddenpower"):
 			moveName = ("Hidden Power " + self.hpType)
-			if (self.battle.gen < 6):
+			if (JS.to_num(self.battle.gen) < 6):
 				moveName = moveName + (" " + JS.string(self.hpPower))
 		elif ((JS.seq(JS.getp(moveSlot_2, "id"), "return")) or (JS.seq(JS.getp(moveSlot_2, "id"), "frustration"))):
 			var basePowerCallback = JS.getp(self.battle.dex.moves.get_(JS.getp(moveSlot_2, "id")), "basePowerCallback")
@@ -793,13 +793,13 @@ func getMoves(lockedMove = null, restrictData = null):
 			if JS.truthy(JS.getp(self.volatiles, "healblock")):
 				target = "adjacentFoe"
 		elif JS.seq(_sw5, "terastarstorm"):
-			if (self.species.name == "Terapagos-Stellar"):
+			if (JS.getp(self.species, "name") == "Terapagos-Stellar"):
 				target = "allAdjacentFoes"
 		var disabled = JS.getp(moveSlot_2, "disabled")
 		if JS.truthy(JS.getp(self.volatiles, "dynamax")):
 			var canCauseStruggle = ["Encore", "Disable", "Taunt", "Assault Vest", "Belch", "Stuff Cheeks"]
 			disabled = ((self.maxMoveDisabled(JS.getp(moveSlot_2, "id"))) or (((disabled) and (JS.includes(canCauseStruggle, JS.getp(moveSlot_2, "disabledSource"))))))
-		elif (JS.getp(moveSlot_2, "pp") <= 0):
+		elif (JS.to_num(JS.getp(moveSlot_2, "pp")) <= 0):
 			disabled = true
 		if JS.seq(disabled, "hidden"):
 			disabled = (not restrictData)
@@ -823,9 +823,9 @@ func getDynamaxRequest(skipChecks = null):
 	if not (skipChecks):
 		if not (self.side.canDynamaxNow()):
 			return null
-		if ((((((((self.species.isMega) or (self.species.isPrimal))) or ((self.species.forme == "Ultra")))) or (self.getItem().zMove))) or (self.canMegaEvo)):
+		if ((((((((JS.getp(self.species, "isMega")) or (JS.getp(self.species, "isPrimal")))) or ((JS.getp(self.species, "forme") == "Ultra")))) or (JS.getp(self.getItem(), "zMove")))) or (self.canMegaEvo)):
 			return null
-		if ((self.species.cannotDynamax) or ((null if JS.nullish(self.illusion) else self.illusion.species.cannotDynamax))):
+		if ((JS.getp(self.species, "cannotDynamax")) or ((null if JS.nullish(self.illusion) else JS.getp(self.illusion.species, "cannotDynamax")))):
 			return null
 	var result = {"maxMoves": []}
 	var atLeastOne = false
@@ -910,15 +910,15 @@ func getSwitchRequestData(forAlly = null):
 		return JS.call_fn(_dyn["getSwitchRequestData"], self, [forAlly])
 	var _f1 = func(move = null):
 		if (move == "hiddenpower"):
-			return (move + JS.string(JS.invoke(PSDexMod.toID, [self.hpType])) + JS.string(("" if (self.battle.gen < 6) else self.hpPower)))
+			return (move + JS.string(JS.invoke(PSDexMod.toID, [self.hpType])) + JS.string(("" if (JS.to_num(self.battle.gen) < 6) else self.hpPower)))
 		if (((move == "frustration")) or ((move == "return"))):
 			var basePowerCallback = JS.getp(self.battle.dex.moves.get_(move), "basePowerCallback")
 			return (move + JS.string(JS.invoke(basePowerCallback, [self])))
 		return move
-	var entry = {"ident": self.fullname, "details": self.details, "condition": JS.getp(JS.call_fn(self.getHealth, self, []), "secret"), "active": (self.position < self.side.active.size()), "stats": {"atk": JS.getp(self.baseStoredStats, "atk"), "def": JS.getp(self.baseStoredStats, "def"), "spa": JS.getp(self.baseStoredStats, "spa"), "spd": JS.getp(self.baseStoredStats, "spd"), "spe": JS.getp(self.baseStoredStats, "spe")}, "moves": JS.map(JS.getp(self, ("baseMoves" if forAlly else "moves")), _f1), "baseAbility": self.baseAbility, "item": self.item, "pokeball": self.pokeball}
-	if (self.battle.gen > 6):
+	var entry = {"ident": self.fullname, "details": self.details, "condition": JS.getp(JS.call_fn(self.getHealth, self, []), "secret"), "active": (JS.to_num(self.position) < self.side.active.size()), "stats": {"atk": JS.getp(self.baseStoredStats, "atk"), "def": JS.getp(self.baseStoredStats, "def"), "spa": JS.getp(self.baseStoredStats, "spa"), "spd": JS.getp(self.baseStoredStats, "spd"), "spe": JS.getp(self.baseStoredStats, "spe")}, "moves": JS.map(JS.getp(self, ("baseMoves" if forAlly else "moves")), _f1), "baseAbility": self.baseAbility, "item": self.item, "pokeball": self.pokeball}
+	if (JS.to_num(self.battle.gen) > 6):
 		JS.setp(entry, "ability", self.ability)
-	if (self.battle.gen >= 9):
+	if (JS.to_num(self.battle.gen) >= 9):
 		JS.setp(entry, "commanding", ((not (not (JS.truthy(JS.getp(self.volatiles, "commanding"))))) and (not (self.fainted))))
 		JS.setp(entry, "reviving", ((self.isActive) and (not (not (JS.truthy(JS.getp(JS.getp(self.side.slotConditions, self.position), "revivalblessing")))))))
 	if ((JS.seq(self.battle.gen, 9)) and (not (self.battle.dex.currentMod.begins_with("champions")))):
@@ -946,7 +946,7 @@ func positiveBoosts():
 	var boost = null
 	for _k1 in JS.keys(self.boosts):
 		boost = _k1
-		if (JS.getp(self.boosts, boost) > 0):
+		if (JS.to_num(JS.getp(self.boosts, boost)) > 0):
 			boosts = boosts + JS.getp(self.boosts, boost)
 	return boosts
 
@@ -1001,7 +1001,7 @@ func copyVolatileFrom(pokemon = null, switchCause = null):
 		var i = _k1
 		if ((JS.seq(switchCause, "shedtail")) and ((not (i == "substitute")))):
 			continue
-		if self.battle.dex.conditions.getByID(i).noCopy:
+		if JS.getp(self.battle.dex.conditions.getByID(i), "noCopy"):
 			continue
 		JS.setp(self.volatiles, i, self.battle.initEffectState(JS.merge([JS.getp(pokemon.volatiles, i), {"target": self}])))
 		if JS.truthy(JS.getp(JS.getp(self.volatiles, i), "linkedPokemon")):
@@ -1024,9 +1024,9 @@ func transformInto(pokemon = null, effect = null):
 	if _dyn.has("transformInto"):
 		return JS.call_fn(_dyn["transformInto"], self, [pokemon, effect])
 	var species = pokemon.species
-	if ((((((((((((((((pokemon.fainted) or (self.illusion))) or (pokemon.illusion))) or (((JS.truthy(JS.getp(pokemon.volatiles, "substitute"))) and ((self.battle.gen >= 5)))))) or (((pokemon.transformed) and ((self.battle.gen >= 2)))))) or (((self.transformed) and ((self.battle.gen >= 5)))))) or ((species.name == "Eternatus-Eternamax")))) or (((JS.includes(["Ogerpon", "Terapagos"], species.baseSpecies)) and (((self.terastallized) or (pokemon.terastallized))))))) or (JS.seq(self.terastallized, "Stellar"))):
+	if ((((((((((((((((pokemon.fainted) or (self.illusion))) or (pokemon.illusion))) or (((JS.truthy(JS.getp(pokemon.volatiles, "substitute"))) and ((JS.to_num(self.battle.gen) >= 5)))))) or (((pokemon.transformed) and ((JS.to_num(self.battle.gen) >= 2)))))) or (((self.transformed) and ((JS.to_num(self.battle.gen) >= 5)))))) or ((JS.getp(species, "name") == "Eternatus-Eternamax")))) or (((JS.includes(["Ogerpon", "Terapagos"], JS.getp(species, "baseSpecies"))) and (((self.terastallized) or (pokemon.terastallized))))))) or (JS.seq(self.terastallized, "Stellar"))):
 		return false
-	if (((self.battle.dex.currentMod == "gen1stadium")) and ((((species.name == "Ditto")) or ((((self.species.name == "Ditto")) and (JS.includes(pokemon.moves, "transform"))))))):
+	if (((self.battle.dex.currentMod == "gen1stadium")) and ((((JS.getp(species, "name") == "Ditto")) or ((((JS.getp(self.species, "name") == "Ditto")) and (JS.includes(pokemon.moves, "transform"))))))):
 		return false
 	if not (JS.truthy(self.setSpecies(species, effect, true))):
 		return false
@@ -1044,8 +1044,8 @@ func transformInto(pokemon = null, effect = null):
 		if JS.truthy(self.modifiedStats):
 			JS.setp(self.modifiedStats, statName, JS.getp(pokemon.modifiedStats, statName))
 	self.moveSlots = []
-	self.hpType = ((self.hpType if (self.battle.gen >= 5) else pokemon.hpType))
-	self.hpPower = ((self.hpPower if (self.battle.gen >= 5) else pokemon.hpPower))
+	self.hpType = ((self.hpType if (JS.to_num(self.battle.gen) >= 5) else pokemon.hpType))
+	self.hpPower = ((self.hpPower if (JS.to_num(self.battle.gen) >= 5) else pokemon.hpPower))
 	self.timesAttacked = pokemon.timesAttacked
 	var _it2 = JS.iter(JS.entries_of(pokemon.moveSlots))
 	var _i3 = 0
@@ -1059,12 +1059,12 @@ func transformInto(pokemon = null, effect = null):
 			moveName = ("Hidden Power " + self.hpType)
 		var move = self.battle.dex.moves.get_(JS.getp(moveSlot, "id"))
 		var pp = JS.min_(5, JS.getp(move, "pp"))
-		self.moveSlots.append({"move": moveName, "id": JS.getp(moveSlot, "id"), "pp": pp, "maxpp": (pp if (self.battle.gen >= 5) else self.battle.calculatePP(move, (JS.getp(self.ppUps, i) if JS.truthy(JS.getp(self.ppUps, i)) else 0))), "target": JS.getp(moveSlot, "target"), "disabled": false, "used": false, "virtual": true})
+		self.moveSlots.append({"move": moveName, "id": JS.getp(moveSlot, "id"), "pp": pp, "maxpp": (pp if (JS.to_num(self.battle.gen) >= 5) else self.battle.calculatePP(move, (JS.getp(self.ppUps, i) if JS.truthy(JS.getp(self.ppUps, i)) else 0))), "target": JS.getp(moveSlot, "target"), "disabled": false, "used": false, "virtual": true})
 	var boostName = null
 	for _k5 in JS.keys(pokemon.boosts):
 		boostName = _k5
 		JS.setp(self.boosts, boostName, JS.getp(pokemon.boosts, boostName))
-	if (self.battle.gen >= 6):
+	if (JS.to_num(self.battle.gen) >= 6):
 		var volatilesToCopy = ["dragoncheer", "focusenergy", "gmaxchistrike", "laserfocus"]
 		var _it6 = volatilesToCopy
 		var _i7 = 0
@@ -1090,22 +1090,22 @@ func transformInto(pokemon = null, effect = null):
 	if self.terastallized:
 		self.knownType = true
 		self.apparentType = self.terastallized
-	if (self.battle.gen > 2):
+	if (JS.to_num(self.battle.gen) > 2):
 		self.setAbility(pokemon.ability, self, JS.NULL, true, true)
 	if JS.seq(self.battle.gen, 1):
 		self.side.lastSelectedMoveSlot = 0
 	if JS.seq(self.battle.gen, 4):
-		if JS.seq(self.species.num, 487):
-			if (((self.species.name == "Giratina")) and (JS.seq(self.item, "griseousorb"))):
+		if JS.seq(JS.getp(self.species, "num"), 487):
+			if (((JS.getp(self.species, "name") == "Giratina")) and (JS.seq(self.item, "griseousorb"))):
 				self.formeChange("Giratina-Origin")
-			elif (((self.species.name == "Giratina-Origin")) and ((not JS.seq(self.item, "griseousorb")))):
+			elif (((JS.getp(self.species, "name") == "Giratina-Origin")) and ((not JS.seq(self.item, "griseousorb")))):
 				self.formeChange("Giratina")
-		if JS.seq(self.species.num, 493):
+		if JS.seq(JS.getp(self.species, "num"), 493):
 			var item = self.getItem()
-			var targetForme = ((("Arceus-" + item.onPlate) if (null if JS.nullish(item) else item.onPlate) else "Arceus"))
-			if (not JS.seq(self.species.name, targetForme)):
+			var targetForme = ((("Arceus-" + JS.getp(item, "onPlate")) if (null if JS.nullish(item) else JS.getp(item, "onPlate")) else "Arceus"))
+			if (not JS.seq(JS.getp(self.species, "name"), targetForme)):
 				self.formeChange(targetForme)
-	if ((JS.includes(["Ogerpon", "Terapagos"], self.species.baseSpecies)) and (self.canTerastallize)):
+	if ((JS.includes(["Ogerpon", "Terapagos"], JS.getp(self.species, "baseSpecies"))) and (self.canTerastallize)):
 		self.canTerastallize = false
 	return true
 
@@ -1121,13 +1121,13 @@ func setSpecies(rawSpecies = null, source = null, isTransform = null):
 		return JS.NULL
 	self.species = species
 	self.setType(JS.getp(species, "types"), true)
-	self.apparentType = JS.join(rawSpecies.types, "/")
+	self.apparentType = JS.join(JS.getp(rawSpecies, "types"), "/")
 	self.addedType = (JS.getp(species, "addedType") if JS.truthy(JS.getp(species, "addedType")) else "")
 	self.knownType = true
 	self.weighthg = JS.getp(species, "weighthg")
-	var stats = self.battle.spreadModify(self.species.baseStats, self.set_)
-	if JS.truthy(self.species.maxHP):
-		JS.setp(stats, "hp", self.species.maxHP)
+	var stats = self.battle.spreadModify(JS.getp(self.species, "baseStats"), self.set_)
+	if JS.truthy(JS.getp(self.species, "maxHP")):
+		JS.setp(stats, "hp", JS.getp(self.species, "maxHP"))
 	if not (JS.truthy(self.maxhp)):
 		self.baseMaxhp = JS.getp(stats, "hp")
 		self.maxhp = JS.getp(stats, "hp")
@@ -1140,7 +1140,7 @@ func setSpecies(rawSpecies = null, source = null, isTransform = null):
 		JS.setp(self.storedStats, statName, JS.getp(stats, statName))
 		if JS.truthy(self.modifiedStats):
 			JS.setp(self.modifiedStats, statName, JS.getp(stats, statName))
-	if (self.battle.gen <= 1):
+	if (JS.to_num(self.battle.gen) <= 1):
 		if JS.seq(self.status, "par"):
 			JS.call_fn(self.modifyStat, self, ["spe", 0.25])
 		if JS.seq(self.status, "brn"):
@@ -1159,9 +1159,9 @@ func formeChange(speciesId = null, source = null, isPermanent = null, abilitySlo
 	var species = self.setSpecies(rawSpecies, source)
 	if not (JS.truthy(species)):
 		return false
-	if (self.battle.gen <= 2):
+	if (JS.to_num(self.battle.gen) <= 2):
 		return true
-	var apparentSpecies = (self.illusion.species.name if self.illusion else JS.getp(species, "baseSpecies"))
+	var apparentSpecies = (JS.getp(self.illusion.species, "name") if self.illusion else JS.getp(species, "baseSpecies"))
 	if isPermanent:
 		self.baseSpecies = rawSpecies
 		self.details = self.getUpdatedDetails()
@@ -1174,10 +1174,10 @@ func formeChange(speciesId = null, source = null, isPermanent = null, abilitySlo
 			self.formeRegression = true
 		elif (JS.getp(source, "effectType") == "Item"):
 			self.canTerastallize = JS.NULL
-			if source.zMove:
+			if JS.getp(source, "zMove"):
 				self.battle.add("-burst", self, apparentSpecies, JS.getp(species, "requiredItem"))
 				self.moveThisTurnResult = true
-			elif source.isPrimalOrb:
+			elif JS.getp(source, "isPrimalOrb"):
 				if self.illusion:
 					self.ability = ""
 					self.battle.add("-primal", self.illusion, JS.getp(species, "requiredItem"))
@@ -1191,14 +1191,14 @@ func formeChange(speciesId = null, source = null, isPermanent = null, abilitySlo
 			self.battle.add("-formechange", self, JS.getp(species, "name"), message)
 	else:
 		if JS.seq((null if JS.nullish(source) else JS.getp(source, "effectType")), "Ability"):
-			self.battle.add("-formechange", self, JS.getp(species, "name"), message, ("[from] ability: " + source.name))
+			self.battle.add("-formechange", self, JS.getp(species, "name"), message, ("[from] ability: " + JS.getp(source, "name")))
 		else:
-			self.battle.add("-formechange", self, (self.illusion.species.name if self.illusion else JS.getp(species, "name")), message)
+			self.battle.add("-formechange", self, (JS.getp(self.illusion.species, "name") if self.illusion else JS.getp(species, "name")), message)
 	if ((isPermanent) and (((not (JS.truthy(source))) or (not (JS.includes(["disguise", "iceface"], JS.getp(source, "id"))))))):
 		if ((self.illusion) and (JS.truthy(source))):
 			self.ability = ""
 		var ability = (JS.getp(JS.getp(species, "abilities"), abilitySlot) if JS.truthy(JS.getp(JS.getp(species, "abilities"), abilitySlot)) else JS.getp(JS.getp(species, "abilities"), "0"))
-		if ((JS.truthy(source)) or (not (JS.truthy(JS.getp(self.getAbility().flags, "cantsuppress"))))):
+		if ((JS.truthy(source)) or (not (JS.truthy(JS.getp(JS.getp(self.getAbility(), "flags"), "cantsuppress"))))):
 			self.setAbility(ability, JS.NULL, JS.NULL, true)
 		self.baseAbility = JS.invoke(PSDexMod.toID, [ability])
 	if self.terastallized:
@@ -1209,12 +1209,12 @@ func formeChange(speciesId = null, source = null, isPermanent = null, abilitySlo
 func updateMaxHp():
 	if _dyn.has("updateMaxHp"):
 		return JS.call_fn(_dyn["updateMaxHp"], self, [])
-	var newBaseMaxHp = self.battle.statModify(self.species.baseStats, self.set_, "hp")
+	var newBaseMaxHp = self.battle.statModify(JS.getp(self.species, "baseStats"), self.set_, "hp")
 	if JS.seq(newBaseMaxHp, self.baseMaxhp):
 		return null
 	self.baseMaxhp = newBaseMaxHp
 	var newMaxHP = (((2 * self.baseMaxhp)) if JS.truthy(JS.getp(self.volatiles, "dynamax")) else self.baseMaxhp)
-	self.hp = (0 if (self.hp <= 0) else JS.max_(1, (newMaxHP - ((self.maxhp - self.hp)))))
+	self.hp = (0 if (JS.to_num(self.hp) <= 0) else JS.max_(1, (newMaxHP - ((self.maxhp - self.hp)))))
 	self.maxhp = newMaxHP
 	if JS.truthy(self.hp):
 		self.battle.add("-heal", self, self.getHealth, "[silent]")
@@ -1236,7 +1236,7 @@ func clearVolatile(includeSwitchFlags = null):
 		var i = _k1
 		if JS.truthy(JS.getp(JS.getp(self.volatiles, i), "linkedStatus")):
 			self.removeLinkedVolatiles(JS.getp(JS.getp(self.volatiles, i), "linkedStatus"), JS.getp(JS.getp(self.volatiles, i), "linkedPokemon"))
-	if (((self.species.name == "Eternatus-Eternamax")) and (JS.truthy(JS.getp(self.volatiles, "dynamax")))):
+	if (((JS.getp(self.species, "name") == "Eternatus-Eternamax")) and (JS.truthy(JS.getp(self.volatiles, "dynamax")))):
 		self.volatiles = {"dynamax": JS.getp(self.volatiles, "dynamax")}
 	else:
 		self.volatiles = {}
@@ -1303,7 +1303,7 @@ func damage(d = null, source = null, effect = null):
 		d = 1
 	d = JS.call_fn(self.battle.trunc, self.battle, [d])
 	self.hp = self.hp - d
-	if (self.hp <= 0):
+	if (JS.to_num(self.hp) <= 0):
 		d = d + self.hp
 		self.faint(source, effect)
 	return d
@@ -1364,10 +1364,10 @@ func heal(d = null, source = null, effect = null):
 		return false
 	if (d <= 0):
 		return false
-	if (self.hp >= self.maxhp):
+	if (JS.to_num(self.hp) >= JS.to_num(self.maxhp)):
 		return false
 	self.hp = self.hp + d
-	if (self.hp > self.maxhp):
+	if (JS.to_num(self.hp) > JS.to_num(self.maxhp)):
 		d = d - (self.hp - self.maxhp)
 		self.hp = self.maxhp
 	return d
@@ -1384,7 +1384,7 @@ func sethp(d = null):
 		d = 1
 	d = d - self.hp
 	self.hp = self.hp + d
-	if (self.hp > self.maxhp):
+	if (JS.to_num(self.hp) > JS.to_num(self.maxhp)):
 		d = d - (self.hp - self.maxhp)
 		self.hp = self.maxhp
 	return d
@@ -1432,40 +1432,40 @@ func setStatus(status = null, source = null, sourceEffect = null, ignoreImmuniti
 			sourceEffect = self.battle.effect
 	if not (source):
 		source = self
-	if JS.seq(self.status, status.id):
+	if JS.seq(self.status, JS.getp(status, "id")):
 		if JS.seq((null if JS.nullish((sourceEffect)) else JS.getp((sourceEffect), "status")), self.status):
 			self.battle.add("-fail", self, self.status)
 		elif (null if JS.nullish((sourceEffect)) else JS.getp((sourceEffect), "status")):
 			self.battle.add("-fail", source)
 			self.battle.attrLastMove("[still]")
 		return false
-	if ((((not (ignoreImmunities)) and (JS.truthy(status.id)))) and (not ((((null if JS.nullish(source) else source.hasAbility("corrosion"))) and (JS.includes(["tox", "psn"], status.id)))))):
-		if not (self.runStatusImmunity(("psn" if JS.seq(status.id, "tox") else status.id))):
+	if ((((not (ignoreImmunities)) and (JS.truthy(JS.getp(status, "id"))))) and (not ((((null if JS.nullish(source) else source.hasAbility("corrosion"))) and (JS.includes(["tox", "psn"], JS.getp(status, "id"))))))):
+		if not (self.runStatusImmunity(("psn" if JS.seq(JS.getp(status, "id"), "tox") else JS.getp(status, "id")))):
 			self.battle.debug("immune to status")
 			if (null if JS.nullish((sourceEffect)) else JS.getp((sourceEffect), "status")):
 				self.battle.add("-immune", self)
 			return false
 	var prevStatus = self.status
 	var prevStatusState = self.statusState
-	if JS.truthy(status.id):
+	if JS.truthy(JS.getp(status, "id")):
 		var result = self.battle.runEvent("SetStatus", self, source, sourceEffect, status)
 		if not (result):
-			self.battle.debug((("set status [" + JS.string(status.id)) + "] interrupted"))
+			self.battle.debug((("set status [" + JS.string(JS.getp(status, "id"))) + "] interrupted"))
 			return result
-	self.status = status.id
-	self.statusState = self.battle.initEffectState({"id": status.id, "target": self})
+	self.status = JS.getp(status, "id")
+	self.statusState = self.battle.initEffectState({"id": JS.getp(status, "id"), "target": self})
 	if source:
 		JS.setp(self.statusState, "source", source)
-	if JS.truthy(status.duration):
-		JS.setp(self.statusState, "duration", status.duration)
-	if JS.truthy(status.durationCallback):
-		JS.setp(self.statusState, "duration", JS.call_fn(status.durationCallback, self.battle, [self, source, sourceEffect]))
-	if ((JS.truthy(status.id)) and (not (JS.truthy(self.battle.singleEvent("Start", status, self.statusState, self, source, sourceEffect))))):
-		self.battle.debug((("status start [" + JS.string(status.id)) + "] interrupted"))
+	if JS.truthy(JS.getp(status, "duration")):
+		JS.setp(self.statusState, "duration", JS.getp(status, "duration"))
+	if JS.truthy(JS.getp(status, "durationCallback")):
+		JS.setp(self.statusState, "duration", JS.call_fn(JS.getp(status, "durationCallback"), self.battle, [self, source, sourceEffect]))
+	if ((JS.truthy(JS.getp(status, "id"))) and (not (JS.truthy(self.battle.singleEvent("Start", status, self.statusState, self, source, sourceEffect))))):
+		self.battle.debug((("status start [" + JS.string(JS.getp(status, "id"))) + "] interrupted"))
 		self.status = prevStatus
 		self.statusState = prevStatusState
 		return false
-	if ((JS.truthy(status.id)) and (not (JS.truthy(self.battle.runEvent("AfterSetStatus", self, source, sourceEffect, status))))):
+	if ((JS.truthy(JS.getp(status, "id"))) and (not (JS.truthy(self.battle.runEvent("AfterSetStatus", self, source, sourceEffect, status))))):
 		return false
 	return true
 
@@ -1496,13 +1496,13 @@ func eatItem(force = null, source = null, sourceEffect = null):
 	if ((not (source)) and (JS.truthy((null if JS.nullish(self.battle.event) else JS.getp(self.battle.event, "target"))))):
 		source = JS.getp(self.battle.event, "target")
 	var item = self.getItem()
-	if ((((JS.seq((null if JS.nullish(sourceEffect) else JS.getp(sourceEffect, "effectType")), "Item")) and ((not JS.seq(self.item, sourceEffect.id))))) and (JS.seq(source, self))):
+	if ((((JS.seq((null if JS.nullish(sourceEffect) else JS.getp(sourceEffect, "effectType")), "Item")) and ((not JS.seq(self.item, JS.getp(sourceEffect, "id")))))) and (JS.seq(source, self))):
 		return false
 	if ((JS.truthy(self.battle.runEvent("UseItem", self, JS.NULL, JS.NULL, item))) and (((force) or (JS.truthy(self.battle.runEvent("TryEatItem", self, JS.NULL, JS.NULL, item)))))):
 		self.battle.add("-enditem", self, item, "[eat]")
 		self.battle.singleEvent("Eat", item, self.itemState, self, source, sourceEffect)
 		self.battle.runEvent("EatItem", self, source, sourceEffect, item)
-		if PSPokemonMod.RESTORATIVE_BERRIES.has(item.id):
+		if PSPokemonMod.RESTORATIVE_BERRIES.has(JS.getp(item, "id")):
 			var _sw1 = self.pendingStaleness
 			if JS.seq(_sw1, "internal"):
 				if (not JS.seq(self.staleness, "external")):
@@ -1522,7 +1522,7 @@ func eatItem(force = null, source = null, sourceEffect = null):
 func useItem(source = null, sourceEffect = null):
 	if _dyn.has("useItem"):
 		return JS.call_fn(_dyn["useItem"], self, [source, sourceEffect])
-	if ((((not (JS.truthy(self.hp))) and (not (self.getItem().isGem)))) or (not (self.isActive))):
+	if ((((not (JS.truthy(self.hp))) and (not (JS.getp(self.getItem(), "isGem"))))) or (not (self.isActive))):
 		return false
 	if not (JS.truthy(self.item)):
 		return false
@@ -1531,19 +1531,19 @@ func useItem(source = null, sourceEffect = null):
 	if ((not (source)) and (JS.truthy((null if JS.nullish(self.battle.event) else JS.getp(self.battle.event, "target"))))):
 		source = JS.getp(self.battle.event, "target")
 	var item = self.getItem()
-	if ((((JS.seq((null if JS.nullish(sourceEffect) else JS.getp(sourceEffect, "effectType")), "Item")) and ((not JS.seq(self.item, sourceEffect.id))))) and (JS.seq(source, self))):
+	if ((((JS.seq((null if JS.nullish(sourceEffect) else JS.getp(sourceEffect, "effectType")), "Item")) and ((not JS.seq(self.item, JS.getp(sourceEffect, "id")))))) and (JS.seq(source, self))):
 		return false
 	if JS.truthy(self.battle.runEvent("UseItem", self, JS.NULL, JS.NULL, item)):
-		var _sw1 = item.id
+		var _sw1 = JS.getp(item, "id")
 		if JS.seq(_sw1, "redcard"):
 			self.battle.add("-enditem", self, item, ("[of] " + JS.string(source)))
 		else:
-			if item.isGem:
+			if JS.getp(item, "isGem"):
 				self.battle.add("-enditem", self, item, "[from] gem", ("[move] " + JS.getp(self.battle.activeMove, "name")))
 			else:
 				self.battle.add("-enditem", self, item)
-		if JS.truthy(item.boosts):
-			self.battle.boost(item.boosts, self, source, item)
+		if JS.truthy(JS.getp(item, "boosts")):
+			self.battle.boost(JS.getp(item, "boosts"), self, source, item)
 		self.battle.singleEvent("Use", item, self.itemState, self, source, sourceEffect)
 		self.lastItem = self.item
 		self.item = ""
@@ -1590,11 +1590,11 @@ func setItem(item = null, source = null, effect = null):
 		self.pendingStaleness = null
 	var oldItem = self.getItem()
 	var oldItemState = self.itemState
-	self.item = item.id
-	self.itemState = self.battle.initEffectState({"id": item.id, "target": self})
-	if oldItem.exists:
+	self.item = JS.getp(item, "id")
+	self.itemState = self.battle.initEffectState({"id": JS.getp(item, "id"), "target": self})
+	if JS.getp(oldItem, "exists"):
 		self.battle.singleEvent("End", oldItem, oldItemState, self)
-	if JS.truthy(item.id):
+	if JS.truthy(JS.getp(item, "id")):
 		self.battle.singleEvent("Start", item, self.itemState, self, source, effect)
 	return true
 
@@ -1634,27 +1634,27 @@ func setAbility(ability = null, source = null, sourceEffect = null, isFromFormeC
 		sourceEffect = self.battle.effect
 	var oldAbility = self.battle.dex.abilities.get_(self.ability)
 	if not (isFromFormeChange):
-		if ((JS.truthy(JS.getp(ability.flags, "cantsuppress"))) or (JS.truthy(JS.getp(self.getAbility().flags, "cantsuppress")))):
+		if ((JS.truthy(JS.getp(JS.getp(ability, "flags"), "cantsuppress"))) or (JS.truthy(JS.getp(JS.getp(self.getAbility(), "flags"), "cantsuppress")))):
 			return false
 	if ((not (isFromFormeChange)) and (not (isTransform))):
 		var setAbilityEvent = self.battle.runEvent("SetAbility", self, source, sourceEffect, ability)
 		if not (setAbilityEvent):
 			return setAbilityEvent
 	self.battle.singleEvent("End", oldAbility, self.abilityState, self, source)
-	self.ability = ability.id
-	self.abilityState = self.battle.initEffectState({"id": ability.id, "target": self})
+	self.ability = JS.getp(ability, "id")
+	self.abilityState = self.battle.initEffectState({"id": JS.getp(ability, "id"), "target": self})
 	if ((((JS.truthy(sourceEffect)) and (not (isFromFormeChange)))) and (not (isTransform))):
 		var _sw1 = JS.getp(sourceEffect, "id")
 		if JS.seq(_sw1, "mummy") or JS.seq(_sw1, "lingeringaroma"):
-			self.battle.add("-activate", source, JS.getp(sourceEffect, "fullname"), self, ("[ability] " + oldAbility.name))
+			self.battle.add("-activate", source, JS.getp(sourceEffect, "fullname"), self, ("[ability] " + JS.getp(oldAbility, "name")))
 		else:
 			if source:
-				self.battle.add("-ability", self, ability.name, oldAbility.name, ("[from] " + JS.getp(sourceEffect, "fullname")), ("[of] " + JS.string(source)))
+				self.battle.add("-ability", self, JS.getp(ability, "name"), JS.getp(oldAbility, "name"), ("[from] " + JS.getp(sourceEffect, "fullname")), ("[of] " + JS.string(source)))
 			else:
-				self.battle.add("-ability", self, ability.name, oldAbility.name, ("[from] " + JS.getp(sourceEffect, "fullname")))
-	if ((((JS.truthy(ability.id)) and ((self.battle.gen > 3)))) and (((((not (isTransform)) or ((not JS.seq(oldAbility.id, ability.id))))) or ((self.battle.gen <= 4))))):
+				self.battle.add("-ability", self, JS.getp(ability, "name"), JS.getp(oldAbility, "name"), ("[from] " + JS.getp(sourceEffect, "fullname")))
+	if ((((JS.truthy(JS.getp(ability, "id"))) and ((JS.to_num(self.battle.gen) > 3)))) and (((((not (isTransform)) or ((not JS.seq(JS.getp(oldAbility, "id"), JS.getp(ability, "id")))))) or ((JS.to_num(self.battle.gen) <= 4))))):
 		self.battle.singleEvent("Start", ability, self.abilityState, self, source)
-	return oldAbility.id
+	return JS.getp(oldAbility, "id")
 
 func getAbility():
 	if _dyn.has("getAbility"):
@@ -1693,7 +1693,7 @@ func addVolatile(status = null, source = null, sourceEffect = null, linkedStatus
 		linkedStatus = JS.NULL
 	var result = null
 	status = self.battle.dex.conditions.get_(status)
-	if ((not (JS.truthy(self.hp))) and (not (status.affectsFainted))):
+	if ((not (JS.truthy(self.hp))) and (not (JS.getp(status, "affectsFainted")))):
 		return false
 	if ((((linkedStatus) and (source))) and (not (JS.truthy(source.hp)))):
 		return false
@@ -1704,32 +1704,32 @@ func addVolatile(status = null, source = null, sourceEffect = null, linkedStatus
 			sourceEffect = self.battle.effect
 	if not (source):
 		source = self
-	if JS.truthy(JS.getp(self.volatiles, status.id)):
-		if not (JS.truthy(status.onRestart)):
+	if JS.truthy(JS.getp(self.volatiles, JS.getp(status, "id"))):
+		if not (JS.truthy(JS.getp(status, "onRestart"))):
 			return false
-		return self.battle.singleEvent("Restart", status, JS.getp(self.volatiles, status.id), self, source, sourceEffect)
-	if not (self.runStatusImmunity(status.id)):
+		return self.battle.singleEvent("Restart", status, JS.getp(self.volatiles, JS.getp(status, "id")), self, source, sourceEffect)
+	if not (self.runStatusImmunity(JS.getp(status, "id"))):
 		self.battle.debug("immune to volatile status")
 		if (null if JS.nullish((sourceEffect)) else JS.getp((sourceEffect), "status")):
 			self.battle.add("-immune", self)
 		return false
 	result = self.battle.runEvent("TryAddVolatile", self, source, sourceEffect, status)
 	if not (JS.truthy(result)):
-		self.battle.debug((("add volatile [" + JS.string(status.id)) + "] interrupted"))
+		self.battle.debug((("add volatile [" + JS.string(JS.getp(status, "id"))) + "] interrupted"))
 		return result
-	JS.setp(self.volatiles, status.id, self.battle.initEffectState({"id": status.id, "name": status.name, "target": self}))
+	JS.setp(self.volatiles, JS.getp(status, "id"), self.battle.initEffectState({"id": JS.getp(status, "id"), "name": JS.getp(status, "name"), "target": self}))
 	if source:
-		JS.setp(JS.getp(self.volatiles, status.id), "source", source)
-		JS.setp(JS.getp(self.volatiles, status.id), "sourceSlot", source.getSlot())
+		JS.setp(JS.getp(self.volatiles, JS.getp(status, "id")), "source", source)
+		JS.setp(JS.getp(self.volatiles, JS.getp(status, "id")), "sourceSlot", source.getSlot())
 	if JS.truthy(sourceEffect):
-		JS.setp(JS.getp(self.volatiles, status.id), "sourceEffect", sourceEffect)
-	if JS.truthy(status.duration):
-		JS.setp(JS.getp(self.volatiles, status.id), "duration", status.duration)
-	if JS.truthy(status.durationCallback):
-		JS.setp(JS.getp(self.volatiles, status.id), "duration", JS.call_fn(status.durationCallback, self.battle, [self, source, sourceEffect]))
-	result = self.battle.singleEvent("Start", status, JS.getp(self.volatiles, status.id), self, source, sourceEffect)
+		JS.setp(JS.getp(self.volatiles, JS.getp(status, "id")), "sourceEffect", sourceEffect)
+	if JS.truthy(JS.getp(status, "duration")):
+		JS.setp(JS.getp(self.volatiles, JS.getp(status, "id")), "duration", JS.getp(status, "duration"))
+	if JS.truthy(JS.getp(status, "durationCallback")):
+		JS.setp(JS.getp(self.volatiles, JS.getp(status, "id")), "duration", JS.call_fn(JS.getp(status, "durationCallback"), self.battle, [self, source, sourceEffect]))
+	result = self.battle.singleEvent("Start", status, JS.getp(self.volatiles, JS.getp(status, "id")), self, source, sourceEffect)
 	if not (JS.truthy(result)):
-		JS.del(self.volatiles, status.id)
+		JS.del(self.volatiles, JS.getp(status, "id"))
 		return result
 	if ((linkedStatus) and (source)):
 		if not (JS.truthy(JS.getp(source.volatiles, JS.call_method(linkedStatus, "toString", [])))):
@@ -1738,8 +1738,8 @@ func addVolatile(status = null, source = null, sourceEffect = null, linkedStatus
 			JS.setp(JS.getp(source.volatiles, JS.call_method(linkedStatus, "toString", [])), "linkedStatus", status)
 		else:
 			JS.call_method(JS.getp(JS.getp(source.volatiles, JS.call_method(linkedStatus, "toString", [])), "linkedPokemon"), "push", [self])
-		JS.setp(JS.getp(self.volatiles, status.toString()), "linkedPokemon", [source])
-		JS.setp(JS.getp(self.volatiles, status.toString()), "linkedStatus", linkedStatus)
+		JS.setp(JS.getp(self.volatiles, JS.call_method(status, "toString", [])), "linkedPokemon", [source])
+		JS.setp(JS.getp(self.volatiles, JS.call_method(status, "toString", [])), "linkedStatus", linkedStatus)
 	return true
 
 func getVolatile(status = null):
@@ -1791,12 +1791,12 @@ func setType(newType = null, enforce = null):
 	if not (enforce):
 		if ((newType == "Stellar") if (JS.type_of(newType) == "string") else JS.includes(newType, "Stellar")):
 			return false
-		if (((((self.battle.gen >= 5)) and (((JS.seq(self.species.num, 493)) or (JS.seq(self.species.num, 773)))))) or (((JS.seq(self.battle.gen, 4)) and (self.hasAbility("multitype"))))):
+		if (((((JS.to_num(self.battle.gen) >= 5)) and (((JS.seq(JS.getp(self.species, "num"), 493)) or (JS.seq(JS.getp(self.species, "num"), 773)))))) or (((JS.seq(self.battle.gen, 4)) and (self.hasAbility("multitype"))))):
 			return false
 		if self.terastallized:
 			return false
 	if not (JS.truthy(newType)):
-		JS.throw_error(JS.string("Must pass type to setType"))
+		JS.throw_error(JS.error("Must pass type to setType", "Error"))
 		return null
 	self.types = (([newType] if (JS.type_of(newType) == "string") else newType))
 	self.addedType = ""
@@ -1819,7 +1819,7 @@ func getTypes(excludeAdded = null, preterastallized = null):
 		return [self.terastallized]
 	var types = self.battle.runEvent("Type", self, JS.NULL, JS.NULL, self.types)
 	if not (JS.truthy(JS.getp(types, "length"))):
-		JS.call_method(types, "push", [("Normal" if (self.battle.gen >= 5) else "???")])
+		JS.call_method(types, "push", [("Normal" if (JS.to_num(self.battle.gen) >= 5) else "???")])
 	if ((not (excludeAdded)) and (self.addedType)):
 		return JS.call_method(types, "concat", [self.addedType])
 	return types
@@ -1831,7 +1831,7 @@ func isGrounded(negateImmunity = null):
 		negateImmunity = false
 	if JS.has_key(self.battle.field.pseudoWeather, "gravity"):
 		return true
-	if ((JS.has_key(self.volatiles, "ingrain")) and ((self.battle.gen >= 4))):
+	if ((JS.has_key(self.volatiles, "ingrain")) and ((JS.to_num(self.battle.gen) >= 4))):
 		return true
 	if JS.has_key(self.volatiles, "smackdown"):
 		return true
@@ -1908,12 +1908,12 @@ func runEffectiveness(move = null):
 			var typeMod = self.battle.dex.getEffectiveness(move, type)
 			typeMod = self.battle.singleEvent("Effectiveness", move, JS.NULL, self, type, move, typeMod)
 			totalTypeMod = JS.add(totalTypeMod, self.battle.runEvent("Effectiveness", self, type, move, typeMod))
-	if (((((self.species.name == "Terapagos-Terastal")) and (self.hasAbility("Tera Shell")))) and (not (self.battle.suppressingAbility(self)))):
+	if (((((JS.getp(self.species, "name") == "Terapagos-Terastal")) and (self.hasAbility("Tera Shell")))) and (not (self.battle.suppressingAbility(self)))):
 		if JS.seq(JS.getp(move, "hit"), 1):
 			JS.del(self.abilityState, "resisted")
 		if JS.truthy(JS.getp(self.abilityState, "resisted")):
 			return -1
-		if (((((((((JS.getp(move, "category") == "Status")) or (JS.seq(JS.getp(move, "id"), "struggle")))) or (not (self.runImmunity(move))))) or ((totalTypeMod < 0)))) or ((self.hp < self.maxhp))):
+		if (((((((((JS.getp(move, "category") == "Status")) or (JS.seq(JS.getp(move, "id"), "struggle")))) or (not (self.runImmunity(move))))) or ((totalTypeMod < 0)))) or ((JS.to_num(self.hp) < JS.to_num(self.maxhp)))):
 			return totalTypeMod
 		self.battle.add("-activate", self, "ability: Tera Shell")
 		JS.setp(self.abilityState, "resisted", true)
@@ -1932,7 +1932,7 @@ func runImmunity(source = null, message = null):
 	if ((not (type)) or ((type == "???"))):
 		return true
 	if not (self.battle.dex.types.isName(type)):
-		JS.throw_error(JS.string(("Use runStatusImmunity for " + type)))
+		JS.throw_error(JS.error(("Use runStatusImmunity for " + type), "Error"))
 		return null
 	var negateImmunity = (not JS.truthy(self.battle.runEvent("NegateImmunity", self, type)))
 	var notImmune = (self.isGrounded(negateImmunity) if (type == "Ground") else ((negateImmunity) or (self.battle.dex.getImmunity(type, self))))

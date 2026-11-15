@@ -23,7 +23,7 @@ func on_eat(battle, pokemon = null):
 		while _i2 < _it1.size():
 			var possibleMoveSlot = _it1[_i2]
 			_i2 += 1
-			if (JS.getp(possibleMoveSlot, "pp") < pp):
+			if (JS.to_num(JS.getp(possibleMoveSlot, "pp")) < pp):
 				moveSlot = possibleMoveSlot
 				pp = JS.getp(moveSlot, "pp")
 	JS.setp(moveSlot, "pp", JS.add(JS.getp(moveSlot, "pp"), 5))

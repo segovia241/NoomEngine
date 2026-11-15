@@ -166,7 +166,7 @@ static var Moves: Dictionary = {
 
 static func _aromatherapy_onHit_1(battle, target = null, source = null):
 	battle.add("-activate", source, "move: Aromatherapy")
-	var allies = (JS.iter(target.side.pokemon) + JS.iter(((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon) if JS.truthy((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon)) else [])))
+	var allies = ([] + JS.iter(target.side.pokemon) + JS.iter(((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon) if JS.truthy((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon)) else [])))
 	var _it1 = allies
 	var _i2 = 0
 	while _i2 < _it1.size():
@@ -175,12 +175,12 @@ static func _aromatherapy_onHit_1(battle, target = null, source = null):
 		ally.cureStatus()
 
 static func _autotomize_onStart_2(battle, pokemon = null):
-	if (pokemon.species.weighthg > 1):
+	if (JS.to_num(JS.getp(pokemon.species, "weighthg")) > 1):
 		JS.setp(battle.effectState, "multiplier", 1)
 		battle.add("-start", pokemon, "Autotomize")
 
 static func _autotomize_onRestart_3(battle, pokemon = null):
-	if ((pokemon.species.weighthg - ((JS.to_num(JS.getp(battle.effectState, "multiplier")) * 1000))) > 1):
+	if ((JS.getp(pokemon.species, "weighthg") - ((JS.to_num(JS.getp(battle.effectState, "multiplier")) * 1000))) > 1):
 		JS.setp(battle.effectState, "multiplier", JS.to_num(JS.getp(battle.effectState, "multiplier")) + 1)
 		battle.add("-start", pokemon, "Autotomize")
 
@@ -197,7 +197,7 @@ static func _camouflage_onHit_5(battle, target = null):
 	battle.add("-start", target, "typechange", "Ground")
 
 static func _chatter_onModifyMove_6(battle, move = null, pokemon = null):
-	if (not (pokemon.species.name == "Chatot")):
+	if (not (JS.getp(pokemon.species, "name") == "Chatot")):
 		var _f1 = func(secondary = null):
 			return JS.seq(JS.getp(secondary, "volatileStatus"), "confusion")
 		var confusion = (null if JS.nullish(JS.getp(move, "secondaries")) else JS.call_method(JS.getp(move, "secondaries"), "find", [_f1]))
@@ -235,7 +235,7 @@ static func _defog_onHit_9(battle, pokemon = null):
 		var condition = _it1[_i2]
 		_i2 += 1
 		if pokemon.side.removeSideCondition(condition):
-			battle.add("-sideend", pokemon.side, battle.dex.conditions.get_(condition).name, "[from] move: Defog", ("[of] " + JS.string(pokemon)))
+			battle.add("-sideend", pokemon.side, JS.getp(battle.dex.conditions.get_(condition), "name"), "[from] move: Defog", ("[of] " + JS.string(pokemon)))
 
 static func _electroball_basePowerCallback_10(battle, pokemon = null, target = null):
 	var ratio = JS.floor_(JS.div(pokemon.getStat("spe"), JS.max_(1, target.getStat("spe"))))
@@ -276,7 +276,7 @@ static func _gyroball_basePowerCallback_15(battle, pokemon = null, target = null
 
 static func _healbell_onHit_16(battle, target = null, source = null):
 	battle.add("-activate", source, "move: Heal Bell")
-	var allies = (JS.iter(target.side.pokemon) + JS.iter(((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon) if JS.truthy((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon)) else [])))
+	var allies = ([] + JS.iter(target.side.pokemon) + JS.iter(((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon) if JS.truthy((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon)) else [])))
 	var _it1 = allies
 	var _i2 = 0
 	while _i2 < _it1.size():
@@ -297,14 +297,14 @@ static func _hiddenpower_basePowerCallback_18(battle, pokemon = null):
 
 static func _incinerate_onHit_19(battle, pokemon = null, source = null):
 	var item = pokemon.getItem()
-	if ((item.isBerry) and (pokemon.takeItem(source))):
-		battle.add("-enditem", pokemon, item.name, "[from] move: Incinerate")
+	if ((JS.getp(item, "isBerry")) and (pokemon.takeItem(source))):
+		battle.add("-enditem", pokemon, JS.getp(item, "name"), "[from] move: Incinerate")
 
 static func _lightscreen_onAnyModifyDamage_20(battle, damage = null, source = null, target = null, move = null):
 	if (((((not JS.seq(target, source))) and (JS.truthy(JS.call_method(JS.getp(battle.effectState, "target"), "hasAlly", [target]))))) and ((battle.getCategory(move) == "Special"))):
 		if ((not (JS.getp(target.getMoveHitData(move), "crit"))) and (not (JS.getp(move, "infiltrates")))):
 			battle.debug("Light Screen weaken")
-			if (battle.activePerHalf > 1):
+			if (JS.to_num(battle.activePerHalf) > 1):
 				return battle.chainModify([2703, 4096])
 			return battle.chainModify(0.5)
 
@@ -344,7 +344,7 @@ static func _quickguard_onHitSide_27(battle, side = null, source = null):
 	source.addVolatile("stall")
 
 static func _quickguard_onTryHit_28(battle, target = null, source = null, move = null):
-	if ((JS.seq(JS.getp(move, "id"), "feint")) or ((JS.getp(battle.dex.moves.get_(JS.getp(move, "id")), "priority") <= 0))):
+	if ((JS.seq(JS.getp(move, "id"), "feint")) or ((JS.to_num(JS.getp(battle.dex.moves.get_(JS.getp(move, "id")), "priority")) <= 0))):
 		return null
 	if battle.checkMoveBypassesProtect(move, source, target):
 		return null
@@ -369,7 +369,7 @@ static func _reflect_onAnyModifyDamage_30(battle, damage = null, source = null, 
 	if (((((not JS.seq(target, source))) and (JS.truthy(JS.call_method(JS.getp(battle.effectState, "target"), "hasAlly", [target]))))) and ((battle.getCategory(move) == "Physical"))):
 		if ((not (JS.getp(target.getMoveHitData(move), "crit"))) and (not (JS.getp(move, "infiltrates")))):
 			battle.debug("Reflect weaken")
-			if (battle.activePerHalf > 1):
+			if (JS.to_num(battle.activePerHalf) > 1):
 				return battle.chainModify([2703, 4096])
 			return battle.chainModify(0.5)
 

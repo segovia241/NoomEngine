@@ -104,28 +104,28 @@ static func _status_moveFilter_3(move = null):
 	return (JS.getp(move, "category") == "Status")
 
 static func _mega_speciesFilter_4(species = null):
-	return (not not (species.isMega))
+	return (not not (JS.getp(species, "isMega")))
 
 static func _gigantamax_speciesFilter_5(species = null):
-	return (not not (species.placeholderFor))
+	return (not not (JS.getp(species, "placeholderFor")))
 
 static func _mythical_speciesFilter_6(species = null):
-	return JS.includes(species.tags, "Mythical")
+	return JS.includes(JS.getp(species, "tags"), "Mythical")
 
 static func _sublegendary_speciesFilter_7(species = null):
-	return JS.includes(species.tags, "Sub-Legendary")
+	return JS.includes(JS.getp(species, "tags"), "Sub-Legendary")
 
 static func _restrictedlegendary_speciesFilter_8(species = null):
-	return JS.includes(species.tags, "Restricted Legendary")
+	return JS.includes(JS.getp(species, "tags"), "Restricted Legendary")
 
 static func _ultrabeast_speciesFilter_9(species = null):
-	return JS.includes(species.tags, "Ultra Beast")
+	return JS.includes(JS.getp(species, "tags"), "Ultra Beast")
 
 static func _paradox_speciesFilter_10(species = null):
-	return JS.includes(species.tags, "Paradox")
+	return JS.includes(JS.getp(species, "tags"), "Paradox")
 
 static func _pokestar_speciesFilter_11(species = null):
-	return JS.includes(species.tags, "Pokestar")
+	return JS.includes(JS.getp(species, "tags"), "Pokestar")
 
 static func _zmove_moveFilter_12(move = null):
 	return (not not (JS.getp(move, "isZ")))
@@ -194,100 +194,100 @@ static func _gmaxmove_moveFilter_33(move = null):
 	return (JS.type_of(JS.getp(move, "isMax")) == "string")
 
 static func _uber_speciesFilter_34(species = null):
-	return (((((species.tier == "Uber")) or ((species.tier == "AG")))) or ((species.tier == "(AG)")))
+	return (((((JS.getp(species, "tier") == "Uber")) or ((JS.getp(species, "tier") == "AG")))) or ((JS.getp(species, "tier") == "(AG)")))
 
 static func _ou_speciesFilter_35(species = null):
-	return (((species.tier == "OU")) or ((species.tier == "(OU)")))
+	return (((JS.getp(species, "tier") == "OU")) or ((JS.getp(species, "tier") == "(OU)")))
 
 static func _uubl_speciesFilter_36(species = null):
-	return (species.tier == "UUBL")
+	return (JS.getp(species, "tier") == "UUBL")
 
 static func _uu_speciesFilter_37(species = null):
-	return (species.tier == "UU")
+	return (JS.getp(species, "tier") == "UU")
 
 static func _rubl_speciesFilter_38(species = null):
-	return (species.tier == "RUBL")
+	return (JS.getp(species, "tier") == "RUBL")
 
 static func _ru_speciesFilter_39(species = null):
-	return (species.tier == "RU")
+	return (JS.getp(species, "tier") == "RU")
 
 static func _nubl_speciesFilter_40(species = null):
-	return (species.tier == "NUBL")
+	return (JS.getp(species, "tier") == "NUBL")
 
 static func _nu_speciesFilter_41(species = null):
-	return (species.tier == "NU")
+	return (JS.getp(species, "tier") == "NU")
 
 static func _publ_speciesFilter_42(species = null):
-	return (species.tier == "PUBL")
+	return (JS.getp(species, "tier") == "PUBL")
 
 static func _pu_speciesFilter_43(species = null):
-	return (species.tier == "PU")
+	return (JS.getp(species, "tier") == "PU")
 
 static func _zubl_speciesFilter_44(species = null):
-	return (species.tier == "ZUBL")
+	return (JS.getp(species, "tier") == "ZUBL")
 
 static func _zu_speciesFilter_45(species = null):
-	return (species.tier == "ZU")
+	return (JS.getp(species, "tier") == "ZU")
 
 static func _nfe_speciesFilter_46(species = null):
-	return (species.tier == "NFE")
+	return (JS.getp(species, "tier") == "NFE")
 
 static func _lc_speciesFilter_47(species = null):
-	return (species.doublesTier == "LC")
+	return (JS.getp(species, "doublesTier") == "LC")
 
 static func _captier_speciesFilter_48(species = null):
-	return JS.seq(species.isNonstandard, "CAP")
+	return JS.seq(JS.getp(species, "isNonstandard"), "CAP")
 
 static func _caplc_speciesFilter_49(species = null):
-	return (species.tier == "CAP LC")
+	return (JS.getp(species, "tier") == "CAP LC")
 
 static func _capnfe_speciesFilter_50(species = null):
-	return (species.tier == "CAP NFE")
+	return (JS.getp(species, "tier") == "CAP NFE")
 
 static func _ag_speciesFilter_51(species = null):
-	return (((species.tier == "AG")) or ((species.tier == "(AG)")))
+	return (((JS.getp(species, "tier") == "AG")) or ((JS.getp(species, "tier") == "(AG)")))
 
 static func _duber_speciesFilter_52(species = null):
-	return (((species.doublesTier == "DUber")) or ((species.doublesTier == "(DUber)")))
+	return (((JS.getp(species, "doublesTier") == "DUber")) or ((JS.getp(species, "doublesTier") == "(DUber)")))
 
 static func _dou_speciesFilter_53(species = null):
-	return (((species.doublesTier == "DOU")) or ((species.doublesTier == "(DOU)")))
+	return (((JS.getp(species, "doublesTier") == "DOU")) or ((JS.getp(species, "doublesTier") == "(DOU)")))
 
 static func _dbl_speciesFilter_54(species = null):
-	return (species.doublesTier == "DBL")
+	return (JS.getp(species, "doublesTier") == "DBL")
 
 static func _duu_speciesFilter_55(species = null):
-	return (species.doublesTier == "DUU")
+	return (JS.getp(species, "doublesTier") == "DUU")
 
 static func _dnu_speciesFilter_56(species = null):
-	return (species.doublesTier == "(DUU)")
+	return (JS.getp(species, "doublesTier") == "(DUU)")
 
 static func _ndag_speciesFilter_57(species = null):
-	return (((species.natDexTier == "AG")) or ((species.natDexTier == "(AG)")))
+	return (((JS.getp(species, "natDexTier") == "AG")) or ((JS.getp(species, "natDexTier") == "(AG)")))
 
 static func _nduber_speciesFilter_58(species = null):
-	return (species.natDexTier == "Uber")
+	return (JS.getp(species, "natDexTier") == "Uber")
 
 static func _ndou_speciesFilter_59(species = null):
-	return (((species.natDexTier == "OU")) or ((species.natDexTier == "(OU)")))
+	return (((JS.getp(species, "natDexTier") == "OU")) or ((JS.getp(species, "natDexTier") == "(OU)")))
 
 static func _nduubl_speciesFilter_60(species = null):
-	return (species.natDexTier == "UUBL")
+	return (JS.getp(species, "natDexTier") == "UUBL")
 
 static func _nduu_speciesFilter_61(species = null):
-	return (species.natDexTier == "UU")
+	return (JS.getp(species, "natDexTier") == "UU")
 
 static func _ndrubl_speciesFilter_62(species = null):
-	return (species.natDexTier == "RUBL")
+	return (JS.getp(species, "natDexTier") == "RUBL")
 
 static func _ndru_speciesFilter_63(species = null):
-	return (species.natDexTier == "RU")
+	return (JS.getp(species, "natDexTier") == "RU")
 
 static func _ndnfe_speciesFilter_64(species = null):
-	return (species.natDexTier == "NFE")
+	return (JS.getp(species, "natDexTier") == "NFE")
 
 static func _ndlc_speciesFilter_65(species = null):
-	return (species.natDexTier == "LC")
+	return (JS.getp(species, "natDexTier") == "LC")
 
 static func _past_genericFilter_66(thing = null):
 	return JS.seq(JS.getp(thing, "isNonstandard"), "Past")
@@ -323,31 +323,31 @@ static func _introducedgen_genericNumCol_76(thing = null):
 	return JS.getp(thing, "gen")
 
 static func _height_speciesNumCol_77(species = null):
-	return species.heightm
+	return JS.getp(species, "heightm")
 
 static func _weight_speciesNumCol_78(species = null):
-	return species.weightkg
+	return JS.getp(species, "weightkg")
 
 static func _hp_speciesNumCol_79(species = null):
-	return JS.getp(species.baseStats, "hp")
+	return JS.getp(JS.getp(species, "baseStats"), "hp")
 
 static func _atk_speciesNumCol_80(species = null):
-	return JS.getp(species.baseStats, "atk")
+	return JS.getp(JS.getp(species, "baseStats"), "atk")
 
 static func _def_speciesNumCol_81(species = null):
-	return JS.getp(species.baseStats, "def")
+	return JS.getp(JS.getp(species, "baseStats"), "def")
 
 static func _spa_speciesNumCol_82(species = null):
-	return JS.getp(species.baseStats, "spa")
+	return JS.getp(JS.getp(species, "baseStats"), "spa")
 
 static func _spd_speciesNumCol_83(species = null):
-	return JS.getp(species.baseStats, "spd")
+	return JS.getp(JS.getp(species, "baseStats"), "spd")
 
 static func _spe_speciesNumCol_84(species = null):
-	return JS.getp(species.baseStats, "spe")
+	return JS.getp(JS.getp(species, "baseStats"), "spe")
 
 static func _bst_speciesNumCol_85(species = null):
-	return species.bst
+	return JS.getp(species, "bst")
 
 static func _basepower_moveNumCol_86(move = null):
 	return JS.getp(move, "basePower")

@@ -10,15 +10,15 @@ func on_hit(battle, target = null, source = null, move = null):
 	var myItem = source.takeItem()
 	if ((((JS.seq(yourItem, false)) or (JS.seq(myItem, false)))) or (((not (yourItem)) and (not (myItem))))):
 		if yourItem:
-			target.item = yourItem.id
+			target.item = JS.getp(yourItem, "id")
 		if myItem:
-			source.item = myItem.id
+			source.item = JS.getp(myItem, "id")
 		return false
 	if ((((myItem) and (not (JS.truthy(battle.singleEvent("TakeItem", myItem, source.itemState, target, source, move, myItem)))))) or (((yourItem) and (not (JS.truthy(battle.singleEvent("TakeItem", yourItem, target.itemState, source, target, move, yourItem))))))):
 		if yourItem:
-			target.item = yourItem.id
+			target.item = JS.getp(yourItem, "id")
 		if myItem:
-			source.item = myItem.id
+			source.item = JS.getp(myItem, "id")
 		return false
 	battle.add("-activate", source, "move: Trick", ("[of] " + JS.string(target)))
 	if myItem:

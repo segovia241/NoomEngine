@@ -32,46 +32,46 @@ func _init(data = null) -> void:
 	if PSObject._skip_init:
 		return
 	super(data)
-	self.fullname = ("item: " + self.name)
-	self.effectType = "Item"
-	self.fling = (JS.getp(data, "fling") if JS.truthy(JS.getp(data, "fling")) else null)
-	self.onDrive = (JS.getp(data, "onDrive") if JS.truthy(JS.getp(data, "onDrive")) else null)
-	self.onMemory = (JS.getp(data, "onMemory") if JS.truthy(JS.getp(data, "onMemory")) else null)
-	self.megaStone = (JS.getp(data, "megaStone") if JS.truthy(JS.getp(data, "megaStone")) else null)
-	self.zMove = (JS.getp(data, "zMove") if JS.truthy(JS.getp(data, "zMove")) else null)
-	self.zMoveType = (JS.getp(data, "zMoveType") if JS.truthy(JS.getp(data, "zMoveType")) else null)
-	self.zMoveFrom = (JS.getp(data, "zMoveFrom") if JS.truthy(JS.getp(data, "zMoveFrom")) else null)
-	self.itemUser = (JS.getp(data, "itemUser") if JS.truthy(JS.getp(data, "itemUser")) else null)
-	self.isBerry = (not not (JS.truthy(JS.getp(data, "isBerry"))))
-	self.ignoreKlutz = (not not (JS.truthy(JS.getp(data, "ignoreKlutz"))))
-	self.onPlate = (JS.getp(data, "onPlate") if JS.truthy(JS.getp(data, "onPlate")) else null)
-	self.isGem = (not not (JS.truthy(JS.getp(data, "isGem"))))
-	self.isPokeball = (not not (JS.truthy(JS.getp(data, "isPokeball"))))
-	self.isPrimalOrb = (not not (JS.truthy(JS.getp(data, "isPrimalOrb"))))
-	if not (JS.truthy(self.gen)):
-		if (self.num >= 1124):
-			self.gen = 9
-		elif (self.num >= 927):
-			self.gen = 8
-		elif (self.num >= 689):
-			self.gen = 7
-		elif (self.num >= 577):
-			self.gen = 6
-		elif (self.num >= 537):
-			self.gen = 5
-		elif (self.num >= 377):
-			self.gen = 4
+	JS.setp(self, "fullname", ("item: " + JS.getp(self, "name")))
+	JS.setp(self, "effectType", "Item")
+	JS.setp(self, "fling", (JS.getp(data, "fling") if JS.truthy(JS.getp(data, "fling")) else null))
+	JS.setp(self, "onDrive", (JS.getp(data, "onDrive") if JS.truthy(JS.getp(data, "onDrive")) else null))
+	JS.setp(self, "onMemory", (JS.getp(data, "onMemory") if JS.truthy(JS.getp(data, "onMemory")) else null))
+	JS.setp(self, "megaStone", (JS.getp(data, "megaStone") if JS.truthy(JS.getp(data, "megaStone")) else null))
+	JS.setp(self, "zMove", (JS.getp(data, "zMove") if JS.truthy(JS.getp(data, "zMove")) else null))
+	JS.setp(self, "zMoveType", (JS.getp(data, "zMoveType") if JS.truthy(JS.getp(data, "zMoveType")) else null))
+	JS.setp(self, "zMoveFrom", (JS.getp(data, "zMoveFrom") if JS.truthy(JS.getp(data, "zMoveFrom")) else null))
+	JS.setp(self, "itemUser", (JS.getp(data, "itemUser") if JS.truthy(JS.getp(data, "itemUser")) else null))
+	JS.setp(self, "isBerry", (not not (JS.truthy(JS.getp(data, "isBerry")))))
+	JS.setp(self, "ignoreKlutz", (not not (JS.truthy(JS.getp(data, "ignoreKlutz")))))
+	JS.setp(self, "onPlate", (JS.getp(data, "onPlate") if JS.truthy(JS.getp(data, "onPlate")) else null))
+	JS.setp(self, "isGem", (not not (JS.truthy(JS.getp(data, "isGem")))))
+	JS.setp(self, "isPokeball", (not not (JS.truthy(JS.getp(data, "isPokeball")))))
+	JS.setp(self, "isPrimalOrb", (not not (JS.truthy(JS.getp(data, "isPrimalOrb")))))
+	if not (JS.truthy(JS.getp(self, "gen"))):
+		if (JS.to_num(JS.getp(self, "num")) >= 1124):
+			JS.setp(self, "gen", 9)
+		elif (JS.to_num(JS.getp(self, "num")) >= 927):
+			JS.setp(self, "gen", 8)
+		elif (JS.to_num(JS.getp(self, "num")) >= 689):
+			JS.setp(self, "gen", 7)
+		elif (JS.to_num(JS.getp(self, "num")) >= 577):
+			JS.setp(self, "gen", 6)
+		elif (JS.to_num(JS.getp(self, "num")) >= 537):
+			JS.setp(self, "gen", 5)
+		elif (JS.to_num(JS.getp(self, "num")) >= 377):
+			JS.setp(self, "gen", 4)
 		else:
-			self.gen = 3
-	if self.isBerry:
-		self.fling = {"basePower": 10}
-	if ((self.onPlate) and (JS.call_method(self.id, "endsWith", ["plate"]))):
-		self.fling = {"basePower": 90}
-	if self.onDrive:
-		self.fling = {"basePower": 70}
-	if JS.truthy(self.megaStone):
-		self.fling = {"basePower": 80}
-	if self.onMemory:
-		self.fling = {"basePower": 50}
+			JS.setp(self, "gen", 3)
+	if JS.getp(self, "isBerry"):
+		JS.setp(self, "fling", {"basePower": 10})
+	if ((JS.getp(self, "onPlate")) and (JS.call_method(JS.getp(self, "id"), "endsWith", ["plate"]))):
+		JS.setp(self, "fling", {"basePower": 90})
+	if JS.getp(self, "onDrive"):
+		JS.setp(self, "fling", {"basePower": 70})
+	if JS.truthy(JS.getp(self, "megaStone")):
+		JS.setp(self, "fling", {"basePower": 80})
+	if JS.getp(self, "onMemory"):
+		JS.setp(self, "fling", {"basePower": 50})
 	PSDexDataMod.assignMissingFields(self, data)
 

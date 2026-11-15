@@ -9,10 +9,10 @@ func on_start(battle, pokemon = null):
 	if JS.truthy(JS.getp(pokemon.volatiles, "torment")):
 		JS.del(pokemon.volatiles, "torment")
 		battle.add("-end", pokemon, "Torment", "[silent]")
-	if ((JS.includes(["cramorantgulping", "cramorantgorging"], pokemon.species.id)) and (not (pokemon.transformed))):
+	if ((JS.includes(["cramorantgulping", "cramorantgorging"], JS.getp(pokemon.species, "id"))) and (not (pokemon.transformed))):
 		pokemon.formeChange("cramorant")
 	battle.add("-start", pokemon, "Dynamax", ("Gmax" if pokemon.gigantamax else ""))
-	if (pokemon.baseSpecies.name == "Shedinja"):
+	if (JS.getp(pokemon.baseSpecies, "name") == "Shedinja"):
 		return null
 	var ratio = (1.5 + ((pokemon.dynamaxLevel * 0.05)))
 	pokemon.maxhp = JS.floor_((pokemon.maxhp * ratio))
@@ -20,7 +20,7 @@ func on_start(battle, pokemon = null):
 	battle.add("-heal", pokemon, pokemon.getHealth, "[silent]")
 
 func on_try_add_volatile(battle, status = null, pokemon = null):
-	if JS.seq(status.id, "flinch"):
+	if JS.seq(JS.getp(status, "id"), "flinch"):
 		return JS.NULL
 
 func on_before_switch_out(battle, pokemon = null):
@@ -39,7 +39,7 @@ func on_residual(battle):
 
 func on_end(battle, pokemon = null):
 	battle.add("-end", pokemon, "Dynamax")
-	if (pokemon.baseSpecies.name == "Shedinja"):
+	if (JS.getp(pokemon.baseSpecies, "name") == "Shedinja"):
 		return null
 	pokemon.hp = pokemon.getUndynamaxedHP()
 	pokemon.maxhp = pokemon.baseMaxhp

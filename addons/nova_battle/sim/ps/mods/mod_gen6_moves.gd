@@ -41,7 +41,7 @@ static func _destinybond_onPrepareHit_1(battle, pokemon = null):
 	pokemon.removeVolatile("destinybond")
 
 static func _fellstinger_onAfterMoveSecondarySelf_2(battle, pokemon = null, target = null, move = null):
-	if ((((not (target)) or (target.fainted))) or ((target.hp <= 0))):
+	if ((((not (target)) or (target.fainted))) or ((JS.to_num(target.hp) <= 0))):
 		battle.boost({"atk": 2}, pokemon, pokemon, move)
 
 static func _partingshot_onHit_3(battle, target = null, source = null):

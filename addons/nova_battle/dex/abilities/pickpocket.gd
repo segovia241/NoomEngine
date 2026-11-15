@@ -10,7 +10,7 @@ func on_after_move_secondary(battle, target = null, source = null, move = null):
 		if not (yourItem):
 			return null
 		if not (target.setItem(yourItem)):
-			source.item = yourItem.id
+			source.item = JS.getp(yourItem, "id")
 			return null
 		battle.add("-enditem", source, yourItem, "[silent]", "[from] ability: Pickpocket", ("[of] " + JS.string(source)))
 		battle.add("-item", target, yourItem, "[from] ability: Pickpocket", ("[of] " + JS.string(source)))

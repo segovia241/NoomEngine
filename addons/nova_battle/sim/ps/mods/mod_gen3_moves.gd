@@ -88,11 +88,11 @@ static func _beatup_onModifySpA_2(battle, atk = null, pokemon = null, defender =
 	if not (JS.call_method(battle.ruleTable, "has", ["beatupnicknamesmod"])):
 		battle.add("-activate", pokemon, "move: Beat Up", ("[of] " + JS.getp(JS.getp(move, "allies"), 0).name))
 	JS.setp(battle.event, "modifier", 1)
-	return JS.getp(battle.dex.species.get_(JS.getp(JS.getp(move, "allies").pop_front().set_, "species")).baseStats, "atk")
+	return JS.getp(JS.getp(battle.dex.species.get_(JS.getp(JS.getp(move, "allies").pop_front().set_, "species")), "baseStats"), "atk")
 
 static func _beatup_onFoeModifySpD_3(battle, def = null, pokemon = null):
 	JS.setp(battle.event, "modifier", 1)
-	return JS.getp(battle.dex.species.get_(JS.getp(pokemon.set_, "species")).baseStats, "def")
+	return JS.getp(JS.getp(battle.dex.species.get_(JS.getp(pokemon.set_, "species")), "baseStats"), "def")
 
 static func _bide_onBeforeMove_4(battle, pokemon = null, target = null, move = null):
 	if JS.seq(JS.getp(battle.effectState, "duration"), 1):
@@ -148,7 +148,7 @@ static func _conversion2_onHit_7(battle, target = null, source = null):
 	while _i2 < _it1.size():
 		var typeName = _it1[_i2]
 		_i2 += 1
-		var typeCheck = JS.getp(battle.dex.types.get_(typeName).damageTaken, attackType)
+		var typeCheck = JS.getp(JS.getp(battle.dex.types.get_(typeName), "damageTaken"), attackType)
 		if ((JS.seq(typeCheck, 2)) or (JS.seq(typeCheck, 3))):
 			possibleTypes.append(typeName)
 	if not (JS.truthy(possibleTypes.size())):
@@ -231,7 +231,7 @@ static func _highjumpkick_onMoveFail_19(battle, target = null, source = null, mo
 	if target.runImmunity("Fighting"):
 		var damage = battle.actions.getDamage(source, target, move, true)
 		if (not (JS.type_of(damage) == "number")):
-			JS.throw_error(JS.string("HJK recoil failed"))
+			JS.throw_error(JS.error("HJK recoil failed", "Error"))
 			return null
 		battle.damage(JS.call_fn(battle.clampIntRange, battle, [JS.div(damage, 2), 1, JS.floor_(JS.div(target.maxhp, 2))]), source, source, move)
 
@@ -239,7 +239,7 @@ static func _jumpkick_onMoveFail_20(battle, target = null, source = null, move =
 	if target.runImmunity("Fighting"):
 		var damage = battle.actions.getDamage(source, target, move, true)
 		if (not (JS.type_of(damage) == "number")):
-			JS.throw_error(JS.string("Jump Kick didn't recoil"))
+			JS.throw_error(JS.error("Jump Kick didn't recoil", "Error"))
 			return null
 		battle.damage(JS.call_fn(battle.clampIntRange, battle, [JS.div(damage, 2), 1, JS.floor_(JS.div(target.maxhp, 2))]), source, source, move)
 
@@ -292,7 +292,7 @@ static func _pursuit_onFoeBeforeSwitchOut_26(battle, pokemon = null):
 	var move = battle.dex.getActiveMove("pursuit")
 	source.deductPP(JS.getp(move, "id"))
 	source.moveUsed(move, pokemon.position)
-	if ((JS.truthy(battle.actions.useMove(move, source, {"target": pokemon, "sourceEffect": JS.getp(battle.effectState, "sourceEffect")}))) and (source.getItem().isChoice)):
+	if ((JS.truthy(battle.actions.useMove(move, source, {"target": pokemon, "sourceEffect": JS.getp(battle.effectState, "sourceEffect")}))) and (JS.getp(source.getItem(), "isChoice"))):
 		source.addVolatile("choicelock")
 
 static func _reversal_basePowerCallback_27(battle, pokemon = null):

@@ -9,7 +9,7 @@ func on_set_status(battle, status = null, target = null, source = null, effect =
 		return false
 
 func on_try_add_volatile(battle, status = null, target = null):
-	if ((JS.seq(status.id, "yawn")) and (JS.includes(["sunnyday", "desolateland"], target.effectiveWeather()))):
+	if ((JS.seq(JS.getp(status, "id"), "yawn")) and (JS.includes(["sunnyday", "desolateland"], target.effectiveWeather()))):
 		battle.add("-immune", target, "[from] ability: Leaf Guard")
 		return JS.NULL
 

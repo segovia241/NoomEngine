@@ -35,7 +35,7 @@ static func _stall_onStallMove_5(battle):
 	return battle.randomChance(1, counter)
 
 static func _stall_onRestart_6(battle):
-	if (JS.to_num(JS.getp(battle.effectState, "counter")) < JS.getp((battle.effect), "counterMax")):
+	if (JS.to_num(JS.getp(battle.effectState, "counter")) < JS.to_num(JS.getp((battle.effect), "counterMax"))):
 		JS.setp(battle.effectState, "counter", JS.to_num(JS.getp(battle.effectState, "counter")) * 2)
 	JS.setp(battle.effectState, "duration", 2)
 

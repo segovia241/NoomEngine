@@ -121,7 +121,7 @@ func getByID(id = null):
 			else:
 				var baseFormatsData = JS.getp(JS.getp(self.dex.data, "FormatsData"), PSDexDataMod.toID(JS.getp(species[0], "baseSpecies")))
 				if not (JS.truthy(baseFormatsData)):
-					JS.throw_error(JS.string((JS.getp(species[0], "baseSpecies") + " has no formats-data entry")))
+					JS.throw_error(JS.error((JS.getp(species[0], "baseSpecies") + " has no formats-data entry"), "Error"))
 					return null
 				JS.setp(species[0], "tier", (JS.getp(baseFormatsData, "tier") if (JS.getp(baseFormatsData, "tier")) else "Illegal"))
 				JS.setp(species[0], "doublesTier", (JS.getp(baseFormatsData, "doublesTier") if (JS.getp(baseFormatsData, "doublesTier")) else JS.getp(species[0], "tier")))
@@ -132,38 +132,38 @@ func getByID(id = null):
 			JS.setp(species[0], "doublesTier", JS.getp(species[0], "tier"))
 		if not (JS.getp(species[0], "natDexTier")):
 			JS.setp(species[0], "natDexTier", JS.getp(species[0], "tier"))
-		if (JS.getp(species[0], "gen") > self.dex.gen):
+		if (JS.to_num(JS.getp(species[0], "gen")) > JS.to_num(self.dex.gen)):
 			JS.setp(species[0], "tier", "Illegal")
 			JS.setp(species[0], "doublesTier", "Illegal")
 			JS.setp(species[0], "natDexTier", "Illegal")
 			JS.setp(species[0], "isNonstandard", "Future")
 		if (((self.dex.currentMod == "gen7letsgo")) and (not (JS.getp(species[0], "isNonstandard")))):
-			var isLetsGo = ((((((JS.getp(species[0], "gen") <= 7)) and ((((JS.getp(species[0], "num") <= 151)) or (JS.includes(["Meltan", "Melmetal"], JS.getp(species[0], "name"))))))) and (((((not (JS.getp(species[0], "forme"))) or (JS.getp(species[0], "isMega")))) or (((JS.includes(["Alola", "Starter"], JS.getp(species[0], "forme"))) and ((not (JS.getp(species[0], "name") == "Pikachu-Alola")))))))))
+			var isLetsGo = ((((((JS.to_num(JS.getp(species[0], "gen")) <= 7)) and ((((JS.to_num(JS.getp(species[0], "num")) <= 151)) or (JS.includes(["Meltan", "Melmetal"], JS.getp(species[0], "name"))))))) and (((((not (JS.getp(species[0], "forme"))) or (JS.getp(species[0], "isMega")))) or (((JS.includes(["Alola", "Starter"], JS.getp(species[0], "forme"))) and ((not (JS.getp(species[0], "name") == "Pikachu-Alola")))))))))
 			if not (isLetsGo):
 				JS.setp(species[0], "isNonstandard", "Past")
 		if (((self.dex.currentMod == "gen8bdsp")) and (((not (JS.getp(species[0], "isNonstandard"))) or ((JS.getp(species[0], "isNonstandard") == "CAP"))))):
-			if (((((JS.getp(species[0], "gen") > 4)) or ((((JS.getp(species[0], "num") < 1)) and ((not JS.seq(JS.getp(species[0], "isNonstandard"), "CAP"))))))) or (JS.seq(JS.getp(species[0], "id"), "pichuspikyeared"))):
+			if (((((JS.to_num(JS.getp(species[0], "gen")) > 4)) or ((((JS.to_num(JS.getp(species[0], "num")) < 1)) and ((not JS.seq(JS.getp(species[0], "isNonstandard"), "CAP"))))))) or (JS.seq(JS.getp(species[0], "id"), "pichuspikyeared"))):
 				JS.setp(species[0], "isNonstandard", "Future")
 				JS.setp(species[0], "natDexTier", "Illegal")
 				JS.setp(species[0], "doublesTier", JS.getp(species[0], "natDexTier"))
 				JS.setp(species[0], "tier", JS.getp(species[0], "doublesTier"))
 		var _f20 = func(evo = null):
 			var evoSpecies = self.get_(evo)
-			return ((((not (evoSpecies.isNonstandard)) or (JS.seq(evoSpecies.isNonstandard, (null if JS.nullish(species[0]) else JS.getp(species[0], "isNonstandard")))))) or ((evoSpecies.isNonstandard == "Unobtainable")))
+			return ((((not (JS.getp(evoSpecies, "isNonstandard"))) or (JS.seq(JS.getp(evoSpecies, "isNonstandard"), (null if JS.nullish(species[0]) else JS.getp(species[0], "isNonstandard")))))) or ((JS.getp(evoSpecies, "isNonstandard") == "Unobtainable")))
 		JS.setp(species[0], "nfe", JS.some(JS.getp(species[0], "evos"), _f20))
 		JS.setp(species[0], "canHatch", ((JS.getp(species[0], "canHatch")) or (((((not (JS.includes(["Ditto", "Undiscovered"], JS.getp(JS.getp(species[0], "eggGroups"), 0)))) and (not (JS.getp(species[0], "prevo"))))) and ((not (JS.getp(species[0], "name") == "Manaphy")))))))
 		if JS.seq(self.dex.gen, 1):
 			JS.setp(species[0], "bst", JS.getp(species[0], "bst") - JS.getp(JS.getp(species[0], "baseStats"), "spd"))
-		if (self.dex.gen < 5):
+		if (JS.to_num(self.dex.gen) < 5):
 			JS.setp(species[0], "abilities", JS.call_fn(self.dex.deepClone, self.dex, [JS.getp(species[0], "abilities")]))
 			JS.del(JS.getp(species[0], "abilities"), "H")
-		if ((JS.seq(self.dex.gen, 3)) and (JS.seq(self.dex.abilities.get_(JS.getp(JS.getp(species[0], "abilities"), "1")).gen, 4))):
+		if ((JS.seq(self.dex.gen, 3)) and (JS.seq(JS.getp(self.dex.abilities.get_(JS.getp(JS.getp(species[0], "abilities"), "1")), "gen"), 4))):
 			JS.del(JS.getp(species[0], "abilities"), "1")
 		if self.dex.parentMod:
 			var parentMod = self.dex.mod(self.dex.parentMod)
 			if JS.seq(JS.getp(JS.getp(self.dex.data, "Pokedex"), id), JS.getp(JS.getp(parentMod.data, "Pokedex"), id)):
 				var parentSpecies = parentMod.species.getByID(id)
-				if ((JS.seq(JS.getp(species[0], "tier"), parentSpecies.tier)) and (JS.invoke(JS.deep_equal, [species[0], parentSpecies]))):
+				if ((JS.seq(JS.getp(species[0], "tier"), JS.getp(parentSpecies, "tier"))) and (JS.invoke(JS.deep_equal, [species[0], parentSpecies]))):
 					species[0] = parentSpecies
 	else:
 		species[0] = PSSpecies.new({"id": id, "name": id, "exists": false, "tier": "Illegal", "doublesTier": "Illegal", "natDexTier": "Illegal", "isNonstandard": "Custom"})
@@ -190,16 +190,16 @@ func getMovePool(id = null, isNatDex = null):
 			eggMovesOnly = self.eggMovesOnly(species, self.get_(id))
 		for _k4 in JS.keys(learnset):
 			var moveid = _k4
-			if (not JS.seq(species.isNonstandard, "CAP")):
-				if ((JS.includes(gen4HMMoves, moveid)) and ((self.dex.gen >= 5))):
+			if (not JS.seq(JS.getp(species, "isNonstandard"), "CAP")):
+				if ((JS.includes(gen4HMMoves, moveid)) and ((JS.to_num(self.dex.gen) >= 5))):
 					var _f5 = func(source = null):
-						return (((JS.parse_int(JS.char_at(source, 0)) >= 5)) and ((JS.parse_int(JS.char_at(source, 0)) <= self.dex.gen)))
+						return (((JS.parse_int(JS.char_at(source, 0)) >= 5)) and ((JS.parse_int(JS.char_at(source, 0)) <= JS.to_num(self.dex.gen))))
 					if not (JS.some(JS.getp(learnset, moveid), _f5)):
 						continue
 				else:
 					var _f7 = func(source_3 = null):
-						return (((JS.parse_int(JS.char_at(source_3, 0)) >= 4)) and ((JS.parse_int(JS.char_at(source_3, 0)) <= self.dex.gen)))
-					if ((((JS.includes(gen3HMMoves, moveid)) and ((self.dex.gen >= 4)))) and (not (JS.some(JS.getp(learnset, moveid), _f7)))):
+						return (((JS.parse_int(JS.char_at(source_3, 0)) >= 4)) and ((JS.parse_int(JS.char_at(source_3, 0)) <= JS.to_num(self.dex.gen))))
+					if ((((JS.includes(gen3HMMoves, moveid)) and ((JS.to_num(self.dex.gen) >= 4)))) and (not (JS.some(JS.getp(learnset, moveid), _f7)))):
 						continue
 			if eggMovesOnly:
 				var _f8 = func(source_4 = null):
@@ -217,7 +217,7 @@ func getMovePool(id = null, isNatDex = null):
 				if JS.some(JS.getp(learnset, moveid), _f10):
 					movePool.add(moveid)
 			if (((moveid == "sketch")) and (movePool.has("sketch"))):
-				if JS.seq(species.isNonstandard, "CAP"):
+				if JS.seq(JS.getp(species, "isNonstandard"), "CAP"):
 					continue
 				var _f11 = func(m = null):
 					return ((not (JS.truthy(JS.getp(JS.getp(m, "flags"), "nosketch")))) and (not (JS.getp(m, "isNonstandard"))))
@@ -229,10 +229,10 @@ func getMovePool(id = null, isNatDex = null):
 					_i13 += 1
 					movePool.add(JS.getp(move, "id"))
 				break
-		if species.evoRegion:
-			if (self.dex.gen >= 9):
+		if JS.getp(species, "evoRegion"):
+			if (JS.to_num(self.dex.gen) >= 9):
 				eggMovesOnly = true
-			if ((JS.seq(self.dex.gen, 8)) and ((species.evoRegion == "Alola"))):
+			if ((JS.seq(self.dex.gen, 8)) and ((JS.getp(species, "evoRegion") == "Alola"))):
 				maxGen[0] = 7
 	return movePool
 
@@ -241,43 +241,43 @@ func getFullLearnset(id = null):
 	var species = originalSpecies
 	var out = []
 	var alreadyChecked = {}
-	while (((null if JS.nullish(species) else species.name)) and (not (JS.getp(alreadyChecked, species.id)))):
-		JS.setp(alreadyChecked, species.id, true)
-		var learnset = self.getLearnsetData(species.id)
-		if JS.truthy(learnset.learnset):
+	while (((null if JS.nullish(species) else JS.getp(species, "name"))) and (not (JS.getp(alreadyChecked, JS.getp(species, "id"))))):
+		JS.setp(alreadyChecked, JS.getp(species, "id"), true)
+		var learnset = self.getLearnsetData(JS.getp(species, "id"))
+		if JS.truthy(JS.getp(learnset, "learnset")):
 			out.append(learnset)
 			species = self.learnsetParent(species, true)
 			continue
-		if (not JS.seq(((species.changesFrom if (species.changesFrom) else species.baseSpecies)), species.name)):
-			species = self.get_((species.changesFrom if (species.changesFrom) else species.baseSpecies))
+		if (not JS.seq(((JS.getp(species, "changesFrom") if (JS.getp(species, "changesFrom")) else JS.getp(species, "baseSpecies"))), JS.getp(species, "name"))):
+			species = self.get_((JS.getp(species, "changesFrom") if (JS.getp(species, "changesFrom")) else JS.getp(species, "baseSpecies")))
 			continue
-		if species.isNonstandard:
+		if JS.getp(species, "isNonstandard"):
 			return out
-		if ((species.prevo) and (JS.truthy(self.getLearnsetData(PSDexDataMod.toID(species.prevo)).learnset))):
-			species = self.get_(PSDexDataMod.toID(species.prevo))
+		if ((JS.getp(species, "prevo")) and (JS.truthy(JS.getp(self.getLearnsetData(PSDexDataMod.toID(JS.getp(species, "prevo"))), "learnset")))):
+			species = self.get_(PSDexDataMod.toID(JS.getp(species, "prevo")))
 			continue
-		JS.throw_error(JS.string(("Species with no learnset data: " + JS.string(species.id))))
+		JS.throw_error(JS.error(("Species with no learnset data: " + JS.string(JS.getp(species, "id"))), "Error"))
 		return null
 	return out
 
 func learnsetParent(species = null, checkingMoves = null):
 	if checkingMoves == null:
 		checkingMoves = false
-	if ((not (JS.truthy(self.getLearnsetData(species.id).learnset))) and (species.forme)):
-		return self.get_((species.changesFrom if (species.changesFrom) else species.baseSpecies))
-	elif species.prevo:
+	if ((not (JS.truthy(JS.getp(self.getLearnsetData(JS.getp(species, "id")), "learnset")))) and (JS.getp(species, "forme"))):
+		return self.get_((JS.getp(species, "changesFrom") if (JS.getp(species, "changesFrom")) else JS.getp(species, "baseSpecies")))
+	elif JS.getp(species, "prevo"):
 		if self.dex.currentMod.begins_with("champions"):
 			return JS.NULL
-		species = self.get_(species.prevo)
-		if (species.gen > JS.max_(2, self.dex.gen)):
+		species = self.get_(JS.getp(species, "prevo"))
+		if (JS.to_num(JS.getp(species, "gen")) > JS.max_(2, self.dex.gen)):
 			return JS.NULL
 		return species
-	elif ((species.changesFrom) and ((not (species.baseSpecies == "Kyurem")))):
-		return self.get_(species.changesFrom)
-	elif ((((((checkingMoves) and (not (species.prevo)))) and (species.baseSpecies))) and (self.get_(species.baseSpecies).prevo)):
-		var baseEvo = self.get_(species.baseSpecies)
-		while baseEvo.prevo:
-			baseEvo = self.get_(baseEvo.prevo)
+	elif ((JS.getp(species, "changesFrom")) and ((not (JS.getp(species, "baseSpecies") == "Kyurem")))):
+		return self.get_(JS.getp(species, "changesFrom"))
+	elif ((((((checkingMoves) and (not (JS.getp(species, "prevo"))))) and (JS.getp(species, "baseSpecies")))) and (JS.getp(self.get_(JS.getp(species, "baseSpecies")), "prevo"))):
+		var baseEvo = self.get_(JS.getp(species, "baseSpecies"))
+		while JS.getp(baseEvo, "prevo"):
+			baseEvo = self.get_(JS.getp(baseEvo, "prevo"))
 		return baseEvo
 	return JS.NULL
 
@@ -305,10 +305,10 @@ func all():
 	return self.allCache
 
 func eggMovesOnly(child = null, father = null):
-	if JS.seq(child.baseSpecies, (null if JS.nullish(father) else father.baseSpecies)):
+	if JS.seq(JS.getp(child, "baseSpecies"), (null if JS.nullish(father) else JS.getp(father, "baseSpecies"))):
 		return false
 	while father:
-		if JS.seq(father.name, child.name):
+		if JS.seq(JS.getp(father, "name"), JS.getp(child, "name")):
 			return false
 		father = self.learnsetParent(father)
 	return true

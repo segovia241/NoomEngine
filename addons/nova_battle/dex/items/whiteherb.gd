@@ -8,7 +8,7 @@ func fling__effect(battle, pokemon = null):
 	var i = null
 	for _k1 in JS.keys(pokemon.boosts):
 		i = _k1
-		if (JS.getp(pokemon.boosts, i) < 0):
+		if (JS.to_num(JS.getp(pokemon.boosts, i)) < 0):
 			activate = true
 			JS.setp(boosts, i, 0)
 	if activate:
@@ -21,7 +21,7 @@ func on_start(battle, pokemon = null):
 	var i = null
 	for _k1 in JS.keys(pokemon.boosts):
 		i = _k1
-		if (JS.getp(pokemon.boosts, i) < 0):
+		if (JS.to_num(JS.getp(pokemon.boosts, i)) < 0):
 			ready = true
 			JS.setp(JS.getp(battle.effectState, "boosts"), i, 0)
 	if ready:

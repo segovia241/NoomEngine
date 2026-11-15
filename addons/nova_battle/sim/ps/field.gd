@@ -15,7 +15,7 @@ func _init(battle = null) -> void:
 	if PSObject._skip_init:
 		return
 	self.battle = battle
-	var fieldScripts = (self.battle.format.field if JS.truthy(self.battle.format.field) else JS.getp(JS.getp(self.battle.dex.data, "Scripts"), "field"))
+	var fieldScripts = (JS.getp(self.battle.format, "field") if JS.truthy(JS.getp(self.battle.format, "field")) else JS.getp(JS.getp(self.battle.dex.data, "Scripts"), "field"))
 	if JS.truthy(fieldScripts):
 		JS.assign(self, fieldScripts)
 	self.id = ""
@@ -39,11 +39,11 @@ func setWeather(status = null, source = null, sourceEffect = null):
 		source = JS.getp(self.battle.event, "target")
 	if JS.seq(source, "debug"):
 		source = JS.getp(JS.getp(self.battle.sides, 0).active, 0)
-	if JS.seq(self.weather, status.id):
+	if JS.seq(self.weather, JS.getp(status, "id")):
 		if JS.seq((null if JS.nullish(sourceEffect) else JS.getp(sourceEffect, "effectType")), "Ability"):
-			if (((self.battle.gen > 5)) or (JS.seq(JS.getp(self.weatherState, "duration"), 0))):
+			if (((JS.to_num(self.battle.gen) > 5)) or (JS.seq(JS.getp(self.weatherState, "duration"), 0))):
 				return false
-		elif (((self.battle.gen > 2)) or (JS.seq(status.id, "sandstorm"))):
+		elif (((JS.to_num(self.battle.gen) > 2)) or (JS.seq(JS.getp(status, "id"), "sandstorm"))):
 			return false
 	if source:
 		var result = self.battle.runEvent("SetWeather", source, source, status)
@@ -56,18 +56,18 @@ func setWeather(status = null, source = null, sourceEffect = null):
 			return JS.NULL
 	var prevWeather = self.weather
 	var prevWeatherState = self.weatherState
-	self.weather = status.id
-	self.weatherState = self.battle.initEffectState({"id": status.id})
+	self.weather = JS.getp(status, "id")
+	self.weatherState = self.battle.initEffectState({"id": JS.getp(status, "id")})
 	if source:
 		JS.setp(self.weatherState, "source", source)
 		JS.setp(self.weatherState, "sourceSlot", source.getSlot())
-	if JS.truthy(status.duration):
-		JS.setp(self.weatherState, "duration", status.duration)
-	if JS.truthy(status.durationCallback):
+	if JS.truthy(JS.getp(status, "duration")):
+		JS.setp(self.weatherState, "duration", JS.getp(status, "duration"))
+	if JS.truthy(JS.getp(status, "durationCallback")):
 		if not (source):
-			JS.throw_error(JS.string("setting weather without a source"))
+			JS.throw_error(JS.error("setting weather without a source", "Error"))
 			return null
-		JS.setp(self.weatherState, "duration", JS.call_fn(status.durationCallback, self.battle, [source, source, sourceEffect]))
+		JS.setp(self.weatherState, "duration", JS.call_fn(JS.getp(status, "durationCallback"), self.battle, [source, source, sourceEffect]))
 	if not (JS.truthy(self.battle.singleEvent("FieldStart", status, self.weatherState, self, source, sourceEffect))):
 		self.weather = prevWeather
 		self.weatherState = prevWeatherState
@@ -107,7 +107,7 @@ func suppressingWeather():
 		while _i4 < _it3.size():
 			var pokemon = _it3[_i4]
 			_i4 += 1
-			if ((((((((pokemon) and (not (pokemon.fainted)))) and (not (pokemon.ignoringAbility())))) and (pokemon.getAbility().suppressWeather))) and (not (JS.truthy(JS.getp(pokemon.abilityState, "ending"))))):
+			if ((((((((pokemon) and (not (pokemon.fainted)))) and (not (pokemon.ignoringAbility())))) and (JS.getp(pokemon.getAbility(), "suppressWeather")))) and (not (JS.truthy(JS.getp(pokemon.abilityState, "ending"))))):
 				return true
 	return false
 
@@ -139,16 +139,16 @@ func setTerrain(status = null, source = null, sourceEffect = null):
 	if JS.seq(source, "debug"):
 		source = JS.getp(JS.getp(self.battle.sides, 0).active, 0)
 	if not (source):
-		JS.throw_error(JS.string("setting terrain without a source"))
+		JS.throw_error(JS.error("setting terrain without a source", "Error"))
 		return null
-	if JS.seq(self.terrain, status.id):
+	if JS.seq(self.terrain, JS.getp(status, "id")):
 		return false
 	var prevTerrain = self.terrain
 	var prevTerrainState = self.terrainState
-	self.terrain = status.id
-	self.terrainState = self.battle.initEffectState({"id": status.id, "source": source, "sourceSlot": source.getSlot(), "duration": status.duration})
-	if JS.truthy(status.durationCallback):
-		JS.setp(self.terrainState, "duration", JS.call_fn(status.durationCallback, self.battle, [source, source, sourceEffect]))
+	self.terrain = JS.getp(status, "id")
+	self.terrainState = self.battle.initEffectState({"id": JS.getp(status, "id"), "source": source, "sourceSlot": source.getSlot(), "duration": JS.getp(status, "duration")})
+	if JS.truthy(JS.getp(status, "durationCallback")):
+		JS.setp(self.terrainState, "duration", JS.call_fn(JS.getp(status, "durationCallback"), self.battle, [source, source, sourceEffect]))
 	if not (JS.truthy(self.battle.singleEvent("FieldStart", status, self.terrainState, self, source, sourceEffect))):
 		self.terrain = prevTerrain
 		self.terrainState = prevTerrainState
@@ -200,20 +200,20 @@ func addPseudoWeather(status = null, source = null, sourceEffect = null):
 	if JS.seq(source, "debug"):
 		source = JS.getp(JS.getp(self.battle.sides, 0).active, 0)
 	status = self.battle.dex.conditions.get_(status)
-	var state = JS.getp(self.pseudoWeather, status.id)
+	var state = JS.getp(self.pseudoWeather, JS.getp(status, "id"))
 	if JS.truthy(state):
 		if not (JS.truthy(JS.getp((status), "onFieldRestart"))):
 			return false
 		return self.battle.singleEvent("FieldRestart", status, state, self, source, sourceEffect)
-	JS.setp(self.pseudoWeather, status.id, self.battle.initEffectState({"id": status.id, "source": source, "sourceSlot": (null if JS.nullish(source) else source.getSlot()), "duration": status.duration}))
-	state = JS.getp(self.pseudoWeather, status.id)
-	if JS.truthy(status.durationCallback):
+	JS.setp(self.pseudoWeather, JS.getp(status, "id"), self.battle.initEffectState({"id": JS.getp(status, "id"), "source": source, "sourceSlot": (null if JS.nullish(source) else source.getSlot()), "duration": JS.getp(status, "duration")}))
+	state = JS.getp(self.pseudoWeather, JS.getp(status, "id"))
+	if JS.truthy(JS.getp(status, "durationCallback")):
 		if not (source):
-			JS.throw_error(JS.string("setting fieldcond without a source"))
+			JS.throw_error(JS.error("setting fieldcond without a source", "Error"))
 			return null
-		JS.setp(state, "duration", JS.call_fn(status.durationCallback, self.battle, [source, source, sourceEffect]))
+		JS.setp(state, "duration", JS.call_fn(JS.getp(status, "durationCallback"), self.battle, [source, source, sourceEffect]))
 	if not (JS.truthy(self.battle.singleEvent("FieldStart", status, state, self, source, sourceEffect))):
-		JS.del(self.pseudoWeather, status.id)
+		JS.del(self.pseudoWeather, JS.getp(status, "id"))
 		return false
 	self.battle.runEvent("PseudoWeatherChange", source, source, status)
 	return true
@@ -222,17 +222,17 @@ func getPseudoWeather(status = null):
 	if _dyn.has("getPseudoWeather"):
 		return JS.call_fn(_dyn["getPseudoWeather"], self, [status])
 	status = self.battle.dex.conditions.get_(status)
-	return (status if JS.truthy(JS.getp(self.pseudoWeather, status.id)) else JS.NULL)
+	return (status if JS.truthy(JS.getp(self.pseudoWeather, JS.getp(status, "id"))) else JS.NULL)
 
 func removePseudoWeather(status = null):
 	if _dyn.has("removePseudoWeather"):
 		return JS.call_fn(_dyn["removePseudoWeather"], self, [status])
 	status = self.battle.dex.conditions.get_(status)
-	var state = JS.getp(self.pseudoWeather, status.id)
+	var state = JS.getp(self.pseudoWeather, JS.getp(status, "id"))
 	if not (JS.truthy(state)):
 		return false
 	self.battle.singleEvent("FieldEnd", status, state, self)
-	JS.del(self.pseudoWeather, status.id)
+	JS.del(self.pseudoWeather, JS.getp(status, "id"))
 	return true
 
 func destroy():

@@ -17,7 +17,7 @@ func condition__on_set_status(battle, status = null, target = null, source = nul
 func condition__on_try_add_volatile(battle, status = null, target = null, source = null, effect = null):
 	if ((not (target.isGrounded())) or (JS.truthy(target.isSemiInvulnerable()))):
 		return null
-	if JS.seq(status.id, "confusion"):
+	if JS.seq(JS.getp(status, "id"), "confusion"):
 		if (((JS.getp(effect, "effectType") == "Move")) and (not (JS.truthy(JS.getp(effect, "secondaries"))))):
 			battle.add("-activate", target, "move: Misty Terrain")
 		return JS.NULL
@@ -29,7 +29,7 @@ func condition__on_base_power(battle, basePower = null, attacker = null, defende
 
 func condition__on_field_start(battle, field = null, source = null, effect = null):
 	if ((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Ability"):
-		battle.add("-fieldstart", "move: Misty Terrain", ("[from] ability: " + effect.name), ("[of] " + JS.string(source)))
+		battle.add("-fieldstart", "move: Misty Terrain", ("[from] ability: " + JS.getp(effect, "name")), ("[of] " + JS.string(source)))
 	else:
 		battle.add("-fieldstart", "move: Misty Terrain")
 

@@ -7,7 +7,7 @@ func on_start(battle, target = null, source = null, sourceEffect = null):
 	if JS.seq((null if JS.nullish(sourceEffect) else JS.getp(sourceEffect, "id")), "toxicorb"):
 		battle.add("-status", target, "tox", "[from] item: Toxic Orb")
 	elif ((null if JS.nullish(sourceEffect) else JS.getp(sourceEffect, "effectType")) == "Ability"):
-		battle.add("-status", target, "tox", ("[from] ability: " + sourceEffect.name), ("[of] " + JS.string(source)))
+		battle.add("-status", target, "tox", ("[from] ability: " + JS.getp(sourceEffect, "name")), ("[of] " + JS.string(source)))
 	else:
 		battle.add("-status", target, "tox")
 

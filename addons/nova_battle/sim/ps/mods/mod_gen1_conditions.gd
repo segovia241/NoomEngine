@@ -175,7 +175,7 @@ static func _partialtrappinglock_onBeforeMove_30(battle, pokemon = null, target 
 		pokemon.removeVolatile("partialtrappinglock")
 
 static func _partialtrappinglock_onAfterMove_31(battle, pokemon = null, target = null, move = null):
-	if ((target) and ((target.hp <= 0))):
+	if ((target) and ((JS.to_num(target.hp) <= 0))):
 		JS.del(pokemon.volatiles, "partialtrappinglock")
 		return null
 	if JS.seq(JS.getp(battle.effectState, "duration"), 1):
@@ -197,7 +197,7 @@ static func _partialtrappinglock_onDisableMove_33(battle, pokemon = null):
 		pokemon.maybeLocked = true
 
 static func _mustrecharge_onAfterMove_34(battle, pokemon = null, target = null, move = null):
-	if ((target) and ((target.hp <= 0))):
+	if ((target) and ((JS.to_num(target.hp) <= 0))):
 		JS.del(pokemon.volatiles, "mustrecharge")
 		return null
 	battle.add("-mustrecharge", pokemon)

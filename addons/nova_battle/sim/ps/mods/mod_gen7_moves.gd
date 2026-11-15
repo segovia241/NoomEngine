@@ -202,7 +202,7 @@ static func _defog_onHit_1(battle, target = null, source = null, move = null):
 	if ((not (JS.truthy(JS.getp(target.volatiles, "substitute")))) or (JS.getp(move, "infiltrates"))):
 		success = (not not (JS.truthy(battle.boost({"evasion": -1}))))
 	var removeAll = ["spikes", "toxicspikes", "stealthrock", "stickyweb"]
-	var removeTarget = (["reflect"] + ["lightscreen"] + ["auroraveil"] + ["safeguard"] + ["mist"] + JS.iter(removeAll))
+	var removeTarget = ([] + ["reflect"] + ["lightscreen"] + ["auroraveil"] + ["safeguard"] + ["mist"] + JS.iter(removeAll))
 	var _it1 = removeTarget
 	var _i2 = 0
 	while _i2 < _it1.size():
@@ -211,7 +211,7 @@ static func _defog_onHit_1(battle, target = null, source = null, move = null):
 		if target.side.removeSideCondition(targetCondition):
 			if not (JS.includes(removeAll, targetCondition)):
 				continue
-			battle.add("-sideend", target.side, battle.dex.conditions.get_(targetCondition).name, "[from] move: Defog", ("[of] " + JS.string(source)))
+			battle.add("-sideend", target.side, JS.getp(battle.dex.conditions.get_(targetCondition), "name"), "[from] move: Defog", ("[of] " + JS.string(source)))
 			success = true
 	var _it3 = removeAll
 	var _i4 = 0
@@ -219,7 +219,7 @@ static func _defog_onHit_1(battle, target = null, source = null, move = null):
 		var sideCondition = _it3[_i4]
 		_i4 += 1
 		if source.side.removeSideCondition(sideCondition):
-			battle.add("-sideend", source.side, battle.dex.conditions.get_(sideCondition).name, "[from] move: Defog", ("[of] " + JS.string(source)))
+			battle.add("-sideend", source.side, JS.getp(battle.dex.conditions.get_(sideCondition), "name"), "[from] move: Defog", ("[of] " + JS.string(source)))
 			success = true
 	return success
 
@@ -262,7 +262,7 @@ static func _grassyterrain_onBasePower_5(battle, basePower = null, attacker = nu
 static func _healbell_onHit_6(battle, target = null, source = null):
 	battle.add("-activate", source, "move: Heal Bell")
 	var success = false
-	var allies = (JS.iter(target.side.pokemon) + JS.iter(((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon) if JS.truthy((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon)) else [])))
+	var allies = ([] + JS.iter(target.side.pokemon) + JS.iter(((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon) if JS.truthy((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon)) else [])))
 	var _it1 = allies
 	var _i2 = 0
 	while _i2 < _it1.size():
@@ -406,15 +406,15 @@ static func _switcheroo_onHit_20(battle, target = null, source = null, move = nu
 	var myItem = source.takeItem()
 	if ((((JS.truthy(target.item)) or (JS.truthy(source.item)))) or (((not (yourItem)) and (not (myItem))))):
 		if yourItem:
-			target.item = yourItem.id
+			target.item = JS.getp(yourItem, "id")
 		if myItem:
-			source.item = myItem.id
+			source.item = JS.getp(myItem, "id")
 		return false
 	if ((((myItem) and (not (JS.truthy(battle.singleEvent("TakeItem", myItem, source.itemState, target, source, move, myItem)))))) or (((yourItem) and (not (JS.truthy(battle.singleEvent("TakeItem", yourItem, target.itemState, source, target, move, yourItem))))))):
 		if yourItem:
-			target.item = yourItem.id
+			target.item = JS.getp(yourItem, "id")
 		if myItem:
-			source.item = myItem.id
+			source.item = JS.getp(myItem, "id")
 		return false
 	battle.add("-activate", source, "move: Trick", ("[of] " + JS.string(target)))
 	if myItem:

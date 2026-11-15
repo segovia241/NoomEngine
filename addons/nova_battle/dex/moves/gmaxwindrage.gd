@@ -5,7 +5,7 @@ extends BattleMove
 func self__on_hit(battle, source = null):
 	var success = false
 	var removeAll = ["spikes", "toxicspikes", "stealthrock", "stickyweb", "gmaxsteelsurge"]
-	var removeTarget = (["reflect"] + ["lightscreen"] + ["auroraveil"] + ["safeguard"] + ["mist"] + JS.iter(removeAll))
+	var removeTarget = ([] + ["reflect"] + ["lightscreen"] + ["auroraveil"] + ["safeguard"] + ["mist"] + JS.iter(removeAll))
 	var _it1 = removeTarget
 	var _i2 = 0
 	while _i2 < _it1.size():
@@ -14,7 +14,7 @@ func self__on_hit(battle, source = null):
 		if source.side.foe.removeSideCondition(targetCondition):
 			if not (JS.includes(removeAll, targetCondition)):
 				continue
-			battle.add("-sideend", source.side.foe, battle.dex.conditions.get_(targetCondition).name, "[from] move: G-Max Wind Rage", ("[of] " + JS.string(source)))
+			battle.add("-sideend", source.side.foe, JS.getp(battle.dex.conditions.get_(targetCondition), "name"), "[from] move: G-Max Wind Rage", ("[of] " + JS.string(source)))
 			success = true
 	var _it3 = removeAll
 	var _i4 = 0
@@ -22,7 +22,7 @@ func self__on_hit(battle, source = null):
 		var sideCondition = _it3[_i4]
 		_i4 += 1
 		if source.side.removeSideCondition(sideCondition):
-			battle.add("-sideend", source.side, battle.dex.conditions.get_(sideCondition).name, "[from] move: G-Max Wind Rage", ("[of] " + JS.string(source)))
+			battle.add("-sideend", source.side, JS.getp(battle.dex.conditions.get_(sideCondition), "name"), "[from] move: G-Max Wind Rage", ("[of] " + JS.string(source)))
 			success = true
 	battle.field.clearTerrain()
 	return success

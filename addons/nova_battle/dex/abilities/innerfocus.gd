@@ -3,7 +3,7 @@ extends BattleAbility
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_try_add_volatile(battle, status = null, pokemon = null):
-	if JS.seq(status.id, "flinch"):
+	if JS.seq(JS.getp(status, "id"), "flinch"):
 		return JS.NULL
 
 func on_try_boost(battle, boost = null, target = null, source = null, effect = null):

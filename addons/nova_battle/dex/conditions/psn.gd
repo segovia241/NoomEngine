@@ -4,7 +4,7 @@ extends BattleCondition
 
 func on_start(battle, target = null, source = null, sourceEffect = null):
 	if ((null if JS.nullish(sourceEffect) else JS.getp(sourceEffect, "effectType")) == "Ability"):
-		battle.add("-status", target, "psn", ("[from] ability: " + sourceEffect.name), ("[of] " + JS.string(source)))
+		battle.add("-status", target, "psn", ("[from] ability: " + JS.getp(sourceEffect, "name")), ("[of] " + JS.string(source)))
 	else:
 		battle.add("-status", target, "psn")
 

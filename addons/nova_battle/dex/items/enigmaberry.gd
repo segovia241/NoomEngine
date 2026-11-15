@@ -3,7 +3,7 @@ extends BattleItem
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_hit(battle, target = null, source = null, move = null):
-	if ((JS.truthy(move)) and ((JS.getp(target.getMoveHitData(move), "typeMod") > 0))):
+	if ((JS.truthy(move)) and ((JS.to_num(JS.getp(target.getMoveHitData(move), "typeMod")) > 0))):
 		if target.eatItem():
 			battle.heal(JS.div(target.baseMaxhp, 4))
 

@@ -7,8 +7,8 @@ func on_after_set_status(battle, status = null, target = null, source = null, ef
 		return null
 	if JS.seq((null if JS.nullish(effect) else JS.getp(effect, "id")), "toxicspikes"):
 		return null
-	if ((JS.seq(status.id, "slp")) or (JS.seq(status.id, "frz"))):
+	if ((JS.seq(JS.getp(status, "id"), "slp")) or (JS.seq(JS.getp(status, "id"), "frz"))):
 		return null
 	battle.add("-activate", target, "ability: Synchronize")
-	source.trySetStatus(status, target, {"status": status.id, "id": "synchronize"})
+	source.trySetStatus(status, target, {"status": JS.getp(status, "id"), "id": "synchronize"})
 

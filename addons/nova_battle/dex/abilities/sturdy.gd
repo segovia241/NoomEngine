@@ -8,7 +8,7 @@ func on_try_hit(battle, pokemon = null, target = null, move = null):
 		return JS.NULL
 
 func on_damage(battle, damage = null, target = null, source = null, effect = null):
-	if ((((JS.seq(target.hp, target.maxhp)) and ((damage >= target.hp)))) and (((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Move"))):
+	if ((((JS.seq(target.hp, target.maxhp)) and ((damage >= JS.to_num(target.hp))))) and (((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Move"))):
 		battle.add("-ability", target, "Sturdy")
 		return (target.hp - 1)
 

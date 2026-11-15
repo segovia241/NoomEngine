@@ -32,7 +32,7 @@ func condition__on_restart(battle, pokemon = null):
 	if not (success):
 		JS.del(pokemon.volatiles, "allyswitch")
 		return false
-	if (JS.to_num(JS.getp(battle.effectState, "counter")) < JS.getp((battle.effect), "counterMax")):
+	if (JS.to_num(JS.getp(battle.effectState, "counter")) < JS.to_num(JS.getp((battle.effect), "counterMax"))):
 		JS.setp(battle.effectState, "counter", JS.to_num(JS.getp(battle.effectState, "counter")) * 3)
 	JS.setp(battle.effectState, "duration", 2)
 

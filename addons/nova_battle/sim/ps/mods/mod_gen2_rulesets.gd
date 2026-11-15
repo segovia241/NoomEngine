@@ -14,7 +14,7 @@ static func _nc2000movelegality_onValidateSet_1(battle, set_ = null):
 		return [JS.call_method(battle, "toID", [move]), []]
 	var moveSources = JS.from_entries(JS.map(JS.getp(set_, "moves"), _f1))
 	var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-	var _it2 = JS.getp(battle, "dex").species.getFullLearnset(species.id)
+	var _it2 = JS.getp(battle, "dex").species.getFullLearnset(JS.getp(species, "id"))
 	var _i3 = 0
 	while _i3 < _it2.size():
 		var _t4 = _it2[_i3]
@@ -24,7 +24,7 @@ static func _nc2000movelegality_onValidateSet_1(battle, set_ = null):
 			var moveid = _k5
 			JS.push(JS.getp(moveSources, moveid), JS.iter(((JS.getp(learnset, moveid) if JS.truthy(JS.getp(learnset, moveid)) else []))))
 	var notUsableAsTM = ["icebeam", "flamethrower", "thunderbolt"]
-	var legalityList = JS.getp(illegalCombos, species.id)
+	var legalityList = JS.getp(illegalCombos, JS.getp(species, "id"))
 	var problems = []
 	var _it6 = JS.map(JS.getp(set_, "moves"), JS.getp(battle, "toID"))
 	var _i7 = 0
@@ -45,11 +45,11 @@ static func _nc2000movelegality_onValidateSet_1(battle, set_ = null):
 					var _f11 = func(x_3 = null):
 						return JS.str_slice(x_3, 2)
 					var levels = JSSet.new(JS.map(JS.filter(JS.getp(moveSources, moveid_2), _f10), _f11))
-					JS.push(problems, [(species.name + " can't learn " + JS.getp(JS.getp(battle, "dex").moves.get_(moveid_2), "name") + "."), ("(It learns " + JS.getp(JS.getp(battle, "dex").moves.get_(moveid_2), "name") + " in Pokémon Crystal at the following levels: " + JS.join((JS.iter(levels)), ", ") + ")")])
+					JS.push(problems, [(JS.getp(species, "name") + " can't learn " + JS.getp(JS.getp(battle, "dex").moves.get_(moveid_2), "name") + "."), ("(It learns " + JS.getp(JS.getp(battle, "dex").moves.get_(moveid_2), "name") + " in Pokémon Crystal at the following levels: " + JS.join(([] + JS.iter(levels)), ", ") + ")")])
 				elif JS.seq(_sw9, "S"):
-					JS.push(problems, [(species.name + " can't learn " + JS.getp(JS.getp(battle, "dex").moves.get_(moveid_2), "name") + "."), ("(It only learns " + JS.getp(JS.getp(battle, "dex").moves.get_(moveid_2), "name") + " in Pokémon Crystal via special in-game events.)")])
+					JS.push(problems, [(JS.getp(species, "name") + " can't learn " + JS.getp(JS.getp(battle, "dex").moves.get_(moveid_2), "name") + "."), ("(It only learns " + JS.getp(JS.getp(battle, "dex").moves.get_(moveid_2), "name") + " in Pokémon Crystal via special in-game events.)")])
 				elif JS.seq(_sw9, "E"):
-					JS.push(problems, [(species.name + " can't learn " + JS.getp(JS.getp(battle, "dex").moves.get_(moveid_2), "name") + "."), ("(It only learns " + JS.getp(JS.getp(battle, "dex").moves.get_(moveid_2), "name") + " as an egg move in Pokémon Crystal.)")])
+					JS.push(problems, [(JS.getp(species, "name") + " can't learn " + JS.getp(JS.getp(battle, "dex").moves.get_(moveid_2), "name") + "."), ("(It only learns " + JS.getp(JS.getp(battle, "dex").moves.get_(moveid_2), "name") + " as an egg move in Pokémon Crystal.)")])
 		var _it12 = notUsableAsTM
 		var _i13 = 0
 		while _i13 < _it12.size():
@@ -58,7 +58,7 @@ static func _nc2000movelegality_onValidateSet_1(battle, set_ = null):
 			var _f14 = func(x_4 = null):
 				return (not x_4.contains("2T"))
 			if ((((JS.seq(moveid_2, id)) and (JS.truthy(JS.getp(moveSources, id))))) and (not (JS.truthy(JS.filter(JS.getp(moveSources, id), _f14).size())))):
-				problems.append((species.name + " can't learn " + JS.getp(JS.getp(battle, "dex").moves.get_(id), "name") + "."))
+				problems.append((JS.getp(species, "name") + " can't learn " + JS.getp(JS.getp(battle, "dex").moves.get_(id), "name") + "."))
 	var _f17 = func(x_5 = null):
 		var _f15 = func(y = null):
 			return JS.getp(JS.getp(battle, "dex").moves.get_(y), "name")

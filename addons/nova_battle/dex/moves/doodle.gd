@@ -4,13 +4,13 @@ extends BattleMove
 
 func on_hit(battle, target = null, source = null, move = null):
 	var success = false
-	if not (JS.truthy(JS.getp(target.getAbility().flags, "failroleplay"))):
+	if not (JS.truthy(JS.getp(JS.getp(target.getAbility(), "flags"), "failroleplay"))):
 		var _it1 = source.alliesAndSelf()
 		var _i2 = 0
 		while _i2 < _it1.size():
 			var pokemon = _it1[_i2]
 			_i2 += 1
-			if ((JS.seq(pokemon.ability, target.ability)) or (JS.truthy(JS.getp(pokemon.getAbility().flags, "cantsuppress")))):
+			if ((JS.seq(pokemon.ability, target.ability)) or (JS.truthy(JS.getp(JS.getp(pokemon.getAbility(), "flags"), "cantsuppress")))):
 				continue
 			var oldAbility = pokemon.setAbility(target.ability, JS.NULL, move)
 			if JS.truthy(oldAbility):

@@ -3,7 +3,7 @@ extends BattleMove
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_try(battle, source = null):
-	if (source.species.baseSpecies == "Morpeko"):
+	if (JS.getp(source.species, "baseSpecies") == "Morpeko"):
 		return null
 	battle.attrLastMove("[still]")
 	battle.add("-fail", source, "move: Aura Wheel")
@@ -11,7 +11,7 @@ func on_try(battle, source = null):
 	return JS.NULL
 
 func on_modify_type(battle, move = null, pokemon = null):
-	if (pokemon.species.name == "Morpeko-Hangry"):
+	if (JS.getp(pokemon.species, "name") == "Morpeko-Hangry"):
 		JS.setp(move, "type", "Dark")
 	else:
 		JS.setp(move, "type", "Electric")

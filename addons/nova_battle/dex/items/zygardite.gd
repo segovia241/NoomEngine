@@ -3,5 +3,5 @@ extends BattleItem
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_take_item(battle, item = null, source = null):
-	return (not (source.baseSpecies.baseSpecies == "Zygarde"))
+	return (not (JS.getp(source.baseSpecies, "baseSpecies") == "Zygarde"))
 

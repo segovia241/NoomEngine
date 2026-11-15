@@ -22,7 +22,7 @@ func condition__on_start(battle, pokemon = null, source = null, effect = null):
 				battle.debug("Move out of PP")
 				return false
 	if (JS.getp(effect, "effectType") == "Ability"):
-		battle.add("-start", pokemon, "Disable", JS.getp(pokemon.lastMove, "name"), ("[from] ability: " + effect.name), ("[of] " + JS.string(source)))
+		battle.add("-start", pokemon, "Disable", JS.getp(pokemon.lastMove, "name"), ("[from] ability: " + JS.getp(effect, "name")), ("[of] " + JS.string(source)))
 	else:
 		battle.add("-start", pokemon, "Disable", JS.getp(pokemon.lastMove, "name"))
 	JS.setp(battle.effectState, "move", JS.getp(pokemon.lastMove, "id"))

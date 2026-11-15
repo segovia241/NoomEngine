@@ -22,9 +22,9 @@ func on_weather_modify_damage(battle, damage = null, attacker = null, defender =
 
 func on_field_start(this_battle, battle = null, source = null, effect = null):
 	if ((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Ability"):
-		if (this_battle.gen <= 5):
+		if (JS.to_num(this_battle.gen) <= 5):
 			JS.setp(this_battle.effectState, "duration", 0)
-		this_battle.add("-weather", "SunnyDay", ("[from] ability: " + effect.name), ("[of] " + JS.string(source)))
+		this_battle.add("-weather", "SunnyDay", ("[from] ability: " + JS.getp(effect, "name")), ("[of] " + JS.string(source)))
 	else:
 		this_battle.add("-weather", "SunnyDay")
 

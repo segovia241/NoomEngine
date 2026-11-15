@@ -32,7 +32,7 @@ func getByID(id = null):
 		type = PSTypeInfo.new(JS.merge([{"name": typeName, "id": id}, JS.getp(JS.getp(self.dex.data, "TypeChart"), id)]))
 	else:
 		type = PSTypeInfo.new({"name": typeName, "id": id, "exists": false, "effectType": "EffectType"})
-	if type.exists:
+	if JS.getp(type, "exists"):
 		self.typeCache.set_(id, JS.call_fn(self.dex.deepFreeze, self.dex, [type]))
 	return type
 
@@ -40,9 +40,9 @@ func names():
 	if JS.truthy(self.namesCache):
 		return self.namesCache
 	var _f1 = func(type = null):
-		return (not type.isNonstandard)
+		return (not JS.getp(type, "isNonstandard"))
 	var _f2 = func(type_2 = null):
-		return type_2.name
+		return JS.getp(type_2, "name")
 	self.namesCache = JS.map(JS.filter(self.all(), _f1), _f2)
 	return self.namesCache
 

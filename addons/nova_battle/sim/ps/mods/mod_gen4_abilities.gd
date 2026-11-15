@@ -82,7 +82,7 @@ static func _angerpoint_onAfterSubDamage_3(battle, damage = null, target = null,
 		battle.add("-setboost", target, "atk", 12, "[from] ability: Anger Point")
 
 static func _blaze_onBasePower_4(battle, basePower = null, attacker = null, defender = null, move = null):
-	if (((JS.getp(move, "type") == "Fire")) and ((attacker.hp <= JS.div(attacker.maxhp, 3)))):
+	if (((JS.getp(move, "type") == "Fire")) and ((JS.to_num(attacker.hp) <= JS.div(attacker.maxhp, 3)))):
 		battle.debug("Blaze boost")
 		return battle.chainModify(1.5)
 
@@ -194,14 +194,14 @@ static func _forewarn_onStart_17(battle, pokemon = null):
 static func _frisk_onStart_18(battle, pokemon = null):
 	var target = pokemon.side.randomFoe()
 	if JS.truthy((null if JS.nullish(target) else target.item)):
-		battle.add("-item", "", target.getItem().name, "[from] ability: Frisk", ("[of] " + JS.string(pokemon)))
+		battle.add("-item", "", JS.getp(target.getItem(), "name"), "[from] ability: Frisk", ("[of] " + JS.string(pokemon)))
 
 static func _hustle_onSourceModifyAccuracy_19(battle, accuracy = null, target = null, source = null, move = null):
 	if (((JS.getp(move, "category") == "Physical")) and ((JS.type_of(accuracy) == "number"))):
 		return battle.chainModify(0.8)
 
 static func _hydration_onWeather_20(battle, target = null, source = null, effect = null):
-	if ((JS.seq(effect.id, "raindance")) and (JS.truthy(target.status))):
+	if ((JS.seq(JS.getp(effect, "id"), "raindance")) and (JS.truthy(target.status))):
 		battle.add("-activate", target, "ability: Hydration")
 		target.cureStatus()
 
@@ -262,7 +262,7 @@ static func _normalize_onModifyMove_27(battle, move = null):
 		JS.setp(move, "type", "Normal")
 
 static func _overgrow_onBasePower_28(battle, basePower = null, attacker = null, defender = null, move = null):
-	if (((JS.getp(move, "type") == "Grass")) and ((attacker.hp <= JS.div(attacker.maxhp, 3)))):
+	if (((JS.getp(move, "type") == "Grass")) and ((JS.to_num(attacker.hp) <= JS.div(attacker.maxhp, 3)))):
 		battle.debug("Overgrow boost")
 		return battle.chainModify(1.5)
 
@@ -335,7 +335,7 @@ static func _stickyhold_onTakeItem_39(battle, item = null, pokemon = null, sourc
 		return false
 
 static func _swarm_onBasePower_40(battle, basePower = null, attacker = null, defender = null, move = null):
-	if (((JS.getp(move, "type") == "Bug")) and ((attacker.hp <= JS.div(attacker.maxhp, 3)))):
+	if (((JS.getp(move, "type") == "Bug")) and ((JS.to_num(attacker.hp) <= JS.div(attacker.maxhp, 3)))):
 		battle.debug("Swarm boost")
 		return battle.chainModify(1.5)
 
@@ -344,7 +344,7 @@ static func _synchronize_onAfterSetStatus_41(battle, status = null, target = nul
 		return null
 	if JS.seq((null if JS.nullish(effect) else JS.getp(effect, "id")), "toxicspikes"):
 		return null
-	var id = status.id
+	var id = JS.getp(status, "id")
 	if (((id == "slp")) or ((id == "frz"))):
 		return null
 	if (id == "tox"):
@@ -363,7 +363,7 @@ static func _thickfat_onSourceBasePower_43(battle, basePower = null, attacker = 
 		return battle.chainModify(0.5)
 
 static func _torrent_onBasePower_44(battle, basePower = null, attacker = null, defender = null, move = null):
-	if (((JS.getp(move, "type") == "Water")) and ((attacker.hp <= JS.div(attacker.maxhp, 3)))):
+	if (((JS.getp(move, "type") == "Water")) and ((JS.to_num(attacker.hp) <= JS.div(attacker.maxhp, 3)))):
 		battle.debug("Torrent boost")
 		return battle.chainModify(1.5)
 
@@ -374,7 +374,7 @@ static func _trace_onUpdate_45(battle, pokemon = null):
 	if ((not (target)) or (target.fainted)):
 		return null
 	var ability = target.getAbility()
-	if JS.truthy(JS.getp(ability.flags, "notrace")):
+	if JS.truthy(JS.getp(JS.getp(ability, "flags"), "notrace")):
 		return null
 	pokemon.setAbility(ability, target)
 

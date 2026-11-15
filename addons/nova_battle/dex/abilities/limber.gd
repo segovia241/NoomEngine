@@ -8,7 +8,7 @@ func on_update(battle, pokemon = null):
 		pokemon.cureStatus()
 
 func on_set_status(battle, status = null, target = null, source = null, effect = null):
-	if (not JS.seq(status.id, "par")):
+	if (not JS.seq(JS.getp(status, "id"), "par")):
 		return null
 	if (null if JS.nullish((effect)) else JS.getp((effect), "status")):
 		battle.add("-immune", target, "[from] ability: Limber")

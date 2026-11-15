@@ -24,16 +24,16 @@ static func _teampreview_onTeamPreview_1(battle):
 	battle.makeRequest("teampreview")
 
 static func _tiershiftmod_onModifySpecies_2(battle, species = null, target = null, source = null, effect = null):
-	if not (JS.truthy(species.baseStats)):
+	if not (JS.truthy(JS.getp(species, "baseStats"))):
 		return null
 	var boosts = {"uu": 10, "rubl": 10, "ru": 20, "nubl": 20, "nu": 30, "publ": 30, "pu": 40, "zubl": 40, "zu": 40, "nfe": 40, "lc": 40}
-	var tier = JS.call_fn(battle.toID, battle, [species.tier])
+	var tier = JS.call_fn(battle.toID, battle, [JS.getp(species, "tier")])
 	if not (JS.has_key(boosts, tier)):
 		return null
 	if target:
 		if (JS.getp(target.set_, "item") == "lightclay"):
 			return null
-		if ((JS.includes(["drizzle", "drought", "slushrush"], JS.getp(target.set_, "ability"))) and ((JS.getp(boosts, tier) > 20))):
+		if ((JS.includes(["drizzle", "drought", "slushrush"], JS.getp(target.set_, "ability"))) and ((JS.to_num(JS.getp(boosts, tier)) > 20))):
 			tier = "nubl"
 	var pokemon = JS.call_fn(battle.dex.deepClone, battle.dex, [species])
 	JS.setp(pokemon, "bst", JS.getp(JS.getp(pokemon, "baseStats"), "hp"))
@@ -55,11 +55,11 @@ static func _bonustypemod_onModifySpecies_4(battle, species = null, target = nul
 		return null
 	if ((JS.truthy(effect)) and (JS.includes(["imposter", "transform"], JS.getp(effect, "id")))):
 		return null
-	var typesSet = JSSet.new(species.types)
+	var typesSet = JSSet.new(JS.getp(species, "types"))
 	var bonusType = battle.dex.types.get_(JS.getp(target.set_, "name"))
-	if bonusType.exists:
-		typesSet.add(bonusType.name)
-	return JS.merge([species, {"types": (JS.iter(typesSet))}])
+	if JS.getp(bonusType, "exists"):
+		typesSet.add(JS.getp(bonusType, "name"))
+	return JS.merge([species, {"types": ([] + JS.iter(typesSet))}])
 
 static func _godlygiftmod_onValidateTeam_5(battle, team = null):
 	var gods = JSSet.new()
@@ -69,17 +69,17 @@ static func _godlygiftmod_onValidateTeam_5(battle, team = null):
 		var set_ = _it1[_i2]
 		_i2 += 1
 		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-		if (JS.type_of(species.battleOnly) == "string"):
-			species = JS.getp(battle, "dex").species.get_(species.battleOnly)
-		if ((JS.includes(["Zacian", "Zamazenta"], species.baseSpecies)) and (JS.call_method(JS.call_method(battle, "toID", [JS.getp(set_, "item")]), "startsWith", ["rusted"]))):
+		if (JS.type_of(JS.getp(species, "battleOnly")) == "string"):
+			species = JS.getp(battle, "dex").species.get_(JS.getp(species, "battleOnly"))
+		if ((JS.includes(["Zacian", "Zamazenta"], JS.getp(species, "baseSpecies"))) and (JS.call_method(JS.call_method(battle, "toID", [JS.getp(set_, "item")]), "startsWith", ["rusted"]))):
 			species = JS.getp(battle, "dex").species.get_((JS.getp(set_, "species") + "-Crowned"))
 		if JS.getp(set_, "item"):
 			var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
-			if (null if JS.nullish(item.megaStone) else JS.getp(item.megaStone, species.baseSpecies)):
-				species = JS.getp(battle, "dex").species.get_(JS.getp(item.megaStone, species.baseSpecies))
-		if ((JS.includes(["ag", "uber"], JS.call_method(battle, "toID", [(species.natDexTier if JS.call_method(JS.getp(battle, "ruleTable"), "has", ["natdexmod"]) else species.tier)]))) or (JS.seq(JS.call_method(battle, "toID", [JS.getp(set_, "ability")]), "powerconstruct"))):
-			gods.add(species.name)
-	if (gods.size > 1):
+			if (null if JS.nullish(JS.getp(item, "megaStone")) else JS.getp(JS.getp(item, "megaStone"), JS.getp(species, "baseSpecies"))):
+				species = JS.getp(battle, "dex").species.get_(JS.getp(JS.getp(item, "megaStone"), JS.getp(species, "baseSpecies")))
+		if ((JS.includes(["ag", "uber"], JS.call_method(battle, "toID", [(JS.getp(species, "natDexTier") if JS.call_method(JS.getp(battle, "ruleTable"), "has", ["natdexmod"]) else JS.getp(species, "tier"))]))) or (JS.seq(JS.call_method(battle, "toID", [JS.getp(set_, "ability")]), "powerconstruct"))):
+			gods.add(JS.getp(species, "name"))
+	if (JS.to_num(gods.size) > 1):
 		return ["You have too many Gods.", ("(" + JS.join(JS.array_from(gods), ", ") + " are Gods.)")]
 
 static func _godlygiftmod_onModifySpecies_6(battle, species = null, target = null, source = null):
@@ -87,15 +87,15 @@ static func _godlygiftmod_onModifySpecies_6(battle, species = null, target = nul
 		return null
 	var _f1 = func(set_ = null):
 		var godSpecies = battle.dex.species.get_(JS.getp(set_, "species"))
-		var isNatDex = (null if JS.nullish(battle.format.ruleTable) else JS.call_method(battle.format.ruleTable, "has", ["natdexmod"]))
-		var validator = battle.dex.formats.getRuleTable(battle.dex.formats.get_(("gen" + JS.string(battle.gen) + ("nationaldex" if ((isNatDex) and ((battle.gen >= 8))) else "ou"))))
+		var isNatDex = (null if JS.nullish(JS.getp(battle.format, "ruleTable")) else JS.call_method(JS.getp(battle.format, "ruleTable"), "has", ["natdexmod"]))
+		var validator = battle.dex.formats.getRuleTable(battle.dex.formats.get_(("gen" + JS.string(battle.gen) + ("nationaldex" if ((isNatDex) and ((JS.to_num(battle.gen) >= 8))) else "ou"))))
 		if JS.seq(JS.call_fn(battle.toID, battle, [JS.getp(set_, "ability")]), "powerconstruct"):
 			return true
 		if JS.getp(set_, "item"):
 			var item = battle.dex.items.get_(JS.getp(set_, "item"))
-			if (null if JS.nullish(item.megaStone) else JS.getp(item.megaStone, JS.getp(set_, "species"))):
-				godSpecies = battle.dex.species.get_(JS.getp(item.megaStone, JS.getp(set_, "species")))
-			if ((JS.includes(["Zacian", "Zamazenta"], godSpecies.baseSpecies)) and (JS.call_method(item.id, "startsWith", ["rusted"]))):
+			if (null if JS.nullish(JS.getp(item, "megaStone")) else JS.getp(JS.getp(item, "megaStone"), JS.getp(set_, "species"))):
+				godSpecies = battle.dex.species.get_(JS.getp(JS.getp(item, "megaStone"), JS.getp(set_, "species")))
+			if ((JS.includes(["Zacian", "Zamazenta"], JS.getp(godSpecies, "baseSpecies"))) and (JS.call_method(JS.getp(item, "id"), "startsWith", ["rusted"]))):
 				godSpecies = battle.dex.species.get_((JS.getp(set_, "species") + "-Crowned"))
 		var isBanned = validator.isBannedSpecies(godSpecies)
 		return isBanned
@@ -104,12 +104,12 @@ static func _godlygiftmod_onModifySpecies_6(battle, species = null, target = nul
 	var stat = JS.getp(battle.dex.stats.ids(), JS.index_of(target.side.team, target.set_))
 	var newSpecies = JS.call_fn(battle.dex.deepClone, battle.dex, [species])
 	var godSpecies_2 = battle.dex.species.get_(JS.getp(god, "species"))
-	if (JS.type_of(godSpecies_2.battleOnly) == "string"):
-		godSpecies_2 = battle.dex.species.get_(godSpecies_2.battleOnly)
+	if (JS.type_of(JS.getp(godSpecies_2, "battleOnly")) == "string"):
+		godSpecies_2 = battle.dex.species.get_(JS.getp(godSpecies_2, "battleOnly"))
 	JS.setp(newSpecies, "bst", JS.to_num(JS.getp(newSpecies, "bst")) - JS.to_num(JS.getp(JS.getp(newSpecies, "baseStats"), stat)))
-	JS.setp(JS.getp(newSpecies, "baseStats"), stat, JS.getp(godSpecies_2.baseStats, stat))
+	JS.setp(JS.getp(newSpecies, "baseStats"), stat, JS.getp(JS.getp(godSpecies_2, "baseStats"), stat))
 	if ((JS.seq(battle.gen, 1)) and ((((stat == "spa")) or ((stat == "spd"))))):
-		JS.setp(JS.getp(newSpecies, "baseStats"), "spd", JS.getp(godSpecies_2.baseStats, stat))
+		JS.setp(JS.getp(newSpecies, "baseStats"), "spd", JS.getp(JS.getp(godSpecies_2, "baseStats"), stat))
 		JS.setp(JS.getp(newSpecies, "baseStats"), "spa", JS.getp(JS.getp(newSpecies, "baseStats"), "spd"))
 	JS.setp(newSpecies, "bst", JS.add(JS.getp(newSpecies, "bst"), JS.getp(JS.getp(newSpecies, "baseStats"), stat)))
 	return newSpecies

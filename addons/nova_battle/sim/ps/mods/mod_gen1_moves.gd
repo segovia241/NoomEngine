@@ -120,13 +120,13 @@ static func _counter_damageCallback_7(battle, pokemon = null, target = null):
 	var _f1 = func(move = null):
 		if JS.nullish(move):
 			move = {"basePower": 0, "type": "Normal"}
-		return ((JS.includes(["Normal", "Fighting"], JS.getp(move, "type"))) and ((JS.getp(move, "basePower") > 0)))
+		return ((JS.includes(["Normal", "Fighting"], JS.getp(move, "type"))) and ((JS.to_num(JS.getp(move, "basePower")) > 0)))
 	var isCounterable = _f1
 	var isLastEnemySelectedMoveCounterable = (not JS.seq(target.side.lastEnemySelectedMove, "counter"))
 	var isLastEnemyMoveCounterable = JS.invoke(isCounterable, [target.side.lastEnemyMove])
 	var isLastSelectedMoveCounterable = (not JS.seq(target.side.lastSelectedMove, "counter"))
 	var isLastMoveCounterable = JS.invoke(isCounterable, [target.side.lastMove])
-	var isLastDamageNonZero = (battle.lastDamage > 0)
+	var isLastDamageNonZero = (JS.to_num(battle.lastDamage) > 0)
 	var willCounterSucceed = ((((isLastEnemySelectedMoveCounterable) and (isLastEnemyMoveCounterable))) and (isLastDamageNonZero))
 	if not (willCounterSucceed):
 		if isLastDamageNonZero:
@@ -157,14 +157,14 @@ static func _dig_onTryMove_8(battle, attacker = null, defender = null, move = nu
 
 static func _disable_onTryHit_9(battle, target = null):
 	var _f1 = func(ms = null):
-		return (JS.getp(ms, "pp") > 0)
+		return (JS.to_num(JS.getp(ms, "pp")) > 0)
 	return JS.some(target.moveSlots, _f1)
 
 static func _disable_onStart_10(battle, pokemon = null):
 	var _f2 = func(_p1 = null):
 		var i = JS.getp(_p1, 0)
 		var ms = JS.getp(_p1, 1)
-		return (JS.getp(ms, "pp") > 0)
+		return (JS.to_num(JS.getp(ms, "pp")) > 0)
 	var _t3 = battle.sample(JS.filter(JS.array_from(JS.entries_of(pokemon.moveSlots)), _f2))
 	var slotIndex = JS.getp(_t3, 0)
 	var moveSlot = JS.getp(_t3, 1)
@@ -244,7 +244,7 @@ static func _jumpkick_onMoveFail_17(battle, target = null, source = null, move =
 
 static func _leechseed_onAfterMoveSelf_18(battle, pokemon = null):
 	var leecher = battle.getAtSlot(JS.getp(JS.getp(pokemon.volatiles, "leechseed"), "sourceSlot"))
-	if ((((not (leecher)) or (leecher.fainted))) or ((leecher.hp <= 0))):
+	if ((((not (leecher)) or (leecher.fainted))) or ((JS.to_num(leecher.hp) <= 0))):
 		battle.debug("Nothing to leech into")
 		return null
 	var toxicCounter = 1
@@ -310,14 +310,14 @@ static func _mist_onTryBoost_24(battle, boost = null, target = null, source = nu
 		var i = null
 		for _k1 in JS.keys(boost):
 			i = _k1
-			if (JS.getp(boost, i) < 0):
+			if (JS.to_num(JS.getp(boost, i)) < 0):
 				JS.del(boost, i)
 				showMsg = true
 		if ((showMsg) and (not (JS.truthy(JS.getp((effect), "secondaries"))))):
 			battle.add("-activate", target, "move: Mist")
 
 static func _psywave_damageCallback_25(battle, pokemon = null):
-	if ((JS.bit_and(((pokemon.level + (JS.rshift(pokemon.level, 1)))), 255)) < 2):
+	if (JS.to_num((JS.bit_and(((pokemon.level + (JS.rshift(pokemon.level, 1)))), 255))) < 2):
 		battle.hint("In Gen 1, if a Pokémon at level 0, 1 or 171 uses Psywave, the game softlocks.")
 		return false
 	var psywaveDamage = battle.random(1, JS.call_fn(battle.trunc, battle, [(1.5 * pokemon.level)]))
@@ -328,7 +328,7 @@ static func _rage_onStart_26(battle, target = null, source = null, effect = null
 	JS.setp(battle.effectState, "accuracy", 255)
 
 static func _rage_onHit_27(battle, target = null, source = null, move = null):
-	if (((JS.getp(target.boosts, "atk") < 6)) and ((((not (JS.getp(move, "category") == "Status"))) and (not (JS.getp(move, "selfdestruct")))))):
+	if (((JS.to_num(JS.getp(target.boosts, "atk")) < 6)) and ((((not (JS.getp(move, "category") == "Status"))) and (not (JS.getp(move, "selfdestruct")))))):
 		battle.boost({"atk": 1})
 
 static func _razorwind_onTryMove_28(battle, attacker = null, defender = null, move = null):
@@ -402,12 +402,12 @@ static func _substitute_onTryHit_37(battle, target = null):
 	if JS.truthy(JS.getp(target.volatiles, "substitute")):
 		battle.add("-fail", target, "move: Substitute")
 		return JS.NULL
-	if (target.hp < JS.div(target.maxhp, 4)):
+	if (JS.to_num(target.hp) < JS.div(target.maxhp, 4)):
 		battle.add("-fail", target, "move: Substitute", "[weak]")
 		return JS.NULL
 
 static func _substitute_onHit_38(battle, target = null):
-	if (target.maxhp > 3):
+	if (JS.to_num(target.maxhp) > 3):
 		battle.directDamage(JS.div(target.maxhp, 4), target, target)
 
 static func _substitute_onStart_39(battle, target = null):
@@ -425,7 +425,7 @@ static func _substitute_onTryHit_40(battle, target = null, source = null, move =
 		return null
 	if ((JS.getp(move, "volatileStatus")) and (JS.seq(target, source))):
 		return null
-	var uncappedDamage = (battle.lastDamage if (JS.getp(move, "hit") > 1) else battle.actions.getDamage(source, target, move))
+	var uncappedDamage = (battle.lastDamage if (JS.to_num(JS.getp(move, "hit")) > 1) else battle.actions.getDamage(source, target, move))
 	if JS.seq(JS.getp(move, "id"), "bide"):
 		uncappedDamage = (JS.to_num(JS.getp(JS.getp(source.volatiles, "bide"), "damage")) * 2)
 	if ((not (JS.truthy(uncappedDamage))) and ((not JS.seq(uncappedDamage, 0)))):

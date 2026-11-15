@@ -3,7 +3,7 @@ extends BattleAbility
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_emergency_exit(battle, originalHp = null, target = null):
-	if ((((not (JS.truthy(target.hp))) or ((target.hp > JS.div(target.maxhp, 2))))) or ((originalHp <= JS.div(target.maxhp, 2)))):
+	if ((((not (JS.truthy(target.hp))) or ((JS.to_num(target.hp) > JS.div(target.maxhp, 2))))) or ((originalHp <= JS.div(target.maxhp, 2)))):
 		return null
 	if ((((not (JS.truthy(battle.canSwitch(target.side)))) or (target.forceSwitchFlag))) or (JS.truthy(target.switchFlag))):
 		return null

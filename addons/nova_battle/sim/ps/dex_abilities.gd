@@ -33,15 +33,15 @@ func getByID(id = null):
 	elif ((JS.truthy(id)) and (JS.call_method(JS.getp(self.dex.data, "Abilities"), "hasOwnProperty", [id]))):
 		var abilityData = JS.getp(JS.getp(self.dex.data, "Abilities"), id)
 		ability = PSAbility.new(JS.merge([{"name": id}, abilityData]))
-		if (ability.gen > self.dex.gen):
+		if (JS.to_num(JS.getp(ability, "gen")) > JS.to_num(self.dex.gen)):
 			JS.setp((ability), "isNonstandard", "Future")
-		if (((self.dex.currentMod == "gen7letsgo")) and ((not JS.seq(ability.id, "noability")))):
+		if (((self.dex.currentMod == "gen7letsgo")) and ((not JS.seq(JS.getp(ability, "id"), "noability")))):
 			JS.setp((ability), "isNonstandard", "Past")
-		if (((((self.dex.currentMod == "gen7letsgo")) or ((self.dex.gen <= 2)))) and (JS.seq(ability.id, "noability"))):
+		if (((((self.dex.currentMod == "gen7letsgo")) or ((JS.to_num(self.dex.gen) <= 2)))) and (JS.seq(JS.getp(ability, "id"), "noability"))):
 			JS.setp((ability), "isNonstandard", JS.NULL)
 	else:
 		ability = PSAbility.new({"id": id, "name": id, "exists": false})
-	if ability.exists:
+	if JS.getp(ability, "exists"):
 		self.abilityCache.set_(id, JS.call_fn(self.dex.deepFreeze, self.dex, [ability]))
 	return ability
 

@@ -5,11 +5,11 @@ extends BattleMove
 func condition__on_start(battle, pokemon = null, source = null):
 	JS.setp(battle.effectState, "hp", JS.div(source.maxhp, 2))
 	JS.setp(battle.effectState, "startingTurn", battle.getOverflowedTurnCount())
-	if (((battle.gen >= 8)) and (JS.seq(JS.getp(battle.effectState, "startingTurn"), 255))):
+	if (((JS.to_num(battle.gen) >= 8)) and (JS.seq(JS.getp(battle.effectState, "startingTurn"), 255))):
 		battle.hint(("In Gen 8+, Wish will never resolve when used on the " + JS.string(battle.turn) + "th turn."))
 
 func condition__on_restart(battle):
-	if (((battle.gen >= 8)) and (JS.seq(JS.getp(battle.effectState, "startingTurn"), 255))):
+	if (((JS.to_num(battle.gen) >= 8)) and (JS.seq(JS.getp(battle.effectState, "startingTurn"), 255))):
 		battle.hint("A previous Wish is stuck on this slot and will never resolve.")
 	return false
 

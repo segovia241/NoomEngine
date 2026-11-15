@@ -3,8 +3,8 @@ extends BattleAbility
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_residual(battle, pokemon = null):
-	if (((not (pokemon.species.baseSpecies == "Morpeko"))) or (pokemon.terastallized)):
+	if (((not (JS.getp(pokemon.species, "baseSpecies") == "Morpeko"))) or (pokemon.terastallized)):
 		return null
-	var targetForme = ("Morpeko-Hangry" if (pokemon.species.name == "Morpeko") else "Morpeko")
+	var targetForme = ("Morpeko-Hangry" if (JS.getp(pokemon.species, "name") == "Morpeko") else "Morpeko")
 	pokemon.formeChange(targetForme)
 

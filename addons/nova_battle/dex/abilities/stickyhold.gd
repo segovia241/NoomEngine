@@ -4,7 +4,7 @@ extends BattleAbility
 
 func on_take_item(battle, item = null, pokemon = null, source = null):
 	if not (JS.truthy(battle.activeMove)):
-		JS.throw_error(JS.string("Battle.activeMove is null"))
+		JS.throw_error(JS.error("Battle.activeMove is null", "Error"))
 		return null
 	if ((not (JS.truthy(pokemon.hp))) or (JS.seq(pokemon.item, "stickybarb"))):
 		return null

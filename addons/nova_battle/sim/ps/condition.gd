@@ -16,6 +16,6 @@ func _init(data = null) -> void:
 	if PSObject._skip_init:
 		return
 	super(data)
-	self.effectType = ((JS.getp(data, "effectType") if JS.includes(["Weather", "Status", "Terrain"], JS.getp(data, "effectType")) else "Condition"))
+	JS.setp(self, "effectType", ((JS.getp(data, "effectType") if JS.includes(["Weather", "Status", "Terrain"], JS.getp(data, "effectType")) else "Condition")))
 	PSDexDataMod.assignMissingFields(self, data)
 

@@ -9,7 +9,7 @@ func on_hit(battle, target = null, source = null, move = null):
 	if not (myItem):
 		return false
 	if ((not (JS.truthy(battle.singleEvent("TakeItem", myItem, source.itemState, target, source, move, myItem)))) or (not (target.setItem(myItem)))):
-		source.item = myItem.id
+		source.item = JS.getp(myItem, "id")
 		return false
-	battle.add("-item", target, myItem.name, "[from] move: Bestow", ("[of] " + JS.string(source)))
+	battle.add("-item", target, JS.getp(myItem, "name"), "[from] move: Bestow", ("[of] " + JS.string(source)))
 

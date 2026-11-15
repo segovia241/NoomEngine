@@ -12,7 +12,7 @@ func self__on_hit(battle, source = null):
 		_i2 += 1
 		if JS.truthy(pokemon.item):
 			continue
-		if ((JS.truthy(pokemon.lastItem)) and (battle.dex.items.get_(pokemon.lastItem).isBerry)):
+		if ((JS.truthy(pokemon.lastItem)) and (JS.getp(battle.dex.items.get_(pokemon.lastItem), "isBerry"))):
 			var item = pokemon.lastItem
 			pokemon.lastItem = ""
 			battle.add("-item", pokemon, battle.dex.items.get_(item), "[from] move: G-Max Replenish")

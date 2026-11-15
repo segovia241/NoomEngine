@@ -11,7 +11,7 @@ func on_hit_field(battle, target = null, source = null, move = null):
 		_i2 += 1
 		if JS.seq(battle.runEvent("Invulnerability", pokemon, source, move), false):
 			battle.add("-miss", source, pokemon)
-		elif ((JS.truthy(battle.runEvent("TryHit", pokemon, source, move))) and (pokemon.getItem().isBerry)):
+		elif ((JS.truthy(battle.runEvent("TryHit", pokemon, source, move))) and (JS.getp(pokemon.getItem(), "isBerry"))):
 			targets.append(pokemon)
 	battle.add("-fieldactivate", "move: Teatime")
 	if not (JS.truthy(targets.size())):

@@ -3,6 +3,6 @@ extends BattleItem
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_modify_def(battle, def = null, pokemon = null):
-	if (((pokemon.species.name == "Ditto")) and (not (pokemon.transformed))):
+	if (((JS.getp(pokemon.species, "name") == "Ditto")) and (not (pokemon.transformed))):
 		return battle.chainModify(2)
 

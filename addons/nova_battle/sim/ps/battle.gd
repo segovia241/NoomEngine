@@ -103,22 +103,22 @@ func _init(options = null) -> void:
 		var entry = JS.getp(JS.getp(self.dex.data, "Scripts"), i)
 		if (JS.type_of(entry) == "function"):
 			JS.setp((self), i, entry)
-	if JS.truthy(format.battle):
-		JS.assign(self, format.battle)
+	if JS.truthy(JS.getp(format, "battle")):
+		JS.assign(self, JS.getp(format, "battle"))
 	self.id = ""
-	self.debugMode = ((format.debug) or (not (not (JS.getp(options, "debug")))))
+	self.debugMode = ((JS.getp(format, "debug")) or (not (not (JS.getp(options, "debug")))))
 	self.forceRandomChance = (JS.getp(options, "forceRandomChance") if ((self.debugMode) and ((JS.type_of(JS.getp(options, "forceRandomChance")) == "boolean"))) else JS.NULL)
 	self.deserialized = (not not (JS.getp(options, "deserialized")))
 	self.strictChoices = (not not (JS.getp(options, "strictChoices")))
-	self.formatData = self.initEffectState({"id": format.id})
-	self.gameType = ((format.gameType if (format.gameType) else "singles"))
+	self.formatData = self.initEffectState({"id": JS.getp(format, "id")})
+	self.gameType = ((JS.getp(format, "gameType") if (JS.getp(format, "gameType")) else "singles"))
 	self.field = PSField.new(self)
-	self.sides = JS.fill(JS.new_array([format.playerCount]), JS.NULL)
-	self.activePerHalf = (3 if (self.gameType == "triples") else (2 if (((format.playerCount > 2)) or ((self.gameType == "doubles"))) else 1))
+	self.sides = JS.fill(JS.new_array([JS.getp(format, "playerCount")]), JS.NULL)
+	self.activePerHalf = (3 if (self.gameType == "triples") else (2 if (((JS.to_num(JS.getp(format, "playerCount")) > 2)) or ((self.gameType == "doubles"))) else 1))
 	self.prng = (JS.getp(options, "prng") if JS.truthy(JS.getp(options, "prng")) else PSPRNG.new((JS.getp(options, "seed") if (JS.getp(options, "seed")) else null)))
 	self.prngSeed = JS.getp(self.prng, "startingSeed")
 	self.rated = (JS.getp(options, "rated") if (JS.getp(options, "rated")) else (not not (JS.getp(options, "rated"))))
-	self.reportExactHP = (not not (format.debug))
+	self.reportExactHP = (not not (JS.getp(format, "debug")))
 	self.reportPercentages = false
 	self.supportCancel = false
 	self.queue = PSBattleQueue.new(self)
@@ -179,7 +179,7 @@ func _init(options = null) -> void:
 		if "+*-!".contains(JS.char_at(rule, 0)):
 			continue
 		var subFormat = self.dex.formats.get_(rule)
-		if subFormat.exists:
+		if JS.getp(subFormat, "exists"):
 			var _f5 = func(val = null):
 				return ((val.begins_with("on")) and (not (JS.includes(["onBegin", "onTeamPreview", "onBattleStart", "onValidateRule", "onValidateTeam", "onChangeSet", "onValidateSet"], val))))
 			var hasEventHandler = JS.some(JS.keys(subFormat), _f5)
@@ -239,7 +239,7 @@ func resetRNG(seed_ = null):
 func suppressingAbility(target = null):
 	if _dyn.has("suppressingAbility"):
 		return JS.call_fn(_dyn["suppressingAbility"], self, [target])
-	var _t1 = (((((not JS.seq(self.activePokemon, target))) or ((self.gen < 8)))) if ((null if JS.nullish(self.activePokemon) else self.activePokemon.isActive)) else (null if JS.nullish(self.activePokemon) else self.activePokemon.isActive))
+	var _t1 = (((((not JS.seq(self.activePokemon, target))) or ((JS.to_num(self.gen) < 8)))) if ((null if JS.nullish(self.activePokemon) else self.activePokemon.isActive)) else (null if JS.nullish(self.activePokemon) else self.activePokemon.isActive))
 	var _t2 = ((null if JS.nullish(self.activeMove) else JS.getp(self.activeMove, "ignoreAbility")) if (_t1) else _t1)
 	return ((not (null if JS.nullish(target) else target.hasItem("Ability Shield"))) if (_t2) else _t2)
 
@@ -346,7 +346,7 @@ func eachEvent(eventid = null, effect = null, relayVar = null):
 		var pokemon = _it2[_i3]
 		_i3 += 1
 		self.runEvent(eventid, pokemon, JS.NULL, effect, relayVar)
-	if (((eventid == "Weather")) and ((self.gen >= 7))):
+	if (((eventid == "Weather")) and ((JS.to_num(self.gen) >= 7))):
 		self.eachEvent("Update")
 
 func fieldEvent(eventid = null, targets = null):
@@ -362,7 +362,7 @@ func fieldEvent(eventid = null, targets = null):
 	while _i2 < _it1.size():
 		var side = _it1[_i2]
 		_i2 += 1
-		if (((side.n < 2)) or (not (side.allySide))):
+		if (((JS.to_num(side.n) < 2)) or (not (side.allySide))):
 			handlers = JS.concat(handlers, [self.findSideEventHandlers(side, ("onSide" + eventid), getKey)])
 		var _it3 = side.active
 		var _i4 = 0
@@ -436,27 +436,27 @@ func fieldEvent(eventid = null, targets = null):
 func singleEvent(eventid = null, effect = null, state = null, target = null, source = null, sourceEffect = null, relayVar = null, customCallback = null):
 	if _dyn.has("singleEvent"):
 		return JS.call_fn(_dyn["singleEvent"], self, [eventid, effect, state, target, source, sourceEffect, relayVar, customCallback])
-	if (self.eventDepth >= 8):
+	if (JS.to_num(self.eventDepth) >= 8):
 		self.add("message", "STACK LIMIT EXCEEDED")
 		self.add("message", "PLEASE REPORT IN BUG THREAD")
 		self.add("message", ("Event: " + eventid))
 		self.add("message", ("Parent event: " + JS.string(JS.getp(self.event, "id"))))
-		JS.throw_error(JS.string("Stack overflow"))
+		JS.throw_error(JS.error("Stack overflow", "Error"))
 		return null
 	if ((self.log.size() - self.sentLogPos) > 1000):
 		self.add("message", "LINE LIMIT EXCEEDED")
 		self.add("message", "PLEASE REPORT IN BUG THREAD")
 		self.add("message", ("Event: " + eventid))
 		self.add("message", ("Parent event: " + JS.string(JS.getp(self.event, "id"))))
-		JS.throw_error(JS.string("Infinite loop"))
+		JS.throw_error(JS.error("Infinite loop", "Error"))
 		return null
 	var hasRelayVar = true
 	if (relayVar == null):
 		relayVar = true
 		hasRelayVar = false
-	if (((((JS.getp(effect, "effectType") == "Status")) and ((target is PSPokemon)))) and ((not JS.seq(target.status, effect.id)))):
+	if (((((JS.getp(effect, "effectType") == "Status")) and ((target is PSPokemon)))) and ((not JS.seq(target.status, JS.getp(effect, "id"))))):
 		return relayVar
-	if (((((((eventid == "SwitchIn")) and ((JS.getp(effect, "effectType") == "Ability")))) and (JS.truthy(JS.getp(effect.flags, "breakable"))))) and (self.suppressingAbility(target))):
+	if (((((((eventid == "SwitchIn")) and ((JS.getp(effect, "effectType") == "Ability")))) and (JS.truthy(JS.getp(JS.getp(effect, "flags"), "breakable"))))) and (self.suppressingAbility(target))):
 		self.debug((eventid + " handler suppressed by Mold Breaker"))
 		return relayVar
 	if (((((((((((not (eventid == "Start"))) and ((not (eventid == "TakeItem"))))) and ((not (eventid == "SetAbility"))))) and ((JS.getp(effect, "effectType") == "Item")))) and ((target is PSPokemon)))) and (target.ignoringItem())):
@@ -495,12 +495,12 @@ func singleEvent(eventid = null, effect = null, state = null, target = null, sou
 func runEvent(eventid = null, target = null, source = null, sourceEffect = null, relayVar = null, onEffect = null, fastExit = null):
 	if _dyn.has("runEvent"):
 		return JS.call_fn(_dyn["runEvent"], self, [eventid, target, source, sourceEffect, relayVar, onEffect, fastExit])
-	if (self.eventDepth >= 8):
+	if (JS.to_num(self.eventDepth) >= 8):
 		self.add("message", "STACK LIMIT EXCEEDED")
 		self.add("message", "PLEASE REPORT IN BUG THREAD")
 		self.add("message", ("Event: " + eventid))
 		self.add("message", ("Parent event: " + JS.string(JS.getp(self.event, "id"))))
-		JS.throw_error(JS.string("Stack overflow"))
+		JS.throw_error(JS.error("Stack overflow", "Error"))
 		return null
 	if not (JS.truthy(target)):
 		target = self
@@ -510,12 +510,12 @@ func runEvent(eventid = null, target = null, source = null, sourceEffect = null,
 	var handlers = self.findEventHandlers(target, eventid, effectSource)
 	if onEffect:
 		if not (JS.truthy(sourceEffect)):
-			JS.throw_error(JS.string("onEffect passed without an effect"))
+			JS.throw_error(JS.error("onEffect passed without an effect", "Error"))
 			return null
 		var callback = JS.getp((sourceEffect), ("on" + eventid))
 		if (not (callback == null)):
 			if (target is Array):
-				JS.throw_error(JS.string(""))
+				JS.throw_error(JS.error("", "Error"))
 				return null
 			JS.unshift(handlers, [self.resolvePriority({"effect": sourceEffect, "callback": callback, "state": self.initEffectState({}), "end": JS.NULL, "effectHolder": target}, ("on" + eventid))])
 	if JS.includes(["Invulnerability", "TryHit", "DamagingHit", "EntryHazard"], eventid):
@@ -558,13 +558,13 @@ func runEvent(eventid = null, target = null, source = null, sourceEffect = null,
 				JS.setp(args, 0, JS.getp(targetRelayVars, JS.getp(handler, "index")))
 		var effect = JS.getp(handler, "effect")
 		var effectHolder = JS.getp(handler, "effectHolder")
-		if (((JS.getp(effect, "effectType") == "Status")) and ((not JS.seq(JS.getp((effectHolder), "status"), effect.id)))):
+		if (((JS.getp(effect, "effectType") == "Status")) and ((not JS.seq(JS.getp((effectHolder), "status"), JS.getp(effect, "id"))))):
 			continue
-		if (((((JS.getp(effect, "effectType") == "Ability")) and (JS.truthy(JS.getp(effect.flags, "breakable"))))) and (self.suppressingAbility(effectHolder))):
-			if JS.truthy(JS.getp(effect.flags, "breakable")):
+		if (((((JS.getp(effect, "effectType") == "Ability")) and (JS.truthy(JS.getp(JS.getp(effect, "flags"), "breakable"))))) and (self.suppressingAbility(effectHolder))):
+			if JS.truthy(JS.getp(JS.getp(effect, "flags"), "breakable")):
 				self.debug((eventid + " handler suppressed by Mold Breaker"))
 				continue
-			if not (JS.truthy(effect.num)):
+			if not (JS.truthy(JS.getp(effect, "num"))):
 				var AttackingEvents = {"BeforeMove": 1, "BasePower": 1, "Immunity": 1, "RedirectTarget": 1, "Heal": 1, "SetStatus": 1, "CriticalHit": 1, "ModifyAtk": 1, "ModifyDef": 1, "ModifySpA": 1, "ModifySpD": 1, "ModifySpe": 1, "ModifyAccuracy": 1, "ModifyBoost": 1, "ModifyDamage": 1, "ModifySecondaries": 1, "ModifyWeight": 1, "TryAddVolatile": 1, "TryHit": 1, "TryHitSide": 1, "TryMove": 1, "Boost": 1, "DragOut": 1, "Effectiveness": 1}
 				if JS.has_key(AttackingEvents, eventid):
 					self.debug((eventid + " handler suppressed by Mold Breaker"))
@@ -641,16 +641,16 @@ func resolvePriority(h = null, callbackName = null):
 			elif ((null if JS.nullish(JS.getp(handler, "state")) else JS.getp(JS.getp(handler, "state"), "target")) is PSField):
 				JS.setp(handler, "subOrder", 5)
 		elif (JS.getp(JS.getp(handler, "effect"), "effectType") == "Ability"):
-			if (((JS.getp(handler, "effect").name == "Poison Touch")) or ((JS.getp(handler, "effect").name == "Perish Body"))):
+			if (((JS.getp(JS.getp(handler, "effect"), "name") == "Poison Touch")) or ((JS.getp(JS.getp(handler, "effect"), "name") == "Perish Body"))):
 				JS.setp(handler, "subOrder", 6)
-			elif (JS.getp(handler, "effect").name == "Stall"):
+			elif (JS.getp(JS.getp(handler, "effect"), "name") == "Stall"):
 				JS.setp(handler, "subOrder", 9)
 	if ((callbackName.ends_with("SwitchIn")) or (callbackName.ends_with("RedirectTarget"))):
 		JS.setp(handler, "effectOrder", (null if JS.nullish(JS.getp(handler, "state")) else JS.getp(JS.getp(handler, "state"), "effectOrder")))
 	if ((JS.getp(handler, "effectHolder")) and (JS.truthy(JS.getp((JS.getp(handler, "effectHolder")), "getStat")))):
 		var pokemon = JS.getp(handler, "effectHolder")
 		JS.setp(handler, "speed", pokemon.speed)
-		if (((((JS.getp(JS.getp(handler, "effect"), "effectType") == "Ability")) and ((JS.getp(handler, "effect").name == "Magic Bounce")))) and ((callbackName == "onAllyTryHitSide"))):
+		if (((((JS.getp(JS.getp(handler, "effect"), "effectType") == "Ability")) and ((JS.getp(JS.getp(handler, "effect"), "name") == "Magic Bounce")))) and ((callbackName == "onAllyTryHitSide"))):
 			JS.setp(handler, "speed", pokemon.getStat("spe", true, true))
 		if callbackName.ends_with("SwitchIn"):
 			JS.setp(handler, "speed", JS.getp(handler, "speed") - JS.div(JS.index_of(self.speedOrder, pokemon.getFieldPositionValue()), ((self.activePerHalf * 2))))
@@ -661,9 +661,9 @@ func getCallback(target = null, effect = null, callbackName = null):
 		return JS.call_fn(_dyn["getCallback"], self, [target, effect, callbackName])
 	var callback = JS.getp((effect), callbackName)
 	if (((target is PSPokemon)) and ((callbackName == "onSwitchIn"))):
-		if (((((callback == null)) and (not (JS.truthy(JS.getp((effect), "onAnySwitchIn")))))) and (((JS.includes(["Ability", "Item"], JS.getp(effect, "effectType"))) or ((((JS.getp(effect, "effectType") == "Status")) and (JS.includes(["ability", "item"], JS.getp(JS.call_method(effect.id, "split", [":"]), 0)))))))):
+		if (((((callback == null)) and (not (JS.truthy(JS.getp((effect), "onAnySwitchIn")))))) and (((JS.includes(["Ability", "Item"], JS.getp(effect, "effectType"))) or ((((JS.getp(effect, "effectType") == "Status")) and (JS.includes(["ability", "item"], JS.getp(JS.call_method(JS.getp(effect, "id"), "split", [":"]), 0)))))))):
 			callback = JS.getp((effect), "onStart")
-		if ((((JS.seq(self.gen, 3)) and (JS.truthy(JS.getp((effect), "onAfterEntryHazard"))))) and ((((JS.getp(effect, "effectType") == "Ability")) or ((((JS.getp(effect, "effectType") == "Status")) and ((JS.getp(JS.call_method(effect.id, "split", [":"]), 0) == "ability"))))))):
+		if ((((JS.seq(self.gen, 3)) and (JS.truthy(JS.getp((effect), "onAfterEntryHazard"))))) and ((((JS.getp(effect, "effectType") == "Ability")) or ((((JS.getp(effect, "effectType") == "Status")) and ((JS.getp(JS.call_method(JS.getp(effect, "id"), "split", [":"]), 0) == "ability"))))))):
 			callback = (JS.getp((effect), "onAfterEntryHazard") if JS.seq(self.turn, 0) else null)
 	return callback
 
@@ -729,7 +729,7 @@ func findEventHandlers(target = null, eventName = null, source = null):
 						handlers = JS.concat(handlers, [self.findPokemonEventHandlers(active, ("onFoe" + eventName))])
 					if prefixedHandlers:
 						handlers = JS.concat(handlers, [self.findPokemonEventHandlers(active, ("onAny" + eventName))])
-			if (((side.n < 2)) or (not (side.allySide))):
+			if (((JS.to_num(side.n) < 2)) or (not (side.allySide))):
 				if ((JS.seq(side, target)) or (JS.seq(side, target.allySide))):
 					JS.push(handlers, JS.iter(self.findSideEventHandlers(side, ("on" + eventName))))
 				elif prefixedHandlers:
@@ -776,7 +776,7 @@ func findPokemonEventHandlers(pokemon = null, callbackName = null, getKey = null
 		var slotCondition = self.dex.conditions.getByID(conditionid)
 		callback = self.getCallback(pokemon, slotCondition, callbackName)
 		if (((not (callback == null))) or (((getKey) and (JS.truthy(JS.getp(slotConditionState, getKey)))))):
-			handlers.append(self.resolvePriority({"effect": slotCondition, "callback": callback, "state": slotConditionState, "end": Callable(side, "removeSlotCondition"), "endCallArgs": [side, pokemon, slotCondition.id], "effectHolder": pokemon}, callbackName))
+			handlers.append(self.resolvePriority({"effect": slotCondition, "callback": callback, "state": slotConditionState, "end": Callable(side, "removeSlotCondition"), "endCallArgs": [side, pokemon, JS.getp(slotCondition, "id")], "effectHolder": pokemon}, callbackName))
 	return handlers
 
 func findBattleEventHandlers(callbackName = null, getKey = null, customHolder = null):
@@ -841,16 +841,16 @@ func onEvent(eventid = null, target = null, ...rest):
 	if _dyn.has("onEvent"):
 		return JS.call_fn(_dyn["onEvent"], self, [eventid, target] + rest)
 	if not (eventid):
-		JS.throw_error(JS.string("Event handlers must have an event to listen to"))
+		JS.throw_error(JS.error("Event handlers must have an event to listen to", "TypeError"))
 		return null
 	if not (target):
-		JS.throw_error(JS.string("Event handlers must have a target"))
+		JS.throw_error(JS.error("Event handlers must have a target", "TypeError"))
 		return null
 	if not (JS.truthy(rest.size())):
-		JS.throw_error(JS.string("Event handlers must have a callback"))
+		JS.throw_error(JS.error("Event handlers must have a callback", "TypeError"))
 		return null
-	if (not (target.effectType == "Format")):
-		JS.throw_error(JS.string((target.name + " is a " + target.effectType + " but only Format targets are supported right now")))
+	if (not (JS.getp(target, "effectType") == "Format")):
+		JS.throw_error(JS.error((JS.getp(target, "name") + " is a " + JS.getp(target, "effectType") + " but only Format targets are supported right now"), "TypeError"))
 		return null
 	var callback = null
 	var priority = null
@@ -917,9 +917,9 @@ func skillSwap(source = null, target = null):
 		return false
 	var sourceAbility = source.getAbility()
 	var targetAbility = target.getAbility()
-	if ((JS.truthy(JS.getp(sourceAbility.flags, "failskillswap"))) or (JS.truthy(JS.getp(targetAbility.flags, "failskillswap")))):
+	if ((JS.truthy(JS.getp(JS.getp(sourceAbility, "flags"), "failskillswap"))) or (JS.truthy(JS.getp(JS.getp(targetAbility, "flags"), "failskillswap")))):
 		return false
-	if (((self.gen <= 5)) and (JS.seq(sourceAbility.id, targetAbility.id))):
+	if (((JS.to_num(self.gen) <= 5)) and (JS.seq(JS.getp(sourceAbility, "id"), JS.getp(targetAbility, "id")))):
 		return false
 	var sourceEffect = self.dex.conditions.get_("skillswap")
 	var targetCanBeSet = self.runEvent("SetAbility", target, source, sourceEffect, sourceAbility)
@@ -928,22 +928,22 @@ func skillSwap(source = null, target = null):
 	var sourceCanBeSet = self.runEvent("SetAbility", source, source, sourceEffect, targetAbility)
 	if not (JS.truthy(sourceCanBeSet)):
 		return sourceCanBeSet
-	if (((self.gen <= 4)) or (source.isAlly(target))):
+	if (((JS.to_num(self.gen) <= 4)) or (source.isAlly(target))):
 		self.add("-activate", source, "Skill Swap", "", "", ("[of] " + JS.string(target)))
-		if (self.gen > 4):
+		if (JS.to_num(self.gen) > 4):
 			self.hint("Skill Swap does not announce the abilities of the Pokémon when used between allies.")
 	else:
-		self.add("-activate", source, "Skill Swap", targetAbility.name, sourceAbility.name, ("[of] " + JS.string(target)))
+		self.add("-activate", source, "Skill Swap", JS.getp(targetAbility, "name"), JS.getp(sourceAbility, "name"), ("[of] " + JS.string(target)))
 	self.singleEvent("End", sourceAbility, source.abilityState, source)
 	self.singleEvent("End", targetAbility, target.abilityState, target)
-	source.ability = targetAbility.id
-	target.ability = sourceAbility.id
+	source.ability = JS.getp(targetAbility, "id")
+	target.ability = JS.getp(sourceAbility, "id")
 	source.abilityState = self.initEffectState({"id": JS.invoke(PSDexMod.toID, [source.ability]), "target": source})
 	target.abilityState = self.initEffectState({"id": JS.invoke(PSDexMod.toID, [target.ability]), "target": target})
 	source.volatileStaleness = null
 	if not (source.isAlly(target)):
 		target.volatileStaleness = "external"
-	if (self.gen > 3):
+	if (JS.to_num(self.gen) > 3):
 		self.singleEvent("Start", sourceAbility, target.abilityState, target)
 		self.singleEvent("Start", targetAbility, source.abilityState, source)
 
@@ -1027,7 +1027,7 @@ func makeRequest(type = null):
 	var _f5 = func(side_3 = null):
 		return side_3.isChoiceDone()
 	if JS.every(self.sides, _f5):
-		JS.throw_error(JS.string("Choices are done immediately after a request"))
+		JS.throw_error(JS.error("Choices are done immediately after a request", "Error"))
 		return null
 
 func clearRequest():
@@ -1244,7 +1244,7 @@ func swapPosition(pokemon = null, newPosition = null, attributes = null):
 	if _dyn.has("swapPosition"):
 		return JS.call_fn(_dyn["swapPosition"], self, [pokemon, newPosition, attributes])
 	if (newPosition >= pokemon.side.active.size()):
-		JS.throw_error(JS.string("Invalid swap position"))
+		JS.throw_error(JS.error("Invalid swap position", "Error"))
 		return null
 	var target = JS.getp(pokemon.side.active, newPosition)
 	if (((not JS.seq(newPosition, 1))) and (((not (target)) or (target.fainted)))):
@@ -1361,7 +1361,7 @@ func endTurn():
 				self.singleEvent("DisableMove", activeMove, JS.NULL, pokemon_4)
 				if ((JS.truthy(JS.getp(JS.getp(activeMove, "flags"), "cantusetwice"))) and (JS.seq((null if JS.nullish(pokemon_4.lastMove) else JS.getp(pokemon_4.lastMove, "id")), JS.getp(moveSlot_2, "id")))):
 					pokemon_4.disableMove(JS.getp(pokemon_4.lastMove, "id"))
-			if ((JS.truthy(pokemon_4.getLastAttackedBy())) and ((self.gen >= 7))):
+			if ((JS.truthy(pokemon_4.getLastAttackedBy())) and ((JS.to_num(self.gen) >= 7))):
 				pokemon_4.knownType = true
 			var i = (pokemon_4.attackedBy.size() - 1)
 			while (i >= 0):
@@ -1371,7 +1371,7 @@ func endTurn():
 				else:
 					JS.splice(pokemon_4.attackedBy, JS.index_of(pokemon_4.attackedBy, attack), 1, [])
 				i = i - 1
-			if (((self.gen >= 7)) and (not (pokemon_4.terastallized))):
+			if (((JS.to_num(self.gen) >= 7)) and (not (pokemon_4.terastallized))):
 				var seenPokemon = (pokemon_4.illusion if (pokemon_4.illusion) else pokemon_4)
 				var realTypeString = JS.join(seenPokemon.getTypes(true), "/")
 				if (not JS.seq(realTypeString, seenPokemon.apparentType)):
@@ -1384,27 +1384,27 @@ func endTurn():
 			self.runEvent("TrapPokemon", pokemon_4)
 			if ((not (pokemon_4.knownType)) or (self.dex.getImmunity("trapped", pokemon_4))):
 				self.runEvent("MaybeTrapPokemon", pokemon_4)
-			if (self.gen > 2):
+			if (JS.to_num(self.gen) > 2):
 				var _it15 = pokemon_4.foes()
 				var _i16 = 0
 				while _i16 < _it15.size():
 					var source_2 = _it15[_i16]
 					_i16 += 1
 					var species = ((source_2.illusion if (source_2.illusion) else source_2)).species
-					if not (JS.truthy(species.abilities)):
+					if not (JS.truthy(JS.getp(species, "abilities"))):
 						continue
-					for _k17 in JS.keys(species.abilities):
+					for _k17 in JS.keys(JS.getp(species, "abilities")):
 						var abilitySlot = _k17
-						var abilityName = JS.getp(species.abilities, abilitySlot)
+						var abilityName = JS.getp(JS.getp(species, "abilities"), abilitySlot)
 						if JS.seq(abilityName, source_2.ability):
 							continue
 						var ruleTable = self.ruleTable
-						if ((((JS.call_method(ruleTable, "has", ["+hackmons"])) or (not (JS.call_method(ruleTable, "has", ["obtainableabilities"]))))) and (not (self.format.team))):
+						if ((((JS.call_method(ruleTable, "has", ["+hackmons"])) or (not (JS.call_method(ruleTable, "has", ["obtainableabilities"]))))) and (not (JS.getp(self.format, "team")))):
 							continue
-						elif (((abilitySlot == "H")) and (species.unreleasedHidden)):
+						elif (((abilitySlot == "H")) and (JS.getp(species, "unreleasedHidden"))):
 							continue
 						var ability = self.dex.abilities.get_(abilityName)
-						if JS.call_method(ruleTable, "has", [("-ability:" + JS.string(ability.id))]):
+						if JS.call_method(ruleTable, "has", [("-ability:" + JS.string(JS.getp(ability, "id")))]):
 							continue
 						if ((pokemon_4.knownType) and (not (self.dex.getImmunity("trapped", pokemon_4)))):
 							continue
@@ -1451,7 +1451,7 @@ func endTurn():
 func maybeTriggerEndlessBattleClause(trappedBySide = null, stalenessBySide = null):
 	if _dyn.has("maybeTriggerEndlessBattleClause"):
 		return JS.call_fn(_dyn["maybeTriggerEndlessBattleClause"], self, [trappedBySide, stalenessBySide])
-	if (self.gen <= 1):
+	if (JS.to_num(self.gen) <= 1):
 		var _f7 = func(side = null):
 			var _f1 = func(pokemon = null):
 				return ((pokemon.fainted) or (pokemon.hasType("Ghost")))
@@ -1459,7 +1459,7 @@ func maybeTriggerEndlessBattleClause(trappedBySide = null, stalenessBySide = nul
 			var _f3 = func(pokemon_2 = null):
 				var _f2 = func(moveid = null):
 					return (moveid == "transform")
-				return (((pokemon_2.fainted) or ((((((not (self.dex.currentMod == "gen1stadium"))) or ((not JS.seq(pokemon_2.species.id, "ditto"))))) and (JS.every(pokemon_2.moves, _f2))))))
+				return (((pokemon_2.fainted) or ((((((not (self.dex.currentMod == "gen1stadium"))) or ((not JS.seq(JS.getp(pokemon_2.species, "id"), "ditto"))))) and (JS.every(pokemon_2.moves, _f2))))))
 			var foeAllTransform = JS.every(side.foe.pokemon, _f3)
 			var _f6 = func(pokemon_3 = null):
 				var _f4 = func(moveid_2 = null):
@@ -1472,13 +1472,13 @@ func maybeTriggerEndlessBattleClause(trappedBySide = null, stalenessBySide = nul
 		if noProgressPossible:
 			self.add("-message", "This battle cannot progress. Endless Battle Clause activated!")
 			return self.tie()
-	if (self.turn <= 100):
+	if (JS.to_num(self.turn) <= 100):
 		return null
-	if (self.turn > 1000):
+	if (JS.to_num(self.turn) > 1000):
 		self.add("message", "It is turn 1000. You have hit the turn limit!")
 		self.tie()
 		return true
-	if (((((((self.turn >= 500)) and (JS.seq(JS.mod(self.turn, 100), 0)))) or ((((self.turn >= 900)) and (JS.seq(JS.mod(self.turn, 10), 0)))))) or ((self.turn >= 990))):
+	if (((((((JS.to_num(self.turn) >= 500)) and (JS.seq(JS.mod(self.turn, 100), 0)))) or ((((JS.to_num(self.turn) >= 900)) and (JS.seq(JS.mod(self.turn, 10), 0)))))) or ((JS.to_num(self.turn) >= 990))):
 		var turnsLeft = (1000 - self.turn)
 		var turnsLeftText = (("1 turn" if JS.seq(turnsLeft, 1) else (JS.string(turnsLeft) + " turns")))
 		self.add("bigerror", ("You will auto-tie if the battle doesn't end in " + turnsLeftText + " (on turn 1000)."))
@@ -1552,10 +1552,10 @@ func start():
 	var _f1 = func(side = null):
 		return (not not (side))
 	if not (JS.every(self.sides, _f1)):
-		JS.throw_error(JS.string(("Missing sides: " + JS.join(self.sides, ","))))
+		JS.throw_error(JS.error(("Missing sides: " + JS.join(self.sides, ",")), "Error"))
 		return null
 	if self.started:
-		JS.throw_error(JS.string("Battle already started"))
+		JS.throw_error(JS.error("Battle already started", "Error"))
 		return null
 	var format = self.format
 	self.started = true
@@ -1577,12 +1577,12 @@ func start():
 			JS.getp(self.sides, 2).foe = JS.getp(self.sides, 3)
 			JS.getp(self.sides, 3).foe = JS.getp(self.sides, 2)
 	self.add("gen", self.gen)
-	self.add("tier", format.name)
+	self.add("tier", JS.getp(format, "name"))
 	if self.rated:
 		if JS.seq(self.rated, "Rated battle"):
 			self.rated = true
 		self.add("rated", (self.rated if (JS.type_of(self.rated) == "string") else ""))
-	(null if JS.nullish(format.onBegin) else JS.call_fn(format.onBegin, self, []))
+	(null if JS.nullish(JS.getp(format, "onBegin")) else JS.call_fn(JS.getp(format, "onBegin"), self, []))
 	var _it2 = JS.iter(JS.call_method(self.ruleTable, "keys", []))
 	var _i3 = 0
 	while _i3 < _it2.size():
@@ -1591,18 +1591,18 @@ func start():
 		if "+*-!".contains(JS.char_at(rule, 0)):
 			continue
 		var subFormat = self.dex.formats.get_(rule)
-		(null if JS.nullish(subFormat.onBegin) else JS.call_fn(subFormat.onBegin, self, []))
+		(null if JS.nullish(JS.getp(subFormat, "onBegin")) else JS.call_fn(JS.getp(subFormat, "onBegin"), self, []))
 	var _f4 = func(side_2 = null):
 		return (not JS.getp(side_2.pokemon, 0))
 	if JS.some(self.sides, _f4):
-		JS.throw_error(JS.string("Battle not started: A player has an empty team."))
+		JS.throw_error(JS.error("Battle not started: A player has an empty team.", "Error"))
 		return null
 	if self.debugMode:
 		self.checkEVBalance()
-	if JS.truthy(format.customRules):
-		var plural = ("" if JS.seq(format.customRules.size(), 1) else "s")
-		var open = (" open" if (format.customRules.size() <= 5) else "")
-		self.add(("raw|<div class=\"infobox\"><details class=\"readmore\"" + open + "><summary><strong>" + JS.string(format.customRules.size()) + " custom rule" + plural + ":</strong></summary> " + JS.join(format.customRules, ", ") + "</details></div>"))
+	if JS.truthy(JS.getp(format, "customRules")):
+		var plural = ("" if JS.seq(JS.getp(format, "customRules").size(), 1) else "s")
+		var open = (" open" if (JS.getp(format, "customRules").size() <= 5) else "")
+		self.add(("raw|<div class=\"infobox\"><details class=\"readmore\"" + open + "><summary><strong>" + JS.string(JS.getp(format, "customRules").size()) + " custom rule" + plural + ":</strong></summary> " + JS.join(JS.getp(format, "customRules"), ", ") + "</details></div>"))
 	self.runPickTeam()
 	self.queue.addChoice({"choice": "start"})
 	self.midTurn = true
@@ -1613,14 +1613,14 @@ func restart(send = null):
 	if _dyn.has("restart"):
 		return JS.call_fn(_dyn["restart"], self, [send])
 	if not (self.deserialized):
-		JS.throw_error(JS.string("Attempt to restart a battle which has not been deserialized"))
+		JS.throw_error(JS.error("Attempt to restart a battle which has not been deserialized", "Error"))
 		return null
 	JS.setp((self), "send", send)
 
 func runPickTeam():
 	if _dyn.has("runPickTeam"):
 		return JS.call_fn(_dyn["runPickTeam"], self, [])
-	(null if JS.nullish(self.format.onTeamPreview) else JS.call_fn(self.format.onTeamPreview, self, []))
+	(null if JS.nullish(JS.getp(self.format, "onTeamPreview")) else JS.call_fn(JS.getp(self.format, "onTeamPreview"), self, []))
 	var _it1 = JS.iter(JS.call_method(self.ruleTable, "keys", []))
 	var _i2 = 0
 	while _i2 < _it1.size():
@@ -1629,7 +1629,7 @@ func runPickTeam():
 		if "+*-!".contains(JS.char_at(rule, 0)):
 			continue
 		var subFormat = self.dex.formats.get_(rule)
-		(null if JS.nullish(subFormat.onTeamPreview) else JS.call_fn(subFormat.onTeamPreview, self, []))
+		(null if JS.nullish(JS.getp(subFormat, "onTeamPreview")) else JS.call_fn(JS.getp(subFormat, "onTeamPreview"), self, []))
 	if (self.requestState == "teampreview"):
 		return null
 	if JS.truthy(self.ruleTable.pickedTeamSize):
@@ -1686,7 +1686,7 @@ func boost(boost = null, target = null, source = null, effect = null, isSecondar
 		return 0
 	if not (target.isActive):
 		return false
-	if (((self.gen > 5)) and (not (JS.truthy(target.side.foePokemonLeft())))):
+	if (((JS.to_num(self.gen) > 5)) and (not (JS.truthy(target.side.foePokemonLeft())))):
 		return false
 	boost = self.runEvent("ChangeBoost", target, source, effect, JS.merge([boost]))
 	boost = target.getCappedBoost(boost)
@@ -1699,7 +1699,7 @@ func boost(boost = null, target = null, source = null, effect = null, isSecondar
 		var currentBoost = {JS.key(boostName): JS.getp(boost, boostName)}
 		var boostBy = target.boostBy(currentBoost)
 		var msg = "-boost"
-		if (((JS.getp(boost, boostName) < 0)) or (JS.seq(JS.getp(target.boosts, boostName), -6))):
+		if (((JS.to_num(JS.getp(boost, boostName)) < 0)) or (JS.seq(JS.getp(target.boosts, boostName), -6))):
 			msg = "-unboost"
 			boostBy = (-boostBy)
 		if JS.truthy(boostBy):
@@ -1728,10 +1728,10 @@ func boost(boost = null, target = null, source = null, effect = null, isSecondar
 					if (JS.getp(effect, "effectType") == "Move"):
 						self.add(msg, target, boostName, boostBy)
 					elif (JS.getp(effect, "effectType") == "Item"):
-						self.add(msg, target, boostName, boostBy, ("[from] item: " + effect.name))
+						self.add(msg, target, boostName, boostBy, ("[from] item: " + JS.getp(effect, "name")))
 					else:
 						if (((JS.getp(effect, "effectType") == "Ability")) and (not (boosted))):
-							self.add("-ability", target, effect.name, "boost")
+							self.add("-ability", target, JS.getp(effect, "name"), "boost")
 							boosted = true
 						self.add(msg, target, boostName, boostBy)
 					break
@@ -1793,7 +1793,7 @@ func spreadDamage(damage = null, targetArray = null, source = null, effect = nul
 		if (not JS.seq(targetDamage, 0)):
 			targetDamage = JS.call_fn(self.clampIntRange, self, [targetDamage, 1])
 		if (not JS.seq(JS.getp(effect, "id"), "strugglerecoil")):
-			if (((JS.getp(effect, "effectType") == "Weather")) and (not (target.runStatusImmunity(effect.id)))):
+			if (((JS.getp(effect, "effectType") == "Weather")) and (not (target.runStatusImmunity(JS.getp(effect, "id"))))):
 				self.debug("weather immunity")
 				JS.setp(retVals, i, 0)
 				continue
@@ -1804,7 +1804,7 @@ func spreadDamage(damage = null, targetArray = null, source = null, effect = nul
 				continue
 		if (not JS.seq(targetDamage, 0)):
 			targetDamage = JS.call_fn(self.clampIntRange, self, [targetDamage, 1])
-		if (self.gen <= 1):
+		if (JS.to_num(self.gen) <= 1):
 			if (((self.dex.currentMod == "gen1stadium")) or (((not (JS.includes(["recoil", "drain", "leechseed"], JS.getp(effect, "id")))) and ((not (JS.getp(effect, "effectType") == "Status")))))):
 				self.lastDamage = targetDamage
 		targetDamage = target.damage(targetDamage, source, effect)
@@ -1829,12 +1829,12 @@ func spreadDamage(damage = null, targetArray = null, source = null, effect = nul
 			else:
 				self.add("-damage", target, target.getHealth, ("[from] " + name_))
 		if ((JS.truthy(targetDamage)) and ((JS.getp(effect, "effectType") == "Move"))):
-			if (((((self.gen <= 4)) and (JS.truthy(JS.getp(effect, "drain"))))) and (source)):
+			if (((((JS.to_num(self.gen) <= 4)) and (JS.truthy(JS.getp(effect, "drain"))))) and (source)):
 				var amount = JS.call_fn(self.clampIntRange, self, [JS.floor_(JS.div((targetDamage * JS.getp(JS.getp(effect, "drain"), 0)), JS.getp(JS.getp(effect, "drain"), 1))), 1])
-				if (self.gen <= 1):
+				if (JS.to_num(self.gen) <= 1):
 					self.lastDamage = amount
 				self.heal(amount, source, target, "drain")
-			if (((((self.gen > 4)) and (JS.truthy(JS.getp(effect, "drain"))))) and (source)):
+			if (((((JS.to_num(self.gen) > 4)) and (JS.truthy(JS.getp(effect, "drain"))))) and (source)):
 				var amount_2 = JS.round_(JS.div((targetDamage * JS.getp(JS.getp(effect, "drain"), 0)), JS.getp(JS.getp(effect, "drain"), 1)))
 				self.heal(amount_2, source, target, "drain")
 	if instafaint:
@@ -1847,14 +1847,14 @@ func spreadDamage(damage = null, targetArray = null, source = null, effect = nul
 			_i6 += 1
 			if ((not (JS.truthy(JS.getp(retVals, i_2)))) or (not (target_2))):
 				continue
-			if (target_2.hp <= 0):
+			if (JS.to_num(target_2.hp) <= 0):
 				var _f8 = func(entry = null):
 					return JS.getp(entry, "target").name
 				self.debug(("instafaint: " + JS.join(JS.map(self.faintQueue, _f8), ",")))
 				self.resolveFaints({"lastFaintFirst": true})
-				if (self.gen <= 2):
+				if (JS.to_num(self.gen) <= 2):
 					target_2.faint()
-					if (self.gen <= 1):
+					if (JS.to_num(self.gen) <= 1):
 						self.queue.clear()
 	return retVals
 
@@ -1899,7 +1899,7 @@ func directDamage(damage = null, target = null, source = null, effect = null):
 	damage = JS.call_fn(self.clampIntRange, self, [damage, 1])
 	if (((JS.type_of(effect) == "string")) or (not (JS.truthy(effect)))):
 		effect = self.dex.conditions.getByID(((effect if (effect) else "")))
-	if (((((self.gen <= 1)) and ((not (self.dex.currentMod == "gen1stadium"))))) and (JS.includes(["confusion", "jumpkick", "highjumpkick"], JS.getp(effect, "id")))):
+	if (((((JS.to_num(self.gen) <= 1)) and ((not (self.dex.currentMod == "gen1stadium"))))) and (JS.includes(["confusion", "jumpkick", "highjumpkick"], JS.getp(effect, "id")))):
 		self.lastDamage = damage
 		if JS.truthy(JS.getp(target.volatiles, "substitute")):
 			var hint = "In Gen 1, if a Pokemon with a Substitute hurts itself due to confusion or Jump Kick/Hi Jump Kick recoil and the target"
@@ -1952,7 +1952,7 @@ func heal(damage = null, target = null, source = null, effect = null):
 		return false
 	if not (target.isActive):
 		return false
-	if (target.hp >= target.maxhp):
+	if (JS.to_num(target.hp) >= JS.to_num(target.maxhp)):
 		return false
 	var finalDamage = target.heal(damage, source, effect)
 	var _sw1 = (null if JS.nullish(effect) else JS.getp(effect, "id"))
@@ -2046,10 +2046,10 @@ func statModify(baseStats = null, set_ = null, statName = null):
 		return JS.invoke(tr_, [(JS.div((JS.invoke(tr_, [((((2 * stat) + JS.getp(JS.getp(set_, "ivs"), statName)) + JS.invoke(tr_, [JS.div(JS.getp(JS.getp(set_, "evs"), statName), 4)])) + 100)]) * JS.getp(set_, "level")), 100) + 10)])
 	stat = JS.invoke(tr_, [(JS.div((JS.invoke(tr_, [(((2 * stat) + JS.getp(JS.getp(set_, "ivs"), statName)) + JS.invoke(tr_, [JS.div(JS.getp(JS.getp(set_, "evs"), statName), 4)]))]) * JS.getp(set_, "level")), 100) + 5)])
 	var nature = self.dex.natures.get_(JS.getp(set_, "nature"))
-	if JS.seq(nature.plus, statName):
+	if JS.seq(JS.getp(nature, "plus"), statName):
 		stat = (JS.min_(stat, 595) if JS.call_method(self.ruleTable, "has", ["overflowstatmod"]) else stat)
 		stat = JS.invoke(tr_, [JS.div(JS.invoke(tr_, [(stat * 110), 16]), 100)])
-	elif JS.seq(nature.minus, statName):
+	elif JS.seq(JS.getp(nature, "minus"), statName):
 		stat = (JS.min_(stat, 728) if JS.call_method(self.ruleTable, "has", ["overflowstatmod"]) else stat)
 		stat = JS.invoke(tr_, [JS.div(JS.invoke(tr_, [(stat * 90), 16]), 100)])
 	return stat
@@ -2062,7 +2062,7 @@ func calculatePP(move = null, ppUps = null):
 	if JS.getp(move, "noPPBoosts"):
 		return JS.getp(move, "pp")
 	var pp = JS.div((JS.getp(move, "pp") * ((5 + ppUps))), 5)
-	if (((self.gen <= 2)) and (JS.seq(JS.getp(move, "pp"), 40))):
+	if (((JS.to_num(self.gen) <= 2)) and (JS.seq(JS.getp(move, "pp"), 40))):
 		pp = pp - ppUps
 	return pp
 
@@ -2159,7 +2159,7 @@ func getRandomTarget(pokemon = null, move = null):
 		return (self.sample(adjacentAllies) if JS.truthy(adjacentAllies.size()) else JS.NULL)
 	if (self.gameType == "singles"):
 		return JS.getp(pokemon.side.foe.active, 0)
-	if (self.activePerHalf > 2):
+	if (JS.to_num(self.activePerHalf) > 2):
 		if (((((JS.getp(move, "target") == "adjacentFoe")) or ((JS.getp(move, "target") == "normal")))) or ((JS.getp(move, "target") == "randomNormal"))):
 			var adjacentFoes = pokemon.adjacentFoes()
 			if JS.truthy(adjacentFoes.size()):
@@ -2202,7 +2202,7 @@ func resolveFaints(_p1 = null):
 		return null
 	var _f2 = func(pokemon = null):
 		return (JS.type_of(pokemon.switchFlag) == "string")
-	if (((self.gen <= 4)) and (JS.some(self.getAllActive(), _f2))):
+	if (((JS.to_num(self.gen) <= 4)) and (JS.some(self.getAllActive(), _f2))):
 		var pokemon_2 = self.activePokemon
 		var _f4 = func(side = null):
 			var _f3 = func(foe = null):
@@ -2226,14 +2226,14 @@ func resolveFaints(_p1 = null):
 		var pokemon_3 = JS.getp(faintData, "target")
 		if ((not (pokemon_3.fainted)) and (JS.truthy(self.runEvent("BeforeFaint", pokemon_3, JS.getp(faintData, "source"), JS.getp(faintData, "effect"))))):
 			var illusion = pokemon_3.illusion
-			if (((self.gen <= 4)) and (not (JS.getp(faintData, "faintEventDone")))):
+			if (((JS.to_num(self.gen) <= 4)) and (not (JS.getp(faintData, "faintEventDone")))):
 				self.runEvent("Faint", pokemon_3, JS.getp(faintData, "source"), JS.getp(faintData, "effect"))
 			self.add("faint", pokemon_3)
 			if JS.truthy(pokemon_3.side.pokemonLeft):
 				pokemon_3.side.pokemonLeft = JS.to_num(pokemon_3.side.pokemonLeft) - 1
-			if (pokemon_3.side.totalFainted < 100):
+			if (JS.to_num(pokemon_3.side.totalFainted) < 100):
 				pokemon_3.side.totalFainted = JS.to_num(pokemon_3.side.totalFainted) + 1
-			if (((self.gen >= 5)) and (not (JS.getp(faintData, "faintEventDone")))):
+			if (((JS.to_num(self.gen) >= 5)) and (not (JS.getp(faintData, "faintEventDone")))):
 				self.runEvent("Faint", pokemon_3, JS.getp(faintData, "source"), JS.getp(faintData, "effect"))
 			self.singleEvent("End", pokemon_3.getAbility(), pokemon_3.abilityState, pokemon_3)
 			self.singleEvent("End", pokemon_3.getItem(), pokemon_3.itemState, pokemon_3)
@@ -2254,19 +2254,19 @@ func resolveFaints(_p1 = null):
 				pokemon_3.formeRegression = false
 			pokemon_3.side.faintedThisTurn = pokemon_3
 			if (self.faintQueue.size() >= faintQueueLeft):
-				if ((pokemon_3.pursuitActivated) and ((self.gen <= 2))):
+				if ((pokemon_3.pursuitActivated) and ((JS.to_num(self.gen) <= 2))):
 					break
-				if not (((pokemon_3.pursuitActivated) and ((self.gen <= 4)))):
+				if not (((pokemon_3.pursuitActivated) and ((JS.to_num(self.gen) <= 4)))):
 					checkWin = true
-	if (self.gen <= 1):
+	if (JS.to_num(self.gen) <= 1):
 		self.queue.clear()
-	elif (((self.gen <= 3)) and ((self.gameType == "singles"))):
+	elif (((JS.to_num(self.gen) <= 3)) and ((self.gameType == "singles"))):
 		var _it5 = self.getAllActive()
 		var _i6 = 0
 		while _i6 < _it5.size():
 			var pokemon_4 = _it5[_i6]
 			_i6 += 1
-			if (self.gen <= 2):
+			if (JS.to_num(self.gen) <= 2):
 				self.queue.cancelMove(pokemon_4)
 			else:
 				self.queue.cancelAction(pokemon_4)
@@ -2282,7 +2282,7 @@ func checkWin(faintData = null):
 	var _f1 = func(side = null):
 		return (not JS.truthy(side.pokemonLeft))
 	if JS.every(self.sides, _f1):
-		self.win((JS.getp(faintData, "target").side if ((JS.truthy(faintData)) and ((self.gen > 4))) else JS.NULL))
+		self.win((JS.getp(faintData, "target").side if ((JS.truthy(faintData)) and ((JS.to_num(self.gen) > 4))) else JS.NULL))
 		return true
 	var _it2 = self.sides
 	var _i3 = 0
@@ -2315,12 +2315,12 @@ func getActionSpeed(action = null):
 		priority = self.singleEvent("ModifyPriority", move, JS.NULL, JS.getp(action, "pokemon"), target, JS.NULL, priority)
 		priority = self.runEvent("ModifyPriority", JS.getp(action, "pokemon"), target, move, priority)
 		JS.setp(action, "priority", JS.add(priority, JS.getp(action, "fractionalPriority")))
-		if (self.gen > 5):
+		if (JS.to_num(self.gen) > 5):
 			JS.setp(JS.getp(action, "move"), "priority", priority)
 	if not (JS.truthy(JS.getp(action, "pokemon"))):
 		JS.setp(action, "speed", 1)
 	else:
-		if (((((self.gen <= 4)) and (JS.seq(JS.getp(action, "choice"), "move")))) and ((JS.to_num(JS.getp(action, "fractionalPriority")) < 0))):
+		if (((((JS.to_num(self.gen) <= 4)) and (JS.seq(JS.getp(action, "choice"), "move")))) and ((JS.to_num(JS.getp(action, "fractionalPriority")) < 0))):
 			JS.setp(action, "speed", (-JS.to_num(JS.call_method(JS.getp(action, "pokemon"), "getStat", ["spe", false, false]))))
 		else:
 			JS.setp(action, "speed", JS.call_method(JS.getp(action, "pokemon"), "getActionSpeed", []))
@@ -2351,8 +2351,8 @@ func runAction(action = null):
 				while _i7 < _it6.size():
 					var pokemon = _it6[_i7]
 					_i7 += 1
-					self.singleEvent("BattleStart", self.dex.conditions.getByID(pokemon.species.id), pokemon.speciesState, pokemon)
-				(null if JS.nullish(self.format.onBattleStart) else JS.call_fn(self.format.onBattleStart, self, []))
+					self.singleEvent("BattleStart", self.dex.conditions.getByID(JS.getp(pokemon.species, "id")), pokemon.speciesState, pokemon)
+				(null if JS.nullish(JS.getp(self.format, "onBattleStart")) else JS.call_fn(JS.getp(self.format, "onBattleStart"), self, []))
 				var _it8 = JS.iter(JS.call_method(self.ruleTable, "keys", []))
 				var _i9 = 0
 				while _i9 < _it8.size():
@@ -2361,7 +2361,7 @@ func runAction(action = null):
 					if "+*-!".contains(JS.char_at(rule, 0)):
 						continue
 					var subFormat = self.dex.formats.get_(rule)
-					(null if JS.nullish(subFormat.onBattleStart) else JS.call_fn(subFormat.onBattleStart, self, []))
+					(null if JS.nullish(JS.getp(subFormat, "onBattleStart")) else JS.call_fn(JS.getp(subFormat, "onBattleStart"), self, []))
 				var _it10 = self.sides
 				var _i11 = 0
 				while _i11 < _it10.size():
@@ -2420,7 +2420,7 @@ func runAction(action = null):
 			if not (target):
 				return false
 			if not (JS.truthy(JS.getp(JS.getp(action, "move"), "beforeTurnCallback"))):
-				JS.throw_error(JS.string("beforeTurnMove has no beforeTurnCallback"))
+				JS.throw_error(JS.error("beforeTurnMove has no beforeTurnCallback", "Error"))
 				return null
 			JS.call_fn(JS.getp(JS.getp(action, "move"), "beforeTurnCallback"), self, [JS.getp(action, "pokemon"), target])
 			break
@@ -2432,7 +2432,7 @@ func runAction(action = null):
 				return false
 			self.debug(("priority charge callback: " + JS.string(JS.getp(JS.getp(action, "move"), "id"))))
 			if not (JS.truthy(JS.getp(JS.getp(action, "move"), "priorityChargeCallback"))):
-				JS.throw_error(JS.string("priorityChargeMove has no priorityChargeCallback"))
+				JS.throw_error(JS.error("priorityChargeMove has no priorityChargeCallback", "Error"))
 				return null
 			JS.call_fn(JS.getp(JS.getp(action, "move"), "priorityChargeCallback"), self, [JS.getp(action, "pokemon")])
 			break
@@ -2459,7 +2459,7 @@ func runAction(action = null):
 		if _ft2 or JS.seq(_sw1, "revivalblessing"):
 			_ft2 = true
 			JS.getp(action, "pokemon").side.pokemonLeft = JS.to_num(JS.getp(action, "pokemon").side.pokemonLeft) + 1
-			if (JS.getp(action, "target").position < JS.getp(action, "pokemon").side.active.size()):
+			if (JS.to_num(JS.getp(action, "target").position) < JS.getp(action, "pokemon").side.active.size()):
 				self.queue.addChoice({"choice": "instaswitch", "pokemon": JS.getp(action, "target"), "target": JS.getp(action, "target")})
 			JS.getp(action, "target").fainted = false
 			JS.getp(action, "target").faintQueued = false
@@ -2501,7 +2501,7 @@ func runAction(action = null):
 		break
 	if _cont3:
 		pass
-	if (self.gen <= 4):
+	if (JS.to_num(self.gen) <= 4):
 		self.clearActiveMove()
 	var _it13 = self.sides
 	var _i14 = 0
@@ -2517,7 +2517,7 @@ func runAction(action = null):
 				if JS.truthy(pokemon_3.hp):
 					self.actions.dragIn(pokemon_3.side, pokemon_3.position)
 				pokemon_3.forceSwitchFlag = false
-	if (self.gen > 4):
+	if (JS.to_num(self.gen) > 4):
 		self.clearActiveMove()
 	var nextAction = self.queue.peek()
 	var isSwitch = JS.includes(["switch", "instaswitch"], JS.getp(action, "choice"))
@@ -2531,7 +2531,7 @@ func runAction(action = null):
 		return true
 	nextAction = self.queue.peek()
 	var checkFaintedAfterSwitch = ((JS.seq(self.gen, 3)) and (isSwitch))
-	var checkFaintedAfterMoves = (((((self.gen <= 3)) and (not (not (JS.truthy(nextAction)))))) and (JS.includes(["move", "residual"], JS.getp(nextAction, "choice"))))
+	var checkFaintedAfterMoves = (((((JS.to_num(self.gen) <= 3)) and (not (not (JS.truthy(nextAction)))))) and (JS.includes(["move", "residual"], JS.getp(nextAction, "choice"))))
 	var _t18 = ((((((JS.seq(self.gen, 4)) and ((JS.getp(action, "choice") == "instaswitch")))) and (not (not (JS.truthy(nextAction)))))) and ((not (JS.getp(nextAction, "choice") == "instaswitch"))))
 	if _t18:
 		var _t17 = self.queue.peek(true)
@@ -2554,7 +2554,7 @@ func runAction(action = null):
 				self.queue.insertChoice(queuedAction, true)
 				break
 		return false
-	if (((((self.gen >= 5)) and ((not (JS.getp(action, "choice") == "start"))))) and ((not JS.seq((null if JS.nullish(nextAction) else JS.getp(nextAction, "choice")), "instaswitch")))):
+	if (((((JS.to_num(self.gen) >= 5)) and ((not (JS.getp(action, "choice") == "start"))))) and ((not JS.seq((null if JS.nullish(nextAction) else JS.getp(nextAction, "choice")), "instaswitch")))):
 		self.eachEvent("Update")
 		var _it22 = residualPokemon
 		var _i23 = 0
@@ -2609,10 +2609,10 @@ func runAction(action = null):
 		if playerSwitch:
 			self.makeRequest("switch")
 			return true
-	if (((((self.gen < 5)) and ((not (JS.getp(action, "choice") == "start"))))) and (not (isSwitch))):
+	if (((((JS.to_num(self.gen) < 5)) and ((not (JS.getp(action, "choice") == "start"))))) and (not (isSwitch))):
 		self.eachEvent("Update")
 	nextAction = self.queue.peek()
-	if (((((self.gen >= 8)) and (JS.truthy(nextAction)))) and (JS.includes(["move", "runDynamax"], JS.getp(nextAction, "choice")))):
+	if (((((JS.to_num(self.gen) >= 8)) and (JS.truthy(nextAction)))) and (JS.includes(["move", "runDynamax"], JS.getp(nextAction, "choice")))):
 		self.updateSpeed()
 		var _it34 = self.queue.list
 		var _i35 = 0
@@ -2691,7 +2691,7 @@ func commitChoices():
 	var oldQueue = self.queue.list
 	self.queue.clear()
 	if not (self.allChoicesDone()):
-		JS.throw_error(JS.string("Not all choices done"))
+		JS.throw_error(JS.error("Not all choices done", "Error"))
 		return null
 	var _it1 = self.sides
 	var _i2 = 0
@@ -2804,7 +2804,7 @@ func add(...parts):
 		if (JS.type_of(part_2) == "function"):
 			var split = JS.invoke(part_2, [])
 			if ((side) and ((not JS.seq(side, JS.getp(split, "side"))))):
-				JS.throw_error(JS.string("Multiple sides passed to add"))
+				JS.throw_error(JS.error("Multiple sides passed to add", "Error"))
 				return null
 			side = JS.getp(split, "side")
 			secret.append(JS.getp(split, "secret"))
@@ -2823,7 +2823,7 @@ func addMove(...args):
 func attrLastMove(...args):
 	if _dyn.has("attrLastMove"):
 		return JS.call_fn(_dyn["attrLastMove"], self, [] + args)
-	if (self.lastMoveLine < 0):
+	if (JS.to_num(self.lastMoveLine) < 0):
 		return null
 	if JS.getp(self.log, self.lastMoveLine).begins_with("|-anim|"):
 		if JS.includes(args, "[still]"):
@@ -2839,7 +2839,7 @@ func attrLastMove(...args):
 func retargetLastMove(newTarget = null):
 	if _dyn.has("retargetLastMove"):
 		return JS.call_fn(_dyn["retargetLastMove"], self, [newTarget])
-	if (self.lastMoveLine < 0):
+	if (JS.to_num(self.lastMoveLine) < 0):
 		return null
 	var parts = JS.split(JS.getp(self.log, self.lastMoveLine), "|")
 	JS.setp(parts, 4, newTarget.toString())
@@ -2891,7 +2891,7 @@ func showOpenTeamSheets():
 		_i2 += 1
 		var _f4 = func(pokemon = null):
 			var set_ = pokemon.set_
-			var newSet = {"name": "", "species": JS.getp(set_, "species"), "item": JS.getp(set_, "item"), "ability": JS.getp(set_, "ability"), "moves": JS.getp(set_, "moves"), "nature": (JS.getp(set_, "nature") if self.format.mod.begins_with("champions") else ""), "gender": pokemon.gender, "evs": JS.NULL, "ivs": JS.NULL, "level": JS.getp(set_, "level")}
+			var newSet = {"name": "", "species": JS.getp(set_, "species"), "item": JS.getp(set_, "item"), "ability": JS.getp(set_, "ability"), "moves": JS.getp(set_, "moves"), "nature": (JS.getp(set_, "nature") if JS.getp(self.format, "mod").begins_with("champions") else ""), "gender": pokemon.gender, "evs": JS.NULL, "ivs": JS.NULL, "level": JS.getp(set_, "level")}
 			if ((JS.seq(self.gen, 8)) and (not (JS.call_method(self.ruleTable, "has", ["dynamaxclause"])))):
 				JS.setp(newSet, "gigantamax", JS.getp(set_, "gigantamax"))
 			if ((JS.seq(self.gen, 9)) and (not (JS.call_method(self.ruleTable, "has", ["terastalclause"])))):
@@ -2901,7 +2901,7 @@ func showOpenTeamSheets():
 			if JS.some(JS.getp(set_, "moves"), _f3):
 				JS.setp(newSet, "hpType", JS.getp(set_, "hpType"))
 			if ((((JS.seq(JS.invoke(PSDexMod.toID, [JS.getp(set_, "species")]), "zacian")) and (JS.seq(JS.invoke(PSDexMod.toID, [JS.getp(set_, "item")]), "rustedsword")))) or (((JS.seq(JS.invoke(PSDexMod.toID, [JS.getp(set_, "species")]), "zamazenta")) and (JS.seq(JS.invoke(PSDexMod.toID, [JS.getp(set_, "item")]), "rustedshield"))))):
-				JS.setp(newSet, "species", PSDexMod.Dex.species.get_((JS.getp(set_, "species") + "crowned")).name)
+				JS.setp(newSet, "species", JS.getp(PSDexMod.Dex.species.get_((JS.getp(set_, "species") + "crowned")), "name"))
 				var crowned = {"Zacian-Crowned": "behemothblade", "Zamazenta-Crowned": "behemothbash"}
 				var ironHeadIndex = JS.index_of(JS.map(JS.getp(set_, "moves"), PSDexMod.toID), "ironhead")
 				if (ironHeadIndex >= 0):
@@ -2932,7 +2932,7 @@ func setPlayer(slot = null, options = null):
 			side.avatar = (JS.getp(options, "avatar"))
 			didSomething = true
 		if JS.truthy(JS.getp(options, "team")):
-			JS.throw_error(JS.string(("Player " + slot + " already has a team!")))
+			JS.throw_error(JS.error(("Player " + slot + " already has a team!"), "Error"))
 			return null
 	if ((JS.truthy(JS.getp(options, "team"))) and ((not (JS.type_of(JS.getp(options, "team")) == "string")))):
 		JS.setp(options, "team", PSTeamsMod.Teams.pack(JS.getp(options, "team")))
@@ -2954,7 +2954,7 @@ func join(slot = null, name_ = null, avatar = null, team = null):
 func sendUpdates():
 	if _dyn.has("sendUpdates"):
 		return JS.call_fn(_dyn["sendUpdates"], self, [])
-	if (self.sentLogPos >= self.log.size()):
+	if (JS.to_num(self.sentLogPos) >= self.log.size()):
 		return null
 	JS.call_fn(self.send, self, ["update", JS.arr_slice(self.log, self.sentLogPos)])
 	if not (self.sentRequests):
@@ -2989,7 +2989,7 @@ func getSide(sideid = null):
 func getOverflowedTurnCount():
 	if _dyn.has("getOverflowedTurnCount"):
 		return JS.call_fn(_dyn["getOverflowedTurnCount"], self, [])
-	return (JS.call_fn(self.trunc, self, [(self.turn - 1), 8]) if (self.gen >= 8) else (self.turn - 1))
+	return (JS.call_fn(self.trunc, self, [(self.turn - 1), 8]) if (JS.to_num(self.gen) >= 8) else (self.turn - 1))
 
 func initEffectState(obj = null, effectOrder = null):
 	if _dyn.has("initEffectState"):

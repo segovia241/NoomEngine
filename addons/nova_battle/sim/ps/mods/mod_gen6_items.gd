@@ -36,30 +36,30 @@ static var Items: Dictionary = {
 }
 
 static func _aguavberry_onUpdate_1(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 2)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 2)):
 		pokemon.eatItem()
 
 static func _aguavberry_onEat_2(battle, pokemon = null):
 	battle.heal(JS.div(pokemon.baseMaxhp, 8))
-	if JS.seq(pokemon.getNature().minus, "spd"):
+	if JS.seq(JS.getp(pokemon.getNature(), "minus"), "spd"):
 		pokemon.addVolatile("confusion")
 
 static func _figyberry_onUpdate_3(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 2)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 2)):
 		pokemon.eatItem()
 
 static func _figyberry_onEat_4(battle, pokemon = null):
 	battle.heal(JS.div(pokemon.baseMaxhp, 8))
-	if JS.seq(pokemon.getNature().minus, "atk"):
+	if JS.seq(JS.getp(pokemon.getNature(), "minus"), "atk"):
 		pokemon.addVolatile("confusion")
 
 static func _iapapaberry_onUpdate_5(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 2)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 2)):
 		pokemon.eatItem()
 
 static func _iapapaberry_onEat_6(battle, pokemon = null):
 	battle.heal(JS.div(pokemon.baseMaxhp, 8))
-	if JS.seq(pokemon.getNature().minus, "def"):
+	if JS.seq(JS.getp(pokemon.getNature(), "minus"), "def"):
 		pokemon.addVolatile("confusion")
 
 static func _jabocaberry_onDamagingHit_7(battle, damage = null, target = null, source = null, move = null):
@@ -72,12 +72,12 @@ static func _lifeorb_onAfterMoveSecondarySelf_8(battle, source = null, target = 
 		battle.damage(JS.div(source.baseMaxhp, 10), source, source, battle.dex.items.get_("lifeorb"))
 
 static func _magoberry_onUpdate_9(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 2)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 2)):
 		pokemon.eatItem()
 
 static func _magoberry_onEat_10(battle, pokemon = null):
 	battle.heal(JS.div(pokemon.baseMaxhp, 8))
-	if JS.seq(pokemon.getNature().minus, "spe"):
+	if JS.seq(JS.getp(pokemon.getNature(), "minus"), "spe"):
 		pokemon.addVolatile("confusion")
 
 static func _rockyhelmet_onDamagingHit_11(battle, damage = null, target = null, source = null, move = null):
@@ -90,19 +90,19 @@ static func _rowapberry_onDamagingHit_12(battle, damage = null, target = null, s
 			battle.damage(JS.div(source.baseMaxhp, 8), source, target, JS.NULL, true)
 
 static func _souldew_onModifySpA_13(battle, spa = null, pokemon = null):
-	if ((JS.seq(pokemon.baseSpecies.num, 380)) or (JS.seq(pokemon.baseSpecies.num, 381))):
+	if ((JS.seq(JS.getp(pokemon.baseSpecies, "num"), 380)) or (JS.seq(JS.getp(pokemon.baseSpecies, "num"), 381))):
 		return battle.chainModify(1.5)
 
 static func _souldew_onModifySpD_14(battle, spd = null, pokemon = null):
-	if ((JS.seq(pokemon.baseSpecies.num, 380)) or (JS.seq(pokemon.baseSpecies.num, 381))):
+	if ((JS.seq(JS.getp(pokemon.baseSpecies, "num"), 380)) or (JS.seq(JS.getp(pokemon.baseSpecies, "num"), 381))):
 		return battle.chainModify(1.5)
 
 static func _wikiberry_onUpdate_15(battle, pokemon = null):
-	if (pokemon.hp <= JS.div(pokemon.maxhp, 2)):
+	if (JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 2)):
 		pokemon.eatItem()
 
 static func _wikiberry_onEat_16(battle, pokemon = null):
 	battle.heal(JS.div(pokemon.baseMaxhp, 8))
-	if JS.seq(pokemon.getNature().minus, "spa"):
+	if JS.seq(JS.getp(pokemon.getNature(), "minus"), "spa"):
 		pokemon.addVolatile("confusion")
 

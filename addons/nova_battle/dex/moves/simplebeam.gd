@@ -3,7 +3,7 @@ extends BattleMove
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_try_hit(battle, target = null):
-	if ((((JS.truthy(JS.getp(target.getAbility().flags, "cantsuppress"))) or (JS.seq(target.ability, "simple")))) or (JS.seq(target.ability, "truant"))):
+	if ((((JS.truthy(JS.getp(JS.getp(target.getAbility(), "flags"), "cantsuppress"))) or (JS.seq(target.ability, "simple")))) or (JS.seq(target.ability, "truant"))):
 		return false
 
 func on_hit(battle, target = null, source = null):

@@ -100,7 +100,7 @@ func unpack(buf = null):
 		var species = PSDexMod.Dex.species.get_(JS.getp(set_, "species"))
 		var _t3 = null
 		if JS.includes(["", "0", "1", "H", "S"], ability):
-			var _t2 = JS.getp(species.abilities, (ability if (ability) else "0"))
+			var _t2 = JS.getp(JS.getp(species, "abilities"), (ability if (ability) else "0"))
 			_t3 = (_t2 if (_t2) else (("" if (ability == "") else "!!!ERROR!!!")))
 		else:
 			_t3 = self.unpackName(ability, PSDexMod.Dex.abilities)
@@ -321,10 +321,10 @@ func parseExportedTeamLine(line = null, isFirstLine = null, set_ = null, aggress
 			var _t2 = JS.split(JS.str_slice(line, 0, -1), "(")
 			var name_ = JS.getp(_t2, 0)
 			var species = JS.getp(_t2, 1)
-			JS.setp(set_, "species", PSDexMod.Dex.species.get_(species).name)
+			JS.setp(set_, "species", JS.getp(PSDexMod.Dex.species.get_(species), "name"))
 			JS.setp(set_, "name", name_.strip_edges())
 		else:
-			JS.setp(set_, "species", PSDexMod.Dex.species.get_(line).name)
+			JS.setp(set_, "species", JS.getp(PSDexMod.Dex.species.get_(line), "name"))
 			JS.setp(set_, "name", "")
 	elif line.begins_with("Trait: "):
 		line = JS.str_slice(line, 7)
@@ -403,7 +403,7 @@ func parseExportedTeamLine(line = null, isFirstLine = null, set_ = null, aggress
 			line = ("Hidden Power " + hpType)
 			if ((not (JS.truthy(JS.getp(set_, "ivs")))) and (PSDexMod.Dex.types.isName(hpType))):
 				JS.setp(set_, "ivs", {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31})
-				var _t9 = PSDexMod.Dex.types.get_(hpType).HPivs
+				var _t9 = JS.getp(PSDexMod.Dex.types.get_(hpType), "HPivs")
 				var hpIVs = (_t9 if JS.truthy(_t9) else {})
 				for _k10 in JS.keys(hpIVs):
 					var statid_3 = _k10
@@ -418,7 +418,7 @@ func import(buffer = null, aggressive = null):
 		if true: # try
 			var team = JS.json_parse(buffer)
 			if not ((team is Array)):
-				JS.throw_error(JS.string("Team should be an Array but isn't"))
+				JS.throw_error(JS.error("Team should be an Array but isn't", "Error"))
 				return null
 			var _it1 = team
 			var _i2 = 0
@@ -482,22 +482,22 @@ func getGenerator(format = null, seed_ = null):
 		seed_ = JS.NULL
 	var TeamGenerator = null
 	format = PSDexMod.Dex.formats.get_(format)
-	var mod = format.mod
-	if (format.mod == "monkeyspaw"):
+	var mod = JS.getp(format, "mod")
+	if (JS.getp(format, "mod") == "monkeyspaw"):
 		mod = "gen9"
 	var formatID = JS.invoke(PSDexMod.toID, [format])
 	if (mod == "gen9ssb"):
-		TeamGenerator = JS.getp(JS.invoke(JS.require, ["../data/mods/gen9ssb/random-teams"]), "default")
+		TeamGenerator = JS.getp(JS.require("data/mods/gen9ssb/random-teams"), "default")
 	elif (mod == "afd"):
-		TeamGenerator = JS.getp(JS.invoke(JS.require, ["../data/mods/afd/random-teams"]), "default")
+		TeamGenerator = JS.getp(JS.require("data/mods/afd/random-teams"), "default")
 	elif JS.call_method(formatID, "includes", ["gen9babyrandombattle"]):
-		TeamGenerator = JS.getp(JS.invoke(JS.require, ["../data/random-battles/gen9baby/teams"]), "default")
-	elif ((JS.call_method(formatID, "includes", ["gen9randombattle"])) and ((null if JS.nullish(format.ruleTable) else JS.call_method(format.ruleTable, "has", ["+tag:cap"])))):
-		TeamGenerator = JS.getp(JS.invoke(JS.require, ["../data/random-battles/gen9cap/teams"]), "default")
+		TeamGenerator = JS.getp(JS.require("data/random-battles/gen9baby/teams"), "default")
+	elif ((JS.call_method(formatID, "includes", ["gen9randombattle"])) and ((null if JS.nullish(JS.getp(format, "ruleTable")) else JS.call_method(JS.getp(format, "ruleTable"), "has", ["+tag:cap"])))):
+		TeamGenerator = JS.getp(JS.require("data/random-battles/gen9cap/teams"), "default")
 	elif JS.call_method(formatID, "includes", ["gen9freeforallrandombattle"]):
-		TeamGenerator = JS.getp(JS.invoke(JS.require, ["../data/random-battles/gen9ffa/teams"]), "default")
+		TeamGenerator = JS.getp(JS.require("data/random-battles/gen9ffa/teams"), "default")
 	else:
-		TeamGenerator = JS.getp(JS.invoke(JS.require, [("../data/random-battles/" + mod + "/teams")]), "default")
+		TeamGenerator = JS.getp(JS.require(JS.resolve_path("sim", ("../data/random-battles/" + mod + "/teams"))), "default")
 	return TeamGenerator.new(format, seed_)
 
 func generate(format = null, options = null):

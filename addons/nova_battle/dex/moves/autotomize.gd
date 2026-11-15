@@ -8,7 +8,7 @@ func on_try_hit(battle, pokemon = null):
 		return false
 
 func on_hit(battle, pokemon = null):
-	if (pokemon.weighthg > 1):
+	if (JS.to_num(pokemon.weighthg) > 1):
 		pokemon.weighthg = JS.max_(1, (pokemon.weighthg - 1000))
 		battle.add("-start", pokemon, "Autotomize")
 

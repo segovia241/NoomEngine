@@ -18,7 +18,7 @@ func on_update(battle, pokemon = null):
 	if not (JS.truthy(JS.getp(battle.effectState, "seek"))):
 		return null
 	var _f1 = func(target = null):
-		return ((not (JS.truthy(JS.getp(target.getAbility().flags, "notrace")))) and ((not JS.seq(target.ability, "noability"))))
+		return ((not (JS.truthy(JS.getp(JS.getp(target.getAbility(), "flags"), "notrace")))) and ((not JS.seq(target.ability, "noability"))))
 	var possibleTargets = JS.filter(pokemon.adjacentFoes(), _f1)
 	if not (JS.truthy(possibleTargets.size())):
 		return null

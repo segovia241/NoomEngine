@@ -28,10 +28,10 @@ func getByID(id = null):
 	var found = null
 	if JS.call_method(id, "startsWith", ["item:"]):
 		var item = self.dex.items.getByID(JS.call_method(id, "slice", [5]))
-		condition = JS.merge([item, {"id": ("item:" + JS.string(item.id))}])
+		condition = JS.merge([item, {"id": ("item:" + JS.string(JS.getp(item, "id")))}])
 	elif JS.call_method(id, "startsWith", ["ability:"]):
 		var ability = self.dex.abilities.getByID(JS.call_method(id, "slice", [8]))
-		condition = JS.merge([ability, {"id": ("ability:" + JS.string(ability.id))}])
+		condition = JS.merge([ability, {"id": ("ability:" + JS.string(JS.getp(ability, "id")))}])
 	elif JS.call_method(JS.getp(self.dex.data, "Rulesets"), "hasOwnProperty", [id]):
 		condition = self.dex.formats.get_(id)
 		self.conditionCache.set_(id, condition)

@@ -3,7 +3,7 @@ extends BattleMove
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func base_power_callback(battle, pokemon = null, target = null, move = null):
-	if (((((pokemon.species.name == "Greninja-Ash")) and (pokemon.hasAbility("battlebond")))) and (not (pokemon.transformed))):
+	if (((((JS.getp(pokemon.species, "name") == "Greninja-Ash")) and (pokemon.hasAbility("battlebond")))) and (not (pokemon.transformed))):
 		return (JS.getp(move, "basePower") + 5)
 	return JS.getp(move, "basePower")
 

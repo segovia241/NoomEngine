@@ -6,7 +6,7 @@ func on_start(battle, target = null, source = null, sourceEffect = null):
 	if JS.seq((null if JS.nullish(sourceEffect) else JS.getp(sourceEffect, "id")), "lockedmove"):
 		battle.add("-start", target, "confusion", "[fatigue]")
 	elif ((null if JS.nullish(sourceEffect) else JS.getp(sourceEffect, "effectType")) == "Ability"):
-		battle.add("-start", target, "confusion", ("[from] ability: " + sourceEffect.name), ("[of] " + JS.string(source)))
+		battle.add("-start", target, "confusion", ("[from] ability: " + JS.getp(sourceEffect, "name")), ("[of] " + JS.string(source)))
 	else:
 		battle.add("-start", target, "confusion")
 	var min_ = (3 if JS.seq((null if JS.nullish(sourceEffect) else JS.getp(sourceEffect, "id")), "axekick") else 2)
@@ -26,7 +26,7 @@ func on_before_move(battle, pokemon = null):
 	battle.activeTarget = pokemon
 	var damage = battle.actions.getConfusionDamage(pokemon, 40)
 	if (not (JS.type_of(damage) == "number")):
-		JS.throw_error(JS.string("Confusion damage not dealt"))
+		JS.throw_error(JS.error("Confusion damage not dealt", "Error"))
 		return null
 	var activeMove = {"id": JS.call_fn(battle.toID, battle, ["confused"]), "effectType": "Move", "type": "???"}
 	battle.damage(damage, pokemon, pokemon, activeMove)

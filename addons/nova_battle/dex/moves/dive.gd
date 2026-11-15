@@ -5,8 +5,8 @@ extends BattleMove
 func on_try_move(battle, attacker = null, defender = null, move = null):
 	if attacker.removeVolatile(JS.getp(move, "id")):
 		return null
-	if ((((attacker.hasAbility("gulpmissile")) and ((attacker.species.name == "Cramorant")))) and (not (attacker.transformed))):
-		var forme = ("cramorantgorging" if (attacker.hp <= JS.div(attacker.maxhp, 2)) else "cramorantgulping")
+	if ((((attacker.hasAbility("gulpmissile")) and ((JS.getp(attacker.species, "name") == "Cramorant")))) and (not (attacker.transformed))):
+		var forme = ("cramorantgorging" if (JS.to_num(attacker.hp) <= JS.div(attacker.maxhp, 2)) else "cramorantgulping")
 		attacker.formeChange(forme, move)
 	battle.add("-prepare", attacker, JS.getp(move, "name"))
 	if not (JS.truthy(battle.runEvent("ChargeMove", attacker, defender, move))):

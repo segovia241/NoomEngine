@@ -21,14 +21,14 @@ func on_any_switch_in(battle):
 	JS.call_fn((JS.getp((battle.effect), "onStart")), battle, [JS.getp(battle.effectState, "target")])
 
 func on_set_status(battle, status = null, target = null, source = null, effect = null):
-	if not (JS.includes(["psn", "tox"], status.id)):
+	if not (JS.includes(["psn", "tox"], JS.getp(status, "id"))):
 		return null
 	if (null if JS.nullish((effect)) else JS.getp((effect), "status")):
 		battle.add("-immune", target, "[from] ability: Pastel Veil")
 	return false
 
 func on_ally_set_status(battle, status = null, target = null, source = null, effect = null):
-	if not (JS.includes(["psn", "tox"], status.id)):
+	if not (JS.includes(["psn", "tox"], JS.getp(status, "id"))):
 		return null
 	if (null if JS.nullish((effect)) else JS.getp((effect), "status")):
 		var effectHolder = JS.getp(battle.effectState, "target")

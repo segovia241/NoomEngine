@@ -8,7 +8,7 @@ func on_after_boost(battle, boost = null, pokemon = null):
 	var i = null
 	for _k1 in JS.keys(boost):
 		i = _k1
-		if (JS.getp(boost, i) < 0):
+		if (JS.to_num(JS.getp(boost, i)) < 0):
 			JS.setp(battle.effectState, "eject", true)
 			break
 

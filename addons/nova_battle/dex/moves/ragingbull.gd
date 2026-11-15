@@ -8,7 +8,7 @@ func on_try_hit(battle, pokemon = null):
 	pokemon.side.removeSideCondition("auroraveil")
 
 func on_modify_type(battle, move = null, pokemon = null):
-	var _sw1 = pokemon.species.name
+	var _sw1 = JS.getp(pokemon.species, "name")
 	if JS.seq(_sw1, "Tauros-Paldea-Combat"):
 		JS.setp(move, "type", "Fighting")
 	elif JS.seq(_sw1, "Tauros-Paldea-Blaze"):

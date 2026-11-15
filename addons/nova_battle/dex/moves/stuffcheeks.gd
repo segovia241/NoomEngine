@@ -3,11 +3,11 @@ extends BattleMove
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_disable_move(battle, pokemon = null):
-	if not (pokemon.getItem().isBerry):
+	if not (JS.getp(pokemon.getItem(), "isBerry")):
 		pokemon.disableMove("stuffcheeks")
 
 func on_try(battle, source = null):
-	return source.getItem().isBerry
+	return JS.getp(source.getItem(), "isBerry")
 
 func on_hit(battle, pokemon = null):
 	if not (JS.truthy(battle.boost({"def": 2}))):

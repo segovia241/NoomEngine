@@ -17,7 +17,7 @@ func on_terrain_change(battle, pokemon = null):
 	elif JS.seq(_sw1, "psychicterrain"):
 		types = ["Psychic"]
 	else:
-		types = pokemon.baseSpecies.types
+		types = JS.getp(pokemon.baseSpecies, "types")
 	var oldTypes = pokemon.getTypes()
 	if ((JS.seq(JS.join(oldTypes), JS.join(types))) or (not (pokemon.setType(types)))):
 		return null

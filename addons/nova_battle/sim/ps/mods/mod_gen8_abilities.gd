@@ -281,7 +281,7 @@ static func _battlebond_onSourceAfterFaint_1(battle, length = null, target = nul
 		return null
 	if (not ((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Move")):
 		return null
-	if ((((((JS.seq(source.species.id, "greninjabond")) and (JS.truthy(source.hp)))) and (not (source.transformed)))) and (JS.truthy(source.side.foePokemonLeft()))):
+	if ((((((JS.seq(JS.getp(source.species, "id"), "greninjabond")) and (JS.truthy(source.hp)))) and (not (source.transformed)))) and (JS.truthy(source.side.foePokemonLeft()))):
 		battle.add("-activate", source, "ability: Battle Bond")
 		source.formeChange("Greninja-Ash", battle.effect, true)
 		source.formeRegression = true
@@ -296,7 +296,7 @@ static func _competitive_onAfterEachBoost_2(battle, boost = null, target = null,
 	var i = null
 	for _k1 in JS.keys(boost):
 		i = _k1
-		if (JS.getp(boost, i) < 0):
+		if (JS.to_num(JS.getp(boost, i)) < 0):
 			statsLowered = true
 	if statsLowered:
 		battle.boost({"spa": 2}, target, target, JS.NULL, false, true)
@@ -313,14 +313,14 @@ static func _defiant_onAfterEachBoost_4(battle, boost = null, target = null, sou
 	var i = null
 	for _k1 in JS.keys(boost):
 		i = _k1
-		if (JS.getp(boost, i) < 0):
+		if (JS.to_num(JS.getp(boost, i)) < 0):
 			statsLowered = true
 	if statsLowered:
 		battle.boost({"atk": 2}, target, target, JS.NULL, false, true)
 
 static func _disguise_onUpdate_5(battle, pokemon = null):
-	if ((JS.includes(["mimikyu", "mimikyutotem"], pokemon.species.id)) and (JS.truthy(JS.getp(battle.effectState, "busted")))):
-		var speciesid = ("Mimikyu-Busted-Totem" if JS.seq(pokemon.species.id, "mimikyutotem") else "Mimikyu-Busted")
+	if ((JS.includes(["mimikyu", "mimikyutotem"], JS.getp(pokemon.species, "id"))) and (JS.truthy(JS.getp(battle.effectState, "busted")))):
+		var speciesid = ("Mimikyu-Busted-Totem" if JS.seq(JS.getp(pokemon.species, "id"), "mimikyutotem") else "Mimikyu-Busted")
 		pokemon.formeChange(speciesid, battle.effect, true)
 		pokemon.formeRegression = true
 		battle.damage(JS.div(pokemon.baseMaxhp, 8), pokemon, pokemon, battle.dex.species.get_(speciesid))

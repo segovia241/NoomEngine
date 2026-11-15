@@ -3,7 +3,7 @@ extends BattleMove
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_hit(battle, target = null, source = null):
-	if ((source.species) and (((JS.seq(source.species.num, 493)) or (JS.seq(source.species.num, 773))))):
+	if ((source.species) and (((JS.seq(JS.getp(source.species, "num"), 493)) or (JS.seq(JS.getp(source.species, "num"), 773))))):
 		return false
 	if source.terastallized:
 		return false

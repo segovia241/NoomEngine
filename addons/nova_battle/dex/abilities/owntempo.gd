@@ -8,7 +8,7 @@ func on_update(battle, pokemon = null):
 		pokemon.removeVolatile("confusion")
 
 func on_try_add_volatile(battle, status = null, pokemon = null):
-	if JS.seq(status.id, "confusion"):
+	if JS.seq(JS.getp(status, "id"), "confusion"):
 		return JS.NULL
 
 func on_hit(battle, target = null, source = null, move = null):

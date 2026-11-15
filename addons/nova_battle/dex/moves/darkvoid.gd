@@ -3,7 +3,7 @@ extends BattleMove
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_try(battle, source = null, target = null, move = null):
-	if (((source.species.baseSpecies == "Darkrai")) or (JS.getp(move, "hasBounced"))):
+	if (((JS.getp(source.species, "baseSpecies") == "Darkrai")) or (JS.getp(move, "hasBounced"))):
 		return null
 	battle.add("-fail", source, "move: Dark Void")
 	battle.hint("Only a Pokemon whose form is Darkrai can use this move.")

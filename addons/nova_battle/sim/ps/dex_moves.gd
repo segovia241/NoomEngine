@@ -36,7 +36,7 @@ func getByID(id = null):
 	if ((JS.truthy(id)) and (JS.call_method(JS.getp(self.dex.data, "Moves"), "hasOwnProperty", [id]))):
 		var moveData = JS.getp(JS.getp(self.dex.data, "Moves"), id)
 		move = PSDataMove.new(JS.merge([{"name": id}, moveData]))
-		if (JS.getp(move, "gen") > self.dex.gen):
+		if (JS.to_num(JS.getp(move, "gen")) > JS.to_num(self.dex.gen)):
 			JS.setp((move), "isNonstandard", "Future")
 		if self.dex.parentMod:
 			var parentMod = self.dex.mod(self.dex.parentMod)

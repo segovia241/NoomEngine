@@ -5,7 +5,7 @@ extends BattleMove
 func on_hit(battle, target = null, source = null):
 	battle.add("-activate", source, "move: Heal Bell")
 	var success = false
-	var allies = (JS.iter(target.side.pokemon) + JS.iter(((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon) if JS.truthy((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon)) else [])))
+	var allies = ([] + JS.iter(target.side.pokemon) + JS.iter(((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon) if JS.truthy((null if JS.nullish(target.side.allySide) else target.side.allySide.pokemon)) else [])))
 	var _it1 = allies
 	var _i2 = 0
 	while _i2 < _it1.size():

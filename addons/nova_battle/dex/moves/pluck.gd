@@ -4,12 +4,12 @@ extends BattleMove
 
 func on_hit(battle, target = null, source = null, move = null):
 	var item = target.getItem()
-	if ((((JS.truthy(source.hp)) and (item.isBerry))) and (target.takeItem(source))):
-		battle.add("-enditem", target, item.name, "[from] stealeat", "[move] Pluck", ("[of] " + JS.string(source)))
+	if ((((JS.truthy(source.hp)) and (JS.getp(item, "isBerry")))) and (target.takeItem(source))):
+		battle.add("-enditem", target, JS.getp(item, "name"), "[from] stealeat", "[move] Pluck", ("[of] " + JS.string(source)))
 		if JS.truthy(battle.singleEvent("Eat", item, target.itemState, source, source, move)):
 			battle.runEvent("EatItem", source, source, move, item)
-			if JS.seq(item.id, "leppaberry"):
+			if JS.seq(JS.getp(item, "id"), "leppaberry"):
 				target.staleness = "external"
-		if JS.truthy(item.onEat):
+		if JS.truthy(JS.getp(item, "onEat")):
 			source.ateBerry = true
 

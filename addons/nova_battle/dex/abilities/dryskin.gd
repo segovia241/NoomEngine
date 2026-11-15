@@ -13,10 +13,10 @@ func on_source_base_power(battle, basePower = null, attacker = null, defender = 
 		return battle.chainModify(1.25)
 
 func on_weather(battle, target = null, source = null, effect = null):
-	if (not JS.seq(target.effectiveWeather(), effect.id)):
+	if (not JS.seq(target.effectiveWeather(), JS.getp(effect, "id"))):
 		return null
-	if ((JS.seq(effect.id, "raindance")) or (JS.seq(effect.id, "primordialsea"))):
+	if ((JS.seq(JS.getp(effect, "id"), "raindance")) or (JS.seq(JS.getp(effect, "id"), "primordialsea"))):
 		battle.heal(JS.div(target.baseMaxhp, 8))
-	elif ((JS.seq(effect.id, "sunnyday")) or (JS.seq(effect.id, "desolateland"))):
+	elif ((JS.seq(JS.getp(effect, "id"), "sunnyday")) or (JS.seq(JS.getp(effect, "id"), "desolateland"))):
 		battle.damage(JS.div(target.baseMaxhp, 8), target, target)
 

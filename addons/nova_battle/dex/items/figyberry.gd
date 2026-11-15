@@ -3,7 +3,7 @@ extends BattleItem
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_update(battle, pokemon = null):
-	if (((pokemon.hp <= JS.div(pokemon.maxhp, 4))) or ((((((pokemon.hp <= JS.div(pokemon.maxhp, 2))) and (pokemon.hasAbility("gluttony")))) and (JS.truthy(JS.getp(pokemon.abilityState, "gluttony")))))):
+	if (((JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 4))) or ((((((JS.to_num(pokemon.hp) <= JS.div(pokemon.maxhp, 2))) and (pokemon.hasAbility("gluttony")))) and (JS.truthy(JS.getp(pokemon.abilityState, "gluttony")))))):
 		pokemon.eatItem()
 
 func on_try_eat_item(battle, item = null, pokemon = null):
@@ -12,6 +12,6 @@ func on_try_eat_item(battle, item = null, pokemon = null):
 
 func on_eat(battle, pokemon = null):
 	battle.heal(JS.div(pokemon.baseMaxhp, 3))
-	if JS.seq(pokemon.getNature().minus, "atk"):
+	if JS.seq(JS.getp(pokemon.getNature(), "minus"), "atk"):
 		pokemon.addVolatile("confusion")
 

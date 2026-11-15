@@ -27,5 +27,5 @@ func on_try_eat_item(battle, item = null, pokemon = null):
 
 func on_eat_item(battle, item = null, pokemon = null):
 	var weakenBerries = ["Babiri Berry", "Charti Berry", "Chilan Berry", "Chople Berry", "Coba Berry", "Colbur Berry", "Haban Berry", "Kasib Berry", "Kebia Berry", "Occa Berry", "Passho Berry", "Payapa Berry", "Rindo Berry", "Roseli Berry", "Shuca Berry", "Tanga Berry", "Wacan Berry", "Yache Berry"]
-	JS.setp(pokemon.abilityState, "berryWeaken", JS.includes(weakenBerries, item.name))
+	JS.setp(pokemon.abilityState, "berryWeaken", JS.includes(weakenBerries, JS.getp(item, "name")))
 

@@ -5,7 +5,7 @@ extends BattleAbility
 func on_try_boost(battle, boost = null, target = null, source = null, effect = null):
 	if ((source) and (JS.seq(target, source))):
 		return null
-	if ((JS.truthy(JS.getp(boost, "accuracy"))) and ((JS.getp(boost, "accuracy") < 0))):
+	if ((JS.truthy(JS.getp(boost, "accuracy"))) and ((JS.to_num(JS.getp(boost, "accuracy")) < 0))):
 		JS.del(boost, "accuracy")
 		if not (JS.truthy(JS.getp((effect), "secondaries"))):
 			battle.add("-fail", target, "unboost", "accuracy", "[from] ability: Illuminate", ("[of] " + JS.string(target)))

@@ -20,6 +20,9 @@ func write(chunk: String) -> void:
 		if line.begins_with(">"):
 			var parts := PSUtils.splitFirst(line.substr(1), " ")
 			_write_line(parts[0], parts[1])
+	# Como BattleStream._write: envía el log nuevo y las peticiones pendientes.
+	if battle != null:
+		battle.sendUpdates()
 
 
 func _push(type: String, data: Variant) -> void:

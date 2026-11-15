@@ -6,5 +6,5 @@ func damage_callback(battle, pokemon = null, target = null):
 	return (target.getUndynamaxedHP() - pokemon.hp)
 
 func on_try_immunity(battle, target = null, pokemon = null):
-	return (pokemon.hp < target.hp)
+	return (JS.to_num(pokemon.hp) < JS.to_num(target.hp))
 

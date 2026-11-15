@@ -14,7 +14,7 @@ func on_hit(battle, target = null, source = null):
 		_i2 += 1
 		if source.hasType(typeName):
 			continue
-		var typeCheck = JS.getp(battle.dex.types.get_(typeName).damageTaken, attackType)
+		var typeCheck = JS.getp(JS.getp(battle.dex.types.get_(typeName), "damageTaken"), attackType)
 		if ((JS.seq(typeCheck, 2)) or (JS.seq(typeCheck, 3))):
 			possibleTypes.append(typeName)
 	if not (JS.truthy(possibleTypes.size())):

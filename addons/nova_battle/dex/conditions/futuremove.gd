@@ -5,11 +5,11 @@ extends BattleCondition
 func on_start(battle, target = null):
 	JS.setp(battle.effectState, "targetSlot", target.getSlot())
 	JS.setp(battle.effectState, "endingTurn", (((battle.turn - 1)) + 2))
-	if (((battle.gen >= 8)) and ((JS.to_num(JS.getp(battle.effectState, "endingTurn")) >= 256))):
+	if (((JS.to_num(battle.gen) >= 8)) and ((JS.to_num(JS.getp(battle.effectState, "endingTurn")) >= 256))):
 		battle.hint("In Gen 8+, Future attacks will never resolve when used on the 255th turn or later.")
 
 func on_restart(battle):
-	if (((battle.gen >= 8)) and ((JS.to_num(JS.getp(battle.effectState, "endingTurn")) >= 256))):
+	if (((JS.to_num(battle.gen) >= 8)) and ((JS.to_num(JS.getp(battle.effectState, "endingTurn")) >= 256))):
 		battle.hint("A previous future attack is stuck on this slot and will never resolve.")
 	return false
 
@@ -25,13 +25,13 @@ func on_end(battle, target = null):
 		battle.hint((JS.getp(move, "name") + " did not hit because the target is " + (("fainted" if target.fainted else "the user")) + "."))
 		return null
 	battle.add("-end", target, ("move: " + JS.getp(move, "name")))
-	if ((JS.truthy(JS.call_method(JS.getp(data, "source"), "hasAbility", ["infiltrator"]))) and ((battle.gen >= 6))):
+	if ((JS.truthy(JS.call_method(JS.getp(data, "source"), "hasAbility", ["infiltrator"]))) and ((JS.to_num(battle.gen) >= 6))):
 		JS.setp(JS.getp(data, "moveData"), "infiltrates", true)
-	if ((JS.truthy(JS.call_method(JS.getp(data, "source"), "hasAbility", ["normalize"]))) and ((battle.gen >= 6))):
+	if ((JS.truthy(JS.call_method(JS.getp(data, "source"), "hasAbility", ["normalize"]))) and ((JS.to_num(battle.gen) >= 6))):
 		JS.setp(JS.getp(data, "moveData"), "type", "Normal")
 	var hitMove = battle.dex.Move.new(JS.getp(data, "moveData"))
 	battle.actions.trySpreadMoveHit([target], JS.getp(data, "source"), hitMove, true)
-	if ((((JS.truthy(JS.getp(JS.getp(data, "source"), "isActive"))) and (JS.truthy(JS.call_method(JS.getp(data, "source"), "hasItem", ["lifeorb"]))))) and ((battle.gen >= 5))):
+	if ((((JS.truthy(JS.getp(JS.getp(data, "source"), "isActive"))) and (JS.truthy(JS.call_method(JS.getp(data, "source"), "hasItem", ["lifeorb"]))))) and ((JS.to_num(battle.gen) >= 5))):
 		battle.singleEvent("AfterMoveSecondarySelf", JS.call_method(JS.getp(data, "source"), "getItem", []), JS.getp(JS.getp(data, "source"), "itemState"), JS.getp(data, "source"), target, JS.call_method(JS.getp(data, "source"), "getItem", []))
 	battle.activeMove = JS.NULL
 	battle.checkWin()

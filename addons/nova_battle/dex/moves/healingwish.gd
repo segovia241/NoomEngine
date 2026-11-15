@@ -12,7 +12,7 @@ func condition__on_switch_in(battle, target = null):
 	battle.singleEvent("Swap", battle.effect, battle.effectState, target)
 
 func condition__on_swap(battle, target = null):
-	if ((not (target.fainted)) and ((((target.hp < target.maxhp)) or (JS.truthy(target.status))))):
+	if ((not (target.fainted)) and ((((JS.to_num(target.hp) < JS.to_num(target.maxhp))) or (JS.truthy(target.status))))):
 		target.heal(target.maxhp)
 		target.clearStatus()
 		battle.add("-heal", target, target.getHealth, "[from] move: Healing Wish")

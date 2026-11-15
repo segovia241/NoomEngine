@@ -18,6 +18,6 @@ func condition__on_hit(battle, pokemon = null, source = null, move = null):
 		JS.setp(battle.effectState, "lostFocus", true)
 
 func condition__on_try_add_volatile(battle, status = null, pokemon = null):
-	if JS.seq(status.id, "flinch"):
+	if JS.seq(JS.getp(status, "id"), "flinch"):
 		return JS.NULL
 

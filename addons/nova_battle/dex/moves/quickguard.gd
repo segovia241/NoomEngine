@@ -12,7 +12,7 @@ func condition__on_side_start(battle, target = null, source = null):
 	battle.add("-singleturn", source, "Quick Guard")
 
 func condition__on_try_hit(battle, target = null, source = null, move = null):
-	if (JS.getp(move, "priority") <= 0.1):
+	if (JS.to_num(JS.getp(move, "priority")) <= 0.1):
 		return null
 	if battle.checkMoveBypassesProtect(move, source, target):
 		return null

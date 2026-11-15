@@ -13,7 +13,7 @@ func condition__on_start(battle, target = null):
 	battle.add("-singleturn", target, "move: Endure")
 
 func condition__on_damage(battle, damage = null, target = null, source = null, effect = null):
-	if ((((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Move")) and ((damage >= target.hp))):
+	if ((((null if JS.nullish(effect) else JS.getp(effect, "effectType")) == "Move")) and ((damage >= JS.to_num(target.hp)))):
 		battle.add("-activate", target, "move: Endure")
 		return (target.hp - 1)
 

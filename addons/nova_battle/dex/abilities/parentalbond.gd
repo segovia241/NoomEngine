@@ -9,7 +9,7 @@ func on_prepare_hit(battle, source = null, target = null, move = null):
 	JS.setp(move, "multihitType", "parentalbond")
 
 func on_source_modify_secondaries(battle, secondaries = null, target = null, source = null, move = null):
-	if ((((JS.seq(JS.getp(move, "multihitType"), "parentalbond")) and (JS.seq(JS.getp(move, "id"), "secretpower")))) and ((JS.getp(move, "hit") < 2))):
+	if ((((JS.seq(JS.getp(move, "multihitType"), "parentalbond")) and (JS.seq(JS.getp(move, "id"), "secretpower")))) and ((JS.to_num(JS.getp(move, "hit")) < 2))):
 		var _f1 = func(effect = null):
 			return JS.seq(JS.getp(effect, "volatileStatus"), "flinch")
 		return JS.filter(secondaries, _f1)

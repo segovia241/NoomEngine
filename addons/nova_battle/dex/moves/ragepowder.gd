@@ -3,7 +3,7 @@ extends BattleMove
 ## Manejadores de eventos de Showdown: el primer argumento es `battle` (el `this` de Showdown).
 
 func on_try(battle, source = null):
-	return (battle.activePerHalf > 1)
+	return (JS.to_num(battle.activePerHalf) > 1)
 
 func condition__on_start(battle, pokemon = null):
 	battle.add("-singleturn", pokemon, "move: Rage Powder")

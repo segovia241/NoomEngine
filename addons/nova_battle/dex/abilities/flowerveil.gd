@@ -9,7 +9,7 @@ func on_ally_try_boost(battle, boost = null, target = null, source = null, effec
 	var i = null
 	for _k1 in JS.keys(boost):
 		i = _k1
-		if (JS.getp(boost, i) < 0):
+		if (JS.to_num(JS.getp(boost, i)) < 0):
 			JS.del(boost, i)
 			showMsg = true
 	if ((showMsg) and (not (JS.truthy(JS.getp((effect), "secondaries"))))):
@@ -25,7 +25,7 @@ func on_ally_set_status(battle, status = null, target = null, source = null, eff
 		return JS.NULL
 
 func on_ally_try_add_volatile(battle, status = null, target = null):
-	if ((target.hasType("Grass")) and (JS.seq(status.id, "yawn"))):
+	if ((target.hasType("Grass")) and (JS.seq(JS.getp(status, "id"), "yawn"))):
 		battle.debug("Flower Veil blocking yawn")
 		var effectHolder = JS.getp(battle.effectState, "target")
 		battle.add("-block", target, "ability: Flower Veil", ("[of] " + JS.string(effectHolder)))
