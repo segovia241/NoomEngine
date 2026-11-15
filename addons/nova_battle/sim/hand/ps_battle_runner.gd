@@ -48,10 +48,12 @@ func start(format: String, seed: String, teams: Dictionary, names: Dictionary = 
 		_queue.append(">player %s %s" % [side, JS.json_stringify({"name": name, "team": packed})])
 
 
-## Pone un bot en un lado. `mega`: probabilidad de usar mecánicas (Mega/Z/Dynamax/Tera).
-func set_bot(side: String, seed: String, mega: float = 0.0) -> void:
-	var ai := PSRandomPlayerAI.new(func(choice: Variant) -> void: _queue.append(">%s %s" % [side, JS.string(choice)]), {"seed": seed, "mega": mega})
-	bots[side] = ai
+## Pone un bot en un lado. `mega`: probabilidad de usar mecánicas (Mega/Ultra/Dynamax;
+## con `tera` también Teracristalización, como el bot de la pestaña Battle Sim).
+func set_bot(side: String, seed: String, mega: float = 0.0, tera: bool = false) -> void:
+	var sink := func(choice: Variant) -> void: _queue.append(">%s %s" % [side, JS.string(choice)])
+	var options := {"seed": seed, "mega": mega}
+	bots[side] = PSMechBot.new(sink, options) if tera else PSRandomPlayerAI.new(sink, options)
 
 
 ## Elección de un lado humano.
@@ -64,6 +66,37 @@ func choose(side: String, choice: String) -> void:
 func run() -> void:
 	while not _queue.is_empty():
 		stream.write(_queue.pop_front())
+
+
+## Procesa como mucho `max_inputs` entradas (para repartir un combate entre fotogramas).
+## Devuelve true si quedan entradas pendientes.
+func run_steps(max_inputs: int = 1) -> bool:
+	var n := 0
+	while not _queue.is_empty() and n < max_inputs:
+		stream.write(_queue.pop_front())
+		n += 1
+	return not _queue.is_empty()
+
+
+func has_pending() -> bool:
+	return not _queue.is_empty()
+
+
+## Vista omnisciente del log (como el canal omniscient de Showdown): de cada bloque
+## "|split|pX", línea secreta, línea pública, se queda la secreta.
+static func omniscient(lines: Array) -> PackedStringArray:
+	var out := PackedStringArray()
+	var i := 0
+	while i < lines.size():
+		var l := String(lines[i])
+		if l.begins_with("|split|"):
+			if i + 1 < lines.size():
+				out.append(String(lines[i + 1]))
+			i += 3
+			continue
+		out.append(l)
+		i += 1
+	return out
 
 
 func get_log() -> Array:

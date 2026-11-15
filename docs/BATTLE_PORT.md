@@ -211,5 +211,5 @@ Field, BattleActions, BattleQueue) comprueban primero si la instancia tiene su p
 ### Pendiente para el 100 %
 
 1. Mods de formatos especiales (Let's Go, BDSP, Champions, DLC...).
-2. Generadores de equipos aleatorios, validador de equipos y la IA de los bots.
-3. Pestaña Battle Sim sobre el motor nativo (hoy usa Node).
+2. ~~Generadores de equipos aleatorios y la IA de los bots~~ (hecho: Gen 1-9). Validador.
+3. ~~Pestaña Battle Sim sobre el motor nativo~~ (hecho: ya no usa Node).

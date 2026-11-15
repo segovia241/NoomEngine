@@ -1,14 +1,12 @@
 extends Control
 class_name BattleSimTool
-## Simulador de combates con el Showdown REAL (singles y dobles).
-## Lanza `tools/battle/sim_bridge.js` con Node, recibe el protocolo línea a línea
-## y lo reproduce con retardo ajustable. Cada lado puede ser un bot o controlarlo
-## el usuario, con todas las mecánicas: Mega Evolución (X/Y), Ultra Burst,
-## Movimientos Z, Dynamax/Gigamax y Teracristalización.
+## Simulador de combates con el motor NATIVO (Showdown transpilado a GDScript, sin Node):
+## singles y dobles de Gen 1 a 9. Reproduce el protocolo con retardo ajustable. Cada lado
+## puede ser un bot (RandomPlayerAI de Showdown) o controlarlo el usuario, con todas las
+## mecánicas: Mega Evolución (X/Y), Ultra Burst, Movimientos Z, Dynamax/Gigamax y Tera.
 ##
 ## Abrir con F6 sobre la escena, o como pestaña de la herramienta.
 
-const BRIDGE := "res://tools/battle/sim_bridge.js"
 const FORMATS: Array[String] = [
 	# singles
 	"gen9randombattle", "gen8randombattle", "gen7randombattle", "gen6randombattle",
@@ -19,7 +17,6 @@ const FORMATS: Array[String] = [
 	"gen7doublescustomgame", "gen6doublescustomgame", "gen5doublescustomgame",
 	"gen4doublescustomgame", "gen3doublescustomgame",
 ]
-const NODE_PATHS: Array[String] = ["node", "/usr/bin/node", "/usr/local/bin/node"]
 ## Líneas del protocolo que no se muestran ni consumen tiempo de reproducción.
 const QUIET: Array[String] = ["t:", "", "upkeep", "gametype", "gen", "tier", "rule", "teamsize", "clearpoke", "poke", "start", "j", "split", "request", "inactive", "inactiveoff"]
 const SLOT_KEYS: Array[String] = ["a", "b"]
@@ -56,13 +53,10 @@ var choice_title: Label
 var choice_msg: Label
 var choice_box: VBoxContainer
 
-# --- Proceso ---
+# --- Combate nativo ---
+var runner: PSBattleRunner
+## > 0 mientras hay un combate en curso (nombre heredado de la versión con proceso Node).
 var pid: int = -1
-var pipe: FileAccess
-var stderr_pipe: FileAccess
-var reader: Thread
-var mutex := Mutex.new()
-var inbox: Array[String] = []
 var queue: Array[String] = []
 var finished: bool = false
 var timer: float = 0.0
@@ -316,35 +310,29 @@ func start_battle() -> void:
 	_apply_format()
 	_reset_state()
 	log_view.clear()
-	var node := _find_node()
-	if node.is_empty():
-		_set_status("No se encontró Node en el PATH.")
-		return
-	var args: PackedStringArray = [
-		ProjectSettings.globalize_path(BRIDGE),
-		"--format", FORMATS[format_opt.selected],
-		"--botmech", str(botmech_slider.value / 100.0),
-	]
-	if not seed_edit.text.strip_edges().is_empty():
-		args.append_array(["--seed", seed_edit.text.strip_edges()])
+	var format: String = FORMATS[format_opt.selected]
+	var seed := seed_edit.text.strip_edges()
+	if seed.is_empty():
+		seed = PSPRNG.generateSeed()
+		seed_edit.placeholder_text = "usada: " + seed
+	runner = PSBattleRunner.new()
+	runner.update.connect(_on_runner_update)
+	runner.request.connect(func(side: String, req: Variant) -> void: pending[side] = req)
+	runner.choice_error.connect(_on_choice_error)
+	var teams: Dictionary = {}
 	for id in ["p1", "p2"]:
-		var t: String = (team_edit[id] as TextEdit).text
-		if not t.strip_edges().is_empty():
-			args.append_array(["--" + id, t])
-	var ctl := CONTROL_ARGS[control_opt.selected]
-	if not ctl.is_empty():
-		args.append_array(["--human", ctl])
-	var info := OS.execute_with_pipe(node, args)
-	if info.is_empty():
-		_set_status("No se pudo lanzar Node.")
-		return
-	pid = info["pid"]
-	pipe = info["stdio"]
-	stderr_pipe = info["stderr"]
+		teams[id] = (team_edit[id] as TextEdit).text
+	runner.start(format, seed, teams)
+	# Bots: semillas derivadas de la del combate (reproducible)
+	var humans: PackedStringArray = CONTROL_ARGS[control_opt.selected].split(",", false)
+	var derive := PSPRNG.new(seed)
+	for id in ["p1", "p2"]:
+		var bot_seed := "%d,%d,%d,%d" % [derive.random(65536), derive.random(65536), derive.random(65536), derive.random(65536)]
+		if not humans.has(id):
+			runner.set_bot(id, bot_seed, botmech_slider.value / 100.0, true)
+	_log_raw("[color=gray]formato %s · seed %s · motor nativo[/color]" % [format, seed])
 	finished = false
-	inbox.clear()
-	reader = Thread.new()
-	reader.start(_reader_loop)
+	pid = 1
 	start_btn.disabled = true
 	stop_btn.disabled = false
 	skip_btn.disabled = false
@@ -352,11 +340,8 @@ func start_battle() -> void:
 
 
 func stop_battle() -> void:
-	if pid > 0 and OS.is_process_running(pid):
-		OS.kill(pid)
+	runner = null
 	pid = -1
-	_join_reader()
-	stderr_pipe = null
 	queue.clear()
 	pending.clear()
 	awaiting_choice = false
@@ -368,75 +353,44 @@ func stop_battle() -> void:
 		skip_btn.disabled = true
 
 
-func _join_reader() -> void:
-	## Tras matar Node el pipe se cierra y get_line() devuelve; entonces se une el hilo.
-	var t := reader
-	reader = null
-	if t != null and t.is_started():
-		t.wait_to_finish()
-	pipe = null
-
-
 func skip_to_end() -> void:
-	## Vuelca todo lo recibido; con lados manuales se detiene en la próxima elección.
-	if not CONTROL_ARGS[control_opt.selected].is_empty():
-		_read_pipe()
-		while not queue.is_empty():
-			_on_line(queue.pop_front())
-		_maybe_show_choice()
+	## Vuelca todo; con lados manuales se detiene en la próxima elección.
+	if runner == null:
 		return
-	var guard := 0
-	while pid > 0 and not finished and guard < 20000:
-		_read_pipe()
-		OS.delay_msec(5)
-		guard += 1
-		if pid > 0 and not OS.is_process_running(pid):
-			_read_pipe()
-			break
+	runner.run()
 	while not queue.is_empty():
 		_on_line(queue.pop_front())
+	if not CONTROL_ARGS[control_opt.selected].is_empty() and not runner.ended:
+		_maybe_show_choice()
+		return
 	_finish()
-
-
-func _find_node() -> String:
-	for candidate in NODE_PATHS:
-		var out: Array = []
-		if OS.execute(candidate, ["--version"], out) == 0:
-			return candidate
-	return ""
 
 
 func _exit_tree() -> void:
 	stop_battle()
 
 
-func _reader_loop() -> void:
-	## Hilo lector: get_line() bloquea mientras Node siga vivo sin escribir.
-	while true:
-		if pipe == null:
-			break
-		var line := pipe.get_line()
-		if line.is_empty() and pipe.get_error() != OK:
-			break
-		if not line.is_empty():
-			mutex.lock()
-			inbox.append(line)
-			mutex.unlock()
+func _on_runner_update(lines: PackedStringArray) -> void:
+	for l in PSBattleRunner.omniscient(Array(lines)):
+		queue.append(l)
 
 
-func _read_pipe() -> void:
-	mutex.lock()
-	var lines := inbox.duplicate()
-	inbox.clear()
-	mutex.unlock()
-	for l in lines:
-		_handle_json(l)
+func _on_choice_error(side: String, message: String) -> void:
+	choice_msg.text = message
+	_log_raw("[color=orange]%s: %s[/color]" % [side.to_upper(), message.xml_escape()])
+	# Vuelve a pedir la elección con el último request (si llega uno actualizado lo sustituye).
+	pending[side] = _last_request.get(side, {})
+	awaiting_choice = false
 
 
 func _process(delta: float) -> void:
-	if pid <= 0:
+	if pid <= 0 or runner == null:
 		return
-	_read_pipe()
+	# Avanza el combate un paso por fotograma mientras no haga falta una elección humana
+	if not awaiting_choice:
+		runner.run_steps(1)
+	if runner.ended and not runner.has_pending():
+		finished = true
 	var lps := speed_slider.value
 	if lps <= 0.0:
 		while not queue.is_empty():
@@ -453,57 +407,11 @@ func _process(delta: float) -> void:
 	_maybe_show_choice()
 	if finished and queue.is_empty():
 		_finish()
-	elif not finished and not awaiting_choice and not OS.is_process_running(pid) and queue.is_empty():
-		_read_pipe()
-		if queue.is_empty():
-			_report_stderr()
-			_finish()
-
-
-func _handle_json(raw: String) -> void:
-	var data: Variant = JSON.parse_string(raw)
-	if not (data is Dictionary):
-		return
-	match data.get("type", ""):
-		"log":
-			queue.append(String(data["text"]))
-		"end":
-			finished = true
-		"request":
-			pending[data["side"]] = data["request"]
-		"choice_error":
-			choice_msg.text = String(data["text"])
-			_log_raw("[color=orange]%s: %s[/color]" % [String(data["side"]).to_upper(), String(data["text"]).xml_escape()])
-			# Vuelve a pedir la elección con el último request (si llega uno actualizado lo sustituye).
-			pending[data["side"]] = _last_request.get(data["side"], {})
-			awaiting_choice = false
-		"info":
-			_log_raw("[color=gray]formato %s · seed %s[/color]" % [data["format"], data["seed"]])
-			if seed_edit.text.strip_edges().is_empty():
-				seed_edit.placeholder_text = "usada: " + String(data["seed"])
-		"error":
-			_log_raw("[color=red]%s[/color]" % String(data["text"]).xml_escape())
-			finished = true
-
-
-func _report_stderr() -> void:
-	if stderr_pipe == null:
-		return
-	var text := ""
-	while stderr_pipe.get_error() == OK:
-		var l := stderr_pipe.get_line()
-		if l.is_empty():
-			break
-		text += l + "\n"
-	if not text.is_empty():
-		_log_raw("[color=red]%s[/color]" % text.xml_escape())
 
 
 func _finish() -> void:
-	if pid > 0 and OS.is_process_running(pid):
-		OS.kill(pid)
+	runner = null
 	pid = -1
-	_join_reader()
 	awaiting_choice = false
 	choice_panel.visible = false
 	start_btn.disabled = false
@@ -894,14 +802,13 @@ func _submit() -> void:
 
 
 func _send_choice(choice: String) -> void:
-	if pipe == null:
+	if runner == null:
 		return
-	pipe.store_line(JSON.stringify({"side": rq_side, "choice": choice}))
-	pipe.flush()
 	choice_panel.visible = false
 	choice_msg.text = ""
 	awaiting_choice = false
 	_log_raw("[color=gray]%s elige: %s[/color]" % [rq_side.to_upper(), choice])
+	runner.choose(rq_side, choice)
 
 
 # ===========================================================================
