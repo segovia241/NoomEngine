@@ -7,9 +7,26 @@ La escena de ejemplo nace del `MapTest` de PokeDestiny (`../PokeDestiny/Pkm_Fram
 con sus gráficos.
 
 - Al pulsar Start en la pantalla de título se entra en `res://scenes/maps/map_test.tscn`.
-- Controles: flechas (o WASD) para andar, **B** (X) para correr, **A** (Z) para hablar o usar
-  Surf frente al agua y **Select** (Shift) para subir o bajar de la bici. El NPC «Bicicletero»
+- Controles: flechas (o WASD) para andar, **B** (X) para correr, **A** (Z o Espacio) para hablar
+  o usar Surf frente al agua, **Select** (Shift) para subir o bajar de la bici y **Start**
+  (Enter) para abrir el menú. El NPC «Bicicletero»
   cambia entre la bici de carreras y la acrobática.
+
+## Menú de Start y simulación de batalla
+Start abre el menú del mapa (`RpgStartMenu`, arriba a la derecha, como en Esmeralda):
+- Mientras está abierto, los NPC se congelan y el jugador no se mueve.
+- Las opciones salen de `RpgMap.start_menu_items`, y la elegida se emite con
+  `start_menu_selected`.
+- En la escena base el menú ofrece **SIMULACIÓN DE BATALLA** y **SALIR**.
+
+La simulación (`scenes/battle/battle_scene.tscn`) es un combate individual con equipos
+aleatorios (`gen9randombattle`) contra la IA, jugado con el motor nativo de Showdown
+(`PSBattleRunner`):
+- **Pantalla:** paneles con nivel y PS, y una caja de mensajes en español que narra el log del
+  combate.
+- **Menús:** LUCHAR, POKéMON y HUIR; arriba y abajo eligen, A confirma, B vuelve atrás.
+- **Al terminar:** `GameState` devuelve al jugador al mapa en la misma casilla y dirección,
+  también si iba en bici o haciendo Surf.
 
 ## Dónde está cada cosa
 
@@ -20,6 +37,9 @@ con sus gráficos.
 | `addons/nova_rpg/player_avatar.gd` | `PlayerAvatar`: port de `field_player_avatar.c` y `bike.c`, más el Surf |
 | `addons/nova_rpg/rpg_map.gd` | `RpgMap`: la rejilla (`fieldmap.c`) y el bucle de cada fotograma (`overworld.c`) |
 | `addons/nova_rpg/rpg_sprite.gd` | El motor de animación de sprites del GBA (`sprite.c`) |
+| `addons/nova_rpg/rpg_start_menu.gd` | `RpgStartMenu`: el menú de Start |
+| `_templates/project_base/scripts/battle/battle_scene.gd` | La simulación de batalla del proyecto |
+| `_templates/project_base/scripts/system/game_state.gd` | `GameState`: volver al mapa tras el combate |
 | `addons/nova_rpg/rpg_field_effects.gd` | Sombra al saltar, polvo y salpicaduras al aterrizar, Pokémon de Surf |
 | `addons/nova_rpg/rpg_object_graphics.gd` | `RpgObjectGraphics`: la hoja de un personaje (formato de pokeemerald o 3×4 de PokeDestiny) |
 | `addons/nova_rpg/rpg_const.gd`, `rpg_metatile_behavior.gd`, `rpg_anims.gd`, `rpg_movement_tables.gd` | **Generados** desde pokeemerald (no se editan a mano) |
@@ -140,6 +160,8 @@ godot --headless --editor --path . --script res://tools/rpg/build_map_test.gd   
   - hablar con A, alternancia de pasos de la animación.
 - `tests/test_layout_collision.gd`: el modo Collision del editor pinta, deshace, guarda, y el
   `RpgMap` del proyecto lee esas colisiones.
+- `tests/test_start_menu_battle.gd`: en un proyecto nuevo, Start abre el menú, se juega un
+  combate entero y se vuelve al mapa en la misma casilla.
 - `tests/test_project_template.gd`:
   - el addon es idéntico byte a byte y registra las mismas clases que en Nova;
   - la pantalla de título lleva al mapa;

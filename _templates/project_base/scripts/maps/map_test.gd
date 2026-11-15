@@ -5,6 +5,11 @@ extends RpgMap
 ##   - Flechas: andar (girar en el sitio si cambias de dirección parado). B: correr.
 ##   - A: hablar / usar Surf frente al agua. Select: subir o bajar de la bici.
 ##   - El Bicicletero cambia la bici registrada entre la de carreras y la acrobática.
+##   - Start: menú con la simulación de batalla (vuelve al mismo sitio al terminar).
+
+const BATTLE_SCENE := "res://scenes/battle/battle_scene.tscn"
+const MENU_BATTLE := "SIMULACIÓN DE BATALLA"
+const MENU_EXIT := "SALIR"
 
 
 func _ready() -> void:
@@ -12,6 +17,15 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	object_interacted.connect(_on_object_interacted)
+	start_menu_items = PackedStringArray([MENU_BATTLE, MENU_EXIT])
+	start_menu_selected.connect(_on_start_menu_selected)
+	GameState.restore_player(self)
+
+
+func _on_start_menu_selected(_index: int, label: String) -> void:
+	if label == MENU_BATTLE:
+		GameState.save_player(self)
+		get_tree().change_scene_to_file(BATTLE_SCENE)
 
 
 func _on_object_interacted(obj: ObjectEvent) -> void:

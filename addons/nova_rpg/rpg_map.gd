@@ -16,6 +16,8 @@ extends Node2D
 
 signal object_interacted(object: ObjectEvent)
 signal message_finished
+## Opción elegida en el menú de Start.
+signal start_menu_selected(index: int, label: String)
 
 const TILE := 16
 const PERMISSIONS_LAYER := "Permissions"
@@ -33,6 +35,8 @@ const DEFAULT_LAYER_PRIORITIES: PackedInt32Array = [3, 2, 1]
 @export var show_permissions: bool = false
 ## La lógica avanza sola cada tick de física. En pruebas se puede desactivar y llamar a step().
 @export var auto_step: bool = true
+## Opciones del menú de Start (vacío = Start no hace nada).
+@export var start_menu_items: PackedStringArray = []
 ## Efectos de sonido por nombre (wall_hit, ledge, bike_hop...): StringName -> AudioStream.
 @export var sound_effects: Dictionary = {}
 
@@ -52,6 +56,7 @@ var forced_held_keys: int = -1
 ## ScriptContext: mientras haya un mensaje o script, los controles del jugador están bloqueados.
 var player_controls_locked: bool = false
 var message_box: RpgMessageBox
+var start_menu: RpgStartMenu
 var frame_count: int = 0
 
 var _rect: Rect2i
@@ -69,6 +74,10 @@ func _ready() -> void:
 	message_box = RpgMessageBox.new()
 	add_child(message_box)
 	message_box.closed.connect(_on_message_closed)
+	start_menu = RpgStartMenu.new()
+	add_child(start_menu)
+	start_menu.closed.connect(release_controls)
+	start_menu.selected.connect(func(i: int, label: String) -> void: start_menu_selected.emit(i, label))
 	if permissions != null:
 		permissions.visible = show_permissions
 	_collect_objects(self)
@@ -220,6 +229,8 @@ func step() -> void:
 	# --- CB2_Overworld / OverworldBasic: ScriptContext_RunScript, RunTasks, AnimateSprites
 	if message_box != null:
 		message_box.update(new_keys)
+	if start_menu != null and start_menu.is_open():
+		start_menu.update(new_keys)
 	for t in tasks.duplicate():
 		t.run()
 	tasks = tasks.filter(func(t: RpgTask) -> bool: return not t.done)
@@ -246,9 +257,24 @@ func process_player_field_input(input: Dictionary) -> bool:
 			return true
 		if player.try_start_surf():
 			return true
+	if input["pressed_start"] and not start_menu_items.is_empty():
+		open_start_menu()
+		return true
 	if input["pressed_select"] and player.try_toggle_bike():
 		return true
 	return false
+
+
+## ShowStartMenu: congela los objetos y para al jugador mientras el menú está abierto.
+func open_start_menu() -> void:
+	for o in objects:
+		if o != player:
+			o.freeze()
+	player.player_freeze()
+	player.stop_avatar()
+	player_controls_locked = true
+	field_effects.play_se(&"win_open")
+	start_menu.open(start_menu_items)
 
 
 ## Script estándar de un NPC al hablarle: lock, faceplayer, msgbox, release.

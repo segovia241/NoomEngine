@@ -2,7 +2,7 @@ class_name RpgInput
 extends RefCounted
 ## Botones del GBA como máscaras (include/gba/io_reg.h: A_BUTTON, B_BUTTON...), leídos de las
 ## acciones de entrada del proyecto. NovaProjectManager crea estas acciones en cada proyecto:
-##   nova_a (Z / Enter / mando A), nova_b (X / Escape / mando B), nova_start (Enter... ),
+##   nova_a (Z / Espacio / mando A), nova_b (X / Escape / mando B), nova_start (Enter / C),
 ##   nova_select (Shift / mando Back), nova_up/down/left/right (flechas, WASD, cruceta).
 
 const A := 1
@@ -47,9 +47,9 @@ static func dpad_to_direction(held: int) -> int:
 
 ## Teclas por defecto de cada acción (las usa NovaProjectManager al crear project.godot).
 const DEFAULT_KEYS := {
-	&"nova_a": [KEY_Z, KEY_ENTER, KEY_SPACE],
+	&"nova_a": [KEY_Z, KEY_SPACE],
 	&"nova_b": [KEY_X, KEY_ESCAPE, KEY_BACKSPACE],
-	&"nova_start": [KEY_C, KEY_TAB],
+	&"nova_start": [KEY_ENTER, KEY_KP_ENTER, KEY_C],
 	&"nova_select": [KEY_SHIFT, KEY_V],
 	&"nova_up": [KEY_UP, KEY_W],
 	&"nova_down": [KEY_DOWN, KEY_S],
