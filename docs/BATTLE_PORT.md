@@ -248,6 +248,31 @@ var json = JS.json_stringify(PSStateMod.State.serializeBattle(stream.battle))
 stream.battle = PSStateMod.State.deserializeBattle(json)
 ```
 
+### Battle Lab (pruebas de combates individuales y dobles)
+
+`main/Tool/battle_lab/BattleLab.tscn` (pestaña «Battle Lab» de Nova, o F6 sobre la escena):
+
+- **Modo y generación**: individual (Gen 1-9) o dobles (Gen 3-9). Usa los formatos
+  `genNcustomgame` / `genNdoublescustomgame`.
+- **Equipos**: cada lado (tú y la IA) es *Aleatorio*, que el formato genera al empezar, o
+  *Personalizado*, con un constructor de hasta 6 miembros (`team_editor.gd`). El constructor
+  permite:
+  - Elegir especie, mote, nivel, género, shiny, habilidad, objeto, naturaleza, teratipo,
+    Gigamax, 4 movimientos y EVs/IVs, con las stats calculadas.
+  - Buscar en las listas (`search_picker.gd`): los movimientos que aprende la especie salen
+    primero, marcados con ✓.
+  - Rellenar el equipo con uno aleatorio del formato y editarlo después, o sortear 4
+    movimientos de los que aprende la especie.
+  - Importar y exportar texto de Showdown.
+  - Guardar y cargar el equipo como recurso `BattleTeam` en `res://data/teams/*.tres`.
+  - Validar el equipo contra cualquier formato de esa generación con `PSTeamValidator`.
+- **Combate**: se juega en el Battle Sim incrustado (`BattleSimTool.start_with`). Puedes
+  jugar contra la IA (eliges las acciones de P1, con todas las mecánicas) o mirar un combate
+  de IA contra IA.
+
+`tests/test_battle_lab.gd` comprueba el constructor (crear, sortear, importar/exportar,
+`.tres`, validar) y juega un combate individual, uno doble y uno de Gen 4 de IA contra IA.
+
 ### Pruebas del motor
 
 | Prueba | Qué compara con Showdown |

@@ -7,7 +7,7 @@ class_name BattleSimTool
 ##
 ## Abrir con F6 sobre la escena, o como pestaña de la herramienta.
 
-const FORMATS: Array[String] = [
+var FORMATS: Array[String] = [
 	# singles
 	"gen9randombattle", "gen8randombattle", "gen7randombattle", "gen6randombattle",
 	"gen5randombattle", "gen4randombattle", "gen3randombattle", "gen2randombattle", "gen1randombattle",
@@ -52,6 +52,14 @@ var choice_panel: PanelContainer
 var choice_title: Label
 var choice_msg: Label
 var choice_box: VBoxContainer
+var teams_tab: Control
+## Widgets de configuración (formato, control, seed, Simular): se ocultan al incrustarlo.
+var setup_widgets: Array[Control] = []
+## Nombres de los jugadores (vacío = "Bot 1"/"Bot 2").
+var player_names: Dictionary = {}
+## Se emite al terminar un combate (o al detenerlo).
+signal battle_finished(winner: String)
+var winner: String = ""
 
 # --- Combate nativo ---
 var runner: PSBattleRunner
@@ -133,7 +141,8 @@ func _ready() -> void:
 	log_view.scroll_following = true
 	log_view.selection_enabled = true
 	tabs.add_child(log_view)
-	tabs.add_child(_build_teams_tab())
+	teams_tab = _build_teams_tab()
+	tabs.add_child(teams_tab)
 
 	_apply_format()
 	_reset_state()
@@ -215,6 +224,7 @@ func _build_controls() -> Control:
 
 	status_label = Label.new()
 	row.add_child(status_label)
+	setup_widgets = [format_opt, control_opt, seed_edit, start_btn]
 	return row
 
 
@@ -294,6 +304,32 @@ func _update_labels() -> void:
 	botmech_label.text = "%d%%" % int(botmech_slider.value)
 
 
+## Oculta la configuración propia (formato, control, seed, equipos) cuando otra escena
+## (Battle Lab) prepara el combate.
+func set_setup_visible(on: bool) -> void:
+	for c in setup_widgets:
+		c.visible = on
+	if teams_tab != null:
+		var tabs := teams_tab.get_parent() as TabContainer
+		tabs.set_tab_hidden(teams_tab.get_index(), not on)
+
+
+## Configura y empieza un combate. `control`: índice de CONTROL_LABELS (1 = el usuario lleva P1).
+func start_with(format: String, teams: Dictionary, control: int = 1, seed: String = "", names: Dictionary = {}) -> void:
+	var idx := FORMATS.find(format)
+	if idx < 0:
+		FORMATS.append(format)
+		format_opt.add_item(format)
+		idx = FORMATS.size() - 1
+	format_opt.select(idx)
+	control_opt.select(control)
+	seed_edit.text = seed
+	for id in ["p1", "p2"]:
+		(team_edit[id] as TextEdit).text = String(teams.get(id, ""))
+	player_names = names
+	start_battle()
+
+
 func _apply_format() -> void:
 	is_doubles = FORMATS[format_opt.selected].contains("doubles")
 	for id in side_ui:
@@ -322,7 +358,7 @@ func start_battle() -> void:
 	var teams: Dictionary = {}
 	for id in ["p1", "p2"]:
 		teams[id] = (team_edit[id] as TextEdit).text
-	runner.start(format, seed, teams)
+	runner.start(format, seed, teams, player_names)
 	# Bots: semillas derivadas de la del combate (reproducible)
 	var humans: PackedStringArray = CONTROL_ARGS[control_opt.selected].split(",", false)
 	var derive := PSPRNG.new(seed)
@@ -332,6 +368,7 @@ func start_battle() -> void:
 			runner.set_bot(id, bot_seed, botmech_slider.value / 100.0, true)
 	_log_raw("[color=gray]formato %s · seed %s · motor nativo[/color]" % [format, seed])
 	finished = false
+	winner = ""
 	pid = 1
 	start_btn.disabled = true
 	stop_btn.disabled = false
@@ -418,6 +455,7 @@ func _finish() -> void:
 	stop_btn.disabled = true
 	skip_btn.disabled = true
 	_set_status("Combate terminado (%d líneas)." % lines_played)
+	battle_finished.emit(winner)
 
 
 # ===========================================================================
@@ -1023,9 +1061,11 @@ func _on_line(line: String) -> void:
 		"-miss":
 			_log_raw("[color=gray]%s esquiva el ataque[/color]" % (_name(p[3]) if p.size() > 3 else "El objetivo"))
 		"win":
+			winner = p[2]
 			_log_raw("\n[b][color=lime]★ Gana %s ★[/color][/b]" % p[2].xml_escape())
 			_set_status("Ganador: " + p[2])
 		"tie":
+			winner = "-"
 			_log_raw("\n[b]Empate[/b]")
 		_:
 			_log_raw("[color=gray]%s[/color]" % line.substr(1).replace("|", " · ").xml_escape())

@@ -31,10 +31,6 @@ window/size/window_height_override=576
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/NovaTest/plugin.cfg")
-
 [gui]
 
 theme/custom_font="uid://d1sedx07ib1hw"
