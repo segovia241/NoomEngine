@@ -85,11 +85,17 @@ tools/battle/
   export_data.js     Showdown -> JSON          build_dex.gd / dex_builder.gd  JSON -> .tres
 ```
 
-`scripts/executable/prepare_zip.gd` empaqueta `NovaTest` y `nova_battle`
-(extensiones `gd`, `uid` y `json`) en `_templates/nova_core.zip` (se descomprime en
-`addons/`) y `data/dex` dentro de `_templates/nova_project_base.zip` (en la raíz del
-proyecto). `NovaProjectManager.create_project` instala ambos en cada proyecto
-nuevo. **Tras cambiar el addon hay que regenerar el zip:**
+`scripts/executable/prepare_template.gd` empaqueta `addons/NovaTest` y `addons/nova_battle`
+(extensiones `gd`, `uid` y `json`), `data/dex` (`.tres`) y `_templates/project_base` en un
+único archivo, `_templates/nova_template.novatpl` (formato en
+`scripts/nova_template_archive.gd`: un `Dictionary` ruta → bytes comprimido con Zstandard).
+`NovaProjectManager.create_project` lo extrae en la raíz de cada proyecto nuevo (~0,2 s),
+con los archivos byte a byte iguales a los de Nova. Se usa un archivo empaquetado y no una
+copia directa de `res://` porque en Nova exportado los `.gd` van compilados y los `.tres`
+convertidos a binario; los presets de exportación lo incluyen con
+`include_filter="*.novatpl"`. Ver o extraer su contenido:
+`godot --headless --path . --script res://tools/template_archive_tool.gd -- list [filtro]`.
+**Tras cambiar el addon o el Dex hay que regenerar la plantilla:**
 
 ```
 godot --headless --editor --path . --script res://tools/battle/build_template.gd
@@ -137,9 +143,9 @@ idénticos). Si existe `addons/nova_battle/dex/<tabla>/<id>.gd` se usa como scri
 del resource (port del callback); la condición embebida de un movimiento/habilidad/
 objeto usa `dex/<tabla>/<id>_condition.gd`.
 
-Distribución: `nova_core.zip` lleva `addons/` (`.gd` + `.gd.uid`, así los UID de los
-scripts coinciden en todos los proyectos) y `nova_project_base.zip` lleva la escena
-de título y `data/dex/` en la misma ruta que en Nova.
+Distribución: `nova_template.novatpl` lleva `addons/` (`.gd` + `.gd.uid`, así los UID de
+los scripts coinciden en todos los proyectos), la escena de título y `data/dex/` en la
+misma ruta que en Nova.
 
 ## Motor nativo (fase 2): Showdown transpilado a GDScript
 

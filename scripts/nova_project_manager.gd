@@ -1,9 +1,9 @@
 class_name NovaProjectManager
 extends RefCounted
 
-const TEMPLATE_ADDONS_ZIP := "res://_templates/nova_core.zip"
-## Escena principal, gráficos y audio base; se descomprime en la raíz del proyecto.
-const TEMPLATE_PROJECT_BASE_ZIP := "res://_templates/nova_project_base.zip"
+## Addons, Dex, escena principal, gráficos y audio base (ver NovaTemplateArchive); se
+## extrae en la raíz del proyecto. Se genera con scripts/executable/prepare_template.gd.
+const TEMPLATE_PATH := "res://_templates/nova_template." + NovaTemplateArchive.EXTENSION
 const MAIN_SCENE_PATH := "res://scenes/system/title_screen.tscn"
 
 ## Resolución interna de los proyectos (pixel art, 16:9).
@@ -33,11 +33,7 @@ func create_project(parent_path: String, name: String) -> Error:
 	if error != OK:
 		return error
 
-	error = _install_template_addons(new_project_path)
-	if error != OK:
-		return error
-
-	error = _install_project_base(new_project_path)
+	error = _install_template(new_project_path)
 	if error != OK:
 		return error
 
@@ -227,71 +223,17 @@ func _sanitize_folder_name(value: String) -> String:
 
 
 # ---------------------------------------------------------------------------
-# Instalación de la plantilla de addons desde zip
+# Instalación de la plantilla (addons, Dex y archivos base)
 # ---------------------------------------------------------------------------
 
-func _install_template_addons(target_project_path: String) -> Error:
-	if not FileAccess.file_exists(TEMPLATE_ADDONS_ZIP):
+## Copia la plantilla (addons, Dex, escena de título, gráficos, audio) a la raíz del
+## proyecto, byte a byte: los .gd y .gd.uid son idénticos a los de Nova.
+func _install_template(target_project_path: String) -> Error:
+	if not FileAccess.file_exists(TEMPLATE_PATH):
 		# No hay plantilla, no es error: simplemente no se instala nada
-		print("[NovaProjectManager] No hay plantilla en %s, se omite." % TEMPLATE_ADDONS_ZIP)
+		print("[NovaProjectManager] No hay plantilla en %s, se omite." % TEMPLATE_PATH)
 		return OK
-
-	var dest_root := target_project_path.path_join("addons")
-	var err := DirAccess.make_dir_recursive_absolute(dest_root)
+	var err := NovaTemplateArchive.extract(TEMPLATE_PATH, target_project_path)
 	if err != OK:
-		return err
-
-	err = _unzip_to(TEMPLATE_ADDONS_ZIP, dest_root)
-	if err != OK:
-		push_error("[NovaProjectManager] Error descomprimiendo plantilla: %d" % err)
-		return err
-
-	return OK
-
-func _install_project_base(target_project_path: String) -> Error:
-	if not FileAccess.file_exists(TEMPLATE_PROJECT_BASE_ZIP):
-		print("[NovaProjectManager] No hay plantilla en %s, se omite." % TEMPLATE_PROJECT_BASE_ZIP)
-		return OK
-
-	var err := _unzip_to(TEMPLATE_PROJECT_BASE_ZIP, target_project_path)
-	if err != OK:
-		push_error("[NovaProjectManager] Error descomprimiendo base del proyecto: %d" % err)
+		push_error("[NovaProjectManager] Error instalando la plantilla: %s" % error_string(err))
 	return err
-
-
-func _unzip_to(zip_path: String, dest_dir: String) -> Error:
-	var reader := ZIPReader.new()
-	var err := reader.open(zip_path)
-	if err != OK:
-		push_error("[NovaProjectManager] No se pudo abrir el zip: %s (%d)" % [zip_path, err])
-		return err
-
-	var files := reader.get_files()
-	for file_path in files:
-		# file_path es relativo dentro del zip, ej. "nova_core/plugin.cfg"
-		var full_path := dest_dir.path_join(file_path)
-
-		# Entrada de carpeta (termina en "/")
-		if file_path.ends_with("/"):
-			DirAccess.make_dir_recursive_absolute(full_path)
-			continue
-
-		# Asegurar que existe la carpeta padre
-		var parent := full_path.get_base_dir()
-		DirAccess.make_dir_recursive_absolute(parent)
-
-		# Leer bytes y escribir
-		var bytes: PackedByteArray = reader.read_file(file_path)
-
-		var out := FileAccess.open(full_path, FileAccess.WRITE)
-		if out == null:
-			var open_err := FileAccess.get_open_error()
-			reader.close()
-			push_error("[NovaProjectManager] No se pudo escribir '%s': %d" % [full_path, open_err])
-			return open_err
-
-		out.store_buffer(bytes)
-		out.close()
-
-	reader.close()
-	return OK

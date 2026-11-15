@@ -119,13 +119,13 @@ tools/battle/                          ← solo desarrollo (Node + scripts de Go
 ├── transpiler/overrides/              trozos escritos a mano que sustituyen métodos
 ├── export_data.js, build_dex.gd, dex_builder.gd   Showdown → .tres
 ├── gen_*_fixtures.js                  generan los combates de referencia de las pruebas
-└── build_template.gd                  regenera las plantillas de proyecto (zip)
+└── build_template.gd                  regenera la plantilla de proyecto (.novatpl)
 
 tests/                                 ← pruebas (tests/run_all.sh)
 ```
 
-**Qué se copia a un proyecto generado:** `addons/nova_battle/` (en `nova_core.zip`) y
-`res://data/dex/` (en `nova_project_base.zip`). Las rutas son las mismas en Nova y en cada
+**Qué se copia a un proyecto generado:** `addons/nova_battle/` y `res://data/dex/`, byte a
+byte, desde `_templates/nova_template.novatpl` (ver `scripts/nova_template_archive.gd`). Las rutas son las mismas en Nova y en cada
 proyecto, así que las referencias entre `.tres` funcionan igual en todos.
 
 ---

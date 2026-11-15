@@ -129,6 +129,24 @@ func _ready() -> void:
 			"graphics/titles/title.png", "graphics/titles/start.png", "audio/bgm/title.ogg"]:
 		check(FileAccess.file_exists(proj.path_join(rel)), "copiado: " + rel)
 
+	# Clases idénticas: cada addon y cada .tres del Dex de Nova está en el proyecto byte a
+	# byte (mismos .gd y .gd.uid), sin archivos de más.
+	var sources := {"res://addons/nova_battle": ["addons/nova_battle", ["gd", "uid", "json"]],
+		"res://addons/NovaTest": ["addons/NovaTest", ["gd", "uid", "json"]],
+		"res://data/dex": ["data/dex", ["tres"]]}
+	for src in sources:
+		var want: Dictionary = {}
+		NovaTemplateArchive.collect(src, sources[src][0], sources[src][1], want)
+		var got: Dictionary = {}
+		NovaTemplateArchive.collect(proj.path_join(sources[src][0]), sources[src][0], [], got)
+		var diff: Array = []
+		for rel in want:
+			if not got.has(rel) or got[rel] != want[rel]:
+				diff.append(rel)
+		var extra: Array = got.keys().filter(func(k): return not want.has(k))
+		check(want.size() > 0 and diff.is_empty() and extra.is_empty(),
+			"%s idéntico a Nova (%d archivos; distintos %d, de más %d) %s" % [sources[src][0], want.size(), diff.size(), extra.size(), str(diff.slice(0, 3) + extra.slice(0, 3))])
+
 	DirAccess.copy_absolute(ProjectSettings.globalize_path("res://tests/fixtures/battles/doubles_001.json"), proj.path_join("fixture.json"))
 	# Probar que funciona DENTRO del proyecto nuevo
 	var f := FileAccess.open(proj.path_join("probe.gd"), FileAccess.WRITE)
@@ -155,6 +173,13 @@ func _ready() -> void:
 	check(uid_problems.is_empty(), "el editor abre el proyecto sin errores de UID/scripts")
 	for l in uid_problems.slice(0, 10):
 		print("      ", l)
+	# El editor registra en el proyecto las mismas clases (nombre, base y ruta) que en Nova
+	var nova_classes := _addon_classes(ProjectSettings.get_global_class_list())
+	var cache := ConfigFile.new()
+	cache.load(proj.path_join(".godot/global_script_class_cache.cfg"))
+	var proj_classes := _addon_classes(cache.get_value("", "list", []))
+	check(nova_classes.size() > 100 and proj_classes == nova_classes,
+		"clases registradas idénticas a Nova (%d en Nova, %d en el proyecto)" % [nova_classes.size(), proj_classes.size()])
 	out = []
 	var code: int = OS.execute("timeout", ["300", exe, "--headless", "--path", proj, "res://probe.tscn"], out, true)
 	var log_text: String = "".join(out)
@@ -172,6 +197,17 @@ func _ready() -> void:
 	_remove_recursive(base)
 	print("\nRESULTADO: %s (%d fallos)" % ["PASA" if failures == 0 else "FALLA", failures])
 	get_tree().quit(1 if failures > 0 else 0)
+
+
+## Clases de los addons copiados: "Nombre <- Base @ ruta", ordenadas.
+func _addon_classes(list: Array) -> Array:
+	var out: Array = []
+	for c in list:
+		var path := String(c["path"])
+		if path.begins_with("res://addons/nova_battle/") or path.begins_with("res://addons/NovaTest/"):
+			out.append("%s <- %s @ %s" % [c["class"], c["base"], path])
+	out.sort()
+	return out
 
 
 func _remove_recursive(path: String) -> void:
