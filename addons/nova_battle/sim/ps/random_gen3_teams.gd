@@ -5,6 +5,7 @@ extends PSRandomGen4Teams
 
 var battleHasDitto = null
 var battleHasWobbuffet = null
+const _CTOR_FIELDS_PSRandomGen3Teams = {"battleHasDitto": true, "battleHasWobbuffet": true, "moveEnforcementCheckers": true, "noStab": true, "randomSets": true}
 
 func _init(format = null, prng = null) -> void:
 	if PSObject._skip_init:

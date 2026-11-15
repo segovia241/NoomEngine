@@ -5,6 +5,7 @@ extends PSBasicEffect
 
 var plus = null
 var minus = null
+const _CTOR_FIELDS_PSNature = {"effectType": true, "fullname": true, "gen": true, "minus": true, "plus": true}
 
 func _init(data = null) -> void:
 	if PSObject._skip_init:

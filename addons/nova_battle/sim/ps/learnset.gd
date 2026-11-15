@@ -10,6 +10,7 @@ var eventData = null
 var encounters = null
 var exists = null
 var species = null
+const _CTOR_FIELDS_PSLearnset = {"effectType": true, "encounters": true, "eventData": true, "eventOnly": true, "exists": true, "learnset": true, "species": true}
 
 func _init(data = null, species = null) -> void:
 	if PSObject._skip_init:

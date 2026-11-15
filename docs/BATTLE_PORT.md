@@ -277,11 +277,13 @@ stream.battle = PSStateMod.State.deserializeBattle(json)
 
 | Prueba | Qué compara con Showdown |
 |---|---|
-| `test_battle_native` | 364 combates línea a línea (`gen_battle_fixtures.js`) |
+| `test_battle_native` | 586 combates línea a línea: 364 de formatos (`gen_battle_fixtures.js`) y 222 de mecánicas, uno por cada megapiedra (también las de Champions), Regresión Primigenia, cristal Z, Ultraexplosión, forma Gigamax y teratipo (`gen_mech_fixtures.js`) |
 | `test_battle_ai` | combates de bots con equipos aleatorios nativos (`gen_ai_fixtures.js`) |
 | `test_battle_validator` | problemas de 180 equipos (`gen_validator_fixtures.js`) |
 | `test_battle_state` | guardar/cargar a mitad de combate (`gen_state_fixtures.js`) |
 | `test_battle_dex_mods` | datos de los 50 mods (`gen_dex_fixtures.js`) |
+| `test_battle_dex_full` | Dex completo de los 50 mods: cada entrada de especies, movimientos, habilidades, objetos, condiciones, naturalezas, tipos, learnsets y formatsData con todos sus campos y cada callback; alias, formas, megapiedras y cristales Z (`dex_full.js`) |
+| `test_battle_species` | las 1.518 especies y formas en combate (Gen 9 y su generación de origen): stats, PS, tipos, habilidad, peso (`gen_species_fixtures.js`) |
 | `test_battle_resources` | resources ⇄ datos crudos de Showdown (3.459 entradas) |
 
 Node solo se usa en Nova para regenerar el transpilado y los fixtures; los proyectos

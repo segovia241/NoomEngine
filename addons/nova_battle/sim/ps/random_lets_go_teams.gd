@@ -3,6 +3,8 @@ extends PSRandomBDSPTeams
 ## GENERADO por tools/battle/transpiler/ts2gd.js desde pokemon-showdown/data/random-battles/gen7letsgo/teams.ts (RandomLetsGoTeams).
 ## No editar a mano: cambiar el transpilador o tools/battle/transpiler/overrides/.
 
+const _CTOR_FIELDS_PSRandomLetsGoTeams = {"moveEnforcementCheckers": true, "randomData": true}
+
 func _init(format = null, prng = null) -> void:
 	if PSObject._skip_init:
 		return

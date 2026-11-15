@@ -6,6 +6,7 @@ extends PSObject
 var dex = null
 var natureCache = null
 var allCache = null
+const _CTOR_FIELDS_PSDexNatures = {"allCache": true, "dex": true, "natureCache": true}
 
 func _init(dex = null) -> void:
 	if PSObject._skip_init:

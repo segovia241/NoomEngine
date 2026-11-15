@@ -36,6 +36,7 @@ var types = null
 var stats = null
 var aliases = null
 var fuzzyAliases = null
+const _CTOR_FIELDS_PSModdedDex = {"Ability": true, "Condition": true, "Data": true, "Format": true, "Item": true, "ModdedDex": true, "Move": true, "Multiset": true, "Species": true, "abilities": true, "aliases": true, "conditions": true, "currentMod": true, "dataCache": true, "dataDir": true, "deepClone": true, "deepFreeze": true, "formats": true, "fuzzyAliases": true, "gen": true, "isBase": true, "items": true, "modsLoaded": true, "moves": true, "name": true, "natures": true, "parentMod": true, "species": true, "stats": true, "text": true, "textCache": true, "toID": true, "types": true}
 var data:
 	get:
 		return _js_get_data()

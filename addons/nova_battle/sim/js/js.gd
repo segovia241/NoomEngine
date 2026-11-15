@@ -672,6 +672,29 @@ static func getp(o: Variant, k: Variant) -> Variant:
 
 
 static var _prop_cache: Dictionary = {}
+static var _ctor_fields_cache: Dictionary = {}
+
+
+## Campos que asignan los constructores de la clase y sus ancestros (constantes
+## `_CTOR_FIELDS_<Clase>` que emite el transpilador). En Showdown (useDefineForClassFields
+## false) un campo existe para `k in obj` si el constructor lo asignó, aunque sea a undefined.
+static func ctor_fields(o: Object) -> Dictionary:
+	var s: Script = o.get_script()
+	if s == null:
+		return {}
+	var cached: Variant = _ctor_fields_cache.get(s)
+	if cached != null:
+		return cached
+	var out: Dictionary = {}
+	var cur: Script = s
+	while cur != null:
+		var consts: Dictionary = cur.get_script_constant_map()
+		for c in consts:
+			if String(c).begins_with("_CTOR_FIELDS_") and consts[c] is Dictionary:
+				out.merge(consts[c])
+		cur = cur.get_base_script()
+	_ctor_fields_cache[s] = out
+	return out
 
 
 ## ¿`k` es una PROPIEDAD de `o`? (en GDScript `k in o` también es verdadero para métodos)
@@ -717,6 +740,12 @@ static func setp(o: Variant, k: Variant, v: Variant) -> Variant:
 			var ks: String = member(key(k))
 			if has_prop(o, ks):
 				o.set(ks, v)
+				if o is PSObject:
+					# `obj.x = undefined` deja la clave presente para `k in obj`.
+					var po := o as PSObject
+					po._deleted_keys.erase(ks)
+					if v == null:
+						po._undef_keys[ks] = true
 			else:
 				var dyn: Variant = o.get(&"_dyn")
 				if dyn is Dictionary:
@@ -749,6 +778,9 @@ static func del(o: Variant, k: Variant) -> bool:
 					dyn.erase(ks)
 				elif has_prop(o, ks):
 					o.set(ks, null)
+					if o is PSObject:
+						(o as PSObject)._undef_keys.erase(ks)
+						(o as PSObject)._deleted_keys[ks] = true
 		TYPE_ARRAY:
 			var i := int(to_num(k))
 			if i >= 0 and i < o.size():
@@ -768,7 +800,16 @@ static func has_key(o: Variant, k: Variant) -> bool:
 			var dyn: Variant = o.get(&"_dyn")
 			if dyn is Dictionary and dyn.has(ks):
 				return true
-			return has_prop(o, ks) and o.get(ks) != null or o.has_method(ks)
+			if has_prop(o, ks):
+				if o.get(ks) != null:
+					return true
+				if o is PSObject:
+					var po := o as PSObject
+					if po._deleted_keys.has(ks):
+						return false
+					return po._undef_keys.has(ks) or ctor_fields(o).has(ks)
+				return false
+			return o.has_method(ks)
 		TYPE_ARRAY:
 			var i := int(to_num(k))
 			return string(k) == "length" or (i >= 0 and i < o.size())

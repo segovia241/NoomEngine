@@ -53,6 +53,7 @@ var pokemonGoData = null
 var tier = null
 var doublesTier = null
 var natDexTier = null
+const _CTOR_FIELDS_PSSpecies = {"abilities": true, "addedType": true, "baseForme": true, "baseSpecies": true, "baseStats": true, "battleOnly": true, "bst": true, "canGigantamax": true, "canHatch": true, "cannotDynamax": true, "changesFrom": true, "color": true, "cosmeticFormes": true, "doublesTier": true, "effectType": true, "eggGroups": true, "evoLevel": true, "evoMove": true, "evoType": true, "evos": true, "forme": true, "formeOrder": true, "fullname": true, "gender": true, "genderRatio": true, "gmaxUnreleased": true, "heightm": true, "isCosmeticForme": true, "isMega": true, "isPrimal": true, "maleOnlyHidden": true, "maxHP": true, "natDexTier": true, "nfe": true, "otherFormes": true, "pokemonGoData": true, "prevo": true, "requiredItem": true, "requiredItems": true, "spriteid": true, "tags": true, "tier": true, "types": true, "unreleasedHidden": true, "weighthg": true, "weightkg": true}
 
 func _init(data = null) -> void:
 	if PSObject._skip_init:

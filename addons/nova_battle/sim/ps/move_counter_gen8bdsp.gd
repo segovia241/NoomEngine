@@ -5,6 +5,7 @@ extends PSMultiset
 
 var damagingMoves = null
 var setupType = null
+const _CTOR_FIELDS_PSMoveCounterGen8bdsp = {"damagingMoves": true, "setupType": true}
 
 func _init() -> void:
 	if PSObject._skip_init:

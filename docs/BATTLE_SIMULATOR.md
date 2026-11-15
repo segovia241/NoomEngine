@@ -648,6 +648,9 @@ y un secundario de parálisis, se usa en combate y aplica los tres efectos.
 | Regenerar plantillas de proyecto | `godot --headless --editor --path . --script res://tools/battle/build_template.gd` |
 | Todas las pruebas | `tests/run_all.sh` |
 
-Pruebas principales: `test_battle_native` (364 combates idénticos a Showdown),
+Pruebas principales: `test_battle_native` (586 combates idénticos a Showdown, 222 de ellos
+uno por cada megapiedra, cristal Z, forma Gigamax, teratipo…), `test_battle_dex_full` (el
+Dex entero de los 50 mods, campo a campo), `test_battle_species` (todas las especies y formas
+en combate),
 `test_battle_mechanics` (las 5 mecánicas en individual y dobles), `test_battle_validator`,
 `test_battle_state`, `test_battle_dex_mods`, `test_battle_resources` y `test_battle_lab`.

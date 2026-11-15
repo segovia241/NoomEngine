@@ -3,6 +3,8 @@ extends PSRandomTeams
 ## GENERADO por tools/battle/transpiler/ts2gd.js desde pokemon-showdown/data/random-battles/gen9resetmons/teams.ts (RandomReset).
 ## No editar a mano: cambiar el transpilador o tools/battle/transpiler/overrides/.
 
+const _CTOR_FIELDS_PSRandomReset = {"randomSets": true}
+
 func _init(a1 = null, a2 = null) -> void:
 	if PSObject._skip_init:
 		return

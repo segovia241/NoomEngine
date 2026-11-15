@@ -130,9 +130,32 @@ func build_entry(table: String, id: String, raw: Dictionary) -> BattleDexEntry:
 			var fid := re.sub(String(forme).to_lower(), "", true)
 			if pokemongo.has(fid):
 				res.pokemon_go_cosmetic[fid] = pokemongo[fid]
+		res.orphan_learnsets = {}
+		for lid in learnsets:
+			if String(lid).begins_with(id) and lid != id and not species_ids().has(lid) and _orphan_owner(lid) == id:
+				res.orphan_learnsets[lid] = learnsets[lid]
 	if res is BattleEventEffect:
 		_fill_pending(res, callbacks.get(table, {}).get(id, []))
 	return res
+
+
+var _species_ids: Dictionary = {}
+
+
+func species_ids() -> Dictionary:
+	if _species_ids.is_empty():
+		for k in load_json("species"):
+			_species_ids[k] = true
+	return _species_ids
+
+
+## Especie dueña de un learnset huérfano: la de id más largo que es prefijo del suyo.
+func _orphan_owner(lid: String) -> String:
+	var best := ""
+	for sid in species_ids():
+		if lid.begins_with(sid) and String(sid).length() > best.length():
+			best = sid
+	return best
 
 
 func save_entry(table: String, id: String, res: Resource) -> void:

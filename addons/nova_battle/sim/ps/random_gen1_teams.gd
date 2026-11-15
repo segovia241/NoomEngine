@@ -4,6 +4,7 @@ extends PSRandomGen2Teams
 ## No editar a mano: cambiar el transpilador o tools/battle/transpiler/overrides/.
 
 var randomData = null
+const _CTOR_FIELDS_PSRandomGen1Teams = {"randomData": true}
 
 func _init(a1 = null, a2 = null) -> void:
 	if PSObject._skip_init:

@@ -25,6 +25,7 @@ var isFromPokemonGo = null
 var pokemonGoSource = null
 var restrictiveMoves = null
 var restrictedMove = null
+const _CTOR_FIELDS_PSPokemonSources = {"dreamWorldMoveCount": true, "isHidden": true, "limitedEggMoves": true, "moveEvoCarryCount": true, "sources": true, "sourcesAfter": true, "sourcesBefore": true}
 
 func _init(sourcesBefore = null, sourcesAfter = null) -> void:
 	if PSObject._skip_init:

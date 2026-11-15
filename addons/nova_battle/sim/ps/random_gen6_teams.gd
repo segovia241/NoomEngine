@@ -3,6 +3,8 @@ extends PSRandomGen7Teams
 ## GENERADO por tools/battle/transpiler/ts2gd.js desde pokemon-showdown/data/random-battles/gen6/teams.ts (RandomGen6Teams).
 ## No editar a mano: cambiar el transpilador o tools/battle/transpiler/overrides/.
 
+const _CTOR_FIELDS_PSRandomGen6Teams = {"cachedStatusMoves": true, "moveEnforcementCheckers": true, "noStab": true, "priorityPokemon": true, "randomOldGenFactorySets": true, "randomSets": true}
+
 func _init(format = null, prng = null) -> void:
 	if PSObject._skip_init:
 		return

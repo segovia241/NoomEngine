@@ -11,6 +11,7 @@ var canMegaEvoX = null
 var canMegaEvoY = null
 var runMegaEvoX = null
 var runMegaEvoY = null
+const _CTOR_FIELDS_PSBattleActions = {"MAX_MOVES": true, "Z_MOVES": true, "battle": true, "dex": true}
 
 func _init(battle = null) -> void:
 	if PSObject._skip_init:

@@ -43,6 +43,7 @@ var spreadModifier = null
 var critModifier = null
 var forceSTAB = null
 var volatileStatus = null
+const _CTOR_FIELDS_PSDataMove = {"accuracy": true, "baseMoveType": true, "basePower": true, "category": true, "critRatio": true, "damage": true, "effectType": true, "flags": true, "forceSTAB": true, "fullname": true, "hasSheerForceBoost": true, "ignoreAbility": true, "ignoreDefensive": true, "ignoreImmunity": true, "ignoreNegativeOffensive": true, "ignoreOffensive": true, "ignorePositiveDefensive": true, "isMax": true, "isZ": true, "noPPBoosts": true, "overrideDefensivePokemon": true, "overrideDefensiveStat": true, "overrideOffensivePokemon": true, "overrideOffensiveStat": true, "pp": true, "priority": true, "secondaries": true, "secondary": true, "selfSwitch": true, "spreadHit": true, "status": true, "target": true, "type": true, "volatileStatus": true, "weather": true}
 
 func _init(data = null) -> void:
 	if PSObject._skip_init:

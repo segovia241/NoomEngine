@@ -38,6 +38,22 @@ learnset_data = {
 "moves": ["crushgrip", "focuspunch", "growl", "rage"]
 }]
 }
+orphan_learnsets = {
+"pokestargiant2": {
+"eventData": [{
+"generation": 5.0,
+"level": 99.0,
+"moves": ["crushgrip", "doubleslap", "teeterdance", "stomp"]
+}]
+},
+"pokestargiantpropo2": {
+"eventData": [{
+"generation": 5.0,
+"level": 99.0,
+"moves": ["crushgrip", "doubleslap", "teeterdance", "stomp"]
+}]
+}
+}
 pending_callbacks = PackedStringArray()
 id = &"pokestargiant"
 name = "Pokestar Giant"

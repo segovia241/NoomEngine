@@ -12,6 +12,7 @@ var isNonstandard = null
 var damageTaken = null
 var HPivs = null
 var HPdvs = null
+const _CTOR_FIELDS_PSTypeInfo = {"HPdvs": true, "HPivs": true, "damageTaken": true, "effectType": true, "exists": true, "gen": true, "id": true, "isNonstandard": true, "name": true}
 
 func _init(data = null) -> void:
 	if PSObject._skip_init:

@@ -9,6 +9,7 @@ var gen = null
 var ruleTable = null
 var minSourceGen = null
 var toID = null
+const _CTOR_FIELDS_PSTeamValidator = {"dex": true, "format": true, "gen": true, "minSourceGen": true, "ruleTable": true, "toID": true}
 
 func _init(format = null, dex = null) -> void:
 	if PSObject._skip_init:

@@ -47,6 +47,8 @@ static func load_base_tables() -> Dictionary:
 					t["Learnsets"][String(res.get_id())] = ls
 				if not sp.pokemon_go.is_empty():
 					t["PokemonGoData"][String(res.get_id())] = sp.pokemon_go.duplicate(true)
+				for lid in sp.orphan_learnsets:
+					t["Learnsets"][String(lid)] = sp.orphan_learnsets[lid].duplicate(true)
 				for fid in sp.pokemon_go_cosmetic:
 					t["PokemonGoData"][String(fid)] = sp.pokemon_go_cosmetic[fid].duplicate(true)
 	_base_tables = t

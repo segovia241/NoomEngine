@@ -5,6 +5,7 @@ extends PSMultiset
 
 var damagingMoves = null
 var basePowerMoves = null
+const _CTOR_FIELDS_PSMoveCounter = {"basePowerMoves": true, "damagingMoves": true}
 
 func _init() -> void:
 	if PSObject._skip_init:

@@ -2012,6 +2012,22 @@ function emitClass(info) {
 		if (parentHas(f.name)) continue;
 		lines.push(`var ${memberName(f.name)} = null`);
 	}
+	// Campos que el constructor asigna (aunque sea a undefined): con useDefineForClassFields
+	// false (como compila Showdown) solo esos existen para `k in obj` (JS.has_key).
+	{
+		const assigned = new Set();
+		for (const f of fields) if (f.init || f.fromParam) assigned.add(memberName(f.name));
+		// Solo las asignaciones que siempre se ejecutan (sentencias de primer nivel); las
+		// condicionales las registra JS.setp en tiempo de ejecución.
+		const visit = (n) => {
+			if (ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsToken) {
+				if (ts.isPropertyAccessExpression(n.left) && n.left.expression.kind === ts.SyntaxKind.ThisKeyword) assigned.add(memberName(n.left.name.text));
+				visit(n.right);
+			}
+		};
+		if (ctor && ctor.body) for (const st of ctor.body.statements) if (ts.isExpressionStatement(st)) visit(st.expression);
+		if (assigned.size) lines.push(`const _CTOR_FIELDS_${info.gdName} = {${[...assigned].sort().map(n => JSON.stringify(n) + ': true').join(', ')}}`);
+	}
 	for (const [name, a] of accessors) {
 		if (parentHas(name)) {
 			// Redefinir el getter de una propiedad heredada: método virtual

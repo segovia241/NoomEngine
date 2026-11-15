@@ -7,6 +7,7 @@ var rating = null
 var suppressWeather = null
 var flags = null
 var condition = null
+const _CTOR_FIELDS_PSAbility = {"effectType": true, "flags": true, "fullname": true, "rating": true, "suppressWeather": true}
 
 func _init(data = null) -> void:
 	if PSObject._skip_init:

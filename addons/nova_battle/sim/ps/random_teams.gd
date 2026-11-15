@@ -28,6 +28,7 @@ var randomDraftFactoryMatchups = null
 var rdfMatchupIndex = null
 var rdfMatchupSide = null
 var random1v1FactorySets = null
+const _CTOR_FIELDS_PSRandomTeams = {"adjustLevel": true, "cachedPool": true, "cachedSpeciesPool": true, "cachedStatusMoves": true, "dex": true, "factoryTier": true, "forceMonotype": true, "forceTeraType": true, "format": true, "gen": true, "maxMoveCount": true, "maxTeamSize": true, "moveEnforcementCheckers": true, "noStab": true, "poolsCacheKey": true, "priorityPokemon": true, "prng": true, "random1v1FactorySets": true, "randomBSSFactorySets": true, "randomDoublesSets": true, "randomDraftFactoryMatchups": true, "randomFactorySets": true, "randomSets": true, "rdfMatchupIndex": true, "rdfMatchupSide": true}
 
 func _init(format = null, prng = null) -> void:
 	if PSObject._skip_init:

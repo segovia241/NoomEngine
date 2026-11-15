@@ -51,6 +51,7 @@ var validateSet = null
 var validateTeam = null
 var section = null
 var column = null
+const _CTOR_FIELDS_PSFormat = {"banlist": true, "baseRuleset": true, "customRules": true, "debug": true, "effectType": true, "gameType": true, "mod": true, "noLog": true, "onBegin": true, "playerCount": true, "rated": true, "restricted": true, "ruleTable": true, "ruleset": true, "unbanlist": true}
 
 func _init(data = null) -> void:
 	if PSObject._skip_init:

@@ -28,6 +28,7 @@ var lastEnemyMove = null
 var lastSelectedMove = null
 var lastSelectedMoveSlot = null
 var lastEnemySelectedMove = null
+const _CTOR_FIELDS_PSSide = {"activeRequest": true, "allySide": true, "avatar": true, "battle": true, "choice": true, "dynamaxUsed": true, "faintedLastTurn": true, "faintedThisTurn": true, "foe": true, "id": true, "lastEnemyMove": true, "lastEnemySelectedMove": true, "lastMove": true, "lastSelectedMove": true, "lastSelectedMoveSlot": true, "n": true, "name": true, "pokemon": true, "pokemonLeft": true, "sideConditions": true, "slotConditions": true, "team": true, "totalFainted": true, "zMoveUsed": true}
 var requestState:
 	get:
 		return _js_get_requestState()

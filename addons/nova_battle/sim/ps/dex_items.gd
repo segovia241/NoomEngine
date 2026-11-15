@@ -6,6 +6,7 @@ extends PSObject
 var dex = null
 var itemCache = null
 var allCache = null
+const _CTOR_FIELDS_PSDexItems = {"allCache": true, "dex": true, "itemCache": true}
 
 func _init(dex = null) -> void:
 	if PSObject._skip_init:

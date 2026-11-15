@@ -6,6 +6,7 @@ extends PSObject
 var dex = null
 var rulesetCache = null
 var formatsListCache = null
+const _CTOR_FIELDS_PSDexFormats = {"dex": true, "formatsListCache": true, "rulesetCache": true}
 
 func _init(dex = null) -> void:
 	if PSObject._skip_init:

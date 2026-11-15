@@ -4,6 +4,7 @@ extends PSRandomTeams
 ## No editar a mano: cambiar el transpilador o tools/battle/transpiler/overrides/.
 
 var randomAFDSets = null
+const _CTOR_FIELDS_PSRandomAFDTeams = {"randomAFDSets": true}
 
 func _init(a1 = null, a2 = null) -> void:
 	if PSObject._skip_init:

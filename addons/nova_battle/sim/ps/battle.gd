@@ -63,6 +63,7 @@ var send = null
 var trunc = null
 var clampIntRange = null
 var toID = null
+const _CTOR_FIELDS_PSBattle = {"FAIL": true, "HIT_SUBSTITUTE": true, "NOT_FAIL": true, "SILENT_FAIL": true, "actions": true, "activeMove": true, "activePerHalf": true, "activePokemon": true, "activeTarget": true, "clampIntRange": true, "debugMode": true, "deserialized": true, "dex": true, "effect": true, "effectOrder": true, "effectState": true, "ended": true, "event": true, "eventDepth": true, "events": true, "faintQueue": true, "field": true, "forceRandomChance": true, "format": true, "formatData": true, "gameType": true, "gen": true, "hints": true, "id": true, "inputLog": true, "lastDamage": true, "lastMove": true, "lastMoveLine": true, "lastSuccessfulMoveThisTurn": true, "log": true, "messageLog": true, "midTurn": true, "prng": true, "prngSeed": true, "queue": true, "quickClawRoll": true, "rated": true, "reportExactHP": true, "reportPercentages": true, "requestState": true, "ruleTable": true, "send": true, "sentEnd": true, "sentLogPos": true, "sentRequests": true, "sides": true, "speedOrder": true, "started": true, "strictChoices": true, "supportCancel": true, "teamGenerator": true, "toID": true, "trunc": true, "turn": true}
 var p1:
 	get:
 		return _js_get_p1()

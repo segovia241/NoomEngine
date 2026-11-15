@@ -19,6 +19,7 @@ var moveEnforcementCheckers = null
 var poolsCacheKey = null
 var cachedPool = null
 var cachedSpeciesPool = null
+const _CTOR_FIELDS_PSRandomBDSPTeams = {"adjustLevel": true, "cachedPool": true, "cachedSpeciesPool": true, "dex": true, "factoryTier": true, "forceMonotype": true, "format": true, "gen": true, "maxMoveCount": true, "maxTeamSize": true, "moveEnforcementCheckers": true, "noStab": true, "poolsCacheKey": true, "priorityPokemon": true, "prng": true, "randomData": true}
 
 func _init(format = null, prng = null) -> void:
 	if PSObject._skip_init:

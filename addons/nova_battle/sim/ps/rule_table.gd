@@ -22,6 +22,7 @@ var defaultLevel = null
 var adjustLevel = null
 var adjustLevelDown = null
 var evLimit = null
+const _CTOR_FIELDS_PSRuleTable = {"checkCanLearn": true, "complexBans": true, "complexTeamBans": true, "onChooseTeam": true, "tagRules": true, "timer": true, "valueRules": true}
 
 func _init() -> void:
 	if PSObject._skip_init:

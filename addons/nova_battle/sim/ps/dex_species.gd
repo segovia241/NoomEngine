@@ -7,6 +7,7 @@ var dex = null
 var speciesCache = null
 var learnsetCache = null
 var allCache = null
+const _CTOR_FIELDS_PSDexSpecies = {"allCache": true, "dex": true, "learnsetCache": true, "speciesCache": true}
 
 func _init(dex = null) -> void:
 	if PSObject._skip_init:

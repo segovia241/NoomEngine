@@ -7,6 +7,7 @@ var dex = null
 var typeCache = null
 var allCache = null
 var namesCache = null
+const _CTOR_FIELDS_PSDexTypes = {"allCache": true, "dex": true, "namesCache": true, "typeCache": true}
 
 func _init(dex = null) -> void:
 	if PSObject._skip_init:

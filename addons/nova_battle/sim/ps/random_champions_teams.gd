@@ -3,6 +3,8 @@ extends PSRandomTeams
 ## GENERADO por tools/battle/transpiler/ts2gd.js desde pokemon-showdown/data/random-battles/champions/teams.ts (RandomChampionsTeams).
 ## No editar a mano: cambiar el transpilador o tools/battle/transpiler/overrides/.
 
+const _CTOR_FIELDS_PSRandomChampionsTeams = {"cachedStatusMoves": true, "moveEnforcementCheckers": true, "noStab": true, "priorityPokemon": true, "randomDoublesSets": true, "randomSets": true}
+
 func _init(format = null, prng = null) -> void:
 	if PSObject._skip_init:
 		return

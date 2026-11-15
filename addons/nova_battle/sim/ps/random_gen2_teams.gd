@@ -3,6 +3,8 @@ extends PSRandomGen3Teams
 ## GENERADO por tools/battle/transpiler/ts2gd.js desde pokemon-showdown/data/random-battles/gen2/teams.ts (RandomGen2Teams).
 ## No editar a mano: cambiar el transpilador o tools/battle/transpiler/overrides/.
 
+const _CTOR_FIELDS_PSRandomGen2Teams = {"moveEnforcementCheckers": true, "noStab": true, "randomSets": true}
+
 func _init(format = null, prng = null) -> void:
 	if PSObject._skip_init:
 		return

@@ -5,6 +5,7 @@ extends PSRandomTeams
 
 var randomCAP1v1Sets = null
 var randomOldGenFactorySets = null
+const _CTOR_FIELDS_PSRandomGen8Teams = {"cachedStatusMoves": true, "moveEnforcementCheckers": true, "noStab": true, "priorityPokemon": true, "randomBSSFactorySets": true, "randomCAP1v1Sets": true, "randomOldGenFactorySets": true, "randomSets": true}
 
 func _init(format = null, prng = null) -> void:
 	if PSObject._skip_init:

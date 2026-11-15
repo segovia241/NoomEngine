@@ -6,6 +6,7 @@ extends PSBattlePlayer
 var move = null
 var mega = null
 var prng = null
+const _CTOR_FIELDS_PSRandomPlayerAI = {"mega": true, "move": true, "prng": true}
 
 func _init(playerStream = null, options = null, debug = null) -> void:
 	if PSObject._skip_init:

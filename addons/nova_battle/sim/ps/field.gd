@@ -10,6 +10,7 @@ var weatherState = null
 var terrain = null
 var terrainState = null
 var pseudoWeather = null
+const _CTOR_FIELDS_PSField = {"battle": true, "id": true, "pseudoWeather": true, "terrain": true, "terrainState": true, "weather": true, "weatherState": true}
 
 func _init(battle = null) -> void:
 	if PSObject._skip_init:

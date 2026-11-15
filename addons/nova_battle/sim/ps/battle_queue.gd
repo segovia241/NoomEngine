@@ -5,6 +5,7 @@ extends PSObject
 
 var battle = null
 var list = null
+const _CTOR_FIELDS_PSBattleQueue = {"battle": true, "list": true}
 
 func _init(battle = null) -> void:
 	if PSObject._skip_init:

@@ -27,6 +27,7 @@ var onEat = null
 var onUse = null
 var onStart = null
 var onEnd = null
+const _CTOR_FIELDS_PSItem = {"effectType": true, "fling": true, "fullname": true, "ignoreKlutz": true, "isBerry": true, "isGem": true, "isPokeball": true, "isPrimalOrb": true, "itemUser": true, "megaStone": true, "onDrive": true, "onMemory": true, "onPlate": true, "zMove": true, "zMoveFrom": true, "zMoveType": true}
 
 func _init(data = null) -> void:
 	if PSObject._skip_init:

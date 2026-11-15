@@ -11,6 +11,7 @@ var onEnd = null
 var onRestart = null
 var onStart = null
 var onBattleStart = null
+const _CTOR_FIELDS_PSCondition = {"effectType": true}
 
 func _init(data = null) -> void:
 	if PSObject._skip_init:

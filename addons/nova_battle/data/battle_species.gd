@@ -63,6 +63,9 @@ extends BattleEventEffect
 @export var pokemon_go: Dictionary = {}
 ## Datos de GO de sus formas cosméticas (id de la forma -> datos), que no tienen resource propio.
 @export var pokemon_go_cosmetic: Dictionary = {}
+## Learnsets de Showdown con un id que empieza por el de esta especie pero sin especie propia
+## (p. ej. pokestargiant2): id -> datos crudos del learnset.
+@export var orphan_learnsets: Dictionary = {}
 
 
 ## Especie de la que salen los datos que esta forma no define: las formas cosméticas

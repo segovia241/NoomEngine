@@ -17,6 +17,7 @@ var noCopy = null
 var affectsFainted = null
 var tags = null
 var sourceEffect = null
+const _CTOR_FIELDS_PSBasicEffect = {"affectsFainted": true, "duration": true, "effectType": true, "exists": true, "fullname": true, "gen": true, "id": true, "isNonstandard": true, "name": true, "noCopy": true, "num": true, "sourceEffect": true}
 
 func _init(data = null) -> void:
 	if PSObject._skip_init:
