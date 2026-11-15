@@ -7,9 +7,9 @@
 script = ExtResource("1_acl7i")
 texture = ExtResource("2_7uiqc")
 frame_size = Vector2i(32, 32)
-frame_map = PackedInt32Array(1, 10, 4, 0, 2, 9, 11, 3, 5)
+frame_map = PackedInt32Array(3, 0, 6, 4, 5, 1, 2, 7, 8)
 east_frame_map = {
-2: 7,
-7: 6,
-8: 8
+2: 9,
+7: 10,
+8: 11
 }

@@ -113,6 +113,7 @@ func _ready() -> void:
 	add_child(map)
 	var p := map.player
 	ok = ok and p != null and map.objects.size() >= 8 and map.permissions != null
+	ok = ok and p.graphics.texture.get_size() == Vector2(96, 128) and p.graphics.frame_size == Vector2i(32, 32)
 	var start := p.current_coords
 	# Gira y anda dos casillas a la izquierda (8 + 32 fotogramas)
 	for i in 40:
@@ -188,7 +189,7 @@ func _ready() -> void:
 			"%s idéntico a Nova (%d archivos; distintos %d, de más %d) %s" % [sources[src][0], want.size(), diff.size(), extra.size(), str(diff.slice(0, 3) + extra.slice(0, 3))])
 
 	for rel in ["addons/nova_rpg/object_event.gd", "addons/nova_rpg/player_avatar.gd", "scenes/maps/map_test.tscn",
-			"data/tilesets/emerald.tres", "data/tilesets/permissions.tres", "graphics/characters/brendan/normal.png"]:
+			"data/tilesets/emerald.tres", "data/tilesets/permissions.tres", "graphics/characters/pokedestiny/test_player_ow.png", "data/characters/player_normal.tres"]:
 		check(FileAccess.file_exists(proj.path_join(rel)), "copiado: " + rel)
 
 	DirAccess.copy_absolute(ProjectSettings.globalize_path("res://tests/fixtures/battles/doubles_001.json"), proj.path_join("fixture.json"))

@@ -73,8 +73,21 @@ Un objeto que está a mitad de paso ocupa **dos casillas**, la de destino y la q
 `RpgObjectGraphics` acepta dos formatos:
 - **Tiras de pokeemerald** (Brendan): `frame_map` traduce las imágenes de la animación a
   fotogramas de la hoja.
-- **Hojas 3×4 de PokeDestiny o RPG Maker**: `RpgObjectGraphics.from_rpg_maker_sheet(textura)`.
-  Para mirar al este usa la fila «derecha» en vez de voltear.
+- **Hojas 3×4 de Nova/PokeDestiny** (96×128, fotogramas de 32×32), con este orden de
+  izquierda a derecha y de arriba abajo:
+
+  | | 0 (quieto) | 1 (paso) | 2 (paso) |
+  |---|---|---|---|
+  | fila 0 | walk_up_0 | walk_up_1 | walk_up_2 |
+  | fila 1 | walk_down_0 | walk_down_1 | walk_down_2 |
+  | fila 2 | walk_left_0 | walk_left_1 | walk_left_2 |
+  | fila 3 | walk_right_0 | walk_right_1 | walk_right_2 |
+
+  `RpgObjectGraphics.from_sheet_3x4(textura)` la convierte para los NPC, y
+  `from_sheet_3x4(textura, true)` para el jugador: al correr usa los mismos fotogramas.
+  Para mirar al este usa la fila de la derecha en vez de voltear la izquierda.
+  El jugador a pie usa `test_player_ow` de PokeDestiny; para la bici, el surf y la pose de
+  movimiento no hay hojas en PokeDestiny, así que esos estados usan los gráficos de Brendan.
 
 ## El editor de layouts: modo Collision
 En la pestaña de layouts de Nova, el botón **Collision** activa el modo colisión:

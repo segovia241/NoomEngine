@@ -40,6 +40,7 @@ func _ready() -> void:
 	test_surf()
 	test_interaction()
 	test_anim_alternation()
+	test_sheet_3x4()
 	print("\n%d comprobaciones" % checks)
 	print("RESULTADO: %s (%d fallos)" % ["PASA" if failures == 0 else "FALLA", failures])
 	get_tree().quit(1 if failures > 0 else 0)
@@ -527,3 +528,21 @@ func test_anim_alternation() -> void:
 		"primer paso: imagen 4 y luego quieto: %s" % [frames.slice(0, 16)])
 	check(frames.slice(16, 24) == [3, 3, 3, 3, 3, 3, 3, 3], "segundo paso: el otro pie (imagen 3): %s" % [frames.slice(16, 24)])
 	finish(map)
+
+
+func test_sheet_3x4() -> void:
+	print("hoja 3x4 (96x128)")
+	var tex := ImageTexture.create_from_image(Image.create(96, 128, false, Image.FORMAT_RGBA8))
+	var g := RpgObjectGraphics.from_sheet_3x4(tex, true)
+	check(g.frame_size == Vector2i(32, 32), "fotogramas de 32x32")
+	# Filas: arriba (0-2), abajo (3-5), izquierda (6-8), derecha (9-11); columna 0 quieto
+	var expect := {0: 3, 1: 0, 2: 6, 3: 4, 4: 5, 5: 1, 6: 2, 7: 7, 8: 8}
+	for image in expect:
+		var f: int = expect[image]
+		var r: Array = g.frame_region(image, false)
+		check(r[0] == Rect2((f % 3) * 32, (f / 3) * 32, 32, 32) and not r[1], "imagen %d -> fotograma %d" % [image, f])
+	var east: Array = g.frame_region(2, true)
+	check(east[0] == Rect2(0, 96, 32, 32) and not east[1], "mirar al este: walk_right_0 sin voltear")
+	var run: Array = g.frame_region(12, false)
+	check(run[0] == Rect2(32, 32, 32, 32), "correr al sur reutiliza walk_down_1")
+	check(g.anim_table == RpgObjectGraphics.AnimTable.BRENDAN_MAY_NORMAL, "jugador: tabla con correr")

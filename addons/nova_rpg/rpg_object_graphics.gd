@@ -8,9 +8,9 @@ extends Resource
 ## `frame_map` traduce cada imagen de la tabla de animación al fotograma de la hoja
 ## (vacío = identidad), como `sPicTable_*` con `overworld_frame(..., n)`.
 ##
-## Hojas 3×4 estilo PokeDestiny/RPG Maker (32×32: filas abajo, izquierda, derecha, arriba;
-## columnas paso, quieto, paso): `from_rpg_maker_sheet()` crea el `frame_map` equivalente al de
-## pokeemerald y usa la fila "derecha" en lugar de voltear la izquierda (`east_frame_map`).
+## Hojas 3×4 de personaje de Nova/PokeDestiny (96×128: filas arriba, abajo, izquierda,
+## derecha; columna 0 quieto, 1 y 2 pasos): `from_sheet_3x4()` crea el `frame_map` equivalente al
+## de pokeemerald y usa la fila "derecha" en lugar de voltear la izquierda (`east_frame_map`).
 
 enum AnimTable { INANIMATE, STANDARD, BRENDAN_MAY_NORMAL, ACRO_BIKE, SURFING, FIELD_MOVE }
 enum ShadowSize { S, M, L, XL }
@@ -56,22 +56,35 @@ func frame_region(image: int, h_flip: bool) -> Array:
 	return [Rect2(pos, frame_size), flip]
 
 
-## Crea el gráfico de una hoja 3×4 (PokeDestiny / RPG Maker) con las animaciones estándar.
-static func from_rpg_maker_sheet(sheet: Texture2D) -> RpgObjectGraphics:
+## Hoja 3×4 de personaje de Nova / PokeDestiny (96×128, fotogramas de 32×32), de izquierda a
+## derecha y de arriba abajo:
+##   0 walk_up_0     1 walk_up_1     2 walk_up_2
+##   3 walk_down_0   4 walk_down_1   5 walk_down_2
+##   6 walk_left_0   7 walk_left_1   8 walk_left_2
+##   9 walk_right_0 10 walk_right_1 11 walk_right_2
+## (el _0 de cada fila es la pose quieta; _1 y _2, los dos pasos). `for_player` usa la tabla de
+## animaciones del jugador de pokeemerald (con correr), que reutiliza los fotogramas de andar.
+static func from_sheet_3x4(sheet: Texture2D, for_player: bool = false) -> RpgObjectGraphics:
 	var g := RpgObjectGraphics.new()
 	g.texture = sheet
 	g.frame_size = Vector2i(int(sheet.get_width()) / 3, int(sheet.get_height()) / 4)
-	g.anim_table = AnimTable.STANDARD
-	g.frame_map = rpg_maker_frame_map()
-	g.east_frame_map = rpg_maker_east_frame_map()
+	g.anim_table = AnimTable.BRENDAN_MAY_NORMAL if for_player else AnimTable.STANDARD
+	g.frame_map = sheet_3x4_frame_map(for_player)
+	g.east_frame_map = sheet_3x4_east_frame_map(for_player)
 	return g
 
 
-## Imágenes estándar de pokeemerald (0 S, 1 N, 2 O, 3-4 andar S, 5-6 andar N, 7-8 andar O)
-## sobre una hoja 3 columnas × 4 filas (abajo, izquierda, derecha, arriba).
-static func rpg_maker_frame_map() -> PackedInt32Array:
-	return PackedInt32Array([1, 10, 4, 0, 2, 9, 11, 3, 5])
+## Imágenes de pokeemerald -> fotograma de la hoja 3×4:
+##   0 mira S, 1 mira N, 2 mira O, 3-4 anda S, 5-6 anda N, 7-8 anda O
+##   (jugador, correr) 9 S, 10 N, 11 O, 12-13 corre S, 14-15 N, 16-17 O
+static func sheet_3x4_frame_map(for_player: bool = false) -> PackedInt32Array:
+	var walk := [3, 0, 6, 4, 5, 1, 2, 7, 8]
+	return PackedInt32Array(walk + walk if for_player else walk)
 
 
-static func rpg_maker_east_frame_map() -> Dictionary:
-	return {2: 7, 7: 6, 8: 8}
+## El este no se voltea: usa la fila de la derecha.
+static func sheet_3x4_east_frame_map(for_player: bool = false) -> Dictionary:
+	var d := {2: 9, 7: 10, 8: 11}
+	if for_player:
+		d.merge({11: 9, 16: 10, 17: 11})
+	return d

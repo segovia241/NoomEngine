@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RpgObjectGraphics" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/rpg_object_graphics.gd" id="1_2mmjj"]
+[ext_resource type="Texture2D" path="res://graphics/characters/pokedestiny/test_player_ow.png" id="2_d23mc"]
+
+[resource]
+script = ExtResource("1_2mmjj")
+texture = ExtResource("2_d23mc")
+frame_size = Vector2i(32, 32)
+frame_map = PackedInt32Array(3, 0, 6, 4, 5, 1, 2, 7, 8, 3, 0, 6, 4, 5, 1, 2, 7, 8)
+east_frame_map = {
+2: 9,
+7: 10,
+8: 11,
+11: 9,
+16: 10,
+17: 11
+}
+anim_table = 2

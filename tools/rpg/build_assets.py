@@ -55,7 +55,6 @@ def load_pal(path):
 
 # --- Personajes de pokeemerald (Brendan)
 B = os.path.join(PE, 'graphics/object_events/pics/people/brendan')
-hconcat([os.path.join(B, 'walking.png'), os.path.join(B, 'running.png')], 'characters/brendan/normal.png')
 for name in ('mach_bike', 'acro_bike', 'surfing', 'field_move'):
     convert(os.path.join(B, name + '.png'), 'characters/brendan/%s.png' % name)
 

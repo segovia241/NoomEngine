@@ -116,14 +116,16 @@ func _graphics(path: String, sheet: String, frame: Vector2i, table: int, frame_m
 func _make_characters() -> void:
 	var A := RpgObjectGraphics.AnimTable
 	var base := "res://graphics/characters/brendan/"
-	_graphics("res://data/characters/brendan_normal.tres", base + "normal.png", Vector2i(16, 32), A.BRENDAN_MAY_NORMAL)
+	# Jugador a pie: la hoja 3×4 de PokeDestiny (las bicis, el surf y la pose son de Brendan)
+	var player := RpgObjectGraphics.from_sheet_3x4(load("res://graphics/characters/pokedestiny/test_player_ow.png"), true)
+	_save(player, "res://data/characters/player_normal.tres")
 	_graphics("res://data/characters/brendan_mach_bike.tres", base + "mach_bike.png", Vector2i(32, 32), A.STANDARD)
 	_graphics("res://data/characters/brendan_acro_bike.tres", base + "acro_bike.png", Vector2i(32, 32), A.ACRO_BIKE)
 	_graphics("res://data/characters/brendan_surfing.tres", base + "surfing.png", Vector2i(32, 32), A.SURFING,
 		[0, 2, 4, 0, 0, 2, 2, 4, 4, 1, 3, 5])
 	_graphics("res://data/characters/brendan_field_move.tres", base + "field_move.png", Vector2i(32, 32), A.FIELD_MOVE)
 	for n in ["test_player_ow", "test_player_ow_b"]:
-		var g := RpgObjectGraphics.from_rpg_maker_sheet(load("res://graphics/characters/pokedestiny/%s.png" % n))
+		var g := RpgObjectGraphics.from_sheet_3x4(load("res://graphics/characters/pokedestiny/%s.png" % n))
 		g.shadow_size = RpgObjectGraphics.ShadowSize.M
 		_save(g, "res://data/characters/pokedestiny_%s.tres" % n.trim_prefix("test_"))
 
@@ -201,7 +203,7 @@ func _make_scene(ts: TileSet, perm_ts: TileSet) -> void:
 	var brendan := "res://data/characters/brendan_"
 	var player := PlayerAvatar.new()
 	player.name = "Player"
-	player.graphics = load(brendan + "normal.tres")
+	player.graphics = load("res://data/characters/player_normal.tres")
 	player.graphics_mach_bike = load(brendan + "mach_bike.tres")
 	player.graphics_acro_bike = load(brendan + "acro_bike.tres")
 	player.graphics_surfing = load(brendan + "surfing.tres")
