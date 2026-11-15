@@ -45,6 +45,10 @@ static func load_base_tables() -> Dictionary:
 							plain[String(mv)] = Array(sp.learnset[mv])
 						ls["learnset"] = plain
 					t["Learnsets"][String(res.get_id())] = ls
+				if not sp.pokemon_go.is_empty():
+					t["PokemonGoData"][String(res.get_id())] = sp.pokemon_go.duplicate(true)
+				for fid in sp.pokemon_go_cosmetic:
+					t["PokemonGoData"][String(fid)] = sp.pokemon_go_cosmetic[fid].duplicate(true)
 	_base_tables = t
 	return t.duplicate()
 
@@ -57,8 +61,6 @@ static func base_table(data_type: String) -> Variant:
 			return PSRulesets.Rulesets
 		"Scripts":
 			return {"gen": 9}
-		"PokemonGoData":
-			return {}
 	var t := load_base_tables()
 	return t.get(data_type)
 

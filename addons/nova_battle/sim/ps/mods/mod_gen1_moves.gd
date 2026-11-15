@@ -441,7 +441,7 @@ static func _substitute_onTryHit_40(battle, target = null, source = null, move =
 		if JS.truthy(uncappedDamage):
 			battle.actions.applyRecoilDamage(uncappedDamage, move, source)
 		if JS.truthy(JS.getp(move, "drain")):
-			var amount = JS.call_fn(battle.clampIntRange, battle, [JS.floor_(JS.div((uncappedDamage * JS.getp(JS.getp(move, "drain"), 0)), JS.getp(JS.getp(move, "drain"), 1))), 1])
+			var amount = JS.call_fn(battle.clampIntRange, battle, [JS.floor_(JS.div((uncappedDamage * JS.to_num(JS.getp(JS.getp(move, "drain"), 0))), JS.getp(JS.getp(move, "drain"), 1))), 1])
 			battle.lastDamage = amount
 			battle.heal(amount, source, target, "drain")
 		if JS.seq((null if JS.nullish(JS.getp(move, "secondary")) else JS.getp(JS.getp(move, "secondary"), "volatileStatus")), "confusion"):

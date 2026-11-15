@@ -2,10 +2,43 @@ class_name PSModsRegistry
 extends RefCounted
 ## GENERADO por ts2gd.js: tablas de datos de cada mod de Showdown portado.
 
-const MODS: Array = ["gen1", "gen2", "gen3", "gen4", "gen5", "gen6", "gen7", "gen8"]
+const MODS: Array = ["afd", "biomechmons", "champions", "championsregmb", "chatbats", "fullpotential", "gen1", "gen1jpn", "gen1stadium", "gen2", "gen2stadium2", "gen3", "gen3colosseum", "gen3frlg", "gen3rs", "gen4", "gen4pt", "gen5", "gen5bw1", "gen6", "gen6xy", "gen7", "gen7letsgo", "gen7sm", "gen8", "gen8bdsp", "gen8dlc1", "gen8legends", "gen9dlc1", "gen9legends", "gen9mnmlimitedsupply", "gen9predlc", "gen9randomtandem", "gen9resetmons", "gen9ssb", "linked", "mixandmega", "monkeyspaw", "partnersincrime", "passiveaggressive", "pokebilities", "pokemoves", "randomroulette", "sharedpower", "sharingiscaring", "teraoverride", "thecardgame", "trademarked"]
 
 static func table(mod: String, data_type: String) -> Variant:
 	match [mod, data_type]:
+		["afd", "Abilities"]: return PSModAfdAbilities.Abilities
+		["afd", "Conditions"]: return PSModAfdConditions.Conditions
+		["afd", "Items"]: return PSModAfdItems.Items
+		["afd", "Moves"]: return PSModAfdMoves.Moves
+		["afd", "Pokedex"]: return PSModAfdPokedex.Pokedex
+		["afd", "TypeChart"]: return PSModAfdTypeChart.TypeChart
+		["afd", "Scripts"]: return PSModAfdScripts.Scripts
+		["biomechmons", "Abilities"]: return PSModBiomechmonsAbilities.Abilities
+		["biomechmons", "Conditions"]: return PSModBiomechmonsConditions.Conditions
+		["biomechmons", "Items"]: return PSModBiomechmonsItems.Items
+		["biomechmons", "Moves"]: return PSModBiomechmonsMoves.Moves
+		["biomechmons", "Scripts"]: return PSModBiomechmonsScripts.Scripts
+		["champions", "Abilities"]: return PSModChampionsAbilities.Abilities
+		["champions", "Conditions"]: return PSModChampionsConditions.Conditions
+		["champions", "Items"]: return PSModChampionsItems.Items
+		["champions", "Moves"]: return PSModChampionsMoves.Moves
+		["champions", "FormatsData"]: return PSModChampionsFormatsData.FormatsData
+		["champions", "Rulesets"]: return PSModChampionsRulesets.Rulesets
+		["champions", "Scripts"]: return PSModChampionsScripts.Scripts
+		["champions", "Learnsets"]: return PSModChampionsLearnsets.Learnsets
+		["championsregmb", "Items"]: return PSModChampionsregmbItems.Items
+		["championsregmb", "Moves"]: return PSModChampionsregmbMoves.Moves
+		["championsregmb", "FormatsData"]: return PSModChampionsregmbFormatsData.FormatsData
+		["championsregmb", "Scripts"]: return PSModChampionsregmbScripts.Scripts
+		["championsregmb", "Learnsets"]: return PSModChampionsregmbLearnsets.Learnsets
+		["chatbats", "Abilities"]: return PSModChatbatsAbilities.Abilities
+		["chatbats", "Conditions"]: return PSModChatbatsConditions.Conditions
+		["chatbats", "Items"]: return PSModChatbatsItems.Items
+		["chatbats", "Moves"]: return PSModChatbatsMoves.Moves
+		["chatbats", "Pokedex"]: return PSModChatbatsPokedex.Pokedex
+		["chatbats", "Scripts"]: return PSModChatbatsScripts.Scripts
+		["fullpotential", "Abilities"]: return PSModFullpotentialAbilities.Abilities
+		["fullpotential", "Scripts"]: return PSModFullpotentialScripts.Scripts
 		["gen1", "Conditions"]: return PSModGen1Conditions.Conditions
 		["gen1", "Moves"]: return PSModGen1Moves.Moves
 		["gen1", "Pokedex"]: return PSModGen1Pokedex.Pokedex
@@ -13,6 +46,15 @@ static func table(mod: String, data_type: String) -> Variant:
 		["gen1", "TypeChart"]: return PSModGen1TypeChart.TypeChart
 		["gen1", "Rulesets"]: return PSModGen1Rulesets.Rulesets
 		["gen1", "Scripts"]: return PSModGen1Scripts.Scripts
+		["gen1jpn", "Conditions"]: return PSModGen1jpnConditions.Conditions
+		["gen1jpn", "Moves"]: return PSModGen1jpnMoves.Moves
+		["gen1jpn", "Rulesets"]: return PSModGen1jpnRulesets.Rulesets
+		["gen1jpn", "Scripts"]: return PSModGen1jpnScripts.Scripts
+		["gen1stadium", "Conditions"]: return PSModGen1stadiumConditions.Conditions
+		["gen1stadium", "Moves"]: return PSModGen1stadiumMoves.Moves
+		["gen1stadium", "FormatsData"]: return PSModGen1stadiumFormatsData.FormatsData
+		["gen1stadium", "Rulesets"]: return PSModGen1stadiumRulesets.Rulesets
+		["gen1stadium", "Scripts"]: return PSModGen1stadiumScripts.Scripts
 		["gen2", "Conditions"]: return PSModGen2Conditions.Conditions
 		["gen2", "Items"]: return PSModGen2Items.Items
 		["gen2", "Moves"]: return PSModGen2Moves.Moves
@@ -21,6 +63,12 @@ static func table(mod: String, data_type: String) -> Variant:
 		["gen2", "TypeChart"]: return PSModGen2TypeChart.TypeChart
 		["gen2", "Rulesets"]: return PSModGen2Rulesets.Rulesets
 		["gen2", "Scripts"]: return PSModGen2Scripts.Scripts
+		["gen2", "Learnsets"]: return PSModGen2Learnsets.Learnsets
+		["gen2stadium2", "Conditions"]: return PSModGen2stadium2Conditions.Conditions
+		["gen2stadium2", "Items"]: return PSModGen2stadium2Items.Items
+		["gen2stadium2", "Moves"]: return PSModGen2stadium2Moves.Moves
+		["gen2stadium2", "Rulesets"]: return PSModGen2stadium2Rulesets.Rulesets
+		["gen2stadium2", "Scripts"]: return PSModGen2stadium2Scripts.Scripts
 		["gen3", "Abilities"]: return PSModGen3Abilities.Abilities
 		["gen3", "Conditions"]: return PSModGen3Conditions.Conditions
 		["gen3", "Items"]: return PSModGen3Items.Items
@@ -28,6 +76,20 @@ static func table(mod: String, data_type: String) -> Variant:
 		["gen3", "FormatsData"]: return PSModGen3FormatsData.FormatsData
 		["gen3", "Rulesets"]: return PSModGen3Rulesets.Rulesets
 		["gen3", "Scripts"]: return PSModGen3Scripts.Scripts
+		["gen3colosseum", "Moves"]: return PSModGen3colosseumMoves.Moves
+		["gen3colosseum", "Scripts"]: return PSModGen3colosseumScripts.Scripts
+		["gen3frlg", "Abilities"]: return PSModGen3frlgAbilities.Abilities
+		["gen3frlg", "Items"]: return PSModGen3frlgItems.Items
+		["gen3frlg", "FormatsData"]: return PSModGen3frlgFormatsData.FormatsData
+		["gen3frlg", "Rulesets"]: return PSModGen3frlgRulesets.Rulesets
+		["gen3frlg", "Scripts"]: return PSModGen3frlgScripts.Scripts
+		["gen3frlg", "Learnsets"]: return PSModGen3frlgLearnsets.Learnsets
+		["gen3rs", "Abilities"]: return PSModGen3rsAbilities.Abilities
+		["gen3rs", "Items"]: return PSModGen3rsItems.Items
+		["gen3rs", "FormatsData"]: return PSModGen3rsFormatsData.FormatsData
+		["gen3rs", "Rulesets"]: return PSModGen3rsRulesets.Rulesets
+		["gen3rs", "Scripts"]: return PSModGen3rsScripts.Scripts
+		["gen3rs", "Learnsets"]: return PSModGen3rsLearnsets.Learnsets
 		["gen4", "Abilities"]: return PSModGen4Abilities.Abilities
 		["gen4", "Conditions"]: return PSModGen4Conditions.Conditions
 		["gen4", "Items"]: return PSModGen4Items.Items
@@ -36,6 +98,9 @@ static func table(mod: String, data_type: String) -> Variant:
 		["gen4", "FormatsData"]: return PSModGen4FormatsData.FormatsData
 		["gen4", "Rulesets"]: return PSModGen4Rulesets.Rulesets
 		["gen4", "Scripts"]: return PSModGen4Scripts.Scripts
+		["gen4pt", "FormatsData"]: return PSModGen4ptFormatsData.FormatsData
+		["gen4pt", "Scripts"]: return PSModGen4ptScripts.Scripts
+		["gen4pt", "Learnsets"]: return PSModGen4ptLearnsets.Learnsets
 		["gen5", "Abilities"]: return PSModGen5Abilities.Abilities
 		["gen5", "Conditions"]: return PSModGen5Conditions.Conditions
 		["gen5", "Items"]: return PSModGen5Items.Items
@@ -45,6 +110,11 @@ static func table(mod: String, data_type: String) -> Variant:
 		["gen5", "TypeChart"]: return PSModGen5TypeChart.TypeChart
 		["gen5", "Rulesets"]: return PSModGen5Rulesets.Rulesets
 		["gen5", "Scripts"]: return PSModGen5Scripts.Scripts
+		["gen5bw1", "Items"]: return PSModGen5bw1Items.Items
+		["gen5bw1", "Pokedex"]: return PSModGen5bw1Pokedex.Pokedex
+		["gen5bw1", "FormatsData"]: return PSModGen5bw1FormatsData.FormatsData
+		["gen5bw1", "Scripts"]: return PSModGen5bw1Scripts.Scripts
+		["gen5bw1", "Learnsets"]: return PSModGen5bw1Learnsets.Learnsets
 		["gen6", "Abilities"]: return PSModGen6Abilities.Abilities
 		["gen6", "Conditions"]: return PSModGen6Conditions.Conditions
 		["gen6", "Items"]: return PSModGen6Items.Items
@@ -53,6 +123,13 @@ static func table(mod: String, data_type: String) -> Variant:
 		["gen6", "FormatsData"]: return PSModGen6FormatsData.FormatsData
 		["gen6", "TypeChart"]: return PSModGen6TypeChart.TypeChart
 		["gen6", "Scripts"]: return PSModGen6Scripts.Scripts
+		["gen6", "Learnsets"]: return PSModGen6Learnsets.Learnsets
+		["gen6xy", "Items"]: return PSModGen6xyItems.Items
+		["gen6xy", "Moves"]: return PSModGen6xyMoves.Moves
+		["gen6xy", "Pokedex"]: return PSModGen6xyPokedex.Pokedex
+		["gen6xy", "FormatsData"]: return PSModGen6xyFormatsData.FormatsData
+		["gen6xy", "Scripts"]: return PSModGen6xyScripts.Scripts
+		["gen6xy", "Learnsets"]: return PSModGen6xyLearnsets.Learnsets
 		["gen7", "Abilities"]: return PSModGen7Abilities.Abilities
 		["gen7", "Items"]: return PSModGen7Items.Items
 		["gen7", "Moves"]: return PSModGen7Moves.Moves
@@ -60,6 +137,18 @@ static func table(mod: String, data_type: String) -> Variant:
 		["gen7", "FormatsData"]: return PSModGen7FormatsData.FormatsData
 		["gen7", "Rulesets"]: return PSModGen7Rulesets.Rulesets
 		["gen7", "Scripts"]: return PSModGen7Scripts.Scripts
+		["gen7letsgo", "Moves"]: return PSModGen7letsgoMoves.Moves
+		["gen7letsgo", "Pokedex"]: return PSModGen7letsgoPokedex.Pokedex
+		["gen7letsgo", "FormatsData"]: return PSModGen7letsgoFormatsData.FormatsData
+		["gen7letsgo", "Rulesets"]: return PSModGen7letsgoRulesets.Rulesets
+		["gen7letsgo", "Scripts"]: return PSModGen7letsgoScripts.Scripts
+		["gen7letsgo", "Learnsets"]: return PSModGen7letsgoLearnsets.Learnsets
+		["gen7sm", "Items"]: return PSModGen7smItems.Items
+		["gen7sm", "Moves"]: return PSModGen7smMoves.Moves
+		["gen7sm", "Pokedex"]: return PSModGen7smPokedex.Pokedex
+		["gen7sm", "FormatsData"]: return PSModGen7smFormatsData.FormatsData
+		["gen7sm", "Scripts"]: return PSModGen7smScripts.Scripts
+		["gen7sm", "Learnsets"]: return PSModGen7smLearnsets.Learnsets
 		["gen8", "Abilities"]: return PSModGen8Abilities.Abilities
 		["gen8", "Items"]: return PSModGen8Items.Items
 		["gen8", "Moves"]: return PSModGen8Moves.Moves
@@ -68,4 +157,101 @@ static func table(mod: String, data_type: String) -> Variant:
 		["gen8", "TypeChart"]: return PSModGen8TypeChart.TypeChart
 		["gen8", "Rulesets"]: return PSModGen8Rulesets.Rulesets
 		["gen8", "Scripts"]: return PSModGen8Scripts.Scripts
+		["gen8", "Learnsets"]: return PSModGen8Learnsets.Learnsets
+		["gen8bdsp", "Abilities"]: return PSModGen8bdspAbilities.Abilities
+		["gen8bdsp", "Items"]: return PSModGen8bdspItems.Items
+		["gen8bdsp", "Moves"]: return PSModGen8bdspMoves.Moves
+		["gen8bdsp", "Pokedex"]: return PSModGen8bdspPokedex.Pokedex
+		["gen8bdsp", "FormatsData"]: return PSModGen8bdspFormatsData.FormatsData
+		["gen8bdsp", "Scripts"]: return PSModGen8bdspScripts.Scripts
+		["gen8bdsp", "Learnsets"]: return PSModGen8bdspLearnsets.Learnsets
+		["gen8dlc1", "Abilities"]: return PSModGen8dlc1Abilities.Abilities
+		["gen8dlc1", "Items"]: return PSModGen8dlc1Items.Items
+		["gen8dlc1", "Moves"]: return PSModGen8dlc1Moves.Moves
+		["gen8dlc1", "Pokedex"]: return PSModGen8dlc1Pokedex.Pokedex
+		["gen8dlc1", "FormatsData"]: return PSModGen8dlc1FormatsData.FormatsData
+		["gen8dlc1", "Rulesets"]: return PSModGen8dlc1Rulesets.Rulesets
+		["gen8dlc1", "Scripts"]: return PSModGen8dlc1Scripts.Scripts
+		["gen8dlc1", "Learnsets"]: return PSModGen8dlc1Learnsets.Learnsets
+		["gen8legends", "Pokedex"]: return PSModGen8legendsPokedex.Pokedex
+		["gen8legends", "FormatsData"]: return PSModGen8legendsFormatsData.FormatsData
+		["gen8legends", "Scripts"]: return PSModGen8legendsScripts.Scripts
+		["gen8legends", "Learnsets"]: return PSModGen8legendsLearnsets.Learnsets
+		["gen9dlc1", "Abilities"]: return PSModGen9dlc1Abilities.Abilities
+		["gen9dlc1", "Items"]: return PSModGen9dlc1Items.Items
+		["gen9dlc1", "Moves"]: return PSModGen9dlc1Moves.Moves
+		["gen9dlc1", "Pokedex"]: return PSModGen9dlc1Pokedex.Pokedex
+		["gen9dlc1", "FormatsData"]: return PSModGen9dlc1FormatsData.FormatsData
+		["gen9dlc1", "TypeChart"]: return PSModGen9dlc1TypeChart.TypeChart
+		["gen9dlc1", "Scripts"]: return PSModGen9dlc1Scripts.Scripts
+		["gen9dlc1", "Learnsets"]: return PSModGen9dlc1Learnsets.Learnsets
+		["gen9legends", "Pokedex"]: return PSModGen9legendsPokedex.Pokedex
+		["gen9legends", "FormatsData"]: return PSModGen9legendsFormatsData.FormatsData
+		["gen9legends", "Scripts"]: return PSModGen9legendsScripts.Scripts
+		["gen9legends", "Learnsets"]: return PSModGen9legendsLearnsets.Learnsets
+		["gen9mnmlimitedsupply", "Abilities"]: return PSModGen9mnmlimitedsupplyAbilities.Abilities
+		["gen9mnmlimitedsupply", "Moves"]: return PSModGen9mnmlimitedsupplyMoves.Moves
+		["gen9mnmlimitedsupply", "Pokedex"]: return PSModGen9mnmlimitedsupplyPokedex.Pokedex
+		["gen9mnmlimitedsupply", "Scripts"]: return PSModGen9mnmlimitedsupplyScripts.Scripts
+		["gen9predlc", "Abilities"]: return PSModGen9predlcAbilities.Abilities
+		["gen9predlc", "Items"]: return PSModGen9predlcItems.Items
+		["gen9predlc", "Moves"]: return PSModGen9predlcMoves.Moves
+		["gen9predlc", "Pokedex"]: return PSModGen9predlcPokedex.Pokedex
+		["gen9predlc", "FormatsData"]: return PSModGen9predlcFormatsData.FormatsData
+		["gen9predlc", "Scripts"]: return PSModGen9predlcScripts.Scripts
+		["gen9predlc", "Learnsets"]: return PSModGen9predlcLearnsets.Learnsets
+		["gen9randomtandem", "Scripts"]: return PSModGen9randomtandemScripts.Scripts
+		["gen9resetmons", "Pokedex"]: return PSModGen9resetmonsPokedex.Pokedex
+		["gen9resetmons", "Learnsets"]: return PSModGen9resetmonsLearnsets.Learnsets
+		["gen9ssb", "Abilities"]: return PSModGen9ssbAbilities.Abilities
+		["gen9ssb", "Conditions"]: return PSModGen9ssbConditions.Conditions
+		["gen9ssb", "Items"]: return PSModGen9ssbItems.Items
+		["gen9ssb", "Moves"]: return PSModGen9ssbMoves.Moves
+		["gen9ssb", "Pokedex"]: return PSModGen9ssbPokedex.Pokedex
+		["gen9ssb", "TypeChart"]: return PSModGen9ssbTypeChart.TypeChart
+		["gen9ssb", "Rulesets"]: return PSModGen9ssbRulesets.Rulesets
+		["gen9ssb", "Scripts"]: return PSModGen9ssbScripts.Scripts
+		["linked", "Conditions"]: return PSModLinkedConditions.Conditions
+		["linked", "Moves"]: return PSModLinkedMoves.Moves
+		["linked", "Scripts"]: return PSModLinkedScripts.Scripts
+		["mixandmega", "Items"]: return PSModMixandmegaItems.Items
+		["mixandmega", "Scripts"]: return PSModMixandmegaScripts.Scripts
+		["monkeyspaw", "Abilities"]: return PSModMonkeyspawAbilities.Abilities
+		["monkeyspaw", "Conditions"]: return PSModMonkeyspawConditions.Conditions
+		["monkeyspaw", "Scripts"]: return PSModMonkeyspawScripts.Scripts
+		["partnersincrime", "Abilities"]: return PSModPartnersincrimeAbilities.Abilities
+		["partnersincrime", "Items"]: return PSModPartnersincrimeItems.Items
+		["partnersincrime", "Moves"]: return PSModPartnersincrimeMoves.Moves
+		["partnersincrime", "Scripts"]: return PSModPartnersincrimeScripts.Scripts
+		["passiveaggressive", "Abilities"]: return PSModPassiveaggressiveAbilities.Abilities
+		["passiveaggressive", "Conditions"]: return PSModPassiveaggressiveConditions.Conditions
+		["passiveaggressive", "Items"]: return PSModPassiveaggressiveItems.Items
+		["passiveaggressive", "Moves"]: return PSModPassiveaggressiveMoves.Moves
+		["passiveaggressive", "Scripts"]: return PSModPassiveaggressiveScripts.Scripts
+		["pokebilities", "Abilities"]: return PSModPokebilitiesAbilities.Abilities
+		["pokebilities", "Moves"]: return PSModPokebilitiesMoves.Moves
+		["pokebilities", "Scripts"]: return PSModPokebilitiesScripts.Scripts
+		["pokemoves", "Abilities"]: return PSModPokemovesAbilities.Abilities
+		["pokemoves", "Moves"]: return PSModPokemovesMoves.Moves
+		["pokemoves", "Scripts"]: return PSModPokemovesScripts.Scripts
+		["randomroulette", "Scripts"]: return PSModRandomrouletteScripts.Scripts
+		["sharedpower", "Abilities"]: return PSModSharedpowerAbilities.Abilities
+		["sharedpower", "Moves"]: return PSModSharedpowerMoves.Moves
+		["sharedpower", "Scripts"]: return PSModSharedpowerScripts.Scripts
+		["sharingiscaring", "Conditions"]: return PSModSharingiscaringConditions.Conditions
+		["sharingiscaring", "Items"]: return PSModSharingiscaringItems.Items
+		["sharingiscaring", "Moves"]: return PSModSharingiscaringMoves.Moves
+		["sharingiscaring", "Scripts"]: return PSModSharingiscaringScripts.Scripts
+		["teraoverride", "Abilities"]: return PSModTeraoverrideAbilities.Abilities
+		["teraoverride", "Conditions"]: return PSModTeraoverrideConditions.Conditions
+		["teraoverride", "Items"]: return PSModTeraoverrideItems.Items
+		["teraoverride", "Moves"]: return PSModTeraoverrideMoves.Moves
+		["teraoverride", "Scripts"]: return PSModTeraoverrideScripts.Scripts
+		["thecardgame", "Abilities"]: return PSModThecardgameAbilities.Abilities
+		["thecardgame", "Conditions"]: return PSModThecardgameConditions.Conditions
+		["thecardgame", "Items"]: return PSModThecardgameItems.Items
+		["thecardgame", "Moves"]: return PSModThecardgameMoves.Moves
+		["thecardgame", "TypeChart"]: return PSModThecardgameTypeChart.TypeChart
+		["thecardgame", "Scripts"]: return PSModThecardgameScripts.Scripts
+		["trademarked", "Scripts"]: return PSModTrademarkedScripts.Scripts
 	return null

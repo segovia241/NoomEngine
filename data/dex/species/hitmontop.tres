@@ -138,6 +138,9 @@ learnset_data = {
 "nature": "Adamant"
 }]
 }
+pokemon_go = {
+"encounters": ["wild"]
+}
 pending_callbacks = PackedStringArray()
 id = &"hitmontop"
 name = "Hitmontop"

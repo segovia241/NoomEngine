@@ -39,25 +39,25 @@ func getByID(id = null):
 	elif JS.call_method(JS.getp(self.dex.data, "Conditions"), "hasOwnProperty", [id]):
 		condition = PSCondition.new(JS.merge([{"name": id}, JS.getp(JS.getp(self.dex.data, "Conditions"), id)]))
 	else:
-		var _t6 = (JS.call_method(JS.getp(self.dex.data, "Moves"), "hasOwnProperty", [id]))
-		if _t6:
+		var _t1 = (JS.call_method(JS.getp(self.dex.data, "Moves"), "hasOwnProperty", [id]))
+		if _t1:
 			found = JS.getp(JS.getp(self.dex.data, "Moves"), id)
-			_t6 = JS.truthy(JS.getp((found), "condition"))
-		var _t8 = (_t6)
-		if not _t8:
-			var _t7 = (JS.call_method(JS.getp(self.dex.data, "Abilities"), "hasOwnProperty", [id]))
-			if _t7:
+			_t1 = JS.truthy(JS.getp((found), "condition"))
+		var _t3 = (_t1)
+		if not _t3:
+			var _t2 = (JS.call_method(JS.getp(self.dex.data, "Abilities"), "hasOwnProperty", [id]))
+			if _t2:
 				found = JS.getp(JS.getp(self.dex.data, "Abilities"), id)
-				_t7 = JS.truthy(JS.getp((found), "condition"))
-			_t8 = _t7
-		var _t10 = (_t8)
-		if not _t10:
-			var _t9 = (JS.call_method(JS.getp(self.dex.data, "Items"), "hasOwnProperty", [id]))
-			if _t9:
+				_t2 = JS.truthy(JS.getp((found), "condition"))
+			_t3 = _t2
+		var _t5 = (_t3)
+		if not _t5:
+			var _t4 = (JS.call_method(JS.getp(self.dex.data, "Items"), "hasOwnProperty", [id]))
+			if _t4:
 				found = JS.getp(JS.getp(self.dex.data, "Items"), id)
-				_t9 = JS.truthy(JS.getp((found), "condition"))
-			_t10 = _t9
-		if _t10:
+				_t4 = JS.truthy(JS.getp((found), "condition"))
+			_t5 = _t4
+		if _t5:
 			condition = PSCondition.new(JS.merge([{"name": (JS.getp(found, "name") if (JS.getp(found, "name")) else id)}, JS.getp(found, "condition")]))
 		elif JS.seq(id, "recoil"):
 			condition = PSCondition.new({"name": "Recoil", "effectType": "Recoil"})

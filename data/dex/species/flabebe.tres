@@ -115,6 +115,23 @@ learnset_data = {
 "pokeball": "cherishball"
 }]
 }
+pokemon_go = {
+"encounters": ["wild"]
+}
+pokemon_go_cosmetic = {
+"flabebeblue": {
+"encounters": ["wild"]
+},
+"flabebeorange": {
+"encounters": ["wild"]
+},
+"flabebewhite": {
+"encounters": ["wild"]
+},
+"flabebeyellow": {
+"encounters": ["wild"]
+}
+}
 pending_callbacks = PackedStringArray()
 id = &"flabebe"
 name = "Flabébé"

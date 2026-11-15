@@ -11,6 +11,7 @@ var out_dir: String = "res://data/dex"
 var events: Dictionary = {}      # nombre Showdown -> método GDScript
 var callbacks: Dictionary = {}   # tabla -> id -> [callbacks]
 var learnsets: Dictionary = {}
+var pokemongo: Dictionary = {}
 var formats_data: Dictionary = {}
 var saved: Dictionary = {}       # tabla -> id -> resource ya guardado (para refs)
 var errors: PackedStringArray = PackedStringArray()
@@ -31,6 +32,7 @@ func load_sources() -> void:
 		events[e] = to_method(e)
 	callbacks = load_json("callbacks")
 	learnsets = load_json("learnsets")
+	pokemongo = load_json("pokemongo")
 	formats_data = load_json("formats_data")
 
 
@@ -121,6 +123,13 @@ func build_entry(table: String, id: String, raw: Dictionary) -> BattleDexEntry:
 				res.learnset = typed
 			else:
 				res.learnset_data[k] = ls[k]
+		res.pokemon_go = pokemongo.get(id, {})
+		res.pokemon_go_cosmetic = {}
+		for forme in raw.get("cosmeticFormes", []):
+			var re := RegEx.create_from_string("[^a-z0-9]")
+			var fid := re.sub(String(forme).to_lower(), "", true)
+			if pokemongo.has(fid):
+				res.pokemon_go_cosmetic[fid] = pokemongo[fid]
 	if res is BattleEventEffect:
 		_fill_pending(res, callbacks.get(table, {}).get(id, []))
 	return res

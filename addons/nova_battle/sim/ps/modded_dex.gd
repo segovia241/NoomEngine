@@ -64,7 +64,7 @@ func _init(mod = null) -> void:
 	self.modsLoaded = false
 	self.deepClone = PSUtils.deepClone
 	self.deepFreeze = PSUtils.deepFreeze
-	self.Multiset = null
+	self.Multiset = PSMultiset
 	self.aliases = JS.NULL
 	self.fuzzyAliases = JS.NULL
 	if mod == null:

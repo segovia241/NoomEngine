@@ -618,9 +618,9 @@ func randomSet(species = null, teamDetails = null, isLead = null, _unused1 = nul
 			if JS.seq(JS.mod(hp, 2), 0):
 				break
 		else:
-			var _f8 = func(m_3 = null):
+			var _f7 = func(m_3 = null):
 				return moves.has(m_3)
-			if JS.some(["highjumpkick", "jumpkick"], _f8):
+			if JS.some(["highjumpkick", "jumpkick"], _f7):
 				if (JS.mod(hp, 2) > 0):
 					break
 			else:
@@ -640,9 +640,9 @@ func randomSet(species = null, teamDetails = null, isLead = null, _unused1 = nul
 			if (spa >= spd):
 				break
 			JS.setp(evs, "spd", JS.getp(evs, "spd") - 4)
-	var _f9 = func(m_4 = null):
+	var _f8 = func(m_4 = null):
 		return moves.has(m_4)
-	if JS.some(["gyroball", "metalburst", "trickroom"], _f9):
+	if JS.some(["gyroball", "metalburst", "trickroom"], _f8):
 		JS.setp(evs, "spe", 0)
 		JS.setp(ivs, "spe", 0)
 	var shuffledMoves = JS.array_from(moves)
@@ -902,7 +902,7 @@ func randomFactorySet(species = null, teamData = null, tier = null):
 		while _i8 < _it7.size():
 			var move = _it7[_i8]
 			_i8 += 1
-			var variantIndex = self.random(move.length())
+			var variantIndex = self.random(JS.getp(move, "length"))
 			var moveId = JS.invoke(PSDexMod.toID, [JS.getp(move, variantIndex)])
 			if ((JS.truthy(JS.getp(movesMax, moveId))) and ((JS.to_num(JS.getp(JS.getp(teamData, "has"), moveId)) >= JS.to_num(JS.getp(movesMax, moveId))))):
 				reject = true
@@ -1003,7 +1003,7 @@ func randomFactoryTeam(side = null, depth = null):
 				JS.setp(JS.getp(teamData, "typeCount"), typeName_2, JS.to_num(JS.getp(JS.getp(teamData, "typeCount"), typeName_2)) + 1)
 			else:
 				JS.setp(JS.getp(teamData, "typeCount"), typeName_2, 1)
-		var _t6 = ((JS.getp(JS.getp(teamData, "typeComboCount"), typeCombo_2) + 1))
+		var _t6 = (JS.add(JS.getp(JS.getp(teamData, "typeComboCount"), typeCombo_2), 1))
 		JS.setp(JS.getp(teamData, "typeComboCount"), typeCombo_2, (_t6 if JS.truthy(_t6) else 1))
 		JS.setp(JS.getp(teamData, "baseFormes"), JS.getp(species, "baseSpecies"), 1)
 		if JS.has_key(JS.getp(teamData, "has"), JS.getp(itemData, "id")):

@@ -342,6 +342,11 @@ func _js_get_baseMoves():
 		return JS.getp(moveSlot, "id")
 	return JS.map(self.baseMoveSlots, _f1)
 
+func toJSON():
+	if _dyn.has("toJSON"):
+		return JS.call_fn(_dyn["toJSON"], self, [])
+	return PSStateMod.State.serializePokemon(self)
+
 func getSlot():
 	if _dyn.has("getSlot"):
 		return JS.call_fn(_dyn["getSlot"], self, [])
@@ -399,7 +404,7 @@ func calculateStat(statName = null, boost = null, modifier = null, statUser = nu
 	if (boost < -6):
 		boost = -6
 	if (boost >= 0):
-		stat = JS.floor_((stat * JS.getp(boostTable, boost)))
+		stat = JS.floor_((stat * JS.to_num(JS.getp(boostTable, boost))))
 	else:
 		stat = JS.floor_(JS.div(stat, JS.getp(boostTable, (-boost))))
 	return self.battle.modify(stat, ((modifier if JS.truthy(modifier) else 1)))
@@ -428,7 +433,7 @@ func getStat(statName = null, unboosted = null, unmodified = null):
 		if (boost < -6):
 			boost = -6
 		if (boost >= 0):
-			stat = JS.floor_((stat * JS.getp(boostTable, boost)))
+			stat = JS.floor_((stat * JS.to_num(JS.getp(boostTable, boost))))
 		else:
 			stat = JS.floor_(JS.div(stat, JS.getp(boostTable, (-boost))))
 	if not (unmodified):
@@ -960,7 +965,7 @@ func getCappedBoost(boosts = null):
 		var boost = JS.getp(boosts, boostName)
 		if not (JS.truthy(boost)):
 			continue
-		JS.setp(cappedBoost, boostName, (JS.call_fn(self.battle.clampIntRange, self.battle, [(JS.getp(self.boosts, boostName) + boost), -6, 6]) - JS.getp(self.boosts, boostName)))
+		JS.setp(cappedBoost, boostName, (JS.call_fn(self.battle.clampIntRange, self.battle, [JS.add(JS.getp(self.boosts, boostName), boost), -6, 6]) - JS.to_num(JS.getp(self.boosts, boostName))))
 	return cappedBoost
 
 func boostBy(boosts = null):

@@ -127,6 +127,9 @@ learnset_data = {
 }],
 "eventOnly": true
 }
+pokemon_go = {
+"encounters": ["raid"]
+}
 pending_callbacks = PackedStringArray()
 id = &"tapulele"
 name = "Tapu Lele"

@@ -35,6 +35,9 @@ forme = "Blue-Striped"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+pokemon_go = {
+"encounters": ["wild", "noshiny"]
+}
 pending_callbacks = PackedStringArray()
 id = &"basculinbluestriped"
 name = "Basculin-Blue-Striped"

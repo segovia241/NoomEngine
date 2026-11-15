@@ -156,6 +156,9 @@ learnset_data = {
 "moves": ["triattack", "followme", "ancientpower", "helpinghand"]
 }]
 }
+pokemon_go = {
+"encounters": ["egg"]
+}
 pending_callbacks = PackedStringArray()
 id = &"togepi"
 name = "Togepi"

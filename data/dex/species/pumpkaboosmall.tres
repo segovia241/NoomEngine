@@ -36,6 +36,9 @@ forme = "Small"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Gourgeist-Small")
+pokemon_go = {
+"encounters": ["wild"]
+}
 pending_callbacks = PackedStringArray()
 id = &"pumpkaboosmall"
 name = "Pumpkaboo-Small"

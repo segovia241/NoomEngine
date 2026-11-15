@@ -186,6 +186,9 @@ learnset_data = {
 }],
 "eventOnly": true
 }
+pokemon_go = {
+"encounters": ["wild"]
+}
 pending_callbacks = PackedStringArray()
 id = &"suicune"
 name = "Suicune"

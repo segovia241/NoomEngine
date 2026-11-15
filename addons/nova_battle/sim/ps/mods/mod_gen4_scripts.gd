@@ -127,7 +127,7 @@ static func _actions_hitStepAccuracy_5(this_, targets = null, pokemon = null, mo
 					boosts = this_.battle.runEvent("ModifyBoost", pokemon, JS.NULL, JS.NULL, JS.merge([pokemon.boosts]))
 					boost = JS.call_fn(this_.battle.clampIntRange, this_.battle, [JS.getp(boosts, "accuracy"), -6, 6])
 					if (boost > 0):
-						accuracy = accuracy * JS.getp(boostTable, boost)
+						accuracy = accuracy * JS.to_num(JS.getp(boostTable, boost))
 					else:
 						accuracy = JS.div(accuracy, JS.getp(boostTable, (-boost)))
 				if not (JS.getp(move, "ignoreEvasion")):
@@ -136,7 +136,7 @@ static func _actions_hitStepAccuracy_5(this_, targets = null, pokemon = null, mo
 					if (boost > 0):
 						accuracy = JS.div(accuracy, JS.getp(boostTable, boost))
 					elif (boost < 0):
-						accuracy = accuracy * JS.getp(boostTable, (-boost))
+						accuracy = accuracy * JS.to_num(JS.getp(boostTable, (-boost)))
 			accuracy = this_.battle.runEvent("ModifyAccuracy", target, pokemon, move, accuracy)
 		if JS.getp(move, "alwaysHit"):
 			accuracy = true
@@ -158,7 +158,7 @@ static func _actions_applyRecoilDamage_6(this_, damageDealt = null, move = null,
 	elif ((JS.getp(move, "mindBlownRecoil")) or (JS.getp(move, "chloroblastRecoil"))):
 		recoilDamage = JS.round_(JS.div(pokemon.maxhp, 2))
 	elif JS.truthy(JS.getp(move, "recoil")):
-		recoilDamage = JS.call_fn(this_.battle.clampIntRange, this_.battle, [JS.floor_(JS.div((damageDealt * JS.getp(JS.getp(move, "recoil"), 0)), JS.getp(JS.getp(move, "recoil"), 1))), 1])
+		recoilDamage = JS.call_fn(this_.battle.clampIntRange, this_.battle, [JS.floor_(JS.div((damageDealt * JS.to_num(JS.getp(JS.getp(move, "recoil"), 0))), JS.getp(JS.getp(move, "recoil"), 1))), 1])
 	else:
 		return JS.NULL
 	if JS.getp(move, "struggleRecoil"):

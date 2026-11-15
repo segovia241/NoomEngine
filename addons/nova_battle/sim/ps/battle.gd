@@ -206,6 +206,14 @@ func _js_get_p3():
 func _js_get_p4():
 	return JS.getp(self.sides, 3)
 
+func toJSON():
+	if _dyn.has("toJSON"):
+		return JS.call_fn(_dyn["toJSON"], self, [])
+	return PSStateMod.State.serializeBattle(self)
+
+static func fromJSON(serialized = null):
+	return PSStateMod.State.deserializeBattle(serialized)
+
 func toString():
 	if _dyn.has("toString"):
 		return JS.call_fn(_dyn["toString"], self, [])
@@ -1830,12 +1838,12 @@ func spreadDamage(damage = null, targetArray = null, source = null, effect = nul
 				self.add("-damage", target, target.getHealth, ("[from] " + name_))
 		if ((JS.truthy(targetDamage)) and ((JS.getp(effect, "effectType") == "Move"))):
 			if (((((JS.to_num(self.gen) <= 4)) and (JS.truthy(JS.getp(effect, "drain"))))) and (source)):
-				var amount = JS.call_fn(self.clampIntRange, self, [JS.floor_(JS.div((targetDamage * JS.getp(JS.getp(effect, "drain"), 0)), JS.getp(JS.getp(effect, "drain"), 1))), 1])
+				var amount = JS.call_fn(self.clampIntRange, self, [JS.floor_(JS.div((targetDamage * JS.to_num(JS.getp(JS.getp(effect, "drain"), 0))), JS.getp(JS.getp(effect, "drain"), 1))), 1])
 				if (JS.to_num(self.gen) <= 1):
 					self.lastDamage = amount
 				self.heal(amount, source, target, "drain")
 			if (((((JS.to_num(self.gen) > 4)) and (JS.truthy(JS.getp(effect, "drain"))))) and (source)):
-				var amount_2 = JS.round_(JS.div((targetDamage * JS.getp(JS.getp(effect, "drain"), 0)), JS.getp(JS.getp(effect, "drain"), 1)))
+				var amount_2 = JS.round_(JS.div((targetDamage * JS.to_num(JS.getp(JS.getp(effect, "drain"), 0))), JS.getp(JS.getp(effect, "drain"), 1)))
 				self.heal(amount_2, source, target, "drain")
 	if instafaint:
 		var _it5 = JS.iter(JS.entries_of(targetArray))
@@ -1995,11 +2003,11 @@ func chain(previousMod = null, nextMod = null):
 	if _dyn.has("chain"):
 		return JS.call_fn(_dyn["chain"], self, [previousMod, nextMod])
 	if (previousMod is Array):
-		previousMod = JS.call_fn(self.trunc, self, [JS.div((JS.getp(previousMod, 0) * 4096), JS.getp(previousMod, 1))])
+		previousMod = JS.call_fn(self.trunc, self, [JS.div((JS.to_num(JS.getp(previousMod, 0)) * 4096), JS.getp(previousMod, 1))])
 	else:
 		previousMod = JS.call_fn(self.trunc, self, [(previousMod * 4096)])
 	if (nextMod is Array):
-		nextMod = JS.call_fn(self.trunc, self, [JS.div((JS.getp(nextMod, 0) * 4096), JS.getp(nextMod, 1))])
+		nextMod = JS.call_fn(self.trunc, self, [JS.div((JS.to_num(JS.getp(nextMod, 0)) * 4096), JS.getp(nextMod, 1))])
 	else:
 		nextMod = JS.call_fn(self.trunc, self, [(nextMod * 4096)])
 	return JS.div((JS.rshift((((previousMod * nextMod) + 2048)), 12)), 4096)
@@ -2043,8 +2051,8 @@ func statModify(baseStats = null, set_ = null, statName = null):
 	var tr_ = self.trunc
 	var stat = JS.getp(baseStats, statName)
 	if (statName == "hp"):
-		return JS.invoke(tr_, [(JS.div((JS.invoke(tr_, [((((2 * stat) + JS.getp(JS.getp(set_, "ivs"), statName)) + JS.invoke(tr_, [JS.div(JS.getp(JS.getp(set_, "evs"), statName), 4)])) + 100)]) * JS.getp(set_, "level")), 100) + 10)])
-	stat = JS.invoke(tr_, [(JS.div((JS.invoke(tr_, [(((2 * stat) + JS.getp(JS.getp(set_, "ivs"), statName)) + JS.invoke(tr_, [JS.div(JS.getp(JS.getp(set_, "evs"), statName), 4)]))]) * JS.getp(set_, "level")), 100) + 5)])
+		return JS.invoke(tr_, [(JS.div((JS.invoke(tr_, [((JS.add((2 * stat), JS.getp(JS.getp(set_, "ivs"), statName)) + JS.invoke(tr_, [JS.div(JS.getp(JS.getp(set_, "evs"), statName), 4)])) + 100)]) * JS.getp(set_, "level")), 100) + 10)])
+	stat = JS.invoke(tr_, [(JS.div((JS.invoke(tr_, [(JS.add((2 * stat), JS.getp(JS.getp(set_, "ivs"), statName)) + JS.invoke(tr_, [JS.div(JS.getp(JS.getp(set_, "evs"), statName), 4)]))]) * JS.getp(set_, "level")), 100) + 5)])
 	var nature = self.dex.natures.get_(JS.getp(set_, "nature"))
 	if JS.seq(JS.getp(nature, "plus"), statName):
 		stat = (JS.min_(stat, 595) if JS.call_method(self.ruleTable, "has", ["overflowstatmod"]) else stat)

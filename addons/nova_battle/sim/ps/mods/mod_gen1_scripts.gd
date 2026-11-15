@@ -51,7 +51,7 @@ static func _pokemon_modifyStat_4(this_, statName = null, modifier = null):
 	if not (JS.has_key(this_.storedStats, statName)):
 		JS.throw_error(JS.error("Invalid `statName` passed to `modifyStat`", "Error"))
 		return null
-	var modifiedStats = JS.call_fn(this_.battle.clampIntRange, this_.battle, [JS.floor_((JS.getp(this_.modifiedStats, statName) * modifier)), 1])
+	var modifiedStats = JS.call_fn(this_.battle.clampIntRange, this_.battle, [JS.floor_((JS.to_num(JS.getp(this_.modifiedStats, statName)) * modifier)), 1])
 	JS.setp(this_.modifiedStats, statName, modifiedStats)
 
 static func _pokemon_boostBy_5(this_, boost = null):
@@ -103,7 +103,7 @@ static func _pokemon_boostBy_5(this_, boost = null):
 			if (JS.to_num(JS.getp(this_.boosts, i)) >= 0):
 				JS.call_fn(this_.modifyStat, this_, [i, JS.getp([1, 1.5, 2, 2.5, 3, 3.5, 4], JS.getp(this_.boosts, i))])
 			else:
-				JS.call_fn(this_.modifyStat, this_, [i, JS.div(JS.getp([100, 66, 50, 40, 33, 28, 25], (-JS.getp(this_.boosts, i))), 100)])
+				JS.call_fn(this_.modifyStat, this_, [i, JS.div(JS.getp([100, 66, 50, 40, 33, 28, 25], (-JS.to_num(JS.getp(this_.boosts, i)))), 100)])
 			if (((delta > 0)) and ((JS.to_num(JS.getp(this_.modifiedStats, i)) > 999))):
 				JS.setp(this_.modifiedStats, i, 999)
 	return changed
@@ -323,7 +323,7 @@ static func _actions_tryMoveHit_10(this_, target = null, pokemon = null, move = 
 				if ((JS.seq(JS.getp(hits, 0), 2)) and (JS.seq(JS.getp(hits, 1), 5))):
 					hits = this_.battle.sample([2, 2, 2, 3, 3, 3, 4, 5])
 				else:
-					hits = this_.battle.random(JS.getp(hits, 0), (JS.getp(hits, 1) + 1))
+					hits = this_.battle.random(JS.getp(hits, 0), JS.add(JS.getp(hits, 1), 1))
 			hits = JS.floor_(hits)
 			var moveDamage = 0
 			var i = null
@@ -427,7 +427,7 @@ static func _actions_moveHit_11(this_, target = null, pokemon = null, move = nul
 				if JS.seq(JS.getp(pokemon.side.foe.active, 0).status, "brn"):
 					JS.call_fn(JS.getp(pokemon.side.foe.active, 0).modifyStat, JS.getp(pokemon.side.foe.active, 0), ["atk", 0.5])
 		if ((JS.truthy(JS.getp(moveData, "heal"))) and (not (target.fainted))):
-			var d = target.heal(JS.floor_(JS.div((target.maxhp * JS.getp(JS.getp(moveData, "heal"), 0)), JS.getp(JS.getp(moveData, "heal"), 1))))
+			var d = target.heal(JS.floor_(JS.div((target.maxhp * JS.to_num(JS.getp(JS.getp(moveData, "heal"), 0))), JS.getp(JS.getp(moveData, "heal"), 1))))
 			if not (JS.truthy(d)):
 				this_.battle.add("-fail", target)
 				return false
@@ -651,7 +651,7 @@ static func _Scripts_boost_13(this_, boost = null, target = null, source = null,
 				var msg = "-boost"
 				if (JS.to_num(JS.getp(boost, i)) < 0):
 					msg = "-unboost"
-					JS.setp(boost, i, (-JS.getp(boost, i)))
+					JS.setp(boost, i, (-JS.to_num(JS.getp(boost, i))))
 				if ((not (JS.truthy(effect))) or ((JS.getp(effect, "effectType") == "Move"))):
 					this_.add(msg, target, i, JS.getp(boost, i))
 				else:
@@ -663,7 +663,7 @@ static func _Scripts_boost_13(this_, boost = null, target = null, source = null,
 				if (JS.to_num(JS.getp(boost, i)) < 0):
 					msg_2 = "-unboost"
 					secondmsg = "-boost"
-					JS.setp(boost, i, (-JS.getp(boost, i)))
+					JS.setp(boost, i, (-JS.to_num(JS.getp(boost, i))))
 				if ((not (JS.truthy(effect))) or ((JS.getp(effect, "effectType") == "Move"))):
 					this_.add(msg_2, target, i, JS.getp(boost, i))
 				else:

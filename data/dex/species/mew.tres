@@ -556,6 +556,18 @@ learnset_data = {
 }],
 "eventOnly": true
 }
+pokemon_go = {
+"LGPERestrictiveMoves": {
+"amnesia": 22.0,
+"barrier": 44.0,
+"confusion": 1.0,
+"mimic": 1.0,
+"pound": 1.0,
+"psywave": 33.0,
+"swift": 11.0
+},
+"encounters": ["research", "notrade"]
+}
 pending_callbacks = PackedStringArray()
 id = &"mew"
 name = "Mew"

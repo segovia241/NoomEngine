@@ -128,6 +128,20 @@ learnset_data = {
 "level": 30.0
 }]
 }
+pokemon_go = {
+"encounters": ["wild", "noshiny"]
+}
+pokemon_go_cosmetic = {
+"sawsbuckautumn": {
+"encounters": ["wild", "noshiny"]
+},
+"sawsbucksummer": {
+"encounters": ["wild", "noshiny"]
+},
+"sawsbuckwinter": {
+"encounters": ["wild", "noshiny"]
+}
+}
 pending_callbacks = PackedStringArray()
 id = &"sawsbuck"
 name = "Sawsbuck"

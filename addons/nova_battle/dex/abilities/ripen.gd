@@ -15,7 +15,7 @@ func on_change_boost(battle, boost = null, target = null, source = null, effect 
 		var b = null
 		for _k1 in JS.keys(boost):
 			b = _k1
-			JS.setp(boost, b, JS.getp(boost, b) * 2)
+			JS.setp(boost, b, JS.to_num(JS.getp(boost, b)) * 2)
 
 func on_source_modify_damage(battle, damage = null, source = null, target = null, move = null):
 	if JS.truthy(JS.getp(target.abilityState, "berryWeaken")):

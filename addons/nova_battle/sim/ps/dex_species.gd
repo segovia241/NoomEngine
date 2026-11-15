@@ -70,9 +70,9 @@ func getByID(id = null):
 				var i = _it4[_i5]
 				_i5 += 1
 				if JS.call_method(id, "startsWith", [i]):
-					pokeName = JS.call_method(id, "slice", [i.length()])
+					pokeName = JS.call_method(id, "slice", [JS.getp(i, "length")])
 				elif JS.call_method(id, "endsWith", [i]):
-					pokeName = JS.call_method(id, "slice", [0, (-i.length())])
+					pokeName = JS.call_method(id, "slice", [0, (-JS.getp(i, "length"))])
 			var _t6 = self.dex.getAlias(pokeName)
 			pokeName = (_t6 if JS.truthy(_t6) else pokeName)
 			if JS.truthy(JS.getp(JS.getp(self.dex.data, "Pokedex"), (pokeName + forme_2))):
@@ -197,36 +197,36 @@ func getMovePool(id = null, isNatDex = null):
 					if not (JS.some(JS.getp(learnset, moveid), _f5)):
 						continue
 				else:
-					var _f7 = func(source_3 = null):
+					var _f6 = func(source_3 = null):
 						return (((JS.parse_int(JS.char_at(source_3, 0)) >= 4)) and ((JS.parse_int(JS.char_at(source_3, 0)) <= JS.to_num(self.dex.gen))))
-					if ((((JS.includes(gen3HMMoves, moveid)) and ((JS.to_num(self.dex.gen) >= 4)))) and (not (JS.some(JS.getp(learnset, moveid), _f7)))):
+					if ((((JS.includes(gen3HMMoves, moveid)) and ((JS.to_num(self.dex.gen) >= 4)))) and (not (JS.some(JS.getp(learnset, moveid), _f6)))):
 						continue
 			if eggMovesOnly:
-				var _f8 = func(source_4 = null):
+				var _f7 = func(source_4 = null):
 					return source_4.begins_with("9E")
-				if JS.some(JS.getp(learnset, moveid), _f8):
+				if JS.some(JS.getp(learnset, moveid), _f7):
 					movePool.add(moveid)
 			elif (maxGen[0] >= 9):
-				var _f9 = func(source_5 = null):
+				var _f8 = func(source_5 = null):
 					return source_5.begins_with("9")
-				if ((isNatDex) or (JS.some(JS.getp(learnset, moveid), _f9))):
+				if ((isNatDex) or (JS.some(JS.getp(learnset, moveid), _f8))):
 					movePool.add(moveid)
 			else:
-				var _f10 = func(source_6 = null):
+				var _f9 = func(source_6 = null):
 					return (JS.parse_int(JS.char_at(source_6, 0)) <= maxGen[0])
-				if JS.some(JS.getp(learnset, moveid), _f10):
+				if JS.some(JS.getp(learnset, moveid), _f9):
 					movePool.add(moveid)
 			if (((moveid == "sketch")) and (movePool.has("sketch"))):
 				if JS.seq(JS.getp(species, "isNonstandard"), "CAP"):
 					continue
-				var _f11 = func(m = null):
+				var _f10 = func(m = null):
 					return ((not (JS.truthy(JS.getp(JS.getp(m, "flags"), "nosketch")))) and (not (JS.getp(m, "isNonstandard"))))
-				var sketchables = JS.filter(self.dex.moves.all(), _f11)
-				var _it12 = sketchables
-				var _i13 = 0
-				while _i13 < _it12.size():
-					var move = _it12[_i13]
-					_i13 += 1
+				var sketchables = JS.filter(self.dex.moves.all(), _f10)
+				var _it11 = sketchables
+				var _i12 = 0
+				while _i12 < _it11.size():
+					var move = _it11[_i12]
+					_i12 += 1
 					movePool.add(JS.getp(move, "id"))
 				break
 		if JS.getp(species, "evoRegion"):

@@ -16,5 +16,5 @@ func condition__on_switch_in(battle, pokemon = null):
 	if ((not (pokemon.isGrounded())) or (pokemon.hasItem("heavydutyboots"))):
 		return null
 	var damageAmounts = [0, 3, 4, 6]
-	battle.damage(JS.div((JS.getp(damageAmounts, JS.getp(battle.effectState, "layers")) * pokemon.maxhp), 24))
+	battle.damage(JS.div((JS.to_num(JS.getp(damageAmounts, JS.getp(battle.effectState, "layers"))) * pokemon.maxhp), 24))
 

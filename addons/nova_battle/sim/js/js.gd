@@ -56,29 +56,47 @@ static func error(msg: Variant, name: String = "Error") -> Dictionary:
 
 
 ## isDeepStrictEqual de Node.
-static func deep_equal(a: Variant, b: Variant) -> bool:
+static func deep_equal(a: Variant, b: Variant, _memo: Array = []) -> bool:
 	if typeof(a) != typeof(b):
 		return is_number(a) and is_number(b) and float(a) == float(b)
 	match typeof(a):
 		TYPE_ARRAY:
+			if is_same(a, b):
+				return true
 			if a.size() != b.size():
 				return false
+			if _in_memo(_memo, a, b):
+				return true
+			_memo.append([a, b])
 			for i in a.size():
-				if not deep_equal(a[i], b[i]):
+				if not deep_equal(a[i], b[i], _memo):
 					return false
 			return true
 		TYPE_DICTIONARY, TYPE_OBJECT:
+			if is_same(a, b):
+				return true
 			if typeof(a) == TYPE_OBJECT and (a == null or b == null or a.get_script() != b.get_script()):
-				return is_same(a, b)
+				return false
+			# Referencias circulares: como Node, un par ya en comparación se da por igual.
+			if _in_memo(_memo, a, b):
+				return true
 			var ka := keys(a)
 			var kb := keys(b)
 			if ka.size() != kb.size():
 				return false
+			_memo.append([a, b])
 			for k in ka:
-				if not deep_equal(getp(a, k), getp(b, k)):
+				if not deep_equal(getp(a, k), getp(b, k), _memo):
 					return false
 			return true
 	return seq(a, b)
+
+
+static func _in_memo(memo: Array, a: Variant, b: Variant) -> bool:
+	for p in memo:
+		if is_same(p[0], a) and is_same(p[1], b):
+			return true
+	return false
 
 
 ## El `null` de JavaScript (distinto de undefined). Es falso en un `if`.
@@ -613,9 +631,15 @@ static func key(k: Variant) -> Variant:
 
 
 ## `o[k]` / `o.k` sobre un valor de tipo desconocido.
+## Valor de `Object` (el constructor de los objetos planos) en `obj.constructor === Object`.
+const OBJECT_CTOR: String = "Object"
+
+
 static func getp(o: Variant, k: Variant) -> Variant:
 	match typeof(o):
 		TYPE_DICTIONARY:
+			if k is String and k == "constructor" and not o.has("constructor"):
+				return OBJECT_CTOR
 			return o.get(key(k))
 		TYPE_OBJECT:
 			if o == null:
@@ -664,6 +688,12 @@ static func has_prop(o: Object, k: String) -> bool:
 
 
 static func _obj_get(o: Object, k: String) -> Variant:
+	# Reflexión de JS: obj.constructor (la clase) y Clase.name (sin el prefijo PS)
+	if k == "constructor" and o is PSObject:
+		return o.get_script()
+	if k == "name" and o is Script:
+		var gn := String((o as Script).get_global_name())
+		return gn.trim_prefix("PS") if gn.begins_with("PS") else gn
 	k = RENAMED.get(k, k)
 	if has_prop(o, k):
 		return o.get(k)
@@ -757,6 +787,8 @@ static func call_method(o: Variant, k: String, args: Array) -> Variant:
 			if o == null:
 				_type_error("Cannot read properties of undefined (reading '%s')" % k)
 				return null
+			if k == "hasOwnProperty":
+				return has_key(o, args[0] if args.size() > 0 else null)
 			k = member(k)
 			if o.has_method(k):
 				return o.callv(k, fit_args(Callable(o, k), args))

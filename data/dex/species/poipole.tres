@@ -95,6 +95,9 @@ learnset_data = {
 }],
 "eventOnly": true
 }
+pokemon_go = {
+"encounters": ["research", "noshiny", "specialtrade"]
+}
 pending_callbacks = PackedStringArray()
 id = &"poipole"
 name = "Poipole"

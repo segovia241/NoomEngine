@@ -109,6 +109,59 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"uturn": PackedStringArray("9M", "7M", "6M"),
 &"weatherball": PackedStringArray("9M")
 })
+pokemon_go = {
+"encounters": ["research"]
+}
+pokemon_go_cosmetic = {
+"vivillonarchipelago": {
+"encounters": ["research"]
+},
+"vivillonelegant": {
+"encounters": ["research"]
+},
+"vivillongarden": {
+"encounters": ["research"]
+},
+"vivillonhighplains": {
+"encounters": ["research"]
+},
+"vivillonicysnow": {
+"encounters": ["research"]
+},
+"vivillonjungle": {
+"encounters": ["research"]
+},
+"vivillonmarine": {
+"encounters": ["research"]
+},
+"vivillonmodern": {
+"encounters": ["research"]
+},
+"vivillonmonsoon": {
+"encounters": ["research"]
+},
+"vivillonocean": {
+"encounters": ["research"]
+},
+"vivillonpolar": {
+"encounters": ["research"]
+},
+"vivillonriver": {
+"encounters": ["research"]
+},
+"vivillonsandstorm": {
+"encounters": ["research"]
+},
+"vivillonsavanna": {
+"encounters": ["research"]
+},
+"vivillonsun": {
+"encounters": ["research"]
+},
+"vivillontundra": {
+"encounters": ["research"]
+}
+}
 pending_callbacks = PackedStringArray()
 id = &"vivillon"
 name = "Vivillon"

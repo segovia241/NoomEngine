@@ -111,6 +111,23 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"wish": PackedStringArray("9L1", "7L1", "6L1"),
 &"worryseed": PackedStringArray("7T", "6T")
 })
+pokemon_go = {
+"encounters": ["wild"]
+}
+pokemon_go_cosmetic = {
+"florgesblue": {
+"encounters": ["wild"]
+},
+"florgesorange": {
+"encounters": ["wild"]
+},
+"florgeswhite": {
+"encounters": ["wild"]
+},
+"florgesyellow": {
+"encounters": ["wild"]
+}
+}
 pending_callbacks = PackedStringArray()
 id = &"florges"
 name = "Florges"

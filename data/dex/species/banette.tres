@@ -152,6 +152,9 @@ learnset_data = {
 "moves": ["feintattack", "hex", "shadowball", "cottonguard"]
 }]
 }
+pokemon_go = {
+"encounters": ["wild"]
+}
 pending_callbacks = PackedStringArray()
 id = &"banette"
 name = "Banette"

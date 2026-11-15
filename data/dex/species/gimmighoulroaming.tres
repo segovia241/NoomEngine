@@ -33,6 +33,9 @@ other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray("Gholdengo")
 tier = "LC"
+pokemon_go = {
+"encounters": ["wild", "noshiny"]
+}
 pending_callbacks = PackedStringArray()
 id = &"gimmighoulroaming"
 name = "Gimmighoul-Roaming"

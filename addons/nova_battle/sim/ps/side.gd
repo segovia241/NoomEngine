@@ -93,6 +93,11 @@ func _js_get_requestState():
 		return "switch"
 	return "move"
 
+func toJSON():
+	if _dyn.has("toJSON"):
+		return JS.call_fn(_dyn["toJSON"], self, [])
+	return PSStateMod.State.serializeSide(self)
+
 func addPokemon(set_ = null):
 	if _dyn.has("addPokemon"):
 		return JS.call_fn(_dyn["addPokemon"], self, [set_])

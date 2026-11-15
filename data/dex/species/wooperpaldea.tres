@@ -98,6 +98,9 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"waterpulse": PackedStringArray("9M"),
 &"yawn": PackedStringArray("9L21")
 })
+pokemon_go = {
+"encounters": ["wild"]
+}
 pending_callbacks = PackedStringArray()
 id = &"wooperpaldea"
 name = "Wooper-Paldea"

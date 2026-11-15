@@ -157,6 +157,9 @@ learnset_data = {
 "maxEggMoves": 1.0
 }]
 }
+pokemon_go = {
+"encounters": ["wild"]
+}
 pending_callbacks = PackedStringArray()
 id = &"medicham"
 name = "Medicham"

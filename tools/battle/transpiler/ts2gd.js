@@ -25,10 +25,15 @@ const SIM_FILES = [
 	'sim/dex-conditions.ts', 'sim/dex-formats.ts', 'sim/dex.ts', 'sim/field.ts', 'sim/side.ts', 'sim/pokemon.ts',
 	'sim/battle-queue.ts', 'sim/battle-actions.ts', 'sim/battle.ts', 'sim/teams.ts',
 	// IA de los bots y generador de equipos aleatorios
+	'sim/team-validator.ts', 'sim/state.ts',
 	'sim/tools/random-player-ai.ts', 'data/random-battles/gen9/teams.ts',
 	'data/random-battles/gen8/teams.ts', 'data/random-battles/gen7/teams.ts', 'data/random-battles/gen6/teams.ts',
 	'data/random-battles/gen5/teams.ts', 'data/random-battles/gen4/teams.ts', 'data/random-battles/gen3/teams.ts',
 	'data/random-battles/gen2/teams.ts', 'data/random-battles/gen1/teams.ts',
+	// Equipos de los mods con generador propio (Super Staff Bros, April Fools)
+	'data/mods/gen9ssb/random-teams.ts', 'data/mods/afd/random-teams.ts',
+	// Resto de generadores (data/random-battles/<mod>/teams.ts)
+	...fs.readdirSync(path.join(PS, 'data/random-battles')).filter(d => !/^gen[1-9]$/.test(d) && fs.existsSync(path.join(PS, 'data/random-battles', d, 'teams.ts'))).sort().map(d => `data/random-battles/${d}/teams.ts`),
 ];
 // JSON que se cargan con require(): se copian a addons/nova_battle/data/showdown/<ruta>.
 const REQUIRED_JSON_DIR = path.join(ROOT, 'addons/nova_battle/data/showdown');
@@ -47,11 +52,13 @@ const MODULE_DATA_FILES = {
 	'config/formats.ts': 'PSFormatsList',
 };
 // Mods de Showdown (data/mods/<mod>/*.ts): datos con `inherit` y scripts que sobrescriben
-// métodos del simulador. Se portan como módulos de datos (los learnsets no: solo los usa
-// el validador de equipos).
-const MODS = ['gen1', 'gen2', 'gen3', 'gen4', 'gen5', 'gen6', 'gen7', 'gen8'];
+// métodos del simulador. Se portan como módulos de datos (los learnsets los usa el
+// validador de equipos).
+// Todos los mods de data/mods (generaciones, juegos concretos y formatos especiales).
+const MODS = fs.readdirSync(path.join(PS, 'data/mods')).filter(m => fs.statSync(path.join(PS, 'data/mods', m)).isDirectory()).sort();
 const MOD_FILES = { abilities: 'Abilities', conditions: 'Conditions', items: 'Items', moves: 'Moves', pokedex: 'Pokedex',
-	'formats-data': 'FormatsData', typechart: 'TypeChart', rulesets: 'Rulesets', scripts: 'Scripts', natures: 'Natures' };
+	'formats-data': 'FormatsData', typechart: 'TypeChart', rulesets: 'Rulesets', scripts: 'Scripts', natures: 'Natures',
+	learnsets: 'Learnsets' };
 const modClass = (mod, file) => 'PSMod' + mod.charAt(0).toUpperCase() + mod.slice(1) + MOD_FILES[file];
 for (const mod of MODS) {
 	for (const file of Object.keys(MOD_FILES)) {
@@ -72,7 +79,6 @@ const OVERRIDABLE = new Set(['Battle', 'Pokemon', 'Side', 'Field', 'BattleAction
 // Miembros que no se transpilan (dependencias de Node, I/O...).
 const SKIP_MEMBERS = new Set([
 	'ModdedDex.loadTextFile', 'ModdedDex.loadTextData',
-	'Battle.toJSON', 'Battle.fromJSON', 'Pokemon.toJSON', 'Side.toJSON', 'Field.toJSON',
 	'Battle.inspect',
 ]);
 
@@ -130,6 +136,18 @@ function gdModuleName(file) {
 	return 'PS' + base + 'Mod';
 }
 
+// Nombre de clase GDScript único: si dos archivos declaran la misma clase (p. ej. MoveCounter en
+// gen9 y gen8bdsp), la segunda lleva como sufijo la carpeta de su archivo.
+const usedClassNames = new Set();
+function uniqueClassName(name, file) {
+	let gd = 'PS' + name;
+	if (usedClassNames.has(gd)) {
+		const dir = path.basename(path.dirname(file));
+		gd += dir.charAt(0).toUpperCase() + dir.slice(1).replace(/[^A-Za-z0-9]/g, '');
+	}
+	usedClassNames.add(gd);
+	return gd;
+}
 for (const f of SIM_FILES) {
 	const sf = program.getSourceFile(path.join(PS, f));
 	if (!sf) throw new Error('No se encontró ' + f);
@@ -137,7 +155,7 @@ for (const f of SIM_FILES) {
 	for (const st of sf.statements) {
 		if (ts.isClassDeclaration(st) && st.name) {
 			const sym = checker.getSymbolAtLocation(st.name);
-			classes.set(sym, { name: st.name.text, gdName: 'PS' + st.name.text, decl: st, file: f });
+			classes.set(sym, { name: st.name.text, gdName: uniqueClassName(st.name.text, f), decl: st, file: f });
 		} else if (ts.isFunctionDeclaration(st) && st.name) {
 			moduleMembers.set(checker.getSymbolAtLocation(st.name), gdModuleName(f) + '.' + safeName(st.name.text));
 		} else if (ts.isVariableStatement(st)) {
@@ -146,7 +164,7 @@ for (const f of SIM_FILES) {
 				if (ce) {
 					const cname = ce.name ? ce.name.text : d.name.text;
 					const csym = ce.name ? checker.getSymbolAtLocation(ce.name) : checker.getTypeAtLocation(ce).symbol;
-					classes.set(csym, { name: cname, gdName: 'PS' + cname, decl: ce, file: f });
+					classes.set(csym, { name: cname, gdName: uniqueClassName(cname, f), decl: ce, file: f });
 				}
 				if (ts.isIdentifier(d.name)) {
 					const sym = checker.getSymbolAtLocation(d.name);
@@ -317,7 +335,7 @@ function idRef(ctx, node) {
 	if (name === 'undefined') return 'null';
 	if (name === 'NaN') return 'NAN';
 	if (name === 'Infinity') return 'INF';
-	const VALUE_GLOBALS = { Boolean: 'JS.truthy', Number: 'JS.to_num', String: 'JS.string', isNaN: 'JS.is_nan_', isDeepStrictEqual: 'JS.deep_equal', parseInt: 'JS.parse_int' };
+	const VALUE_GLOBALS = { Boolean: 'JS.truthy', Number: 'JS.to_num', String: 'JS.string', isNaN: 'JS.is_nan_', isDeepStrictEqual: 'JS.deep_equal', parseInt: 'JS.parse_int', Object: 'JS.OBJECT_CTOR' };
 	if (VALUE_GLOBALS[name]) {
 		const gsym = checker.getSymbolAtLocation(node);
 		const local = gsym && gsym.declarations && gsym.declarations.some(d => (ts.isVariableDeclaration(d) || ts.isParameter(d)) && !d.getSourceFile().isDeclarationFile);
@@ -338,7 +356,8 @@ function idRef(ctx, node) {
 	}
 	if (HAND_WRITTEN[name]) return HAND_WRITTEN[name];
 	// Globales de Node / de sim/global-variables.d.ts
-	const NODE_GLOBALS = { Dex: 'PSDexMod.Dex', toID: 'PSDexDataMod.toID', global: 'JS.global_obj', require: 'JS.require', TeamValidator: 'JS.NULL', Config: 'JS.NULL', __dirname: '""' };
+	const NODE_GLOBALS = { Dex: 'PSDexMod.Dex', toID: 'PSDexDataMod.toID', global: 'JS.global_obj', require: 'JS.require', TeamValidator: 'JS.NULL', Config: 'JS.NULL', FS: 'PSUtils.FS', __dirname: '""' };
+	if (name === 'FS' && rsym && rsym.declarations && rsym.declarations.some(d => path.relative(PS, d.getSourceFile().fileName).startsWith('lib'))) return NODE_GLOBALS.FS;
 	if (NODE_GLOBALS[name] !== undefined && (!rsym || !rsym.declarations || rsym.declarations.every(d => d.getSourceFile().isDeclarationFile))) return NODE_GLOBALS[name];
 	if (rsym && rsym.declarations) {
 		for (const d of rsym.declarations) {
@@ -643,7 +662,12 @@ function propOn(ctx, node, o, objNode, name) {
 	const sym = objNode.kind === ts.SyntaxKind.ThisKeyword ? null : resolveSymbol(checker.getSymbolAtLocation(objNode));
 	if (sym && classes.has(sym)) return `${classes.get(sym).gdName}.${memberName(name)}`;
 	if (isStringT(t) && !maybeNullish(t)) {
-		if (name === 'length') return `${o}.length()`;
+		// Variable de un for-of: los tipos de los JSON de Showdown no siempre son ciertos
+		// (factory-sets: `moves` es string[] según el tipo pero contiene arrays de variantes).
+		const vsym = ts.isIdentifier(objNode) ? checker.getSymbolAtLocation(objNode) : null;
+		const fromForOf = vsym?.valueDeclaration && ts.isVariableDeclaration(vsym.valueDeclaration) &&
+			vsym.valueDeclaration.parent?.parent && ts.isForOfStatement(vsym.valueDeclaration.parent.parent);
+		if (name === 'length') return fromForOf ? `JS.getp(${o}, "length")` : `${o}.length()`;
 	}
 	if (isArrayT(t) && !maybeNullish(t)) {
 		if (name === 'length') return `${o}.size()`;
@@ -773,7 +797,9 @@ function binary(ctx, node) {
 	case S.PlusToken: {
 		const lt = typeOf(L), rt = typeOf(R);
 		const l = expr(ctx, L), r = expr(ctx, R);
-		if (isNumberT(lt) && isNumberT(rt) && !maybeNullish(lt) && !maybeNullish(rt)) return `(${l} + ${r})`;
+		// Un acceso por índice puede ser undefined aunque el tipo diga number (undefined + 1 = NaN)
+		const idx = n => ts.isElementAccessExpression(skipParens(n));
+		if (isNumberT(lt) && isNumberT(rt) && !maybeNullish(lt) && !maybeNullish(rt) && !idx(L) && !idx(R)) return `(${l} + ${r})`;
 		if ((isStringT(lt) && !maybeNullish(lt)) && (isStringT(rt) && !maybeNullish(rt))) return `(${l} + ${r})`;
 		if (isStringT(lt) || isStringT(rt)) return `(${strOf(l, lt)} + ${strOf(r, rt)})`;
 		return `JS.add(${l}, ${r})`;
@@ -844,7 +870,7 @@ function strOf(e, t) { return (isStringT(t) && !maybeNullish(t)) ? e : `JS.strin
 function numOf(ctx, n) {
 	const t = typeOf(n);
 	const e = expr(ctx, n);
-	return (isNumberT(t) && !maybeNullish(t)) ? e : `JS.to_num(${e})`;
+	return (isNumberT(t) && !maybeNullish(t) && !ts.isElementAccessExpression(skipParens(n))) ? e : `JS.to_num(${e})`;
 }
 function cmpOf(ctx, n) {
 	const t = typeOf(n);
@@ -1032,6 +1058,15 @@ function callExpr(ctx, node) {
 			const objT = typeOf(objNode);
 			// f.call(thisArg, ...args) / f.apply(thisArg, args) sobre funciones
 			if ((name === 'call' || name === 'apply') && isFunctionType(objT)) {
+				// función de módulo con parámetro `this` (static func f(this_, ...))
+				if (ts.isIdentifier(objNode)) {
+					const fsym = checker.getSymbolAtLocation(objNode);
+					const decl = fsym?.declarations?.find(d => ts.isFunctionDeclaration(d));
+					if (decl && moduleMembers.has(fsym) && decl.parameters.some(pp => ts.isIdentifier(pp.name) && pp.name.text === 'this')) {
+						if (name === 'call') return `${moduleMembers.get(fsym)}(${args.map(a => expr(ctx, a)).join(', ')})`;
+						return `${moduleMembers.get(fsym)}.callv([${args.length ? expr(ctx, args[0]) : 'null'}] + JS.iter(${args[1] ? expr(ctx, args[1]) : '[]'}))`;
+					}
+				}
 				const f = (isOpt(ctx, callee) || isOpt(ctx, node)) ? hoist(ctx, objNode) : expr(ctx, objNode);
 				const thisArg = args.length ? expr(ctx, args[0]) : 'null';
 				const rest = name === 'call' ? arrList(ctx, args.slice(1)) : (args[1] ? `JS.iter(${expr(ctx, args[1])})` : '[]');
@@ -1503,9 +1538,15 @@ function stmt(ctx, s) {
 			const e = cur.elseStatement;
 			if (ts.isIfStatement(e)) {
 				const sub = subCtx(ctx);
+				// Copia de las cadenas opcionales ya resueltas: si hay pre-sentencias la condición
+				// se vuelve a traducir dentro de un else y no debe reutilizar temporales descartados.
+				sub.handledOpt = new Set(ctx.handledOpt || []);
+				sub.optBase = new Map(ctx.optBase || []);
 				const c = cond(sub, e.expression);
-				ctx.tmp = sub.tmp;
 				if (!sub.pre.length) {
+					ctx.tmp = sub.tmp;
+					ctx.handledOpt = sub.handledOpt;
+					ctx.optBase = sub.optBase;
 					out.push(`elif ${c}:`);
 					out.push(...ind(bodyOf(ctx, e.thenStatement)));
 					cur = e;
@@ -2217,7 +2258,11 @@ function emitModuleData(file, className) {
 	const helperInit = [];
 	for (const st of sf.statements) {
 		if (ts.isFunctionDeclaration(st) && st.name && st.body) {
-			funcs.push(...emitFunction(new Ctx({ isStatic: true }), `static func ${safeName(st.name.text)}(PARAMS):`, st, false), '');
+			// function f(this: Battle, ...): `this` pasa a ser el primer parámetro (f.call(battle, ...)).
+			const hasThis = st.parameters.some(pp => ts.isIdentifier(pp.name) && pp.name.text === 'this');
+			const body = emitFunction(new Ctx({ isStatic: true, thisName: hasThis ? 'this_' : 'self' }), `static func ${safeName(st.name.text)}(${hasThis ? 'this_, ' : ''}PARAMS):`, st, false);
+			if (hasThis) body[0] = body[0].replace('(this_, )', '(this_)');
+			funcs.push(...body, '');
 			continue;
 		}
 		if (!ts.isVariableStatement(st)) continue;
@@ -2314,7 +2359,7 @@ function main() {
 			'static func module(path: String) -> Variant:', `${IND}match path:`];
 		const byFile = new Map();
 		for (const info of classes.values()) {
-			if (!info.file.startsWith('data/random-battles/')) continue;
+			if (!info.file.startsWith('data/random-battles/') && !/^data\/mods\/[^/]+\/random-teams\.ts$/.test(info.file)) continue;
 			if (!byFile.has(info.file)) byFile.set(info.file, []);
 			byFile.get(info.file).push(info);
 		}
@@ -2336,7 +2381,8 @@ function main() {
 			if (!m) continue;
 			const sf = program.getSourceFile(path.join(PS, file));
 			const exp = sf.statements.filter(st => ts.isVariableStatement(st) && st.modifiers?.some(mm => mm.kind === ts.SyntaxKind.ExportKeyword))
-				.flatMap(st => st.declarationList.declarations).map(d => d.name.text)[0];
+				.flatMap(st => st.declarationList.declarations).map(d => d.name.text)
+				.sort((a, b) => (b === MOD_FILES[m[2]]) - (a === MOD_FILES[m[2]]))[0];   // el export con el nombre de la tabla
 			reg.push(`${IND}${IND}[${lit(m[1])}, ${lit(MOD_FILES[m[2]])}]: return ${cls}.${exp}`);
 		}
 		reg.push(`${IND}return null`);

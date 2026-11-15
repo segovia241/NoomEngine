@@ -602,9 +602,9 @@ func randomSet(species = null, teamDetails = null, isLead = null, _unused1 = nul
 			if JS.seq(JS.mod(hp, 2), 0):
 				break
 		else:
-			var _f10 = func(m_2 = null):
+			var _f9 = func(m_2 = null):
 				return moves.has(m_2)
-			if JS.some(["highjumpkick", "jumpkick"], _f10):
+			if JS.some(["highjumpkick", "jumpkick"], _f9):
 				if (JS.mod(hp, 2) > 0):
 					break
 			else:
@@ -617,9 +617,9 @@ func randomSet(species = null, teamDetails = null, isLead = null, _unused1 = nul
 				if (((item == "Sitrus Berry")) and (JS.seq(JS.mod(hp, (JS.div(4, srWeakness))), 0))):
 					break
 		JS.setp(evs, "hp", JS.getp(evs, "hp") - 4)
-	var _f11 = func(m_3 = null):
+	var _f10 = func(m_3 = null):
 		return moves.has(m_3)
-	if JS.some(["gyroball", "metalburst", "trickroom"], _f11):
+	if JS.some(["gyroball", "metalburst", "trickroom"], _f10):
 		JS.setp(evs, "spe", 0)
 		JS.setp(ivs, "spe", ((JS.getp(ivs, "spe") - 30) if ((hasHiddenPower) and ((level < 100))) else 0))
 	var shuffledMoves = JS.array_from(moves)
@@ -661,7 +661,7 @@ func randomFactorySet(species = null, teamData = null, tier = null):
 		while _i4 < _it3.size():
 			var move = _it3[_i4]
 			_i4 += 1
-			var variantIndex = self.random(move.length())
+			var variantIndex = self.random(JS.getp(move, "length"))
 			var moveId = JS.invoke(PSDexMod.toID, [JS.getp(move, variantIndex)])
 			if ((JS.truthy(JS.getp(movesMax, moveId))) and ((JS.to_num(JS.getp(JS.getp(teamData, "has"), moveId)) >= JS.to_num(JS.getp(movesMax, moveId))))):
 				reject = true
@@ -756,7 +756,7 @@ func randomFactoryTeam(side = null, depth = null):
 				JS.setp(JS.getp(teamData, "typeCount"), type_2, JS.to_num(JS.getp(JS.getp(teamData, "typeCount"), type_2)) + 1)
 			else:
 				JS.setp(JS.getp(teamData, "typeCount"), type_2, 1)
-		var _t6 = ((JS.getp(JS.getp(teamData, "typeComboCount"), typeCombo) + 1))
+		var _t6 = (JS.add(JS.getp(JS.getp(teamData, "typeComboCount"), typeCombo), 1))
 		JS.setp(JS.getp(teamData, "typeComboCount"), typeCombo, (_t6 if JS.truthy(_t6) else 1))
 		JS.setp(JS.getp(teamData, "baseFormes"), JS.getp(species, "baseSpecies"), 1)
 		var itemData = self.dex.items.get_(JS.getp(set_, "item"))

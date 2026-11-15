@@ -757,7 +757,7 @@ static func _spikes_onEntryHazard_65(battle, pokemon = null):
 	if ((not (pokemon.isGrounded())) or (pokemon.hasItem("heavydutyboots"))):
 		return null
 	var damageAmounts = [0, 3, 4, 6]
-	battle.damage(JS.div((JS.getp(damageAmounts, JS.getp(battle.effectState, "layers")) * pokemon.maxhp), 24))
+	battle.damage(JS.div((JS.to_num(JS.getp(damageAmounts, JS.getp(battle.effectState, "layers"))) * pokemon.maxhp), 24))
 
 static func _stealthrock_onEntryHazard_66(battle, pokemon = null):
 	if pokemon.hasItem("heavydutyboots"):
@@ -792,7 +792,7 @@ static func _substitute_onTryPrimaryHit_68(battle, target = null, source = null,
 	if JS.truthy(damage):
 		battle.actions.applyRecoilDamage(damage, move, source)
 	if JS.truthy(JS.getp(move, "drain")):
-		battle.heal(JS.ceil_(JS.div((damage * JS.getp(JS.getp(move, "drain"), 0)), JS.getp(JS.getp(move, "drain"), 1))), source, target, "drain")
+		battle.heal(JS.ceil_(JS.div((damage * JS.to_num(JS.getp(JS.getp(move, "drain"), 0))), JS.getp(JS.getp(move, "drain"), 1))), source, target, "drain")
 	battle.runEvent("AfterSubDamage", target, source, move, damage)
 	return battle.HIT_SUBSTITUTE
 

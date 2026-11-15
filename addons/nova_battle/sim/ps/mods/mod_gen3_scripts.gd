@@ -284,7 +284,7 @@ static func _actions_tryMoveHit_6(this_, target = null, pokemon = null, move = n
 			boosts = this_.battle.runEvent("ModifyBoost", pokemon, JS.NULL, JS.NULL, JS.merge([pokemon.boosts]))
 			boost = JS.call_fn(this_.battle.clampIntRange, this_.battle, [JS.getp(boosts, "accuracy"), -6, 6])
 			if (boost > 0):
-				accuracy = accuracy * JS.getp(boostTable, boost)
+				accuracy = accuracy * JS.to_num(JS.getp(boostTable, boost))
 			else:
 				accuracy = JS.div(accuracy, JS.getp(boostTable, (-boost)))
 		if not (JS.getp(move, "ignoreEvasion")):
@@ -293,7 +293,7 @@ static func _actions_tryMoveHit_6(this_, target = null, pokemon = null, move = n
 			if (boost > 0):
 				accuracy = JS.div(accuracy, JS.getp(boostTable, boost))
 			elif (boost < 0):
-				accuracy = accuracy * JS.getp(boostTable, (-boost))
+				accuracy = accuracy * JS.to_num(JS.getp(boostTable, (-boost)))
 	if JS.getp(move, "ohko"):
 		if not (JS.truthy(target.isSemiInvulnerable())):
 			accuracy = 30
@@ -337,7 +337,7 @@ static func _actions_tryMoveHit_6(this_, target = null, pokemon = null, move = n
 			if ((JS.seq(JS.getp(hits, 0), 2)) and (JS.seq(JS.getp(hits, 1), 5))):
 				hits = this_.battle.sample([2, 2, 2, 3, 3, 3, 4, 5])
 			else:
-				hits = this_.battle.random(JS.getp(hits, 0), (JS.getp(hits, 1) + 1))
+				hits = this_.battle.random(JS.getp(hits, 0), JS.add(JS.getp(hits, 1), 1))
 		hits = JS.floor_(hits)
 		var nullDamage = true
 		var moveDamage = null
@@ -356,7 +356,7 @@ static func _actions_tryMoveHit_6(this_, target = null, pokemon = null, move = n
 						boosts = this_.battle.runEvent("ModifyBoost", pokemon, JS.NULL, JS.NULL, JS.merge([pokemon.boosts]))
 						boost = JS.call_fn(this_.battle.clampIntRange, this_.battle, [JS.getp(boosts, "accuracy"), -6, 6])
 						if (boost > 0):
-							accuracy = accuracy * JS.getp(boostTable, boost)
+							accuracy = accuracy * JS.to_num(JS.getp(boostTable, boost))
 						else:
 							accuracy = JS.div(accuracy, JS.getp(boostTable, (-boost)))
 					if not (JS.getp(move, "ignoreEvasion")):
@@ -365,7 +365,7 @@ static func _actions_tryMoveHit_6(this_, target = null, pokemon = null, move = n
 						if (boost > 0):
 							accuracy = JS.div(accuracy, JS.getp(boostTable, boost))
 						elif (boost < 0):
-							accuracy = accuracy * JS.getp(boostTable, (-boost))
+							accuracy = accuracy * JS.to_num(JS.getp(boostTable, (-boost)))
 				accuracy = this_.battle.runEvent("ModifyAccuracy", target, pokemon, move, accuracy)
 				if not (JS.getp(move, "alwaysHit")):
 					accuracy = this_.battle.runEvent("Accuracy", target, pokemon, move, accuracy)

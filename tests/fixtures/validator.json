@@ -1,0 +1,1644 @@
+[
+	{
+		"format": "gen9ou",
+		"team": "Garchomp @ Rocky Helmet\nAbility: Rough Skin\nTera Type: Steel\nEVs: 252 HP / 4 Def / 252 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Stealth Rock\n- Spikes",
+		"problems": null
+	},
+	{
+		"format": "gen9ou",
+		"team": "Garchomp @ Leftovers\nAbility: Levitate\n- Thunderbolt\n- Earthquake\n- Fly\n- Recover",
+		"problems": [
+			"Garchomp can't have Levitate.",
+			"Garchomp has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Garchomp can't learn Thunderbolt."
+		]
+	},
+	{
+		"format": "gen9ou",
+		"team": "Koraidon @ Choice Scarf\nAbility: Orichalcum Pulse\n- Collision Course\n- Flare Blitz\n- U-turn\n- Dragon Claw",
+		"problems": [
+			"Koraidon is tagged Uber, which is banned.",
+			"Koraidon has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen9ou",
+		"team": "Pikachu @ Light Ball\nAbility: Static\nLevel: 120\nEVs: 252 HP / 252 Atk / 252 Spe\n- Thunderbolt\n- Volt Tackle\n- Iron Tail\n- Quick Attack",
+		"problems": [
+			"Pikachu (level 120) is above the maximum level of 100",
+			"Pikachu has 756 total EVs, which is more than this format's limit of 510."
+		]
+	},
+	{
+		"format": "gen9ou",
+		"team": "Gholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Nasty Plot\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Recover",
+		"problems": [
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"You are limited to one of each Pokemon by Species Clause.",
+			"(You have more than one Gholdengo)"
+		]
+	},
+	{
+		"format": "gen9ou",
+		"team": "Charizard @ Charizardite X\nAbility: Blaze\n- Flare Blitz\n- Dragon Claw\n- Roost\n- Earthquake",
+		"problems": [
+			"Charizard (Charizard-Mega-X) does not exist in Gen 9.",
+			"Charizard's item Charizardite X does not exist in Gen 9.",
+			"Charizard has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Charizard's move Roost can't be transferred from Gen 8 to 9."
+		]
+	},
+	{
+		"format": "gen9ou",
+		"team": "Metagross @ Metagrossite\nAbility: Clear Body\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Meteor Mash\n- Zen Headbutt\n- Ice Punch\n- Earthquake\n\nTapu Koko @ Electrium Z\nAbility: Electric Surge\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Thunderbolt\n- Dazzling Gleam\n- Hidden Power [Ice]\n- U-turn",
+		"problems": [
+			"Metagross (Metagross-Mega) does not exist in Gen 9.",
+			"Metagross's item Metagrossite does not exist in Gen 9.",
+			"Tapu Koko does not exist in Gen 9.",
+			"Tapu Koko's item Electrium Z does not exist in Gen 9.",
+			"Tapu Koko's move Hidden Power Ice does not exist in Gen 9.",
+			"Tapu Koko's move Thunderbolt can't be transferred from Gen 8 to 9."
+		]
+	},
+	{
+		"format": "gen9ou",
+		"team": "Dragonite @ Heavy-Duty Boots\nAbility: Multiscale\n- Extreme Speed\n- Dragon Dance\n- Earthquake\n- Fire Punch",
+		"problems": [
+			"Dragonite has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen9ou",
+		"team": "Snorlax @ Banana\nAbility: Thick Fat",
+		"problems": [
+			"\"banana\" is an invalid item."
+		]
+	},
+	{
+		"format": "gen9ou",
+		"team": "Wigglytuff (F) @ Leftovers  \nAbility: Competitive  \nLevel: 96  \nTera Type: Steel  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- protect  \n- wish  \n- fireblast  \n- dazzlinggleam  \n\nLuvdisc (F) @ Heavy-Duty Boots  \nAbility: Swift Swim  \nTera Type: Ground  \nEVs: 81 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- surf  \n- flipturn  \n- endeavor  \n- substitute  \n\nUrshifu (Urshifu-Rapid-Strike) (F) @ Life Orb  \nAbility: Unseen Fist  \nLevel: 75  \nTera Type: Water  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- closecombat  \n- swordsdance  \n- surgingstrikes  \n- aquajet  \n\nJumpluff (M)  \nAbility: Infiltrator  \nLevel: 87  \nTera Type: Steel  \nEVs: 81 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- uturn  \n- encore  \n- strengthsap  \n- acrobatics  \n\nLeavanny (M) @ Loaded Dice  \nAbility: Chlorophyll  \nLevel: 86  \nTera Type: Ghost  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- stickyweb  \n- bulletseed  \n- tripleaxel  \n- knockoff  \n\nUxie @ Leftovers  \nAbility: Levitate  \nLevel: 83  \nTera Type: Fairy  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- psyshock  \n- substitute  \n- nastyplot  \n- drainingkiss  \n\n",
+		"problems": [
+			"Urshifu (Urshifu-Rapid-Strike) is tagged Uber, which is banned."
+		]
+	},
+	{
+		"format": "gen9ou",
+		"team": "Deoxys @ Life Orb  \nAbility: Pressure  \nLevel: 74  \nTera Type: Psychic  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- psychoboost  \n- superpower  \n- knockoff  \n- icebeam  \n\nAnnihilape (M) @ Chesto Berry  \nAbility: Defiant  \nLevel: 76  \nTera Type: Water  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- rest  \n- drainpunch  \n- bulkup  \n- ragefist  \n\nLurantis (M) @ Assault Vest  \nAbility: Contrary  \nLevel: 87  \nTera Type: Steel  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- leechlife  \n- superpower  \n- knockoff  \n- leafstorm  \n\nRegirock @ Chesto Berry  \nAbility: Clear Body  \nLevel: 83  \nTera Type: Fighting  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- rest  \n- irondefense  \n- bodypress  \n- stoneedge  \n\nChesnaught (F) @ Leftovers  \nAbility: Bulletproof  \nLevel: 84  \nTera Type: Steel  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- bodypress  \n- irondefense  \n- synthesis  \n- trailblaze  \n\nSalamence (M) @ Heavy-Duty Boots  \nAbility: Moxie  \nLevel: 77  \nTera Type: Dragon  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- dualwingbeat  \n- dragondance  \n- outrage  \n\n",
+		"problems": [
+			"Deoxys is tagged Uber, which is banned.",
+			"Annihilape is tagged Uber, which is banned."
+		]
+	},
+	{
+		"format": "gen9ou",
+		"team": "Virizion @ Life Orb  \nAbility: Justified  \nLevel: 82  \nTera Type: Rock  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- leafblade  \n- closecombat  \n- stoneedge  \n- swordsdance  \n\nAbomasnow (F) @ Light Clay  \nAbility: Snow Warning  \nLevel: 84  \nTera Type: Water  \nEVs: 77 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- auroraveil  \n- woodhammer  \n- blizzard  \n\nUrshifu (F) @ Choice Scarf  \nAbility: Unseen Fist  \nLevel: 74  \nTera Type: Poison  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- uturn  \n- poisonjab  \n- closecombat  \n- wickedblow  \n\nGarganacl (F) @ Leftovers  \nAbility: Purifying Salt  \nLevel: 80  \nTera Type: Dragon  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- saltcure  \n- stealthrock  \n- recover  \n- bodypress  \n\nDrifblim (M) @ Heavy-Duty Boots  \nAbility: Aftermath  \nLevel: 86  \nTera Type: Dark  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- shadowball  \n- defog  \n- strengthsap  \n- airslash  \n\nDragonite (F) @ Heavy-Duty Boots  \nAbility: Multiscale  \nLevel: 74  \nTera Type: Flying  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- outrage  \n- earthquake  \n- dragondance  \n- terablast  \n\n",
+		"problems": [
+			"Urshifu is tagged Uber, which is banned.",
+			"Dragonite's move Tera Blast is banned."
+		]
+	},
+	{
+		"format": "gen9ubers",
+		"team": "Garchomp @ Rocky Helmet\nAbility: Rough Skin\nTera Type: Steel\nEVs: 252 HP / 4 Def / 252 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Stealth Rock\n- Spikes",
+		"problems": null
+	},
+	{
+		"format": "gen9ubers",
+		"team": "Garchomp @ Leftovers\nAbility: Levitate\n- Thunderbolt\n- Earthquake\n- Fly\n- Recover",
+		"problems": [
+			"Garchomp can't have Levitate.",
+			"Garchomp has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Garchomp can't learn Thunderbolt."
+		]
+	},
+	{
+		"format": "gen9ubers",
+		"team": "Koraidon @ Choice Scarf\nAbility: Orichalcum Pulse\n- Collision Course\n- Flare Blitz\n- U-turn\n- Dragon Claw",
+		"problems": [
+			"Koraidon has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen9ubers",
+		"team": "Pikachu @ Light Ball\nAbility: Static\nLevel: 120\nEVs: 252 HP / 252 Atk / 252 Spe\n- Thunderbolt\n- Volt Tackle\n- Iron Tail\n- Quick Attack",
+		"problems": [
+			"Pikachu (level 120) is above the maximum level of 100",
+			"Pikachu has 756 total EVs, which is more than this format's limit of 510."
+		]
+	},
+	{
+		"format": "gen9ubers",
+		"team": "Gholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Nasty Plot\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Recover",
+		"problems": [
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"You are limited to one of each Pokemon by Species Clause.",
+			"(You have more than one Gholdengo)"
+		]
+	},
+	{
+		"format": "gen9ubers",
+		"team": "Charizard @ Charizardite X\nAbility: Blaze\n- Flare Blitz\n- Dragon Claw\n- Roost\n- Earthquake",
+		"problems": [
+			"Charizard (Charizard-Mega-X) does not exist in Gen 9.",
+			"Charizard's item Charizardite X does not exist in Gen 9.",
+			"Charizard has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Charizard's move Roost can't be transferred from Gen 8 to 9."
+		]
+	},
+	{
+		"format": "gen9ubers",
+		"team": "Metagross @ Metagrossite\nAbility: Clear Body\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Meteor Mash\n- Zen Headbutt\n- Ice Punch\n- Earthquake\n\nTapu Koko @ Electrium Z\nAbility: Electric Surge\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Thunderbolt\n- Dazzling Gleam\n- Hidden Power [Ice]\n- U-turn",
+		"problems": [
+			"Metagross (Metagross-Mega) does not exist in Gen 9.",
+			"Metagross's item Metagrossite does not exist in Gen 9.",
+			"Tapu Koko does not exist in Gen 9.",
+			"Tapu Koko's item Electrium Z does not exist in Gen 9.",
+			"Tapu Koko's move Hidden Power Ice does not exist in Gen 9.",
+			"Tapu Koko's move Thunderbolt can't be transferred from Gen 8 to 9."
+		]
+	},
+	{
+		"format": "gen9ubers",
+		"team": "Dragonite @ Heavy-Duty Boots\nAbility: Multiscale\n- Extreme Speed\n- Dragon Dance\n- Earthquake\n- Fire Punch",
+		"problems": [
+			"Dragonite has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen9ubers",
+		"team": "Snorlax @ Banana\nAbility: Thick Fat",
+		"problems": [
+			"\"banana\" is an invalid item."
+		]
+	},
+	{
+		"format": "gen9ubers",
+		"team": "Wigglytuff (F) @ Leftovers  \nAbility: Competitive  \nLevel: 96  \nTera Type: Steel  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- protect  \n- wish  \n- fireblast  \n- dazzlinggleam  \n\nLuvdisc (F) @ Heavy-Duty Boots  \nAbility: Swift Swim  \nTera Type: Ground  \nEVs: 81 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- surf  \n- flipturn  \n- endeavor  \n- substitute  \n\nUrshifu (Urshifu-Rapid-Strike) (F) @ Life Orb  \nAbility: Unseen Fist  \nLevel: 75  \nTera Type: Water  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- closecombat  \n- swordsdance  \n- surgingstrikes  \n- aquajet  \n\nJumpluff (M)  \nAbility: Infiltrator  \nLevel: 87  \nTera Type: Steel  \nEVs: 81 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- uturn  \n- encore  \n- strengthsap  \n- acrobatics  \n\nLeavanny (M) @ Loaded Dice  \nAbility: Chlorophyll  \nLevel: 86  \nTera Type: Ghost  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- stickyweb  \n- bulletseed  \n- tripleaxel  \n- knockoff  \n\nUxie @ Leftovers  \nAbility: Levitate  \nLevel: 83  \nTera Type: Fairy  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- psyshock  \n- substitute  \n- nastyplot  \n- drainingkiss  \n\n",
+		"problems": null
+	},
+	{
+		"format": "gen9ubers",
+		"team": "Deoxys @ Life Orb  \nAbility: Pressure  \nLevel: 74  \nTera Type: Psychic  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- psychoboost  \n- superpower  \n- knockoff  \n- icebeam  \n\nAnnihilape (M) @ Chesto Berry  \nAbility: Defiant  \nLevel: 76  \nTera Type: Water  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- rest  \n- drainpunch  \n- bulkup  \n- ragefist  \n\nLurantis (M) @ Assault Vest  \nAbility: Contrary  \nLevel: 87  \nTera Type: Steel  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- leechlife  \n- superpower  \n- knockoff  \n- leafstorm  \n\nRegirock @ Chesto Berry  \nAbility: Clear Body  \nLevel: 83  \nTera Type: Fighting  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- rest  \n- irondefense  \n- bodypress  \n- stoneedge  \n\nChesnaught (F) @ Leftovers  \nAbility: Bulletproof  \nLevel: 84  \nTera Type: Steel  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- bodypress  \n- irondefense  \n- synthesis  \n- trailblaze  \n\nSalamence (M) @ Heavy-Duty Boots  \nAbility: Moxie  \nLevel: 77  \nTera Type: Dragon  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- dualwingbeat  \n- dragondance  \n- outrage  \n\n",
+		"problems": null
+	},
+	{
+		"format": "gen9ubers",
+		"team": "Virizion @ Life Orb  \nAbility: Justified  \nLevel: 82  \nTera Type: Rock  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- leafblade  \n- closecombat  \n- stoneedge  \n- swordsdance  \n\nAbomasnow (F) @ Light Clay  \nAbility: Snow Warning  \nLevel: 84  \nTera Type: Water  \nEVs: 77 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- auroraveil  \n- woodhammer  \n- blizzard  \n\nUrshifu (F) @ Choice Scarf  \nAbility: Unseen Fist  \nLevel: 74  \nTera Type: Poison  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- uturn  \n- poisonjab  \n- closecombat  \n- wickedblow  \n\nGarganacl (F) @ Leftovers  \nAbility: Purifying Salt  \nLevel: 80  \nTera Type: Dragon  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- saltcure  \n- stealthrock  \n- recover  \n- bodypress  \n\nDrifblim (M) @ Heavy-Duty Boots  \nAbility: Aftermath  \nLevel: 86  \nTera Type: Dark  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- shadowball  \n- defog  \n- strengthsap  \n- airslash  \n\nDragonite (F) @ Heavy-Duty Boots  \nAbility: Multiscale  \nLevel: 74  \nTera Type: Flying  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- outrage  \n- earthquake  \n- dragondance  \n- terablast  \n\n",
+		"problems": null
+	},
+	{
+		"format": "gen9uu",
+		"team": "Garchomp @ Rocky Helmet\nAbility: Rough Skin\nTera Type: Steel\nEVs: 252 HP / 4 Def / 252 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Stealth Rock\n- Spikes",
+		"problems": [
+			"Garchomp is tagged UUBL, which is banned."
+		]
+	},
+	{
+		"format": "gen9uu",
+		"team": "Garchomp @ Leftovers\nAbility: Levitate\n- Thunderbolt\n- Earthquake\n- Fly\n- Recover",
+		"problems": [
+			"Garchomp is tagged UUBL, which is banned.",
+			"Garchomp can't have Levitate.",
+			"Garchomp has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Garchomp can't learn Thunderbolt."
+		]
+	},
+	{
+		"format": "gen9uu",
+		"team": "Koraidon @ Choice Scarf\nAbility: Orichalcum Pulse\n- Collision Course\n- Flare Blitz\n- U-turn\n- Dragon Claw",
+		"problems": [
+			"Koraidon is tagged Uber, which is banned by [Gen 9] OU.",
+			"Koraidon has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen9uu",
+		"team": "Pikachu @ Light Ball\nAbility: Static\nLevel: 120\nEVs: 252 HP / 252 Atk / 252 Spe\n- Thunderbolt\n- Volt Tackle\n- Iron Tail\n- Quick Attack",
+		"problems": [
+			"Pikachu (level 120) is above the maximum level of 100",
+			"Pikachu has 756 total EVs, which is more than this format's limit of 510."
+		]
+	},
+	{
+		"format": "gen9uu",
+		"team": "Gholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Nasty Plot\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Recover",
+		"problems": [
+			"Gholdengo is tagged OU, which is banned.",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo is tagged OU, which is banned.",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"You are limited to one of each Pokemon by Species Clause.",
+			"(You have more than one Gholdengo)"
+		]
+	},
+	{
+		"format": "gen9uu",
+		"team": "Charizard @ Charizardite X\nAbility: Blaze\n- Flare Blitz\n- Dragon Claw\n- Roost\n- Earthquake",
+		"problems": [
+			"Charizard (Charizard-Mega-X) does not exist in Gen 9.",
+			"Charizard's item Charizardite X does not exist in Gen 9.",
+			"Charizard has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Charizard's move Roost can't be transferred from Gen 8 to 9."
+		]
+	},
+	{
+		"format": "gen9uu",
+		"team": "Metagross @ Metagrossite\nAbility: Clear Body\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Meteor Mash\n- Zen Headbutt\n- Ice Punch\n- Earthquake\n\nTapu Koko @ Electrium Z\nAbility: Electric Surge\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Thunderbolt\n- Dazzling Gleam\n- Hidden Power [Ice]\n- U-turn",
+		"problems": [
+			"Metagross (Metagross-Mega) does not exist in Gen 9.",
+			"Metagross's item Metagrossite does not exist in Gen 9.",
+			"Tapu Koko does not exist in Gen 9.",
+			"Tapu Koko's item Electrium Z does not exist in Gen 9.",
+			"Tapu Koko's move Hidden Power Ice does not exist in Gen 9.",
+			"Tapu Koko's move Thunderbolt can't be transferred from Gen 8 to 9."
+		]
+	},
+	{
+		"format": "gen9uu",
+		"team": "Dragonite @ Heavy-Duty Boots\nAbility: Multiscale\n- Extreme Speed\n- Dragon Dance\n- Earthquake\n- Fire Punch",
+		"problems": [
+			"Dragonite is tagged OU, which is banned.",
+			"Dragonite has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen9uu",
+		"team": "Snorlax @ Banana\nAbility: Thick Fat",
+		"problems": [
+			"\"banana\" is an invalid item."
+		]
+	},
+	{
+		"format": "gen9uu",
+		"team": "Wigglytuff (F) @ Leftovers  \nAbility: Competitive  \nLevel: 96  \nTera Type: Steel  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- protect  \n- wish  \n- fireblast  \n- dazzlinggleam  \n\nLuvdisc (F) @ Heavy-Duty Boots  \nAbility: Swift Swim  \nTera Type: Ground  \nEVs: 81 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- surf  \n- flipturn  \n- endeavor  \n- substitute  \n\nUrshifu (Urshifu-Rapid-Strike) (F) @ Life Orb  \nAbility: Unseen Fist  \nLevel: 75  \nTera Type: Water  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- closecombat  \n- swordsdance  \n- surgingstrikes  \n- aquajet  \n\nJumpluff (M)  \nAbility: Infiltrator  \nLevel: 87  \nTera Type: Steel  \nEVs: 81 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- uturn  \n- encore  \n- strengthsap  \n- acrobatics  \n\nLeavanny (M) @ Loaded Dice  \nAbility: Chlorophyll  \nLevel: 86  \nTera Type: Ghost  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- stickyweb  \n- bulletseed  \n- tripleaxel  \n- knockoff  \n\nUxie @ Leftovers  \nAbility: Levitate  \nLevel: 83  \nTera Type: Fairy  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- psyshock  \n- substitute  \n- nastyplot  \n- drainingkiss  \n\n",
+		"problems": [
+			"Urshifu (Urshifu-Rapid-Strike) is tagged Uber, which is banned by [Gen 9] OU."
+		]
+	},
+	{
+		"format": "gen9uu",
+		"team": "Deoxys @ Life Orb  \nAbility: Pressure  \nLevel: 74  \nTera Type: Psychic  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- psychoboost  \n- superpower  \n- knockoff  \n- icebeam  \n\nAnnihilape (M) @ Chesto Berry  \nAbility: Defiant  \nLevel: 76  \nTera Type: Water  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- rest  \n- drainpunch  \n- bulkup  \n- ragefist  \n\nLurantis (M) @ Assault Vest  \nAbility: Contrary  \nLevel: 87  \nTera Type: Steel  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- leechlife  \n- superpower  \n- knockoff  \n- leafstorm  \n\nRegirock @ Chesto Berry  \nAbility: Clear Body  \nLevel: 83  \nTera Type: Fighting  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- rest  \n- irondefense  \n- bodypress  \n- stoneedge  \n\nChesnaught (F) @ Leftovers  \nAbility: Bulletproof  \nLevel: 84  \nTera Type: Steel  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- bodypress  \n- irondefense  \n- synthesis  \n- trailblaze  \n\nSalamence (M) @ Heavy-Duty Boots  \nAbility: Moxie  \nLevel: 77  \nTera Type: Dragon  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- dualwingbeat  \n- dragondance  \n- outrage  \n\n",
+		"problems": [
+			"Deoxys is tagged Uber, which is banned by [Gen 9] OU.",
+			"Annihilape is tagged Uber, which is banned by [Gen 9] OU."
+		]
+	},
+	{
+		"format": "gen9uu",
+		"team": "Virizion @ Life Orb  \nAbility: Justified  \nLevel: 82  \nTera Type: Rock  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- leafblade  \n- closecombat  \n- stoneedge  \n- swordsdance  \n\nAbomasnow (F) @ Light Clay  \nAbility: Snow Warning  \nLevel: 84  \nTera Type: Water  \nEVs: 77 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- auroraveil  \n- woodhammer  \n- blizzard  \n\nUrshifu (F) @ Choice Scarf  \nAbility: Unseen Fist  \nLevel: 74  \nTera Type: Poison  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- uturn  \n- poisonjab  \n- closecombat  \n- wickedblow  \n\nGarganacl (F) @ Leftovers  \nAbility: Purifying Salt  \nLevel: 80  \nTera Type: Dragon  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- saltcure  \n- stealthrock  \n- recover  \n- bodypress  \n\nDrifblim (M) @ Heavy-Duty Boots  \nAbility: Aftermath  \nLevel: 86  \nTera Type: Dark  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- shadowball  \n- defog  \n- strengthsap  \n- airslash  \n\nDragonite (F) @ Heavy-Duty Boots  \nAbility: Multiscale  \nLevel: 74  \nTera Type: Flying  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- outrage  \n- earthquake  \n- dragondance  \n- terablast  \n\n",
+		"problems": [
+			"Urshifu is tagged Uber, which is banned by [Gen 9] OU.",
+			"Garganacl is tagged UUBL, which is banned.",
+			"Dragonite is tagged OU, which is banned.",
+			"Dragonite's move Tera Blast is banned by [Gen 9] OU."
+		]
+	},
+	{
+		"format": "gen9monotype",
+		"team": "Garchomp @ Rocky Helmet\nAbility: Rough Skin\nTera Type: Steel\nEVs: 252 HP / 4 Def / 252 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Stealth Rock\n- Spikes",
+		"problems": null
+	},
+	{
+		"format": "gen9monotype",
+		"team": "Garchomp @ Leftovers\nAbility: Levitate\n- Thunderbolt\n- Earthquake\n- Fly\n- Recover",
+		"problems": [
+			"Garchomp can't have Levitate.",
+			"Garchomp has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Garchomp can't learn Thunderbolt."
+		]
+	},
+	{
+		"format": "gen9monotype",
+		"team": "Koraidon @ Choice Scarf\nAbility: Orichalcum Pulse\n- Collision Course\n- Flare Blitz\n- U-turn\n- Dragon Claw",
+		"problems": [
+			"Koraidon is banned.",
+			"Koraidon has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen9monotype",
+		"team": "Pikachu @ Light Ball\nAbility: Static\nLevel: 120\nEVs: 252 HP / 252 Atk / 252 Spe\n- Thunderbolt\n- Volt Tackle\n- Iron Tail\n- Quick Attack",
+		"problems": [
+			"Pikachu (level 120) is above the maximum level of 100",
+			"Pikachu has 756 total EVs, which is more than this format's limit of 510."
+		]
+	},
+	{
+		"format": "gen9monotype",
+		"team": "Gholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Nasty Plot\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Recover",
+		"problems": [
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"You are limited to one of each Pokemon by Species Clause.",
+			"(You have more than one Gholdengo)"
+		]
+	},
+	{
+		"format": "gen9monotype",
+		"team": "Charizard @ Charizardite X\nAbility: Blaze\n- Flare Blitz\n- Dragon Claw\n- Roost\n- Earthquake",
+		"problems": [
+			"Charizard (Charizard-Mega-X) does not exist in Gen 9.",
+			"Charizard's item Charizardite X does not exist in Gen 9.",
+			"Charizard has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Charizard's move Roost can't be transferred from Gen 8 to 9."
+		]
+	},
+	{
+		"format": "gen9monotype",
+		"team": "Metagross @ Metagrossite\nAbility: Clear Body\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Meteor Mash\n- Zen Headbutt\n- Ice Punch\n- Earthquake\n\nTapu Koko @ Electrium Z\nAbility: Electric Surge\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Thunderbolt\n- Dazzling Gleam\n- Hidden Power [Ice]\n- U-turn",
+		"problems": [
+			"Metagross (Metagross-Mega) does not exist in Gen 9.",
+			"Metagross's item Metagrossite does not exist in Gen 9.",
+			"Tapu Koko does not exist in Gen 9.",
+			"Tapu Koko's item Electrium Z does not exist in Gen 9.",
+			"Tapu Koko's move Hidden Power Ice does not exist in Gen 9.",
+			"Tapu Koko's move Thunderbolt can't be transferred from Gen 8 to 9.",
+			"Your team must share a type."
+		]
+	},
+	{
+		"format": "gen9monotype",
+		"team": "Dragonite @ Heavy-Duty Boots\nAbility: Multiscale\n- Extreme Speed\n- Dragon Dance\n- Earthquake\n- Fire Punch",
+		"problems": [
+			"Dragonite has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen9monotype",
+		"team": "Snorlax @ Banana\nAbility: Thick Fat",
+		"problems": [
+			"\"banana\" is an invalid item."
+		]
+	},
+	{
+		"format": "gen9monotype",
+		"team": "Wigglytuff (F) @ Leftovers  \nAbility: Competitive  \nLevel: 96  \nTera Type: Steel  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- protect  \n- wish  \n- fireblast  \n- dazzlinggleam  \n\nLuvdisc (F) @ Heavy-Duty Boots  \nAbility: Swift Swim  \nTera Type: Ground  \nEVs: 81 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- surf  \n- flipturn  \n- endeavor  \n- substitute  \n\nUrshifu (Urshifu-Rapid-Strike) (F) @ Life Orb  \nAbility: Unseen Fist  \nLevel: 75  \nTera Type: Water  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- closecombat  \n- swordsdance  \n- surgingstrikes  \n- aquajet  \n\nJumpluff (M)  \nAbility: Infiltrator  \nLevel: 87  \nTera Type: Steel  \nEVs: 81 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- uturn  \n- encore  \n- strengthsap  \n- acrobatics  \n\nLeavanny (M) @ Loaded Dice  \nAbility: Chlorophyll  \nLevel: 86  \nTera Type: Ghost  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- stickyweb  \n- bulletseed  \n- tripleaxel  \n- knockoff  \n\nUxie @ Leftovers  \nAbility: Levitate  \nLevel: 83  \nTera Type: Fairy  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- psyshock  \n- substitute  \n- nastyplot  \n- drainingkiss  \n\n",
+		"problems": [
+			"Your team must share a type."
+		]
+	},
+	{
+		"format": "gen9monotype",
+		"team": "Deoxys @ Life Orb  \nAbility: Pressure  \nLevel: 74  \nTera Type: Psychic  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- psychoboost  \n- superpower  \n- knockoff  \n- icebeam  \n\nAnnihilape (M) @ Chesto Berry  \nAbility: Defiant  \nLevel: 76  \nTera Type: Water  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- rest  \n- drainpunch  \n- bulkup  \n- ragefist  \n\nLurantis (M) @ Assault Vest  \nAbility: Contrary  \nLevel: 87  \nTera Type: Steel  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- leechlife  \n- superpower  \n- knockoff  \n- leafstorm  \n\nRegirock @ Chesto Berry  \nAbility: Clear Body  \nLevel: 83  \nTera Type: Fighting  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- rest  \n- irondefense  \n- bodypress  \n- stoneedge  \n\nChesnaught (F) @ Leftovers  \nAbility: Bulletproof  \nLevel: 84  \nTera Type: Steel  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- bodypress  \n- irondefense  \n- synthesis  \n- trailblaze  \n\nSalamence (M) @ Heavy-Duty Boots  \nAbility: Moxie  \nLevel: 77  \nTera Type: Dragon  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- dualwingbeat  \n- dragondance  \n- outrage  \n\n",
+		"problems": [
+			"Deoxys is banned.",
+			"Annihilape is banned.",
+			"Your team must share a type."
+		]
+	},
+	{
+		"format": "gen9monotype",
+		"team": "Virizion @ Life Orb  \nAbility: Justified  \nLevel: 82  \nTera Type: Rock  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- leafblade  \n- closecombat  \n- stoneedge  \n- swordsdance  \n\nAbomasnow (F) @ Light Clay  \nAbility: Snow Warning  \nLevel: 84  \nTera Type: Water  \nEVs: 77 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- auroraveil  \n- woodhammer  \n- blizzard  \n\nUrshifu (F) @ Choice Scarf  \nAbility: Unseen Fist  \nLevel: 74  \nTera Type: Poison  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- uturn  \n- poisonjab  \n- closecombat  \n- wickedblow  \n\nGarganacl (F) @ Leftovers  \nAbility: Purifying Salt  \nLevel: 80  \nTera Type: Dragon  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- saltcure  \n- stealthrock  \n- recover  \n- bodypress  \n\nDrifblim (M) @ Heavy-Duty Boots  \nAbility: Aftermath  \nLevel: 86  \nTera Type: Dark  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- shadowball  \n- defog  \n- strengthsap  \n- airslash  \n\nDragonite (F) @ Heavy-Duty Boots  \nAbility: Multiscale  \nLevel: 74  \nTera Type: Flying  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- outrage  \n- earthquake  \n- dragondance  \n- terablast  \n\n",
+		"problems": [
+			"Urshifu is banned.",
+			"Your team must share a type."
+		]
+	},
+	{
+		"format": "gen9nationaldex",
+		"team": "Garchomp @ Rocky Helmet\nAbility: Rough Skin\nTera Type: Steel\nEVs: 252 HP / 4 Def / 252 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Stealth Rock\n- Spikes",
+		"problems": null
+	},
+	{
+		"format": "gen9nationaldex",
+		"team": "Garchomp @ Leftovers\nAbility: Levitate\n- Thunderbolt\n- Earthquake\n- Fly\n- Recover",
+		"problems": [
+			"Garchomp can't have Levitate.",
+			"Garchomp has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Garchomp can't learn Thunderbolt."
+		]
+	},
+	{
+		"format": "gen9nationaldex",
+		"team": "Koraidon @ Choice Scarf\nAbility: Orichalcum Pulse\n- Collision Course\n- Flare Blitz\n- U-turn\n- Dragon Claw",
+		"problems": [
+			"Koraidon is tagged ND AG, which is banned.",
+			"Koraidon has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen9nationaldex",
+		"team": "Pikachu @ Light Ball\nAbility: Static\nLevel: 120\nEVs: 252 HP / 252 Atk / 252 Spe\n- Thunderbolt\n- Volt Tackle\n- Iron Tail\n- Quick Attack",
+		"problems": [
+			"Pikachu (level 120) is above the maximum level of 100",
+			"Pikachu has 756 total EVs, which is more than this format's limit of 510."
+		]
+	},
+	{
+		"format": "gen9nationaldex",
+		"team": "Gholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Nasty Plot\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Recover",
+		"problems": [
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"You are limited to one of each Pokemon by Species Clause.",
+			"(You have more than one Gholdengo)"
+		]
+	},
+	{
+		"format": "gen9nationaldex",
+		"team": "Charizard @ Charizardite X\nAbility: Blaze\n- Flare Blitz\n- Dragon Claw\n- Roost\n- Earthquake",
+		"problems": [
+			"Charizard has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen9nationaldex",
+		"team": "Metagross @ Metagrossite\nAbility: Clear Body\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Meteor Mash\n- Zen Headbutt\n- Ice Punch\n- Earthquake\n\nTapu Koko @ Electrium Z\nAbility: Electric Surge\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Thunderbolt\n- Dazzling Gleam\n- Hidden Power [Ice]\n- U-turn",
+		"problems": [
+			"Metagross (Metagross-Mega) is tagged ND Uber, which is banned."
+		]
+	},
+	{
+		"format": "gen9nationaldex",
+		"team": "Dragonite @ Heavy-Duty Boots\nAbility: Multiscale\n- Extreme Speed\n- Dragon Dance\n- Earthquake\n- Fire Punch",
+		"problems": [
+			"Dragonite has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen9nationaldex",
+		"team": "Snorlax @ Banana\nAbility: Thick Fat",
+		"problems": [
+			"\"banana\" is an invalid item."
+		]
+	},
+	{
+		"format": "gen9nationaldex",
+		"team": "Wigglytuff (F) @ Leftovers  \nAbility: Competitive  \nLevel: 96  \nTera Type: Steel  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- protect  \n- wish  \n- fireblast  \n- dazzlinggleam  \n\nLuvdisc (F) @ Heavy-Duty Boots  \nAbility: Swift Swim  \nTera Type: Ground  \nEVs: 81 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- surf  \n- flipturn  \n- endeavor  \n- substitute  \n\nUrshifu (Urshifu-Rapid-Strike) (F) @ Life Orb  \nAbility: Unseen Fist  \nLevel: 75  \nTera Type: Water  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- closecombat  \n- swordsdance  \n- surgingstrikes  \n- aquajet  \n\nJumpluff (M)  \nAbility: Infiltrator  \nLevel: 87  \nTera Type: Steel  \nEVs: 81 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- uturn  \n- encore  \n- strengthsap  \n- acrobatics  \n\nLeavanny (M) @ Loaded Dice  \nAbility: Chlorophyll  \nLevel: 86  \nTera Type: Ghost  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- stickyweb  \n- bulletseed  \n- tripleaxel  \n- knockoff  \n\nUxie @ Leftovers  \nAbility: Levitate  \nLevel: 83  \nTera Type: Fairy  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- psyshock  \n- substitute  \n- nastyplot  \n- drainingkiss  \n\n",
+		"problems": null
+	},
+	{
+		"format": "gen9nationaldex",
+		"team": "Deoxys @ Life Orb  \nAbility: Pressure  \nLevel: 74  \nTera Type: Psychic  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- psychoboost  \n- superpower  \n- knockoff  \n- icebeam  \n\nAnnihilape (M) @ Chesto Berry  \nAbility: Defiant  \nLevel: 76  \nTera Type: Water  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- rest  \n- drainpunch  \n- bulkup  \n- ragefist  \n\nLurantis (M) @ Assault Vest  \nAbility: Contrary  \nLevel: 87  \nTera Type: Steel  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- leechlife  \n- superpower  \n- knockoff  \n- leafstorm  \n\nRegirock @ Chesto Berry  \nAbility: Clear Body  \nLevel: 83  \nTera Type: Fighting  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- rest  \n- irondefense  \n- bodypress  \n- stoneedge  \n\nChesnaught (F) @ Leftovers  \nAbility: Bulletproof  \nLevel: 84  \nTera Type: Steel  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- bodypress  \n- irondefense  \n- synthesis  \n- trailblaze  \n\nSalamence (M) @ Heavy-Duty Boots  \nAbility: Moxie  \nLevel: 77  \nTera Type: Dragon  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- dualwingbeat  \n- dragondance  \n- outrage  \n\n",
+		"problems": [
+			"Deoxys is tagged ND Uber, which is banned.",
+			"Annihilape is tagged ND Uber, which is banned."
+		]
+	},
+	{
+		"format": "gen9nationaldex",
+		"team": "Virizion @ Life Orb  \nAbility: Justified  \nLevel: 82  \nTera Type: Rock  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- leafblade  \n- closecombat  \n- stoneedge  \n- swordsdance  \n\nAbomasnow (F) @ Light Clay  \nAbility: Snow Warning  \nLevel: 84  \nTera Type: Water  \nEVs: 77 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- auroraveil  \n- woodhammer  \n- blizzard  \n\nUrshifu (F) @ Choice Scarf  \nAbility: Unseen Fist  \nLevel: 74  \nTera Type: Poison  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- uturn  \n- poisonjab  \n- closecombat  \n- wickedblow  \n\nGarganacl (F) @ Leftovers  \nAbility: Purifying Salt  \nLevel: 80  \nTera Type: Dragon  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- saltcure  \n- stealthrock  \n- recover  \n- bodypress  \n\nDrifblim (M) @ Heavy-Duty Boots  \nAbility: Aftermath  \nLevel: 86  \nTera Type: Dark  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- shadowball  \n- defog  \n- strengthsap  \n- airslash  \n\nDragonite (F) @ Heavy-Duty Boots  \nAbility: Multiscale  \nLevel: 74  \nTera Type: Flying  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- outrage  \n- earthquake  \n- dragondance  \n- terablast  \n\n",
+		"problems": [
+			"Urshifu is tagged ND Uber, which is banned."
+		]
+	},
+	{
+		"format": "gen9vgc2025regi",
+		"team": "Garchomp @ Rocky Helmet\nAbility: Rough Skin\nTera Type: Steel\nEVs: 252 HP / 4 Def / 252 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Stealth Rock\n- Spikes",
+		"problems": [
+			"You must bring at least 4 Pokémon (your team has 1)."
+		]
+	},
+	{
+		"format": "gen9vgc2025regi",
+		"team": "Garchomp @ Leftovers\nAbility: Levitate\n- Thunderbolt\n- Earthquake\n- Fly\n- Recover",
+		"problems": [
+			"You must bring at least 4 Pokémon (your team has 1).",
+			"Garchomp can't have Levitate.",
+			"Garchomp has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Garchomp can't learn Thunderbolt."
+		]
+	},
+	{
+		"format": "gen9vgc2025regi",
+		"team": "Koraidon @ Choice Scarf\nAbility: Orichalcum Pulse\n- Collision Course\n- Flare Blitz\n- U-turn\n- Dragon Claw",
+		"problems": [
+			"You must bring at least 4 Pokémon (your team has 1).",
+			"Koraidon has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen9vgc2025regi",
+		"team": "Pikachu @ Light Ball\nAbility: Static\nLevel: 120\nEVs: 252 HP / 252 Atk / 252 Spe\n- Thunderbolt\n- Volt Tackle\n- Iron Tail\n- Quick Attack",
+		"problems": [
+			"You must bring at least 4 Pokémon (your team has 1).",
+			"Pikachu (level 120) is above the maximum level of 100",
+			"Pikachu has 756 total EVs, which is more than this format's limit of 510."
+		]
+	},
+	{
+		"format": "gen9vgc2025regi",
+		"team": "Gholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Nasty Plot\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Recover",
+		"problems": [
+			"You must bring at least 4 Pokémon (your team has 2).",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"You are limited to one of each Pokemon by Species Clause.",
+			"(You have more than one Gholdengo)",
+			"You are limited to 1 of each item by Item Clause.",
+			"(You have more than 1 Choice Specs)"
+		]
+	},
+	{
+		"format": "gen9vgc2025regi",
+		"team": "Charizard @ Charizardite X\nAbility: Blaze\n- Flare Blitz\n- Dragon Claw\n- Roost\n- Earthquake",
+		"problems": [
+			"You must bring at least 4 Pokémon (your team has 1).",
+			"Charizard (Charizard-Mega-X) does not exist in Gen 9.",
+			"Charizard's item Charizardite X does not exist in Gen 9.",
+			"Charizard has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Charizard's move Roost can't be transferred from Gen 8 to 9."
+		]
+	},
+	{
+		"format": "gen9vgc2025regi",
+		"team": "Metagross @ Metagrossite\nAbility: Clear Body\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Meteor Mash\n- Zen Headbutt\n- Ice Punch\n- Earthquake\n\nTapu Koko @ Electrium Z\nAbility: Electric Surge\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Thunderbolt\n- Dazzling Gleam\n- Hidden Power [Ice]\n- U-turn",
+		"problems": [
+			"You must bring at least 4 Pokémon (your team has 2).",
+			"Metagross (Metagross-Mega) does not exist in Gen 9.",
+			"Metagross's item Metagrossite does not exist in Gen 9.",
+			"Tapu Koko does not exist in Gen 9.",
+			"Tapu Koko's item Electrium Z does not exist in Gen 9.",
+			"Tapu Koko's move Hidden Power Ice does not exist in Gen 9.",
+			"Tapu Koko's move Thunderbolt can't be transferred from Gen 8 to 9."
+		]
+	},
+	{
+		"format": "gen9vgc2025regi",
+		"team": "Dragonite @ Heavy-Duty Boots\nAbility: Multiscale\n- Extreme Speed\n- Dragon Dance\n- Earthquake\n- Fire Punch",
+		"problems": [
+			"You must bring at least 4 Pokémon (your team has 1).",
+			"Dragonite has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen9vgc2025regi",
+		"team": "Snorlax @ Banana\nAbility: Thick Fat",
+		"problems": [
+			"You must bring at least 4 Pokémon (your team has 1).",
+			"\"banana\" is an invalid item."
+		]
+	},
+	{
+		"format": "gen9vgc2025regi",
+		"team": "Wigglytuff (F) @ Leftovers  \nAbility: Competitive  \nLevel: 96  \nTera Type: Steel  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- protect  \n- wish  \n- fireblast  \n- dazzlinggleam  \n\nLuvdisc (F) @ Heavy-Duty Boots  \nAbility: Swift Swim  \nTera Type: Ground  \nEVs: 81 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- surf  \n- flipturn  \n- endeavor  \n- substitute  \n\nUrshifu (Urshifu-Rapid-Strike) (F) @ Life Orb  \nAbility: Unseen Fist  \nLevel: 75  \nTera Type: Water  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- closecombat  \n- swordsdance  \n- surgingstrikes  \n- aquajet  \n\nJumpluff (M)  \nAbility: Infiltrator  \nLevel: 87  \nTera Type: Steel  \nEVs: 81 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- uturn  \n- encore  \n- strengthsap  \n- acrobatics  \n\nLeavanny (M) @ Loaded Dice  \nAbility: Chlorophyll  \nLevel: 86  \nTera Type: Ghost  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- stickyweb  \n- bulletseed  \n- tripleaxel  \n- knockoff  \n\nUxie @ Leftovers  \nAbility: Levitate  \nLevel: 83  \nTera Type: Fairy  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- psyshock  \n- substitute  \n- nastyplot  \n- drainingkiss  \n\n",
+		"problems": [
+			"You are limited to 1 of each item by Item Clause.",
+			"(You have more than 1 Leftovers)"
+		]
+	},
+	{
+		"format": "gen9vgc2025regi",
+		"team": "Deoxys @ Life Orb  \nAbility: Pressure  \nLevel: 74  \nTera Type: Psychic  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- psychoboost  \n- superpower  \n- knockoff  \n- icebeam  \n\nAnnihilape (M) @ Chesto Berry  \nAbility: Defiant  \nLevel: 76  \nTera Type: Water  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- rest  \n- drainpunch  \n- bulkup  \n- ragefist  \n\nLurantis (M) @ Assault Vest  \nAbility: Contrary  \nLevel: 87  \nTera Type: Steel  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- leechlife  \n- superpower  \n- knockoff  \n- leafstorm  \n\nRegirock @ Chesto Berry  \nAbility: Clear Body  \nLevel: 83  \nTera Type: Fighting  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- rest  \n- irondefense  \n- bodypress  \n- stoneedge  \n\nChesnaught (F) @ Leftovers  \nAbility: Bulletproof  \nLevel: 84  \nTera Type: Steel  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- bodypress  \n- irondefense  \n- synthesis  \n- trailblaze  \n\nSalamence (M) @ Heavy-Duty Boots  \nAbility: Moxie  \nLevel: 77  \nTera Type: Dragon  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- dualwingbeat  \n- dragondance  \n- outrage  \n\n",
+		"problems": [
+			"Deoxys is tagged Mythical, which is banned by Flat Rules.",
+			"You are limited to 1 of each item by Item Clause.",
+			"(You have more than 1 Chesto Berry)"
+		]
+	},
+	{
+		"format": "gen9vgc2025regi",
+		"team": "Virizion @ Life Orb  \nAbility: Justified  \nLevel: 82  \nTera Type: Rock  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- leafblade  \n- closecombat  \n- stoneedge  \n- swordsdance  \n\nAbomasnow (F) @ Light Clay  \nAbility: Snow Warning  \nLevel: 84  \nTera Type: Water  \nEVs: 77 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- auroraveil  \n- woodhammer  \n- blizzard  \n\nUrshifu (F) @ Choice Scarf  \nAbility: Unseen Fist  \nLevel: 74  \nTera Type: Poison  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- uturn  \n- poisonjab  \n- closecombat  \n- wickedblow  \n\nGarganacl (F) @ Leftovers  \nAbility: Purifying Salt  \nLevel: 80  \nTera Type: Dragon  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- saltcure  \n- stealthrock  \n- recover  \n- bodypress  \n\nDrifblim (M) @ Heavy-Duty Boots  \nAbility: Aftermath  \nLevel: 86  \nTera Type: Dark  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- shadowball  \n- defog  \n- strengthsap  \n- airslash  \n\nDragonite (F) @ Heavy-Duty Boots  \nAbility: Multiscale  \nLevel: 74  \nTera Type: Flying  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- outrage  \n- earthquake  \n- dragondance  \n- terablast  \n\n",
+		"problems": [
+			"You are limited to 1 of each item by Item Clause.",
+			"(You have more than 1 Heavy-Duty Boots)"
+		]
+	},
+	{
+		"format": "gen9customgame",
+		"team": "Garchomp @ Rocky Helmet\nAbility: Rough Skin\nTera Type: Steel\nEVs: 252 HP / 4 Def / 252 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Stealth Rock\n- Spikes",
+		"problems": null
+	},
+	{
+		"format": "gen9customgame",
+		"team": "Garchomp @ Leftovers\nAbility: Levitate\n- Thunderbolt\n- Earthquake\n- Fly\n- Recover",
+		"problems": null
+	},
+	{
+		"format": "gen9customgame",
+		"team": "Koraidon @ Choice Scarf\nAbility: Orichalcum Pulse\n- Collision Course\n- Flare Blitz\n- U-turn\n- Dragon Claw",
+		"problems": null
+	},
+	{
+		"format": "gen9customgame",
+		"team": "Pikachu @ Light Ball\nAbility: Static\nLevel: 120\nEVs: 252 HP / 252 Atk / 252 Spe\n- Thunderbolt\n- Volt Tackle\n- Iron Tail\n- Quick Attack",
+		"problems": null
+	},
+	{
+		"format": "gen9customgame",
+		"team": "Gholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Nasty Plot\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Recover",
+		"problems": null
+	},
+	{
+		"format": "gen9customgame",
+		"team": "Charizard @ Charizardite X\nAbility: Blaze\n- Flare Blitz\n- Dragon Claw\n- Roost\n- Earthquake",
+		"problems": null
+	},
+	{
+		"format": "gen9customgame",
+		"team": "Metagross @ Metagrossite\nAbility: Clear Body\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Meteor Mash\n- Zen Headbutt\n- Ice Punch\n- Earthquake\n\nTapu Koko @ Electrium Z\nAbility: Electric Surge\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Thunderbolt\n- Dazzling Gleam\n- Hidden Power [Ice]\n- U-turn",
+		"problems": null
+	},
+	{
+		"format": "gen9customgame",
+		"team": "Dragonite @ Heavy-Duty Boots\nAbility: Multiscale\n- Extreme Speed\n- Dragon Dance\n- Earthquake\n- Fire Punch",
+		"problems": null
+	},
+	{
+		"format": "gen9customgame",
+		"team": "Snorlax @ Banana\nAbility: Thick Fat",
+		"problems": [
+			"\"banana\" is an invalid item."
+		]
+	},
+	{
+		"format": "gen9customgame",
+		"team": "Wigglytuff (F) @ Leftovers  \nAbility: Competitive  \nLevel: 96  \nTera Type: Steel  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- protect  \n- wish  \n- fireblast  \n- dazzlinggleam  \n\nLuvdisc (F) @ Heavy-Duty Boots  \nAbility: Swift Swim  \nTera Type: Ground  \nEVs: 81 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- surf  \n- flipturn  \n- endeavor  \n- substitute  \n\nUrshifu (Urshifu-Rapid-Strike) (F) @ Life Orb  \nAbility: Unseen Fist  \nLevel: 75  \nTera Type: Water  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- closecombat  \n- swordsdance  \n- surgingstrikes  \n- aquajet  \n\nJumpluff (M)  \nAbility: Infiltrator  \nLevel: 87  \nTera Type: Steel  \nEVs: 81 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- uturn  \n- encore  \n- strengthsap  \n- acrobatics  \n\nLeavanny (M) @ Loaded Dice  \nAbility: Chlorophyll  \nLevel: 86  \nTera Type: Ghost  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- stickyweb  \n- bulletseed  \n- tripleaxel  \n- knockoff  \n\nUxie @ Leftovers  \nAbility: Levitate  \nLevel: 83  \nTera Type: Fairy  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- psyshock  \n- substitute  \n- nastyplot  \n- drainingkiss  \n\n",
+		"problems": null
+	},
+	{
+		"format": "gen9customgame",
+		"team": "Deoxys @ Life Orb  \nAbility: Pressure  \nLevel: 74  \nTera Type: Psychic  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- psychoboost  \n- superpower  \n- knockoff  \n- icebeam  \n\nAnnihilape (M) @ Chesto Berry  \nAbility: Defiant  \nLevel: 76  \nTera Type: Water  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- rest  \n- drainpunch  \n- bulkup  \n- ragefist  \n\nLurantis (M) @ Assault Vest  \nAbility: Contrary  \nLevel: 87  \nTera Type: Steel  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- leechlife  \n- superpower  \n- knockoff  \n- leafstorm  \n\nRegirock @ Chesto Berry  \nAbility: Clear Body  \nLevel: 83  \nTera Type: Fighting  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- rest  \n- irondefense  \n- bodypress  \n- stoneedge  \n\nChesnaught (F) @ Leftovers  \nAbility: Bulletproof  \nLevel: 84  \nTera Type: Steel  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- bodypress  \n- irondefense  \n- synthesis  \n- trailblaze  \n\nSalamence (M) @ Heavy-Duty Boots  \nAbility: Moxie  \nLevel: 77  \nTera Type: Dragon  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- dualwingbeat  \n- dragondance  \n- outrage  \n\n",
+		"problems": null
+	},
+	{
+		"format": "gen9customgame",
+		"team": "Virizion @ Life Orb  \nAbility: Justified  \nLevel: 82  \nTera Type: Rock  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- leafblade  \n- closecombat  \n- stoneedge  \n- swordsdance  \n\nAbomasnow (F) @ Light Clay  \nAbility: Snow Warning  \nLevel: 84  \nTera Type: Water  \nEVs: 77 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- auroraveil  \n- woodhammer  \n- blizzard  \n\nUrshifu (F) @ Choice Scarf  \nAbility: Unseen Fist  \nLevel: 74  \nTera Type: Poison  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- uturn  \n- poisonjab  \n- closecombat  \n- wickedblow  \n\nGarganacl (F) @ Leftovers  \nAbility: Purifying Salt  \nLevel: 80  \nTera Type: Dragon  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- saltcure  \n- stealthrock  \n- recover  \n- bodypress  \n\nDrifblim (M) @ Heavy-Duty Boots  \nAbility: Aftermath  \nLevel: 86  \nTera Type: Dark  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- shadowball  \n- defog  \n- strengthsap  \n- airslash  \n\nDragonite (F) @ Heavy-Duty Boots  \nAbility: Multiscale  \nLevel: 74  \nTera Type: Flying  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- outrage  \n- earthquake  \n- dragondance  \n- terablast  \n\n",
+		"problems": null
+	},
+	{
+		"format": "gen8ou",
+		"team": "Garchomp @ Rocky Helmet\nAbility: Rough Skin\nTera Type: Steel\nEVs: 252 HP / 4 Def / 252 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Stealth Rock\n- Spikes",
+		"problems": [
+			"Garchomp's move Spikes is incompatible with Dragon Tail."
+		]
+	},
+	{
+		"format": "gen8ou",
+		"team": "Garchomp @ Leftovers\nAbility: Levitate\n- Thunderbolt\n- Earthquake\n- Fly\n- Recover",
+		"problems": [
+			"Garchomp can't have Levitate.",
+			"Garchomp has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Garchomp can't learn Thunderbolt."
+		]
+	},
+	{
+		"format": "gen8ou",
+		"team": "Koraidon @ Choice Scarf\nAbility: Orichalcum Pulse\n- Collision Course\n- Flare Blitz\n- U-turn\n- Dragon Claw",
+		"problems": [
+			"Koraidon does not exist in Gen 8.",
+			"Koraidon's ability Orichalcum Pulse does not exist in Gen 8.",
+			"Koraidon has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Koraidon's move Collision Course does not exist in Gen 8.",
+			"Koraidon's move Collision Course can't be transferred from Gen 9 to 8.",
+			"Koraidon is only obtainable from events - it needs to match one of its events:"
+		]
+	},
+	{
+		"format": "gen8ou",
+		"team": "Pikachu @ Light Ball\nAbility: Static\nLevel: 120\nEVs: 252 HP / 252 Atk / 252 Spe\n- Thunderbolt\n- Volt Tackle\n- Iron Tail\n- Quick Attack",
+		"problems": [
+			"Pikachu (level 120) is above the maximum level of 100",
+			"Pikachu has 756 total EVs, which is more than this format's limit of 510."
+		]
+	},
+	{
+		"format": "gen8ou",
+		"team": "Gholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Nasty Plot\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Recover",
+		"problems": [
+			"Gholdengo does not exist in Gen 8.",
+			"Gholdengo's ability Good as Gold does not exist in Gen 8.",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo's move Make It Rain does not exist in Gen 8.",
+			"Gholdengo's move Make It Rain can't be transferred from Gen 9 to 8.",
+			"Gholdengo does not exist in Gen 8.",
+			"Gholdengo's ability Good as Gold does not exist in Gen 8.",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo's move Make It Rain does not exist in Gen 8.",
+			"Gholdengo's move Make It Rain can't be transferred from Gen 9 to 8.",
+			"You are limited to one of each Pokemon by Species Clause.",
+			"(You have more than one Gholdengo)"
+		]
+	},
+	{
+		"format": "gen8ou",
+		"team": "Charizard @ Charizardite X\nAbility: Blaze\n- Flare Blitz\n- Dragon Claw\n- Roost\n- Earthquake",
+		"problems": [
+			"Charizard (Charizard-Mega-X) does not exist in Gen 8.",
+			"Charizard's item Charizardite X does not exist in Gen 8.",
+			"Charizard has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen8ou",
+		"team": "Metagross @ Metagrossite\nAbility: Clear Body\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Meteor Mash\n- Zen Headbutt\n- Ice Punch\n- Earthquake\n\nTapu Koko @ Electrium Z\nAbility: Electric Surge\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Thunderbolt\n- Dazzling Gleam\n- Hidden Power [Ice]\n- U-turn",
+		"problems": [
+			"Metagross (Metagross-Mega) does not exist in Gen 8.",
+			"Metagross's item Metagrossite does not exist in Gen 8.",
+			"Tapu Koko's item Electrium Z does not exist in Gen 8.",
+			"Tapu Koko's move Hidden Power Ice does not exist in Gen 8."
+		]
+	},
+	{
+		"format": "gen8ou",
+		"team": "Dragonite @ Heavy-Duty Boots\nAbility: Multiscale\n- Extreme Speed\n- Dragon Dance\n- Earthquake\n- Fire Punch",
+		"problems": [
+			"Dragonite has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen8ou",
+		"team": "Snorlax @ Banana\nAbility: Thick Fat",
+		"problems": [
+			"\"banana\" is an invalid item."
+		]
+	},
+	{
+		"format": "gen8ou",
+		"team": "Comfey (F) @ Life Orb  \nAbility: Triage  \nLevel: 86  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- drainingkiss  \n- storedpower  \n- calmmind  \n- gigadrain  \n\nVaporeon (M) @ Leftovers  \nAbility: Water Absorb  \nLevel: 85  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- scald  \n- healbell  \n- protect  \n- wish  \n\nButterfree (F) @ Heavy-Duty Boots  \nAbility: Compound Eyes  \nLevel: 88  \nGigantamax: Yes  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- sleeppowder  \n- bugbuzz  \n- hurricane  \n- quiverdance  \n\nReuniclus (F) @ Life Orb  \nAbility: Magic Guard  \nLevel: 84  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- calmmind  \n- psyshock  \n- recover  \n- focusblast  \n\nKlefki (F) @ Leftovers  \nAbility: Prankster  \nLevel: 82  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- magnetrise  \n- spikes  \n- thunderwave  \n- playrough  \n\nSandaconda (M) @ Leftovers  \nAbility: Shed Skin  \nLevel: 84  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- stoneedge  \n- glare  \n- coil  \n\n",
+		"problems": [
+			"Your set for Butterfree is flagged as Gigantamax, but Gigantamaxing is disallowed",
+			"(If this was a mistake, disable Gigantamaxing on the set.)"
+		]
+	},
+	{
+		"format": "gen8ou",
+		"team": "Ninjask (M) @ Heavy-Duty Boots  \nAbility: Infiltrator  \nLevel: 89  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- dualwingbeat  \n- leechlife  \n- substitute  \n- swordsdance  \n\nRaichu (Raichu-Alola) (M) @ Choice Specs  \nAbility: Surge Surfer  \nLevel: 84  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- focusblast  \n- voltswitch  \n- thunderbolt  \n- psyshock  \n\nCorviknight (M) @ Leftovers  \nAbility: Pressure  \nLevel: 78  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- bulkup  \n- roost  \n- bodypress  \n- bravebird  \n\nXerneas @ Power Herb  \nAbility: Fairy Aura  \nLevel: 64  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- psyshock  \n- focusblast  \n- geomancy  \n- moonblast  \n\nMilotic (M) @ Leftovers  \nAbility: Competitive  \nLevel: 80  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- toxic  \n- haze  \n- scald  \n- recover  \n\nRunerigus (F) @ Leftovers  \nAbility: Wandering Spirit  \nLevel: 85  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- poltergeist  \n- haze  \n- earthquake  \n- toxicspikes  \n\n",
+		"problems": [
+			"Xerneas is tagged Uber, which is banned."
+		]
+	},
+	{
+		"format": "gen8ou",
+		"team": "Drifblim (F) @ Sitrus Berry  \nAbility: Unburden  \nLevel: 86  \nEVs: 73 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- aircutter  \n- strengthsap  \n- shadowball  \n- calmmind  \n\nLudicolo (F) @ Choice Specs  \nAbility: Swift Swim  \nLevel: 87  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- hydropump  \n- leafstorm  \n- scald  \n- icebeam  \n\nCramorant (F) @ Heavy-Duty Boots  \nAbility: Gulp Missile  \nLevel: 85  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- roost  \n- surf  \n- bravebird  \n- superpower  \n\nMarshadow @ Life Orb  \nAbility: Technician  \nLevel: 68  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- bulkup  \n- shadowsneak  \n- spectralthief  \n- closecombat  \n\nLuxray (F) @ Flame Orb  \nAbility: Guts  \nLevel: 86  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- agility  \n- wildcharge  \n- crunch  \n- facade  \n\nAppletun (M) @ Leftovers  \nAbility: Thick Fat  \nLevel: 93  \nGigantamax: Yes  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- leechseed  \n- appleacid  \n- dragonpulse  \n- recover  \n\n",
+		"problems": [
+			"Marshadow is tagged Uber, which is banned.",
+			"Your set for Appletun is flagged as Gigantamax, but Gigantamaxing is disallowed",
+			"(If this was a mistake, disable Gigantamaxing on the set.)"
+		]
+	},
+	{
+		"format": "gen7ou",
+		"team": "Garchomp @ Rocky Helmet\nAbility: Rough Skin\nTera Type: Steel\nEVs: 252 HP / 4 Def / 252 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Stealth Rock\n- Spikes",
+		"problems": [
+			"Garchomp's move Spikes can't be transferred from Gen 9 to 7."
+		]
+	},
+	{
+		"format": "gen7ou",
+		"team": "Garchomp @ Leftovers\nAbility: Levitate\n- Thunderbolt\n- Earthquake\n- Fly\n- Recover",
+		"problems": [
+			"Garchomp can't have Levitate.",
+			"Garchomp has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Garchomp can't learn Thunderbolt."
+		]
+	},
+	{
+		"format": "gen7ou",
+		"team": "Koraidon @ Choice Scarf\nAbility: Orichalcum Pulse\n- Collision Course\n- Flare Blitz\n- U-turn\n- Dragon Claw",
+		"problems": [
+			"Koraidon does not exist in Gen 7.",
+			"Koraidon's ability Orichalcum Pulse does not exist in Gen 7.",
+			"Koraidon has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Koraidon's move Collision Course does not exist in Gen 7.",
+			"Koraidon's move Collision Course can't be transferred from Gen 9 to 7.",
+			"Koraidon is only obtainable from events - it needs to match one of its events:"
+		]
+	},
+	{
+		"format": "gen7ou",
+		"team": "Pikachu @ Light Ball\nAbility: Static\nLevel: 120\nEVs: 252 HP / 252 Atk / 252 Spe\n- Thunderbolt\n- Volt Tackle\n- Iron Tail\n- Quick Attack",
+		"problems": [
+			"Pikachu (level 120) is above the maximum level of 100",
+			"Pikachu has 756 total EVs, which is more than this format's limit of 510."
+		]
+	},
+	{
+		"format": "gen7ou",
+		"team": "Gholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Nasty Plot\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Recover",
+		"problems": [
+			"Gholdengo does not exist in Gen 7.",
+			"Gholdengo's ability Good as Gold does not exist in Gen 7.",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo's move Make It Rain does not exist in Gen 7.",
+			"Gholdengo's move Make It Rain can't be transferred from Gen 9 to 7.",
+			"Gholdengo is only obtainable from events - it needs to match one of its events:",
+			"Gholdengo does not exist in Gen 7.",
+			"Gholdengo's ability Good as Gold does not exist in Gen 7.",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo's move Make It Rain does not exist in Gen 7.",
+			"Gholdengo's move Make It Rain can't be transferred from Gen 9 to 7.",
+			"Gholdengo is only obtainable from events - it needs to match one of its events:",
+			"You are limited to one of each Pokemon by Species Clause.",
+			"(You have more than one Gholdengo)"
+		]
+	},
+	{
+		"format": "gen7ou",
+		"team": "Charizard @ Charizardite X\nAbility: Blaze\n- Flare Blitz\n- Dragon Claw\n- Roost\n- Earthquake",
+		"problems": [
+			"Charizard has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen7ou",
+		"team": "Metagross @ Metagrossite\nAbility: Clear Body\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Meteor Mash\n- Zen Headbutt\n- Ice Punch\n- Earthquake\n\nTapu Koko @ Electrium Z\nAbility: Electric Surge\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Thunderbolt\n- Dazzling Gleam\n- Hidden Power [Ice]\n- U-turn",
+		"problems": [
+			"Metagross (Metagross-Mega) is tagged Uber, which is banned."
+		]
+	},
+	{
+		"format": "gen7ou",
+		"team": "Dragonite @ Heavy-Duty Boots\nAbility: Multiscale\n- Extreme Speed\n- Dragon Dance\n- Earthquake\n- Fire Punch",
+		"problems": [
+			"Dragonite's item Heavy-Duty Boots does not exist in Gen 7.",
+			"Dragonite has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen7ou",
+		"team": "Snorlax @ Banana\nAbility: Thick Fat",
+		"problems": [
+			"\"banana\" is an invalid item."
+		]
+	},
+	{
+		"format": "gen7ou",
+		"team": "Talonflame (F) @ Leftovers  \nAbility: Flame Body  \nLevel: 82  \nEVs: 81 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- overheat  \n- roost  \n- bravebird  \n- defog  \n\nPalkia @ Choice Scarf  \nAbility: Pressure  \nLevel: 75  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- hydropump  \n- fireblast  \n- spacialrend  \n- dracometeor  \n\nIllumise (F) @ Leftovers  \nAbility: Prankster  \nLevel: 92  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- encore  \n- roost  \n- thunderwave  \n- bugbuzz  \n\nGourgeist (Gourgeist-Large) (F) @ Leftovers  \nAbility: Frisk  \nLevel: 91  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- synthesis  \n- seedbomb  \n- shadowsneak  \n- willowisp  \n\nSuicune @ Chesto Berry  \nAbility: Pressure  \nLevel: 82  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- icebeam  \n- rest  \n- calmmind  \n- scald  \n\nLucario (M) @ Lucarionite  \nAbility: Justified  \nLevel: 74  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- flashcannon  \n- vacuumwave  \n- aurasphere  \n- nastyplot  \n\n",
+		"problems": [
+			"Palkia is tagged Uber, which is banned.",
+			"Lucario (Lucario-Mega) is tagged Uber, which is banned."
+		]
+	},
+	{
+		"format": "gen7ou",
+		"team": "Florges (Florges-Blue) (F) @ Leftovers  \nAbility: Flower Veil  \nLevel: 85  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- toxic  \n- protect  \n- wish  \n- moonblast  \n\nUrsaring (M) @ Flame Orb  \nAbility: Guts  \nLevel: 85  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- protect  \n- crunch  \n- facade  \n- closecombat  \n\nFarfetch’d (F) @ Stick  \nAbility: Defiant  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- return  \n- bravebird  \n- leafblade  \n- swordsdance  \n\nManectric (F) @ Manectite  \nAbility: Lightning Rod  \nLevel: 78  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk / 30 Def  \n- overheat  \n- voltswitch  \n- hiddenpowerice  \n- thunderbolt  \n\nLeavanny (F) @ Life Orb  \nAbility: Swarm  \nLevel: 87  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- knockoff  \n- stickyweb  \n- leafblade  \n- xscissor  \n\nGroudon @ Red Orb  \nAbility: Drought  \nLevel: 65  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- stealthrock  \n- lavaplume  \n- precipiceblades  \n- dragontail  \n\n",
+		"problems": [
+			"Groudon (Groudon-Primal) is tagged Uber, which is banned."
+		]
+	},
+	{
+		"format": "gen7ou",
+		"team": "Alakazam (M) @ Life Orb  \nAbility: Magic Guard  \nLevel: 81  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- shadowball  \n- calmmind  \n- focusblast  \n- psyshock  \n\nScolipede (F) @ Life Orb  \nAbility: Speed Boost  \nLevel: 80  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- swordsdance  \n- megahorn  \n- poisonjab  \n\nMiltank (F) @ Leftovers  \nAbility: Sap Sipper  \nLevel: 85  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- bodyslam  \n- curse  \n- milkdrink  \n\nVenusaur (F) @ Venusaurite  \nAbility: Chlorophyll  \nLevel: 77  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- gigadrain  \n- sludgebomb  \n- synthesis  \n- sleeppowder  \n\nFlareon (F) @ Toxic Orb  \nAbility: Guts  \nLevel: 88  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- flareblitz  \n- flamecharge  \n- facade  \n- superpower  \n\nHydreigon (F) @ Life Orb  \nAbility: Levitate  \nLevel: 82  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- darkpulse  \n- roost  \n- uturn  \n- dracometeor  \n\n",
+		"problems": null
+	},
+	{
+		"format": "gen6ou",
+		"team": "Garchomp @ Rocky Helmet\nAbility: Rough Skin\nTera Type: Steel\nEVs: 252 HP / 4 Def / 252 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Stealth Rock\n- Spikes",
+		"problems": [
+			"Garchomp's move Spikes can't be transferred from Gen 9 to 6."
+		]
+	},
+	{
+		"format": "gen6ou",
+		"team": "Garchomp @ Leftovers\nAbility: Levitate\n- Thunderbolt\n- Earthquake\n- Fly\n- Recover",
+		"problems": [
+			"Garchomp can't have Levitate.",
+			"Garchomp has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Garchomp can't learn Thunderbolt."
+		]
+	},
+	{
+		"format": "gen6ou",
+		"team": "Koraidon @ Choice Scarf\nAbility: Orichalcum Pulse\n- Collision Course\n- Flare Blitz\n- U-turn\n- Dragon Claw",
+		"problems": [
+			"Koraidon does not exist in Gen 6.",
+			"Koraidon's ability Orichalcum Pulse does not exist in Gen 6.",
+			"Koraidon has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Koraidon's move Collision Course does not exist in Gen 6.",
+			"Koraidon's move Collision Course can't be transferred from Gen 9 to 6.",
+			"Koraidon is only obtainable from events - it needs to match one of its events:"
+		]
+	},
+	{
+		"format": "gen6ou",
+		"team": "Pikachu @ Light Ball\nAbility: Static\nLevel: 120\nEVs: 252 HP / 252 Atk / 252 Spe\n- Thunderbolt\n- Volt Tackle\n- Iron Tail\n- Quick Attack",
+		"problems": [
+			"Pikachu (level 120) is above the maximum level of 100",
+			"Pikachu has 756 total EVs, which is more than this format's limit of 510."
+		]
+	},
+	{
+		"format": "gen6ou",
+		"team": "Gholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Nasty Plot\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Recover",
+		"problems": [
+			"Gholdengo does not exist in Gen 6.",
+			"Gholdengo's ability Good as Gold does not exist in Gen 6.",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo's move Make It Rain does not exist in Gen 6.",
+			"Gholdengo's move Make It Rain can't be transferred from Gen 9 to 6.",
+			"Gholdengo is only obtainable from events - it needs to match one of its events:",
+			"Gholdengo does not exist in Gen 6.",
+			"Gholdengo's ability Good as Gold does not exist in Gen 6.",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo's move Make It Rain does not exist in Gen 6.",
+			"Gholdengo's move Make It Rain can't be transferred from Gen 9 to 6.",
+			"Gholdengo is only obtainable from events - it needs to match one of its events:",
+			"You are limited to one of each Pokemon by Species Clause.",
+			"(You have more than one Gholdengo)"
+		]
+	},
+	{
+		"format": "gen6ou",
+		"team": "Charizard @ Charizardite X\nAbility: Blaze\n- Flare Blitz\n- Dragon Claw\n- Roost\n- Earthquake",
+		"problems": [
+			"Charizard has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen6ou",
+		"team": "Metagross @ Metagrossite\nAbility: Clear Body\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Meteor Mash\n- Zen Headbutt\n- Ice Punch\n- Earthquake\n\nTapu Koko @ Electrium Z\nAbility: Electric Surge\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Thunderbolt\n- Dazzling Gleam\n- Hidden Power [Ice]\n- U-turn",
+		"problems": [
+			"Tapu Koko does not exist in Gen 6.",
+			"Tapu Koko's item Electrium Z does not exist in Gen 6.",
+			"Tapu Koko's ability Electric Surge does not exist in Gen 6.",
+			"Tapu Koko's move Thunderbolt can't be transferred from Gen 8 to 6.",
+			"Tapu Koko is only obtainable from events - it needs to match one of its events:"
+		]
+	},
+	{
+		"format": "gen6ou",
+		"team": "Dragonite @ Heavy-Duty Boots\nAbility: Multiscale\n- Extreme Speed\n- Dragon Dance\n- Earthquake\n- Fire Punch",
+		"problems": [
+			"Dragonite's item Heavy-Duty Boots does not exist in Gen 6.",
+			"Dragonite has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen6ou",
+		"team": "Snorlax @ Banana\nAbility: Thick Fat",
+		"problems": [
+			"\"banana\" is an invalid item."
+		]
+	},
+	{
+		"format": "gen6ou",
+		"team": "Crustle (F) @ White Herb  \nAbility: Sturdy  \nLevel: 82  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- shellsmash  \n- xscissor  \n- stoneedge  \n- earthquake  \n\nMienshao (F) @ Life Orb  \nAbility: Reckless  \nLevel: 81  \nEVs: 81 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- highjumpkick  \n- swordsdance  \n- knockoff  \n- poisonjab  \n\nXerneas @ Power Herb  \nAbility: Fairy Aura  \nLevel: 64  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- moonblast  \n- psyshock  \n- geomancy  \n- focusblast  \n\nMismagius (M) @ Life Orb  \nAbility: Levitate  \nLevel: 85  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- thunderbolt  \n- nastyplot  \n- shadowball  \n- dazzlinggleam  \n\nBastiodon (M) @ Leftovers  \nAbility: Sturdy  \nLevel: 92  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD  \nIVs: 0 Spe  \n- stealthrock  \n- toxic  \n- metalburst  \n- rockslide  \n\nGligar (M) @ Eviolite  \nAbility: Immunity  \nLevel: 82  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- defog  \n- earthquake  \n- roost  \n- toxic  \n\n",
+		"problems": [
+			"Xerneas is tagged Uber, which is banned.",
+			"Gligar's move Defog can only be learned in gens without Hidden Abilities."
+		]
+	},
+	{
+		"format": "gen6ou",
+		"team": "Rhyperior (M) @ Weakness Policy  \nAbility: Solid Rock  \nLevel: 82  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- rockpolish  \n- megahorn  \n- stoneedge  \n- earthquake  \n\nArceus (Arceus-Bug) @ Insect Plate  \nAbility: Multitype  \nLevel: 71  \nEVs: 81 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- judgment  \n- earthpower  \n- recover  \n- calmmind  \n\nGorebyss (M) @ White Herb  \nAbility: Swift Swim  \nLevel: 83  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 30 HP / 0 Atk / 30 SpA  \n- shellsmash  \n- hydropump  \n- icebeam  \n- hiddenpowergrass  \n\nAccelgor (M) @ Leftovers  \nAbility: Sticky Hold  \nLevel: 89  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 30 Def / 30 SpD / 30 Spe  \n- bugbuzz  \n- uturn  \n- hiddenpowerrock  \n- encore  \n\nSerperior (M) @ Leftovers  \nAbility: Contrary  \nLevel: 80  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk / 30 SpA / 30 Spe  \n- hiddenpowerfire  \n- substitute  \n- leafstorm  \n- leechseed  \n\nBanette (M) @ Banettite  \nAbility: Frisk  \nLevel: 87  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- destinybond  \n- taunt  \n- shadowclaw  \n- willowisp  \n\n",
+		"problems": [
+			"Arceus (Arceus-Bug) is tagged Uber, which is banned.",
+			"Arceus-Bug has an event-exclusive move that it doesn't qualify for (only one of several ways to get the move will be listed):",
+			"Arceus-Bug must be at least level 100 because it has a move only available from an event."
+		]
+	},
+	{
+		"format": "gen6ou",
+		"team": "Trevenant (M) @ Life Orb  \nAbility: Natural Cure  \nLevel: 91  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD  \nIVs: 0 Spe  \n- woodhammer  \n- shadowclaw  \n- trickroom  \n- rockslide  \n\nTyphlosion (M) @ Choice Specs  \nAbility: Flash Fire  \nLevel: 84  \nEVs: 81 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk / 30 Def / 30 SpD / 30 Spe  \n- focusblast  \n- hiddenpowerrock  \n- eruption  \n- fireblast  \n\nMusharna (F) @ Rocky Helmet  \nAbility: Synchronize  \nLevel: 88  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- moonlight  \n- signalbeam  \n- psychic  \n- thunderwave  \n\nLudicolo (F) @ Life Orb  \nAbility: Swift Swim  \nLevel: 89  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- raindance  \n- hydropump  \n- gigadrain  \n- icebeam  \n\nLunatone @ Leftovers  \nAbility: Levitate  \nLevel: 96  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- psychic  \n- moonlight  \n- stealthrock  \n- toxic  \n\nBlissey (F) @ Leftovers  \nAbility: Natural Cure  \nLevel: 84  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- seismictoss  \n- protect  \n- toxic  \n- wish  \n\n",
+		"problems": null
+	},
+	{
+		"format": "gen5ou",
+		"team": "Garchomp @ Rocky Helmet\nAbility: Rough Skin\nTera Type: Steel\nEVs: 252 HP / 4 Def / 252 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Stealth Rock\n- Spikes",
+		"problems": [
+			"Garchomp's move Spikes can't be transferred from Gen 9 to 5."
+		]
+	},
+	{
+		"format": "gen5ou",
+		"team": "Garchomp @ Leftovers\nAbility: Levitate\n- Thunderbolt\n- Earthquake\n- Fly\n- Recover",
+		"problems": [
+			"Garchomp can't have Levitate.",
+			"Garchomp has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Garchomp can't learn Thunderbolt."
+		]
+	},
+	{
+		"format": "gen5ou",
+		"team": "Koraidon @ Choice Scarf\nAbility: Orichalcum Pulse\n- Collision Course\n- Flare Blitz\n- U-turn\n- Dragon Claw",
+		"problems": [
+			"Koraidon does not exist in Gen 5.",
+			"Koraidon's ability Orichalcum Pulse does not exist in Gen 5.",
+			"Koraidon has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Koraidon's move Collision Course does not exist in Gen 5.",
+			"Koraidon's move Collision Course can't be transferred from Gen 9 to 5.",
+			"Koraidon is only obtainable from events - it needs to match one of its events:"
+		]
+	},
+	{
+		"format": "gen5ou",
+		"team": "Pikachu @ Light Ball\nAbility: Static\nLevel: 120\nEVs: 252 HP / 252 Atk / 252 Spe\n- Thunderbolt\n- Volt Tackle\n- Iron Tail\n- Quick Attack",
+		"problems": [
+			"Pikachu (level 120) is above the maximum level of 100",
+			"Pikachu has 756 total EVs, which is more than this format's limit of 510."
+		]
+	},
+	{
+		"format": "gen5ou",
+		"team": "Gholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Nasty Plot\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Recover",
+		"problems": [
+			"Gholdengo does not exist in Gen 5.",
+			"Gholdengo's ability Good as Gold does not exist in Gen 5.",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo's move Make It Rain does not exist in Gen 5.",
+			"Gholdengo's move Make It Rain can't be transferred from Gen 9 to 5.",
+			"Gholdengo is only obtainable from events - it needs to match one of its events:",
+			"Gholdengo does not exist in Gen 5.",
+			"Gholdengo's ability Good as Gold does not exist in Gen 5.",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo's move Make It Rain does not exist in Gen 5.",
+			"Gholdengo's move Make It Rain can't be transferred from Gen 9 to 5.",
+			"Gholdengo is only obtainable from events - it needs to match one of its events:",
+			"You are limited to one of each Pokemon by Species Clause.",
+			"(You have more than one Gholdengo)"
+		]
+	},
+	{
+		"format": "gen5ou",
+		"team": "Charizard @ Charizardite X\nAbility: Blaze\n- Flare Blitz\n- Dragon Claw\n- Roost\n- Earthquake",
+		"problems": [
+			"Charizard (Charizard-Mega-X) does not exist in Gen 5.",
+			"Charizard's item Charizardite X does not exist in Gen 5.",
+			"Charizard has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen5ou",
+		"team": "Metagross @ Metagrossite\nAbility: Clear Body\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Meteor Mash\n- Zen Headbutt\n- Ice Punch\n- Earthquake\n\nTapu Koko @ Electrium Z\nAbility: Electric Surge\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Thunderbolt\n- Dazzling Gleam\n- Hidden Power [Ice]\n- U-turn",
+		"problems": [
+			"Metagross (Metagross-Mega) does not exist in Gen 5.",
+			"Metagross's item Metagrossite does not exist in Gen 5.",
+			"Tapu Koko does not exist in Gen 5.",
+			"Tapu Koko's item Electrium Z does not exist in Gen 5.",
+			"Tapu Koko's ability Electric Surge does not exist in Gen 5.",
+			"Tapu Koko's move Dazzling Gleam does not exist in Gen 5.",
+			"Tapu Koko's move Thunderbolt can't be transferred from Gen 8 to 5.",
+			"Tapu Koko is only obtainable from events - it needs to match one of its events:"
+		]
+	},
+	{
+		"format": "gen5ou",
+		"team": "Dragonite @ Heavy-Duty Boots\nAbility: Multiscale\n- Extreme Speed\n- Dragon Dance\n- Earthquake\n- Fire Punch",
+		"problems": [
+			"Dragonite's item Heavy-Duty Boots does not exist in Gen 5.",
+			"Dragonite has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen5ou",
+		"team": "Snorlax @ Banana\nAbility: Thick Fat",
+		"problems": [
+			"\"banana\" is an invalid item."
+		]
+	},
+	{
+		"format": "gen5ou",
+		"team": "Keldeo (Keldeo-Resolute) @ Leftovers  \nAbility: Justified  \nLevel: 77  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- substitute  \n- secretsword  \n- scald  \n- calmmind  \n\nHuntail @ White Herb  \nAbility: Water Veil  \nLevel: 84  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- shellsmash  \n- waterfall  \n- icebeam  \n- return  \n\nBlaziken @ Life Orb  \nAbility: Speed Boost  \nLevel: 75  \nEVs: 81 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- protect  \n- fireblast  \n- stoneedge  \n- highjumpkick  \n\nParasect @ Leftovers  \nAbility: Dry Skin  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- protect  \n- spore  \n- leechseed  \n- xscissor  \n\nStantler @ Choice Band  \nAbility: Intimidate  \nLevel: 91  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- megahorn  \n- jumpkick  \n- earthquake  \n- return  \n\nMiltank (F) @ Leftovers  \nAbility: Sap Sipper  \nLevel: 82  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- curse  \n- milkdrink  \n- earthquake  \n- bodyslam  \n\n",
+		"problems": [
+			"Blaziken is tagged Uber, which is banned.",
+			"Parasect's move Spore is banned by Sleep Moves Clause."
+		]
+	},
+	{
+		"format": "gen5ou",
+		"team": "Sableye @ Leftovers  \nAbility: Prankster  \nLevel: 88  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- taunt  \n- foulplay  \n- willowisp  \n- recover  \n\nLapras @ Leftovers  \nAbility: Water Absorb  \nLevel: 84  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- hydropump  \n- icebeam  \n- thunderbolt  \n- toxic  \n\nLucario @ Life Orb  \nAbility: Inner Focus  \nLevel: 81  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- aurasphere  \n- vacuumwave  \n- flashcannon  \n- nastyplot  \n\nDugtrio @ Life Orb  \nAbility: Arena Trap  \nLevel: 84  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- stoneedge  \n- honeclaws  \n- suckerpunch  \n- earthquake  \n\nGarchomp @ Rocky Helmet  \nAbility: Rough Skin  \nLevel: 73  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- toxic  \n- earthquake  \n- outrage  \n- stoneedge  \n\nTentacruel @ Black Sludge  \nAbility: Liquid Ooze  \nLevel: 80  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- scald  \n- sludgebomb  \n- icebeam  \n- toxicspikes  \n\n",
+		"problems": [
+			"Dugtrio's ability Arena Trap is banned."
+		]
+	},
+	{
+		"format": "gen5ou",
+		"team": "Cherrim @ Leftovers  \nAbility: Flower Gift  \nLevel: 96  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- gigadrain  \n- morningsun  \n- leechseed  \n- toxic  \n\nBronzong @ Leftovers  \nAbility: Levitate  \nLevel: 80  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- toxic  \n- protect  \n- psychic  \n- earthquake  \n\nMinun @ Life Orb  \nAbility: Minus  \nLevel: 92  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 2 Atk / 30 Def  \n- thunderbolt  \n- hiddenpowerice  \n- nastyplot  \n- grassknot  \n\nAzelf @ Life Orb  \nAbility: Levitate  \nLevel: 79  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- psychic  \n- thunderbolt  \n- nastyplot  \n- fireblast  \n\nArcheops @ Flying Gem  \nAbility: Defeatist  \nLevel: 75  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- acrobatics  \n- stoneedge  \n- roost  \n\nJumpluff @ Flying Gem  \nAbility: Leaf Guard  \nLevel: 80  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- acrobatics  \n- encore  \n- sleeppowder  \n- uturn  \n\n",
+		"problems": [
+			"Flying Gem is banned due to Gems Clause.",
+			"Jumpluff's move Sleep Powder is banned by Sleep Moves Clause.",
+			"Flying Gem is banned due to Gems Clause."
+		]
+	},
+	{
+		"format": "gen4ou",
+		"team": "Garchomp @ Rocky Helmet\nAbility: Rough Skin\nTera Type: Steel\nEVs: 252 HP / 4 Def / 252 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Stealth Rock\n- Spikes",
+		"problems": [
+			"Garchomp is tagged Uber, which is banned.",
+			"Garchomp's item Rocky Helmet does not exist in Gen 4.",
+			"Garchomp can't have Rough Skin.",
+			"Garchomp's move Dragon Tail does not exist in Gen 4.",
+			"Garchomp's move Dragon Tail can't be transferred from Gen 9 to 4."
+		]
+	},
+	{
+		"format": "gen4ou",
+		"team": "Garchomp @ Leftovers\nAbility: Levitate\n- Thunderbolt\n- Earthquake\n- Fly\n- Recover",
+		"problems": [
+			"Garchomp is tagged Uber, which is banned.",
+			"Garchomp can't have Levitate.",
+			"Garchomp has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Garchomp can't learn Thunderbolt."
+		]
+	},
+	{
+		"format": "gen4ou",
+		"team": "Koraidon @ Choice Scarf\nAbility: Orichalcum Pulse\n- Collision Course\n- Flare Blitz\n- U-turn\n- Dragon Claw",
+		"problems": [
+			"Koraidon does not exist in Gen 4.",
+			"Koraidon's ability Orichalcum Pulse does not exist in Gen 4.",
+			"Koraidon has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Koraidon's move Collision Course does not exist in Gen 4.",
+			"Koraidon's move Collision Course can't be transferred from Gen 9 to 4.",
+			"Koraidon is only obtainable from events - it needs to match one of its events:"
+		]
+	},
+	{
+		"format": "gen4ou",
+		"team": "Pikachu @ Light Ball\nAbility: Static\nLevel: 120\nEVs: 252 HP / 252 Atk / 252 Spe\n- Thunderbolt\n- Volt Tackle\n- Iron Tail\n- Quick Attack",
+		"problems": [
+			"Pikachu (level 120) is above the maximum level of 100",
+			"Pikachu has 756 total EVs, which is more than this format's limit of 510."
+		]
+	},
+	{
+		"format": "gen4ou",
+		"team": "Gholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Nasty Plot\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Recover",
+		"problems": [
+			"Gholdengo does not exist in Gen 4.",
+			"Gholdengo's ability Good as Gold does not exist in Gen 4.",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo's move Make It Rain does not exist in Gen 4.",
+			"Gholdengo's move Make It Rain can't be transferred from Gen 9 to 4.",
+			"Gholdengo is only obtainable from events - it needs to match one of its events:",
+			"Gholdengo does not exist in Gen 4.",
+			"Gholdengo's ability Good as Gold does not exist in Gen 4.",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo's move Make It Rain does not exist in Gen 4.",
+			"Gholdengo's move Make It Rain can't be transferred from Gen 9 to 4.",
+			"Gholdengo is only obtainable from events - it needs to match one of its events:",
+			"You are limited to one of each Pokemon by Species Clause.",
+			"(You have more than one Gholdengo)"
+		]
+	},
+	{
+		"format": "gen4ou",
+		"team": "Charizard @ Charizardite X\nAbility: Blaze\n- Flare Blitz\n- Dragon Claw\n- Roost\n- Earthquake",
+		"problems": [
+			"Charizard (Charizard-Mega-X) does not exist in Gen 4.",
+			"Charizard's item Charizardite X does not exist in Gen 4.",
+			"Charizard has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake)."
+		]
+	},
+	{
+		"format": "gen4ou",
+		"team": "Metagross @ Metagrossite\nAbility: Clear Body\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Meteor Mash\n- Zen Headbutt\n- Ice Punch\n- Earthquake\n\nTapu Koko @ Electrium Z\nAbility: Electric Surge\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Thunderbolt\n- Dazzling Gleam\n- Hidden Power [Ice]\n- U-turn",
+		"problems": [
+			"Metagross (Metagross-Mega) does not exist in Gen 4.",
+			"Metagross's item Metagrossite does not exist in Gen 4.",
+			"Tapu Koko does not exist in Gen 4.",
+			"Tapu Koko's item Electrium Z does not exist in Gen 4.",
+			"Tapu Koko's ability Electric Surge does not exist in Gen 4.",
+			"Tapu Koko's move Dazzling Gleam does not exist in Gen 4.",
+			"Tapu Koko's move Thunderbolt can't be transferred from Gen 8 to 4.",
+			"Tapu Koko is only obtainable from events - it needs to match one of its events:"
+		]
+	},
+	{
+		"format": "gen4ou",
+		"team": "Dragonite @ Heavy-Duty Boots\nAbility: Multiscale\n- Extreme Speed\n- Dragon Dance\n- Earthquake\n- Fire Punch",
+		"problems": [
+			"Dragonite's item Heavy-Duty Boots does not exist in Gen 4.",
+			"Dragonite can't have Multiscale.",
+			"Dragonite's ability Multiscale does not exist in Gen 4.",
+			"Dragonite has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Dragonite's move Earthquake is learned in gen 4, but the Ability Multiscale did not exist then."
+		]
+	},
+	{
+		"format": "gen4ou",
+		"team": "Snorlax @ Banana\nAbility: Thick Fat",
+		"problems": [
+			"\"banana\" is an invalid item."
+		]
+	},
+	{
+		"format": "gen4ou",
+		"team": "Deoxys (Deoxys-Defense) @ Leftovers  \nAbility: Pressure  \nLevel: 80  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- taunt  \n- recover  \n- seismictoss  \n- spikes  \n\nArbok @ Choice Band  \nAbility: Intimidate  \nLevel: 92  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- earthquake  \n- gunkshot  \n- crunch  \n- seedbomb  \n\nMachamp @ Leftovers  \nAbility: No Guard  \nLevel: 80  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- bulletpunch  \n- toxic  \n- dynamicpunch  \n- payback  \n\nVolbeat (M) @ Leftovers  \nAbility: Swarm  \nLevel: 97  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- roost  \n- toxic  \n- encore  \n- seismictoss  \n\nEntei @ Choice Band  \nAbility: Pressure  \nLevel: 78  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- extremespeed  \n- ironhead  \n- stoneedge  \n- flareblitz  \n\nGolem @ Leftovers  \nAbility: Rock Head  \nLevel: 86  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- explosion  \n- earthquake  \n- stoneedge  \n- toxic  \n\n",
+		"problems": [
+			"Deoxys (Deoxys-Defense) is tagged Uber, which is banned.",
+			"Machamp is tagged Uber, which is banned.",
+			"Volbeat's moves Encore, Seismic Toss are incompatible.",
+			"Entei must be shiny because it has a move only available from an event.",
+			"Entei must have a Adamant nature because it has a move only available from an event - Mints are only available starting gen 8."
+		]
+	},
+	{
+		"format": "gen4ou",
+		"team": "Gliscor @ Leftovers  \nAbility: Hyper Cutter  \nLevel: 80  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- roost  \n- earthquake  \n- uturn  \n- toxic  \n\nHuntail @ Life Orb  \nAbility: Swift Swim  \nLevel: 91  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 2 Atk / 30 SpA  \n- raindance  \n- icebeam  \n- hydropump  \n- hiddenpowergrass  \n\nLunatone @ Leftovers  \nAbility: Levitate  \nLevel: 92  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- calmmind  \n- earthpower  \n- psychic  \n- signalbeam  \n\nChatot @ Life Orb  \nAbility: Tangled Feet  \nLevel: 90  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- nastyplot  \n- hypervoice  \n- chatter  \n- heatwave  \n\nDugtrio @ Choice Band  \nAbility: Arena Trap  \nLevel: 83  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- stoneedge  \n- suckerpunch  \n- nightslash  \n- earthquake  \n\nAlakazam @ Life Orb  \nAbility: Synchronize  \nLevel: 80  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- psychic  \n- focusblast  \n- calmmind  \n- encore  \n\n",
+		"problems": [
+			"Dugtrio's ability Arena Trap is banned."
+		]
+	},
+	{
+		"format": "gen4ou",
+		"team": "Garchomp @ Leftovers  \nAbility: Sand Veil  \nLevel: 74  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- swordsdance  \n- substitute  \n- dragonclaw  \n- earthquake  \n\nHitmonchan (M) @ Leftovers  \nAbility: Iron Fist  \nLevel: 85  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- machpunch  \n- bulkup  \n- icepunch  \n- closecombat  \n\nCharizard @ Leftovers  \nAbility: Blaze  \nLevel: 79  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- roost  \n- airslash  \n- earthquake  \n- fireblast  \n\nDrapion @ Life Orb  \nAbility: Battle Armor  \nLevel: 82  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- poisonjab  \n- crunch  \n- earthquake  \n- swordsdance  \n\nCrawdaunt @ Choice Band  \nAbility: Hyper Cutter  \nLevel: 87  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- waterfall  \n- superpower  \n- crunch  \n- xscissor  \n\nLumineon @ Life Orb  \nAbility: Swift Swim  \nLevel: 91  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 2 Atk / 30 SpA  \n- surf  \n- hiddenpowergrass  \n- raindance  \n- icebeam  \n\n",
+		"problems": [
+			"Garchomp is tagged Uber, which is banned.",
+			"Garchomp's ability Sand Veil is banned by Evasion Abilities Clause."
+		]
+	},
+	{
+		"format": "gen3ou",
+		"team": "Garchomp @ Rocky Helmet\nAbility: Rough Skin\nTera Type: Steel\nEVs: 252 HP / 4 Def / 252 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Stealth Rock\n- Spikes",
+		"problems": [
+			"Garchomp does not exist in Gen 3.",
+			"Garchomp's item Rocky Helmet does not exist in Gen 3.",
+			"Garchomp can't have Rough Skin.",
+			"Garchomp's move Dragon Tail does not exist in Gen 3.",
+			"Garchomp's move Stealth Rock does not exist in Gen 3.",
+			"Garchomp's move Earthquake can't be transferred from Gen 9 to 3."
+		]
+	},
+	{
+		"format": "gen3ou",
+		"team": "Garchomp @ Leftovers\nAbility: Levitate\n- Thunderbolt\n- Earthquake\n- Fly\n- Recover",
+		"problems": [
+			"Garchomp does not exist in Gen 3.",
+			"Garchomp can't have Levitate.",
+			"Garchomp has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Garchomp can't learn Thunderbolt."
+		]
+	},
+	{
+		"format": "gen3ou",
+		"team": "Koraidon @ Choice Scarf\nAbility: Orichalcum Pulse\n- Collision Course\n- Flare Blitz\n- U-turn\n- Dragon Claw",
+		"problems": [
+			"Koraidon does not exist in Gen 3.",
+			"Koraidon's item Choice Scarf does not exist in Gen 3.",
+			"Koraidon's ability Orichalcum Pulse does not exist in Gen 3.",
+			"Koraidon has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Koraidon's move Collision Course does not exist in Gen 3.",
+			"Koraidon's move Flare Blitz does not exist in Gen 3.",
+			"Koraidon's move U-turn does not exist in Gen 3.",
+			"Koraidon's move Collision Course can't be transferred from Gen 9 to 3.",
+			"Koraidon is only obtainable from events - it needs to match one of its events:"
+		]
+	},
+	{
+		"format": "gen3ou",
+		"team": "Pikachu @ Light Ball\nAbility: Static\nLevel: 120\nEVs: 252 HP / 252 Atk / 252 Spe\n- Thunderbolt\n- Volt Tackle\n- Iron Tail\n- Quick Attack",
+		"problems": [
+			"Pikachu (level 120) is above the maximum level of 100",
+			"Pikachu has 756 total EVs, which is more than this format's limit of 510."
+		]
+	},
+	{
+		"format": "gen3ou",
+		"team": "Gholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Nasty Plot\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Recover",
+		"problems": [
+			"Gholdengo does not exist in Gen 3.",
+			"Gholdengo's item Choice Specs does not exist in Gen 3.",
+			"Gholdengo's ability Good as Gold does not exist in Gen 3.",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo's move Make It Rain does not exist in Gen 3.",
+			"Gholdengo's move Nasty Plot does not exist in Gen 3.",
+			"Gholdengo's move Make It Rain can't be transferred from Gen 9 to 3.",
+			"Gholdengo is only obtainable from events - it needs to match one of its events:",
+			"Gholdengo does not exist in Gen 3.",
+			"Gholdengo's item Choice Specs does not exist in Gen 3.",
+			"Gholdengo's ability Good as Gold does not exist in Gen 3.",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo's move Make It Rain does not exist in Gen 3.",
+			"Gholdengo's move Make It Rain can't be transferred from Gen 9 to 3.",
+			"Gholdengo is only obtainable from events - it needs to match one of its events:",
+			"You are limited to one of each Pokemon by Species Clause.",
+			"(You have more than one Gholdengo)"
+		]
+	},
+	{
+		"format": "gen3ou",
+		"team": "Charizard @ Charizardite X\nAbility: Blaze\n- Flare Blitz\n- Dragon Claw\n- Roost\n- Earthquake",
+		"problems": [
+			"Charizard (Charizard-Mega-X) does not exist in Gen 3.",
+			"Charizard's item Charizardite X does not exist in Gen 3.",
+			"Charizard has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Charizard's move Flare Blitz does not exist in Gen 3.",
+			"Charizard's move Roost does not exist in Gen 3.",
+			"Charizard's move Flare Blitz can't be transferred from Gen 9 to 3."
+		]
+	},
+	{
+		"format": "gen3ou",
+		"team": "Metagross @ Metagrossite\nAbility: Clear Body\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Meteor Mash\n- Zen Headbutt\n- Ice Punch\n- Earthquake\n\nTapu Koko @ Electrium Z\nAbility: Electric Surge\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Thunderbolt\n- Dazzling Gleam\n- Hidden Power [Ice]\n- U-turn",
+		"problems": [
+			"Metagross (Metagross-Mega) does not exist in Gen 3.",
+			"Metagross's item Metagrossite does not exist in Gen 3.",
+			"Metagross's move Zen Headbutt does not exist in Gen 3.",
+			"Metagross's move Zen Headbutt can't be transferred from Gen 9 to 3.",
+			"Tapu Koko does not exist in Gen 3.",
+			"Tapu Koko's item Electrium Z does not exist in Gen 3.",
+			"Tapu Koko's ability Electric Surge does not exist in Gen 3.",
+			"Tapu Koko's move Dazzling Gleam does not exist in Gen 3.",
+			"Tapu Koko's move U-turn does not exist in Gen 3.",
+			"Tapu Koko's move Thunderbolt can't be transferred from Gen 8 to 3.",
+			"Tapu Koko is only obtainable from events - it needs to match one of its events:"
+		]
+	},
+	{
+		"format": "gen3ou",
+		"team": "Dragonite @ Heavy-Duty Boots\nAbility: Multiscale\n- Extreme Speed\n- Dragon Dance\n- Earthquake\n- Fire Punch",
+		"problems": [
+			"Dragonite's item Heavy-Duty Boots does not exist in Gen 3.",
+			"Dragonite can't have Multiscale.",
+			"Dragonite's ability Multiscale does not exist in Gen 3.",
+			"Dragonite has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Dragonite's move Extreme Speed can't be transferred from Gen 9 to 3."
+		]
+	},
+	{
+		"format": "gen3ou",
+		"team": "Snorlax @ Banana\nAbility: Thick Fat",
+		"problems": [
+			"\"banana\" is an invalid item."
+		]
+	},
+	{
+		"format": "gen3ou",
+		"team": "Suicune @ Leftovers  \nAbility: Pressure  \nLevel: 74  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- rest  \n- surf  \n- calmmind  \n- sleeptalk  \n\nWobbuffet @ Leftovers  \nAbility: Shadow Tag  \nLevel: 82  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- mirrorcoat  \n- encore  \n- counter  \n- destinybond  \n\nDelibird @ Choice Band  \nAbility: Hustle  \nLevel: 98  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 30 SpA / 30 SpD  \n- aerialace  \n- doubleedge  \n- icebeam  \n- hiddenpowerground  \n\nAggron @ Leftovers  \nAbility: Rock Head  \nLevel: 85  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- irontail  \n- toxic  \n- earthquake  \n- rockslide  \n\nBanette @ Leftovers  \nAbility: Insomnia  \nLevel: 88  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- willowisp  \n- hiddenpowerfighting  \n- doubleedge  \n- shadowball  \n\nDeoxys (Deoxys-Attack) @ White Herb  \nAbility: Pressure  \nLevel: 70  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- extremespeed  \n- shadowball  \n- superpower  \n- psychoboost  \n\n",
+		"problems": [
+			"Wobbuffet is tagged Uber, which is banned.",
+			"Deoxys (Deoxys-Attack) is tagged Uber, which is banned."
+		]
+	},
+	{
+		"format": "gen3ou",
+		"team": "Qwilfish @ Leftovers  \nAbility: Poison Point  \nLevel: 82  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \n- selfdestruct  \n- spikes  \n- hydropump  \n- sludgebomb  \n\nHoundoom @ Petaya Berry  \nAbility: Flash Fire  \nLevel: 79  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 2 Atk / 30 SpA  \n- crunch  \n- substitute  \n- fireblast  \n- hiddenpowergrass  \n\nSharpedo @ Choice Band  \nAbility: Rough Skin  \nLevel: 85  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD  \n- doubleedge  \n- hydropump  \n- hiddenpowerflying  \n- earthquake  \n\nPidgeot @ Choice Band  \nAbility: Keen Eye  \nLevel: 87  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 30 SpA / 30 SpD  \n- quickattack  \n- hiddenpowerground  \n- aerialace  \n- return  \n\nUrsaring @ Leftovers  \nAbility: Guts  \nLevel: 81  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 30 Def / 30 SpD  \n- return  \n- earthquake  \n- hiddenpowerghost  \n- swordsdance  \n\nArbok @ Choice Band  \nAbility: Intimidate  \nLevel: 85  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 30 Def / 30 SpD  \n- rockslide  \n- earthquake  \n- sludgebomb  \n- hiddenpowerghost  \n\n",
+		"problems": null
+	},
+	{
+		"format": "gen3ou",
+		"team": "Ursaring @ Choice Band  \nAbility: Guts  \nLevel: 81  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 30 Def / 30 SpD  \n- facade  \n- earthquake  \n- hiddenpowerghost  \n- return  \n\nYanma @ Liechi Berry  \nAbility: Speed Boost  \nLevel: 93  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD  \n- hiddenpowerflying  \n- shadowball  \n- substitute  \n- reversal  \n\nUmbreon @ Leftovers  \nAbility: Synchronize  \nLevel: 88  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 30 SpA / 30 SpD  \n- protect  \n- toxic  \n- wish  \n- hiddenpowerground  \n\nCrawdaunt @ Leftovers  \nAbility: Hyper Cutter  \nLevel: 89  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 30 SpA  \n- hiddenpowerelectric  \n- crunch  \n- doubleedge  \n- surf  \n\nExeggutor @ Leftovers  \nAbility: Chlorophyll  \nLevel: 83  \nEVs: 85 HP / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 0 Atk  \n- gigadrain  \n- synthesis  \n- stunspore  \n- psychic  \n\nVileplume @ Leftovers  \nAbility: Chlorophyll  \nLevel: 84  \nEVs: 85 HP / 85 Atk / 85 Def / 85 SpA / 85 SpD / 85 Spe  \nIVs: 30 Atk / 30 SpA / 30 Spe  \n- sludgebomb  \n- synthesis  \n- sleeppowder  \n- hiddenpowerfire  \n\n",
+		"problems": null
+	},
+	{
+		"format": "gen2ou",
+		"team": "Garchomp @ Rocky Helmet\nAbility: Rough Skin\nTera Type: Steel\nEVs: 252 HP / 4 Def / 252 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Stealth Rock\n- Spikes",
+		"problems": [
+			"Garchomp does not exist in Gen 2.",
+			"Garchomp's item Rocky Helmet does not exist in Gen 2.",
+			"Garchomp has exactly 508 EVs, but this format does not restrict you to 510 EVs (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Garchomp's move Dragon Tail does not exist in Gen 2.",
+			"Garchomp's move Stealth Rock does not exist in Gen 2.",
+			"Garchomp's move Earthquake can't be transferred from Gen 9 to 2."
+		]
+	},
+	{
+		"format": "gen2ou",
+		"team": "Garchomp @ Leftovers\nAbility: Levitate\n- Thunderbolt\n- Earthquake\n- Fly\n- Recover",
+		"problems": [
+			"Garchomp does not exist in Gen 2.",
+			"Garchomp has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Garchomp can't learn Thunderbolt."
+		]
+	},
+	{
+		"format": "gen2ou",
+		"team": "Koraidon @ Choice Scarf\nAbility: Orichalcum Pulse\n- Collision Course\n- Flare Blitz\n- U-turn\n- Dragon Claw",
+		"problems": [
+			"Koraidon does not exist in Gen 2.",
+			"Koraidon's item Choice Scarf does not exist in Gen 2.",
+			"Koraidon has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Koraidon's move Collision Course does not exist in Gen 2.",
+			"Koraidon's move Flare Blitz does not exist in Gen 2.",
+			"Koraidon's move U-turn does not exist in Gen 2.",
+			"Koraidon's move Dragon Claw does not exist in Gen 2.",
+			"Koraidon's move Collision Course can't be transferred from Gen 9 to 2.",
+			"Koraidon is only obtainable from events - it needs to match one of its events:"
+		]
+	},
+	{
+		"format": "gen2ou",
+		"team": "Pikachu @ Light Ball\nAbility: Static\nLevel: 120\nEVs: 252 HP / 252 Atk / 252 Spe\n- Thunderbolt\n- Volt Tackle\n- Iron Tail\n- Quick Attack",
+		"problems": [
+			"Pikachu (level 120) is above the maximum level of 100",
+			"Pikachu's move Volt Tackle does not exist in Gen 2.",
+			"Pikachu can't learn Volt Tackle."
+		]
+	},
+	{
+		"format": "gen2ou",
+		"team": "Gholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Nasty Plot\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Recover",
+		"problems": [
+			"Gholdengo does not exist in Gen 2.",
+			"Gholdengo's item Choice Specs does not exist in Gen 2.",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo's move Make It Rain does not exist in Gen 2.",
+			"Gholdengo's move Trick does not exist in Gen 2.",
+			"Gholdengo's move Nasty Plot does not exist in Gen 2.",
+			"Gholdengo's move Make It Rain can't be transferred from Gen 9 to 2.",
+			"Gholdengo is only obtainable from events - it needs to match one of its events:",
+			"Gholdengo does not exist in Gen 2.",
+			"Gholdengo's item Choice Specs does not exist in Gen 2.",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo's move Make It Rain does not exist in Gen 2.",
+			"Gholdengo's move Trick does not exist in Gen 2.",
+			"Gholdengo's move Make It Rain can't be transferred from Gen 9 to 2.",
+			"Gholdengo is only obtainable from events - it needs to match one of its events:",
+			"You are limited to one of each Pokemon by Species Clause.",
+			"(You have more than one Gholdengo)"
+		]
+	},
+	{
+		"format": "gen2ou",
+		"team": "Charizard @ Charizardite X\nAbility: Blaze\n- Flare Blitz\n- Dragon Claw\n- Roost\n- Earthquake",
+		"problems": [
+			"Charizard (Charizard-Mega-X) does not exist in Gen 2.",
+			"Charizard's item Charizardite X does not exist in Gen 2.",
+			"Charizard has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Charizard's move Flare Blitz does not exist in Gen 2.",
+			"Charizard's move Dragon Claw does not exist in Gen 2.",
+			"Charizard's move Roost does not exist in Gen 2.",
+			"Charizard can't learn Flare Blitz."
+		]
+	},
+	{
+		"format": "gen2ou",
+		"team": "Metagross @ Metagrossite\nAbility: Clear Body\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Meteor Mash\n- Zen Headbutt\n- Ice Punch\n- Earthquake\n\nTapu Koko @ Electrium Z\nAbility: Electric Surge\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Thunderbolt\n- Dazzling Gleam\n- Hidden Power [Ice]\n- U-turn",
+		"problems": [
+			"Metagross (Metagross-Mega) does not exist in Gen 2.",
+			"Metagross's item Metagrossite does not exist in Gen 2.",
+			"Metagross has different SpA and SpD EVs, which is not possible in Gen 2.",
+			"Metagross has exactly 508 EVs, but this format does not restrict you to 510 EVs (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Metagross's move Meteor Mash does not exist in Gen 2.",
+			"Metagross's move Zen Headbutt does not exist in Gen 2.",
+			"Metagross's move Meteor Mash can't be transferred from Gen 9 to 2.",
+			"Tapu Koko does not exist in Gen 2.",
+			"Tapu Koko's item Electrium Z does not exist in Gen 2.",
+			"Tapu Koko must have at least three perfect IVs because it's a legendary in Gen 6 or later.",
+			"Tapu Koko has different SpA and SpD EVs, which is not possible in Gen 2.",
+			"Tapu Koko has exactly 508 EVs, but this format does not restrict you to 510 EVs (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Tapu Koko's move Dazzling Gleam does not exist in Gen 2.",
+			"Tapu Koko's move U-turn does not exist in Gen 2.",
+			"Tapu Koko's move Thunderbolt can't be transferred from Gen 8 to 2.",
+			"Tapu Koko is only obtainable from events - it needs to match one of its events:"
+		]
+	},
+	{
+		"format": "gen2ou",
+		"team": "Dragonite @ Heavy-Duty Boots\nAbility: Multiscale\n- Extreme Speed\n- Dragon Dance\n- Earthquake\n- Fire Punch",
+		"problems": [
+			"Dragonite's item Heavy-Duty Boots does not exist in Gen 2.",
+			"Dragonite has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Dragonite's move Dragon Dance does not exist in Gen 2.",
+			"Dragonite can't learn Dragon Dance."
+		]
+	},
+	{
+		"format": "gen2ou",
+		"team": "Snorlax @ Banana\nAbility: Thick Fat",
+		"problems": [
+			"\"banana\" is an invalid item."
+		]
+	},
+	{
+		"format": "gen2ou",
+		"team": "Golem (M) @ Leftovers  \nAbility: No Ability  \nLevel: 65  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- earthquake  \n- rockslide  \n- explosion  \n- rapidspin  \n\nHitmonchan (M) @ Leftovers  \nAbility: No Ability  \nLevel: 77  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 22 HP / 26 Atk / 24 Def / 30 SpA / 30 SpD / 30 Spe  \n- highjumpkick  \n- sleeptalk  \n- hiddenpowerrock  \n- rest  \n\nVileplume (M) @ Leftovers  \nAbility: No Ability  \nLevel: 69  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 14 HP / 24 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- swordsdance  \n- moonlight  \n- sludgebomb  \n- hiddenpowerground  \n\nPiloswine (M) @ Leftovers  \nAbility: No Ability  \nLevel: 69  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- rest  \n- sleeptalk  \n- icebeam  \n- earthquake  \n\nGolduck (M) @ Leftovers  \nAbility: No Ability  \nLevel: 71  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 14 HP / 28 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- icebeam  \n- hydropump  \n- hiddenpowerelectric  \n- hypnosis  \n\nRaikou @ Leftovers  \nAbility: No Ability  \nLevel: 65  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- crunch  \n- rest  \n- sleeptalk  \n- thunder  \n\n",
+		"problems": [
+			"Golem's moves Rock Slide, Rapid Spin are incompatible."
+		]
+	},
+	{
+		"format": "gen2ou",
+		"team": "Hypno (M) @ Leftovers  \nAbility: No Ability  \nLevel: 69  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- psychic  \n- return  \n- rest  \n- curse  \n\nWeezing (M) @ Leftovers  \nAbility: No Ability  \nLevel: 73  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 14 HP / 28 Atk / 26 Def / 30 SpA / 30 SpD / 30 Spe  \n- hiddenpowerwater  \n- thunder  \n- explosion  \n- sludgebomb  \n\nPorygon2 @ Leftovers  \nAbility: No Ability  \nLevel: 67  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- recover  \n- thunder  \n- curse  \n- doubleedge  \n\nXatu (M)  \nAbility: No Ability  \nLevel: 73  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- drillpeck  \n- psychic  \n- thief  \n- confuseray  \n\nAriados (M) @ Leftovers  \nAbility: No Ability  \nLevel: 81  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- sludgebomb  \n- curse  \n- agility  \n- batonpass  \n\nTauros (M) @ Leftovers  \nAbility: No Ability  \nLevel: 67  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- curse  \n- doubleedge  \n- rest  \n- sleeptalk  \n\n",
+		"problems": null
+	},
+	{
+		"format": "gen2ou",
+		"team": "Kingler (M) @ Leftovers  \nAbility: No Ability  \nLevel: 73  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- substitute  \n- surf  \n- return  \n- swordsdance  \n\nAerodactyl (M) @ Leftovers  \nAbility: No Ability  \nLevel: 69  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 22 HP / 26 Atk / 24 Def / 30 SpA / 30 SpD / 30 Spe  \n- whirlwind  \n- hiddenpowerrock  \n- curse  \n- earthquake  \n\nUrsaring (M) @ Leftovers  \nAbility: No Ability  \nLevel: 67  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- earthquake  \n- return  \n- rest  \n- sleeptalk  \n\nAmpharos (M) @ Leftovers  \nAbility: No Ability  \nLevel: 69  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 26 Def / 30 SpA / 30 SpD / 30 Spe  \n- thunder  \n- rest  \n- sleeptalk  \n- hiddenpowerice  \n\nOctillery (M) @ Leftovers  \nAbility: No Ability  \nLevel: 73  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- flamethrower  \n- surf  \n- sleeptalk  \n- rest  \n\nNidoking (M) @ Leftovers  \nAbility: No Ability  \nLevel: 67  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- icebeam  \n- thunder  \n- earthquake  \n- lovelykiss  \n\n",
+		"problems": null
+	},
+	{
+		"format": "gen1ou",
+		"team": "Garchomp @ Rocky Helmet\nAbility: Rough Skin\nTera Type: Steel\nEVs: 252 HP / 4 Def / 252 Spe\nJolly Nature\n- Earthquake\n- Dragon Tail\n- Stealth Rock\n- Spikes",
+		"problems": [
+			"Garchomp does not exist in Gen 1.",
+			"Garchomp's item Rocky Helmet does not exist in Gen 1.",
+			"Garchomp has exactly 508 EVs, but this format does not restrict you to 510 EVs (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Garchomp's move Dragon Tail does not exist in Gen 1.",
+			"Garchomp's move Stealth Rock does not exist in Gen 1.",
+			"Garchomp's move Spikes does not exist in Gen 1.",
+			"Garchomp's move Earthquake can't be transferred from Gen 9 to 1."
+		]
+	},
+	{
+		"format": "gen1ou",
+		"team": "Garchomp @ Leftovers\nAbility: Levitate\n- Thunderbolt\n- Earthquake\n- Fly\n- Recover",
+		"problems": [
+			"Garchomp does not exist in Gen 1.",
+			"Garchomp's item Leftovers does not exist in Gen 1.",
+			"Garchomp has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Garchomp's move Fly is banned by Standard.",
+			"Garchomp can't learn Thunderbolt."
+		]
+	},
+	{
+		"format": "gen1ou",
+		"team": "Koraidon @ Choice Scarf\nAbility: Orichalcum Pulse\n- Collision Course\n- Flare Blitz\n- U-turn\n- Dragon Claw",
+		"problems": [
+			"Koraidon does not exist in Gen 1.",
+			"Koraidon's item Choice Scarf does not exist in Gen 1.",
+			"Koraidon has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Koraidon's move Collision Course does not exist in Gen 1.",
+			"Koraidon's move Flare Blitz does not exist in Gen 1.",
+			"Koraidon's move U-turn does not exist in Gen 1.",
+			"Koraidon's move Dragon Claw does not exist in Gen 1.",
+			"Koraidon's move Collision Course can't be transferred from Gen 9 to 1.",
+			"Koraidon is only obtainable from events - it needs to match one of its events:"
+		]
+	},
+	{
+		"format": "gen1ou",
+		"team": "Pikachu @ Light Ball\nAbility: Static\nLevel: 120\nEVs: 252 HP / 252 Atk / 252 Spe\n- Thunderbolt\n- Volt Tackle\n- Iron Tail\n- Quick Attack",
+		"problems": [
+			"Pikachu (level 120) is above the maximum level of 100",
+			"Pikachu's item Light Ball does not exist in Gen 1.",
+			"Pikachu's move Volt Tackle does not exist in Gen 1.",
+			"Pikachu's move Iron Tail does not exist in Gen 1.",
+			"Pikachu can't learn Volt Tackle."
+		]
+	},
+	{
+		"format": "gen1ou",
+		"team": "Gholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Nasty Plot\n\nGholdengo @ Choice Specs\nAbility: Good as Gold\n- Make It Rain\n- Shadow Ball\n- Trick\n- Recover",
+		"problems": [
+			"Gholdengo does not exist in Gen 1.",
+			"Gholdengo's item Choice Specs does not exist in Gen 1.",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo's move Make It Rain does not exist in Gen 1.",
+			"Gholdengo's move Shadow Ball does not exist in Gen 1.",
+			"Gholdengo's move Trick does not exist in Gen 1.",
+			"Gholdengo's move Nasty Plot does not exist in Gen 1.",
+			"Gholdengo's move Make It Rain can't be transferred from Gen 9 to 1.",
+			"Gholdengo is only obtainable from events - it needs to match one of its events:",
+			"Gholdengo does not exist in Gen 1.",
+			"Gholdengo's item Choice Specs does not exist in Gen 1.",
+			"Gholdengo has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Gholdengo's move Make It Rain does not exist in Gen 1.",
+			"Gholdengo's move Shadow Ball does not exist in Gen 1.",
+			"Gholdengo's move Trick does not exist in Gen 1.",
+			"Gholdengo's move Make It Rain can't be transferred from Gen 9 to 1.",
+			"Gholdengo is only obtainable from events - it needs to match one of its events:",
+			"You are limited to one of each Pokemon by Species Clause.",
+			"(You have more than one Gholdengo)"
+		]
+	},
+	{
+		"format": "gen1ou",
+		"team": "Charizard @ Charizardite X\nAbility: Blaze\n- Flare Blitz\n- Dragon Claw\n- Roost\n- Earthquake",
+		"problems": [
+			"Charizard (Charizard-Mega-X) does not exist in Gen 1.",
+			"Charizard's item Charizardite X does not exist in Gen 1.",
+			"Charizard has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Charizard's move Flare Blitz does not exist in Gen 1.",
+			"Charizard's move Dragon Claw does not exist in Gen 1.",
+			"Charizard's move Roost does not exist in Gen 1.",
+			"Charizard can't learn Flare Blitz."
+		]
+	},
+	{
+		"format": "gen1ou",
+		"team": "Metagross @ Metagrossite\nAbility: Clear Body\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Meteor Mash\n- Zen Headbutt\n- Ice Punch\n- Earthquake\n\nTapu Koko @ Electrium Z\nAbility: Electric Surge\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Thunderbolt\n- Dazzling Gleam\n- Hidden Power [Ice]\n- U-turn",
+		"problems": [
+			"Metagross (Metagross-Mega) does not exist in Gen 1.",
+			"Metagross's item Metagrossite does not exist in Gen 1.",
+			"Metagross's move Meteor Mash does not exist in Gen 1.",
+			"Metagross's move Zen Headbutt does not exist in Gen 1.",
+			"Metagross's move Meteor Mash can't be transferred from Gen 9 to 1.",
+			"Tapu Koko does not exist in Gen 1.",
+			"Tapu Koko's item Electrium Z does not exist in Gen 1.",
+			"Tapu Koko has Hidden Power Ice, but its IVs are for Hidden Power Dark.",
+			"Tapu Koko's move Dazzling Gleam does not exist in Gen 1.",
+			"Tapu Koko's move Hidden Power Ice does not exist in Gen 1.",
+			"Tapu Koko's move U-turn does not exist in Gen 1.",
+			"Tapu Koko's move Thunderbolt can't be transferred from Gen 8 to 1.",
+			"Tapu Koko is only obtainable from events - it needs to match one of its events:"
+		]
+	},
+	{
+		"format": "gen1ou",
+		"team": "Dragonite @ Heavy-Duty Boots\nAbility: Multiscale\n- Extreme Speed\n- Dragon Dance\n- Earthquake\n- Fire Punch",
+		"problems": [
+			"Dragonite's item Heavy-Duty Boots does not exist in Gen 1.",
+			"Dragonite has exactly 0 EVs - did you forget to EV it? (If this was intentional, add exactly 1 to one of your EVs, which won't change its stats but will tell us that it wasn't a mistake).",
+			"Dragonite's move Extreme Speed does not exist in Gen 1.",
+			"Dragonite's move Dragon Dance does not exist in Gen 1.",
+			"Dragonite's move Extreme Speed can't be transferred from Gen 2 to 1."
+		]
+	},
+	{
+		"format": "gen1ou",
+		"team": "Snorlax @ Banana\nAbility: Thick Fat",
+		"problems": [
+			"\"banana\" is an invalid item."
+		]
+	},
+	{
+		"format": "gen1ou",
+		"team": "Moltres  \nAbility: No Ability  \nLevel: 73  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- fireblast  \n- agility  \n- doubleedge  \n- hyperbeam  \n\nLapras  \nAbility: No Ability  \nLevel: 69  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- bodyslam  \n- blizzard  \n- thunderbolt  \n- rest  \n\nBeedrill  \nAbility: No Ability  \nLevel: 84  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- swordsdance  \n- hyperbeam  \n- agility  \n- twineedle  \n\nCharmeleon  \nAbility: No Ability  \nLevel: 81  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- seismictoss  \n- fireblast  \n- bodyslam  \n- slash  \n\nGengar  \nAbility: No Ability  \nLevel: 68  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- thunderbolt  \n- hypnosis  \n- psychic  \n- explosion  \n\nParasect  \nAbility: No Ability  \nLevel: 77  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- hyperbeam  \n- spore  \n- megadrain  \n- bodyslam  \n\n",
+		"problems": null
+	},
+	{
+		"format": "gen1ou",
+		"team": "Nidoran-F  \nAbility: No Ability  \nLevel: 90  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- thunderbolt  \n- doubleedge  \n- bodyslam  \n- blizzard  \n\nScyther  \nAbility: No Ability  \nLevel: 75  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- agility  \n- hyperbeam  \n- slash  \n- swordsdance  \n\nStaryu  \nAbility: No Ability  \nLevel: 84  \nEVs: 255 HP / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 2 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- thunderbolt  \n- recover  \n- surf  \n- thunderwave  \n\nRaichu  \nAbility: No Ability  \nLevel: 74  \nEVs: 255 HP / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 2 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- surf  \n- agility  \n- thunderwave  \n- thunderbolt  \n\nDugtrio  \nAbility: No Ability  \nLevel: 73  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- substitute  \n- rockslide  \n- slash  \n- earthquake  \n\nMachop  \nAbility: No Ability  \nLevel: 92  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- submission  \n- bodyslam  \n- earthquake  \n- counter  \n\n",
+		"problems": null
+	},
+	{
+		"format": "gen1ou",
+		"team": "Diglett  \nAbility: No Ability  \nLevel: 86  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- substitute  \n- rockslide  \n- slash  \n- earthquake  \n\nJynx  \nAbility: No Ability  \nLevel: 68  \nEVs: 255 HP / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 2 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- psychic  \n- counter  \n- blizzard  \n- lovelykiss  \n\nElectabuzz  \nAbility: No Ability  \nLevel: 74  \nEVs: 255 HP / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 2 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- thunderbolt  \n- thunderwave  \n- seismictoss  \n- psychic  \n\nGengar  \nAbility: No Ability  \nLevel: 68  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- psychic  \n- hypnosis  \n- explosion  \n- thunderbolt  \n\nOddish  \nAbility: No Ability  \nLevel: 90  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- stunspore  \n- sleeppowder  \n- megadrain  \n- doubleedge  \n\nShellder  \nAbility: No Ability  \nLevel: 90  \nEVs: 255 HP / 255 Atk / 255 Def / 255 SpA / 255 SpD / 255 Spe  \nIVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe  \n- blizzard  \n- doubleedge  \n- surf  \n- explosion  \n\n",
+		"problems": null
+	}
+]

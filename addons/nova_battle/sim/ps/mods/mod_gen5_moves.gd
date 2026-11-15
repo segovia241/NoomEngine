@@ -417,7 +417,7 @@ static func _substitute_onTryPrimaryHit_33(battle, target = null, source = null,
 	if JS.truthy(damage):
 		battle.actions.applyRecoilDamage(damage, move, source)
 	if JS.truthy(JS.getp(move, "drain")):
-		battle.heal(JS.ceil_(JS.div((damage * JS.getp(JS.getp(move, "drain"), 0)), JS.getp(JS.getp(move, "drain"), 1))), source, target, "drain")
+		battle.heal(JS.ceil_(JS.div((damage * JS.to_num(JS.getp(JS.getp(move, "drain"), 0))), JS.getp(JS.getp(move, "drain"), 1))), source, target, "drain")
 	battle.singleEvent("AfterSubDamage", move, JS.NULL, target, source, move, damage)
 	battle.runEvent("AfterSubDamage", target, source, move, damage)
 	return battle.HIT_SUBSTITUTE

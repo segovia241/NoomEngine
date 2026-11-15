@@ -93,3 +93,41 @@ static func visualize(v: Variant) -> String:
 
 static func escapeHTML(s: Variant) -> String:
 	return JS.string(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&apos;").replace("/", "&#x2f;")
+
+
+## FS de lib/fs (solo lo usan mods como Super Staff Bros para leer la configuración del
+## servidor: usuarios y salas). En el motor nativo no hay servidor: los archivos no existen.
+static var FS: JSFunction = JSFunction.new(func(_path = null) -> Dictionary:
+	return {
+		"readIfExistsSync": JSFunction.new(func() -> String: return "", false),
+		"readSync": JSFunction.new(func() -> String: return "", false),
+		"existsSync": JSFunction.new(func() -> bool: return false, false),
+	}, false)
+
+
+## Utils.compare: números de menor a mayor, textos A-Z, true antes que false, arrays en
+## orden y {reverse: x} al revés.
+static func compare(a: Variant, b: Variant) -> Variant:
+	if JS.is_number(a):
+		return JS.to_num(a) - JS.to_num(b)
+	if a is String or a is StringName:
+		return String(a).casecmp_to(String(b))
+	if a is bool:
+		return (1 if a else 2) - (1 if b else 2)
+	if a is Array:
+		for i in a.size():
+			var c: Variant = compare(a[i], b[i] if b is Array and i < b.size() else null)
+			if JS.truthy(c):
+				return c
+		return 0
+	if JS.has_key(a, "reverse"):
+		return compare(JS.getp(b, "reverse"), JS.getp(a, "reverse"))
+	JS.throw_error(JS.error("Passed value %s is not comparable" % JS.string(a), "Error"))
+	return 0
+
+
+## Utils.sortBy(array, callback?): ordena en el sitio (estable) según compare.
+static func sortBy(array: Variant, callback: Variant = null) -> Variant:
+	if callback == null:
+		return JS.sort(array, func(a, b): return compare(a, b))
+	return JS.sort(array, func(a, b): return compare(JS.call_fn(callback, null, [a]), JS.call_fn(callback, null, [b])))

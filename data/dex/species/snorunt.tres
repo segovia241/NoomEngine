@@ -106,6 +106,9 @@ learnset_data = {
 "moves": ["sing", "waterpulse", "bite", "icywind"]
 }]
 }
+pokemon_go = {
+"encounters": ["wild"]
+}
 pending_callbacks = PackedStringArray()
 id = &"snorunt"
 name = "Snorunt"

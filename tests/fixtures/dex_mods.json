@@ -1,0 +1,1302 @@
+{
+	"afd": {
+		"species": {
+			"count": 1520,
+			"md5": "b3c20232f90ee644cccc91e8784ab168"
+		},
+		"moves": {
+			"count": 958,
+			"md5": "ade77cd6bc06af29badee4cb3f170fab"
+		},
+		"abilities": {
+			"count": 329,
+			"md5": "a6707f27ab34f8845d6abcdbf32706fc"
+		},
+		"items": {
+			"count": 592,
+			"md5": "97276ea54b975836bf4b3279dec5cbf0"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "68ecf5b48266954cf74c1193180b1ab7"
+		}
+	},
+	"base": {
+		"species": {
+			"count": 1518,
+			"md5": "ac549cf4dd9c555cfbc4284b11197d84"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "dc1a9680944af3ab819a7dcf631816ff"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"biomechmons": {
+		"species": {
+			"count": 1518,
+			"md5": "ac549cf4dd9c555cfbc4284b11197d84"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "dc1a9680944af3ab819a7dcf631816ff"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"champions": {
+		"species": {
+			"count": 1518,
+			"md5": "5a4cf340393d8e3a1f09eaf0a22bb9a9"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "932a403918430c717dda6607e5e342d9"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "82c8c9954abc1a42c0b1d0723cb2eeff"
+		},
+		"items": {
+			"count": 587,
+			"md5": "11a7eaa7ee33c832f43ffc1ee5791760"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"championsregmb": {
+		"species": {
+			"count": 1518,
+			"md5": "4cd0c216d330571fbd1270958b35654d"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "43599b876e930576a8cf4dc624cfa2cb"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "82c8c9954abc1a42c0b1d0723cb2eeff"
+		},
+		"items": {
+			"count": 587,
+			"md5": "b6250f373cc17c02e9f1527f51ef0f52"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"chatbats": {
+		"species": {
+			"count": 1522,
+			"md5": "a858e87cf4d1003c55625b26f6498138"
+		},
+		"moves": {
+			"count": 978,
+			"md5": "d8173be3b53a756385cce80755583c2d"
+		},
+		"abilities": {
+			"count": 345,
+			"md5": "d0952da694f1ed40d417fa49d49d0d50"
+		},
+		"items": {
+			"count": 590,
+			"md5": "d19b5828e22396f5facba5fe5aab91ce"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"fullpotential": {
+		"species": {
+			"count": 1518,
+			"md5": "ac549cf4dd9c555cfbc4284b11197d84"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "dc1a9680944af3ab819a7dcf631816ff"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"gen1": {
+		"species": {
+			"count": 1518,
+			"md5": "c7e3273575b8d196123e61ca78ed1341"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "01a03038c83ac3870145671149de8821"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "82dea6ea2fbe2f54474206c1c2043449"
+		},
+		"items": {
+			"count": 587,
+			"md5": "b0d61287cf891149459e1383412929ab"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "d58c971de16c2c630bbaa9adca47ef91"
+		}
+	},
+	"gen1jpn": {
+		"species": {
+			"count": 1518,
+			"md5": "c7e3273575b8d196123e61ca78ed1341"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "776ec34cbb1023791877e9b3479c2d04"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "82dea6ea2fbe2f54474206c1c2043449"
+		},
+		"items": {
+			"count": 587,
+			"md5": "b0d61287cf891149459e1383412929ab"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "d58c971de16c2c630bbaa9adca47ef91"
+		}
+	},
+	"gen1stadium": {
+		"species": {
+			"count": 1518,
+			"md5": "9ba10eada5c276d7d5791b1ec5ac8d30"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "01a03038c83ac3870145671149de8821"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "82dea6ea2fbe2f54474206c1c2043449"
+		},
+		"items": {
+			"count": 587,
+			"md5": "b0d61287cf891149459e1383412929ab"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "d58c971de16c2c630bbaa9adca47ef91"
+		}
+	},
+	"gen2": {
+		"species": {
+			"count": 1518,
+			"md5": "7a0dff6bdfe06339630f2cbe7c625415"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "3ff43956ced65c6e1b78109301d101b3"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "82dea6ea2fbe2f54474206c1c2043449"
+		},
+		"items": {
+			"count": 587,
+			"md5": "fbe0fbb12baef54941d2ed8964c7e8eb"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "1e4693e3cd9fb5c73f188366095781a3"
+		}
+	},
+	"gen2stadium2": {
+		"species": {
+			"count": 1518,
+			"md5": "7a0dff6bdfe06339630f2cbe7c625415"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "3ff43956ced65c6e1b78109301d101b3"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "82dea6ea2fbe2f54474206c1c2043449"
+		},
+		"items": {
+			"count": 587,
+			"md5": "fbe0fbb12baef54941d2ed8964c7e8eb"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "1e4693e3cd9fb5c73f188366095781a3"
+		}
+	},
+	"gen3": {
+		"species": {
+			"count": 1518,
+			"md5": "c3f4e2e0cb7471105f37980880773adc"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "dbfc2469867ce2a6d63e831c7892c3c8"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "6c19fcf4ee4b2b88063c290d62b68d3d"
+		},
+		"items": {
+			"count": 587,
+			"md5": "b7136e6bf14646dda456b1a76e855e0a"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "aa174caa4fcb9b16d3494bd8d917dd92"
+		}
+	},
+	"gen3colosseum": {
+		"species": {
+			"count": 1518,
+			"md5": "c3f4e2e0cb7471105f37980880773adc"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "dbfc2469867ce2a6d63e831c7892c3c8"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "6c19fcf4ee4b2b88063c290d62b68d3d"
+		},
+		"items": {
+			"count": 587,
+			"md5": "b7136e6bf14646dda456b1a76e855e0a"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "aa174caa4fcb9b16d3494bd8d917dd92"
+		}
+	},
+	"gen3frlg": {
+		"species": {
+			"count": 1518,
+			"md5": "f9fb723ed97ef8b6d1e7e0011085fc21"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "dbfc2469867ce2a6d63e831c7892c3c8"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "6c19fcf4ee4b2b88063c290d62b68d3d"
+		},
+		"items": {
+			"count": 587,
+			"md5": "4411b53b95145c731bfc0dbed9f68270"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "aa174caa4fcb9b16d3494bd8d917dd92"
+		}
+	},
+	"gen3rs": {
+		"species": {
+			"count": 1518,
+			"md5": "33a944f2a319bc078bcfa56b9a03fe80"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "dbfc2469867ce2a6d63e831c7892c3c8"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "6c19fcf4ee4b2b88063c290d62b68d3d"
+		},
+		"items": {
+			"count": 587,
+			"md5": "0d5c9f2910493682d8ab6abecbe658e6"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "aa174caa4fcb9b16d3494bd8d917dd92"
+		}
+	},
+	"gen4": {
+		"species": {
+			"count": 1518,
+			"md5": "adfa9f9a59d00653ae377771568a2830"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "0e6d7eb6ea5431f88468b9a21ef4bd36"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "c35540bbcf299349b30a0881f17e1d98"
+		},
+		"items": {
+			"count": 587,
+			"md5": "080ccec51c8ba7b36b3e896efab608ce"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "aa174caa4fcb9b16d3494bd8d917dd92"
+		}
+	},
+	"gen4pt": {
+		"species": {
+			"count": 1518,
+			"md5": "7236d6dfed02ae58e542a50935bc50ee"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "0e6d7eb6ea5431f88468b9a21ef4bd36"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "c35540bbcf299349b30a0881f17e1d98"
+		},
+		"items": {
+			"count": 587,
+			"md5": "080ccec51c8ba7b36b3e896efab608ce"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "aa174caa4fcb9b16d3494bd8d917dd92"
+		}
+	},
+	"gen5": {
+		"species": {
+			"count": 1518,
+			"md5": "2702e09890067b15046c474f2d04804a"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "5f8c84a19331793197a61dc6db3cfb23"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "62a1110b75f46c7245dfad895d22bb34"
+		},
+		"items": {
+			"count": 587,
+			"md5": "50200e089a8e791105811a571343d06d"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "aa174caa4fcb9b16d3494bd8d917dd92"
+		}
+	},
+	"gen5bw1": {
+		"species": {
+			"count": 1518,
+			"md5": "b94f15c00af487b390b4902603e6d0f3"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "5f8c84a19331793197a61dc6db3cfb23"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "62a1110b75f46c7245dfad895d22bb34"
+		},
+		"items": {
+			"count": 587,
+			"md5": "8b34664e808cfb50ab994314a4bc4a40"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "aa174caa4fcb9b16d3494bd8d917dd92"
+		}
+	},
+	"gen6": {
+		"species": {
+			"count": 1518,
+			"md5": "11418161ef36c02350e787c41861a591"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "2e4e119659fc81801396247a3c6d172b"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "b3a8c343a4c81271e6eac26fa9a44c53"
+		},
+		"items": {
+			"count": 587,
+			"md5": "65d6aa28ca8f80bb63864c70192bf449"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "dd902496f00197bb55b9770a110128ad"
+		}
+	},
+	"gen6xy": {
+		"species": {
+			"count": 1518,
+			"md5": "13cc0d48977fcc8a7379a659e74bdb28"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "6843ddb686779d3e60436f645043cebe"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "b3a8c343a4c81271e6eac26fa9a44c53"
+		},
+		"items": {
+			"count": 587,
+			"md5": "8c10234b8da33da37248b072f754a42b"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "dd902496f00197bb55b9770a110128ad"
+		}
+	},
+	"gen7": {
+		"species": {
+			"count": 1518,
+			"md5": "c53118574f06362674b276b26033c54f"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "5c4c4713f50a25928b1e244a93f76207"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "8ed86b153b38f6f61693cf62c846e1d2"
+		},
+		"items": {
+			"count": 587,
+			"md5": "30c3702c165cc1e89bdae78008660297"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "fd0903d808f8b9192e36bd957692a251"
+		}
+	},
+	"gen7letsgo": {
+		"species": {
+			"count": 1518,
+			"md5": "cf4ae3a0c60ca17126b9a76b6c3bf463"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "76d6b6103e5e322131d385e8b68d8fb5"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "4c9662f9c4473ce3393cd47de8ddb7eb"
+		},
+		"items": {
+			"count": 587,
+			"md5": "30c3702c165cc1e89bdae78008660297"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "fd0903d808f8b9192e36bd957692a251"
+		}
+	},
+	"gen7sm": {
+		"species": {
+			"count": 1518,
+			"md5": "e56c696a73c8497cab9e164e2322e9f6"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "b94701f9b68b94c717c5a06f2cf9f1ee"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "8ed86b153b38f6f61693cf62c846e1d2"
+		},
+		"items": {
+			"count": 587,
+			"md5": "824e5b9378b96fb1825832adc917ad8a"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "fd0903d808f8b9192e36bd957692a251"
+		}
+	},
+	"gen8": {
+		"species": {
+			"count": 1518,
+			"md5": "63abb1ed85619d30c40c1d64a070a46d"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "9022d6f2c90f0a392e991277fdb4ae95"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "66492306293766418bac4ed34eff636f"
+		},
+		"items": {
+			"count": 587,
+			"md5": "fa4c760b529ef77b1bbec0611ee2cad7"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "fd0903d808f8b9192e36bd957692a251"
+		}
+	},
+	"gen8bdsp": {
+		"species": {
+			"count": 1518,
+			"md5": "c13631c6abe34ba781b08a8e702943ab"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "899b611198d9c1eb8be6c97b2c9e7a18"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "7406ad6feff5ad12032300f0c0fa8fbf"
+		},
+		"items": {
+			"count": 587,
+			"md5": "ae178b5b3837a0e4539eb28ad2661b9b"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "fd0903d808f8b9192e36bd957692a251"
+		}
+	},
+	"gen8dlc1": {
+		"species": {
+			"count": 1518,
+			"md5": "3ce3e2fae66843006797dcea50321070"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "bd89731013d48aafe9baa8ac548d504e"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "21ddc36b354a3433d4d49cad5ce66f6f"
+		},
+		"items": {
+			"count": 587,
+			"md5": "4856bba45731b975eb72d659fe1b64e6"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "fd0903d808f8b9192e36bd957692a251"
+		}
+	},
+	"gen8legends": {
+		"species": {
+			"count": 1518,
+			"md5": "4e1551ad585c1ad63ee0ac4e18f404d1"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "9022d6f2c90f0a392e991277fdb4ae95"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "66492306293766418bac4ed34eff636f"
+		},
+		"items": {
+			"count": 587,
+			"md5": "fa4c760b529ef77b1bbec0611ee2cad7"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "fd0903d808f8b9192e36bd957692a251"
+		}
+	},
+	"gen9": {
+		"species": {
+			"count": 1518,
+			"md5": "ac549cf4dd9c555cfbc4284b11197d84"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "dc1a9680944af3ab819a7dcf631816ff"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"gen9dlc1": {
+		"species": {
+			"count": 1518,
+			"md5": "a1503fb203d561cd48ce631433702073"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f989909d075c623572eb13092dbb5fbc"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "8ee0a5acfc7193f4e641296c0c436683"
+		},
+		"items": {
+			"count": 587,
+			"md5": "87429ffc7050356680c2d4392059b596"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "fd0903d808f8b9192e36bd957692a251"
+		}
+	},
+	"gen9legends": {
+		"species": {
+			"count": 1518,
+			"md5": "8e0fb430e2f20fe4ae89c1f0c99a09f1"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "dc1a9680944af3ab819a7dcf631816ff"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"gen9mnmlimitedsupply": {
+		"species": {
+			"count": 1518,
+			"md5": "d64e1e41a472ed3c051787f99dd10124"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 322,
+			"md5": "7e1a9bbcde180893508fb58a1bf2cbfd"
+		},
+		"items": {
+			"count": 587,
+			"md5": "f0de76bc09c8cb286bbb2a90bdb7d69c"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"gen9predlc": {
+		"species": {
+			"count": 1518,
+			"md5": "fbac1396c1613d4579b9d84fc6374e6b"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "6182724dcb1bdafe9b3392c98177436f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "d1b60d3643efa87f19be476d02f56860"
+		},
+		"items": {
+			"count": 587,
+			"md5": "c09044febc7bf564c75a8529f7f3a2b7"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "fd0903d808f8b9192e36bd957692a251"
+		}
+	},
+	"gen9randomtandem": {
+		"species": {
+			"count": 1518,
+			"md5": "ac549cf4dd9c555cfbc4284b11197d84"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "dc1a9680944af3ab819a7dcf631816ff"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"gen9resetmons": {
+		"species": {
+			"count": 1548,
+			"md5": "d370cfa7f9b88da8941732f0462c0a31"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "dc1a9680944af3ab819a7dcf631816ff"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"gen9ssb": {
+		"species": {
+			"count": 1518,
+			"md5": "3f058ce74fc2db9d0bdf841bc7996579"
+		},
+		"moves": {
+			"count": 1116,
+			"md5": "c052b6d03b22521626e6c5bc8ad0fbee"
+		},
+		"abilities": {
+			"count": 439,
+			"md5": "f2ca3daf0fce8d1bfba9c072e268b6e6"
+		},
+		"items": {
+			"count": 592,
+			"md5": "6e8e1bc52263ebd2b83a6c7af61ee55b"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "c6542525e993bdab59c180e147164335"
+		}
+	},
+	"linked": {
+		"species": {
+			"count": 1518,
+			"md5": "ac549cf4dd9c555cfbc4284b11197d84"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "dc1a9680944af3ab819a7dcf631816ff"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"mixandmega": {
+		"species": {
+			"count": 1518,
+			"md5": "e2a46a9f1f37bafe7aaa50c19390a2b5"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "2a5d53c7513edf6e2bf9448093706553"
+		},
+		"items": {
+			"count": 587,
+			"md5": "f0de76bc09c8cb286bbb2a90bdb7d69c"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"monkeyspaw": {
+		"species": {
+			"count": 1518,
+			"md5": "ac549cf4dd9c555cfbc4284b11197d84"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "dc1a9680944af3ab819a7dcf631816ff"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"partnersincrime": {
+		"species": {
+			"count": 1518,
+			"md5": "ac549cf4dd9c555cfbc4284b11197d84"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "dc1a9680944af3ab819a7dcf631816ff"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"passiveaggressive": {
+		"species": {
+			"count": 1518,
+			"md5": "ac549cf4dd9c555cfbc4284b11197d84"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "dc1a9680944af3ab819a7dcf631816ff"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"pokebilities": {
+		"species": {
+			"count": 1518,
+			"md5": "ac549cf4dd9c555cfbc4284b11197d84"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "dc1a9680944af3ab819a7dcf631816ff"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"pokemoves": {
+		"species": {
+			"count": 1518,
+			"md5": "ac549cf4dd9c555cfbc4284b11197d84"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "dc1a9680944af3ab819a7dcf631816ff"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"randomroulette": {
+		"species": {
+			"count": 1518,
+			"md5": "ac549cf4dd9c555cfbc4284b11197d84"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "dc1a9680944af3ab819a7dcf631816ff"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"sharedpower": {
+		"species": {
+			"count": 1518,
+			"md5": "ac549cf4dd9c555cfbc4284b11197d84"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "dc1a9680944af3ab819a7dcf631816ff"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"sharingiscaring": {
+		"species": {
+			"count": 1518,
+			"md5": "ac549cf4dd9c555cfbc4284b11197d84"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "dc1a9680944af3ab819a7dcf631816ff"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"teraoverride": {
+		"species": {
+			"count": 1518,
+			"md5": "ac549cf4dd9c555cfbc4284b11197d84"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "dc1a9680944af3ab819a7dcf631816ff"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	},
+	"thecardgame": {
+		"species": {
+			"count": 1518,
+			"md5": "ac549cf4dd9c555cfbc4284b11197d84"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "207ff3e565bbd7a52e0ff68a4cb47717"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "e27a388e0572dd2012836ab3d2f5db0a"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "5e959465d07562d018114f94c1345d33"
+		}
+	},
+	"trademarked": {
+		"species": {
+			"count": 1518,
+			"md5": "ac549cf4dd9c555cfbc4284b11197d84"
+		},
+		"moves": {
+			"count": 954,
+			"md5": "f8a4a1fa8549e24e89450acf5c980b4f"
+		},
+		"abilities": {
+			"count": 321,
+			"md5": "9f7ad4cd9b68c2009423b62d19b5c0d7"
+		},
+		"items": {
+			"count": 587,
+			"md5": "dc1a9680944af3ab819a7dcf631816ff"
+		},
+		"natures": {
+			"count": 25,
+			"md5": "4056a6d119c1e7d4ff7009438f9f8c70"
+		},
+		"types": {
+			"count": 19,
+			"md5": "2bf0f7c98b6bea662b6cd94e66516e6d"
+		}
+	}
+}

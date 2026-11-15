@@ -539,7 +539,7 @@ func validateBanRule(rule = null):
 		_i2 += 1
 		if rule.begins_with((matchType + ":")):
 			matchTypes = [matchType]
-			id = JS.call_method(id, "slice", [matchType.length()])
+			id = JS.call_method(id, "slice", [JS.getp(matchType, "length")])
 			break
 	var ruleid = id
 	var _t3 = self.dex.getAlias(id)

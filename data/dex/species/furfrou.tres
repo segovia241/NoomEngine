@@ -91,6 +91,38 @@ learnset = Dictionary[StringName, PackedStringArray]({
 &"workup": PackedStringArray("7M", "7E", "6E"),
 &"zenheadbutt": PackedStringArray("7T", "6T")
 })
+pokemon_go = {
+"encounters": ["wild"]
+}
+pokemon_go_cosmetic = {
+"furfroudandy": {
+"encounters": ["wild"]
+},
+"furfroudebutante": {
+"encounters": ["wild"]
+},
+"furfroudiamond": {
+"encounters": ["wild"]
+},
+"furfrouheart": {
+"encounters": ["wild"]
+},
+"furfroukabuki": {
+"encounters": ["wild"]
+},
+"furfroulareine": {
+"encounters": ["wild"]
+},
+"furfroumatron": {
+"encounters": ["wild"]
+},
+"furfroupharaoh": {
+"encounters": ["wild"]
+},
+"furfroustar": {
+"encounters": ["wild"]
+}
+}
 pending_callbacks = PackedStringArray()
 id = &"furfrou"
 name = "Furfrou"

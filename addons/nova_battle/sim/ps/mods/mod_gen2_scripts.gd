@@ -22,10 +22,10 @@ static func _pokemon_getStat_1(this_, statName = null, unboosted = null, unmodif
 			boost = -6
 		if (boost >= 0):
 			var boostTable = [1, 1.5, 2, 2.5, 3, 3.5, 4]
-			stat = JS.floor_((stat * JS.getp(boostTable, boost)))
+			stat = JS.floor_((stat * JS.to_num(JS.getp(boostTable, boost))))
 		else:
 			var numerators = [100, 66, 50, 40, 33, 28, 25]
-			stat = JS.floor_(JS.div((stat * JS.getp(numerators, (-boost))), 100))
+			stat = JS.floor_(JS.div((stat * JS.to_num(JS.getp(numerators, (-boost)))), 100))
 	if ((JS.seq(this_.status, "par")) and ((statName == "spe"))):
 		stat = JS.floor_(JS.div(stat, 4))
 	if not (unmodified):
@@ -54,10 +54,10 @@ static func _pokemon_boostBy_2(this_, boost = null):
 			continue
 		JS.setp(this_.boosts, i, JS.getp(this_.boosts, i) + delta)
 		if (JS.to_num(JS.getp(this_.boosts, i)) > 6):
-			delta = delta - (JS.getp(this_.boosts, i) - 6)
+			delta = delta - (JS.to_num(JS.getp(this_.boosts, i)) - 6)
 			JS.setp(this_.boosts, i, 6)
 		if (JS.to_num(JS.getp(this_.boosts, i)) < -6):
-			delta = delta - (JS.getp(this_.boosts, i) - (-6))
+			delta = delta - (JS.to_num(JS.getp(this_.boosts, i)) - (-6))
 			JS.setp(this_.boosts, i, -6)
 	return delta
 
@@ -158,14 +158,14 @@ static func _actions_tryMoveHit_4(this_, target = null, pokemon = null, move = n
 			accuracy = JS.min_(accuracy, 255)
 		if not (JS.getp(move, "ignoreAccuracy")):
 			if (JS.to_num(JS.getp(pokemon.boosts, "accuracy")) > 0):
-				accuracy = accuracy * JS.getp(positiveBoostTable, JS.getp(pokemon.boosts, "accuracy"))
+				accuracy = accuracy * JS.to_num(JS.getp(positiveBoostTable, JS.getp(pokemon.boosts, "accuracy")))
 			else:
-				accuracy = accuracy * JS.getp(negativeBoostTable, (-JS.getp(pokemon.boosts, "accuracy")))
+				accuracy = accuracy * JS.to_num(JS.getp(negativeBoostTable, (-JS.getp(pokemon.boosts, "accuracy"))))
 		if not (JS.getp(move, "ignoreEvasion")):
 			if (((JS.to_num(JS.getp(target.boosts, "evasion")) > 0)) and (not (JS.getp(move, "ignorePositiveEvasion")))):
-				accuracy = accuracy * JS.getp(negativeBoostTable, JS.getp(target.boosts, "evasion"))
+				accuracy = accuracy * JS.to_num(JS.getp(negativeBoostTable, JS.getp(target.boosts, "evasion")))
 			elif (JS.to_num(JS.getp(target.boosts, "evasion")) < 0):
-				accuracy = accuracy * JS.getp(positiveBoostTable, (-JS.getp(target.boosts, "evasion")))
+				accuracy = accuracy * JS.to_num(JS.getp(positiveBoostTable, (-JS.getp(target.boosts, "evasion"))))
 		accuracy = JS.min_(JS.floor_(accuracy), 255)
 		accuracy = JS.max_(accuracy, 1)
 	else:
@@ -190,7 +190,7 @@ static func _actions_tryMoveHit_4(this_, target = null, pokemon = null, move = n
 			if ((JS.seq(JS.getp(hits, 0), 2)) and (JS.seq(JS.getp(hits, 1), 5))):
 				hits = this_.battle.sample([2, 2, 2, 3, 3, 3, 4, 5])
 			else:
-				hits = this_.battle.random(JS.getp(hits, 0), (JS.getp(hits, 1) + 1))
+				hits = this_.battle.random(JS.getp(hits, 0), JS.add(JS.getp(hits, 1), 1))
 		hits = JS.floor_(hits)
 		var nullDamage = true
 		var moveDamage = null
@@ -276,7 +276,7 @@ static func _actions_moveHit_5(this_, target = null, pokemon = null, move = null
 			hitResult = this_.battle.boost(JS.getp(moveData, "boosts"), target, pokemon, move)
 			didSomething = (didSomething if (didSomething) else hitResult)
 		if ((JS.truthy(JS.getp(moveData, "heal"))) and (not (target.fainted))):
-			var d = target.heal(JS.round_(JS.div((target.maxhp * JS.getp(JS.getp(moveData, "heal"), 0)), JS.getp(JS.getp(moveData, "heal"), 1))))
+			var d = target.heal(JS.round_(JS.div((target.maxhp * JS.to_num(JS.getp(JS.getp(moveData, "heal"), 0))), JS.getp(JS.getp(moveData, "heal"), 1))))
 			if ((not (JS.truthy(d))) and ((not JS.seq(d, 0)))):
 				this_.battle.add("-fail", target)
 				this_.battle.debug("heal interrupted")

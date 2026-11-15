@@ -382,30 +382,30 @@ static var Formats: Array = [
 ]
 
 static func _f_checkCanLearn_1(battle, move = null, species = null, setSources = null, set_ = null):
-	if not (JS.call_method(JS.getp(battle, "ruleTable"), "has", ["natdexmod"])):
-		return JS.call_method(battle, "checkCanLearn", [move, species, setSources, set_])
+	if not (JS.call_method(battle.ruleTable, "has", ["natdexmod"])):
+		return battle.checkCanLearn(move, species, setSources, set_)
 	var TeamValidator = JS.getp(JS.require("sim/team-validator"), "TeamValidator")
-	var natDex = JS.call_method(JS.call_method(TeamValidator, "get", [("gen" + JS.string(JS.getp(battle, "gen")) + "nationaldexag")]), "checkCanLearn", [move, species, JS.call_method(battle, "allSources", [species]), set_])
+	var natDex = TeamValidator.get_(("gen" + JS.string(battle.gen) + "nationaldexag")).checkCanLearn(move, species, battle.allSources(species), set_)
 	if (JS.type_of(natDex) == "string"):
-		return JS.call_method(battle, "checkCanLearn", [move, species, setSources, set_])
+		return battle.checkCanLearn(move, species, setSources, set_)
 	return natDex
 
 static func _f_onValidateSet_2(battle, set_ = null):
-	if not (JS.call_method(JS.getp(battle, "ruleTable"), "has", ["natdexmod"])):
+	if not (JS.call_method(battle.ruleTable, "has", ["natdexmod"])):
 		return null
-	var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+	var species = battle.dex.species.get_(JS.getp(set_, "species"))
 	var tier = JS.getp(species, "tier")
 	if (tier == "Illegal"):
-		tier = JS.getp(JS.getp(battle, "dex").mod("gen9").species.get_(JS.getp(species, "name")), "natDexTier")
+		tier = JS.getp(battle.dex.mod("gen9").species.get_(JS.getp(species, "name")), "natDexTier")
 	if (tier == "Illegal"):
-		if JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+pokemon:" + JS.string(JS.getp(species, "id")))]):
+		if JS.call_method(battle.ruleTable, "has", [("+pokemon:" + JS.string(JS.getp(species, "id")))]):
 			return null
 		return [((JS.getp(set_, "name") if (JS.getp(set_, "name")) else JS.getp(set_, "species")) + " does not exist in the National Dex.")]
-	var requireObtainable = JS.call_method(JS.getp(battle, "ruleTable"), "has", ["obtainable"])
+	var requireObtainable = JS.call_method(battle.ruleTable, "has", ["obtainable"])
 	if requireObtainable:
 		if (JS.getp(species, "natDexTier") == "Unreleased"):
-			var basePokemon = JS.call_method(battle, "toID", [JS.getp(species, "baseSpecies")])
-			if ((((JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+pokemon:" + JS.string(JS.getp(species, "id")))])) or (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+basepokemon:" + JS.string(basePokemon))])))) or (JS.call_method(JS.getp(battle, "ruleTable"), "has", ["+pokemontag:unobtainable"]))):
+			var basePokemon = JS.call_fn(battle.toID, battle, [JS.getp(species, "baseSpecies")])
+			if ((((JS.call_method(battle.ruleTable, "has", [("+pokemon:" + JS.string(JS.getp(species, "id")))])) or (JS.call_method(battle.ruleTable, "has", [("+basepokemon:" + JS.string(basePokemon))])))) or (JS.call_method(battle.ruleTable, "has", ["+pokemontag:unobtainable"]))):
 				return null
 			return [((JS.getp(set_, "name") if (JS.getp(set_, "name")) else JS.getp(set_, "species")) + " does not exist in the National Dex.")]
 		var _it1 = JS.getp(set_, "moves")
@@ -413,28 +413,28 @@ static func _f_onValidateSet_2(battle, set_ = null):
 		while _i2 < _it1.size():
 			var moveid = _it1[_i2]
 			_i2 += 1
-			var move = JS.getp(battle, "dex").moves.get_(moveid)
-			if ((JS.seq(JS.getp(move, "isNonstandard"), "Unobtainable")) and (JS.seq(JS.getp(move, "gen"), JS.getp(battle, "dex").gen))):
-				if JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+move:" + JS.string(JS.getp(move, "id")))]):
+			var move = battle.dex.moves.get_(moveid)
+			if ((JS.seq(JS.getp(move, "isNonstandard"), "Unobtainable")) and (JS.seq(JS.getp(move, "gen"), battle.dex.gen))):
+				if JS.call_method(battle.ruleTable, "has", [("+move:" + JS.string(JS.getp(move, "id")))]):
 					continue
 				var problem = (JS.getp(set_, "name") + "'s move " + JS.getp(move, "name") + " does not exist in the National Dex.")
-				if JS.call_method(JS.getp(battle, "ruleTable"), "has", ["omunobtainablemoves"]):
-					var _t3 = JS.call_method(battle, "getValidationSpecies", [set_])
+				if JS.call_method(battle.ruleTable, "has", ["omunobtainablemoves"]):
+					var _t3 = battle.getValidationSpecies(set_)
 					var outOfBattleSpecies = JS.getp(_t3, "outOfBattleSpecies")
-					if not (JS.call_method(battle, "omCheckCanLearn", [move, outOfBattleSpecies, JS.call_method(battle, "allSources", [outOfBattleSpecies]), set_, problem])):
+					if not (battle.omCheckCanLearn(move, outOfBattleSpecies, battle.allSources(outOfBattleSpecies), set_, problem)):
 						continue
 				return [problem]
 	if not (JS.getp(set_, "item")):
 		return null
-	var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
-	var gen = JS.getp(battle, "dex").gen
+	var item = battle.dex.items.get_(JS.getp(set_, "item"))
+	var gen = battle.dex.gen
 	while ((JS.getp(item, "isNonstandard")) and ((gen >= 7))):
-		item = JS.getp(battle, "dex").forGen(gen).items.get_(JS.getp(item, "id"))
+		item = battle.dex.forGen(gen).items.get_(JS.getp(item, "id"))
 		gen = gen - 1
 	if ((requireObtainable) and (JS.getp(item, "isNonstandard"))):
-		if JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+item:" + JS.string(JS.getp(item, "id")))]):
+		if JS.call_method(battle.ruleTable, "has", [("+item:" + JS.string(JS.getp(item, "id")))]):
 			return null
-		return [(JS.getp(set_, "name") + "'s item " + JS.getp(item, "name") + " does not exist in Gen " + JS.string(JS.getp(battle, "dex").gen) + ".")]
+		return [(JS.getp(set_, "name") + "'s item " + JS.getp(item, "name") + " does not exist in Gen " + JS.string(battle.dex.gen) + ".")]
 
 static func _f_onBegin_3(battle):
 	battle.add("raw|<div class=\"broadcast-blue\"><b>Each team has 9 Pok&eacute;mon, one from each generation (1-9).</b></div>")
@@ -447,63 +447,63 @@ static func _f_onValidateTeam_4(battle, team = null):
 		var set_ = _it1[_i2]
 		_i2 += 1
 		var name_ = JS.getp(set_, "name")
-		var species = JS.getp(battle, "dex").species.get_(name_)
+		var species = battle.dex.species.get_(name_)
 		if nums.has(JS.getp(species, "num")):
 			return ["Your Pokémon must have different nicknames.", ("(You have more than one Pokémon named after a form of '" + JS.getp(species, "name") + "')")]
 		if ((JS.getp(species, "exists")) and ((not JS.seq(JS.getp(species, "name"), JS.getp(set_, "species"))))):
 			nums.add(JS.getp(species, "num"))
 	if not (JS.truthy(nums.size)):
-		return [(JS.getp(JS.getp(battle, "format"), "name") + " works using nicknames; your team has 0 nicknamed Pokémon."), "(If this was intentional, add a nickname to one Pokémon that isn't the name of a Pokémon species.)"]
+		return [(JS.getp(battle.format, "name") + " works using nicknames; your team has 0 nicknamed Pokémon."), "(If this was intentional, add a nickname to one Pokémon that isn't the name of a Pokémon species.)"]
 
 static func _f_checkCanLearn_5(battle, move = null, species = null, lsetData = null, set_ = null):
 	if ((not (JS.truthy((null if JS.nullish(JS.getp((set_), "sp")) else JS.getp(JS.getp((set_), "sp"), "exists"))))) or (not (JS.truthy((null if JS.nullish(JS.getp((set_), "crossSpecies")) else JS.getp(JS.getp((set_), "crossSpecies"), "exists")))))):
-		return JS.call_method(battle, "checkCanLearn", [move, species, lsetData, set_])
-	var problem = JS.call_method(battle, "checkCanLearn", [move, JS.getp((set_), "sp")])
+		return battle.checkCanLearn(move, species, lsetData, set_)
+	var problem = battle.checkCanLearn(move, JS.getp((set_), "sp"))
 	if not (problem):
 		return JS.NULL
-	if JS.call_method(battle, "checkCanLearn", [move, JS.getp((set_), "crossSpecies")]):
+	if battle.checkCanLearn(move, JS.getp((set_), "crossSpecies")):
 		return problem
 	return JS.NULL
 
 static func _f_validateSet_6(battle, set_ = null, teamHas = null):
-	var crossSpecies = JS.getp(battle, "dex").species.get_(JS.getp(set_, "name"))
-	var _t1 = JS.getp(JS.getp(battle, "dex").formats.get_("Obtainable Misc"), "onChangeSet")
-	var _t2 = (null if JS.nullish(_t1) else JS.call_fn(_t1, battle, [set_, JS.getp(battle, "format")]))
+	var crossSpecies = battle.dex.species.get_(JS.getp(set_, "name"))
+	var _t1 = JS.getp(battle.dex.formats.get_("Obtainable Misc"), "onChangeSet")
+	var _t2 = (null if JS.nullish(_t1) else JS.call_fn(_t1, battle, [set_, battle.format]))
 	var problems = (_t2 if JS.truthy(_t2) else JS.NULL)
 	if (((problems is Array)) and (JS.truthy(problems.size()))):
 		return problems
-	var crossNonstandard = ((((not (JS.call_method(JS.getp(battle, "ruleTable"), "has", ["natdexmod"]))) and (JS.seq(JS.getp(crossSpecies, "isNonstandard"), "Past")))) or (JS.seq(JS.getp(crossSpecies, "isNonstandard"), "Future")))
-	var crossIsCap = ((not (JS.call_method(JS.getp(battle, "ruleTable"), "has", ["+tag:cap"]))) and (JS.seq(JS.getp(crossSpecies, "isNonstandard"), "CAP")))
+	var crossNonstandard = ((((not (JS.call_method(battle.ruleTable, "has", ["natdexmod"]))) and (JS.seq(JS.getp(crossSpecies, "isNonstandard"), "Past")))) or (JS.seq(JS.getp(crossSpecies, "isNonstandard"), "Future")))
+	var crossIsCap = ((not (JS.call_method(battle.ruleTable, "has", ["+tag:cap"]))) and (JS.seq(JS.getp(crossSpecies, "isNonstandard"), "CAP")))
 	if ((((not (JS.getp(crossSpecies, "exists"))) or (crossNonstandard))) or (crossIsCap)):
-		return JS.call_method(battle, "validateSet", [set_, teamHas])
-	var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-	var check = JS.call_method(battle, "checkSpecies", [set_, species, species, {}])
+		return battle.validateSet(set_, teamHas)
+	var species = battle.dex.species.get_(JS.getp(set_, "species"))
+	var check = battle.checkSpecies(set_, species, species, {})
 	if check:
 		return [check]
-	var nonstandard = ((not (JS.call_method(JS.getp(battle, "ruleTable"), "has", ["natdexmod"]))) and (JS.seq(JS.getp(species, "isNonstandard"), "Past")))
-	var isCap = ((not (JS.call_method(JS.getp(battle, "ruleTable"), "has", ["+tag:cap"]))) and (JS.seq(JS.getp(species, "isNonstandard"), "CAP")))
+	var nonstandard = ((not (JS.call_method(battle.ruleTable, "has", ["natdexmod"]))) and (JS.seq(JS.getp(species, "isNonstandard"), "Past")))
+	var isCap = ((not (JS.call_method(battle.ruleTable, "has", ["+tag:cap"]))) and (JS.seq(JS.getp(species, "isNonstandard"), "CAP")))
 	if ((((((not (JS.getp(species, "exists"))) or (nonstandard))) or (isCap))) or (JS.seq(species, crossSpecies))):
-		return JS.call_method(battle, "validateSet", [set_, teamHas])
+		return battle.validateSet(set_, teamHas)
 	if not (JS.getp(species, "nfe")):
 		return [(JS.getp(species, "name") + " cannot cross evolve because it doesn't evolve.")]
-	var crossIsUnreleased = ((((((JS.getp(crossSpecies, "tier") == "Unreleased")) and (JS.seq(JS.getp(crossSpecies, "isNonstandard"), "Unobtainable")))) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", ["+unobtainable"])))))
+	var crossIsUnreleased = ((((((JS.getp(crossSpecies, "tier") == "Unreleased")) and (JS.seq(JS.getp(crossSpecies, "isNonstandard"), "Unobtainable")))) and (not (JS.call_method(battle.ruleTable, "has", ["+unobtainable"])))))
 	if ((((JS.truthy(JS.getp(crossSpecies, "battleOnly"))) or (crossIsUnreleased))) or (not (JS.getp(crossSpecies, "prevo")))):
 		return [(JS.getp(species, "name") + " cannot cross evolve into " + JS.getp(crossSpecies, "name") + " because it isn't an evolution.")]
-	if JS.getp(battle, "ruleTable").isRestrictedSpecies(crossSpecies):
+	if battle.ruleTable.isRestrictedSpecies(crossSpecies):
 		return [(JS.getp(species, "name") + " cannot cross evolve into " + JS.getp(crossSpecies, "name") + " because it is banned.")]
-	var crossPrevoSpecies = JS.getp(battle, "dex").species.get_(JS.getp(crossSpecies, "prevo"))
+	var crossPrevoSpecies = battle.dex.species.get_(JS.getp(crossSpecies, "prevo"))
 	if (not JS.seq((not JS.getp(crossPrevoSpecies, "prevo")), (not JS.getp(species, "prevo")))):
 		return [(JS.getp(species, "name") + " cannot cross evolve into " + JS.getp(crossSpecies, "name") + " because they are not consecutive evolution stages.")]
-	var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
+	var item = battle.dex.items.get_(JS.getp(set_, "item"))
 	if JS.truthy((null if JS.nullish(JS.getp(item, "itemUser")) else JS.getp(JS.getp(item, "itemUser"), "length"))):
 		if ((not (JS.includes(JS.getp(item, "itemUser"), JS.getp(crossSpecies, "name")))) or ((not JS.seq(JS.getp(crossSpecies, "name"), JS.getp(species, "name"))))):
 			return [(JS.getp(species, "name") + " cannot use " + JS.getp(item, "name") + " because it is cross evolved into " + JS.getp(crossSpecies, "name") + ".")]
-	var ability = JS.getp(battle, "dex").abilities.get_(JS.getp(set_, "ability"))
-	if ((not (JS.getp(battle, "ruleTable").isRestricted(("ability:" + JS.string(JS.getp(ability, "id")))))) or (JS.includes(JS.values(JS.getp(species, "abilities")), JS.getp(ability, "name")))):
+	var ability = battle.dex.abilities.get_(JS.getp(set_, "ability"))
+	if ((not (battle.ruleTable.isRestricted(("ability:" + JS.string(JS.getp(ability, "id")))))) or (JS.includes(JS.values(JS.getp(species, "abilities")), JS.getp(ability, "name")))):
 		JS.setp(set_, "species", JS.getp(crossSpecies, "name"))
 	JS.setp((set_), "sp", species)
 	JS.setp((set_), "crossSpecies", crossSpecies)
-	problems = JS.call_method(battle, "validateSet", [set_, teamHas])
+	problems = battle.validateSet(set_, teamHas)
 	JS.setp(set_, "name", JS.getp(crossSpecies, "name"))
 	JS.setp(set_, "species", JS.getp(species, "name"))
 	return problems
@@ -536,8 +536,8 @@ static func _f_onModifySpecies_7(battle, species = null, target = null, source =
 	var i = null
 	for _k1 in JS.keys(JS.getp(species, "baseStats")):
 		i = _k1
-		var statChange = (JS.getp(JS.getp(crossSpecies, "baseStats"), i) - JS.getp(JS.getp(crossPrevoSpecies, "baseStats"), i))
-		JS.setp(JS.getp(mixedSpecies, "baseStats"), i, JS.call_fn(battle.clampIntRange, battle, [(JS.getp(JS.getp(species, "baseStats"), i) + statChange), 1, 255]))
+		var statChange = (JS.to_num(JS.getp(JS.getp(crossSpecies, "baseStats"), i)) - JS.to_num(JS.getp(JS.getp(crossPrevoSpecies, "baseStats"), i)))
+		JS.setp(JS.getp(mixedSpecies, "baseStats"), i, JS.call_fn(battle.clampIntRange, battle, [JS.add(JS.getp(JS.getp(species, "baseStats"), i), statChange), 1, 255]))
 		JS.setp(mixedSpecies, "bst", JS.add(JS.getp(mixedSpecies, "bst"), JS.getp(JS.getp(mixedSpecies, "baseStats"), i)))
 	if (not JS.seq(JS.getp(JS.getp(crossSpecies, "types"), 0), JS.getp(JS.getp(crossPrevoSpecies, "types"), 0))):
 		JS.setp(JS.getp(mixedSpecies, "types"), 0, JS.getp(JS.getp(crossSpecies, "types"), 0))
@@ -564,7 +564,7 @@ static func _f_onValidateTeam_9(battle, team = null):
 		var i = JS.getp(_t3, 0)
 		var set_ = JS.getp(_t3, 1)
 		_i2 += 1
-		var species = [JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))]
+		var species = [battle.dex.species.get_(JS.getp(set_, "species"))]
 		if not (JS.truthy(JS.getp(species[0], "types"))):
 			return [("Invalid pokemon " + (JS.getp(set_, "name") if (JS.getp(set_, "name")) else JS.getp(set_, "species")))]
 		if JS.seq(i, 0):
@@ -575,14 +575,14 @@ static func _f_onValidateTeam_9(battle, team = null):
 			var _f5 = func(stat_2 = null):
 				return (JS.to_num(JS.getp(JS.getp(species[0], "baseStats"), stat_2)) > 100)
 			statsTable = JS.filter(statsTable, _f5)
-		var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
+		var item = battle.dex.items.get_(JS.getp(set_, "item"))
 		if (null if JS.nullish(JS.getp(item, "megaStone")) else JS.getp(JS.getp(item, "megaStone"), JS.getp(species[0], "name"))):
-			species[0] = JS.getp(battle, "dex").species.get_(JS.getp(JS.getp(item, "megaStone"), JS.getp(species[0], "name")))
+			species[0] = battle.dex.species.get_(JS.getp(JS.getp(item, "megaStone"), JS.getp(species[0], "name")))
 			var _f6 = func(stat_3 = null):
 				return (JS.to_num(JS.getp(JS.getp(species[0], "baseStats"), stat_3)) > 100)
 			statsTable = JS.filter(statsTable, _f6)
 		if ((JS.seq(JS.getp(item, "id"), "ultranecroziumz")) and ((JS.getp(species[0], "baseSpecies") == "Necrozma"))):
-			species[0] = JS.getp(battle, "dex").species.get_("Necrozma-Ultra")
+			species[0] = battle.dex.species.get_("Necrozma-Ultra")
 			var _f7 = func(stat_4 = null):
 				return (JS.to_num(JS.getp(JS.getp(species[0], "baseStats"), stat_4)) > 100)
 			statsTable = JS.filter(statsTable, _f7)
@@ -600,18 +600,18 @@ static func _f_onValidateTeam_11(battle, team = null):
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
+		var item = battle.dex.items.get_(JS.getp(set_, "item"))
 		if ((((((not (((JS.getp(item, "forcedForme")) and (not (JS.getp(item, "zMove")))))) and (not (JS.truthy(JS.getp(item, "megaStone")))))) and (not (JS.getp(item, "isPrimalOrb"))))) and (not (JS.getp(item, "name").begins_with("Rusted")))):
 			continue
-		var natdex = JS.call_method(JS.getp(battle, "ruleTable"), "has", ["natdexmod"])
+		var natdex = JS.call_method(battle.ruleTable, "has", ["natdexmod"])
 		if ((natdex) and ((not JS.seq(JS.getp(item, "id"), "ultranecroziumz")))):
 			continue
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-		if ((JS.getp(species, "isNonstandard")) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+tag:" + JS.string(JS.call_method(battle, "toID", [JS.getp(species, "isNonstandard")])))])))):
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
+		if ((JS.getp(species, "isNonstandard")) and (not (JS.call_method(battle.ruleTable, "has", [("+tag:" + JS.string(JS.call_fn(battle.toID, battle, [JS.getp(species, "isNonstandard")])))])))):
 			return [(JS.getp(species, "baseSpecies") + " does not exist in gen 9.")]
 		if (((((((((null if JS.nullish(JS.getp(item, "itemUser")) else JS.call_method(JS.getp(item, "itemUser"), "includes", [JS.getp(species, "name")]))) or (JS.seq(JS.getp(item, "forcedForme"), JS.getp(species, "name"))))) and (not (JS.truthy(JS.getp(item, "megaStone")))))) and (not (JS.getp(item, "isPrimalOrb"))))) or (((((natdex) and (JS.getp(species, "name").begins_with("Necrozma-")))) and (JS.seq(JS.getp(item, "id"), "ultranecroziumz"))))):
 			continue
-		if ((JS.getp(battle, "ruleTable").isRestrictedSpecies(species)) or (JS.seq(JS.call_method(battle, "toID", [JS.getp(set_, "ability")]), "powerconstruct"))):
+		if ((battle.ruleTable.isRestrictedSpecies(species)) or (JS.seq(JS.call_fn(battle.toID, battle, [JS.getp(set_, "ability")]), "powerconstruct"))):
 			return [(JS.getp(species, "name") + " is not allowed to hold " + JS.getp(item, "name") + ".")]
 		if itemTable.has(JS.getp(item, "id")):
 			return ["You are limited to one of each Mega Stone/Primal Orb/Rusted item/Origin item/Ogerpon Mask/Arceus Plate/Silvally Memory.", ("(You have more than one " + JS.getp(item, "name") + ")")]
@@ -641,7 +641,7 @@ static func _f_onSwitchOut_14(battle, pokemon = null):
 		battle.add("-end", pokemon, (_t1 if (_t1) else JS.getp(originalSpecies, "requiredMove")), "[silent]")
 
 static func _f_onValidateSet_15(battle, set_ = null):
-	var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+	var species = battle.dex.species.get_(JS.getp(set_, "species"))
 	var _f1 = func(key = null):
 		return (((not (key == "S"))) and ((((not (key == "H"))) or (not (JS.getp(species, "unreleasedHidden"))))))
 	var _f2 = func(key_2 = null):
@@ -649,13 +649,13 @@ static func _f_onValidateSet_15(battle, set_ = null):
 	var _f3 = func(ability = null):
 		return (not JS.seq(ability, JS.getp(set_, "ability")))
 	var unSeenAbilities = JS.filter(JS.map(JS.filter(JS.keys(JS.getp(species, "abilities")), _f1), _f2), _f3)
-	if ((JS.truthy(unSeenAbilities.size())) and ((not JS.seq(JS.call_method(battle, "toID", [JS.getp(set_, "ability")]), JS.call_method(battle, "toID", [JS.getp(JS.getp(species, "abilities"), "S")]))))):
+	if ((JS.truthy(unSeenAbilities.size())) and ((not JS.seq(JS.call_fn(battle.toID, battle, [JS.getp(set_, "ability")]), JS.call_fn(battle.toID, battle, [JS.getp(JS.getp(species, "abilities"), "S")]))))):
 		var _it4 = unSeenAbilities
 		var _i5 = 0
 		while _i5 < _it4.size():
 			var abilityName = _it4[_i5]
 			_i5 += 1
-			var banReason = JS.getp(battle, "ruleTable").check(("ability:" + JS.string(JS.call_method(battle, "toID", [abilityName]))))
+			var banReason = battle.ruleTable.check(("ability:" + JS.string(JS.call_fn(battle.toID, battle, [abilityName]))))
 			if banReason:
 				return [(JS.getp(set_, "name") + "'s ability " + abilityName + " is " + banReason + ".")]
 
@@ -811,7 +811,7 @@ static func _f_onSideConditionStart_30(battle, side = null, source = null, sideC
 	JS.setp(JS.getp(side.sideConditions, JS.getp(sideCondition, "id")), "duration", 0)
 
 static func _f_validateSet_31(battle, set_ = null, teamHas = null):
-	var dex = JS.getp(battle, "dex")
+	var dex = battle.dex
 	var species = [dex.species.get_(JS.getp(set_, "species"))]
 	var requiredItems = []
 	var requiredMove = ""
@@ -824,7 +824,7 @@ static func _f_validateSet_31(battle, set_ = null, teamHas = null):
 		requiredAbility = JS.getp(species[0], "requiredAbility")
 	if JS.truthy(JS.getp(species[0], "battleOnly")):
 		if (not (JS.type_of(JS.getp(species[0], "battleOnly")) == "string")):
-			var _t1 = JS.call_method(battle, "validateForme", [set_])
+			var _t1 = battle.validateForme(set_)
 			return (_t1 if JS.truthy(_t1) else [(JS.getp(species[0], "name") + " does not start the battle in that forme.")])
 		species[0] = dex.species.get_(JS.getp(species[0], "battleOnly"))
 	var effectFunctions = [dex.abilities, dex.items, dex.moves]
@@ -837,7 +837,7 @@ static func _f_validateSet_31(battle, set_ = null, teamHas = null):
 			return JS.getp(JS.call_method(f_3, "get", [move]), "exists")
 		return JS.some(effectFunctions, _f4)
 	if ((((not (JS.some(effectFunctions, _f2))) and (not (((JS.getp(set_, "item")) and (JS.some(effectFunctions, _f3))))))) and (not (JS.every(JS.getp(set_, "moves"), _f5)))):
-		return JS.call_method(battle, "validateSet", [set_, teamHas])
+		return battle.validateSet(set_, teamHas)
 	var _f6 = func(e = null):
 		return e.length()
 	var allThings = JS.filter(([] + [JS.getp(set_, "ability")] + [JS.getp(set_, "item")] + JS.iter(JS.getp(set_, "moves"))), _f6)
@@ -846,19 +846,19 @@ static func _f_validateSet_31(battle, set_ = null, teamHas = null):
 	while _i8 < _it7.size():
 		var thing = _it7[_i8]
 		_i8 += 1
-		if ((JS.seq(JS.call_method(battle, "toID", [thing]), "trace")) or (JS.seq(JS.call_method(battle, "toID", [thing]), "neutralizinggas"))):
+		if ((JS.seq(JS.call_fn(battle.toID, battle, [thing]), "trace")) or (JS.seq(JS.call_fn(battle.toID, battle, [thing]), "neutralizinggas"))):
 			return [(thing + " is currently bugged and is banned.")]
 		if ((((not (JS.getp(dex.moves.get_(thing), "exists"))) and (not (JS.getp(dex.abilities.get_(thing), "exists"))))) and (not (JS.getp(dex.items.get_(thing), "exists")))):
 			return [(thing + " does not exist.")]
 	var _f11 = func(y = null):
 		var _f10 = func(x = null):
 			var _t9 = JS.getp(JS.call_method(x, "get", [y]), "isNonstandard")
-			return ((not JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+tag:" + JS.string(JS.call_method(battle, "toID", [JS.getp(JS.call_method(x, "get", [y]), "isNonstandard")])))])) if (_t9) else _t9)
+			return ((not JS.call_method(battle.ruleTable, "has", [("+tag:" + JS.string(JS.call_fn(battle.toID, battle, [JS.getp(JS.call_method(x, "get", [y]), "isNonstandard")])))])) if (_t9) else _t9)
 		return JS.some(effectFunctions, _f10)
 	if JS.some(allThings, _f11):
-		return JS.call_method(battle, "validateSet", [set_, teamHas])
+		return battle.validateSet(set_, teamHas)
 	var _f12 = func(e_2 = null):
-		return JS.getp(battle, "dex").moves.get_(e_2)
+		return battle.dex.moves.get_(e_2)
 	var _f13 = func(thing_2 = null):
 		return (((not JS.seq(JS.getp(thing_2, "id"), "metronome"))) and (JS.getp(thing_2, "exists")))
 	var moves = JS.filter(JS.map(allThings, _f12), _f13)
@@ -867,10 +867,10 @@ static func _f_validateSet_31(battle, set_ = null, teamHas = null):
 	while _i15 < _it14.size():
 		var m = _it14[_i15]
 		_i15 += 1
-		if JS.getp(battle, "ruleTable").isBanned(("move:" + JS.string(JS.getp(m, "id")))):
+		if battle.ruleTable.isBanned(("move:" + JS.string(JS.getp(m, "id")))):
 			return [(JS.getp(set_, "species") + "'s move " + JS.getp(m, "name") + " is banned.")]
 	var _f16 = func(e_3 = null):
-		return JS.getp(battle, "dex").abilities.get_(e_3)
+		return battle.dex.abilities.get_(e_3)
 	var _f17 = func(thing_3 = null):
 		return JS.getp(thing_3, "exists")
 	var abilities = JS.filter(JS.map(allThings, _f16), _f17)
@@ -879,10 +879,10 @@ static func _f_validateSet_31(battle, set_ = null, teamHas = null):
 	while _i19 < _it18.size():
 		var a = _it18[_i19]
 		_i19 += 1
-		if JS.getp(battle, "ruleTable").isBanned(("ability:" + JS.string(JS.getp(a, "id")))):
+		if battle.ruleTable.isBanned(("ability:" + JS.string(JS.getp(a, "id")))):
 			return [(JS.getp(set_, "species") + "'s ability " + JS.getp(a, "name") + " is banned.")]
 	var _f20 = func(e_4 = null):
-		return JS.getp(battle, "dex").items.get_(e_4)
+		return battle.dex.items.get_(e_4)
 	var _f21 = func(thing_4 = null):
 		return JS.getp(thing_4, "exists")
 	var items = JS.filter(JS.map(allThings, _f20), _f21)
@@ -891,7 +891,7 @@ static func _f_validateSet_31(battle, set_ = null, teamHas = null):
 	while _i23 < _it22.size():
 		var i = _it22[_i23]
 		_i23 += 1
-		if JS.getp(battle, "ruleTable").isBanned(("item:" + JS.string(JS.getp(i, "id")))):
+		if battle.ruleTable.isBanned(("item:" + JS.string(JS.getp(i, "id")))):
 			return [(JS.getp(set_, "species") + "'s item " + JS.getp(i, "name") + " is banned.")]
 	var setHas = {}
 	var _it24 = ([] + JS.iter(moves) + JS.iter(items) + JS.iter(abilities))
@@ -908,27 +908,27 @@ static func _f_validateSet_31(battle, set_ = null, teamHas = null):
 	else:
 		JS.setp(set_, "ability", JS.getp(JS.getp(abilities, 0), "id"))
 	var _f26 = func(abil = null):
-		return (not JS.includes(JS.map(JS.values(JS.getp(species[0], "abilities")), JS.getp(battle, "toID")), JS.getp(abil, "id")))
-	if ((JS.some(abilities, _f26)) and (JS.call_method(JS.getp(battle, "ruleTable"), "has", ["obtainableabilities"]))):
+		return (not JS.includes(JS.map(JS.values(JS.getp(species[0], "abilities")), battle.toID), JS.getp(abil, "id")))
+	if ((JS.some(abilities, _f26)) and (JS.call_method(battle.ruleTable, "has", ["obtainableabilities"]))):
 		if (not (JS.getp(set_, "ability") == "noability")):
 			return [(JS.getp(set_, "species") + " has illegal abilities.")]
 	var _f27 = func(a_2 = null):
 		return JS.getp(a_2, "id")
-	if ((requiredAbility) and (not (JS.includes(JS.map(abilities, _f27), JS.call_method(battle, "toID", [requiredAbility]))))):
+	if ((requiredAbility) and (not (JS.includes(JS.map(abilities, _f27), JS.call_fn(battle.toID, battle, [requiredAbility]))))):
 		return [(JS.getp(set_, "species") + " requires " + requiredAbility + " on its set.")]
 	if not (JS.truthy(moves.size())):
 		return [(JS.getp(set_, "species") + " requires at least one move.")]
-	if (JS.getp(set_, "moves").size() > JS.to_num(JS.getp(battle, "ruleTable").maxMoveCount)):
-		return [(JS.getp(set_, "name") + " has " + JS.string(JS.getp(set_, "moves").size()) + " moves, which is more than the limit of " + JS.string(JS.getp(battle, "ruleTable").maxMoveCount) + ".")]
+	if (JS.getp(set_, "moves").size() > JS.to_num(battle.ruleTable.maxMoveCount)):
+		return [(JS.getp(set_, "name") + " has " + JS.string(JS.getp(set_, "moves").size()) + " moves, which is more than the limit of " + JS.string(battle.ruleTable.maxMoveCount) + ".")]
 	var normalMoves = JS.getp(set_, "moves")
 	JS.setp(set_, "moves", [JS.getp(JS.getp(moves, 0), "id")])
 	var _f28 = func(move_2 = null):
-		return JS.call_method(battle, "checkCanLearn", [move_2, species[0]])
-	if ((JS.some(moves, _f28)) and (JS.call_method(JS.getp(battle, "ruleTable"), "has", ["obtainablemoves"]))):
+		return battle.checkCanLearn(move_2, species[0])
+	if ((JS.some(moves, _f28)) and (JS.call_method(battle.ruleTable, "has", ["obtainablemoves"]))):
 		return [(JS.getp(set_, "species") + " has illegal moves.")]
 	var _f29 = func(m_2 = null):
 		return JS.getp(m_2, "id")
-	if ((requiredMove) and (not (JS.includes(JS.map(moves, _f29), JS.call_method(battle, "toID", [requiredMove]))))):
+	if ((requiredMove) and (not (JS.includes(JS.map(moves, _f29), JS.call_fn(battle.toID, battle, [requiredMove]))))):
 		return [(JS.getp(set_, "species") + " requires " + requiredMove + " on its set.")]
 	if ((not (JS.truthy(items.size()))) and (JS.truthy(requiredItems.size()))):
 		return [(JS.getp(set_, "species") + " requires " + JS.join(requiredItems, ", ") + " on its set.")]
@@ -940,8 +940,8 @@ static func _f_validateSet_31(battle, set_ = null, teamHas = null):
 		JS.setp(set_, "item", JS.getp(((_t31 if (_t31) else JS.getp(items, 0))), "id"))
 	else:
 		JS.setp(set_, "item", "")
-	if not (JS.call_method(JS.getp(battle, "ruleTable"), "has", ["+ability:noability"])):
-		JS.call_method(JS.getp(battle, "ruleTable"), "set", ["+ability:noability", ""])
+	if not (JS.call_method(battle.ruleTable, "has", ["+ability:noability"])):
+		JS.call_method(battle.ruleTable, "set", ["+ability:noability", ""])
 	var _it32 = moves
 	var _i33 = 0
 	while _i33 < _it32.size():
@@ -950,9 +950,9 @@ static func _f_validateSet_31(battle, set_ = null, teamHas = null):
 		JS.setp(set_, "moves", [JS.getp(curMove, "id")])
 		var _f34 = func(m_3 = null):
 			return JS.getp(m_3, "id")
-		if ((((requiredMove) and (JS.includes(JS.map(moves, _f34), JS.getp(curMove, "id"))))) and ((not JS.seq(JS.getp(curMove, "id"), JS.call_method(battle, "toID", [requiredMove]))))):
+		if ((((requiredMove) and (JS.includes(JS.map(moves, _f34), JS.getp(curMove, "id"))))) and ((not JS.seq(JS.getp(curMove, "id"), JS.call_fn(battle.toID, battle, [requiredMove]))))):
 			JS.getp(set_, "moves").append(requiredMove)
-		var problems = JS.call_method(battle, "validateSet", [set_, teamHas])
+		var problems = battle.validateSet(set_, teamHas)
 		if JS.truthy(problems):
 			var _f35 = func(p = null):
 				return (not p.ends_with("needs to have an ability."))
@@ -1057,7 +1057,7 @@ static func _f_onBegin_33(battle):
 			_i6 += 1
 			if JS.seq(JS.getp(moveSlot, "id"), "metronome"):
 				var TeamValidator = JS.getp(JS.require("sim/team-validator"), "TeamValidator")
-				var cantMetronome = JS.call_method(JS.call_method(TeamValidator, "get", [battle.format]), "checkCanLearn", [battle.dex.moves.get_("metronome"), pokemon.species])
+				var cantMetronome = TeamValidator.get_(battle.format).checkCanLearn(battle.dex.moves.get_("metronome"), pokemon.species)
 				if not (cantMetronome):
 					newMoveSlots.append(moveSlot)
 				else:
@@ -1081,8 +1081,8 @@ static func _f_onBegin_33(battle):
 		pokemon.moveSlots = JS.arr_slice(pokemon.baseMoveSlots)
 
 static func _f_onValidateSet_34(battle, set_ = null):
-	var fsMove = JS.getp(battle, "dex").moves.get_(JS.getp(JS.getp(set_, "moves"), 0))
-	if JS.getp(battle, "ruleTable").isRestricted(("move:" + JS.string(JS.getp(fsMove, "id")))):
+	var fsMove = battle.dex.moves.get_(JS.getp(JS.getp(set_, "moves"), 0))
+	if battle.ruleTable.isRestricted(("move:" + JS.string(JS.getp(fsMove, "id")))):
 		return [(JS.getp(set_, "name") + "'s move " + JS.getp(fsMove, "name") + " cannot be used as a future move.")]
 
 static func _f_onModifyMove_35(battle, move = null, pokemon = null):
@@ -1105,10 +1105,10 @@ static func _f_onModifyMove_35(battle, move = null, pokemon = null):
 		JS.setp(move, "onTry", _f1)
 
 static func _f_onValidateSet_36(battle, set_ = null, format = null, setHas = null, teamHas = null):
-	var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-	if JS.getp(JS.getp(battle, "dex").species.get_(JS.getp(species, "baseSpecies")), "isNonstandard"):
+	var species = battle.dex.species.get_(JS.getp(set_, "species"))
+	if JS.getp(battle.dex.species.get_(JS.getp(species, "baseSpecies")), "isNonstandard"):
 		return [(JS.getp(species, "name") + " does not exist in Gen 9.")]
-	if (((((not JS.seq(JS.getp(species, "name"), JS.getp(species, "baseSpecies")))) and ((JS.getp(species, "baseSpecies") == "Arceus")))) and ((not JS.seq(JS.getp(JS.getp(battle, "dex").items.get_(JS.getp(set_, "item")), "onPlate"), JS.getp(JS.getp(species, "types"), 0))))):
+	if (((((not JS.seq(JS.getp(species, "name"), JS.getp(species, "baseSpecies")))) and ((JS.getp(species, "baseSpecies") == "Arceus")))) and ((not JS.seq(JS.getp(battle.dex.items.get_(JS.getp(set_, "item")), "onPlate"), JS.getp(JS.getp(species, "types"), 0))))):
 		return [(JS.getp(species, "name") + " is required to hold the " + JS.getp(JS.getp(species, "requiredItems"), 0) + ".")]
 
 static func _f_onValidateTeam_37(battle, team = null):
@@ -1118,10 +1118,10 @@ static func _f_onValidateTeam_37(battle, team = null):
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var forte = JS.call_method(battle, "toID", [JS.getp(set_, "item")])
+		var forte = JS.call_fn(battle.toID, battle, [JS.getp(set_, "item")])
 		if not (JS.truthy(forte)):
 			continue
-		var move = JS.getp(battle, "dex").moves.get_(forte)
+		var move = battle.dex.moves.get_(forte)
 		if ((JS.getp(move, "exists")) and ((not JS.seq(JS.getp(move, "id"), "metronome")))):
 			if itemTable.has(forte):
 				return ["You are limited to one of each move in the item slot per team.", ("(You have more than one " + JS.getp(move, "name") + ".)")]
@@ -1129,19 +1129,19 @@ static func _f_onValidateTeam_37(battle, team = null):
 
 static func _f_validateSet_38(battle, set_ = null, teamHas = null):
 	var item = JS.getp(set_, "item")
-	var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-	var move = JS.getp(battle, "dex").moves.get_(item)
+	var species = battle.dex.species.get_(JS.getp(set_, "species"))
+	var move = battle.dex.moves.get_(item)
 	if ((((not (JS.getp(move, "exists"))) or (JS.seq(JS.getp(move, "id"), "metronome")))) or ((JS.getp(move, "category") == "Status"))):
-		return JS.call_method(battle, "validateSet", [set_, teamHas])
+		return battle.validateSet(set_, teamHas)
 	JS.setp(set_, "item", "")
-	var _t1 = JS.call_method(battle, "validateSet", [set_, teamHas])
+	var _t1 = battle.validateSet(set_, teamHas)
 	var problems = (_t1 if JS.truthy(_t1) else [])
 	JS.setp(set_, "item", item)
-	if ((JS.call_method(JS.getp(battle, "ruleTable"), "has", ["obtainablemoves"])) and (JS.call_method(battle, "checkCanLearn", [move, species, JS.call_method(battle, "allSources", [species]), set_]))):
+	if ((JS.call_method(battle.ruleTable, "has", ["obtainablemoves"])) and (battle.checkCanLearn(move, species, battle.allSources(species), set_))):
 		problems.append((JS.getp(species, "name") + " can't learn " + JS.getp(move, "name") + "."))
-	if JS.includes(JS.map(JS.getp(set_, "moves"), JS.getp(battle, "toID")), JS.getp(move, "id")):
+	if JS.includes(JS.map(JS.getp(set_, "moves"), battle.toID), JS.getp(move, "id")):
 		problems.append("Moves in the item slot can't be in the moveslots as well.")
-	if JS.call_method(JS.getp(battle, "ruleTable"), "has", [("-move:" + JS.string(JS.getp(move, "id")))]):
+	if JS.call_method(battle.ruleTable, "has", [("-move:" + JS.string(JS.getp(move, "id")))]):
 		problems.append(("The move " + JS.getp(move, "name") + " is fully banned."))
 	var _f2 = func(secondary = null):
 		return ((JS.to_num((null if JS.nullish(JS.getp(secondary, "boosts")) else JS.getp(JS.getp(secondary, "boosts"), "accuracy"))) < 0) if JS.truthy((null if JS.nullish(JS.getp(secondary, "boosts")) else JS.getp(JS.getp(secondary, "boosts"), "accuracy"))) else (null if JS.nullish(JS.getp(secondary, "boosts")) else JS.getp(JS.getp(secondary, "boosts"), "accuracy")))
@@ -1153,7 +1153,7 @@ static func _f_validateSet_38(battle, set_ = null, teamHas = null):
 		return JS.seq(JS.getp(secondary_3, "status"), "frz")
 	var _t5 = (null if JS.nullish(JS.getp(move, "secondaries")) else JS.call_method(JS.getp(move, "secondaries"), "some", [_f4]))
 	var freezeMove = (_t5 if (_t5) else JS.seq(JS.getp(move, "id"), "triattack"))
-	if ((JS.getp(battle, "ruleTable").isRestricted(("move:" + JS.string(JS.getp(move, "id"))))) or (((((((((((((((((((accuracyLoweringMove) or (JS.getp(move, "ohko")))) or (JS.truthy(JS.getp(move, "multihit"))))) or (JS.seq(JS.getp(move, "id"), "beatup")))) or (JS.truthy(JS.getp(JS.getp(move, "flags"), "charge"))))) or ((JS.to_num(JS.getp(move, "priority")) > 0)))) or (JS.truthy(JS.getp(move, "damageCallback"))))) or (flinchMove))) or (freezeMove))) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+move:" + JS.string(JS.getp(move, "id")))])))))):
+	if ((battle.ruleTable.isRestricted(("move:" + JS.string(JS.getp(move, "id"))))) or (((((((((((((((((((accuracyLoweringMove) or (JS.getp(move, "ohko")))) or (JS.truthy(JS.getp(move, "multihit"))))) or (JS.seq(JS.getp(move, "id"), "beatup")))) or (JS.truthy(JS.getp(JS.getp(move, "flags"), "charge"))))) or ((JS.to_num(JS.getp(move, "priority")) > 0)))) or (JS.truthy(JS.getp(move, "damageCallback"))))) or (flinchMove))) or (freezeMove))) and (not (JS.call_method(battle.ruleTable, "has", [("+move:" + JS.string(JS.getp(move, "id")))])))))):
 		problems.append(("The move " + JS.getp(move, "name") + " can't be used as an item."))
 	return (problems if JS.truthy(problems.size()) else JS.NULL)
 
@@ -1271,44 +1271,44 @@ static func _f_validateSet_50(battle, set_ = null, teamHas = null):
 		while _i2 < _it1.size():
 			var pokemon = _it1[_i2]
 			_i2 += 1
-			if ((JS.truthy(JS.getp(pokemon, "isNonstandard"))) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+tag:" + JS.string(JS.call_method(battle, "toID", [JS.getp(pokemon, "isNonstandard")])))])))):
+			if ((JS.truthy(JS.getp(pokemon, "isNonstandard"))) and (not (JS.call_method(battle.ruleTable, "has", [("+tag:" + JS.string(JS.call_fn(battle.toID, battle, [JS.getp(pokemon, "isNonstandard")])))])))):
 				continue
 			if JS.truthy(JS.getp(pokemon, "battleOnly")):
 				continue
-			if JS.getp(battle, "ruleTable").isBannedSpecies(pokemon):
+			if battle.ruleTable.isBannedSpecies(pokemon):
 				continue
 			var _it3 = JS.values(JS.getp(pokemon, "abilities"))
 			var _i4 = 0
 			while _i4 < _it3.size():
 				var key = _it3[_i4]
 				_i4 += 1
-				var abilityId = JS.call_fn(JS.getp(battle, "dex").toID, JS.getp(battle, "dex"), [key])
+				var abilityId = JS.call_fn(battle.dex.toID, battle.dex, [key])
 				if JS.has_key(JS.getp(teamHas, "abilityMap"), abilityId):
 					JS.call_method(JS.getp(JS.getp(teamHas, "abilityMap"), abilityId), JS.key(("push" if JS.truthy(JS.getp(pokemon, "evos")) else "unshift")), [JS.getp(pokemon, "id")])
 				else:
 					JS.setp(JS.getp(teamHas, "abilityMap"), abilityId, [JS.getp(pokemon, "id")])
-	var problem = JS.call_method(battle, "validateForme", [set_])
+	var problem = battle.validateForme(set_)
 	if JS.truthy(problem.size()):
 		return problem
-	var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+	var species = battle.dex.species.get_(JS.getp(set_, "species"))
 	if ((not (JS.getp(species, "exists"))) or ((JS.to_num(JS.getp(species, "num")) < 1))):
 		return [("The Pokémon \"" + JS.getp(set_, "species") + "\" does not exist.")]
-	if ((JS.getp(species, "isNonstandard")) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+tag:" + JS.string(JS.call_method(battle, "toID", [JS.getp(species, "isNonstandard")])))])))):
-		return [(JS.getp(species, "name") + " is not obtainable in Generation " + JS.string(JS.getp(battle, "dex").gen) + ".")]
+	if ((JS.getp(species, "isNonstandard")) and (not (JS.call_method(battle.ruleTable, "has", [("+tag:" + JS.string(JS.call_fn(battle.toID, battle, [JS.getp(species, "isNonstandard")])))])))):
+		return [(JS.getp(species, "name") + " is not obtainable in Generation " + JS.string(battle.dex.gen) + ".")]
 	var name_ = JS.getp(set_, "name")
-	if JS.getp(battle, "ruleTable").isBannedSpecies(species):
-		return JS.call_method(battle, "validateSet", [set_, teamHas])
-	var ability = JS.getp(battle, "dex").abilities.get_(JS.getp(set_, "ability"))
+	if battle.ruleTable.isBannedSpecies(species):
+		return battle.validateSet(set_, teamHas)
+	var ability = battle.dex.abilities.get_(JS.getp(set_, "ability"))
 	if ((not (JS.getp(ability, "exists"))) or (JS.getp(ability, "isNonstandard"))):
 		return [(name_ + " needs to have a valid ability.")]
 	var pokemonWithAbility = JS.getp(JS.getp(teamHas, "abilityMap"), JS.getp(ability, "id"))
 	if not (JS.truthy(pokemonWithAbility)):
 		return [(JS.getp(ability, "name") + " is not available on a legal Pokémon.")]
-	JS.setp((JS.getp(battle, "format")), "debug", true)
+	JS.setp((battle.format), "debug", true)
 	if not (JS.truthy(JS.getp(teamHas, "abilitySources"))):
 		JS.setp(teamHas, "abilitySources", {})
-	JS.setp(JS.getp(teamHas, "abilitySources"), JS.call_method(battle, "toID", [JS.getp(set_, "species")]), [])
-	var validSources = JS.getp(JS.getp(teamHas, "abilitySources"), JS.call_method(battle, "toID", [JS.getp(set_, "species")]))
+	JS.setp(JS.getp(teamHas, "abilitySources"), JS.call_fn(battle.toID, battle, [JS.getp(set_, "species")]), [])
+	var validSources = JS.getp(JS.getp(teamHas, "abilitySources"), JS.call_fn(battle.toID, battle, [JS.getp(set_, "species")]))
 	var canonicalSource = ""
 	var hpType = JS.getp(set_, "hpType")
 	var _it5 = JS.iter(pokemonWithAbility)
@@ -1316,10 +1316,10 @@ static func _f_validateSet_50(battle, set_ = null, teamHas = null):
 	while _i6 < _it5.size():
 		var donor = _it5[_i6]
 		_i6 += 1
-		var donorSpecies = JS.getp(battle, "dex").species.get_(donor)
-		var format = JS.getp(battle, "format")
+		var donorSpecies = battle.dex.species.get_(donor)
+		var format = battle.format
 		if not (JS.truthy(JS.getp(format, "getEvoFamily"))):
-			format = JS.getp(battle, "dex").formats.get_("gen9inheritance")
+			format = battle.dex.formats.get_("gen9inheritance")
 		var evoFamily = JS.call_method(format, "getEvoFamily", [JS.getp(donorSpecies, "id")])
 		if JS.includes(validSources, evoFamily):
 			continue
@@ -1332,40 +1332,40 @@ static func _f_validateSet_50(battle, set_ = null, teamHas = null):
 				iv = _k7
 				if (JS.to_num(JS.getp(JS.getp(set_, "ivs"), iv)) < 20):
 					JS.setp(JS.getp(set_, "ivs"), iv, 20)
-		var problems = JS.call_method(battle, "validateSet", [set_, teamHas])
+		var problems = battle.validateSet(set_, teamHas)
 		if not (JS.truthy((null if JS.nullish(problems) else JS.getp(problems, "length")))):
 			validSources.append(evoFamily)
 			canonicalSource = JS.getp(donorSpecies, "name")
 		if (validSources.size() > 1):
 			break
-	JS.setp((JS.getp(battle, "format")), "debug", false)
+	JS.setp((battle.format), "debug", false)
 	JS.setp(set_, "name", name_)
 	JS.setp(set_, "species", JS.getp(species, "name"))
 	JS.setp(set_, "hpType", hpType)
 	if not (JS.truthy(validSources.size())):
 		if (JS.to_num(JS.getp(pokemonWithAbility, "length")) > 1):
 			return [(name_ + "'s set is illegal.")]
-		return [(name_ + " has an illegal set with an ability from " + JS.getp(JS.getp(battle, "dex").species.get_(JS.getp(pokemonWithAbility, 0)), "name") + ".")]
+		return [(name_ + " has an illegal set with an ability from " + JS.getp(battle.dex.species.get_(JS.getp(pokemonWithAbility, 0)), "name") + ".")]
 	JS.setp(set_, "pokeball", ((JS.getp(set_, "pokeball") if (JS.getp(set_, "pokeball")) else "") + "0" + canonicalSource))
 	return JS.NULL
 
 static func _f_onValidateTeam_51(battle, team = null, f = null, teamHas = null):
-	if JS.call_method(JS.getp(battle, "ruleTable"), "has", ["abilityclause"]):
-		var abilityTable = JS.getp(battle, "dex").Multiset.new()
+	if JS.call_method(battle.ruleTable, "has", ["abilityclause"]):
+		var abilityTable = battle.dex.Multiset.new()
 		var base = {"airlock": "cloudnine", "armortail": "queenlymajesty", "battlearmor": "shellarmor", "clearbody": "whitesmoke", "dazzling": "queenlymajesty", "emergencyexit": "wimpout", "filter": "solidrock", "gooey": "tanglinghair", "insomnia": "vitalspirit", "ironbarbs": "roughskin", "keeneye": "illuminate", "libero": "protean", "minus": "plus", "moxie": "chillingneigh", "powerofalchemy": "receiver", "propellertail": "stalwart", "teravolt": "moldbreaker", "turboblaze": "moldbreaker"}
-		var num = JS.parse_int(JS.getp(battle, "ruleTable").valueRules.get_("abilityclause"))
+		var num = JS.parse_int(battle.ruleTable.valueRules.get_("abilityclause"))
 		var _it1 = team
 		var _i2 = 0
 		while _i2 < _it1.size():
 			var set_ = _it1[_i2]
 			_i2 += 1
-			var ability = JS.call_method(battle, "toID", [JS.getp(JS.split(JS.getp(set_, "ability"), "0"), 0)])
+			var ability = JS.call_fn(battle.toID, battle, [JS.getp(JS.split(JS.getp(set_, "ability"), "0"), 0)])
 			if not (JS.truthy(ability)):
 				continue
 			if JS.has_key(base, ability):
 				ability = JS.getp(base, ability)
 			if (JS.call_method(abilityTable, "get", [ability]) >= num):
-				return [("You are limited to " + JS.string(num) + " of each ability by " + JS.string(num) + " Ability Clause."), ("(You have more than " + JS.string(num) + " " + JS.getp(JS.getp(battle, "dex").abilities.get_(ability), "name") + " variants)")]
+				return [("You are limited to " + JS.string(num) + " of each ability by " + JS.string(num) + " Ability Clause."), ("(You have more than " + JS.string(num) + " " + JS.getp(battle.dex.abilities.get_(ability), "name") + " variants)")]
 			JS.call_method(abilityTable, "add", [ability])
 	var evoFamilyLists = []
 	var _it3 = team
@@ -1373,12 +1373,12 @@ static func _f_onValidateTeam_51(battle, team = null, f = null, teamHas = null):
 	while _i4 < _it3.size():
 		var set__2 = _it3[_i4]
 		_i4 += 1
-		var abilitySources = (null if JS.nullish(JS.getp(teamHas, "abilitySources")) else JS.getp(JS.getp(teamHas, "abilitySources"), JS.call_method(battle, "toID", [JS.getp(set__2, "species")])))
+		var abilitySources = (null if JS.nullish(JS.getp(teamHas, "abilitySources")) else JS.getp(JS.getp(teamHas, "abilitySources"), JS.call_fn(battle.toID, battle, [JS.getp(set__2, "species")])))
 		if not (JS.truthy(abilitySources)):
 			continue
-		var format = JS.getp(battle, "format")
+		var format = battle.format
 		if not (JS.truthy(JS.getp(format, "getEvoFamily"))):
-			format = JS.getp(battle, "dex").formats.get_("gen9inheritance")
+			format = battle.dex.formats.get_("gen9inheritance")
 		evoFamilyLists.append(JS.call_method(abilitySources, "map", [JS.getp(format, "getEvoFamily")]))
 	var requiredFamilies = {}
 	var _it5 = evoFamilyLists
@@ -1395,7 +1395,7 @@ static func _f_onValidateTeam_51(battle, team = null, f = null, teamHas = null):
 		else:
 			JS.setp(requiredFamilies, familyId, JS.to_num(JS.getp(requiredFamilies, familyId)) + 1)
 		if (JS.to_num(JS.getp(requiredFamilies, familyId)) > 1):
-			return ["You are limited to up to one inheritance from each evolution family by the Donor Clause.", ("(You inherit more than once from " + JS.getp(JS.getp(battle, "dex").species.get_(familyId), "name") + ").")]
+			return ["You are limited to up to one inheritance from each evolution family by the Donor Clause.", ("(You inherit more than once from " + JS.getp(battle.dex.species.get_(familyId), "name") + ").")]
 
 static func _f_onBegin_52(battle):
 	var _it1 = battle.getAllPokemon()
@@ -1425,8 +1425,8 @@ static func _f_onValidateSet_54(battle, set_ = null):
 		var i = JS.getp(_t3, 0)
 		var moveid = JS.getp(_t3, 1)
 		_i2 += 1
-		var move = JS.getp(battle, "dex").moves.get_(moveid)
-		if ((JS.includes([0, 1], i)) and (JS.getp(battle, "ruleTable").isRestricted(("move:" + JS.string(JS.getp(move, "id")))))):
+		var move = battle.dex.moves.get_(moveid)
+		if ((JS.includes([0, 1], i)) and (battle.ruleTable.isRestricted(("move:" + JS.string(JS.getp(move, "id")))))):
 			problems.append(((JS.getp(set_, "name") if (JS.getp(set_, "name")) else JS.getp(set_, "species")) + "'s move " + JS.getp(move, "name") + " cannot be linked."))
 	return problems
 
@@ -1444,8 +1444,8 @@ static func _f_statModify_56(battle, baseStats = null, set_ = null, statName = n
 			baseStatName = JS.getp(nature, "minus")
 	var stat = JS.getp(baseStats, baseStatName)
 	if (statName == "hp"):
-		return JS.invoke(tr_, [(JS.div((JS.invoke(tr_, [((((2 * stat) + JS.getp(JS.getp(set_, "ivs"), statName)) + JS.invoke(tr_, [JS.div(JS.getp(JS.getp(set_, "evs"), statName), 4)])) + 100)]) * JS.getp(set_, "level")), 100) + 10)])
-	stat = JS.invoke(tr_, [(JS.div((JS.invoke(tr_, [(((2 * stat) + JS.getp(JS.getp(set_, "ivs"), statName)) + JS.invoke(tr_, [JS.div(JS.getp(JS.getp(set_, "evs"), statName), 4)]))]) * JS.getp(set_, "level")), 100) + 5)])
+		return JS.invoke(tr_, [(JS.div((JS.invoke(tr_, [((JS.add((2 * stat), JS.getp(JS.getp(set_, "ivs"), statName)) + JS.invoke(tr_, [JS.div(JS.getp(JS.getp(set_, "evs"), statName), 4)])) + 100)]) * JS.getp(set_, "level")), 100) + 10)])
+	stat = JS.invoke(tr_, [(JS.div((JS.invoke(tr_, [(JS.add((2 * stat), JS.getp(JS.getp(set_, "ivs"), statName)) + JS.invoke(tr_, [JS.div(JS.getp(JS.getp(set_, "evs"), statName), 4)]))]) * JS.getp(set_, "level")), 100) + 5)])
 	if JS.seq(JS.getp(nature, "plus"), statName):
 		stat = (JS.min_(stat, 595) if JS.call_method(battle.ruleTable, "has", ["overflowstatmod"]) else stat)
 		stat = JS.invoke(tr_, [JS.div(JS.invoke(tr_, [(stat * 110), 16]), 100)])
@@ -1606,7 +1606,7 @@ static func _f_onFaint_61(battle, pokemon = null):
 		JS.del(ally.m, "innate")
 
 static func _f_onValidateSet_62(battle, set_ = null):
-	var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+	var species = battle.dex.species.get_(JS.getp(set_, "species"))
 	var _f1 = func(key = null):
 		return (((not (key == "S"))) and ((((not (key == "H"))) or (not (JS.getp(species, "unreleasedHidden"))))))
 	var _f2 = func(key_2 = null):
@@ -1614,13 +1614,13 @@ static func _f_onValidateSet_62(battle, set_ = null):
 	var _f3 = func(ability = null):
 		return (not JS.seq(ability, JS.getp(set_, "ability")))
 	var unSeenAbilities = JS.filter(JS.map(JS.filter(JS.keys(JS.getp(species, "abilities")), _f1), _f2), _f3)
-	if ((JS.truthy(unSeenAbilities.size())) and ((not JS.seq(JS.call_method(battle, "toID", [JS.getp(set_, "ability")]), JS.call_method(battle, "toID", [JS.getp(JS.getp(species, "abilities"), "S")]))))):
+	if ((JS.truthy(unSeenAbilities.size())) and ((not JS.seq(JS.call_fn(battle.toID, battle, [JS.getp(set_, "ability")]), JS.call_fn(battle.toID, battle, [JS.getp(JS.getp(species, "abilities"), "S")]))))):
 		var _it4 = unSeenAbilities
 		var _i5 = 0
 		while _i5 < _it4.size():
 			var abilityName = _it4[_i5]
 			_i5 += 1
-			var banReason = JS.getp(battle, "ruleTable").check(("ability:" + JS.string(JS.call_method(battle, "toID", [abilityName]))))
+			var banReason = battle.ruleTable.check(("ability:" + JS.string(JS.call_fn(battle.toID, battle, [abilityName]))))
 			if banReason:
 				return [(JS.getp(set_, "name") + "'s ability " + abilityName + " is " + banReason + ".")]
 
@@ -1689,8 +1689,8 @@ static func _f_validateSet_68(battle, set_ = null, teamHas = null):
 	var problems = []
 	var moves = []
 	if JS.truthy((null if JS.nullish(JS.getp(set_, "moves")) else JS.getp(set_, "moves").size())):
-		if (JS.getp(set_, "moves").size() > JS.to_num(JS.getp(battle, "ruleTable").maxMoveCount)):
-			problems.append((JS.getp(set_, "name") + " has " + JS.string(JS.getp(set_, "moves").size()) + " moves, which is more than the limit of " + JS.string(JS.getp(battle, "ruleTable").maxMoveCount) + "."))
+		if (JS.getp(set_, "moves").size() > JS.to_num(battle.ruleTable.maxMoveCount)):
+			problems.append((JS.getp(set_, "name") + " has " + JS.string(JS.getp(set_, "moves").size()) + " moves, which is more than the limit of " + JS.string(battle.ruleTable.maxMoveCount) + "."))
 			return problems
 		var originalMoves = ([] + JS.iter(JS.getp(set_, "moves")))
 		JS.setp(set_, "moves", [])
@@ -1699,24 +1699,24 @@ static func _f_validateSet_68(battle, set_ = null, teamHas = null):
 		while _i2 < _it1.size():
 			var moveid = _it1[_i2]
 			_i2 += 1
-			var pokemove = JS.getp(battle, "dex").species.get_(moveid)
+			var pokemove = battle.dex.species.get_(moveid)
 			if not (JS.getp(pokemove, "exists")):
 				JS.getp(set_, "moves").append(moveid)
 				continue
-			if ((JS.getp(pokemove, "isNonstandard")) and (not (((((JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+tag:" + JS.string(JS.call_method(battle, "toID", [JS.getp(pokemove, "isNonstandard")])))])) or (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+pokemon:" + JS.string(JS.getp(pokemove, "id")))])))) or (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+basepokemon:" + JS.string(JS.call_method(battle, "toID", [JS.getp(pokemove, "baseSpecies")])))])))))):
+			if ((JS.getp(pokemove, "isNonstandard")) and (not (((((JS.call_method(battle.ruleTable, "has", [("+tag:" + JS.string(JS.call_fn(battle.toID, battle, [JS.getp(pokemove, "isNonstandard")])))])) or (JS.call_method(battle.ruleTable, "has", [("+pokemon:" + JS.string(JS.getp(pokemove, "id")))])))) or (JS.call_method(battle.ruleTable, "has", [("+basepokemon:" + JS.string(JS.call_fn(battle.toID, battle, [JS.getp(pokemove, "baseSpecies")])))])))))):
 				problems.append((JS.getp(pokemove, "isNonstandard") + " Pokémon are not allowed to be used as Pokemoves."))
 				continue
-			if ((JS.getp(battle, "ruleTable").isRestrictedSpecies(pokemove)) or (JS.getp(battle, "ruleTable").isBannedSpecies(pokemove))):
+			if ((battle.ruleTable.isRestrictedSpecies(pokemove)) or (battle.ruleTable.isBannedSpecies(pokemove))):
 				problems.append((JS.getp(pokemove, "name") + " is unable to be used as a Pokemove."))
 				continue
 			pokemoves = pokemoves + 1
 			moves.append(moveid)
-	var _t3 = JS.getp(battle, "ruleTable").valueRules.get_("allowedpokemoves")
+	var _t3 = battle.ruleTable.valueRules.get_("allowedpokemoves")
 	var allowedPokemoves = JS.to_num((_t3 if (_t3) else "1"))
 	if (pokemoves > allowedPokemoves):
 		JS.push(problems, [(JS.getp(set_, "species") + " has " + JS.string(pokemoves) + " Pokemoves."), ("(Pokémon can only have " + JS.string(allowedPokemoves) + " Pokemove" + ("" if JS.seq(allowedPokemoves, 1) else "s") + " each.)")])
-	if JS.truthy(JS.call_method(battle, "validateSet", [set_, teamHas])):
-		return JS.call_method(battle, "validateSet", [set_, teamHas])
+	if JS.truthy(battle.validateSet(set_, teamHas)):
+		return battle.validateSet(set_, teamHas)
 	JS.push(JS.getp(set_, "moves"), JS.iter(moves))
 	return (problems if JS.truthy(problems.size()) else JS.NULL)
 
@@ -2059,9 +2059,9 @@ static func _f_onValidateTeam_88(battle, team = null):
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
 		while JS.getp(species, "prevo"):
-			species = JS.getp(battle, "dex").species.get_(JS.getp(species, "prevo"))
+			species = battle.dex.species.get_(JS.getp(species, "prevo"))
 		if familyTable.has(JS.getp(species, "id")):
 			return ["You are limited to one Pok&eacute;mon from each family by the Family Clause.", ("(You have more than one evolution of " + JS.getp(species, "name") + ".)")]
 		familyTable.add(JS.getp(species, "id"))
@@ -2148,37 +2148,37 @@ static func _f_onValidateTeam_91(battle, team = null, format = null, teamHas = n
 	return problems
 
 static func _f_validateSet_92(battle, set_ = null, teamHas = null):
-	var dex = JS.getp(battle, "dex")
+	var dex = battle.dex
 	var ability = dex.moves.get_(JS.getp(set_, "ability"))
 	if not (JS.getp(ability, "exists")):
-		return JS.call_method(battle, "validateSet", [set_, teamHas])
+		return battle.validateSet(set_, teamHas)
 	if (not (JS.getp(ability, "category") == "Status")):
 		return [(JS.getp(ability, "name") + " is not a status move and cannot be used as a trademark.")]
-	if JS.getp(battle, "ruleTable").isRestricted(("move:" + JS.string(JS.getp(ability, "id")))):
+	if battle.ruleTable.isRestricted(("move:" + JS.string(JS.getp(ability, "id")))):
 		return [(JS.getp(ability, "name") + " is restricted from being used as a trademark.")]
-	if JS.includes(JS.map(JS.getp(set_, "moves"), JS.getp(battle, "toID")), JS.getp(ability, "id")):
+	if JS.includes(JS.map(JS.getp(set_, "moves"), battle.toID), JS.getp(ability, "id")):
 		return [(JS.getp(set_, "name") + " may not use " + JS.getp(ability, "name") + " as both a trademark and one of its moves simultaneously.")]
-	var customRules = (JS.getp(JS.getp(battle, "format"), "customRules") if JS.truthy(JS.getp(JS.getp(battle, "format"), "customRules")) else [])
+	var customRules = (JS.getp(battle.format, "customRules") if JS.truthy(JS.getp(battle.format, "customRules")) else [])
 	if not (JS.includes(customRules, "!obtainableabilities")):
 		customRules.append("!obtainableabilities")
 	if not (JS.includes(customRules, "+noability")):
 		customRules.append("+noability")
 	var TeamValidator = JS.getp(JS.require("sim/team-validator"), "TeamValidator")
-	var validator = TeamValidator.new(dex.formats.get_((JS.string(JS.getp(JS.getp(battle, "format"), "id")) + "@@@" + JS.join(customRules, ","))))
+	var validator = TeamValidator.new(dex.formats.get_((JS.string(JS.getp(battle.format, "id")) + "@@@" + JS.join(customRules, ","))))
 	var moves = JS.getp(set_, "moves")
 	JS.setp(set_, "moves", [JS.getp(ability, "id")])
 	JS.setp(set_, "ability", "No Ability")
-	var _t1 = JS.call_method(validator, "validateSet", [set_, {}])
+	var _t1 = validator.validateSet(set_, {})
 	var problems = (_t1 if JS.truthy(_t1) else [])
 	if JS.truthy(problems.size()):
 		return problems
 	JS.setp(set_, "moves", moves)
 	JS.setp(set_, "ability", "No Ability")
-	var _t2 = JS.call_method(validator, "validateSet", [set_, teamHas])
+	var _t2 = validator.validateSet(set_, teamHas)
 	problems = JS.concat(problems, [(_t2 if JS.truthy(_t2) else [])])
 	JS.setp(set_, "ability", JS.getp(ability, "id"))
 	if not (JS.truthy(JS.getp(teamHas, "trademarks"))):
-		JS.setp(teamHas, "trademarks", JS.getp(battle, "dex").Multiset.new())
+		JS.setp(teamHas, "trademarks", battle.dex.Multiset.new())
 	JS.call_method(JS.getp(teamHas, "trademarks"), "add", [JS.getp(ability, "name")])
 	return (problems if JS.truthy(problems.size()) else JS.NULL)
 
@@ -2200,18 +2200,18 @@ static func _f_onValidateTeam_94(battle, team = null):
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
+		var item = battle.dex.items.get_(JS.getp(set_, "item"))
 		if ((((((not (((JS.getp(item, "forcedForme")) and (not (JS.getp(item, "zMove")))))) and (not (JS.truthy(JS.getp(item, "megaStone")))))) and (not (JS.getp(item, "isPrimalOrb"))))) and (not (JS.getp(item, "name").begins_with("Rusted")))):
 			continue
-		var natdex = JS.call_method(JS.getp(battle, "ruleTable"), "has", ["natdexmod"])
+		var natdex = JS.call_method(battle.ruleTable, "has", ["natdexmod"])
 		if ((natdex) and ((not JS.seq(JS.getp(item, "id"), "ultranecroziumz")))):
 			continue
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-		if ((JS.getp(species, "isNonstandard")) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+tag:" + JS.string(JS.call_method(battle, "toID", [JS.getp(species, "isNonstandard")])))])))):
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
+		if ((JS.getp(species, "isNonstandard")) and (not (JS.call_method(battle.ruleTable, "has", [("+tag:" + JS.string(JS.call_fn(battle.toID, battle, [JS.getp(species, "isNonstandard")])))])))):
 			return [(JS.getp(species, "baseSpecies") + " does not exist in gen 9.")]
 		if (((((((((null if JS.nullish(JS.getp(item, "itemUser")) else JS.call_method(JS.getp(item, "itemUser"), "includes", [JS.getp(species, "name")]))) or (JS.seq(JS.getp(item, "forcedForme"), JS.getp(species, "name"))))) and (not (JS.truthy(JS.getp(item, "megaStone")))))) and (not (JS.getp(item, "isPrimalOrb"))))) or (((((natdex) and (JS.getp(species, "name").begins_with("Necrozma-")))) and (JS.seq(JS.getp(item, "id"), "ultranecroziumz"))))):
 			continue
-		if ((JS.getp(battle, "ruleTable").isRestrictedSpecies(species)) or (JS.seq(JS.call_method(battle, "toID", [JS.getp(set_, "ability")]), "powerconstruct"))):
+		if ((battle.ruleTable.isRestrictedSpecies(species)) or (JS.seq(JS.call_fn(battle.toID, battle, [JS.getp(set_, "ability")]), "powerconstruct"))):
 			return [(JS.getp(species, "name") + " is not allowed to hold " + JS.getp(item, "name") + ".")]
 		if itemTable.has(JS.getp(item, "id")):
 			return ["You are limited to one of each Mega Stone/Primal Orb/Rusted item/Origin item/Ogerpon Mask/Arceus Plate/Silvally Memory.", ("(You have more than one " + JS.getp(item, "name") + ")")]
@@ -2247,18 +2247,18 @@ static func _f_onValidateTeam_98(battle, team = null):
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
+		var item = battle.dex.items.get_(JS.getp(set_, "item"))
 		if ((((((not (((JS.getp(item, "forcedForme")) and (not (JS.getp(item, "zMove")))))) and (not (JS.truthy(JS.getp(item, "megaStone")))))) and (not (JS.getp(item, "isPrimalOrb"))))) and (not (JS.getp(item, "name").begins_with("Rusted")))):
 			continue
-		var natdex = JS.call_method(JS.getp(battle, "ruleTable"), "has", ["natdexmod"])
+		var natdex = JS.call_method(battle.ruleTable, "has", ["natdexmod"])
 		if ((natdex) and ((not JS.seq(JS.getp(item, "id"), "ultranecroziumz")))):
 			continue
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-		if ((JS.getp(species, "isNonstandard")) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+tag:" + JS.string(JS.call_method(battle, "toID", [JS.getp(species, "isNonstandard")])))])))):
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
+		if ((JS.getp(species, "isNonstandard")) and (not (JS.call_method(battle.ruleTable, "has", [("+tag:" + JS.string(JS.call_fn(battle.toID, battle, [JS.getp(species, "isNonstandard")])))])))):
 			return [(JS.getp(species, "baseSpecies") + " does not exist in gen 9.")]
 		if (((((((((null if JS.nullish(JS.getp(item, "itemUser")) else JS.call_method(JS.getp(item, "itemUser"), "includes", [JS.getp(species, "name")]))) or (JS.seq(JS.getp(item, "forcedForme"), JS.getp(species, "name"))))) and (not (JS.truthy(JS.getp(item, "megaStone")))))) and (not (JS.getp(item, "isPrimalOrb"))))) or (((((natdex) and (JS.getp(species, "name").begins_with("Necrozma-")))) and (JS.seq(JS.getp(item, "id"), "ultranecroziumz"))))):
 			continue
-		if ((JS.getp(battle, "ruleTable").isRestrictedSpecies(species)) or (JS.seq(JS.call_method(battle, "toID", [JS.getp(set_, "ability")]), "powerconstruct"))):
+		if ((battle.ruleTable.isRestrictedSpecies(species)) or (JS.seq(JS.call_fn(battle.toID, battle, [JS.getp(set_, "ability")]), "powerconstruct"))):
 			return [(JS.getp(species, "name") + " is not allowed to hold " + JS.getp(item, "name") + ".")]
 		if itemTable.has(JS.getp(item, "id")):
 			return ["You are limited to one of each Mega Stone/Primal Orb/Rusted item/Origin item/Ogerpon Mask/Arceus Plate/Silvally Memory.", ("(You have more than one " + JS.getp(item, "name") + ")")]
@@ -2294,17 +2294,17 @@ static func _f_onValidateTeam_102(battle, team = null):
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
+		var item = battle.dex.items.get_(JS.getp(set_, "item"))
 		if ((((((((((((((((((((not (((JS.getp(item, "forcedForme")) and (not (JS.getp(item, "zMove")))))) and (not (JS.truthy(JS.getp(item, "megaStone")))))) and (not (JS.getp(item, "isPrimalOrb"))))) and (not (JS.getp(item, "name").begins_with("Rusted"))))) and (not (JS.getp(item, "name").ends_with("Plate"))))) and (not (JS.getp(item, "name").ends_with("Memory"))))) and (not (JS.getp(item, "name").begins_with("Mask"))))) and (not (JS.getp(item, "name").ends_with("Drive"))))) and (not (JS.getp(item, "name").ends_with("Core"))))) and (not (JS.getp(item, "name").ends_with("Crystal"))))) and (not (JS.getp(item, "name").ends_with("Globe")))):
 			continue
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-		if ((JS.getp(species, "isNonstandard")) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+tag:" + JS.string(JS.call_method(battle, "toID", [JS.getp(species, "isNonstandard")])))])))):
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
+		if ((JS.getp(species, "isNonstandard")) and (not (JS.call_method(battle.ruleTable, "has", [("+tag:" + JS.string(JS.call_fn(battle.toID, battle, [JS.getp(species, "isNonstandard")])))])))):
 			return [(JS.getp(species, "baseSpecies") + " does not exist in gen 9.")]
-		if ((((JS.getp(battle, "ruleTable").isRestrictedSpecies(species)) or (JS.getp(battle, "ruleTable").isRestricted(("item:" + JS.string(JS.getp(item, "id"))))))) or (JS.getp(battle, "ruleTable").isRestricted(("ability:" + JS.string(JS.getp(JS.getp(battle, "dex").abilities.get_(JS.getp(set_, "ability")), "id")))))):
+		if ((((battle.ruleTable.isRestrictedSpecies(species)) or (battle.ruleTable.isRestricted(("item:" + JS.string(JS.getp(item, "id"))))))) or (battle.ruleTable.isRestricted(("ability:" + JS.string(JS.getp(battle.dex.abilities.get_(JS.getp(set_, "ability")), "id")))))):
 			var _t3 = ((JS.getp(item, "megaStone") if JS.truthy(JS.getp(item, "megaStone")) else JS.getp(item, "isPrimalOrb")))
 			var nativeMegaPrimal = ((null if JS.nullish(JS.getp(item, "itemUser")) else JS.call_method(JS.getp(item, "itemUser"), "includes", [JS.getp(species, "baseSpecies")])) if JS.truthy(_t3) else _t3)
 			var nativeRusted = ((JS.getp(item, "name").begins_with("Rusted")) and ((((null if JS.nullish(JS.getp(item, "itemUser")) else JS.call_method(JS.getp(item, "itemUser"), "includes", [JS.getp(species, "baseSpecies")]))) or (JS.getp(item, "name").contains(JS.getp(species, "baseSpecies"))))))
-			var isForcedForme = ((not (not (JS.getp(item, "forcedForme")))) and (JS.seq(JS.getp(species, "baseSpecies"), JS.getp(JS.getp(battle, "dex").species.get_(JS.getp(item, "forcedForme")), "baseSpecies"))))
+			var isForcedForme = ((not (not (JS.getp(item, "forcedForme")))) and (JS.seq(JS.getp(species, "baseSpecies"), JS.getp(battle.dex.species.get_(JS.getp(item, "forcedForme")), "baseSpecies"))))
 			if ((((not (nativeMegaPrimal)) and (not (nativeRusted)))) and (not (isForcedForme))):
 				return [(JS.getp(species, "name") + " is not allowed to hold " + JS.getp(item, "name") + ".")]
 		if itemTable.has(JS.getp(item, "id")):
@@ -2336,21 +2336,21 @@ static func _f_onSwitchOut_105(battle, pokemon = null):
 
 static func _f_onValidateSet_106(battle, set_ = null, format = null, setHas = null, teamHas = null):
 	if JS.getp(set_, "item"):
-		var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
-		if ((JS.truthy(JS.getp(item, "megaStone"))) and (not (((JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+item:" + JS.string(JS.getp(item, "id")))])) or (JS.call_method(JS.getp(battle, "ruleTable"), "has", ["+tag:mega"])))))):
+		var item = battle.dex.items.get_(JS.getp(set_, "item"))
+		if ((JS.truthy(JS.getp(item, "megaStone"))) and (not (((JS.call_method(battle.ruleTable, "has", [("+item:" + JS.string(JS.getp(item, "id")))])) or (JS.call_method(battle.ruleTable, "has", ["+tag:mega"])))))):
 			return ["Mega Evolution is banned."]
-		if ((JS.getp(item, "zMove")) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+item:" + JS.string(JS.getp(item, "id")))])))):
+		if ((JS.getp(item, "zMove")) and (not (JS.call_method(battle.ruleTable, "has", [("+item:" + JS.string(JS.getp(item, "id")))])))):
 			return [(JS.getp(item, "name") + " is banned.")]
 
 static func _f_onValidateTeam_107(battle, team = null, format = null):
-	var restrictedPokemonCount = JS.getp(battle, "dex").Multiset.new()
+	var restrictedPokemonCount = battle.dex.Multiset.new()
 	var _it1 = team
 	var _i2 = 0
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-		if not (JS.getp(battle, "ruleTable").isRestrictedSpecies(species)):
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
+		if not (battle.ruleTable.isRestrictedSpecies(species)):
 			continue
 		JS.call_method(restrictedPokemonCount, "add", [JS.getp(species, "baseSpecies")])
 	var _it3 = JS.iter(restrictedPokemonCount)
@@ -2512,15 +2512,15 @@ static func _f_onTeamPreview_123(battle):
 		battle.add((buf))
 
 static func _f_onValidateSet_124(battle, set_ = null):
-	var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+	var species = battle.dex.species.get_(JS.getp(set_, "species"))
 	if (JS.to_num(JS.getp(species, "bst")) > 625):
 		return [(JS.getp(species, "name") + " is banned."), "(Pokémon with a BST higher than 625 are banned)"]
-	var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
+	var item = battle.dex.items.get_(JS.getp(set_, "item"))
 	if ((JS.getp(set_, "item")) and (JS.truthy(JS.getp(item, "megaStone")))):
-		var megaSpecies = JS.getp(battle, "dex").species.get_(JS.getp(JS.getp(item, "megaStone"), JS.getp(species, "baseSpecies")))
+		var megaSpecies = battle.dex.species.get_(JS.getp(JS.getp(item, "megaStone"), JS.getp(species, "baseSpecies")))
 		if (JS.to_num(JS.getp(megaSpecies, "bst")) > 625):
 			return [((JS.getp(set_, "name") if (JS.getp(set_, "name")) else JS.getp(set_, "species")) + "'s item " + JS.getp(item, "name") + " is banned."), "(Pokémon with a BST higher than 625 are banned)"]
-	if (((not JS.seq(JS.getp(set_, "moves").size(), 1))) or ((not JS.seq(JS.getp(JS.getp(battle, "dex").moves.get_(JS.getp(JS.getp(set_, "moves"), 0)), "id"), "metronome")))):
+	if (((not JS.seq(JS.getp(set_, "moves").size(), 1))) or ((not JS.seq(JS.getp(battle.dex.moves.get_(JS.getp(JS.getp(set_, "moves"), 0)), "id"), "metronome")))):
 		return [((JS.getp(set_, "name") if (JS.getp(set_, "name")) else JS.getp(set_, "species")) + " has illegal moves."), "(Pokémon can only have one Metronome in their moveset)"]
 
 static func _f_onBegin_125(battle):
@@ -2554,8 +2554,8 @@ static func _f_onValidateTeam_130(battle, team = null):
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-		if JS.getp(battle, "ruleTable").isRestrictedSpecies(species):
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
+		if battle.ruleTable.isRestrictedSpecies(species):
 			restrictedSpecies.append(JS.getp(species, "name"))
 		else:
 			nonRestrictedSpecies.append(JS.getp(species, "name"))

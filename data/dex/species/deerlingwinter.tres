@@ -15,6 +15,9 @@ forme = "Winter"
 other_formes = PackedStringArray()
 required_items = PackedStringArray()
 evos = PackedStringArray()
+pokemon_go = {
+"encounters": ["wild", "noshiny"]
+}
 pending_callbacks = PackedStringArray()
 id = &"deerlingwinter"
 name = "Deerling-Winter"

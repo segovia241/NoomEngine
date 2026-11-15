@@ -1428,7 +1428,7 @@ func randomCCTeam():
 		var evpool = 510
 		while true:
 			var x = self.sample(s)
-			var y = self.random(JS.min_((256 - JS.getp(evs, x)), (evpool + 1)))
+			var y = self.random(JS.min_((256 - JS.to_num(JS.getp(evs, x))), (evpool + 1)))
 			JS.setp(evs, x, JS.getp(evs, x) + y)
 			evpool = evpool - y
 			if not ((evpool > 0)):
@@ -1441,24 +1441,24 @@ func randomCCTeam():
 			stats = JS.getp(PSDexMod.Dex.species.get_("wishiwashischool"), "baseStats")
 		if (JS.getp(species, "baseSpecies") == "Terapagos"):
 			stats = JS.getp(PSDexMod.Dex.species.get_("terapagosterastal"), "baseStats")
-		var mbst = ((((((JS.getp(stats, "hp") * 2) + 31) + 21) + 100)) + 10)
-		mbst = mbst + ((((((JS.getp(stats, "atk") * 2) + 31) + 21) + 100)) + 5)
-		mbst = mbst + ((((((JS.getp(stats, "def") * 2) + 31) + 21) + 100)) + 5)
-		mbst = mbst + ((((((JS.getp(stats, "spa") * 2) + 31) + 21) + 100)) + 5)
-		mbst = mbst + ((((((JS.getp(stats, "spd") * 2) + 31) + 21) + 100)) + 5)
-		mbst = mbst + ((((((JS.getp(stats, "spe") * 2) + 31) + 21) + 100)) + 5)
+		var mbst = ((((((JS.to_num(JS.getp(stats, "hp")) * 2) + 31) + 21) + 100)) + 10)
+		mbst = mbst + ((((((JS.to_num(JS.getp(stats, "atk")) * 2) + 31) + 21) + 100)) + 5)
+		mbst = mbst + ((((((JS.to_num(JS.getp(stats, "def")) * 2) + 31) + 21) + 100)) + 5)
+		mbst = mbst + ((((((JS.to_num(JS.getp(stats, "spa")) * 2) + 31) + 21) + 100)) + 5)
+		mbst = mbst + ((((((JS.to_num(JS.getp(stats, "spd")) * 2) + 31) + 21) + 100)) + 5)
+		mbst = mbst + ((((((JS.to_num(JS.getp(stats, "spe")) * 2) + 31) + 21) + 100)) + 5)
 		var level = null
 		if JS.truthy(self.adjustLevel):
 			level = self.adjustLevel
 		else:
 			level = JS.floor_(JS.div((100 * mbstmin), mbst))
 			while (level < 100):
-				mbst = JS.floor_((JS.div(((((((JS.getp(stats, "hp") * 2) + 31) + 21) + 100)) * level), 100) + 10))
-				mbst = mbst + JS.floor_(JS.div((((JS.div(((((((JS.getp(stats, "atk") * 2) + 31) + 21) + 100)) * level), 100) + 5)) * level), 100))
-				mbst = mbst + JS.floor_((JS.div(((((((JS.getp(stats, "def") * 2) + 31) + 21) + 100)) * level), 100) + 5))
-				mbst = mbst + JS.floor_(JS.div((((JS.div(((((((JS.getp(stats, "spa") * 2) + 31) + 21) + 100)) * level), 100) + 5)) * level), 100))
-				mbst = mbst + JS.floor_((JS.div(((((((JS.getp(stats, "spd") * 2) + 31) + 21) + 100)) * level), 100) + 5))
-				mbst = mbst + JS.floor_((JS.div(((((((JS.getp(stats, "spe") * 2) + 31) + 21) + 100)) * level), 100) + 5))
+				mbst = JS.floor_((JS.div(((((((JS.to_num(JS.getp(stats, "hp")) * 2) + 31) + 21) + 100)) * level), 100) + 10))
+				mbst = mbst + JS.floor_(JS.div((((JS.div(((((((JS.to_num(JS.getp(stats, "atk")) * 2) + 31) + 21) + 100)) * level), 100) + 5)) * level), 100))
+				mbst = mbst + JS.floor_((JS.div(((((((JS.to_num(JS.getp(stats, "def")) * 2) + 31) + 21) + 100)) * level), 100) + 5))
+				mbst = mbst + JS.floor_(JS.div((((JS.div(((((((JS.to_num(JS.getp(stats, "spa")) * 2) + 31) + 21) + 100)) * level), 100) + 5)) * level), 100))
+				mbst = mbst + JS.floor_((JS.div(((((((JS.to_num(JS.getp(stats, "spd")) * 2) + 31) + 21) + 100)) * level), 100) + 5))
+				mbst = mbst + JS.floor_((JS.div(((((((JS.to_num(JS.getp(stats, "spe")) * 2) + 31) + 21) + 100)) * level), 100) + 5))
 				if (mbst >= mbstmin):
 					break
 				level = level + 1
@@ -1735,7 +1735,7 @@ func randomHCTeam():
 			var evpool = 510
 			while true:
 				var x = self.sample(PSDexMod.Dex.stats.ids())
-				var y = self.random(JS.min_((256 - JS.getp(evs, x)), (evpool + 1)))
+				var y = self.random(JS.min_((256 - JS.to_num(JS.getp(evs, x))), (evpool + 1)))
 				JS.setp(evs, x, JS.getp(evs, x) + y)
 				evpool = evpool - y
 				if not ((evpool > 0)):
@@ -1753,24 +1753,24 @@ func randomHCTeam():
 			nature_2 = JS.getp(self.sample(naturePool), "name")
 		var mbstmin = 1307
 		var stats = JS.getp(species, "baseStats")
-		var mbst = ((((((JS.getp(stats, "hp") * 2) + 31) + 21) + 100)) + 10)
-		mbst = mbst + ((((((JS.getp(stats, "atk") * 2) + 31) + 21) + 100)) + 5)
-		mbst = mbst + ((((((JS.getp(stats, "def") * 2) + 31) + 21) + 100)) + 5)
-		mbst = mbst + ((((((JS.getp(stats, "spa") * 2) + 31) + 21) + 100)) + 5)
-		mbst = mbst + ((((((JS.getp(stats, "spd") * 2) + 31) + 21) + 100)) + 5)
-		mbst = mbst + ((((((JS.getp(stats, "spe") * 2) + 31) + 21) + 100)) + 5)
+		var mbst = ((((((JS.to_num(JS.getp(stats, "hp")) * 2) + 31) + 21) + 100)) + 10)
+		mbst = mbst + ((((((JS.to_num(JS.getp(stats, "atk")) * 2) + 31) + 21) + 100)) + 5)
+		mbst = mbst + ((((((JS.to_num(JS.getp(stats, "def")) * 2) + 31) + 21) + 100)) + 5)
+		mbst = mbst + ((((((JS.to_num(JS.getp(stats, "spa")) * 2) + 31) + 21) + 100)) + 5)
+		mbst = mbst + ((((((JS.to_num(JS.getp(stats, "spd")) * 2) + 31) + 21) + 100)) + 5)
+		mbst = mbst + ((((((JS.to_num(JS.getp(stats, "spe")) * 2) + 31) + 21) + 100)) + 5)
 		var level = null
 		if JS.truthy(self.adjustLevel):
 			level = self.adjustLevel
 		else:
 			level = JS.floor_(JS.div((100 * mbstmin), mbst))
 			while (level < 100):
-				mbst = JS.floor_((JS.div(((((((JS.getp(stats, "hp") * 2) + 31) + 21) + 100)) * level), 100) + 10))
-				mbst = mbst + JS.floor_(JS.div((((JS.div(((((((JS.getp(stats, "atk") * 2) + 31) + 21) + 100)) * level), 100) + 5)) * level), 100))
-				mbst = mbst + JS.floor_((JS.div(((((((JS.getp(stats, "def") * 2) + 31) + 21) + 100)) * level), 100) + 5))
-				mbst = mbst + JS.floor_(JS.div((((JS.div(((((((JS.getp(stats, "spa") * 2) + 31) + 21) + 100)) * level), 100) + 5)) * level), 100))
-				mbst = mbst + JS.floor_((JS.div(((((((JS.getp(stats, "spd") * 2) + 31) + 21) + 100)) * level), 100) + 5))
-				mbst = mbst + JS.floor_((JS.div(((((((JS.getp(stats, "spe") * 2) + 31) + 21) + 100)) * level), 100) + 5))
+				mbst = JS.floor_((JS.div(((((((JS.to_num(JS.getp(stats, "hp")) * 2) + 31) + 21) + 100)) * level), 100) + 10))
+				mbst = mbst + JS.floor_(JS.div((((JS.div(((((((JS.to_num(JS.getp(stats, "atk")) * 2) + 31) + 21) + 100)) * level), 100) + 5)) * level), 100))
+				mbst = mbst + JS.floor_((JS.div(((((((JS.to_num(JS.getp(stats, "def")) * 2) + 31) + 21) + 100)) * level), 100) + 5))
+				mbst = mbst + JS.floor_(JS.div((((JS.div(((((((JS.to_num(JS.getp(stats, "spa")) * 2) + 31) + 21) + 100)) * level), 100) + 5)) * level), 100))
+				mbst = mbst + JS.floor_((JS.div(((((((JS.to_num(JS.getp(stats, "spd")) * 2) + 31) + 21) + 100)) * level), 100) + 5))
+				mbst = mbst + JS.floor_((JS.div(((((((JS.to_num(JS.getp(stats, "spe")) * 2) + 31) + 21) + 100)) * level), 100) + 5))
 				if (mbst >= mbstmin):
 					break
 				level = level + 1

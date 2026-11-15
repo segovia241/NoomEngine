@@ -68,16 +68,16 @@ static func _godlygiftmod_onValidateTeam_5(battle, team = null):
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
 		if (JS.type_of(JS.getp(species, "battleOnly")) == "string"):
-			species = JS.getp(battle, "dex").species.get_(JS.getp(species, "battleOnly"))
-		if ((JS.includes(["Zacian", "Zamazenta"], JS.getp(species, "baseSpecies"))) and (JS.call_method(JS.call_method(battle, "toID", [JS.getp(set_, "item")]), "startsWith", ["rusted"]))):
-			species = JS.getp(battle, "dex").species.get_((JS.getp(set_, "species") + "-Crowned"))
+			species = battle.dex.species.get_(JS.getp(species, "battleOnly"))
+		if ((JS.includes(["Zacian", "Zamazenta"], JS.getp(species, "baseSpecies"))) and (JS.call_method(JS.call_fn(battle.toID, battle, [JS.getp(set_, "item")]), "startsWith", ["rusted"]))):
+			species = battle.dex.species.get_((JS.getp(set_, "species") + "-Crowned"))
 		if JS.getp(set_, "item"):
-			var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
+			var item = battle.dex.items.get_(JS.getp(set_, "item"))
 			if (null if JS.nullish(JS.getp(item, "megaStone")) else JS.getp(JS.getp(item, "megaStone"), JS.getp(species, "baseSpecies"))):
-				species = JS.getp(battle, "dex").species.get_(JS.getp(JS.getp(item, "megaStone"), JS.getp(species, "baseSpecies")))
-		if ((JS.includes(["ag", "uber"], JS.call_method(battle, "toID", [(JS.getp(species, "natDexTier") if JS.call_method(JS.getp(battle, "ruleTable"), "has", ["natdexmod"]) else JS.getp(species, "tier"))]))) or (JS.seq(JS.call_method(battle, "toID", [JS.getp(set_, "ability")]), "powerconstruct"))):
+				species = battle.dex.species.get_(JS.getp(JS.getp(item, "megaStone"), JS.getp(species, "baseSpecies")))
+		if ((JS.includes(["ag", "uber"], JS.call_fn(battle.toID, battle, [(JS.getp(species, "natDexTier") if JS.call_method(battle.ruleTable, "has", ["natdexmod"]) else JS.getp(species, "tier"))]))) or (JS.seq(JS.call_fn(battle.toID, battle, [JS.getp(set_, "ability")]), "powerconstruct"))):
 			gods.add(JS.getp(species, "name"))
 	if (JS.to_num(gods.size) > 1):
 		return ["You have too many Gods.", ("(" + JS.join(JS.array_from(gods), ", ") + " are Gods.)")]

@@ -200,16 +200,64 @@ que usan Tera) y guarda la entrada exacta de cada jugador, las entradas que Show
 y el log. `tests/test_battle_native.gd` repite cada uno en el motor nativo y exige el MISMO
 log línea a línea y las mismas elecciones rechazadas.
 
-Estado: **198/198 combates idénticos a Showdown**: Gen 9 singles y dobles (Tera), Gen 8
-(Dynamax, Gigamax), Gen 7 (Mega, Z, Ultra Burst, Primal), Gen 1-6, en singles y dobles.
+Estado: **364/364 combates idénticos a Showdown**:
+- Gen 9 singles y dobles (Tera), Gen 8 (Dynamax, Gigamax), Gen 7 (Mega, Z, Ultra Burst,
+  Primal), Gen 1-6, en singles y dobles (198 combates con equipos fijos o aleatorios).
+- Todos los formatos que generan sus propios equipos (`--formats random`, 102 combates):
+  random battles de Gen 1-9, dobles, FFA y multi de 4 jugadores, Let's Go, BDSP, Champions,
+  Baby, Monotype, Blitz, 9 for 9, Chimera, Reset-mons, ChatBats, Mix and Mega Limited Supply,
+  Shared Power, Mayhem, Super Staff Bros Ultimate, April Fools, Battle Factory, BSS Factory,
+  1v1/Draft Factory, Hackmons Cup, Broken Cup y Challenge Cup.
+- Formatos de mods de reglas y de juegos concretos (`--formats rules`, 64 combates): Mix and
+  Mega, Pokébilities, Shared Power, Biomechmons, Full Potential, Linked, Partners in Crime,
+  Passive Aggressive, Pokémoves, Sharing is Caring, Tera Override, The Card Game, Trademarked,
+  Champions, Stadium, Japanese OU, Colosseum, ADV 200, B/W1, Platinum, BDSP OU, Let's Go OU,
+  VGC 2014/2017/2020/2023.
 
-Mods portados: gen1-gen8 (`data/mods/genN/*.ts` -> `addons/nova_battle/sim/ps/mods/`, sin
-learnsets). Los métodos de las clases que un mod puede sustituir (Battle, Pokemon, Side,
-Field, BattleActions, BattleQueue) comprueban primero si la instancia tiene su propia versión
+Random Roulette no se puede comparar: Showdown elige sus equipos con `PRNG.generateSeed()`
+(aleatorio de verdad), así que ni Showdown repite el mismo combate. El port es igual de fiel.
+
+Mods portados: **los 50** (`data/mods/*/*.ts` -> `addons/nova_battle/sim/ps/mods/`, con
+learnsets). `test_battle_dex_mods` compara con Showdown las especies, movimientos,
+habilidades, objetos, naturalezas y tipos de cada mod (herencia `inherit`, `Scripts.init`).
+Los métodos de las clases que un mod puede sustituir (Battle, Pokemon, Side, Field,
+BattleActions, BattleQueue) comprueban primero si la instancia tiene su propia versión
 (`Object.assign(this, scripts)` en Showdown).
 
-### Pendiente para el 100 %
+### Validador de equipos
 
-1. Mods de formatos especiales (Let's Go, BDSP, Champions, DLC...).
-2. ~~Generadores de equipos aleatorios y la IA de los bots~~ (hecho: Gen 1-9). Validador.
-3. ~~Pestaña Battle Sim sobre el motor nativo~~ (hecho: ya no usa Node).
+`PSTeamValidator` (`sim/team-validator.ts` transpilado) valida equipos con las mismas reglas
+y los mismos mensajes que Showdown: legalidad de movimientos (learnsets de cada generación y
+de juegos externos como BDSP/Legends), eventos, Pokémon GO, cláusulas, EVs/IVs, niveles...
+`tests/test_battle_validator.gd` compara 180 equipos (15 formatos, Gen 1-9, VGC, National
+Dex, Monotype) con la lista exacta de problemas que devuelve Showdown.
+
+```
+var problems = PSTeamValidator.get_("gen9ou").validateTeam(PSTeamsMod.Teams.call("import", texto))
+# null = equipo válido; si no, Array de mensajes
+```
+
+### Guardar y cargar un combate a mitad
+
+`PSStateMod.State` (`sim/state.ts`) serializa un combate en curso a JSON y lo reconstruye.
+`tests/test_battle_state.gd` carga estados guardados por Showdown y por el propio motor y
+comprueba que el combate continúa exactamente igual.
+
+```
+var json = JS.json_stringify(PSStateMod.State.serializeBattle(stream.battle))
+stream.battle = PSStateMod.State.deserializeBattle(json)
+```
+
+### Pruebas del motor
+
+| Prueba | Qué compara con Showdown |
+|---|---|
+| `test_battle_native` | 364 combates línea a línea (`gen_battle_fixtures.js`) |
+| `test_battle_ai` | combates de bots con equipos aleatorios nativos (`gen_ai_fixtures.js`) |
+| `test_battle_validator` | problemas de 180 equipos (`gen_validator_fixtures.js`) |
+| `test_battle_state` | guardar/cargar a mitad de combate (`gen_state_fixtures.js`) |
+| `test_battle_dex_mods` | datos de los 50 mods (`gen_dex_fixtures.js`) |
+| `test_battle_resources` | resources ⇄ datos crudos de Showdown (3.459 entradas) |
+
+Node solo se usa en Nova para regenerar el transpilado y los fixtures; los proyectos
+generados y el editor no lo necesitan.

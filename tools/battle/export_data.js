@@ -72,6 +72,7 @@ write('callbacks', callbackManifest);
 
 // --- Learnsets crudos (learnset, eventData, encounters, eventOnly...) ---
 write('learnsets', exportTable(data.Learnsets));
+write('pokemongo', exportTable(data.PokemonGoData));
 
 // --- Nombres de evento válidos: todo manejador declarado en las interfaces de sim/dex-*.ts
 // (EventMethods, ConditionData, AbilityEventMethods, ItemData, MoveEventMethods...) más los

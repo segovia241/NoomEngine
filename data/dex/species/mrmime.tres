@@ -181,6 +181,9 @@ learnset_data = {
 "moves": ["followme", "psychic", "encore", "thunderpunch"]
 }]
 }
+pokemon_go = {
+"encounters": ["wild"]
+}
 pending_callbacks = PackedStringArray()
 id = &"mrmime"
 name = "Mr. Mime"

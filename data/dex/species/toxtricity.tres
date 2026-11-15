@@ -134,6 +134,9 @@ learnset_data = {
 "shiny": true
 }]
 }
+pokemon_go = {
+"encounters": ["egg", "raid", "research"]
+}
 pending_callbacks = PackedStringArray()
 id = &"toxtricity"
 name = "Toxtricity"

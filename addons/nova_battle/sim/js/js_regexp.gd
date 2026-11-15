@@ -20,7 +20,7 @@ func _init(pattern: String = "", f: String = "") -> void:
 	if f.contains("s"):
 		prefix += "s"
 	_re = RegEx.new()
-	var err := _re.compile(("(?%s)" % prefix if not prefix.is_empty() else "") + pattern)
+	var err := _re.compile(("(?%s)" % prefix if not prefix.is_empty() else "") + _to_pcre(pattern))
 	if err != OK:
 		push_error("RegExp inválida: /%s/%s" % [pattern, f])
 
@@ -83,3 +83,25 @@ func split(s: String) -> Array:
 		last = m.get_end()
 	out.append(s.substr(last))
 	return out
+
+
+## Sintaxis de JS -> PCRE2: \uXXXX y \u{X...} -> \x{XXXX}.
+static func _to_pcre(p: String) -> String:
+	var re := RegEx.create_from_string("\\\\u\\{([0-9a-fA-F]+)\\}|\\\\u([0-9a-fA-F]{4})")
+	var out := ""
+	var last := 0
+	for m in re.search_all(p):
+		# no tocar "\\u" escapado (barra invertida literal)
+		var start := m.get_start()
+		var backslashes := 0
+		var k := start - 1
+		while k >= 0 and p[k] == "\\":
+			backslashes += 1
+			k -= 1
+		if backslashes % 2 == 1:
+			continue
+		out += p.substr(last, start - last)
+		var hex := m.get_string(1) if m.get_string(1) != "" else m.get_string(2)
+		out += "\\x{%s}" % hex
+		last = m.get_end()
+	return out + p.substr(last)

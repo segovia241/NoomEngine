@@ -117,6 +117,9 @@ learnset_data = {
 "level": 13.0
 }]
 }
+pokemon_go = {
+"encounters": ["wild"]
+}
 pending_callbacks = PackedStringArray()
 id = &"venonat"
 name = "Venonat"

@@ -23,34 +23,34 @@ func randomCCTeam():
 		var species = self.dex.species.get_(pokemon)
 		var mbstmin = 1307
 		var stats = JS.getp(species, "baseStats")
-		var mbst = ((((((JS.getp(stats, "hp") * 2) + 30) + 63) + 100)) + 10)
-		mbst = mbst + ((((((JS.getp(stats, "atk") * 2) + 30) + 63) + 100)) + 5)
-		mbst = mbst + ((((((JS.getp(stats, "def") * 2) + 30) + 63) + 100)) + 5)
-		mbst = mbst + ((((((JS.getp(stats, "spa") * 2) + 30) + 63) + 100)) + 5)
-		mbst = mbst + ((((((JS.getp(stats, "spd") * 2) + 30) + 63) + 100)) + 5)
-		mbst = mbst + ((((((JS.getp(stats, "spe") * 2) + 30) + 63) + 100)) + 5)
+		var mbst = ((((((JS.to_num(JS.getp(stats, "hp")) * 2) + 30) + 63) + 100)) + 10)
+		mbst = mbst + ((((((JS.to_num(JS.getp(stats, "atk")) * 2) + 30) + 63) + 100)) + 5)
+		mbst = mbst + ((((((JS.to_num(JS.getp(stats, "def")) * 2) + 30) + 63) + 100)) + 5)
+		mbst = mbst + ((((((JS.to_num(JS.getp(stats, "spa")) * 2) + 30) + 63) + 100)) + 5)
+		mbst = mbst + ((((((JS.to_num(JS.getp(stats, "spd")) * 2) + 30) + 63) + 100)) + 5)
+		mbst = mbst + ((((((JS.to_num(JS.getp(stats, "spe")) * 2) + 30) + 63) + 100)) + 5)
 		var level = null
 		if JS.truthy(self.adjustLevel):
 			level = self.adjustLevel
 		else:
 			level = JS.floor_(JS.div((100 * mbstmin), mbst))
 			while (level < 100):
-				mbst = JS.floor_((JS.div(((((((JS.getp(stats, "hp") * 2) + 30) + 63) + 100)) * level), 100) + 10))
-				mbst = mbst + JS.floor_(JS.div((((JS.div(((((((JS.getp(stats, "atk") * 2) + 30) + 63) + 100)) * level), 100) + 5)) * level), 100))
-				mbst = mbst + JS.floor_((JS.div(((((((JS.getp(stats, "def") * 2) + 30) + 63) + 100)) * level), 100) + 5))
-				mbst = mbst + JS.floor_(JS.div((((JS.div(((((((JS.getp(stats, "spa") * 2) + 30) + 63) + 100)) * level), 100) + 5)) * level), 100))
-				mbst = mbst + JS.floor_((JS.div(((((((JS.getp(stats, "spd") * 2) + 30) + 63) + 100)) * level), 100) + 5))
-				mbst = mbst + JS.floor_((JS.div(((((((JS.getp(stats, "spe") * 2) + 30) + 63) + 100)) * level), 100) + 5))
+				mbst = JS.floor_((JS.div(((((((JS.to_num(JS.getp(stats, "hp")) * 2) + 30) + 63) + 100)) * level), 100) + 10))
+				mbst = mbst + JS.floor_(JS.div((((JS.div(((((((JS.to_num(JS.getp(stats, "atk")) * 2) + 30) + 63) + 100)) * level), 100) + 5)) * level), 100))
+				mbst = mbst + JS.floor_((JS.div(((((((JS.to_num(JS.getp(stats, "def")) * 2) + 30) + 63) + 100)) * level), 100) + 5))
+				mbst = mbst + JS.floor_(JS.div((((JS.div(((((((JS.to_num(JS.getp(stats, "spa")) * 2) + 30) + 63) + 100)) * level), 100) + 5)) * level), 100))
+				mbst = mbst + JS.floor_((JS.div(((((((JS.to_num(JS.getp(stats, "spd")) * 2) + 30) + 63) + 100)) * level), 100) + 5))
+				mbst = mbst + JS.floor_((JS.div(((((((JS.to_num(JS.getp(stats, "spe")) * 2) + 30) + 63) + 100)) * level), 100) + 5))
 				if (mbst >= mbstmin):
 					break
 				level = level + 1
 		var ivs = {"hp": 0, "atk": self.random(16), "def": self.random(16), "spa": self.random(16), "spd": 0, "spe": self.random(16)}
 		JS.setp(ivs, "hp", (((((JS.mod(JS.getp(ivs, "atk"), 2)) * 16) + ((JS.mod(JS.getp(ivs, "def"), 2)) * 8)) + ((JS.mod(JS.getp(ivs, "spe"), 2)) * 4)) + ((JS.mod(JS.getp(ivs, "spa"), 2)) * 2)))
-		JS.setp(ivs, "atk", JS.getp(ivs, "atk") * 2)
-		JS.setp(ivs, "def", JS.getp(ivs, "def") * 2)
-		JS.setp(ivs, "spa", JS.getp(ivs, "spa") * 2)
+		JS.setp(ivs, "atk", JS.to_num(JS.getp(ivs, "atk")) * 2)
+		JS.setp(ivs, "def", JS.to_num(JS.getp(ivs, "def")) * 2)
+		JS.setp(ivs, "spa", JS.to_num(JS.getp(ivs, "spa")) * 2)
 		JS.setp(ivs, "spd", JS.getp(ivs, "spa"))
-		JS.setp(ivs, "spe", JS.getp(ivs, "spe") * 2)
+		JS.setp(ivs, "spe", JS.to_num(JS.getp(ivs, "spe")) * 2)
 		var evs = {"hp": 255, "atk": 255, "def": 255, "spa": 255, "spd": 255, "spe": 255}
 		var pool = ([] + JS.iter(self.dex.species.getMovePool(JS.getp(species, "id"))))
 		team.append({"name": JS.getp(species, "baseSpecies"), "species": JS.getp(species, "name"), "moves": self.multipleSamplesNoReplace(pool, 4), "gender": false, "ability": "No Ability", "evs": evs, "ivs": ivs, "item": "", "level": level, "happiness": 0, "shiny": false, "nature": "Serious"})
@@ -229,14 +229,14 @@ func randomHCTeam():
 			var iv = _k3
 			if (((iv == "hp")) or ((iv == "spd"))):
 				continue
-			JS.setp(ivs, iv, JS.getp(ivs, iv) * 2)
+			JS.setp(ivs, iv, JS.to_num(JS.getp(ivs, iv)) * 2)
 		JS.setp(ivs, "spd", JS.getp(ivs, "spa"))
 		var mbstmin = 425
 		var baseStats = JS.getp(JS.getp(hackmonsCup, JS.getp(species, "id")), "baseStats")
 		var _f4 = func(statName = null, lvl = null):
 			if JS.truthy(lvl):
-				return JS.floor_((JS.div((JS.floor_((((2 * JS.getp(baseStats, statName)) + JS.getp(ivs, statName)) + JS.floor_(JS.div(JS.getp(evs, statName), 4)))) * lvl), 100) + 5))
-			return (JS.floor_((((2 * JS.getp(baseStats, statName)) + JS.getp(ivs, statName)) + JS.floor_(JS.div(JS.getp(evs, statName), 4)))) + 5)
+				return JS.floor_((JS.div((JS.floor_((JS.add((2 * JS.to_num(JS.getp(baseStats, statName))), JS.getp(ivs, statName)) + JS.floor_(JS.div(JS.getp(evs, statName), 4)))) * lvl), 100) + 5))
+			return (JS.floor_((JS.add((2 * JS.to_num(JS.getp(baseStats, statName))), JS.getp(ivs, statName)) + JS.floor_(JS.div(JS.getp(evs, statName), 4)))) + 5)
 		var calcStat = _f4
 		var mbst = 0
 		var _it5 = JS.keys(baseStats)

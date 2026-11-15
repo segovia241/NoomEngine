@@ -118,6 +118,20 @@ learnset_data = {
 "moves": ["feintattack", "takedown", "jumpkick", "aromatherapy"]
 }]
 }
+pokemon_go = {
+"encounters": ["wild", "noshiny"]
+}
+pokemon_go_cosmetic = {
+"deerlingautumn": {
+"encounters": ["wild", "noshiny"]
+},
+"deerlingsummer": {
+"encounters": ["wild", "noshiny"]
+},
+"deerlingwinter": {
+"encounters": ["wild", "noshiny"]
+}
+}
 pending_callbacks = PackedStringArray()
 id = &"deerling"
 name = "Deerling"

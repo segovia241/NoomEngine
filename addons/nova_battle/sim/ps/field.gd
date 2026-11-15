@@ -25,6 +25,11 @@ func _init(battle = null) -> void:
 	self.terrainState = self.battle.initEffectState({"id": ""})
 	self.pseudoWeather = {}
 
+func toJSON():
+	if _dyn.has("toJSON"):
+		return JS.call_fn(_dyn["toJSON"], self, [])
+	return PSStateMod.State.serializeField(self)
+
 func setWeather(status = null, source = null, sourceEffect = null):
 	if _dyn.has("setWeather"):
 		return JS.call_fn(_dyn["setWeather"], self, [status, source, sourceEffect])

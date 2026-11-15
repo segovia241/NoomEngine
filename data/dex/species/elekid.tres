@@ -132,6 +132,9 @@ learnset_data = {
 "pokeball": "pokeball"
 }]
 }
+pokemon_go = {
+"encounters": ["egg", "research"]
+}
 pending_callbacks = PackedStringArray()
 id = &"elekid"
 name = "Elekid"

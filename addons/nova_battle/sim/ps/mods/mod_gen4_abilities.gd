@@ -311,7 +311,7 @@ static func _simple_onModifyBoost_35(battle, boosts = null):
 	var key = null
 	for _k1 in JS.keys(boosts):
 		key = _k1
-		JS.setp(boosts, key, JS.getp(boosts, key) * 2)
+		JS.setp(boosts, key, JS.to_num(JS.getp(boosts, key)) * 2)
 
 static func _snowcloak_onModifyAccuracy_36(battle, accuracy = null):
 	if (not (JS.type_of(accuracy) == "number")):

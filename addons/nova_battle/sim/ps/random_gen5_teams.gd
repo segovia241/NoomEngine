@@ -546,9 +546,9 @@ func randomSet(species = null, teamDetails = null, isLead = null, _unused1 = nul
 			if JS.seq(JS.mod(hp, 2), 0):
 				break
 		else:
-			var _f10 = func(m_2 = null):
+			var _f9 = func(m_2 = null):
 				return moves.has(m_2)
-			if JS.some(["highjumpkick", "jumpkick"], _f10):
+			if JS.some(["highjumpkick", "jumpkick"], _f9):
 				if (JS.mod(hp, 2) > 0):
 					break
 			else:
@@ -557,9 +557,9 @@ func randomSet(species = null, teamDetails = null, isLead = null, _unused1 = nul
 	if ((((((not (JS.truthy(JS.call_method(counter, "get", ["Physical"])))) or ((((JS.call_method(counter, "get", ["Physical"]) <= 1)) and (((moves.has("foulplay")) or (moves.has("rapidspin")))))))) and (not (moves.has("transform"))))) and (not (JS.call_method(ruleTable, "has", ["forceofthefallenmod"])))):
 		JS.setp(evs, "atk", 0)
 		JS.setp(ivs, "atk", ((((JS.getp(ivs, "atk") if JS.truthy(JS.getp(ivs, "atk")) else 31)) - 28) if hasHiddenPower else 0))
-	var _f11 = func(m_3 = null):
+	var _f10 = func(m_3 = null):
 		return moves.has(m_3)
-	if JS.some(["gyroball", "metalburst", "trickroom"], _f11):
+	if JS.some(["gyroball", "metalburst", "trickroom"], _f10):
 		JS.setp(evs, "spe", 0)
 		JS.setp(ivs, "spe", ((((JS.getp(ivs, "spe") if JS.truthy(JS.getp(ivs, "spe")) else 31)) - 28) if hasHiddenPower else 0))
 	var shuffledMoves = JS.array_from(moves)

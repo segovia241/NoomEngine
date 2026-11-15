@@ -58,6 +58,11 @@ extends BattleEventEffect
 @export var learnset: Dictionary[StringName, PackedStringArray] = {}
 ## Resto de learnsets.ts (eventData, encounters, eventOnly).
 @export var learnset_data: Dictionary = {}
+## Datos de Pokémon GO (data/pokemongo.ts): {"encounters": [...], "LGPERestrictiveMoves": {...}}.
+## Vacío = no se obtiene en GO. Lo usa el validador para los orígenes de Gen 8+.
+@export var pokemon_go: Dictionary = {}
+## Datos de GO de sus formas cosméticas (id de la forma -> datos), que no tienen resource propio.
+@export var pokemon_go_cosmetic: Dictionary = {}
 
 
 ## Especie de la que salen los datos que esta forma no define: las formas cosméticas

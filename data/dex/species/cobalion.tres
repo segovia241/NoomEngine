@@ -156,6 +156,9 @@ learnset_data = {
 }],
 "eventOnly": true
 }
+pokemon_go = {
+"encounters": ["raid", "specialtrade"]
+}
 pending_callbacks = PackedStringArray()
 id = &"cobalion"
 name = "Cobalion"

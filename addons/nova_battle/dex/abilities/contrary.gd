@@ -8,5 +8,5 @@ func on_change_boost(battle, boost = null, target = null, source = null, effect 
 	var i = null
 	for _k1 in JS.keys(boost):
 		i = _k1
-		JS.setp(boost, i, JS.getp(boost, i) * -1)
+		JS.setp(boost, i, JS.to_num(JS.getp(boost, i)) * -1)
 

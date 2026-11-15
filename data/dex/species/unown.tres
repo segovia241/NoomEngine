@@ -51,6 +51,92 @@ learnset_data = {
 "level": 32.0
 }]
 }
+pokemon_go = {
+"encounters": ["wild"]
+}
+pokemon_go_cosmetic = {
+"unownb": {
+"encounters": ["wild"]
+},
+"unownc": {
+"encounters": ["wild"]
+},
+"unownd": {
+"encounters": ["wild"]
+},
+"unowne": {
+"encounters": ["wild"]
+},
+"unownexclamation": {
+"encounters": ["wild"]
+},
+"unownf": {
+"encounters": ["wild"]
+},
+"unowng": {
+"encounters": ["wild"]
+},
+"unownh": {
+"encounters": ["wild"]
+},
+"unowni": {
+"encounters": ["wild"]
+},
+"unownj": {
+"encounters": ["wild"]
+},
+"unownk": {
+"encounters": ["wild", "noshiny"]
+},
+"unownl": {
+"encounters": ["wild"]
+},
+"unownm": {
+"encounters": ["wild"]
+},
+"unownn": {
+"encounters": ["wild"]
+},
+"unowno": {
+"encounters": ["wild"]
+},
+"unownp": {
+"encounters": ["wild"]
+},
+"unownq": {
+"encounters": ["wild", "noshiny"]
+},
+"unownquestion": {
+"encounters": ["wild"]
+},
+"unownr": {
+"encounters": ["wild"]
+},
+"unowns": {
+"encounters": ["wild"]
+},
+"unownt": {
+"encounters": ["wild"]
+},
+"unownu": {
+"encounters": ["wild"]
+},
+"unownv": {
+"encounters": ["wild"]
+},
+"unownw": {
+"encounters": ["wild", "noshiny"]
+},
+"unownx": {
+"encounters": ["wild"]
+},
+"unowny": {
+"encounters": ["wild"]
+},
+"unownz": {
+"encounters": ["wild", "noshiny"]
+}
+}
 pending_callbacks = PackedStringArray()
 id = &"unown"
 name = "Unown"

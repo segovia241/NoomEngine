@@ -171,6 +171,9 @@ learnset_data = {
 "shiny": true
 }]
 }
+pokemon_go = {
+"encounters": ["egg"]
+}
 pending_callbacks = PackedStringArray()
 id = &"pichu"
 name = "Pichu"

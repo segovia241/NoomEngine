@@ -176,8 +176,8 @@ static func _limittworestricted_onValidateTeam_1(battle, team = null):
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-		if JS.getp(battle, "ruleTable").isRestrictedSpecies(species):
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
+		if battle.ruleTable.isRestrictedSpecies(species):
 			restrictedSpecies.append(JS.getp(species, "name"))
 	if (restrictedSpecies.size() > 2):
 		return [("You can only use up to two restricted Pokemon (you have: " + JS.join(restrictedSpecies, ", ") + ")")]
@@ -189,23 +189,23 @@ static func _limitonerestricted_onValidateTeam_2(battle, team = null):
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-		if JS.getp(battle, "ruleTable").isRestrictedSpecies(species):
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
+		if battle.ruleTable.isRestrictedSpecies(species):
 			restrictedSpecies.append(JS.getp(species, "name"))
 	if (restrictedSpecies.size() > 1):
 		return [("You can only use one restricted Pokemon (you have: " + JS.join(restrictedSpecies, ", ") + ")")]
 
 static func _natdexmod_onValidateSet_3(battle, set_ = null):
-	var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+	var species = battle.dex.species.get_(JS.getp(set_, "species"))
 	if (JS.getp(species, "natDexTier") == "Illegal"):
-		if JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+pokemon:" + JS.string(JS.getp(species, "id")))]):
+		if JS.call_method(battle.ruleTable, "has", [("+pokemon:" + JS.string(JS.getp(species, "id")))]):
 			return null
 		return [((JS.getp(set_, "name") if (JS.getp(set_, "name")) else JS.getp(set_, "species")) + " does not exist in the National Dex.")]
-	var requireObtainable = JS.call_method(JS.getp(battle, "ruleTable"), "has", ["obtainable"])
+	var requireObtainable = JS.call_method(battle.ruleTable, "has", ["obtainable"])
 	if requireObtainable:
 		if (JS.getp(species, "natDexTier") == "Unreleased"):
-			var basePokemon = JS.call_method(battle, "toID", [JS.getp(species, "baseSpecies")])
-			if ((JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+pokemon:" + JS.string(JS.getp(species, "id")))])) or (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+basepokemon:" + JS.string(basePokemon))]))):
+			var basePokemon = JS.call_fn(battle.toID, battle, [JS.getp(species, "baseSpecies")])
+			if ((JS.call_method(battle.ruleTable, "has", [("+pokemon:" + JS.string(JS.getp(species, "id")))])) or (JS.call_method(battle.ruleTable, "has", [("+basepokemon:" + JS.string(basePokemon))]))):
 				return null
 			return [((JS.getp(set_, "name") if (JS.getp(set_, "name")) else JS.getp(set_, "species")) + " does not exist in the National Dex.")]
 		var _it1 = JS.getp(set_, "moves")
@@ -213,28 +213,28 @@ static func _natdexmod_onValidateSet_3(battle, set_ = null):
 		while _i2 < _it1.size():
 			var moveid = _it1[_i2]
 			_i2 += 1
-			var move = JS.getp(battle, "dex").moves.get_(moveid)
-			if ((((JS.seq(JS.getp(move, "isNonstandard"), "Unobtainable")) and (JS.seq(JS.getp(move, "gen"), JS.getp(battle, "dex").gen)))) or (JS.seq(JS.getp(move, "id"), "lightofruin"))):
-				if JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+move:" + JS.string(JS.getp(move, "id")))]):
+			var move = battle.dex.moves.get_(moveid)
+			if ((((JS.seq(JS.getp(move, "isNonstandard"), "Unobtainable")) and (JS.seq(JS.getp(move, "gen"), battle.dex.gen)))) or (JS.seq(JS.getp(move, "id"), "lightofruin"))):
+				if JS.call_method(battle.ruleTable, "has", [("+move:" + JS.string(JS.getp(move, "id")))]):
 					continue
 				var problem = (JS.getp(set_, "name") + "'s move " + JS.getp(move, "name") + " does not exist in the National Dex.")
-				if JS.call_method(JS.getp(battle, "ruleTable"), "has", ["omunobtainablemoves"]):
-					var _t3 = JS.call_method(battle, "getValidationSpecies", [set_])
+				if JS.call_method(battle.ruleTable, "has", ["omunobtainablemoves"]):
+					var _t3 = battle.getValidationSpecies(set_)
 					var outOfBattleSpecies = JS.getp(_t3, "outOfBattleSpecies")
-					if not (JS.call_method(battle, "omCheckCanLearn", [move, outOfBattleSpecies, JS.call_method(battle, "allSources", [outOfBattleSpecies]), set_, problem])):
+					if not (battle.omCheckCanLearn(move, outOfBattleSpecies, battle.allSources(outOfBattleSpecies), set_, problem)):
 						continue
 				return [problem]
 	if not (JS.getp(set_, "item")):
 		return null
-	var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
-	var gen = JS.getp(battle, "dex").gen
+	var item = battle.dex.items.get_(JS.getp(set_, "item"))
+	var gen = battle.dex.gen
 	while ((JS.getp(item, "isNonstandard")) and ((gen >= 7))):
-		item = JS.getp(battle, "dex").forGen(gen).items.get_(JS.getp(item, "id"))
+		item = battle.dex.forGen(gen).items.get_(JS.getp(item, "id"))
 		gen = gen - 1
 	if ((requireObtainable) and (JS.getp(item, "isNonstandard"))):
-		if JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+item:" + JS.string(JS.getp(item, "id")))]):
+		if JS.call_method(battle.ruleTable, "has", [("+item:" + JS.string(JS.getp(item, "id")))]):
 			return null
-		return [(JS.getp(set_, "name") + "'s item " + JS.getp(item, "name") + " does not exist in Gen " + JS.string(JS.getp(battle, "dex").gen) + ".")]
+		return [(JS.getp(set_, "name") + "'s item " + JS.getp(item, "name") + " does not exist in Gen " + JS.string(battle.dex.gen) + ".")]
 
 static func _natdexmod_onBegin_4(battle):
 	var _it1 = battle.getAllPokemon()
@@ -274,7 +274,7 @@ static func _obtainable_onValidateTeam_5(battle, team = null, format = null):
 	return []
 
 static func _obtainablemisc_onChangeSet_6(battle, set_ = null):
-	var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+	var species = battle.dex.species.get_(JS.getp(set_, "species"))
 	if JS.truthy(JS.getp(set_, "moves")):
 		var hasMove = {}
 		var _it1 = JS.getp(set_, "moves")
@@ -282,7 +282,7 @@ static func _obtainablemisc_onChangeSet_6(battle, set_ = null):
 		while _i2 < _it1.size():
 			var moveId = _it1[_i2]
 			_i2 += 1
-			var move = JS.getp(battle, "dex").moves.get_(moveId)
+			var move = battle.dex.moves.get_(moveId)
 			var moveid = JS.getp(move, "id")
 			if JS.getp(hasMove, moveid):
 				return [(JS.getp(species, "baseSpecies") + " has multiple copies of " + JS.getp(move, "name") + ".")]
@@ -291,87 +291,87 @@ static func _obtainablemisc_onChangeSet_6(battle, set_ = null):
 
 static func _hoennpokedex_onValidateSet_7(battle, set_ = null, format = null):
 	var hoennDex = ["Abra", "Absol", "Aggron", "Alakazam", "Altaria", "Anorith", "Armaldo", "Aron", "Azumarill", "Azurill", "Bagon", "Baltoy", "Banette", "Barboach", "Beautifly", "Beldum", "Bellossom", "Blaziken", "Breloom", "Budew", "Cacnea", "Cacturne", "Camerupt", "Carvanha", "Cascoon", "Castform", "Chimecho", "Chinchou", "Chingling", "Clamperl", "Claydol", "Combusken", "Corphish", "Corsola", "Cradily", "Crawdaunt", "Crobat", "Delcatty", "Dodrio", "Doduo", "Donphan", "Dusclops", "Dusknoir", "Duskull", "Dustox", "Electrike", "Electrode", "Exploud", "Feebas", "Flygon", "Froslass", "Gallade", "Gardevoir", "Geodude", "Girafarig", "Glalie", "Gloom", "Golbat", "Goldeen", "Golduck", "Golem", "Gorebyss", "Graveler", "Grimer", "Grovyle", "Grumpig", "Gulpin", "Gyarados", "Hariyama", "Heracross", "Horsea", "Huntail", "Igglybuff", "Illumise", "Jigglypuff", "Kadabra", "Kecleon", "Kingdra", "Kirlia", "Koffing", "Lairon", "Lanturn", "Latias", "Latios", "Lileep", "Linoone", "Lombre", "Lotad", "Loudred", "Ludicolo", "Lunatone", "Luvdisc", "Machamp", "Machoke", "Machop", "Magcargo", "Magikarp", "Magnemite", "Magneton", "Magnezone", "Makuhita", "Manectric", "Marill", "Marshtomp", "Masquerain", "Mawile", "Medicham", "Meditite", "Metagross", "Metang", "Mightyena", "Milotic", "Minun", "Mudkip", "Muk", "Natu", "Nincada", "Ninetales", "Ninjask", "Nosepass", "Numel", "Nuzleaf", "Oddish", "Pelipper", "Phanpy", "Pichu", "Pikachu", "Pinsir", "Plusle", "Poochyena", "Probopass", "Psyduck", "Raichu", "Ralts", "Regice", "Regirock", "Registeel", "Relicanth", "Rhydon", "Rhyhorn", "Rhyperior", "Roselia", "Roserade", "Sableye", "Salamence", "Sandshrew", "Sandslash", "Sceptile", "Seadra", "Seaking", "Sealeo", "Seedot", "Seviper", "Sharpedo", "Shedinja", "Shelgon", "Shiftry", "Shroomish", "Shuppet", "Silcoon", "Skarmory", "Skitty", "Slaking", "Slakoth", "Slugma", "Snorunt", "Solrock", "Spheal", "Spinda", "Spoink", "Starmie", "Staryu", "Surskit", "Swablu", "Swalot", "Swampert", "Swellow", "Taillow", "Tentacool", "Tentacruel", "Torchic", "Torkoal", "Trapinch", "Treecko", "Tropius", "Vibrava", "Vigoroth", "Vileplume", "Volbeat", "Voltorb", "Vulpix", "Wailmer", "Wailord", "Walrein", "Weezing", "Whiscash", "Whismur", "Wigglytuff", "Wingull", "Wobbuffet", "Wurmple", "Wynaut", "Xatu", "Zangoose", "Zigzagoon", "Zubat"]
-	var species = JS.getp(battle, "dex").species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
-	if ((not (JS.includes(hoennDex, JS.getp(species, "baseSpecies")))) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+" + JS.string(JS.getp(species, "id")))])))):
+	var species = battle.dex.species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
+	if ((not (JS.includes(hoennDex, JS.getp(species, "baseSpecies")))) and (not (JS.call_method(battle.ruleTable, "has", [("+" + JS.string(JS.getp(species, "id")))])))):
 		return [(JS.getp(species, "baseSpecies") + " is not in the Hoenn Pokédex.")]
 
 static func _sinnohpokedex_onValidateSet_8(battle, set_ = null, format = null):
 	var sinnohDex = ["Turtwig", "Grotle", "Torterra", "Chimchar", "Monferno", "Infernape", "Piplup", "Prinplup", "Empoleon", "Starly", "Staravia", "Staraptor", "Bidoof", "Bibarel", "Kricketot", "Kricketune", "Shinx", "Luxio", "Luxray", "Abra", "Kadabra", "Alakazam", "Magikarp", "Gyarados", "Budew", "Roselia", "Roserade", "Zubat", "Golbat", "Crobat", "Geodude", "Graveler", "Golem", "Onix", "Steelix", "Cranidos", "Rampardos", "Shieldon", "Bastiodon", "Machop", "Machoke", "Machamp", "Psyduck", "Golduck", "Burmy", "Wormadam", "Mothim", "Wurmple", "Silcoon", "Beautifly", "Cascoon", "Dustox", "Combee", "Vespiquen", "Pachirisu", "Buizel", "Floatzel", "Cherubi", "Cherrim", "Shellos", "Gastrodon", "Heracross", "Aipom", "Ambipom", "Drifloon", "Drifblim", "Buneary", "Lopunny", "Gastly", "Haunter", "Gengar", "Misdreavus", "Mismagius", "Murkrow", "Honchkrow", "Glameow", "Purugly", "Goldeen", "Seaking", "Barboach", "Whiscash", "Chingling", "Chimecho", "Stunky", "Skuntank", "Meditite", "Medicham", "Bronzor", "Bronzong", "Ponyta", "Rapidash", "Bonsly", "Sudowoodo", "Mime Jr.", "Mr. Mime", "Happiny", "Chansey", "Blissey", "Cleffa", "Clefairy", "Clefable", "Chatot", "Pichu", "Pikachu", "Raichu", "Hoothoot", "Noctowl", "Spiritomb", "Gible", "Gabite", "Garchomp", "Munchlax", "Snorlax", "Unown", "Riolu", "Lucario", "Wooper", "Quagsire", "Wingull", "Pelipper", "Girafarig", "Hippopotas", "Hippowdon", "Azurill", "Marill", "Azumarill", "Skorupi", "Drapion", "Croagunk", "Toxicroak", "Carnivine", "Remoraid", "Octillery", "Finneon", "Lumineon", "Tentacool", "Tentacruel", "Feebas", "Milotic", "Mantyke", "Mantine", "Snover", "Abomasnow", "Sneasel", "Weavile", "Uxie", "Mesprit", "Azelf", "Dialga", "Palkia", "Manaphy", "Rotom", "Gligar", "Gliscor", "Nosepass", "Probopass", "Ralts", "Kirlia", "Gardevoir", "Gallade", "Lickitung", "Lickilicky", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Espeon", "Umbreon", "Leafeon", "Glaceon", "Swablu", "Altaria", "Togepi", "Togetic", "Togekiss", "Houndour", "Houndoom", "Magnemite", "Magneton", "Magnezone", "Tangela", "Tangrowth", "Yanma", "Yanmega", "Tropius", "Rhyhorn", "Rhydon", "Rhyperior", "Duskull", "Dusclops", "Dusknoir", "Porygon", "Porygon2", "Porygon-Z", "Scyther", "Scizor", "Elekid", "Electabuzz", "Electivire", "Magby", "Magmar", "Magmortar", "Swinub", "Piloswine", "Mamoswine", "Snorunt", "Glalie", "Froslass", "Absol", "Giratina"]
-	var species = JS.getp(battle, "dex").species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
-	if ((((not (JS.includes(sinnohDex, JS.getp(species, "baseSpecies")))) or ((JS.to_num(JS.getp(species, "gen")) > 4)))) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+" + JS.string(JS.getp(species, "id")))])))):
+	var species = battle.dex.species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
+	if ((((not (JS.includes(sinnohDex, JS.getp(species, "baseSpecies")))) or ((JS.to_num(JS.getp(species, "gen")) > 4)))) and (not (JS.call_method(battle.ruleTable, "has", [("+" + JS.string(JS.getp(species, "id")))])))):
 		return [(JS.getp(species, "name") + " is not in the Sinnoh Pokédex.")]
 
 static func _oldunovapokedex_onValidateSet_9(battle, set_ = null, format = null):
-	var species = JS.getp(battle, "dex").species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
+	var species = battle.dex.species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
 	var isUnova = (((((((JS.to_num(JS.getp(species, "num")) >= 494)) and ((JS.to_num(JS.getp(species, "num")) <= 649)))) and (not (JS.includes(["Black", "White", "Therian", "Resolute"], JS.getp(species, "forme")))))) and ((JS.to_num(JS.getp(species, "gen")) <= 5)))
-	if ((not (isUnova)) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+" + JS.string(JS.getp(species, "id")))])))):
+	if ((not (isUnova)) and (not (JS.call_method(battle.ruleTable, "has", [("+" + JS.string(JS.getp(species, "id")))])))):
 		return [(JS.getp(species, "baseSpecies") + " is not in the Old Unova Pokédex.")]
 
 static func _newunovapokedex_onValidateSet_10(battle, set_ = null, format = null):
 	var unovaDex = ["Victini", "Snivy", "Servine", "Serperior", "Tepig", "Pignite", "Emboar", "Oshawott", "Dewott", "Samurott", "Patrat", "Watchog", "Purrloin", "Liepard", "Pidove", "Tranquill", "Unfezant", "Sewaddle", "Swadloon", "Leavanny", "Sunkern", "Sunflora", "Lillipup", "Herdier", "Stoutland", "Mareep", "Flaaffy", "Ampharos", "Psyduck", "Golduck", "Azurill", "Marill", "Azumarill", "Riolu", "Lucario", "Dunsparce", "Audino", "Pansage", "Simisage", "Pansear", "Simisear", "Panpour", "Simipour", "Venipede", "Whirlipede", "Scolipede", "Koffing", "Weezing", "Magnemite", "Magneton", "Magnezone", "Growlithe", "Arcanine", "Magby", "Magmar", "Magmortar", "Elekid", "Electabuzz", "Electivire", "Rattata", "Raticate", "Zubat", "Golbat", "Crobat", "Grimer", "Muk", "Woobat", "Swoobat", "Roggenrola", "Boldore", "Gigalith", "Onix", "Steelix", "Timburr", "Gurdurr", "Conkeldurr", "Drilbur", "Excadrill", "Skitty", "Delcatty", "Buneary", "Lopunny", "Cottonee", "Whimsicott", "Petilil", "Lilligant", "Munna", "Musharna", "Cleffa", "Clefairy", "Clefable", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Espeon", "Umbreon", "Leafeon", "Glaceon", "Sandile", "Krokorok", "Krookodile", "Darumaka", "Darmanitan", "Basculin", "Trubbish", "Garbodor", "Minccino", "Cinccino", "Rufflet", "Braviary", "Vullaby", "Mandibuzz", "Sandshrew", "Sandslash", "Dwebble", "Crustle", "Scraggy", "Scrafty", "Maractus", "Sigilyph", "Trapinch", "Vibrava", "Flygon", "Yamask", "Cofagrigus", "Tirtouga", "Carracosta", "Archen", "Archeops", "Klink", "Klang", "Klinklang", "Budew", "Roselia", "Roserade", "Gothita", "Gothorita", "Gothitelle", "Solosis", "Duosion", "Reuniclus", "Combee", "Vespiquen", "Emolga", "Heracross", "Pinsir", "Blitzle", "Zebstrika", "Buizel", "Floatzel", "Zorua", "Zoroark", "Ducklett", "Swanna", "Karrablast", "Escavalier", "Shelmet", "Accelgor", "Deerling", "Sawsbuck", "Foongus", "Amoonguss", "Castform", "Nosepass", "Probopass", "Aron", "Lairon", "Aggron", "Baltoy", "Claydol", "Larvesta", "Volcarona", "Joltik", "Galvantula", "Ferroseed", "Ferrothorn", "Tynamo", "Eelektrik", "Eelektross", "Frillish", "Jellicent", "Alomomola", "Axew", "Fraxure", "Haxorus", "Zangoose", "Seviper", "Elgyem", "Beheeyem", "Litwick", "Lampent", "Chandelure", "Heatmor", "Durant", "Cubchoo", "Beartic", "Cryogonal", "Tornadus", "Thundurus", "Landorus", "Skorupi", "Drapion", "Skarmory", "Numel", "Camerupt", "Spoink", "Grumpig", "Drifloon", "Drifblim", "Shuppet", "Banette", "Wingull", "Pelipper", "Lunatone", "Solrock", "Absol", "Tangela", "Tangrowth", "Mienfoo", "Mienshao", "Gligar", "Gliscor", "Pawniard", "Bisharp", "Cobalion", "Terrakion", "Virizion", "Tympole", "Palpitoad", "Seismitoad", "Stunfisk", "Shuckle", "Mantyke", "Mantine", "Remoraid", "Octillery", "Corsola", "Staryu", "Starmie", "Wailmer", "Wailord", "Lapras", "Spheal", "Sealeo", "Walrein", "Swablu", "Altaria", "Vulpix", "Ninetales", "Bronzor", "Bronzong", "Sneasel", "Weavile", "Delibird", "Vanillite", "Vanillish", "Vanilluxe", "Swinub", "Piloswine", "Mamoswine", "Ditto", "Beldum", "Metang", "Metagross", "Seel", "Dewgong", "Throh", "Sawk", "Bouffalant", "Druddigon", "Golett", "Golurk", "Deino", "Zweilous", "Hydreigon", "Slakoth", "Vigoroth", "Slaking", "Corphish", "Crawdaunt", "Igglybuff", "Jigglypuff", "Wigglytuff", "Lickitung", "Lickilicky", "Yanma", "Yanmega", "Tropius", "Carnivine", "Croagunk", "Toxicroak", "Larvitar", "Pupitar", "Tyranitar", "Reshiram", "Zekrom", "Kyurem", "Keldeo", "Meloetta", "Genesect"]
-	var species = JS.getp(battle, "dex").species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
+	var species = battle.dex.species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
 	var isUnova = ((JS.includes(unovaDex, JS.getp(species, "baseSpecies"))) and ((JS.to_num(JS.getp(species, "gen")) <= 5)))
-	if ((not (isUnova)) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+" + JS.string(JS.getp(species, "id")))])))):
+	if ((not (isUnova)) and (not (JS.call_method(battle.ruleTable, "has", [("+" + JS.string(JS.getp(species, "id")))])))):
 		return [(JS.getp(species, "baseSpecies") + " is not in the New Unova Pokédex.")]
 
 static func _kalospokedex_onValidateSet_11(battle, set_ = null, format = null):
 	var kalosDex = ["Chespin", "Quilladin", "Chesnaught", "Fennekin", "Braixen", "Delphox", "Froakie", "Frogadier", "Greninja", "Bunnelby", "Diggersby", "Zigzagoon", "Linoone", "Fletchling", "Fletchinder", "Talonflame", "Pidgey", "Pidgeotto", "Pidgeot", "Scatterbug", "Spewpa", "Vivillon", "Caterpie", "Metapod", "Butterfree", "Weedle", "Kakuna", "Beedrill", "Pansage", "Simisage", "Pansear", "Simisear", "Panpour", "Simipour", "Pichu", "Pikachu", "Raichu", "Bidoof", "Bibarel", "Dunsparce", "Azurill", "Marill", "Azumarill", "Burmy", "Wormadam", "Mothim", "Surskit", "Masquerain", "Magikarp", "Gyarados", "Corphish", "Crawdaunt", "Goldeen", "Seaking", "Carvanha", "Sharpedo", "Litleo", "Pyroar", "Psyduck", "Golduck", "Farfetch’d", "Riolu", "Lucario", "Ralts", "Kirlia", "Gardevoir", "Gallade", "Flabébé", "Floette", "Florges", "Budew", "Roselia", "Roserade", "Ledyba", "Ledian", "Combee", "Vespiquen", "Skitty", "Delcatty", "Bulbasaur", "Ivysaur", "Venusaur", "Charmander", "Charmeleon", "Charizard", "Squirtle", "Wartortle", "Blastoise", "Skiddo", "Gogoat", "Pancham", "Pangoro", "Furfrou", "Doduo", "Dodrio", "Plusle", "Minun", "Gulpin", "Swalot", "Scraggy", "Scrafty", "Abra", "Kadabra", "Alakazam", "Oddish", "Gloom", "Vileplume", "Bellossom", "Sentret", "Furret", "Nincada", "Ninjask", "Shedinja", "Espurr", "Meowstic", "Kecleon", "Honedge", "Doublade", "Aegislash", "Venipede", "Whirlipede", "Scolipede", "Audino", "Smeargle", "Croagunk", "Toxicroak", "Ducklett", "Swanna", "Spritzee", "Aromatisse", "Swirlix", "Slurpuff", "Volbeat", "Illumise", "Hoppip", "Skiploom", "Jumpluff", "Munchlax", "Snorlax", "Whismur", "Loudred", "Exploud", "Meditite", "Medicham", "Zubat", "Golbat", "Crobat", "Axew", "Fraxure", "Haxorus", "Diancie", "Hoopa", "Volcanion", "Drifloon", "Drifblim", "Mienfoo", "Mienshao", "Zangoose", "Seviper", "Spoink", "Grumpig", "Absol", "Inkay", "Malamar", "Lunatone", "Solrock", "Bagon", "Shelgon", "Salamence", "Wingull", "Pelipper", "Taillow", "Swellow", "Binacle", "Barbaracle", "Dwebble", "Crustle", "Tentacool", "Tentacruel", "Wailmer", "Wailord", "Luvdisc", "Skrelp", "Dragalge", "Clauncher", "Clawitzer", "Staryu", "Starmie", "Shellder", "Cloyster", "Qwilfish", "Horsea", "Seadra", "Kingdra", "Relicanth", "Sandile", "Krokorok", "Krookodile", "Helioptile", "Heliolisk", "Hippopotas", "Hippowdon", "Rhyhorn", "Rhydon", "Rhyperior", "Onix", "Steelix", "Woobat", "Swoobat", "Machop", "Machoke", "Machamp", "Cubone", "Marowak", "Kangaskhan", "Mawile", "Tyrunt", "Tyrantrum", "Amaura", "Aurorus", "Aerodactyl", "Ferroseed", "Ferrothorn", "Snubbull", "Granbull", "Electrike", "Manectric", "Houndour", "Houndoom", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Espeon", "Umbreon", "Leafeon", "Glaceon", "Sylveon", "Emolga", "Yanma", "Yanmega", "Hawlucha", "Sigilyph", "Golett", "Golurk", "Nosepass", "Probopass", "Makuhita", "Hariyama", "Throh", "Sawk", "Starly", "Staravia", "Staraptor", "Stunky", "Skuntank", "Nidoran-F", "Nidorina", "Nidoqueen", "Nidoran-M", "Nidorino", "Nidoking", "Dedenne", "Chingling", "Chimecho", "Mime Jr.", "Mr. Mime", "Solosis", "Duosion", "Reuniclus", "Wynaut", "Wobbuffet", "Roggenrola", "Boldore", "Gigalith", "Sableye", "Carbink", "Tauros", "Miltank", "Mareep", "Flaaffy", "Ampharos", "Pinsir", "Heracross", "Pachirisu", "Slowpoke", "Slowbro", "Slowking", "Exeggcute", "Exeggutor", "Chatot", "Mantyke", "Mantine", "Clamperl", "Huntail", "Gorebyss", "Remoraid", "Octillery", "Corsola", "Chinchou", "Lanturn", "Alomomola", "Lapras", "Articuno", "Zapdos", "Moltres", "Diglett", "Dugtrio", "Trapinch", "Vibrava", "Flygon", "Gible", "Gabite", "Garchomp", "Geodude", "Graveler", "Golem", "Slugma", "Magcargo", "Shuckle", "Skorupi", "Drapion", "Wooper", "Quagsire", "Goomy", "Sliggoo", "Goodra", "Karrablast", "Escavalier", "Shelmet", "Accelgor", "Bellsprout", "Weepinbell", "Victreebel", "Carnivine", "Gastly", "Haunter", "Gengar", "Poliwag", "Poliwhirl", "Poliwrath", "Politoed", "Ekans", "Arbok", "Stunfisk", "Barboach", "Whiscash", "Purrloin", "Liepard", "Poochyena", "Mightyena", "Patrat", "Watchog", "Pawniard", "Bisharp", "Klefki", "Murkrow", "Honchkrow", "Foongus", "Amoonguss", "Lotad", "Lombre", "Ludicolo", "Buizel", "Floatzel", "Basculin", "Phantump", "Trevenant", "Pumpkaboo", "Gourgeist", "Litwick", "Lampent", "Chandelure", "Rotom", "Magnemite", "Magneton", "Magnezone", "Voltorb", "Electrode", "Trubbish", "Garbodor", "Swinub", "Piloswine", "Mamoswine", "Bergmite", "Avalugg", "Cubchoo", "Beartic", "Smoochum", "Jynx", "Vanillite", "Vanillish", "Vanilluxe", "Snover", "Abomasnow", "Delibird", "Sneasel", "Weavile", "Timburr", "Gurdurr", "Conkeldurr", "Torkoal", "Sandshrew", "Sandslash", "Aron", "Lairon", "Aggron", "Larvitar", "Pupitar", "Tyranitar", "Heatmor", "Durant", "Spinarak", "Ariados", "Spearow", "Fearow", "Cryogonal", "Skarmory", "Noibat", "Noivern", "Gligar", "Gliscor", "Hoothoot", "Noctowl", "Igglybuff", "Jigglypuff", "Wigglytuff", "Shuppet", "Banette", "Zorua", "Zoroark", "Gothita", "Gothorita", "Gothitelle", "Bonsly", "Sudowoodo", "Spinda", "Teddiursa", "Ursaring", "Lickitung", "Lickilicky", "Scyther", "Scizor", "Ditto", "Swablu", "Altaria", "Druddigon", "Deino", "Zweilous", "Hydreigon", "Dratini", "Dragonair", "Dragonite", "Xerneas", "Yveltal", "Zygarde", "Mewtwo"]
-	var species = JS.getp(battle, "dex").species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
-	if ((((not (JS.includes(kalosDex, JS.getp(species, "baseSpecies")))) or ((JS.to_num(JS.getp(species, "gen")) > 6)))) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+" + JS.string(JS.getp(species, "id")))])))):
+	var species = battle.dex.species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
+	if ((((not (JS.includes(kalosDex, JS.getp(species, "baseSpecies")))) or ((JS.to_num(JS.getp(species, "gen")) > 6)))) and (not (JS.call_method(battle.ruleTable, "has", [("+" + JS.string(JS.getp(species, "id")))])))):
 		return [(JS.getp(species, "name") + " is not in the Kalos Pokédex.")]
 
 static func _oldalolapokedex_onValidateSet_12(battle, set_ = null, format = null):
 	var alolaDex = ["Rowlet", "Dartrix", "Decidueye", "Litten", "Torracat", "Incineroar", "Popplio", "Brionne", "Primarina", "Pikipek", "Trumbeak", "Toucannon", "Yungoos", "Gumshoos", "Rattata-Alola", "Raticate-Alola", "Caterpie", "Metapod", "Butterfree", "Ledyba", "Ledian", "Spinarak", "Ariados", "Pichu", "Pikachu", "Raichu-Alola", "Grubbin", "Charjabug", "Vikavolt", "Bonsly", "Sudowoodo", "Happiny", "Chansey", "Blissey", "Munchlax", "Snorlax", "Slowpoke", "Slowbro", "Slowking", "Wingull", "Pelipper", "Abra", "Kadabra", "Alakazam", "Meowth-Alola", "Persian-Alola", "Magnemite", "Magneton", "Magnezone", "Grimer-Alola", "Muk-Alola", "Growlithe", "Arcanine", "Drowzee", "Hypno", "Makuhita", "Hariyama", "Smeargle", "Crabrawler", "Crabominable", "Gastly", "Haunter", "Gengar", "Drifloon", "Drifblim", "Misdreavus", "Mismagius", "Zubat", "Golbat", "Crobat", "Diglett-Alola", "Dugtrio-Alola", "Spearow", "Fearow", "Rufflet", "Braviary", "Vullaby", "Mandibuzz", "Mankey", "Primeape", "Delibird", "Oricorio", "Cutiefly", "Ribombee", "Petilil", "Lilligant", "Cottonee", "Whimsicott", "Psyduck", "Golduck", "Magikarp", "Gyarados", "Barboach", "Whiscash", "Machop", "Machoke", "Machamp", "Roggenrola", "Boldore", "Gigalith", "Carbink", "Sableye", "Rockruff", "Lycanroc", "Spinda", "Tentacool", "Tentacruel", "Finneon", "Lumineon", "Wishiwashi", "Luvdisc", "Corsola", "Mareanie", "Toxapex", "Shellder", "Cloyster", "Bagon", "Shelgon", "Salamence", "Lillipup", "Herdier", "Stoutland", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Espeon", "Umbreon", "Leafeon", "Glaceon", "Sylveon", "Mudbray", "Mudsdale", "Igglybuff", "Jigglypuff", "Wigglytuff", "Tauros", "Miltank", "Surskit", "Masquerain", "Dewpider", "Araquanid", "Fomantis", "Lurantis", "Morelull", "Shiinotic", "Paras", "Parasect", "Poliwag", "Poliwhirl", "Poliwrath", "Politoed", "Goldeen", "Seaking", "Feebas", "Milotic", "Alomomola", "Fletchling", "Fletchinder", "Talonflame", "Salandit", "Salazzle", "Cubone", "Marowak-Alola", "Kangaskhan", "Magby", "Magmar", "Magmortar", "Stufful", "Bewear", "Bounsweet", "Steenee", "Tsareena", "Comfey", "Pinsir", "Oranguru", "Passimian", "Goomy", "Sliggoo", "Goodra", "Castform", "Wimpod", "Golisopod", "Staryu", "Starmie", "Sandygast", "Palossand", "Cranidos", "Rampardos", "Shieldon", "Bastiodon", "Archen", "Archeops", "Tirtouga", "Carracosta", "Phantump", "Trevenant", "Nosepass", "Probopass", "Pyukumuku", "Chinchou", "Lanturn", "Type: Null", "Silvally", "Zygarde", "Trubbish", "Garbodor", "Skarmory", "Ditto", "Cleffa", "Clefairy", "Clefable", "Minior", "Beldum", "Metang", "Metagross", "Porygon", "Porygon2", "Porygon-Z", "Pancham", "Pangoro", "Komala", "Torkoal", "Turtonator", "Togedemaru", "Elekid", "Electabuzz", "Electivire", "Geodude-Alola", "Graveler-Alola", "Golem-Alola", "Sandile", "Krokorok", "Krookodile", "Trapinch", "Vibrava", "Flygon", "Gible", "Gabite", "Garchomp", "Klefki", "Mimikyu", "Bruxish", "Drampa", "Absol", "Snorunt", "Glalie", "Froslass", "Sneasel", "Weavile", "Sandshrew-Alola", "Sandslash-Alola", "Vulpix-Alola", "Ninetales-Alola", "Vanillite", "Vanillish", "Vanilluxe", "Snubbull", "Granbull", "Shellos", "Gastrodon", "Relicanth", "Dhelmise", "Carvanha", "Sharpedo", "Wailmer", "Wailord", "Lapras", "Exeggcute", "Exeggutor-Alola", "Jangmo-o", "Hakamo-o", "Kommo-o", "Emolga", "Scyther", "Scizor", "Murkrow", "Honchkrow", "Riolu", "Lucario", "Dratini", "Dragonair", "Dragonite", "Aerodactyl", "Tapu Koko", "Tapu Lele", "Tapu Bulu", "Tapu Fini", "Cosmog", "Cosmoem", "Solgaleo", "Lunala", "Nihilego", "Buzzwole", "Pheromosa", "Xurkitree", "Celesteela", "Kartana", "Guzzlord", "Necrozma", "Magearna", "Marshadow"]
-	var species = JS.getp(battle, "dex").species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
-	if ((((not (JS.includes(alolaDex, JS.getp(species, "baseSpecies")))) and (not (JS.includes(alolaDex, JS.getp(species, "name")))))) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+" + JS.string(JS.getp(species, "id")))])))):
+	var species = battle.dex.species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
+	if ((((not (JS.includes(alolaDex, JS.getp(species, "baseSpecies")))) and (not (JS.includes(alolaDex, JS.getp(species, "name")))))) and (not (JS.call_method(battle.ruleTable, "has", [("+" + JS.string(JS.getp(species, "id")))])))):
 		return [(JS.getp(species, "baseSpecies") + " is not in the Old Alola Pokédex.")]
 
 static func _newalolapokedex_onValidateSet_13(battle, set_ = null, format = null):
 	var alolaDex = ["Rowlet", "Dartrix", "Decidueye", "Litten", "Torracat", "Incineroar", "Popplio", "Brionne", "Primarina", "Pikipek", "Trumbeak", "Toucannon", "Yungoos", "Gumshoos", "Rattata-Alola", "Raticate-Alola", "Caterpie", "Metapod", "Butterfree", "Ledyba", "Ledian", "Spinarak", "Ariados", "Buneary", "Lopunny", "Inkay", "Malamar", "Zorua", "Zoroark", "Furfrou", "Pichu", "Pikachu", "Raichu-Alola", "Grubbin", "Charjabug", "Vikavolt", "Bonsly", "Sudowoodo", "Happiny", "Chansey", "Blissey", "Munchlax", "Snorlax", "Slowpoke", "Slowbro", "Slowking", "Wingull", "Pelipper", "Abra", "Kadabra", "Alakazam", "Meowth-Alola", "Persian-Alola", "Magnemite", "Magneton", "Magnezone", "Grimer-Alola", "Muk-Alola", "Mime Jr.", "Mr. Mime", "Ekans", "Arbok", "Dunsparce", "Growlithe", "Arcanine", "Drowzee", "Hypno", "Makuhita", "Hariyama", "Smeargle", "Crabrawler", "Crabominable", "Gastly", "Haunter", "Gengar", "Drifloon", "Drifblim", "Murkrow", "Honchkrow", "Zubat", "Golbat", "Crobat", "Noibat", "Noivern", "Diglett-Alola", "Dugtrio-Alola", "Spearow", "Fearow", "Rufflet", "Braviary", "Vullaby", "Mandibuzz", "Mankey", "Primeape", "Delibird", "Hawlucha", "Oricorio", "Cutiefly", "Ribombee", "Flabébé", "Floette", "Florges", "Petilil", "Lilligant", "Cottonee", "Whimsicott", "Psyduck", "Golduck", "Smoochum", "Jynx", "Magikarp", "Gyarados", "Barboach", "Whiscash", "Seel", "Dewgong", "Machop", "Machoke", "Machamp", "Roggenrola", "Boldore", "Gigalith", "Carbink", "Sableye", "Mawile", "Rockruff", "Lycanroc", "Spinda", "Tentacool", "Tentacruel", "Finneon", "Lumineon", "Wishiwashi", "Luvdisc", "Corsola", "Mareanie", "Toxapex", "Shellder", "Cloyster", "Clamperl", "Huntail", "Gorebyss", "Remoraid", "Octillery", "Mantyke", "Mantine", "Bagon", "Shelgon", "Salamence", "Lillipup", "Herdier", "Stoutland", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Espeon", "Umbreon", "Leafeon", "Glaceon", "Sylveon", "Mareep", "Flaaffy", "Ampharos", "Mudbray", "Mudsdale", "Igglybuff", "Jigglypuff", "Wigglytuff", "Tauros", "Miltank", "Surskit", "Masquerain", "Dewpider", "Araquanid", "Fomantis", "Lurantis", "Morelull", "Shiinotic", "Paras", "Parasect", "Poliwag", "Poliwhirl", "Poliwrath", "Politoed", "Goldeen", "Seaking", "Basculin", "Feebas", "Milotic", "Alomomola", "Fletchling", "Fletchinder", "Talonflame", "Salandit", "Salazzle", "Cubone", "Marowak-Alola", "Kangaskhan", "Magby", "Magmar", "Magmortar", "Larvesta", "Volcarona", "Stufful", "Bewear", "Bounsweet", "Steenee", "Tsareena", "Comfey", "Pinsir", "Hoothoot", "Noctowl", "Kecleon", "Oranguru", "Passimian", "Goomy", "Sliggoo", "Goodra", "Castform", "Wimpod", "Golisopod", "Staryu", "Starmie", "Sandygast", "Palossand", "Omanyte", "Omastar", "Kabuto", "Kabutops", "Lileep", "Cradily", "Anorith", "Armaldo", "Cranidos", "Rampardos", "Shieldon", "Bastiodon", "Tirtouga", "Carracosta", "Archen", "Archeops", "Tyrunt", "Tyrantrum", "Amaura", "Aurorus", "Pupitar", "Larvitar", "Tyranitar", "Phantump", "Trevenant", "Natu", "Xatu", "Nosepass", "Probopass", "Pyukumuku", "Chinchou", "Lanturn", "Type: Null", "Silvally", "Poipole", "Naganadel", "Zygarde", "Trubbish", "Garbodor", "Minccino", "Cinccino", "Pineco", "Forretress", "Skarmory", "Ditto", "Cleffa", "Clefairy", "Clefable", "Elgyem", "Beheeyem", "Minior", "Beldum", "Metang", "Metagross", "Porygon", "Porygon2", "Porygon-Z", "Pancham", "Pangoro", "Komala", "Torkoal", "Turtonator", "Houndour", "Houndoom", "Dedenne", "Togedemaru", "Electrike", "Manectric", "Elekid", "Electabuzz", "Electivire", "Geodude-Alola", "Graveler-Alola", "Golem-Alola", "Sandile", "Krokorok", "Krookodile", "Trapinch", "Vibrava", "Flygon", "Gible", "Gabite", "Garchomp", "Baltoy", "Claydol", "Golett", "Golurk", "Klefki", "Mimikyu", "Shuppet", "Banette", "Frillish", "Jellicent", "Bruxish", "Drampa", "Absol", "Snorunt", "Glalie", "Froslass", "Sneasel", "Weavile", "Sandshrew-Alola", "Sandslash-Alola", "Vulpix-Alola", "Ninetales-Alola", "Vanillite", "Vanillish", "Vanilluxe", "Scraggy", "Scrafty", "Pawniard", "Bisharp", "Snubbull", "Granbull", "Shellos", "Gastrodon", "Relicanth", "Dhelmise", "Carvanha", "Sharpedo", "Skrelp", "Dragalge", "Clauncher", "Clawitzer", "Wailmer", "Wailord", "Lapras", "Tropius", "Exeggcute", "Exeggutor-Alola", "Corphish", "Crawdaunt", "Mienfoo", "Mienshao", "Jangmo-o", "Hakamo-o", "Kommo-o", "Emolga", "Scyther", "Scizor", "Heracross", "Aipom", "Ambipom", "Litleo", "Pyroar", "Misdreavus", "Mismagius", "Druddigon", "Lickitung", "Lickilicky", "Riolu", "Lucario", "Dratini", "Dragonair", "Dragonite", "Aerodactyl", "Tapu Koko", "Tapu Lele", "Tapu Bulu", "Tapu Fini", "Cosmog", "Cosmoem", "Solgaleo", "Lunala", "Nihilego", "Stakataka", "Blacephalon", "Buzzwole", "Pheromosa", "Xurkitree", "Celesteela", "Kartana", "Guzzlord", "Necrozma", "Magearna", "Marshadow", "Zeraora"]
-	var species = JS.getp(battle, "dex").species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
-	if ((((not (JS.includes(alolaDex, JS.getp(species, "baseSpecies")))) and (not (JS.includes(alolaDex, JS.getp(species, "name")))))) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+" + JS.string(JS.getp(species, "id")))])))):
+	var species = battle.dex.species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
+	if ((((not (JS.includes(alolaDex, JS.getp(species, "baseSpecies")))) and (not (JS.includes(alolaDex, JS.getp(species, "name")))))) and (not (JS.call_method(battle.ruleTable, "has", [("+" + JS.string(JS.getp(species, "id")))])))):
 		return [(JS.getp(species, "baseSpecies") + " is not in the New Alola Pokédex.")]
 
 static func _galarpokedex_onValidateSet_14(battle, set_ = null, format = null):
 	var galarDex = ["Grookey", "Thwackey", "Rillaboom", "Scorbunny", "Raboot", "Cinderace", "Sobble", "Drizzile", "Inteleon", "Blipbug", "Dottler", "Orbeetle", "Caterpie", "Metapod", "Butterfree", "Grubbin", "Charjabug", "Vikavolt", "Hoothoot", "Noctowl", "Rookidee", "Corvisquire", "Corviknight", "Skwovet", "Greedent", "Pidove", "Tranquill", "Unfezant", "Nickit", "Thievul", "Zigzagoon", "Linoone", "Obstagoon", "Wooloo", "Dubwool", "Lotad", "Lombre", "Ludicolo", "Seedot", "Nuzleaf", "Shiftry", "Chewtle", "Drednaw", "Purrloin", "Liepard", "Yamper", "Boltund", "Bunnelby", "Diggersby", "Minccino", "Cinccino", "Bounsweet", "Steenee", "Tsareena", "Oddish", "Gloom", "Vileplume", "Bellossom", "Budew", "Roselia", "Roserade", "Wingull", "Pelipper", "Joltik", "Galvantula", "Electrike", "Manectric", "Vulpix", "Ninetales", "Growlithe", "Arcanine", "Vanillite", "Vanillish", "Vanilluxe", "Swinub", "Piloswine", "Mamoswine", "Delibird", "Snorunt", "Glalie", "Froslass", "Baltoy", "Claydol", "Mudbray", "Mudsdale", "Dwebble", "Crustle", "Golett", "Golurk", "Munna", "Musharna", "Natu", "Xatu", "Stufful", "Bewear", "Snover", "Abomasnow", "Krabby", "Kingler", "Wooper", "Quagsire", "Corphish", "Crawdaunt", "Nincada", "Ninjask", "Shedinja", "Tyrogue", "Hitmonlee", "Hitmonchan", "Hitmontop", "Pancham", "Pangoro", "Klink", "Klang", "Klinklang", "Combee", "Vespiquen", "Bronzor", "Bronzong", "Ralts", "Kirlia", "Gardevoir", "Gallade", "Drifloon", "Drifblim", "Gossifleur", "Eldegoss", "Cherubi", "Cherrim", "Stunky", "Skuntank", "Tympole", "Palpitoad", "Seismitoad", "Duskull", "Dusclops", "Dusknoir", "Machop", "Machoke", "Machamp", "Gastly", "Haunter", "Gengar", "Magikarp", "Gyarados", "Goldeen", "Seaking", "Remoraid", "Octillery", "Shellder", "Cloyster", "Feebas", "Milotic", "Basculin", "Wishiwashi", "Pyukumuku", "Trubbish", "Garbodor", "Sizzlipede", "Centiskorch", "Rolycoly", "Carkol", "Coalossal", "Diglett", "Dugtrio", "Drilbur", "Excadrill", "Roggenrola", "Boldore", "Gigalith", "Timburr", "Gurdurr", "Conkeldurr", "Woobat", "Swoobat", "Noibat", "Noivern", "Onix", "Steelix", "Arrokuda", "Barraskewda", "Meowth", "Perrserker", "Persian", "Milcery", "Alcremie", "Cutiefly", "Ribombee", "Ferroseed", "Ferrothorn", "Pumpkaboo", "Gourgeist", "Pichu", "Pikachu", "Raichu", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Espeon", "Umbreon", "Leafeon", "Glaceon", "Sylveon", "Applin", "Flapple", "Appletun", "Espurr", "Meowstic", "Swirlix", "Slurpuff", "Spritzee", "Aromatisse", "Dewpider", "Araquanid", "Wynaut", "Wobbuffet", "Farfetch’d", "Sirfetch’d", "Chinchou", "Lanturn", "Croagunk", "Toxicroak", "Scraggy", "Scrafty", "Stunfisk", "Shuckle", "Barboach", "Whiscash", "Shellos", "Gastrodon", "Wimpod", "Golisopod", "Binacle", "Barbaracle", "Corsola", "Cursola", "Impidimp", "Morgrem", "Grimmsnarl", "Hatenna", "Hattrem", "Hatterene", "Salandit", "Salazzle", "Pawniard", "Bisharp", "Throh", "Sawk", "Koffing", "Weezing", "Bonsly", "Sudowoodo", "Cleffa", "Clefairy", "Clefable", "Togepi", "Togetic", "Togekiss", "Munchlax", "Snorlax", "Cottonee", "Whimsicott", "Rhyhorn", "Rhydon", "Rhyperior", "Gothita", "Gothorita", "Gothitelle", "Solosis", "Duosion", "Reuniclus", "Karrablast", "Escavalier", "Shelmet", "Accelgor", "Elgyem", "Beheeyem", "Cubchoo", "Beartic", "Rufflet", "Braviary", "Vullaby", "Mandibuzz", "Skorupi", "Drapion", "Litwick", "Lampent", "Chandelure", "Inkay", "Malamar", "Sneasel", "Weavile", "Sableye", "Mawile", "Maractus", "Sigilyph", "Riolu", "Lucario", "Torkoal", "Mimikyu", "Cufant", "Copperajah", "Qwilfish", "Frillish", "Jellicent", "Mareanie", "Toxapex", "Cramorant", "Toxel", "Toxtricity", "Toxtricity-Low-Key", "Silicobra", "Sandaconda", "Hippopotas", "Hippowdon", "Durant", "Heatmor", "Helioptile", "Heliolisk", "Hawlucha", "Trapinch", "Vibrava", "Flygon", "Axew", "Fraxure", "Haxorus", "Yamask", "Runerigus", "Cofagrigus", "Honedge", "Doublade", "Aegislash", "Ponyta", "Rapidash", "Sinistea", "Polteageist", "Indeedee", "Phantump", "Trevenant", "Morelull", "Shiinotic", "Oranguru", "Passimian", "Morpeko", "Falinks", "Drampa", "Turtonator", "Togedemaru", "Snom", "Frosmoth", "Clobbopus", "Grapploct", "Pincurchin", "Mantyke", "Mantine", "Wailmer", "Wailord", "Bergmite", "Avalugg", "Dhelmise", "Lapras", "Lunatone", "Solrock", "Mime Jr.", "Mr. Mime", "Mr. Rime", "Darumaka", "Darmanitan", "Stonjourner", "Eiscue", "Duraludon", "Rotom", "Ditto", "Dracozolt", "Arctozolt", "Dracovish", "Arctovish", "Charmander", "Charmeleon", "Charizard", "Type: Null", "Silvally", "Larvitar", "Pupitar", "Tyranitar", "Deino", "Zweilous", "Hydreigon", "Goomy", "Sliggoo", "Goodra", "Jangmo-o", "Hakamo-o", "Kommo-o", "Dreepy", "Drakloak", "Dragapult"]
-	var species = JS.getp(battle, "dex").species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
-	if ((((not (JS.includes(galarDex, JS.getp(species, "baseSpecies")))) and (not (JS.includes(galarDex, JS.getp(species, "name")))))) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+" + JS.string(JS.getp(species, "id")))])))):
+	var species = battle.dex.species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
+	if ((((not (JS.includes(galarDex, JS.getp(species, "baseSpecies")))) and (not (JS.includes(galarDex, JS.getp(species, "name")))))) and (not (JS.call_method(battle.ruleTable, "has", [("+" + JS.string(JS.getp(species, "id")))])))):
 		return [(JS.getp(species, "baseSpecies") + " is not in the Galar Pokédex.")]
 
 static func _isleofarmorpokedex_onValidateSet_15(battle, set_ = null, format = null):
 	var ioaDex = ["Slowpoke", "Slowbro", "Slowking", "Buneary", "Lopunny", "Happiny", "Chansey", "Blissey", "Skwovet", "Greedent", "Igglybuff", "Jigglypuff", "Wigglytuff", "Blipbug", "Dottler", "Orbeetle", "Fomantis", "Lurantis", "Applin", "Flapple", "Appletun", "Fletchling", "Fletchinder", "Talonflame", "Shinx", "Luxio", "Luxray", "Klefki", "Pawniard", "Bisharp", "Abra", "Kadabra", "Alakazam", "Ralts", "Kirlia", "Gardevoir", "Gallade", "Krabby", "Kingler", "Tentacool", "Tentacruel", "Magikarp", "Gyarados", "Remoraid", "Octillery", "Mantyke", "Mantine", "Wingull", "Pelipper", "Skorupi", "Drapion", "Dunsparce", "Bouffalant", "Lickitung", "Lickilicky", "Chewtle", "Drednaw", "Wooper", "Quagsire", "Goomy", "Sliggoo", "Goodra", "Druddigon", "Shelmet", "Accelgor", "Karrablast", "Escavalier", "Bulbasaur", "Ivysaur", "Venusaur", "Squirtle", "Wartortle", "Blastoise", "Venipede", "Whirlipede", "Scolipede", "Foongus", "Amoonguss", "Comfey", "Tangela", "Tangrowth", "Croagunk", "Toxicroak", "Pichu", "Pikachu", "Raichu", "Zorua", "Zoroark", "Oranguru", "Passimian", "Corphish", "Crawdaunt", "Cramorant", "Goldeen", "Seaking", "Arrokuda", "Barraskewda", "Staryu", "Starmie", "Kubfu", "Urshifu", "Emolga", "Dedenne", "Morpeko", "Magnemite", "Magneton", "Magnezone", "Inkay", "Malamar", "Wishiwashi", "Carvanha", "Sharpedo", "Lillipup", "Herdier", "Stoutland", "Tauros", "Miltank", "Scyther", "Scizor", "Pinsir", "Heracross", "Dwebble", "Crustle", "Wimpod", "Golisopod", "Pincurchin", "Mareanie", "Toxapex", "Clobbopus", "Grapploct", "Shellder", "Cloyster", "Sandygast", "Palossand", "Drifloon", "Drifblim", "Barboach", "Whiscash", "Azurill", "Marill", "Azumarill", "Poliwag", "Poliwhirl", "Poliwrath", "Politoed", "Psyduck", "Golduck", "Whismur", "Loudred", "Exploud", "Woobat", "Swoobat", "Skarmory", "Roggenrola", "Boldore", "Gigalith", "Rockruff", "Lycanroc", "Salandit", "Salazzle", "Scraggy", "Scrafty", "Mienfoo", "Mienshao", "Jangmo-o", "Hakamo-o", "Kommo-o", "Sandshrew", "Sandslash", "Cubone", "Marowak", "Kangaskhan", "Torkoal", "Silicobra", "Sandaconda", "Sandile", "Krokorok", "Krookodile", "Rufflet", "Braviary", "Vullaby", "Mandibuzz", "Rhyhorn", "Rhydon", "Rhyperior", "Larvesta", "Volcarona", "Chinchou", "Lanturn", "Wailmer", "Wailord", "Frillish", "Jellicent", "Skrelp", "Dragalge", "Clauncher", "Clawitzer", "Horsea", "Seadra", "Kingdra", "Petilil", "Lilligant", "Combee", "Vespiquen", "Exeggcute", "Exeggutor", "Ditto", "Porygon", "Porygon2", "Porygon-Z"]
-	var species = JS.getp(battle, "dex").species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
-	if ((((not (JS.includes(ioaDex, JS.getp(species, "baseSpecies")))) and (not (JS.includes(ioaDex, JS.getp(species, "name")))))) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+" + JS.string(JS.getp(species, "id")))])))):
+	var species = battle.dex.species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
+	if ((((not (JS.includes(ioaDex, JS.getp(species, "baseSpecies")))) and (not (JS.includes(ioaDex, JS.getp(species, "name")))))) and (not (JS.call_method(battle.ruleTable, "has", [("+" + JS.string(JS.getp(species, "id")))])))):
 		return [(JS.getp(species, "baseSpecies") + " is not in the Isle of Armor Pokédex.")]
 
 static func _crowntundrapokedex_onValidateSet_16(battle, set_ = null, format = null):
 	var tundraDex = ["Nidoran-F", "Nidorina", "Nidoqueen", "Nidoran-M", "Nidorino", "Nidoking", "Clefairy", "Clefable", "Zubat", "Golbat", "Ponyta", "Rapidash", "Mr. Mime", "Jynx", "Electabuzz", "Magmar", "Magikarp", "Gyarados", "Lapras", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Omanyte", "Omastar", "Kabuto", "Kabutops", "Aerodactyl", "Snorlax", "Articuno", "Zapdos", "Moltres", "Dratini", "Dragonair", "Dragonite", "Crobat", "Cleffa", "Espeon", "Umbreon", "Shuckle", "Sneasel", "Swinub", "Piloswine", "Delibird", "Smoochum", "Elekid", "Magby", "Larvitar", "Pupitar", "Tyranitar", "Zigzagoon", "Linoone", "Sableye", "Mawile", "Aron", "Lairon", "Aggron", "Swablu", "Altaria", "Barboach", "Whiscash", "Baltoy", "Claydol", "Lileep", "Cradily", "Anorith", "Armaldo", "Feebas", "Milotic", "Absol", "Snorunt", "Glalie", "Spheal", "Sealeo", "Walrein", "Relicanth", "Bagon", "Shelgon", "Salamence", "Beldum", "Metang", "Metagross", "Regirock", "Regice", "Registeel", "Bronzor", "Bronzong", "Mime Jr.", "Spiritomb", "Gible", "Gabite", "Garchomp", "Munchlax", "Riolu", "Lucario", "Snover", "Abomasnow", "Weavile", "Electivire", "Magmortar", "Leafeon", "Glaceon", "Mamoswine", "Froslass", "Audino", "Timburr", "Gurdurr", "Conkeldurr", "Cottonee", "Whimsicott", "Basculin", "Darumaka", "Darmanitan", "Tirtouga", "Carracosta", "Archen", "Archeops", "Gothita", "Gothorita", "Gothitelle", "Solosis", "Duosion", "Reuniclus", "Vanillite", "Vanillish", "Vanilluxe", "Karrablast", "Escavalier", "Joltik", "Galvantula", "Ferroseed", "Ferrothorn", "Litwick", "Lampent", "Chandelure", "Cubchoo", "Beartic", "Cryogonal", "Shelmet", "Accelgor", "Druddigon", "Golett", "Golurk", "Heatmor", "Durant", "Deino", "Zweilous", "Hydreigon", "Cobalion", "Terrakion", "Virizion", "Tyrunt", "Tyrantrum", "Amaura", "Aurorus", "Sylveon", "Carbink", "Phantump", "Trevenant", "Bergmite", "Avalugg", "Noibat", "Noivern", "Dewpider", "Araquanid", "Mimikyu", "Dhelmise", "Skwovet", "Greedent", "Rookidee", "Corvisquire", "Corviknight", "Gossifleur", "Eldegoss", "Wooloo", "Dubwool", "Yamper", "Boltund", "Rolycoly", "Carkol", "Coalossal", "Sizzlipede", "Centiskorch", "Sinistea", "Polteageist", "Hatenna", "Hattrem", "Hatterene", "Impidimp", "Morgrem", "Grimmsnarl", "Obstagoon", "Mr. Rime", "Pincurchin", "Snom", "Frosmoth", "Stonjourner", "Eiscue", "Indeedee", "Morpeko", "Cufant", "Copperajah", "Dreepy", "Drakloak", "Dragapult", "Regieleki", "Regidrago", "Glastrier", "Spectrier"]
-	var species = JS.getp(battle, "dex").species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
+	var species = battle.dex.species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
 	if ((not (JS.includes(tundraDex, JS.getp(species, "baseSpecies")))) and (not (JS.includes(tundraDex, JS.getp(species, "name"))))):
 		return [(JS.getp(species, "baseSpecies") + " is not in the Crown Tundra Pokédex.")]
 
 static func _galarexpansionpokedex_onValidateSet_17(battle, set_ = null, format = null):
 	var galarDex = ["Grookey", "Thwackey", "Rillaboom", "Scorbunny", "Raboot", "Cinderace", "Sobble", "Drizzile", "Inteleon", "Blipbug", "Dottler", "Orbeetle", "Caterpie", "Metapod", "Butterfree", "Grubbin", "Charjabug", "Vikavolt", "Hoothoot", "Noctowl", "Rookidee", "Corvisquire", "Corviknight", "Skwovet", "Greedent", "Pidove", "Tranquill", "Unfezant", "Nickit", "Thievul", "Zigzagoon", "Linoone", "Obstagoon", "Wooloo", "Dubwool", "Lotad", "Lombre", "Ludicolo", "Seedot", "Nuzleaf", "Shiftry", "Chewtle", "Drednaw", "Purrloin", "Liepard", "Yamper", "Boltund", "Bunnelby", "Diggersby", "Minccino", "Cinccino", "Bounsweet", "Steenee", "Tsareena", "Oddish", "Gloom", "Vileplume", "Bellossom", "Budew", "Roselia", "Roserade", "Wingull", "Pelipper", "Joltik", "Galvantula", "Electrike", "Manectric", "Vulpix", "Ninetales", "Growlithe", "Arcanine", "Vanillite", "Vanillish", "Vanilluxe", "Swinub", "Piloswine", "Mamoswine", "Delibird", "Snorunt", "Glalie", "Froslass", "Baltoy", "Claydol", "Mudbray", "Mudsdale", "Dwebble", "Crustle", "Golett", "Golurk", "Munna", "Musharna", "Natu", "Xatu", "Stufful", "Bewear", "Snover", "Abomasnow", "Krabby", "Kingler", "Wooper", "Quagsire", "Corphish", "Crawdaunt", "Nincada", "Ninjask", "Shedinja", "Tyrogue", "Hitmonlee", "Hitmonchan", "Hitmontop", "Pancham", "Pangoro", "Klink", "Klang", "Klinklang", "Combee", "Vespiquen", "Bronzor", "Bronzong", "Ralts", "Kirlia", "Gardevoir", "Gallade", "Drifloon", "Drifblim", "Gossifleur", "Eldegoss", "Cherubi", "Cherrim", "Stunky", "Skuntank", "Tympole", "Palpitoad", "Seismitoad", "Duskull", "Dusclops", "Dusknoir", "Machop", "Machoke", "Machamp", "Gastly", "Haunter", "Gengar", "Magikarp", "Gyarados", "Goldeen", "Seaking", "Remoraid", "Octillery", "Shellder", "Cloyster", "Feebas", "Milotic", "Basculin", "Wishiwashi", "Pyukumuku", "Trubbish", "Garbodor", "Sizzlipede", "Centiskorch", "Rolycoly", "Carkol", "Coalossal", "Diglett", "Dugtrio", "Drilbur", "Excadrill", "Roggenrola", "Boldore", "Gigalith", "Timburr", "Gurdurr", "Conkeldurr", "Woobat", "Swoobat", "Noibat", "Noivern", "Onix", "Steelix", "Arrokuda", "Barraskewda", "Meowth", "Perrserker", "Persian", "Milcery", "Alcremie", "Cutiefly", "Ribombee", "Ferroseed", "Ferrothorn", "Pumpkaboo", "Gourgeist", "Pichu", "Pikachu", "Raichu", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Espeon", "Umbreon", "Leafeon", "Glaceon", "Sylveon", "Applin", "Flapple", "Appletun", "Espurr", "Meowstic", "Swirlix", "Slurpuff", "Spritzee", "Aromatisse", "Dewpider", "Araquanid", "Wynaut", "Wobbuffet", "Farfetch’d", "Sirfetch’d", "Chinchou", "Lanturn", "Croagunk", "Toxicroak", "Scraggy", "Scrafty", "Stunfisk", "Shuckle", "Barboach", "Whiscash", "Shellos", "Gastrodon", "Wimpod", "Golisopod", "Binacle", "Barbaracle", "Corsola", "Cursola", "Impidimp", "Morgrem", "Grimmsnarl", "Hatenna", "Hattrem", "Hatterene", "Salandit", "Salazzle", "Pawniard", "Bisharp", "Throh", "Sawk", "Koffing", "Weezing", "Bonsly", "Sudowoodo", "Cleffa", "Clefairy", "Clefable", "Togepi", "Togetic", "Togekiss", "Munchlax", "Snorlax", "Cottonee", "Whimsicott", "Rhyhorn", "Rhydon", "Rhyperior", "Gothita", "Gothorita", "Gothitelle", "Solosis", "Duosion", "Reuniclus", "Karrablast", "Escavalier", "Shelmet", "Accelgor", "Elgyem", "Beheeyem", "Cubchoo", "Beartic", "Rufflet", "Braviary", "Vullaby", "Mandibuzz", "Skorupi", "Drapion", "Litwick", "Lampent", "Chandelure", "Inkay", "Malamar", "Sneasel", "Weavile", "Sableye", "Mawile", "Maractus", "Sigilyph", "Riolu", "Lucario", "Torkoal", "Mimikyu", "Cufant", "Copperajah", "Qwilfish", "Frillish", "Jellicent", "Mareanie", "Toxapex", "Cramorant", "Toxel", "Toxtricity", "Toxtricity-Low-Key", "Silicobra", "Sandaconda", "Hippopotas", "Hippowdon", "Durant", "Heatmor", "Helioptile", "Heliolisk", "Hawlucha", "Trapinch", "Vibrava", "Flygon", "Axew", "Fraxure", "Haxorus", "Yamask", "Runerigus", "Cofagrigus", "Honedge", "Doublade", "Aegislash", "Ponyta", "Rapidash", "Sinistea", "Polteageist", "Indeedee", "Phantump", "Trevenant", "Morelull", "Shiinotic", "Oranguru", "Passimian", "Morpeko", "Falinks", "Drampa", "Turtonator", "Togedemaru", "Snom", "Frosmoth", "Clobbopus", "Grapploct", "Pincurchin", "Mantyke", "Mantine", "Wailmer", "Wailord", "Bergmite", "Avalugg", "Dhelmise", "Lapras", "Lunatone", "Solrock", "Mime Jr.", "Mr. Mime", "Mr. Rime", "Darumaka", "Darmanitan", "Stonjourner", "Eiscue", "Duraludon", "Rotom", "Ditto", "Dracozolt", "Arctozolt", "Dracovish", "Arctovish", "Charmander", "Charmeleon", "Charizard", "Type: Null", "Silvally", "Larvitar", "Pupitar", "Tyranitar", "Deino", "Zweilous", "Hydreigon", "Goomy", "Sliggoo", "Goodra", "Jangmo-o", "Hakamo-o", "Kommo-o", "Dreepy", "Drakloak", "Dragapult", "Slowpoke", "Slowbro", "Slowking", "Buneary", "Lopunny", "Happiny", "Chansey", "Blissey", "Skwovet", "Greedent", "Igglybuff", "Jigglypuff", "Wigglytuff", "Blipbug", "Dottler", "Fomantis", "Lurantis", "Applin", "Flapple", "Appletun", "Fletchling", "Fletchinder", "Talonflame", "Shinx", "Luxio", "Luxray", "Klefki", "Pawniard", "Bisharp", "Abra", "Kadabra", "Alakazam", "Ralts", "Kirlia", "Gardevoir", "Gallade", "Krabby", "Kingler", "Tentacool", "Tentacruel", "Magikarp", "Gyarados", "Remoraid", "Octillery", "Mantyke", "Mantine", "Wingull", "Pelipper", "Skorupi", "Drapion", "Dunsparce", "Bouffalant", "Lickitung", "Lickilicky", "Chewtle", "Drednaw", "Wooper", "Quagsire", "Goomy", "Sliggoo", "Goodra", "Druddigon", "Shelmet", "Accelgor", "Karrablast", "Escavalier", "Bulbasaur", "Ivysaur", "Venusaur", "Squirtle", "Wartortle", "Blastoise", "Venipede", "Whirlipede", "Scolipede", "Foongus", "Amoonguss", "Comfey", "Tangela", "Tangrowth", "Croagunk", "Toxicroak", "Pichu", "Pikachu", "Raichu", "Zorua", "Zoroark", "Oranguru", "Passimian", "Corphish", "Crawdaunt", "Cramorant", "Goldeen", "Seaking", "Arrokuda", "Barraskewda", "Staryu", "Starmie", "Kubfu", "Urshifu", "Emolga", "Dedenne", "Morpeko", "Magnemite", "Magneton", "Magnezone", "Inkay", "Malamar", "Wishiwashi", "Carvanha", "Sharpedo", "Lillipup", "Herdier", "Stoutland", "Tauros", "Miltank", "Scyther", "Scizor", "Pinsir", "Heracross", "Dwebble", "Crustle", "Wimpod", "Golisopod", "Pincurchin", "Mareanie", "Toxapex", "Clobbopus", "Grapploct", "Shellder", "Cloyster", "Sandygast", "Palossand", "Drifloon", "Drifblim", "Barboach", "Whiscash", "Azurill", "Marill", "Azumarill", "Poliwag", "Poliwhirl", "Poliwrath", "Politoed", "Psyduck", "Golduck", "Whismur", "Loudred", "Exploud", "Woobat", "Swoobat", "Skarmory", "Roggenrola", "Boldore", "Gigalith", "Rockruff", "Lycanroc", "Salandit", "Salazzle", "Scraggy", "Scrafty", "Mienfoo", "Mienshao", "Jangmo-o", "Hakamo-o", "Kommo-o", "Sandshrew", "Sandslash", "Cubone", "Marowak", "Kangaskhan", "Torkoal", "Silicobra", "Sandaconda", "Sandile", "Krokorok", "Krookodile", "Rufflet", "Braviary", "Vullaby", "Mandibuzz", "Rhyhorn", "Rhydon", "Rhyperior", "Larvesta", "Volcarona", "Chinchou", "Lanturn", "Wailmer", "Wailord", "Frillish", "Jellicent", "Skrelp", "Dragalge", "Clauncher", "Clawitzer", "Horsea", "Seadra", "Kingdra", "Petilil", "Lilligant", "Combee", "Vespiquen", "Exeggcute", "Exeggutor", "Ditto", "Porygon", "Porygon2", "Porygon-Z", "Nidoran-F", "Nidorina", "Nidoqueen", "Nidoran-M", "Nidorino", "Nidoking", "Clefairy", "Clefable", "Zubat", "Golbat", "Ponyta", "Rapidash", "Mr. Mime", "Jynx", "Electabuzz", "Magmar", "Magikarp", "Gyarados", "Lapras", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Omanyte", "Omastar", "Kabuto", "Kabutops", "Aerodactyl", "Snorlax", "Articuno", "Zapdos", "Moltres", "Dratini", "Dragonair", "Dragonite", "Crobat", "Cleffa", "Espeon", "Umbreon", "Shuckle", "Sneasel", "Swinub", "Piloswine", "Delibird", "Smoochum", "Elekid", "Magby", "Larvitar", "Pupitar", "Tyranitar", "Zigzagoon", "Linoone", "Sableye", "Mawile", "Aron", "Lairon", "Aggron", "Swablu", "Altaria", "Barboach", "Whiscash", "Baltoy", "Claydol", "Lileep", "Cradily", "Anorith", "Armaldo", "Feebas", "Milotic", "Absol", "Snorunt", "Glalie", "Spheal", "Sealeo", "Walrein", "Relicanth", "Bagon", "Shelgon", "Salamence", "Beldum", "Metang", "Metagross", "Regirock", "Regice", "Registeel", "Bronzor", "Bronzong", "Spiritomb", "Gible", "Gabite", "Garchomp", "Munchlax", "Riolu", "Lucario", "Snover", "Abomasnow", "Weavile", "Electivire", "Magmortar", "Leafeon", "Glaceon", "Mamoswine", "Froslass", "Audino", "Timburr", "Gurdurr", "Conkeldurr", "Cottonee", "Whimsicott", "Basculin", "Darumaka", "Darmanitan", "Tirtouga", "Carracosta", "Archen", "Archeops", "Gothita", "Gothorita", "Gothitelle", "Solosis", "Duosion", "Reuniclus", "Vanillite", "Vanillish", "Vanilluxe", "Karrablast", "Escavalier", "Joltik", "Galvantula", "Ferroseed", "Ferrothorn", "Litwick", "Lampent", "Chandelure", "Cubchoo", "Beartic", "Cryogonal", "Shelmet", "Accelgor", "Druddigon", "Golett", "Golurk", "Heatmor", "Durant", "Deino", "Zweilous", "Hydreigon", "Cobalion", "Terrakion", "Virizion", "Tyrunt", "Tyrantrum", "Amaura", "Aurorus", "Sylveon", "Carbink", "Phantump", "Trevenant", "Bergmite", "Avalugg", "Noibat", "Noivern", "Dewpider", "Araquanid", "Mimikyu", "Dhelmise", "Skwovet", "Greedent", "Rookidee", "Corvisquire", "Corviknight", "Gossifleur", "Eldegoss", "Wooloo", "Dubwool", "Yamper", "Boltund", "Rolycoly", "Carkol", "Coalossal", "Sizzlipede", "Centiskorch", "Sinistea", "Polteageist", "Hatenna", "Hattrem", "Hatterene", "Impidimp", "Morgrem", "Grimmsnarl", "Obstagoon", "Mr. Rime", "Pincurchin", "Snom", "Frosmoth", "Stonjourner", "Eiscue", "Indeedee", "Morpeko", "Cufant", "Copperajah", "Dreepy", "Drakloak", "Dragapult", "Regieleki", "Regidrago", "Glastrier", "Spectrier"]
-	var species = JS.getp(battle, "dex").species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
+	var species = battle.dex.species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
 	if ((not (JS.includes(galarDex, JS.getp(species, "baseSpecies")))) and (not (JS.includes(galarDex, JS.getp(species, "name"))))):
 		return [(JS.getp(species, "baseSpecies") + " is not in the Galar, Isle of Armor, or Crown Tundra Pokédexes.")]
 
 static func _paldeapokedex_onValidateSet_18(battle, set_ = null, format = null):
 	var paldeaDex = ["Sprigatito", "Floragato", "Meowscarada", "Fuecoco", "Crocalor", "Skeledirge", "Quaxly", "Quaxwell", "Quaquaval", "Lechonk", "Oinkologne", "Tarountula", "Spidops", "Nymble", "Lokix", "Hoppip", "Skiploom", "Jumpluff", "Fletchling", "Fletchinder", "Talonflame", "Pawmi", "Pawmo", "Pawmot", "Houndour", "Houndoom", "Yungoos", "Gumshoos", "Skwovet", "Greedent", "Sunkern", "Sunflora", "Kricketot", "Kricketune", "Scatterbug", "Spewpa", "Vivillon", "Combee", "Vespiquen", "Rookidee", "Corvisquire", "Corviknight", "Happiny", "Chansey", "Blissey", "Azurill", "Marill", "Azumarill", "Surskit", "Masquerain", "Buizel", "Floatzel", "Wooper", "Clodsire", "Psyduck", "Golduck", "Chewtle", "Drednaw", "Igglybuff", "Jigglypuff", "Wigglytuff", "Ralts", "Kirlia", "Gardevoir", "Gallade", "Drowzee", "Hypno", "Gastly", "Haunter", "Gengar", "Tandemaus", "Maushold", "Pichu", "Pikachu", "Raichu", "Fidough", "Dachsbun", "Slakoth", "Vigoroth", "Slaking", "Bounsweet", "Steenee", "Tsareena", "Smoliv", "Dolliv", "Arboliva", "Bonsly", "Sudowoodo", "Rockruff", "Lycanroc", "Rolycoly", "Carkol", "Coalossal", "Shinx", "Luxio", "Luxray", "Starly", "Staravia", "Staraptor", "Oricorio", "Mareep", "Flaaffy", "Ampharos", "Petilil", "Lilligant", "Shroomish", "Breloom", "Applin", "Flapple", "Appletun", "Spoink", "Grumpig", "Squawkabilly", "Misdreavus", "Mismagius", "Makuhita", "Hariyama", "Crabrawler", "Crabominable", "Salandit", "Salazzle", "Phanpy", "Donphan", "Cufant", "Copperajah", "Gible", "Gabite", "Garchomp", "Nacli", "Naclstack", "Garganacl", "Wingull", "Pelipper", "Magikarp", "Gyarados", "Arrokuda", "Barraskewda", "Basculin", "Gulpin", "Swalot", "Meowth", "Persian", "Drifloon", "Drifblim", "Flabébé", "Floette", "Florges", "Diglett", "Dugtrio", "Torkoal", "Numel", "Camerupt", "Bronzor", "Bronzong", "Axew", "Fraxure", "Haxorus", "Mankey", "Primeape", "Annihilape", "Meditite", "Medicham", "Riolu", "Lucario", "Charcadet", "Armarouge", "Ceruledge", "Barboach", "Whiscash", "Tadbulb", "Bellibolt", "Goomy", "Sliggoo", "Goodra", "Croagunk", "Toxicroak", "Wattrel", "Kilowattrel", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Espeon", "Umbreon", "Leafeon", "Glaceon", "Sylveon", "Dunsparce", "Dudunsparce", "Deerling", "Sawsbuck", "Girafarig", "Farigiraf", "Grimer", "Muk", "Maschiff", "Mabosstiff", "Toxel", "Toxtricity", "Dedenne", "Pachirisu", "Shroodle", "Grafaiai", "Stantler", "Foongus", "Amoonguss", "Voltorb", "Electrode", "Magnemite", "Magneton", "Magnezone", "Ditto", "Growlithe", "Arcanine", "Teddiursa", "Ursaring", "Zangoose", "Seviper", "Swablu", "Altaria", "Skiddo", "Gogoat", "Tauros", "Litleo", "Pyroar", "Stunky", "Skuntank", "Zorua", "Zoroark", "Sneasel", "Weavile", "Murkrow", "Honchkrow", "Gothita", "Gothorita", "Gothitelle", "Sinistea", "Polteageist", "Mimikyu", "Klefki", "Indeedee", "Bramblin", "Brambleghast", "Toedscool", "Toedscruel", "Tropius", "Fomantis", "Lurantis", "Klawf", "Capsakid", "Scovillain", "Cacnea", "Cacturne", "Rellor", "Rabsca", "Venonat", "Venomoth", "Pineco", "Forretress", "Scyther", "Scizor", "Heracross", "Flittle", "Espathra", "Hippopotas", "Hippowdon", "Sandile", "Krokorok", "Krookodile", "Silicobra", "Sandaconda", "Mudbray", "Mudsdale", "Larvesta", "Volcarona", "Bagon", "Shelgon", "Salamence", "Tinkatink", "Tinkatuff", "Tinkaton", "Hatenna", "Hattrem", "Hatterene", "Impidimp", "Morgrem", "Grimmsnarl", "Wiglett", "Wugtrio", "Bombirdier", "Finizen", "Palafin", "Varoom", "Revavroom", "Cyclizar", "Orthworm", "Sableye", "Shuppet", "Banette", "Falinks", "Hawlucha", "Spiritomb", "Noibat", "Noivern", "Dreepy", "Drakloak", "Dragapult", "Glimmet", "Glimmora", "Rotom", "Greavard", "Houndstone", "Oranguru", "Passimian", "Komala", "Larvitar", "Pupitar", "Tyranitar", "Stonjourner", "Eiscue", "Pincurchin", "Sandygast", "Palossand", "Slowpoke", "Slowbro", "Slowking", "Shellos", "Gastrodon", "Shellder", "Cloyster", "Qwilfish", "Luvdisc", "Finneon", "Lumineon", "Bruxish", "Alomomola", "Skrelp", "Dragalge", "Clauncher", "Clawitzer", "Tynamo", "Eelektrik", "Eelektross", "Mareanie", "Toxapex", "Flamigo", "Dratini", "Dragonair", "Dragonite", "Snom", "Frosmoth", "Snover", "Abomasnow", "Delibird", "Cubchoo", "Beartic", "Snorunt", "Glalie", "Froslass", "Cryogonal", "Cetoddle", "Cetitan", "Bergmite", "Avalugg", "Rufflet", "Braviary", "Pawniard", "Bisharp", "Kingambit", "Deino", "Zweilous", "Hydreigon", "Veluza", "Dondozo", "Tatsugiri", "Great Tusk", "Scream Tail", "Brute Bonnet", "Flutter Mane", "Slither Wing", "Sandy Shocks", "Iron Treads", "Iron Bundle", "Iron Hands", "Iron Jugulis", "Iron Moth", "Iron Thorns", "Frigibax", "Arctibax", "Baxcalibur", "Gimmighoul", "Gholdengo", "Wo-Chien", "Chien-Pao", "Ting-Lu", "Chi-Yu", "Roaring Moon", "Iron Valiant", "Koraidon", "Miraidon"]
-	var species = JS.getp(battle, "dex").species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
-	if ((((not (JS.includes(paldeaDex, JS.getp(species, "baseSpecies")))) and (not (JS.includes(paldeaDex, JS.getp(species, "name")))))) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+" + JS.string(JS.getp(species, "id")))])))):
+	var species = battle.dex.species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
+	if ((((not (JS.includes(paldeaDex, JS.getp(species, "baseSpecies")))) and (not (JS.includes(paldeaDex, JS.getp(species, "name")))))) and (not (JS.call_method(battle.ruleTable, "has", [("+" + JS.string(JS.getp(species, "id")))])))):
 		return [(JS.getp(species, "baseSpecies") + " is not in the Paldea Pokédex.")]
 
 static func _kitakamipokedex_onValidateSet_19(battle, set_ = null, format = null):
 	var kitakamiDex = ["Spinarak", "Ariados", "Yanma", "Yanmega", "Wooper", "Quagsire", "Poochyena", "Mightyena", "Volbeat", "Illumise", "Corphish", "Crawdaunt", "Sewaddle", "Swadloon", "Leavanny", "Cutiefly", "Ribombee", "Ekans", "Arbok", "Pichu", "Pikachu", "Raichu", "Bellsprout", "Weepinbell", "Victreebel", "Sentret", "Furret", "Starly", "Staravia", "Staraptor", "Fomantis", "Lurantis", "Applin", "Flapple", "Appletun", "Dipplin", "Vulpix", "Ninetales", "Poliwag", "Poliwhirl", "Poliwrath", "Politoed", "Magikarp", "Gyarados", "Hoothoot", "Noctowl", "Aipom", "Ambipom", "Heracross", "Swinub", "Piloswine", "Mamoswine", "Stantler", "Seedot", "Nuzleaf", "Shiftry", "Ralts", "Kirlia", "Gardevoir", "Gallade", "Kricketot", "Kricketune", "Pachirisu", "Riolu", "Lucario", "Petilil", "Lilligant", "Phantump", "Trevenant", "Rockruff", "Lycanroc", "Skwovet", "Greedent", "Toedscool", "Toedscruel", "Poltchageist", "Sinistcha", "Growlithe", "Arcanine", "Geodude", "Graveler", "Golem", "Bonsly", "Sudowoodo", "Timburr", "Gurdurr", "Conkeldurr", "Noibat", "Noivern", "Arrokuda", "Barraskewda", "Hatenna", "Hattrem", "Hatterene", "Morpeko", "Orthworm", "Tandemaus", "Maushold", "Mankey", "Primeape", "Annihilape", "Munchlax", "Snorlax", "Lotad", "Lombre", "Ludicolo", "Nosepass", "Probopass", "Shinx", "Luxio", "Luxray", "Grubbin", "Charjabug", "Vikavolt", "Oricorio", "Sandshrew", "Sandslash", "Gastly", "Haunter", "Gengar", "Gligar", "Gliscor", "Houndour", "Houndoom", "Spoink", "Grumpig", "Vullaby", "Mandibuzz", "Mudbray", "Mudsdale", "Jangmo-o", "Hakamo-o", "Kommo-o", "Bombirdier", "Koffing", "Weezing", "Mienfoo", "Mienshao", "Duskull", "Dusclops", "Dusknoir", "Chingling", "Chimecho", "Slugma", "Magcargo", "Litwick", "Lampent", "Chandelure", "Surskit", "Masquerain", "Cleffa", "Clefairy", "Clefable", "Bronzor", "Bronzong", "Glimmet", "Glimmora", "Feebas", "Milotic", "Dunsparce", "Dudunsparce", "Barboach", "Whiscash", "Gible", "Gabite", "Garchomp", "Carbink", "Salandit", "Salazzle", "Sneasel", "Weavile", "Snorunt", "Glalie", "Froslass", "Tynamo", "Eelektrik", "Eelektross", "Goomy", "Sliggoo", "Goodra", "Ducklett", "Swanna", "Chewtle", "Drednaw", "Cramorant", "Pawniard", "Bisharp", "Kingambit", "Mimikyu", "Impidimp", "Morgrem", "Grimmsnarl", "Indeedee", "Basculin", "Basculegion", "Ursaluna", "Okidogi", "Munkidori", "Fezandipiti", "Ogerpon"]
-	var species = JS.getp(battle, "dex").species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
-	if ((((not (JS.includes(kitakamiDex, JS.getp(species, "baseSpecies")))) and (not (JS.includes(kitakamiDex, JS.getp(species, "name")))))) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+" + JS.string(JS.getp(species, "id")))])))):
+	var species = battle.dex.species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
+	if ((((not (JS.includes(kitakamiDex, JS.getp(species, "baseSpecies")))) and (not (JS.includes(kitakamiDex, JS.getp(species, "name")))))) and (not (JS.call_method(battle.ruleTable, "has", [("+" + JS.string(JS.getp(species, "id")))])))):
 		return [(JS.getp(species, "baseSpecies") + " is not in the Kitakami Pokédex.")]
 
 static func _blueberrypokedex_onValidateSet_20(battle, set_ = null, format = null):
 	var blueberryDex = ["Doduo", "Dodrio", "Exeggcute", "Exeggutor", "Rhyhorn", "Rhydon", "Rhyperior", "Venonat", "Venomoth", "Elekid", "Electabuzz", "Electivire", "Magby", "Magmar", "Magmortar", "Happiny", "Chansey", "Blissey", "Scyther", "Scizor", "Kleavor", "Tauros", "Blitzle", "Zebstrika", "Girafarig", "Farigiraf", "Sandile", "Krokorok", "Krookodile", "Rellor", "Rabsca", "Rufflet", "Braviary", "Vullaby", "Mandibuzz", "Litleo", "Pyroar", "Deerling", "Sawsbuck", "Smeargle", "Rotom", "Milcery", "Alcremie", "Trapinch", "Vibrava", "Flygon", "Pikipek", "Trumbeak", "Toucannon", "Tentacool", "Tentacruel", "Horsea", "Seadra", "Kingdra", "Bruxish", "Cottonee", "Whimsicott", "Comfey", "Slakoth", "Vigoroth", "Slaking", "Oddish", "Gloom", "Vileplume", "Bellossom", "Diglett", "Dugtrio", "Grimer", "Muk", "Zangoose", "Seviper", "Crabrawler", "Crabominable", "Oricorio", "Slowpoke", "Slowbro", "Slowking", "Chinchou", "Lanturn", "Inkay", "Malamar", "Luvdisc", "Finneon", "Lumineon", "Alomomola", "Torkoal", "Fletchling", "Fletchinder", "Talonflame", "Dewpider", "Araquanid", "Tyrogue", "Hitmonlee", "Hitmonchan", "Hitmontop", "Geodude", "Graveler", "Golem", "Drilbur", "Excadrill", "Gothita", "Gothorita", "Gothitelle", "Espurr", "Meowstic", "Minior", "Cranidos", "Rampardos", "Shieldon", "Bastiodon", "Minccino", "Cinccino", "Skarmory", "Swablu", "Altaria", "Magnemite", "Magneton", "Magnezone", "Plusle", "Minun", "Scraggy", "Scrafty", "Golett", "Golurk", "Numel", "Camerupt", "Sinistea", "Polteageist", "Porygon", "Porygon2", "Porygon-Z", "Joltik", "Galvantula", "Tynamo", "Eelektrik", "Eelektross", "Beldum", "Metang", "Metagross", "Axew", "Fraxure", "Haxorus", "Seel", "Dewgong", "Lapras", "Qwilfish", "Overqwil", "Solosis", "Duosion", "Reuniclus", "Snubbull", "Granbull", "Cubchoo", "Beartic", "Sandshrew", "Sandslash", "Vulpix", "Ninetales", "Snover", "Abomasnow", "Duraludon", "Archaludon", "Hydrapple", "Bulbasaur", "Ivysaur", "Venusaur", "Charmander", "Charmeleon", "Charizard", "Squirtle", "Wartortle", "Blastoise", "Chikorita", "Bayleef", "Meganium", "Cyndaquil", "Quilava", "Typhlosion", "Totodile", "Croconaw", "Feraligatr", "Treecko", "Grovyle", "Sceptile", "Torchic", "Combusken", "Blaziken", "Mudkip", "Marshtomp", "Swampert", "Turtwig", "Grotle", "Torterra", "Chimchar", "Monferno", "Infernape", "Piplup", "Prinplup", "Empoleon", "Snivy", "Servine", "Serperior", "Tepig", "Pignite", "Emboar", "Oshawott", "Dewott", "Samurott", "Chespin", "Quilladin", "Chesnaught", "Fennekin", "Braixen", "Delphox", "Froakie", "Frogadier", "Greninja", "Rowlet", "Dartrix", "Decidueye", "Litten", "Torracat", "Incineroar", "Popplio", "Brionne", "Primarina", "Grookey", "Thwackey", "Rillaboom", "Scorbunny", "Raboot", "Cinderace", "Sobble", "Drizzile", "Inteleon", "Gouging Fire", "Raging Bolt", "Iron Crown", "Iron Boulder", "Terapagos", "Walking Wake", "Iron Leaves"]
-	var species = JS.getp(battle, "dex").species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
-	if ((((not (JS.includes(blueberryDex, JS.getp(species, "baseSpecies")))) and (not (JS.includes(blueberryDex, JS.getp(species, "name")))))) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+" + JS.string(JS.getp(species, "id")))])))):
+	var species = battle.dex.species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
+	if ((((not (JS.includes(blueberryDex, JS.getp(species, "baseSpecies")))) and (not (JS.includes(blueberryDex, JS.getp(species, "name")))))) and (not (JS.call_method(battle.ruleTable, "has", [("+" + JS.string(JS.getp(species, "id")))])))):
 		return [(JS.getp(species, "baseSpecies") + " is not in the Blueberry Pokédex.")]
 
 static func _potd_onBegin_21(battle):
@@ -392,9 +392,9 @@ static func _forcemonotype_onValidateRule_22(battle, value = null):
 	return JS.getp(type, "name")
 
 static func _forcemonotype_onValidateSet_23(battle, set_ = null):
-	var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-	var type = JS.getp(battle, "dex").types.get_(JS.getp(battle, "ruleTable").valueRules.get_("forcemonotype"))
-	if not (JS.includes(JS.map(JS.getp(species, "types"), JS.getp(battle, "toID")), JS.getp(type, "id"))):
+	var species = battle.dex.species.get_(JS.getp(set_, "species"))
+	var type = battle.dex.types.get_(battle.ruleTable.valueRules.get_("forcemonotype"))
+	if not (JS.includes(JS.map(JS.getp(species, "types"), battle.toID), JS.getp(type, "id"))):
 		return [(JS.getp(set_, "species") + " must have " + JS.getp(type, "name") + " type.")]
 
 static func _forcemonocolor_onValidateRule_24(battle, value = null):
@@ -404,12 +404,12 @@ static func _forcemonocolor_onValidateRule_24(battle, value = null):
 		return null
 
 static func _forcemonocolor_onValidateSet_25(battle, set_ = null):
-	var color = JS.call_method(battle, "toID", [JS.getp(battle, "ruleTable").valueRules.get_("forcemonocolor")])
-	var dex = JS.getp(battle, "dex")
+	var color = JS.call_fn(battle.toID, battle, [battle.ruleTable.valueRules.get_("forcemonocolor")])
+	var dex = battle.dex
 	if (JS.to_num(dex.gen) < 5):
 		dex = dex.forGen(5)
 	var species = dex.species.get_(JS.getp(set_, "species"))
-	if (not JS.seq(JS.call_method(battle, "toID", [JS.getp(species, "color")]), color)):
+	if (not JS.seq(JS.call_fn(battle.toID, battle, [JS.getp(species, "color")]), color)):
 		return [(JS.getp(set_, "species") + " must be the color " + JS.string(color) + ".")]
 
 static func _forceteratype_onValidateRule_26(battle, value = null):
@@ -425,8 +425,8 @@ static func _forceteratype_onValidateRule_26(battle, value = null):
 		return null
 
 static func _forceteratype_onValidateSet_27(battle, set_ = null):
-	var type = JS.getp(battle, "dex").types.get_(JS.getp(battle, "ruleTable").valueRules.get_("forceteratype"))
-	if (not JS.seq(JS.call_method(battle, "toID", [JS.getp(set_, "teraType")]), JS.getp(type, "id"))):
+	var type = battle.dex.types.get_(battle.ruleTable.valueRules.get_("forceteratype"))
+	if (not JS.seq(JS.call_fn(battle.toID, battle, [JS.getp(set_, "teraType")]), JS.getp(type, "id"))):
 		return [(JS.getp(set_, "species") + " must have its Tera Type set to " + JS.getp(type, "name") + ".")]
 
 static func _forceselect_onValidateRule_28(battle, value = null):
@@ -438,7 +438,7 @@ static func _forceselect_onValidateRule_28(battle, value = null):
 		return null
 
 static func _forceselect_onValidateTeam_29(battle, team = null):
-	var species = JS.getp(battle, "dex").species.get_(JS.getp(battle, "ruleTable").valueRules.get_("forceselect"))
+	var species = battle.dex.species.get_(battle.ruleTable.valueRules.get_("forceselect"))
 	var _f1 = func(set_ = null):
 		return JS.seq(JS.getp(set_, "species"), JS.getp(species, "name"))
 	if not (JS.some(team, _f1)):
@@ -484,7 +484,7 @@ static func _evlimits_onValidateRule_31(battle, value = null):
 	return JS.join(JS.map(slashedParts, _f2), " / ")
 
 static func _evlimits_onValidateSet_32(battle, set_ = null):
-	var limits = JS.getp(battle, "ruleTable").valueRules.get_("evlimits")
+	var limits = battle.ruleTable.valueRules.get_("evlimits")
 	var problems = []
 	var _it1 = JS.split(limits, " / ")
 	var _i2 = 0
@@ -501,7 +501,7 @@ static func _evlimits_onValidateSet_32(battle, set_ = null):
 		var high = JS.getp(_t5, 1)
 		var ev = JS.getp(JS.getp(set_, "evs"), statid)
 		if (((ev < low)) or ((ev > high))):
-			problems.append(((JS.getp(set_, "name") if (JS.getp(set_, "name")) else JS.getp(set_, "species")) + "'s " + JS.getp(JS.getp(battle, "dex").stats.names, statid) + " EV (" + JS.string(ev) + ") must be " + JS.string(low) + "-" + JS.string(high)))
+			problems.append(((JS.getp(set_, "name") if (JS.getp(set_, "name")) else JS.getp(set_, "species")) + "'s " + JS.getp(battle.dex.stats.names, statid) + " EV (" + JS.string(ev) + ") must be " + JS.string(low) + "-" + JS.string(high)))
 	return problems
 
 static func _teampreview_onBegin_33(battle):
@@ -542,8 +542,8 @@ static func _teratypepreview_onValidateRule_35(battle):
 		return null
 
 static func _littlecup_onValidateSet_36(battle, set_ = null):
-	var species = JS.getp(battle, "dex").species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
-	if ((JS.getp(species, "prevo")) and ((JS.to_num(JS.getp(JS.getp(battle, "dex").species.get_(JS.getp(species, "prevo")), "gen")) <= JS.to_num(JS.getp(battle, "gen"))))):
+	var species = battle.dex.species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
+	if ((JS.getp(species, "prevo")) and ((JS.to_num(JS.getp(battle.dex.species.get_(JS.getp(species, "prevo")), "gen")) <= JS.to_num(battle.gen)))):
 		return [(JS.getp(set_, "species") + " isn't the first in its evolution family.")]
 	if not (JS.getp(species, "nfe")):
 		return [(JS.getp(set_, "species") + " doesn't have an evolution family.")]
@@ -561,7 +561,7 @@ static func _speciesclause_onValidateTeam_39(battle, team = null, format = null)
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
 		if speciesTable.has(JS.getp(species, "num")):
 			return ["You are limited to one of each Pokemon by Species Clause.", ("(You have more than one " + JS.getp(species, "baseSpecies") + ")")]
 		speciesTable.add(JS.getp(species, "num"))
@@ -575,7 +575,7 @@ static func _nicknameclause_onValidateTeam_40(battle, team = null, format = null
 		_i2 += 1
 		var name_ = JS.getp(set_, "name")
 		if name_:
-			if JS.seq(name_, JS.getp(JS.getp(battle, "dex").species.get_(JS.getp(set_, "species")), "baseSpecies")):
+			if JS.seq(name_, JS.getp(battle.dex.species.get_(JS.getp(set_, "species")), "baseSpecies")):
 				continue
 			if nameTable.has(name_):
 				return ["Your Pokemon must have different nicknames.", ("(You have more than one " + name_ + ")")]
@@ -597,17 +597,17 @@ static func _itemclause_onValidateRule_43(battle, value = null):
 	return value
 
 static func _itemclause_onValidateTeam_44(battle, team = null):
-	var itemTable = JS.getp(battle, "dex").Multiset.new()
+	var itemTable = battle.dex.Multiset.new()
 	var _it1 = team
 	var _i2 = 0
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var item = JS.call_method(battle, "toID", [JS.getp(set_, "item")])
+		var item = JS.call_fn(battle.toID, battle, [JS.getp(set_, "item")])
 		if not (JS.truthy(item)):
 			continue
 		JS.call_method(itemTable, "add", [item])
-	var _t3 = JS.getp(battle, "ruleTable").valueRules.get_("itemclause")
+	var _t3 = battle.ruleTable.valueRules.get_("itemclause")
 	var itemLimit = JS.to_num((_t3 if (_t3) else 1))
 	var _it4 = JS.iter(itemTable)
 	var _i5 = 0
@@ -618,7 +618,7 @@ static func _itemclause_onValidateTeam_44(battle, team = null):
 		_i5 += 1
 		if (num <= itemLimit):
 			continue
-		return [("You are limited to " + JS.string(itemLimit) + " of each item by Item Clause."), ("(You have more than " + JS.string(itemLimit) + " " + JS.getp(JS.getp(battle, "dex").items.get_(itemid), "name") + ")")]
+		return [("You are limited to " + JS.string(itemLimit) + " of each item by Item Clause."), ("(You have more than " + JS.string(itemLimit) + " " + JS.getp(battle.dex.items.get_(itemid), "name") + ")")]
 
 static func _abilityclause_onBegin_45(battle):
 	var num = battle.ruleTable.valueRules.get_("abilityclause")
@@ -631,23 +631,23 @@ static func _abilityclause_onValidateRule_46(battle, value = null):
 		return null
 
 static func _abilityclause_onValidateTeam_47(battle, team = null):
-	if JS.seq(JS.getp(JS.getp(battle, "format"), "id"), "gen8multibility"):
+	if JS.seq(JS.getp(battle.format, "id"), "gen8multibility"):
 		return null
-	var abilityTable = JS.getp(battle, "dex").Multiset.new()
+	var abilityTable = battle.dex.Multiset.new()
 	var base = {"airlock": "cloudnine", "armortail": "queenlymajesty", "battlearmor": "shellarmor", "clearbody": "whitesmoke", "dazzling": "queenlymajesty", "emergencyexit": "wimpout", "filter": "solidrock", "gooey": "tanglinghair", "insomnia": "vitalspirit", "ironbarbs": "roughskin", "keeneye": "illuminate", "libero": "protean", "minus": "plus", "moxie": "chillingneigh", "powerofalchemy": "receiver", "propellertail": "stalwart", "teravolt": "moldbreaker", "turboblaze": "moldbreaker"}
-	var num = JS.parse_int(JS.getp(battle, "ruleTable").valueRules.get_("abilityclause"))
+	var num = JS.parse_int(battle.ruleTable.valueRules.get_("abilityclause"))
 	var _it1 = team
 	var _i2 = 0
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var ability = JS.call_method(battle, "toID", [JS.getp(set_, "ability")])
+		var ability = JS.call_fn(battle.toID, battle, [JS.getp(set_, "ability")])
 		if not (JS.truthy(ability)):
 			continue
 		if JS.has_key(base, ability):
 			ability = JS.getp(base, ability)
 		if (JS.call_method(abilityTable, "get", [ability]) >= num):
-			return [("You are limited to " + JS.string(num) + " of each ability by Ability Clause."), ("(You have more than " + JS.string(num) + " " + JS.getp(JS.getp(battle, "dex").abilities.get_(ability), "name") + " variant" + ("" if JS.seq(num, 1) else "s") + ")")]
+			return [("You are limited to " + JS.string(num) + " of each ability by Ability Clause."), ("(You have more than " + JS.string(num) + " " + JS.getp(battle.dex.abilities.get_(ability), "name") + " variant" + ("" if JS.seq(num, 1) else "s") + ")")]
 		JS.call_method(abilityTable, "add", [ability])
 
 static func _ohkoclause_onBegin_48(battle):
@@ -680,12 +680,12 @@ static func _accuracytrapclause_onValidateSet_54(battle, set_ = null, format = n
 		return (null if JS.nullish(JS.getp(move, "secondaries")) else JS.call_method(JS.getp(move, "secondaries"), "some", [_f3]))
 	var _f5 = func(x_2 = null):
 		return JS.getp(x_2, "id")
-	var accuracy = JS.map(JS.filter(JS.getp(battle, "dex").moves.all(), _f4), _f5)
+	var accuracy = JS.map(JS.filter(battle.dex.moves.all(), _f4), _f5)
 	var _f6 = func(x_3 = null):
 		return JS.includes(accuracy, x_3)
 	var _f7 = func(x_4 = null):
 		return JS.includes(trapping, x_4)
-	if ((JS.some(JS.map(JS.getp(set_, "moves"), JS.getp(battle, "toID")), _f6)) and (((JS.includes(trapping, JS.call_method(battle, "toID", [JS.getp(set_, "ability")]))) or (JS.some(JS.map(JS.getp(set_, "moves"), JS.getp(battle, "toID")), _f7))))):
+	if ((JS.some(JS.map(JS.getp(set_, "moves"), battle.toID), _f6)) and (((JS.includes(trapping, JS.call_fn(battle.toID, battle, [JS.getp(set_, "ability")]))) or (JS.some(JS.map(JS.getp(set_, "moves"), battle.toID), _f7))))):
 		return [(JS.getp(set_, "species") + " has the combination of a trapping move/ability and a guaranteed accuracy-lowering move, which is banned.")]
 
 static func _sleepmovesclause_onBegin_55(battle):
@@ -699,7 +699,7 @@ static func _gravitysleepclause_onValidateTeam_56(battle, team = null):
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
 		if (((JS.getp(species, "name") == "Orbeetle")) and (JS.getp(set_, "gigantamax"))):
 			hasOrbeetle = true
 		if ((not (hasOrbeetle)) and ((JS.getp(species, "name") == "Orbeetle-Gmax"))):
@@ -709,7 +709,7 @@ static func _gravitysleepclause_onValidateTeam_56(battle, team = null):
 		while _i4 < _it3.size():
 			var moveid = _it3[_i4]
 			_i4 += 1
-			var move = JS.getp(battle, "dex").moves.get_(moveid)
+			var move = battle.dex.moves.get_(moveid)
 			var hasMissChanceOrNeverMisses = ((JS.seq(JS.getp(move, "accuracy"), true)) or ((JS.to_num(JS.getp(move, "accuracy")) < 100)))
 			if ((JS.seq(JS.getp(move, "status"), "slp")) and (hasMissChanceOrNeverMisses)):
 				hasSleepMove = true
@@ -728,8 +728,8 @@ static func _batonpassclause_onBegin_59(battle):
 static func _batonpassclause_onValidateSet_60(battle, set_ = null, format = null, setHas = null):
 	if not (JS.has_key(setHas, "move:batonpass")):
 		return null
-	var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
-	var ability = JS.call_method(battle, "toID", [JS.getp(set_, "ability")])
+	var item = battle.dex.items.get_(JS.getp(set_, "item"))
+	var ability = JS.call_fn(battle.toID, battle, [JS.getp(set_, "ability")])
 	var speedBoosted = false
 	var nonSpeedBoosted = false
 	var _it1 = JS.getp(set_, "moves")
@@ -737,7 +737,7 @@ static func _batonpassclause_onValidateSet_60(battle, set_ = null, format = null
 	while _i2 < _it1.size():
 		var moveId = _it1[_i2]
 		_i2 += 1
-		var move = JS.getp(battle, "dex").moves.get_(moveId)
+		var move = battle.dex.moves.get_(moveId)
 		if ((JS.seq(JS.getp(move, "id"), "flamecharge")) or (((JS.truthy((null if JS.nullish(JS.getp(move, "boosts")) else JS.getp(JS.getp(move, "boosts"), "spe")))) and ((JS.to_num(JS.getp(JS.getp(move, "boosts"), "spe")) > 0))))):
 			speedBoosted = true
 		var nonSpeedBoostedMoves = ["acupressure", "bellydrum", "chargebeam", "curse", "diamondstorm", "fellstinger", "fierydance", "flowershield", "poweruppunch", "rage", "rototiller", "skullbash", "stockpile"]
@@ -784,14 +784,14 @@ static func _oneboostpasserclause_onValidateTeam_63(battle, team = null):
 		if not (JS.includes(JS.getp(set_, "moves"), "Baton Pass")):
 			continue
 		var passableBoosts = 0
-		var item = JS.call_method(battle, "toID", [JS.getp(set_, "item")])
-		var ability = JS.call_method(battle, "toID", [JS.getp(set_, "ability")])
+		var item = JS.call_fn(battle.toID, battle, [JS.getp(set_, "item")])
+		var ability = JS.call_fn(battle.toID, battle, [JS.getp(set_, "ability")])
 		var _it3 = JS.getp(set_, "moves")
 		var _i4 = 0
 		while _i4 < _it3.size():
 			var move = _it3[_i4]
 			_i4 += 1
-			if JS.includes(boostingEffects, JS.call_method(battle, "toID", [move])):
+			if JS.includes(boostingEffects, JS.call_fn(battle.toID, battle, [move])):
 				passableBoosts = passableBoosts + 1
 		if JS.includes(boostingEffects, item):
 			passableBoosts = passableBoosts + 1
@@ -814,12 +814,12 @@ static func _batonpassstatclause_onValidateTeam_65(battle, team = null):
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var moves = JS.map(JS.getp(set_, "moves"), JS.getp(battle, "toID"))
+		var moves = JS.map(JS.getp(set_, "moves"), battle.toID)
 		if not (JS.includes(moves, "batonpass")):
 			continue
 		var passableBoosts = false
-		var item = JS.call_method(battle, "toID", [JS.getp(set_, "item")])
-		var ability = JS.call_method(battle, "toID", [JS.getp(set_, "ability")])
+		var item = JS.call_fn(battle.toID, battle, [JS.getp(set_, "item")])
+		var ability = JS.call_fn(battle.toID, battle, [JS.getp(set_, "ability")])
 		var _f3 = func(m = null):
 			return JS.includes(boostingEffects, m)
 		if ((((JS.some(moves, _f3)) or (JS.includes(boostingEffects, item)))) or (JS.includes(boostingEffects, ability))):
@@ -837,12 +837,12 @@ static func _speedpassclause_onValidateTeam_67(battle, team = null):
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var moves = JS.map(JS.getp(set_, "moves"), JS.getp(battle, "toID"))
+		var moves = JS.map(JS.getp(set_, "moves"), battle.toID)
 		if not (JS.includes(moves, "batonpass")):
 			continue
 		var passableBoosts = false
-		var item = JS.call_method(battle, "toID", [JS.getp(set_, "item")])
-		var ability = JS.call_method(battle, "toID", [JS.getp(set_, "ability")])
+		var item = JS.call_fn(battle.toID, battle, [JS.getp(set_, "item")])
+		var ability = JS.call_fn(battle.toID, battle, [JS.getp(set_, "ability")])
 		var _f3 = func(m = null):
 			return JS.includes(boostingEffects, m)
 		if ((((JS.some(moves, _f3)) or (JS.includes(boostingEffects, item)))) or (JS.includes(boostingEffects, ability))):
@@ -857,10 +857,10 @@ static func _batonpasstrapclause_onValidateTeam_68(battle, team = null, format =
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		if not (JS.includes(JS.map(JS.getp(set_, "moves"), JS.getp(battle, "toID")), "batonpass")):
+		if not (JS.includes(JS.map(JS.getp(set_, "moves"), battle.toID), "batonpass")):
 			continue
 		var _f3 = func(move = null):
-			return JS.includes(trappingMoves, JS.call_method(battle, "toID", [move]))
+			return JS.includes(trappingMoves, JS.call_fn(battle.toID, battle, [move]))
 		if not (JS.some(JS.getp(set_, "moves"), _f3)):
 			continue
 		var name_ = ((JS.getp(set_, "name") + " (" + JS.getp(set_, "species") + ")") if JS.getp(set_, "name") else JS.getp(set_, "species"))
@@ -870,23 +870,23 @@ static func _batonpassstattrapclause_onBegin_69(battle):
 	battle.add("rule", "Baton Pass Stat Trap Clause: No Baton Passer may have a way to boost stats or trap Pokemon")
 
 static func _batonpassstattrapclause_onValidateTeam_70(battle, team = null):
-	var statBoostOrTrapping = JS.map(["Acid Armor", "Acupressure", "Agility", "Amnesia", "Ancient Power", "Assist", "Barrier", "Belly Drum", "Block", "Bulk Up", "Calm Mind", "Charge", "Charge Beam", "Cosmic Power", "Curse", "Defend Order", "Defense Curl", "Dragon Dance", "Growth", "Guard Swap", "Harden", "Heart Swap", "Howl", "Iron Defense", "Ingrain", "Mean Look", "Meteor Mash", "Meditate", "Metal Claw", "Nasty Plot", "Ominous Wind", "Power Trick", "Psych Up", "Rage", "Recycle", "Rock Polish", "Sharpen", "Silver Wind", "Skull Bash", "Spider Web", "Steel Wing", "Stockpile", "Swords Dance", "Tail Glow", "Withdraw", "Speed Boost", "Apicot Berry", "Ganlon Berry", "Liechi Berry", "Petaya Berry", "Salac Berry", "Starf Berry", "Kee Berry", "Maranga Berry", "Weakness Policy", "Blunder Policy", "Luminiscent Moss", "Snowball", "Throat Spray", "Mirror Herb", "Adrenaline Orb"], JS.getp(battle, "toID"))
+	var statBoostOrTrapping = JS.map(["Acid Armor", "Acupressure", "Agility", "Amnesia", "Ancient Power", "Assist", "Barrier", "Belly Drum", "Block", "Bulk Up", "Calm Mind", "Charge", "Charge Beam", "Cosmic Power", "Curse", "Defend Order", "Defense Curl", "Dragon Dance", "Growth", "Guard Swap", "Harden", "Heart Swap", "Howl", "Iron Defense", "Ingrain", "Mean Look", "Meteor Mash", "Meditate", "Metal Claw", "Nasty Plot", "Ominous Wind", "Power Trick", "Psych Up", "Rage", "Recycle", "Rock Polish", "Sharpen", "Silver Wind", "Skull Bash", "Spider Web", "Steel Wing", "Stockpile", "Swords Dance", "Tail Glow", "Withdraw", "Speed Boost", "Apicot Berry", "Ganlon Berry", "Liechi Berry", "Petaya Berry", "Salac Berry", "Starf Berry", "Kee Berry", "Maranga Berry", "Weakness Policy", "Blunder Policy", "Luminiscent Moss", "Snowball", "Throat Spray", "Mirror Herb", "Adrenaline Orb"], battle.toID)
 	var _it1 = team
 	var _i2 = 0
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		if not (JS.includes(JS.map(JS.getp(set_, "moves"), JS.getp(battle, "toID")), "batonpass")):
+		if not (JS.includes(JS.map(JS.getp(set_, "moves"), battle.toID), "batonpass")):
 			continue
 		var passableBoosts = false
-		var item = JS.call_method(battle, "toID", [JS.getp(set_, "item")])
-		var ability = JS.call_method(battle, "toID", [JS.getp(set_, "ability")])
+		var item = JS.call_fn(battle.toID, battle, [JS.getp(set_, "item")])
+		var ability = JS.call_fn(battle.toID, battle, [JS.getp(set_, "ability")])
 		var _it3 = JS.getp(set_, "moves")
 		var _i4 = 0
 		while _i4 < _it3.size():
 			var move = _it3[_i4]
 			_i4 += 1
-			if JS.includes(statBoostOrTrapping, JS.call_method(battle, "toID", [move])):
+			if JS.includes(statBoostOrTrapping, JS.call_fn(battle.toID, battle, [move])):
 				passableBoosts = true
 		if JS.includes(statBoostOrTrapping, item):
 			passableBoosts = true
@@ -899,7 +899,7 @@ static func _cfzclause_onBegin_71(battle):
 	battle.add("rule", "CFZ Clause: Crystal-free Z-Moves are banned")
 
 static func _zmoveclause_onValidateSet_72(battle, set_ = null):
-	var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
+	var item = battle.dex.items.get_(JS.getp(set_, "item"))
 	if JS.getp(item, "zMove"):
 		return [((JS.getp(set_, "name") if (JS.getp(set_, "name")) else JS.getp(set_, "species")) + "'s item " + JS.getp(item, "name") + " is banned by Z-Move Clause.")]
 
@@ -907,7 +907,7 @@ static func _zmoveclause_onBegin_73(battle):
 	battle.add("rule", "Z-Move Clause: Z-Moves are banned")
 
 static func _notfullyevolved_onValidateSet_74(battle, set_ = null):
-	var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+	var species = battle.dex.species.get_(JS.getp(set_, "species"))
 	if not (JS.getp(species, "nfe")):
 		return [(JS.getp(set_, "species") + " cannot evolve.")]
 
@@ -1001,7 +1001,7 @@ static func _sametypeclause_onValidateTeam_90(battle, team = null):
 		var i = JS.getp(_t3, 0)
 		var set_ = JS.getp(_t3, 1)
 		_i2 += 1
-		var species = [JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))]
+		var species = [battle.dex.species.get_(JS.getp(set_, "species"))]
 		if not (JS.truthy(JS.getp(species[0], "types"))):
 			return [("Invalid Pokemon " + (JS.getp(set_, "name") if (JS.getp(set_, "name")) else JS.getp(set_, "species")))]
 		if JS.seq(i, 0):
@@ -1010,14 +1010,14 @@ static func _sametypeclause_onValidateTeam_90(battle, team = null):
 			var _f4 = func(type = null):
 				return JS.includes(JS.getp(species[0], "types"), type)
 			typeTable = JS.filter(typeTable, _f4)
-		var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
+		var item = battle.dex.items.get_(JS.getp(set_, "item"))
 		if (null if JS.nullish(JS.getp(item, "megaStone")) else JS.getp(JS.getp(item, "megaStone"), JS.getp(species[0], "name"))):
-			species[0] = JS.getp(battle, "dex").species.get_(JS.getp(JS.getp(item, "megaStone"), JS.getp(species[0], "name")))
+			species[0] = battle.dex.species.get_(JS.getp(JS.getp(item, "megaStone"), JS.getp(species[0], "name")))
 			var _f5 = func(type_2 = null):
 				return JS.includes(JS.getp(species[0], "types"), type_2)
 			typeTable = JS.filter(typeTable, _f5)
 		if ((JS.seq(JS.getp(item, "id"), "ultranecroziumz")) and ((JS.getp(species[0], "baseSpecies") == "Necrozma"))):
-			species[0] = JS.getp(battle, "dex").species.get_("Necrozma-Ultra")
+			species[0] = battle.dex.species.get_("Necrozma-Ultra")
 			var _f6 = func(type_3 = null):
 				return JS.includes(JS.getp(species[0], "types"), type_3)
 			typeTable = JS.filter(typeTable, _f6)
@@ -1028,7 +1028,7 @@ static func _sametypeclause_onValidateTeam_90(battle, team = null):
 	while _i8 < _it7.size():
 		var set__2 = _it7[_i8]
 		_i8 += 1
-		if ((((((JS.seq(JS.getp(battle, "gen"), 9)) and (JS.getp(set__2, "teraType")))) and (not (JS.includes(typeTable, JS.getp(set__2, "teraType")))))) and (JS.call_method(JS.getp(battle, "ruleTable"), "has", ["enforcesameteratype"]))):
+		if ((((((JS.seq(battle.gen, 9)) and (JS.getp(set__2, "teraType")))) and (not (JS.includes(typeTable, JS.getp(set__2, "teraType")))))) and (JS.call_method(battle.ruleTable, "has", ["enforcesameteratype"]))):
 			return [(JS.getp(set__2, "species") + "'s Tera Type must match the team's type.")]
 
 static func _samecolorclause_onBegin_91(battle):
@@ -1043,18 +1043,18 @@ static func _samecolorclause_onValidateTeam_92(battle, team = null):
 		var i = JS.getp(_t3, 0)
 		var set_ = JS.getp(_t3, 1)
 		_i2 += 1
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
 		if not (JS.getp(species, "color")):
 			return [("Invalid Pokemon " + (JS.getp(set_, "name") if (JS.getp(set_, "name")) else JS.getp(set_, "species")))]
 		if ((color) and ((not JS.seq(JS.getp(species, "color"), color)))):
 			return ["All Pokemon must share a color."]
 		color = JS.getp(species, "color")
-		var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
+		var item = battle.dex.items.get_(JS.getp(set_, "item"))
 		if (null if JS.nullish(JS.getp(item, "megaStone")) else JS.getp(JS.getp(item, "megaStone"), JS.getp(species, "name"))):
-			species = JS.getp(battle, "dex").species.get_(JS.getp(JS.getp(item, "megaStone"), JS.getp(species, "name")))
+			species = battle.dex.species.get_(JS.getp(JS.getp(item, "megaStone"), JS.getp(species, "name")))
 			color = JS.getp(species, "color")
 		if ((JS.seq(JS.getp(item, "id"), "ultranecroziumz")) and ((JS.getp(species, "baseSpecies") == "Necrozma"))):
-			species = JS.getp(battle, "dex").species.get_("Necrozma-Ultra")
+			species = battle.dex.species.get_("Necrozma-Ultra")
 			color = JS.getp(species, "color")
 
 static func _sameletterclause_onValidateTeam_93(battle, team = null):
@@ -1064,7 +1064,7 @@ static func _sameletterclause_onValidateTeam_93(battle, team = null):
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
 		var match_ = JS.regex("^[A-Za-z]", "").exec(JS.getp(species, "name"))
 		if not (JS.truthy(match_)):
 			return [(JS.getp(species, "name") + " cannot be used, as its name does not begin with a valid English letter.")]
@@ -1131,14 +1131,14 @@ static func _omunobtainablemoves_onValidateRule_101(battle):
 		return null
 
 static func _stabmonsmovelegality_checkCanLearn_102(battle, move = null, species = null, setSources = null, set_ = null):
-	var nonstandard = ((JS.seq(JS.getp(move, "isNonstandard"), "Past")) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", ["natdexmod"]))))
-	if ((((((not (nonstandard)) and (not (JS.getp(move, "isZ"))))) and (not (JS.getp(move, "isMax"))))) and (not (JS.getp(battle, "ruleTable").isRestricted(("move:" + JS.string(JS.getp(move, "id"))))))):
+	var nonstandard = ((JS.seq(JS.getp(move, "isNonstandard"), "Past")) and (not (JS.call_method(battle.ruleTable, "has", ["natdexmod"]))))
+	if ((((((not (nonstandard)) and (not (JS.getp(move, "isZ"))))) and (not (JS.getp(move, "isMax"))))) and (not (battle.ruleTable.isRestricted(("move:" + JS.string(JS.getp(move, "id"))))))):
 		var speciesTypes = []
 		var moveTypes = []
-		var minObtainableSpeciesGen = (JS.getp(battle, "dex").gen if (((JS.getp(battle, "dex").currentMod == "gen8bdsp")) or (((JS.seq(JS.getp(battle, "dex").gen, 9)) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", ["natdexmod"])))))) else JS.getp(species, "gen"))
-		var i = JS.getp(battle, "dex").gen
+		var minObtainableSpeciesGen = (battle.dex.gen if (((battle.dex.currentMod == "gen8bdsp")) or (((JS.seq(battle.dex.gen, 9)) and (not (JS.call_method(battle.ruleTable, "has", ["natdexmod"])))))) else JS.getp(species, "gen"))
+		var i = battle.dex.gen
 		while (((i >= minObtainableSpeciesGen)) and ((i >= JS.to_num(JS.getp(move, "gen"))))):
-			var dex = JS.getp(battle, "dex").forGen(i)
+			var dex = battle.dex.forGen(i)
 			moveTypes.append(JS.getp(dex.moves.get_(JS.getp(move, "name")), "type"))
 			var pokemon = dex.species.get_(JS.getp(species, "name"))
 			if ((JS.getp(pokemon, "forme")) or (JS.truthy(JS.getp(pokemon, "otherFormes")))):
@@ -1170,28 +1170,28 @@ static func _stabmonsmovelegality_checkCanLearn_102(battle, move = null, species
 			return JS.includes(speciesTypes, m)
 		if JS.some(moveTypes, _f3):
 			return JS.NULL
-	return JS.call_method(battle, "checkCanLearn", [move, species, setSources, set_])
+	return battle.checkCanLearn(move, species, setSources, set_)
 
 static func _alphabetcupmovelegality_checkCanLearn_103(battle, move = null, species = null, setSources = null, set_ = null):
-	var nonstandard = ((JS.seq(JS.getp(move, "isNonstandard"), "Past")) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", ["natdexmod"]))))
-	if ((((((not (nonstandard)) and (not (JS.getp(move, "isZ"))))) and (not (JS.getp(move, "isMax"))))) and (not (JS.getp(battle, "ruleTable").isRestricted(("move:" + JS.string(JS.getp(move, "id"))))))):
+	var nonstandard = ((JS.seq(JS.getp(move, "isNonstandard"), "Past")) and (not (JS.call_method(battle.ruleTable, "has", ["natdexmod"]))))
+	if ((((((not (nonstandard)) and (not (JS.getp(move, "isZ"))))) and (not (JS.getp(move, "isMax"))))) and (not (battle.ruleTable.isRestricted(("move:" + JS.string(JS.getp(move, "id"))))))):
 		var letters = [JS.call_method(JS.getp(species, "id"), "charAt", [0])]
 		var prevo = JS.getp(species, "prevo")
 		if JS.seq(JS.getp(species, "changesFrom"), "Silvally"):
 			prevo = "Type: Null"
 		while prevo:
-			var prevoSpecies = JS.getp(battle, "dex").species.get_(prevo)
+			var prevoSpecies = battle.dex.species.get_(prevo)
 			letters.append(JS.call_method(JS.getp(prevoSpecies, "id"), "charAt", [0]))
 			prevo = JS.getp(prevoSpecies, "prevo")
 		if JS.includes(letters, JS.call_method(JS.getp(move, "id"), "charAt", [0])):
 			return JS.NULL
-	return JS.call_method(battle, "checkCanLearn", [move, species, setSources, set_])
+	return battle.checkCanLearn(move, species, setSources, set_)
 
 static func _sketchmonsmovelegality_checkCanLearn_104(battle, move = null, species = null, lsetData = null, set_ = null):
-	var problem = JS.call_method(battle, "checkCanLearn", [move, species, lsetData, set_])
+	var problem = battle.checkCanLearn(move, species, lsetData, set_)
 	if not (problem):
 		return JS.NULL
-	if ((((JS.getp(move, "isZ")) or (JS.getp(move, "isMax")))) or (JS.getp(battle, "ruleTable").isRestricted(("move:" + JS.string(JS.getp(move, "id")))))):
+	if ((((JS.getp(move, "isZ")) or (JS.getp(move, "isMax")))) or (battle.ruleTable.isRestricted(("move:" + JS.string(JS.getp(move, "id")))))):
 		return problem
 	var sketchMove = JS.getp((set_), "sketchMove")
 	if ((JS.truthy(sketchMove)) and ((not JS.seq(sketchMove, JS.getp(move, "name"))))):
@@ -1200,7 +1200,7 @@ static func _sketchmonsmovelegality_checkCanLearn_104(battle, move = null, speci
 	return JS.NULL
 
 static func _sketchmonsmovelegality_onValidateTeam_105(battle, team = null):
-	var sketches = JS.getp(battle, "dex").Multiset.new()
+	var sketches = battle.dex.Multiset.new()
 	var _it1 = team
 	var _i2 = 0
 	while _i2 < _it1.size():
@@ -1240,18 +1240,18 @@ static func _camomonsmod_onAfterMega_109(battle, pokemon = null):
 	battle.add("-start", pokemon, "typechange", JS.join(((pokemon.illusion if (pokemon.illusion) else pokemon)).getTypes(true), "/"), "[silent]", "[from] format: Camomons Mod")
 
 static func _nfeclause_onValidateSet_110(battle, set_ = null):
-	var species = JS.getp(battle, "dex").species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
+	var species = battle.dex.species.get_((JS.getp(set_, "species") if (JS.getp(set_, "species")) else JS.getp(set_, "name")))
 	if JS.getp(species, "nfe"):
-		if JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+pokemon:" + JS.string(JS.getp(species, "id")))]):
+		if JS.call_method(battle.ruleTable, "has", [("+pokemon:" + JS.string(JS.getp(species, "id")))]):
 			return null
 		return [(JS.getp(set_, "species") + " is banned due to NFE Clause.")]
 
 static func _gemsclause_onValidateSet_111(battle, set_ = null):
 	if not (JS.getp(set_, "item")):
 		return null
-	var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
+	var item = battle.dex.items.get_(JS.getp(set_, "item"))
 	if JS.getp(item, "isGem"):
-		if JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+item:" + JS.string(JS.getp(item, "id")))]):
+		if JS.call_method(battle.ruleTable, "has", [("+item:" + JS.string(JS.getp(item, "id")))]):
 			return null
 		return [(JS.getp(item, "name") + " is banned due to Gems Clause.")]
 
@@ -1271,9 +1271,9 @@ static func _formeclause_onValidateTeam_115(battle, team = null):
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
 		if (not JS.seq(JS.getp(species, "name"), JS.getp(species, "baseSpecies"))):
-			var baseSpecies = JS.getp(battle, "dex").species.get_(JS.getp(species, "baseSpecies"))
+			var baseSpecies = battle.dex.species.get_(JS.getp(species, "baseSpecies"))
 			if ((JS.seq(JS.join(JS.getp(species, "types"), "/"), JS.join(JS.getp(baseSpecies, "types"), "/"))) and (JS.seq(JS.join(JS.values(JS.getp(species, "baseStats")), "/"), JS.join(JS.values(JS.getp(baseSpecies, "baseStats")), "/")))):
 				species = baseSpecies
 		if formeTable.has(JS.getp(species, "name")):
@@ -1388,9 +1388,9 @@ static func _forceopenteamsheets_onTeamPreview_127(battle):
 	battle.showOpenTeamSheets()
 
 static func _aaarestrictedabilities_onValidateSet_128(battle, set_ = null):
-	var ability = JS.getp(battle, "dex").abilities.get_(JS.getp(set_, "ability"))
-	if JS.getp(battle, "ruleTable").isRestricted(("ability:" + JS.string(JS.getp(ability, "id")))):
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+	var ability = battle.dex.abilities.get_(JS.getp(set_, "ability"))
+	if battle.ruleTable.isRestricted(("ability:" + JS.string(JS.getp(ability, "id")))):
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
 		if not (JS.includes(JS.values(JS.getp(species, "abilities")), JS.getp(ability, "name"))):
 			return [("The Ability \"" + JS.getp(ability, "name") + "\" is restricted."), ("(Only Pokemon that get " + JS.getp(ability, "name") + " naturally can use it.)")]
 
@@ -1401,10 +1401,10 @@ static func _eventmovesclause_onValidateSet_130(battle, set_ = null):
 	if not (JS.truthy(JS.getp(set_, "moves"))):
 		return null
 	var _f1 = func(move = null):
-		return [JS.call_method(battle, "toID", [move]), []]
+		return [JS.call_fn(battle.toID, battle, [move]), []]
 	var moveSources = JS.from_entries(JS.map(JS.getp(set_, "moves"), _f1))
-	var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-	var _it2 = JS.getp(battle, "dex").species.getFullLearnset(JS.getp(species, "id"))
+	var species = battle.dex.species.get_(JS.getp(set_, "species"))
+	var _it2 = battle.dex.species.getFullLearnset(JS.getp(species, "id"))
 	var _i3 = 0
 	while _i3 < _it2.size():
 		var _t4 = _it2[_i3]
@@ -1419,7 +1419,7 @@ static func _eventmovesclause_onValidateSet_130(battle, set_ = null):
 	while _i7 < _it6.size():
 		var move_2 = _it6[_i7]
 		_i7 += 1
-		var sources = JS.getp(moveSources, JS.call_method(battle, "toID", [move_2]))
+		var sources = JS.getp(moveSources, JS.call_fn(battle.toID, battle, [move_2]))
 		var _f8 = func(learned = null):
 			return learned.contains("S")
 		if ((JS.truthy((null if JS.nullish(sources) else sources.size()))) and (JS.every(sources, _f8))):
@@ -1429,8 +1429,8 @@ static func _eventmovesclause_onValidateSet_130(battle, set_ = null):
 	return problems
 
 static func _maxtotallevel_onValidateTeam_131(battle, team = null):
-	var pickedTeamSize = (JS.getp(battle, "ruleTable").pickedTeamSize if JS.truthy(JS.getp(battle, "ruleTable").pickedTeamSize) else team.size())
-	var maxTotalLevel = JS.getp(battle, "ruleTable").maxTotalLevel
+	var pickedTeamSize = (battle.ruleTable.pickedTeamSize if JS.truthy(battle.ruleTable.pickedTeamSize) else team.size())
+	var maxTotalLevel = battle.ruleTable.maxTotalLevel
 	if JS.is_null(maxTotalLevel):
 		JS.throw_error(JS.error("No maxTotalLevel specified.", "Error"))
 		return null
@@ -1451,14 +1451,14 @@ static func _maxtotallevel_onValidateTeam_131(battle, team = null):
 		i = i + 1
 	if (totalLowestLevels > maxTotalLevel):
 		var thePokemon = (("all " + JS.string(team.size()) + " Pokemon") if JS.seq(pickedTeamSize, team.size()) else ("the " + JS.string(pickedTeamSize) + " lowest-leveled Pokemon"))
-		return [("The combined levels of " + thePokemon + " of your team is " + JS.string(totalLowestLevels) + ", above the format's total level limit of " + JS.string(maxTotalLevel) + JS.getp(battle, "ruleTable").blame("maxtotallevel") + ".")]
+		return [("The combined levels of " + thePokemon + " of your team is " + JS.string(totalLowestLevels) + ", above the format's total level limit of " + JS.string(maxTotalLevel) + battle.ruleTable.blame("maxtotallevel") + ".")]
 	var minTotalWithHighestLevel = JS.getp(teamLevels, (teamLevels.size() - 1))
 	var i_2 = 0
 	while (i_2 < (pickedTeamSize - 1)):
 		minTotalWithHighestLevel = minTotalWithHighestLevel + JS.getp(teamLevels, i_2)
 		i_2 = i_2 + 1
 	if (minTotalWithHighestLevel > maxTotalLevel):
-		return [("Your highest level Pokemon is unusable, because there's no way to create a team with it whose total level is less than the format's total level limit of " + JS.string(maxTotalLevel) + JS.getp(battle, "ruleTable").blame("maxtotallevel") + ".")]
+		return [("Your highest level Pokemon is unusable, because there's no way to create a team with it whose total level is less than the format's total level limit of " + JS.string(maxTotalLevel) + battle.ruleTable.blame("maxtotallevel") + ".")]
 
 static func _maxtotallevel_onValidateRule_132(battle, value = null):
 	var ruleTable = JS.getp(battle, "ruleTable")
@@ -1506,8 +1506,8 @@ static func _guaranteedsecondarymod_onModifyMove_136(battle, move = null):
 static func _chimera1v1rule_onValidateSet_137(battle, set_ = null):
 	if not (JS.getp(set_, "item")):
 		return null
-	var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
-	if ((JS.truthy(JS.getp(item, "itemUser"))) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+item:" + JS.string(JS.getp(item, "id")))])))):
+	var item = battle.dex.items.get_(JS.getp(set_, "item"))
+	if ((JS.truthy(JS.getp(item, "itemUser"))) and (not (JS.call_method(battle.ruleTable, "has", [("+item:" + JS.string(JS.getp(item, "id")))])))):
 		return [(JS.getp(set_, "species") + "'s item " + JS.getp(item, "name") + " is banned.")]
 
 static func _chimera1v1rule_onValidateRule_138(battle):
@@ -1609,7 +1609,7 @@ static func _revelationmonsmod_onBegin_148(battle):
 	battle.add("rule", "Revelationmons Mod: The first moveslots have their types changed to match the Pokemon's types")
 
 static func _revelationmonsmod_onValidateSet_149(battle, set_ = null):
-	var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+	var species = battle.dex.species.get_(JS.getp(set_, "species"))
 	var slotIndex = (JS.getp(species, "types").size() - 1)
 	var problems = []
 	var _it1 = JS.iter(JS.entries_of(JS.getp(set_, "moves")))
@@ -1619,8 +1619,8 @@ static func _revelationmonsmod_onValidateSet_149(battle, set_ = null):
 		var i = JS.getp(_t3, 0)
 		var moveid = JS.getp(_t3, 1)
 		_i2 += 1
-		var move = JS.getp(battle, "dex").moves.get_(moveid)
-		if not (JS.getp(battle, "ruleTable").isRestricted(("move:" + JS.string(JS.getp(move, "id"))))):
+		var move = battle.dex.moves.get_(moveid)
+		if not (battle.ruleTable.isRestricted(("move:" + JS.string(JS.getp(move, "id"))))):
 			continue
 		if (i <= slotIndex):
 			problems.append((JS.getp(move, "name") + " can't be in moveslot " + JS.string((i + 1)) + " because it's restricted from being in the first " + ((JS.string((slotIndex + 1)) + " slots") if ((slotIndex + 1) > 1) else "slot") + "."))
@@ -1659,9 +1659,9 @@ static func _reevolutionmod_onModifySpecies_152(battle, species = null, target =
 		JS.setp(newSpecies, "bst", 0)
 		for _k3 in JS.keys(JS.getp(prevoSpecies, "baseStats")):
 			statid = _k3
-			var change = (JS.getp(JS.getp(baseSpecies, "baseStats"), statid) - JS.getp(JS.getp(prevoSpecies, "baseStats"), statid))
-			var formeChange = (JS.to_num(JS.getp(JS.getp(newSpecies, "baseStats"), statid)) - JS.getp(JS.getp(baseSpecies, "baseStats"), statid))
-			JS.setp(JS.getp(newSpecies, "baseStats"), statid, JS.call_fn(battle.clampIntRange, battle, [(JS.getp(JS.getp(baseSpecies, "baseStats"), statid) + change), 1, 255]))
+			var change = (JS.to_num(JS.getp(JS.getp(baseSpecies, "baseStats"), statid)) - JS.to_num(JS.getp(JS.getp(prevoSpecies, "baseStats"), statid)))
+			var formeChange = (JS.to_num(JS.getp(JS.getp(newSpecies, "baseStats"), statid)) - JS.to_num(JS.getp(JS.getp(baseSpecies, "baseStats"), statid)))
+			JS.setp(JS.getp(newSpecies, "baseStats"), statid, JS.call_fn(battle.clampIntRange, battle, [JS.add(JS.getp(JS.getp(baseSpecies, "baseStats"), statid), change), 1, 255]))
 			JS.setp(JS.getp(newSpecies, "baseStats"), statid, JS.call_fn(battle.clampIntRange, battle, [JS.add(JS.getp(JS.getp(newSpecies, "baseStats"), statid), formeChange), 1, 255]))
 			JS.setp(newSpecies, "bst", JS.add(JS.getp(newSpecies, "bst"), JS.getp(JS.getp(newSpecies, "baseStats"), statid)))
 		return newSpecies
@@ -1670,7 +1670,7 @@ static func _reevolutionmod_onModifySpecies_152(battle, species = null, target =
 	JS.setp(newSpecies, "bst", 0)
 	for _k4 in JS.keys(JS.getp(prevoSpecies_2, "baseStats")):
 		statid_2 = _k4
-		var change_2 = (JS.to_num(JS.getp(JS.getp(newSpecies, "baseStats"), statid_2)) - JS.getp(JS.getp(prevoSpecies_2, "baseStats"), statid_2))
+		var change_2 = (JS.to_num(JS.getp(JS.getp(newSpecies, "baseStats"), statid_2)) - JS.to_num(JS.getp(JS.getp(prevoSpecies_2, "baseStats"), statid_2)))
 		JS.setp(JS.getp(newSpecies, "baseStats"), statid_2, JS.call_fn(battle.clampIntRange, battle, [JS.add(JS.getp(JS.getp(newSpecies, "baseStats"), statid_2), change_2), 1, 255]))
 		JS.setp(newSpecies, "bst", JS.add(JS.getp(newSpecies, "bst"), JS.getp(JS.getp(newSpecies, "baseStats"), statid_2)))
 	return newSpecies
@@ -1678,11 +1678,11 @@ static func _reevolutionmod_onModifySpecies_152(battle, species = null, target =
 static func _brokenrecordmod_onValidateSet_153(battle, set_ = null):
 	if not (JS.getp(set_, "item")):
 		return null
-	var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
+	var item = battle.dex.items.get_(JS.getp(set_, "item"))
 	if not (JS.regex("^tr\\d\\d", "i").test(JS.getp(item, "name"))):
 		return null
-	var moveName = JS.getp(JS.split(JS.getp(JS.split(JS.getp(JS.call_method(JS.getp(battle, "dex").text, "get", [item]), "desc"), "move "), 1), "."), 0)
-	if JS.includes(JS.map(JS.getp(set_, "moves"), JS.getp(battle, "toID")), JS.call_method(battle, "toID", [moveName])):
+	var moveName = JS.getp(JS.split(JS.getp(JS.split(JS.getp(JS.call_method(battle.dex.text, "get", [item]), "desc"), "move "), 1), "."), 0)
+	if JS.includes(JS.map(JS.getp(set_, "moves"), battle.toID), JS.call_fn(battle.toID, battle, [moveName])):
 		return [(JS.getp(set_, "species") + " can't run " + JS.getp(item, "name") + " (" + moveName + ") as its item because it already has that move in its moveset.")]
 
 static func _brokenrecordmod_onValidateTeam_154(battle, team = null):
@@ -1694,7 +1694,7 @@ static func _brokenrecordmod_onValidateTeam_154(battle, team = null):
 		_i2 += 1
 		if not (JS.getp(set_, "item")):
 			continue
-		var item = JS.getp(JS.getp(battle, "dex").items.get_(JS.getp(set_, "item")), "name")
+		var item = JS.getp(battle.dex.items.get_(JS.getp(set_, "item")), "name")
 		if not (JS.regex("^tr\\d\\d", "i").test(item)):
 			continue
 		if trs.has(item):
@@ -1760,8 +1760,8 @@ static func _brokenrecordmod_onBegin_157(battle):
 			pokemon.moveSlots = JS.getp((pokemon), "baseMoveSlots")
 
 static func _forceofthefallenmod_onValidateSet_158(battle, set_ = null, format = null, setHas = null, teamHas = null):
-	var lastMoveslot = JS.getp(battle, "dex").moves.get_(JS.getp(JS.getp(set_, "moves"), (JS.getp(set_, "moves").size() - 1)))
-	if JS.getp(battle, "ruleTable").isRestricted(("move:" + JS.string(JS.getp(lastMoveslot, "id")))):
+	var lastMoveslot = battle.dex.moves.get_(JS.getp(JS.getp(set_, "moves"), (JS.getp(set_, "moves").size() - 1)))
+	if battle.ruleTable.isRestricted(("move:" + JS.string(JS.getp(lastMoveslot, "id")))):
 		return [(JS.getp(set_, "species") + "'s move " + JS.getp(lastMoveslot, "name") + " cannot be placed in the last moveslot.")]
 
 static func _forceofthefallenmod_onBegin_159(battle):
@@ -1855,16 +1855,16 @@ static func _godlygiftmod_onValidateTeam_163(battle, team = null):
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
 		if (JS.type_of(JS.getp(species, "battleOnly")) == "string"):
-			species = JS.getp(battle, "dex").species.get_(JS.getp(species, "battleOnly"))
-		if (((((JS.getp(species, "baseSpecies") == "Zamazenta")) and (JS.seq(JS.call_method(battle, "toID", [JS.getp(set_, "item")]), "rustedshield")))) or ((((JS.getp(species, "baseSpecies") == "Zacian")) and (JS.seq(JS.call_method(battle, "toID", [JS.getp(set_, "item")]), "rustedsword"))))):
-			species = JS.getp(battle, "dex").species.get_((JS.getp(species, "baseSpecies") + "-Crowned"))
+			species = battle.dex.species.get_(JS.getp(species, "battleOnly"))
+		if (((((JS.getp(species, "baseSpecies") == "Zamazenta")) and (JS.seq(JS.call_fn(battle.toID, battle, [JS.getp(set_, "item")]), "rustedshield")))) or ((((JS.getp(species, "baseSpecies") == "Zacian")) and (JS.seq(JS.call_fn(battle.toID, battle, [JS.getp(set_, "item")]), "rustedsword"))))):
+			species = battle.dex.species.get_((JS.getp(species, "baseSpecies") + "-Crowned"))
 		if JS.getp(set_, "item"):
-			var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
+			var item = battle.dex.items.get_(JS.getp(set_, "item"))
 			if (null if JS.nullish(JS.getp(item, "megaStone")) else JS.getp(JS.getp(item, "megaStone"), JS.getp(species, "name"))):
-				species = JS.getp(battle, "dex").species.get_(JS.getp(JS.getp(item, "megaStone"), JS.getp(species, "name")))
-		if ((JS.getp(battle, "ruleTable").isRestrictedSpecies(species)) or (((JS.getp(battle, "ruleTable").isRestricted("ability:powerconstruct")) and (JS.seq(JS.call_method(battle, "toID", [JS.getp(set_, "ability")]), "powerconstruct"))))):
+				species = battle.dex.species.get_(JS.getp(JS.getp(item, "megaStone"), JS.getp(species, "name")))
+		if ((battle.ruleTable.isRestrictedSpecies(species)) or (((battle.ruleTable.isRestricted("ability:powerconstruct")) and (JS.seq(JS.call_fn(battle.toID, battle, [JS.getp(set_, "ability")]), "powerconstruct"))))):
 			gods.add(JS.getp(species, "name"))
 	if (JS.to_num(gods.size) > 1):
 		return ["You have too many Gods.", ("(" + JS.join(JS.array_from(gods), ", ") + " are Gods.)")]
@@ -1909,13 +1909,13 @@ static func _voltturnmayhemmod_onModifyMove_166(battle, move = null, source = nu
 	JS.setp(move, "selfSwitch", true)
 
 static func _convergencelegality_onValidateSet_167(battle, set_ = null, format = null):
-	var curSpecies = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+	var curSpecies = battle.dex.species.get_(JS.getp(set_, "species"))
 	var obtainableAbilityPool = JSSet.new()
 	var _f2 = func(species = null):
 		var _f1 = func(type = null):
 			return JS.includes(JS.getp(curSpecies, "types"), type)
-		return (((((((((not (JS.getp(species, "isNonstandard"))) or (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+tag:" + JS.string(JS.call_method(battle, "toID", [JS.getp(species, "isNonstandard")])))])))) and (JS.every(JS.getp(species, "types"), _f1)))) and (JS.seq(JS.getp(species, "types").size(), JS.getp(curSpecies, "types").size())))) and (not (JS.getp(battle, "ruleTable").isBannedSpecies(species)))))
-	var matchingSpecies = JS.filter(JS.getp(battle, "dex").species.all(), _f2)
+		return (((((((((not (JS.getp(species, "isNonstandard"))) or (JS.call_method(battle.ruleTable, "has", [("+tag:" + JS.string(JS.call_fn(battle.toID, battle, [JS.getp(species, "isNonstandard")])))])))) and (JS.every(JS.getp(species, "types"), _f1)))) and (JS.seq(JS.getp(species, "types").size(), JS.getp(curSpecies, "types").size())))) and (not (battle.ruleTable.isBannedSpecies(species)))))
+	var matchingSpecies = JS.filter(battle.dex.species.all(), _f2)
 	var _it3 = matchingSpecies
 	var _i4 = 0
 	while _i4 < _it3.size():
@@ -1926,54 +1926,54 @@ static func _convergencelegality_onValidateSet_167(battle, set_ = null, format =
 		while _i6 < _it5.size():
 			var abilityName = _it5[_i6]
 			_i6 += 1
-			var abilityid = JS.call_method(battle, "toID", [abilityName])
+			var abilityid = JS.call_fn(battle.toID, battle, [abilityName])
 			obtainableAbilityPool.add(abilityid)
-	if not (obtainableAbilityPool.has(JS.call_method(battle, "toID", [JS.getp(set_, "ability")]))):
-		return [(JS.getp(curSpecies, "name") + " doesn't have access to " + JS.getp(JS.getp(battle, "dex").abilities.get_(JS.getp(set_, "ability")), "name") + ".")]
+	if not (obtainableAbilityPool.has(JS.call_fn(battle.toID, battle, [JS.getp(set_, "ability")]))):
+		return [(JS.getp(curSpecies, "name") + " doesn't have access to " + JS.getp(battle.dex.abilities.get_(JS.getp(set_, "ability")), "name") + ".")]
 
 static func _convergencelegality_checkCanLearn_168(battle, move = null, species = null, setSources = null, set_ = null):
 	var _f2 = func(s = null):
 		var _f1 = func(type = null):
 			return JS.includes(JS.getp(species, "types"), type)
-		return (((((((((not (JS.getp(s, "isNonstandard"))) or (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+tag:" + JS.string(JS.call_method(battle, "toID", [JS.getp(s, "isNonstandard")])))])))) and (JS.every(JS.getp(s, "types"), _f1)))) and (JS.seq(JS.getp(s, "types").size(), JS.getp(species, "types").size())))) and (not (JS.getp(battle, "ruleTable").isBannedSpecies(s)))))
-	var matchingSpecies = JS.filter(JS.getp(battle, "dex").species.all(), _f2)
+		return (((((((((not (JS.getp(s, "isNonstandard"))) or (JS.call_method(battle.ruleTable, "has", [("+tag:" + JS.string(JS.call_fn(battle.toID, battle, [JS.getp(s, "isNonstandard")])))])))) and (JS.every(JS.getp(s, "types"), _f1)))) and (JS.seq(JS.getp(s, "types").size(), JS.getp(species, "types").size())))) and (not (battle.ruleTable.isBannedSpecies(s)))))
+	var matchingSpecies = JS.filter(battle.dex.species.all(), _f2)
 	var _f3 = func(s_2 = null):
-		return JS.is_null(JS.call_method(battle, "checkCanLearn", [move, s_2, setSources, set_]))
+		return JS.is_null(battle.checkCanLearn(move, s_2, setSources, set_))
 	var someCanLearn = JS.some(matchingSpecies, _f3)
 	if someCanLearn:
 		return JS.NULL
-	return JS.call_method(battle, "checkCanLearn", [move, species, setSources, set_])
+	return battle.checkCanLearn(move, species, setSources, set_)
 
 static func _hackmonsformelegality_onChangeSet_169(battle, set_ = null, format = null, setHas = null, teamHas = null):
-	var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-	if (((((((JS.getp(species, "natDexTier") == "Illegal")) or (JS.getp(species, "forme").contains("Totem")))) and (not (JS.includes(["Eevee-Starter", "Floette-Eternal", "Greninja-Ash", "Pikachu-Starter", "Xerneas-Neutral"], JS.getp(species, "name")))))) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+pokemon:" + JS.string(JS.getp(species, "id")))])))):
+	var species = battle.dex.species.get_(JS.getp(set_, "species"))
+	if (((((((JS.getp(species, "natDexTier") == "Illegal")) or (JS.getp(species, "forme").contains("Totem")))) and (not (JS.includes(["Eevee-Starter", "Floette-Eternal", "Greninja-Ash", "Pikachu-Starter", "Xerneas-Neutral"], JS.getp(species, "name")))))) and (not (JS.call_method(battle.ruleTable, "has", [("+pokemon:" + JS.string(JS.getp(species, "id")))])))):
 		return [(JS.getp(species, "name") + " is illegal.")]
 	var _f5 = func(s = null):
 		var _t1 = (JS.getp(s, "name") == "Xerneas")
 		var _t2 = (_t1 if (_t1) else JS.getp(s, "battleOnly"))
 		var _t3 = ((_t2 if JS.truthy(_t2) else (JS.getp(s, "forme") == "Eternamax")))
 		var _t4 = ((not ((((JS.getp(s, "isMega")) or (JS.getp(s, "isPrimal")))) or (JS.includes(["Greninja-Ash", "Necrozma-Ultra"], JS.getp(s, "name"))))) if JS.truthy(_t3) else _t3)
-		return (((not ((JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+pokemon:" + JS.string(JS.getp(s, "id")))])) or (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+basepokemon:" + JS.string(JS.call_method(battle, "toID", [JS.getp(s, "baseSpecies")])))])))) if (_t4) else _t4))
-	var problemPokemon = JS.filter(JS.getp(battle, "dex").species.all(), _f5)
+		return (((not ((JS.call_method(battle.ruleTable, "has", [("+pokemon:" + JS.string(JS.getp(s, "id")))])) or (JS.call_method(battle.ruleTable, "has", [("+basepokemon:" + JS.string(JS.call_fn(battle.toID, battle, [JS.getp(s, "baseSpecies")])))])))) if (_t4) else _t4))
+	var problemPokemon = JS.filter(battle.dex.species.all(), _f5)
 	if JS.includes(problemPokemon, species):
-		if ((JS.getp(species, "requiredItem")) and ((not JS.seq(JS.call_method(battle, "toID", [JS.getp(set_, "item")]), JS.call_method(battle, "toID", [JS.getp(species, "requiredItem")]))))):
+		if ((JS.getp(species, "requiredItem")) and ((not JS.seq(JS.call_fn(battle.toID, battle, [JS.getp(set_, "item")]), JS.call_fn(battle.toID, battle, [JS.getp(species, "requiredItem")]))))):
 			return [(((JS.getp(set_, "name") + " (" + JS.getp(species, "name") + ")") if JS.getp(set_, "name") else JS.getp(species, "name")) + " is required to hold " + JS.getp(species, "requiredItem") + ".")]
-		if ((JS.getp(species, "requiredMove")) and (not (JS.includes(JS.map(JS.getp(set_, "moves"), JS.getp(battle, "toID")), JS.call_method(battle, "toID", [JS.getp(species, "requiredMove")]))))):
+		if ((JS.getp(species, "requiredMove")) and (not (JS.includes(JS.map(JS.getp(set_, "moves"), battle.toID), JS.call_fn(battle.toID, battle, [JS.getp(species, "requiredMove")]))))):
 			return [(((JS.getp(set_, "name") + " (" + JS.getp(species, "name") + ")") if JS.getp(set_, "name") else JS.getp(species, "name")) + " is required to have " + JS.getp(species, "requiredMove") + ".")]
 		JS.setp(set_, "species", (("Xerneas-Neutral" if JS.seq(JS.getp(species, "id"), "xerneas") else (JS.getp(species, "battleOnly") if (JS.type_of(JS.getp(species, "battleOnly")) == "string") else (JS.getp(JS.getp(species, "battleOnly"), 0) if JS.truthy(JS.getp(species, "battleOnly")) else JS.getp(set_, "species"))))))
-		species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
+		species = battle.dex.species.get_(JS.getp(set_, "species"))
 	var _it6 = JS.getp(set_, "moves")
 	var _i7 = 0
 	while _i7 < _it6.size():
 		var moveid = _it6[_i7]
 		_i7 += 1
-		var move = JS.getp(battle, "dex").moves.get_(moveid)
-		if ((((JS.getp(move, "isNonstandard")) and ((not (JS.getp(move, "isNonstandard") == "Unobtainable"))))) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+move:" + JS.string(JS.getp(move, "id")))])))):
+		var move = battle.dex.moves.get_(moveid)
+		if ((((JS.getp(move, "isNonstandard")) and ((not (JS.getp(move, "isNonstandard") == "Unobtainable"))))) and (not (JS.call_method(battle.ruleTable, "has", [("+move:" + JS.string(JS.getp(move, "id")))])))):
 			return [(JS.getp(move, "name") + " is illegal.")]
-	var item = JS.getp(battle, "dex").items.get_(JS.getp(set_, "item"))
-	if ((((JS.getp(item, "isNonstandard")) and ((not (JS.getp(item, "isNonstandard") == "Unobtainable"))))) and (not (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+item:" + JS.string(JS.getp(item, "id")))])))):
+	var item = battle.dex.items.get_(JS.getp(set_, "item"))
+	if ((((JS.getp(item, "isNonstandard")) and ((not (JS.getp(item, "isNonstandard") == "Unobtainable"))))) and (not (JS.call_method(battle.ruleTable, "has", [("+item:" + JS.string(JS.getp(item, "id")))])))):
 		return [(JS.getp(item, "name") + " is illegal.")]
-	if (((JS.getp(species, "baseSpecies") == "Xerneas")) and ((not JS.seq(JS.call_method(battle, "toID", [JS.getp(set_, "ability")]), "fairyaura")))):
+	if (((JS.getp(species, "baseSpecies") == "Xerneas")) and ((not JS.seq(JS.call_fn(battle.toID, battle, [JS.getp(set_, "ability")]), "fairyaura")))):
 		return [(((JS.getp(set_, "name") + " (" + JS.getp(species, "name") + ")") if JS.getp(set_, "name") else JS.getp(species, "name")) + " is ability-locked into Fairy Aura.")]
 
 static func _speciesrevealclause_onBegin_170(battle):
@@ -1983,8 +1983,8 @@ static func _franticfusionsmod_onBegin_171(battle):
 	battle.add("rule", "Frantic Fusions Mod: Pokemon nicknamed after another Pokemon get buffed stats and more abilities.")
 
 static func _franticfusionsmod_onValidateSet_172(battle, set_ = null):
-	var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-	var fusion = JS.getp(battle, "dex").species.get_(JS.getp(set_, "name"))
+	var species = battle.dex.species.get_(JS.getp(set_, "species"))
+	var fusion = battle.dex.species.get_(JS.getp(set_, "name"))
 	var abilityPool = JSSet.new(JS.values(JS.getp(species, "abilities")))
 	if JS.getp(fusion, "exists"):
 		var _it1 = JS.values(JS.getp(fusion, "abilities"))
@@ -1993,19 +1993,19 @@ static func _franticfusionsmod_onValidateSet_172(battle, set_ = null):
 			var ability = _it1[_i2]
 			_i2 += 1
 			abilityPool.add(ability)
-	var ability_2 = JS.getp(battle, "dex").abilities.get_(JS.getp(set_, "ability"))
+	var ability_2 = battle.dex.abilities.get_(JS.getp(set_, "ability"))
 	if not (abilityPool.has(JS.getp(ability_2, "name"))):
 		return [(JS.getp(species, "name") + " only has access to the following abilities: " + JS.join(JS.array_from(abilityPool), ", ") + ".")]
 
 static func _franticfusionsmod_onValidateTeam_173(battle, team = null, format = null):
-	var donors = JS.getp(battle, "dex").Multiset.new()
+	var donors = battle.dex.Multiset.new()
 	var _it1 = team
 	var _i2 = 0
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-		var fusion = JS.getp(battle, "dex").species.get_(JS.getp(set_, "name"))
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
+		var fusion = battle.dex.species.get_(JS.getp(set_, "name"))
 		if JS.getp(fusion, "exists"):
 			JS.setp(set_, "name", JS.getp(fusion, "name"))
 		else:
@@ -2024,10 +2024,10 @@ static func _franticfusionsmod_onValidateTeam_173(battle, team = null, format = 
 		_i4 += 1
 		if (number > 1):
 			return ["You can only fuse with any Poké once.", ("(You have " + JS.string(number) + " Pokemon fused with " + fusionName + ".)")]
-		var fusion_2 = JS.getp(battle, "dex").species.get_(fusionName)
-		if ((JS.getp(battle, "ruleTable").isBannedSpecies(fusion_2)) or (JS.truthy(JS.getp(fusion_2, "battleOnly")))):
+		var fusion_2 = battle.dex.species.get_(fusionName)
+		if ((battle.ruleTable.isBannedSpecies(fusion_2)) or (JS.truthy(JS.getp(fusion_2, "battleOnly")))):
 			return ["Pokemon can't fuse with banned Pokemon.", ("(" + fusionName + " is banned.)")]
-		if ((JS.getp(fusion_2, "isNonstandard")) and (not (((((JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+tag:" + JS.string(JS.call_method(battle, "toID", [JS.getp(fusion_2, "isNonstandard")])))])) or (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+pokemon:" + JS.string(JS.getp(fusion_2, "id")))])))) or (JS.call_method(JS.getp(battle, "ruleTable"), "has", [("+basepokemon:" + JS.string(JS.call_method(battle, "toID", [JS.getp(fusion_2, "baseSpecies")])))])))))):
+		if ((JS.getp(fusion_2, "isNonstandard")) and (not (((((JS.call_method(battle.ruleTable, "has", [("+tag:" + JS.string(JS.call_fn(battle.toID, battle, [JS.getp(fusion_2, "isNonstandard")])))])) or (JS.call_method(battle.ruleTable, "has", [("+pokemon:" + JS.string(JS.getp(fusion_2, "id")))])))) or (JS.call_method(battle.ruleTable, "has", [("+basepokemon:" + JS.string(JS.call_fn(battle.toID, battle, [JS.getp(fusion_2, "baseSpecies")])))])))))):
 			return [(JS.getp(fusion_2, "name") + " is marked as " + JS.getp(fusion_2, "isNonstandard") + ", which is banned.")]
 
 static func _franticfusionsmod_onModifySpecies_174(battle, species = null, target = null, source = null, effect = null):
@@ -2088,7 +2088,7 @@ static func _uniquepokemoves_onValidateRule_180(battle, value = null):
 	return value
 
 static func _uniquepokemoves_onValidateTeam_181(battle, team = null, format = null, teamHas = null):
-	var pokemoves = JS.getp(battle, "dex").Multiset.new()
+	var pokemoves = battle.dex.Multiset.new()
 	var _it1 = team
 	var _i2 = 0
 	while _i2 < _it1.size():
@@ -2100,12 +2100,12 @@ static func _uniquepokemoves_onValidateTeam_181(battle, team = null, format = nu
 			while _i4 < _it3.size():
 				var moveid = _it3[_i4]
 				_i4 += 1
-				var pokemove = JS.getp(battle, "dex").species.get_(moveid)
+				var pokemove = battle.dex.species.get_(moveid)
 				if not (JS.getp(pokemove, "exists")):
 					continue
 				JS.call_method(pokemoves, "add", [JS.getp(pokemove, "id")])
 	var problems = []
-	var _t5 = JS.getp(battle, "ruleTable").valueRules.get_("uniquepokemoveclause")
+	var _t5 = battle.ruleTable.valueRules.get_("uniquepokemoveclause")
 	var uniquePokemoves = JS.to_num((_t5 if (_t5) else 1))
 	var _it6 = JS.iter(pokemoves)
 	var _i7 = 0
@@ -2116,7 +2116,7 @@ static func _uniquepokemoves_onValidateTeam_181(battle, team = null, format = nu
 		_i7 += 1
 		if (num <= uniquePokemoves):
 			continue
-		JS.push(problems, [("You have " + JS.string(num) + " Pokemon with " + JS.getp(JS.getp(battle, "dex").species.get_(moveid_2), "name") + " as a Pokemove."), ("(Each Pokemon can only be used as a Pokemove " + JS.string(uniquePokemoves) + " time" + ("" if JS.seq(uniquePokemoves, 1) else "s") + " per team.)")])
+		JS.push(problems, [("You have " + JS.string(num) + " Pokemon with " + JS.getp(battle.dex.species.get_(moveid_2), "name") + " as a Pokemove."), ("(Each Pokemon can only be used as a Pokemove " + JS.string(uniquePokemoves) + " time" + ("" if JS.seq(uniquePokemoves, 1) else "s") + " per team.)")])
 	return problems
 
 static func _ferventimpersonationmod_onValidateTeam_182(battle, team = null, format = null, teamHas = null):
@@ -2126,8 +2126,8 @@ static func _ferventimpersonationmod_onValidateTeam_182(battle, team = null, for
 	while _i2 < _it1.size():
 		var set_ = _it1[_i2]
 		_i2 += 1
-		var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-		var impersonation = JS.getp(battle, "dex").species.get_(JS.getp(set_, "name"))
+		var species = battle.dex.species.get_(JS.getp(set_, "species"))
+		var impersonation = battle.dex.species.get_(JS.getp(set_, "name"))
 		if ((exhaustedSpecies.has(JS.getp(species, "baseSpecies"))) or (((exhaustedSpecies.has(JS.getp(impersonation, "baseSpecies"))) and ((not JS.seq(JS.getp(impersonation, "baseSpecies"), JS.getp(species, "baseSpecies"))))))):
 			return [("You have more than one Pokemon nicknamed after " + JS.getp(impersonation, "baseSpecies") + ".")]
 		exhaustedSpecies.add(JS.getp(species, "baseSpecies"))
@@ -2135,20 +2135,20 @@ static func _ferventimpersonationmod_onValidateTeam_182(battle, team = null, for
 			exhaustedSpecies.add(JS.getp(impersonation, "baseSpecies"))
 
 static func _ferventimpersonationmod_onValidateSet_183(battle, set_ = null):
-	var species = JS.getp(battle, "dex").species.get_(JS.getp(set_, "species"))
-	var impersonation = JS.getp(battle, "dex").species.get_(JS.getp(set_, "name"))
-	if JS.getp(battle, "ruleTable").isRestrictedSpecies(species):
+	var species = battle.dex.species.get_(JS.getp(set_, "species"))
+	var impersonation = battle.dex.species.get_(JS.getp(set_, "name"))
+	if battle.ruleTable.isRestrictedSpecies(species):
 		return [(JS.getp(species, "name") + " can't be used as a base species."), "(Restricted Pokemon can only be used as impersonations.)"]
-	var rt = JS.getp(battle, "ruleTable")
-	if (((((not JS.seq(JS.call_method(battle, "toID", [JS.getp(set_, "name")]), JS.getp(species, "id")))) and ((not JS.seq(JS.call_method(battle, "toID", [JS.getp(set_, "name")]), JS.getp(impersonation, "id")))))) or (((JS.getp(impersonation, "isNonstandard")) and (not (((((JS.call_method(rt, "has", [("+tag:" + JS.string(JS.call_method(battle, "toID", [JS.getp(impersonation, "isNonstandard")])))])) or (JS.call_method(rt, "has", [("+pokemon:" + JS.string(JS.getp(impersonation, "id")))])))) or (JS.call_method(rt, "has", [("+basepokemon:" + JS.string(JS.call_method(battle, "toID", [JS.getp(impersonation, "baseSpecies")])))])))))))):
+	var rt = battle.ruleTable
+	if (((((not JS.seq(JS.call_fn(battle.toID, battle, [JS.getp(set_, "name")]), JS.getp(species, "id")))) and ((not JS.seq(JS.call_fn(battle.toID, battle, [JS.getp(set_, "name")]), JS.getp(impersonation, "id")))))) or (((JS.getp(impersonation, "isNonstandard")) and (not (((((JS.call_method(rt, "has", [("+tag:" + JS.string(JS.call_fn(battle.toID, battle, [JS.getp(impersonation, "isNonstandard")])))])) or (JS.call_method(rt, "has", [("+pokemon:" + JS.string(JS.getp(impersonation, "id")))])))) or (JS.call_method(rt, "has", [("+basepokemon:" + JS.string(JS.call_fn(battle.toID, battle, [JS.getp(impersonation, "baseSpecies")])))])))))))):
 		return ["All Pokemon must either have no nickname or must be nicknamed after a Pokemon."]
 
 static func _ferventimpersonationmod_checkCanLearn_184(battle, move = null, species = null, setSources = null, set_ = null):
-	var impersonation = JS.getp(battle, "dex").species.get_(JS.getp(set_, "name"))
-	var baseCheckCanLearn = JS.call_method(battle, "checkCanLearn", [move, species, setSources, set_])
+	var impersonation = battle.dex.species.get_(JS.getp(set_, "name"))
+	var baseCheckCanLearn = battle.checkCanLearn(move, species, setSources, set_)
 	if baseCheckCanLearn:
 		return baseCheckCanLearn
-	return JS.call_method(battle, "checkCanLearn", [move, impersonation, setSources, set_])
+	return battle.checkCanLearn(move, impersonation, setSources, set_)
 
 static func _ferventimpersonationmod_onResidual_185(battle, pokemon = null):
 	if ((pokemon.transformed) or (not (JS.truthy(pokemon.hp)))):

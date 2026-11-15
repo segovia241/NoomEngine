@@ -129,6 +129,9 @@ learnset_data = {
 "moves": ["sweetkiss", "magicalleaf", "leechseed", "grasswhistle"]
 }]
 }
+pokemon_go = {
+"encounters": ["wild"]
+}
 pending_callbacks = PackedStringArray()
 id = &"roselia"
 name = "Roselia"

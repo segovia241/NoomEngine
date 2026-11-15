@@ -283,7 +283,7 @@ func runMove(moveOrMoveName = null, pokemon = null, targetLoc = null, options = 
 			if ((currentPoke.hasAbility("dancer")) and (not (JS.truthy(currentPoke.isSemiInvulnerable())))):
 				dancers.append(currentPoke)
 		var _f5 = func(a = null, b = null):
-			var _t4 = (-((JS.getp(b.storedStats, "spe") - JS.getp(a.storedStats, "spe"))))
+			var _t4 = (-((JS.to_num(JS.getp(b.storedStats, "spe")) - JS.to_num(JS.getp(a.storedStats, "spe")))))
 			return (_t4 if JS.truthy(_t4) else (JS.getp(b.abilityState, "effectOrder") - JS.getp(a.abilityState, "effectOrder")))
 		JS.sort(dancers, _f5)
 		var targetOf1stDance = self.battle.activeTarget
@@ -777,7 +777,7 @@ func hitStepMoveHitLoop(targets = null, pokemon = null, move = null):
 			else:
 				targetHits = self.battle.sample([2, 2, 2, 3, 3, 3, 4, 5])
 		else:
-			targetHits = self.battle.random(JS.getp(targetHits, 0), (JS.getp(targetHits, 1) + 1))
+			targetHits = self.battle.random(JS.getp(targetHits, 0), JS.add(JS.getp(targetHits, 1), 1))
 	if ((JS.seq(targetHits, 10)) and (pokemon.hasItem("loadeddice"))):
 		targetHits = targetHits - self.battle.random(7)
 	targetHits = JS.floor_(targetHits)
@@ -817,7 +817,7 @@ func hitStepMoveHitLoop(targets = null, pokemon = null, move = null):
 					var boosts = self.battle.runEvent("ModifyBoost", pokemon, JS.NULL, JS.NULL, JS.merge([pokemon.boosts]))
 					var boost = JS.call_fn(self.battle.clampIntRange, self.battle, [JS.getp(boosts, "accuracy"), -6, 6])
 					if (boost > 0):
-						accuracy = accuracy * JS.getp(boostTable, boost)
+						accuracy = accuracy * JS.to_num(JS.getp(boostTable, boost))
 					else:
 						accuracy = JS.div(accuracy, JS.getp(boostTable, (-boost)))
 				if not (JS.getp(move, "ignoreEvasion")):
@@ -826,7 +826,7 @@ func hitStepMoveHitLoop(targets = null, pokemon = null, move = null):
 					if (boost_2 > 0):
 						accuracy = JS.div(accuracy, JS.getp(boostTable, boost_2))
 					elif (boost_2 < 0):
-						accuracy = accuracy * JS.getp(boostTable, (-boost_2))
+						accuracy = accuracy * JS.to_num(JS.getp(boostTable, (-boost_2)))
 			accuracy = self.battle.runEvent("ModifyAccuracy", target_2, pokemon, move, accuracy)
 			if not (JS.getp(move, "alwaysHit")):
 				accuracy = self.battle.runEvent("Accuracy", target_2, pokemon, move, accuracy)
@@ -1090,7 +1090,7 @@ func runMoveEffects(damage = null, targets = null, source = null, move = null, m
 					JS.setp(damage, i, self.combineResults(JS.getp(damage, i), false))
 					didAnything = self.combineResults(didAnything, JS.NULL)
 					continue
-				var amount = JS.div((target.baseMaxhp * JS.getp(JS.getp(moveData, "heal"), 0)), JS.getp(JS.getp(moveData, "heal"), 1))
+				var amount = JS.div((target.baseMaxhp * JS.to_num(JS.getp(JS.getp(moveData, "heal"), 0))), JS.getp(JS.getp(moveData, "heal"), 1))
 				var _t4 = (JS.floor_ if (JS.to_num(self.battle.gen) < 5) else JS.round_)
 				var d = self.battle.heal(JS.invoke(_t4, [amount]), target, source, move)
 				if ((not (JS.truthy(d))) and ((not JS.seq(d, 0)))):
@@ -1249,7 +1249,7 @@ func applyRecoilDamage(damageDealt = null, move = null, pokemon = null):
 	elif ((JS.getp(move, "mindBlownRecoil")) or (JS.getp(move, "chloroblastRecoil"))):
 		recoilDamage = JS.round_(JS.div(pokemon.maxhp, 2))
 	elif JS.truthy(JS.getp(move, "recoil")):
-		recoilDamage = JS.call_fn(self.battle.clampIntRange, self.battle, [JS.round_(JS.div((damageDealt * JS.getp(JS.getp(move, "recoil"), 0)), JS.getp(JS.getp(move, "recoil"), 1))), 1])
+		recoilDamage = JS.call_fn(self.battle.clampIntRange, self.battle, [JS.round_(JS.div((damageDealt * JS.to_num(JS.getp(JS.getp(move, "recoil"), 0))), JS.getp(JS.getp(move, "recoil"), 1))), 1])
 	else:
 		return JS.NULL
 	var hpBeforeRecoil = pokemon.hp
