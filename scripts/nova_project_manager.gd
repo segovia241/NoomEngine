@@ -142,6 +142,12 @@ texture={
 "mipmaps/generate": false
 }
 
+[physics]
+
+common/physics_ticks_per_second=60
+common/max_physics_steps_per_frame=8
+
+%s
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
@@ -152,12 +158,25 @@ renderer/rendering_method.mobile="gl_compatibility"
 """ % [
 		name, main_scene_line, version_string,
 		GAME_WIDTH, GAME_HEIGHT, GAME_WIDTH * WINDOW_SCALE, GAME_HEIGHT * WINDOW_SCALE,
-		plugins_section,
+		plugins_section, _build_input_section(),
 	]
 
 	file.store_string(content)
 	file.close()
 	return OK
+
+
+## Controles del RPG base (RpgInput): las acciones nova_* con teclado y mando.
+func _build_input_section() -> String:
+	var out := "[input]\n\n"
+	for action in RpgInput.DEFAULT_KEYS:
+		var events: Array[String] = []
+		for key in RpgInput.DEFAULT_KEYS[action]:
+			events.append('Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":%d,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)' % key)
+		for b in RpgInput.DEFAULT_JOY_BUTTONS[action]:
+			events.append('Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"button_index":%d,"pressure":0.0,"pressed":false,"script":null)' % b)
+		out += '%s={\n"deadzone": 0.2,\n"events": [%s]\n}\n' % [action, ", ".join(events)]
+	return out + "\n"
 
 
 func _build_enabled_plugins_section(target_project_path: String) -> String:

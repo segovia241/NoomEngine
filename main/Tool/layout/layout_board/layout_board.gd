@@ -17,6 +17,9 @@ const INVALID_LAYER_CHARS: Array[String] = [".", ":", "@", "/", "\"", "%", "\\"]
 const EMPTY_STATE: Array = [-1, Vector2i(-1, -1), 0]
 const MAX_HISTORY: int = 200
 const DIMMED_ALPHA: float = 0.35
+## Capa de permisos del RPG base (colisión x elevación, como Porymap); la lee RpgMap.
+const PERMISSIONS_LAYER := "Permissions"
+const PERMISSIONS_TILE_SET := "res://data/tilesets/permissions.tres"
 
 @onready var container_node: Node2D = $SubViewportContainer/SubViewport/ContainerNode
 
@@ -36,6 +39,10 @@ var random_brush: bool = false
 var auto_save: bool = true
 var show_grid: bool = true
 var focus_active_layer: bool = false
+## Modo colisión: se pinta la capa de permisos, que se ve semitransparente sobre el mapa.
+var collision_mode: bool = false
+var collision_opacity: float = 0.5
+var _selected_before_collision: int = -1
 
 var selected_index: int = -1
 var dirty: bool = false
@@ -114,6 +121,8 @@ func save_if_dirty() -> void:
 
 
 func clear_layout() -> void:
+	collision_mode = false
+	_selected_before_collision = -1
 	save_if_dirty()
 	_set_dirty(false)
 
@@ -228,8 +237,63 @@ func _apply_layer_focus() -> void:
 		if layer == null:
 			continue
 
-		var dim: bool = focus_active_layer and i != selected_index
+		if layers_data[i].name_layer == PERMISSIONS_LAYER:
+			# Encima de todo; solo se ve en modo colisión.
+			layer.z_index = 100
+			layer.modulate.a = collision_opacity if collision_mode else 0.0
+			continue
+
+		var dim: bool = focus_active_layer and i != selected_index and not collision_mode
 		layer.modulate.a = DIMMED_ALPHA if dim else 1.0
+
+
+func find_layer(layer_name: String) -> int:
+	for i in layers_data.size():
+		if layers_data[i].name_layer == layer_name:
+			return i
+	return -1
+
+
+## Activa o desactiva el modo colisión. Al activarlo crea la capa de permisos si falta y la
+## selecciona; al desactivarlo vuelve a la capa que estaba activa. Devuelve "" o el error.
+func set_collision_mode(on: bool) -> String:
+	if layout_root == null:
+		return "Selecciona un layout primero."
+
+	var index: int = find_layer(PERMISSIONS_LAYER)
+
+	if on:
+		if not FileAccess.file_exists(NovaProject.to_absolute_path(PERMISSIONS_TILE_SET)):
+			return "Falta %s en el proyecto." % PERMISSIONS_TILE_SET
+
+		_selected_before_collision = selected_index
+
+		if index < 0:
+			var error_text: String = add_layer(PERMISSIONS_LAYER)
+
+			if not error_text.is_empty():
+				return error_text
+
+			index = find_layer(PERMISSIONS_LAYER)
+			selected_index = index
+			apply_tile_set_to_selected(PERMISSIONS_TILE_SET)
+
+		collision_mode = true
+		select_layer(index)
+	else:
+		collision_mode = false
+
+		if _selected_before_collision >= 0 and _selected_before_collision < layers_data.size() \
+				and _selected_before_collision != index:
+			select_layer(_selected_before_collision)
+
+	_apply_layer_focus()
+	return ""
+
+
+func set_collision_opacity(value: float) -> void:
+	collision_opacity = clampf(value, 0.0, 1.0)
+	_apply_layer_focus()
 
 
 func _validate_layer_name(layer_name: String, ignore: NovaLayerData = null) -> String:

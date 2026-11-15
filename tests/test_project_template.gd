@@ -100,6 +100,45 @@ func _ready() -> void:
 """
 
 
+const RPG_PROBE_SCRIPT: String = """extends Node
+func _ready() -> void:
+	var ok := true
+	ok = ok and ProjectSettings.get_setting("physics/common/physics_ticks_per_second") == 60
+	ok = ok and InputMap.has_action("nova_a") and InputMap.has_action("nova_up")
+	var title: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
+	var next_scene: String = title.instantiate().next_scene
+	ok = ok and next_scene == "res://scenes/maps/map_test.tscn"
+	var map: RpgMap = load(next_scene).instantiate()
+	map.auto_step = false
+	add_child(map)
+	var p := map.player
+	ok = ok and p != null and map.objects.size() >= 8 and map.permissions != null
+	var start := p.current_coords
+	# Gira y anda dos casillas a la izquierda (8 + 32 fotogramas)
+	for i in 40:
+		map.forced_held_keys = RpgInput.LEFT
+		map.read_keys(); map.step()
+	for i in 20:
+		map.forced_held_keys = 0
+		map.read_keys(); map.step()
+	ok = ok and p.current_coords == start + Vector2i(-2, 0)
+	# Hacia abajo acaba chocando (árboles del borde) sin pisar nunca una casilla bloqueada
+	var blocked := 0
+	var walked_blocked := false
+	for i in 400:
+		map.forced_held_keys = RpgInput.DOWN
+		map.read_keys(); map.step()
+		walked_blocked = walked_blocked or map.get_collision_at(p.current_coords.x, p.current_coords.y) != 0
+		if p.movement_action_id == RpgConst.MOVEMENT_ACTION_WALK_IN_PLACE_SLOW_DOWN:
+			blocked += 1
+	ok = ok and blocked > 0 and not walked_blocked
+	# El tileset tiene comportamientos (agua del estanque de la zona de pruebas)
+	ok = ok and map.get_metatile_behavior_at(63 + 4, 4 + 3) == RpgConst.MB_POND_WATER and map.get_elevation_at(67, 7) == 1
+	print("RPG ", "OK" if ok else "FAIL", " start=", start, " now=", p.current_coords, " blocked=", blocked, " objs=", map.objects.size())
+	get_tree().quit(0 if ok else 1)
+"""
+
+
 func check(cond: bool, label: String) -> void:
 	print(("  OK   " if cond else "  FAIL ") + label)
 	if not cond:
@@ -133,6 +172,7 @@ func _ready() -> void:
 	# byte (mismos .gd y .gd.uid), sin archivos de más.
 	var sources := {"res://addons/nova_battle": ["addons/nova_battle", ["gd", "uid", "json"]],
 		"res://addons/NovaTest": ["addons/NovaTest", ["gd", "uid", "json"]],
+		"res://addons/nova_rpg": ["addons/nova_rpg", ["gd", "uid", "json"]],
 		"res://data/dex": ["data/dex", ["tres"]]}
 	for src in sources:
 		var want: Dictionary = {}
@@ -146,6 +186,10 @@ func _ready() -> void:
 		var extra: Array = got.keys().filter(func(k): return not want.has(k))
 		check(want.size() > 0 and diff.is_empty() and extra.is_empty(),
 			"%s idéntico a Nova (%d archivos; distintos %d, de más %d) %s" % [sources[src][0], want.size(), diff.size(), extra.size(), str(diff.slice(0, 3) + extra.slice(0, 3))])
+
+	for rel in ["addons/nova_rpg/object_event.gd", "addons/nova_rpg/player_avatar.gd", "scenes/maps/map_test.tscn",
+			"data/tilesets/emerald.tres", "data/tilesets/permissions.tres", "graphics/characters/brendan/normal.png"]:
+		check(FileAccess.file_exists(proj.path_join(rel)), "copiado: " + rel)
 
 	DirAccess.copy_absolute(ProjectSettings.globalize_path("res://tests/fixtures/battles/doubles_001.json"), proj.path_join("fixture.json"))
 	# Probar que funciona DENTRO del proyecto nuevo
@@ -194,6 +238,19 @@ func _ready() -> void:
 	if code != 0:
 		print(log_text.left(1500))
 
+	f = FileAccess.open(proj.path_join("rpg_probe.gd"), FileAccess.WRITE)
+	f.store_string(RPG_PROBE_SCRIPT)
+	f.close()
+	f = FileAccess.open(proj.path_join("rpg_probe.tscn"), FileAccess.WRITE)
+	f.store_string('[gd_scene format=3]\n\n[ext_resource type="Script" path="res://rpg_probe.gd" id="1"]\n\n[node name="Probe" type="Node"]\nscript = ExtResource("1")\n')
+	f.close()
+	out = []
+	code = OS.execute("timeout", ["120", exe, "--headless", "--path", proj, "res://rpg_probe.tscn"], out, true)
+	log_text = "".join(out)
+	check(code == 0 and "RPG OK" in log_text, "la escena base del RPG carga y se juega (código %d)" % code)
+	if code != 0 or not "RPG OK" in log_text:
+		print(log_text.left(1500))
+
 	_remove_recursive(base)
 	print("\nRESULTADO: %s (%d fallos)" % ["PASA" if failures == 0 else "FALLA", failures])
 	get_tree().quit(1 if failures > 0 else 0)
@@ -204,7 +261,8 @@ func _addon_classes(list: Array) -> Array:
 	var out: Array = []
 	for c in list:
 		var path := String(c["path"])
-		if path.begins_with("res://addons/nova_battle/") or path.begins_with("res://addons/NovaTest/"):
+		if path.begins_with("res://addons/nova_battle/") or path.begins_with("res://addons/NovaTest/") \
+				or path.begins_with("res://addons/nova_rpg/"):
 			out.append("%s <- %s @ %s" % [c["class"], c["base"], path])
 	out.sort()
 	return out

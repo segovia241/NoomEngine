@@ -1,0 +1,79 @@
+class_name RpgInput
+extends RefCounted
+## Botones del GBA como máscaras (include/gba/io_reg.h: A_BUTTON, B_BUTTON...), leídos de las
+## acciones de entrada del proyecto. NovaProjectManager crea estas acciones en cada proyecto:
+##   nova_a (Z / Enter / mando A), nova_b (X / Escape / mando B), nova_start (Enter... ),
+##   nova_select (Shift / mando Back), nova_up/down/left/right (flechas, WASD, cruceta).
+
+const A := 1
+const B := 2
+const SELECT := 4
+const START := 8
+const RIGHT := 16
+const LEFT := 32
+const UP := 64
+const DOWN := 128
+const R := 256
+const L := 512
+const DPAD := UP | DOWN | LEFT | RIGHT
+
+const ACTIONS := {
+	&"nova_a": A, &"nova_b": B, &"nova_select": SELECT, &"nova_start": START,
+	&"nova_right": RIGHT, &"nova_left": LEFT, &"nova_up": UP, &"nova_down": DOWN,
+}
+
+
+## gMain.heldKeys a partir de Input.
+static func read_held() -> int:
+	var held := 0
+	for action in ACTIONS:
+		if InputMap.has_action(action) and Input.is_action_pressed(action):
+			held |= ACTIONS[action]
+	return held
+
+
+## La cruceta como dirección, con la prioridad de FieldGetPlayerInput (arriba, abajo, izquierda, derecha).
+static func dpad_to_direction(held: int) -> int:
+	if held & UP:
+		return RpgConst.DIR_NORTH
+	if held & DOWN:
+		return RpgConst.DIR_SOUTH
+	if held & LEFT:
+		return RpgConst.DIR_WEST
+	if held & RIGHT:
+		return RpgConst.DIR_EAST
+	return RpgConst.DIR_NONE
+
+
+## Teclas por defecto de cada acción (las usa NovaProjectManager al crear project.godot).
+const DEFAULT_KEYS := {
+	&"nova_a": [KEY_Z, KEY_ENTER, KEY_SPACE],
+	&"nova_b": [KEY_X, KEY_ESCAPE, KEY_BACKSPACE],
+	&"nova_start": [KEY_C, KEY_TAB],
+	&"nova_select": [KEY_SHIFT, KEY_V],
+	&"nova_up": [KEY_UP, KEY_W],
+	&"nova_down": [KEY_DOWN, KEY_S],
+	&"nova_left": [KEY_LEFT, KEY_A],
+	&"nova_right": [KEY_RIGHT, KEY_D],
+}
+const DEFAULT_JOY_BUTTONS := {
+	&"nova_a": [JOY_BUTTON_A], &"nova_b": [JOY_BUTTON_B], &"nova_start": [JOY_BUTTON_START],
+	&"nova_select": [JOY_BUTTON_BACK], &"nova_up": [JOY_BUTTON_DPAD_UP], &"nova_down": [JOY_BUTTON_DPAD_DOWN],
+	&"nova_left": [JOY_BUTTON_DPAD_LEFT], &"nova_right": [JOY_BUTTON_DPAD_RIGHT],
+}
+
+
+## Si el proyecto no define las acciones (p. ej. al abrir la escena desde otro proyecto), las crea.
+static func ensure_actions() -> void:
+	for action in DEFAULT_KEYS:
+		if InputMap.has_action(action):
+			continue
+		InputMap.add_action(action)
+		for key in DEFAULT_KEYS[action]:
+			var ev := InputEventKey.new()
+			ev.physical_keycode = key
+			InputMap.action_add_event(action, ev)
+		for b in DEFAULT_JOY_BUTTONS[action]:
+			var jb := InputEventJoypadButton.new()
+			jb.button_index = b
+			InputMap.action_add_event(action, jb)

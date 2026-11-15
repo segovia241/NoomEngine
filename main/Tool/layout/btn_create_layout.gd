@@ -94,7 +94,9 @@ func create_layout_scene(layout_name: String) -> String:
 
 	var scene_path: String = folder_path.path_join(layout_name + ".tscn")
 
-	var root: Node2D = Node2D.new()
+	# La raíz es un RpgMap (addons/nova_rpg): el layout ya es un mapa jugable con el
+	# movimiento y las colisiones del RPG base. Mismo script (y UID) en Nova y en el proyecto.
+	var root: Node2D = RpgMap.new()
 	root.name = layout_name
 
 	var packed_scene: PackedScene = PackedScene.new()

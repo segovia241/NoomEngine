@@ -24,6 +24,8 @@ var btn_redo: Button
 var tool_buttons: Dictionary = {}
 var btn_random: Button
 var btn_grid: Button
+var btn_collision: Button
+var collision_opacity: HSlider
 var chk_auto_save: CheckBox
 var chk_focus_layer: CheckBox
 var zoom_label: Label
@@ -175,6 +177,8 @@ func _on_btn_create_layout_layout_created(layout: layout_entity) -> void:
 
 
 func render_layout(layout_data: layout_entity) -> void:
+	if btn_collision != null:
+		btn_collision.set_pressed_no_signal(false)
 	layout_board.load_layout(layout_data)
 	layout_board.scale = Vector2.ONE
 	board_area.board_controls._update_zoom_container()
@@ -287,6 +291,24 @@ func _build_board_toolbar() -> void:
 
 	var btn_100 := _make_button("100%", "Zoom 100%", toolbar)
 	btn_100.pressed.connect(board_area.board_controls.set_zoom.bind(1.0))
+
+	toolbar.add_child(VSeparator.new())
+
+	# Colisiones (capa de permisos del RPG base, como en Porymap)
+	btn_collision = _make_button("Collision", "Pintar colisión y elevación (capa Permissions): columna izquierda pasable, derecha bloqueado; cada fila es una elevación", toolbar)
+	btn_collision.toggle_mode = true
+	btn_collision.toggled.connect(_on_collision_toggled)
+
+	collision_opacity = HSlider.new()
+	collision_opacity.min_value = 0.1
+	collision_opacity.max_value = 1.0
+	collision_opacity.step = 0.05
+	collision_opacity.value = layout_board.collision_opacity
+	collision_opacity.custom_minimum_size = Vector2(80, 0)
+	collision_opacity.tooltip_text = "Opacidad de la capa de colisión"
+	collision_opacity.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	collision_opacity.value_changed.connect(layout_board.set_collision_opacity)
+	toolbar.add_child(collision_opacity)
 
 	toolbar.add_child(VSeparator.new())
 
@@ -480,6 +502,22 @@ func _labeled(text: String, control: Control) -> HBoxContainer:
 	control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(control)
 	return row
+
+
+func _on_collision_toggled(on: bool) -> void:
+	var error_text: String = layout_board.set_collision_mode(on)
+
+	if not error_text.is_empty():
+		btn_collision.set_pressed_no_signal(false)
+		_show_message(error_text)
+		return
+
+	if on:
+		_refresh_tile_sets(layout_board_control.PERMISSIONS_TILE_SET)
+		_set_status("Modo colisión: elige pasable/bloqueado y elevación en la paleta.")
+	else:
+		_sync_tile_set_with_layer()
+		_set_status("")
 
 
 func _refresh_tile_sets(select_path: String = "", apply_to_layer: bool = false) -> void:

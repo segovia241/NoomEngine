@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RpgObjectGraphics" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/rpg_object_graphics.gd" id="1_lr2lh"]
+[ext_resource type="Texture2D" path="res://graphics/characters/brendan/normal.png" id="2_i203s"]
+
+[resource]
+script = ExtResource("1_lr2lh")
+texture = ExtResource("2_i203s")
+frame_map = PackedInt32Array()
+anim_table = 2

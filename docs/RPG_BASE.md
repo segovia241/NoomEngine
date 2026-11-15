@@ -1,0 +1,146 @@
+# RPG base de Nova
+
+Cada proyecto que crea Nova trae un RPG de mapa jugable: personajes que se mueven por casillas,
+NPC con distintos tipos de movimiento, colisiones con elevación, salientes, Surf y las dos bicis.
+Todo es un **port del código de Pokémon Esmeralda** (`../pokeemerald`), fotograma a fotograma.
+La escena de ejemplo nace del `MapTest` de PokeDestiny (`../PokeDestiny/Pkm_Framework/mockup/map_test.tscn`),
+con sus gráficos.
+
+- Al pulsar Start en la pantalla de título se entra en `res://scenes/maps/map_test.tscn`.
+- Controles: flechas (o WASD) para andar, **B** (X) para correr, **A** (Z) para hablar o usar
+  Surf frente al agua y **Select** (Shift) para subir o bajar de la bici. El NPC «Bicicletero»
+  cambia entre la bici de carreras y la acrobática.
+
+## Dónde está cada cosa
+
+| Ruta | Qué es |
+|---|---|
+| `addons/nova_rpg/` | El sistema (va en la plantilla con los mismos `.gd` y `.gd.uid` que en Nova) |
+| `addons/nova_rpg/object_event.gd` | `ObjectEvent`: port de `event_object_movement.c` (acciones, tipos de movimiento, colisión, elevación) |
+| `addons/nova_rpg/player_avatar.gd` | `PlayerAvatar`: port de `field_player_avatar.c` y `bike.c`, más el Surf |
+| `addons/nova_rpg/rpg_map.gd` | `RpgMap`: la rejilla (`fieldmap.c`) y el bucle de cada fotograma (`overworld.c`) |
+| `addons/nova_rpg/rpg_sprite.gd` | El motor de animación de sprites del GBA (`sprite.c`) |
+| `addons/nova_rpg/rpg_field_effects.gd` | Sombra al saltar, polvo y salpicaduras al aterrizar, Pokémon de Surf |
+| `addons/nova_rpg/rpg_object_graphics.gd` | `RpgObjectGraphics`: la hoja de un personaje (formato de pokeemerald o 3×4 de PokeDestiny) |
+| `addons/nova_rpg/rpg_const.gd`, `rpg_metatile_behavior.gd`, `rpg_anims.gd`, `rpg_movement_tables.gd` | **Generados** desde pokeemerald (no se editan a mano) |
+| `_templates/project_base/` | Escena base, tilesets, personajes y gráficos que se copian a cada proyecto |
+| `tools/rpg/` | Generadores: constantes, comportamientos, gráficos y escena base |
+| `main/Tool/layout/` | Editor de layouts de Nova, con el modo **Collision** |
+
+## Cómo funciona
+
+### El ritmo: 60 fotogramas por segundo
+Toda la lógica corre en `_physics_process` (el `project.godot` generado fija 60 ticks/s, como el
+GBA). Cada fotograma `RpgMap.step()` hace lo mismo y en el mismo orden que el juego:
+
+1. `CB1_Overworld`: estado de transición del jugador, lectura de botones y `PlayerStep`
+   (o hablar con A, Surf, Select).
+2. `CB2_Overworld`: caja de mensajes, tareas (`RpgTask`), el callback de cada objeto (su tipo de
+   movimiento o el jugador) y su animación, efectos de campo.
+
+Las posiciones son píxeles enteros. Andar es 1 px × 16 fotogramas, correr y surf 2 px × 8, la
+acrobática 6 fotogramas por casilla, y la de carreras acelera 16 → 8 → 4.
+
+### Casillas: colisión, elevación y comportamiento
+Como en pokeemerald (y en Porymap), cada casilla del mapa tiene:
+
+- **Colisión y elevación**: capa `Permissions`, un `TileMapLayer` con `res://data/tilesets/permissions.tres`.
+  En el juego no se ve. Columna 0 del atlas = pasable, columna 1 = bloqueado; la fila es la
+  elevación (0 = transición, 1 = agua, 3 = suelo, 15 = multinivel/puente).
+- **Comportamiento** (`MB_*`): custom data `behavior` del tile en el TileSet. Se usa el de la capa
+  gráfica más alta que lo tenga. Con él funcionan los salientes, el agua, los bloqueos por
+  dirección, el hielo, la hierba, los carriles...
+
+`ObjectEvent.get_collision_at_coords()` es `GetCollisionAtCoords`, con las mismas comprobaciones
+y en el mismo orden:
+1. fuera del rango del NPC;
+2. impasable o fuera del mapa, o bloqueado por dirección;
+3. elevación distinta;
+4. otro objeto en esa casilla.
+
+Un objeto que está a mitad de paso ocupa **dos casillas**, la de destino y la que acaba de dejar.
+
+### Personajes
+- `ObjectEvent` (NPC, carteles): elige gráfico, **tipo de movimiento** (los de pokeemerald:
+  mirar alrededor, deambular dentro de un rango, ir y volver, girar, las 24 secuencias, copiar al
+  jugador, andar en el sitio, invisible...), rango, elevación y el **mensaje** que dice al
+  hablarle. Al hablar se ejecuta el script estándar: `lock`, `faceplayer`, `msgbox`, `release`.
+  `RpgMap` emite `object_interacted` para scripts propios.
+- `PlayerAvatar`: gráficos por estado (a pie, bicis, surf, pose de movimiento), bici registrada
+  y si puede correr o hacer Surf.
+
+### Gráficos de personaje
+`RpgObjectGraphics` acepta dos formatos:
+- **Tiras de pokeemerald** (Brendan): `frame_map` traduce las imágenes de la animación a
+  fotogramas de la hoja.
+- **Hojas 3×4 de PokeDestiny o RPG Maker**: `RpgObjectGraphics.from_rpg_maker_sheet(textura)`.
+  Para mirar al este usa la fila «derecha» en vez de voltear.
+
+## El editor de layouts: modo Collision
+En la pestaña de layouts de Nova, el botón **Collision** activa el modo colisión:
+- crea la capa `Permissions` si falta y la selecciona;
+- la muestra semitransparente sobre el mapa (con un deslizador para la opacidad);
+- la paleta pasa a ser la de permisos: elige pasable o bloqueado y la elevación, y pinta con las
+  herramientas de siempre (pincel, rectángulo, relleno, deshacer).
+
+Al salir del modo, vuelve a la capa que estaba activa y la capa de permisos deja de verse. Los
+layouts nuevos se crean con raíz `RpgMap`, así que ya son mapas jugables.
+
+## Comportamientos de los tilesets de PokeDestiny
+`tools/rpg/tag_behaviors.py` compara cada casilla de 16×16 de `Outside.png`, `Inside.png` y
+`Special.png` con los metatiles reales de pokeemerald (tiles 4bpp, paletas, `metatiles.bin`),
+renderizados con sus capas juntas, solo la de abajo y solo la de arriba:
+- Si coincide, la casilla toma el `MB_*` de `metatile_attributes.bin`.
+- Una casilla que solo coincide con la capa de arriba (copas de árbol, tejados) se queda sin
+  comportamiento.
+
+Identifica de forma exacta el 86 % de `Outside.png`. El resto, y las casillas que estaban mal en
+la compilación de PokeDestiny (el bloque del estanque), se corrigen en
+`tools/rpg/map_builder.gd`. En Godot también se puede pintar el custom data `behavior` desde el
+editor de TileSet.
+
+En la compilación de PokeDestiny no hay salientes de hierba. Por eso la zona de pruebas usa
+además el **tileset general de pokeemerald**, renderizado por capas, con sus comportamientos
+exactos: `graphics/tilesets/emerald_general/`.
+
+## Regenerar
+```
+python3 tools/rpg/gen_constants.py          # rpg_const.gd
+python3 tools/rpg/gen_metatile_behavior.py  # rpg_metatile_behavior.gd
+python3 tools/rpg/gen_anims.py              # rpg_anims.gd
+python3 tools/rpg/gen_movement_tables.py    # rpg_movement_tables.gd
+python3 tools/rpg/build_assets.py           # gráficos y comportamientos (necesita ../pokeemerald, ../PokeDestiny, ../porymap)
+godot --headless --editor --path . --script res://tools/rpg/build_map_test.gd   # tilesets, personajes y escena base
+```
+`build_map_test.gd` crea un proyecto temporal con Nova, construye allí los recursos con Godot
+(rutas `res://` del proyecto), los copia a `_templates/project_base/` y regenera la plantilla.
+
+## Pruebas
+- `tests/test_rpg_movement.gd`: 382 comprobaciones fotograma a fotograma, con los valores
+  sacados de las tablas de C:
+  - andar, girar en el sitio (8 fotogramas), correr, chocar (32 fotogramas y sonido);
+  - todos los casos de `GetCollisionAtCoords`, elevación (transición y multinivel), objetos que
+    bloquean su casilla anterior;
+  - salientes (curva `sJumpY_High`, 32 fotogramas), bloqueos por dirección, hielo;
+  - NPC (ir y volver, deambular con el `Random()` del juego);
+  - bici de carreras (16 → 8 → 4), acrobática (caballito, saltos), Surf (subir, 2 px/fotograma, bajar);
+  - hablar con A, alternancia de pasos de la animación.
+- `tests/test_layout_collision.gd`: el modo Collision del editor pinta, deshace, guarda, y el
+  `RpgMap` del proyecto lee esas colisiones.
+- `tests/test_project_template.gd`:
+  - el addon es idéntico byte a byte y registra las mismas clases que en Nova;
+  - la pantalla de título lleva al mapa;
+  - en el mapa, el jugador anda y choca sin pisar nunca una casilla bloqueada.
+
+## Lo que no está portado
+- Avisos de puertas y warps.
+- Hierba que tapa al personaje y huellas.
+- Reflejos en el agua.
+- Encuentros salvajes.
+- Pesca y buceo.
+- Bases secretas, alfombras de salto, compuertas giratorias y rocas de Fuerza.
+- La secuencia del Pokémon al usar Surf.
+
+Los efectos de sonido se piden por nombre (`wall_hit`, `ledge`, `bike_hop`): suenan si el mapa
+les asigna un `AudioStream` en `sound_effects`, y además se emiten con la señal
+`PlayerAvatar.sound_requested`.

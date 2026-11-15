@@ -12,6 +12,7 @@ extends EditorScript
 const SOURCE_ADDON_DIRS: Array[String] = [
 	"res://addons/NovaTest",
 	"res://addons/nova_battle",
+	"res://addons/nova_rpg",
 ]
 const ADDON_EXTENSIONS: Array = ["gd", "uid", "json"]
 

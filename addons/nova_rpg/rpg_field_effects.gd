@@ -1,0 +1,242 @@
+class_name RpgFieldEffects
+extends Node2D
+## Efectos de campo del RPG base, port de pokeemerald/src/field_effect_helpers.c:
+##   - sombra al saltar (FldEff_Shadow / UpdateShadowFieldEffect)
+##   - polvo y salpicaduras al aterrizar (FldEff_Dust, FldEff_JumpSmallSplash/BigSplash,
+##     FldEff_JumpTallGrass/LongGrass; UpdateJumpImpactEffect)
+##   - el Pokémon de Surf con su balanceo (FldEff_SurfBlob / UpdateSurfBlobFieldEffect)
+## Los gráficos son los de pokeemerald, en res://graphics/field_effects/.
+
+const BOB_NONE := 0
+const BOB_PLAYER_AND_MON := 1
+const BOB_JUST_MON := 2
+const GRAPHICS_DIR := "res://graphics/field_effects/"
+
+## sAnim_* de field_effect_objects.h: [fotograma, duración] (+ hflip)
+const ANIM_DUST := [[[0, 8, false], [1, 8, false], [2, 8, false], [RpgSprite.ANIM_END]]]
+const ANIM_SMALL_SPLASH := [[[0, 4, false], [1, 4, false], [2, 4, false], [RpgSprite.ANIM_END]]]
+const ANIM_FOUR_8 := [[[0, 8, false], [1, 8, false], [2, 8, false], [3, 8, false], [RpgSprite.ANIM_END]]]
+const ANIM_LONG_GRASS := [[[0, 4, false], [1, 4, false], [2, 8, false], [3, 8, false], [4, 8, false], [5, 8, false], [RpgSprite.ANIM_END]]]
+const ANIM_STILL := [[[0, 1, false], [RpgSprite.ANIM_END]]]
+const ANIM_SURF_BLOB := [
+	[[0, 1, false], [RpgSprite.ANIM_JUMP, 0]], [[1, 1, false], [RpgSprite.ANIM_JUMP, 0]],
+	[[2, 1, false], [RpgSprite.ANIM_JUMP, 0]], [[2, 1, true], [RpgSprite.ANIM_JUMP, 0]],
+]
+## sShadowEffectTemplateIds / gShadowVerticalOffsets por RpgObjectGraphics.ShadowSize
+const SHADOW_FILES := ["shadow_small.png", "shadow_medium.png", "shadow_large.png", "shadow_extra_large.png"]
+const SHADOW_SIZES := [Vector2i(8, 8), Vector2i(16, 8), Vector2i(32, 8), Vector2i(64, 32)]
+const SHADOW_VERTICAL_OFFSETS := [4, 4, 4, 16]
+
+
+class Effect:
+	extends RefCounted
+	var kind: StringName
+	var sprite := RpgSprite.new()   # x, y = centro del sprite (como en el GBA)
+	var node: Sprite2D
+	var frame_size: Vector2i
+	var owner: ObjectEvent
+	var subpriority: int = 0
+	var bob_state: int = BOB_NONE
+	var velocity: int = -1
+	var timer: int = 0
+	var interval_idx: int = 0
+	var prev := Vector2i(-1, -1)
+	var y_offset: int = 0
+	var alive: bool = true
+
+
+var map: RpgMap
+var effects: Array[Effect] = []
+var _textures: Dictionary = {}
+var _audio: AudioStreamPlayer
+
+
+func _init(m: RpgMap = null) -> void:
+	map = m
+	name = "FieldEffects"
+
+
+func _texture(file: String) -> Texture2D:
+	if not _textures.has(file):
+		var path := GRAPHICS_DIR + file
+		_textures[file] = load(path) if ResourceLoader.exists(path) else null
+	return _textures[file]
+
+
+func _create(kind: StringName, file: String, frame_size: Vector2i, anims: Array, center: Vector2i, subpriority: int) -> Effect:
+	var e := Effect.new()
+	e.kind = kind
+	e.frame_size = frame_size
+	e.sprite.anims = anims
+	e.sprite.x = center.x
+	e.sprite.y = center.y
+	e.subpriority = subpriority
+	e.node = Sprite2D.new()
+	e.node.texture = _texture(file)
+	e.node.centered = true
+	e.node.region_enabled = true
+	e.node.z_as_relative = false
+	e.node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(e.node)
+	effects.append(e)
+	_sync(e)
+	return e
+
+
+func stop(e: Effect) -> void:
+	if e == null or not e.alive:
+		return
+	e.alive = false
+	effects.erase(e)
+	if is_instance_valid(e.node):
+		e.node.queue_free()
+
+
+## Un fotograma: callbacks de los sprites de efecto + animación (AnimateSprites).
+func update() -> void:
+	for e in effects.duplicate():
+		match e.kind:
+			&"shadow":
+				_update_shadow(e)
+			&"surf_blob":
+				_update_surf_blob(e)
+			_:
+				# UpdateJumpImpactEffect: se destruye al terminar la animación
+				if e.sprite.anim_ended:
+					stop(e)
+					continue
+		if e.alive:
+			e.sprite.animate()
+			_sync(e)
+
+
+func _sync(e: Effect) -> void:
+	if not is_instance_valid(e.node):
+		return
+	e.node.position = Vector2(e.sprite.x + e.sprite.x2, e.sprite.y + e.sprite.y2)
+	var cols := 1
+	if e.node.texture != null:
+		cols = maxi(1, int(e.node.texture.get_width()) / e.frame_size.x)
+	var f := e.sprite.image_value
+	e.node.region_rect = Rect2(Vector2((f % cols) * e.frame_size.x, (f / cols) * e.frame_size.y), e.frame_size)
+	e.node.flip_h = e.sprite.h_flip
+	e.node.visible = not e.sprite.invisible
+	e.node.z_index = RpgMap.sprite_z(e.sprite.priority, e.subpriority)
+
+
+# --- Sombra -----------------------------------------------------------------
+
+## FldEff_Shadow
+func start_shadow(obj: ObjectEvent) -> Effect:
+	var size: int = obj.graphics.shadow_size if obj.graphics != null else 1
+	var e := _create(&"shadow", SHADOW_FILES[size], SHADOW_SIZES[size], ANIM_STILL, Vector2i.ZERO, 148)
+	e.owner = obj
+	var h: int = obj.graphics.frame_size.y if obj.graphics != null else 32
+	e.y_offset = (h >> 1) - SHADOW_VERTICAL_OFFSETS[size]
+	_update_shadow(e)
+	return e
+
+
+## UpdateShadowFieldEffect
+func _update_shadow(e: Effect) -> void:
+	var o := e.owner
+	var MB := RpgMetatileBehavior
+	var center := _object_center(o)
+	e.sprite.priority = o.sprite.priority
+	e.sprite.x = center.x
+	e.sprite.y = center.y + e.y_offset
+	if not o.active or not o.has_shadow or MB.MetatileBehavior_IsPokeGrass(o.current_metatile_behavior) \
+			or MB.MetatileBehavior_IsSurfableWaterOrUnderwater(o.current_metatile_behavior) \
+			or MB.MetatileBehavior_IsSurfableWaterOrUnderwater(o.previous_metatile_behavior) \
+			or MB.MetatileBehavior_IsReflective(o.current_metatile_behavior) \
+			or MB.MetatileBehavior_IsReflective(o.previous_metatile_behavior):
+		stop(e)
+
+
+## Centro del sprite del objeto en el GBA (sin x2/y2): x + 8, y + 16 - alto/2.
+static func _object_center(o: ObjectEvent) -> Vector2i:
+	var h: int = o.graphics.frame_size.y if o.graphics != null else 32
+	return Vector2i(o.sprite.x + 8, o.sprite.y + 16 - h / 2)
+
+
+# --- Aterrizajes --------------------------------------------------------------
+
+func on_begin_step(_o: ObjectEvent) -> void:
+	pass
+
+
+## GetGroundEffectFlags_JumpLanding + DoFlaggedGroundEffects
+func on_finish_step(o: ObjectEvent) -> void:
+	if not o.landing_jump or o.disable_jump_landing_ground_effect:
+		return
+	var b := o.current_metatile_behavior
+	var MB := RpgMetatileBehavior
+	var tile := Vector2i(o.current_coords.x * 16, o.current_coords.y * 16)
+	var e: Effect
+	if MB.MetatileBehavior_IsTallGrass(b):
+		e = _create(&"impact", "jump_tall_grass.png", Vector2i(16, 8), ANIM_FOUR_8, tile + Vector2i(8, 12), 0)
+	elif MB.MetatileBehavior_IsLongGrass(b):
+		e = _create(&"impact", "jump_long_grass.png", Vector2i(16, 16), ANIM_LONG_GRASS, tile + Vector2i(8, 8), 0)
+	elif MB.MetatileBehavior_IsPuddle(b) or MB.MetatileBehavior_IsShallowFlowingWater(b):
+		e = _create(&"impact", "jump_small_splash.png", Vector2i(16, 8), ANIM_SMALL_SPLASH, tile + Vector2i(8, 12), 0)
+	elif MB.MetatileBehavior_IsSurfableWaterOrUnderwater(b):
+		e = _create(&"impact", "jump_big_splash.png", Vector2i(16, 16), ANIM_FOUR_8, tile + Vector2i(8, 8), 0)
+	else:
+		e = _create(&"impact", "ground_impact_dust.png", Vector2i(16, 8), ANIM_DUST, tile + Vector2i(8, 12), 0)
+	e.sprite.priority = o.sprite.priority
+
+
+# --- Surf ---------------------------------------------------------------------
+
+## FldEff_SurfBlob
+func start_surf_blob(player: ObjectEvent, tile: Vector2i) -> Effect:
+	var e := _create(&"surf_blob", "surf_blob.png", Vector2i(32, 32), ANIM_SURF_BLOB, tile * 16 + Vector2i(8, 8), 150)
+	e.owner = player
+	e.velocity = -1
+	e.prev = Vector2i(-1, -1)
+	return e
+
+
+## UpdateSurfBlobFieldEffect
+func _update_surf_blob(e: Effect) -> void:
+	var p := e.owner
+	# SynchronizeSurfAnim
+	var anims := [0, 0, 1, 2, 3, 0, 0, 1, 1]
+	e.sprite.start_anim_if_different(anims[p.movement_direction])
+	# SynchronizeSurfPosition
+	var x := p.current_coords.x
+	var y := p.current_coords.y
+	if e.sprite.y2 == 0 and (x != e.prev.x or y != e.prev.y):
+		e.interval_idx = 0
+		e.prev = Vector2i(x, y)
+		for d in range(RpgConst.DIR_SOUTH, RpgConst.DIR_EAST + 1):
+			var n := e.prev + ObjectEvent.dir_vector(d)
+			if map.get_elevation_at(n.x, n.y) == RpgConst.ELEVATION_DEFAULT:
+				e.interval_idx += 1
+				break
+	# UpdateBobbingEffect
+	if e.bob_state != BOB_NONE:
+		e.timer = (e.timer + 1) & 0xFFFF
+		if (e.timer & [3, 7][e.interval_idx]) == 0:
+			e.sprite.y2 += e.velocity
+		if (e.timer & 15) == 0:
+			e.velocity = -e.velocity
+		if e.bob_state != BOB_JUST_MON:
+			p.sprite.y2 = e.sprite.y2
+			var c := _object_center(p)
+			e.sprite.x = c.x
+			e.sprite.y = c.y + 8
+	e.sprite.priority = p.sprite.priority
+
+
+# --- Sonido -------------------------------------------------------------------
+
+## PlaySE: si el mapa define un AudioStream para el efecto, lo reproduce.
+func play_se(se: StringName) -> void:
+	if map == null or not map.sound_effects.has(se):
+		return
+	if _audio == null:
+		_audio = AudioStreamPlayer.new()
+		add_child(_audio)
+	_audio.stream = map.sound_effects[se]
+	_audio.play()

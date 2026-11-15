@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RpgObjectGraphics" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/rpg_object_graphics.gd" id="1_4h0i5"]
+[ext_resource type="Texture2D" path="res://graphics/characters/brendan/field_move.png" id="2_q83sk"]
+
+[resource]
+script = ExtResource("1_4h0i5")
+texture = ExtResource("2_q83sk")
+frame_size = Vector2i(32, 32)
+frame_map = PackedInt32Array()
+anim_table = 5
