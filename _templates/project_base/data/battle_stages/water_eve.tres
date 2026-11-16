@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BattleStage" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_battle/stage/battle_stage.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/battle_backdrops/water_eve.tres" id="2_backdrop"]
+[ext_resource type="AudioStream" path="res://audio/bgm/battle_wild.ogg" id="3_music"]
+
+[resource]
+script = ExtResource("1_script")
+display_name = "Agua, atardecer"
+backdrop = ExtResource("2_backdrop")
+music = ExtResource("3_music")

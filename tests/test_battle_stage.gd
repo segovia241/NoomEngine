@@ -1,0 +1,169 @@
+extends Node
+## Escenario de combate en un proyecto nuevo: los escenarios de la plantilla (fondo, suelos,
+## música), la vista previa sin combate, las posiciones de individual/dobles/triples, la cámara
+## (se mueve y vuelve; desactivada no se mueve), crear un escenario nuevo en el proyecto y usarlo,
+## y el combate de la plantilla dibujado sobre el escenario.
+##   godot --headless --path . res://tests/test_battle_stage.tscn
+
+var failures := 0
+
+const PROBE := """extends Node
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func wait(s: float) -> void:
+	await get_tree().create_timer(s).timeout
+
+func _ready() -> void:
+	# 1. Escenarios de la plantilla
+	var ids := BattleStage.list_ids()
+	check(ids.size() == 51, "51 escenarios (%d)" % ids.size())
+	var complete := 0
+	for id in ids:
+		var s := BattleStage.load_id(id)
+		if s and s.backdrop and s.backdrop.background and s.backdrop.player_base and s.backdrop.enemy_base and s.music and not s.display_name.is_empty():
+			complete += 1
+	check(complete == ids.size(), "todos con fondo, 2 suelos, música y nombre (%d)" % complete)
+	check(BattleStage.load_id("field").backdrop.background.get_size() == Vector2(512, 288), "fondo de 512x288")
+	check(BattleStage.load_id("nada") == null, "id inexistente -> null")
+
+	# 2. Posiciones (Battle::Scene.pbBattlerPosition)
+	check(BattleStageView.battler_position(0, 1) == Vector2(128, 304) and BattleStageView.battler_position(1, 1) == Vector2(384, 176), "individual")
+	check(BattleStageView.battler_position(2, 2) == Vector2(160, 320) and BattleStageView.battler_position(3, 2) == Vector2(352, 160), "dobles")
+	check(BattleStageView.battler_position(4, 3) == Vector2(208, 320) and BattleStageView.battler_position(5, 3) == Vector2(304, 160), "triples")
+
+	# 3. Vista previa sin combate
+	var preview: Node = load("res://scenes/battle/battle_stage_preview.tscn").instantiate()
+	add_child(preview)
+	await wait(1.8)
+	var view: BattleStageView = preview.get_node("Stage")
+	check(view.stage != null and view.stage.get_id() == "field", "la vista previa abre el escenario field")
+	check(view.music_player.stream != null, "música del escenario")
+	check(is_equal_approx(view.world.scale.x, 1.0), "encuadre normal a escala 1:1 (zoom %s)" % view.world.scale.x)
+	check(absf(view.world.position.y + 288.0 - view.visible_height) <= 1.0, "el borde del fondo toca la caja de mensajes")
+	check(view.world.position.y <= 0.0, "no se ve nada por encima del fondo")
+	check(view.has_battler(0) and view.has_battler(1), "un Pokémon por lado")
+	var spr: Sprite2D = view.get_battler(0).get_node("Sprite")
+	check(spr.texture != null and spr.texture.resource_path.ends_with("back/pikachu.png"), "sprite de espalda de Pikachu")
+	view.set_battler(1, "missingno", "MissingNo")
+	check(view.get_battler(1).get_node("Sprite").texture == null and view.get_battler(1).get_child_count() > 1, "sin sprite: silueta con nombre")
+	view.player_side_size = 2
+	view.foe_side_size = 2
+	preview._place_battlers()
+	check(view.get_battler(2).position == Vector2(160, 320) and view.get_battler(3).position == Vector2(352, 160), "dobles en la vista")
+	check(view.get_battler(2).z_index > view.get_battler(0).z_index and view.get_battler(1).z_index > view.get_battler(3).z_index, "orden de dibujo de Essentials")
+
+	# 4. Cámara
+	var base_pos := view.world.position
+	view.camera.attack(0, 3)
+	await wait(0.45)
+	check(view.world.scale.x > 1.05, "ataque: se acerca (zoom %.2f)" % view.world.scale.x)
+	await wait(view.camera.attack_duration())
+	check(is_equal_approx(view.world.scale.x, 1.0) and view.world.position == base_pos, "vuelve al encuadre normal")
+	view.camera.wide()
+	await wait(0.5)
+	check(view.world.scale.x < 0.95, "plano general (zoom %.2f)" % view.world.scale.x)
+	check(view.world.position.y <= 0.5, "plano general: nada por encima del fondo")
+	var vis_bottom := (view.visible_height - view.world.position.y) / view.world.scale.y
+	check(vis_bottom <= 288.5, "la cámara no enseña nada por debajo del fondo (%.1f)" % vis_bottom)
+	view.camera_enabled = false
+	view.camera.attack(0, 3)
+	await wait(0.45)
+	check(is_equal_approx(view.world.scale.x, 1.0) and view.world.position == base_pos, "cámara desactivada: no se mueve")
+	view.camera_enabled = true
+	view.stage.camera_enabled = false
+	check(not view.is_camera_enabled(), "se desactiva por escenario")
+	view.stage.camera_enabled = true
+	ProjectSettings.set_setting("nova_battle/camera/enabled", false)
+	check(not view.is_camera_enabled(), "se desactiva para todo el proyecto")
+	ProjectSettings.set_setting("nova_battle/camera/enabled", true)
+	check(view.is_camera_enabled(), "activa por defecto")
+	check(ProjectSettings.get_setting("nova_battle/camera/enabled", null) == true, "ajuste en project.godot")
+
+	# 5. Escenario nuevo creado en el proyecto
+	var bd := BattleBackdrop.new()
+	bd.background = load("res://graphics/battlebacks/snow_bg.png")
+	bd.player_base = load("res://graphics/battlebacks/sand_base0.png")
+	bd.enemy_base = load("res://graphics/battlebacks/grass_base1.png")
+	check(ResourceSaver.save(bd, "res://data/battle_backdrops/mi_fondo.tres") == OK, "guardar backdrop nuevo")
+	var st := BattleStage.new()
+	st.display_name = "Mi escenario"
+	st.backdrop = load("res://data/battle_backdrops/mi_fondo.tres")
+	st.music = load("res://audio/bgm/battle_trainer.ogg")
+	st.camera = BattleCameraSettings.new()
+	st.camera.target_zoom = 1.5
+	check(ResourceSaver.save(st, "res://data/battle_stages/mi_escenario.tres") == OK, "guardar escenario nuevo")
+	check(BattleStage.list_ids().has("mi_escenario"), "aparece en la lista")
+	var st2 := BattleStage.load_id("mi_escenario")
+	view.stage = st2
+	await wait(0.1)
+	check(st2.display_name == "Mi escenario" and st2.camera.target_zoom == 1.5, "se relee con sus ajustes")
+	check((view.get_node("World/Background") as Sprite2D).texture.resource_path.ends_with("snow_bg.png"), "la vista dibuja el escenario nuevo")
+	preview.queue_free()
+
+	# 6. El combate de la plantilla usa el escenario elegido
+	GameState.battle_stage_id = "mi_escenario"
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_seed = "1,2,3,4"
+	add_child(battle)
+	check(battle.view.stage.display_name == "Mi escenario", "combate con GameState.battle_stage_id")
+	var t := 0
+	while battle.mode != 2 and t < 60 * 120:
+		await get_tree().physics_frame
+		Input.action_press("nova_a") if t % 2 == 0 else Input.action_release("nova_a")
+		t += 1
+	Input.action_release("nova_a")
+	check(battle.mode == 2, "llega al menú de acción")
+	check(battle.view.has_battler(0) and battle.view.has_battler(1), "los dos Pokémon en el escenario")
+	await wait(0.6)
+	check(is_equal_approx(battle.view.world.scale.x, 1.0), "en el menú, encuadre normal")
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL " + str(fails))
+	get_tree().quit(0 if fails.is_empty() else 1)
+"""
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func _ready() -> void:
+	var base := OS.get_temp_dir().path_join("nova_stage_%d" % Time.get_ticks_usec())
+	DirAccess.make_dir_recursive_absolute(base)
+	var manager := NovaProjectManager.new()
+	check(manager.create_project(base, "Escenario") == OK, "proyecto creado")
+	var proj := manager.project_path
+	for f in ["scenes/battle/battle_stage_preview.tscn", "data/battle_stages/field.tres", "graphics/battlebacks/field_bg.png",
+			"audio/bgm/battle_wild.ogg", "addons/nova_battle/stage/battle_stage_view.gd"]:
+		check(FileAccess.file_exists(proj.path_join(f)), "en el proyecto: " + f)
+	var fl := FileAccess.open(proj.path_join("probe.gd"), FileAccess.WRITE)
+	fl.store_string(PROBE)
+	fl.close()
+	fl = FileAccess.open(proj.path_join("probe.tscn"), FileAccess.WRITE)
+	fl.store_string('[gd_scene format=3]\n\n[ext_resource type="Script" path="res://probe.gd" id="1"]\n\n[node name="Probe" type="Node"]\nscript = ExtResource("1")\n')
+	fl.close()
+	var exe := OS.get_executable_path()
+	var out: Array = []
+	OS.execute("timeout", ["300", exe, "--headless", "--editor", "--path", proj, "--quit"], out, true)
+	out = []
+	var code := OS.execute("timeout", ["600", exe, "--headless", "--path", proj, "res://probe.tscn"], out, true)
+	var text := "".join(out)
+	for line in text.split("\n"):
+		if line.begins_with("  OK") or line.begins_with("  FAIL") or line.begins_with("PROBE") or "SCRIPT ERROR" in line or line.begins_with("ERROR") or "Parse Error" in line:
+			print("    ", line.left(300))
+	check(code == 0 and "PROBE OK" in text, "prueba dentro del proyecto (código %d)" % code)
+	_remove_recursive(base)
+	print("\nRESULTADO: %s (%d fallos)" % ["PASA" if failures == 0 else "FALLA", failures])
+	get_tree().quit(1 if failures > 0 else 0)
+
+
+func _remove_recursive(path: String) -> void:
+	for d in DirAccess.get_directories_at(path):
+		_remove_recursive(path.path_join(d))
+	for f in DirAccess.get_files_at(path):
+		DirAccess.remove_absolute(path.path_join(f))
+	DirAccess.remove_absolute(path)

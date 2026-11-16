@@ -1,0 +1,383 @@
+@tool
+class_name BattleStageView
+extends Node2D
+## Dibuja un BattleStage: fondo, suelo del jugador, suelo del rival y los Pokémon encima, con
+## la música del escenario y la cámara dinámica (BattleCamera). Funciona sin combate: la
+## escena res://scenes/battle/battle_stage_preview.tscn lo enseña para ir ajustándolo, y en el
+## editor se ve al momento al cambiar el escenario en el inspector.
+##
+## Coordenadas: las de la escena de combate de Pokémon Essentials (fondo de 512×288, pantalla
+## de 512×384). El nodo `world` las lleva a la pantalla del juego (640×360) con el encuadre de
+## la cámara; los menús van en otros nodos y no se mueven.
+##
+## Puestos (como Battle::Scene.pbBattlerPosition): índice par = jugador, impar = rival.
+##   individual: 0 jugador, 1 rival
+##   dobles:     0 y 2 jugador, 1 y 3 rival
+##   triples:    0, 2, 4 jugador; 1, 3, 5 rival
+
+## Centro del suelo del jugador (su borde de abajo) y del rival (su centro).
+const PLAYER_BASE := Vector2(128, 304)
+const FOE_BASE := Vector2(384, 176)
+const OFFSET_2: Array[Vector2] = [Vector2(-48, 0), Vector2(48, 0), Vector2(32, 16), Vector2(-32, -16)]
+const OFFSET_3: Array[Vector2] = [Vector2(-80, 0), Vector2(80, 0), Vector2(0, 8), Vector2(0, -8),
+	Vector2(80, 16), Vector2(-80, -16)]
+const BATTLER_Z := 10
+const METRICS_PATH := "res://data/battle/pokemon_metrics.json"
+const SPRITES_DIR := "res://graphics/pokemon"
+const CAMERA_SETTING := "nova_battle/camera/enabled"
+
+## Escenario a dibujar.
+@export var stage: BattleStage:
+	set(v):
+		if stage != null and stage.changed.is_connected(_rebuild):
+			stage.changed.disconnect(_rebuild)
+		stage = v
+		if stage != null and not stage.changed.is_connected(_rebuild):
+			stage.changed.connect(_rebuild)
+		_rebuild()
+## Pokémon por lado (1 = individual, 2 = dobles, 3 = triples).
+@export_range(1, 3) var player_side_size := 1:
+	set(v):
+		player_side_size = clampi(v, 1, 3)
+		_layout_battlers()
+@export_range(1, 3) var foe_side_size := 1:
+	set(v):
+		foe_side_size = clampi(v, 1, 3)
+		_layout_battlers()
+## Tamaño de la pantalla del juego.
+@export var view_size := Vector2(640, 360)
+## Altura de la parte visible del escenario (lo de abajo lo tapa la caja de mensajes).
+@export var visible_height := 262.0:
+	set(v):
+		visible_height = v
+		if camera != null:
+			camera.snap_to_base()
+## Empezar la música del escenario al entrar en escena.
+@export var autoplay_music := true
+## Cámara dinámica (se suma a la del escenario y a la del proyecto: basta con que una esté
+## apagada para que la cámara no se mueva).
+@export var camera_enabled := true:
+	set(v):
+		camera_enabled = v
+		_update_camera_enabled()
+
+var world: Node2D
+var camera: BattleCamera
+var music_player: AudioStreamPlayer
+
+var _bg: Sprite2D
+var _bg_mirrors: Array[Sprite2D] = []
+var _player_base: Sprite2D
+var _foe_base: Sprite2D
+var _battlers := {}   # índice -> Node2D
+static var _metrics: Dictionary = {}
+static var _metrics_loaded := false
+
+
+func _init() -> void:
+	world = Node2D.new()
+	world.name = "World"
+	add_child(world, false, Node.INTERNAL_MODE_FRONT)
+	_bg = _make_sprite("Background", 0)
+	for i in 2:
+		var m := _make_sprite("BackgroundMirror%d" % i, 0)
+		m.flip_h = true
+		_bg_mirrors.append(m)
+	_player_base = _make_sprite("PlayerBase", 3)
+	_foe_base = _make_sprite("EnemyBase", 3)
+	camera = BattleCamera.new(self)
+	add_child(camera, false, Node.INTERNAL_MODE_FRONT)
+	music_player = AudioStreamPlayer.new()
+	music_player.name = "Music"
+	add_child(music_player, false, Node.INTERNAL_MODE_FRONT)
+
+
+func _ready() -> void:
+	_rebuild()
+	if autoplay_music and not Engine.is_editor_hint():
+		play_music()
+
+
+func _make_sprite(n: String, z: int) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.name = n
+	s.centered = false
+	s.z_index = z
+	world.add_child(s)
+	return s
+
+
+# ---------------------------------------------------------------------------
+# Escenario
+# ---------------------------------------------------------------------------
+
+func get_backdrop_size() -> Vector2:
+	return stage.backdrop.get_size() if stage != null and stage.backdrop != null else Vector2(512, 288)
+
+
+func get_camera_settings() -> BattleCameraSettings:
+	if stage != null and stage.camera != null:
+		return stage.camera
+	return BattleCameraSettings.new()
+
+
+func _rebuild() -> void:
+	if world == null:
+		return
+	var bd: BattleBackdrop = stage.backdrop if stage != null else null
+	var size := get_backdrop_size()
+	_bg.texture = bd.background if bd else null
+	for i in 2:
+		_bg_mirrors[i].texture = _bg.texture
+		_bg_mirrors[i].visible = bd != null and bd.mirror_edges
+		_bg_mirrors[i].position = Vector2(-size.x if i == 0 else size.x, 0)
+	_player_base.texture = bd.player_base if bd else null
+	_foe_base.texture = bd.enemy_base if bd else null
+	# Como pbCreateBackdropSprites: el del jugador por su borde de abajo, el del rival por el centro.
+	if _player_base.texture:
+		var t := _player_base.texture.get_size()
+		_player_base.position = PLAYER_BASE - Vector2(t.x / 2.0, t.y) + bd.player_base_offset
+	if _foe_base.texture:
+		var t := _foe_base.texture.get_size()
+		_foe_base.position = FOE_BASE - t / 2.0 + bd.enemy_base_offset
+	camera.settings = get_camera_settings()
+	_update_camera_enabled()
+	_layout_battlers()
+	camera.snap_to_base()
+	if music_player != null and music_player.playing and stage != null and music_player.stream != stage.music:
+		play_music()
+
+
+## La música del escenario (o `override`, p. ej. la de un entrenador concreto), en bucle.
+func play_music(override: AudioStream = null) -> void:
+	var stream: AudioStream = override if override != null else (stage.music if stage else null)
+	if stream == null:
+		music_player.stop()
+		return
+	if "loop" in stream:
+		stream.set("loop", true)
+	music_player.stream = stream
+	music_player.volume_db = stage.music_volume_db if stage else 0.0
+	music_player.play()
+
+
+func stop_music() -> void:
+	music_player.stop()
+
+
+## ¿Se mueve la cámara? Lo deciden el proyecto, el escenario y esta vista.
+func is_camera_enabled() -> bool:
+	var project_on: bool = ProjectSettings.get_setting(CAMERA_SETTING, true)
+	return project_on and camera_enabled and (stage == null or stage.camera_enabled) \
+		and not Engine.is_editor_hint()
+
+
+func _update_camera_enabled() -> void:
+	if camera == null:
+		return
+	camera.enabled = is_camera_enabled()
+	if not camera.enabled:
+		camera.snap_to_base()
+
+
+## La cámara llama aquí para mover el escenario.
+func apply_camera(center: Vector2, zoom: float) -> void:
+	world.scale = Vector2(zoom, zoom)
+	world.position = (view_size * 0.5 - center * zoom).round()
+
+
+## Ajusta un centro para que la parte visible no se salga del fondo (ni de sus espejos).
+func clamp_center(c: Vector2, zoom: float) -> Vector2:
+	var size := get_backdrop_size()
+	var mirrors := stage != null and stage.backdrop != null and stage.backdrop.mirror_edges
+	var min_x := -size.x if mirrors else 0.0
+	var max_x := size.x * 2.0 if mirrors else size.x
+	var hx := view_size.x * 0.5 / zoom
+	c.x = clampf(c.x, min_x + hx, max_x - hx) if max_x - min_x > hx * 2.0 else (min_x + max_x) * 0.5
+	var above := view_size.y * 0.5 / zoom                  # del centro al borde de arriba
+	var below := (visible_height - view_size.y * 0.5) / zoom  # del centro a la caja de mensajes
+	c.y = maxf(c.y, above)                 # no enseñar por encima del fondo
+	c.y = minf(c.y, size.y - below)        # ni por debajo (manda: el suelo siempre se ve)
+	return c
+
+
+# ---------------------------------------------------------------------------
+# Pokémon
+# ---------------------------------------------------------------------------
+
+## Centro de abajo de un Pokémon (Battle::Scene.pbBattlerPosition).
+static func battler_position(index: int, side_size: int = 1) -> Vector2:
+	var p := PLAYER_BASE if index % 2 == 0 else FOE_BASE
+	if side_size == 2 and index < 4:
+		p += OFFSET_2[index]
+	elif side_size == 3 and index < 6:
+		p += OFFSET_3[index]
+	return p
+
+
+func side_size_of(index: int) -> int:
+	return player_side_size if index % 2 == 0 else foe_side_size
+
+
+## Pone un Pokémon en el puesto `index`. Sin textura se ve una silueta con su nombre.
+## `species` (id de Showdown, p. ej. "pikachu") busca su sprite y sus métricas si no se da
+## textura.
+func set_battler(index: int, species: String, display_name: String = "", texture: Texture2D = null) -> void:
+	clear_battler(index)
+	var back := index % 2 == 0
+	if texture == null and not species.is_empty():
+		texture = species_texture(species, back)
+	var root := Node2D.new()
+	root.name = "Battler%d" % index
+	root.set_meta("species", species)
+	world.add_child(root)
+	var spr := Sprite2D.new()
+	spr.name = "Sprite"
+	spr.centered = false
+	root.add_child(spr)
+	if texture != null:
+		spr.texture = texture
+		var t := texture.get_size()
+		spr.offset = Vector2(-t.x / 2.0, -t.y) + species_offset(species, back)
+	else:
+		_add_placeholder(root, display_name if not display_name.is_empty() else species, back)
+	_battlers[index] = root
+	_layout_battlers()
+
+
+func clear_battler(index: int) -> void:
+	if _battlers.has(index):
+		var n: Node = _battlers[index]
+		_battlers.erase(index)
+		n.queue_free()
+
+
+func clear_battlers() -> void:
+	for i in _battlers.keys():
+		clear_battler(i)
+
+
+func has_battler(index: int) -> bool:
+	return _battlers.has(index)
+
+
+func get_battler(index: int) -> Node2D:
+	return _battlers.get(index)
+
+
+## Parpadeo al recibir daño.
+func hit(index: int) -> void:
+	var b: Node2D = _battlers.get(index)
+	if b == null or not is_inside_tree():
+		return
+	var tw := create_tween()
+	for i in 3:
+		tw.tween_property(b, "modulate:a", 0.15, 0.06)
+		tw.tween_property(b, "modulate:a", 1.0, 0.06)
+
+
+## Se debilita: baja y desaparece.
+func faint(index: int) -> void:
+	var b: Node2D = _battlers.get(index)
+	if b == null:
+		return
+	_battlers.erase(index)
+	if not is_inside_tree():
+		b.queue_free()
+		return
+	var tw := create_tween().set_parallel()
+	tw.tween_property(b, "position:y", b.position.y + 48.0, 0.35)
+	tw.tween_property(b, "modulate:a", 0.0, 0.35)
+	tw.chain().tween_callback(b.queue_free)
+
+
+## Punto al que mira la cámara para un puesto: el centro del sprite (o del puesto si está vacío).
+func slot_focus_point(index: int) -> Vector2:
+	var p := battler_position(index, side_size_of(index))
+	var b: Node2D = _battlers.get(index)
+	if b != null:
+		var spr := b.get_node_or_null("Sprite") as Sprite2D
+		if spr != null and spr.texture != null:
+			return p + spr.offset + spr.texture.get_size() * 0.5
+	return p - Vector2(0, 40)
+
+
+## Centro del lado del jugador (0) o del rival (1).
+func side_center(side: int) -> Vector2:
+	var n := player_side_size if side == 0 else foe_side_size
+	var sum := Vector2.ZERO
+	for i in n:
+		sum += slot_focus_point(side + i * 2)
+	return sum / n
+
+
+func _layout_battlers() -> void:
+	for index in _battlers:
+		var b: Node2D = _battlers[index]
+		b.position = battler_position(index, side_size_of(index))
+		# Como BattlerSprite.pbSetPosition: delante los del jugador con índice alto, detrás
+		# los del rival con índice alto.
+		b.z_index = BATTLER_Z + (5 * index / 2) if index % 2 == 0 else BATTLER_Z - (5 * (index + 1) / 2)
+
+
+func _add_placeholder(root: Node2D, label: String, back: bool) -> void:
+	var size := Vector2(72, 64) if back else Vector2(56, 52)
+	var shape := Polygon2D.new()
+	var pts := PackedVector2Array()
+	for i in 24:
+		var a := TAU * i / 24.0
+		pts.append(Vector2(cos(a) * size.x * 0.5, -size.y * 0.5 + sin(a) * size.y * 0.5))
+	shape.polygon = pts
+	shape.color = Color(0.15, 0.18, 0.25, 0.75)
+	root.add_child(shape)
+	var l := Label.new()
+	l.text = label
+	l.add_theme_font_size_override("font_size", 12)
+	l.add_theme_color_override("font_color", Color.WHITE)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.size = Vector2(120, 18)
+	l.position = Vector2(-60, -size.y * 0.5 - 9)
+	root.add_child(l)
+
+
+# ---------------------------------------------------------------------------
+# Sprites y métricas de las especies (solo se carga lo que se usa)
+# ---------------------------------------------------------------------------
+
+## Id de sprite: "Pikachu" / "pikachu" / "Mr. Mime" -> "pikachu" / "mrmime".
+static func sprite_id(species: String) -> String:
+	var out := ""
+	for ch in species.to_lower():
+		if (ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9"):
+			out += ch
+	return out
+
+
+## res://graphics/pokemon/front/<id>.png o back/<id>.png; sin forma, prueba la especie base.
+static func species_texture(species: String, back: bool) -> Texture2D:
+	var dir := SPRITES_DIR.path_join("back" if back else "front")
+	var ids := [sprite_id(species)]
+	if species.contains("-"):
+		ids.append(sprite_id(species.get_slice("-", 0)))
+	for id in ids:
+		var path: String = dir.path_join(id + ".png")
+		if ResourceLoader.exists(path):
+			return load(path) as Texture2D
+	return null
+
+
+## Desplazamiento del sprite según pokemon_metrics de Essentials (BackSprite, FrontSprite y
+## altura, ×2 como apply_metrics_to_sprite).
+static func species_offset(species: String, back: bool) -> Vector2:
+	if not _metrics_loaded:
+		_metrics_loaded = true
+		if FileAccess.file_exists(METRICS_PATH):
+			var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(METRICS_PATH))
+			if d is Dictionary:
+				_metrics = d
+	var m: Array = _metrics.get(sprite_id(species), [])
+	if m.size() < 5:
+		return Vector2.ZERO
+	if back:
+		return Vector2(m[0], m[1]) * 2.0
+	return Vector2(m[2], m[3] - m[4]) * 2.0

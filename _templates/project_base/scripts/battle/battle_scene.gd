@@ -5,6 +5,9 @@ extends Control
 ## (GameState guarda dónde estaba el jugador).
 ##
 ## Controles: arriba/abajo eligen, A confirma, B vuelve atrás. Los mensajes avanzan solos o con A.
+##
+## El escenario (fondo, suelos, música y cámara) es un BattleStage dibujado por BattleStageView:
+## `stage` en el inspector, o GameState.battle_stage_id desde el mapa, o `stage_id`.
 
 const FORMAT := "gen9randombattle"
 const MESSAGE_TICKS := 50
@@ -20,6 +23,10 @@ enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END }
 @export_file("*.tscn") var fallback_scene: String = "res://scenes/maps/map_test.tscn"
 ## Semilla del combate ("" = aleatoria).
 @export var battle_seed: String = ""
+## Escenario del combate. Vacío: el de GameState.battle_stage_id o, si no, `stage_id`.
+@export var stage: BattleStage
+## Escenario por defecto (id en res://data/battle_stages/).
+@export var stage_id: String = "field"
 
 var runner: PSBattleRunner
 var mode: Mode = Mode.LOADING
@@ -32,6 +39,7 @@ var message_timer: int = 0
 var winner: String = ""
 var active := {"p1": {}, "p2": {}}   # nombre, nivel, hp, max, estado
 
+var view: BattleStageView
 var _msg_label: Label
 var _menu_box: VBoxContainer
 var _menu_panel: PanelContainer
@@ -52,24 +60,18 @@ func _ready() -> void:
 # ---------------------------------------------------------------------------
 
 func _build_ui() -> void:
-	var bg := ColorRect.new()
-	bg.color = Color(0.78, 0.9, 0.82)
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
+	# El escenario va primero (debajo de todo); la cámara solo mueve su contenido.
+	view = BattleStageView.new()
+	view.name = "Stage"
+	view.visible_height = 258.0
+	view.stage = _pick_stage()
+	add_child(view)
+	var bar := ColorRect.new()
+	bar.color = Color(0.12, 0.14, 0.2)
+	bar.position = Vector2(0, 258)
+	bar.size = Vector2(640, 102)
+	add_child(bar)
 	for side in ["p2", "p1"]:
-		var ground := ColorRect.new()
-		ground.color = Color(0.55, 0.76, 0.55)
-		ground.size = Vector2(170, 26)
-		ground.position = Vector2(400, 120) if side == "p2" else Vector2(70, 230)
-		add_child(ground)
-		var mon := Label.new()
-		mon.name = "Mon_" + side
-		mon.add_theme_font_size_override("font_size", 16)
-		mon.add_theme_color_override("font_color", Color(0.2, 0.25, 0.3))
-		mon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		mon.size = Vector2(170, 24)
-		mon.position = ground.position - Vector2(0, 30)
-		add_child(mon)
 		_panels[side] = _make_panel(side)
 	var box := PanelContainer.new()
 	box.add_theme_stylebox_override("panel", _style(Color(0.17, 0.24, 0.33), Color(0.85, 0.65, 0.3)))
@@ -90,6 +92,28 @@ func _build_ui() -> void:
 	_menu_box.add_theme_constant_override("separation", 1)
 	_menu_panel.add_child(_menu_box)
 	_menu_panel.visible = false
+
+
+func _pick_stage() -> BattleStage:
+	if stage != null:
+		return stage
+	var s: BattleStage = null
+	if not GameState.battle_stage_id.is_empty():
+		s = BattleStage.load_id(GameState.battle_stage_id)
+	if s == null:
+		s = BattleStage.load_id(stage_id)
+	return s
+
+
+## Puesto de Essentials de un ident ("p1a: X" -> 0, "p2a" -> 1, "p1b" -> 2, "p2b" -> 3...).
+func _slot_of(ident: String) -> int:
+	if ident.length() < 2:
+		return -1
+	var side := 0 if ident.begins_with("p1") else 1
+	var pos := 0
+	if ident.length() > 2 and ident[2] >= "a" and ident[2] <= "c":
+		pos = ident.unicode_at(2) - "a".unicode_at(0)
+	return pos * 2 + side
 
 
 func _style(bg: Color, border: Color) -> StyleBoxFlat:
@@ -134,7 +158,6 @@ func _refresh_panel(side: String) -> void:
 	var a: Dictionary = active[side]
 	var p: Dictionary = _panels[side]
 	p["panel"].visible = not a.is_empty()
-	(get_node("Mon_" + side) as Label).text = a.get("name", "")
 	if a.is_empty():
 		return
 	var status: String = STATUS_NAMES.get(a.get("status", ""), "")
@@ -198,6 +221,7 @@ func _start_battle() -> void:
 		_say("Cargando el combate" + ".".repeat(1 + dots / 10))
 		await get_tree().process_frame
 	WorkerThreadPool.wait_for_task_completion(task)
+	view.camera.intro()
 	mode = Mode.MESSAGES
 	message_timer = 0
 
@@ -273,6 +297,8 @@ func _parse_line(line: String) -> void:
 			var side := _side_of(p[2])
 			var name := _name_of(p[2])
 			var details := p[3].split(", ")
+			var species := details[0]
+			var slot := _slot_of(p[2])
 			var level := 100
 			for d in details:
 				if d.begins_with("L"):
@@ -281,10 +307,21 @@ func _parse_line(line: String) -> void:
 			var text := ("¡Adelante, %s!" % name) if side == "p1" else ("¡El rival envió a %s!" % name)
 			_event(text, func() -> void:
 				active[side] = {"name": name, "level": level, "hp": hp[0], "max": hp[1], "status": hp[2]}
+				view.set_battler(slot, species, name)
 				_refresh_panel(side))
 		"move":
-			_event("¡%s usó %s!" % [_who(p[2]), p[3]])
-		"-damage", "-heal", "-sethp":
+			var user := _slot_of(p[2])
+			var target := _slot_of(p[4]) if p.size() > 4 and p[4].length() > 2 else -1
+			var spread := false
+			for part in p:
+				spread = spread or part.begins_with("[spread]")
+			_event("¡%s usó %s!" % [_who(p[2]), p[3]], func() -> void:
+				view.camera.attack(user, target, spread))
+		"-damage":
+			var slot := _slot_of(p[2])
+			_event("", func() -> void: view.hit(slot))
+			_set_hp(p[2], p[3])
+		"-heal", "-sethp":
 			_set_hp(p[2], p[3])
 		"-crit":
 			_event("¡Un golpe crítico!")
@@ -302,7 +339,9 @@ func _parse_line(line: String) -> void:
 			_event("¡%s no puede moverse!" % _who(p[2]))
 		"faint":
 			var side := _side_of(p[2])
+			var slot := _slot_of(p[2])
 			_event("¡%s se debilitó!" % _who(p[2]), func() -> void:
+				view.faint(slot)
 				active[side] = {}
 				_refresh_panel(side))
 		"-status":
@@ -399,6 +438,7 @@ func _sync_player_hp() -> void:
 
 
 func _open_main() -> void:
+	view.camera.reset()
 	mode = Mode.MAIN
 	_say("¿Qué debería hacer %s?" % active["p1"].get("name", ""))
 	_show_menu(_main_entries())
@@ -432,6 +472,7 @@ func _party_entries() -> Array:
 
 
 func _open_party() -> void:
+	view.camera.reset()
 	mode = Mode.PARTY
 	_say("Elige un Pokémon." if not forced_switch else "¿A quién vas a sacar?")
 	_show_menu(_party_entries())
@@ -497,5 +538,7 @@ func _flee() -> void:
 
 
 func _leave() -> void:
+	view.stop_music()
+	GameState.battle_stage_id = ""
 	var back := GameState.back_scene()
 	get_tree().change_scene_to_file(back if not back.is_empty() else fallback_scene)

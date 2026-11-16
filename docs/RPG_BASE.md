@@ -39,6 +39,7 @@ aleatorios (`gen9randombattle`) contra la IA, jugado con el motor nativo de Show
 | `addons/nova_rpg/rpg_sprite.gd` | El motor de animación de sprites del GBA (`sprite.c`) |
 | `addons/nova_rpg/rpg_start_menu.gd` | `RpgStartMenu`: el menú de Start |
 | `_templates/project_base/scripts/battle/battle_scene.gd` | La simulación de batalla del proyecto |
+| `addons/nova_battle/stage/` | Escenario de combate: fondo, suelos, música y cámara (ver `docs/BATTLE_STAGE.md`) |
 | `_templates/project_base/scripts/system/game_state.gd` | `GameState`: volver al mapa tras el combate |
 | `addons/nova_rpg/rpg_field_effects.gd` | Sombra al saltar, polvo y salpicaduras al aterrizar, Pokémon de Surf |
 | `addons/nova_rpg/rpg_object_graphics.gd` | `RpgObjectGraphics`: la hoja de un personaje (formato de pokeemerald o 3×4 de PokeDestiny) |

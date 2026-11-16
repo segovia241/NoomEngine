@@ -142,6 +142,10 @@ texture={
 "mipmaps/generate": false
 }
 
+[nova_battle]
+
+camera/enabled=true
+
 [physics]
 
 common/physics_ticks_per_second=60

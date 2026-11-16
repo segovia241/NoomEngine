@@ -174,7 +174,7 @@ func _ready() -> void:
 	var sources := {"res://addons/nova_battle": ["addons/nova_battle", ["gd", "uid", "json"]],
 		"res://addons/NovaTest": ["addons/NovaTest", ["gd", "uid", "json"]],
 		"res://addons/nova_rpg": ["addons/nova_rpg", ["gd", "uid", "json"]],
-		"res://data/dex": ["data/dex", ["tres"]]}
+		"res://data/dex": ["data/dex", ["tres", "res"]]}
 	for src in sources:
 		var want: Dictionary = {}
 		NovaTemplateArchive.collect(src, sources[src][0], sources[src][1], want)

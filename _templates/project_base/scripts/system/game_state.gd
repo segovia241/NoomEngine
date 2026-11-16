@@ -7,6 +7,8 @@ static var return_scene: String = ""
 static var return_coords: Vector2i = Vector2i.ZERO
 static var return_facing: int = 0
 static var return_flags: int = 0
+## Escenario del próximo combate (id en res://data/battle_stages/; "" = el de la escena).
+static var battle_stage_id: String = ""
 
 
 ## Guarda la posición del jugador del mapa actual.
