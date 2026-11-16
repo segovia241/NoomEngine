@@ -6,6 +6,14 @@ extends Control
 ##
 ## Controles: arriba/abajo eligen, A confirma, B vuelve atrás. Los mensajes avanzan solos o con A.
 ##
+## Secuencia de un ataque (pokeemerald BattleScript_HitFromAtkAnimation, Essentials
+## pbHitAndHPLossAnimation y B2W2 btlv_scu): «¡X usó Y!» -> cámara al atacante y embestida ->
+## cámara al objetivo -> golpe (sonido según eficacia + parpadeo) a la vez que baja la barra de PS
+## -> la cámara vuelve -> «¡Un golpe crítico!» -> «¡Es supereficaz!». Al debilitarse: grito más
+## grave, sonido, se hunde bajo su suelo, el cuadro de PS se va -> «¡X se debilitó!».
+## Cada paso espera al anterior: el registro de Showdown se convierte en una cola de pasos
+## (mensajes y animaciones) que _run_queue() ejecuta de uno en uno.
+##
 ## El escenario (fondo, suelos, música y cámara) es un BattleStage dibujado por BattleStageView:
 ## `stage` en el inspector, o GameState.battle_stage_id desde el mapa, o el del nodo Stage, o
 ## `stage_id`.
@@ -20,7 +28,6 @@ extends Control
 ##   %PartyPanel/%PartyItems            elegir Pokémon del equipo
 
 const FORMAT := "gen9randombattle"
-const MESSAGE_TICKS := 50
 const STATUS_NAMES := {"brn": "QUE", "par": "PAR", "slp": "DOR", "frz": "CON", "psn": "ENV", "tox": "ENV"}
 const STATUS_TEXT := {"brn": "se ha quemado", "par": "está paralizado", "slp": "se ha dormido",
 	"frz": "se ha congelado", "psn": "ha sido envenenado", "tox": "ha sido gravemente envenenado"}
@@ -38,6 +45,30 @@ enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END, BAG }
 ## Escenario por defecto (id en res://data/battle_stages/).
 @export var stage_id: String = "field"
 
+@export_group("Secuencia")
+## Fotogramas que se queda un mensaje antes de pasar solo (A lo adelanta).
+@export var message_frames := 50
+## Pausa tras «¡X usó Y!» antes de la animación (segundos).
+@export var move_message_time := 0.35
+## Tono del grito al debilitarse si la especie no tiene grito propio (Essentials: 75 %).
+@export var faint_cry_pitch := 0.75
+## Espera máxima al grito antes de caer (segundos).
+@export var faint_cry_max_time := 1.2
+
+@export_group("Sonidos")
+## Golpe normal, supereficaz y poco eficaz (Essentials: Battle damage normal/super/weak).
+@export var sound_hit_normal: AudioStream
+@export var sound_hit_super: AudioStream
+@export var sound_hit_weak: AudioStream
+@export var sound_faint: AudioStream
+@export var sound_recall: AudioStream
+@export var sound_flee: AudioStream
+@export var sound_stat_up: AudioStream
+@export var sound_stat_down: AudioStream
+@export var sound_heal: AudioStream
+## Gritos de los Pokémon al salir y al debilitarse (res://audio/cries/<id>.ogg).
+@export var play_cries := true
+
 @export_group("Menús")
 @export var menu_font_size := 13
 @export var menu_text_color := Color(0.25, 0.25, 0.25)
@@ -50,12 +81,19 @@ var runner: PSBattleRunner
 ## La mochila en este combate (PS/estado/PP del equipo de la partida y uso de objetos).
 var bridge: BattleBagBridge
 var mode: Mode = Mode.LOADING
-var events: Array = []          # [texto, Callable o null]
+## Cola de pasos: String (mensaje que se espera) o Callable (animación; puede usar await).
+var events: Array = []
 var pending_request: Dictionary = {}
 var request: Dictionary = {}
 var cursor: int = 0
 var forced_switch: bool = false
-var message_timer: int = 0
+var _queue_busy := false
+var _a_pressed := false
+var _species := {}          # puesto -> especie (para el grito)
+var _fx := {}               # puesto -> {"crit": bool, "eff": "super"/"weak"/""}, hasta su -damage
+var _cam_away := false      # la cámara está fuera del encuadre normal por un ataque
+var _move_tint := Color.WHITE
+var _split := 0
 var winner: String = ""
 var active := {"p1": {}, "p2": {}}   # nombre, nivel, hp, max, estado
 
@@ -173,7 +211,6 @@ func _start_battle() -> void:
 	WorkerThreadPool.wait_for_task_completion(task)
 	view.camera.intro()
 	mode = Mode.MESSAGES
-	message_timer = 0
 
 
 func _init_battle(seed: String) -> void:
@@ -233,29 +270,117 @@ func _parse_hp(text: String, side: String, name: String = "") -> Array:
 	return [hp, mx, status]
 
 
+## Paso con animación y mensaje (la animación primero, luego el mensaje).
 func _event(text: String, apply: Variant = null) -> void:
-	events.append([text, apply])
+	if apply is Callable:
+		events.append(apply)
+	if not text.is_empty():
+		events.append(text)
 
 
-func _set_hp(ident: String, hp_text: String) -> void:
-	var side := _side_of(ident)
-	_event("", func() -> void:
-		if active[side].is_empty():
-			return
-		var hp := _parse_hp(hp_text, side)
-		active[side]["hp"] = hp[0]
-		active[side]["max"] = hp[1]
-		if hp[2] != "fnt":
-			active[side]["status"] = hp[2]
-		_refresh_panel(side))
+func _msg(text: String) -> void:
+	events.append(text)
+
+
+func _anim(step: Callable) -> void:
+	events.append(step)
+
+
+func _play(stream: AudioStream, pitch := 1.0) -> void:
+	if stream == null:
+		return
+	var sfx: AudioStreamPlayer = %Sfx
+	sfx.stream = stream
+	sfx.pitch_scale = pitch
+	sfx.play()
+
+
+## Grito de la especie del puesto. Devuelve cuánto dura (0 si no hay).
+func _cry(slot: int, fainting := false) -> float:
+	if not play_cries:
+		return 0.0
+	var species: String = _species.get(slot, "")
+	var stream := BattleStageView.species_cry(species, fainting)
+	if stream == null:
+		return 0.0
+	var own_faint := fainting and BattleStageView.species_cry(species, false) != stream
+	var pitch := faint_cry_pitch if fainting and not own_faint else 1.0
+	var cry: AudioStreamPlayer = %Cry
+	cry.stream = stream
+	cry.pitch_scale = pitch
+	cry.play()
+	return stream.get_length() / pitch
+
+
+## Espera a un Tween (o nada si es null o ya acabó).
+func _wait_tween(tw: Tween) -> void:
+	if tw != null and tw.is_valid() and tw.is_running():
+		await tw.finished
+
+
+func _wait_time(seconds: float) -> void:
+	if seconds > 0.0 and is_inside_tree():
+		await get_tree().create_timer(seconds).timeout
+
+
+## Tras el golpe (o al empezar otra cosa), la cámara vuelve al encuadre normal.
+func _cam_back() -> void:
+	if _cam_away:
+		_cam_away = false
+		_anim(func() -> void: view.camera.reset())
+
+
+## Mensajes de crítico/eficacia que no llegaron a tener su -damage (sustituto, etc.).
+func _flush_fx() -> void:
+	for slot in _fx.keys():
+		_fx_messages(_fx[slot])
+	_fx.clear()
+
+
+func _fx_messages(fx: Dictionary) -> void:
+	if fx.get("crit", false):
+		_msg("¡Un golpe crítico!")
+	match fx.get("eff", ""):
+		"super": _msg("¡Es supereficaz!")
+		"weak": _msg("Es poco eficaz...")
+
+
+func _fx_of(slot: int) -> Dictionary:
+	if not _fx.has(slot):
+		_fx[slot] = {"crit": false, "eff": ""}
+	return _fx[slot]
+
+
+## PS de un lado a partir del registro, con la barra animada. Devuelve el Tween de la barra.
+func _animate_hp(side: String, hp_text: String) -> Tween:
+	if active[side].is_empty():
+		return null
+	var hp := _parse_hp(hp_text, side)
+	active[side]["hp"] = hp[0]
+	active[side]["max"] = hp[1]
+	if hp[2] != "fnt" and hp[2] != active[side].get("status", ""):
+		active[side]["status"] = hp[2]
+		_panels[side].set_status(STATUS_NAMES.get(hp[2], ""))
+	return _panels[side].animate_hp(float(hp[0]), float(hp[1]))
 
 
 func _parse_line(line: String) -> void:
 	var p := line.split("|")
 	if p.size() < 2:
 		return
+	# |split|<lado>: la línea siguiente es la privada (PS exactos) y la de después la pública
+	# (en %). Se usa la privada y se salta la pública, para no procesar dos veces lo mismo.
+	if p[1] == "split":
+		_split = 2
+		return
+	if _split > 0:
+		_split -= 1
+		if _split == 0:
+			return
 	match p[1]:
 		"switch", "drag":
+			_flush_fx()
+			_cam_back()
 			var side := _side_of(p[2])
 			var name := _name_of(p[2])
 			var details := p[3].split(", ")
@@ -267,70 +392,137 @@ func _parse_line(line: String) -> void:
 					level = int(d.substr(1))
 			var hp := _parse_hp(p[4], side, name)
 			var text := ("¡Adelante, %s!" % name) if side == "p1" else ("¡El rival envió a %s!" % name)
-			_event(text, func() -> void:
+			_anim(func() -> void:
+				# Si había otro Pokémon en el puesto, se retira primero.
+				if view.has_battler(slot):
+					_play(sound_recall)
+					var old := view.get_battler(slot)
+					var tw := create_tween()
+					tw.tween_property(old, "modulate:a", 0.0, 0.25)
+					_panels[side].hide_box()
+					await _wait_tween(tw)
+				_species[slot] = species
 				active[side] = {"name": name, "level": level, "hp": hp[0], "max": hp[1], "status": hp[2]}
 				view.set_battler(slot, species, name)
-				_refresh_panel(side))
+				_refresh_panel(side)
+				_cry(slot))
+			_msg(text)
 		"move":
+			_flush_fx()
+			_cam_back()
 			var user := _slot_of(p[2])
 			var target := _slot_of(p[4]) if p.size() > 4 and p[4].length() > 2 else -1
 			var spread := false
+			var still := false
 			for part in p:
 				spread = spread or part.begins_with("[spread]")
-			_event("¡%s usó %s!" % [_who(p[2]), p[3]], func() -> void:
-				view.camera.attack(user, target, spread))
-		"-damage":
-			var slot := _slot_of(p[2])
-			_event("", func() -> void: view.hit(slot))
-			_set_hp(p[2], p[3])
-		"-heal", "-sethp":
-			_set_hp(p[2], p[3])
+				still = still or part == "[still]"
+			var mv := BattleDex.get_move(BattleStageView.sprite_id(p[3]))
+			var cat: String = mv.category if mv != null else ""
+			var tint := BattleStageView.HIT_TINT_PHYSICAL if cat == "Physical" else (BattleStageView.HIT_TINT_SPECIAL if cat == "Special" else Color.WHITE)
+			var text := "¡%s usó %s!" % [_who(p[2]), ItemEffects.move_name(BattleStageView.sprite_id(p[3]))]
+			_anim(func() -> void:
+				_move_tint = tint
+				_say(text)
+				await _wait_time(move_message_time)
+				if still:
+					return
+				view.camera.attack_in(user, target, spread)
+				await view.camera.wait()
+				await _wait_tween(view.lunge(user, target)))
+			_cam_away = not still
 		"-crit":
-			_event("¡Un golpe crítico!")
+			_fx_of(_slot_of(p[2]))["crit"] = true
 		"-supereffective":
-			_event("¡Es muy eficaz!")
+			_fx_of(_slot_of(p[2]))["eff"] = "super"
 		"-resisted":
-			_event("No es muy eficaz…")
-		"-immune":
-			_event("No afecta a %s…" % _who(p[2]))
-		"-miss":
-			_event("¡El ataque de %s falló!" % _who(p[2]))
-		"-fail":
-			_event("¡Pero falló!")
-		"cant":
-			_event("¡%s no puede moverse!" % _who(p[2]))
-		"faint":
+			_fx_of(_slot_of(p[2]))["eff"] = "weak"
+		"-damage":
 			var side := _side_of(p[2])
 			var slot := _slot_of(p[2])
-			_event("¡%s se debilitó!" % _who(p[2]), func() -> void:
-				view.faint(slot)
-				active[side] = {}
-				_refresh_panel(side))
+			var hp_text := p[3]
+			var residual := line.contains("[from]")
+			var fx: Dictionary = {} if residual else _fx.get(slot, {})
+			if not residual:
+				_fx.erase(slot)
+			_anim(func() -> void:
+				var hit_tw: Tween = null
+				if not residual:
+					var eff: String = fx.get("eff", "")
+					_play(sound_hit_super if eff == "super" else (sound_hit_weak if eff == "weak" else sound_hit_normal))
+					hit_tw = view.hit(slot, _move_tint)
+				else:
+					hit_tw = view.hit(slot, Color.WHITE, 2, 0.16)
+				var bar_tw := _animate_hp(side, hp_text)
+				await _wait_tween(hit_tw)
+				await _wait_tween(bar_tw))
+			if not residual:
+				_cam_back()
+				_fx_messages(fx)
+		"-heal", "-sethp":
+			var side := _side_of(p[2])
+			var hp_text := p[3]
+			_anim(func() -> void:
+				if p[1] == "-heal":
+					_play(sound_heal)
+				await _wait_tween(_animate_hp(side, hp_text)))
+		"-immune":
+			_flush_fx()
+			_msg("No afecta a %s…" % _who(p[2]))
+		"-miss":
+			_msg("¡El ataque de %s falló!" % _who(p[2]))
+		"-fail":
+			_msg("¡Pero falló!")
+		"cant":
+			_msg("¡%s no puede moverse!" % _who(p[2]))
+		"faint":
+			_flush_fx()
+			_cam_back()
+			var side := _side_of(p[2])
+			var slot := _slot_of(p[2])
+			_anim(func() -> void:
+				# pokeemerald BattleScript_FaintTarget: grito, pausa, cae; B2W2: además se va el cuadro.
+				var cry_time := _cry(slot, true)
+				await _wait_time(minf(cry_time, faint_cry_max_time))
+				_play(sound_faint)
+				_panels[side].hide_box()
+				await _wait_tween(view.faint(slot))
+				active[side] = {})
+			_msg("¡%s se debilitó!" % _who(p[2]))
 		"-status":
 			var side := _side_of(p[2])
 			var st := p[3]
 			_event("¡%s %s!" % [_who(p[2]), STATUS_TEXT.get(st, st)], func() -> void:
 				if not active[side].is_empty():
 					active[side]["status"] = st
-					_refresh_panel(side))
+					_panels[side].set_status(STATUS_NAMES.get(st, "")))
 		"-curestatus":
 			var side := _side_of(p[2])
-			_event("", func() -> void:
+			_anim(func() -> void:
 				if not active[side].is_empty():
 					active[side]["status"] = ""
-					_refresh_panel(side))
+					_panels[side].set_status(""))
 		"-boost", "-unboost":
 			var amount := int(p[4]) if p.size() > 4 else 1
-			var word := ("subió" if amount < 2 else "subió mucho") if p[1] == "-boost" else ("bajó" if amount < 2 else "bajó mucho")
-			_event("¡%s de %s %s!" % [STAT_NAMES.get(p[3], p[3]), _who(p[2]), word])
+			var up := p[1] == "-boost"
+			var word := ("subió" if amount < 2 else "subió mucho") if up else ("bajó" if amount < 2 else "bajó mucho")
+			_event("¡%s de %s %s!" % [STAT_NAMES.get(p[3], p[3]), _who(p[2]), word], func() -> void:
+				_play(sound_stat_up if up else sound_stat_down))
 		"-terastallize":
-			_event("¡%s se ha teracristalizado en tipo %s!" % [_who(p[2]), p[3]])
+			_msg("¡%s se ha teracristalizado en tipo %s!" % [_who(p[2]), p[3]])
+		"turn", "upkeep":
+			_flush_fx()
+			_cam_back()
 		"win":
+			_flush_fx()
+			_cam_back()
 			winner = p[2]
-			_event("¡%s ha ganado el combate!" % ("Has" if p[2] == "Tú" else "El rival"))
+			_msg("¡%s ha ganado el combate!" % ("Has" if p[2] == "Tú" else "El rival"))
 		"tie":
+			_flush_fx()
+			_cam_back()
 			winner = "-"
-			_event("¡El combate ha terminado en empate!")
+			_msg("¡El combate ha terminado en empate!")
 
 
 # ---------------------------------------------------------------------------
@@ -351,21 +543,15 @@ func _physics_process(_delta: float) -> void:
 				_leave()
 
 
-## Muestra los eventos de uno en uno; los que solo actualizan la barra van sin pausa.
+## Ejecuta la cola de pasos y, al vaciarse, abre el menú que pida el combate.
 func _update_messages(keys: int) -> void:
-	if message_timer > 0:
-		message_timer -= 1
-		if keys & RpgInput.A:
-			message_timer = 0
+	if keys & RpgInput.A:
+		_a_pressed = true
+	if _queue_busy:
 		return
-	while not events.is_empty():
-		var e: Array = events.pop_front()
-		if e[1] is Callable:
-			(e[1] as Callable).call()
-		if not String(e[0]).is_empty():
-			_say(e[0])
-			message_timer = MESSAGE_TICKS
-			return
+	if not events.is_empty():
+		_run_queue()
+		return
 	if not winner.is_empty():
 		mode = Mode.END
 		_say(_msg_label.text + "\n(Pulsa A para volver)")
@@ -380,6 +566,28 @@ func _update_messages(keys: int) -> void:
 			_open_party()
 		else:
 			_open_main()
+
+
+## Los pasos de uno en uno: cada animación se espera entera y cada mensaje se queda
+## message_frames fotogramas (o hasta pulsar A).
+func _run_queue() -> void:
+	_queue_busy = true
+	while not events.is_empty() and is_inside_tree():
+		var e: Variant = events.pop_front()
+		if e is Callable:
+			await (e as Callable).call()
+		elif e is String and not (e as String).is_empty():
+			_say(e)
+			await _wait_message()
+	_queue_busy = false
+
+
+func _wait_message() -> void:
+	_a_pressed = false
+	var t := message_frames
+	while t > 0 and not _a_pressed and is_inside_tree():
+		await get_tree().physics_frame
+		t -= 1
 
 
 ## El registro del combate da los PS en porcentaje; los reales del jugador vienen en su petición.
@@ -416,7 +624,8 @@ func _move_entries() -> Array:
 	for m in act.get("moves", []):
 		var d: Dictionary = m
 		var pp := "PP %s/%s" % [d.get("pp", "-"), d.get("maxpp", "-")] if d.has("pp") else ""
-		out.append({"text": "%s  %s" % [d.get("move", "?"), pp], "disabled": bool(d.get("disabled", false))})
+		var mname := ItemEffects.move_name(String(d.get("id", BattleStageView.sprite_id(String(d.get("move", "?"))))))
+		out.append({"text": "%s  %s" % [mname, pp], "disabled": bool(d.get("disabled", false))})
 	return out
 
 
@@ -499,7 +708,6 @@ func _open_bag() -> void:
 			return
 		_menu_panel.visible = false
 		mode = Mode.MESSAGES
-		message_timer = 0
 		bridge.end_turn())
 	bag.closed.connect(func() -> void:
 		if not used[0]:
@@ -510,13 +718,13 @@ func _open_bag() -> void:
 func _choose(choice: String) -> void:
 	_menu_panel.visible = false
 	mode = Mode.MESSAGES
-	message_timer = 0
 	runner.choose("p1", choice)
 
 
 func _flee() -> void:
 	_menu_panel.visible = false
 	events.clear()
+	_play(sound_flee)
 	_say("¡Escapaste sin problemas!")
 	winner = "-"
 	mode = Mode.END

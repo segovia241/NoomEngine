@@ -209,7 +209,7 @@ func _ready() -> void:
 
 	var exe: String = OS.get_executable_path()
 	var out: Array = []
-	OS.execute("timeout", ["300", exe, "--headless", "--editor", "--path", proj, "--quit"], out, true)  # importa y registra clases
+	OS.execute("timeout", ["300", exe, "--headless", "--import", "--path", proj], out, true)  # importa y registra clases
 	var editor_log: String = "".join(out)
 	var uid_problems: PackedStringArray = []
 	for line in editor_log.split("\n"):

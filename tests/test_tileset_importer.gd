@@ -94,7 +94,7 @@ func _ready() -> void:
 	f.close()
 	var output: Array = []
 	var t0: int = Time.get_ticks_msec()
-	var code: int = OS.execute("timeout", ["60", OS.get_executable_path(), "--headless", "--editor", "--path", proj, "--quit"], output, true)
+	var code: int = OS.execute("timeout", ["60", OS.get_executable_path(), "--headless", "--import", "--path", proj], output, true)
 	var log_text: String = "".join(output)
 	check(code == 0, "termina (código %d, %d ms)" % [code, Time.get_ticks_msec() - t0])
 	check(not "ERROR" in log_text, "sin ERROR en el log")

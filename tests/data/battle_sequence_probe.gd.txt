@@ -1,0 +1,92 @@
+extends Node
+## Mide la secuencia del combate fotograma a fotograma (ver tests/test_battle_sequence.gd), en los
+## dos lados: «usó» -> cámara -> golpe + barra (poco a poco) -> eficacia; debilitado: animación
+## -> «se debilitó».
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	PlayerData.new_game()
+	var pk := PartyPokemon.create("garchomp", 100)
+	pk.moves = PackedStringArray(["earthquake"])
+	pk.move_pp = PackedInt32Array([16])
+	PlayerData.current.add_to_party(pk)
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_seed = "7,8,9,10"
+	add_child(battle)
+	check(battle.sound_hit_normal != null and battle.sound_faint != null, "sonidos de combate asignados en la escena")
+	var log := []            # [frame, evento]
+	var last_text := ""
+	var boxes: Array = [battle.get_node("%PlayerDataBox"), battle.get_node("%FoeDataBox")]
+	var last_hp := [-1.0, -1.0]
+	var drain_frames := [0, 0]
+	var frame := 0
+	var faint_side := -1
+	var press := false
+	var recent := func(ev: String, f: int) -> bool:
+		return log.any(func(e): return e[1] == ev and e[0] > f - 40)
+	while frame < 60 * 120 and faint_side < 0:
+		await get_tree().physics_frame
+		frame += 1
+		var text: String = battle.get_node("%MessageLabel").text
+		if text != last_text:
+			last_text = text
+			if text.contains("usó"): log.append([frame, "usó"])
+			if text.contains("eficaz") or text.contains("crítico"): log.append([frame, "eficacia"])
+			if text.contains("se debilitó"):
+				log.append([frame, "debilitó_msg"])
+				faint_side = 1 if text.contains("enemigo") else 0
+		if battle.view.camera.zoom > 1.01 and not recent.call("camara", frame):
+			log.append([frame, "camara"])
+		for side in 2:
+			var b: Node2D = battle.view.get_battler(side)
+			if b != null and b.modulate.a > 0.2 and b.modulate.a < 0.5 and not recent.call("golpe%d" % side, frame):
+				log.append([frame, "golpe%d" % side])
+			var box: Node = boxes[side]
+			var hp: float = box.shown_hp
+			if box.visible and last_hp[side] >= 0.0 and hp < last_hp[side]:
+				drain_frames[side] += 1
+				if not recent.call("barra%d" % side, frame):
+					log.append([frame, "barra%d" % side])
+			last_hp[side] = hp if box.visible else -1.0
+			if battle.view.get_battler(side) == null and log.any(func(e): return e[1] == "barra%d" % side) and not log.any(func(e): return e[1] == "anim_debilitado%d" % side):
+				log.append([frame, "anim_debilitado%d" % side])
+		# Menú: LUCHAR -> primer movimiento. Los mensajes corren solos.
+		if battle.mode == 2 or battle.mode == 3:
+			press = not press
+			Input.action_press("nova_a") if press else Input.action_release("nova_a")
+		else:
+			Input.action_release("nova_a")
+	print("  secuencia: ", log)
+	var order: Array = log.map(func(e): return e[1])
+	# Cada golpe: el «usó» de antes, la cámara entre medias, la barra con el golpe y ningún
+	# mensaje de eficacia antes de que la barra empiece.
+	var hits := 0
+	for i in order.size():
+		var ev: String = order[i]
+		if not ev.begins_with("golpe"):
+			continue
+		hits += 1
+		var side := ev.substr(5)
+		var i_used: int = order.rfind("usó", i)
+		var i_cam: int = order.rfind("camara", i)
+		var i_bar: int = order.find("barra" + side, i_used)
+		check(i_used >= 0 and i_cam > i_used, "golpe %d: «usó» -> cámara -> golpe" % hits)
+		check(i_bar >= 0 and log[i_bar][0] >= log[i][0] - 1, "golpe %d: la barra baja con el golpe, no antes" % hits)
+		var eff_early := false
+		for j in range(i_used + 1, i_bar if i_bar >= 0 else order.size()):
+			eff_early = eff_early or order[j] == "eficacia"
+		check(not eff_early, "golpe %d: «eficaz/crítico» después de la barra" % hits)
+	check(hits >= 1, "hay golpes (%d)" % hits)
+	check(drain_frames[0] + drain_frames[1] >= 10, "la barra baja poco a poco (%s fotogramas)" % [drain_frames])
+	check(faint_side >= 0, "un Pokémon se debilita (lado %d)" % faint_side)
+	var i_fa: int = order.find("anim_debilitado%d" % faint_side)
+	var i_fm: int = order.find("debilitó_msg")
+	check(i_fa >= 0 and i_fm > i_fa, "animación de debilitado antes de «se debilitó»")
+	check(not boxes[faint_side].visible, "el cuadro de PS del debilitado se va")
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL " + str(fails))
+	get_tree().quit(0 if fails.is_empty() else 1)

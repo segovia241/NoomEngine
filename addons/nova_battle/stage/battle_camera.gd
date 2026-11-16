@@ -123,6 +123,26 @@ func attack(user_slot: int, target_slot: int = -1, spread: bool = false) -> void
 	_go(shots)
 
 
+## Primera mitad de un ataque: al que lo usa y al que lo recibe (o plano general), sin volver.
+## Quien la usa espera a la cámara (wait()), hace el golpe y luego llama a reset().
+func attack_in(user_slot: int, target_slot: int = -1, spread: bool = false) -> void:
+	var s := settings
+	var b := base_frame()
+	var shots: Array = [[view.slot_focus_point(user_slot), b[1] * s.user_zoom, s.move_duration],
+		["hold", s.hold_duration]]
+	if spread or target_slot < 0 or target_slot == user_slot:
+		shots.append([_wide_center(), b[1] * s.wide_zoom, s.move_duration])
+	else:
+		shots.append([view.slot_focus_point(target_slot), b[1] * s.target_zoom, s.move_duration])
+	_go(shots)
+
+
+## Espera a que acabe la transición en marcha (vuelve en seguida si no hay ninguna).
+func wait() -> void:
+	while is_busy() and is_inside_tree():
+		await get_tree().process_frame
+
+
 ## Duración total de attack() (para quien quiera esperar a la cámara).
 func attack_duration() -> float:
 	var s := settings

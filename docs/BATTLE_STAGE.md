@@ -85,6 +85,45 @@ Basta con que una de estas tres opciones esté apagada:
 
 Con la cámara apagada, el encuadre se queda siempre en el normal.
 
+## Secuencia del combate
+`scripts/battle/battle_scene.gd` convierte el registro de Showdown en una cola de pasos (mensajes y
+animaciones) y espera a que acabe cada uno antes del siguiente. El orden sale de pokeemerald
+(`BattleScript_HitFromAtkAnimation`, `BattleScript_FaintTarget`), Essentials
+(`pbHitAndHPLossAnimation`, `Animation::BattlerDamage` y `BattlerFaint`) y B2W2
+(`btlv_scu.c`, `btlv_effect.c`, `effects/010.s`).
+
+**Ataque que hace daño:**
+1. «¡X usó Y!» (el nombre del movimiento sale de `data/text/moves_es.json`).
+2. La cámara va al atacante, que hace una embestida, y luego al objetivo (`camera.attack_in`).
+3. **Golpe:** suena el golpe según la eficacia (normal, supereficaz o poco eficaz) y el objetivo
+   parpadea. El color del parpadeo depende del ataque, como en B2W2: oscuro si es físico y claro
+   si es especial.
+4. A la vez baja la barra de PS: unos 0,8 s para la barra entera, con un mínimo de 0,25 s y un
+   máximo de 1 s. Se espera a que acaben el golpe y la barra.
+5. La cámara vuelve al encuadre normal.
+6. «¡Un golpe crítico!», y después «¡Es supereficaz!» o «Es poco eficaz...». Showdown escribe
+   estas líneas antes del daño; la escena las guarda y las enseña después de la barra.
+
+**Debilitado:**
+1. El grito de la especie, más grave (75 %) si no tiene uno propio `_faint`.
+2. El sonido de debilitado.
+3. El Pokémon se hunde bajo su suelo, recortado y desvaneciéndose, y su cuadro de PS se va.
+4. «¡X se debilitó!».
+
+**Otros pasos:**
+- **Daño residual** (veneno, retroceso…): parpadeo corto y barra.
+- **Curación:** sonido y barra que sube.
+- **Características:** sonido de subir o bajar.
+- **Cambio de Pokémon:** el anterior se retira con sonido, sale el nuevo y se oye su grito.
+
+**Bloques `|split|`:** Showdown manda una línea privada (PS exactos) y otra pública (%). Solo se
+usa la privada, para no aplicar dos veces cada salida o golpe.
+
+**Sonidos:** en `audio/sfx/battle/` y asignados en el inspector de `BattleScene` (grupo
+*Sonidos*). Los gritos van en `audio/cries/<id>.ogg` y `<id>_faint.ogg`. Los tiempos se cambian en
+el grupo *Secuencia*. Para regenerarlos desde Essentials:
+`python3 tools/battle/build_battle_audio.py`; con `--all`, copia todos los gritos (~19 MB).
+
 ## Posiciones (las de Essentials)
 Las coordenadas son las de la escena de combate de Essentials: fondo de 512×288, punto del
 jugador en (128, 304) y del rival en (384, 176). Son las posiciones por defecto de los

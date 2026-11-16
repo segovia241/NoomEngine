@@ -35,6 +35,10 @@ const OFFSET_3: Array[Vector2] = [Vector2(-80, 0), Vector2(80, 0), Vector2(0, 8)
 const BATTLER_Z := 10
 const METRICS_PATH := "res://data/battle/pokemon_metrics.json"
 const SPRITES_DIR := "res://graphics/pokemon"
+const CRIES_DIR := "res://audio/cries"
+## Color del parpadeo al recibir un golpe (B2W2: oscuro si es físico, claro si es especial).
+const HIT_TINT_PHYSICAL := Color(0.25, 0.25, 0.25)
+const HIT_TINT_SPECIAL := Color(2.2, 2.2, 2.2)
 const CAMERA_SETTING := "nova_battle/camera/enabled"
 
 ## Escenario a dibujar.
@@ -338,30 +342,70 @@ func get_battler(index: int) -> Node2D:
 	return _battlers.get(index)
 
 
-## Parpadeo al recibir daño.
-func hit(index: int) -> void:
+## Embestida: el Pokémon de `index` avanza un poco hacia `toward` y vuelve (B2W2: McssMoveXY
+## del atacante). Devuelve el Tween (o null) para poder esperarlo.
+func lunge(index: int, toward: int = -1, distance := 14.0, duration := 0.16) -> Tween:
 	var b: Node2D = _battlers.get(index)
 	if b == null or not is_inside_tree():
-		return
+		return null
+	var base := slot_position(index)
+	var dir := Vector2(1, -0.5) if index % 2 == 0 else Vector2(-1, 0.5)
+	if toward >= 0 and toward != index:
+		dir = (slot_position(toward) - base)
+	dir = dir.normalized()
 	var tw := create_tween()
-	for i in 3:
-		tw.tween_property(b, "modulate:a", 0.15, 0.06)
-		tw.tween_property(b, "modulate:a", 1.0, 0.06)
+	tw.tween_property(b, "position", base + dir * distance, duration * 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(b, "position", base, duration * 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	return tw
 
 
-## Se debilita: baja y desaparece.
-func faint(index: int) -> void:
+## Golpe recibido: parpadea (Essentials: 4 veces; B2W2: 3 con el color del golpe). `tint`:
+## HIT_TINT_PHYSICAL, HIT_TINT_SPECIAL o blanco para solo parpadear. Devuelve el Tween.
+func hit(index: int, tint: Color = Color.WHITE, blinks := 3, blink_time := 0.2) -> Tween:
+	var b: Node2D = _battlers.get(index)
+	if b == null or not is_inside_tree():
+		return null
+	var tw := create_tween()
+	for i in blinks:
+		tw.tween_callback(func() -> void: b.modulate = Color(tint.r, tint.g, tint.b, 0.35))
+		tw.tween_interval(blink_time * 0.5)
+		tw.tween_callback(func() -> void: b.modulate = Color.WHITE)
+		tw.tween_interval(blink_time * 0.5)
+	return tw
+
+
+## Se debilita (Essentials: Animation::BattlerFaint): se hunde por debajo de su suelo, recortado
+## por abajo, y se desvanece. Devuelve el Tween; al acabar, el puesto queda vacío.
+func faint(index: int) -> Tween:
 	var b: Node2D = _battlers.get(index)
 	if b == null:
-		return
+		return null
 	_battlers.erase(index)
 	if not is_inside_tree():
 		b.queue_free()
-		return
+		return null
+	var spr := b.get_node_or_null("Sprite") as Sprite2D
+	var drop := 48.0
+	var duration := 0.5
+	if spr != null and spr.texture != null:
+		# Hasta que la parte de arriba del sprite pase la línea de corte (8 px bajo el suelo).
+		drop = maxf(8.0 - spr.offset.y, 24.0)
+		duration = maxf(0.5, drop / 160.0)   # (cropY - top) / 8 fotogramas a 20 fps
+		spr.region_enabled = true
+		spr.region_rect = Rect2(Vector2.ZERO, spr.texture.get_size())
+	var start_y := b.position.y
 	var tw := create_tween().set_parallel()
-	tw.tween_property(b, "position:y", b.position.y + 48.0, 0.35)
-	tw.tween_property(b, "modulate:a", 0.0, 0.35)
+	tw.tween_method(func(d: float) -> void:
+		b.position.y = start_y + d
+		if spr != null and spr.texture != null:
+			# Recorte: lo que baja de la línea del suelo (+8) no se ve.
+			var size := spr.texture.get_size()
+			var visible_h := clampf(-spr.offset.y + 8.0 - d, 0.0, size.y)
+			spr.region_rect = Rect2(0, 0, size.x, visible_h)
+	, 0.0, drop, duration)
+	tw.tween_property(b, "modulate:a", 0.0, duration)
 	tw.chain().tween_callback(b.queue_free)
+	return tw
 
 
 ## Punto al que mira la cámara para un puesto: el centro del sprite (o del puesto si está vacío).
@@ -464,6 +508,20 @@ static func species_texture(species: String, back: bool) -> Texture2D:
 		var path: String = dir.path_join(id + ".png")
 		if ResourceLoader.exists(path):
 			return load(path) as Texture2D
+	return null
+
+
+## Grito de una especie: res://audio/cries/<id>.ogg (o <id>_faint.ogg al debilitarse, si existe).
+## Sin forma, prueba la especie base. null si no hay.
+static func species_cry(species: String, fainting: bool = false) -> AudioStream:
+	var ids := [sprite_id(species)]
+	if species.contains("-"):
+		ids.append(sprite_id(species.get_slice("-", 0)))
+	for id in ids:
+		for suffix in (["_faint", ""] if fainting else [""]):
+			var path: String = CRIES_DIR.path_join(id + suffix + ".ogg")
+			if ResourceLoader.exists(path):
+				return load(path) as AudioStream
 	return null
 
 

@@ -33,7 +33,7 @@ func _ready() -> void:
 	fl.close()
 	var exe := OS.get_executable_path()
 	var out: Array = []
-	OS.execute("timeout", ["300", exe, "--headless", "--editor", "--path", proj, "--quit"], out, true)
+	OS.execute("timeout", ["300", exe, "--headless", "--import", "--path", proj], out, true)
 	out = []
 	var code := OS.execute("timeout", ["900", exe, "--headless", "--path", proj, "res://probe.tscn"], out, true)
 	var text := "".join(out)
