@@ -7,6 +7,11 @@ extends Control
 ## qué bolsillos se ven en el mapa y en combate) y las filas/pestañas son escenas propias
 ## (item_row_scene, pocket_tab_scene).
 ##
+## Dos estados principales:
+##   POCKETS elegir bolsillo: ↑/↓ cambian de bolsillo (se ve su contenido), A entra, B cierra.
+##   LIST    elegir objeto del bolsillo: ↑/↓ objeto, ←/→ página anterior/siguiente, A abre
+##           su menú, B vuelve a la selección de bolsillo.
+##
 ## Modos:
 ##   FIELD  en el mapa: Usar, Dar (equipar), Registrar, Tirar, Leer (cartas); Start ordena y
 ##          Select marca como favorito.
@@ -34,7 +39,7 @@ signal battle_item_used(item: GameItem, result: Dictionary)
 signal menu_requested(item: GameItem, entries: Array)
 
 enum Mode { FIELD, BATTLE, GIVE, CHOOSE }
-enum State { LIST, MENU, MESSAGE, QUANTITY, CONFIRM, PARTY, MOVE, CLOSED }
+enum State { POCKETS, LIST, MENU, MESSAGE, QUANTITY, CONFIRM, PARTY, MOVE, CLOSED }
 
 const DEFAULT_SCENE := "res://scenes/ui/bag/bag_screen.tscn"
 const REPEAT_DELAY := 18
@@ -69,6 +74,14 @@ const REPEAT_RATE := 4
 @export var field_pockets: PackedInt32Array = [1, 2, 3, 4, 5, 6, 7, 8]
 @export var battle_pockets: PackedInt32Array = [2, 3, 5, 7]
 
+@export_group("Vista previa")
+## Al abrir la escena sola (F6 o la pestaña Escenas de Nova): carga la partida guardada y, si
+## la mochila está vacía, la llena con objetos de ejemplo y un equipo de prueba.
+@export var preview_demo_items := true
+@export var preview_items: PackedStringArray = ["repel", "escaperope", "honey", "potion", "superpotion",
+	"fullheal", "revive", "ether", "rarecandy", "pokeball", "greatball", "ultraball", "tm24", "tm13",
+	"hm01", "oranberry", "sitrusberry", "xattack", "direhit", "leftovers", "firestone", "bicycle", "townmap"]
+
 @export_group("Sonidos")
 @export var sound_cursor: AudioStream
 @export var sound_select: AudioStream
@@ -77,9 +90,14 @@ const REPEAT_RATE := 4
 @export var sound_error: AudioStream
 
 @export_group("Textos")
-@export var hints_field := "A Usar    Start Ordenar    Select Favorito    B Salir"
-@export var hints_battle := "A Usar    ←/→ Bolsillo    B Volver"
-@export var hints_choose := "A Elegir    ←/→ Bolsillo    B Volver"
+## Ayuda en la selección de bolsillo (cualquier modo).
+@export var hints_pockets := "↑/↓ Bolsillo    A Entrar    B Salir"
+## Ayuda en la lista de objetos, según el modo.
+@export var hints_field := "A Usar    ←/→ Página    Start Ordenar    Select Favorito    B Bolsillos"
+@export var hints_battle := "A Usar    ←/→ Página    B Bolsillos"
+@export var hints_choose := "A Elegir    ←/→ Página    B Bolsillos"
+## Texto de la descripción en la selección de bolsillo (%d = objetos distintos).
+@export var pocket_count_format := "%d objetos"
 
 var mode: Mode = Mode.FIELD
 var data: PlayerData
@@ -120,8 +138,31 @@ static func open_overlay(host: Node, bag_mode: Mode = Mode.FIELD, player_data: P
 
 func _ready() -> void:
 	RpgInput.ensure_actions()
-	if state == State.CLOSED and get_parent() == get_tree().root:
+	if state == State.CLOSED and _is_standalone():
+		_prepare_preview()
 		open()   # abierta sola (F6): mochila de la partida actual
+
+
+func _is_standalone() -> bool:
+	return get_parent() == get_tree().root
+
+
+## Escena abierta sola: partida guardada o, si no hay nada, datos de ejemplo.
+func _prepare_preview() -> void:
+	if FileAccess.file_exists(PlayerData.SAVE_PATH):
+		PlayerData.load_game()
+	var pd := PlayerData.current
+	if not preview_demo_items or not pd.bag.is_empty():
+		return
+	for id in preview_items:
+		if GameItem.get_item(StringName(id)) != null:
+			pd.bag.add(StringName(id), 1 if GameItem.get_item(StringName(id)).is_important() else 5)
+	if pd.party.is_empty():
+		for sp in ["pikachu", "bulbasaur"]:
+			var p := PartyPokemon.create(sp, 15)
+			if p != null:
+				p.hp = maxi(1, p.max_hp() / 2)
+				pd.add_to_party(p)
 
 
 func open(bag_mode: Mode = Mode.FIELD, player_data: PlayerData = null, battle_bridge: BattleBagBridge = null) -> void:
@@ -145,7 +186,7 @@ func open(bag_mode: Mode = Mode.FIELD, player_data: PlayerData = null, battle_br
 	_enter_pocket(pocket, false)
 	# El botón que ha abierto la mochila (A en un menú) no cuenta como pulsación nueva.
 	_prev = RpgInput.read_held()
-	state = State.LIST
+	state = State.POCKETS
 	_hide_popups()
 	_refresh()
 
@@ -156,6 +197,9 @@ func close() -> void:
 	state = State.CLOSED
 	data.bag.last_pocket = pocket
 	closed.emit()
+	if _is_standalone():
+		get_tree().quit()
+		return
 	queue_free()
 
 
@@ -219,7 +263,11 @@ func _refresh() -> void:
 	var pockets := _pockets()
 	for i in _tabs.size():
 		var p: int = pockets[i]
-		_tabs[i].setup(_pocket_name(p), pocket_icons[p - 1] if p - 1 < pocket_icons.size() else null, p == pocket)
+		var icon: Texture2D = pocket_icons[p - 1] if p - 1 < pocket_icons.size() else null
+		if _tabs[i].get_method_argument_count(&"setup") >= 4:
+			_tabs[i].setup(_pocket_name(p), icon, p == pocket, state == State.POCKETS)
+		else:
+			_tabs[i].setup(_pocket_name(p), icon, p == pocket)
 	var slots := _slots()
 	for i in _rows.size():
 		var idx := scroll + i
@@ -227,7 +275,7 @@ func _refresh() -> void:
 			_rows[i].setup({})
 			continue
 		var it := GameItem.get_item(slots[idx]["id"])
-		_rows[i].setup(_row_info(it, int(slots[idx]["qty"]), idx == cursor and state != State.CLOSED))
+		_rows[i].setup(_row_info(it, int(slots[idx]["qty"]), idx == cursor and _in_items()))
 	%EmptyLabel.visible = slots.is_empty()
 	var sb: VScrollBar = %ScrollBar
 	sb.max_value = maxi(slots.size(), 1)
@@ -243,8 +291,16 @@ func _refresh() -> void:
 	%BagPlaceholder.text = _pocket_name(pocket).to_upper()
 	%PocketCaption.text = pocket_captions[pocket - 1] if pocket - 1 < pocket_captions.size() else ""
 	%Title.text = "■ %s        ■ %s" % [title_text, _pocket_name(pocket).to_upper()]
-	%Hints.text = hints_field if mode == Mode.FIELD else (hints_battle if mode == Mode.BATTLE else hints_choose)
+	if state == State.POCKETS:
+		%Hints.text = hints_pockets
+	else:
+		%Hints.text = hints_field if mode == Mode.FIELD else (hints_battle if mode == Mode.BATTLE else hints_choose)
 	_refresh_description()
+
+
+## ¿El cursor está dentro de la lista de objetos (o en una ventana abierta desde ella)?
+func _in_items() -> bool:
+	return state != State.POCKETS and state != State.CLOSED
 
 
 func _row_info(it: GameItem, qty: int, selected: bool) -> Dictionary:
@@ -259,6 +315,13 @@ func _row_info(it: GameItem, qty: int, selected: bool) -> Dictionary:
 
 
 func _refresh_description() -> void:
+	if state == State.POCKETS:
+		%ItemName.text = _pocket_name(pocket)
+		%ItemIcon.texture = pocket_icons[pocket - 1] if pocket - 1 < pocket_icons.size() else null
+		%PocketTag.visible = false
+		%ItemDescription.text = pocket_captions[pocket - 1] if pocket - 1 < pocket_captions.size() else ""
+		%ItemQuantity.text = pocket_count_format % _slots().size()
+		return
 	var it := _current()
 	%ItemName.text = it.name if it else ""
 	%ItemIcon.texture = it.icon if it else null
@@ -294,17 +357,20 @@ func _physics_process(_d: float) -> void:
 		return
 	var held := RpgInput.read_held()
 	var keys := held & ~_prev
-	# Repetición al mantener arriba/abajo.
-	if held & (RpgInput.UP | RpgInput.DOWN) and held == _prev:
+	# Repetición al mantener una flecha.
+	var dirs := RpgInput.UP | RpgInput.DOWN | RpgInput.LEFT | RpgInput.RIGHT
+	if held & dirs and held == _prev:
 		_hold += 1
 		if _hold > REPEAT_DELAY and (_hold - REPEAT_DELAY) % REPEAT_RATE == 0:
-			keys |= held & (RpgInput.UP | RpgInput.DOWN)
+			keys |= held & dirs
 	else:
 		_hold = 0
 	_prev = held
 	if keys == 0:
 		return
 	match state:
+		State.POCKETS:
+			_input_pockets(keys)
 		State.LIST:
 			_input_list(keys)
 		State.MENU, State.CONFIRM, State.PARTY, State.MOVE:
@@ -317,21 +383,39 @@ func _physics_process(_d: float) -> void:
 			_input_quantity(keys)
 
 
+## Estado 1: elegir bolsillo.
+func _input_pockets(keys: int) -> void:
+	if keys & (RpgInput.UP | RpgInput.DOWN):
+		var pockets := _pockets()
+		var i := pockets.find(pocket)
+		i = (i + (1 if keys & RpgInput.DOWN else -1) + pockets.size()) % pockets.size()
+		_play(sound_pocket)
+		_enter_pocket(pockets[i])
+	elif keys & RpgInput.A:
+		if _slots().is_empty():
+			_play(sound_error)
+			return
+		_play(sound_select)
+		state = State.LIST
+		_refresh()
+	elif keys & RpgInput.B:
+		_play(sound_cancel)
+		close()
+
+
+## Estado 2: elegir objeto dentro del bolsillo.
 func _input_list(keys: int) -> void:
 	var slots := _slots()
 	if keys & RpgInput.UP and not slots.is_empty():
 		_move_cursor(-1)
 	elif keys & RpgInput.DOWN and not slots.is_empty():
 		_move_cursor(1)
-	elif keys & (RpgInput.LEFT | RpgInput.RIGHT):
-		var pockets := _pockets()
-		var i := pockets.find(pocket)
-		i = (i + (1 if keys & RpgInput.RIGHT else -1) + pockets.size()) % pockets.size()
-		_play(sound_pocket)
-		_enter_pocket(pockets[i])
+	elif keys & (RpgInput.LEFT | RpgInput.RIGHT) and not slots.is_empty():
+		_page(-1 if keys & RpgInput.LEFT else 1)
 	elif keys & RpgInput.B:
 		_play(sound_cancel)
-		close()
+		state = State.POCKETS
+		_refresh()
 	elif keys & RpgInput.START and mode == Mode.FIELD:
 		_play(sound_select)
 		var id: StringName = slots[cursor]["id"] if cursor < slots.size() else &""
@@ -359,6 +443,21 @@ func _input_list(keys: int) -> void:
 func _move_cursor(d: int) -> void:
 	var n := _slots().size()
 	cursor = (cursor + d + n) % n
+	_scroll_to_cursor()
+
+
+## ←/→: salta una página (sin dar la vuelta).
+func _page(d: int) -> void:
+	var n := _slots().size()
+	var target := clampi(cursor + d * rows_visible, 0, n - 1)
+	if target == cursor:
+		return
+	cursor = target
+	scroll = clampi(scroll + d * rows_visible, 0, maxi(0, n - rows_visible))
+	_scroll_to_cursor()
+
+
+func _scroll_to_cursor() -> void:
 	if cursor < scroll:
 		scroll = cursor
 	elif cursor >= scroll + rows_visible:
@@ -557,7 +656,8 @@ func _toss(it: GameItem) -> void:
 
 func _back_to_list() -> void:
 	_hide_popups()
-	state = State.LIST
+	# Si el bolsillo se ha quedado vacío (se tiró o gastó lo último), vuelve a los bolsillos.
+	state = State.POCKETS if _slots().is_empty() else State.LIST
 	_select_id(_current().id if _current() else &"")
 	_refresh()
 

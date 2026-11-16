@@ -10,6 +10,17 @@ extends Node2D
 ## de 512×384). El nodo `world` las lleva a la pantalla del juego (640×360) con el encuadre de
 ## la cámara; los menús van en otros nodos y no se mueven.
 ##
+## Nodos editables (se mueven con el editor de Godot): si la escena tiene un hijo `World`
+## (Node2D) se usa ese, con estos hijos (los que falten se crean):
+##   World/Background            Sprite2D, el fondo
+##   World/PlayerSpot            Marker2D, centro de abajo del suelo del jugador: el suelo
+##   World/PlayerSpot/PlayerBase   (Sprite2D) y su Pokémon se colocan aquí
+##   World/FoeSpot               Marker2D, centro del suelo del rival
+##   World/FoeSpot/EnemyBase       Sprite2D
+## Mueve los marcadores para mover a la vez suelo y Pokémon. En el editor se ven siluetas de
+## ejemplo en cada puesto (`editor_preview`). Sin `World` en la escena, se crea todo por código
+## en las posiciones de Essentials.
+##
 ## Puestos (como Battle::Scene.pbBattlerPosition): índice par = jugador, impar = rival.
 ##   individual: 0 jugador, 1 rival
 ##   dobles:     0 y 2 jugador, 1 y 3 rival
@@ -39,10 +50,12 @@ const CAMERA_SETTING := "nova_battle/camera/enabled"
 @export_range(1, 3) var player_side_size := 1:
 	set(v):
 		player_side_size = clampi(v, 1, 3)
+		_update_editor_preview()
 		_layout_battlers()
 @export_range(1, 3) var foe_side_size := 1:
 	set(v):
 		foe_side_size = clampi(v, 1, 3)
+		_update_editor_preview()
 		_layout_battlers()
 ## Tamaño de la pantalla del juego.
 @export var view_size := Vector2(640, 360)
@@ -60,6 +73,11 @@ const CAMERA_SETTING := "nova_battle/camera/enabled"
 	set(v):
 		camera_enabled = v
 		_update_camera_enabled()
+## En el editor, siluetas en los puestos para ver dónde caen los Pokémon.
+@export var editor_preview := true:
+	set(v):
+		editor_preview = v
+		_update_editor_preview()
 
 var world: Node2D
 var camera: BattleCamera
@@ -67,24 +85,17 @@ var music_player: AudioStreamPlayer
 
 var _bg: Sprite2D
 var _bg_mirrors: Array[Sprite2D] = []
+var _player_spot: Node2D
+var _foe_spot: Node2D
 var _player_base: Sprite2D
 var _foe_base: Sprite2D
+var _spots_cache := [Vector2.INF, Vector2.INF]
 var _battlers := {}   # índice -> Node2D
 static var _metrics: Dictionary = {}
 static var _metrics_loaded := false
 
 
 func _init() -> void:
-	world = Node2D.new()
-	world.name = "World"
-	add_child(world, false, Node.INTERNAL_MODE_FRONT)
-	_bg = _make_sprite("Background", 0)
-	for i in 2:
-		var m := _make_sprite("BackgroundMirror%d" % i, 0)
-		m.flip_h = true
-		_bg_mirrors.append(m)
-	_player_base = _make_sprite("PlayerBase", 3)
-	_foe_base = _make_sprite("EnemyBase", 3)
 	camera = BattleCamera.new(self)
 	add_child(camera, false, Node.INTERNAL_MODE_FRONT)
 	music_player = AudioStreamPlayer.new()
@@ -92,19 +103,67 @@ func _init() -> void:
 	add_child(music_player, false, Node.INTERNAL_MODE_FRONT)
 
 
+func _enter_tree() -> void:
+	_ensure_nodes()
+
+
 func _ready() -> void:
+	_ensure_nodes()
 	_rebuild()
+	_update_editor_preview()
+	set_process(Engine.is_editor_hint())
 	if autoplay_music and not Engine.is_editor_hint():
 		play_music()
 
 
-func _make_sprite(n: String, z: int) -> Sprite2D:
-	var s := Sprite2D.new()
-	s.name = n
-	s.centered = false
-	s.z_index = z
-	world.add_child(s)
-	return s
+## En el editor: al mover un marcador, recoloca los Pokémon de ejemplo.
+func _process(_d: float) -> void:
+	if not Engine.is_editor_hint() or world == null:
+		return
+	if _spots_cache[0] != _player_spot.position or _spots_cache[1] != _foe_spot.position:
+		_spots_cache = [_player_spot.position, _foe_spot.position]
+		_layout_battlers()
+
+
+## Busca los nodos de la escena (World, Background, PlayerSpot...) y crea los que falten.
+## Los hijos de la escena ya existen al entrar en el árbol (no en los setters de exports).
+func _ensure_nodes() -> void:
+	if world != null:
+		return
+	world = get_node_or_null("World") as Node2D
+	var own := world != null   # nodos de la escena: los creados se añaden como internos
+	if world == null:
+		world = Node2D.new()
+		world.name = "World"
+		add_child(world, false, Node.INTERNAL_MODE_FRONT)
+	_bg = _child_or_new(world, "Background", Sprite2D, Vector2.ZERO, own) as Sprite2D
+	_bg.centered = false
+	for i in 2:
+		var m := Sprite2D.new()
+		m.name = "BackgroundMirror%d" % i
+		m.centered = false
+		m.flip_h = true
+		world.add_child(m, false, Node.INTERNAL_MODE_FRONT)
+		_bg_mirrors.append(m)
+	_player_spot = _child_or_new(world, "PlayerSpot", Marker2D, PLAYER_BASE, own)
+	_foe_spot = _child_or_new(world, "FoeSpot", Marker2D, FOE_BASE, own)
+	_player_base = _child_or_new(_player_spot, "PlayerBase", Sprite2D, Vector2.ZERO, own) as Sprite2D
+	_foe_base = _child_or_new(_foe_spot, "EnemyBase", Sprite2D, Vector2.ZERO, own) as Sprite2D
+	for b in [_player_base, _foe_base]:
+		b.centered = false
+		b.z_index = 3
+		b.z_as_relative = false
+
+
+func _child_or_new(parent: Node, n: String, type: Variant, pos: Vector2, scene_owned: bool) -> Node2D:
+	var c := parent.get_node_or_null(n) as Node2D
+	if c != null:
+		return c
+	c = type.new()
+	c.name = n
+	c.position = pos
+	parent.add_child(c, false, Node.INTERNAL_MODE_FRONT if not scene_owned else Node.INTERNAL_MODE_DISABLED)
+	return c
 
 
 # ---------------------------------------------------------------------------
@@ -122,7 +181,7 @@ func get_camera_settings() -> BattleCameraSettings:
 
 
 func _rebuild() -> void:
-	if world == null:
+	if world == null or _bg == null:
 		return
 	var bd: BattleBackdrop = stage.backdrop if stage != null else null
 	var size := get_backdrop_size()
@@ -133,13 +192,14 @@ func _rebuild() -> void:
 		_bg_mirrors[i].position = Vector2(-size.x if i == 0 else size.x, 0)
 	_player_base.texture = bd.player_base if bd else null
 	_foe_base.texture = bd.enemy_base if bd else null
-	# Como pbCreateBackdropSprites: el del jugador por su borde de abajo, el del rival por el centro.
+	# Como pbCreateBackdropSprites: el del jugador por su borde de abajo, el del rival por el
+	# centro (relativos a su marcador).
 	if _player_base.texture:
 		var t := _player_base.texture.get_size()
-		_player_base.position = PLAYER_BASE - Vector2(t.x / 2.0, t.y) + bd.player_base_offset
+		_player_base.position = -Vector2(t.x / 2.0, t.y) + bd.player_base_offset
 	if _foe_base.texture:
 		var t := _foe_base.texture.get_size()
-		_foe_base.position = FOE_BASE - t / 2.0 + bd.enemy_base_offset
+		_foe_base.position = -t / 2.0 + bd.enemy_base_offset
 	camera.settings = get_camera_settings()
 	_update_camera_enabled()
 	_layout_battlers()
@@ -182,6 +242,8 @@ func _update_camera_enabled() -> void:
 
 ## La cámara llama aquí para mover el escenario.
 func apply_camera(center: Vector2, zoom: float) -> void:
+	if world == null:
+		return
 	world.scale = Vector2(zoom, zoom)
 	world.position = (view_size * 0.5 - center * zoom).round()
 
@@ -205,14 +267,23 @@ func clamp_center(c: Vector2, zoom: float) -> Vector2:
 # Pokémon
 # ---------------------------------------------------------------------------
 
-## Centro de abajo de un Pokémon (Battle::Scene.pbBattlerPosition).
-static func battler_position(index: int, side_size: int = 1) -> Vector2:
-	var p := PLAYER_BASE if index % 2 == 0 else FOE_BASE
+## Centro de abajo de un Pokémon (Battle::Scene.pbBattlerPosition), con los puestos de
+## Essentials. `player_spot`/`foe_spot`: otros centros (los marcadores de la escena).
+static func battler_position(index: int, side_size: int = 1, player_spot: Vector2 = PLAYER_BASE,
+		foe_spot: Vector2 = FOE_BASE) -> Vector2:
+	var p := player_spot if index % 2 == 0 else foe_spot
 	if side_size == 2 and index < 4:
 		p += OFFSET_2[index]
 	elif side_size == 3 and index < 6:
 		p += OFFSET_3[index]
 	return p
+
+
+## Centro de abajo del Pokémon del puesto `index` en esta vista (según los marcadores).
+func slot_position(index: int) -> Vector2:
+	if _player_spot == null:
+		return battler_position(index, side_size_of(index))
+	return battler_position(index, side_size_of(index), _player_spot.position, _foe_spot.position)
 
 
 func side_size_of(index: int) -> int:
@@ -223,6 +294,8 @@ func side_size_of(index: int) -> int:
 ## `species` (id de Showdown, p. ej. "pikachu") busca su sprite y sus métricas si no se da
 ## textura.
 func set_battler(index: int, species: String, display_name: String = "", texture: Texture2D = null) -> void:
+	_ensure_nodes()
+	_clear_editor_preview()
 	clear_battler(index)
 	var back := index % 2 == 0
 	if texture == null and not species.is_empty():
@@ -293,7 +366,7 @@ func faint(index: int) -> void:
 
 ## Punto al que mira la cámara para un puesto: el centro del sprite (o del puesto si está vacío).
 func slot_focus_point(index: int) -> Vector2:
-	var p := battler_position(index, side_size_of(index))
+	var p := slot_position(index)
 	var b: Node2D = _battlers.get(index)
 	if b != null:
 		var spr := b.get_node_or_null("Sprite") as Sprite2D
@@ -314,10 +387,38 @@ func side_center(side: int) -> Vector2:
 func _layout_battlers() -> void:
 	for index in _battlers:
 		var b: Node2D = _battlers[index]
-		b.position = battler_position(index, side_size_of(index))
+		b.position = slot_position(index)
 		# Como BattlerSprite.pbSetPosition: delante los del jugador con índice alto, detrás
 		# los del rival con índice alto.
 		b.z_index = BATTLER_Z + (5 * index / 2) if index % 2 == 0 else BATTLER_Z - (5 * (index + 1) / 2)
+
+
+## Siluetas de ejemplo en el editor (no se guardan en la escena).
+func _update_editor_preview() -> void:
+	if not Engine.is_editor_hint() or world == null or not is_inside_tree():
+		return
+	_clear_editor_preview()
+	if not editor_preview:
+		return
+	for side in 2:
+		var n := player_side_size if side == 0 else foe_side_size
+		for i in n:
+			var index := side + i * 2
+			var root := Node2D.new()
+			root.name = "Preview%d" % index
+			root.set_meta("editor_preview", true)
+			world.add_child(root, false, Node.INTERNAL_MODE_BACK)
+			_add_placeholder(root, ("Jugador %d" if side == 0 else "Rival %d") % (i + 1), side == 0)
+			_battlers[index] = root
+	_layout_battlers()
+
+
+func _clear_editor_preview() -> void:
+	for index in _battlers.keys():
+		var b: Node2D = _battlers[index]
+		if b.has_meta("editor_preview"):
+			_battlers.erase(index)
+			b.queue_free()
 
 
 func _add_placeholder(root: Node2D, label: String, back: bool) -> void:

@@ -56,6 +56,18 @@ func _ready() -> void:
 	check(view.get_battler(2).position == Vector2(160, 320) and view.get_battler(3).position == Vector2(352, 160), "dobles en la vista")
 	check(view.get_battler(2).z_index > view.get_battler(0).z_index and view.get_battler(1).z_index > view.get_battler(3).z_index, "orden de dibujo de Essentials")
 
+	# Marcadores editables: mover FoeSpot mueve su suelo y sus Pokémon.
+	var foe_spot: Marker2D = view.get_node("World/FoeSpot")
+	var foe_base: Sprite2D = view.get_node("World/FoeSpot/EnemyBase")
+	check(foe_spot.owner == preview and foe_base.texture != null, "World/FoeSpot y su suelo son nodos de la escena")
+	var base_global := foe_base.global_position
+	foe_spot.position += Vector2(20, -10)
+	view._layout_battlers()
+	check(view.get_battler(1).position == Vector2(384, 176) + Vector2(48, 0) + Vector2(20, -10), "mover FoeSpot mueve al Pokémon rival (%s)" % view.get_battler(1).position)
+	check(foe_base.global_position.is_equal_approx(base_global + Vector2(20, -10)), "y su suelo")
+	foe_spot.position -= Vector2(20, -10)
+	view._layout_battlers()
+
 	# 4. Cámara
 	var base_pos := view.world.position
 	view.camera.attack(0, 3)
@@ -110,6 +122,8 @@ func _ready() -> void:
 	battle.battle_seed = "1,2,3,4"
 	add_child(battle)
 	check(battle.view.stage.display_name == "Mi escenario", "combate con GameState.battle_stage_id")
+	for n in ["%MessageBox", "%MessageLabel", "%CommandPanel", "%PartyPanel", "%FoeDataBox", "%PlayerDataBox", "%BottomBar", "Stage/World/PlayerSpot"]:
+		check(battle.get_node(n).owner == battle, "nodo de la escena de combate: " + n)
 	var t := 0
 	while battle.mode != 2 and t < 60 * 120:
 		await get_tree().physics_frame
@@ -120,6 +134,9 @@ func _ready() -> void:
 	check(battle.view.has_battler(0) and battle.view.has_battler(1), "los dos Pokémon en el escenario")
 	await wait(0.6)
 	check(is_equal_approx(battle.view.world.scale.x, 1.0), "en el menú, encuadre normal")
+	check(battle.get_node("%CommandPanel").visible and battle.get_node("%CommandItems").get_child_count() == 4, "menú de acción en %CommandPanel")
+	check(battle.get_node("%PlayerDataBox").visible and battle.get_node("%FoeDataBox").visible, "cuadros de PS visibles")
+	check(battle.get_node("%PlayerDataBox/Rows/HpLabel").text.begins_with("PS "), "PS del jugador en números")
 	print("PROBE ", "OK" if fails.is_empty() else "FAIL " + str(fails))
 	get_tree().quit(0 if fails.is_empty() else 1)
 """

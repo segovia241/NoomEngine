@@ -60,6 +60,14 @@ func has(item_id: StringName, qty: int = 1) -> bool:
 	return quantity(item_id) >= qty
 
 
+## ¿No hay ningún objeto en ningún bolsillo?
+func is_empty() -> bool:
+	for p in range(1, POCKET_COUNT + 1):
+		if not slots(p).is_empty():
+			return false
+	return true
+
+
 ## ¿Cabe? (sin añadir)
 func can_add(item_id: StringName, qty: int = 1) -> bool:
 	if GameItem.get_item(item_id) == null or qty <= 0:

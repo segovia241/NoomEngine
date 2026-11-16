@@ -7,7 +7,17 @@ extends Control
 ## Controles: arriba/abajo eligen, A confirma, B vuelve atrás. Los mensajes avanzan solos o con A.
 ##
 ## El escenario (fondo, suelos, música y cámara) es un BattleStage dibujado por BattleStageView:
-## `stage` en el inspector, o GameState.battle_stage_id desde el mapa, o `stage_id`.
+## `stage` en el inspector, o GameState.battle_stage_id desde el mapa, o el del nodo Stage, o
+## `stage_id`.
+##
+## Todo lo visual son nodos de la escena (scenes/battle/battle_scene.tscn), editables con el
+## editor de Godot: se mueven, se cambian sus estilos y textos sin tocar código.
+##   Stage/World/PlayerSpot y FoeSpot   dónde van el suelo y el Pokémon de cada lado
+##   %FoeDataBox, %PlayerDataBox        cuadros de PS (scenes/battle/battle_databox.tscn)
+##   %BottomBar                         franja de abajo
+##   %MessageBox/%MessageLabel          caja de mensajes
+##   %CommandPanel/%CommandItems        acciones y movimientos
+##   %PartyPanel/%PartyItems            elegir Pokémon del equipo
 
 const FORMAT := "gen9randombattle"
 const MESSAGE_TICKS := 50
@@ -28,6 +38,14 @@ enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END, BAG }
 ## Escenario por defecto (id en res://data/battle_stages/).
 @export var stage_id: String = "field"
 
+@export_group("Menús")
+@export var menu_font_size := 13
+@export var menu_text_color := Color(0.25, 0.25, 0.25)
+@export var menu_disabled_color := Color(0.65, 0.65, 0.65)
+## Marca de la opción elegida (y el hueco de las demás).
+@export var cursor_mark := "▶ "
+@export var cursor_blank := "   "
+
 var runner: PSBattleRunner
 ## La mochila en este combate (PS/estado/PP del equipo de la partida y uso de objetos).
 var bridge: BattleBagBridge
@@ -41,11 +59,11 @@ var message_timer: int = 0
 var winner: String = ""
 var active := {"p1": {}, "p2": {}}   # nombre, nivel, hp, max, estado
 
-var view: BattleStageView
-var _msg_label: Label
-var _menu_box: VBoxContainer
-var _menu_panel: PanelContainer
-var _panels := {}
+@onready var view: BattleStageView = $Stage
+@onready var _msg_label: Label = %MessageLabel
+@onready var _panels := {"p1": %PlayerDataBox, "p2": %FoeDataBox}
+var _menu_panel: Control
+var _menu_box: Container
 var _prev_keys: int = 0
 
 
@@ -62,38 +80,14 @@ func _ready() -> void:
 # ---------------------------------------------------------------------------
 
 func _build_ui() -> void:
-	# El escenario va primero (debajo de todo); la cámara solo mueve su contenido.
-	view = BattleStageView.new()
-	view.name = "Stage"
-	view.visible_height = 258.0
-	view.stage = _pick_stage()
-	add_child(view)
-	var bar := ColorRect.new()
-	bar.color = Color(0.12, 0.14, 0.2)
-	bar.position = Vector2(0, 258)
-	bar.size = Vector2(640, 102)
-	add_child(bar)
-	for side in ["p2", "p1"]:
-		_panels[side] = _make_panel(side)
-	var box := PanelContainer.new()
-	box.add_theme_stylebox_override("panel", _style(Color(0.17, 0.24, 0.33), Color(0.85, 0.65, 0.3)))
-	box.position = Vector2(4, 262)
-	box.size = Vector2(404, 94)
-	add_child(box)
-	_msg_label = Label.new()
-	_msg_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_msg_label.add_theme_font_size_override("font_size", 14)
-	_msg_label.add_theme_color_override("font_color", Color.WHITE)
-	box.add_child(_msg_label)
-	_menu_panel = PanelContainer.new()
-	_menu_panel.add_theme_stylebox_override("panel", _style(Color(0.97, 0.97, 0.97), Color(0.29, 0.39, 0.53)))
-	_menu_panel.position = Vector2(412, 262)
-	_menu_panel.custom_minimum_size = Vector2(224, 94)
-	add_child(_menu_panel)
-	_menu_box = VBoxContainer.new()
-	_menu_box.add_theme_constant_override("separation", 1)
-	_menu_panel.add_child(_menu_box)
-	_menu_panel.visible = false
+	if stage != null or not GameState.battle_stage_id.is_empty() or view.stage == null:
+		view.stage = _pick_stage()
+	for side in _panels:
+		_panels[side].setup({})
+	%CommandPanel.visible = false
+	%PartyPanel.visible = false
+	_menu_panel = %CommandPanel
+	_menu_box = %CommandItems
 
 
 func _pick_stage() -> BattleStage:
@@ -102,6 +96,8 @@ func _pick_stage() -> BattleStage:
 	var s: BattleStage = null
 	if not GameState.battle_stage_id.is_empty():
 		s = BattleStage.load_id(GameState.battle_stage_id)
+	if s == null:
+		s = view.stage
 	if s == null:
 		s = BattleStage.load_id(stage_id)
 	return s
@@ -118,59 +114,13 @@ func _slot_of(ident: String) -> int:
 	return pos * 2 + side
 
 
-func _style(bg: Color, border: Color) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = bg
-	s.border_color = border
-	s.set_border_width_all(2)
-	s.set_corner_radius_all(4)
-	s.set_content_margin_all(8)
-	return s
-
-
-func _make_panel(side: String) -> Dictionary:
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", _style(Color(0.98, 0.97, 0.9), Color(0.3, 0.3, 0.3)))
-	panel.position = Vector2(20, 20) if side == "p2" else Vector2(392, 180)
-	panel.custom_minimum_size = Vector2(230, 0)
-	add_child(panel)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 2)
-	panel.add_child(v)
-	var name := Label.new()
-	name.add_theme_font_size_override("font_size", 13)
-	name.add_theme_color_override("font_color", Color(0.2, 0.2, 0.2))
-	v.add_child(name)
-	var bar := ProgressBar.new()
-	bar.show_percentage = false
-	bar.custom_minimum_size = Vector2(200, 8)
-	bar.max_value = 1.0
-	bar.step = 0.0
-	v.add_child(bar)
-	var hp := Label.new()
-	hp.add_theme_font_size_override("font_size", 11)
-	hp.add_theme_color_override("font_color", Color(0.3, 0.3, 0.3))
-	hp.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	v.add_child(hp)
-	panel.visible = false
-	return {"panel": panel, "name": name, "bar": bar, "hp": hp}
-
-
 func _refresh_panel(side: String) -> void:
 	var a: Dictionary = active[side]
-	var p: Dictionary = _panels[side]
-	p["panel"].visible = not a.is_empty()
 	if a.is_empty():
+		_panels[side].setup({})
 		return
-	var status: String = STATUS_NAMES.get(a.get("status", ""), "")
-	p["name"].text = "%s  Nv.%d  %s" % [a["name"], a["level"], status]
-	var ratio: float = float(a["hp"]) / maxf(1.0, float(a["max"]))
-	var bar: ProgressBar = p["bar"]
-	bar.value = ratio
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = Color(0.3, 0.8, 0.4) if ratio > 0.5 else (Color(0.95, 0.8, 0.2) if ratio > 0.2 else Color(0.9, 0.3, 0.25))
-	bar.add_theme_stylebox_override("fill", fill)
-	p["hp"].text = ("PS %d/%d" % [a["hp"], a["max"]]) if side == "p1" else ("%d%%" % roundi(ratio * 100.0))
+	_panels[side].setup({"name": a["name"], "level": a["level"], "hp": a["hp"], "max": a["max"],
+		"status": STATUS_NAMES.get(a.get("status", ""), "")})
 
 
 func _say(text: String) -> void:
@@ -178,24 +128,22 @@ func _say(text: String) -> void:
 
 
 func _show_menu(entries: Array) -> void:
+	# Acciones y movimientos en %CommandPanel; el equipo, en %PartyPanel.
+	var panel: Control = %PartyPanel if mode == Mode.PARTY else %CommandPanel
+	if panel != _menu_panel:
+		_menu_panel.visible = false
+	_menu_panel = panel
+	_menu_box = %PartyItems if mode == Mode.PARTY else %CommandItems
 	for c in _menu_box.get_children():
+		_menu_box.remove_child(c)
 		c.queue_free()
 	for i in entries.size():
 		var e: Dictionary = entries[i]
 		var l := Label.new()
-		l.add_theme_font_size_override("font_size", 13)
-		var col := Color(0.25, 0.25, 0.25) if not e.get("disabled", false) else Color(0.65, 0.65, 0.65)
-		l.add_theme_color_override("font_color", col)
-		l.text = ("▶ " if i == cursor else "   ") + String(e["text"])
+		l.add_theme_font_size_override("font_size", menu_font_size)
+		l.add_theme_color_override("font_color", menu_disabled_color if e.get("disabled", false) else menu_text_color)
+		l.text = (cursor_mark if i == cursor else cursor_blank) + String(e["text"])
 		_menu_box.add_child(l)
-	# Acciones y movimientos abajo a la derecha; el equipo, en una ventana más grande.
-	if mode == Mode.PARTY:
-		_menu_panel.position = Vector2(150, 40)
-		_menu_panel.custom_minimum_size = Vector2(340, 0)
-	else:
-		_menu_panel.position = Vector2(412, 262)
-		_menu_panel.custom_minimum_size = Vector2(224, 94)
-	_menu_panel.reset_size()
 	_menu_panel.visible = true
 
 

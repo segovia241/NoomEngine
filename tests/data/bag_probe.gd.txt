@@ -16,6 +16,15 @@ func tap(action: String) -> void:
 	Input.action_release(action)
 	await frames(2)
 
+## Desde la lista o los bolsillos: vuelve a los bolsillos (B), baja hasta `p` y entra (A).
+func goto_pocket(scr: BagScreen, p: int) -> void:
+	if scr.state == BagScreen.State.LIST:
+		await tap("nova_b")
+	for _k in 12:
+		if scr.pocket == p: break
+		await tap("nova_down")
+	await tap("nova_a")
+
 func taps(seq: Array) -> void:
 	for a in seq:
 		await tap(a)
@@ -105,12 +114,19 @@ func _ready() -> void:
 	var hp_before := lap.hp
 	var screen := BagScreen.open_overlay(self, BagScreen.Mode.FIELD, pd)
 	await frames(3)
-	check(screen.state == BagScreen.State.LIST, "mochila abierta")
-	pd.bag.last_pocket = 1
-	for _k in 40:
-		if not (screen.pocket != 2): break
-		await tap("nova_right")
-	check(screen._current() != null, "bolsillo Medicinas con objetos")
+	check(screen.state == BagScreen.State.POCKETS, "mochila abierta en la selección de bolsillo")
+	await tap("nova_right")
+	check(screen.state == BagScreen.State.POCKETS, "←/→ no hacen nada en los bolsillos")
+	await goto_pocket(screen, 2)
+	check(screen._current() != null and screen.state == BagScreen.State.LIST, "A entra en Medicinas")
+	var first: int = screen.cursor
+	await tap("nova_right")
+	check(screen.cursor == mini(first + screen.rows_visible, screen._slots().size() - 1) and screen.pocket == 2, "→ salta una página sin cambiar de bolsillo")
+	await tap("nova_left")
+	check(screen.cursor == maxi(0, mini(first + screen.rows_visible, screen._slots().size() - 1) - screen.rows_visible), "← vuelve una página")
+	await tap("nova_b")
+	check(screen.state == BagScreen.State.POCKETS and is_instance_valid(screen), "B vuelve a los bolsillos")
+	await tap("nova_a")
 	for _k in 40:
 		if not (screen._current().id != &"potion"): break
 		await tap("nova_down")
@@ -124,9 +140,7 @@ func _ready() -> void:
 	check(pd.bag.quantity(&"potion") == 9, "se gasta una Poción (%d)" % pd.bag.quantity(&"potion"))
 	await tap("nova_a")
 	# Dar Restos a Lapras
-	for _k in 40:
-		if not (screen.pocket != 1): break
-		await tap("nova_left")
+	await goto_pocket(screen, 1)
 	for _k in 40:
 		if not (screen._current() == null or screen._current().id != &"leftovers"): break
 		await tap("nova_down")
@@ -141,9 +155,7 @@ func _ready() -> void:
 	check(lap.to_showdown_set().contains("@ Leftovers"), "y lo lleva al combate")
 	await tap("nova_a")
 	# Tirar 2 Super Pociones
-	for _k in 40:
-		if not (screen.pocket != 2): break
-		await tap("nova_right")
+	await goto_pocket(screen, 2)
 	for _k in 40:
 		if not (screen._current().id != &"superpotion"): break
 		await tap("nova_down")
@@ -160,9 +172,7 @@ func _ready() -> void:
 	# Clave: Bici -> Usar -> field_action
 	var actions := []
 	screen.field_action.connect(func(it, a): actions.append(a))
-	for _k in 40:
-		if not (screen.pocket != 8): break
-		await tap("nova_right")
+	await goto_pocket(screen, 8)
 	for _k in 40:
 		if not (screen._current().id != &"bicycle"): break
 		await tap("nova_down")
@@ -199,9 +209,7 @@ func _ready() -> void:
 			bscreen = c.get_child(0)
 	check(bscreen != null and bscreen.mode == BagScreen.Mode.BATTLE, "MOCHILA abre la mochila de combate")
 	check(bscreen.pocket in bscreen.battle_pockets, "solo bolsillos de combate")
-	for _k in 40:
-		if not (bscreen.pocket != 2): break
-		await tap("nova_right")
+	await goto_pocket(bscreen, 2)
 	for _k in 40:
 		if not (bscreen._current().id != &"potion"): break
 		await tap("nova_down")

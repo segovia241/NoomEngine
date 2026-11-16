@@ -32,9 +32,14 @@ Obj. Clave. Las MT/MO tienen su propio bolsillo: no se gastan (Gen 5+), no se pu
 dar, y al elegir Pokémon aparece APTO / NO APTO / APRENDIDO.
 
 ## Cómo se usa
-- **Mapa** (Start > MOCHILA): ←/→ cambian de bolsillo, ↑/↓ recorren la lista (manteniendo,
-  avanza rápido), A abre el menú del objeto, Start cambia el orden, Select marca o desmarca
-  favorito (los favoritos van arriba) y B sale.
+- **Dos estados** (en el mapa y en combate):
+  1. **Elegir bolsillo** (al abrir): ↑/↓ cambian de bolsillo y se ve su contenido; A entra
+     (si tiene objetos) y B cierra la mochila.
+  2. **Elegir objeto** dentro del bolsillo: ↑/↓ recorren la lista (manteniendo, avanza rápido),
+     ←/→ saltan una página atrás/adelante, A abre el menú del objeto y B vuelve a la elección de
+     bolsillo. Si se gasta o se tira lo último del bolsillo, vuelve sola a los bolsillos.
+- **Mapa** (Start > MOCHILA): en la lista, Start cambia el orden y Select marca o desmarca
+  favorito (los favoritos van arriba).
   - **Usar**: sobre un Pokémon (medicinas, MT, piedras, vitaminas…) o directo (Repelente, Bici,
     Cuerda Huida…).
   - **Dar**: equipar; si ya llevaba algo, pregunta si se intercambian.
@@ -77,6 +82,11 @@ dar, y al elegir Pokémon aparece APTO / NO APTO / APRENDIDO.
   - `menu_requested(item, entries)`, para añadir opciones propias al menú de un objeto.
 - **Abrirla encima de cualquier escena:**
   `BagScreen.open_overlay(self, BagScreen.Mode.FIELD)`.
+- **Pestaña de bolsillo propia:** cualquier escena con `setup(nombre, icono, seleccionada)`;
+  si acepta un 4.º argumento `activa`, recibe si el cursor está en los bolsillos.
+- **Abrirla sola** (F6 en Godot, o la pestaña **Escenas** de Nova): carga la partida guardada y,
+  si la mochila está vacía, pone los objetos de `preview_items` y un equipo de prueba
+  (`preview_demo_items`). Al cerrarla se cierra la ventana.
 
 ## Efectos (GameItem.effect)
 - **Sobre un Pokémon:**

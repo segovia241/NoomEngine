@@ -414,6 +414,10 @@ El log es el protocolo de Showdown, línea a línea (`|switch|`, `|move|`, `|-da
 
 ### 6.5 Herramientas que lo usan
 
+Battle Test, Battle Sim y Battle Lab están ocultas en la barra de Nova (`visible = false` en su
+`ToolData` de `main/Tool/Tool.tscn`), pero siguen funcionando. Para volver a verlas, pon
+`visible = true` en el inspector, o abre su escena con F6.
+
 - **Battle Sim** (`main/Tool/battle_sim/`): reproduce un combate con velocidad ajustable;
   cada lado es un bot o el usuario, y el usuario tiene botones para movimientos, objetivos,
   cambios y mecánicas.

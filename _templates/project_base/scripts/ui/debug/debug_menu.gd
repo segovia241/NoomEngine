@@ -39,6 +39,9 @@ static func open_overlay(host: Node) -> Control:
 
 
 func _ready() -> void:
+	# Abierto solo (F6 o la pestaña Escenas de Nova): trabaja sobre la partida guardada.
+	if get_parent() == get_tree().root and FileAccess.file_exists(PlayerData.SAVE_PATH):
+		PlayerData.load_game()
 	data = PlayerData.current
 	if theme == null:
 		theme = Theme.new()
@@ -75,6 +78,9 @@ func _ready() -> void:
 
 func close() -> void:
 	closed.emit()
+	if get_parent() == get_tree().root:
+		get_tree().quit()
+		return
 	queue_free()
 
 

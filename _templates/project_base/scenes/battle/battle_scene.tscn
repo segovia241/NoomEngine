@@ -1,6 +1,41 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/battle/battle_scene.gd" id="1_script"]
+[ext_resource type="Script" path="res://addons/nova_battle/stage/battle_stage_view.gd" id="2_view"]
+[ext_resource type="Resource" path="res://data/battle_stages/field.tres" id="3_stage"]
+[ext_resource type="PackedScene" path="res://scenes/battle/battle_databox.tscn" id="4_databox"]
+
+[sub_resource type="StyleBoxFlat" id="StyleMessage"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.17, 0.24, 0.33, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.65, 0.3, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleMenu"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.97, 0.97, 0.97, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.29, 0.39, 0.53, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="BattleScene" type="Control"]
 layout_mode = 3
@@ -10,3 +45,136 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
+
+[node name="Stage" type="Node2D" parent="."]
+script = ExtResource("2_view")
+stage = ExtResource("3_stage")
+visible_height = 258.0
+
+[node name="World" type="Node2D" parent="Stage"]
+
+[node name="Background" type="Sprite2D" parent="Stage/World"]
+centered = false
+
+[node name="PlayerSpot" type="Marker2D" parent="Stage/World"]
+position = Vector2(128, 304)
+gizmo_extents = 24.0
+
+[node name="PlayerBase" type="Sprite2D" parent="Stage/World/PlayerSpot"]
+z_index = 3
+z_as_relative = false
+centered = false
+
+[node name="FoeSpot" type="Marker2D" parent="Stage/World"]
+position = Vector2(384, 176)
+gizmo_extents = 24.0
+
+[node name="EnemyBase" type="Sprite2D" parent="Stage/World/FoeSpot"]
+z_index = 3
+z_as_relative = false
+centered = false
+
+[node name="Hud" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FoeDataBox" parent="Hud" instance=ExtResource("4_databox")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 250.0
+offset_bottom = 78.0
+
+[node name="PlayerDataBox" parent="Hud" instance=ExtResource("4_databox")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 392.0
+offset_top = 180.0
+offset_right = 622.0
+offset_bottom = 238.0
+show_hp_numbers = true
+
+[node name="BottomBar" type="ColorRect" parent="Hud"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 258.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.12, 0.14, 0.2, 1)
+
+[node name="MessageBox" type="PanelContainer" parent="Hud"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = 262.0
+offset_right = 408.0
+offset_bottom = 356.0
+theme_override_styles/panel = SubResource("StyleMessage")
+
+[node name="MessageLabel" type="Label" parent="Hud/MessageBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "¿Qué debería hacer Pokémon?"
+autowrap_mode = 3
+
+[node name="CommandPanel" type="PanelContainer" parent="Hud"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 412.0
+offset_top = 262.0
+offset_right = 636.0
+offset_bottom = 356.0
+theme_override_styles/panel = SubResource("StyleMenu")
+
+[node name="CommandItems" type="VBoxContainer" parent="Hud/CommandPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Example1" type="Label" parent="Hud/CommandPanel/CommandItems"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "▶ LUCHAR"
+
+[node name="Example2" type="Label" parent="Hud/CommandPanel/CommandItems"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "   MOCHILA"
+
+[node name="Example3" type="Label" parent="Hud/CommandPanel/CommandItems"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "   POKéMON"
+
+[node name="Example4" type="Label" parent="Hud/CommandPanel/CommandItems"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "   HUIR"
+
+[node name="PartyPanel" type="PanelContainer" parent="Hud"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 150.0
+offset_top = 40.0
+offset_right = 490.0
+offset_bottom = 170.0
+theme_override_styles/panel = SubResource("StyleMenu")
+
+[node name="PartyItems" type="VBoxContainer" parent="Hud/PartyPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 1

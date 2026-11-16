@@ -11,6 +11,8 @@ class_name ToolManager
 
 
 var tool_instances: Array[Control] = []
+## Índice en `tools` de cada pestaña visible (las herramientas con visible = false no tienen).
+var tab_tool_indices: Array[int] = []
 var current_tool_index: int = -1
 var is_setting_up_tabs: bool = false
 
@@ -22,7 +24,7 @@ func _ready() -> void:
 
 	if tab_bar_manager_tool.tab_count > 0:
 		open_tool(
-			tab_bar_manager_tool.current_tab
+			_tool_index_for_tab(tab_bar_manager_tool.current_tab)
 		)
 	if(NovaProject.path_project != ''):
 		save_project_path(NovaProject.path_project)
@@ -41,11 +43,14 @@ func _setup_tabs() -> void:
 	is_setting_up_tabs = true
 
 	tab_bar_manager_tool.clear_tabs()
+	tab_tool_indices.clear()
 
-	for tool_data in tools:
-		if tool_data == null:
+	for i in tools.size():
+		var tool_data := tools[i]
+		if tool_data == null or not tool_data.visible:
 			continue
 
+		tab_tool_indices.append(i)
 		tab_bar_manager_tool.add_tab(
 			tool_data.title,
 			tool_data.icon
@@ -67,7 +72,11 @@ func _on_tab_bar_manager_tool_tab_changed(
 	if is_setting_up_tabs:
 		return
 
-	open_tool(index)
+	open_tool(_tool_index_for_tab(index))
+
+
+func _tool_index_for_tab(tab: int) -> int:
+	return tab_tool_indices[tab] if tab >= 0 and tab < tab_tool_indices.size() else -1
 
 
 func open_tool(

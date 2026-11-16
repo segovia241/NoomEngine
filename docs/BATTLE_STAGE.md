@@ -38,6 +38,33 @@ Abrir `scenes/battle/battle_stage_preview.tscn` y pulsar F6. Controles:
 
 En el editor, el nodo `Stage` enseña el escenario sin ejecutar nada.
 
+### Mover elementos con el editor
+Todo lo visual del combate son nodos de `scenes/battle/battle_scene.tscn` (y del escenario en
+`battle_stage_preview.tscn`). Se seleccionan en el árbol de la escena y se mueven con el ratón o
+con el inspector, sin tocar código.
+
+| Nodo | Qué mueve |
+|---|---|
+| `Stage/World/PlayerSpot` (Marker2D) | El suelo del jugador y sus Pokémon (centro de abajo) |
+| `Stage/World/FoeSpot` (Marker2D) | El suelo del rival y sus Pokémon (centro) |
+| `Stage/World/Background` | El fondo (su textura la pone el escenario) |
+| `Hud/FoeDataBox`, `Hud/PlayerDataBox` | Cuadros de PS (`scenes/battle/battle_databox.tscn`: estilos, colores de la barra, PS en número o en %) |
+| `Hud/BottomBar` | La franja de abajo |
+| `Hud/MessageBox` / `MessageLabel` | Caja de mensajes |
+| `Hud/CommandPanel` / `CommandItems` | Acciones (LUCHAR, MOCHILA…) y movimientos. Las etiquetas de ejemplo se sustituyen al jugar |
+| `Hud/PartyPanel` / `PartyItems` | Elegir Pokémon del equipo |
+
+- **Siluetas en el editor:** en cada puesto se ven siluetas de ejemplo
+  (`BattleStageView.editor_preview`). Siguen a los marcadores al moverlos, y
+  `player_side_size`/`foe_side_size` enseñan los puestos de dobles y triples.
+- **Suelos:** si se mueve un suelo (`PlayerBase`, `EnemyBase`) en vez de su marcador, la
+  posición vuelve a calcularse al cambiar de escenario. Para ajustar un suelo concreto, usa los
+  offsets del `BattleBackdrop`.
+- **Camera:** solo desplaza `World`; los nodos de `Hud` no se mueven.
+- **Si la escena no tiene `World`:** se crea por código en las posiciones de Essentials.
+- **Menús en el inspector:** fuente, colores y marca del cursor se cambian en `BattleScene`,
+  grupo *Menús*.
+
 ### Crear un escenario nuevo
 1. Poner las imágenes en `graphics/battlebacks/`.
 2. En el FileSystem, en `data/battle_stages/`, hacer clic derecho > Create New > Resource >
@@ -60,7 +87,8 @@ Con la cámara apagada, el encuadre se queda siempre en el normal.
 
 ## Posiciones (las de Essentials)
 Las coordenadas son las de la escena de combate de Essentials: fondo de 512×288, punto del
-jugador en (128, 304) y del rival en (384, 176).
+jugador en (128, 304) y del rival en (384, 176). Son las posiciones por defecto de los
+marcadores `PlayerSpot` y `FoeSpot`; los puestos de dobles y triples se suman a ellos.
 - El suelo del jugador se coloca por su borde de abajo; el del rival, por su centro.
 - Cada Pokémon se coloca por su centro de abajo, más sus métricas ×2.
 - Puestos: los pares son del jugador y los impares del rival. Desplazamientos:

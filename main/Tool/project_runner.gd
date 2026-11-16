@@ -2,9 +2,17 @@ extends HBoxContainer
 class_name ProjectRunner
 
 ## Botón Run / Stop del proyecto que se está editando.
-## Lanza el ejecutable de Godot con `--path <proyecto>`. Guarda antes lo
-## pendiente (grupo "nova_savable"). Click derecho: elegir el ejecutable.
+## Antes de ejecutar, importa el proyecto (`--headless --import`): un proyecto recién creado
+## por Nova (o con gráficos nuevos) no tiene .godot/imported y el juego arrancaría sin
+## texturas. La importación va en un hilo para no congelar Nova.
+## Lanza el ejecutable de Godot con `--path <proyecto>` (la escena principal, la pantalla de
+## título) o con una escena concreta (run_scene). Guarda antes lo pendiente (grupo
+## "nova_savable"). Click derecho: elegir el ejecutable.
+## Se registra en el grupo "nova_project_runner" para que otras herramientas lo usen.
 
+signal state_changed(running: bool)
+
+const GROUP: StringName = &"nova_project_runner"
 const SETTINGS_PATH: String = "user://settings.cfg"
 const SETTINGS_SECTION: String = "run"
 const SETTINGS_KEY: String = "godot_path"
@@ -12,19 +20,32 @@ const EXECUTABLE_NAMES: Array[String] = ["godot", "godot4", "Godot", "godot.exe"
 
 ## Argumentos extra para el proyecto (útil para pruebas).
 var extra_args: PackedStringArray = PackedStringArray()
+## Importar el proyecto antes de cada ejecución.
+var import_before_run: bool = true
 
 var button: Button
 var file_dialog: FileDialog
 var message_dialog: AcceptDialog
 var process_id: int = -1
+## Escena que se está ejecutando ("" = la principal).
+var running_scene: String = ""
+
+var _import_thread: Thread
+var _importing: bool = false
+
+
+## El runner de la barra superior (o null).
+static func find(tree: SceneTree) -> ProjectRunner:
+	return tree.get_first_node_in_group(GROUP) as ProjectRunner
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	button = Button.new()
 	button.text = "Run"
 	button.custom_minimum_size = Vector2(96, 0)
 	button.focus_mode = Control.FOCUS_NONE
-	button.tooltip_text = "Ejecutar el proyecto (F5)\nClick derecho: elegir el ejecutable de Godot"
+	button.tooltip_text = "Ejecutar el proyecto desde su escena principal (F5)\nClick derecho: elegir el ejecutable de Godot"
 	button.gui_input.connect(_on_button_gui_input)
 	button.pressed.connect(_on_pressed)
 	add_child(button)
@@ -33,6 +54,12 @@ func _ready() -> void:
 	add_child(message_dialog)
 
 	set_process(false)
+
+
+func _exit_tree() -> void:
+	if _import_thread != null:
+		_import_thread.wait_to_finish()
+		_import_thread = null
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -47,7 +74,13 @@ func is_running() -> bool:
 	return process_id > 0 and OS.is_process_running(process_id)
 
 
+func is_busy() -> bool:
+	return _importing or is_running()
+
+
 func _process(_delta: float) -> void:
+	if _importing:
+		return
 	if not is_running():
 		process_id = -1
 		_set_running(false)
@@ -61,15 +94,26 @@ func _on_button_gui_input(event: InputEvent) -> void:
 
 
 func _on_pressed() -> void:
-	if is_running():
-		OS.kill(process_id)
-		process_id = -1
-		_set_running(false)
+	if is_busy():
+		stop()
 		return
 
 	run_project()
 
 
+## Para el juego en marcha (la importación en curso no se puede cortar: al acabar no se ejecuta).
+func stop() -> void:
+	if _importing:
+		_importing = false   # el hilo termina solo y _on_import_done no lanzará nada
+		button.text = "Run"
+		return
+	if is_running():
+		OS.kill(process_id)
+	process_id = -1
+	_set_running(false)
+
+
+## Ejecuta el proyecto desde su escena principal (run/main_scene, la pantalla de título).
 func run_project() -> void:
 	if NovaProject.path_project.is_empty():
 		_show_message("No hay un proyecto abierto.")
@@ -83,21 +127,80 @@ func run_project() -> void:
 		)
 		return
 
+	_start("")
+
+
+## Ejecuta una escena concreta del proyecto (ruta res:// o relativa al proyecto).
+func run_scene(scene_path: String) -> void:
+	if NovaProject.path_project.is_empty():
+		_show_message("No hay un proyecto abierto.")
+		return
+	if not scene_path.begins_with("res://"):
+		scene_path = "res://" + scene_path.trim_prefix("/")
+	if not FileAccess.file_exists(NovaProject.path_project.path_join(scene_path.trim_prefix("res://"))):
+		_show_message("No existe la escena:\n%s" % scene_path)
+		return
+	_start(scene_path)
+
+
+func _start(scene_path: String) -> void:
+	if is_busy():
+		stop()
+
+	running_scene = scene_path
 	var executable: String = find_executable()
 
 	if executable.is_empty():
-		_choose_executable(true)
+		_choose_executable(true)   # al elegirlo, vuelve a _start(running_scene)
 		return
 
 	# Guarda lo pendiente (p. ej. el layout abierto) antes de ejecutar
 	get_tree().call_group("nova_savable", "save_if_dirty")
 
-	var args := PackedStringArray(["--path", NovaProject.path_project])
+	if not import_before_run:
+		_launch(executable, NovaProject.path_project, scene_path)
+		return
+
+	if _import_thread != null:
+		_import_thread.wait_to_finish()
+	_importing = true
+	button.text = "Importando…"
+	set_process(true)
+	state_changed.emit(true)
+	_import_thread = Thread.new()
+	_import_thread.start(_import_project.bind(executable, NovaProject.path_project, scene_path))
+
+
+## (Hilo) importa los recursos del proyecto y vuelve al hilo principal.
+func _import_project(executable: String, project: String, scene_path: String) -> void:
+	var output: Array = []
+	var code := OS.execute(executable, PackedStringArray(["--headless", "--import", "--path", project]), output, true)
+	_on_import_done.call_deferred(code, executable, project, scene_path)
+
+
+func _on_import_done(code: int, executable: String, project: String, scene_path: String) -> void:
+	if _import_thread != null:
+		_import_thread.wait_to_finish()
+		_import_thread = null
+	if not _importing:
+		_set_running(false)   # se paró mientras importaba
+		return
+	_importing = false
+	if code != 0:
+		push_warning("La importación del proyecto terminó con código %d; se ejecuta igualmente." % code)
+	_launch(executable, project, scene_path)
+
+
+func _launch(executable: String, project: String, scene_path: String) -> void:
+	var args := PackedStringArray(["--path", project])
+	if not scene_path.is_empty():
+		args.append(scene_path)
 	args.append_array(extra_args)
 
 	process_id = OS.create_process(executable, args)
 
 	if process_id <= 0:
+		_set_running(false)
 		_show_message("No se pudo ejecutar:\n%s" % executable)
 		return
 
@@ -112,6 +215,9 @@ func _has_main_scene() -> bool:
 func _set_running(running: bool) -> void:
 	button.text = "Stop" if running else "Run"
 	set_process(running)
+	if not running:
+		running_scene = ""
+	state_changed.emit(running)
 
 
 # ---------------------------------------------------------------------------
@@ -169,7 +275,7 @@ func _choose_executable(run_after: bool = false) -> void:
 				_save_path(path)
 
 				if file_dialog.has_meta("run_after"):
-					run_project()
+					_start(running_scene)
 		)
 
 	file_dialog.set_meta("run_after", run_after)
