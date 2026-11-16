@@ -62,7 +62,7 @@ static func create(species_id: String, lvl: int = 5, rng: RandomNumberGenerator 
 	var p := PartyPokemon.new()
 	p.species = sp.name
 	p.level = clampi(lvl, 1, MAX_LEVEL)
-	p.experience = exp_for_level(p.level)
+	p.experience = GrowthRate.exp_for(GrowthRate.curve_of(sp.name), p.level)
 	p.nature = NATURES[rng.randi() % NATURES.size()]
 	var slots: Array = []
 	for k in ["0", "1"]:
@@ -111,8 +111,50 @@ static func level_up_moves(sp: BattleSpecies, lvl: int) -> PackedStringArray:
 	return out
 
 
+## Movimientos que aprende justo al llegar a `lvl` (la generación más reciente con datos).
+func moves_learned_at(lvl: int) -> PackedStringArray:
+	var out := PackedStringArray()
+	var sp := get_species()
+	if sp == null:
+		return out
+	var ls := sp.get_learnset()
+	for gen in range(9, 0, -1):
+		var any := false
+		for move_id in ls:
+			for src in ls[move_id]:
+				var t := String(src)
+				if t.begins_with("%dL" % gen):
+					any = true
+					if int(t.substr(("%dL" % gen).length())) == lvl and not out.has(move_id):
+						out.append(move_id)
+		if any:
+			break
+	return out
+
+
+## Experiencia total para `lvl` con la curva media (n³). Para un Pokémon concreto usa exp_at(),
+## que tiene en cuenta la curva de su especie (GrowthRate).
 static func exp_for_level(lvl: int) -> int:
 	return 0 if lvl <= 1 else lvl * lvl * lvl
+
+
+## Curva de crecimiento de la especie ("medium", "slow"...).
+func growth_curve() -> String:
+	return GrowthRate.curve_of(species)
+
+
+## Experiencia total para estar en `lvl` con la curva de su especie.
+func exp_at(lvl: int) -> int:
+	return GrowthRate.exp_for(growth_curve(), lvl)
+
+
+## 0..1: lo que lleva del nivel actual hacia el siguiente (barra de experiencia).
+func exp_progress() -> float:
+	if level >= MAX_LEVEL:
+		return 0.0
+	var lo := exp_at(level)
+	var hi := exp_at(level + 1)
+	return clampf(float(experience - lo) / maxf(1.0, float(hi - lo)), 0.0, 1.0)
 
 
 func get_species() -> BattleSpecies:
@@ -183,7 +225,7 @@ func ev_total() -> int:
 func set_level(new_level: int) -> void:
 	var old_max := max_hp()
 	level = clampi(new_level, 1, MAX_LEVEL)
-	experience = maxi(experience, exp_for_level(level))
+	experience = maxi(experience, exp_at(level))
 	if hp > 0:
 		hp = clampi(hp + max_hp() - old_max, 1, max_hp())
 
@@ -193,7 +235,8 @@ func add_exp(amount: int) -> int:
 	var before := level
 	experience += amount
 	var target := level
-	while target < MAX_LEVEL and experience >= exp_for_level(target + 1):
+	experience = mini(experience, exp_at(MAX_LEVEL))
+	while target < MAX_LEVEL and experience >= exp_at(target + 1):
 		target += 1
 	if target != level:
 		set_level(target)

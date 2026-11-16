@@ -40,6 +40,10 @@ const TERRAIN_ANIMS := {"Electric Terrain": "electric_terrain", "Grassy Terrain"
 const MECHANIC_CHOICE := {"mega": "mega", "megax": "megax", "megay": "megay", "ultra": "ultra",
 	"zmove": "zmove", "dynamax": "dynamax", "tera": "terastallize"}
 
+## Experiencia ganada por un Pokémon de la partida (party_index en PlayerData.party).
+signal exp_gained(party_index: int, amount: int, participant: bool)
+## Un Pokémon de la partida sube de nivel.
+signal leveled_up(party_index: int, new_level: int)
 ## Mecánica disponible: la ofrece el combate en la petición del turno (lista de tipos).
 signal mechanic_available(kinds: Array)
 ## El jugador activa o desactiva la mecánica en el menú de movimientos.
@@ -66,6 +70,14 @@ enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END, BAG }
 ## Formato de Showdown del combate. Las mecánicas dependen de la generación: gen6/gen7
 ## Megaevolución (y Movimientos Z en gen7), gen8 Dinamax, gen9 Teracristalización.
 @export var battle_format := "gen9randombattle"
+
+@export_group("Experiencia")
+## Reglas de experiencia (por defecto las de las últimas generaciones). `enabled` la activa o
+## desactiva en este combate; la propiedad del proyecto nova_rpg/battle/exp_gain, en todo el juego.
+@export var exp_rules: ExpRules
+## Sonido al subir de nivel.
+@export var sound_level_up: AudioStream
+@export var sound_exp: AudioStream
 
 @export_group("Mecánicas")
 ## Qué mecánicas se ofrecen al jugador (si el combate las permite).
@@ -146,6 +158,11 @@ var _split := 0
 ## Cambio de forma pendiente por puesto: Showdown escribe detailschange antes de -mega/-primal/
 ## -burst, pero en pantalla la animación va primero y la nueva forma aparece al final.
 var _forme_pending := {}
+## Experiencia: quién está en el campo (al leer el registro), quién ha combatido contra cada
+## rival (nombre -> {índice en la partida: true}) y especie/nivel de cada rival.
+var _field := {"p1": "", "p2": ""}
+var _participants := {}
+var _foe_info := {}
 var winner: String = ""
 var active := {"p1": {}, "p2": {}}   # nombre, nivel, hp, max, estado
 
@@ -159,6 +176,8 @@ var _prev_keys: int = 0
 
 func _ready() -> void:
 	RpgInput.ensure_actions()
+	if exp_rules == null:
+		exp_rules = ExpRules.new()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_build_ui()
 	_say("Cargando el combate…")
@@ -226,15 +245,16 @@ static func species_types(species: String) -> Array:
 
 ## Barra de experiencia del Pokémon del jugador (si es de la partida): 0..1 dentro de su nivel.
 func _exp_ratio(side: String) -> float:
-	if side != "p1" or bridge == null:
-		return 0.0
-	var name: String = active[side].get("name", "")
-	for p in PlayerData.current.party:
-		if p.display_name() == name:
-			var lo := float(p.level * p.level * p.level)
-			var hi := float((p.level + 1) * (p.level + 1) * (p.level + 1))
-			return clampf((float(p.experience) - lo) / maxf(1.0, hi - lo), 0.0, 1.0)
-	return 0.0
+	var p := _party_mon(String(active[side].get("name", ""))) if side == "p1" else null
+	return p.exp_progress() if p != null else 0.0
+
+
+## El Pokémon de la partida que está en el combate con ese nombre (o null si el equipo es aleatorio).
+func _party_mon(name: String) -> PartyPokemon:
+	if bridge == null or bridge.party.is_empty():
+		return null
+	var i := bridge.party_index_for_name(name)
+	return bridge.party[i] if i >= 0 else null
 
 
 func _say(text: String) -> void:
@@ -377,6 +397,104 @@ func _event(text: String, apply: Variant = null) -> void:
 		events.append(text)
 
 
+# ---------------------------------------------------------------------------
+# Experiencia (ExpRules): participantes, reparto, subida de nivel
+# ---------------------------------------------------------------------------
+
+## El Pokémon del jugador que está en el campo ha combatido contra el rival que está en el campo.
+func _mark_participation() -> void:
+	if _field["p1"].is_empty() or _field["p2"].is_empty() or bridge == null:
+		return
+	var i := bridge.party_index_for_name(_field["p1"])
+	if i < 0:
+		return
+	if not _participants.has(_field["p2"]):
+		_participants[_field["p2"]] = {}
+	_participants[_field["p2"]][i] = true
+
+
+## Reparte la experiencia por derrotar a `foe_name` (paso de la cola, tras «se debilitó»).
+func _award_exp(foe_name: String) -> void:
+	if exp_rules == null or not exp_rules.is_active() or not _foe_info.has(foe_name):
+		return
+	if bridge == null or bridge.party.is_empty():
+		return
+	bridge.sync_to_party()   # quién está debilitado ahora
+	var info: Dictionary = _foe_info[foe_name]
+	var party: Array[PartyPokemon] = bridge.party
+	var parts: Dictionary = _participants.get(foe_name, {})
+	var alive_parts := 0
+	for i in parts:
+		if i < party.size() and not party[i].is_fainted():
+			alive_parts += 1
+	var others := false
+	for i in party.size():
+		var pk := party[i]
+		if pk.is_fainted():
+			continue
+		var is_part := parts.has(i)
+		var gain := exp_rules.exp_for(pk, info["species"], info["level"], is_part, alive_parts, true,
+			PlayerData.current.bag)
+		if gain <= 0 and not is_part:
+			continue
+		exp_rules.add_evs(pk, info["species"])
+		if gain <= 0:
+			continue
+		var on_field: bool = active["p1"].get("name", "") == pk.display_name() and not active["p1"].is_empty()
+		var start := pk.exp_progress()
+		var old_level := pk.level
+		var levels := pk.add_exp(gain)
+		exp_gained.emit(i, gain, is_part)
+		if not is_part:
+			others = true
+		else:
+			await _show("¡%s obtuvo %d puntos de experiencia!" % [pk.display_name(), gain])
+		if on_field:
+			_play(sound_exp)
+			# La barra se llena nivel a nivel.
+			for lv in range(old_level, pk.level):
+				await _wait_tween(_panels["p1"].animate_exp(start, 1.0))
+				start = 0.0
+				await _level_up(i, pk, lv + 1, on_field)
+			await _wait_tween(_panels["p1"].animate_exp(start, pk.exp_progress()))
+		else:
+			for lv in range(old_level, pk.level):
+				await _level_up(i, pk, lv + 1, false)
+		if levels > 0:
+			bridge.apply_level_up(i)
+			if on_field:
+				var s := bridge.sim_of(i)
+				active["p1"]["level"] = pk.level
+				active["p1"]["hp"] = int(s.hp) if s else pk.hp
+				active["p1"]["max"] = int(s.maxhp) if s else pk.max_hp()
+				_panels["p1"].set_level(pk.level, active["p1"]["hp"], active["p1"]["max"])
+	if others:
+		await _show("¡Tus otros Pokémon también ganaron puntos de experiencia!")
+
+
+## Un nivel más: sonido, mensaje y los movimientos que aprende en ese nivel (si tiene hueco).
+func _level_up(i: int, pk: PartyPokemon, lv: int, on_field: bool) -> void:
+	_play(sound_level_up)
+	if on_field:
+		_panels["p1"].set_level(lv)
+	leveled_up.emit(i, lv)
+	await _show("¡%s subió al nivel %d!" % [pk.display_name(), lv])
+	for mv in pk.moves_learned_at(lv):
+		if pk.knows_move(mv):
+			continue
+		if pk.moves.size() < 4:
+			pk.learn_move(mv)
+			await _show("¡%s aprendió %s!" % [pk.display_name(), ItemEffects.move_name(mv)])
+		else:
+			await _show("%s quiere aprender %s, pero ya conoce cuatro movimientos." % [pk.display_name(), ItemEffects.move_name(mv)])
+
+
+## Mensaje dentro de un paso de la cola (espera como los demás).
+func _show(text: String) -> void:
+	_say(text)
+	await _wait_message()
+
+
 ## Pone el cambio de forma pendiente del puesto aquí en la cola (tras la animación de la mecánica).
 func _take_forme(slot: int) -> void:
 	var swap: Variant = _forme_pending.get(slot)
@@ -513,6 +631,10 @@ func _parse_line(line: String) -> void:
 					level = int(d.substr(1))
 			var hp := _parse_hp(p[4], side, name)
 			var text := ("¡Adelante, %s!" % name) if side == "p1" else ("¡El rival envió a %s!" % name)
+			_field[side] = name
+			if side == "p2":
+				_foe_info[name] = {"species": species, "level": level}
+			_mark_participation()
 			_anim(func() -> void:
 				# Si había otro Pokémon en el puesto, se retira primero.
 				if view.has_battler(slot):
@@ -633,6 +755,12 @@ func _parse_line(line: String) -> void:
 				await _wait_tween(view.faint(slot))
 				active[side] = {})
 			_msg("¡%s se debilitó!" % _who(p[2]))
+			var fainted_name := _name_of(p[2])
+			if side == "p1":
+				_field["p1"] = ""
+			else:
+				_field["p2"] = ""
+				_anim(func() -> void: await _award_exp(fainted_name))
 		"-status":
 			var side := _side_of(p[2])
 			var st := p[3]
@@ -778,6 +906,7 @@ func _parse_line(line: String) -> void:
 		"turn", "upkeep":
 			_flush_fx()
 			_cam_back()
+			_mark_participation()
 		"win":
 			_flush_fx()
 			_cam_back()

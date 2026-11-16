@@ -38,6 +38,8 @@ extends Control
 @export var slide_distance := 96.0
 @export var slide_time := 0.2
 @export var hide_time := 0.2
+## Segundos que tarda la barra de experiencia en llenarse entera.
+@export var exp_fill_time := 1.2
 ## Texto de ejemplo en el editor.
 @export var preview_name := "Pikachu":
 	set(v):
@@ -201,6 +203,28 @@ func animate_hp(hp: float, max_hp: float = -1.0) -> Tween:
 	_tween = create_tween()
 	_tween.tween_method(_draw_hp, shown_hp, hp, t)
 	return _tween
+
+
+## Barra de experiencia de `from` a `to` (0..1). B2W2 (BtlvGauge_UpdateExp) la llena despacio;
+## aquí tarda exp_fill_time por barra entera. Devuelve el Tween (null si no hay barra).
+func animate_exp(from: float, to: float) -> Tween:
+	var bar := get_node_or_null("%ExpFill") as TextureProgressBar
+	if bar == null or not is_inside_tree():
+		return null
+	bar.value = from
+	var tw := create_tween()
+	tw.tween_property(bar, "value", to, maxf(0.15, absf(to - from) * exp_fill_time))
+	return tw
+
+
+## Nivel nuevo (subida de nivel) y, si se dan, los PS máximos.
+func set_level(lv: int, hp: float = -1.0, max_hp: float = -1.0) -> void:
+	(%LevelLabel as Label).text = str(lv)
+	_info["level"] = lv
+	if max_hp > 0.0:
+		_info["max"] = max_hp
+	if hp >= 0.0:
+		_draw_hp(hp)
 
 
 ## Se va (al debilitarse). Devuelve el Tween.

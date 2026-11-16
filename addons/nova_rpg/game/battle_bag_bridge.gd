@@ -49,6 +49,43 @@ func sim_of(party_index: int) -> PSPokemon:
 	return sim_team[i] if i >= 0 and i < sim_team.size() else null
 
 
+## Índice en la partida del Pokémon del combate con ese nombre (como sale en el registro), o -1.
+func party_index_for_name(name: String) -> int:
+	for i in mini(sim_team.size(), party_index_of.size()):
+		var s: PSPokemon = sim_team[i]
+		if String(s.name) == name:
+			return party_index_of[i]
+	return -1
+
+
+## Subida de nivel a mitad de combate (experiencia): el Pokémon del combate toma el nivel y los
+## EV de la partida, recalcula sus estadísticas y suma a sus PS lo que crecen los PS máximos.
+func apply_level_up(party_index: int) -> void:
+	var s := sim_of(party_index)
+	if s == null:
+		return
+	var p := party[party_index]
+	s.level = p.level
+	JS.setp(s.set_, "level", p.level)
+	var evs: Variant = JS.getp(s.set_, "evs")
+	if evs != null:
+		for k in p.evs:
+			JS.setp(evs, k, int(p.evs[k]))
+	var battle := get_battle()
+	var stats: Variant = battle.spreadModify(JS.getp(s.species, "baseStats"), s.set_)
+	var new_max := int(JS.getp(stats, "hp"))
+	if JS.truthy(JS.getp(s.species, "maxHP")):
+		new_max = int(JS.getp(s.species, "maxHP"))
+	var grow := new_max - int(s.baseMaxhp)
+	s.setSpecies(s.species)
+	if grow > 0 and not s.fainted:
+		s.baseMaxhp = new_max
+		s.maxhp = new_max
+		s.hp = mini(int(s.hp) + grow, new_max)
+	if s.has_method("getUpdatedDetails"):
+		s.details = s.getUpdatedDetails()
+
+
 ## PS, estado y PP de la partida -> combate (al empezar, antes del primer turno).
 func apply_party_state() -> void:
 	for i in mini(sim_team.size(), party_index_of.size()):

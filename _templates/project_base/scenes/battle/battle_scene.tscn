@@ -24,6 +24,8 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/battle/stat_up.ogg" id="s_stat_up"]
 [ext_resource type="AudioStream" path="res://audio/sfx/battle/stat_down.ogg" id="s_stat_down"]
 [ext_resource type="AudioStream" path="res://audio/sfx/battle/heal.ogg" id="s_heal"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/level_up.ogg" id="s_level_up"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/exp_gain.ogg" id="s_exp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleMessage"]
 content_margin_left = 18.0
@@ -84,6 +86,8 @@ sound_flee = ExtResource("s_flee")
 sound_stat_up = ExtResource("s_stat_up")
 sound_stat_down = ExtResource("s_stat_down")
 sound_heal = ExtResource("s_heal")
+sound_level_up = ExtResource("s_level_up")
+sound_exp = ExtResource("s_exp")
 
 [node name="Stage" type="Node2D" parent="."]
 script = ExtResource("2_view")

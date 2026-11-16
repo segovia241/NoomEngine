@@ -1,0 +1,108 @@
+extends Node
+## Experiencia (ver tests/test_battle_exp.gd).
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	# 1. Curvas oficiales (nivel 100)
+	var want := {"fast": 800000, "medium": 1000000, "parabolic": 1059860, "slow": 1250000, "erratic": 600000, "fluctuating": 1640000}
+	for c in want:
+		check(GrowthRate.exp_for(c, 100) == want[c], "curva %s: %d" % [c, GrowthRate.exp_for(c, 100)])
+	check(GrowthRate.curve_of("garchomp") == "slow" and GrowthRate.base_exp("garchomp") == 300 and GrowthRate.ev_yield("garchomp").get("atk", 0) == 3, "datos de Garchomp (lenta, 300, 3 EV de Ataque)")
+	var pk := PartyPokemon.create("garchomp", 30)
+	check(pk.experience == GrowthRate.exp_for("slow", 30), "un Pokémon nuevo empieza con la experiencia de su curva")
+	# 2. Fórmula (Gen 7+): b·L/5·((2L+10)/(L+Lp+10))^2.5 + 1
+	var rules := ExpRules.new()
+	var a := PartyPokemon.create("pikachu", 50)
+	check(rules.exp_for(a, "garchomp", 50, true) == 3001, "participante: 3001 (%d)" % rules.exp_for(a, "garchomp", 50, true))
+	check(rules.exp_for(a, "garchomp", 50, false) == 1501, "no participante (Repartir Exp.): 1501 (%d)" % rules.exp_for(a, "garchomp", 50, false))
+	var low := PartyPokemon.create("pikachu", 10)
+	check(rules.exp_for(low, "garchomp", 50, true) > 3001, "un nivel más bajo gana más (%d)" % rules.exp_for(low, "garchomp", 50, true))
+	rules.share = ExpRules.Share.SPLIT
+	check(rules.exp_for(a, "garchomp", 50, true, 2) == 1501 and rules.exp_for(a, "garchomp", 50, false) == 0, "reparto clásico entre 2 participantes")
+	rules.share = ExpRules.Share.MODERN
+	a.item = &"luckyegg"
+	check(rules.exp_for(a, "garchomp", 50, true) == 4501, "Huevo Suerte ×1,5 (%d)" % rules.exp_for(a, "garchomp", 50, true))
+	a.item = &""
+	a.hp = 0
+	check(rules.exp_for(a, "garchomp", 50, true) == 0, "un debilitado no gana")
+	a.hp = 10
+	rules.add_evs(a, "garchomp")
+	check(int(a.evs["atk"]) == 3, "EV del derrotado")
+	rules.enabled = false
+	check(not rules.is_active(), "interruptor de las reglas")
+	rules.enabled = true
+	ProjectSettings.set_setting(ExpRules.SETTING, false)
+	check(not rules.is_active(), "interruptor del proyecto")
+	ProjectSettings.set_setting(ExpRules.SETTING, true)
+	check(ProjectSettings.get_setting(ExpRules.SETTING, null) == true, "nova_rpg/battle/exp_gain en project.godot")
+	var lv := PartyPokemon.create("pikachu", 5)
+	var gained := lv.add_exp(GrowthRate.exp_for("medium", 8) - lv.experience)
+	check(gained == 3 and lv.level == 8, "subir niveles con la curva (%d -> nivel %d)" % [gained, lv.level])
+	# 3. En combate
+	var r1 := await battle_exp(true)
+	check(r1["part"] > 0, "el participante gana experiencia (%s)" % [r1])
+	check(r1["other"] > 0, "el que no combatió gana (Repartir Exp.) (%s)" % [r1])
+	check(r1["other_exp"] > 0, "y se guarda en la partida")
+	var r2 := await battle_exp(false)
+	check(r2["part"] == 0 and r2["other"] == 0 and r2["fainted"], "con la experiencia desactivada no gana nadie (%s)" % [r2])
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL " + str(fails))
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func battle_exp(enabled: bool) -> Dictionary:
+	PlayerData.new_game()
+	var g := PartyPokemon.create("garchomp", 90)
+	g.moves = PackedStringArray(["earthquake", "outrage"])
+	g.reset_pp()
+	PlayerData.current.add_to_party(g)
+	var other := PartyPokemon.create("pikachu", 12)
+	PlayerData.current.add_to_party(other)
+	var exp_before := other.experience
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_seed = "11,12,13,14"
+	var rules := ExpRules.new()
+	rules.enabled = enabled
+	battle.exp_rules = rules
+	var res := {"part": 0, "other": 0, "fainted": false, "other_exp": 0}
+	battle.exp_gained.connect(func(i, amount, participant):
+		if participant: res["part"] += amount
+		else: res["other"] += amount)
+	add_child(battle)
+	var t := 0
+	while t < 60 * 150 and battle.mode != 5:
+		await frames(1)
+		t += 1
+		if battle.runner != null and "\n".join(battle.runner.get_log()).contains("|faint|p2a"):
+			res["fainted"] = true
+		if res["part"] > 0 and res["other"] > 0:
+			break
+		if res["fainted"] and not enabled and battle.mode == 2:
+			break
+		if battle.mode == 4 and battle.forced_switch:
+			var e: Array = battle._party_entries()
+			for i in e.size():
+				if not e[i]["disabled"]:
+					battle.cursor = i
+					break
+			battle._update_menu(RpgInput.A)
+		elif battle.mode == 2:
+			# Rival a 1 PS en el simulador: el primer golpe lo debilita.
+			var foe: PSPokemon = battle.bridge.get_battle().p2.active[0]
+			if foe != null and not foe.fainted:
+				foe.hp = 1
+			battle._open_moves()
+			battle.cursor = 0
+			battle._update_menu(RpgInput.A)
+	res["other_exp"] = other.experience - exp_before
+	battle.queue_free()
+	await frames(3)
+	return res

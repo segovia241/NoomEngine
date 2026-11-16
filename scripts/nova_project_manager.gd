@@ -146,6 +146,10 @@ texture={
 
 camera/enabled=true
 
+[nova_rpg]
+
+battle/exp_gain=true
+
 [physics]
 
 common/physics_ticks_per_second=60
