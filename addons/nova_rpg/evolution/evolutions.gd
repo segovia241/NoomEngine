@@ -209,6 +209,8 @@ static func evolve(p: PartyPokemon, e: Evolution, ctx: Dictionary = {}) -> Dicti
 		p.ability = String(target.abilities["0"].id)
 	if p.hp > 0:
 		p.hp = maxi(1, p.max_hp() - damage)
+	if PlayerData.current != null:
+		PlayerData.current.pokedex.register_pokemon(p)
 	if e.method in CONSUMES_HELD:
 		result["consumed_item"] = String(p.item)
 		p.item = &""

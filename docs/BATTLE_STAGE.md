@@ -85,6 +85,39 @@ Basta con que una de estas tres opciones esté apagada:
 
 Con la cámara apagada, el encuadre se queda siempre en el normal.
 
+## Sprites animados de las especies
+Las especies se ven animadas (combate, vista previa de escenarios, evolución y Pokédex) si
+tienen hoja en `graphics/pokemon/animated/<id>/`: `front.png`, `back.png`, `front_shiny.png`,
+`back_shiny.png` y las de hembra. Si no, se usa el sprite estático de Essentials
+(`graphics/pokemon/front|back/<id>.png`).
+- **Origen:** la carpeta `animatedPokemonSprites` de PokemonGodotPersonal, con
+  `tools/rpg/import_animated_sprites.py`. La plantilla trae Charizard (con Mega X, Mega Y y
+  Gigamax), Pikachu, Garchomp, Gengar, Lucario, Gyarados y la familia de Eevee.
+- **Todas las especies en un proyecto:**
+  `python3 tools/rpg/import_animated_sprites.py --all --dest RUTA_DEL_PROYECTO` (~200 MB).
+- **Las formas** van en carpetas con su id: `charizard/mega_x` pasa a `charizardmegax` y
+  `gigantamax` a `…gmax`.
+
+**Cómo se animan** (como `sprite_animator.gd` de PokemonGodotPersonal):
+- La hoja son fotogramas de **160×160**, en fila o en cuadrícula: `hframes = ancho / 160` y
+  `vframes = alto / 160`.
+- Cada fotograma dura **0,12 s** (`SpeciesSprites.frame_time`) y la animación va en bucle.
+- **Además, en Nova**, `SpeciesSprites.sheet_info` mira la imagen una vez por hoja:
+  - qué fotogramas tienen algo, porque la última fila de una cuadrícula puede venir a medias
+    (Mega-Charizard X: 37×3);
+  - dónde está el Pokémon dentro del fotograma (la unión de los píxeles usados).
+
+  Con eso los pies se ponen en el suelo y, en la interfaz, se recorta el hueco del fotograma.
+- **Escala:** los animados son de píxel ×1 (estilo DS) y se muestran a ×2
+  (`SpeciesSprites.animated_scale`), para medir lo mismo que los de Essentials.
+
+**Clases:**
+- `AnimatedSpeciesSprite` (`Sprite2D`): para el combate. Pone los pies en el origen. Al
+  debilitarse se congela en su fotograma para recortarlo.
+- `AnimatedSpeciesRect` (`TextureRect` con `AtlasTexture`): para la evolución y la Pokédex.
+- `SpeciesSprites.texture(especie, espalda, variocolor)`: la hoja o el estático.
+- **Variocolor:** el Pokémon variocolor usa su hoja `_shiny` (`BattleStageView.shiny_slots`).
+
 ## Secuencia del combate
 `scripts/battle/battle_scene.gd` convierte el registro de Showdown en una cola de pasos (mensajes y
 animaciones) y espera a que acabe cada uno antes del siguiente. El orden sale de pokeemerald

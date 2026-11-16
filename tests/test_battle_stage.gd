@@ -47,7 +47,10 @@ func _ready() -> void:
 	check(view.world.position.y <= 0.0, "no se ve nada por encima del fondo")
 	check(view.has_battler(0) and view.has_battler(1), "un Pokémon por lado")
 	var spr: Sprite2D = view.get_battler(0).get_node("Sprite")
-	check(spr.texture != null and spr.texture.resource_path.ends_with("back/pikachu.png"), "sprite de espalda de Pikachu")
+	check(spr.texture != null and (spr.texture.resource_path.ends_with("back/pikachu.png") or spr.texture.resource_path.ends_with("animated/pikachu/back.png")), "sprite de espalda de Pikachu (%s)" % spr.texture.resource_path)
+	var f0: int = spr.frame
+	await wait(0.4)
+	check(spr is AnimatedSpeciesSprite and (spr as AnimatedSpeciesSprite).is_animated() and spr.hframes > 1 and spr.frame != f0, "animado: %d fotogramas de 160×160 (fotograma %d -> %d)" % [spr.hframes * spr.vframes, f0, spr.frame])
 	view.set_battler(1, "missingno", "MissingNo")
 	check(view.get_battler(1).get_node("Sprite").texture == null and view.get_battler(1).get_child_count() > 1, "sin sprite: silueta con nombre")
 	view.player_side_size = 2

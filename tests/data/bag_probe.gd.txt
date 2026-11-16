@@ -260,7 +260,17 @@ func _ready() -> void:
 	check(map.start_menu_items.has("MOCHILA") and map.start_menu_items.has("DEBUG"), "menú de Start: %s" % [map.start_menu_items])
 	await tap("nova_start")
 	check(map.start_menu.is_open(), "menú abierto")
-	await tap("nova_a")   # MOCHILA es la primera opción
+	await tap("nova_a")   # POKéDEX es la primera opción
+	await frames(3)
+	var dex: Node = null
+	for c in map.get_children():
+		if c is CanvasLayer and c.get_child_count() > 0 and c.get_child(0) is PokedexScreen:
+			dex = c.get_child(0)
+	check(dex != null and not map.is_physics_processing(), "POKéDEX abre la Pokédex y el mapa se para")
+	await tap("nova_b")
+	await frames(2)
+	await tap("nova_start")
+	await taps(["nova_down", "nova_a"])   # MOCHILA
 	await frames(2)
 	var mbag: BagScreen = null
 	for c in map.get_children():
@@ -271,7 +281,11 @@ func _ready() -> void:
 	await frames(2)
 	check(not is_instance_valid(mbag) and map.is_physics_processing(), "B cierra la mochila y el mapa sigue")
 	await tap("nova_start")
-	await taps(["nova_down", "nova_down", "nova_a"])
+	var want: int = Array(map.start_menu.items).find("DEBUG")
+	for _k in 8:
+		if map.start_menu.cursor == want: break
+		await tap("nova_down")
+	await tap("nova_a")
 	await frames(3)
 	var dbg: Node = null
 	for c in map.get_children():

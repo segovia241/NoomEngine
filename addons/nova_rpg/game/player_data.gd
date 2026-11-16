@@ -27,6 +27,8 @@ var escape_scene := ""
 var escape_coords := Vector2i.ZERO
 ## Datos libres del juego (interruptores, variables...).
 var flags := {}
+## Pokédex del jugador: especies vistas y capturadas (PokedexState).
+var pokedex := PokedexState.new()
 
 
 static func new_game() -> PlayerData:
@@ -38,6 +40,7 @@ func add_to_party(p: PartyPokemon) -> bool:
 	if p == null or party.size() >= MAX_PARTY:
 		return false
 	party.append(p)
+	pokedex.register_pokemon(p)
 	party_changed.emit()
 	return true
 
@@ -77,7 +80,8 @@ func to_dict() -> Dictionary:
 	return {"player_name": player_name, "money": money, "bag": bag.to_dict(),
 		"party": party.map(func(p: PartyPokemon) -> Dictionary: return p.to_dict()),
 		"repel_steps": repel_steps, "repel_item": String(repel_item),
-		"escape_scene": escape_scene, "escape_coords": [escape_coords.x, escape_coords.y], "flags": flags}
+		"escape_scene": escape_scene, "escape_coords": [escape_coords.x, escape_coords.y], "flags": flags,
+		"pokedex": pokedex.to_dict()}
 
 
 static func from_dict(d: Dictionary) -> PlayerData:
@@ -93,6 +97,9 @@ static func from_dict(d: Dictionary) -> PlayerData:
 	var ec: Array = d.get("escape_coords", [0, 0])
 	pd.escape_coords = Vector2i(int(ec[0]), int(ec[1]))
 	pd.flags = d.get("flags", {})
+	pd.pokedex = PokedexState.from_dict(d.get("pokedex", {}))
+	for p in pd.party:   # partidas guardadas antes de la Pokédex
+		pd.pokedex.register_pokemon(p)
 	return pd
 
 

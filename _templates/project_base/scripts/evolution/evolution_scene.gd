@@ -77,8 +77,8 @@ var _a := false
 var _particle_time := 0.0
 var _spawning := false
 
-@onready var _before: TextureRect = %Before
-@onready var _after: TextureRect = %After
+@onready var _before: AnimatedSpeciesRect = %Before
+@onready var _after: AnimatedSpeciesRect = %After
 @onready var _msg: Label = %MessageLabel
 
 
@@ -102,7 +102,7 @@ func _ready() -> void:
 	(%Glow as TextureRect).modulate = Color(glow_color, 0.0)
 	for r in [_before, _after]:
 		r.material = BattleAnimPlayer.material_for(0)
-		r.scale = Vector2.ONE * sprite_scale
+		r.display_scale = sprite_scale
 	_after.visible = false
 	(%Flash as ColorRect).color = Color(1, 1, 1, 0)
 	# Abierta sola (F6 o la pestaña Escenas de Nova): demostración con Eevee y la Piedra Fuego.
@@ -126,8 +126,8 @@ func play(p: PartyPokemon, e: Evolution, context: Dictionary = {}, cancelable: i
 	evo = e
 	ctx = context
 	can_cancel = (GameFlags.is_on("evolution_cancel") and e.method in Evolutions.LEVEL_METHODS) if cancelable < 0 else cancelable == 1
-	_set_sprite(_before, p.species)
-	_set_sprite(_after, e.into)
+	_set_sprite(_before, p.species, p.shiny)
+	_set_sprite(_after, e.into, p.shiny)
 	_prev = RpgInput.read_held()
 	modulate.a = 0.0
 	var tw := create_tween()
@@ -152,14 +152,18 @@ func play(p: PartyPokemon, e: Evolution, context: Dictionary = {}, cancelable: i
 	await _reveal()
 
 
-func _set_sprite(r: TextureRect, species: String) -> void:
-	var tex := BattleStageView.species_texture(species, false)
-	if tex == null:
-		tex = _placeholder()
-	r.texture = tex
-	r.size = tex.get_size()
-	r.pivot_offset = tex.get_size() / 2.0
-	r.position = %SpriteSpot.position - tex.get_size() / 2.0
+## Pone la especie (animada si hay hoja, SpeciesSprites) centrada en %SpriteSpot.
+func _set_sprite(r: AnimatedSpeciesRect, species: String, shiny := false) -> void:
+	r.set_species(species, false, shiny)
+	if r.texture == null:
+		r.set_sheet(_placeholder())
+	r.pivot_offset = r.size / 2.0
+	r.position = %SpriteSpot.position - r.size / 2.0
+	r.set_meta("base_scale", r.scale)
+
+
+func _full(r: AnimatedSpeciesRect) -> Vector2:
+	return r.get_meta("base_scale", Vector2.ONE * sprite_scale)
 
 
 static var _ph: Texture2D
@@ -199,13 +203,13 @@ func _morph() -> void:
 		var d := lerpf(morph_slow, morph_fast, pow(k, 0.6))
 		var show_after := i % 2 == 0
 		var tw := create_tween().set_parallel()
-		tw.tween_property(_before, "scale", Vector2.ONE * sprite_scale * (0.0 if show_after else 1.0), d)
-		tw.tween_property(_after, "scale", Vector2.ONE * sprite_scale * (1.0 if show_after else 0.0), d)
+		tw.tween_property(_before, "scale", _full(_before) * (0.0 if show_after else 1.0), d)
+		tw.tween_property(_after, "scale", _full(_after) * (1.0 if show_after else 0.0), d)
 		await tw.finished
 	# Al terminar (o cancelar), se queda la forma vieja grande y la nueva escondida.
 	if _cancel_requested:
 		var back := create_tween().set_parallel()
-		back.tween_property(_before, "scale", Vector2.ONE * sprite_scale, 0.25)
+		back.tween_property(_before, "scale", _full(_before), 0.25)
 		back.tween_property(_after, "scale", Vector2.ZERO, 0.25)
 		await back.finished
 	_spawning = false
@@ -220,7 +224,7 @@ func _reveal() -> void:
 	await tw.finished
 	_before.visible = false
 	_after.visible = true
-	_after.scale = Vector2.ONE * sprite_scale
+	_after.scale = _full(_after)
 	var from_species := pkmn.species
 	var from_name := pkmn.display_name()
 	result = Evolutions.evolve(pkmn, evo, ctx)

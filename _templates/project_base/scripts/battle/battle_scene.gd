@@ -685,6 +685,9 @@ func _parse_line(line: String) -> void:
 			_field[side] = name
 			if side == "p2":
 				_foe_info[name] = {"species": species, "level": level}
+				# Pokédex: el rival queda visto (con su sexo y si es variocolor).
+				if PlayerData.current != null:
+					PlayerData.current.pokedex.register_seen(species, gender, details.has("shiny"))
 			_mark_participation()
 			_anim(func() -> void:
 				# Si había otro Pokémon en el puesto, se retira primero.
@@ -696,6 +699,7 @@ func _parse_line(line: String) -> void:
 					_panels[side].hide_box()
 					await _wait_tween(tw)
 				_species[slot] = species
+				view.shiny_slots[slot] = details.has("shiny")
 				active[side] = {"name": name, "level": level, "hp": hp[0], "max": hp[1], "status": hp[2], "gender": gender,
 					"types": species_types(species)}
 				view.set_battler(slot, species, name)

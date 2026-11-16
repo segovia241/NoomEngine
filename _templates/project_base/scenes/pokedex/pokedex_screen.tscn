@@ -1,0 +1,556 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pokedex/pokedex_screen.gd" id="1"]
+[ext_resource type="Script" path="res://addons/nova_battle/stage/animated_species_rect.gd" id="rect"]
+[ext_resource type="Texture2D" path="res://graphics/ui/pokedex/grid_info.png" id="g_info"]
+[ext_resource type="Texture2D" path="res://graphics/ui/pokedex/grid_area.png" id="g_area"]
+[ext_resource type="Texture2D" path="res://graphics/ui/pokedex/grid_cry.png" id="g_cry"]
+[ext_resource type="Texture2D" path="res://graphics/ui/pokedex/grid_forms.png" id="g_forms"]
+[ext_resource type="Texture2D" path="res://graphics/ui/pokedex/grid_dark.png" id="g_dark"]
+[ext_resource type="Texture2D" path="res://graphics/ui/pokedex/top_bar.png" id="top"]
+[ext_resource type="Texture2D" path="res://graphics/ui/pokedex/band_gray.png" id="band"]
+[ext_resource type="Texture2D" path="res://graphics/ui/pokedex/card.png" id="card"]
+[ext_resource type="Texture2D" path="res://graphics/ui/pokedex/desc_band.png" id="desc"]
+[ext_resource type="Texture2D" path="res://graphics/ui/pokedex/box_small.png" id="box"]
+[ext_resource type="Texture2D" path="res://graphics/ui/pokedex/hex.png" id="hex"]
+[ext_resource type="Texture2D" path="res://graphics/ui/pokedex/row_caught.png" id="r_c"]
+[ext_resource type="Texture2D" path="res://graphics/ui/pokedex/row_seen.png" id="r_s"]
+[ext_resource type="Texture2D" path="res://graphics/ui/pokedex/row_cursor.png" id="r_cur"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/types_ico.png" id="types"]
+
+[sub_resource type="StyleBoxFlat" id="StyleSearch"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0.09, 0.09, 0.09, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.7, 0.15, 1)
+
+[node name="PokedexScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+page_grids = Array[Texture2D]([ExtResource("g_info"), ExtResource("g_area"), ExtResource("g_cry"), ExtResource("g_forms")])
+list_grid = ExtResource("g_info")
+row_caught = ExtResource("r_c")
+row_seen = ExtResource("r_s")
+row_cursor = ExtResource("r_cur")
+type_icons = ExtResource("types")
+
+[node name="Background" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 180.0
+scale = Vector2(2, 2)
+texture = ExtResource("g_info")
+stretch_mode = 1
+
+[node name="TopBar" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 256.0
+offset_bottom = 24.0
+scale = Vector2(2, 2)
+texture = ExtResource("top")
+
+[node name="Title" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 44.0
+offset_top = 12.0
+offset_right = 344.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 18
+text = "POKÉDEX NACIONAL"
+
+[node name="Counts" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 330.0
+offset_top = 14.0
+offset_right = 630.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 13
+text = "VISTOS 0   CAPTURADOS 0"
+horizontal_alignment = 2
+
+[node name="ListView" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Band" type="TextureRect" parent="ListView"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 70.0
+offset_right = 176.0
+offset_bottom = 133.0
+scale = Vector2(2, 2)
+texture = ExtResource("band")
+stretch_mode = 1
+
+[node name="ListSprite" type="TextureRect" parent="ListView"]
+unique_name_in_owner = true
+script = ExtResource("rect")
+layout_mode = 0
+offset_left = 122.0
+offset_top = 100.0
+offset_right = 218.0
+offset_bottom = 196.0
+
+[node name="ListName" type="Label" parent="ListView"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 210.0
+offset_right = 346.0
+offset_bottom = 236.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 17
+text = "Nº 025  Pikachu"
+
+[node name="Rows" type="VBoxContainer" parent="ListView"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 256.0
+offset_top = 60.0
+offset_right = 640.0
+offset_bottom = 348.0
+theme_override_constants/separation = 0
+
+[node name="Empty" type="Label" parent="ListView"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 330.0
+offset_top = 180.0
+offset_right = 630.0
+offset_bottom = 204.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 15
+visible = false
+text = "No hay resultados."
+
+[node name="DetailView" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+visible = false
+mouse_filter = 2
+
+[node name="Band" type="TextureRect" parent="DetailView"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 64.0
+offset_right = 176.0
+offset_bottom = 127.0
+scale = Vector2(2, 2)
+texture = ExtResource("band")
+stretch_mode = 1
+
+[node name="DetailSprite" type="TextureRect" parent="DetailView"]
+unique_name_in_owner = true
+script = ExtResource("rect")
+layout_mode = 0
+offset_left = 116.0
+offset_top = 94.0
+offset_right = 212.0
+offset_bottom = 190.0
+
+[node name="Wave" type="Control" parent="DetailView"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 30.0
+offset_top = 110.0
+offset_right = 310.0
+offset_bottom = 182.0
+visible = false
+mouse_filter = 2
+
+[node name="Bar0" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 66.0
+offset_right = 7.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar1" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 66.0
+offset_right = 18.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar2" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 66.0
+offset_right = 29.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar3" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 66.0
+offset_right = 40.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar4" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 66.0
+offset_right = 51.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar5" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 66.0
+offset_right = 62.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar6" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 66.0
+offset_right = 73.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar7" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 66.0
+offset_right = 84.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar8" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 66.0
+offset_right = 95.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar9" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 66.0
+offset_right = 106.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar10" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 66.0
+offset_right = 117.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar11" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 121.0
+offset_top = 66.0
+offset_right = 128.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar12" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 66.0
+offset_right = 139.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar13" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 143.0
+offset_top = 66.0
+offset_right = 150.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar14" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 66.0
+offset_right = 161.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar15" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 66.0
+offset_right = 172.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar16" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 66.0
+offset_right = 183.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar17" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 187.0
+offset_top = 66.0
+offset_right = 194.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar18" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 66.0
+offset_right = 205.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar19" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 209.0
+offset_top = 66.0
+offset_right = 216.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar20" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 66.0
+offset_right = 227.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar21" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 66.0
+offset_right = 238.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar22" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 242.0
+offset_top = 66.0
+offset_right = 249.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Bar23" type="ColorRect" parent="DetailView/Wave"]
+layout_mode = 0
+offset_left = 253.0
+offset_top = 66.0
+offset_right = 260.0
+offset_bottom = 70.0
+color = Color(0.3, 0.95, 0.55, 1)
+
+[node name="Card" type="TextureRect" parent="DetailView"]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 56.0
+offset_right = 486.0
+offset_bottom = 158.0
+scale = Vector2(2, 2)
+texture = ExtResource("card")
+
+[node name="Hex" type="TextureRect" parent="DetailView"]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 46.0
+offset_right = 336.0
+offset_bottom = 68.0
+scale = Vector2(2, 2)
+texture = ExtResource("hex")
+
+[node name="Number" type="Label" parent="DetailView"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 394.0
+offset_top = 64.0
+offset_right = 474.0
+offset_bottom = 86.0
+theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
+theme_override_font_sizes/font_size = 15
+text = "Nº 025"
+
+[node name="Name" type="Label" parent="DetailView"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 470.0
+offset_top = 64.0
+offset_right = 610.0
+offset_bottom = 86.0
+theme_override_colors/font_color = Color(0.15, 0.15, 0.15, 1)
+theme_override_font_sizes/font_size = 16
+text = "Pikachu"
+
+[node name="Types" type="HBoxContainer" parent="DetailView"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 394.0
+offset_top = 104.0
+offset_right = 534.0
+offset_bottom = 130.0
+theme_override_constants/separation = 6
+
+[node name="Type0" type="TextureRect" parent="DetailView/Types"]
+custom_minimum_size = Vector2(64, 26)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Type1" type="TextureRect" parent="DetailView/Types"]
+custom_minimum_size = Vector2(64, 26)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Category" type="Label" parent="DetailView"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 394.0
+offset_top = 140.0
+offset_right = 604.0
+offset_bottom = 162.0
+theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
+theme_override_font_sizes/font_size = 14
+text = "Pokémon Ratón"
+
+[node name="Height" type="Label" parent="DetailView"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 394.0
+offset_top = 176.0
+offset_right = 604.0
+offset_bottom = 198.0
+theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
+theme_override_font_sizes/font_size = 14
+text = "Altura   0,4 m"
+
+[node name="Weight" type="Label" parent="DetailView"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 394.0
+offset_top = 206.0
+offset_right = 604.0
+offset_bottom = 228.0
+theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
+theme_override_font_sizes/font_size = 14
+text = "Peso     6,0 kg"
+
+[node name="DescBand" type="NinePatchRect" parent="DetailView"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 246.0
+offset_right = 320.0
+offset_bottom = 303.0
+scale = Vector2(2, 2)
+texture = ExtResource("desc")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+axis_stretch_horizontal = 1
+
+[node name="Description" type="Label" parent="DetailView"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 26.0
+offset_top = 266.0
+offset_right = 614.0
+offset_bottom = 340.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 15
+text = "Tiene unas bolsas en las mejillas en las que almacena electricidad."
+autowrap_mode = 3
+
+[node name="SearchPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 150.0
+offset_top = 70.0
+offset_right = 490.0
+offset_bottom = 270.0
+visible = false
+theme_override_styles/panel = SubResource("StyleSearch")
+
+[node name="SearchText" type="Label" parent="SearchPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 15
+text = "Orden"
+
+[node name="Hints" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 342.0
+offset_right = 632.0
+offset_bottom = 358.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 11
+text = "A Ficha"
+
+[node name="Sfx" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+
+[node name="Cry" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+

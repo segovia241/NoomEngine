@@ -97,6 +97,8 @@ var _foe_spot: Node2D
 var _player_base: Sprite2D
 var _foe_base: Sprite2D
 var _spots_cache := [Vector2.INF, Vector2.INF]
+## Puestos cuyo Pokémon es variocolor (usa la hoja _shiny si la hay).
+var shiny_slots := {}
 var _battlers := {}   # índice -> Node2D
 static var _metrics: Dictionary = {}
 static var _metrics_loaded := false
@@ -307,20 +309,20 @@ func set_battler(index: int, species: String, display_name: String = "", texture
 	_free_leftovers(index)
 	var back := index % 2 == 0
 	if texture == null and not species.is_empty():
-		texture = species_texture(species, back)
+		# Animado si hay hoja (SpeciesSprites), si no el estático de Essentials.
+		texture = SpeciesSprites.texture(species, back, bool(shiny_slots.get(index, false)))
 	var root := Node2D.new()
 	root.name = "Battler%d" % index
 	root.set_meta("species", species)
 	root.set_meta("slot", index)
 	world.add_child(root)
-	var spr := Sprite2D.new()
+	var spr := AnimatedSpeciesSprite.new()
 	spr.name = "Sprite"
 	spr.centered = false
 	root.add_child(spr)
 	if texture != null:
-		spr.texture = texture
-		var t := texture.get_size()
-		spr.offset = Vector2(-t.x / 2.0, -t.y) + species_offset(species, back)
+		# Estático: posición de Essentials (abajo en el centro + métricas); animado: los pies.
+		spr.setup(texture, species_offset(species, back))
 	else:
 		_add_placeholder(root, display_name if not display_name.is_empty() else species, back)
 	_battlers[index] = root
@@ -448,21 +450,27 @@ func faint(index: int) -> Tween:
 	var spr := b.get_node_or_null("Sprite") as Sprite2D
 	var drop := 48.0
 	var duration := 0.5
+	var full := Rect2()
+	var sc := 1.0
 	if spr != null and spr.texture != null:
-		# Hasta que la parte de arriba del sprite pase la línea de corte (8 px bajo el suelo).
-		drop = maxf(8.0 - spr.offset.y, 24.0)
-		duration = maxf(0.5, drop / 160.0)   # (cropY - top) / 8 fotogramas a 20 fps
+		# Animado: se queda quieto en el fotograma actual (una sola imagen que se puede recortar).
+		if spr is AnimatedSpeciesSprite:
+			(spr as AnimatedSpeciesSprite).freeze()
+		full = spr.region_rect if spr.region_enabled else Rect2(Vector2.ZERO, spr.texture.get_size())
 		spr.region_enabled = true
-		spr.region_rect = Rect2(Vector2.ZERO, spr.texture.get_size())
+		spr.region_rect = full
+		sc = spr.scale.y
+		# Hasta que la parte de arriba del sprite pase la línea de corte (8 px bajo el suelo).
+		drop = maxf(8.0 - spr.offset.y * sc, 24.0)
+		duration = maxf(0.5, drop / 160.0)   # (cropY - top) / 8 fotogramas a 20 fps
 	var start_y := b.position.y
 	var tw := create_tween().set_parallel()
 	tw.tween_method(func(d: float) -> void:
 		b.position.y = start_y + d
 		if spr != null and spr.texture != null:
-			# Recorte: lo que baja de la línea del suelo (+8) no se ve.
-			var size := spr.texture.get_size()
-			var visible_h := clampf(-spr.offset.y + 8.0 - d, 0.0, size.y)
-			spr.region_rect = Rect2(0, 0, size.x, visible_h)
+			# Recorte: lo que baja de la línea del suelo (+8) no se ve (en píxeles del sprite).
+			var visible_h := clampf((8.0 - d) / sc - spr.offset.y, 0.0, full.size.y)
+			spr.region_rect = Rect2(full.position, Vector2(full.size.x, visible_h))
 	, 0.0, drop, duration)
 	tw.tween_property(b, "modulate:a", 0.0, duration)
 	tw.chain().tween_callback(b.queue_free)
@@ -474,9 +482,9 @@ func slot_focus_point(index: int) -> Vector2:
 	var p := slot_position(index)
 	var b: Node2D = _battlers.get(index)
 	if b != null:
-		var spr := b.get_node_or_null("Sprite") as Sprite2D
+		var spr := b.get_node_or_null("Sprite") as AnimatedSpeciesSprite
 		if spr != null and spr.texture != null:
-			return p + spr.offset + spr.texture.get_size() * 0.5
+			return p + spr.visible_center()
 	return p - Vector2(0, 40)
 
 

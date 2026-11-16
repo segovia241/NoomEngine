@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PokedexConfig" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/pokedex/pokedex_config.gd" id="1"]
+[ext_resource type="Resource" path="res://data/pokedex/regional/kanto.tres" id="d0"]
+[ext_resource type="Resource" path="res://data/pokedex/regional/johto.tres" id="d1"]
+[ext_resource type="Resource" path="res://data/pokedex/regional/hoenn.tres" id="d2"]
+[ext_resource type="Resource" path="res://data/pokedex/regional/sinnoh.tres" id="d3"]
+[ext_resource type="Resource" path="res://data/pokedex/regional/teselia.tres" id="d4"]
+[ext_resource type="Resource" path="res://data/pokedex/regional/kalos.tres" id="d5"]
+[ext_resource type="Resource" path="res://data/pokedex/regional/alola.tres" id="d6"]
+[ext_resource type="Resource" path="res://data/pokedex/regional/galar.tres" id="d7"]
+[ext_resource type="Resource" path="res://data/pokedex/regional/paldea.tres" id="d8"]
+
+[resource]
+script = ExtResource("1")
+regional_dexes = [ExtResource("d0"), ExtResource("d1"), ExtResource("d2"), ExtResource("d3"), ExtResource("d4"), ExtResource("d5"), ExtResource("d6"), ExtResource("d7"), ExtResource("d8")]

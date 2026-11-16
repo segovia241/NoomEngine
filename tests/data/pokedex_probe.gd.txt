@@ -1,0 +1,89 @@
+extends Node
+## Pokédex (ver tests/test_pokedex.gd).
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+func tap(a: String) -> void:
+	Input.action_press(a)
+	await frames(2)
+	Input.action_release(a)
+	await frames(2)
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	# 1. Datos
+	var e := Pokedex.entry("pikachu")
+	check(e.get("category") == "Ratón" and is_equal_approx(float(e.get("height")), 0.4) and String(e.get("text")).begins_with("Tiene"), "ficha de Pikachu (Essentials)")
+	check(Pokedex.national_number("pikachu") == 25 and Pokedex.national_list()[0] == "bulbasaur", "número nacional y lista")
+	var cfg := PokedexConfig.current()
+	check(cfg.regional_dexes.size() == 9 and cfg.regional_dexes[0].species.size() == 151 and cfg.regional_dexes[4].name == "Pokédex de Teselia", "9 Pokédex regionales (Kanto 151, Teselia...)")
+	check(cfg.regional_dexes[0].number_of("pikachu") == 25, "número regional")
+	# 2. Estado de la partida
+	PlayerData.new_game()
+	var dex := PlayerData.current.pokedex
+	check(dex.seen.is_empty() and dex.caught.is_empty(), "partida nueva: Pokédex vacía")
+	PlayerData.current.add_to_party(PartyPokemon.create("eevee", 20))
+	check(dex.is_caught("eevee") and dex.is_seen("eevee"), "entrar en el equipo = capturado")
+	var ee := PlayerData.current.party[0]
+	Evolutions.evolve(ee, Evolutions.item_target(ee, &"firestone"))
+	check(dex.is_caught("flareon"), "evolucionar registra la nueva especie")
+	dex.register_seen("charizardmegax")
+	check(dex.is_seen("charizard") and dex.seen_forms("charizard").has("charizardmegax"), "formas: Mega X vista cuenta como Charizard visto")
+	dex.register_seen("gengar", "M", true)
+	check(dex.shiny.has("gengar") and dex.genders["gengar"].has("M"), "variocolor y sexo vistos")
+	var saved := PlayerData.from_dict(JSON.parse_string(JSON.stringify(PlayerData.current.to_dict())))
+	check(saved.pokedex.is_caught("flareon") and saved.pokedex.is_seen("gengar") and saved.pokedex.shiny.has("gengar"), "se guarda con la partida")
+	# 3. Combate: el rival queda visto
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_seed = "1,2,3,4"
+	add_child(battle)
+	var t := 0
+	while battle.mode != 2 and t < 60 * 90:
+		await frames(1)
+		t += 1
+	var foe: String = BattleUtils.to_id(battle._species.get(1, ""))
+	check(not foe.is_empty() and dex.is_seen(foe), "el rival del combate queda visto (%s)" % foe)
+	battle.queue_free()
+	await frames(3)
+	# 4. Pantalla
+	for id in ["bulbasaur", "ivysaur", "charmander", "charizard", "squirtle", "vulpix"]:
+		dex.register_seen(id)
+	dex.register_caught("charizard")
+	var s := PokedexScreen.open_overlay(self)
+	await frames(5)
+	check(s.state == PokedexScreen.State.LIST and s.entries.size() >= 6 and s.entries[0] == "bulbasaur", "lista Nacional hasta el último visto (%d)" % s.entries.size())
+	check(s.get_node("%Counts").text.contains("VISTOS"), "contadores")
+	await tap("nova_a")
+	check(s.state == PokedexScreen.State.DETAIL and s.get_node("%Name").text == "Bulbasaur", "A abre la ficha")
+	check(s.get_node("%Description").text == s.seen_only_text, "visto sin capturar: sin descripción")
+	await tap("nova_right")
+	check(s.page == PokedexScreen.Page.AREA, "→ página Zona")
+	s.area_provider = func(id): return ["Ruta 1"]
+	s._refresh_detail()
+	check(s.get_node("%Description").text.contains("Ruta 1"), "area_provider")
+	await tap("nova_left")
+	await tap("nova_b")
+	check(s.state == PokedexScreen.State.LIST, "B vuelve a la lista")
+	# Búsqueda: tipo Fuego
+	await tap("nova_start")
+	check(s.state == PokedexScreen.State.SEARCH, "Start abre la búsqueda")
+	await tap("nova_down"); await tap("nova_down")   # Tipo 1
+	for i in 2: await tap("nova_right")             # Normal -> Fuego
+	await tap("nova_a")
+	check(s.entries.size() >= 2 and Array(s.entries).all(func(id): return s._types_of(id).has("Fire")), "búsqueda por tipo Fuego (%s)" % [s.entries])
+	s.filters = {"order": 0, "initial": 0, "type1": 0, "type2": 0, "color": 0, "show": 0}
+	s._rebuild()
+	await tap("nova_select")
+	check(s.dex_index == 0 and s.get_node("%Title").text.contains("KANTO"), "Select cambia a la Pokédex de Kanto")
+	await tap("nova_b")
+	await frames(3)
+	check(not is_instance_valid(s), "B cierra la Pokédex")
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL " + str(fails))
+	get_tree().quit(0 if fails.is_empty() else 1)

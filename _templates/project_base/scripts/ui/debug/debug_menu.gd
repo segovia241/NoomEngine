@@ -415,6 +415,21 @@ func _build_game_tab() -> Control:
 		_refresh_party()
 		_refresh_bag_info()
 		_say("Partida cargada."))
+	var drow := HBoxContainer.new()
+	tab.add_child(drow)
+	_button(drow, "Pokédex: ver todos", func() -> void:
+		for id in Pokedex.national_list():
+			data.pokedex.register_seen(id)
+		_say("Pokédex: %d vistos." % data.pokedex.seen_count()))
+	_button(drow, "Capturar todos", func() -> void:
+		for id in Pokedex.national_list():
+			data.pokedex.register_caught(id)
+		_say("Pokédex: %d capturados." % data.pokedex.caught_count()))
+	_button(drow, "Vaciar", func() -> void:
+		data.pokedex = PokedexState.new()
+		for p in data.party:
+			data.pokedex.register_pokemon(p)
+		_say("Pokédex vacía (solo el equipo)."))
 	_button(tab, "Partida nueva (vacía)", func() -> void:
 		data = PlayerData.new_game()
 		_refresh_party()

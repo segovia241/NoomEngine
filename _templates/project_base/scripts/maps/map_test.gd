@@ -5,10 +5,11 @@ extends RpgMap
 ##   - Flechas: andar (girar en el sitio si cambias de dirección parado). B: correr.
 ##   - A: hablar / usar Surf frente al agua. Select: subir o bajar de la bici.
 ##   - El Bicicletero cambia la bici registrada entre la de carreras y la acrobática.
-##   - Start: menú con la MOCHILA, la simulación de batalla (vuelve al mismo sitio al terminar)
+##   - Start: menú con la POKéDEX, la MOCHILA, la simulación de batalla (vuelve al mismo sitio al terminar)
 ##     y DEBUG (añadir objetos a la mochila y Pokémon al equipo).
 
 const BATTLE_SCENE := "res://scenes/battle/battle_scene.tscn"
+const MENU_POKEDEX := "POKéDEX"
 const MENU_BAG := "MOCHILA"
 const MENU_BATTLE := "SIMULACIÓN DE BATALLA"
 const MENU_DEBUG := "DEBUG"
@@ -23,7 +24,7 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	object_interacted.connect(_on_object_interacted)
-	start_menu_items = PackedStringArray([MENU_BAG, MENU_BATTLE, MENU_DEBUG, MENU_EXIT])
+	start_menu_items = PackedStringArray([MENU_POKEDEX, MENU_BAG, MENU_BATTLE, MENU_DEBUG, MENU_EXIT])
 	start_menu_selected.connect(_on_start_menu_selected)
 	GameState.restore_player(self)
 	# La Cuerda Huida lleva a la entrada de este mapa.
@@ -46,6 +47,8 @@ func _on_start_menu_selected(_index: int, label: String) -> void:
 			bag.field_action.connect(_on_field_item)
 		MENU_DEBUG:
 			_pause_for(DebugMenu.open_overlay(self))
+		MENU_POKEDEX:
+			_pause_for(PokedexScreen.open_overlay(self))
 
 
 ## El mapa se para mientras hay una pantalla encima (mochila, debug).

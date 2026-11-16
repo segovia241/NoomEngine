@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Sprites animados de los Pokémon (frente y espalda, normales y variocolor), desde la carpeta
+animatedPokemonSprites de PokemonGodotPersonal, a un proyecto de Nova (o a la plantilla).
+
+Origen (una carpeta por especie, las formas en subcarpetas):
+  <especie>/anim_front.png, anim_front_shiny.png, back.png, back_shiny.png,
+  front_female.png, back_female.png, ..._shiny.png; <especie>/<forma>/... (mega_x, gigantamax, alola...)
+Destino (una carpeta por id de Showdown; las formas con su id):
+  graphics/pokemon/animated/<id>/front.png, back.png, front_shiny.png, back_shiny.png,
+  front_female.png, back_female.png, front_female_shiny.png, back_female_shiny.png
+  (charizard/mega_x -> charizardmegax, charizard/gigantamax -> charizardgmax)
+
+Las hojas son fotogramas de 160×160 en fila o en cuadrícula (como sprite_animator.gd de ese
+proyecto: hframes = ancho / 160, vframes = alto / 160); SpeciesSprites las anima en Nova.
+
+Uso:
+  python3 tools/rpg/import_animated_sprites.py                      # especies de muestra -> plantilla
+  python3 tools/rpg/import_animated_sprites.py --all --dest RUTA_DEL_PROYECTO   # todas (~200 MB)
+  python3 tools/rpg/import_animated_sprites.py --species pikachu,eevee --dest RUTA
+  [--src ruta/a/animatedPokemonSprites]
+"""
+import argparse
+import os
+import re
+import shutil
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DEFAULT_SRC = os.path.join(os.path.dirname(ROOT), "PokemonGodotPersonal-main", "assets", "graphics",
+                           "animatedPokemonSprites")
+DEFAULT_DEST = os.path.join(ROOT, "_templates", "project_base")
+SAMPLES = ["charizard", "pikachu", "garchomp", "gengar", "lucario", "gyarados", "eevee", "vaporeon", "jolteon",
+           "flareon", "espeon", "umbreon", "leafeon", "glaceon", "sylveon"]
+FILES = {"anim_front.png": "front.png", "anim_front_shiny.png": "front_shiny.png", "back.png": "back.png",
+         "back_shiny.png": "back_shiny.png", "front_female.png": "front_female.png",
+         "front_female_shiny.png": "front_female_shiny.png", "back_female.png": "back_female.png",
+         "back_female_shiny.png": "back_female_shiny.png"}
+FORM_IDS = {"gigantamax": "gmax"}
+
+
+def sid(name):
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
+def copy_folder(src, dest_id, out):
+    n = 0
+    for f, dst in FILES.items():
+        p = os.path.join(src, f)
+        if os.path.isfile(p):
+            d = os.path.join(out, dest_id)
+            os.makedirs(d, exist_ok=True)
+            shutil.copyfile(p, os.path.join(d, dst))
+            n += 1
+    return n
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", default=DEFAULT_SRC)
+    ap.add_argument("--dest", default=DEFAULT_DEST)
+    ap.add_argument("--species", default="")
+    ap.add_argument("--all", action="store_true")
+    a = ap.parse_args()
+    out = os.path.join(a.dest, "graphics", "pokemon", "animated")
+    names = sorted(os.listdir(a.src)) if a.all else (a.species.split(",") if a.species else SAMPLES)
+    files = species = 0
+    for name in names:
+        folder = os.path.join(a.src, name)
+        if not os.path.isdir(folder):
+            continue
+        base = sid(name)
+        n = copy_folder(folder, base, out)
+        for sub in sorted(os.listdir(folder)):
+            if os.path.isdir(os.path.join(folder, sub)):
+                n += copy_folder(os.path.join(folder, sub), base + FORM_IDS.get(sub, sid(sub)), out)
+        if n:
+            species += 1
+            files += n
+    print("%d especies, %d hojas -> %s" % (species, files, out))
+
+
+if __name__ == "__main__":
+    main()
