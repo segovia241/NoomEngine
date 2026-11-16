@@ -40,7 +40,7 @@ func _ready() -> void:
 			if text.contains("se debilitó"):
 				log.append([frame, "debilitó_msg"])
 				faint_side = 1 if text.contains("enemigo") else 0
-		if battle.view.camera.zoom > 1.01 and not recent.call("camara", frame):
+		if absf(battle.view.camera.zoom - 1.0) > 0.01 and not recent.call("camara", frame):
 			log.append([frame, "camara"])
 		for side in 2:
 			var b: Node2D = battle.view.get_battler(side)

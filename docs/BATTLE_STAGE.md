@@ -94,13 +94,13 @@ animaciones) y espera a que acabe cada uno antes del siguiente. El orden sale de
 
 **Ataque que hace daño:**
 1. «¡X usó Y!» (el nombre del movimiento sale de `data/text/moves_es.json`).
-2. La cámara va al atacante, que hace una embestida, y luego al objetivo (`camera.attack_in`).
+2. La cámara sigue los encuadres del movimiento en B2W2 (ver *Cámara de B2W2*). Si es físico, el
+   atacante hace una embestida. Después la cámara vuelve al encuadre normal.
 3. **Golpe:** suena el golpe según la eficacia (normal, supereficaz o poco eficaz) y el objetivo
    parpadea. El color del parpadeo depende del ataque, como en B2W2: oscuro si es físico y claro
    si es especial.
 4. A la vez baja la barra de PS: unos 0,8 s para la barra entera, con un mínimo de 0,25 s y un
    máximo de 1 s. Se espera a que acaben el golpe y la barra.
-5. La cámara vuelve al encuadre normal.
 6. «¡Un golpe crítico!», y después «¡Es supereficaz!» o «Es poco eficaz...». Showdown escribe
    estas líneas antes del daño; la escena las guarda y las enseña después de la barra.
 
@@ -123,6 +123,78 @@ usa la privada, para no aplicar dos veces cada salida o golpe.
 *Sonidos*). Los gritos van en `audio/cries/<id>.ogg` y `<id>_faint.ogg`. Los tiempos se cambian en
 el grupo *Secuencia*. Para regenerarlos desde Essentials:
 `python3 tools/battle/build_battle_audio.py`; con `--all`, copia todos los gritos (~19 MB).
+
+## Animaciones comunes (Essentials)
+`tools/battle/build_battle_anims.py` lee `Data/PkmnAnimations.rxdata` de Essentials con un lector
+de Marshal de Ruby (`tools/battle/ruby_marshal.py`, no hace falta Ruby) y exporta las 81
+animaciones `Common:*` a la plantilla:
+- **Datos:** `data/battle/animations/<id>.json`.
+- **Hojas:** `graphics/battle_anims/`, en celdas de 192×192.
+- **Sonidos:** `audio/sfx/anim/`.
+
+Hay animaciones de características, estados, clima, terrenos, Mega, Primigenia, Ultraexplosión,
+Poder Z, objetos, bayas, Protección y más.
+
+`BattleAnimPlayer` (`addons/nova_battle/stage/battle_anim_player.gd`) las reproduce como
+`PBAnimationPlayerX`:
+- **Tiempo:** 20 fotogramas por segundo.
+- **Foco de cada celda:** usuario, objetivo, la línea entre los dos (con reflejo si se invierte)
+  o la pantalla.
+- **Las celdas 0 y 1 mueven y tiñen a los propios Pokémon.** Por ejemplo, la parálisis los tiñe
+  de amarillo con `tone`. Al acabar, los Pokémon vuelven a su sitio.
+- **Efectos de cada celda:** prioridad (detrás o delante), zoom, ángulo, espejo, opacidad, modo de
+  fusión (normal, suma, resta), `color`, `tone` y el giro de tono de la hoja. Los dos últimos se
+  aplican con los shaders `battle_anim_mix/add/sub.gdshader`.
+- **Tiempos:** sonidos (con nombre vacío suena el grito del usuario) y fondo o frente de color o
+  de imagen, que cambian poco a poco.
+
+```gdscript
+var p := view.play_animation("stat_up", slot)        # común: el objetivo es el mismo Pokémon
+await p.finished
+```
+
+**En el combate:**
+| Línea de Showdown | Animación |
+|---|---|
+| `-boost` / `-unboost` | `stat_up` / `stat_down` |
+| `-status` | `burn`, `paralysis`, `poison`, `toxic`, `sleep`, `frozen` |
+| `cant` por parálisis, sueño o congelación | La de su estado |
+| Daño de veneno o quemadura al final del turno | La de su estado, antes del daño |
+| Confusión | `confusion` |
+| Drenadoras | `leech_seed` |
+| `-heal` | `health_up`, o `use_item` si es un objeto |
+| Baya comida | `eat_berry` |
+| Protección | `protect` |
+| Clima y terrenos | La suya |
+| Mecánicas especiales | Ver `docs/BATTLE_MECHANICS.md` |
+
+## Cámara de B2W2
+`tools/battle/build_b2w2_camera.py` saca de los guiones de animación de pokebw2
+(`res/battle/animations/moves/*.s`) lo que hace la cámara en cada uno de los 560 movimientos:
+- los encuadres en orden (`CameraMovePreset`): al atacante, al objetivo o al campo;
+- su duración en fotogramas y su «frenado»;
+- los temblores (`CameraShake`).
+
+Se escriben en `data/battle/move_camera.json`.
+
+`BattleCamera` lo reproduce (`btlv_camera.c`, `btlv_effvm.c`):
+- **Encuadres** (`BattleCameraSettings`, grupo *B2W2*). Al rival, la cámara avanza y lo ve
+  **×1,5** (`foe_zoom`); al lado del jugador retrocede un poco, **×0,91** (`player_zoom`). Salen de
+  las posiciones 3D de `sCamPosSingle`/`sCamTargetSingle` y `DEFAULT_POS_SINGLE`.
+- **Frenado** (`BtlvCamera_Update`): el recorrido es lineal y, tras `brake` pasos, el paso se
+  reduce a la mitad. Así, 16 fotogramas con frenado a los 8 duran 24.
+- **Plano general en individuales:** no mueve la cámara, como en B2W2.
+- **Temblor** (`BtlvCamera_Shake`): horizontal o vertical. La amplitud está en unidades 3D
+  (`shake_px_per_unit` = 41 px) y cada vuelta son 4 pasos. Terremoto, por ejemplo, tiembla en
+  horizontal.
+
+**Orden de un movimiento**, como en B2W2:
+1. Se recorren los encuadres del movimiento (`move_shots`), con la embestida si es físico y el
+   temblor si lo tiene.
+2. La cámara **vuelve** al encuadre normal (`reset_b2w2`: 16 fotogramas con frenado 8).
+3. Después llegan el golpe y la barra de PS.
+
+**Debilitado:** en individuales la cámara no se mueve.
 
 ## Posiciones (las de Essentials)
 Las coordenadas son las de la escena de combate de Essentials: fondo de 512×288, punto del

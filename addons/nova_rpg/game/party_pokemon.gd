@@ -44,6 +44,10 @@ const NATURES := ["Hardy", "Lonely", "Brave", "Adamant", "Naughty", "Bold", "Doc
 ## Problema de estado de Showdown: "", "brn", "par", "slp", "frz", "psn", "tox".
 @export var status: String = ""
 @export var happiness: int = 70
+## Tipo Teracristal (Gen 9; "" = el primer tipo de la especie, como en Showdown).
+@export var tera_type: String = ""
+## Factor Gigamax (Gen 8): al dinamizarse usa su forma Gigamax si la tiene.
+@export var gigantamax := false
 
 
 ## Nuevo Pokémon con lo que tendría uno salvaje: los últimos 4 movimientos aprendidos por nivel,
@@ -232,10 +236,15 @@ func to_showdown_set() -> String:
 	if gender == "M" or gender == "F":
 		head += " (%s)" % gender
 	var it := GameItem.get_item(item)
+	# El objeto del combate: el BattleItem del GameItem o, si no hay GameItem (p. ej. cristales Z,
+	# que no están en la mochila base), el del Dex de combate con ese id.
+	var bi: Resource = null
 	if it != null and it.battle_item != &"":
-		var bi := BattleDex.get_item(it.battle_item)
-		if bi != null:
-			head += " @ " + bi.name
+		bi = BattleDex.get_item(it.battle_item)
+	elif it == null and item != &"":
+		bi = BattleDex.get_item(String(item))
+	if bi != null:
+		head += " @ " + bi.name
 	lines.append(head)
 	var ab := BattleDex.get_ability(ability) if not ability.is_empty() else null
 	if ab != null:
@@ -244,6 +253,10 @@ func to_showdown_set() -> String:
 	if shiny:
 		lines.append("Shiny: Yes")
 	lines.append("Happiness: %d" % happiness)
+	if not tera_type.is_empty():
+		lines.append("Tera Type: " + tera_type)
+	if gigantamax:
+		lines.append("Gigantamax: Yes")
 	var ev_parts := PackedStringArray()
 	var iv_parts := PackedStringArray()
 	var names := {"hp": "HP", "atk": "Atk", "def": "Def", "spa": "SpA", "spd": "SpD", "spe": "Spe"}
@@ -267,7 +280,8 @@ func to_dict() -> Dictionary:
 	return {"species": species, "nickname": nickname, "level": level, "experience": experience, "gender": gender,
 		"shiny": shiny, "nature": nature, "ability": ability, "ability_slot": ability_slot,
 		"item": String(item), "moves": Array(moves), "move_pp": Array(move_pp), "pp_ups": Array(pp_ups),
-		"ivs": ivs, "evs": evs, "hp": hp, "status": status, "happiness": happiness}
+		"ivs": ivs, "evs": evs, "hp": hp, "status": status, "happiness": happiness,
+		"tera_type": tera_type, "gigantamax": gigantamax}
 
 
 static func from_dict(d: Dictionary) -> PartyPokemon:

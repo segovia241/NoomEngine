@@ -77,6 +77,9 @@ const CAMERA_SETTING := "nova_battle/camera/enabled"
 	set(v):
 		camera_enabled = v
 		_update_camera_enabled()
+## Tamaño y tinte de un Pokémon dinamizado.
+@export var dynamax_scale := 1.6
+@export var dynamax_tint := Color(1.0, 0.82, 0.86)
 ## En el editor, siluetas en los puestos para ver dónde caen los Pokémon.
 @export var editor_preview := true:
 	set(v):
@@ -340,6 +343,41 @@ func has_battler(index: int) -> bool:
 
 func get_battler(index: int) -> Node2D:
 	return _battlers.get(index)
+
+
+## Animación de combate de Essentials (res://data/battle/animations/<id>.json, p. ej. "stat_up",
+## "paralysis", "mega_evolution"): del puesto `user` al `target` (común: target = user).
+## Devuelve el BattleAnimPlayer (await player.finished) o null si no existe.
+func play_animation(id: String, user: int, target: int = -1) -> BattleAnimPlayer:
+	var data := BattleAnimPlayer.load_anim(id)
+	if data.is_empty() or world == null or not is_inside_tree():
+		return null
+	var p := BattleAnimPlayer.new()
+	p.name = "Anim_" + id
+	p.setup(self, data, user, target)
+	world.add_child(p)
+	return p
+
+
+## Dinamax/Gigamax (Gen 8): el Pokémon crece desde su base con un destello rojo, o vuelve a su
+## tamaño. Essentials no trae animación; los ajustes están en dynamax_scale/dynamax_tint.
+## Devuelve el Tween (o null).
+func set_dynamax(index: int, on: bool, animate := true) -> Tween:
+	set_meta("dynamax_%d" % index, on)
+	var b: Node2D = _battlers.get(index)
+	if b == null:
+		return null
+	var target := Vector2.ONE * (dynamax_scale if on else 1.0)
+	if not animate or not is_inside_tree():
+		b.scale = target
+		b.self_modulate = dynamax_tint if on else Color.WHITE
+		return null
+	var tw := create_tween()
+	tw.tween_property(b, "modulate", Color(2.0, 0.6, 0.6), 0.15)
+	tw.parallel().tween_property(b, "scale", target, 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(b, "modulate", Color.WHITE, 0.25)
+	tw.parallel().tween_property(b, "self_modulate", dynamax_tint if on else Color.WHITE, 0.25)
+	return tw
 
 
 ## Embestida: el Pokémon de `index` avanza un poco hacia `toward` y vuelve (B2W2: McssMoveXY

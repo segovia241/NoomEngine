@@ -27,7 +27,25 @@ extends Control
 ##   %CommandPanel/%CommandItems        acciones y movimientos
 ##   %PartyPanel/%PartyItems            elegir Pokémon del equipo
 
-const FORMAT := "gen9randombattle"
+## Animaciones comunes de Essentials por estado (GameData::Status#animation).
+const STATUS_ANIMS := {"brn": "burn", "par": "paralysis", "psn": "poison", "tox": "toxic", "slp": "sleep",
+	"frz": "frozen"}
+const WEATHER_ANIMS := {"RainDance": "rain", "SunnyDay": "sun", "Sandstorm": "sandstorm", "Hail": "hail",
+	"Snow": "snow", "Snowscape": "snow", "PrimordialSea": "heavy_rain", "DesolateLand": "harsh_sun",
+	"DeltaStream": "strong_winds"}
+const TERRAIN_ANIMS := {"Electric Terrain": "electric_terrain", "Grassy Terrain": "grassy_terrain",
+	"Misty Terrain": "misty_terrain", "Psychic Terrain": "psychic_terrain"}
+## Sufijo de la elección de Showdown por mecánica ("move 1 mega").
+const MECHANIC_CHOICE := {"mega": "mega", "megax": "megax", "megay": "megay", "ultra": "ultra",
+	"zmove": "zmove", "dynamax": "dynamax", "tera": "terastallize"}
+
+## Mecánica disponible: la ofrece el combate en la petición del turno (lista de tipos).
+signal mechanic_available(kinds: Array)
+## El jugador activa o desactiva la mecánica en el menú de movimientos.
+signal mechanic_toggled(kind: String, active: bool)
+## Una mecánica ocurre en el combate (de cualquier lado): "mega", "primal", "ultra", "zmove",
+## "dynamax", "tera". info: {name, species, ...}.
+signal mechanic_triggered(kind: String, side: String, slot: int, info: Dictionary)
 const STATUS_NAMES := {"brn": "QUE", "par": "PAR", "slp": "DOR", "frz": "CON", "psn": "ENV", "tox": "ENV"}
 const STATUS_TEXT := {"brn": "se ha quemado", "par": "está paralizado", "slp": "se ha dormido",
 	"frz": "se ha congelado", "psn": "ha sido envenenado", "tox": "ha sido gravemente envenenado"}
@@ -44,6 +62,25 @@ enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END, BAG }
 @export var stage: BattleStage
 ## Escenario por defecto (id en res://data/battle_stages/).
 @export var stage_id: String = "field"
+## Formato de Showdown del combate. Las mecánicas dependen de la generación: gen6/gen7
+## Megaevolución (y Movimientos Z en gen7), gen8 Dinamax, gen9 Teracristalización.
+@export var battle_format := "gen9randombattle"
+
+@export_group("Mecánicas")
+## Qué mecánicas se ofrecen al jugador (si el combate las permite).
+@export var allow_mega := true
+@export var allow_ultra_burst := true
+@export var allow_zmove := true
+@export var allow_dynamax := true
+@export var allow_tera := true
+## Exigir el objeto clave en la mochila (solo si ese objeto existe en data/items).
+@export var require_key_items := false
+@export var key_items: Dictionary = {"mega": "megaring", "ultra": "zring", "zmove": "zring",
+	"dynamax": "dynamaxband", "tera": "teraorb"}
+## Iconos del cuadro de PS tras la mecánica.
+@export var icon_mega: Texture2D
+@export var icon_primal_groudon: Texture2D
+@export var icon_primal_kyogre: Texture2D
 
 @export_group("Secuencia")
 ## Fotogramas que se queda un mensaje antes de pasar solo (A lo adelanta).
@@ -78,6 +115,11 @@ enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END, BAG }
 @export var cursor_blank := "   "
 
 var runner: PSBattleRunner
+## Filtro propio de mecánicas: func(kind: String, request: Dictionary) -> bool.
+var mechanic_filter: Callable
+## Mecánicas que se pueden usar este turno y la elegida (-1 = ninguna).
+var mechanic_kinds: Array = []
+var mechanic_index := -1
 ## La mochila en este combate (PS/estado/PP del equipo de la partida y uso de objetos).
 var bridge: BattleBagBridge
 var mode: Mode = Mode.LOADING
@@ -94,6 +136,9 @@ var _fx := {}               # puesto -> {"crit": bool, "eff": "super"/"weak"/""}
 var _cam_away := false      # la cámara está fuera del encuadre normal por un ataque
 var _move_tint := Color.WHITE
 var _split := 0
+## Cambio de forma pendiente por puesto: Showdown escribe detailschange antes de -mega/-primal/
+## -burst, pero en pantalla la animación va primero y la nueva forma aparece al final.
+var _forme_pending := {}
 var winner: String = ""
 var active := {"p1": {}, "p2": {}}   # nombre, nivel, hp, max, estado
 
@@ -124,6 +169,10 @@ func _build_ui() -> void:
 		_panels[side].setup({})
 	%CommandPanel.visible = false
 	%PartyPanel.visible = false
+	%ActionButton.setup("", false)
+	%ActionButton.pressed.connect(func() -> void:
+		if mode == Mode.MOVES:
+			toggle_mechanic())
 	_menu_panel = %CommandPanel
 	_menu_box = %CommandItems
 
@@ -222,7 +271,7 @@ func _init_battle(seed: String) -> void:
 		if not party[i].is_fainted() and team.size() < 6:
 			team.append(party[i].to_showdown_set())
 			indices.append(i)
-	runner.start(FORMAT, seed, {"p1": "\n\n".join(team), "p2": ""}, {"p1": "Tú", "p2": "Rival"})
+	runner.start(battle_format, seed, {"p1": "\n\n".join(team), "p2": ""}, {"p1": "Tú", "p2": "Rival"})
 	runner.run_steps(2)   # >start y >player p1: ya existen los Pokémon del jugador
 	bridge = BattleBagBridge.new(runner, party if not team.is_empty() else ([] as Array[PartyPokemon]), indices)
 	if not team.is_empty():
@@ -276,6 +325,25 @@ func _event(text: String, apply: Variant = null) -> void:
 		events.append(apply)
 	if not text.is_empty():
 		events.append(text)
+
+
+## Pone el cambio de forma pendiente del puesto aquí en la cola (tras la animación de la mecánica).
+func _take_forme(slot: int) -> void:
+	var swap: Variant = _forme_pending.get(slot)
+	if swap is Callable:
+		_forme_pending.erase(slot)
+		_anim(swap)
+
+
+## Animación común de Essentials (res://data/battle/animations/<id>.json) en la cola. Si no
+## existe, suena `fallback` (si hay).
+func _common(id: String, slot: int, fallback: AudioStream = null, target: int = -1) -> void:
+	_anim(func() -> void:
+		var p := view.play_animation(id, slot, target)
+		if p == null:
+			_play(fallback)
+			return
+		await p.finished)
 
 
 func _msg(text: String) -> void:
@@ -417,8 +485,10 @@ func _parse_line(line: String) -> void:
 			for part in p:
 				spread = spread or part.begins_with("[spread]")
 				still = still or part == "[still]"
-			var mv := BattleDex.get_move(BattleStageView.sprite_id(p[3]))
+			var move_id := BattleStageView.sprite_id(p[3])
+			var mv := BattleDex.get_move(move_id)
 			var cat: String = mv.category if mv != null else ""
+			var cam: Dictionary = BattleCamera.move_camera(move_id)
 			var tint := BattleStageView.HIT_TINT_PHYSICAL if cat == "Physical" else (BattleStageView.HIT_TINT_SPECIAL if cat == "Special" else Color.WHITE)
 			var text := "¡%s usó %s!" % [_who(p[2]), ItemEffects.move_name(BattleStageView.sprite_id(p[3]))]
 			_anim(func() -> void:
@@ -427,10 +497,16 @@ func _parse_line(line: String) -> void:
 				await _wait_time(move_message_time)
 				if still:
 					return
-				view.camera.attack_in(user, target, spread)
+				# B2W2: encuadres del movimiento (data/battle/move_camera.json) con su frenado,
+				# embestida si es físico, temblor si lo tiene, y vuelta al normal antes del golpe.
+				view.camera.move_shots(user, target if not spread else -1, cam.get("shots", []))
 				await view.camera.wait()
-				await _wait_tween(view.lunge(user, target)))
-			_cam_away = not still
+				if cat == "Physical":
+					await _wait_tween(view.lunge(user, target))
+				for sh in cam.get("shakes", []):
+					view.camera.shake(int(sh[0]) == 1, float(sh[1]), int(sh[2]), int(sh[3]), mini(int(sh[4]), 6))
+				view.camera.reset_b2w2()
+				await view.camera.wait())
 		"-crit":
 			_fx_of(_slot_of(p[2]))["crit"] = true
 		"-supereffective":
@@ -442,6 +518,13 @@ func _parse_line(line: String) -> void:
 			var slot := _slot_of(p[2])
 			var hp_text := p[3]
 			var residual := line.contains("[from]")
+			# Daño de estado al final del turno: primero su animación (psn, tox, brn...).
+			if residual:
+				var from := line.get_slice("[from] ", 1).get_slice("|", 0).strip_edges()
+				if STATUS_ANIMS.has(from):
+					_common(STATUS_ANIMS[from], slot)
+				elif from.contains("Leech Seed"):
+					_common("leech_seed", slot)
 			var fx: Dictionary = {} if residual else _fx.get(slot, {})
 			if not residual:
 				_fx.erase(slot)
@@ -461,11 +544,11 @@ func _parse_line(line: String) -> void:
 				_fx_messages(fx)
 		"-heal", "-sethp":
 			var side := _side_of(p[2])
+			var slot := _slot_of(p[2])
 			var hp_text := p[3]
-			_anim(func() -> void:
-				if p[1] == "-heal":
-					_play(sound_heal)
-				await _wait_tween(_animate_hp(side, hp_text)))
+			if p[1] == "-heal":
+				_common("use_item" if line.contains("[from] item:") else "health_up", slot, sound_heal)
+			_anim(func() -> void: await _wait_tween(_animate_hp(side, hp_text)))
 		"-immune":
 			_flush_fx()
 			_msg("No afecta a %s…" % _who(p[2]))
@@ -474,7 +557,14 @@ func _parse_line(line: String) -> void:
 		"-fail":
 			_msg("¡Pero falló!")
 		"cant":
-			_msg("¡%s no puede moverse!" % _who(p[2]))
+			var reason := p[3] if p.size() > 3 else ""
+			if STATUS_ANIMS.has(reason):
+				_common(STATUS_ANIMS[reason], _slot_of(p[2]))
+			match reason:
+				"par": _msg("¡%s está paralizado! ¡No se puede mover!" % _who(p[2]))
+				"slp": _msg("%s está dormido como un tronco." % _who(p[2]))
+				"frz": _msg("¡%s está congelado!" % _who(p[2]))
+				_: _msg("¡%s no puede moverse!" % _who(p[2]))
 		"faint":
 			_flush_fx()
 			_cam_back()
@@ -492,6 +582,8 @@ func _parse_line(line: String) -> void:
 		"-status":
 			var side := _side_of(p[2])
 			var st := p[3]
+			if STATUS_ANIMS.has(st):
+				_common(STATUS_ANIMS[st], _slot_of(p[2]))
 			_event("¡%s %s!" % [_who(p[2]), STATUS_TEXT.get(st, st)], func() -> void:
 				if not active[side].is_empty():
 					active[side]["status"] = st
@@ -506,10 +598,123 @@ func _parse_line(line: String) -> void:
 			var amount := int(p[4]) if p.size() > 4 else 1
 			var up := p[1] == "-boost"
 			var word := ("subió" if amount < 2 else "subió mucho") if up else ("bajó" if amount < 2 else "bajó mucho")
-			_event("¡%s de %s %s!" % [STAT_NAMES.get(p[3], p[3]), _who(p[2]), word], func() -> void:
-				_play(sound_stat_up if up else sound_stat_down))
+			_common("stat_up" if up else "stat_down", _slot_of(p[2]), sound_stat_up if up else sound_stat_down)
+			_msg("¡%s de %s %s!" % [STAT_NAMES.get(p[3], p[3]), _who(p[2]), word])
 		"-terastallize":
-			_msg("¡%s se ha teracristalizado en tipo %s!" % [_who(p[2]), p[3]])
+			var side := _side_of(p[2])
+			var slot := _slot_of(p[2])
+			var tera_type := p[3]
+			_common("rainbow_t", slot)
+			_anim(func() -> void:
+				active[side]["tera"] = tera_type
+				_panels[side].set_tera(ItemEffects.TYPE_NAMES.get(tera_type, tera_type))
+				mechanic_triggered.emit("tera", side, slot, {"name": _name_of(p[2]), "type": tera_type}))
+			_msg("¡%s se ha teracristalizado en tipo %s!" % [_who(p[2]), ItemEffects.TYPE_NAMES.get(tera_type, tera_type)])
+		"-mega":
+			var side := _side_of(p[2])
+			var slot := _slot_of(p[2])
+			var species := p[3] if p.size() > 3 else ""
+			_msg("¡%s reacciona a la Megapiedra!" % _who(p[2]))
+			_common("mega_evolution", slot)
+			_take_forme(slot)
+			_anim(func() -> void:
+				active[side]["icon"] = icon_mega
+				_panels[side].set_mechanic_icon(icon_mega)
+				mechanic_triggered.emit("mega", side, slot, {"name": _name_of(p[2]), "species": species}))
+			_msg("¡%s ha megaevolucionado!" % _who(p[2]))
+		"-primal":
+			var side := _side_of(p[2])
+			var slot := _slot_of(p[2])
+			var ident := p[2]
+			# La especie se mira al reproducir (al salir al campo aún no está en _species).
+			var is_kyogre := func() -> bool:
+				return String(_species.get(slot, "")).to_lower().contains("kyogre") or ident.to_lower().contains("kyogre")
+			_anim(func() -> void:
+				var pl := view.play_animation("primal_kyogre" if is_kyogre.call() else "primal_groudon", slot)
+				if pl != null:
+					await pl.finished)
+			_take_forme(slot)
+			_anim(func() -> void:
+				var icon := icon_primal_kyogre if is_kyogre.call() else icon_primal_groudon
+				active[side]["icon"] = icon
+				_panels[side].set_mechanic_icon(icon)
+				mechanic_triggered.emit("primal", side, slot, {"name": _name_of(ident)}))
+			_msg("¡Regresión Primigenia de %s! ¡Ha recuperado su apariencia primitiva!" % _who(ident))
+		"-burst":
+			var side := _side_of(p[2])
+			var slot := _slot_of(p[2])
+			_msg("¡Una luz deslumbrante emana de %s!" % _who(p[2]))
+			_common("ultra_burst", slot)
+			_take_forme(slot)
+			_anim(func() -> void: mechanic_triggered.emit("ultra", side, slot, {"name": _name_of(p[2])}))
+			_msg("¡%s ha recuperado su verdadera forma con la Ultraexplosión!" % _who(p[2]))
+		"-zpower":
+			var side := _side_of(p[2])
+			var slot := _slot_of(p[2])
+			_common("zpower", slot)
+			_anim(func() -> void: mechanic_triggered.emit("zmove", side, slot, {"name": _name_of(p[2])}))
+			_msg("¡%s se rodea de su poder Z!" % _who(p[2]))
+		"detailschange", "-formechange":
+			# Cambio de forma (Mega, Primigenia, Ultra, Gigamax...): el sprite de la nueva especie.
+			var slot := _slot_of(p[2])
+			var new_species := p[3].split(", ")[0]
+			var name := _name_of(p[2])
+			var swap := func() -> void:
+				_species[slot] = new_species
+				var gmax := new_species.ends_with("-Gmax")
+				view.set_battler(slot, new_species, name)
+				if gmax or bool(view.get_meta("dynamax_%d" % slot, false)):
+					view.set_dynamax(slot, true, false)
+			_forme_pending[slot] = swap
+			_anim(func() -> void:
+				# Si una -mega/-primal/-burst lo ha recogido, ya no está aquí.
+				if _forme_pending.get(slot) == swap:
+					_forme_pending.erase(slot)
+					swap.call())
+		"-start":
+			var slot := _slot_of(p[2])
+			var side := _side_of(p[2])
+			var what := p[3] if p.size() > 3 else ""
+			if what == "Dynamax":
+				var gmax := p.size() > 4 and p[4] == "Gmax"
+				_anim(func() -> void:
+					await _wait_tween(view.set_dynamax(slot, true))
+					mechanic_triggered.emit("dynamax", side, slot, {"name": _name_of(p[2]), "gigantamax": gmax}))
+				_msg(("¡%s se ha gigamaxizado!" if gmax else "¡%s se ha dinamizado!") % _who(p[2]))
+			elif what == "confusion":
+				_common("confusion", slot)
+				_msg("¡%s se encuentra confuso!" % _who(p[2]))
+			elif what.contains("Leech Seed"):
+				_common("leech_seed", slot)
+			elif what.contains("Attract"):
+				_common("attract", slot)
+		"-end":
+			var slot := _slot_of(p[2])
+			if p.size() > 3 and p[3] == "Dynamax":
+				_anim(func() -> void: await _wait_tween(view.set_dynamax(slot, false)))
+				_msg("¡%s ha vuelto a su tamaño normal!" % _who(p[2]))
+		"-activate":
+			var slot := _slot_of(p[2])
+			var what := p[3] if p.size() > 3 else ""
+			if what == "confusion":
+				_common("confusion", slot)
+				_msg("¡%s está confuso!" % _who(p[2]))
+			elif what.contains("Protect") or what.contains("Detect"):
+				_common("protect", slot)
+		"-singleturn":
+			if p.size() > 3 and (p[3].contains("Protect") or p[3].contains("Detect")):
+				_common("protect", _slot_of(p[2]))
+		"-enditem":
+			if line.contains("[eat]"):
+				_common("eat_berry", _slot_of(p[2]))
+		"-weather":
+			var w := p[2]
+			if WEATHER_ANIMS.has(w):
+				_common(WEATHER_ANIMS[w], 0, null, 1)
+		"-fieldstart":
+			var t := p[2].trim_prefix("move: ")
+			if TERRAIN_ANIMS.has(t):
+				_common(TERRAIN_ANIMS[t], 0, null, 1)
 		"turn", "upkeep":
 			_flush_fx()
 			_cam_back()
@@ -607,9 +812,22 @@ func _sync_player_hp() -> void:
 				_refresh_panel("p1")
 
 
+func _open_moves() -> void:
+	mode = Mode.MOVES
+	cursor = 0
+	mechanic_kinds = _available_mechanics()
+	mechanic_index = -1
+	if not mechanic_kinds.is_empty():
+		mechanic_available.emit(mechanic_kinds)
+	_say("Elige un movimiento." + ("  (Select: %s)" % %ActionButton.names.get(mechanic_kinds[0], mechanic_kinds[0]) if not mechanic_kinds.is_empty() else ""))
+	_show_menu(_move_entries())
+	_refresh_action_button()
+
+
 func _open_main() -> void:
 	view.camera.reset()
 	mode = Mode.MAIN
+	_refresh_action_button()
 	_say("¿Qué debería hacer %s?" % active["p1"].get("name", ""))
 	_show_menu(_main_entries())
 
@@ -621,12 +839,86 @@ func _main_entries() -> Array:
 func _move_entries() -> Array:
 	var out: Array = []
 	var act: Dictionary = request.get("active", [{}])[0]
-	for m in act.get("moves", []):
-		var d: Dictionary = m
+	var kind := current_mechanic()
+	var moves: Array = act.get("moves", [])
+	for i in moves.size():
+		var d: Dictionary = moves[i]
 		var pp := "PP %s/%s" % [d.get("pp", "-"), d.get("maxpp", "-")] if d.has("pp") else ""
 		var mname := ItemEffects.move_name(String(d.get("id", BattleStageView.sprite_id(String(d.get("move", "?"))))))
-		out.append({"text": "%s  %s" % [mname, pp], "disabled": bool(d.get("disabled", false))})
+		var disabled := bool(d.get("disabled", false))
+		if kind == "zmove":
+			# canZMove: un movimiento Z por movimiento (null si ese no tiene).
+			var z: Array = act.get("canZMove", [])
+			var zm: Variant = z[i] if i < z.size() else null
+			disabled = zm == null
+			mname = String(zm.get("move", mname)) if zm is Dictionary else mname
+		elif kind == "dynamax" or act.has("maxMoves") and bool(act.get("dynamaxed", false)):
+			var mx: Array = act.get("maxMoves", {}).get("maxMoves", [])
+			if i < mx.size():
+				mname = ItemEffects.move_name(String(mx[i].get("move", "")))
+		out.append({"text": "%s  %s" % [mname, pp], "disabled": disabled})
 	return out
+
+
+# ---------------------------------------------------------------------------
+# Mecánicas: Megaevolución, Ultraexplosión, Movimientos Z, Dinamax, Teracristalización
+# ---------------------------------------------------------------------------
+
+## Las mecánicas que ofrece la petición de este turno, filtradas por las reglas del juego.
+func _available_mechanics() -> Array:
+	var act: Dictionary = request.get("active", [{}])[0] if not request.get("active", []).is_empty() else {}
+	var out: Array = []
+	if act.get("canMegaEvo", false) and allow_mega: out.append("mega")
+	if act.get("canMegaEvoX", false) and allow_mega: out.append("megax")
+	if act.get("canMegaEvoY", false) and allow_mega: out.append("megay")
+	if act.get("canUltraBurst", false) and allow_ultra_burst: out.append("ultra")
+	if act.get("canZMove", null) is Array and allow_zmove: out.append("zmove")
+	if act.get("canDynamax", false) and allow_dynamax: out.append("dynamax")
+	if act.get("canTerastallize", null) and allow_tera: out.append("tera")
+	return out.filter(func(k: String) -> bool: return _mechanic_allowed(k))
+
+
+func _mechanic_allowed(kind: String) -> bool:
+	if require_key_items:
+		var base := "mega" if kind.begins_with("mega") else kind
+		var item: String = key_items.get(base, "")
+		if not item.is_empty() and GameItem.get_item(StringName(item)) != null \
+				and not PlayerData.current.bag.has(StringName(item)):
+			return false
+	if mechanic_filter.is_valid() and not mechanic_filter.call(kind, request):
+		return false
+	return true
+
+
+## La mecánica elegida para el próximo movimiento ("" = ninguna).
+func current_mechanic() -> String:
+	return mechanic_kinds[mechanic_index] if mechanic_index >= 0 and mechanic_index < mechanic_kinds.size() else ""
+
+
+## Select en el menú de movimientos: ninguna -> primera -> segunda... -> ninguna.
+func toggle_mechanic() -> void:
+	if mechanic_kinds.is_empty():
+		return
+	var before := current_mechanic()
+	mechanic_index += 1
+	if mechanic_index >= mechanic_kinds.size():
+		mechanic_index = -1
+	_play(sound_stat_up if mechanic_index >= 0 else null)
+	if not before.is_empty():
+		mechanic_toggled.emit(before, false)
+	if mechanic_index >= 0:
+		mechanic_toggled.emit(current_mechanic(), true)
+	_refresh_action_button()
+	if mode == Mode.MOVES:
+		_show_menu(_move_entries())
+
+
+func _refresh_action_button() -> void:
+	var btn: Node = %ActionButton
+	var show_kind := ""
+	if mode == Mode.MOVES and not mechanic_kinds.is_empty():
+		show_kind = current_mechanic() if mechanic_index >= 0 else mechanic_kinds[0]
+	btn.setup(show_kind, mechanic_index >= 0)
 
 
 func _party_entries() -> Array:
@@ -645,6 +937,7 @@ func _party_entries() -> Array:
 func _open_party() -> void:
 	view.camera.reset()
 	mode = Mode.PARTY
+	_refresh_action_button()
 	_say("Elige un Pokémon." if not forced_switch else "¿A quién vas a sacar?")
 	_show_menu(_party_entries())
 
@@ -667,6 +960,8 @@ func _update_menu(keys: int) -> void:
 	elif keys & RpgInput.DOWN:
 		cursor = (cursor + 1) % entries.size()
 		_show_menu(entries)
+	elif keys & RpgInput.SELECT and mode == Mode.MOVES:
+		toggle_mechanic()
 	elif keys & RpgInput.B:
 		if mode == Mode.MOVES or (mode == Mode.PARTY and not forced_switch):
 			cursor = 0
@@ -678,10 +973,7 @@ func _update_menu(keys: int) -> void:
 			Mode.MAIN:
 				match cursor:
 					0:
-						mode = Mode.MOVES
-						cursor = 0
-						_say("Elige un movimiento.")
-						_show_menu(_move_entries())
+						_open_moves()
 					1:
 						_open_bag()
 					2:
@@ -690,7 +982,12 @@ func _update_menu(keys: int) -> void:
 					3:
 						_flee()
 			Mode.MOVES:
-				_choose("move %d" % (cursor + 1))
+				var kind := current_mechanic()
+				var choice := "move %d" % (cursor + 1)
+				if not kind.is_empty():
+					choice += " " + String(MECHANIC_CHOICE[kind])
+				mechanic_index = -1
+				_choose(choice)
 			Mode.PARTY:
 				_choose("switch %d" % (cursor + 1))
 
@@ -698,6 +995,7 @@ func _update_menu(keys: int) -> void:
 ## La mochila en modo combate. Si se usa un objeto, el jugador gasta el turno.
 func _open_bag() -> void:
 	mode = Mode.BAG
+	_refresh_action_button()
 	_menu_panel.visible = false
 	var bag := BagScreen.open_overlay(self, BagScreen.Mode.BATTLE, PlayerData.current, bridge)
 	var used := [false]
@@ -718,6 +1016,7 @@ func _open_bag() -> void:
 func _choose(choice: String) -> void:
 	_menu_panel.visible = false
 	mode = Mode.MESSAGES
+	_refresh_action_button()
 	runner.choose("p1", choice)
 
 

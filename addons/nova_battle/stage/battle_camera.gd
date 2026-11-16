@@ -8,6 +8,11 @@ extends Node
 ##   - attack():  se acerca al que ataca, mantiene, pasa al que recibe, mantiene y vuelve.
 ##   - wide():    se aleja para ver todo el campo (ataques a varios, dobles y triples).
 ##   - focus():   se acerca a un Pokémon (al salir al campo, al debilitarse...).
+##   - move_shots(): los encuadres de un movimiento como en B2W2 (data/battle/move_camera.json,
+##                sacado de los guiones de pokebw2 con tools/battle/build_b2w2_camera.py): al
+##                objetivo, al atacante o al campo, con el «frenado» de BtlvCamera_Update (a los
+##                `brake` pasos el paso se reduce a la mitad) y sin volver; luego reset_b2w2().
+##   - shake():   temblor (BtlvCamera_Shake), p. ej. Terremoto.
 ## Mueve solo el escenario (BattleStageView.world), nunca los menús.
 ##
 ## Desactivada (enabled = false), todos los encuadres se quedan en el normal sin moverse.
@@ -30,6 +35,16 @@ var zoom := 1.0:
 
 var _tween: Tween
 var _idle_time := 0.0
+## Desplazamiento del temblor en píxeles de pantalla.
+var shake_offset := Vector2.ZERO:
+	set(v):
+		shake_offset = v
+		_apply()
+var _shake_tween: Tween
+
+const MOVE_CAMERA_PATH := "res://data/battle/move_camera.json"
+static var _move_camera: Dictionary = {}
+static var _move_camera_loaded := false
 
 
 func _init(stage_view: BattleStageView = null) -> void:
@@ -143,6 +158,90 @@ func wait() -> void:
 		await get_tree().process_frame
 
 
+## Datos de cámara de B2W2 de un movimiento (id de Showdown) o {}.
+static func move_camera(move_id: String) -> Dictionary:
+	if not _move_camera_loaded:
+		_move_camera_loaded = true
+		if FileAccess.file_exists(MOVE_CAMERA_PATH):
+			var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(MOVE_CAMERA_PATH))
+			if d is Dictionary:
+				_move_camera = d
+	return _move_camera.get(move_id, {})
+
+
+## Encuadre de B2W2 sobre un puesto: el rival se ve más cerca, el lado del jugador algo más lejos.
+func slot_frame(slot: int) -> Array:
+	var b := base_frame()
+	var z: float = b[1] * (settings.player_zoom if slot % 2 == 0 else settings.foe_zoom)
+	return [view.slot_focus_point(slot), z]
+
+
+## Encuadres de un movimiento como en B2W2, sin volver al normal (quien llama hace el golpe y
+## luego reset_b2w2()). `shots`: [[focus, frames, brake], ...] de move_camera(); vacío = según
+## el objetivo. En individuales el plano general no mueve la cámara (como en B2W2).
+func move_shots(user_slot: int, target_slot: int, shots: Array = [], doubles := false) -> void:
+	if shots.is_empty():
+		shots = [["defender" if target_slot >= 0 and target_slot != user_slot else "attacker", 16, 8]]
+	var out: Array = []
+	for i in shots.size():
+		var sh: Array = shots[i]
+		var frame: Array
+		match String(sh[0]):
+			"attacker": frame = slot_frame(user_slot)
+			"defender": frame = slot_frame(target_slot if target_slot >= 0 else (user_slot ^ 1))
+			"wide":
+				if not doubles:
+					continue
+				frame = [_wide_center(), base_frame()[1] * settings.wide_zoom]
+			_: continue
+		if not out.is_empty():
+			out.append(["hold", settings.shot_hold])
+		out.append([frame[0], frame[1], 0.0, {"frames": int(sh[1]), "brake": int(sh[2])}])
+	if out.is_empty():
+		shot_finished.emit()
+		return
+	out.append(["hold", settings.shot_hold])
+	_go(out)
+
+
+## Vuelta al encuadre normal con el frenado de B2W2 (CameraMovePreset 1, 8, 16, 0, 8).
+func reset_b2w2() -> void:
+	var b := base_frame()
+	_go([[b[0], b[1], 0.0, {"frames": settings.return_frames, "brake": settings.return_brake}]])
+
+
+## Temblor (BtlvCamera_Shake): `horizontal` o vertical, amplitud en unidades 3D de B2W2, cada paso
+## dura `step_frames` (+ `wait`) fotogramas, y cada vuelta son 4 pasos (0 -> +A -> 0 -> -A -> 0).
+func shake(horizontal: bool, amplitude: float, step_frames: int = 2, wait: int = 0, count: int = 4) -> void:
+	if _shake_tween != null and _shake_tween.is_valid():
+		_shake_tween.kill()
+	if not enabled or not is_inside_tree():
+		return
+	var a := amplitude * settings.shake_px_per_unit
+	var dir := Vector2(a, 0) if horizontal else Vector2(0, a)
+	var step := float(step_frames + wait) / 60.0
+	_shake_tween = create_tween()
+	for i in count:
+		for off in [dir, Vector2.ZERO, -dir, Vector2.ZERO]:
+			_shake_tween.tween_property(self, "shake_offset", off, step)
+	_shake_tween.tween_callback(func() -> void: shake_offset = Vector2.ZERO)
+
+
+## Fotogramas totales y avance con frenado: `brake` pasos de 1/frames y el resto a la mitad.
+static func brake_total(frames: int, brake: int) -> float:
+	if brake <= 0 or brake >= frames:
+		return float(frames)
+	return float(brake + 2 * (frames - brake))
+
+
+static func brake_progress(t: float, frames: int, brake: int) -> float:
+	if brake <= 0 or brake >= frames:
+		return clampf(t / frames, 0.0, 1.0)
+	if t <= brake:
+		return t / frames
+	return clampf(float(brake) / frames + (t - brake) / (2.0 * frames), 0.0, 1.0)
+
+
 ## Duración total de attack() (para quien quiera esperar a la cámara).
 func attack_duration() -> float:
 	var s := settings
@@ -171,9 +270,24 @@ func _go(shots: Array) -> void:
 			_tween.tween_interval(shot[1])
 			continue
 		var target: Vector2 = view.clamp_center(shot[0], shot[1])
+		var z: float = float(shot[1])
+		if shot.size() > 3 and shot[3] is Dictionary:
+			# Transición de B2W2: lineal, con el paso a la mitad tras `brake` fotogramas (60 fps).
+			var n: int = shot[3]["frames"]
+			var br: int = shot[3]["brake"]
+			var total := brake_total(n, br)
+			var st := {}
+			_tween.tween_callback(func() -> void:
+				st["c"] = center
+				st["z"] = zoom)
+			_tween.tween_method(func(t: float) -> void:
+				var k := brake_progress(t, n, br)
+				zoom = lerpf(st["z"], z, k)
+				center = (st["c"] as Vector2).lerp(target, k), 0.0, total, total / 60.0).set_trans(Tween.TRANS_LINEAR)
+			continue
 		var d: float = maxf(0.0, shot[2])
 		_tween.tween_property(self, "center", target, d)
-		_tween.parallel().tween_property(self, "zoom", float(shot[1]), d)
+		_tween.parallel().tween_property(self, "zoom", z, d)
 	_tween.finished.connect(func() -> void: shot_finished.emit())
 
 
@@ -191,4 +305,4 @@ func _set_frame(c: Vector2, z: float) -> void:
 
 func _apply() -> void:
 	if view != null:
-		view.apply_camera(center, zoom)
+		view.apply_camera(center - shake_offset / maxf(zoom, 0.01), zoom)

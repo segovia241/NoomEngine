@@ -4,6 +4,10 @@
 [ext_resource type="Script" path="res://addons/nova_battle/stage/battle_stage_view.gd" id="2_view"]
 [ext_resource type="Resource" path="res://data/battle_stages/field.tres" id="3_stage"]
 [ext_resource type="PackedScene" path="res://scenes/battle/battle_databox.tscn" id="4_databox"]
+[ext_resource type="PackedScene" path="res://scenes/battle/battle_action_button.tscn" id="5_action"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/icon_mega.png" id="6_mega"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/icon_primal_groudon.png" id="7_groudon"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/icon_primal_kyogre.png" id="8_kyogre"]
 [ext_resource type="AudioStream" path="res://audio/sfx/battle/hit_normal.ogg" id="s_hit_normal"]
 [ext_resource type="AudioStream" path="res://audio/sfx/battle/hit_super.ogg" id="s_hit_super"]
 [ext_resource type="AudioStream" path="res://audio/sfx/battle/hit_weak.ogg" id="s_hit_weak"]
@@ -54,6 +58,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
+icon_mega = ExtResource("6_mega")
+icon_primal_groudon = ExtResource("7_groudon")
+icon_primal_kyogre = ExtResource("8_kyogre")
 sound_hit_normal = ExtResource("s_hit_normal")
 sound_hit_super = ExtResource("s_hit_super")
 sound_hit_weak = ExtResource("s_hit_weak")
@@ -182,6 +189,14 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.25, 0.25, 0.25, 1)
 theme_override_font_sizes/font_size = 13
 text = "   HUIR"
+
+[node name="ActionButton" parent="Hud" instance=ExtResource("5_action")]
+unique_name_in_owner = true
+visible = false
+offset_left = 8.0
+offset_top = 198.0
+offset_right = 158.0
+offset_bottom = 256.0
 
 [node name="PartyPanel" type="PanelContainer" parent="Hud"]
 unique_name_in_owner = true

@@ -14,7 +14,7 @@ const SOURCE_ADDON_DIRS: Array[String] = [
 	"res://addons/nova_battle",
 	"res://addons/nova_rpg",
 ]
-const ADDON_EXTENSIONS: Array = ["gd", "uid", "json"]
+const ADDON_EXTENSIONS: Array = ["gd", "uid", "json", "gdshader"]
 
 ## Archivos base del proyecto (escena principal, gráficos, audio...), a la raíz de cada
 ## proyecto nuevo. La carpeta lleva .gdignore para que Nova no importe esos recursos; se

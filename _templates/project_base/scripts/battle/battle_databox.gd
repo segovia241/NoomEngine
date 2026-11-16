@@ -43,6 +43,8 @@ func setup(info: Dictionary) -> void:
 	if info.is_empty():
 		return
 	_name.text = name_format % [info.get("name", "?"), int(info.get("level", 1)), info.get("status", "")]
+	set_mechanic_icon(info.get("icon", null))
+	set_tera(info.get("tera", ""))
 	_draw_hp(float(info.get("hp", 0)))
 
 
@@ -70,6 +72,20 @@ func animate_hp(hp: float, max_hp: float = -1.0) -> Tween:
 	_tween = create_tween()
 	_tween.tween_method(_draw_hp, shown_hp, hp, t)
 	return _tween
+
+
+## Icono de mecánica junto al nombre (Mega, Primigenia...); null lo quita.
+func set_mechanic_icon(tex: Texture2D) -> void:
+	var icon: TextureRect = %MechanicIcon
+	icon.texture = tex
+	icon.visible = tex != null
+
+
+## Tipo Tera junto al nombre ("" lo quita).
+func set_tera(type_name: String) -> void:
+	var l: Label = %TeraLabel
+	l.text = "TERA %s" % type_name.to_upper()
+	l.visible = not type_name.is_empty()
 
 
 ## Se desvanece (al debilitarse). Devuelve el Tween.

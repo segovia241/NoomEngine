@@ -28,6 +28,19 @@ extends Resource
 ## Acercamiento inicial de la presentación (sobre el rival).
 @export var intro_zoom := 1.6
 
+@export_group("B2W2")
+## Encuadres de B2W2 (btlv_effvm.c, presets SINGLE_ENEMY/SINGLE_PLAYER): al enfocar al rival la
+## cámara avanza y lo ve ×1,5; al enfocar al lado del jugador retrocede un poco (×0,91).
+@export var foe_zoom := 1.5
+@export var player_zoom := 0.91
+## Píxeles por unidad 3D de B2W2, para la amplitud de los temblores (CameraShake).
+@export var shake_px_per_unit := 41.0
+## Vuelta al encuadre normal al acabar un movimiento (CameraMovePreset 1, 8, 16, 0, 8).
+@export var return_frames := 16
+@export var return_brake := 8
+## Pausa en cada encuadre de un movimiento (donde B2W2 reproduce la animación del ataque).
+@export var shot_hold := 0.25
+
 @export_group("Tiempos (segundos)")
 ## Duración de cada transición de encuadre.
 @export var move_duration := 0.35

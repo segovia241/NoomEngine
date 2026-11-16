@@ -1,0 +1,103 @@
+# Mecánicas especiales del combate
+
+Megaevolución, Regresión Primigenia, Ultraexplosión, Movimientos Z, Dinamax/Gigamax y
+Teracristalización: en qué juegos existen, cómo las decide el simulador y cómo se usan en la
+escena de combate de la plantilla (`scenes/battle/battle_scene.tscn`).
+
+## Cuándo están disponibles
+
+| Mecánica | Juegos (generación) | Qué hace falta | Veces por combate | Cómo se activa |
+|---|---|---|---|---|
+| **Megaevolución** | X/Y, ROZA (Gen 6), Sol/Luna, USUL (Gen 7), Let's Go | Megapiedra equipada + Mega Aro (objeto clave) | Una por entrenador | Botón al elegir movimiento |
+| **Mega-Rayquaza** | ROZA, Gen 7 | Conocer **Ascenso Draco**; no necesita Megapiedra. En Gen 7 no puede si lleva un Cristal Z | Comparte el límite de Mega | Botón |
+| **Regresión Primigenia** | ROZA, Gen 7 | Kyogre con **Prisma Azul** o Groudon con **Prisma Rojo** | Automática | Al salir al campo, sin botón |
+| **Movimientos Z** | Sol/Luna, USUL (Gen 7) | Cristal Z equipado + Pulsera Z; un movimiento del tipo del cristal (o el exclusivo de la especie) | Uno por entrenador | Botón: los movimientos pasan a su versión Z |
+| **Ultraexplosión** | USUL (Gen 7) | Necrozma Melena Crepuscular / Alas del Alba con **Ultranecrozium Z** | Una | Botón (como la Mega) |
+| **Dinamax** | Espada/Escudo (Gen 8), solo en puntos de poder (estadios, Incursiones) | Maximuñequera | Uno por entrenador, 3 turnos | Botón: los movimientos pasan a Movimientos Max |
+| **Gigamax** | Espada/Escudo | Dinamax de un Pokémon con factor Gigamax | Igual que Dinamax | Igual que Dinamax (forma `-Gmax`) |
+| **Teracristalización** | Escarlata/Púrpura (Gen 9) | Teraorbe cargado | Una por entrenador | Botón |
+
+Las mecánicas no se mezclan entre generaciones. Gen 8 no tiene Megas ni Movimientos Z, y Gen 9
+no tiene Dinamax. Lo decide el **formato** de Showdown del combate (`BattleScene.battle_format`):
+
+| Formato | Mecánicas |
+|---|---|
+| `gen6…` | Mega, Primigenia |
+| `gen7…` | Mega, Primigenia, Z, Ultraexplosión |
+| `gen8…` | Dinamax/Gigamax |
+| `gen9…` (el de la plantilla) | Teracristalización |
+
+Dentro del formato, el simulador (port nativo de Showdown) decide en cada turno qué puede usar el
+Pokémon activo. Lo comunica en la petición del jugador con estos campos: `canMegaEvo`,
+`canMegaEvoX`/`canMegaEvoY`, `canUltraBurst`, `canZMove` (un movimiento Z o `null` por
+movimiento), `canDynamax` (más `maxMoves`) y `canTerastallize`. Luego aplica la mecánica con la
+elección `move N mega|megax|megay|ultra|zmove|dynamax|terastallize`.
+
+## El botón de acción
+
+En el menú de movimientos, si el Pokémon puede usar alguna mecánica este turno, aparece
+`%ActionButton` (`scenes/battle/battle_action_button.tscn`):
+- **Activar:** **Select** o un clic. Si hay varias (Mega X y Mega Y, por ejemplo), cada pulsación
+  pasa a la siguiente y luego a ninguna.
+- **Movimientos:** con Z o Dinamax activos, el menú enseña los Movimientos Z o Max.
+- **Usar:** el movimiento elegido lleva la mecánica.
+
+**Imagen por defecto:** el botón **ACCIÓN** de Essentials (`Graphics/UI/Battle/cursor_mega.png`,
+copiado a `graphics/ui/battle/action_button.png`), con el estado apagado arriba y el activo
+abajo. Se personaliza desde el inspector del botón:
+- `textures`: imagen propia por mecánica.
+- `tints`: tinte de la imagen por defecto.
+- `names`: texto de la etiqueta.
+
+La escena es sustituible por cualquier otra con `setup(kind, active)` y la señal `pressed`.
+
+### Reglas y callbacks (en `BattleScene`)
+- **Exports:** `allow_mega`, `allow_ultra_burst`, `allow_zmove`, `allow_dynamax`, `allow_tera`.
+- **Objeto clave:** `require_key_items` exige el objeto de `key_items` (`megaring`, `zring`,
+  `dynamaxband`, `teraorb`) en la mochila. Solo cuenta si ese objeto existe en `data/items`; de
+  momento, en la base solo existe el Mega Aro.
+- **`mechanic_filter: Callable`:** `func(kind: String, request: Dictionary) -> bool`, para reglas
+  propias. Por ejemplo, permitir el Dinamax solo en estadios:
+  `battle.mechanic_filter = func(k, rq): return k != "dynamax" or en_estadio`.
+- **Señales:**
+  - `mechanic_available(kinds)`: al abrir el menú de movimientos.
+  - `mechanic_toggled(kind, active)`.
+  - `mechanic_triggered(kind, side, slot, info)`: cuando ocurre en el combate, de cualquier lado,
+    con `kind` = `mega`, `primal`, `ultra`, `zmove`, `dynamax` o `tera`.
+
+### Qué se ve
+| Mecánica | Animación | Cuadro de PS | Mensaje |
+|---|---|---|---|
+| Mega | `mega_evolution` de Essentials, y después aparece la nueva forma | Icono Mega (`icon_mega.png`) | «¡X reacciona a la Megapiedra!» / «¡X ha megaevolucionado!» |
+| Primigenia | `primal_kyogre` / `primal_groudon` | Icono Primigenio (`icon_primal_*.png`) | «¡Regresión Primigenia de X!…» |
+| Ultraexplosión | `ultra_burst` | — | «¡Una luz deslumbrante emana de X!…» |
+| Movimiento Z | `zpower` | — | «¡X se rodea de su poder Z!» |
+| Dinamax/Gigamax | Hecha aquí: crece ×1,6 desde su base con destello rojo (`BattleStageView.set_dynamax`, `dynamax_scale`/`dynamax_tint`) | — | «¡X se ha dinamizado!» / «…gigamaxizado!», y al acabar «…ha vuelto a su tamaño normal!» |
+| Teracristalización | `rainbow_t` (destello arcoíris de Essentials) | «TERA <TIPO>» | «¡X se ha teracristalizado en tipo …!» |
+
+Showdown escribe el cambio de forma (`detailschange`) antes de la línea de la mecánica. La escena
+lo guarda y pone el sprite nuevo **después** de la animación.
+
+### Sprites de Essentials que se pueden usar
+- **Copiados a la plantilla:** el botón ACCIÓN, el icono Mega y los iconos Primigenios.
+- **Animaciones** (con sus hojas y sonidos): Mega (dos variantes), Primigenia de Kyogre y de
+  Groudon, Ultraexplosión, Poder Z y PulseEvolution.
+- **Otros sprites que trae Essentials:** formas Mega y Gigamax de los Pokémon
+  (`Graphics/Pokemon/Front/<ESPECIE>_<forma>.png`, por ejemplo `CHARIZARD_1`, `PIKACHU_gmax`),
+  para copiarlos cuando se importen todos los sprites. Sin sprite propio se usa el de la especie
+  base.
+- **Lo que no tiene:** botón ni icono de Movimiento Z, Dinamax ni Teracristalización, ni
+  animaciones de Dinamax ni de Teracristalización. Para estas usamos el botón ACCIÓN con tinte y
+  las animaciones de la tabla.
+
+### Probarlo
+`tests/test_battle_fx.gd` monta cuatro combates, uno por mecánica:
+- `gen7randombattle`: Charizard con Charizardita X y Pikachu con Electrostal Z (Gigavoltio
+  Destructor).
+- `gen8randombattle`: Lucario con Dinamax.
+- `gen9randombattle`: Garchomp con Teracristal Fuego.
+
+En cada uno comprueba el botón, la elección, la señal y lo que se ve.
+
+`PartyPokemon` tiene `tera_type` y `gigantamax` para el equipo del jugador. El objeto equipado
+pasa al combate aunque no esté en la mochila base (cristales Z): se usa el del Dex de combate.

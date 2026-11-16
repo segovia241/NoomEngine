@@ -171,9 +171,9 @@ func _ready() -> void:
 
 	# Clases idénticas: cada addon y cada .tres del Dex de Nova está en el proyecto byte a
 	# byte (mismos .gd y .gd.uid), sin archivos de más.
-	var sources := {"res://addons/nova_battle": ["addons/nova_battle", ["gd", "uid", "json"]],
-		"res://addons/NovaTest": ["addons/NovaTest", ["gd", "uid", "json"]],
-		"res://addons/nova_rpg": ["addons/nova_rpg", ["gd", "uid", "json"]],
+	var sources := {"res://addons/nova_battle": ["addons/nova_battle", ["gd", "uid", "json", "gdshader"]],
+		"res://addons/NovaTest": ["addons/NovaTest", ["gd", "uid", "json", "gdshader"]],
+		"res://addons/nova_rpg": ["addons/nova_rpg", ["gd", "uid", "json", "gdshader"]],
 		"res://data/dex": ["data/dex", ["tres", "res"]]}
 	for src in sources:
 		var want: Dictionary = {}

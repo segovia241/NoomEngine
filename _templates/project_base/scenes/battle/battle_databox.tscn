@@ -43,12 +43,33 @@ script = ExtResource("1_script")
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="NameLabel" type="Label" parent="Rows"]
+[node name="Top" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="NameLabel" type="Label" parent="Rows/Top"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
 theme_override_font_sizes/font_size = 13
 text = "Pokémon  Nv.50"
+
+[node name="TeraLabel" type="Label" parent="Rows/Top"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.45, 0.6, 1)
+theme_override_font_sizes/font_size = 10
+text = "TERA"
+
+[node name="MechanicIcon" type="TextureRect" parent="Rows/Top"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="HpBar" type="ProgressBar" parent="Rows"]
 unique_name_in_owner = true
