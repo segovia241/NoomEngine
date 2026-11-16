@@ -304,12 +304,14 @@ func set_battler(index: int, species: String, display_name: String = "", texture
 	_ensure_nodes()
 	_clear_editor_preview()
 	clear_battler(index)
+	_free_leftovers(index)
 	var back := index % 2 == 0
 	if texture == null and not species.is_empty():
 		texture = species_texture(species, back)
 	var root := Node2D.new()
 	root.name = "Battler%d" % index
 	root.set_meta("species", species)
+	root.set_meta("slot", index)
 	world.add_child(root)
 	var spr := Sprite2D.new()
 	spr.name = "Sprite"
@@ -323,6 +325,23 @@ func set_battler(index: int, species: String, display_name: String = "", texture
 		_add_placeholder(root, display_name if not display_name.is_empty() else species, back)
 	_battlers[index] = root
 	_layout_battlers()
+
+
+## Borra ya cualquier resto de un Pokémon anterior en el puesto (uno que se estaba debilitando o
+## retirando), para que no vuelva a verse al salir el nuevo.
+func _free_leftovers(index: int) -> void:
+	if world == null:
+		return
+	for c in world.get_children():
+		if c.has_meta("slot") and int(c.get_meta("slot")) == index and c != _battlers.get(index):
+			c.visible = false
+			c.queue_free()
+
+
+## ¿El nodo es el Pokémon que está ahora en el campo (no uno debilitado o retirado)?
+func is_current_battler(node: Node) -> bool:
+	return node != null and is_instance_valid(node) and not node.has_meta("fainted") \
+		and _battlers.values().has(node)
 
 
 func clear_battler(index: int) -> void:
@@ -401,13 +420,15 @@ func lunge(index: int, toward: int = -1, distance := 14.0, duration := 0.16) -> 
 ## HIT_TINT_PHYSICAL, HIT_TINT_SPECIAL o blanco para solo parpadear. Devuelve el Tween.
 func hit(index: int, tint: Color = Color.WHITE, blinks := 3, blink_time := 0.2) -> Tween:
 	var b: Node2D = _battlers.get(index)
-	if b == null or not is_inside_tree():
+	if b == null or not is_inside_tree() or b.has_meta("fainted"):
 		return null
 	var tw := create_tween()
 	for i in blinks:
-		tw.tween_callback(func() -> void: b.modulate = Color(tint.r, tint.g, tint.b, 0.35))
+		tw.tween_callback(func() -> void:
+			if is_current_battler(b): b.modulate = Color(tint.r, tint.g, tint.b, 0.35))
 		tw.tween_interval(blink_time * 0.5)
-		tw.tween_callback(func() -> void: b.modulate = Color.WHITE)
+		tw.tween_callback(func() -> void:
+			if is_current_battler(b): b.modulate = Color.WHITE)
 		tw.tween_interval(blink_time * 0.5)
 	return tw
 
@@ -419,6 +440,8 @@ func faint(index: int) -> Tween:
 	if b == null:
 		return null
 	_battlers.erase(index)
+	# Marcado: el parpadeo, las animaciones y la embestida ya no lo tocan.
+	b.set_meta("fainted", true)
 	if not is_inside_tree():
 		b.queue_free()
 		return null

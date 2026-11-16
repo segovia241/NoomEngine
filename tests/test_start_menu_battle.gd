@@ -54,7 +54,14 @@ func _physics_process(_d: float) -> void:
 			if mode == 4 or mode == 3:
 				var entries: Array = scene._current_entries()
 				if entries[scene.cursor].get("disabled", false):
-					_tap("nova_down", t % 2 == 0)
+					if mode == 4:
+						_tap("nova_down", t % 2 == 0)
+					else:
+						# Movimientos en cuadrícula: al siguiente que se pueda usar.
+						for i in entries.size():
+							if not entries[i].get("disabled", false):
+								scene.cursor = i
+								break
 					return
 			_tap("nova_a", t % 2 == 0)
 			if mode == 5 and not log.has("end"):

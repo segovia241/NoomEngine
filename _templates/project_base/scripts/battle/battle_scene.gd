@@ -21,7 +21,8 @@ extends Control
 ## Todo lo visual son nodos de la escena (scenes/battle/battle_scene.tscn), editables con el
 ## editor de Godot: se mueven, se cambian sus estilos y textos sin tocar código.
 ##   Stage/World/PlayerSpot y FoeSpot   dónde van el suelo y el Pokémon de cada lado
-##   %FoeDataBox, %PlayerDataBox        cuadros de PS (scenes/battle/battle_databox.tscn)
+##   %FoeHud, %PlayerHud                cuadros de PS con los gráficos de B2W2
+##                                      (scenes/battle/battle_hud_foe.tscn y battle_hud_player.tscn)
 ##   %BottomBar                         franja de abajo
 ##   %MessageBox/%MessageLabel          caja de mensajes
 ##   %CommandPanel/%CommandItems        acciones y movimientos
@@ -107,6 +108,12 @@ enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END, BAG }
 @export var play_cries := true
 
 @export_group("Menús")
+## Botón del menú de acciones y movimientos (cuadrícula de 2×2): escena con setup(info).
+@export var command_button_scene: PackedScene
+## Icono de cada acción del menú principal.
+@export var command_icons: Dictionary = {}
+## Insignias de tipo (types_ico.png) para los movimientos, en el orden de BattleHud.type_order.
+@export var type_icons: Texture2D
 @export var menu_font_size := 13
 @export var menu_text_color := Color(0.25, 0.25, 0.25)
 @export var menu_disabled_color := Color(0.65, 0.65, 0.65)
@@ -144,7 +151,7 @@ var active := {"p1": {}, "p2": {}}   # nombre, nivel, hp, max, estado
 
 @onready var view: BattleStageView = $Stage
 @onready var _msg_label: Label = %MessageLabel
-@onready var _panels := {"p1": %PlayerDataBox, "p2": %FoeDataBox}
+@onready var _panels := {"p1": %PlayerHud, "p2": %FoeHud}
 var _menu_panel: Control
 var _menu_box: Container
 var _prev_keys: int = 0
@@ -207,7 +214,27 @@ func _refresh_panel(side: String) -> void:
 		_panels[side].setup({})
 		return
 	_panels[side].setup({"name": a["name"], "level": a["level"], "hp": a["hp"], "max": a["max"],
-		"status": STATUS_NAMES.get(a.get("status", ""), "")})
+		"status": a.get("status", ""), "gender": a.get("gender", ""), "exp": _exp_ratio(side),
+		"icon": a.get("icon", null), "tera": a.get("tera", ""), "types": a.get("types", [])})
+
+
+## Tipos de una especie del registro ("Charizard-Mega-X") en inglés, como los da el Dex.
+static func species_types(species: String) -> Array:
+	var sp := BattleDex.get_species(BattleStageView.sprite_id(species))
+	return Array(sp.get_type_names()) if sp != null else []
+
+
+## Barra de experiencia del Pokémon del jugador (si es de la partida): 0..1 dentro de su nivel.
+func _exp_ratio(side: String) -> float:
+	if side != "p1" or bridge == null:
+		return 0.0
+	var name: String = active[side].get("name", "")
+	for p in PlayerData.current.party:
+		if p.display_name() == name:
+			var lo := float(p.level * p.level * p.level)
+			var hi := float((p.level + 1) * (p.level + 1) * (p.level + 1))
+			return clampf((float(p.experience) - lo) / maxf(1.0, hi - lo), 0.0, 1.0)
+	return 0.0
 
 
 func _say(text: String) -> void:
@@ -215,23 +242,46 @@ func _say(text: String) -> void:
 
 
 func _show_menu(entries: Array) -> void:
-	# Acciones y movimientos en %CommandPanel; el equipo, en %PartyPanel.
-	var panel: Control = %PartyPanel if mode == Mode.PARTY else %CommandPanel
+	# Acciones y movimientos: botones en la cuadrícula %CommandItems; el equipo, lista en %PartyPanel.
+	var party := mode == Mode.PARTY
+	var panel: Control = %PartyPanel if party else %CommandPanel
 	if panel != _menu_panel:
 		_menu_panel.visible = false
 	_menu_panel = panel
-	_menu_box = %PartyItems if mode == Mode.PARTY else %CommandItems
+	_menu_box = %PartyItems if party else %CommandItems
 	for c in _menu_box.get_children():
 		_menu_box.remove_child(c)
 		c.queue_free()
 	for i in entries.size():
 		var e: Dictionary = entries[i]
-		var l := Label.new()
-		l.add_theme_font_size_override("font_size", menu_font_size)
-		l.add_theme_color_override("font_color", menu_disabled_color if e.get("disabled", false) else menu_text_color)
-		l.text = (cursor_mark if i == cursor else cursor_blank) + String(e["text"])
-		_menu_box.add_child(l)
+		if party or command_button_scene == null:
+			var l := Label.new()
+			l.add_theme_font_size_override("font_size", menu_font_size)
+			l.add_theme_color_override("font_color", menu_disabled_color if e.get("disabled", false) else menu_text_color)
+			l.text = (cursor_mark if i == cursor else cursor_blank) + String(e["text"])
+			_menu_box.add_child(l)
+			continue
+		var b: Node = command_button_scene.instantiate()
+		_menu_box.add_child(b)
+		var info := e.duplicate()
+		info["selected"] = i == cursor
+		if not info.has("icon"):
+			info["icon"] = command_icons.get(String(e["text"]), null)
+		b.setup(info)
 	_menu_panel.visible = true
+
+
+## Insignia de tipo de un movimiento ("Fire") para su botón.
+func _type_icon(type_name: String) -> Texture2D:
+	if type_icons == null:
+		return null
+	var idx := (%PlayerHud as BattleHud).type_order.find(type_name)
+	if idx < 0:
+		return null
+	var at := AtlasTexture.new()
+	at.atlas = type_icons
+	at.region = Rect2(0, idx * 13, 32, 13)
+	return at
 
 
 # ---------------------------------------------------------------------------
@@ -428,7 +478,7 @@ func _animate_hp(side: String, hp_text: String) -> Tween:
 	active[side]["max"] = hp[1]
 	if hp[2] != "fnt" and hp[2] != active[side].get("status", ""):
 		active[side]["status"] = hp[2]
-		_panels[side].set_status(STATUS_NAMES.get(hp[2], ""))
+		_panels[side].set_status(hp[2])
 	return _panels[side].animate_hp(float(hp[0]), float(hp[1]))
 
 
@@ -455,7 +505,10 @@ func _parse_line(line: String) -> void:
 			var species := details[0]
 			var slot := _slot_of(p[2])
 			var level := 100
+			var gender := ""
 			for d in details:
+				if d == "M" or d == "F":
+					gender = d
 				if d.begins_with("L"):
 					level = int(d.substr(1))
 			var hp := _parse_hp(p[4], side, name)
@@ -470,7 +523,8 @@ func _parse_line(line: String) -> void:
 					_panels[side].hide_box()
 					await _wait_tween(tw)
 				_species[slot] = species
-				active[side] = {"name": name, "level": level, "hp": hp[0], "max": hp[1], "status": hp[2]}
+				active[side] = {"name": name, "level": level, "hp": hp[0], "max": hp[1], "status": hp[2], "gender": gender,
+					"types": species_types(species)}
 				view.set_battler(slot, species, name)
 				_refresh_panel(side)
 				_cry(slot))
@@ -587,7 +641,7 @@ func _parse_line(line: String) -> void:
 			_event("¡%s %s!" % [_who(p[2]), STATUS_TEXT.get(st, st)], func() -> void:
 				if not active[side].is_empty():
 					active[side]["status"] = st
-					_panels[side].set_status(STATUS_NAMES.get(st, "")))
+					_panels[side].set_status(st))
 		"-curestatus":
 			var side := _side_of(p[2])
 			_anim(func() -> void:
@@ -607,7 +661,9 @@ func _parse_line(line: String) -> void:
 			_common("rainbow_t", slot)
 			_anim(func() -> void:
 				active[side]["tera"] = tera_type
+				active[side]["types"] = [tera_type]
 				_panels[side].set_tera(ItemEffects.TYPE_NAMES.get(tera_type, tera_type))
+				_panels[side].set_types([tera_type])
 				mechanic_triggered.emit("tera", side, slot, {"name": _name_of(p[2]), "type": tera_type}))
 			_msg("¡%s se ha teracristalizado en tipo %s!" % [_who(p[2]), ItemEffects.TYPE_NAMES.get(tera_type, tera_type)])
 		"-mega":
@@ -661,6 +717,10 @@ func _parse_line(line: String) -> void:
 			var name := _name_of(p[2])
 			var swap := func() -> void:
 				_species[slot] = new_species
+				var sd := "p1" if slot % 2 == 0 else "p2"
+				if not active[sd].is_empty() and active[sd].get("tera", "") == "":
+					active[sd]["types"] = species_types(new_species)
+					_panels[sd].set_types(active[sd]["types"])
 				var gmax := new_species.ends_with("-Gmax")
 				view.set_battler(slot, new_species, name)
 				if gmax or bool(view.get_meta("dynamax_%d" % slot, false)):
@@ -844,7 +904,10 @@ func _move_entries() -> Array:
 	for i in moves.size():
 		var d: Dictionary = moves[i]
 		var pp := "PP %s/%s" % [d.get("pp", "-"), d.get("maxpp", "-")] if d.has("pp") else ""
-		var mname := ItemEffects.move_name(String(d.get("id", BattleStageView.sprite_id(String(d.get("move", "?"))))))
+		var mid := String(d.get("id", BattleStageView.sprite_id(String(d.get("move", "?")))))
+		var mname := ItemEffects.move_name(mid)
+		var mdata := BattleDex.get_move(mid)
+		var mtype: String = mdata.get_type_name() if mdata != null else ""
 		var disabled := bool(d.get("disabled", false))
 		if kind == "zmove":
 			# canZMove: un movimiento Z por movimiento (null si ese no tiene).
@@ -856,7 +919,7 @@ func _move_entries() -> Array:
 			var mx: Array = act.get("maxMoves", {}).get("maxMoves", [])
 			if i < mx.size():
 				mname = ItemEffects.move_name(String(mx[i].get("move", "")))
-		out.append({"text": "%s  %s" % [mname, pp], "disabled": disabled})
+		out.append({"text": mname, "detail": pp, "disabled": disabled, "icon": _type_icon(mtype)})
 	return out
 
 
@@ -954,7 +1017,18 @@ func _update_menu(keys: int) -> void:
 	var entries := _current_entries()
 	if entries.is_empty():
 		return
-	if keys & RpgInput.UP:
+	var grid := mode != Mode.PARTY and command_button_scene != null
+	if grid and keys & (RpgInput.UP | RpgInput.DOWN | RpgInput.LEFT | RpgInput.RIGHT):
+		# Cuadrícula de 2×2: arriba/abajo cambian de fila, izquierda/derecha de columna.
+		var c := cursor
+		if keys & RpgInput.UP and c >= 2: c -= 2
+		elif keys & RpgInput.DOWN and c + 2 < entries.size(): c += 2
+		elif keys & RpgInput.LEFT and c % 2 == 1: c -= 1
+		elif keys & RpgInput.RIGHT and c % 2 == 0 and c + 1 < entries.size(): c += 1
+		if c != cursor:
+			cursor = c
+			_show_menu(entries)
+	elif keys & RpgInput.UP:
 		cursor = (cursor - 1 + entries.size()) % entries.size()
 		_show_menu(entries)
 	elif keys & RpgInput.DOWN:

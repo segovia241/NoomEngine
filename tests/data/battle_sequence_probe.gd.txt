@@ -21,7 +21,7 @@ func _ready() -> void:
 	check(battle.sound_hit_normal != null and battle.sound_faint != null, "sonidos de combate asignados en la escena")
 	var log := []            # [frame, evento]
 	var last_text := ""
-	var boxes: Array = [battle.get_node("%PlayerDataBox"), battle.get_node("%FoeDataBox")]
+	var boxes: Array = [battle.get_node("%PlayerHud"), battle.get_node("%FoeHud")]
 	var last_hp := [-1.0, -1.0]
 	var drain_frames := [0, 0]
 	var frame := 0

@@ -58,8 +58,53 @@ func _ready() -> void:
 	await mech("gen9randombattle", "garchomp", &"", ["earthquake"], "Fire", "tera", "tera")
 	await mech("gen7randombattle", "pikachu", &"electriumz", ["thunderbolt"], "", "zmove", "zmove")
 	await mech("gen8randombattle", "lucario", &"", ["aurasphere"], "", "dynamax", "dynamax")
+	await faint_switch()
 	print("PROBE ", "OK" if fails.is_empty() else "FAIL " + str(fails))
 	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+## Se debilita el Pokémon del jugador y sale otro: en el puesto solo se ve el nuevo.
+func faint_switch() -> void:
+	PlayerData.new_game()
+	for sp in ["pikachu", "bulbasaur", "charizard"]:
+		PlayerData.current.add_to_party(PartyPokemon.create(sp, 6))
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_seed = "5,6,7,8"
+	add_child(battle)
+	var switches := 0
+	var bad := []
+	var last := ""
+	var t := 0
+	while t < 60 * 240 and battle.mode != 5 and switches < 2:
+		await frames(1)
+		t += 1
+		var txt: String = battle.get_node("%MessageLabel").text
+		if txt.begins_with("¡Adelante") and txt != last:
+			last = txt
+			await get_tree().create_timer(0.3).timeout
+			var shown: Array = battle.view.world.get_children().filter(func(c): return c.has_meta("slot") and int(c.get_meta("slot")) == 0 and c.visible and c.modulate.a > 0.1 and not c.is_queued_for_deletion())
+			var want := txt.trim_prefix("¡Adelante, ").trim_suffix("!")
+			if shown.size() != 1 or String(shown[0].get_meta("species")) != want:
+				bad.append([want, shown.map(func(c): return c.get_meta("species"))])
+			if battle.active["p1"].get("name", "") != want:
+				bad.append(["active", battle.active["p1"].get("name", "")])
+			if txt != "¡Adelante, Pikachu!":
+				switches += 1
+		if battle.mode == 4 and battle.forced_switch:
+			var e: Array = battle._party_entries()
+			for i in e.size():
+				if not e[i]["disabled"]:
+					battle.cursor = i
+					break
+			battle._update_menu(RpgInput.A)
+		elif battle.mode == 2:
+			battle._open_moves()
+			battle.cursor = 0
+			battle._update_menu(RpgInput.A)
+	check(switches >= 1, "se debilita y sale otro (%d cambios)" % switches)
+	check(bad.is_empty(), "tras debilitarse, en el puesto solo se ve el nuevo Pokémon (%s)" % [bad])
+	battle.queue_free()
+	await frames(3)
 
 
 func mech(format: String, species: String, item: StringName, moves: Array, tera: String, kind: String, event: String) -> void:
@@ -109,10 +154,10 @@ func mech(format: String, species: String, item: StringName, moves: Array, tera:
 	await frames(30)
 	match event:
 		"mega":
-			check(battle.get_node("%PlayerDataBox/Rows/Top/MechanicIcon").visible, "icono Mega en el cuadro de PS")
+			check(battle.get_node("%PlayerHud/MechanicIcon").visible, "icono Mega en el cuadro de PS")
 			check(String(battle._species.get(0, "")).contains("Mega"), "sprite de la forma Mega (%s)" % battle._species.get(0, ""))
 		"tera":
-			check(battle.get_node("%PlayerDataBox/Rows/Top/TeraLabel").visible, "TERA en el cuadro de PS")
+			check(battle.get_node("%PlayerHud/TeraLabel").visible, "TERA en el cuadro de PS")
 		"dynamax":
 			var b: Node2D = battle.view.get_battler(0)
 			check(b != null and b.scale.x > 1.3, "Pokémon dinamizado más grande (%s)" % (b.scale if b else "-"))

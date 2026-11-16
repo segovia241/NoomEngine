@@ -1,0 +1,266 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battle_hud.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://fonts/power_clear.ttf" id="2_font"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/hud/hp_fill_green.png" id="g"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/types_ico.png" id="types"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/hud/hp_fill_yellow.png" id="y"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/hud/hp_fill_red.png" id="r"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/hud/hp_empty.png" id="e"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/hud/hp_bar.png" id="bar"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/hud/digits.png" id="dig"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/hud/gender_male.png" id="gm"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/hud/gender_female.png" id="gf"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/hud/status_par.png" id="s_par"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/hud/status_frz.png" id="s_frz"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/hud/status_slp.png" id="s_slp"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/hud/status_psn.png" id="s_psn"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/hud/status_brn.png" id="s_brn"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/hud/status_fnt.png" id="s_fnt"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/hud/frame_player.png" id="frame"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/hud/hp_numbers.png" id="nums"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/hud/exp_bar.png" id="expbar"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/hud/exp_fill.png" id="expfill"]
+
+[node name="PlayerHud" type="Control"]
+custom_minimum_size = Vector2(128, 37)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 37.0
+mouse_filter = 2
+script = ExtResource("1_script")
+type_icons = ExtResource("types")
+fill_green = ExtResource("g")
+fill_yellow = ExtResource("y")
+fill_red = ExtResource("r")
+digits_texture = ExtResource("dig")
+gender_male = ExtResource("gm")
+gender_female = ExtResource("gf")
+status_icons = {
+"brn": ExtResource("s_brn"),
+"fnt": ExtResource("s_fnt"),
+"frz": ExtResource("s_frz"),
+"par": ExtResource("s_par"),
+"psn": ExtResource("s_psn"),
+"slp": ExtResource("s_slp")
+}
+
+[node name="Frame" type="TextureRect" parent="."]
+
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 128.0
+offset_bottom = 32.0
+texture = ExtResource("frame")
+
+[node name="MechanicIcon" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+expand_mode = 1
+stretch_mode = 5
+offset_left = 2.0
+offset_top = 0.0
+offset_right = 14.0
+offset_bottom = 12.0
+
+[node name="NameLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 1.0
+offset_right = 80.0
+offset_bottom = 17.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.25, 0.25, 0.3, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 13
+text = "Pikachu"
+clip_text = true
+
+[node name="GenderIcon" type="TextureRect" parent="."]
+unique_name_in_owner = true
+
+layout_mode = 0
+offset_left = 60.0
+offset_top = 0.0
+offset_right = 68.0
+offset_bottom = 16.0
+texture = ExtResource("gf")
+
+[node name="LevelLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 88.0
+offset_top = 1.0
+offset_right = 112.0
+offset_bottom = 17.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.25, 0.25, 0.3, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 13
+text = "50"
+clip_text = true
+
+[node name="TeraLabel" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 16.0
+offset_top = -14.0
+offset_right = 96.0
+offset_bottom = 2.0
+theme_override_colors/font_color = Color(0.55, 0.95, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.25, 0.25, 0.3, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 13
+text = "TERA"
+clip_text = true
+
+[node name="StatusIcon" type="TextureRect" parent="."]
+unique_name_in_owner = true
+
+layout_mode = 0
+offset_left = 18.0
+offset_top = 16.0
+offset_right = 50.0
+offset_bottom = 24.0
+texture = ExtResource("s_par")
+
+[node name="HpBar" type="TextureRect" parent="."]
+
+layout_mode = 0
+offset_left = 48.0
+offset_top = 15.0
+offset_right = 112.0
+offset_bottom = 23.0
+texture = ExtResource("bar")
+
+[node name="HpFill" type="TextureProgressBar" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 15.0
+offset_right = 104.0
+offset_bottom = 23.0
+max_value = 1.0
+step = 0.0
+value = 0.6
+texture_under = ExtResource("e")
+texture_progress = ExtResource("g")
+
+[node name="HpNumbers" type="TextureRect" parent="."]
+
+layout_mode = 0
+offset_left = 56.0
+offset_top = 21.0
+offset_right = 112.0
+offset_bottom = 29.0
+texture = ExtResource("nums")
+
+[node name="HpDigits" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 56.0
+offset_top = 21.0
+offset_right = 112.0
+offset_bottom = 29.0
+
+[node name="Digit0" type="TextureRect" parent="HpDigits"]
+
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Digit1" type="TextureRect" parent="HpDigits"]
+
+layout_mode = 0
+offset_left = 8.0
+offset_top = 0.0
+offset_right = 16.0
+offset_bottom = 8.0
+
+[node name="Digit2" type="TextureRect" parent="HpDigits"]
+
+layout_mode = 0
+offset_left = 16.0
+offset_top = 0.0
+offset_right = 24.0
+offset_bottom = 8.0
+
+[node name="Digit3" type="TextureRect" parent="HpDigits"]
+
+layout_mode = 0
+offset_left = 32.0
+offset_top = 0.0
+offset_right = 40.0
+offset_bottom = 8.0
+
+[node name="Digit4" type="TextureRect" parent="HpDigits"]
+
+layout_mode = 0
+offset_left = 40.0
+offset_top = 0.0
+offset_right = 48.0
+offset_bottom = 8.0
+
+[node name="Digit5" type="TextureRect" parent="HpDigits"]
+
+layout_mode = 0
+offset_left = 48.0
+offset_top = 0.0
+offset_right = 56.0
+offset_bottom = 8.0
+
+[node name="ExpBar" type="TextureRect" parent="."]
+
+layout_mode = 0
+offset_left = 24.0
+offset_top = 29.0
+offset_right = 120.0
+offset_bottom = 37.0
+texture = ExtResource("expbar")
+
+[node name="ExpFill" type="TextureProgressBar" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 32.0
+offset_top = 29.0
+offset_right = 112.0
+offset_bottom = 37.0
+max_value = 1.0
+step = 0.0
+value = 0.4
+texture_progress = ExtResource("expfill")
+
+[node name="TypeIcons" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 74.0
+offset_top = -12.0
+offset_right = 128.0
+offset_bottom = -1.0
+theme_override_constants/separation = 2
+
+[node name="Type1" type="TextureRect" parent="TypeIcons"]
+custom_minimum_size = Vector2(26, 11)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Type2" type="TextureRect" parent="TypeIcons"]
+visible = false
+custom_minimum_size = Vector2(26, 11)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5

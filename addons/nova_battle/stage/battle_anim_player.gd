@@ -210,7 +210,7 @@ func _apply_battler(slot: int, cel: Array) -> void:
 		return
 	var d: Dictionary = _battlers[slot]
 	var b: Node2D = d["node"]
-	if not is_instance_valid(b):
+	if not view.is_current_battler(b):
 		return
 	# La celda dice dónde va el centro del sprite; el nodo del Pokémon va por su base.
 	b.position = d["position"] + (_cel_position(cel) - view.slot_focus_point(slot))
@@ -373,7 +373,8 @@ func _finish() -> void:
 	for slot in _battlers:
 		var d: Dictionary = _battlers[slot]
 		var b: Node2D = d["node"]
-		if not is_instance_valid(b):
+		# Uno que se ha debilitado o retirado mientras tanto no se vuelve a enseñar.
+		if not view.is_current_battler(b):
 			continue
 		b.position = d["position"]
 		b.modulate = d["modulate"]

@@ -48,10 +48,10 @@ con el inspector, sin tocar código.
 | `Stage/World/PlayerSpot` (Marker2D) | El suelo del jugador y sus Pokémon (centro de abajo) |
 | `Stage/World/FoeSpot` (Marker2D) | El suelo del rival y sus Pokémon (centro) |
 | `Stage/World/Background` | El fondo (su textura la pone el escenario) |
-| `Hud/FoeDataBox`, `Hud/PlayerDataBox` | Cuadros de PS (`scenes/battle/battle_databox.tscn`: estilos, colores de la barra, PS en número o en %) |
+| `Hud/FoeHud`, `Hud/PlayerHud` | Cuadros de PS de B2W2 (`scenes/battle/battle_hud_foe.tscn` / `battle_hud_player.tscn`, ver *Cuadro de PS*) |
 | `Hud/BottomBar` | La franja de abajo |
 | `Hud/MessageBox` / `MessageLabel` | Caja de mensajes |
-| `Hud/CommandPanel` / `CommandItems` | Acciones (LUCHAR, MOCHILA…) y movimientos. Las etiquetas de ejemplo se sustituyen al jugar |
+| `Hud/CommandPanel` / `CommandItems` | Acciones y movimientos en una cuadrícula de 2×2 de `BattleCommandButton` (`scenes/battle/battle_command_button.tscn`): paralelogramos con icono, texto y flecha si está elegido. Los movimientos muestran su insignia de tipo y sus PP |
 | `Hud/PartyPanel` / `PartyItems` | Elegir Pokémon del equipo |
 
 - **Siluetas en el editor:** en cada puesto se ven siluetas de ejemplo
@@ -123,6 +123,57 @@ usa la privada, para no aplicar dos veces cada salida o golpe.
 *Sonidos*). Los gritos van en `audio/cries/<id>.ogg` y `<id>_faint.ogg`. Los tiempos se cambian en
 el grupo *Secuencia*. Para regenerarlos desde Essentials:
 `python3 tools/battle/build_battle_audio.py`; con `--all`, copia todos los gritos (~19 MB).
+
+## Cuadro de PS (gráficos de B2W2)
+`tools/battle/build_b2w2_hud.py` monta los gráficos del cuadro de PS de B2W2 desde pokebw2. No
+necesita PIL. Cada pieza de la DS (tiles de 8×8 colocados por celdas `.ncer`) se compone con su
+paleta real (`431.pal`, la de Black 2) y se guarda como PNG en `graphics/ui/battle/hud/`:
+
+| Pieza | Archivo de B2W2 |
+|---|---|
+| Cuadro del jugador y del rival | 0x1b6 / 0x1b3 |
+| Barra con «PS» | 0x1bf |
+| Relleno verde, amarillo y rojo | hoja 0x1b2 |
+| Barra de experiencia | 0x1c5 |
+| Marco de los PS en números y dígitos | 0x1c8 y 0x520 |
+| Símbolos de sexo | — |
+| Iconos de estado (PAR, FRZ, SLP, PSN, BRN, FNT) | `app_menu_common` |
+
+`layout.json` guarda las posiciones de `BtlvGauge_SetPos`.
+
+`BattleHud` (`scripts/battle/battle_hud.gd`) tiene dos escenas plantilla, a escala de la DS
+(1×). La escena de combate las amplía ×2.
+- **`battle_hud_player.tscn`:** nombre, sexo, nivel, estado, barra de PS, PS en números
+  (actuales a la derecha, máximos a la izquierda, como `BtlvGauge_DrawHpNumbers`) y barra de
+  experiencia.
+- **`battle_hud_foe.tscn`:** nombre, sexo, nivel, estado y barra de PS.
+
+**Detalles de B2W2:**
+- **Barra de PS:** 48 px que se redondean a píxeles enteros, al menos 1 si quedan PS. Es verde por
+  encima de la mitad, amarilla por encima de 1/5 y roja por debajo (`HPGauge_GetColor`).
+- **Nombre:** si pasa de 48 px se escribe 6 px más a la izquierda (`BtlvGauge_DrawName`).
+- **Entrada:** el cuadro se desliza desde su lado al salir un Pokémon nuevo (`slide_in`).
+- **Texto:** fuente «Power Clear» de Essentials (`fonts/power_clear.ttf`), sin suavizado.
+
+Todas las piezas son nodos normales y se mueven en el editor. La API es la misma que la del
+cuadro anterior (`setup`, `animate_hp`, `set_status`, `hide_box`, `set_mechanic_icon`,
+`set_tera`). `scenes/battle/battle_databox.tscn` sigue en la plantilla como alternativa sencilla.
+
+**Insignias de tipo:** `types_ico.png` de Essentials (19 de 32×13, en el orden de `IconPosition`
+de `PBS/types.txt`), en `%TypeIcons`. Se ven a la derecha de la barra del rival y encima del nivel
+en el del jugador, cambian con la Mega o la forma y con la Teracristalización muestran el tipo
+Tera.
+
+**Interfaz de abajo** (como la imagen de referencia):
+- **Caja de mensajes:** oscura y algo inclinada, con borde azul.
+- **Menú:** 2×2 con LUCHAR, MOCHILA, POKéMON y HUIR, con iconos en pixel art de
+  `tools/battle/build_battle_ui_icons.py`. Arriba/abajo cambian de fila e izquierda/derecha de
+  columna.
+- **Personalizar:** los colores y estilos están en el inspector (`StyleMessage`, y
+  `normal_style`/`selected_style` del botón); los iconos, en `BattleScene.command_icons`.
+
+**Iconos de estado:** son los de la ROM americana (PAR, FRZ, SLP, PSN, BRN). Para otros, cambia
+`status_icons` en el inspector.
 
 ## Animaciones comunes (Essentials)
 `tools/battle/build_battle_anims.py` lee `Data/PkmnAnimations.rxdata` de Essentials con un lector

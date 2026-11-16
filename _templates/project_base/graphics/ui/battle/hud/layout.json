@@ -1,0 +1,109 @@
+{
+ "note": "Coordenadas de la DS (1x) respecto al centro del cuadro; cada pieza por su esquina de arriba a la izquierda.",
+ "pieces": {
+  "frame_player": {
+   "size": [
+    128,
+    32
+   ],
+   "origin": [
+    -64,
+    -16
+   ]
+  },
+  "frame_foe": {
+   "size": [
+    128,
+    32
+   ],
+   "origin": [
+    -64,
+    -16
+   ]
+  },
+  "hp_bar": {
+   "size": [
+    64,
+    8
+   ],
+   "origin": [
+    -24,
+    -8
+   ]
+  },
+  "exp_bar": {
+   "size": [
+    96,
+    8
+   ],
+   "origin": [
+    -48,
+    -8
+   ]
+  },
+  "hp_numbers": {
+   "size": [
+    56,
+    8
+   ],
+   "origin": [
+    -24,
+    -8
+   ]
+  }
+ },
+ "player": {
+  "hp_bar": [
+   -16,
+   -1
+  ],
+  "hp_numbers": [
+   -8,
+   5
+  ],
+  "status": [
+   -46,
+   0
+  ],
+  "exp_bar": [
+   -40,
+   13
+  ],
+  "name": [
+   -56,
+   -16
+  ],
+  "level": [
+   24,
+   -16
+  ]
+ },
+ "foe": {
+  "hp_bar": [
+   -24,
+   -1
+  ],
+  "status": [
+   -54,
+   0
+  ],
+  "name": [
+   -48,
+   -16
+  ],
+  "level": [
+   32,
+   -16
+  ]
+ },
+ "hp_fill_x": 8,
+ "exp_fill_x": 8,
+ "screen_center_player": [
+  216,
+  120
+ ],
+ "screen_center_foe": [
+  44,
+  40
+ ]
+}

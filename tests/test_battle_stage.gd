@@ -122,7 +122,7 @@ func _ready() -> void:
 	battle.battle_seed = "1,2,3,4"
 	add_child(battle)
 	check(battle.view.stage.display_name == "Mi escenario", "combate con GameState.battle_stage_id")
-	for n in ["%MessageBox", "%MessageLabel", "%CommandPanel", "%PartyPanel", "%FoeDataBox", "%PlayerDataBox", "%BottomBar", "Stage/World/PlayerSpot"]:
+	for n in ["%MessageBox", "%MessageLabel", "%CommandPanel", "%PartyPanel", "%FoeHud", "%PlayerHud", "%BottomBar", "Stage/World/PlayerSpot"]:
 		check(battle.get_node(n).owner == battle, "nodo de la escena de combate: " + n)
 	var t := 0
 	while battle.mode != 2 and t < 60 * 120:
@@ -135,8 +135,8 @@ func _ready() -> void:
 	await wait(0.6)
 	check(is_equal_approx(battle.view.world.scale.x, 1.0), "en el menú, encuadre normal")
 	check(battle.get_node("%CommandPanel").visible and battle.get_node("%CommandItems").get_child_count() == 4, "menú de acción en %CommandPanel")
-	check(battle.get_node("%PlayerDataBox").visible and battle.get_node("%FoeDataBox").visible, "cuadros de PS visibles")
-	check(battle.get_node("%PlayerDataBox/Rows/HpLabel").text.begins_with("PS "), "PS del jugador en números")
+	check(battle.get_node("%PlayerHud").visible and battle.get_node("%FoeHud").visible, "cuadros de PS visibles")
+	check(battle.get_node("%PlayerHud/HpDigits/Digit5").texture != null or battle.get_node("%PlayerHud/HpDigits/Digit2").texture != null, "PS del jugador en números")
 	print("PROBE ", "OK" if fails.is_empty() else "FAIL " + str(fails))
 	get_tree().quit(0 if fails.is_empty() else 1)
 """
