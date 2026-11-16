@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_indmo"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_74wlw"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_igho8"]
+
+[sub_resource type="Resource" id="Resource_poitu"]
+script = ExtResource("1_indmo")
+species = "drilbur"
+into = "excadrill"
+parameter = "31"
+
+[sub_resource type="Resource" id="Resource_0akvw"]
+script = ExtResource("2_74wlw")
+species = "excadrill"
+form = "excadrillmega"
+item = "excadrite"
+
+[resource]
+script = ExtResource("3_igho8")
+root = "drilbur"
+evolutions = Array[ExtResource("1_indmo")]([SubResource("Resource_poitu")])
+megas = Array[ExtResource("2_74wlw")]([SubResource("Resource_0akvw")])

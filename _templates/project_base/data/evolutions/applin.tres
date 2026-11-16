@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_1rmd5"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_wujfa"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_em3da"]
+
+[sub_resource type="Resource" id="Resource_2tbjc"]
+script = ExtResource("1_1rmd5")
+species = "applin"
+into = "appletun"
+method = "Item"
+parameter = "sweetapple"
+
+[sub_resource type="Resource" id="Resource_huupy"]
+script = ExtResource("1_1rmd5")
+species = "applin"
+into = "dipplin"
+method = "Item"
+parameter = "syrupyapple"
+
+[sub_resource type="Resource" id="Resource_tgwth"]
+script = ExtResource("1_1rmd5")
+species = "applin"
+into = "flapple"
+method = "Item"
+parameter = "tartapple"
+
+[sub_resource type="Resource" id="Resource_at05w"]
+script = ExtResource("1_1rmd5")
+species = "dipplin"
+into = "hydrapple"
+method = "HasMove"
+parameter = "dragoncheer"
+
+[sub_resource type="Resource" id="Resource_k776n"]
+script = ExtResource("2_wujfa")
+species = "appletun"
+form = "appletungmax"
+kind = "gigantamax"
+
+[sub_resource type="Resource" id="Resource_e4bu5"]
+script = ExtResource("2_wujfa")
+species = "flapple"
+form = "flapplegmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_em3da")
+root = "applin"
+evolutions = Array[ExtResource("1_1rmd5")]([SubResource("Resource_2tbjc"), SubResource("Resource_huupy"), SubResource("Resource_tgwth"), SubResource("Resource_at05w")])
+megas = Array[ExtResource("2_wujfa")]([SubResource("Resource_k776n"), SubResource("Resource_e4bu5")])

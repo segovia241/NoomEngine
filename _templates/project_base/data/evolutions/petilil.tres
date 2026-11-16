@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_r11tg"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_n1f75"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_y8eso"]
+
+[sub_resource type="Resource" id="Resource_8mbis"]
+script = ExtResource("1_r11tg")
+species = "petilil"
+into = "lilligant"
+method = "ItemFemale"
+parameter = "sunstone"
+
+[sub_resource type="Resource" id="Resource_xhotx"]
+script = ExtResource("1_r11tg")
+species = "petilil"
+into = "lilliganthisui"
+method = "ItemFemale"
+parameter = "sunstone"
+
+[resource]
+script = ExtResource("3_y8eso")
+root = "petilil"
+evolutions = Array[ExtResource("1_r11tg")]([SubResource("Resource_8mbis"), SubResource("Resource_xhotx")])

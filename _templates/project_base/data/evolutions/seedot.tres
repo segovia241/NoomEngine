@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_1g64o"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_7muqt"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_g5wbi"]
+
+[sub_resource type="Resource" id="Resource_sm7sd"]
+script = ExtResource("1_1g64o")
+species = "nuzleaf"
+into = "shiftry"
+method = "Item"
+parameter = "leafstone"
+
+[sub_resource type="Resource" id="Resource_jmr40"]
+script = ExtResource("1_1g64o")
+species = "seedot"
+into = "nuzleaf"
+parameter = "14"
+
+[resource]
+script = ExtResource("3_g5wbi")
+root = "seedot"
+evolutions = Array[ExtResource("1_1g64o")]([SubResource("Resource_sm7sd"), SubResource("Resource_jmr40")])

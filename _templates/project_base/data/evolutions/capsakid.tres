@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_nbxh2"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_6gjwa"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_ikktl"]
+
+[sub_resource type="Resource" id="Resource_2rmam"]
+script = ExtResource("1_nbxh2")
+species = "capsakid"
+into = "scovillain"
+method = "Item"
+parameter = "firestone"
+
+[sub_resource type="Resource" id="Resource_c60jo"]
+script = ExtResource("2_6gjwa")
+species = "scovillain"
+form = "scovillainmega"
+item = "scovillainite"
+
+[resource]
+script = ExtResource("3_ikktl")
+root = "capsakid"
+evolutions = Array[ExtResource("1_nbxh2")]([SubResource("Resource_2rmam")])
+megas = Array[ExtResource("2_6gjwa")]([SubResource("Resource_c60jo")])

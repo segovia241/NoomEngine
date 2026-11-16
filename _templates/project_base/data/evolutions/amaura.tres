@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_bl52p"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_6rwqa"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_x5gkk"]
+
+[sub_resource type="Resource" id="Resource_v4mv1"]
+script = ExtResource("1_bl52p")
+species = "amaura"
+into = "aurorus"
+method = "LevelNight"
+parameter = "39"
+
+[resource]
+script = ExtResource("3_x5gkk")
+root = "amaura"
+evolutions = Array[ExtResource("1_bl52p")]([SubResource("Resource_v4mv1")])

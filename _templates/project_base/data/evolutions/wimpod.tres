@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ta15e"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_xu1qa"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_mgrf0"]
+
+[sub_resource type="Resource" id="Resource_demvy"]
+script = ExtResource("1_ta15e")
+species = "wimpod"
+into = "golisopod"
+parameter = "30"
+
+[sub_resource type="Resource" id="Resource_qwxgk"]
+script = ExtResource("2_xu1qa")
+species = "golisopod"
+form = "golisopodmega"
+item = "golisopite"
+
+[resource]
+script = ExtResource("3_mgrf0")
+root = "wimpod"
+evolutions = Array[ExtResource("1_ta15e")]([SubResource("Resource_demvy")])
+megas = Array[ExtResource("2_xu1qa")]([SubResource("Resource_qwxgk")])

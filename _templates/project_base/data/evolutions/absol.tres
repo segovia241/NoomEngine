@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_dd772"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_ei1i6"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_kwlnt"]
+
+[sub_resource type="Resource" id="Resource_xdbbm"]
+script = ExtResource("2_ei1i6")
+species = "absol"
+form = "absolmega"
+item = "absolite"
+
+[sub_resource type="Resource" id="Resource_d18jp"]
+script = ExtResource("2_ei1i6")
+species = "absol"
+form = "absolmegaz"
+item = "absolitez"
+
+[resource]
+script = ExtResource("3_kwlnt")
+root = "absol"
+megas = Array[ExtResource("2_ei1i6")]([SubResource("Resource_xdbbm"), SubResource("Resource_d18jp")])

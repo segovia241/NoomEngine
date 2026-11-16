@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_2oced"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_olgtv"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_gmpq7"]
+
+[sub_resource type="Resource" id="Resource_f2rgg"]
+script = ExtResource("1_2oced")
+species = "kirlia"
+into = "gallade"
+method = "ItemMale"
+parameter = "dawnstone"
+
+[sub_resource type="Resource" id="Resource_xtrkb"]
+script = ExtResource("1_2oced")
+species = "kirlia"
+into = "gardevoir"
+parameter = "30"
+
+[sub_resource type="Resource" id="Resource_7iud6"]
+script = ExtResource("1_2oced")
+species = "ralts"
+into = "kirlia"
+parameter = "20"
+
+[sub_resource type="Resource" id="Resource_ewobn"]
+script = ExtResource("2_olgtv")
+species = "gallade"
+form = "gallademega"
+item = "galladite"
+
+[sub_resource type="Resource" id="Resource_ppeif"]
+script = ExtResource("2_olgtv")
+species = "gardevoir"
+form = "gardevoirmega"
+item = "gardevoirite"
+
+[resource]
+script = ExtResource("3_gmpq7")
+root = "ralts"
+evolutions = Array[ExtResource("1_2oced")]([SubResource("Resource_f2rgg"), SubResource("Resource_xtrkb"), SubResource("Resource_7iud6")])
+megas = Array[ExtResource("2_olgtv")]([SubResource("Resource_ewobn"), SubResource("Resource_ppeif")])

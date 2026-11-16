@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_2oy87"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_ggm8g"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_buqlm"]
+
+[sub_resource type="Resource" id="Resource_uomgr"]
+script = ExtResource("1_2oy87")
+species = "dartrix"
+into = "decidueye"
+parameter = "34"
+
+[sub_resource type="Resource" id="Resource_gr3es"]
+script = ExtResource("1_2oy87")
+species = "dartrix"
+into = "decidueyehisui"
+parameter = "36"
+
+[sub_resource type="Resource" id="Resource_byopj"]
+script = ExtResource("1_2oy87")
+species = "rowlet"
+into = "dartrix"
+parameter = "17"
+
+[resource]
+script = ExtResource("3_buqlm")
+root = "rowlet"
+evolutions = Array[ExtResource("1_2oy87")]([SubResource("Resource_uomgr"), SubResource("Resource_gr3es"), SubResource("Resource_byopj")])

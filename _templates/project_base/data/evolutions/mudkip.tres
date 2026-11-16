@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_w5pun"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_m5iqt"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_rcr41"]
+
+[sub_resource type="Resource" id="Resource_c46ts"]
+script = ExtResource("1_w5pun")
+species = "marshtomp"
+into = "swampert"
+parameter = "36"
+
+[sub_resource type="Resource" id="Resource_otn4x"]
+script = ExtResource("1_w5pun")
+species = "mudkip"
+into = "marshtomp"
+parameter = "16"
+
+[sub_resource type="Resource" id="Resource_ouoo8"]
+script = ExtResource("2_m5iqt")
+species = "swampert"
+form = "swampertmega"
+item = "swampertite"
+
+[resource]
+script = ExtResource("3_rcr41")
+root = "mudkip"
+evolutions = Array[ExtResource("1_w5pun")]([SubResource("Resource_c46ts"), SubResource("Resource_otn4x")])
+megas = Array[ExtResource("2_m5iqt")]([SubResource("Resource_ouoo8")])

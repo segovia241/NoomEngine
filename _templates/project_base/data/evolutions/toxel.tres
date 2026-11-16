@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_m32j3"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_f1sni"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_o0xdr"]
+
+[sub_resource type="Resource" id="Resource_it6m8"]
+script = ExtResource("1_m32j3")
+species = "toxel"
+into = "toxtricity"
+parameter = "30"
+
+[sub_resource type="Resource" id="Resource_pswj8"]
+script = ExtResource("1_m32j3")
+species = "toxel"
+into = "toxtricitylowkey"
+parameter = "30"
+
+[sub_resource type="Resource" id="Resource_nx4uj"]
+script = ExtResource("2_f1sni")
+species = "toxtricity"
+form = "toxtricitygmax"
+kind = "gigantamax"
+
+[sub_resource type="Resource" id="Resource_g63rv"]
+script = ExtResource("2_f1sni")
+species = "toxtricity"
+form = "toxtricitylowkeygmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_o0xdr")
+root = "toxel"
+evolutions = Array[ExtResource("1_m32j3")]([SubResource("Resource_it6m8"), SubResource("Resource_pswj8")])
+megas = Array[ExtResource("2_f1sni")]([SubResource("Resource_nx4uj"), SubResource("Resource_g63rv")])

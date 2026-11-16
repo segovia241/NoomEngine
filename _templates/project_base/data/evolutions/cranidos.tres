@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_xxbf0"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_bcv7n"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_353tv"]
+
+[sub_resource type="Resource" id="Resource_4uhmf"]
+script = ExtResource("1_xxbf0")
+species = "cranidos"
+into = "rampardos"
+parameter = "30"
+
+[resource]
+script = ExtResource("3_353tv")
+root = "cranidos"
+evolutions = Array[ExtResource("1_xxbf0")]([SubResource("Resource_4uhmf")])

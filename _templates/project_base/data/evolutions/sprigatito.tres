@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_bw85j"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_5lj11"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_hbjvf"]
+
+[sub_resource type="Resource" id="Resource_rsnkl"]
+script = ExtResource("1_bw85j")
+species = "floragato"
+into = "meowscarada"
+parameter = "36"
+
+[sub_resource type="Resource" id="Resource_pga87"]
+script = ExtResource("1_bw85j")
+species = "sprigatito"
+into = "floragato"
+parameter = "16"
+
+[resource]
+script = ExtResource("3_hbjvf")
+root = "sprigatito"
+evolutions = Array[ExtResource("1_bw85j")]([SubResource("Resource_rsnkl"), SubResource("Resource_pga87")])

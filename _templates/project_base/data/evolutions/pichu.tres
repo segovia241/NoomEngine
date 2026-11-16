@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_w1cnq"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_0eunt"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_a4dhb"]
+
+[sub_resource type="Resource" id="Resource_tnr36"]
+script = ExtResource("1_w1cnq")
+species = "pichu"
+into = "pikachu"
+method = "Happiness"
+
+[sub_resource type="Resource" id="Resource_hj2lx"]
+script = ExtResource("1_w1cnq")
+species = "pikachu"
+into = "raichu"
+method = "Item"
+parameter = "thunderstone"
+
+[sub_resource type="Resource" id="Resource_w6nr3"]
+script = ExtResource("1_w1cnq")
+species = "pikachu"
+into = "raichualola"
+method = "Item"
+parameter = "thunderstone"
+
+[sub_resource type="Resource" id="Resource_5mcdg"]
+script = ExtResource("2_0eunt")
+species = "pikachu"
+form = "pikachugmax"
+kind = "gigantamax"
+
+[sub_resource type="Resource" id="Resource_on0ho"]
+script = ExtResource("2_0eunt")
+species = "raichu"
+form = "raichumegax"
+item = "raichunitex"
+
+[sub_resource type="Resource" id="Resource_t0lwa"]
+script = ExtResource("2_0eunt")
+species = "raichu"
+form = "raichumegay"
+item = "raichunitey"
+
+[resource]
+script = ExtResource("3_a4dhb")
+root = "pichu"
+evolutions = Array[ExtResource("1_w1cnq")]([SubResource("Resource_tnr36"), SubResource("Resource_hj2lx"), SubResource("Resource_w6nr3")])
+megas = Array[ExtResource("2_0eunt")]([SubResource("Resource_5mcdg"), SubResource("Resource_on0ho"), SubResource("Resource_t0lwa")])

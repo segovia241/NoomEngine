@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ijhfk"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_fa5mt"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_q7lo3"]
+
+[sub_resource type="Resource" id="Resource_jfx6c"]
+script = ExtResource("1_ijhfk")
+species = "trubbish"
+into = "garbodor"
+parameter = "36"
+
+[sub_resource type="Resource" id="Resource_v8tsm"]
+script = ExtResource("2_fa5mt")
+species = "garbodor"
+form = "garbodorgmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_q7lo3")
+root = "trubbish"
+evolutions = Array[ExtResource("1_ijhfk")]([SubResource("Resource_jfx6c")])
+megas = Array[ExtResource("2_fa5mt")]([SubResource("Resource_v8tsm")])

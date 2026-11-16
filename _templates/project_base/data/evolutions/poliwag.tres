@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_nrbjo"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_x1nk6"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_4keu6"]
+
+[sub_resource type="Resource" id="Resource_dwnwx"]
+script = ExtResource("1_nrbjo")
+species = "poliwag"
+into = "poliwhirl"
+parameter = "25"
+
+[sub_resource type="Resource" id="Resource_leewd"]
+script = ExtResource("1_nrbjo")
+species = "poliwhirl"
+into = "politoed"
+method = "TradeItem"
+parameter = "kingsrock"
+
+[sub_resource type="Resource" id="Resource_60i8l"]
+script = ExtResource("1_nrbjo")
+species = "poliwhirl"
+into = "poliwrath"
+method = "Item"
+parameter = "waterstone"
+
+[resource]
+script = ExtResource("3_4keu6")
+root = "poliwag"
+evolutions = Array[ExtResource("1_nrbjo")]([SubResource("Resource_dwnwx"), SubResource("Resource_leewd"), SubResource("Resource_60i8l")])

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_62f1p"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_6wvbx"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_la6up"]
+
+[sub_resource type="Resource" id="Resource_6l2rs"]
+script = ExtResource("1_62f1p")
+species = "charmander"
+into = "charmeleon"
+parameter = "16"
+
+[sub_resource type="Resource" id="Resource_ndq2j"]
+script = ExtResource("1_62f1p")
+species = "charmeleon"
+into = "charizard"
+parameter = "36"
+
+[sub_resource type="Resource" id="Resource_0g6yq"]
+script = ExtResource("2_6wvbx")
+species = "charizard"
+form = "charizardgmax"
+kind = "gigantamax"
+
+[sub_resource type="Resource" id="Resource_ek5q7"]
+script = ExtResource("2_6wvbx")
+species = "charizard"
+form = "charizardmegax"
+item = "charizarditex"
+
+[sub_resource type="Resource" id="Resource_lm1vi"]
+script = ExtResource("2_6wvbx")
+species = "charizard"
+form = "charizardmegay"
+item = "charizarditey"
+
+[resource]
+script = ExtResource("3_la6up")
+root = "charmander"
+evolutions = Array[ExtResource("1_62f1p")]([SubResource("Resource_6l2rs"), SubResource("Resource_ndq2j")])
+megas = Array[ExtResource("2_6wvbx")]([SubResource("Resource_0g6yq"), SubResource("Resource_ek5q7"), SubResource("Resource_lm1vi")])

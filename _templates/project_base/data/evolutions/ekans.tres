@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_3rdtt"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_cgsji"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_3modp"]
+
+[sub_resource type="Resource" id="Resource_ao0pq"]
+script = ExtResource("1_3rdtt")
+species = "ekans"
+into = "arbok"
+parameter = "22"
+
+[resource]
+script = ExtResource("3_3modp")
+root = "ekans"
+evolutions = Array[ExtResource("1_3rdtt")]([SubResource("Resource_ao0pq")])

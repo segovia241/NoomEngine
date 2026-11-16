@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_gsetd"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_q82ko"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_t4jsh"]
+
+[sub_resource type="Resource" id="Resource_3mglr"]
+script = ExtResource("1_gsetd")
+species = "flittle"
+into = "espathra"
+parameter = "35"
+
+[resource]
+script = ExtResource("3_t4jsh")
+root = "flittle"
+evolutions = Array[ExtResource("1_gsetd")]([SubResource("Resource_3mglr")])

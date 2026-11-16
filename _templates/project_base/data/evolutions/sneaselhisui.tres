@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_m88yo"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_uffs2"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_m100v"]
+
+[sub_resource type="Resource" id="Resource_3odid"]
+script = ExtResource("1_m88yo")
+species = "sneaselhisui"
+into = "sneasler"
+method = "DayHoldItem"
+parameter = "razorclaw"
+
+[resource]
+script = ExtResource("3_m100v")
+root = "sneaselhisui"
+evolutions = Array[ExtResource("1_m88yo")]([SubResource("Resource_3odid")])

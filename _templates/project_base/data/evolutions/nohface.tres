@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_kxkek"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_jjnpq"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_d7tbn"]
+
+[sub_resource type="Resource" id="Resource_8lsvp"]
+script = ExtResource("1_kxkek")
+species = "nohface"
+into = "kitsunoh"
+method = "TradeItem"
+parameter = "metalcoat"
+
+[resource]
+script = ExtResource("3_d7tbn")
+root = "nohface"
+evolutions = Array[ExtResource("1_kxkek")]([SubResource("Resource_8lsvp")])

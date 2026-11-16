@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_lddin"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_nk5e0"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_sd6ji"]
+
+[sub_resource type="Resource" id="Resource_tow6m"]
+script = ExtResource("1_lddin")
+species = "cascoon"
+into = "dustox"
+parameter = "10"
+
+[sub_resource type="Resource" id="Resource_kwc48"]
+script = ExtResource("1_lddin")
+species = "silcoon"
+into = "beautifly"
+parameter = "10"
+
+[sub_resource type="Resource" id="Resource_fwao7"]
+script = ExtResource("1_lddin")
+species = "wurmple"
+into = "cascoon"
+method = "Cascoon"
+parameter = "7"
+
+[sub_resource type="Resource" id="Resource_ohc76"]
+script = ExtResource("1_lddin")
+species = "wurmple"
+into = "silcoon"
+method = "Silcoon"
+parameter = "7"
+
+[resource]
+script = ExtResource("3_sd6ji")
+root = "wurmple"
+evolutions = Array[ExtResource("1_lddin")]([SubResource("Resource_tow6m"), SubResource("Resource_kwc48"), SubResource("Resource_fwao7"), SubResource("Resource_ohc76")])

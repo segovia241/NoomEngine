@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ygfvq"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_u7y14"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_rl7ad"]
+
+[sub_resource type="Resource" id="Resource_4dm47"]
+script = ExtResource("1_ygfvq")
+species = "nincada"
+into = "ninjask"
+method = "Ninjask"
+parameter = "20"
+
+[sub_resource type="Resource" id="Resource_wese8"]
+script = ExtResource("1_ygfvq")
+species = "nincada"
+into = "shedinja"
+method = "Shedinja"
+parameter = "20"
+
+[resource]
+script = ExtResource("3_rl7ad")
+root = "nincada"
+evolutions = Array[ExtResource("1_ygfvq")]([SubResource("Resource_4dm47"), SubResource("Resource_wese8")])

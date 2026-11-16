@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_wqhgs"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_qsqb6"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_uiqc2"]
+
+[sub_resource type="Resource" id="Resource_ydfm6"]
+script = ExtResource("1_wqhgs")
+species = "eevee"
+into = "espeon"
+method = "HappinessDay"
+
+[sub_resource type="Resource" id="Resource_lyx4k"]
+script = ExtResource("1_wqhgs")
+species = "eevee"
+into = "flareon"
+method = "Item"
+parameter = "firestone"
+
+[sub_resource type="Resource" id="Resource_78jh3"]
+script = ExtResource("1_wqhgs")
+species = "eevee"
+into = "glaceon"
+method = "Item"
+parameter = "icestone"
+
+[sub_resource type="Resource" id="Resource_q10q4"]
+script = ExtResource("1_wqhgs")
+species = "eevee"
+into = "jolteon"
+method = "Item"
+parameter = "thunderstone"
+
+[sub_resource type="Resource" id="Resource_jt25f"]
+script = ExtResource("1_wqhgs")
+species = "eevee"
+into = "leafeon"
+method = "Item"
+parameter = "leafstone"
+
+[sub_resource type="Resource" id="Resource_53peh"]
+script = ExtResource("1_wqhgs")
+species = "eevee"
+into = "sylveon"
+method = "HappinessMoveType"
+parameter = "Fairy"
+
+[sub_resource type="Resource" id="Resource_wqtow"]
+script = ExtResource("1_wqhgs")
+species = "eevee"
+into = "umbreon"
+method = "HappinessNight"
+
+[sub_resource type="Resource" id="Resource_gw06q"]
+script = ExtResource("1_wqhgs")
+species = "eevee"
+into = "vaporeon"
+method = "Item"
+parameter = "waterstone"
+
+[sub_resource type="Resource" id="Resource_3yiyq"]
+script = ExtResource("2_qsqb6")
+species = "eevee"
+form = "eeveegmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_uiqc2")
+root = "eevee"
+evolutions = Array[ExtResource("1_wqhgs")]([SubResource("Resource_ydfm6"), SubResource("Resource_lyx4k"), SubResource("Resource_78jh3"), SubResource("Resource_q10q4"), SubResource("Resource_jt25f"), SubResource("Resource_53peh"), SubResource("Resource_wqtow"), SubResource("Resource_gw06q")])
+megas = Array[ExtResource("2_qsqb6")]([SubResource("Resource_3yiyq")])

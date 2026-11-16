@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_k7eqi"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_cuqxs"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_thraj"]
+
+[sub_resource type="Resource" id="Resource_qkhcl"]
+script = ExtResource("2_cuqxs")
+species = "lapras"
+form = "laprasgmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_thraj")
+root = "lapras"
+megas = Array[ExtResource("2_cuqxs")]([SubResource("Resource_qkhcl")])

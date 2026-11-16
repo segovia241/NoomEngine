@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_l6r2g"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_0ffy4"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_2jrm1"]
+
+[sub_resource type="Resource" id="Resource_kyyhy"]
+script = ExtResource("1_l6r2g")
+species = "meowthgalar"
+into = "perrserker"
+parameter = "28"
+
+[resource]
+script = ExtResource("3_2jrm1")
+root = "meowthgalar"
+evolutions = Array[ExtResource("1_l6r2g")]([SubResource("Resource_kyyhy")])

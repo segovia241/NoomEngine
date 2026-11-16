@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ntoyw"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_s11ur"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_rbxy4"]
+
+[sub_resource type="Resource" id="Resource_o4jph"]
+script = ExtResource("1_ntoyw")
+species = "shuppet"
+into = "banette"
+parameter = "37"
+
+[sub_resource type="Resource" id="Resource_mha2x"]
+script = ExtResource("2_s11ur")
+species = "banette"
+form = "banettemega"
+item = "banettite"
+
+[resource]
+script = ExtResource("3_rbxy4")
+root = "shuppet"
+evolutions = Array[ExtResource("1_ntoyw")]([SubResource("Resource_o4jph")])
+megas = Array[ExtResource("2_s11ur")]([SubResource("Resource_mha2x")])

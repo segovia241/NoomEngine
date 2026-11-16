@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ydjiy"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_hibsw"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_lcshb"]
+
+[sub_resource type="Resource" id="Resource_dvmet"]
+script = ExtResource("1_ydjiy")
+species = "wooper"
+into = "quagsire"
+parameter = "20"
+
+[resource]
+script = ExtResource("3_lcshb")
+root = "wooper"
+evolutions = Array[ExtResource("1_ydjiy")]([SubResource("Resource_dvmet")])

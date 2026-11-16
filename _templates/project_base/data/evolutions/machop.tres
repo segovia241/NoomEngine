@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ukv1q"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_s6q8g"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_mnmeo"]
+
+[sub_resource type="Resource" id="Resource_53hi4"]
+script = ExtResource("1_ukv1q")
+species = "machoke"
+into = "machamp"
+method = "Trade"
+
+[sub_resource type="Resource" id="Resource_urwf6"]
+script = ExtResource("1_ukv1q")
+species = "machop"
+into = "machoke"
+parameter = "28"
+
+[sub_resource type="Resource" id="Resource_bff0p"]
+script = ExtResource("2_s6q8g")
+species = "machamp"
+form = "machampgmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_mnmeo")
+root = "machop"
+evolutions = Array[ExtResource("1_ukv1q")]([SubResource("Resource_53hi4"), SubResource("Resource_urwf6")])
+megas = Array[ExtResource("2_s6q8g")]([SubResource("Resource_bff0p")])

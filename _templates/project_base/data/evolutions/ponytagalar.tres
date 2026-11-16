@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_7an7y"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_33iiw"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_xpipy"]
+
+[sub_resource type="Resource" id="Resource_onwdh"]
+script = ExtResource("1_7an7y")
+species = "ponytagalar"
+into = "rapidashgalar"
+parameter = "40"
+
+[resource]
+script = ExtResource("3_xpipy")
+root = "ponytagalar"
+evolutions = Array[ExtResource("1_7an7y")]([SubResource("Resource_onwdh")])

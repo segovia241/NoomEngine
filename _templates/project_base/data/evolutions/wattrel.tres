@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_sl8um"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_i5uf3"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_4wamt"]
+
+[sub_resource type="Resource" id="Resource_0d3x3"]
+script = ExtResource("1_sl8um")
+species = "wattrel"
+into = "kilowattrel"
+parameter = "25"
+
+[resource]
+script = ExtResource("3_4wamt")
+root = "wattrel"
+evolutions = Array[ExtResource("1_sl8um")]([SubResource("Resource_0d3x3")])

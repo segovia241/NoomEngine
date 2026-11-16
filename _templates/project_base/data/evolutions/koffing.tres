@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_kr8hc"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_2ag7b"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_4ifj5"]
+
+[sub_resource type="Resource" id="Resource_mmv4j"]
+script = ExtResource("1_kr8hc")
+species = "koffing"
+into = "weezing"
+parameter = "35"
+
+[sub_resource type="Resource" id="Resource_iotaj"]
+script = ExtResource("1_kr8hc")
+species = "koffing"
+into = "weezinggalar"
+parameter = "35"
+
+[resource]
+script = ExtResource("3_4ifj5")
+root = "koffing"
+evolutions = Array[ExtResource("1_kr8hc")]([SubResource("Resource_mmv4j"), SubResource("Resource_iotaj")])

@@ -79,7 +79,10 @@ func _ready() -> void:
 	r = ItemEffects.use_on(GameItem.get_item(&"rarecandy"), pika)
 	check(pika.level == lvl + 1, "Caramelo Raro (%s)" % r["message"].replace("\n", " | "))
 	r = ItemEffects.use_on(GameItem.get_item(&"thunderstone"), pika)
-	check(r["ok"] and pika.get_species().name == "Raichu", "Piedra Trueno: Raichu (%s)" % r["message"])
+	# La evolución la aplica quien usa el objeto (la mochila abre la escena con r["evolve"]).
+	check(r["ok"] and r.get("evolve") != null and r["evolve"].into == "raichu", "Piedra Trueno: evoluciona en Raichu")
+	Evolutions.evolve(pika, r["evolve"])
+	check(pika.get_species().name == "Raichu", "Evolutions.evolve: Raichu")
 	r = ItemEffects.use_on(GameItem.get_item(&"protein"), lap)
 	check(r["ok"] and lap.evs["atk"] == 10, "Proteína +10 EV")
 	r = ItemEffects.use_on(GameItem.get_item(&"adamantmint"), lap)

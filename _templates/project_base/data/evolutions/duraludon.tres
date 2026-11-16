@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_jpqap"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_syykx"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_k5jtq"]
+
+[sub_resource type="Resource" id="Resource_tk801"]
+script = ExtResource("1_jpqap")
+species = "duraludon"
+into = "archaludon"
+method = "Item"
+parameter = "metalalloy"
+
+[sub_resource type="Resource" id="Resource_8qxuw"]
+script = ExtResource("2_syykx")
+species = "duraludon"
+form = "duraludongmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_k5jtq")
+root = "duraludon"
+evolutions = Array[ExtResource("1_jpqap")]([SubResource("Resource_tk801")])
+megas = Array[ExtResource("2_syykx")]([SubResource("Resource_8qxuw")])

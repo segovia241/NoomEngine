@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_brwaf"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_7j5yr"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_mf7tm"]
+
+[sub_resource type="Resource" id="Resource_kqsb7"]
+script = ExtResource("1_brwaf")
+species = "impidimp"
+into = "morgrem"
+method = "LevelMale"
+parameter = "32"
+
+[sub_resource type="Resource" id="Resource_yhae3"]
+script = ExtResource("1_brwaf")
+species = "morgrem"
+into = "grimmsnarl"
+method = "LevelMale"
+parameter = "42"
+
+[sub_resource type="Resource" id="Resource_0fe6b"]
+script = ExtResource("2_7j5yr")
+species = "grimmsnarl"
+form = "grimmsnarlgmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_mf7tm")
+root = "impidimp"
+evolutions = Array[ExtResource("1_brwaf")]([SubResource("Resource_kqsb7"), SubResource("Resource_yhae3")])
+megas = Array[ExtResource("2_7j5yr")]([SubResource("Resource_0fe6b")])

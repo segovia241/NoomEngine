@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_mmdd6"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_pwh78"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_d1bsr"]
+
+[sub_resource type="Resource" id="Resource_sdkif"]
+script = ExtResource("1_mmdd6")
+species = "houndour"
+into = "houndoom"
+parameter = "24"
+
+[sub_resource type="Resource" id="Resource_kl0ux"]
+script = ExtResource("2_pwh78")
+species = "houndoom"
+form = "houndoommega"
+item = "houndoominite"
+
+[resource]
+script = ExtResource("3_d1bsr")
+root = "houndour"
+evolutions = Array[ExtResource("1_mmdd6")]([SubResource("Resource_sdkif")])
+megas = Array[ExtResource("2_pwh78")]([SubResource("Resource_kl0ux")])

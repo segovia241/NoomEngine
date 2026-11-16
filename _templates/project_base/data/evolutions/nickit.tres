@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_5ig2n"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_8l5y5"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_xiv8v"]
+
+[sub_resource type="Resource" id="Resource_cm0rb"]
+script = ExtResource("1_5ig2n")
+species = "nickit"
+into = "thievul"
+parameter = "18"
+
+[resource]
+script = ExtResource("3_xiv8v")
+root = "nickit"
+evolutions = Array[ExtResource("1_5ig2n")]([SubResource("Resource_cm0rb")])

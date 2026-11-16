@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_gi3fp"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_h783j"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_ls2tw"]
+
+[sub_resource type="Resource" id="Resource_35pbc"]
+script = ExtResource("1_gi3fp")
+species = "natu"
+into = "xatu"
+parameter = "25"
+
+[resource]
+script = ExtResource("3_ls2tw")
+root = "natu"
+evolutions = Array[ExtResource("1_gi3fp")]([SubResource("Resource_35pbc")])

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_wmei6"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_tysm5"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_xkceu"]
+
+[sub_resource type="Resource" id="Resource_1i31d"]
+script = ExtResource("1_wmei6")
+species = "linoonegalar"
+into = "obstagoon"
+method = "LevelNight"
+parameter = "35"
+
+[sub_resource type="Resource" id="Resource_64ac8"]
+script = ExtResource("1_wmei6")
+species = "zigzagoongalar"
+into = "linoonegalar"
+parameter = "20"
+
+[resource]
+script = ExtResource("3_xkceu")
+root = "zigzagoongalar"
+evolutions = Array[ExtResource("1_wmei6")]([SubResource("Resource_1i31d"), SubResource("Resource_64ac8")])

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_u1jwd"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_dtjty"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_unmg2"]
+
+[sub_resource type="Resource" id="Resource_bpl6l"]
+script = ExtResource("1_u1jwd")
+species = "pikipek"
+into = "trumbeak"
+parameter = "14"
+
+[sub_resource type="Resource" id="Resource_rmost"]
+script = ExtResource("1_u1jwd")
+species = "trumbeak"
+into = "toucannon"
+parameter = "28"
+
+[resource]
+script = ExtResource("3_unmg2")
+root = "pikipek"
+evolutions = Array[ExtResource("1_u1jwd")]([SubResource("Resource_bpl6l"), SubResource("Resource_rmost")])

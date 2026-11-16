@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_uhcs6"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_fhimf"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_dxixv"]
+
+[sub_resource type="Resource" id="Resource_7bf10"]
+script = ExtResource("1_uhcs6")
+species = "sealeo"
+into = "walrein"
+parameter = "44"
+
+[sub_resource type="Resource" id="Resource_gijuu"]
+script = ExtResource("1_uhcs6")
+species = "spheal"
+into = "sealeo"
+parameter = "32"
+
+[resource]
+script = ExtResource("3_dxixv")
+root = "spheal"
+evolutions = Array[ExtResource("1_uhcs6")]([SubResource("Resource_7bf10"), SubResource("Resource_gijuu")])

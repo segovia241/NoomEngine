@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_iwa78"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_swxn0"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_b7hca"]
+
+[sub_resource type="Resource" id="Resource_wsgu0"]
+script = ExtResource("1_iwa78")
+species = "trapinch"
+into = "vibrava"
+parameter = "35"
+
+[sub_resource type="Resource" id="Resource_lf6bx"]
+script = ExtResource("1_iwa78")
+species = "vibrava"
+into = "flygon"
+parameter = "45"
+
+[resource]
+script = ExtResource("3_b7hca")
+root = "trapinch"
+evolutions = Array[ExtResource("1_iwa78")]([SubResource("Resource_wsgu0"), SubResource("Resource_lf6bx")])

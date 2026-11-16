@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_8ist0"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_vhxil"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_ge8ys"]
+
+[sub_resource type="Resource" id="Resource_ighq7"]
+script = ExtResource("1_8ist0")
+species = "gabite"
+into = "garchomp"
+parameter = "48"
+
+[sub_resource type="Resource" id="Resource_lmtke"]
+script = ExtResource("1_8ist0")
+species = "gible"
+into = "gabite"
+parameter = "24"
+
+[sub_resource type="Resource" id="Resource_8gqd2"]
+script = ExtResource("2_vhxil")
+species = "garchomp"
+form = "garchompmega"
+item = "garchompite"
+
+[sub_resource type="Resource" id="Resource_a7f4i"]
+script = ExtResource("2_vhxil")
+species = "garchomp"
+form = "garchompmegaz"
+item = "garchompitez"
+
+[resource]
+script = ExtResource("3_ge8ys")
+root = "gible"
+evolutions = Array[ExtResource("1_8ist0")]([SubResource("Resource_ighq7"), SubResource("Resource_lmtke")])
+megas = Array[ExtResource("2_vhxil")]([SubResource("Resource_8gqd2"), SubResource("Resource_a7f4i")])

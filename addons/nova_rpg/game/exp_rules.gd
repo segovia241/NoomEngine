@@ -14,7 +14,9 @@ extends Resource
 ##   - Los debilitados no ganan nada. Todos los que ganan experiencia ganan también los EV.
 ## Los Pokémon de nivel 100 no ganan experiencia (sí EV).
 ##
-## Interruptor global: la propiedad del proyecto `nova_rpg/battle/exp_gain` (por defecto true).
+## Interruptor global: el flag `exp_gain` (GameFlags; propiedad del proyecto
+## `nova_rpg/battle/exp_gain`, por defecto true; se puede cambiar en el menú DEBUG > Flags).
+## El flag `exp_share` apaga el 50 % del resto del equipo.
 ## Cada combate tiene además su `exp_rules` (BattleScene) con `enabled`.
 
 enum Share { MODERN, SPLIT, OFF }
@@ -46,7 +48,7 @@ const SETTING := "nova_rpg/battle/exp_gain"
 
 ## ¿Se gana experiencia? (las reglas y la propiedad del proyecto).
 func is_active() -> bool:
-	return enabled and bool(ProjectSettings.get_setting(SETTING, true))
+	return enabled and GameFlags.is_on("exp_gain")
 
 
 ## Experiencia que gana `gainer` por derrotar a una especie de nivel `foe_level`.
@@ -60,7 +62,8 @@ func exp_for(gainer: PartyPokemon, foe_species: String, foe_level: int, particip
 	var exp := 0.0
 	match share:
 		Share.MODERN:
-			exp = a if participant else a * share_ratio
+			# Flag exp_share apagado: solo los participantes.
+			exp = a if participant else (a * share_ratio if GameFlags.is_on("exp_share") else 0.0)
 		Share.SPLIT:
 			exp = a / maxi(1, num_participants) if participant else 0.0
 		Share.OFF:

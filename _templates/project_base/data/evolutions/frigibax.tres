@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_x4nck"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_44w6h"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_c4ie2"]
+
+[sub_resource type="Resource" id="Resource_kgix3"]
+script = ExtResource("1_x4nck")
+species = "arctibax"
+into = "baxcalibur"
+parameter = "54"
+
+[sub_resource type="Resource" id="Resource_yv7n3"]
+script = ExtResource("1_x4nck")
+species = "frigibax"
+into = "arctibax"
+parameter = "35"
+
+[sub_resource type="Resource" id="Resource_q2shj"]
+script = ExtResource("2_44w6h")
+species = "baxcalibur"
+form = "baxcaliburmega"
+item = "baxcalibrite"
+
+[resource]
+script = ExtResource("3_c4ie2")
+root = "frigibax"
+evolutions = Array[ExtResource("1_x4nck")]([SubResource("Resource_kgix3"), SubResource("Resource_yv7n3")])
+megas = Array[ExtResource("2_44w6h")]([SubResource("Resource_q2shj")])

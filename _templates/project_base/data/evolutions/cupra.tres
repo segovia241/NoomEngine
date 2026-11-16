@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_01wb8"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_6gmnc"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_3t0cn"]
+
+[sub_resource type="Resource" id="Resource_rmdli"]
+script = ExtResource("1_01wb8")
+species = "argalis"
+into = "aurumoth"
+parameter = "50"
+
+[sub_resource type="Resource" id="Resource_mh1vm"]
+script = ExtResource("1_01wb8")
+species = "cupra"
+into = "argalis"
+parameter = "30"
+
+[resource]
+script = ExtResource("3_3t0cn")
+root = "cupra"
+evolutions = Array[ExtResource("1_01wb8")]([SubResource("Resource_rmdli"), SubResource("Resource_mh1vm")])

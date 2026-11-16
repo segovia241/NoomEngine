@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_dlxcy"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_c4lba"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_3drsc"]
+
+[sub_resource type="Resource" id="Resource_ucp7n"]
+script = ExtResource("1_dlxcy")
+species = "krokorok"
+into = "krookodile"
+parameter = "40"
+
+[sub_resource type="Resource" id="Resource_3fk41"]
+script = ExtResource("1_dlxcy")
+species = "sandile"
+into = "krokorok"
+parameter = "29"
+
+[resource]
+script = ExtResource("3_3drsc")
+root = "sandile"
+evolutions = Array[ExtResource("1_dlxcy")]([SubResource("Resource_ucp7n"), SubResource("Resource_3fk41")])

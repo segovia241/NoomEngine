@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_5y4fk"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_vtxkd"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_3ihgf"]
+
+[sub_resource type="Resource" id="Resource_xifar"]
+script = ExtResource("1_5y4fk")
+species = "slowpokegalar"
+into = "slowbrogalar"
+method = "Item"
+parameter = "galaricacuff"
+
+[sub_resource type="Resource" id="Resource_8m5bf"]
+script = ExtResource("1_5y4fk")
+species = "slowpokegalar"
+into = "slowkinggalar"
+method = "Item"
+parameter = "galaricawreath"
+
+[resource]
+script = ExtResource("3_3ihgf")
+root = "slowpokegalar"
+evolutions = Array[ExtResource("1_5y4fk")]([SubResource("Resource_xifar"), SubResource("Resource_8m5bf")])

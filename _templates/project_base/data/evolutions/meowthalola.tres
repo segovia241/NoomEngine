@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_47dnx"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_fkml7"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_jymv4"]
+
+[sub_resource type="Resource" id="Resource_7ass3"]
+script = ExtResource("1_47dnx")
+species = "meowthalola"
+into = "persianalola"
+method = "Happiness"
+
+[resource]
+script = ExtResource("3_jymv4")
+root = "meowthalola"
+evolutions = Array[ExtResource("1_47dnx")]([SubResource("Resource_7ass3")])

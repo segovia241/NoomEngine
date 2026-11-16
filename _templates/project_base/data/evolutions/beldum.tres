@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_aatpl"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_iibuu"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_7u384"]
+
+[sub_resource type="Resource" id="Resource_iijpp"]
+script = ExtResource("1_aatpl")
+species = "beldum"
+into = "metang"
+parameter = "20"
+
+[sub_resource type="Resource" id="Resource_yidwp"]
+script = ExtResource("1_aatpl")
+species = "metang"
+into = "metagross"
+parameter = "45"
+
+[sub_resource type="Resource" id="Resource_ql6yn"]
+script = ExtResource("2_iibuu")
+species = "metagross"
+form = "metagrossmega"
+item = "metagrossite"
+
+[resource]
+script = ExtResource("3_7u384")
+root = "beldum"
+evolutions = Array[ExtResource("1_aatpl")]([SubResource("Resource_iijpp"), SubResource("Resource_yidwp")])
+megas = Array[ExtResource("2_iibuu")]([SubResource("Resource_ql6yn")])

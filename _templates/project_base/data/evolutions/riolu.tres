@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_7ukar"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_bkd2q"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_wdw13"]
+
+[sub_resource type="Resource" id="Resource_i0q7g"]
+script = ExtResource("1_7ukar")
+species = "riolu"
+into = "lucario"
+method = "HappinessDay"
+
+[sub_resource type="Resource" id="Resource_pvro8"]
+script = ExtResource("2_bkd2q")
+species = "lucario"
+form = "lucariomega"
+item = "lucarionite"
+
+[sub_resource type="Resource" id="Resource_rwbe3"]
+script = ExtResource("2_bkd2q")
+species = "lucario"
+form = "lucariomegaz"
+item = "lucarionitez"
+
+[resource]
+script = ExtResource("3_wdw13")
+root = "riolu"
+evolutions = Array[ExtResource("1_7ukar")]([SubResource("Resource_i0q7g")])
+megas = Array[ExtResource("2_bkd2q")]([SubResource("Resource_pvro8"), SubResource("Resource_rwbe3")])

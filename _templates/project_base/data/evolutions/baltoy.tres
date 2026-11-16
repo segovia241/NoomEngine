@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_gtgp7"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_wsuao"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_1h2qf"]
+
+[sub_resource type="Resource" id="Resource_i27jb"]
+script = ExtResource("1_gtgp7")
+species = "baltoy"
+into = "claydol"
+parameter = "36"
+
+[resource]
+script = ExtResource("3_1h2qf")
+root = "baltoy"
+evolutions = Array[ExtResource("1_gtgp7")]([SubResource("Resource_i27jb")])

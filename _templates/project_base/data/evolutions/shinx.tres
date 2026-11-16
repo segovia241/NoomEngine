@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_rnt3w"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_7ht80"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_n05pe"]
+
+[sub_resource type="Resource" id="Resource_0t8q2"]
+script = ExtResource("1_rnt3w")
+species = "luxio"
+into = "luxray"
+parameter = "30"
+
+[sub_resource type="Resource" id="Resource_e0fe4"]
+script = ExtResource("1_rnt3w")
+species = "shinx"
+into = "luxio"
+parameter = "15"
+
+[resource]
+script = ExtResource("3_n05pe")
+root = "shinx"
+evolutions = Array[ExtResource("1_rnt3w")]([SubResource("Resource_0t8q2"), SubResource("Resource_e0fe4")])

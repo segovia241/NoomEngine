@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_gt3od"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_plwo5"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_f856h"]
+
+[sub_resource type="Resource" id="Resource_dueqp"]
+script = ExtResource("1_gt3od")
+species = "vanillish"
+into = "vanilluxe"
+parameter = "47"
+
+[sub_resource type="Resource" id="Resource_8sdg5"]
+script = ExtResource("1_gt3od")
+species = "vanillite"
+into = "vanillish"
+parameter = "35"
+
+[resource]
+script = ExtResource("3_f856h")
+root = "vanillite"
+evolutions = Array[ExtResource("1_gt3od")]([SubResource("Resource_dueqp"), SubResource("Resource_8sdg5")])

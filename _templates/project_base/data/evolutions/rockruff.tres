@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ehjsg"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_dcinv"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_gvufh"]
+
+[sub_resource type="Resource" id="Resource_15w76"]
+script = ExtResource("1_ehjsg")
+species = "rockruff"
+into = "lycanroc"
+method = "LevelDay"
+parameter = "25"
+
+[sub_resource type="Resource" id="Resource_hrc76"]
+script = ExtResource("1_ehjsg")
+species = "rockruff"
+into = "lycanrocmidnight"
+method = "LevelNight"
+parameter = "25"
+
+[resource]
+script = ExtResource("3_gvufh")
+root = "rockruff"
+evolutions = Array[ExtResource("1_ehjsg")]([SubResource("Resource_15w76"), SubResource("Resource_hrc76")])

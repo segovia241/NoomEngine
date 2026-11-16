@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_je3ww"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_tc0ce"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_i2nuo"]
+
+[sub_resource type="Resource" id="Resource_1k24b"]
+script = ExtResource("1_je3ww")
+species = "gastly"
+into = "haunter"
+parameter = "25"
+
+[sub_resource type="Resource" id="Resource_6se83"]
+script = ExtResource("1_je3ww")
+species = "haunter"
+into = "gengar"
+method = "Trade"
+
+[sub_resource type="Resource" id="Resource_0wkvo"]
+script = ExtResource("2_tc0ce")
+species = "gengar"
+form = "gengargmax"
+kind = "gigantamax"
+
+[sub_resource type="Resource" id="Resource_qkqgc"]
+script = ExtResource("2_tc0ce")
+species = "gengar"
+form = "gengarmega"
+item = "gengarite"
+
+[resource]
+script = ExtResource("3_i2nuo")
+root = "gastly"
+evolutions = Array[ExtResource("1_je3ww")]([SubResource("Resource_1k24b"), SubResource("Resource_6se83")])
+megas = Array[ExtResource("2_tc0ce")]([SubResource("Resource_0wkvo"), SubResource("Resource_qkqgc")])

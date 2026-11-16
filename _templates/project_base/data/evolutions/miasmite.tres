@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_0q6ws"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_frtus"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_62dkp"]
+
+[sub_resource type="Resource" id="Resource_fy0tl"]
+script = ExtResource("1_0q6ws")
+species = "miasmite"
+into = "miasmaw"
+parameter = "30"
+
+[resource]
+script = ExtResource("3_62dkp")
+root = "miasmite"
+evolutions = Array[ExtResource("1_0q6ws")]([SubResource("Resource_fy0tl")])

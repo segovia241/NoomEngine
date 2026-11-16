@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_00w0j"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_igipf"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_q5dx8"]
+
+[sub_resource type="Resource" id="Resource_d212f"]
+script = ExtResource("1_00w0j")
+species = "inkay"
+into = "malamar"
+parameter = "30"
+note = "Con la consola boca abajo"
+
+[sub_resource type="Resource" id="Resource_bhqwe"]
+script = ExtResource("2_igipf")
+species = "malamar"
+form = "malamarmega"
+item = "malamarite"
+
+[resource]
+script = ExtResource("3_q5dx8")
+root = "inkay"
+evolutions = Array[ExtResource("1_00w0j")]([SubResource("Resource_d212f")])
+megas = Array[ExtResource("2_igipf")]([SubResource("Resource_bhqwe")])

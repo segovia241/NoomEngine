@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_bhoxf"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_dbc48"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_445ds"]
+
+[sub_resource type="Resource" id="Resource_wa1wt"]
+script = ExtResource("1_bhoxf")
+species = "rufflet"
+into = "braviary"
+method = "LevelMale"
+parameter = "54"
+
+[sub_resource type="Resource" id="Resource_1ym3j"]
+script = ExtResource("1_bhoxf")
+species = "rufflet"
+into = "braviaryhisui"
+method = "LevelMale"
+parameter = "54"
+
+[resource]
+script = ExtResource("3_445ds")
+root = "rufflet"
+evolutions = Array[ExtResource("1_bhoxf")]([SubResource("Resource_wa1wt"), SubResource("Resource_1ym3j")])

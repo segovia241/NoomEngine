@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_2qq0g"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_klpb1"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_6t7aj"]
+
+[sub_resource type="Resource" id="Resource_apwpv"]
+script = ExtResource("1_2qq0g")
+species = "chuggon"
+into = "draggalong"
+parameter = "36"
+
+[sub_resource type="Resource" id="Resource_finkp"]
+script = ExtResource("1_2qq0g")
+species = "draggalong"
+into = "chuggalong"
+parameter = "46"
+
+[resource]
+script = ExtResource("3_6t7aj")
+root = "chuggon"
+evolutions = Array[ExtResource("1_2qq0g")]([SubResource("Resource_apwpv"), SubResource("Resource_finkp")])

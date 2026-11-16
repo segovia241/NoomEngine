@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_b2364"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_fjx07"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_314mc"]
+
+[sub_resource type="Resource" id="Resource_m2j25"]
+script = ExtResource("1_b2364")
+species = "geodude"
+into = "graveler"
+parameter = "25"
+
+[sub_resource type="Resource" id="Resource_jvog1"]
+script = ExtResource("1_b2364")
+species = "graveler"
+into = "golem"
+method = "Trade"
+
+[resource]
+script = ExtResource("3_314mc")
+root = "geodude"
+evolutions = Array[ExtResource("1_b2364")]([SubResource("Resource_m2j25"), SubResource("Resource_jvog1")])

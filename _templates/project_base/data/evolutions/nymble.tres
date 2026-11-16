@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_bmvye"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_ho263"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_c6rmu"]
+
+[sub_resource type="Resource" id="Resource_67yuh"]
+script = ExtResource("1_bmvye")
+species = "nymble"
+into = "lokix"
+parameter = "24"
+
+[resource]
+script = ExtResource("3_c6rmu")
+root = "nymble"
+evolutions = Array[ExtResource("1_bmvye")]([SubResource("Resource_67yuh")])

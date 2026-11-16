@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_34mpv"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_tslw1"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_bwc8f"]
+
+[sub_resource type="Resource" id="Resource_0h5xp"]
+script = ExtResource("1_34mpv")
+species = "woobat"
+into = "swoobat"
+method = "Happiness"
+
+[resource]
+script = ExtResource("3_bwc8f")
+root = "woobat"
+evolutions = Array[ExtResource("1_34mpv")]([SubResource("Resource_0h5xp")])

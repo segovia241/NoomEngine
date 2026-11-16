@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_6foqa"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_h4pj2"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_0yl2s"]
+
+[sub_resource type="Resource" id="Resource_a40cj"]
+script = ExtResource("1_6foqa")
+species = "clefairy"
+into = "clefable"
+method = "Item"
+parameter = "moonstone"
+
+[sub_resource type="Resource" id="Resource_876d6"]
+script = ExtResource("1_6foqa")
+species = "cleffa"
+into = "clefairy"
+method = "Happiness"
+
+[sub_resource type="Resource" id="Resource_exc23"]
+script = ExtResource("2_h4pj2")
+species = "clefable"
+form = "clefablemega"
+item = "clefablite"
+
+[resource]
+script = ExtResource("3_0yl2s")
+root = "cleffa"
+evolutions = Array[ExtResource("1_6foqa")]([SubResource("Resource_a40cj"), SubResource("Resource_876d6")])
+megas = Array[ExtResource("2_h4pj2")]([SubResource("Resource_exc23")])

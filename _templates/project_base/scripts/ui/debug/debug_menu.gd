@@ -65,6 +65,7 @@ func _ready() -> void:
 	tabs.add_child(_build_items_tab())
 	tabs.add_child(_build_pokemon_tab())
 	tabs.add_child(_build_game_tab())
+	tabs.add_child(_build_flags_tab())
 	_status = Label.new()
 	_status.add_theme_font_size_override("font_size", 11)
 	_status.add_theme_color_override("font_color", Color(0.6, 0.9, 0.6))
@@ -290,7 +291,56 @@ func _build_pokemon_tab() -> Control:
 			p.status = ["", "psn", "par", "brn", "slp"][randi() % 5]
 		_refresh_party()
 		_say("Equipo dañado (para probar las medicinas)."))
+	# Evoluciones del Pokémon elegido (EvolutionTree): forzar una con la escena de evolución.
+	_evo_pick = OptionButton.new()
+	_evo_pick.add_theme_font_size_override("font_size", 10)
+	_evo_pick.fit_to_longest_item = false
+	right.add_child(_evo_pick)
+	_party_list.item_selected.connect(func(_i: int) -> void: _fill_evolutions())
+	var erow := HBoxContainer.new()
+	right.add_child(erow)
+	_button(erow, "Evolucionar", _force_evolution)
+	_button(erow, "Kit Eevee + piedras", func() -> void:
+		var e := PartyPokemon.create("eevee", 25)
+		if e != null and data.add_to_party(e):
+			for stone in [&"firestone", &"waterstone", &"thunderstone", &"leafstone", &"icestone"]:
+				data.bag.add(stone, 1)
+			_refresh_party()
+			_refresh_bag_info()
+			_say("Eevee Nv.25 y una de cada piedra: úsalas desde la mochila."))
 	return tab
+
+
+var _evo_pick: OptionButton
+var _evo_options: Array = []
+
+
+func _fill_evolutions() -> void:
+	_evo_pick.clear()
+	_evo_options.clear()
+	var sel := _party_list.get_selected_items()
+	if sel.is_empty():
+		return
+	var p := data.party[sel[0]]
+	for e in Evolutions.branches(p):
+		_evo_options.append(e)
+		_evo_pick.add_item("→ %s (%s)" % [e.into, e.describe()])
+	if _evo_options.is_empty():
+		_evo_pick.add_item("(no evoluciona)")
+
+
+func _force_evolution() -> void:
+	var sel := _party_list.get_selected_items()
+	if sel.is_empty() or _evo_options.is_empty() or _evo_pick.selected < 0:
+		_say("Elige un Pokémon que pueda evolucionar.")
+		return
+	var p := data.party[sel[0]]
+	var e: Evolution = _evo_options[_evo_pick.selected]
+	var scene := EvolutionScene.open_overlay(self, p, e, {"party": data.party, "bag": data.bag, "party_data": data}, 1)
+	scene.finished.connect(func(ok: bool) -> void:
+		_refresh_party()
+		_fill_evolutions()
+		_say("Ha evolucionado." if ok else "Evolución cancelada."))
 
 
 func _load_species() -> void:
@@ -371,6 +421,52 @@ func _build_game_tab() -> Control:
 		_refresh_bag_info()
 		_say("Partida nueva."))
 	return tab
+
+
+# --- Flags ------------------------------------------------------------------
+
+## Interruptores de GameFlags (experiencia, evolución en combate, cámara...). Se guardan con la
+## partida; «Por defecto» vuelve al valor del proyecto.
+func _build_flags_tab() -> Control:
+	var tab := VBoxContainer.new()
+	tab.name = "Flags"
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	tab.add_child(scroll)
+	var box := VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(box)
+	_flag_box = box
+	_fill_flags()
+	var row := HBoxContainer.new()
+	tab.add_child(row)
+	_button(row, "Todos por defecto", func() -> void:
+		for n in GameFlags.names():
+			GameFlags.reset(n)
+			GameFlags.set_flag(n, GameFlags.default_of(n))
+			GameFlags.reset(n)
+		_fill_flags()
+		_say("Flags con los valores del proyecto."))
+	return tab
+
+
+var _flag_box: VBoxContainer
+
+
+func _fill_flags() -> void:
+	for c in _flag_box.get_children():
+		c.queue_free()
+	for n in GameFlags.names():
+		var cb := CheckButton.new()
+		cb.text = "%s  (%s)" % [GameFlags.label(n), n]
+		cb.add_theme_font_size_override("font_size", 11)
+		cb.button_pressed = GameFlags.is_on(n)
+		var custom := PlayerData.current != null and PlayerData.current.flags.has(GameFlags.PREFIX + n)
+		cb.tooltip_text = "Valor de la partida" if custom else "Valor del proyecto"
+		cb.toggled.connect(func(on: bool) -> void:
+			GameFlags.set_flag(n, on)
+			_say("%s: %s" % [GameFlags.label(n), "sí" if on else "no"]))
+		_flag_box.add_child(cb)
 
 
 func _button(parent: Control, text: String, action: Callable) -> Button:

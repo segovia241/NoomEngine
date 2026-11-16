@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_utvp0"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_xmwa2"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_tips6"]
+
+[sub_resource type="Resource" id="Resource_tuo05"]
+script = ExtResource("1_utvp0")
+species = "corvisquire"
+into = "corviknight"
+parameter = "38"
+
+[sub_resource type="Resource" id="Resource_qf2wl"]
+script = ExtResource("1_utvp0")
+species = "rookidee"
+into = "corvisquire"
+parameter = "18"
+
+[sub_resource type="Resource" id="Resource_2fdl7"]
+script = ExtResource("2_xmwa2")
+species = "corviknight"
+form = "corviknightgmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_tips6")
+root = "rookidee"
+evolutions = Array[ExtResource("1_utvp0")]([SubResource("Resource_tuo05"), SubResource("Resource_qf2wl")])
+megas = Array[ExtResource("2_xmwa2")]([SubResource("Resource_2fdl7")])

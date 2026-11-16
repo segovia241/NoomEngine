@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_xemse"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_g8fsu"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_arq6c"]
+
+[sub_resource type="Resource" id="Resource_rbe1m"]
+script = ExtResource("1_xemse")
+species = "pidove"
+into = "tranquill"
+parameter = "21"
+
+[sub_resource type="Resource" id="Resource_wt3f3"]
+script = ExtResource("1_xemse")
+species = "tranquill"
+into = "unfezant"
+parameter = "32"
+
+[resource]
+script = ExtResource("3_arq6c")
+root = "pidove"
+evolutions = Array[ExtResource("1_xemse")]([SubResource("Resource_rbe1m"), SubResource("Resource_wt3f3")])

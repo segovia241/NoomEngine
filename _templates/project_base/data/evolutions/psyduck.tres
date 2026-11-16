@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_dqvt4"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_lab4n"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_x30ww"]
+
+[sub_resource type="Resource" id="Resource_r4c2q"]
+script = ExtResource("1_dqvt4")
+species = "psyduck"
+into = "golduck"
+parameter = "33"
+
+[resource]
+script = ExtResource("3_x30ww")
+root = "psyduck"
+evolutions = Array[ExtResource("1_dqvt4")]([SubResource("Resource_r4c2q")])

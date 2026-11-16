@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_gwhpr"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_ecg1b"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_cye2u"]
+
+[sub_resource type="Resource" id="Resource_f8dxg"]
+script = ExtResource("1_gwhpr")
+species = "golett"
+into = "golurk"
+parameter = "43"
+
+[sub_resource type="Resource" id="Resource_n5a1y"]
+script = ExtResource("2_ecg1b")
+species = "golurk"
+form = "golurkmega"
+item = "golurkite"
+
+[resource]
+script = ExtResource("3_cye2u")
+root = "golett"
+evolutions = Array[ExtResource("1_gwhpr")]([SubResource("Resource_f8dxg")])
+megas = Array[ExtResource("2_ecg1b")]([SubResource("Resource_n5a1y")])

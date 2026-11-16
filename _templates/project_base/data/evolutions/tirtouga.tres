@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_i4fo5"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_03bhq"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_305gw"]
+
+[sub_resource type="Resource" id="Resource_35dtd"]
+script = ExtResource("1_i4fo5")
+species = "tirtouga"
+into = "carracosta"
+parameter = "37"
+
+[resource]
+script = ExtResource("3_305gw")
+root = "tirtouga"
+evolutions = Array[ExtResource("1_i4fo5")]([SubResource("Resource_35dtd")])

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_cylsl"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_vpq80"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_eaudi"]
+
+[sub_resource type="Resource" id="Resource_4upns"]
+script = ExtResource("1_cylsl")
+species = "clamperl"
+into = "gorebyss"
+method = "TradeItem"
+parameter = "deepseascale"
+
+[sub_resource type="Resource" id="Resource_j1lq2"]
+script = ExtResource("1_cylsl")
+species = "clamperl"
+into = "huntail"
+method = "TradeItem"
+parameter = "deepseatooth"
+
+[resource]
+script = ExtResource("3_eaudi")
+root = "clamperl"
+evolutions = Array[ExtResource("1_cylsl")]([SubResource("Resource_4upns"), SubResource("Resource_j1lq2")])

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_udkfw"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_43ewg"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_a7fwd"]
+
+[sub_resource type="Resource" id="Resource_mr0gv"]
+script = ExtResource("1_udkfw")
+species = "clauncher"
+into = "clawitzer"
+parameter = "37"
+
+[resource]
+script = ExtResource("3_a7fwd")
+root = "clauncher"
+evolutions = Array[ExtResource("1_udkfw")]([SubResource("Resource_mr0gv")])

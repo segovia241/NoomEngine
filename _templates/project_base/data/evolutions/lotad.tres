@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_k1ox1"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_4wklk"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_b0jfd"]
+
+[sub_resource type="Resource" id="Resource_p3igl"]
+script = ExtResource("1_k1ox1")
+species = "lombre"
+into = "ludicolo"
+method = "Item"
+parameter = "waterstone"
+
+[sub_resource type="Resource" id="Resource_0t2uo"]
+script = ExtResource("1_k1ox1")
+species = "lotad"
+into = "lombre"
+parameter = "14"
+
+[resource]
+script = ExtResource("3_b0jfd")
+root = "lotad"
+evolutions = Array[ExtResource("1_k1ox1")]([SubResource("Resource_p3igl"), SubResource("Resource_0t2uo")])

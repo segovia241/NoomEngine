@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_raklw"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_c5goc"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_x15m7"]
+
+[sub_resource type="Resource" id="Resource_elqc7"]
+script = ExtResource("1_raklw")
+species = "carvanha"
+into = "sharpedo"
+parameter = "30"
+
+[sub_resource type="Resource" id="Resource_vegbv"]
+script = ExtResource("2_c5goc")
+species = "sharpedo"
+form = "sharpedomega"
+item = "sharpedonite"
+
+[resource]
+script = ExtResource("3_x15m7")
+root = "carvanha"
+evolutions = Array[ExtResource("1_raklw")]([SubResource("Resource_elqc7")])
+megas = Array[ExtResource("2_c5goc")]([SubResource("Resource_vegbv")])

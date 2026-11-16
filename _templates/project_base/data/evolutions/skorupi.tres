@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_vhsrq"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_cabyb"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_766mq"]
+
+[sub_resource type="Resource" id="Resource_68eke"]
+script = ExtResource("1_vhsrq")
+species = "skorupi"
+into = "drapion"
+parameter = "40"
+
+[resource]
+script = ExtResource("3_766mq")
+root = "skorupi"
+evolutions = Array[ExtResource("1_vhsrq")]([SubResource("Resource_68eke")])

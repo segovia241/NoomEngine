@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_m0vq6"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_gp7f3"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_cjm25"]
+
+[sub_resource type="Resource" id="Resource_60csr"]
+script = ExtResource("1_m0vq6")
+species = "gossifleur"
+into = "eldegoss"
+parameter = "20"
+
+[resource]
+script = ExtResource("3_cjm25")
+root = "gossifleur"
+evolutions = Array[ExtResource("1_m0vq6")]([SubResource("Resource_60csr")])

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_xulmw"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_7knlk"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_tgv1i"]
+
+[sub_resource type="Resource" id="Resource_k20x1"]
+script = ExtResource("1_xulmw")
+species = "cyndaquil"
+into = "quilava"
+parameter = "14"
+
+[sub_resource type="Resource" id="Resource_p3r5v"]
+script = ExtResource("1_xulmw")
+species = "quilava"
+into = "typhlosion"
+parameter = "36"
+
+[sub_resource type="Resource" id="Resource_rjtst"]
+script = ExtResource("1_xulmw")
+species = "quilava"
+into = "typhlosionhisui"
+parameter = "36"
+
+[resource]
+script = ExtResource("3_tgv1i")
+root = "cyndaquil"
+evolutions = Array[ExtResource("1_xulmw")]([SubResource("Resource_k20x1"), SubResource("Resource_p3r5v"), SubResource("Resource_rjtst")])

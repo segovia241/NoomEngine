@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_t1lio"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_82jbg"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_jeb8x"]
+
+[sub_resource type="Resource" id="Resource_fdmua"]
+script = ExtResource("1_t1lio")
+species = "necturine"
+into = "necturna"
+method = "LevelFemale"
+parameter = "31"
+
+[resource]
+script = ExtResource("3_jeb8x")
+root = "necturine"
+evolutions = Array[ExtResource("1_t1lio")]([SubResource("Resource_fdmua")])

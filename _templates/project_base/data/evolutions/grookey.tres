@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ou7h5"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_imnfn"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_707pw"]
+
+[sub_resource type="Resource" id="Resource_n8qmx"]
+script = ExtResource("1_ou7h5")
+species = "grookey"
+into = "thwackey"
+parameter = "16"
+
+[sub_resource type="Resource" id="Resource_ddnox"]
+script = ExtResource("1_ou7h5")
+species = "thwackey"
+into = "rillaboom"
+parameter = "35"
+
+[sub_resource type="Resource" id="Resource_mi4ae"]
+script = ExtResource("2_imnfn")
+species = "rillaboom"
+form = "rillaboomgmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_707pw")
+root = "grookey"
+evolutions = Array[ExtResource("1_ou7h5")]([SubResource("Resource_n8qmx"), SubResource("Resource_ddnox")])
+megas = Array[ExtResource("2_imnfn")]([SubResource("Resource_mi4ae")])

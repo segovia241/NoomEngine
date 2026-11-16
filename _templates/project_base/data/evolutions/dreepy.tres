@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_1upt5"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_a4axy"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_8k3ve"]
+
+[sub_resource type="Resource" id="Resource_h27gd"]
+script = ExtResource("1_1upt5")
+species = "drakloak"
+into = "dragapult"
+parameter = "60"
+
+[sub_resource type="Resource" id="Resource_1duol"]
+script = ExtResource("1_1upt5")
+species = "dreepy"
+into = "drakloak"
+parameter = "50"
+
+[resource]
+script = ExtResource("3_8k3ve")
+root = "dreepy"
+evolutions = Array[ExtResource("1_1upt5")]([SubResource("Resource_h27gd"), SubResource("Resource_1duol")])

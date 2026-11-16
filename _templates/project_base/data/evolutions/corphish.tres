@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_4rk6y"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_jnpk2"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_tdsp3"]
+
+[sub_resource type="Resource" id="Resource_s4btj"]
+script = ExtResource("1_4rk6y")
+species = "corphish"
+into = "crawdaunt"
+parameter = "30"
+
+[resource]
+script = ExtResource("3_tdsp3")
+root = "corphish"
+evolutions = Array[ExtResource("1_4rk6y")]([SubResource("Resource_s4btj")])

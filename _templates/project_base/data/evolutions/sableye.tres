@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_hry86"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_86ld8"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_jtxwu"]
+
+[sub_resource type="Resource" id="Resource_mg6wn"]
+script = ExtResource("2_86ld8")
+species = "sableye"
+form = "sableyemega"
+item = "sablenite"
+
+[resource]
+script = ExtResource("3_jtxwu")
+root = "sableye"
+megas = Array[ExtResource("2_86ld8")]([SubResource("Resource_mg6wn")])

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_80rh4"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_686vb"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_age3p"]
+
+[sub_resource type="Resource" id="Resource_gfcac"]
+script = ExtResource("1_80rh4")
+species = "croagunk"
+into = "toxicroak"
+parameter = "37"
+
+[resource]
+script = ExtResource("3_age3p")
+root = "croagunk"
+evolutions = Array[ExtResource("1_80rh4")]([SubResource("Resource_gfcac")])

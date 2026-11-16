@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_lmfji"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_63n0s"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_2pchb"]
+
+[sub_resource type="Resource" id="Resource_ln60p"]
+script = ExtResource("1_lmfji")
+species = "makuhita"
+into = "hariyama"
+parameter = "24"
+
+[resource]
+script = ExtResource("3_2pchb")
+root = "makuhita"
+evolutions = Array[ExtResource("1_lmfji")]([SubResource("Resource_ln60p")])

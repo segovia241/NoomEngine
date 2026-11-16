@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_wm04d"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_xh4dq"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_xkcmv"]
+
+[sub_resource type="Resource" id="Resource_tp6vs"]
+script = ExtResource("1_wm04d")
+species = "finneon"
+into = "lumineon"
+parameter = "31"
+
+[resource]
+script = ExtResource("3_xkcmv")
+root = "finneon"
+evolutions = Array[ExtResource("1_wm04d")]([SubResource("Resource_tp6vs")])

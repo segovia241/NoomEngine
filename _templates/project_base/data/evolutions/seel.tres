@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_c7gp3"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_4iysi"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_01veu"]
+
+[sub_resource type="Resource" id="Resource_wjegt"]
+script = ExtResource("1_c7gp3")
+species = "seel"
+into = "dewgong"
+parameter = "34"
+
+[resource]
+script = ExtResource("3_01veu")
+root = "seel"
+evolutions = Array[ExtResource("1_c7gp3")]([SubResource("Resource_wjegt")])

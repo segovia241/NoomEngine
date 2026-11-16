@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_hgb6n"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_r712v"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_kys66"]
+
+[sub_resource type="Resource" id="Resource_eex6k"]
+script = ExtResource("1_hgb6n")
+species = "pidgeotto"
+into = "pidgeot"
+parameter = "36"
+
+[sub_resource type="Resource" id="Resource_3jokj"]
+script = ExtResource("1_hgb6n")
+species = "pidgey"
+into = "pidgeotto"
+parameter = "18"
+
+[sub_resource type="Resource" id="Resource_aw6yt"]
+script = ExtResource("2_r712v")
+species = "pidgeot"
+form = "pidgeotmega"
+item = "pidgeotite"
+
+[resource]
+script = ExtResource("3_kys66")
+root = "pidgey"
+evolutions = Array[ExtResource("1_hgb6n")]([SubResource("Resource_eex6k"), SubResource("Resource_3jokj")])
+megas = Array[ExtResource("2_r712v")]([SubResource("Resource_aw6yt")])

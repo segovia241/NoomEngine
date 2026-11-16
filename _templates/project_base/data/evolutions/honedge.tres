@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_a65l1"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_xiqf7"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_yee8o"]
+
+[sub_resource type="Resource" id="Resource_txaey"]
+script = ExtResource("1_a65l1")
+species = "doublade"
+into = "aegislash"
+method = "Item"
+parameter = "duskstone"
+
+[sub_resource type="Resource" id="Resource_c78u2"]
+script = ExtResource("1_a65l1")
+species = "honedge"
+into = "doublade"
+parameter = "35"
+
+[resource]
+script = ExtResource("3_yee8o")
+root = "honedge"
+evolutions = Array[ExtResource("1_a65l1")]([SubResource("Resource_txaey"), SubResource("Resource_c78u2")])

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_hwli7"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_mckjd"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_32410"]
+
+[sub_resource type="Resource" id="Resource_litxb"]
+script = ExtResource("1_hwli7")
+species = "sizzlipede"
+into = "centiskorch"
+parameter = "28"
+
+[sub_resource type="Resource" id="Resource_15jtx"]
+script = ExtResource("2_mckjd")
+species = "centiskorch"
+form = "centiskorchgmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_32410")
+root = "sizzlipede"
+evolutions = Array[ExtResource("1_hwli7")]([SubResource("Resource_litxb")])
+megas = Array[ExtResource("2_mckjd")]([SubResource("Resource_15jtx")])

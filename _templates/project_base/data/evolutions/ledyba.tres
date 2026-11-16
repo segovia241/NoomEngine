@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_chxma"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_0olp5"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_e8t27"]
+
+[sub_resource type="Resource" id="Resource_hbd7n"]
+script = ExtResource("1_chxma")
+species = "ledyba"
+into = "ledian"
+parameter = "18"
+
+[resource]
+script = ExtResource("3_e8t27")
+root = "ledyba"
+evolutions = Array[ExtResource("1_chxma")]([SubResource("Resource_hbd7n")])

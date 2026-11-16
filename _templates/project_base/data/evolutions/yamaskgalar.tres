@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_q6gtm"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_fwygd"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_f1510"]
+
+[sub_resource type="Resource" id="Resource_36k8e"]
+script = ExtResource("1_q6gtm")
+species = "yamaskgalar"
+into = "runerigus"
+method = "AfterBattleCounter"
+parameter = "49"
+note = "Have 49+ HP lost and walk under stone sculpture in Dusty Bowl"
+
+[resource]
+script = ExtResource("3_f1510")
+root = "yamaskgalar"
+evolutions = Array[ExtResource("1_q6gtm")]([SubResource("Resource_36k8e")])

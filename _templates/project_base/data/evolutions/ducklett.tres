@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ba004"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_lr0ar"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_ogtp3"]
+
+[sub_resource type="Resource" id="Resource_7gdag"]
+script = ExtResource("1_ba004")
+species = "ducklett"
+into = "swanna"
+parameter = "35"
+
+[resource]
+script = ExtResource("3_ogtp3")
+root = "ducklett"
+evolutions = Array[ExtResource("1_ba004")]([SubResource("Resource_7gdag")])

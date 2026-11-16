@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_p8ie3"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_ifvba"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_o41wl"]
+
+[sub_resource type="Resource" id="Resource_fi5hk"]
+script = ExtResource("1_p8ie3")
+species = "venipede"
+into = "whirlipede"
+parameter = "22"
+
+[sub_resource type="Resource" id="Resource_hu7gc"]
+script = ExtResource("1_p8ie3")
+species = "whirlipede"
+into = "scolipede"
+parameter = "30"
+
+[sub_resource type="Resource" id="Resource_r1we4"]
+script = ExtResource("2_ifvba")
+species = "scolipede"
+form = "scolipedemega"
+item = "scolipite"
+
+[resource]
+script = ExtResource("3_o41wl")
+root = "venipede"
+evolutions = Array[ExtResource("1_p8ie3")]([SubResource("Resource_fi5hk"), SubResource("Resource_hu7gc")])
+megas = Array[ExtResource("2_ifvba")]([SubResource("Resource_r1we4")])

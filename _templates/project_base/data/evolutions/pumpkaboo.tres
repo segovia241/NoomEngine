@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_g0ioa"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_0322i"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_2ac65"]
+
+[sub_resource type="Resource" id="Resource_k1mrt"]
+script = ExtResource("1_g0ioa")
+species = "pumpkaboo"
+into = "gourgeist"
+method = "Trade"
+
+[resource]
+script = ExtResource("3_2ac65")
+root = "pumpkaboo"
+evolutions = Array[ExtResource("1_g0ioa")]([SubResource("Resource_k1mrt")])

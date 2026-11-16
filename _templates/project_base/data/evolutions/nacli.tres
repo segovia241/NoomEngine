@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_m1sbc"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_mtjmt"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_wxinq"]
+
+[sub_resource type="Resource" id="Resource_1x5s3"]
+script = ExtResource("1_m1sbc")
+species = "nacli"
+into = "naclstack"
+parameter = "24"
+
+[sub_resource type="Resource" id="Resource_e2eiy"]
+script = ExtResource("1_m1sbc")
+species = "naclstack"
+into = "garganacl"
+parameter = "38"
+
+[resource]
+script = ExtResource("3_wxinq")
+root = "nacli"
+evolutions = Array[ExtResource("1_m1sbc")]([SubResource("Resource_1x5s3"), SubResource("Resource_e2eiy")])

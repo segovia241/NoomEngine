@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_e4sc2"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_a06tl"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_kfej1"]
+
+[sub_resource type="Resource" id="Resource_kfwnu"]
+script = ExtResource("1_e4sc2")
+species = "dorsoil"
+into = "colossoil"
+parameter = "39"
+
+[resource]
+script = ExtResource("3_kfej1")
+root = "dorsoil"
+evolutions = Array[ExtResource("1_e4sc2")]([SubResource("Resource_kfwnu")])

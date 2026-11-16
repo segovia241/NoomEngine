@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_pqlh2"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_3xo2j"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_ie510"]
+
+[sub_resource type="Resource" id="Resource_4p2pc"]
+script = ExtResource("1_pqlh2")
+species = "lechonk"
+into = "oinkologne"
+method = "LevelMale"
+parameter = "18"
+
+[sub_resource type="Resource" id="Resource_8uvya"]
+script = ExtResource("1_pqlh2")
+species = "lechonk"
+into = "oinkolognef"
+method = "LevelFemale"
+parameter = "18"
+
+[resource]
+script = ExtResource("3_ie510")
+root = "lechonk"
+evolutions = Array[ExtResource("1_pqlh2")]([SubResource("Resource_4p2pc"), SubResource("Resource_8uvya")])

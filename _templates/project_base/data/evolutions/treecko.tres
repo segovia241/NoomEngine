@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_aibsh"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_w1sgu"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_n502c"]
+
+[sub_resource type="Resource" id="Resource_34w1t"]
+script = ExtResource("1_aibsh")
+species = "grovyle"
+into = "sceptile"
+parameter = "36"
+
+[sub_resource type="Resource" id="Resource_bt3nl"]
+script = ExtResource("1_aibsh")
+species = "treecko"
+into = "grovyle"
+parameter = "16"
+
+[sub_resource type="Resource" id="Resource_dys5x"]
+script = ExtResource("2_w1sgu")
+species = "sceptile"
+form = "sceptilemega"
+item = "sceptilite"
+
+[resource]
+script = ExtResource("3_n502c")
+root = "treecko"
+evolutions = Array[ExtResource("1_aibsh")]([SubResource("Resource_34w1t"), SubResource("Resource_bt3nl")])
+megas = Array[ExtResource("2_w1sgu")]([SubResource("Resource_dys5x")])

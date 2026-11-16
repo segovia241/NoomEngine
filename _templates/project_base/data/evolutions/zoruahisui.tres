@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_b15dk"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_8k2on"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_0q1uo"]
+
+[sub_resource type="Resource" id="Resource_c7e32"]
+script = ExtResource("1_b15dk")
+species = "zoruahisui"
+into = "zoroarkhisui"
+parameter = "30"
+
+[resource]
+script = ExtResource("3_0q1uo")
+root = "zoruahisui"
+evolutions = Array[ExtResource("1_b15dk")]([SubResource("Resource_c7e32")])

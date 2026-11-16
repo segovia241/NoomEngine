@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_8dv31"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_iviph"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_qxhld"]
+
+[sub_resource type="Resource" id="Resource_isp1w"]
+script = ExtResource("1_8dv31")
+species = "larvitar"
+into = "pupitar"
+parameter = "30"
+
+[sub_resource type="Resource" id="Resource_t4gxy"]
+script = ExtResource("1_8dv31")
+species = "pupitar"
+into = "tyranitar"
+parameter = "55"
+
+[sub_resource type="Resource" id="Resource_7f5da"]
+script = ExtResource("2_iviph")
+species = "tyranitar"
+form = "tyranitarmega"
+item = "tyranitarite"
+
+[resource]
+script = ExtResource("3_qxhld")
+root = "larvitar"
+evolutions = Array[ExtResource("1_8dv31")]([SubResource("Resource_isp1w"), SubResource("Resource_t4gxy")])
+megas = Array[ExtResource("2_iviph")]([SubResource("Resource_7f5da")])

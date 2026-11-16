@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_8ekq5"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_igd5x"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_0a6vf"]
+
+[sub_resource type="Resource" id="Resource_7o4wh"]
+script = ExtResource("1_8ekq5")
+species = "voltorbhisui"
+into = "electrodehisui"
+method = "Item"
+parameter = "leafstone"
+
+[resource]
+script = ExtResource("3_0a6vf")
+root = "voltorbhisui"
+evolutions = Array[ExtResource("1_8ekq5")]([SubResource("Resource_7o4wh")])

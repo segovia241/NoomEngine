@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_p7d4s"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_snipf"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_twtml"]
+
+[sub_resource type="Resource" id="Resource_8gsdg"]
+script = ExtResource("1_p7d4s")
+species = "quaxly"
+into = "quaxwell"
+parameter = "16"
+
+[sub_resource type="Resource" id="Resource_vgm75"]
+script = ExtResource("1_p7d4s")
+species = "quaxwell"
+into = "quaquaval"
+parameter = "36"
+
+[resource]
+script = ExtResource("3_twtml")
+root = "quaxly"
+evolutions = Array[ExtResource("1_p7d4s")]([SubResource("Resource_8gsdg"), SubResource("Resource_vgm75")])

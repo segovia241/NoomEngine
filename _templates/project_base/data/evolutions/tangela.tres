@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ov1bl"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_e7avp"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_bbgiw"]
+
+[sub_resource type="Resource" id="Resource_5cpqh"]
+script = ExtResource("1_ov1bl")
+species = "tangela"
+into = "tangrowth"
+method = "HasMove"
+parameter = "ancientpower"
+
+[resource]
+script = ExtResource("3_bbgiw")
+root = "tangela"
+evolutions = Array[ExtResource("1_ov1bl")]([SubResource("Resource_5cpqh")])

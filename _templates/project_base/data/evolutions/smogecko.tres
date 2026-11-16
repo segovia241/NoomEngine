@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_03orr"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_8ji1i"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_gjiec"]
+
+[sub_resource type="Resource" id="Resource_auy7f"]
+script = ExtResource("1_03orr")
+species = "smogecko"
+into = "smoguana"
+parameter = "15"
+
+[sub_resource type="Resource" id="Resource_k5qk5"]
+script = ExtResource("1_03orr")
+species = "smoguana"
+into = "smokomodo"
+parameter = "36"
+
+[resource]
+script = ExtResource("3_gjiec")
+root = "smogecko"
+evolutions = Array[ExtResource("1_03orr")]([SubResource("Resource_auy7f"), SubResource("Resource_k5qk5")])

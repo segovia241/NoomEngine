@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_innb3"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_dn3u6"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_cieyd"]
+
+[sub_resource type="Resource" id="Resource_y5r1s"]
+script = ExtResource("1_innb3")
+species = "drowzee"
+into = "hypno"
+parameter = "26"
+
+[resource]
+script = ExtResource("3_cieyd")
+root = "drowzee"
+evolutions = Array[ExtResource("1_innb3")]([SubResource("Resource_y5r1s")])

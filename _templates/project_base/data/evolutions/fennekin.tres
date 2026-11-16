@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ciajg"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_c13k0"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_sqprl"]
+
+[sub_resource type="Resource" id="Resource_w7l2v"]
+script = ExtResource("1_ciajg")
+species = "braixen"
+into = "delphox"
+parameter = "36"
+
+[sub_resource type="Resource" id="Resource_i0c4c"]
+script = ExtResource("1_ciajg")
+species = "fennekin"
+into = "braixen"
+parameter = "16"
+
+[sub_resource type="Resource" id="Resource_lgw1s"]
+script = ExtResource("2_c13k0")
+species = "delphox"
+form = "delphoxmega"
+item = "delphoxite"
+
+[resource]
+script = ExtResource("3_sqprl")
+root = "fennekin"
+evolutions = Array[ExtResource("1_ciajg")]([SubResource("Resource_w7l2v"), SubResource("Resource_i0c4c")])
+megas = Array[ExtResource("2_c13k0")]([SubResource("Resource_lgw1s")])

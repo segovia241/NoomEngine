@@ -21,7 +21,9 @@ BASE = os.path.join(ROOT, "_templates", "project_base")
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(ROOT), "LA BASE DE SKY")
 BB = os.path.join(SRC, "Graphics", "Battlebacks")
 
-SAMPLE_SPECIES = ["PIKACHU", "CHARIZARD", "GARCHOMP", "GENGAR", "LUCARIO", "GYARADOS"]
+SAMPLE_SPECIES = ["PIKACHU", "CHARIZARD", "GARCHOMP", "GENGAR", "LUCARIO", "GYARADOS",
+                  # Familia de Eevee, para probar las evoluciones con piedras.
+                  "EEVEE", "VAPOREON", "JOLTEON", "FLAREON", "ESPEON", "UMBREON", "LEAFEON", "GLACEON", "SYLVEON"]
 
 NAMES = {
     "field": "Campo", "grass": "Hierba", "sand": "Arena", "ice": "Hielo", "snow": "Nieve",

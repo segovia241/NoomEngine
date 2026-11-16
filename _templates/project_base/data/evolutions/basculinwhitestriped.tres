@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_c758y"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_6xjyf"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_k5jfi"]
+
+[sub_resource type="Resource" id="Resource_6ekad"]
+script = ExtResource("1_c758y")
+species = "basculinwhitestriped"
+into = "basculegion"
+method = "LevelRecoilDamage"
+parameter = "294"
+
+[sub_resource type="Resource" id="Resource_jwtj0"]
+script = ExtResource("1_c758y")
+species = "basculinwhitestriped"
+into = "basculegionf"
+method = "LevelRecoilDamage"
+parameter = "294"
+
+[resource]
+script = ExtResource("3_k5jfi")
+root = "basculinwhitestriped"
+evolutions = Array[ExtResource("1_c758y")]([SubResource("Resource_6ekad"), SubResource("Resource_jwtj0")])

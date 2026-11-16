@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ropeg"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_f8c5j"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_8kbqt"]
+
+[sub_resource type="Resource" id="Resource_rygrp"]
+script = ExtResource("1_ropeg")
+species = "qwilfishhisui"
+into = "overqwil"
+method = "LevelUseMoveCount"
+parameter = "20"
+note = "Barb Barrage (estilo fuerte)"
+
+[resource]
+script = ExtResource("3_8kbqt")
+root = "qwilfishhisui"
+evolutions = Array[ExtResource("1_ropeg")]([SubResource("Resource_rygrp")])

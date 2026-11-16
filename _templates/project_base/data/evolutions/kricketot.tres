@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_yxhn7"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_6dccr"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_sclfu"]
+
+[sub_resource type="Resource" id="Resource_ygtl8"]
+script = ExtResource("1_yxhn7")
+species = "kricketot"
+into = "kricketune"
+parameter = "10"
+
+[resource]
+script = ExtResource("3_sclfu")
+root = "kricketot"
+evolutions = Array[ExtResource("1_yxhn7")]([SubResource("Resource_ygtl8")])

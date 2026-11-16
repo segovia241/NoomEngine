@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_lgslb"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_eokn0"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_l1olq"]
+
+[sub_resource type="Resource" id="Resource_q35lj"]
+script = ExtResource("1_lgslb")
+species = "wooperpaldea"
+into = "clodsire"
+parameter = "20"
+
+[resource]
+script = ExtResource("3_l1olq")
+root = "wooperpaldea"
+evolutions = Array[ExtResource("1_lgslb")]([SubResource("Resource_q35lj")])

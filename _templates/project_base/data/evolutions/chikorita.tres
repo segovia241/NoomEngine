@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_pwfjv"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_aq03u"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_hq7di"]
+
+[sub_resource type="Resource" id="Resource_65o5v"]
+script = ExtResource("1_pwfjv")
+species = "bayleef"
+into = "meganium"
+parameter = "32"
+
+[sub_resource type="Resource" id="Resource_c5rg1"]
+script = ExtResource("1_pwfjv")
+species = "chikorita"
+into = "bayleef"
+parameter = "16"
+
+[sub_resource type="Resource" id="Resource_8ocsq"]
+script = ExtResource("2_aq03u")
+species = "meganium"
+form = "meganiummega"
+item = "meganiumite"
+
+[resource]
+script = ExtResource("3_hq7di")
+root = "chikorita"
+evolutions = Array[ExtResource("1_pwfjv")]([SubResource("Resource_65o5v"), SubResource("Resource_c5rg1")])
+megas = Array[ExtResource("2_aq03u")]([SubResource("Resource_8ocsq")])

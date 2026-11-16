@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ibg1x"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_cmnuf"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_6w4ir"]
+
+[sub_resource type="Resource" id="Resource_02v2l"]
+script = ExtResource("2_cmnuf")
+species = "aerodactyl"
+form = "aerodactylmega"
+item = "aerodactylite"
+
+[resource]
+script = ExtResource("3_6w4ir")
+root = "aerodactyl"
+megas = Array[ExtResource("2_cmnuf")]([SubResource("Resource_02v2l")])

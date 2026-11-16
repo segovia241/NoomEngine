@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_hxppx"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_g6heg"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_24y0f"]
+
+[sub_resource type="Resource" id="Resource_o4oqs"]
+script = ExtResource("1_hxppx")
+species = "onix"
+into = "steelix"
+method = "TradeItem"
+parameter = "metalcoat"
+
+[sub_resource type="Resource" id="Resource_kdf5d"]
+script = ExtResource("2_g6heg")
+species = "steelix"
+form = "steelixmega"
+item = "steelixite"
+
+[resource]
+script = ExtResource("3_24y0f")
+root = "onix"
+evolutions = Array[ExtResource("1_hxppx")]([SubResource("Resource_o4oqs")])
+megas = Array[ExtResource("2_g6heg")]([SubResource("Resource_kdf5d")])

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_rlj7h"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_3jn0r"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_plow2"]
+
+[sub_resource type="Resource" id="Resource_nvdwh"]
+script = ExtResource("1_rlj7h")
+species = "slowpoke"
+into = "slowbro"
+parameter = "37"
+
+[sub_resource type="Resource" id="Resource_1aix6"]
+script = ExtResource("1_rlj7h")
+species = "slowpoke"
+into = "slowking"
+method = "TradeItem"
+parameter = "kingsrock"
+
+[sub_resource type="Resource" id="Resource_wd5ua"]
+script = ExtResource("2_3jn0r")
+species = "slowbro"
+form = "slowbromega"
+item = "slowbronite"
+
+[resource]
+script = ExtResource("3_plow2")
+root = "slowpoke"
+evolutions = Array[ExtResource("1_rlj7h")]([SubResource("Resource_nvdwh"), SubResource("Resource_1aix6")])
+megas = Array[ExtResource("2_3jn0r")]([SubResource("Resource_wd5ua")])

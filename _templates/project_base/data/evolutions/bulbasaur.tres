@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_6hdsb"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_nurdb"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_8y63e"]
+
+[sub_resource type="Resource" id="Resource_8ruy0"]
+script = ExtResource("1_6hdsb")
+species = "bulbasaur"
+into = "ivysaur"
+parameter = "16"
+
+[sub_resource type="Resource" id="Resource_dgw0m"]
+script = ExtResource("1_6hdsb")
+species = "ivysaur"
+into = "venusaur"
+parameter = "32"
+
+[sub_resource type="Resource" id="Resource_x3std"]
+script = ExtResource("2_nurdb")
+species = "venusaur"
+form = "venusaurgmax"
+kind = "gigantamax"
+
+[sub_resource type="Resource" id="Resource_4sms3"]
+script = ExtResource("2_nurdb")
+species = "venusaur"
+form = "venusaurmega"
+item = "venusaurite"
+
+[resource]
+script = ExtResource("3_8y63e")
+root = "bulbasaur"
+evolutions = Array[ExtResource("1_6hdsb")]([SubResource("Resource_8ruy0"), SubResource("Resource_dgw0m")])
+megas = Array[ExtResource("2_nurdb")]([SubResource("Resource_x3std"), SubResource("Resource_4sms3")])

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_t2g28"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_7wmhf"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_eosr8"]
+
+[sub_resource type="Resource" id="Resource_l2deq"]
+script = ExtResource("1_t2g28")
+species = "slakoth"
+into = "vigoroth"
+parameter = "18"
+
+[sub_resource type="Resource" id="Resource_cwiyq"]
+script = ExtResource("1_t2g28")
+species = "vigoroth"
+into = "slaking"
+parameter = "36"
+
+[resource]
+script = ExtResource("3_eosr8")
+root = "slakoth"
+evolutions = Array[ExtResource("1_t2g28")]([SubResource("Resource_l2deq"), SubResource("Resource_cwiyq")])

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_6r5k5"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_3tdjm"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_jsko8"]
+
+[sub_resource type="Resource" id="Resource_5vshk"]
+script = ExtResource("1_6r5k5")
+species = "cubone"
+into = "marowak"
+parameter = "28"
+
+[sub_resource type="Resource" id="Resource_dtyo0"]
+script = ExtResource("1_6r5k5")
+species = "cubone"
+into = "marowakalola"
+method = "LevelNight"
+parameter = "28"
+
+[resource]
+script = ExtResource("3_jsko8")
+root = "cubone"
+evolutions = Array[ExtResource("1_6r5k5")]([SubResource("Resource_5vshk"), SubResource("Resource_dtyo0")])

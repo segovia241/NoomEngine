@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_u4xdt"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_qleyi"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_3ppag"]
+
+[sub_resource type="Resource" id="Resource_8y782"]
+script = ExtResource("1_u4xdt")
+species = "froakie"
+into = "frogadier"
+parameter = "16"
+
+[sub_resource type="Resource" id="Resource_5bix5"]
+script = ExtResource("1_u4xdt")
+species = "frogadier"
+into = "greninja"
+parameter = "36"
+
+[sub_resource type="Resource" id="Resource_ptyhq"]
+script = ExtResource("2_qleyi")
+species = "greninja"
+form = "greninjamega"
+item = "greninjite"
+
+[resource]
+script = ExtResource("3_3ppag")
+root = "froakie"
+evolutions = Array[ExtResource("1_u4xdt")]([SubResource("Resource_8y782"), SubResource("Resource_5bix5")])
+megas = Array[ExtResource("2_qleyi")]([SubResource("Resource_ptyhq")])

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_yuimj"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_7o7ph"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_lmxfj"]
+
+[sub_resource type="Resource" id="Resource_enbp5"]
+script = ExtResource("1_yuimj")
+species = "flabebe"
+into = "floette"
+method = "LevelFemale"
+parameter = "19"
+
+[sub_resource type="Resource" id="Resource_u6dvd"]
+script = ExtResource("1_yuimj")
+species = "floette"
+into = "florges"
+method = "ItemFemale"
+parameter = "shinystone"
+
+[sub_resource type="Resource" id="Resource_xvnwq"]
+script = ExtResource("2_7o7ph")
+species = "floette"
+form = "floettemega"
+item = "floettite"
+
+[resource]
+script = ExtResource("3_lmxfj")
+root = "flabebe"
+evolutions = Array[ExtResource("1_yuimj")]([SubResource("Resource_enbp5"), SubResource("Resource_u6dvd")])
+megas = Array[ExtResource("2_7o7ph")]([SubResource("Resource_xvnwq")])

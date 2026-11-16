@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_xduar"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_ir76h"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_lrn7k"]
+
+[sub_resource type="Resource" id="Resource_kjecr"]
+script = ExtResource("1_xduar")
+species = "aron"
+into = "lairon"
+parameter = "32"
+
+[sub_resource type="Resource" id="Resource_lgd3i"]
+script = ExtResource("1_xduar")
+species = "lairon"
+into = "aggron"
+parameter = "42"
+
+[sub_resource type="Resource" id="Resource_p1mpg"]
+script = ExtResource("2_ir76h")
+species = "aggron"
+form = "aggronmega"
+item = "aggronite"
+
+[resource]
+script = ExtResource("3_lrn7k")
+root = "aron"
+evolutions = Array[ExtResource("1_xduar")]([SubResource("Resource_kjecr"), SubResource("Resource_lgd3i")])
+megas = Array[ExtResource("2_ir76h")]([SubResource("Resource_p1mpg")])

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_kcyeo"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_yoso3"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_oq1bc"]
+
+[sub_resource type="Resource" id="Resource_lo0v4"]
+script = ExtResource("1_kcyeo")
+species = "bramblin"
+into = "brambleghast"
+method = "LevelWalk"
+parameter = "1000"
+
+[resource]
+script = ExtResource("3_oq1bc")
+root = "bramblin"
+evolutions = Array[ExtResource("1_kcyeo")]([SubResource("Resource_lo0v4")])

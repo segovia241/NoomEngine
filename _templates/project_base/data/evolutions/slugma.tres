@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_y25c7"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_3bi5x"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_1vyb5"]
+
+[sub_resource type="Resource" id="Resource_p8xw1"]
+script = ExtResource("1_y25c7")
+species = "slugma"
+into = "magcargo"
+parameter = "38"
+
+[resource]
+script = ExtResource("3_1vyb5")
+root = "slugma"
+evolutions = Array[ExtResource("1_y25c7")]([SubResource("Resource_p8xw1")])

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_4u5ep"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_p27i7"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_e8eqi"]
+
+[sub_resource type="Resource" id="Resource_cwhct"]
+script = ExtResource("1_4u5ep")
+species = "lileep"
+into = "cradily"
+parameter = "40"
+
+[resource]
+script = ExtResource("3_e8eqi")
+root = "lileep"
+evolutions = Array[ExtResource("1_4u5ep")]([SubResource("Resource_cwhct")])

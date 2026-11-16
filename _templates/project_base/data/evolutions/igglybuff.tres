@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_rrr3r"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_1sj0r"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_2jcx2"]
+
+[sub_resource type="Resource" id="Resource_0136r"]
+script = ExtResource("1_rrr3r")
+species = "igglybuff"
+into = "jigglypuff"
+method = "Happiness"
+
+[sub_resource type="Resource" id="Resource_pelwu"]
+script = ExtResource("1_rrr3r")
+species = "jigglypuff"
+into = "wigglytuff"
+method = "Item"
+parameter = "moonstone"
+
+[resource]
+script = ExtResource("3_2jcx2")
+root = "igglybuff"
+evolutions = Array[ExtResource("1_rrr3r")]([SubResource("Resource_0136r"), SubResource("Resource_pelwu")])

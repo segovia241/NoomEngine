@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ye05x"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_5j71g"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_3m8ha"]
+
+[sub_resource type="Resource" id="Resource_kwq83"]
+script = ExtResource("1_ye05x")
+species = "wynaut"
+into = "wobbuffet"
+parameter = "15"
+
+[resource]
+script = ExtResource("3_3m8ha")
+root = "wynaut"
+evolutions = Array[ExtResource("1_ye05x")]([SubResource("Resource_kwq83")])

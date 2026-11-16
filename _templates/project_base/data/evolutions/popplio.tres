@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_267sy"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_1nlmt"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_m342j"]
+
+[sub_resource type="Resource" id="Resource_1itv7"]
+script = ExtResource("1_267sy")
+species = "brionne"
+into = "primarina"
+parameter = "34"
+
+[sub_resource type="Resource" id="Resource_edmn8"]
+script = ExtResource("1_267sy")
+species = "popplio"
+into = "brionne"
+parameter = "17"
+
+[resource]
+script = ExtResource("3_m342j")
+root = "popplio"
+evolutions = Array[ExtResource("1_267sy")]([SubResource("Resource_1itv7"), SubResource("Resource_edmn8")])

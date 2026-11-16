@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ntauf"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_nttpt"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_arw47"]
+
+[sub_resource type="Resource" id="Resource_emisj"]
+script = ExtResource("1_ntauf")
+species = "rebble"
+into = "tactite"
+parameter = "28"
+
+[sub_resource type="Resource" id="Resource_f0ek5"]
+script = ExtResource("1_ntauf")
+species = "tactite"
+into = "stratagem"
+method = "Trade"
+
+[resource]
+script = ExtResource("3_arw47")
+root = "rebble"
+evolutions = Array[ExtResource("1_ntauf")]([SubResource("Resource_emisj"), SubResource("Resource_f0ek5")])

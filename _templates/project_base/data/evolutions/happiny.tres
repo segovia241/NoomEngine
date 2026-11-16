@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_q2i5y"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_o6sln"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_04y0x"]
+
+[sub_resource type="Resource" id="Resource_fcy5s"]
+script = ExtResource("1_q2i5y")
+species = "chansey"
+into = "blissey"
+method = "HappinessFemale"
+
+[sub_resource type="Resource" id="Resource_atdnb"]
+script = ExtResource("1_q2i5y")
+species = "happiny"
+into = "chansey"
+method = "DayHoldItem"
+parameter = "ovalstone"
+
+[resource]
+script = ExtResource("3_04y0x")
+root = "happiny"
+evolutions = Array[ExtResource("1_q2i5y")]([SubResource("Resource_fcy5s"), SubResource("Resource_atdnb")])

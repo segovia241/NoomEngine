@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_4hutp"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_enx55"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_0lel4"]
+
+[sub_resource type="Resource" id="Resource_yu10o"]
+script = ExtResource("1_4hutp")
+species = "scyther"
+into = "kleavor"
+method = "Item"
+parameter = "blackaugurite"
+
+[sub_resource type="Resource" id="Resource_uubhg"]
+script = ExtResource("1_4hutp")
+species = "scyther"
+into = "scizor"
+method = "TradeItem"
+parameter = "metalcoat"
+
+[sub_resource type="Resource" id="Resource_rdw67"]
+script = ExtResource("2_enx55")
+species = "scizor"
+form = "scizormega"
+item = "scizorite"
+
+[resource]
+script = ExtResource("3_0lel4")
+root = "scyther"
+evolutions = Array[ExtResource("1_4hutp")]([SubResource("Resource_yu10o"), SubResource("Resource_uubhg")])
+megas = Array[ExtResource("2_enx55")]([SubResource("Resource_rdw67")])

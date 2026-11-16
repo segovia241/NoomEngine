@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_kofn6"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_1yjej"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_8wuqw"]
+
+[sub_resource type="Resource" id="Resource_onkeg"]
+script = ExtResource("2_1yjej")
+species = "heracross"
+form = "heracrossmega"
+item = "heracronite"
+
+[resource]
+script = ExtResource("3_8wuqw")
+root = "heracross"
+megas = Array[ExtResource("2_1yjej")]([SubResource("Resource_onkeg")])

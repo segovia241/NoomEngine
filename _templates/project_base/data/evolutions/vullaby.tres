@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_74k54"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_wtuos"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_p2kko"]
+
+[sub_resource type="Resource" id="Resource_j25q4"]
+script = ExtResource("1_74k54")
+species = "vullaby"
+into = "mandibuzz"
+method = "LevelFemale"
+parameter = "54"
+
+[resource]
+script = ExtResource("3_p2kko")
+root = "vullaby"
+evolutions = Array[ExtResource("1_74k54")]([SubResource("Resource_j25q4")])

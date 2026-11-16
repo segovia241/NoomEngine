@@ -1,0 +1,152 @@
+extends Node
+## Evolución (ver tests/test_evolution.gd).
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+func tap(a: String) -> void:
+	Input.action_press(a)
+	await frames(2)
+	Input.action_release(a)
+	await frames(2)
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	# 1. Árboles
+	var t := EvolutionTree.for_species("eevee")
+	check(t != null and t.evolutions_from("eevee").size() == 8, "Eevee: 8 ramas (%d)" % (t.evolutions_from("eevee").size() if t else -1))
+	check(EvolutionTree.for_species("flareon") == t, "Flareon está en el árbol de Eevee")
+	var cz := EvolutionTree.for_species("charizard")
+	var forms := cz.megas_of("charizard").map(func(m): return m.form)
+	check(forms.has("charizardmegax") and forms.has("charizardmegay") and forms.has("charizardgmax"), "Charizard: Mega X, Mega Y y Gigamax (%s)" % [forms])
+	var ray := EvolutionTree.for_species("rayquaza").megas_of("rayquaza")
+	check(ray.size() == 1 and ray[0].move == "dragonascent" and ray[0].item == "", "Mega-Rayquaza con Ascenso Draco")
+	check(EvolutionTree.for_species("kyogre").megas_of("kyogre")[0].kind == "primal", "Kyogre Primigenio")
+	# 2. Condiciones
+	var ee := PartyPokemon.create("eevee", 20)
+	var want := {&"firestone": "flareon", &"waterstone": "vaporeon", &"thunderstone": "jolteon", &"leafstone": "leafeon", &"icestone": "glaceon"}
+	for stone in want:
+		var e := Evolutions.item_target(ee, stone)
+		check(e != null and e.into == want[stone], "Eevee + %s -> %s" % [stone, e.into if e else "nada"])
+	check(Evolutions.item_target(ee, &"dawnstone") == null, "Eevee no evoluciona con Piedra Alba")
+	ee.happiness = 200
+	ee.moves = PackedStringArray(["tackle"])   # sin movimientos de tipo Hada (si no, Sylveon manda)
+	check(Evolutions.level_up_target(ee, {"time": "afternoon"}).into == "espeon", "Eevee feliz de día -> Espeon")
+	check(Evolutions.level_up_target(ee, {"time": "night"}).into == "umbreon", "Eevee feliz de noche -> Umbreon")
+	ee.moves = PackedStringArray(["tackle", "babydolleyes"])
+	check(Evolutions.level_up_target(ee, {"time": "night"}).into == "sylveon", "con un movimiento Hada, Sylveon tiene prioridad")
+	var ch := PartyPokemon.create("charmander", 15)
+	check(Evolutions.level_up_target(ch) == null, "Charmander Nv.15 no evoluciona")
+	ch.set_level(16)
+	check(Evolutions.level_up_target(ch).into == "charmeleon", "Charmander Nv.16 -> Charmeleon")
+	var k := PartyPokemon.create("kirlia", 30)
+	k.gender = "F"
+	check(Evolutions.item_target(k, &"dawnstone") == null, "Kirlia hembra no evoluciona con Piedra Alba")
+	k.gender = "M"
+	check(Evolutions.item_target(k, &"dawnstone").into == "gallade", "Kirlia macho + Piedra Alba -> Gallade")
+	var sc := PartyPokemon.create("scyther", 30)
+	sc.item = &"metalcoat"
+	var se := Evolutions.trade_target(sc)
+	check(se != null and se.into == "scizor", "Scyther con Revestimiento Metálico al intercambiar -> Scizor")
+	var res := Evolutions.evolve(sc, se)
+	check(sc.species == "Scizor" and sc.item == &"" and res["consumed_item"] == "metalcoat", "evolve(): especie nueva y gasta el objeto")
+	# 3. Flags
+	PlayerData.new_game()
+	check(GameFlags.is_on("exp_gain") and not GameFlags.is_on("battle_evolution"), "flags por defecto (experiencia sí, evolución en combate no)")
+	GameFlags.set_flag("battle_evolution", true)
+	var saved := PlayerData.from_dict(JSON.parse_string(JSON.stringify(PlayerData.current.to_dict())))
+	check(saved.flags.get(GameFlags.PREFIX + "battle_evolution") == true, "el flag se guarda con la partida")
+	GameFlags.set_flag("battle_evolution", false)
+	# 4. Piedras desde la mochila, con la escena de evolución
+	for stone in want:
+		PlayerData.new_game()
+		var eevee := PartyPokemon.create("eevee", 20)
+		PlayerData.current.add_to_party(eevee)
+		PlayerData.current.bag.add(stone, 1)
+		var bag := BagScreen.open_overlay(self, BagScreen.Mode.FIELD, PlayerData.current)
+		await frames(3)
+		while bag.pocket != 1:
+			await tap("nova_down")
+		await tap("nova_a")
+		while bag._current() == null or bag._current().id != stone:
+			await tap("nova_down")
+		await tap("nova_a")   # menú: Usar
+		await tap("nova_a")   # Usar
+		await tap("nova_a")   # Eevee
+		var scene: EvolutionScene = null
+		for i in 300:
+			await frames(1)
+			var found := get_tree().root.find_children("*", "EvolutionScene", true, false)
+			if not found.is_empty():
+				scene = found[0]
+				break
+			if eevee.species != "Eevee":
+				break
+		check(scene != null, "%s: se abre la escena de evolución" % stone)
+		var tt := 0
+		while eevee.species == "Eevee" and tt < 60 * 30:
+			await frames(1)
+			tt += 1
+			if tt % 20 == 0: Input.action_press("nova_a")
+			if tt % 20 == 2: Input.action_release("nova_a")
+		check(eevee.species.to_lower() == want[stone] and not PlayerData.current.bag.has(stone), "%s: Eevee -> %s y se gasta la piedra" % [stone, eevee.species])
+		await frames(60 * 5)
+		if is_instance_valid(bag):
+			bag.close()
+		await frames(5)
+	# 5. En combate
+	var r_on := await battle_evo(true)
+	check(r_on["evolved"] == "Charmeleon", "con battle_evolution: evoluciona en el combate (%s)" % [r_on])
+	check(r_on["sim"] == "Charmeleon" and r_on["sprite"] == "Charmeleon", "y el Pokémon del combate y su sprite cambian (%s)" % [r_on])
+	var r_off := await battle_evo(false)
+	check(r_off["evolved"] == "" and r_off["pending"], "sin el flag: queda pendiente para el final del combate (%s)" % [r_off])
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL " + str(fails))
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func battle_evo(flag: bool) -> Dictionary:
+	PlayerData.new_game()
+	GameFlags.set_flag("battle_evolution", flag)
+	var c := PartyPokemon.create("charmander", 15)
+	c.moves = PackedStringArray(["ember"])
+	c.reset_pp()
+	PlayerData.current.add_to_party(c)
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_seed = "21,22,23,24"
+	var out := {"evolved": "", "sim": "", "sprite": "", "pending": false}
+	battle.evolved_in_battle.connect(func(i, sp): out["evolved"] = sp)
+	add_child(battle)
+	var t := 0
+	while t < 60 * 120:
+		await frames(1)
+		t += 1
+		if t % 30 == 0: Input.action_press("nova_a")
+		if t % 30 == 2: Input.action_release("nova_a")
+		if flag and out["evolved"] != "":
+			await frames(10)
+			break
+		if not flag and not battle._pending_evolutions.is_empty():
+			out["pending"] = true
+			break
+		if battle.mode == 2:
+			var foe: PSPokemon = battle.bridge.get_battle().p2.active[0]
+			if foe != null and not foe.fainted:
+				foe.hp = 1
+				JS.setp(foe.storedStats, "spe", 1)
+			battle._open_moves()
+			battle.cursor = 0
+			battle._update_menu(RpgInput.A)
+	var s: PSPokemon = battle.bridge.sim_of(0)
+	out["sim"] = String(JS.getp(s.species, "name")) if s else ""
+	var b: Node2D = battle.view.get_battler(0)
+	out["sprite"] = String(b.get_meta("species", "")) if b else ""
+	battle.queue_free()
+	GameFlags.set_flag("battle_evolution", false)
+	await frames(3)
+	return out

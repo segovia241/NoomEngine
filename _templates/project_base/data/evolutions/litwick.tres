@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_l5e5a"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_mnsim"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_acboa"]
+
+[sub_resource type="Resource" id="Resource_ws4gf"]
+script = ExtResource("1_l5e5a")
+species = "lampent"
+into = "chandelure"
+method = "Item"
+parameter = "duskstone"
+
+[sub_resource type="Resource" id="Resource_2cli3"]
+script = ExtResource("1_l5e5a")
+species = "litwick"
+into = "lampent"
+parameter = "41"
+
+[sub_resource type="Resource" id="Resource_ft16n"]
+script = ExtResource("2_mnsim")
+species = "chandelure"
+form = "chandeluremega"
+item = "chandelurite"
+
+[resource]
+script = ExtResource("3_acboa")
+root = "litwick"
+evolutions = Array[ExtResource("1_l5e5a")]([SubResource("Resource_ws4gf"), SubResource("Resource_2cli3")])
+megas = Array[ExtResource("2_mnsim")]([SubResource("Resource_ft16n")])

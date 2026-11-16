@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_vndc5"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_111lh"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_u3dmq"]
+
+[sub_resource type="Resource" id="Resource_kcjt6"]
+script = ExtResource("2_111lh")
+species = "mewtwo"
+form = "mewtwomegax"
+item = "mewtwonitex"
+
+[sub_resource type="Resource" id="Resource_q7es6"]
+script = ExtResource("2_111lh")
+species = "mewtwo"
+form = "mewtwomegay"
+item = "mewtwonitey"
+
+[resource]
+script = ExtResource("3_u3dmq")
+root = "mewtwo"
+megas = Array[ExtResource("2_111lh")]([SubResource("Resource_kcjt6"), SubResource("Resource_q7es6")])

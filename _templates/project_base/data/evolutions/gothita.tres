@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_rl42u"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_u0gog"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_43wm6"]
+
+[sub_resource type="Resource" id="Resource_nqthw"]
+script = ExtResource("1_rl42u")
+species = "gothita"
+into = "gothorita"
+parameter = "32"
+
+[sub_resource type="Resource" id="Resource_7uvlk"]
+script = ExtResource("1_rl42u")
+species = "gothorita"
+into = "gothitelle"
+parameter = "41"
+
+[resource]
+script = ExtResource("3_43wm6")
+root = "gothita"
+evolutions = Array[ExtResource("1_rl42u")]([SubResource("Resource_nqthw"), SubResource("Resource_7uvlk")])

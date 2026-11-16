@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_cr7i3"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_cf4mb"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_p42ti"]
+
+[sub_resource type="Resource" id="Resource_kkyfy"]
+script = ExtResource("1_cr7i3")
+species = "tyrogue"
+into = "hitmonchan"
+method = "DefenseGreater"
+parameter = "20"
+
+[sub_resource type="Resource" id="Resource_j4lhx"]
+script = ExtResource("1_cr7i3")
+species = "tyrogue"
+into = "hitmonlee"
+method = "AttackGreater"
+parameter = "20"
+
+[sub_resource type="Resource" id="Resource_sxnac"]
+script = ExtResource("1_cr7i3")
+species = "tyrogue"
+into = "hitmontop"
+method = "AtkDefEqual"
+parameter = "20"
+
+[resource]
+script = ExtResource("3_p42ti")
+root = "tyrogue"
+evolutions = Array[ExtResource("1_cr7i3")]([SubResource("Resource_kkyfy"), SubResource("Resource_j4lhx"), SubResource("Resource_sxnac")])

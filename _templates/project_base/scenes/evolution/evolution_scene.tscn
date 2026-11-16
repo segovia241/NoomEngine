@@ -1,0 +1,122 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/evolution/evolution_scene.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://graphics/ui/evolution/stripes.png" id="2_stripes"]
+[ext_resource type="Texture2D" path="res://graphics/ui/evolution/glow.png" id="3_glow"]
+[ext_resource type="Texture2D" path="res://graphics/ui/evolution/sparkle.png" id="4_sparkle"]
+[ext_resource type="Texture2D" path="res://graphics/ui/evolution/ray.png" id="5_ray"]
+[ext_resource type="Texture2D" path="res://graphics/ui/evolution/ring.png" id="6_ring"]
+[ext_resource type="AudioStream" path="res://audio/bgm/evolution.ogg" id="7_music"]
+[ext_resource type="AudioStream" path="res://audio/me/evolution_start.ogg" id="8_start"]
+[ext_resource type="AudioStream" path="res://audio/me/evolution_success.ogg" id="9_success"]
+
+[sub_resource type="StyleBoxFlat" id="StyleMessage"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.035, 0.07, 0.13, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16, 0.55, 0.96, 1)
+skew = Vector2(0.12, 0)
+
+[node name="EvolutionScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+sparkle_texture = ExtResource("4_sparkle")
+ray_texture = ExtResource("5_ray")
+ring_texture = ExtResource("6_ring")
+music = ExtResource("7_music")
+start_jingle = ExtResource("8_start")
+success_jingle = ExtResource("9_success")
+
+[node name="Background" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.02, 0.05, 0.12, 1)
+
+[node name="Stripes" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = -64.0
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("2_stripes")
+stretch_mode = 1
+
+[node name="SpriteSpot" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(320, 140)
+
+[node name="Glow" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 192.0
+offset_top = 12.0
+offset_right = 448.0
+offset_bottom = 268.0
+texture = ExtResource("3_glow")
+expand_mode = 1
+
+[node name="Particles" type="Control" parent="."]
+unique_name_in_owner = true
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Before" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 272.0
+offset_top = 92.0
+offset_right = 368.0
+offset_bottom = 188.0
+
+[node name="After" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 272.0
+offset_top = 92.0
+offset_right = 368.0
+offset_bottom = 188.0
+
+[node name="Flash" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="MessageBox" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 276.0
+offset_right = 628.0
+offset_bottom = 350.0
+theme_override_styles/panel = SubResource("StyleMessage")
+
+[node name="MessageLabel" type="Label" parent="MessageBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "¿Eh? ¡Eevee está evolucionando!"
+autowrap_mode = 3
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+
+[node name="Cry" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true

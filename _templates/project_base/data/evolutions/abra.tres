@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_lsq1s"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_cj7xb"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_naeif"]
+
+[sub_resource type="Resource" id="Resource_ledq6"]
+script = ExtResource("1_lsq1s")
+species = "abra"
+into = "kadabra"
+parameter = "16"
+
+[sub_resource type="Resource" id="Resource_2neph"]
+script = ExtResource("1_lsq1s")
+species = "kadabra"
+into = "alakazam"
+method = "Trade"
+
+[sub_resource type="Resource" id="Resource_et8xo"]
+script = ExtResource("2_cj7xb")
+species = "alakazam"
+form = "alakazammega"
+item = "alakazite"
+
+[resource]
+script = ExtResource("3_naeif")
+root = "abra"
+evolutions = Array[ExtResource("1_lsq1s")]([SubResource("Resource_ledq6"), SubResource("Resource_2neph")])
+megas = Array[ExtResource("2_cj7xb")]([SubResource("Resource_et8xo")])

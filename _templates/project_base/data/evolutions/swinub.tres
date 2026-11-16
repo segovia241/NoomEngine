@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_opaf8"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_58vf4"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_cwnrt"]
+
+[sub_resource type="Resource" id="Resource_33kep"]
+script = ExtResource("1_opaf8")
+species = "piloswine"
+into = "mamoswine"
+method = "HasMove"
+parameter = "ancientpower"
+
+[sub_resource type="Resource" id="Resource_kqxhd"]
+script = ExtResource("1_opaf8")
+species = "swinub"
+into = "piloswine"
+parameter = "33"
+
+[resource]
+script = ExtResource("3_cwnrt")
+root = "swinub"
+evolutions = Array[ExtResource("1_opaf8")]([SubResource("Resource_33kep"), SubResource("Resource_kqxhd")])

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_lfxrt"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_1vkty"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_7hqtu"]
+
+[sub_resource type="Resource" id="Resource_jerur"]
+script = ExtResource("1_lfxrt")
+species = "ababo"
+into = "scattervein"
+method = "Happiness"
+
+[sub_resource type="Resource" id="Resource_f3kxk"]
+script = ExtResource("1_lfxrt")
+species = "scattervein"
+into = "hemogoblin"
+method = "Item"
+parameter = "firestone"
+
+[resource]
+script = ExtResource("3_7hqtu")
+root = "ababo"
+evolutions = Array[ExtResource("1_lfxrt")]([SubResource("Resource_jerur"), SubResource("Resource_f3kxk")])

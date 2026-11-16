@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_jc8x3"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_ihl24"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_vtx1r"]
+
+[sub_resource type="Resource" id="Resource_dt4m2"]
+script = ExtResource("1_jc8x3")
+species = "buizel"
+into = "floatzel"
+parameter = "26"
+
+[resource]
+script = ExtResource("3_vtx1r")
+root = "buizel"
+evolutions = Array[ExtResource("1_jc8x3")]([SubResource("Resource_dt4m2")])

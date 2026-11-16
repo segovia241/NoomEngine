@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_067vr"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_7l2pk"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_pmgy5"]
+
+[sub_resource type="Resource" id="Resource_d1o88"]
+script = ExtResource("2_7l2pk")
+species = "kyogre"
+form = "kyogreprimal"
+kind = "primal"
+item = "blueorb"
+
+[resource]
+script = ExtResource("3_pmgy5")
+root = "kyogre"
+megas = Array[ExtResource("2_7l2pk")]([SubResource("Resource_d1o88")])

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_nxbyw"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_1l03h"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_qmlix"]
+
+[sub_resource type="Resource" id="Resource_rv6an"]
+script = ExtResource("1_nxbyw")
+species = "wiglett"
+into = "wugtrio"
+parameter = "26"
+
+[resource]
+script = ExtResource("3_qmlix")
+root = "wiglett"
+evolutions = Array[ExtResource("1_nxbyw")]([SubResource("Resource_rv6an")])

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_g8qje"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_abkhs"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_aofsp"]
+
+[sub_resource type="Resource" id="Resource_i0bpd"]
+script = ExtResource("1_g8qje")
+species = "cufant"
+into = "copperajah"
+parameter = "34"
+
+[sub_resource type="Resource" id="Resource_gk70f"]
+script = ExtResource("2_abkhs")
+species = "copperajah"
+form = "copperajahgmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_aofsp")
+root = "cufant"
+evolutions = Array[ExtResource("1_g8qje")]([SubResource("Resource_i0bpd")])
+megas = Array[ExtResource("2_abkhs")]([SubResource("Resource_gk70f")])

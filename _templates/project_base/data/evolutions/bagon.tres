@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_7igfg"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_ylf17"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_t5712"]
+
+[sub_resource type="Resource" id="Resource_e1dem"]
+script = ExtResource("1_7igfg")
+species = "bagon"
+into = "shelgon"
+parameter = "30"
+
+[sub_resource type="Resource" id="Resource_pjign"]
+script = ExtResource("1_7igfg")
+species = "shelgon"
+into = "salamence"
+parameter = "50"
+
+[sub_resource type="Resource" id="Resource_s3cf8"]
+script = ExtResource("2_ylf17")
+species = "salamence"
+form = "salamencemega"
+item = "salamencite"
+
+[resource]
+script = ExtResource("3_t5712")
+root = "bagon"
+evolutions = Array[ExtResource("1_7igfg")]([SubResource("Resource_e1dem"), SubResource("Resource_pjign")])
+megas = Array[ExtResource("2_ylf17")]([SubResource("Resource_s3cf8")])

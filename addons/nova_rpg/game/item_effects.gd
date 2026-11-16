@@ -218,7 +218,7 @@ static func use_on(item: GameItem, pkmn: PartyPokemon, ctx: Context = Context.FI
 			return _result(true, "Ha cambiado la naturaleza de %s." % name)
 		&"level_up":
 			var msg := _level_to(pkmn, pkmn.level + int(a.get("levels", 1)))
-			return _result(true, msg)
+			return _with_level_evolution(_result(true, msg), pkmn)
 		&"exp_candy":
 			var lvl := pkmn.level
 			pkmn.add_exp(int(a.get("exp", 100)))
@@ -227,7 +227,7 @@ static func use_on(item: GameItem, pkmn: PartyPokemon, ctx: Context = Context.FI
 				var target := pkmn.level
 				pkmn.level = lvl
 				msg += "\n" + _level_to(pkmn, target)
-			return _result(true, msg)
+			return _with_level_evolution(_result(true, msg), pkmn)
 		&"ability_capsule":
 			var sp := pkmn.get_species()
 			pkmn.ability_slot = "1" if pkmn.ability_slot == "0" else "0"
@@ -239,9 +239,11 @@ static func use_on(item: GameItem, pkmn: PartyPokemon, ctx: Context = Context.FI
 			pkmn.ability = String(sp.abilities["H"].id)
 			return _result(true, "La habilidad de %s ha cambiado a %s." % [name, sp.abilities["H"].name])
 		&"evolution_item":
-			var evo := evolution_for(pkmn, item)
-			_evolve(pkmn, evo)
-			return _result(true, "¡%s ha evolucionado en %s!" % [name, evo.name])
+			# La evolución la hace quien usa el objeto (la mochila abre la escena de evolución
+			# con r["evolve"]); sin escena, Evolutions.evolve(pkmn, r["evolve"]).
+			var r := _result(true, "")
+			r["evolve"] = Evolutions.item_target(pkmn, item.id, {"party": PlayerData.current.party if PlayerData.current else []})
+			return r
 		&"teach_move":
 			var mv := String(item.move)
 			if pkmn.moves.size() >= 4 and replace_index < 0:
@@ -288,25 +290,19 @@ static func use_direct(item: GameItem, data: PlayerData, ctx: Context = Context.
 	return _result(false, NOT_NOW, false)
 
 
-## Especie a la que evoluciona `pkmn` con `item` (Piedra Trueno...), o null.
+## Especie a la que evoluciona `pkmn` con `item` (Piedra Trueno...) según su árbol de evolución
+## (EvolutionTree), o null.
 static func evolution_for(pkmn: PartyPokemon, item: GameItem) -> BattleSpecies:
-	var sp := pkmn.get_species()
-	if sp == null:
-		return null
-	for evo_name in sp.evos:
-		var evo := BattleDex.get_species(evo_name)
-		if evo == null or evo.evo_type != "useItem" or BattleUtils.to_id(evo.evo_item) != String(item.id):
-			continue
-		var cond := evo.evo_condition.to_lower()
-		if cond.contains("female"):
-			if pkmn.gender == "F":
-				return evo
-		elif cond.contains("male"):
-			if pkmn.gender == "M":
-				return evo
-		else:
-			return evo
-	return null
+	var e := Evolutions.item_target(pkmn, item.id, {"party": PlayerData.current.party if PlayerData.current else []})
+	return BattleDex.get_species(e.into) if e != null else null
+
+
+## Tras subir de nivel con un objeto: r["evolve"] con la evolución por nivel que toque (o nada).
+static func _with_level_evolution(r: Dictionary, pkmn: PartyPokemon) -> Dictionary:
+	var e := Evolutions.level_up_target(pkmn, {"party": PlayerData.current.party if PlayerData.current else []})
+	if e != null:
+		r["evolve"] = e
+	return r
 
 
 static func move_name(move_id: String) -> String:
@@ -357,13 +353,6 @@ static func _level_to(pkmn: PartyPokemon, target: int) -> String:
 				lines.append("¡%s ha aprendido %s!" % [name, move_name(mv)])
 			else:
 				lines.append("%s quería aprender %s, pero ya conoce cuatro movimientos." % [name, move_name(mv)])
-		for evo_name in sp.evos:
-			var evo := BattleDex.get_species(evo_name)
-			if evo != null and evo.evo_type.is_empty() and evo.evo_level > 0 and pkmn.level >= evo.evo_level \
-					and evo.evo_condition.is_empty():
-				_evolve(pkmn, evo)
-				lines.append("¡%s ha evolucionado en %s!" % [name, evo.name])
-				break
 	return "\n".join(lines)
 
 
@@ -375,16 +364,3 @@ static func _moves_at_level(sp: BattleSpecies, lvl: int) -> PackedStringArray:
 		if (ls[move_id] as PackedStringArray).has(tag):
 			out.append(String(move_id))
 	return out
-
-
-static func _evolve(pkmn: PartyPokemon, evo: BattleSpecies) -> void:
-	var damage := pkmn.max_hp() - pkmn.hp
-	var had_name := pkmn.nickname
-	pkmn.species = evo.name
-	pkmn.nickname = had_name
-	if evo.abilities.has(pkmn.ability_slot) and evo.abilities[pkmn.ability_slot] != null:
-		pkmn.ability = String(evo.abilities[pkmn.ability_slot].id)
-	elif evo.abilities.has("0"):
-		pkmn.ability = String(evo.abilities["0"].id)
-	if pkmn.hp > 0:
-		pkmn.hp = maxi(1, pkmn.max_hp() - damage)

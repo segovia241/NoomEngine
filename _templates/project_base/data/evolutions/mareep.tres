@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_m1nfk"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_6mft6"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_4vg6x"]
+
+[sub_resource type="Resource" id="Resource_ju4a3"]
+script = ExtResource("1_m1nfk")
+species = "flaaffy"
+into = "ampharos"
+parameter = "30"
+
+[sub_resource type="Resource" id="Resource_4r1nm"]
+script = ExtResource("1_m1nfk")
+species = "mareep"
+into = "flaaffy"
+parameter = "15"
+
+[sub_resource type="Resource" id="Resource_blc5w"]
+script = ExtResource("2_6mft6")
+species = "ampharos"
+form = "ampharosmega"
+item = "ampharosite"
+
+[resource]
+script = ExtResource("3_4vg6x")
+root = "mareep"
+evolutions = Array[ExtResource("1_m1nfk")]([SubResource("Resource_ju4a3"), SubResource("Resource_4r1nm")])
+megas = Array[ExtResource("2_6mft6")]([SubResource("Resource_blc5w")])

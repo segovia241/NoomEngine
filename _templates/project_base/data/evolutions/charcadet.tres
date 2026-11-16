@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_eoadh"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_nfjxs"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_edydd"]
+
+[sub_resource type="Resource" id="Resource_fmp7f"]
+script = ExtResource("1_eoadh")
+species = "charcadet"
+into = "armarouge"
+method = "Item"
+parameter = "auspiciousarmor"
+
+[sub_resource type="Resource" id="Resource_mi4j5"]
+script = ExtResource("1_eoadh")
+species = "charcadet"
+into = "ceruledge"
+method = "Item"
+parameter = "maliciousarmor"
+
+[resource]
+script = ExtResource("3_edydd")
+root = "charcadet"
+evolutions = Array[ExtResource("1_eoadh")]([SubResource("Resource_fmp7f"), SubResource("Resource_mi4j5")])

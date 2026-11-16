@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_nuegt"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_joigj"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_m1ep7"]
+
+[sub_resource type="Resource" id="Resource_1cn0r"]
+script = ExtResource("1_nuegt")
+species = "bisharp"
+into = "kingambit"
+method = "LevelDefeatItsKindWithItem"
+parameter = "3"
+note = "Leader's Crest"
+
+[sub_resource type="Resource" id="Resource_am1yn"]
+script = ExtResource("1_nuegt")
+species = "pawniard"
+into = "bisharp"
+parameter = "52"
+
+[resource]
+script = ExtResource("3_m1ep7")
+root = "pawniard"
+evolutions = Array[ExtResource("1_nuegt")]([SubResource("Resource_1cn0r"), SubResource("Resource_am1yn")])

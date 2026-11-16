@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_4vmh3"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_x7yec"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_nekl2"]
+
+[sub_resource type="Resource" id="Resource_fqx1t"]
+script = ExtResource("1_4vmh3")
+species = "staravia"
+into = "staraptor"
+parameter = "34"
+
+[sub_resource type="Resource" id="Resource_ttgxe"]
+script = ExtResource("1_4vmh3")
+species = "starly"
+into = "staravia"
+parameter = "14"
+
+[sub_resource type="Resource" id="Resource_sshve"]
+script = ExtResource("2_x7yec")
+species = "staraptor"
+form = "staraptormega"
+item = "staraptite"
+
+[resource]
+script = ExtResource("3_nekl2")
+root = "starly"
+evolutions = Array[ExtResource("1_4vmh3")]([SubResource("Resource_fqx1t"), SubResource("Resource_ttgxe")])
+megas = Array[ExtResource("2_x7yec")]([SubResource("Resource_sshve")])

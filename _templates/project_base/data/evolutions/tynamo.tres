@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_josb0"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_55r83"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_tpdr2"]
+
+[sub_resource type="Resource" id="Resource_ehbx8"]
+script = ExtResource("1_josb0")
+species = "eelektrik"
+into = "eelektross"
+method = "Item"
+parameter = "thunderstone"
+
+[sub_resource type="Resource" id="Resource_acut3"]
+script = ExtResource("1_josb0")
+species = "tynamo"
+into = "eelektrik"
+parameter = "39"
+
+[sub_resource type="Resource" id="Resource_jw1ia"]
+script = ExtResource("2_55r83")
+species = "eelektross"
+form = "eelektrossmega"
+item = "eelektrossite"
+
+[resource]
+script = ExtResource("3_tpdr2")
+root = "tynamo"
+evolutions = Array[ExtResource("1_josb0")]([SubResource("Resource_ehbx8"), SubResource("Resource_acut3")])
+megas = Array[ExtResource("2_55r83")]([SubResource("Resource_jw1ia")])

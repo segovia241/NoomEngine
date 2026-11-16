@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_x35y6"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_mh4n0"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_asrwy"]
+
+[sub_resource type="Resource" id="Resource_dvavf"]
+script = ExtResource("1_x35y6")
+species = "voodoll"
+into = "voodoom"
+parameter = "32"
+
+[resource]
+script = ExtResource("3_asrwy")
+root = "voodoll"
+evolutions = Array[ExtResource("1_x35y6")]([SubResource("Resource_dvavf")])

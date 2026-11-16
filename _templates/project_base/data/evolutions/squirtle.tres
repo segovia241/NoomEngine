@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ny2yn"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_s2dw0"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_m46ds"]
+
+[sub_resource type="Resource" id="Resource_d7cbh"]
+script = ExtResource("1_ny2yn")
+species = "squirtle"
+into = "wartortle"
+parameter = "16"
+
+[sub_resource type="Resource" id="Resource_n4uq2"]
+script = ExtResource("1_ny2yn")
+species = "wartortle"
+into = "blastoise"
+parameter = "36"
+
+[sub_resource type="Resource" id="Resource_4t08p"]
+script = ExtResource("2_s2dw0")
+species = "blastoise"
+form = "blastoisegmax"
+kind = "gigantamax"
+
+[sub_resource type="Resource" id="Resource_5n4r6"]
+script = ExtResource("2_s2dw0")
+species = "blastoise"
+form = "blastoisemega"
+item = "blastoisinite"
+
+[resource]
+script = ExtResource("3_m46ds")
+root = "squirtle"
+evolutions = Array[ExtResource("1_ny2yn")]([SubResource("Resource_d7cbh"), SubResource("Resource_n4uq2")])
+megas = Array[ExtResource("2_s2dw0")]([SubResource("Resource_4t08p"), SubResource("Resource_5n4r6")])

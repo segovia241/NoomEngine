@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_dr8mc"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_wxpcp"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_fc15v"]
+
+[sub_resource type="Resource" id="Resource_xgdy5"]
+script = ExtResource("1_dr8mc")
+species = "blipbug"
+into = "dottler"
+parameter = "10"
+
+[sub_resource type="Resource" id="Resource_3eun5"]
+script = ExtResource("1_dr8mc")
+species = "dottler"
+into = "orbeetle"
+parameter = "30"
+
+[sub_resource type="Resource" id="Resource_rpg75"]
+script = ExtResource("2_wxpcp")
+species = "orbeetle"
+form = "orbeetlegmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_fc15v")
+root = "blipbug"
+evolutions = Array[ExtResource("1_dr8mc")]([SubResource("Resource_xgdy5"), SubResource("Resource_3eun5")])
+megas = Array[ExtResource("2_wxpcp")]([SubResource("Resource_rpg75")])

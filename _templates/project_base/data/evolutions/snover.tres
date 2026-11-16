@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_2swlm"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_lm2pf"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_5p24e"]
+
+[sub_resource type="Resource" id="Resource_j7jv7"]
+script = ExtResource("1_2swlm")
+species = "snover"
+into = "abomasnow"
+parameter = "40"
+
+[sub_resource type="Resource" id="Resource_mve04"]
+script = ExtResource("2_lm2pf")
+species = "abomasnow"
+form = "abomasnowmega"
+item = "abomasite"
+
+[resource]
+script = ExtResource("3_5p24e")
+root = "snover"
+evolutions = Array[ExtResource("1_2swlm")]([SubResource("Resource_j7jv7")])
+megas = Array[ExtResource("2_lm2pf")]([SubResource("Resource_mve04")])

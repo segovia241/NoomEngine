@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ff4hn"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_f3ba8"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_v83fp"]
+
+[sub_resource type="Resource" id="Resource_akq6s"]
+script = ExtResource("1_ff4hn")
+species = "magnemite"
+into = "magneton"
+parameter = "30"
+
+[sub_resource type="Resource" id="Resource_8v1wr"]
+script = ExtResource("1_ff4hn")
+species = "magneton"
+into = "magnezone"
+method = "Item"
+parameter = "thunderstone"
+
+[resource]
+script = ExtResource("3_v83fp")
+root = "magnemite"
+evolutions = Array[ExtResource("1_ff4hn")]([SubResource("Resource_akq6s"), SubResource("Resource_8v1wr")])

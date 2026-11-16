@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_c31uv"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_5bq5h"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_74xlf"]
+
+[sub_resource type="Resource" id="Resource_ko30d"]
+script = ExtResource("1_c31uv")
+species = "silicobra"
+into = "sandaconda"
+parameter = "36"
+
+[sub_resource type="Resource" id="Resource_752or"]
+script = ExtResource("2_5bq5h")
+species = "sandaconda"
+form = "sandacondagmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_74xlf")
+root = "silicobra"
+evolutions = Array[ExtResource("1_c31uv")]([SubResource("Resource_ko30d")])
+megas = Array[ExtResource("2_5bq5h")]([SubResource("Resource_752or")])

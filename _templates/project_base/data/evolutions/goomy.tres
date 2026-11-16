@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_jict3"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_bwjpu"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_k0igs"]
+
+[sub_resource type="Resource" id="Resource_a1olf"]
+script = ExtResource("1_jict3")
+species = "goomy"
+into = "sliggoo"
+parameter = "40"
+
+[sub_resource type="Resource" id="Resource_jvsqg"]
+script = ExtResource("1_jict3")
+species = "goomy"
+into = "sliggoohisui"
+parameter = "40"
+
+[sub_resource type="Resource" id="Resource_ifc3c"]
+script = ExtResource("1_jict3")
+species = "sliggoo"
+into = "goodra"
+method = "LevelRain"
+parameter = "50"
+
+[sub_resource type="Resource" id="Resource_fgrwl"]
+script = ExtResource("1_jict3")
+species = "sliggoohisui"
+into = "goodrahisui"
+method = "LevelRain"
+parameter = "50"
+
+[resource]
+script = ExtResource("3_k0igs")
+root = "goomy"
+evolutions = Array[ExtResource("1_jict3")]([SubResource("Resource_a1olf"), SubResource("Resource_jvsqg"), SubResource("Resource_ifc3c"), SubResource("Resource_fgrwl")])

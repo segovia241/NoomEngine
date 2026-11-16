@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_igjdx"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_34dqo"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_mq678"]
+
+[sub_resource type="Resource" id="Resource_6nnch"]
+script = ExtResource("1_igjdx")
+species = "cosmoem"
+into = "lunala"
+parameter = "53"
+
+[sub_resource type="Resource" id="Resource_efd8f"]
+script = ExtResource("1_igjdx")
+species = "cosmoem"
+into = "solgaleo"
+parameter = "53"
+
+[sub_resource type="Resource" id="Resource_n6qf1"]
+script = ExtResource("1_igjdx")
+species = "cosmog"
+into = "cosmoem"
+parameter = "43"
+
+[resource]
+script = ExtResource("3_mq678")
+root = "cosmog"
+evolutions = Array[ExtResource("1_igjdx")]([SubResource("Resource_6nnch"), SubResource("Resource_efd8f"), SubResource("Resource_n6qf1")])

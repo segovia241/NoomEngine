@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_wi43e"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_6yluy"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_2gwu0"]
+
+[sub_resource type="Resource" id="Resource_pfie4"]
+script = ExtResource("1_wi43e")
+species = "mimejr"
+into = "mrmime"
+method = "HasMove"
+parameter = "mimic"
+
+[sub_resource type="Resource" id="Resource_qfbss"]
+script = ExtResource("1_wi43e")
+species = "mimejr"
+into = "mrmimegalar"
+method = "HasMove"
+parameter = "mimic"
+
+[sub_resource type="Resource" id="Resource_q0v3m"]
+script = ExtResource("1_wi43e")
+species = "mrmimegalar"
+into = "mrrime"
+parameter = "42"
+
+[resource]
+script = ExtResource("3_2gwu0")
+root = "mimejr"
+evolutions = Array[ExtResource("1_wi43e")]([SubResource("Resource_pfie4"), SubResource("Resource_qfbss"), SubResource("Resource_q0v3m")])

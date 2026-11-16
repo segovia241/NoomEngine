@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_dhx2k"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_k77vc"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_ge51r"]
+
+[sub_resource type="Resource" id="Resource_vkg1i"]
+script = ExtResource("1_dhx2k")
+species = "burmy"
+into = "mothim"
+method = "LevelMale"
+parameter = "20"
+
+[sub_resource type="Resource" id="Resource_rrc2j"]
+script = ExtResource("1_dhx2k")
+species = "burmy"
+into = "wormadam"
+method = "LevelFemale"
+parameter = "20"
+
+[sub_resource type="Resource" id="Resource_dknil"]
+script = ExtResource("1_dhx2k")
+species = "burmy"
+into = "wormadamsandy"
+method = "LevelFemale"
+parameter = "20"
+
+[sub_resource type="Resource" id="Resource_s0y0c"]
+script = ExtResource("1_dhx2k")
+species = "burmy"
+into = "wormadamtrash"
+method = "LevelFemale"
+parameter = "20"
+
+[resource]
+script = ExtResource("3_ge51r")
+root = "burmy"
+evolutions = Array[ExtResource("1_dhx2k")]([SubResource("Resource_vkg1i"), SubResource("Resource_rrc2j"), SubResource("Resource_dknil"), SubResource("Resource_s0y0c")])

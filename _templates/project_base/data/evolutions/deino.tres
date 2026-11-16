@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_mxq2r"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_fto0u"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_6t75y"]
+
+[sub_resource type="Resource" id="Resource_xavtd"]
+script = ExtResource("1_mxq2r")
+species = "deino"
+into = "zweilous"
+parameter = "50"
+
+[sub_resource type="Resource" id="Resource_dotfa"]
+script = ExtResource("1_mxq2r")
+species = "zweilous"
+into = "hydreigon"
+parameter = "64"
+
+[resource]
+script = ExtResource("3_6t75y")
+root = "deino"
+evolutions = Array[ExtResource("1_mxq2r")]([SubResource("Resource_xavtd"), SubResource("Resource_dotfa")])

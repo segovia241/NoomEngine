@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_84dlv"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_wsn4u"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_x7d37"]
+
+[sub_resource type="Resource" id="Resource_ylelx"]
+script = ExtResource("1_84dlv")
+species = "corsolagalar"
+into = "cursola"
+parameter = "38"
+
+[resource]
+script = ExtResource("3_x7d37")
+root = "corsolagalar"
+evolutions = Array[ExtResource("1_84dlv")]([SubResource("Resource_ylelx")])

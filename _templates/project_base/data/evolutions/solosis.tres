@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_nax63"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_4sl7l"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_jvs3w"]
+
+[sub_resource type="Resource" id="Resource_6pn2b"]
+script = ExtResource("1_nax63")
+species = "duosion"
+into = "reuniclus"
+parameter = "41"
+
+[sub_resource type="Resource" id="Resource_dji0y"]
+script = ExtResource("1_nax63")
+species = "solosis"
+into = "duosion"
+parameter = "32"
+
+[resource]
+script = ExtResource("3_jvs3w")
+root = "solosis"
+evolutions = Array[ExtResource("1_nax63")]([SubResource("Resource_6pn2b"), SubResource("Resource_dji0y")])

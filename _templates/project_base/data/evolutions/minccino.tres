@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_mhe7r"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_0mh5x"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_tj8jx"]
+
+[sub_resource type="Resource" id="Resource_y6cas"]
+script = ExtResource("1_mhe7r")
+species = "minccino"
+into = "cinccino"
+method = "Item"
+parameter = "shinystone"
+
+[resource]
+script = ExtResource("3_tj8jx")
+root = "minccino"
+evolutions = Array[ExtResource("1_mhe7r")]([SubResource("Resource_y6cas")])

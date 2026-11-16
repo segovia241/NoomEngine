@@ -86,6 +86,40 @@ func apply_level_up(party_index: int) -> void:
 		s.details = s.getUpdatedDetails()
 
 
+## Evolución a mitad de combate (flag battle_evolution): el Pokémon del combate pasa a la nueva
+## especie (tipos, estadísticas, habilidad y PS máximos) y, si no tiene mote, a su nombre.
+## Devuelve el nombre que usa ahora en el registro.
+func apply_evolution(party_index: int) -> String:
+	var s := sim_of(party_index)
+	if s == null:
+		return ""
+	var p := party[party_index]
+	var battle := get_battle()
+	var species: Variant = battle.dex.species.get_(p.species)
+	if not JS.truthy(species):
+		return String(s.name)
+	JS.setp(s.set_, "species", JS.getp(species, "name"))
+	s.baseSpecies = species
+	var old_base := int(s.baseMaxhp)
+	var stats: Variant = battle.spreadModify(JS.getp(species, "baseStats"), s.set_)
+	var new_max := int(JS.getp(stats, "hp"))
+	s.setSpecies(species)
+	if not s.fainted:
+		s.baseMaxhp = new_max
+		s.maxhp = new_max
+		s.hp = clampi(int(s.hp) + new_max - old_base, 1, new_max)
+	var ab := BattleUtils.to_id(p.ability)
+	if not ab.is_empty():
+		s.baseAbility = ab
+		s.ability = ab
+	if p.nickname.is_empty():
+		s.name = String(JS.getp(species, "baseSpecies"))
+		s.fullname = String(s.side.id) + ": " + String(s.name)
+	if s.has_method("getUpdatedDetails"):
+		s.details = s.getUpdatedDetails()
+	return String(s.name)
+
+
 ## PS, estado y PP de la partida -> combate (al empezar, antes del primer turno).
 func apply_party_state() -> void:
 	for i in mini(sim_team.size(), party_index_of.size()):

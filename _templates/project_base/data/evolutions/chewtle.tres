@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_mfybr"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_5vnlm"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_jvmn1"]
+
+[sub_resource type="Resource" id="Resource_5wcj1"]
+script = ExtResource("1_mfybr")
+species = "chewtle"
+into = "drednaw"
+parameter = "22"
+
+[sub_resource type="Resource" id="Resource_5hxrv"]
+script = ExtResource("2_5vnlm")
+species = "drednaw"
+form = "drednawgmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_jvmn1")
+root = "chewtle"
+evolutions = Array[ExtResource("1_mfybr")]([SubResource("Resource_5wcj1")])
+megas = Array[ExtResource("2_5vnlm")]([SubResource("Resource_5hxrv")])

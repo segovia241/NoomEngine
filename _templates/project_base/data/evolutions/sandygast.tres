@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_100lw"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_kvqac"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_aj6jd"]
+
+[sub_resource type="Resource" id="Resource_5mxoi"]
+script = ExtResource("1_100lw")
+species = "sandygast"
+into = "palossand"
+parameter = "42"
+
+[resource]
+script = ExtResource("3_aj6jd")
+root = "sandygast"
+evolutions = Array[ExtResource("1_100lw")]([SubResource("Resource_5mxoi")])

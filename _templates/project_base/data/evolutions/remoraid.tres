@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_6muc0"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_j8pbi"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_uooaa"]
+
+[sub_resource type="Resource" id="Resource_x00g1"]
+script = ExtResource("1_6muc0")
+species = "remoraid"
+into = "octillery"
+parameter = "25"
+
+[resource]
+script = ExtResource("3_uooaa")
+root = "remoraid"
+evolutions = Array[ExtResource("1_6muc0")]([SubResource("Resource_x00g1")])

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_2isgn"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_ndnqj"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_nu7gi"]
+
+[sub_resource type="Resource" id="Resource_qtjni"]
+script = ExtResource("1_2isgn")
+species = "shroodle"
+into = "grafaiai"
+parameter = "28"
+
+[resource]
+script = ExtResource("3_nu7gi")
+root = "shroodle"
+evolutions = Array[ExtResource("1_2isgn")]([SubResource("Resource_qtjni")])

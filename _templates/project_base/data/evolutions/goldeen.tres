@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ikioi"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_723e5"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_qftqc"]
+
+[sub_resource type="Resource" id="Resource_4yity"]
+script = ExtResource("1_ikioi")
+species = "goldeen"
+into = "seaking"
+parameter = "33"
+
+[resource]
+script = ExtResource("3_qftqc")
+root = "goldeen"
+evolutions = Array[ExtResource("1_ikioi")]([SubResource("Resource_4yity")])

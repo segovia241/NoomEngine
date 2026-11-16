@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_bwfhg"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_y6f7e"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_7nbw3"]
+
+[sub_resource type="Resource" id="Resource_1o441"]
+script = ExtResource("1_bwfhg")
+species = "gligar"
+into = "gliscor"
+method = "NightHoldItem"
+parameter = "razorfang"
+
+[resource]
+script = ExtResource("3_7nbw3")
+root = "gligar"
+evolutions = Array[ExtResource("1_bwfhg")]([SubResource("Resource_1o441")])

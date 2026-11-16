@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_7kblh"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_uu6yy"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_ay1hb"]
+
+[sub_resource type="Resource" id="Resource_bcwhi"]
+script = ExtResource("1_7kblh")
+species = "klang"
+into = "klinklang"
+parameter = "49"
+
+[sub_resource type="Resource" id="Resource_fj727"]
+script = ExtResource("1_7kblh")
+species = "klink"
+into = "klang"
+parameter = "38"
+
+[resource]
+script = ExtResource("3_ay1hb")
+root = "klink"
+evolutions = Array[ExtResource("1_7kblh")]([SubResource("Resource_bcwhi"), SubResource("Resource_fj727")])

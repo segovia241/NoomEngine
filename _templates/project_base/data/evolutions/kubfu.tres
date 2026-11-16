@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_t1rt6"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_320bw"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_173bk"]
+
+[sub_resource type="Resource" id="Resource_fbram"]
+script = ExtResource("1_t1rt6")
+species = "kubfu"
+into = "urshifu"
+method = "Event"
+note = "Use a Scroll of Darkness"
+
+[sub_resource type="Resource" id="Resource_qp2w0"]
+script = ExtResource("1_t1rt6")
+species = "kubfu"
+into = "urshifurapidstrike"
+method = "Event"
+note = "Use a Scroll of Waters"
+
+[sub_resource type="Resource" id="Resource_l2e5b"]
+script = ExtResource("2_320bw")
+species = "urshifu"
+form = "urshifugmax"
+kind = "gigantamax"
+
+[sub_resource type="Resource" id="Resource_v3rv0"]
+script = ExtResource("2_320bw")
+species = "urshifu"
+form = "urshifurapidstrikegmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_173bk")
+root = "kubfu"
+evolutions = Array[ExtResource("1_t1rt6")]([SubResource("Resource_fbram"), SubResource("Resource_qp2w0")])
+megas = Array[ExtResource("2_320bw")]([SubResource("Resource_l2e5b"), SubResource("Resource_v3rv0")])

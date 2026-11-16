@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_67beq"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_cqra2"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_pok0r"]
+
+[sub_resource type="Resource" id="Resource_blow8"]
+script = ExtResource("2_cqra2")
+species = "crucibelle"
+form = "crucibellemega"
+item = "crucibellite"
+
+[resource]
+script = ExtResource("3_pok0r")
+root = "crucibelle"
+megas = Array[ExtResource("2_cqra2")]([SubResource("Resource_blow8")])

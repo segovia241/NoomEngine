@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_h147v"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_4sp2c"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_x3cp3"]
+
+[sub_resource type="Resource" id="Resource_hk6mq"]
+script = ExtResource("1_h147v")
+species = "piplup"
+into = "prinplup"
+parameter = "16"
+
+[sub_resource type="Resource" id="Resource_6n4a7"]
+script = ExtResource("1_h147v")
+species = "prinplup"
+into = "empoleon"
+parameter = "36"
+
+[resource]
+script = ExtResource("3_x3cp3")
+root = "piplup"
+evolutions = Array[ExtResource("1_h147v")]([SubResource("Resource_hk6mq"), SubResource("Resource_6n4a7")])

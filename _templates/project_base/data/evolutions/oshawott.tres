@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_76cdf"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_y1mio"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_8kxkp"]
+
+[sub_resource type="Resource" id="Resource_thbmn"]
+script = ExtResource("1_76cdf")
+species = "dewott"
+into = "samurott"
+parameter = "36"
+
+[sub_resource type="Resource" id="Resource_fak1b"]
+script = ExtResource("1_76cdf")
+species = "dewott"
+into = "samurotthisui"
+parameter = "36"
+
+[sub_resource type="Resource" id="Resource_sqcbh"]
+script = ExtResource("1_76cdf")
+species = "oshawott"
+into = "dewott"
+parameter = "17"
+
+[resource]
+script = ExtResource("3_8kxkp")
+root = "oshawott"
+evolutions = Array[ExtResource("1_76cdf")]([SubResource("Resource_thbmn"), SubResource("Resource_fak1b"), SubResource("Resource_sqcbh")])

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_drpgf"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_yog21"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_omdxl"]
+
+[sub_resource type="Resource" id="Resource_s8ftp"]
+script = ExtResource("1_drpgf")
+species = "vulpix"
+into = "ninetales"
+method = "Item"
+parameter = "firestone"
+
+[resource]
+script = ExtResource("3_omdxl")
+root = "vulpix"
+evolutions = Array[ExtResource("1_drpgf")]([SubResource("Resource_s8ftp")])

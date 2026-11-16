@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_4m0k0"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_7j0fc"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_dlg6y"]
+
+[sub_resource type="Resource" id="Resource_n6pkb"]
+script = ExtResource("1_4m0k0")
+species = "drizzile"
+into = "inteleon"
+parameter = "35"
+
+[sub_resource type="Resource" id="Resource_etlyu"]
+script = ExtResource("1_4m0k0")
+species = "sobble"
+into = "drizzile"
+parameter = "16"
+
+[sub_resource type="Resource" id="Resource_yvqjq"]
+script = ExtResource("2_7j0fc")
+species = "inteleon"
+form = "inteleongmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_dlg6y")
+root = "sobble"
+evolutions = Array[ExtResource("1_4m0k0")]([SubResource("Resource_n6pkb"), SubResource("Resource_etlyu")])
+megas = Array[ExtResource("2_7j0fc")]([SubResource("Resource_yvqjq")])

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_qnjoo"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_8foc5"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_gg542"]
+
+[sub_resource type="Resource" id="Resource_88wmu"]
+script = ExtResource("1_qnjoo")
+species = "poltchageistartisan"
+into = "sinistchamasterpiece"
+method = "Item"
+parameter = "masterpieceteacup"
+
+[resource]
+script = ExtResource("3_gg542")
+root = "poltchageistartisan"
+evolutions = Array[ExtResource("1_qnjoo")]([SubResource("Resource_88wmu")])

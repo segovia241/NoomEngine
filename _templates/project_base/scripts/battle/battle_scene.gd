@@ -44,6 +44,8 @@ const MECHANIC_CHOICE := {"mega": "mega", "megax": "megax", "megay": "megay", "u
 signal exp_gained(party_index: int, amount: int, participant: bool)
 ## Un Pokémon de la partida sube de nivel.
 signal leveled_up(party_index: int, new_level: int)
+## Un Pokémon de la partida evoluciona en mitad del combate (flag battle_evolution).
+signal evolved_in_battle(party_index: int, species: String)
 ## Mecánica disponible: la ofrece el combate en la petición del turno (lista de tipos).
 signal mechanic_available(kinds: Array)
 ## El jugador activa o desactiva la mecánica en el menú de movimientos.
@@ -163,6 +165,8 @@ var _forme_pending := {}
 var _field := {"p1": "", "p2": ""}
 var _participants := {}
 var _foe_info := {}
+## Pokémon de la partida que han subido de nivel y pueden evolucionar al terminar el combate.
+var _pending_evolutions: Array[int] = []
 var winner: String = ""
 var active := {"p1": {}, "p2": {}}   # nombre, nivel, hp, max, estado
 
@@ -468,8 +472,55 @@ func _award_exp(foe_name: String) -> void:
 				active["p1"]["hp"] = int(s.hp) if s else pk.hp
 				active["p1"]["max"] = int(s.maxhp) if s else pk.max_hp()
 				_panels["p1"].set_level(pk.level, active["p1"]["hp"], active["p1"]["max"])
+			await _check_level_evolution(i, pk, on_field)
 	if others:
 		await _show("¡Tus otros Pokémon también ganaron puntos de experiencia!")
+
+
+## Tras subir de nivel: con el flag battle_evolution evoluciona ya (escena de evolución encima del
+## combate y el Pokémon del simulador cambia de especie); si no, al terminar el combate.
+func _check_level_evolution(i: int, pk: PartyPokemon, on_field: bool) -> void:
+	var ctx := {"in_battle": true, "party": bridge.party, "bag": PlayerData.current.bag, "party_data": PlayerData.current}
+	if Evolutions.level_up_target(pk, ctx) == null:
+		return
+	if not GameFlags.is_on("battle_evolution"):
+		if not _pending_evolutions.has(i):
+			_pending_evolutions.append(i)
+		return
+	var evo := Evolutions.level_up_target(pk, ctx)
+	var scene := EvolutionScene.open_overlay(self, pk, evo, ctx)
+	var did: bool = await scene.finished
+	if not did:
+		return
+	evolved_in_battle.emit(i, pk.species)
+	var new_name := bridge.apply_evolution(i)
+	if on_field:
+		var s := bridge.sim_of(i)
+		_field["p1"] = new_name
+		active["p1"]["name"] = new_name
+		active["p1"]["types"] = species_types(pk.species)
+		active["p1"]["hp"] = int(s.hp) if s else pk.hp
+		active["p1"]["max"] = int(s.maxhp) if s else pk.max_hp()
+		_species[0] = pk.species
+		view.set_battler(0, pk.species, new_name)
+		_refresh_panel("p1")
+
+
+## Al terminar el combate: las evoluciones por nivel pendientes (sin el flag battle_evolution).
+func _run_pending_evolutions() -> void:
+	if bridge == null:
+		return
+	for i in _pending_evolutions:
+		if i >= bridge.party.size():
+			continue
+		var pk := bridge.party[i]
+		var ctx := {"party": bridge.party, "bag": PlayerData.current.bag, "party_data": PlayerData.current}
+		var evo := Evolutions.level_up_target(pk, ctx)
+		if evo == null or pk.is_fainted():   # los debilitados no evolucionan
+			continue
+		var scene := EvolutionScene.open_overlay(self, pk, evo, ctx)
+		await scene.finished
+	_pending_evolutions.clear()
 
 
 ## Un nivel más: sonido, mensaje y los movimientos que aprende en ese nivel (si tiene hueco).
@@ -1232,10 +1283,17 @@ func _flee() -> void:
 	mode = Mode.END
 
 
+var _leaving := false
+
+
 func _leave() -> void:
+	if _leaving:
+		return
+	_leaving = true
 	view.stop_music()
 	if bridge != null and not bridge.sim_team.is_empty():
 		bridge.sync_to_party()   # los PS, estados y PP se quedan como acabó el combate
+	await _run_pending_evolutions()
 	GameState.battle_stage_id = ""
 	var back := GameState.back_scene()
 	get_tree().change_scene_to_file(back if not back.is_empty() else fallback_scene)

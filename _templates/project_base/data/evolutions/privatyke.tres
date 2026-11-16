@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_kl4e7"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_qixs8"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_8l12q"]
+
+[sub_resource type="Resource" id="Resource_kl23c"]
+script = ExtResource("1_kl4e7")
+species = "privatyke"
+into = "arghonaut"
+parameter = "37"
+
+[resource]
+script = ExtResource("3_8l12q")
+root = "privatyke"
+evolutions = Array[ExtResource("1_kl4e7")]([SubResource("Resource_kl23c")])

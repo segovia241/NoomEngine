@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_4wytl"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_uf68e"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_3hqp0"]
+
+[sub_resource type="Resource" id="Resource_elfub"]
+script = ExtResource("1_4wytl")
+species = "snorunt"
+into = "froslass"
+method = "ItemFemale"
+parameter = "dawnstone"
+
+[sub_resource type="Resource" id="Resource_3y1o2"]
+script = ExtResource("1_4wytl")
+species = "snorunt"
+into = "glalie"
+parameter = "42"
+
+[sub_resource type="Resource" id="Resource_gco8a"]
+script = ExtResource("2_uf68e")
+species = "froslass"
+form = "froslassmega"
+item = "froslassite"
+
+[sub_resource type="Resource" id="Resource_0je7p"]
+script = ExtResource("2_uf68e")
+species = "glalie"
+form = "glaliemega"
+item = "glalitite"
+
+[resource]
+script = ExtResource("3_3hqp0")
+root = "snorunt"
+evolutions = Array[ExtResource("1_4wytl")]([SubResource("Resource_elfub"), SubResource("Resource_3y1o2")])
+megas = Array[ExtResource("2_uf68e")]([SubResource("Resource_gco8a"), SubResource("Resource_0je7p")])

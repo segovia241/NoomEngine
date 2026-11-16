@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_mj6ln"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_nf2ou"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_rjwb8"]
+
+[sub_resource type="Resource" id="Resource_hc74r"]
+script = ExtResource("1_mj6ln")
+species = "geodudealola"
+into = "graveleralola"
+parameter = "25"
+
+[sub_resource type="Resource" id="Resource_xxehp"]
+script = ExtResource("1_mj6ln")
+species = "graveleralola"
+into = "golemalola"
+method = "Trade"
+
+[resource]
+script = ExtResource("3_rjwb8")
+root = "geodudealola"
+evolutions = Array[ExtResource("1_mj6ln")]([SubResource("Resource_hc74r"), SubResource("Resource_xxehp")])

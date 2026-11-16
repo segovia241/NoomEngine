@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_yylg7"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_27ajs"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_47d3b"]
+
+[sub_resource type="Resource" id="Resource_68j87"]
+script = ExtResource("1_yylg7")
+species = "krabby"
+into = "kingler"
+parameter = "28"
+
+[sub_resource type="Resource" id="Resource_80trg"]
+script = ExtResource("2_27ajs")
+species = "kingler"
+form = "kinglergmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_47d3b")
+root = "krabby"
+evolutions = Array[ExtResource("1_yylg7")]([SubResource("Resource_68j87")])
+megas = Array[ExtResource("2_27ajs")]([SubResource("Resource_80trg")])

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_vj6hj"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_a8po2"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_f86o2"]
+
+[sub_resource type="Resource" id="Resource_7ptl8"]
+script = ExtResource("1_vj6hj")
+species = "tadbulb"
+into = "bellibolt"
+method = "Item"
+parameter = "thunderstone"
+
+[resource]
+script = ExtResource("3_f86o2")
+root = "tadbulb"
+evolutions = Array[ExtResource("1_vj6hj")]([SubResource("Resource_7ptl8")])

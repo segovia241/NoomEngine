@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_1wpln"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_l2xql"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_50llk"]
+
+[sub_resource type="Resource" id="Resource_yxbao"]
+script = ExtResource("1_1wpln")
+species = "horsea"
+into = "seadra"
+parameter = "32"
+
+[sub_resource type="Resource" id="Resource_khbrg"]
+script = ExtResource("1_1wpln")
+species = "seadra"
+into = "kingdra"
+method = "TradeItem"
+parameter = "dragonscale"
+
+[resource]
+script = ExtResource("3_50llk")
+root = "horsea"
+evolutions = Array[ExtResource("1_1wpln")]([SubResource("Resource_yxbao"), SubResource("Resource_khbrg")])

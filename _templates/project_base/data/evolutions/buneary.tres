@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_u0fay"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_xdw8u"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_udr7f"]
+
+[sub_resource type="Resource" id="Resource_e4r6x"]
+script = ExtResource("1_u0fay")
+species = "buneary"
+into = "lopunny"
+method = "Happiness"
+
+[sub_resource type="Resource" id="Resource_kpjrj"]
+script = ExtResource("2_xdw8u")
+species = "lopunny"
+form = "lopunnymega"
+item = "lopunnite"
+
+[resource]
+script = ExtResource("3_udr7f")
+root = "buneary"
+evolutions = Array[ExtResource("1_u0fay")]([SubResource("Resource_e4r6x")])
+megas = Array[ExtResource("2_xdw8u")]([SubResource("Resource_kpjrj")])

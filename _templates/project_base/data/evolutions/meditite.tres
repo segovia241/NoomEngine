@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_x4hqo"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_gonpm"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_yqn06"]
+
+[sub_resource type="Resource" id="Resource_if452"]
+script = ExtResource("1_x4hqo")
+species = "meditite"
+into = "medicham"
+parameter = "37"
+
+[sub_resource type="Resource" id="Resource_aljkc"]
+script = ExtResource("2_gonpm")
+species = "medicham"
+form = "medichammega"
+item = "medichamite"
+
+[resource]
+script = ExtResource("3_yqn06")
+root = "meditite"
+evolutions = Array[ExtResource("1_x4hqo")]([SubResource("Resource_if452")])
+megas = Array[ExtResource("2_gonpm")]([SubResource("Resource_aljkc")])

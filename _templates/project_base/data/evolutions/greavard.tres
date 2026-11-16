@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_8cn1b"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_yhxey"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_fwgeg"]
+
+[sub_resource type="Resource" id="Resource_x04co"]
+script = ExtResource("1_8cn1b")
+species = "greavard"
+into = "houndstone"
+method = "LevelNight"
+parameter = "30"
+
+[resource]
+script = ExtResource("3_fwgeg")
+root = "greavard"
+evolutions = Array[ExtResource("1_8cn1b")]([SubResource("Resource_x04co")])

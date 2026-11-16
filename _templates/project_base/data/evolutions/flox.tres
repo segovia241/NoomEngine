@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_85nyq"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_piuoo"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_0mrom"]
+
+[sub_resource type="Resource" id="Resource_k50ym"]
+script = ExtResource("1_85nyq")
+species = "flox"
+into = "shox"
+parameter = "34"
+
+[resource]
+script = ExtResource("3_0mrom")
+root = "flox"
+evolutions = Array[ExtResource("1_85nyq")]([SubResource("Resource_k50ym")])

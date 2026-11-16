@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_xktyq"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_yh8vg"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_tn5of"]
+
+[sub_resource type="Resource" id="Resource_002p6"]
+script = ExtResource("1_xktyq")
+species = "scatterbug"
+into = "spewpa"
+parameter = "9"
+
+[sub_resource type="Resource" id="Resource_ombh2"]
+script = ExtResource("1_xktyq")
+species = "spewpa"
+into = "vivillon"
+parameter = "12"
+
+[sub_resource type="Resource" id="Resource_lb8p6"]
+script = ExtResource("1_xktyq")
+species = "spewpa"
+into = "vivillonfancy"
+parameter = "12"
+
+[resource]
+script = ExtResource("3_tn5of")
+root = "scatterbug"
+evolutions = Array[ExtResource("1_xktyq")]([SubResource("Resource_002p6"), SubResource("Resource_ombh2"), SubResource("Resource_lb8p6")])

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_7igdn"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_qp0vl"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_6wclw"]
+
+[sub_resource type="Resource" id="Resource_0824t"]
+script = ExtResource("1_7igdn")
+species = "taillow"
+into = "swellow"
+parameter = "22"
+
+[resource]
+script = ExtResource("3_6wclw")
+root = "taillow"
+evolutions = Array[ExtResource("1_7igdn")]([SubResource("Resource_0824t")])

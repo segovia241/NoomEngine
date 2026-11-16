@@ -42,7 +42,9 @@ GENERIC = {
     "exp_gain": "Pkmn exp gain.ogg",
     "level_up": "Pkmn level up.ogg",
 }
-SAMPLE_SPECIES = ["PIKACHU", "CHARIZARD", "GARCHOMP", "GENGAR", "LUCARIO", "GYARADOS"]
+SAMPLE_SPECIES = ["PIKACHU", "CHARIZARD", "GARCHOMP", "GENGAR", "LUCARIO", "GYARADOS",
+                  # Familia de Eevee, para probar las evoluciones con piedras.
+                  "EEVEE", "VAPOREON", "JOLTEON", "FLAREON", "ESPEON", "UMBREON", "LEAFEON", "GLACEON", "SYLVEON"]
 
 
 def cry_id(name):

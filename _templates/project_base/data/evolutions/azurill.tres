@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_42yvu"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_l66xt"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_wo0s7"]
+
+[sub_resource type="Resource" id="Resource_cl3ub"]
+script = ExtResource("1_42yvu")
+species = "azurill"
+into = "marill"
+method = "Happiness"
+
+[sub_resource type="Resource" id="Resource_g7xki"]
+script = ExtResource("1_42yvu")
+species = "marill"
+into = "azumarill"
+parameter = "18"
+
+[resource]
+script = ExtResource("3_wo0s7")
+root = "azurill"
+evolutions = Array[ExtResource("1_42yvu")]([SubResource("Resource_cl3ub"), SubResource("Resource_g7xki")])

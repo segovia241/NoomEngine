@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_rhkjn"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_rlhuc"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_mfvcn"]
+
+[sub_resource type="Resource" id="Resource_dxcm0"]
+script = ExtResource("1_rhkjn")
+species = "rhydon"
+into = "rhyperior"
+method = "TradeItem"
+parameter = "protector"
+
+[sub_resource type="Resource" id="Resource_xu0ma"]
+script = ExtResource("1_rhkjn")
+species = "rhyhorn"
+into = "rhydon"
+parameter = "42"
+
+[resource]
+script = ExtResource("3_mfvcn")
+root = "rhyhorn"
+evolutions = Array[ExtResource("1_rhkjn")]([SubResource("Resource_dxcm0"), SubResource("Resource_xu0ma")])

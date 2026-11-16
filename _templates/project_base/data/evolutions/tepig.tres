@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_hbmuq"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_88i2w"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_l2ct6"]
+
+[sub_resource type="Resource" id="Resource_rkrtn"]
+script = ExtResource("1_hbmuq")
+species = "pignite"
+into = "emboar"
+parameter = "36"
+
+[sub_resource type="Resource" id="Resource_lr3kt"]
+script = ExtResource("1_hbmuq")
+species = "tepig"
+into = "pignite"
+parameter = "17"
+
+[sub_resource type="Resource" id="Resource_6nk7h"]
+script = ExtResource("2_88i2w")
+species = "emboar"
+form = "emboarmega"
+item = "emboarite"
+
+[resource]
+script = ExtResource("3_l2ct6")
+root = "tepig"
+evolutions = Array[ExtResource("1_hbmuq")]([SubResource("Resource_rkrtn"), SubResource("Resource_lr3kt")])
+megas = Array[ExtResource("2_88i2w")]([SubResource("Resource_6nk7h")])

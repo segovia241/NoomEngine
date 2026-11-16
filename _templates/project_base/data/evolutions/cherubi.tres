@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_b8ael"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_swyrh"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_3d6kt"]
+
+[sub_resource type="Resource" id="Resource_3smr6"]
+script = ExtResource("1_b8ael")
+species = "cherubi"
+into = "cherrim"
+parameter = "25"
+
+[resource]
+script = ExtResource("3_3d6kt")
+root = "cherubi"
+evolutions = Array[ExtResource("1_b8ael")]([SubResource("Resource_3smr6")])

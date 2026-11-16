@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_ex5a8"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_rex81"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_pk05a"]
+
+[sub_resource type="Resource" id="Resource_y1kbu"]
+script = ExtResource("1_ex5a8")
+species = "pawmi"
+into = "pawmo"
+parameter = "18"
+
+[sub_resource type="Resource" id="Resource_u6fr7"]
+script = ExtResource("1_ex5a8")
+species = "pawmo"
+into = "pawmot"
+method = "LevelWalk"
+parameter = "1000"
+
+[resource]
+script = ExtResource("3_pk05a")
+root = "pawmi"
+evolutions = Array[ExtResource("1_ex5a8")]([SubResource("Resource_y1kbu"), SubResource("Resource_u6fr7")])

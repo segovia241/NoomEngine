@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_3at7u"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_n324y"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_xghcf"]
+
+[sub_resource type="Resource" id="Resource_e6mq2"]
+script = ExtResource("1_3at7u")
+species = "wailmer"
+into = "wailord"
+parameter = "40"
+
+[resource]
+script = ExtResource("3_xghcf")
+root = "wailmer"
+evolutions = Array[ExtResource("1_3at7u")]([SubResource("Resource_e6mq2")])

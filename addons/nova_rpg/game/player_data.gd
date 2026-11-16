@@ -111,4 +111,5 @@ static func load_game(path: String = SAVE_PATH) -> PlayerData:
 	if not d is Dictionary:
 		return null
 	current = from_dict(d)
+	GameFlags.apply_saved()
 	return current

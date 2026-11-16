@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_38yt7"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_fi6he"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_so7jy"]
+
+[sub_resource type="Resource" id="Resource_vq1xg"]
+script = ExtResource("1_38yt7")
+species = "sunkern"
+into = "sunflora"
+method = "Item"
+parameter = "sunstone"
+
+[resource]
+script = ExtResource("3_so7jy")
+root = "sunkern"
+evolutions = Array[ExtResource("1_38yt7")]([SubResource("Resource_vq1xg")])

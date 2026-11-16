@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_qkah4"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_c8i7n"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_digfy"]
+
+[sub_resource type="Resource" id="Resource_cacdb"]
+script = ExtResource("1_qkah4")
+species = "carkol"
+into = "coalossal"
+parameter = "34"
+
+[sub_resource type="Resource" id="Resource_20b8c"]
+script = ExtResource("1_qkah4")
+species = "rolycoly"
+into = "carkol"
+parameter = "18"
+
+[sub_resource type="Resource" id="Resource_0ww0a"]
+script = ExtResource("2_c8i7n")
+species = "coalossal"
+form = "coalossalgmax"
+kind = "gigantamax"
+
+[resource]
+script = ExtResource("3_digfy")
+root = "rolycoly"
+evolutions = Array[ExtResource("1_qkah4")]([SubResource("Resource_cacdb"), SubResource("Resource_20b8c")])
+megas = Array[ExtResource("2_c8i7n")]([SubResource("Resource_0ww0a")])

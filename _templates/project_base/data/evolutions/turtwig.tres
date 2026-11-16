@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_jmxco"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_o48rx"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_wkwlu"]
+
+[sub_resource type="Resource" id="Resource_l1nvt"]
+script = ExtResource("1_jmxco")
+species = "grotle"
+into = "torterra"
+parameter = "32"
+
+[sub_resource type="Resource" id="Resource_us8ot"]
+script = ExtResource("1_jmxco")
+species = "turtwig"
+into = "grotle"
+parameter = "18"
+
+[resource]
+script = ExtResource("3_wkwlu")
+root = "turtwig"
+evolutions = Array[ExtResource("1_jmxco")]([SubResource("Resource_l1nvt"), SubResource("Resource_us8ot")])

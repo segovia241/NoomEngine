@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_1d1ah"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_k01yb"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_qb8sq"]
+
+[sub_resource type="Resource" id="Resource_lpcgp"]
+script = ExtResource("1_1d1ah")
+species = "coribalis"
+into = "snaelstrom"
+parameter = "34"
+
+[sub_resource type="Resource" id="Resource_w2wgr"]
+script = ExtResource("1_1d1ah")
+species = "swirlpool"
+into = "coribalis"
+parameter = "17"
+
+[resource]
+script = ExtResource("3_qb8sq")
+root = "swirlpool"
+evolutions = Array[ExtResource("1_1d1ah")]([SubResource("Resource_lpcgp"), SubResource("Resource_w2wgr")])

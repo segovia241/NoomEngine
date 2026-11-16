@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_iijck"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_7jo5r"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_uiopq"]
+
+[sub_resource type="Resource" id="Resource_8uou6"]
+script = ExtResource("1_iijck")
+species = "duohm"
+into = "cyclohm"
+parameter = "43"
+
+[sub_resource type="Resource" id="Resource_8l3h0"]
+script = ExtResource("1_iijck")
+species = "monohm"
+into = "duohm"
+parameter = "32"
+
+[resource]
+script = ExtResource("3_uiopq")
+root = "monohm"
+evolutions = Array[ExtResource("1_iijck")]([SubResource("Resource_8uou6"), SubResource("Resource_8l3h0")])

@@ -586,6 +586,22 @@ func _use_on_pokemon(it: GameItem, index: int, move_index: int = -1, replace_ind
 			battle_item_used.emit(it, r))
 		return
 	item_used.emit(it, index, r)
+	var evo: Evolution = r.get("evolve", null)
+	if evo != null:
+		# Piedra evolutiva, Caramelo Raro...: primero los mensajes y luego la escena de evolución.
+		var after := func() -> void:
+			_hide_popups()
+			var scene := EvolutionScene.open_overlay(self, p, evo, {"party": data.party, "bag": data.bag,
+				"party_data": data}, 0 if r.get("message", "") == "" else -1)
+			scene.finished.connect(func(_ok: bool) -> void:
+				_prev = RpgInput.read_held()
+				_back_to_list(), CONNECT_ONE_SHOT)
+			state = State.CLOSED   # la mochila no lee botones mientras se ve la evolución
+		if String(r["message"]).is_empty():
+			after.call()
+		else:
+			_message(r["message"], after)
+		return
 	_message(r["message"])
 
 

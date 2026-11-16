@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_va6tj"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_1wvpl"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_mtxvc"]
+
+[sub_resource type="Resource" id="Resource_bhomb"]
+script = ExtResource("1_va6tj")
+species = "electabuzz"
+into = "electivire"
+method = "TradeItem"
+parameter = "electirizer"
+
+[sub_resource type="Resource" id="Resource_1hqao"]
+script = ExtResource("1_va6tj")
+species = "elekid"
+into = "electabuzz"
+parameter = "30"
+
+[resource]
+script = ExtResource("3_mtxvc")
+root = "elekid"
+evolutions = Array[ExtResource("1_va6tj")]([SubResource("Resource_bhomb"), SubResource("Resource_1hqao")])

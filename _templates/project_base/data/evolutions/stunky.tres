@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_nof3b"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_ppu1h"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_2b53p"]
+
+[sub_resource type="Resource" id="Resource_a67xc"]
+script = ExtResource("1_nof3b")
+species = "stunky"
+into = "skuntank"
+parameter = "34"
+
+[resource]
+script = ExtResource("3_2b53p")
+root = "stunky"
+evolutions = Array[ExtResource("1_nof3b")]([SubResource("Resource_a67xc")])

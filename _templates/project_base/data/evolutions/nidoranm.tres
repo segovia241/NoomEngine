@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EvolutionTree" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution.gd" id="1_uh0eu"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/mega_evolution.gd" id="2_6eq4o"]
+[ext_resource type="Script" path="res://addons/nova_rpg/evolution/evolution_tree.gd" id="3_vd3ce"]
+
+[sub_resource type="Resource" id="Resource_5i8eo"]
+script = ExtResource("1_uh0eu")
+species = "nidoranm"
+into = "nidorino"
+method = "LevelMale"
+parameter = "16"
+
+[sub_resource type="Resource" id="Resource_bsopy"]
+script = ExtResource("1_uh0eu")
+species = "nidorino"
+into = "nidoking"
+method = "ItemMale"
+parameter = "moonstone"
+
+[resource]
+script = ExtResource("3_vd3ce")
+root = "nidoranm"
+evolutions = Array[ExtResource("1_uh0eu")]([SubResource("Resource_5i8eo"), SubResource("Resource_bsopy")])
