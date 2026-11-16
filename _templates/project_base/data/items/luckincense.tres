@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"luckincense"
+name = "Incienso Duplo"
+name_plural = "Inciensos Duplo"
+pocket = 1
+price = 11000
+description = "Incienso de aroma exótico. Si el Pokémon que lo lleva participa en un combate, duplica las ganancias."
+flags = PackedStringArray("Fling_10")

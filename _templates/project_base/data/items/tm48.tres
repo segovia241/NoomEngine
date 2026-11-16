@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tm48"
+name = "MT48"
+name_plural = "MT48s"
+pocket = 4
+price = 3000
+description = "Usa el poder psíquico para intercambiar habilidades con el objetivo."
+field_use = 3
+consumable = false
+move = &"skillswap"
+flags = PackedStringArray("Fling_10")

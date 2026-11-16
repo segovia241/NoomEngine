@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"mirrorherb"
+name = "Hierba Copia"
+name_plural = "Hierbas Copia"
+pocket = 1
+price = 30000
+description = "Quien la lleva aumenta sus características si el rival aumenta las suyas. De un solo uso."
+battle_item = &"mirrorherb"
+flags = PackedStringArray("Fling_30")

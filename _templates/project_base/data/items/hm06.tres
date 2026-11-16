@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"hm06"
+name = "MO06"
+name_plural = "MO06s"
+pocket = 4
+price = 0
+description = "Primer turno: se sumerge en el mar. Segundo turno: emerge y ataca."
+field_use = 4
+consumable = false
+move = &"dive"

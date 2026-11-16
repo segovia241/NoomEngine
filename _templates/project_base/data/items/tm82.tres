@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tm82"
+name = "MT82"
+name_plural = "MT82s"
+pocket = 4
+price = 1000
+description = "Mientras duerme, usa uno de sus movimientos elegido al azar."
+field_use = 3
+consumable = false
+move = &"sleeptalk"
+flags = PackedStringArray("Fling_10")

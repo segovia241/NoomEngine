@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"kingsrock"
+name = "Roca del Rey"
+name_plural = "Rocas del Rey"
+pocket = 1
+price = 5000
+description = "Puede amedrentar al enemigo cuando el Pokémon que la lleva le hiera."
+battle_item = &"kingsrock"
+flags = PackedStringArray("Fling_30")

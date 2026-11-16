@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"rockyhelmet"
+name = "Casco Dentado"
+name_plural = "Cascos Dentados"
+pocket = 1
+price = 3000
+description = "Si el portador es alcanzado por un ataque físico, el agresor también recibe daño."
+sell_price = 2000
+battle_item = &"rockyhelmet"
+flags = PackedStringArray("Fling_60")

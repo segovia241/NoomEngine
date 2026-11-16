@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"powerherb"
+name = "Hierba Única"
+name_plural = "Hierbas Únicas"
+pocket = 1
+price = 4000
+description = "Permite el uso inmediato de cualquier movimiento en el primer turno. Es de un solo uso."
+battle_item = &"powerherb"
+flags = PackedStringArray("Fling_10")

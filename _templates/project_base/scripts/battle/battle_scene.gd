@@ -17,7 +17,7 @@ const STATUS_TEXT := {"brn": "se ha quemado", "par": "está paralizado", "slp": 
 const STAT_NAMES := {"atk": "Ataque", "def": "Defensa", "spa": "At. Esp.", "spd": "Def. Esp.",
 	"spe": "Velocidad", "accuracy": "Precisión", "evasion": "Evasión"}
 
-enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END }
+enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END, BAG }
 
 ## Escena a la que volver si no la indica GameState (p. ej. al abrirla con F6).
 @export_file("*.tscn") var fallback_scene: String = "res://scenes/maps/map_test.tscn"
@@ -29,6 +29,8 @@ enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END }
 @export var stage_id: String = "field"
 
 var runner: PSBattleRunner
+## La mochila en este combate (PS/estado/PP del equipo de la partida y uso de objetos).
+var bridge: BattleBagBridge
 var mode: Mode = Mode.LOADING
 var events: Array = []          # [texto, Callable o null]
 var pending_request: Dictionary = {}
@@ -227,7 +229,19 @@ func _start_battle() -> void:
 
 
 func _init_battle(seed: String) -> void:
-	runner.start(FORMAT, seed, {"p1": "", "p2": ""}, {"p1": "Tú", "p2": "Rival"})
+	# El equipo de la partida (PlayerData) si tiene Pokémon que puedan luchar; si no, uno aleatorio.
+	var party := PlayerData.current.party
+	var team := PackedStringArray()
+	var indices := PackedInt32Array()
+	for i in party.size():
+		if not party[i].is_fainted() and team.size() < 6:
+			team.append(party[i].to_showdown_set())
+			indices.append(i)
+	runner.start(FORMAT, seed, {"p1": "\n\n".join(team), "p2": ""}, {"p1": "Tú", "p2": "Rival"})
+	runner.run_steps(2)   # >start y >player p1: ya existen los Pokémon del jugador
+	bridge = BattleBagBridge.new(runner, party if not team.is_empty() else ([] as Array[PartyPokemon]), indices)
+	if not team.is_empty():
+		bridge.apply_party_state()
 	var parts := seed.split(",")
 	runner.set_bot("p2", "%s,%s,%s,%s" % [parts[3], parts[2], parts[1], parts[0]])
 	runner.run()
@@ -445,7 +459,7 @@ func _open_main() -> void:
 
 
 func _main_entries() -> Array:
-	return [{"text": "LUCHAR"}, {"text": "POKéMON"}, {"text": "HUIR"}]
+	return [{"text": "LUCHAR"}, {"text": "MOCHILA"}, {"text": "POKéMON"}, {"text": "HUIR"}]
 
 
 func _move_entries() -> Array:
@@ -512,14 +526,37 @@ func _update_menu(keys: int) -> void:
 						_say("Elige un movimiento.")
 						_show_menu(_move_entries())
 					1:
+						_open_bag()
+					2:
 						cursor = 0
 						_open_party()
-					2:
+					3:
 						_flee()
 			Mode.MOVES:
 				_choose("move %d" % (cursor + 1))
 			Mode.PARTY:
 				_choose("switch %d" % (cursor + 1))
+
+
+## La mochila en modo combate. Si se usa un objeto, el jugador gasta el turno.
+func _open_bag() -> void:
+	mode = Mode.BAG
+	_menu_panel.visible = false
+	var bag := BagScreen.open_overlay(self, BagScreen.Mode.BATTLE, PlayerData.current, bridge)
+	var used := [false]
+	bag.battle_item_used.connect(func(_item: GameItem, result: Dictionary) -> void:
+		used[0] = true
+		if result.get("flee", false):
+			_flee()
+			return
+		_menu_panel.visible = false
+		mode = Mode.MESSAGES
+		message_timer = 0
+		bridge.end_turn())
+	bag.closed.connect(func() -> void:
+		if not used[0]:
+			cursor = 1
+			_open_main())
 
 
 func _choose(choice: String) -> void:
@@ -539,6 +576,8 @@ func _flee() -> void:
 
 func _leave() -> void:
 	view.stop_music()
+	if bridge != null and not bridge.sim_team.is_empty():
+		bridge.sync_to_party()   # los PS, estados y PP se quedan como acabó el combate
 	GameState.battle_stage_id = ""
 	var back := GameState.back_scene()
 	get_tree().change_scene_to_file(back if not back.is_empty() else fallback_scene)

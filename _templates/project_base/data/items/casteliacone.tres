@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"casteliacone"
+name = "Porcehelado"
+name_plural = "Porcehelados"
+pocket = 2
+price = 350
+description = "Especialidad de Ciudad Porcelana. Cura los problemas de estado de un Pokémon."
+field_use = 1
+battle_use = 1
+effect = &"cure_status"
+effect_params = {
+"status": ["all"]
+}
+flags = PackedStringArray("Fling_30", "Healing")

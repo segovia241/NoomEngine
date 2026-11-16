@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"lemonade"
+name = "Limonada"
+name_plural = "Limonadas"
+pocket = 2
+price = 350
+description = "Bebida dulce que restaura 70 PS de un Pokémon."
+sell_price = 200
+field_use = 1
+battle_use = 1
+effect = &"heal_hp"
+effect_params = {
+"amount": 70
+}
+flags = PackedStringArray("Fling_30", "Healing")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"whiteapricorn"
+name = "Bonguri Blanca"
+name_plural = "Bonguris Blanca"
+pocket = 1
+price = 200
+description = "Bonguri de color blanco que no desprende aroma alguno."
+flags = PackedStringArray("Apricorn")

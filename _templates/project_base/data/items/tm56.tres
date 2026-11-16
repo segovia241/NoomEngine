@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tm56"
+name = "MT56"
+name_plural = "MT56s"
+pocket = 4
+price = 2000
+description = "Lanza contra el objetivo su objeto. La fuerza del ataque y su efecto varían según el objeto."
+field_use = 3
+consumable = false
+move = &"fling"
+flags = PackedStringArray("Fling_10")

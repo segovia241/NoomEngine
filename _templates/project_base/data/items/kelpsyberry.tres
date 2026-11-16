@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"kelpsyberry"
+name = "Baya Algama"
+name_plural = "Bayas Algama"
+pocket = 5
+price = 20
+description = "Si la usas en un Pokémon te ganas su amistad, pero reduces su Ataque."
+field_use = 1
+battle_item = &"kelpsyberry"
+effect = &"ev_down"
+effect_params = {
+"stat": "atk",
+"amount": 10
+}
+flags = PackedStringArray("Berry", "Fling_10", "NaturalGift_FIGHTING_90")

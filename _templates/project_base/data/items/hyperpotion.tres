@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"hyperpotion"
+name = "Hiperpoción"
+name_plural = "Hiperpociones"
+pocket = 2
+price = 1500
+description = "Medicina en espray que cura heridas y restaura 120 PS de un Pokémon."
+field_use = 1
+battle_use = 1
+effect = &"heal_hp"
+effect_params = {
+"amount": 120
+}
+flags = PackedStringArray("Fling_30", "Healing")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"fossilizeddrake"
+name = "Dracofósil"
+name_plural = "Dracofósiles"
+pocket = 1
+price = 5000
+description = "Parte del fósil de un Pokémon prehistórico que habitaba en tierra firme. Su apariencia es una incógnita."
+battle_item = &"fossilizeddrake"
+flags = PackedStringArray("Fling_100")

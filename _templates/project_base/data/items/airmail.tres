@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"airmail"
+name = "Carta Áerea"
+name_plural = "Cartas Áerea"
+pocket = 6
+price = 50
+description = "Carta con el diseño tradicional del correo aéreo. Haz que la entregue un Pokémon."
+flags = PackedStringArray("IconMail")

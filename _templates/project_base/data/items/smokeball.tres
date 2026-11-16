@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"smokeball"
+name = "Bola de Humo"
+name_plural = "Bolas de humo"
+pocket = 1
+price = 3000
+description = "Debe llevarla un Pokémon. Permite huir de combates contra Pokémon salvajes."
+sell_price = 2000
+flags = PackedStringArray("Fling_30")

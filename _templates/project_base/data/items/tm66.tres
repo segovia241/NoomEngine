@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tm66"
+name = "MT66"
+name_plural = "MT66s"
+pocket = 4
+price = 3000
+description = "El usuario contraataca con el doble de fuerza si el objetivo usa un movimiento antes."
+field_use = 3
+consumable = false
+move = &"payback"
+flags = PackedStringArray("Fling_50")

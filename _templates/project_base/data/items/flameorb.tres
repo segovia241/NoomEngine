@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"flameorb"
+name = "Llamasfera"
+name_plural = "Llamasferas"
+pocket = 1
+price = 4000
+description = "Extraña esfera que causa quemaduras a quien la usa en combate. Debe llevarla un Pokémon."
+battle_item = &"flameorb"
+flags = PackedStringArray("Fling_30")

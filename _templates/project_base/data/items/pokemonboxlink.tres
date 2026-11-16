@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"pokemonboxlink"
+name = "Pokémon Box Link"
+name_plural = "Pokémon Box Links"
+pocket = 8
+price = 0
+description = "Te permite acceder al sistema de almacenamiento desde el equipo. En algunos lugares falla."
+consumable = false
+flags = PackedStringArray("KeyItem")

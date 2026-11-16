@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"sootsack"
+name = "Saco Hollín"
+name_plural = "Sacos Hollín"
+pocket = 8
+price = 0
+description = "Un saco grande y resistente utilizado para transportar la ceniza volcánica."
+consumable = false
+flags = PackedStringArray("KeyItem")

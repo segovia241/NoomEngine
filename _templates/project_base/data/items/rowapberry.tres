@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"rowapberry"
+name = "Baya Magua"
+name_plural = "Bayas Magua"
+pocket = 5
+price = 20
+description = "Si la lleva un Pokémon cuando un enemigo lanza un ataque especial, este también recibirá daño."
+battle_item = &"rowapberry"
+flags = PackedStringArray("Berry", "Fling_10", "NaturalGift_DARK_100")

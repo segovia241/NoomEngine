@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tm01"
+name = "MT01"
+name_plural = "MT01s"
+pocket = 4
+price = 3000
+description = "Se concentra para dar un puñetazo. Falla si se sufre un golpe antes de su uso."
+field_use = 3
+consumable = false
+move = &"focuspunch"
+flags = PackedStringArray("Fling_150")

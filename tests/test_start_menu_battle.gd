@@ -38,7 +38,8 @@ func _physics_process(_d: float) -> void:
 			if map.start_menu.is_open():
 				log.append("menu:" + ",".join(map.start_menu.items))
 				saved = map.player.current_coords
-				_tap("nova_a", t % 2 == 0)
+				var want: int = Array(map.start_menu.items).find("SIMULACIÓN DE BATALLA")
+				_tap("nova_down" if map.start_menu.cursor != want else "nova_a", t % 2 == 0)
 				return
 			_tap("nova_start", t % 2 == 0)
 			if t > 200:

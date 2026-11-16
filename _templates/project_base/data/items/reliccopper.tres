@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"reliccopper"
+name = "Real de cobre"
+name_plural = "Reales de cobre"
+pocket = 1
+price = 2000
+description = "Moneda de cobre de más de tres mil años de antigüedad. Muy valorada por los coleccionistas."
+flags = PackedStringArray("Fling_30")

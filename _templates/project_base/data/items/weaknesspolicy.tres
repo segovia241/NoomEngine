@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"weaknesspolicy"
+name = "Seguro Debilidad"
+name_plural = "Seguros Debilidad"
+pocket = 1
+price = 1000
+description = "Aumenta mucho el Atq. y el At. Esp. cuando el Pokémon que lo lleva recibe un ataque frente al cual es débil."
+battle_item = &"weaknesspolicy"
+flags = PackedStringArray("Fling_80")

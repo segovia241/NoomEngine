@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"crackedpot"
+name = "Tetera Agrietada"
+name_plural = "Teteras Agrietadas"
+pocket = 1
+price = 3000
+description = "Tetera agrietada que permite evolucionar a Sinistea (forma Falsificada). Sirve un té exquisito."
+sell_price = 800
+field_use = 1
+battle_item = &"crackedpot"
+effect = &"evolution_item"
+flags = PackedStringArray("EvolutionStone", "Fling_80")

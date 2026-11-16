@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"bigmushroom"
+name = "Seta Grande"
+name_plural = "Setas Grandes"
+pocket = 1
+price = 5000
+description = "Seta grande y poco común muy popular entre determinados grupos de gourmets."
+flags = PackedStringArray("Fling_30")

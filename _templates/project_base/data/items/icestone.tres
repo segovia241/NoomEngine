@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"icestone"
+name = "Piedra Hielo"
+name_plural = "Piedras Hielo"
+pocket = 1
+price = 3000
+description = "Curiosa piedra que permite evolucionar a determinadas especies de Pokémon. Tiene un patrón nevado."
+field_use = 1
+battle_item = &"icestone"
+effect = &"evolution_item"
+flags = PackedStringArray("EvolutionStone", "Fling_30")

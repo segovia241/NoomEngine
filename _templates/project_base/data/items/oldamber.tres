@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"oldamber"
+name = "Ámbar Viejo"
+name_plural = "Ámbares Viejos"
+pocket = 1
+price = 1000
+description = "Fragmento de ámbar que contiene información genética de un Pokémon ancestral. Es de color amarillo."
+battle_item = &"oldamber"
+flags = PackedStringArray("Fossil", "Fling_100")

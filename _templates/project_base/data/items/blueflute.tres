@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"blueflute"
+name = "Flauta Azul"
+name_plural = "Flautas Azules"
+pocket = 7
+price = 20
+description = "Flauta de cristal azul cuya melodía despierta a los Pokémon dormidos."
+field_use = 1
+battle_use = 1
+consumable = false
+effect = &"cure_status"
+effect_params = {
+"status": ["slp"]
+}
+flags = PackedStringArray("Fling_30", "Healing")

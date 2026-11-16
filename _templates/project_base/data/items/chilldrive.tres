@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"chilldrive"
+name = "CrioROM"
+name_plural = "CrioROMs"
+pocket = 1
+price = 0
+description = "Cartucho que convierte Tecno Shock de Genesect en un movimiento de tipo Hielo."
+battle_item = &"chilldrive"
+flags = PackedStringArray("Fling_70")

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"greatball"
+name = "Super Ball"
+name_plural = "Super Balls"
+pocket = 3
+price = 600
+description = "Poké Ball de alto rendimiento. Tiene un índice de éxito superior al de la Poké Ball."
+battle_use = 4
+battle_item = &"greatball"
+effect = &"poke_ball"
+effect_params = {
+"rate": 1.5
+}
+flags = PackedStringArray("PokeBall")

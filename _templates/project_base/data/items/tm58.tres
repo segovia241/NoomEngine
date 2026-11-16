@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tm58"
+name = "MT58"
+name_plural = "MT58s"
+pocket = 4
+price = 2000
+description = "Resiste cualquier ataque y deja al menos un PS. Puede fallar si se usa repetidamente."
+field_use = 3
+consumable = false
+move = &"endure"
+flags = PackedStringArray("Fling_10")

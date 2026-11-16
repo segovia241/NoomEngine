@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tm98"
+name = "MT98"
+name_plural = "MT98s"
+pocket = 4
+price = 2000
+description = "Ataca con puñetazos que pueden romper rocas. Puede bajar la Defensa del objetivo."
+field_use = 3
+consumable = false
+move = &"rocksmash"
+flags = PackedStringArray("Fling_40")

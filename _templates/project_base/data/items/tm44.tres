@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tm44"
+name = "MT44"
+name_plural = "MT44s"
+pocket = 4
+price = 3000
+description = "Restaura los PS y cura los problemas de estado del usuario. Duerme los dos próximos turnos."
+field_use = 3
+consumable = false
+move = &"rest"
+flags = PackedStringArray("Fling_10")

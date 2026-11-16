@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"dragonfang"
+name = "Colmillo Dragón"
+name_plural = "Colmillos Dragón"
+pocket = 1
+price = 3000
+description = "Colmillo de gran dureza que refuerza los ataques de tipo Dragón. Debe llevarlo un Pokémon."
+sell_price = 500
+battle_item = &"dragonfang"
+flags = PackedStringArray("Fling_70")

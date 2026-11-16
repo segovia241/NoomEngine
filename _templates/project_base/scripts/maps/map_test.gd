@@ -5,11 +5,17 @@ extends RpgMap
 ##   - Flechas: andar (girar en el sitio si cambias de dirección parado). B: correr.
 ##   - A: hablar / usar Surf frente al agua. Select: subir o bajar de la bici.
 ##   - El Bicicletero cambia la bici registrada entre la de carreras y la acrobática.
-##   - Start: menú con la simulación de batalla (vuelve al mismo sitio al terminar).
+##   - Start: menú con la MOCHILA, la simulación de batalla (vuelve al mismo sitio al terminar)
+##     y DEBUG (añadir objetos a la mochila y Pokémon al equipo).
 
 const BATTLE_SCENE := "res://scenes/battle/battle_scene.tscn"
+const MENU_BAG := "MOCHILA"
 const MENU_BATTLE := "SIMULACIÓN DE BATALLA"
+const MENU_DEBUG := "DEBUG"
 const MENU_EXIT := "SALIR"
+
+var _overlay_open := false
+var _last_coords := Vector2i(-999, -999)
 
 
 func _ready() -> void:
@@ -17,19 +23,70 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	object_interacted.connect(_on_object_interacted)
-	start_menu_items = PackedStringArray([MENU_BATTLE, MENU_EXIT])
+	start_menu_items = PackedStringArray([MENU_BAG, MENU_BATTLE, MENU_DEBUG, MENU_EXIT])
 	start_menu_selected.connect(_on_start_menu_selected)
 	GameState.restore_player(self)
+	# La Cuerda Huida lleva a la entrada de este mapa.
+	PlayerData.current.escape_scene = scene_file_path
+	PlayerData.current.escape_coords = player.current_coords
 	# Se prepara la escena de combate (y el motor que usa) en segundo plano mientras se juega,
 	# para que entrar al combate desde el menú sea inmediato.
 	ResourceLoader.load_threaded_request(BATTLE_SCENE)
 
 
 func _on_start_menu_selected(_index: int, label: String) -> void:
-	if label == MENU_BATTLE:
-		GameState.save_player(self)
-		var scene: PackedScene = ResourceLoader.load_threaded_get(BATTLE_SCENE)
-		get_tree().change_scene_to_packed(scene)
+	match label:
+		MENU_BATTLE:
+			GameState.save_player(self)
+			var scene: PackedScene = ResourceLoader.load_threaded_get(BATTLE_SCENE)
+			get_tree().change_scene_to_packed(scene)
+		MENU_BAG:
+			var bag := BagScreen.open_overlay(self, BagScreen.Mode.FIELD)
+			_pause_for(bag)
+			bag.field_action.connect(_on_field_item)
+		MENU_DEBUG:
+			_pause_for(DebugMenu.open_overlay(self))
+
+
+## El mapa se para mientras hay una pantalla encima (mochila, debug).
+func _pause_for(screen: Node) -> void:
+	_overlay_open = true
+	set_physics_process(false)
+	player.player_freeze()
+	screen.closed.connect(func() -> void:
+		_overlay_open = false
+		set_physics_process(true)
+		release_controls())
+
+
+## Objetos de la mochila que actúan en el mapa.
+func _on_field_item(item: GameItem, action: String) -> void:
+	match action:
+		"bicycle":
+			if not player.try_toggle_bike():
+				show_message("¡No puedes usar eso aquí!")
+		"escape_rope":
+			var pd := PlayerData.current
+			if pd.escape_scene == scene_file_path:
+				player.move_to_map_coords(pd.escape_coords.x, pd.escape_coords.y)
+				player.object_event_turn(RpgConst.DIR_SOUTH)
+			else:
+				GameState.return_scene = pd.escape_scene
+				GameState.return_coords = pd.escape_coords
+				get_tree().change_scene_to_file(pd.escape_scene)
+		_:
+			show_message("%s: ¡Este no es momento de usar eso!" % item.name)
+
+
+func _physics_process(delta: float) -> void:
+	super._physics_process(delta)
+	if Engine.is_editor_hint() or player == null:
+		return
+	# Repelente: un paso por casilla nueva.
+	if player.current_coords != _last_coords:
+		if _last_coords != Vector2i(-999, -999) and PlayerData.current.step_repel():
+			show_message("Se ha acabado el efecto del repelente.")
+		_last_coords = player.current_coords
 
 
 func _on_object_interacted(obj: ObjectEvent) -> void:

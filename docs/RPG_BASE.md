@@ -17,7 +17,8 @@ Start abre el menú del mapa (`RpgStartMenu`, arriba a la derecha, como en Esmer
 - Mientras está abierto, los NPC se congelan y el jugador no se mueve.
 - Las opciones salen de `RpgMap.start_menu_items`, y la elegida se emite con
   `start_menu_selected`.
-- En la escena base el menú ofrece **SIMULACIÓN DE BATALLA** y **SALIR**.
+- En la escena base el menú ofrece **MOCHILA**, **SIMULACIÓN DE BATALLA**, **DEBUG** y
+  **SALIR** (ver `docs/BAG.md`). Mientras la mochila o el debug están abiertos, el mapa se para.
 
 La simulación (`scenes/battle/battle_scene.tscn`) es un combate individual con equipos
 aleatorios (`gen9randombattle`) contra la IA, jugado con el motor nativo de Showdown
@@ -39,6 +40,7 @@ aleatorios (`gen9randombattle`) contra la IA, jugado con el motor nativo de Show
 | `addons/nova_rpg/rpg_sprite.gd` | El motor de animación de sprites del GBA (`sprite.c`) |
 | `addons/nova_rpg/rpg_start_menu.gd` | `RpgStartMenu`: el menú de Start |
 | `_templates/project_base/scripts/battle/battle_scene.gd` | La simulación de batalla del proyecto |
+| `addons/nova_rpg/game/` | Datos de partida (PlayerData, PartyPokemon), mochila y objetos (ver `docs/BAG.md`) |
 | `addons/nova_battle/stage/` | Escenario de combate: fondo, suelos, música y cámara (ver `docs/BATTLE_STAGE.md`) |
 | `_templates/project_base/scripts/system/game_state.gd` | `GameState`: volver al mapa tras el combate |
 | `addons/nova_rpg/rpg_field_effects.gd` | Sombra al saltar, polvo y salpicaduras al aterrizar, Pokémon de Surf |

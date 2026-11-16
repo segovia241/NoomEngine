@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"lightclay"
+name = "Refleluz"
+name_plural = "Refleluces"
+pocket = 1
+price = 4000
+description = "Prolonga la duración de barreras como Reflejo y Pantalla de Luz. Debe llevarla un Pokémon."
+battle_item = &"lightclay"
+flags = PackedStringArray("Fling_30")

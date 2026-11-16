@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"expcandyxs"
+name = "Caramelo Exp. XS"
+name_plural = "Caramelos Exp. XS"
+pocket = 2
+price = 20
+description = "Caramelo energético que aumenta ligerísimamente los Puntos de Experiencia de un Pokémon."
+field_use = 1
+effect = &"exp_candy"
+effect_params = {
+"exp": 100
+}
+flags = PackedStringArray("Fling_30")

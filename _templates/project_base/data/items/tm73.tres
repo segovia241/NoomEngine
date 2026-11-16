@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tm73"
+name = "MT73"
+name_plural = "MT73s"
+pocket = 4
+price = 2000
+description = "Una ligera descarga que paraliza al objetivo si lo alcanza."
+field_use = 3
+consumable = false
+move = &"thunderwave"
+flags = PackedStringArray("Fling_10")

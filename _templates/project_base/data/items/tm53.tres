@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tm53"
+name = "MT53"
+name_plural = "MT53s"
+pocket = 4
+price = 3000
+description = "Aúna fuerzas de la naturaleza y libera su ataque. Puede disminuir la Defensa Especial del objetivo."
+field_use = 3
+consumable = false
+move = &"energyball"
+flags = PackedStringArray("Fling_90")

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ether"
+name = "Éter"
+name_plural = "Éteres"
+pocket = 2
+price = 1200
+description = "Restaura un máximo de 10 PP del ataque que elijas de un Pokémon."
+field_use = 1
+battle_use = 2
+effect = &"restore_pp"
+effect_params = {
+"amount": 10
+}
+flags = PackedStringArray("Fling_30")

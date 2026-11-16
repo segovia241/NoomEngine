@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tm10"
+name = "MT10"
+name_plural = "MT10s"
+pocket = 4
+price = 1500
+description = "Movimiento que aumenta el Ataque y el Ataque Especial de quien lo usa."
+field_use = 3
+consumable = false
+move = &"workup"
+flags = PackedStringArray("Fling_10")

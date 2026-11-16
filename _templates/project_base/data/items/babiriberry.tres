@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"babiriberry"
+name = "Baya Baribá"
+name_plural = "Bayas Baribá"
+pocket = 5
+price = 20
+description = "Si la lleva un Pokémon, debilita ataques supereficaces de tipo Acero."
+battle_item = &"babiriberry"
+flags = PackedStringArray("Berry", "Fling_10", "NaturalGift_STEEL_80")

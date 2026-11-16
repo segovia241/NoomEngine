@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"xattack6"
+name = "Ataque X 6"
+name_plural = "Ataques X 6"
+pocket = 7
+price = 0
+description = "Aumenta 6 niveles el Ataque en combate. Al cambiar de Pokémon, el efecto desaparece."
+battle_use = 3
+effect = &"x_item"
+effect_params = {
+"stat": "atk",
+"stages": 6
+}
+flags = PackedStringArray("Fling_30", "XItem")

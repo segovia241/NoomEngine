@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"spelonberry"
+name = "Baya Wikano"
+name_plural = "Bayas Wikano"
+pocket = 5
+price = 20
+description = "Si la plantas en tierra suelta, saldrá una planta de Wikano."
+battle_item = &"spelonberry"
+flags = PackedStringArray("Berry", "Fling_10", "NaturalGift_DARK_90")

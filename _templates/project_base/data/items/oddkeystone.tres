@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"oddkeystone"
+name = "Piedra Espíritu"
+name_plural = "Piedras Espíritu"
+pocket = 1
+price = 2100
+description = "Vital para impedir que una torre de piedra se derrumbe. A veces se oyen voces en su interior."
+flags = PackedStringArray("Fling_80")

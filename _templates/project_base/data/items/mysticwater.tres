@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"mysticwater"
+name = "Agua Mística"
+name_plural = "Aguas Místicas"
+pocket = 1
+price = 3000
+description = "Gema con forma de lágrima que fortalece los ataques de tipo Agua un 20%. Debe llevarla un Pokémon."
+sell_price = 500
+battle_item = &"mysticwater"
+flags = PackedStringArray("Fling_30")

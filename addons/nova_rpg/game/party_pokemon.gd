@@ -1,0 +1,283 @@
+@tool
+class_name PartyPokemon
+extends Resource
+## Un Pokémon del jugador (equipo o caja), con su estado entre combates: PS, problema de estado,
+## PP de cada movimiento, objeto equipado, experiencia... Las stats salen del Dex de combate
+## (BattleDex) con la misma fórmula que Showdown, así que en combate tiene los mismos PS.
+##
+## Crear uno: PartyPokemon.create("pikachu", 25) (movimientos por nivel, habilidad, naturaleza y
+## género aleatorios). Para combatir: to_showdown_set() (formato de exportación de Showdown).
+
+const MAX_LEVEL := 100
+const MAX_EV_TOTAL := 510
+const MAX_EV_STAT := 252
+const STATS := ["hp", "atk", "def", "spa", "spd", "spe"]
+const NATURES := ["Hardy", "Lonely", "Brave", "Adamant", "Naughty", "Bold", "Docile", "Relaxed",
+	"Impish", "Lax", "Timid", "Hasty", "Serious", "Jolly", "Naive", "Modest", "Mild", "Quiet",
+	"Bashful", "Rash", "Calm", "Gentle", "Sassy", "Careful", "Quirky"]
+
+## Especie (id o nombre de Showdown: "pikachu", "Rotom-Wash").
+@export var species: String = ""
+## Mote ("" = nombre de la especie).
+@export var nickname: String = ""
+@export_range(1, 100) var level: int = 5
+## Experiencia total (curva media-rápida: nivel³).
+@export var experience: int = 0
+@export_enum("M", "F", "N") var gender: String = "N"
+@export var shiny: bool = false
+@export var nature: String = "Hardy"
+## Id de la habilidad (Showdown).
+@export var ability: String = ""
+## Índice de la habilidad: "0", "1" o "H" (para la Cápsula/Parche Habilidad).
+@export var ability_slot: String = "0"
+## Objeto equipado (id de GameItem).
+@export var item: StringName
+## Ids de los movimientos (hasta 4).
+@export var moves: PackedStringArray = []
+## PP actuales y Más PP usados de cada movimiento (mismo orden que `moves`).
+@export var move_pp: PackedInt32Array = []
+@export var pp_ups: PackedInt32Array = []
+@export var ivs: Dictionary = {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}
+@export var evs: Dictionary = {"hp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0}
+## PS actuales (-1 = llenos; se fija al crear).
+@export var hp: int = -1
+## Problema de estado de Showdown: "", "brn", "par", "slp", "frz", "psn", "tox".
+@export var status: String = ""
+@export var happiness: int = 70
+
+
+## Nuevo Pokémon con lo que tendría uno salvaje: los últimos 4 movimientos aprendidos por nivel,
+## habilidad y naturaleza aleatorias.
+static func create(species_id: String, lvl: int = 5, rng: RandomNumberGenerator = null) -> PartyPokemon:
+	var sp := BattleDex.get_species(species_id)
+	if sp == null:
+		return null
+	if rng == null:
+		rng = RandomNumberGenerator.new()
+		rng.randomize()
+	var p := PartyPokemon.new()
+	p.species = sp.name
+	p.level = clampi(lvl, 1, MAX_LEVEL)
+	p.experience = exp_for_level(p.level)
+	p.nature = NATURES[rng.randi() % NATURES.size()]
+	var slots: Array = []
+	for k in ["0", "1"]:
+		if sp.abilities.has(k) and sp.abilities[k] != null:
+			slots.append(k)
+	p.ability_slot = slots[rng.randi() % slots.size()] if not slots.is_empty() else "0"
+	p.ability = String(sp.abilities[p.ability_slot].id) if sp.abilities.has(p.ability_slot) else ""
+	if not sp.gender.is_empty():
+		p.gender = sp.gender
+	else:
+		var male: float = sp.gender_ratio.get("M", 0.5)
+		p.gender = "M" if rng.randf() < male else "F"
+	p.shiny = rng.randi() % 4096 == 0
+	p.moves = level_up_moves(sp, p.level)
+	p.reset_pp()
+	p.hp = p.max_hp()
+	return p
+
+
+## Movimientos aprendidos por nivel hasta `lvl` (los 4 últimos, como un Pokémon salvaje).
+static func level_up_moves(sp: BattleSpecies, lvl: int) -> PackedStringArray:
+	var learned: Array = []   # [nivel, id]
+	var ls := sp.get_learnset()
+	for gen in range(9, 0, -1):
+		learned.clear()
+		var prefix := "%dL" % gen
+		for move_id in ls:
+			for src in ls[move_id]:
+				if String(src).begins_with(prefix):
+					var at := int(String(src).substr(prefix.length()))
+					if at <= lvl:
+						learned.append([at, String(move_id)])
+					break
+		if not learned.is_empty():
+			break
+	learned.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0] or (a[0] == b[0] and a[1] < b[1]))
+	var out := PackedStringArray()
+	for e in learned:
+		if out.has(e[1]):
+			out.remove_at(out.find(e[1]))
+		out.append(e[1])
+	while out.size() > 4:
+		out.remove_at(0)
+	if out.is_empty():
+		out.append("tackle")
+	return out
+
+
+static func exp_for_level(lvl: int) -> int:
+	return 0 if lvl <= 1 else lvl * lvl * lvl
+
+
+func get_species() -> BattleSpecies:
+	return BattleDex.get_species(species)
+
+
+func display_name() -> String:
+	if not nickname.is_empty():
+		return nickname
+	var sp := get_species()
+	return sp.name if sp else species
+
+
+func stats() -> Dictionary:
+	var sp := get_species()
+	if sp == null:
+		return {"hp": 1, "atk": 1, "def": 1, "spa": 1, "spd": 1, "spe": 1}
+	return BattleStats.calculate_all(sp.base_stats, ivs, evs, level, BattleDex.get_nature(nature))
+
+
+func max_hp() -> int:
+	var sp := get_species()
+	if sp != null and sp.base_stats.get("hp", 0) == 1:   # Shedinja
+		return 1
+	return int(stats()["hp"])
+
+
+func is_fainted() -> bool:
+	return hp <= 0
+
+
+func is_egg() -> bool:
+	return false
+
+
+## PP máximos de un movimiento, con los Más PP usados.
+func move_max_pp(index: int) -> int:
+	var mv := BattleDex.get_move(moves[index]) if index < moves.size() else null
+	if mv == null:
+		return 0
+	var base := mv.pp
+	var ups := pp_ups[index] if index < pp_ups.size() else 0
+	return base + base * ups / 5
+
+
+func reset_pp() -> void:
+	move_pp.resize(moves.size())
+	pp_ups.resize(moves.size())
+	for i in moves.size():
+		move_pp[i] = move_max_pp(i)
+
+
+## Cura del todo (Centro Pokémon).
+func heal_full() -> void:
+	hp = max_hp()
+	status = ""
+	reset_pp()
+
+
+func ev_total() -> int:
+	var t := 0
+	for s in STATS:
+		t += int(evs.get(s, 0))
+	return t
+
+
+## Cambia el nivel (y la experiencia); ajusta los PS manteniendo el daño recibido.
+func set_level(new_level: int) -> void:
+	var old_max := max_hp()
+	level = clampi(new_level, 1, MAX_LEVEL)
+	experience = maxi(experience, exp_for_level(level))
+	if hp > 0:
+		hp = clampi(hp + max_hp() - old_max, 1, max_hp())
+
+
+## Añade experiencia y sube los niveles que toque. Devuelve los niveles subidos.
+func add_exp(amount: int) -> int:
+	var before := level
+	experience += amount
+	var target := level
+	while target < MAX_LEVEL and experience >= exp_for_level(target + 1):
+		target += 1
+	if target != level:
+		set_level(target)
+	return level - before
+
+
+func knows_move(move_id: String) -> bool:
+	return moves.has(BattleUtils.to_id(move_id))
+
+
+func can_learn(move_id: String) -> bool:
+	var sp := get_species()
+	return sp != null and sp.can_learn(move_id)
+
+
+## Aprende un movimiento; con 4, sustituye el de `replace_index`. Devuelve false si no cabe.
+func learn_move(move_id: String, replace_index: int = -1) -> bool:
+	move_id = BattleUtils.to_id(move_id)
+	if moves.size() < 4:
+		moves.append(move_id)
+		move_pp.append(0)
+		pp_ups.append(0)
+		move_pp[moves.size() - 1] = move_max_pp(moves.size() - 1)
+		return true
+	if replace_index < 0 or replace_index >= moves.size():
+		return false
+	moves[replace_index] = move_id
+	pp_ups[replace_index] = 0
+	move_pp[replace_index] = move_max_pp(replace_index)
+	return true
+
+
+## Texto de exportación de Showdown (lo usa PSBattleRunner como equipo).
+func to_showdown_set() -> String:
+	var sp := get_species()
+	var lines := PackedStringArray()
+	var head := sp.name if sp else species
+	if not nickname.is_empty() and nickname != head:
+		head = "%s (%s)" % [nickname, head]
+	if gender == "M" or gender == "F":
+		head += " (%s)" % gender
+	var it := GameItem.get_item(item)
+	if it != null and it.battle_item != &"":
+		var bi := BattleDex.get_item(it.battle_item)
+		if bi != null:
+			head += " @ " + bi.name
+	lines.append(head)
+	var ab := BattleDex.get_ability(ability) if not ability.is_empty() else null
+	if ab != null:
+		lines.append("Ability: " + ab.name)
+	lines.append("Level: %d" % level)
+	if shiny:
+		lines.append("Shiny: Yes")
+	lines.append("Happiness: %d" % happiness)
+	var ev_parts := PackedStringArray()
+	var iv_parts := PackedStringArray()
+	var names := {"hp": "HP", "atk": "Atk", "def": "Def", "spa": "SpA", "spd": "SpD", "spe": "Spe"}
+	for s in STATS:
+		if int(evs.get(s, 0)) > 0:
+			ev_parts.append("%d %s" % [int(evs[s]), names[s]])
+		if int(ivs.get(s, 31)) != 31:
+			iv_parts.append("%d %s" % [int(ivs[s]), names[s]])
+	if not ev_parts.is_empty():
+		lines.append("EVs: " + " / ".join(ev_parts))
+	if not iv_parts.is_empty():
+		lines.append("IVs: " + " / ".join(iv_parts))
+	lines.append(nature + " Nature")
+	for m in moves:
+		var mv := BattleDex.get_move(m)
+		lines.append("- " + (mv.name if mv else m))
+	return "\n".join(lines)
+
+
+func to_dict() -> Dictionary:
+	return {"species": species, "nickname": nickname, "level": level, "experience": experience, "gender": gender,
+		"shiny": shiny, "nature": nature, "ability": ability, "ability_slot": ability_slot,
+		"item": String(item), "moves": Array(moves), "move_pp": Array(move_pp), "pp_ups": Array(pp_ups),
+		"ivs": ivs, "evs": evs, "hp": hp, "status": status, "happiness": happiness}
+
+
+static func from_dict(d: Dictionary) -> PartyPokemon:
+	var p := PartyPokemon.new()
+	for k in d:
+		match k:
+			"item": p.item = StringName(d[k])
+			"moves": p.moves = PackedStringArray(d[k])
+			"move_pp": p.move_pp = PackedInt32Array(d[k])
+			"pp_ups": p.pp_ups = PackedInt32Array(d[k])
+			"level", "experience", "hp", "happiness": p.set(k, int(d[k]))
+			_: p.set(k, d[k])
+	return p

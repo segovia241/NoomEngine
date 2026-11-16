@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tm32"
+name = "MT32"
+name_plural = "MT32s"
+pocket = 4
+price = 1000
+description = "Crea copias de sí mismo para mejorar la Evasión."
+field_use = 3
+consumable = false
+move = &"doubleteam"
+flags = PackedStringArray("Fling_10")

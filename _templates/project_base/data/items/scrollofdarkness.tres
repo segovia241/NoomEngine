@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"scrollofdarkness"
+name = "Manuscrito Sombras"
+name_plural = "Manuscritos Sombras"
+pocket = 1
+price = 0
+description = "Curioso manuscrito que permite cambiar a Urshifu a su forma Estilo brusco."
+field_use = 1
+effect = &"evolution_item"
+flags = PackedStringArray("EvolutionStone", "Fling_30")

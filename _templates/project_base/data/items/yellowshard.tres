@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"yellowshard"
+name = "Parte Amarilla"
+name_plural = "Partes Amarillas"
+pocket = 1
+price = 1000
+description = "Un pequeño fragmento amarillo. Parece formar parte de algún tipo de herramienta antigua."
+flags = PackedStringArray("Fling_30")

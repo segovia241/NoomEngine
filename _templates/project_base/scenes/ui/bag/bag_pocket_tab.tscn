@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/bag/bag_pocket_tab.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleNormal"]
+content_margin_left = 10.0
+content_margin_right = 6.0
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.09, 0.13, 0.19, 1)
+border_width_bottom = 1
+border_color = Color(0.2, 0.27, 0.36, 1)
+skew = Vector2(0.25, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleSelected"]
+content_margin_left = 10.0
+content_margin_right = 6.0
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.06, 0.1, 0.15, 1)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.62, 0.95, 1)
+skew = Vector2(0.25, 0)
+
+[node name="BagPocketTab" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 24)
+theme_override_styles/panel = SubResource("StyleNormal")
+script = ExtResource("1_script")
+normal_style = SubResource("StyleNormal")
+selected_style = SubResource("StyleSelected")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+vertical_alignment = 1
+clip_text = true

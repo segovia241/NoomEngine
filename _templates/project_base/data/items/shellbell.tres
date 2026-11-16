@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"shellbell"
+name = "Cascabel Concha"
+name_plural = "Cascabeles Concha"
+pocket = 1
+price = 4000
+description = "Debe llevarla un Pokémon. Cada vez que este inflija daño, recuperará algunos PS."
+battle_item = &"shellbell"
+flags = PackedStringArray("Fling_30")

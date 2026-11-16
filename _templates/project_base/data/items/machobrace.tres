@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"machobrace"
+name = "Brazal Firme"
+name_plural = "Brazales Firmes"
+pocket = 1
+price = 3000
+description = "Sólido y pesado brazal que fomenta el crecimiento pero reduce la Velocidad. Debe llevarlo un Pokémon."
+battle_item = &"machobrace"
+flags = PackedStringArray("Fling_60")

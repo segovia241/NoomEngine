@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"leftovers"
+name = "Restos"
+name_plural = "Restos"
+pocket = 1
+price = 4000
+description = "Restauran gradualmente los PS del Pokémon que los lleva durante el combate."
+battle_item = &"leftovers"
+flags = PackedStringArray("Fling_10")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"dragoninite"
+name = "Dragonitita"
+name_plural = "Dragonititas"
+pocket = 1
+price = 0
+description = "Una de las misteriosas Megapiedras. Permite megaevolucionar a Dragonite en combate."
+battle_item = &"dragoninite"
+flags = PackedStringArray("MegaStone", "Fling_80")

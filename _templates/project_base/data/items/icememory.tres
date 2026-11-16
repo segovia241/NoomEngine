@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"icememory"
+name = "Disco Hielo"
+name_plural = "Discos Hielo"
+pocket = 1
+price = 1000
+description = "Disco de datos que contiene información relativa al tipo Hielo. Permite cambiar de tipo a Silvally."
+battle_item = &"icememory"
+flags = PackedStringArray("Fling_50")

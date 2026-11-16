@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ovalcharm"
+name = "Amuleto Oval"
+name_plural = "Amuletos Ovales"
+pocket = 8
+price = 0
+description = "Misterioso amuleto redondo que aumenta la posibilidad de encontrar Huevos en la Guardería Pokémon."
+consumable = false
+flags = PackedStringArray("KeyItem")

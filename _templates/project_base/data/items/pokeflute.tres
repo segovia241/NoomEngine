@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"pokeflute"
+name = "Poké Flauta"
+name_plural = "Poké Flautas"
+pocket = 8
+price = 0
+description = "Consigue despertar al instante a cualquier Pokémon y suena de maravilla."
+field_use = 1
+battle_use = 5
+consumable = false
+effect = &"poke_flute"
+flags = PackedStringArray("KeyItem")

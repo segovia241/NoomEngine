@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"lustrousorb"
+name = "Lustresfera"
+name_plural = "Lustresferas"
+pocket = 1
+price = 10000
+description = "Una bonita esfera que potencia los ataques de tipo Dragón y Agua. Debe llevarla Palkia."
+sell_price = 0
+battle_item = &"lustrousorb"
+flags = PackedStringArray("Fling_60")

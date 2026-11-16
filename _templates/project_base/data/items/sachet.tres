@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"sachet"
+name = "Saquito Fragante"
+name_plural = "Saquitos Fragantes"
+pocket = 1
+price = 3000
+description = "Saquito que desprende un aroma peculiar. Sirve para evolucionar a Spritzee."
+sell_price = 1000
+battle_item = &"sachet"
+flags = PackedStringArray("Fling_80")

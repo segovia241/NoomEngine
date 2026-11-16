@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tm28"
+name = "MT28"
+name_plural = "MT28s"
+pocket = 4
+price = 2000
+description = "Primer turno: cava. Segundo turno: ataca. También sirve para salir de ciertas zonas."
+field_use = 3
+consumable = false
+move = &"dig"
+flags = PackedStringArray("Fling_80")

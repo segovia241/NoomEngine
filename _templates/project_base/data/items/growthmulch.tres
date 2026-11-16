@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"growthmulch"
+name = "Abono Rápido"
+name_plural = "Abonos Rápidos"
+pocket = 1
+price = 200
+description = "Un fertilizante que se usa en tierra suelta. Acelera el crecimiento de las bayas, pero también seca el suelo."
+flags = PackedStringArray("Mulch", "Fling_30")

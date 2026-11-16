@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"nugget"
+name = "Pepita de Oro"
+name_plural = "Pepitas de Oro"
+pocket = 1
+price = 10000
+description = "Pepita de oro puro que desprende un brillo espectacular. Puede venderse muy cara en las tiendas."
+flags = PackedStringArray("Fling_30")

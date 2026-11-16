@@ -1,0 +1,376 @@
+class_name DebugMenu
+extends PanelContainer
+## Menú de depuración (Start > DEBUG): añadir objetos a la mochila, Pokémon al equipo y
+## cambiar datos de la partida (PlayerData.current). Pensado para teclado y ratón: Tab/flechas
+## para moverse, Enter para pulsar, Escape para cerrar.
+##   var menu := DebugMenu.open_overlay(self); menu.closed.connect(...)
+
+signal closed
+
+const SCENE := "res://scenes/ui/debug/debug_menu.tscn"
+const INDEX_PATH := "res://data/text/items_index.json"
+
+var data: PlayerData
+var _item_ids: PackedStringArray = []
+var _item_names := {}
+var _item_list: ItemList
+var _item_filter: LineEdit
+var _pocket_filter: OptionButton
+var _qty: SpinBox
+var _item_info: Label
+var _bag_info: Label
+var _species_ids: PackedStringArray = []
+var _species_list: ItemList
+var _species_filter: LineEdit
+var _level: SpinBox
+var _party_list: ItemList
+var _status: Label
+var _money: SpinBox
+
+
+static func open_overlay(host: Node) -> Control:
+	var layer := CanvasLayer.new()
+	layer.layer = 40
+	host.add_child(layer)
+	var menu: Control = (load(SCENE) as PackedScene).instantiate()
+	layer.add_child(menu)
+	menu.closed.connect(layer.queue_free)
+	return menu
+
+
+func _ready() -> void:
+	data = PlayerData.current
+	if theme == null:
+		theme = Theme.new()
+		theme.default_font_size = 11
+	var root := VBoxContainer.new()
+	add_child(root)
+	var head := HBoxContainer.new()
+	root.add_child(head)
+	var title := Label.new()
+	title.text = "DEBUG"
+	title.add_theme_color_override("font_color", Color(0.95, 0.55, 0.2))
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	var close_btn := Button.new()
+	close_btn.text = "Cerrar (Esc)"
+	close_btn.pressed.connect(close)
+	head.add_child(close_btn)
+	var tabs := TabContainer.new()
+	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_child(tabs)
+	tabs.add_child(_build_items_tab())
+	tabs.add_child(_build_pokemon_tab())
+	tabs.add_child(_build_game_tab())
+	_status = Label.new()
+	_status.add_theme_font_size_override("font_size", 11)
+	_status.add_theme_color_override("font_color", Color(0.6, 0.9, 0.6))
+	root.add_child(_status)
+	_load_items()
+	_load_species()
+	_refresh_party()
+	_refresh_bag_info()
+	_item_filter.grab_focus.call_deferred()
+
+
+func close() -> void:
+	closed.emit()
+	queue_free()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		close()
+
+
+func _say(text: String) -> void:
+	_status.text = text
+
+
+# --- Objetos ----------------------------------------------------------------
+
+func _build_items_tab() -> Control:
+	var tab := HBoxContainer.new()
+	tab.name = "Objetos"
+	var left := VBoxContainer.new()
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tab.add_child(left)
+	var row := HBoxContainer.new()
+	left.add_child(row)
+	_item_filter = LineEdit.new()
+	_item_filter.placeholder_text = "Buscar objeto…"
+	_item_filter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_item_filter.text_changed.connect(func(_t: String) -> void: _fill_items())
+	_item_filter.text_submitted.connect(func(_t: String) -> void: _add_item())
+	row.add_child(_item_filter)
+	_pocket_filter = OptionButton.new()
+	_pocket_filter.add_item("Todos", 0)
+	var names := ["Objetos", "Medicinas", "Poké Balls", "MT y MO", "Bayas", "Cartas", "Obj. Batalla", "Obj. Clave"]
+	for i in names.size():
+		_pocket_filter.add_item(names[i], i + 1)
+	_pocket_filter.item_selected.connect(func(_i: int) -> void: _fill_items())
+	row.add_child(_pocket_filter)
+	_item_list = ItemList.new()
+	_item_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_item_list.add_theme_font_size_override("font_size", 11)
+	_item_list.item_selected.connect(func(_i: int) -> void: _show_item())
+	_item_list.item_activated.connect(func(_i: int) -> void: _add_item())
+	left.add_child(_item_list)
+	var right := VBoxContainer.new()
+	right.custom_minimum_size = Vector2(200, 0)
+	tab.add_child(right)
+	_item_info = Label.new()
+	_item_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_item_info.custom_minimum_size = Vector2(200, 90)
+	_item_info.add_theme_font_size_override("font_size", 10)
+	right.add_child(_item_info)
+	var qrow := HBoxContainer.new()
+	right.add_child(qrow)
+	var ql := Label.new()
+	ql.text = "Cantidad"
+	qrow.add_child(ql)
+	_qty = SpinBox.new()
+	_qty.min_value = 1
+	_qty.max_value = PlayerBag.MAX_PER_SLOT
+	_qty.value = 1
+	qrow.add_child(_qty)
+	_button(right, "Añadir a la mochila", _add_item)
+	_button(right, "99 de cada uno de la lista", _add_all_listed)
+	_button(right, "Vaciar la mochila", func() -> void:
+		data.bag.clear()
+		_refresh_bag_info()
+		_say("Mochila vacía."))
+	_bag_info = Label.new()
+	_bag_info.add_theme_font_size_override("font_size", 10)
+	right.add_child(_bag_info)
+	return tab
+
+
+func _load_items() -> void:
+	_item_names.clear()
+	if FileAccess.file_exists(INDEX_PATH):
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(INDEX_PATH))
+		if d is Dictionary:
+			_item_names = d
+	_item_ids = GameItem.list_ids()
+	_fill_items()
+
+
+func _fill_items() -> void:
+	_item_list.clear()
+	var f := _item_filter.text.strip_edges().to_lower()
+	var pocket := _pocket_filter.get_selected_id()
+	for id in _item_ids:
+		var info: Array = _item_names.get(id, [id, 0])
+		if pocket > 0 and int(info[1]) != pocket and int(info[1]) != 0:
+			continue
+		var label := "%s  (%s)" % [info[0], id]
+		if not f.is_empty() and not label.to_lower().contains(f):
+			continue
+		_item_list.add_item(label)
+		_item_list.set_item_metadata(_item_list.item_count - 1, id)
+	if _item_list.item_count > 0:
+		# Si se ha escrito el id o el nombre exacto, ese; si no, el primero.
+		var pick := 0
+		for i in _item_list.item_count:
+			var id: String = _item_list.get_item_metadata(i)
+			if id == f or String(_item_names.get(id, [""])[0]).to_lower() == f:
+				pick = i
+				break
+		_item_list.select(pick)
+		_item_list.ensure_current_is_visible()
+		_show_item()
+
+
+func _selected_item() -> StringName:
+	var sel := _item_list.get_selected_items()
+	return StringName(_item_list.get_item_metadata(sel[0])) if not sel.is_empty() else &""
+
+
+func _show_item() -> void:
+	var it := GameItem.get_item(_selected_item())
+	if it == null:
+		_item_info.text = ""
+		return
+	_item_info.text = "%s\n%s\nEn la mochila: %d" % [it.name, it.description, data.bag.quantity(it.id)]
+
+
+func _add_item() -> void:
+	var id := _selected_item()
+	if id == &"":
+		return
+	var it := GameItem.get_item(id)
+	if data.bag.add(id, int(_qty.value)):
+		_say("Añadido: %d × %s" % [int(_qty.value), it.name if it else id])
+	else:
+		_say("No cabe más de %s." % (it.name if it else id))
+	_show_item()
+	_refresh_bag_info()
+
+
+func _add_all_listed() -> void:
+	var n := 0
+	for i in _item_list.item_count:
+		var id := StringName(_item_list.get_item_metadata(i))
+		var it := GameItem.get_item(id)
+		var qty := 99 if it != null and it.consumable and not it.is_key_item() else 1
+		if data.bag.quantity(id) < qty and data.bag.add(id, qty - data.bag.quantity(id)):
+			n += 1
+	_say("Añadidos %d objetos." % n)
+	_refresh_bag_info()
+
+
+func _refresh_bag_info() -> void:
+	var parts := PackedStringArray()
+	for p in PlayerBag.POCKET_COUNT:
+		parts.append(str(data.bag.slots(p + 1).size()))
+	_bag_info.text = "Huecos por bolsillo: " + " · ".join(parts) + "\nDinero: %d" % data.money
+
+
+# --- Pokémon ----------------------------------------------------------------
+
+func _build_pokemon_tab() -> Control:
+	var tab := HBoxContainer.new()
+	tab.name = "Pokémon"
+	var left := VBoxContainer.new()
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tab.add_child(left)
+	_species_filter = LineEdit.new()
+	_species_filter.placeholder_text = "Buscar especie…"
+	_species_filter.text_changed.connect(func(_t: String) -> void: _fill_species())
+	_species_filter.text_submitted.connect(func(_t: String) -> void: _add_pokemon())
+	left.add_child(_species_filter)
+	_species_list = ItemList.new()
+	_species_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_species_list.add_theme_font_size_override("font_size", 11)
+	_species_list.item_activated.connect(func(_i: int) -> void: _add_pokemon())
+	left.add_child(_species_list)
+	var right := VBoxContainer.new()
+	right.custom_minimum_size = Vector2(220, 0)
+	tab.add_child(right)
+	var lrow := HBoxContainer.new()
+	right.add_child(lrow)
+	var ll := Label.new()
+	ll.text = "Nivel"
+	lrow.add_child(ll)
+	_level = SpinBox.new()
+	_level.min_value = 1
+	_level.max_value = 100
+	_level.value = 30
+	lrow.add_child(_level)
+	_button(right, "Añadir al equipo", _add_pokemon)
+	var pl := Label.new()
+	pl.text = "Equipo (%d máx.)" % PlayerData.MAX_PARTY
+	right.add_child(pl)
+	_party_list = ItemList.new()
+	_party_list.custom_minimum_size = Vector2(220, 110)
+	_party_list.add_theme_font_size_override("font_size", 10)
+	right.add_child(_party_list)
+	var brow := HBoxContainer.new()
+	right.add_child(brow)
+	_button(brow, "Quitar", func() -> void:
+		var sel := _party_list.get_selected_items()
+		if not sel.is_empty():
+			data.remove_from_party(sel[0])
+			_refresh_party())
+	_button(brow, "Curar", func() -> void:
+		data.heal_party()
+		_refresh_party()
+		_say("Equipo curado."))
+	_button(brow, "Dañar", func() -> void:
+		for p in data.party:
+			p.hp = maxi(1, p.hp / 3)
+			p.status = ["", "psn", "par", "brn", "slp"][randi() % 5]
+		_refresh_party()
+		_say("Equipo dañado (para probar las medicinas)."))
+	return tab
+
+
+func _load_species() -> void:
+	_species_ids = BattleDex.get_all_ids("species")
+	_fill_species()
+
+
+func _fill_species() -> void:
+	_species_list.clear()
+	var f := BattleUtils.to_id(_species_filter.text)
+	for id in _species_ids:
+		if f.is_empty() or id.contains(f):
+			_species_list.add_item(id)
+	if _species_list.item_count > 0:
+		var pick := 0
+		for i in _species_list.item_count:
+			if _species_list.get_item_text(i) == f:
+				pick = i
+				break
+		_species_list.select(pick)
+
+
+func _add_pokemon() -> void:
+	var sel := _species_list.get_selected_items()
+	if sel.is_empty():
+		return
+	if data.party.size() >= PlayerData.MAX_PARTY:
+		_say("El equipo está lleno.")
+		return
+	var p := PartyPokemon.create(_species_list.get_item_text(sel[0]), int(_level.value))
+	if p == null or not data.add_to_party(p):
+		_say("No se pudo añadir.")
+		return
+	_say("Añadido %s Nv.%d (%s)." % [p.display_name(), p.level, ", ".join(p.moves)])
+	_refresh_party()
+
+
+func _refresh_party() -> void:
+	_party_list.clear()
+	for p in data.party:
+		var held := GameItem.get_item(p.item)
+		_party_list.add_item("%s Nv.%d  PS %d/%d %s %s" % [p.display_name(), p.level, p.hp, p.max_hp(),
+			p.status.to_upper(), ("◆ " + held.name) if held else ""])
+
+
+# --- Partida ----------------------------------------------------------------
+
+func _build_game_tab() -> Control:
+	var tab := VBoxContainer.new()
+	tab.name = "Partida"
+	var mrow := HBoxContainer.new()
+	tab.add_child(mrow)
+	var ml := Label.new()
+	ml.text = "Dinero"
+	mrow.add_child(ml)
+	_money = SpinBox.new()
+	_money.max_value = PlayerData.MAX_MONEY
+	_money.value = data.money
+	mrow.add_child(_money)
+	_button(mrow, "Fijar", func() -> void:
+		data.money = int(_money.value)
+		_refresh_bag_info()
+		_say("Dinero: %d" % data.money))
+	_button(tab, "Guardar partida (user://save.json)", func() -> void:
+		_say("Guardada." if data.save() == OK else "No se pudo guardar."))
+	_button(tab, "Cargar partida", func() -> void:
+		var pd := PlayerData.load_game()
+		if pd == null:
+			_say("No hay partida guardada.")
+			return
+		data = pd
+		_refresh_party()
+		_refresh_bag_info()
+		_say("Partida cargada."))
+	_button(tab, "Partida nueva (vacía)", func() -> void:
+		data = PlayerData.new_game()
+		_refresh_party()
+		_refresh_bag_info()
+		_say("Partida nueva."))
+	return tab
+
+
+func _button(parent: Control, text: String, action: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.add_theme_font_size_override("font_size", 11)
+	b.pressed.connect(action)
+	parent.add_child(b)
+	return b

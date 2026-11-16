@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"deepseatooth"
+name = "Diente Marino"
+name_plural = "Dientes Marinos"
+pocket = 1
+price = 2000
+description = "Tiene el brillo afilado de la plata y debe llevarlo Clamperl. Sube el At. Esp."
+battle_item = &"deepseatooth"
+flags = PackedStringArray("Fling_90")

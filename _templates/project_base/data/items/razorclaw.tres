@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"razorclaw"
+name = "Garra Afilada"
+name_plural = "Garras Afiladas"
+pocket = 1
+price = 3000
+description = "Aumenta a la probabilidad de que el Pokémon que la lleva consiga un golpe crítico."
+sell_price = 2500
+battle_item = &"razorclaw"
+flags = PackedStringArray("Fling_80")

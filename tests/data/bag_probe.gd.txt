@@ -1,0 +1,286 @@
+extends Node
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+## Pulsa un botón (acción nova_*) durante 2 fotogramas y lo suelta 2.
+func tap(action: String) -> void:
+	Input.action_press(action)
+	await frames(2)
+	Input.action_release(action)
+	await frames(2)
+
+func taps(seq: Array) -> void:
+	for a in seq:
+		await tap(a)
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	# 1. Objetos
+	var ids := GameItem.list_ids()
+	check(ids.size() == 790, "790 objetos (%d)" % ids.size())
+	var potion := GameItem.get_item(&"potion")
+	check(potion != null and potion.name == "Poción" and potion.pocket == 2 and potion.effect == &"heal_hp", "Poción")
+	var tm := GameItem.get_item(&"tm24")
+	check(tm != null and tm.is_machine() and tm.move != &"" and not tm.consumable, "MT24 (%s)" % (tm.move if tm else ""))
+	check(GameItem.get_item(&"leftovers").battle_item == &"leftovers", "Restos enlaza con el BattleItem")
+	check(GameItem.get_item(&"escaperope").is_key_item(), "Cuerda Huida es objeto clave")
+	# 2. Mochila
+	var pd := PlayerData.new_game()
+	var bag := pd.bag
+	check(bag.add(&"potion", 5) and bag.quantity(&"potion") == 5, "añadir")
+	check(bag.add(&"potion", 995) and bag.slots(2).size() == 2 and bag.quantity(&"potion") == 1000, "más de 999: segundo hueco (%d huecos)" % bag.slots(2).size())
+	bag.remove(&"potion", 990)
+	check(bag.quantity(&"potion") == 10, "quitar (%d)" % bag.quantity(&"potion"))
+	check(not bag.remove(&"potion", 50), "no quita más de los que hay")
+	bag.add(&"superpotion", 3); bag.add(&"antidote", 4); bag.add(&"revive", 2); bag.add(&"rarecandy", 3)
+	bag.add(&"thunderstone", 1); bag.add(&"tm24", 1); bag.add(&"repel", 2); bag.add(&"xattack", 2)
+	bag.add(&"pokeball", 5); bag.add(&"bicycle", 1); bag.add(&"escaperope", 1); bag.add(&"ether", 2)
+	bag.add(&"leftovers", 1)
+	bag.cycle_sort(2, PlayerBag.Sort.NAME)
+	var names := bag.slots(2).map(func(s): return GameItem.get_item(s["id"]).name)
+	check(names[0] == "Antídoto", "orden por nombre (%s)" % [names])
+	bag.toggle_favorite(&"revive")
+	check(bag.slots(2)[0]["id"] == &"revive", "favorito arriba")
+	var copy := PlayerBag.new()
+	copy.from_dict(bag.to_dict())
+	check(copy.quantity(&"tm24") == 1 and copy.is_favorite(&"revive"), "guardar/cargar la mochila")
+	# 3. Pokémon y efectos
+	var pika := PartyPokemon.create("pikachu", 20)
+	check(pika != null and pika.moves.size() > 0 and pika.hp == pika.max_hp(), "Pikachu Nv.20 (%s)" % [pika.moves])
+	pd.add_to_party(pika)
+	var lap := PartyPokemon.create("lapras", 30)
+	pd.add_to_party(lap)
+	pika.hp = 5
+	var r := ItemEffects.use_on(potion, pika)
+	check(r["ok"] and pika.hp == 25, "Poción +20 (%s)" % r["message"])
+	check(ItemEffects.check_on(potion, lap) == ItemEffects.NO_EFFECT, "Poción con PS llenos: sin efecto")
+	pika.status = "psn"
+	check(ItemEffects.use_on(GameItem.get_item(&"antidote"), pika)["ok"] and pika.status == "", "Antídoto")
+	check(not ItemEffects.use_on(GameItem.get_item(&"burnheal"), pika)["ok"], "Antiquemar sin quemadura: no")
+	lap.hp = 0
+	check(ItemEffects.use_on(GameItem.get_item(&"revive"), lap)["ok"] and lap.hp == lap.max_hp() / 2, "Revivir a la mitad")
+	var lvl := pika.level
+	r = ItemEffects.use_on(GameItem.get_item(&"rarecandy"), pika)
+	check(pika.level == lvl + 1, "Caramelo Raro (%s)" % r["message"].replace("\n", " | "))
+	r = ItemEffects.use_on(GameItem.get_item(&"thunderstone"), pika)
+	check(r["ok"] and pika.get_species().name == "Raichu", "Piedra Trueno: Raichu (%s)" % r["message"])
+	r = ItemEffects.use_on(GameItem.get_item(&"protein"), lap)
+	check(r["ok"] and lap.evs["atk"] == 10, "Proteína +10 EV")
+	r = ItemEffects.use_on(GameItem.get_item(&"adamantmint"), lap)
+	check(lap.nature == "Adamant", "Menta Firme")
+	lap.move_pp[0] = 0
+	r = ItemEffects.use_on(GameItem.get_item(&"ether"), lap, ItemEffects.Context.FIELD, 0)
+	check(lap.move_pp[0] == mini(10, lap.move_max_pp(0)), "Éter (%d)" % lap.move_pp[0])
+	r = ItemEffects.use_on(GameItem.get_item(&"ppup"), lap, ItemEffects.Context.FIELD, 0)
+	check(lap.pp_ups[0] == 1, "Más PP")
+	var tm_item := GameItem.get_item(&"tm24")
+	var who := lap if lap.can_learn(tm_item.move) else pika
+	while who.moves.size() < 4:
+		who.learn_move(["tackle", "growl", "tailwhip", "splash"][who.moves.size()])
+	r = ItemEffects.use_on(tm_item, who)
+	check(r.get("needs_replace", false), "MT con 4 movimientos pide olvidar uno")
+	r = ItemEffects.use_on(tm_item, who, ItemEffects.Context.FIELD, -1, 0)
+	check(r["ok"] and who.moves[0] == String(tm_item.move) and not r["consume"], "MT enseñada en el hueco 1 y no se gasta (%s)" % r["message"].replace("\n", " | "))
+	r = ItemEffects.use_direct(GameItem.get_item(&"repel"), pd)
+	check(r["ok"] and pd.repel_steps == 100, "Repelente 100 pasos")
+	check(not ItemEffects.use_direct(GameItem.get_item(&"repel"), pd)["ok"], "no se acumula el repelente")
+	check(ItemEffects.usable_in(GameItem.get_item(&"escaperope"), ItemEffects.Context.BATTLE) == ItemEffects.NOT_NOW, "Cuerda Huida no se usa en combate")
+	check(ItemEffects.usable_in(GameItem.get_item(&"repel"), ItemEffects.Context.BATTLE) == ItemEffects.NOT_NOW, "Repelente no se usa en combate")
+	check(ItemEffects.usable_in(GameItem.get_item(&"xattack"), ItemEffects.Context.FIELD) == ItemEffects.NOT_NOW, "Ataque X no se usa fuera de combate")
+	var saved := PlayerData.from_dict(JSON.parse_string(JSON.stringify(pd.to_dict())))
+	check(saved.party.size() == 2 and saved.party[0].species == "Raichu" and saved.bag.quantity(&"potion") == 10, "guardar/cargar la partida")
+	ItemEffects.register(&"field_hook", func(item, pk, ctx, args): return {"ok": true, "message": "hook " + item.id, "consume": false})
+	check(ItemEffects.use_direct(GameItem.get_item(&"townmap"), pd)["message"] == "hook townmap", "efecto propio registrado")
+	ItemEffects.custom.clear()
+
+	# 4. La mochila con botones: Medicinas -> Poción -> Usar -> Lapras
+	lap.hp = 3
+	var hp_before := lap.hp
+	var screen := BagScreen.open_overlay(self, BagScreen.Mode.FIELD, pd)
+	await frames(3)
+	check(screen.state == BagScreen.State.LIST, "mochila abierta")
+	pd.bag.last_pocket = 1
+	for _k in 40:
+		if not (screen.pocket != 2): break
+		await tap("nova_right")
+	check(screen._current() != null, "bolsillo Medicinas con objetos")
+	for _k in 40:
+		if not (screen._current().id != &"potion"): break
+		await tap("nova_down")
+	await tap("nova_a")
+	check(screen.state == BagScreen.State.MENU and screen._choices[0]["text"] == "Usar", "menú: %s" % [screen._choices.map(func(e): return e["text"])])
+	await tap("nova_a")
+	check(screen.state == BagScreen.State.PARTY, "elegir Pokémon")
+	await tap("nova_down")
+	await tap("nova_a")
+	check(screen.state == BagScreen.State.MESSAGE and lap.hp == hp_before + 20, "Poción usada en Lapras (%s)" % screen.get_node("%MessageLabel").text)
+	check(pd.bag.quantity(&"potion") == 9, "se gasta una Poción (%d)" % pd.bag.quantity(&"potion"))
+	await tap("nova_a")
+	# Dar Restos a Lapras
+	for _k in 40:
+		if not (screen.pocket != 1): break
+		await tap("nova_left")
+	for _k in 40:
+		if not (screen._current() == null or screen._current().id != &"leftovers"): break
+		await tap("nova_down")
+	await tap("nova_a")
+	var opts: Array = screen._choices.map(func(e): return e["text"])
+	check(opts.has("Dar") and opts.has("Tirar"), "menú de Restos: %s" % [opts])
+	screen._choice_cursor = opts.find("Dar"); screen._draw_choices()
+	await tap("nova_a")
+	await tap("nova_down")
+	await tap("nova_a")
+	check(lap.item == &"leftovers" and not pd.bag.has(&"leftovers"), "Lapras lleva Restos")
+	check(lap.to_showdown_set().contains("@ Leftovers"), "y lo lleva al combate")
+	await tap("nova_a")
+	# Tirar 2 Super Pociones
+	for _k in 40:
+		if not (screen.pocket != 2): break
+		await tap("nova_right")
+	for _k in 40:
+		if not (screen._current().id != &"superpotion"): break
+		await tap("nova_down")
+	await tap("nova_a")
+	opts = screen._choices.map(func(e): return e["text"])
+	screen._choice_cursor = opts.find("Tirar"); screen._draw_choices()
+	await tap("nova_a")
+	check(screen.state == BagScreen.State.QUANTITY, "cantidad a tirar")
+	await tap("nova_up")
+	await tap("nova_a")
+	await tap("nova_a")   # Sí
+	check(pd.bag.quantity(&"superpotion") == 1, "tiradas 2 (%d)" % pd.bag.quantity(&"superpotion"))
+	await tap("nova_a")
+	# Clave: Bici -> Usar -> field_action
+	var actions := []
+	screen.field_action.connect(func(it, a): actions.append(a))
+	for _k in 40:
+		if not (screen.pocket != 8): break
+		await tap("nova_right")
+	for _k in 40:
+		if not (screen._current().id != &"bicycle"): break
+		await tap("nova_down")
+	await tap("nova_a")
+	opts = screen._choices.map(func(e): return e["text"])
+	check(not opts.has("Tirar") and opts.has("Registrar"), "objeto clave: sin Tirar, con Registrar (%s)" % [opts])
+	await tap("nova_a")
+	await frames(2)
+	check(actions == ["bicycle"] and not is_instance_valid(screen), "la Bici cierra la mochila y avisa al mapa")
+
+	# 5. En combate: Poción (gasta el turno) y Ataque X
+	pd.heal_party()
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_seed = "1,2,3,4"
+	add_child(battle)
+	var t := 0
+	while battle.mode != 2 and t < 60 * 120:
+		await frames(1)
+		Input.action_press("nova_a") if t % 2 == 0 else Input.action_release("nova_a")
+		t += 1
+	Input.action_release("nova_a")
+	await frames(2)
+	check(battle.mode == 2 and battle.active["p1"].get("name", "") == "Raichu", "combate con el equipo de la partida (%s)" % battle.active["p1"].get("name", ""))
+	var sim: PSPokemon = battle.bridge.sim_of(0)
+	sim.hp = 10
+	var turn_before: int = battle.runner.stream.battle.turn
+	battle.cursor = 1
+	battle._show_menu(battle._main_entries())
+	await tap("nova_a")
+	await frames(3)
+	var bscreen: BagScreen = null
+	for c in battle.get_children():
+		if c is CanvasLayer and c.get_child_count() > 0 and c.get_child(0) is BagScreen:
+			bscreen = c.get_child(0)
+	check(bscreen != null and bscreen.mode == BagScreen.Mode.BATTLE, "MOCHILA abre la mochila de combate")
+	check(bscreen.pocket in bscreen.battle_pockets, "solo bolsillos de combate")
+	for _k in 40:
+		if not (bscreen.pocket != 2): break
+		await tap("nova_right")
+	for _k in 40:
+		if not (bscreen._current().id != &"potion"): break
+		await tap("nova_down")
+	await taps(["nova_a", "nova_a"])
+	check(bscreen.state == BagScreen.State.PARTY, "elegir Pokémon en combate")
+	await tap("nova_a")
+	var msg: String = bscreen.get_node("%MessageLabel").text
+	check(sim.hp == 30, "Poción en combate: 10 -> %d (%s)" % [sim.hp, msg.replace("\n", " | ")])
+	await tap("nova_a")
+	await frames(3)
+	check(battle.runner.stream.battle.turn == turn_before + 1, "gasta el turno (turno %d -> %d)" % [turn_before, battle.runner.stream.battle.turn])
+	var log_text := "\n".join(battle.runner.get_log())
+	check(log_text.contains("|-heal|p1a: Raichu|30/") and log_text.contains("[from] item: Poción"), "la cura sale en el log")
+	# Ataque X
+	t = 0
+	while battle.mode != 2 and battle.mode != 5 and t < 60 * 60:
+		await frames(1)
+		Input.action_press("nova_a") if t % 2 == 0 else Input.action_release("nova_a")
+		t += 1
+	Input.action_release("nova_a")
+	await frames(2)
+	if battle.mode == 2:
+		var active_sim: PSPokemon = battle.bridge.get_side().active[0]
+		var atk_before := int(JS.getp(active_sim.boosts, "atk"))
+		var r2: Dictionary = battle.bridge.use_item(GameItem.get_item(&"xattack"))
+		check(r2["ok"] and int(JS.getp(active_sim.boosts, "atk")) == atk_before + 2, "Ataque X +2 (%s)" % r2["message"].replace("\n", " | "))
+		var r3: Dictionary = battle.bridge.use_item(GameItem.get_item(&"pokeball"))
+		check(r3["ok"] and r3["message"].contains("bloqueado"), "Poké Ball contra un entrenador")
+		var r4: Dictionary = battle.bridge.use_item(GameItem.get_item(&"pokedoll"))
+		check(not r4["ok"], "Poké Muñeco: no en combate de entrenador")
+	else:
+		check(false, "segundo turno disponible")
+	battle.bridge.sync_to_party()
+	check(pd.party[0].hp == int(battle.bridge.sim_of(0).hp), "PS del combate -> partida")
+	battle.queue_free()
+	await frames(2)
+
+	# 6. Mapa: Start -> MOCHILA (el mapa se para) -> B -> DEBUG
+	get_parent().remove_child.call_deferred(self)
+	get_tree().root.add_child.call_deferred(self)
+	await frames(2)
+	get_tree().change_scene_to_file("res://scenes/maps/map_test.tscn")
+	await frames(30)
+	var map: RpgMap = get_tree().current_scene
+	check(map.start_menu_items.has("MOCHILA") and map.start_menu_items.has("DEBUG"), "menú de Start: %s" % [map.start_menu_items])
+	await tap("nova_start")
+	check(map.start_menu.is_open(), "menú abierto")
+	await tap("nova_a")   # MOCHILA es la primera opción
+	await frames(2)
+	var mbag: BagScreen = null
+	for c in map.get_children():
+		if c is CanvasLayer and c.get_child_count() > 0 and c.get_child(0) is BagScreen:
+			mbag = c.get_child(0)
+	check(mbag != null and not map.is_physics_processing(), "la mochila se abre y el mapa se para")
+	await tap("nova_b")
+	await frames(2)
+	check(not is_instance_valid(mbag) and map.is_physics_processing(), "B cierra la mochila y el mapa sigue")
+	await tap("nova_start")
+	await taps(["nova_down", "nova_down", "nova_a"])
+	await frames(3)
+	var dbg: Node = null
+	for c in map.get_children():
+		if c is CanvasLayer and c.get_child_count() > 0 and c.get_child(0) is DebugMenu:
+			dbg = c.get_child(0)
+	check(dbg != null, "DEBUG abre el menú de depuración")
+	if dbg != null:
+		var before := PlayerData.current.bag.quantity(&"potion")
+		dbg._item_filter.text = "potion"
+		dbg._fill_items()
+		dbg._qty.value = 3
+		dbg._add_item()
+		check(PlayerData.current.bag.quantity(&"potion") == before + 3, "debug: añadir 3 Pociones")
+		var n := PlayerData.current.party.size()
+		dbg._species_filter.text = "eevee"
+		dbg._fill_species()
+		dbg._add_pokemon()
+		check(PlayerData.current.party.size() == mini(n + 1, 6) and PlayerData.current.party[-1].species == "Eevee", "debug: añadir Eevee al equipo")
+		dbg.close()
+		await frames(2)
+		check(map.is_physics_processing(), "al cerrar el debug el mapa sigue")
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL " + str(fails))
+	get_tree().quit(0 if fails.is_empty() else 1)

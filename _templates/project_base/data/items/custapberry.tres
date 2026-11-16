@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"custapberry"
+name = "Baya Chiri"
+name_plural = "Bayas Chiri"
+pocket = 5
+price = 20
+description = "El Pokémon que la lleve podrá actuar en primer lugar una vez cuando se encuentre en un momento de apuro."
+battle_item = &"custapberry"
+flags = PackedStringArray("Berry", "Fling_10", "NaturalGift_GHOST_100")

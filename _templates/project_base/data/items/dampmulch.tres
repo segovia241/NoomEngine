@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"dampmulch"
+name = "Abono Lento"
+name_plural = "Abonos Lentos"
+pocket = 1
+price = 200
+description = "Fertilizante para tierra suelta que ralentiza el crecimiento de las bayas y seca el suelo lentamente."
+flags = PackedStringArray("Mulch", "Fling_30")

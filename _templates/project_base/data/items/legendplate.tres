@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"legendplate"
+name = "Tabla Legendaria"
+name_plural = "Tablas Legendarias"
+pocket = 1
+price = 20000
+description = "Tabla de piedra que convierte a Arceus en función del tipo del rival."
+sell_price = 0
+battle_item = &"legendplate"
+flags = PackedStringArray("Fling_90", "Plate")

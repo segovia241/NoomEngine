@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"dnasplicers"
+name = "Punta ADN"
+name_plural = "Puntas ADN"
+pocket = 8
+price = 0
+description = "Punta que permite fusionar a Kyurem con cierto Pokémon con el que, originariamente, formaba un solo ser."
+field_use = 1
+consumable = false
+flags = PackedStringArray("KeyItem")

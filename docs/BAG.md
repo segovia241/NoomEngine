@@ -1,0 +1,123 @@
+# Mochila, objetos y datos de partida
+
+Cada proyecto que crea Nova trae la mochila completa. Funciona como en pokeemerald y Essentials,
+con el aspecto de las últimas generaciones, y se usa tanto en el mapa como en combate. También
+trae los datos de la partida del jugador (mochila, equipo y dinero) y un menú de depuración.
+
+## Clases (addons/nova_rpg/game/)
+
+| Clase | Qué es |
+|---|---|
+| `GameItem` (Resource) | Un objeto: nombre, plural, bolsillo, precio, descripción, icono, usos (`field_use`, `battle_use`), si se gasta, MT/MO (`move`), etiquetas, efecto (`effect` + `effect_params`) y su `BattleItem` de combate (`battle_item`) |
+| `PlayerBag` | La mochila: 8 bolsillos con huecos `{id, qty}` (máx. 999 por hueco), registrados, favoritos, orden (manual/nombre/número/cantidad) y cursor por bolsillo |
+| `PartyPokemon` (Resource) | Un Pokémon del jugador con su estado entre combates: PS, estado, PP y Más PP, objeto equipado, EV/IV, naturaleza, habilidad y experiencia. `to_showdown_set()` para combatir |
+| `PlayerData` | La partida: `PlayerData.current` (sobrevive a los cambios de escena), dinero, mochila, equipo (6), repelente y destino de la Cuerda Huida. `save()` / `load_game()` en `user://save.json` |
+| `ItemEffects` | Qué hace cada efecto, fuera y dentro de combate. Se puede ampliar con `ItemEffects.register(&"mi_efecto", callable)` |
+| `BattleBagBridge` | La mochila en un combate de Showdown: pasa al combate los PS, estados y PP de la partida (y al revés), aplica el objeto con su mensaje en el log y gasta el turno |
+
+## En el proyecto generado
+
+| Ruta | Qué es |
+|---|---|
+| `data/items/<id>.tres` | Los 790 objetos de Essentials, en español. Sin iconos de momento |
+| `data/text/items_index.json` | Índice id → [nombre, bolsillo], para listas rápidas |
+| `data/text/moves_es.json` | Nombres de los movimientos en español (para las MT) |
+| `scenes/ui/bag/bag_screen.tscn` | La mochila (plantilla) |
+| `scenes/ui/bag/bag_item_row.tscn`, `bag_pocket_tab.tscn` | Fila de objeto y pestaña de bolsillo (sustituibles) |
+| `scenes/ui/debug/debug_menu.tscn` | Menú de depuración |
+
+## Bolsillos
+Son los de Essentials: Objetos, Medicinas, Poké Balls, MT y MO, Bayas, Cartas, Obj. Batalla y
+Obj. Clave. Las MT/MO tienen su propio bolsillo: no se gastan (Gen 5+), no se pueden tirar ni
+dar, y al elegir Pokémon aparece APTO / NO APTO / APRENDIDO.
+
+## Cómo se usa
+- **Mapa** (Start > MOCHILA): ←/→ cambian de bolsillo, ↑/↓ recorren la lista (manteniendo,
+  avanza rápido), A abre el menú del objeto, Start cambia el orden, Select marca o desmarca
+  favorito (los favoritos van arriba) y B sale.
+  - **Usar**: sobre un Pokémon (medicinas, MT, piedras, vitaminas…) o directo (Repelente, Bici,
+    Cuerda Huida…).
+  - **Dar**: equipar; si ya llevaba algo, pregunta si se intercambian.
+  - **Registrar**: objetos clave de uso directo (Select).
+  - **Tirar**: con selector de cantidad.
+  - **Leer**: cartas.
+- **Combate** (MOCHILA en el menú de acción):
+  - Solo se ven los bolsillos de combate (Medicinas, Poké Balls, Bayas y Obj. Batalla), y lo que
+    no sirve en combate sale apagado.
+  - Si se usa un objeto, se gasta el turno, como en los juegos.
+  - **Fuera de combate no se pueden usar:** Ataque X, Crítico X, Protección X, Poké Ball, Poké
+    Muñeco y Poké Flauta.
+  - **En combate no se pueden usar:** Repelente, Cuerda Huida, Bici, MT, vitaminas, mentas, etc.
+- **Elegir un objeto** (`Mode.GIVE` o `Mode.CHOOSE`): emite `item_chosen`.
+
+### Qué no hace todavía
+- **Poké Ball:** contra un entrenador se bloquea, como en los juegos. La captura en combates
+  salvajes es `BattleBagBridge.catch_handler`, aún sin escribir.
+- **Poké Muñeco:** solo funciona en combates salvajes.
+- **Caramelos Exp.:** usan una curva de experiencia aproximada (nivel³).
+- **Hooks del juego:** Caña, Mapa, Buscaobjetos y similares avisan con `field_action(item,
+  "field_hook")` para que cada juego decida qué hacen.
+
+## Personalizar la mochila
+- **Desde el inspector** (en `BagScreen`):
+  - **Aspecto:** `background_texture`, `background_color`, `bag_textures` (una imagen por
+    bolsillo, o una para todos), `pocket_icons`, `pocket_names`, `pocket_captions`,
+    `title_text`, `show_clock`, `show_money`, `money_format` y `rows_visible`.
+  - **Bolsillos visibles:** `field_pockets` y `battle_pockets`.
+  - **Sonidos:** cursor, elegir, cancelar, cambiar de bolsillo y error.
+  - **Textos de ayuda.**
+- **Los nodos** de la escena son Controls normales: se pueden mover y cambiar sus estilos en el
+  editor sin tocar código.
+- **Fila y pestaña:** `item_row_scene` y `pocket_tab_scene` aceptan cualquier escena con
+  `setup()`.
+- **Callbacks** (señales):
+  - `item_used`, `item_given`, `item_tossed`, `item_registered`, `item_chosen`,
+    `battle_item_used` y `closed`;
+  - `field_action`, para los objetos que actúan en el mapa;
+  - `menu_requested(item, entries)`, para añadir opciones propias al menú de un objeto.
+- **Abrirla encima de cualquier escena:**
+  `BagScreen.open_overlay(self, BagScreen.Mode.FIELD)`.
+
+## Efectos (GameItem.effect)
+- **Sobre un Pokémon:**
+  - `heal_hp` (amount / fraction / full)
+  - `full_restore`
+  - `cure_status` (status: psn, par… o all)
+  - `revive` (fraction)
+  - `restore_pp` (amount / full, all_moves)
+  - `pp_up` (stages)
+  - `ev_up` / `ev_down` (stat, amount)
+  - `ev_reset`
+  - `mint` (nature)
+  - `level_up`: sube de nivel, aprende movimientos si hay hueco y evoluciona por nivel
+  - `exp_candy`
+  - `ability_capsule`, `ability_patch`
+  - `evolution_item`, con las evoluciones del Dex
+  - las MT/MO/DT, por `field_use`: si ya sabe 4 movimientos, pregunta cuál olvidar
+- **Directos:** `repel` (steps), `escape_rope`, `bicycle`, `field_hook`.
+- **Solo en combate:** `x_item` (stat, stages), `dire_hit`, `guard_spec` (Neblina),
+  `escape_battle`, `poke_flute`, `poke_ball`.
+
+Los valores son los de Essentials con mecánicas de Gen 9: Poción 20, Superpoción 60,
+Hiperpoción 120 y objetos X +2. Se cambian en el `.tres` de cada objeto.
+
+## Menú de depuración (Start > DEBUG)
+- **Objetos:** buscar por nombre o id y filtrar por bolsillo; añadir N, añadir 99 de cada uno de
+  la lista o vaciar la mochila.
+- **Pokémon:** buscar una especie y añadirla al equipo con el nivel elegido; quitar, curar el
+  equipo o dañarlo (para probar las medicinas).
+- **Partida:** dinero, guardar, cargar o empezar una partida nueva.
+
+## Combates con el equipo del jugador
+Si el jugador tiene Pokémon que puedan luchar, la simulación de batalla usa su equipo:
+- usa los PS, estados, PP y objetos equipados de la partida;
+- al terminar, los PS, estados y PP quedan como acabó el combate.
+
+Sin equipo, usa uno aleatorio como antes.
+
+## Regenerar desde Essentials
+`python3 tools/rpg/build_items.py [ruta de Essentials]` (por defecto `../LA BASE DE SKY`).
+Después, volver a generar la plantilla:
+`godot --headless --editor --path . --script res://tools/battle/build_template.gd`.
+
+Prueba: `tests/test_bag.tscn`, de extremo a extremo en un proyecto nuevo.

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"eviolite"
+name = "Mineral Evolutivo"
+name_plural = "Minerales Evolutivos"
+pocket = 1
+price = 3000
+description = "Piedra evolutiva. El Pokémon portador aumentará su Defensa y su Defensa Especial si aún puede evolucionar."
+sell_price = 2000
+battle_item = &"eviolite"
+flags = PackedStringArray("Fling_40")

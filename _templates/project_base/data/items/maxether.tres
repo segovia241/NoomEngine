@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"maxether"
+name = "Éter Máximo"
+name_plural = "Éteres Máximos"
+pocket = 2
+price = 2000
+description = "Restaura completamente los PP del movimiento que elijas de un Pokémon."
+field_use = 1
+battle_use = 2
+effect = &"restore_pp"
+effect_params = {
+"full": true
+}
+flags = PackedStringArray("Fling_30")

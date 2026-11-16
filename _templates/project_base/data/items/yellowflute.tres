@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"yellowflute"
+name = "Flauta Amarilla"
+name_plural = "Flautas Amarillas"
+pocket = 7
+price = 20
+description = "Flauta de cristal amarillo que espabila a los Pokémon confusos."
+battle_use = 3
+consumable = false
+flags = PackedStringArray("Fling_30")

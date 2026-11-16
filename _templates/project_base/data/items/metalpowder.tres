@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"metalpowder"
+name = "Polvo Metálico"
+name_plural = "Polvos Metálicos"
+pocket = 1
+price = 1000
+description = "Debe llevarlo Ditto. Es un polvo muy fino, pero a la vez resistente, que aumentará su Defensa."
+battle_item = &"metalpowder"
+flags = PackedStringArray("Fling_10")

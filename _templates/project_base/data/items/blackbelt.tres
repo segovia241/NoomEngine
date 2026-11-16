@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"blackbelt"
+name = "Cinturón Negro"
+name_plural = "Cinturones Negros"
+pocket = 1
+price = 3000
+description = "Debe llevarlo un Pokémon. Aumenta la decisión y fortalece los ataques de tipo Lucha."
+sell_price = 500
+battle_item = &"blackbelt"
+flags = PackedStringArray("Fling_30")

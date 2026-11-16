@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"leppaberry"
+name = "Baya Zanama"
+name_plural = "Bayas Zanama"
+pocket = 5
+price = 20
+description = "Los Pokémon pueden llevarla o usarla para restaurar 10 PP de un movimiento."
+field_use = 1
+battle_use = 2
+battle_item = &"leppaberry"
+effect = &"restore_pp"
+effect_params = {
+"amount": 10
+}
+flags = PackedStringArray("Berry", "Fling_10", "NaturalGift_FIGHTING_80", "Healing")

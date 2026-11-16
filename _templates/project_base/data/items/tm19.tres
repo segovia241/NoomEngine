@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tm19"
+name = "MT19"
+name_plural = "MT19s"
+pocket = 4
+price = 3000
+description = "Absorbe la mitad del daño producido."
+field_use = 3
+consumable = false
+move = &"gigadrain"
+flags = PackedStringArray("Fling_75")

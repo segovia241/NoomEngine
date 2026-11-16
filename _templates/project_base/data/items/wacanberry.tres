@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"wacanberry"
+name = "Baya Gualot"
+name_plural = "Bayas Gualot"
+pocket = 5
+price = 20
+description = "Si la lleva un Pokémon, debilita ataques supereficaces de tipo Eléctrico."
+battle_item = &"wacanberry"
+flags = PackedStringArray("Berry", "Fling_10", "NaturalGift_ELECTRIC_80")

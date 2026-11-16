@@ -1,0 +1,216 @@
+class_name BattleBagBridge
+extends RefCounted
+## La mochila en un combate de Showdown (PSBattleRunner). Showdown no tiene la acción «usar
+## objeto», así que se hace como en los juegos: el objeto se aplica al Pokémon (con su mensaje
+## en el log del combate) y el jugador gasta su turno (elige «pass»; el rival actúa igual).
+##
+## También pasa el estado del equipo entre la partida y el combate: PS, estado y PP del
+## PlayerData entran al combate (apply_party_state) y salen al terminar (sync_to_party).
+##
+##   var bridge := BattleBagBridge.new(runner, party_indices)   # tras procesar ">player p1"
+##   var r := bridge.use_item(item, party_index, move_index)
+##   if r.ok: bridge.end_turn()
+
+## Combate contra un Pokémon salvaje (Poké Balls y Poké Muñeco solo en ese caso).
+var wild := false
+## Captura (combates salvajes): Callable(item: GameItem) -> Dictionary {ok, message, consume}.
+var catch_handler: Callable
+
+var runner: PSBattleRunner
+var party: Array[PartyPokemon] = []
+## Pokémon del combate en el orden del equipo (side.pokemon cambia de orden al cambiar).
+var sim_team: Array = []
+## Índice en `party` de cada miembro del equipo de combate.
+var party_index_of: PackedInt32Array = []
+
+
+## `indices`: posición en PlayerData.party de cada Pokémon enviado al combate, en orden.
+func _init(r: PSBattleRunner, team_party: Array[PartyPokemon] = [], indices: PackedInt32Array = []) -> void:
+	runner = r
+	party = team_party
+	party_index_of = indices
+	var side := get_side()
+	if side != null:
+		sim_team = Array(side.pokemon).duplicate()
+
+
+func get_battle() -> PSBattle:
+	return runner.stream.battle if runner != null else null
+
+
+func get_side() -> PSSide:
+	var b := get_battle()
+	return b.p1 if b != null else null
+
+
+## Pokémon del combate de un índice del equipo de la partida (o null si no combate).
+func sim_of(party_index: int) -> PSPokemon:
+	var i := party_index_of.find(party_index)
+	return sim_team[i] if i >= 0 and i < sim_team.size() else null
+
+
+## PS, estado y PP de la partida -> combate (al empezar, antes del primer turno).
+func apply_party_state() -> void:
+	for i in mini(sim_team.size(), party_index_of.size()):
+		var p := party[party_index_of[i]]
+		var s: PSPokemon = sim_team[i]
+		s.hp = clampi(p.hp, 0, int(s.maxhp))
+		if not p.status.is_empty():
+			_set_status(s, p.status)
+		_pp_to_sim(p, s)
+
+
+## Combate -> partida (al abrir la mochila y al terminar).
+func sync_to_party() -> void:
+	for i in mini(sim_team.size(), party_index_of.size()):
+		var p := party[party_index_of[i]]
+		var s: PSPokemon = sim_team[i]
+		p.hp = int(s.hp) if not s.fainted else 0
+		p.status = "" if s.fainted or s.status == null else String(s.status)
+		for slot in s.baseMoveSlots:
+			var k := p.moves.find(String(slot["id"]))
+			if k >= 0:
+				p.move_pp[k] = int(slot["pp"])
+
+
+## ¿Se puede usar ahora? "" si sí; si no, el motivo.
+func check(item: GameItem, party_index: int = -1, move_index: int = -1) -> String:
+	var why := ItemEffects.usable_in(item, ItemEffects.Context.BATTLE)
+	if not why.is_empty():
+		return why
+	var e := ItemEffects.effect_of(item)
+	match e:
+		&"poke_ball":
+			return ""
+		&"escape_battle":
+			return "" if wild else "¡No puedes usar eso aquí!"
+		&"poke_flute":
+			return ""
+		&"guard_spec":
+			var side := get_side()
+			return ItemEffects.NO_EFFECT if JS.truthy(JS.getp(side.sideConditions, "mist")) else ""
+		&"x_item", &"dire_hit":
+			var s := _active()
+			if s == null:
+				return ItemEffects.NO_EFFECT
+			if e == &"dire_hit":
+				return ItemEffects.NO_EFFECT if JS.truthy(JS.getp(s.volatiles, "focusenergy")) else ""
+			var stat: String = item.effect_params.get("stat", "atk")
+			return ItemEffects.NO_EFFECT if int(JS.getp(s.boosts, stat)) >= 6 else ""
+	if party_index < 0 or party_index >= party.size():
+		return ItemEffects.NO_EFFECT
+	return ItemEffects.check_on(item, party[party_index], ItemEffects.Context.BATTLE, move_index)
+
+
+## Usa el objeto. Devuelve {ok, message, consume, flee}. Si ok, falta end_turn().
+func use_item(item: GameItem, party_index: int = -1, move_index: int = -1) -> Dictionary:
+	sync_to_party()
+	var why := check(item, party_index, move_index)
+	if not why.is_empty():
+		return {"ok": false, "message": why, "consume": false}
+	var b := get_battle()
+	var e := ItemEffects.effect_of(item)
+	var used := "Has usado %s." % item.name
+	match e:
+		&"poke_ball":
+			if not wild:
+				return {"ok": true, "consume": true,
+					"message": "Has usado %s.\n¡El Entrenador ha bloqueado la Poké Ball!\n¡No seas ladrón!" % item.name}
+			if catch_handler.is_valid():
+				return catch_handler.call(item)
+			return {"ok": true, "consume": true, "message": used + "\n¡Oh, no! ¡El Pokémon se ha escapado!"}
+		&"escape_battle":
+			return {"ok": true, "consume": true, "flee": true, "message": "¡Escapaste sin problemas!"}
+		&"poke_flute":
+			for side in [b.p1, b.p2]:
+				for s in side.active:
+					if s != null and s.status == "slp":
+						s.cureStatus()
+			return {"ok": true, "consume": item.consumable, "message": "Has tocado la %s.\n¡Todos los Pokémon se han despertado!" % item.name}
+		&"guard_spec":
+			b.p1.addSideCondition("mist")
+			return {"ok": true, "consume": true, "message": used + "\n¡Tu equipo se ha envuelto en neblina!"}
+		&"dire_hit":
+			var s := _active()
+			s.addVolatile("focusenergy")
+			return {"ok": true, "consume": true, "message": used + "\n¡%s se está preparando para luchar!" % s.name}
+		&"x_item":
+			var s := _active()
+			var stat: String = item.effect_params.get("stat", "atk")
+			var stages := mini(int(item.effect_params.get("stages", 2)), 6 - int(JS.getp(s.boosts, stat)))
+			JS.setp(s.boosts, stat, int(JS.getp(s.boosts, stat)) + stages)
+			b.add("-boost", s.toString(), stat, str(stages), "[from] item: " + item.name)
+			return {"ok": true, "consume": true, "message": used}
+	# Sobre un Pokémon del equipo: se aplica en la partida y se pasa al combate.
+	var p := party[party_index]
+	var before_hp := p.hp
+	var before_status := p.status
+	var r := ItemEffects.use_on(item, p, ItemEffects.Context.BATTLE, move_index)
+	if not r["ok"]:
+		return r
+	var s := sim_of(party_index)
+	if s != null:
+		_push(item, p, s, before_hp, before_status)
+	r["message"] = used + "\n" + String(r["message"])
+	return r
+
+
+## Gasta el turno del jugador sin hacer nada (como al usar un objeto en los juegos).
+func end_turn() -> void:
+	var side := get_side()
+	side._dyn["choosePass"] = func() -> bool:
+		JS.getp(side.choice, "actions").append({"choice": "pass"})
+		return true
+	runner.choose("p1", "pass")
+	side._dyn.erase("choosePass")
+
+
+func _active() -> PSPokemon:
+	var side := get_side()
+	return side.active[0] if side != null and side.active.size() > 0 else null
+
+
+## Lleva al combate lo que ha cambiado en `p`, con los mensajes que verá el jugador.
+func _push(item: GameItem, p: PartyPokemon, s: PSPokemon, before_hp: int, before_status: String) -> void:
+	var b := get_battle()
+	var was_fainted := bool(s.fainted)
+	if was_fainted and p.hp > 0:   # Revivir: vuelve al equipo
+		s.fainted = false
+		s.faintQueued = false
+		s.hp = clampi(p.hp, 1, int(s.maxhp))
+		s.status = ""
+		s.side.pokemonLeft = int(s.side.pokemonLeft) + 1
+		return
+	if p.hp != before_hp:
+		s.hp = clampi(p.hp, 0, int(s.maxhp))
+		if s.isActive:
+			b.add("-heal", s.toString(), "%d/%d%s" % [int(s.hp), int(s.maxhp), (" " + p.status) if not p.status.is_empty() else ""], "[from] item: " + item.name)
+	if p.status != before_status and p.status.is_empty() and JS.truthy(s.status):
+		if s.isActive:
+			s.cureStatus()          # con su mensaje
+		else:
+			s.setStatus("")
+	_pp_to_sim(p, s)
+
+
+func _pp_to_sim(p: PartyPokemon, s: PSPokemon) -> void:
+	for slot in s.baseMoveSlots:
+		var k := p.moves.find(String(slot["id"]))
+		if k >= 0:
+			slot["pp"] = mini(p.move_pp[k], int(slot["maxpp"]))
+	for slot in s.moveSlots:
+		var k := p.moves.find(String(slot["id"]))
+		if k >= 0:
+			slot["pp"] = mini(p.move_pp[k], int(slot["maxpp"]))
+
+
+## Estado al empezar el combate (sin mensaje). El sueño dura 1-3 turnos como en Showdown.
+func _set_status(s: PSPokemon, status: String) -> void:
+	s.status = status
+	var st: Dictionary = get_battle().initEffectState({"id": status, "target": s})
+	if status == "slp":
+		st["startTime"] = 2
+		st["time"] = 2
+	elif status == "tox":
+		st["stage"] = 0
+	s.statusState = st

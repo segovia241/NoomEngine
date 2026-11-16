@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"stickybarb"
+name = "Toxiestrella"
+name_plural = "Toxiestrellas"
+pocket = 1
+price = 4000
+description = "Daña en cada turno al Pokémon que la lleva y también puede dañar a los enemigos que toquen al Pokémon."
+battle_item = &"stickybarb"
+flags = PackedStringArray("Fling_80")

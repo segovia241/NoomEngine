@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"metronome"
+name = "Metrónomo"
+name_plural = "Metrónomos"
+pocket = 1
+price = 3000
+description = "Potencia un movimiento que se use de forma consecutiva. Pero el efecto se pierde si se emplea otro movimiento."
+sell_price = 2000
+battle_item = &"metronome"
+flags = PackedStringArray("Fling_30")

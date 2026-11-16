@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ironball"
+name = "Bola Férrea"
+name_plural = "Bolas Férreas"
+pocket = 1
+price = 4000
+description = "Reduce la Velocidad y los movimientos tipo Tierra afectan a Pokémon que levitan y los de tipo Volador."
+battle_item = &"ironball"
+flags = PackedStringArray("Fling_130")

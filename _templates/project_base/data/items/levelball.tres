@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"levelball"
+name = "Nivel Ball"
+name_plural = "Nivel Balls"
+pocket = 3
+price = 300
+description = "Una Poké Ball diseñada para capturar Pokémon de nivel inferior al de tu Pokémon."
+battle_use = 4
+battle_item = &"levelball"
+effect = &"poke_ball"
+effect_params = {
+"rate": 1.0
+}
+flags = PackedStringArray("PokeBall")

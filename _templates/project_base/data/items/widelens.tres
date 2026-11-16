@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"widelens"
+name = "Lupa"
+name_plural = "Lupas"
+pocket = 1
+price = 4000
+description = "Debe llevarla un Pokémon. Aumenta ligeramente la precisión de los movimientos."
+battle_item = &"widelens"
+flags = PackedStringArray("Fling_10")

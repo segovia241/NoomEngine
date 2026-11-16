@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"focusband"
+name = "Cinta Aguante"
+name_plural = "Cintas Aguante"
+pocket = 1
+price = 3000
+description = "El Pokémon que la lleve puede resistir un golpe que lo debilitaría y quedarse con 1 PS."
+sell_price = 2000
+battle_item = &"focusband"
+flags = PackedStringArray("Fling_10")

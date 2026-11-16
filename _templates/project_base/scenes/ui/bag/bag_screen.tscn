@@ -1,0 +1,456 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/bag/bag_screen.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/bag/bag_item_row.tscn" id="2_row"]
+[ext_resource type="PackedScene" path="res://scenes/ui/bag/bag_pocket_tab.tscn" id="3_tab"]
+
+[sub_resource type="StyleBoxFlat" id="StyleTopBar"]
+bg_color = Color(0.05, 0.08, 0.12, 1)
+border_width_bottom = 1
+border_color = Color(0.2, 0.62, 0.95, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBagPanel"]
+bg_color = Color(0.1, 0.32, 0.55, 1)
+border_width_right = 2
+border_color = Color(0.2, 0.62, 0.95, 1)
+skew = Vector2(0.18, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleItemsPanel"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.86, 0.9, 0.94, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.09, 0.13, 0.19, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleDescription"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.07, 0.11, 0.17, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.4, 0.5, 1)
+skew = Vector2(0.06, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleIconFrame"]
+bg_color = Color(0.04, 0.07, 0.11, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.62, 0.7, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleTag"]
+content_margin_left = 8.0
+content_margin_right = 8.0
+bg_color = Color(0.2, 0.62, 0.95, 1)
+
+[sub_resource type="StyleBoxFlat" id="StylePopup"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.97, 0.98, 0.99, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.09, 0.13, 0.19, 1)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleMessage"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.97, 0.98, 0.99, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.62, 0.95, 1)
+
+[node name="BagScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+item_row_scene = ExtResource("2_row")
+pocket_tab_scene = ExtResource("3_tab")
+
+[node name="BackgroundColor" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.11, 0.15, 0.21, 1)
+
+[node name="Background" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BagPanel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = -24.0
+offset_top = 24.0
+offset_right = 176.0
+offset_bottom = 340.0
+theme_override_styles/panel = SubResource("StyleBagPanel")
+
+[node name="BagImage" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 70.0
+offset_right = 160.0
+offset_bottom = 250.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BagPlaceholder" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 30.0
+offset_top = 120.0
+offset_right = 160.0
+offset_bottom = 200.0
+theme_override_colors/font_color = Color(0.75, 0.88, 1, 0.9)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="VerticalTitle" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = 156.0
+offset_right = 130.0
+offset_bottom = 186.0
+rotation = -1.5708
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "MOCHILA"
+
+[node name="PocketCaption" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 290.0
+offset_right = 168.0
+offset_bottom = 330.0
+theme_override_colors/font_color = Color(0.85, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 10
+text = "Siempre preparado."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TopBar" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 22.0
+theme_override_styles/panel = SubResource("StyleTopBar")
+
+[node name="Clock" type="Label" parent="TopBar"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 60.0
+offset_bottom = 19.0
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "00:00"
+
+[node name="Title" type="Label" parent="TopBar"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 200.0
+offset_top = 4.0
+offset_right = 440.0
+offset_bottom = 19.0
+theme_override_colors/font_color = Color(0.55, 0.7, 0.85, 1)
+theme_override_font_sizes/font_size = 10
+text = "■ MOCHILA        ■ OBJETOS"
+horizontal_alignment = 1
+
+[node name="Money" type="Label" parent="TopBar"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 470.0
+offset_top = 3.0
+offset_right = 632.0
+offset_bottom = 19.0
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 2
+
+[node name="Pockets" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 190.0
+offset_top = 32.0
+offset_right = 330.0
+offset_bottom = 246.0
+theme_override_constants/separation = 3
+
+[node name="ItemsPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 336.0
+offset_top = 30.0
+offset_right = 632.0
+offset_bottom = 248.0
+theme_override_styles/panel = SubResource("StyleItemsPanel")
+
+[node name="Box" type="VBoxContainer" parent="ItemsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="SortLabel" type="Label" parent="ItemsPanel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.33, 0.42, 1)
+theme_override_font_sizes/font_size = 10
+text = "ORDEN: MANUAL ▸"
+horizontal_alignment = 2
+
+[node name="List" type="HBoxContainer" parent="ItemsPanel/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 3
+
+[node name="ItemRows" type="VBoxContainer" parent="ItemsPanel/Box/List"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="ScrollBar" type="VScrollBar" parent="ItemsPanel/Box/List"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(6, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="EmptyLabel" type="Label" parent="ItemsPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.46, 0.54, 1)
+theme_override_font_sizes/font_size = 12
+text = "No hay nada en este bolsillo."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 196.0
+offset_top = 254.0
+offset_right = 632.0
+offset_bottom = 334.0
+theme_override_styles/panel = SubResource("StyleDescription")
+
+[node name="Row" type="HBoxContainer" parent="DescriptionPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IconFrame" type="PanelContainer" parent="DescriptionPanel/Row"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleIconFrame")
+
+[node name="ItemIcon" type="TextureRect" parent="DescriptionPanel/Row/IconFrame"]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="VBoxContainer" parent="DescriptionPanel/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Head" type="HBoxContainer" parent="DescriptionPanel/Row/Text"]
+layout_mode = 2
+
+[node name="ItemName" type="Label" parent="DescriptionPanel/Row/Text/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 13
+
+[node name="PocketTag" type="Label" parent="DescriptionPanel/Row/Text/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05, 0.08, 0.12, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleTag")
+
+[node name="ItemDescription" type="Label" parent="DescriptionPanel/Row/Text"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.87, 0.92, 1)
+theme_override_font_sizes/font_size = 10
+autowrap_mode = 3
+max_lines_visible = 3
+
+[node name="ItemQuantity" type="Label" parent="DescriptionPanel/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 2
+
+[node name="Hints" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 196.0
+offset_top = 340.0
+offset_right = 632.0
+offset_bottom = 356.0
+theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="MessagePanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 196.0
+offset_top = 254.0
+offset_right = 632.0
+offset_bottom = 334.0
+theme_override_styles/panel = SubResource("StyleMessage")
+
+[node name="MessageLabel" type="Label" parent="MessagePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.16, 0.22, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="ContextMenu" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 500.0
+offset_top = 120.0
+offset_right = 630.0
+offset_bottom = 200.0
+theme_override_styles/panel = SubResource("StylePopup")
+
+[node name="ContextItems" type="VBoxContainer" parent="ContextMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="QuantityPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 540.0
+offset_top = 210.0
+offset_right = 630.0
+offset_bottom = 244.0
+theme_override_styles/panel = SubResource("StylePopup")
+
+[node name="QuantityLabel" type="Label" parent="QuantityPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.16, 0.22, 1)
+theme_override_font_sizes/font_size = 14
+text = "▲ × 01 ▼"
+horizontal_alignment = 1
+
+[node name="ConfirmPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 560.0
+offset_top = 196.0
+offset_right = 630.0
+offset_bottom = 246.0
+theme_override_styles/panel = SubResource("StylePopup")
+
+[node name="ConfirmItems" type="VBoxContainer" parent="ConfirmPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="PartyPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 150.0
+offset_top = 28.0
+offset_right = 490.0
+offset_bottom = 248.0
+theme_override_styles/panel = SubResource("StylePopup")
+
+[node name="Box" type="VBoxContainer" parent="PartyPanel"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="PartyTitle" type="Label" parent="PartyPanel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.16, 0.22, 1)
+theme_override_font_sizes/font_size = 12
+
+[node name="PartyRows" type="VBoxContainer" parent="PartyPanel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="MovePanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 200.0
+offset_top = 60.0
+offset_right = 440.0
+offset_bottom = 200.0
+theme_override_styles/panel = SubResource("StylePopup")
+
+[node name="Box" type="VBoxContainer" parent="MovePanel"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="MoveTitle" type="Label" parent="MovePanel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12, 0.16, 0.22, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="MoveRows" type="VBoxContainer" parent="MovePanel/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Sfx" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true

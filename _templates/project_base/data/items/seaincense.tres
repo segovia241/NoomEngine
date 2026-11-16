@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"seaincense"
+name = "Incienso Marino"
+name_plural = "Inciensos Marinos"
+pocket = 1
+price = 2000
+description = "Tiene un curioso aroma que potencia la energía de los ataques de tipo Agua. Debe llevarlo un Pokémon."
+battle_item = &"seaincense"
+flags = PackedStringArray("Fling_10")

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameItem" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/game_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tm77"
+name = "MT77"
+name_plural = "MT77s"
+pocket = 4
+price = 1500
+description = "Se hipnotiza y copia cualquier cambio que haya en las características de su objetivo."
+field_use = 3
+consumable = false
+move = &"psychup"
+flags = PackedStringArray("Fling_10")
