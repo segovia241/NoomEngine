@@ -186,6 +186,8 @@ static func _pokemon_getAbility_2(this_):
 	var move = this_.battle.dex.moves.get_(JS.call_fn(this_.battle.toID, this_.battle, [this_.ability]))
 	if not (JS.getp(move, "exists")):
 		return JS.call_fn(JS.getp(this_, "getAbility"), this_, [])
+	var _t3 = {}
+	var _t4 = ("ability: " + JS.getp(move, "name"))
 	var _f1 = func(pokemon = null):
 		if JS.truthy(JS.getp(pokemon.m, "trademarkUsedThisTurn")):
 			this_.add("cant", pokemon, ("ability: " + JS.getp(move, "name")))
@@ -200,7 +202,7 @@ static func _pokemon_getAbility_2(this_):
 				pokemon.removeVolatile("choicelock")
 	var _f2 = func():
 		return JS.getp(move, "name")
-	return {"id": JS.getp(move, "id"), "name": JS.getp(move, "name"), "flags": {}, "fullname": ("ability: " + JS.getp(move, "name")), "effectType": "Ability", "onStart": _f1, "toString": _f2}
+	return {"id": JS.getp(move, "id"), "name": JS.getp(move, "name"), "flags": _t3, "fullname": _t4, "effectType": "Ability", "onStart": _f1, "toString": _f2}
 
 static func _pokemon_transformInto_3(this_, pokemon = null, effect = null):
 	var species = pokemon.species

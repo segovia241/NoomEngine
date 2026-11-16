@@ -61,36 +61,50 @@ func _init(format = null, prng = null) -> void:
 		var _f1 = func(m = null):
 			return JS.includes(movePool, m)
 		return (((JS.some(["megahorn", "xscissor"], _f1)) or (((not (JS.truthy(JS.call_method(counter, "get", ["Bug"])))) and (((types.has("Electric")) or (types.has("Psychic"))))))))
+	var _t21 = _f2
 	var _f3 = func(movePool_2 = null, moves_2 = null, abilities_2 = null, types_2 = null, counter_2 = null, species = null, teamDetails = null, isLead = null, isDoubles = null, teraType = null, role = null):
 		if (((((JS.call_method(counter_2, "get", ["Dark"]) < 2)) and (JS.includes(self.priorityPokemon, JS.getp(species, "id"))))) and ((role == "Wallbreaker"))):
 			return true
 		return (not JS.truthy(JS.call_method(counter_2, "get", ["Dark"])))
+	var _t22 = _f3
 	var _f4 = func(movePool_3 = null, moves_3 = null, abilities_3 = null, types_3 = null, counter_3 = null):
 		return (not JS.truthy(JS.call_method(counter_3, "get", ["Dragon"])))
+	var _t23 = _f4
 	var _f5 = func(movePool_4 = null, moves_4 = null, abilities_4 = null, types_4 = null, counter_4 = null):
 		return (not JS.truthy(JS.call_method(counter_4, "get", ["Electric"])))
+	var _t24 = _f5
 	var _f6 = func(movePool_5 = null, moves_5 = null, abilities_5 = null, types_5 = null, counter_5 = null):
 		return (not JS.truthy(JS.call_method(counter_5, "get", ["Fairy"])))
+	var _t25 = _f6
 	var _f7 = func(movePool_6 = null, moves_6 = null, abilities_6 = null, types_6 = null, counter_6 = null):
 		return (not JS.truthy(JS.call_method(counter_6, "get", ["Fighting"])))
+	var _t26 = _f7
 	var _f8 = func(movePool_7 = null, moves_7 = null, abilities_7 = null, types_7 = null, counter_7 = null, species_2 = null):
 		return (not JS.truthy(JS.call_method(counter_7, "get", ["Fire"])))
+	var _t27 = _f8
 	var _f9 = func(movePool_8 = null, moves_8 = null, abilities_8 = null, types_8 = null, counter_8 = null):
 		return (not JS.truthy(JS.call_method(counter_8, "get", ["Flying"])))
+	var _t28 = _f9
 	var _f10 = func(movePool_9 = null, moves_9 = null, abilities_9 = null, types_9 = null, counter_9 = null):
 		return (not JS.truthy(JS.call_method(counter_9, "get", ["Ghost"])))
+	var _t29 = _f10
 	var _f11 = func(movePool_10 = null, moves_10 = null, abilities_10 = null, types_10 = null, counter_10 = null, species_3 = null):
 		return (((not (JS.truthy(JS.call_method(counter_10, "get", ["Grass"])))) and (((((((JS.includes(movePool_10, "leafstorm")) or ((JS.to_num(JS.getp(JS.getp(species_3, "baseStats"), "atk")) >= 100)))) or (types_10.has("Electric")))) or (JS.includes(abilities_10, "Seed Sower"))))))
+	var _t30 = _f11
 	var _f12 = func(movePool_11 = null, moves_11 = null, abilities_11 = null, types_11 = null, counter_11 = null):
 		return (not JS.truthy(JS.call_method(counter_11, "get", ["Ground"])))
+	var _t31 = _f12
 	var _f13 = func(movePool_12 = null, moves_12 = null, abilities_12 = null, types_12 = null, counter_12 = null):
 		return (((((JS.includes(movePool_12, "freezedry")) or (JS.includes(movePool_12, "blizzard")))) or (not (JS.truthy(JS.call_method(counter_12, "get", ["Ice"]))))))
+	var _t32 = _f13
 	var _f14 = func(movePool_13 = null, moves_13 = null, types_13 = null, counter_13 = null):
 		return (((JS.includes(movePool_13, "boomburst")) or (JS.includes(movePool_13, "hypervoice"))))
+	var _t33 = _f14
 	var _f15 = func(movePool_14 = null, moves_14 = null, abilities_13 = null, types_14 = null, counter_14 = null):
 		if types_14.has("Ground"):
 			return false
 		return (not JS.truthy(JS.call_method(counter_14, "get", ["Poison"])))
+	var _t34 = _f15
 	var _f17 = func(movePool_15 = null, moves_15 = null, abilities_14 = null, types_15 = null, counter_15 = null, species_4 = null, teamDetails_2 = null, isLead_2 = null, isDoubles_2 = null):
 		if ((((isDoubles_2) or (JS.seq(JS.getp(species_4, "id"), "bruxish")))) and (JS.includes(movePool_15, "psychicfangs"))):
 			return true
@@ -101,21 +115,24 @@ func _init(format = null, prng = null) -> void:
 		if JS.some(["Dark", "Steel", "Water"], _f16):
 			return false
 		return (not JS.truthy(JS.call_method(counter_15, "get", ["Psychic"])))
+	var _t35 = _f17
 	var _f18 = func(movePool_16 = null, moves_16 = null, abilities_15 = null, types_16 = null, counter_16 = null, species_5 = null):
 		return ((not (JS.truthy(JS.call_method(counter_16, "get", ["Rock"])))) and ((JS.to_num(JS.getp(JS.getp(species_5, "baseStats"), "atk")) >= 80)))
+	var _t36 = _f18
 	var _f19 = func(movePool_17 = null, moves_17 = null, abilities_16 = null, types_17 = null, counter_17 = null, species_6 = null, teamDetails_3 = null, isLead_3 = null, isDoubles_3 = null):
 		return (((not (JS.truthy(JS.call_method(counter_17, "get", ["Steel"])))) and (((((((isDoubles_3) or ((JS.to_num(JS.getp(JS.getp(species_6, "baseStats"), "atk")) >= 90)))) or (JS.includes(movePool_17, "gigatonhammer")))) or (JS.includes(movePool_17, "makeitrain"))))))
+	var _t37 = _f19
 	var _f20 = func(movePool_18 = null, moves_18 = null, abilities_17 = null, types_18 = null, counter_18 = null, species_7 = null, teamDetails_4 = null, isLead_4 = null, isDoubles_4 = null):
 		return (((not (JS.truthy(JS.call_method(counter_18, "get", ["Water"])))) and (((not (types_18.has("Ground"))) or (isDoubles_4)))))
-	self.moveEnforcementCheckers = {"Bug": _f2, "Dark": _f3, "Dragon": _f4, "Electric": _f5, "Fairy": _f6, "Fighting": _f7, "Fire": _f8, "Flying": _f9, "Ghost": _f10, "Grass": _f11, "Ground": _f12, "Ice": _f13, "Normal": _f14, "Poison": _f15, "Psychic": _f17, "Rock": _f18, "Steel": _f19, "Water": _f20}
+	self.moveEnforcementCheckers = {"Bug": _t21, "Dark": _t22, "Dragon": _t23, "Electric": _t24, "Fairy": _t25, "Fighting": _t26, "Fire": _t27, "Flying": _t28, "Ghost": _t29, "Grass": _t30, "Ground": _t31, "Ice": _t32, "Normal": _t33, "Poison": _t34, "Psychic": _t35, "Rock": _t36, "Steel": _t37, "Water": _f20}
 	self.poolsCacheKey = null
 	self.cachedPool = null
 	self.cachedSpeciesPool = null
-	var _f21 = func(move = null):
+	var _f38 = func(move = null):
 		return (JS.getp(move, "category") == "Status")
-	var _f22 = func(move_2 = null):
+	var _f39 = func(move_2 = null):
 		return JS.getp(move_2, "id")
-	self.cachedStatusMoves = JS.map(JS.filter(self.dex.moves.all(), _f21), _f22)
+	self.cachedStatusMoves = JS.map(JS.filter(self.dex.moves.all(), _f38), _f39)
 
 func setSeed(prng = null):
 	self.prng = PSPRNG.get_(prng)
@@ -1874,9 +1891,17 @@ func randomFactorySet(species = null, teamData = null, tier = null):
 		_i15 += 1
 		moves_2.append((JS.getp(JS.getp(setData, "moves"), i) if JS.truthy(JS.getp(setData, "moves")) else self.sample(moveSlot)))
 	var item_2 = (JS.getp(setData, "item") if (JS.getp(setData, "item")) else self.sample(JS.getp(JS.getp(setData, "set"), "item")))
+	var _t19 = (JS.getp(species, "battleOnly") if (JS.type_of(JS.getp(species, "battleOnly")) == "string") else JS.getp(species, "name"))
+	var _t20 = self.sample(JS.getp(JS.getp(setData, "set"), "teraType"))
 	var _t17 = (JS.getp(JS.getp(setData, "set"), "gender") if (JS.getp(JS.getp(setData, "set"), "gender")) else JS.getp(species, "gender"))
+	var _t21 = (_t17 if (_t17) else (("F" if (tier == "OU") else "")))
+	var _t22 = self.sample(JS.getp(JS.getp(setData, "set"), "ability"))
+	var _t23 = (JS.getp(JS.getp(setData, "set"), "shiny") if (JS.getp(JS.getp(setData, "set"), "shiny")) else self.randomChance(1, 1024))
+	var _t24 = (self.adjustLevel if JS.truthy(self.adjustLevel) else ((5 if (tier == "LC") else 100)))
+	var _t25 = JS.merge([{"hp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0}, JS.getp(JS.getp(setData, "set"), "evs")])
+	var _t26 = JS.merge([{"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, JS.getp(JS.getp(setData, "set"), "ivs")])
 	var _t18 = self.sample(JS.getp(JS.getp(setData, "set"), "nature"))
-	return {"name": JS.getp(species, "baseSpecies"), "species": (JS.getp(species, "battleOnly") if (JS.type_of(JS.getp(species, "battleOnly")) == "string") else JS.getp(species, "name")), "teraType": self.sample(JS.getp(JS.getp(setData, "set"), "teraType")), "gender": (_t17 if (_t17) else (("F" if (tier == "OU") else ""))), "item": item_2, "ability": self.sample(JS.getp(JS.getp(setData, "set"), "ability")), "shiny": (JS.getp(JS.getp(setData, "set"), "shiny") if (JS.getp(JS.getp(setData, "set"), "shiny")) else self.randomChance(1, 1024)), "level": (self.adjustLevel if JS.truthy(self.adjustLevel) else ((5 if (tier == "LC") else 100))), "happiness": 255, "evs": JS.merge([{"hp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0}, JS.getp(JS.getp(setData, "set"), "evs")]), "ivs": JS.merge([{"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, JS.getp(JS.getp(setData, "set"), "ivs")]), "nature": (_t18 if (_t18) else "Serious"), "moves": moves_2, "wantsTera": JS.getp(JS.getp(setData, "set"), "wantsTera")}
+	return {"name": JS.getp(species, "baseSpecies"), "species": _t19, "teraType": _t20, "gender": _t21, "item": item_2, "ability": _t22, "shiny": _t23, "level": _t24, "happiness": 255, "evs": _t25, "ivs": _t26, "nature": (_t18 if (_t18) else "Serious"), "moves": moves_2, "wantsTera": JS.getp(JS.getp(setData, "set"), "wantsTera")}
 
 func randomFactoryTeam(side = null, depth = null):
 	if depth == null:
@@ -2084,9 +2109,12 @@ func randomBSSFactorySet(species = null, teamData = null):
 		var moveSlot = JS.getp(_t14, 1)
 		_i13 += 1
 		moves.append((JS.getp(moveSlot, JS.getp(JS.getp(setData, "moveVariants"), i)) if JS.truthy(JS.getp(setData, "moveVariants")) else self.sample(moveSlot)))
+	var _t17 = (JS.getp(JS.getp(setData, "set"), "species") if (JS.getp(JS.getp(setData, "set"), "species")) else JS.getp(species, "baseSpecies"))
+	var _t18 = (self.sampleIfArray(JS.getp(JS.getp(setData, "set"), "teraType")))
 	var _t15 = (JS.getp(JS.getp(setData, "set"), "gender") if (JS.getp(JS.getp(setData, "set"), "gender")) else JS.getp(species, "gender"))
+	var _t19 = (_t15 if (_t15) else (("M" if self.randomChance(1, 2) else "F")))
 	var _t16 = self.sampleIfArray(JS.getp(JS.getp(setData, "set"), "item"))
-	return {"name": (JS.getp(JS.getp(setData, "set"), "species") if (JS.getp(JS.getp(setData, "set"), "species")) else JS.getp(species, "baseSpecies")), "species": JS.getp(JS.getp(setData, "set"), "species"), "teraType": (self.sampleIfArray(JS.getp(JS.getp(setData, "set"), "teraType"))), "gender": (_t15 if (_t15) else (("M" if self.randomChance(1, 2) else "F"))), "item": (_t16 if (_t16) else ""), "ability": self.sampleIfArray(JS.getp(JS.getp(setData, "set"), "ability")), "shiny": self.randomChance(1, 1024), "level": 50, "happiness": 255, "evs": JS.merge([{"hp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0}, JS.getp(JS.getp(setData, "set"), "evs")]), "ivs": JS.merge([{"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, JS.getp(JS.getp(setData, "set"), "ivs")]), "nature": (JS.getp(JS.getp(setData, "set"), "nature") if (JS.getp(JS.getp(setData, "set"), "nature")) else "Serious"), "moves": moves, "wantsTera": JS.getp(JS.getp(setData, "set"), "wantsTera")}
+	return {"name": _t17, "species": JS.getp(JS.getp(setData, "set"), "species"), "teraType": _t18, "gender": _t19, "item": (_t16 if (_t16) else ""), "ability": self.sampleIfArray(JS.getp(JS.getp(setData, "set"), "ability")), "shiny": self.randomChance(1, 1024), "level": 50, "happiness": 255, "evs": JS.merge([{"hp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0}, JS.getp(JS.getp(setData, "set"), "evs")]), "ivs": JS.merge([{"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, JS.getp(JS.getp(setData, "set"), "ivs")]), "nature": (JS.getp(JS.getp(setData, "set"), "nature") if (JS.getp(JS.getp(setData, "set"), "nature")) else "Serious"), "moves": moves, "wantsTera": JS.getp(JS.getp(setData, "set"), "wantsTera")}
 
 func randomBSSFactoryTeam(side = null, depth = null):
 	if depth == null:
@@ -2315,10 +2343,17 @@ func random1v1FactorySet(species = null, teamData = null):
 		_i15 += 1
 		moves_2.append((JS.getp(JS.getp(setData, "moves"), i) if JS.truthy(JS.getp(setData, "moves")) else self.sample(moveSlot)))
 	var item_2 = (JS.getp(setData, "item") if (JS.getp(setData, "item")) else self.sampleIfArray(JS.getp(JS.getp(setData, "set"), "item")))
+	var _t20 = (JS.getp(species, "battleOnly") if (JS.type_of(JS.getp(species, "battleOnly")) == "string") else JS.getp(species, "name"))
 	var _t17 = (JS.getp(JS.getp(setData, "set"), "gender") if (JS.getp(JS.getp(setData, "set"), "gender")) else JS.getp(species, "gender"))
+	var _t21 = (_t17 if (_t17) else self.sample(["M", "F"]))
+	var _t22 = self.sampleIfArray(JS.getp(JS.getp(setData, "set"), "ability"))
+	var _t23 = (JS.getp(JS.getp(setData, "set"), "shiny") if (JS.getp(JS.getp(setData, "set"), "shiny")) else self.randomChance(1, 1024))
 	var _t18 = (self.adjustLevel if JS.truthy(self.adjustLevel) else JS.getp(JS.getp(setData, "set"), "level"))
+	var _t24 = (_t18 if JS.truthy(_t18) else 100)
+	var _t25 = JS.merge([{"hp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0}, JS.getp(JS.getp(setData, "set"), "evs")])
+	var _t26 = JS.merge([{"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, JS.getp(JS.getp(setData, "set"), "ivs")])
 	var _t19 = self.sampleIfArray(JS.getp(JS.getp(setData, "set"), "nature"))
-	return {"name": JS.getp(species, "baseSpecies"), "species": (JS.getp(species, "battleOnly") if (JS.type_of(JS.getp(species, "battleOnly")) == "string") else JS.getp(species, "name")), "gender": (_t17 if (_t17) else self.sample(["M", "F"])), "item": item_2, "ability": self.sampleIfArray(JS.getp(JS.getp(setData, "set"), "ability")), "shiny": (JS.getp(JS.getp(setData, "set"), "shiny") if (JS.getp(JS.getp(setData, "set"), "shiny")) else self.randomChance(1, 1024)), "level": (_t18 if JS.truthy(_t18) else 100), "happiness": 255, "evs": JS.merge([{"hp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0}, JS.getp(JS.getp(setData, "set"), "evs")]), "ivs": JS.merge([{"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}, JS.getp(JS.getp(setData, "set"), "ivs")]), "nature": (_t19 if (_t19) else "Serious"), "moves": moves_2}
+	return {"name": JS.getp(species, "baseSpecies"), "species": _t20, "gender": _t21, "item": item_2, "ability": _t22, "shiny": _t23, "level": _t24, "happiness": 255, "evs": _t25, "ivs": _t26, "nature": (_t19 if (_t19) else "Serious"), "moves": moves_2}
 
 func random1v1FactoryTeam(side = null, depth = null):
 	if depth == null:

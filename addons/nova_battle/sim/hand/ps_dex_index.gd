@@ -17,7 +17,16 @@ extends Resource
 const PATH := "res://data/dex/index.res"
 
 ## Tabla de Showdown ("Moves", "Pokedex"...) -> {id: [datos serializados, rutas de manejadores, md5]}
+## Las claves van en el orden de los archivos de datos de Showdown (pokedex.ts, moves.ts...),
+## que es el orden de Object.keys(): los generadores de equipos que eligen al azar sobre la
+## lista completa (hackmons, factory...) dependen de él.
 @export var tables: Dictionary = {}
+
+## Origen del orden de cada tabla (datos exportados de Showdown en Nova).
+const ORDER_SOURCES := {"Abilities": "abilities", "Items": "items", "Moves": "moves", "Conditions": "conditions",
+	"TypeChart": "types", "Natures": "natures", "Pokedex": "species", "FormatsData": "formats_data",
+	"Learnsets": "learnsets", "PokemonGoData": "pokemongo"}
+const ORDER_DIR := "res://tools/battle/data/gen9/"
 
 static var _instance: PSDexIndex
 static var _checked: bool = false
@@ -76,12 +85,46 @@ static func _strip_handlers(v: Variant, path: Array, out: Array) -> void:
 				_strip_handlers(v[i], path + [i], out)
 
 
+## Ids de una tabla en el orden de Showdown: el del índice (o el de los datos de Showdown al
+## generarlo), con los que no estén al final en orden alfabético.
+static func ordered_ids(showdown_table: String, ids: Array) -> Array:
+	var idx := get_index()
+	var order: Array = (idx.tables.get(showdown_table, {}) as Dictionary).keys() if idx != null else []
+	return _ordered(order, ids)
+
+
+static func _ordered(order: Array, ids: Array) -> Array:
+	var present := {}
+	for id in ids:
+		present[String(id)] = true
+	var out: Array = []
+	for id in order:
+		if present.has(String(id)):
+			out.append(String(id))
+			present.erase(String(id))
+	var rest: Array = present.keys()
+	rest.sort()
+	return out + rest
+
+
+## Orden de Showdown para generar el índice: los datos exportados de Showdown si están (Nova),
+## si no el del índice anterior (proyecto generado).
+static func _source_order(showdown_table: String) -> Array:
+	var json := ORDER_DIR + String(ORDER_SOURCES.get(showdown_table, "")) + ".json"
+	if FileAccess.file_exists(json):
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(json))
+		if d is Dictionary:
+			return (d as Dictionary).keys()
+	var old := get_index()
+	return (old.tables.get(showdown_table, {}) as Dictionary).keys() if old != null else []
+
+
 ## Genera el índice a partir de los .tres de res://data/dex.
 static func build(path: String = PATH) -> Error:
 	var idx := PSDexIndex.new()
 	for table in PSDexBridge.TABLE_NAMES:
 		var out: Dictionary = {}
-		for id in BattleDex.get_all_ids(table):
+		for id in _ordered(_source_order(PSDexBridge.TABLE_NAMES[table]), Array(BattleDex.get_all_ids(table))):
 			var res := BattleDex._fetch(table, String(id))
 			if res == null:
 				continue
@@ -97,7 +140,7 @@ static func build(path: String = PATH) -> Error:
 		"PokemonGoData": PSDexBridge._all_pokemon_go_ids()}
 	for name in derived:
 		var out: Dictionary = {}
-		for id in derived_ids[name]:
+		for id in _ordered(_source_order(name), Array(derived_ids[name])):
 			var v: Variant = derived[name].call(String(id))
 			if v == null:
 				continue

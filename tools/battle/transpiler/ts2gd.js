@@ -440,6 +440,36 @@ function isPure(node) {
 	return false;
 }
 
+// Lista de expresiones en el orden de evaluación de JS. Una expresión puede necesitar
+// pre-sentencias (temporales de ||, ?:, ++...) que se emiten ANTES de la línea que la usa; si
+// eso le pasa a un elemento, los anteriores con efectos (llamadas) se guardan antes en
+// temporales, en su orden. Si no, `{teraType: sample(a), item: sample(b) || ""}` sortearía el
+// objeto antes que el teratipo (el || va a un temporal previo) y cambiaría la secuencia aleatoria.
+// specs: [{emit: () => texto, pure: bool}]
+function orderedExprs(ctx, specs) {
+	const items = specs.map(sp => {
+		const start = ctx.pre.length;
+		const e = sp.emit();
+		return { e, pure: sp.pure, start, end: ctx.pre.length };
+	});
+	let lastPre = -1;
+	items.forEach((it, i) => { if (it.end > it.start) lastPre = i; });
+	let shift = 0;
+	for (let j = 0; j < lastPre; j++) {
+		const it = items[j];
+		if (it.pure) continue;
+		const t = ctx.temp();
+		ctx.pre.splice(it.end + shift, 0, `var ${t} = ${it.e}`);
+		shift++;
+		it.e = t;
+	}
+	return items.map(it => it.e);
+}
+
+function exprSpecs(ctx, nodes) {
+	return nodes.map(n => ({ emit: () => expr(ctx, n), pure: isPure(n) }));
+}
+
 // Valor reutilizable: si no es puro, se guarda en un temporal (pre-sentencia).
 function hoist(ctx, node) {
 	const e = expr(ctx, node);
@@ -529,10 +559,13 @@ function expr(ctx, node) {
 	case ts.SyntaxKind.ArrayLiteralExpression: {
 		if (node.elements.some(ts.isSpreadElement)) {
 			// `[...a]` crea un array NUEVO (JS.iter devuelve el mismo array: hay que copiar)
-			const parts = node.elements.map(e => ts.isSpreadElement(e) ? `JS.iter(${expr(ctx, e.expression)})` : `[${expr(ctx, e)}]`);
+			const parts = orderedExprs(ctx, node.elements.map(e => ts.isSpreadElement(e)
+				? { emit: () => `JS.iter(${expr(ctx, e.expression)})`, pure: isPure(e.expression) }
+				: { emit: () => `[${expr(ctx, e)}]`, pure: isPure(e) }));
 			return `([] + ${parts.join(' + ')})`;
 		}
-		return `[${node.elements.map(e => e.kind === ts.SyntaxKind.OmittedExpression ? 'null' : expr(ctx, e)).join(', ')}]`;
+		return `[${orderedExprs(ctx, node.elements.map(e => e.kind === ts.SyntaxKind.OmittedExpression
+			? { emit: () => 'null', pure: true } : { emit: () => expr(ctx, e), pure: isPure(e) })).join(', ')}]`;
 	}
 	case ts.SyntaxKind.ObjectLiteralExpression: return objectLiteral(ctx, node);
 	case ts.SyntaxKind.PropertyAccessExpression: return propAccess(ctx, node);
@@ -585,23 +618,41 @@ function expr(ctx, node) {
 }
 
 function objectLiteral(ctx, node) {
-	const groups = [];
-	let cur = [];
+	// Primero las claves y los valores en orden (orderedExprs), luego se arma el literal.
+	const specs = [];
+	const shape = [];   // por propiedad: {spread} | {key}
 	for (const p of node.properties) {
 		if (ts.isSpreadAssignment(p)) {
-			if (cur.length) groups.push(`{${cur.join(', ')}}`);
-			cur = [];
-			groups.push(expr(ctx, p.expression));
+			specs.push({ emit: () => expr(ctx, p.expression), pure: isPure(p.expression) });
+			shape.push({ spread: true });
 			continue;
 		}
-		let key;
-		if (p.name && ts.isComputedPropertyName(p.name)) key = `JS.key(${expr(ctx, p.name.expression)})`;
-		else if (p.name) key = lit(p.name.text);
-		if (ts.isPropertyAssignment(p)) cur.push(`${key}: ${expr(ctx, p.initializer)}`);
-		else if (ts.isShorthandPropertyAssignment(p)) cur.push(`${key}: ${idRef(ctx, p.name)}`);
-		else if (ts.isMethodDeclaration(p)) cur.push(`${key}: ${lambda(ctx, p, true)}`);
-		else if (ts.isGetAccessor(p)) cur.push(`${key}: ${lambda(ctx, p, true)}.call()`);
-		else warn(p, 'propiedad de objeto no soportada');
+		let keySpec = null;
+		if (p.name && ts.isComputedPropertyName(p.name)) keySpec = { emit: () => `JS.key(${expr(ctx, p.name.expression)})`, pure: isPure(p.name.expression) };
+		const keyLit = p.name && !ts.isComputedPropertyName(p.name) ? lit(p.name.text) : null;
+		let val;
+		if (ts.isPropertyAssignment(p)) val = { emit: () => expr(ctx, p.initializer), pure: isPure(p.initializer) };
+		else if (ts.isShorthandPropertyAssignment(p)) val = { emit: () => idRef(ctx, p.name), pure: true };
+		else if (ts.isMethodDeclaration(p)) val = { emit: () => lambda(ctx, p, true), pure: true };
+		else if (ts.isGetAccessor(p)) val = { emit: () => `${lambda(ctx, p, true)}.call()`, pure: false };
+		else { warn(p, 'propiedad de objeto no soportada'); continue; }
+		if (keySpec) specs.push(keySpec);
+		specs.push(val);
+		shape.push({ computed: !!keySpec, keyLit });
+	}
+	const vals = orderedExprs(ctx, specs);
+	const groups = [];
+	let cur = [];
+	let k = 0;
+	for (const sh of shape) {
+		if (sh.spread) {
+			if (cur.length) groups.push(`{${cur.join(', ')}}`);
+			cur = [];
+			groups.push(vals[k++]);
+			continue;
+		}
+		const key = sh.computed ? vals[k++] : sh.keyLit;
+		cur.push(`${key}: ${vals[k++]}`);
 	}
 	if (!groups.length) return `{${cur.join(', ')}}`;
 	if (cur.length) groups.push(`{${cur.join(', ')}}`);
@@ -987,10 +1038,12 @@ function prefixUnary(ctx, node) {
 
 function argList(ctx, argsNodes) {
 	if (argsNodes.some(ts.isSpreadElement)) {
-		const parts = argsNodes.map(a => ts.isSpreadElement(a) ? `JS.iter(${expr(ctx, a.expression)})` : `[${expr(ctx, a)}]`);
+		const parts = orderedExprs(ctx, argsNodes.map(a => ts.isSpreadElement(a)
+			? { emit: () => `JS.iter(${expr(ctx, a.expression)})`, pure: isPure(a.expression) }
+			: { emit: () => `[${expr(ctx, a)}]`, pure: isPure(a) }));
 		return { spread: true, text: parts.join(' + ') };
 	}
-	const parts = argsNodes.map(a => expr(ctx, a));
+	const parts = orderedExprs(ctx, exprSpecs(ctx, argsNodes));
 	return { spread: false, text: parts.join(', '), list: `[${parts.join(', ')}]` };
 }
 
@@ -1014,13 +1067,13 @@ function newExpr(ctx, node) {
 		if (n === 'Set') return `JSSet.new(${args.length ? expr(ctx, args[0]) : ''})`;
 		if (/Error$/.test(n)) return `JS.error(${args.length ? expr(ctx, args[0]) : '""'}, ${lit(n)})`;
 		if (n === 'Array') return `JS.new_array(${arrList(ctx, args)})`;
-		if (n === 'RegExp') return `JS.regex(${args.map(a => expr(ctx, a)).join(', ')})`;
-		if (HAND_WRITTEN[n]) return `${HAND_WRITTEN[n]}.new(${args.map(a => expr(ctx, a)).join(', ')})`;
+		if (n === 'RegExp') return `JS.regex(${orderedExprs(ctx, exprSpecs(ctx, args)).join(', ')})`;
+		if (HAND_WRITTEN[n]) return `${HAND_WRITTEN[n]}.new(${orderedExprs(ctx, exprSpecs(ctx, args)).join(', ')})`;
 	}
-	if (callee.getText() === 'Utils.Multiset') return `PSMultiset.new(${args.map(a => expr(ctx, a)).join(', ')})`;
+	if (callee.getText() === 'Utils.Multiset') return `PSMultiset.new(${orderedExprs(ctx, exprSpecs(ctx, args)).join(', ')})`;
 	// Constructor dinámico (p. ej. `new this.Foo(...)`) o clase escrita a mano.
 	const c = expr(ctx, callee);
-	return `${c}.new(${args.map(a => expr(ctx, a)).join(', ')})`;
+	return `${c}.new(${orderedExprs(ctx, exprSpecs(ctx, args)).join(', ')})`;
 }
 
 // --- llamadas ------------------------------------------------------------------
@@ -1031,7 +1084,7 @@ function callExpr(ctx, node) {
 	const optionalCall = isOpt(ctx, node);
 
 	if (callee.kind === ts.SyntaxKind.SuperKeyword) {
-		return `super(${args.map(a => expr(ctx, a)).join(', ')})`;
+		return `super(${orderedExprs(ctx, exprSpecs(ctx, args)).join(', ')})`;
 	}
 	if (ts.isPropertyAccessExpression(callee) || ts.isElementAccessExpression(callee)) {
 		const objNode = callee.expression;
@@ -1043,7 +1096,7 @@ function callExpr(ctx, node) {
 			const nsym = checker.getSymbolAtLocation(objNode);
 			if (nsym && (nsym.flags & ts.SymbolFlags.Alias) && resolveSymbol(nsym).flags & ts.SymbolFlags.ValueModule) {
 				const msym = resolveSymbol(checker.getSymbolAtLocation(callee.name));
-				if (msym && moduleMembers.has(msym)) return `${moduleMembers.get(msym)}(${args.map(a => expr(ctx, a)).join(', ')})`;
+				if (msym && moduleMembers.has(msym)) return `${moduleMembers.get(msym)}(${orderedExprs(ctx, exprSpecs(ctx, args)).join(', ')})`;
 			}
 			if (HAND_WRITTEN[objNode.text]) {
 				const a = argList(ctx, args);
@@ -1052,7 +1105,7 @@ function callExpr(ctx, node) {
 			}
 		}
 		if (callee.kind === ts.SyntaxKind.PropertyAccessExpression && callee.expression.kind === ts.SyntaxKind.SuperKeyword) {
-			return `super.${memberName(name)}(${args.map(a => expr(ctx, a)).join(', ')})`;
+			return `super.${memberName(name)}(${orderedExprs(ctx, exprSpecs(ctx, args)).join(', ')})`;
 		}
 		if (name) {
 			const objT = typeOf(objNode);
@@ -1063,7 +1116,7 @@ function callExpr(ctx, node) {
 					const fsym = checker.getSymbolAtLocation(objNode);
 					const decl = fsym?.declarations?.find(d => ts.isFunctionDeclaration(d));
 					if (decl && moduleMembers.has(fsym) && decl.parameters.some(pp => ts.isIdentifier(pp.name) && pp.name.text === 'this')) {
-						if (name === 'call') return `${moduleMembers.get(fsym)}(${args.map(a => expr(ctx, a)).join(', ')})`;
+						if (name === 'call') return `${moduleMembers.get(fsym)}(${orderedExprs(ctx, exprSpecs(ctx, args)).join(', ')})`;
 						return `${moduleMembers.get(fsym)}.callv([${args.length ? expr(ctx, args[0]) : 'null'}] + JS.iter(${args[1] ? expr(ctx, args[1]) : '[]'}))`;
 					}
 				}
@@ -1141,7 +1194,7 @@ function isFunctionType(t) {
 function methodCall(ctx, node, objNode, oPre, name, args) {
 	const t = recvType(objNode);
 	const o = oPre || expr(ctx, objNode);
-	const A = () => args.map(a => expr(ctx, a));
+	const A = () => orderedExprs(ctx, exprSpecs(ctx, args));
 	const sym = objNode.kind === ts.SyntaxKind.ThisKeyword ? null : resolveSymbol(checker.getSymbolAtLocation(objNode));
 	// Método estático de una clase transpilada
 	if (sym && classes.has(sym)) {

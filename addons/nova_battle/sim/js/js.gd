@@ -520,16 +520,27 @@ static func from_char_code(...codes: Array) -> String:
 	return out
 
 
+## La cadena vacía se encuentra siempre en JS ("abc".indexOf("") == 0); en Godot 4.7, find("")
+## devuelve -1 y contains("") false, así que se trata aparte.
 static func str_index_of(s: Variant, sub: Variant, from: Variant = 0) -> int:
-	return String(s).find(string(sub), int(to_num(from)))
+	var t := String(s)
+	var start := clampi(int(to_num(from)), 0, t.length())
+	var needle := string(sub)
+	if needle.is_empty():
+		return start
+	return t.find(needle, start)
 
 
 static func str_last_index_of(s: Variant, sub: Variant) -> int:
-	return String(s).rfind(string(sub))
+	var needle := string(sub)
+	if needle.is_empty():
+		return String(s).length()
+	return String(s).rfind(needle)
 
 
 static func str_includes(s: Variant, sub: Variant) -> bool:
-	return String(s).contains(string(sub))
+	var needle := string(sub)
+	return needle.is_empty() or String(s).contains(needle)
 
 
 static func starts_with(s: Variant, sub: Variant, pos: Variant = 0) -> bool:

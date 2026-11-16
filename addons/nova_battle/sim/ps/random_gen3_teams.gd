@@ -17,35 +17,49 @@ func _init(format = null, prng = null) -> void:
 	self.battleHasWobbuffet = false
 	var _f1 = func(movePool = null, moves = null, abilities = null, types = null, counter = null, species = null):
 		return (((not (JS.truthy(JS.call_method(counter, "get", ["Bug"])))) and (JS.includes(["armaldo", "heracross", "parasect"], JS.getp(species, "id")))))
+	var _t16 = _f1
 	var _f2 = func(movePool_2 = null, moves_2 = null, abilities_2 = null, types_2 = null, counter_2 = null):
 		return (not JS.truthy(JS.call_method(counter_2, "get", ["Dark"])))
+	var _t17 = _f2
 	var _f3 = func(movePool_3 = null, moves_3 = null, abilities_3 = null, types_3 = null, counter_3 = null):
 		return (not JS.truthy(JS.call_method(counter_3, "get", ["Electric"])))
+	var _t18 = _f3
 	var _f4 = func(movePool_4 = null, moves_4 = null, abilities_4 = null, types_4 = null, counter_4 = null):
 		return (not JS.truthy(JS.call_method(counter_4, "get", ["Fighting"])))
+	var _t19 = _f4
 	var _f5 = func(movePool_5 = null, moves_5 = null, abilities_5 = null, types_5 = null, counter_5 = null):
 		return (not JS.truthy(JS.call_method(counter_5, "get", ["Fire"])))
+	var _t20 = _f5
 	var _f6 = func(movePool_6 = null, moves_6 = null, abilities_6 = null, types_6 = null, counter_6 = null, species_2 = null):
 		return (((not (JS.truthy(JS.call_method(counter_6, "get", ["Flying"])))) and ((not JS.seq(JS.getp(species_2, "id"), "crobat")))))
+	var _t21 = _f6
 	var _f7 = func(movePool_7 = null, moves_7 = null, abilities_7 = null, types_7 = null, counter_7 = null):
 		return (not JS.truthy(JS.call_method(counter_7, "get", ["Ghost"])))
+	var _t22 = _f7
 	var _f8 = func(movePool_8 = null, moves_8 = null, abilities_8 = null, types_8 = null, counter_8 = null):
 		return (not JS.truthy(JS.call_method(counter_8, "get", ["Ground"])))
+	var _t23 = _f8
 	var _f9 = func(movePool_9 = null, moves_9 = null, abilities_9 = null, types_9 = null, counter_9 = null):
 		return (not JS.truthy(JS.call_method(counter_9, "get", ["Ice"])))
+	var _t24 = _f9
 	var _f10 = func(movePool_10 = null, moves_10 = null, abilities_10 = null, types_10 = null, counter_10 = null, species_3 = null):
 		return (not JS.truthy(JS.call_method(counter_10, "get", ["Normal"])))
+	var _t25 = _f10
 	var _f11 = func(movePool_11 = null, moves_11 = null, abilities_11 = null, types_11 = null, counter_11 = null):
 		return (not JS.truthy(JS.call_method(counter_11, "get", ["Poison"])))
+	var _t26 = _f11
 	var _f12 = func(movePool_12 = null, moves_12 = null, abilities_12 = null, types_12 = null, counter_12 = null, species_4 = null):
 		return (((not (JS.truthy(JS.call_method(counter_12, "get", ["Psychic"])))) and ((JS.to_num(JS.getp(JS.getp(species_4, "baseStats"), "spa")) >= 100))))
+	var _t27 = _f12
 	var _f13 = func(movePool_13 = null, moves_13 = null, abilities_13 = null, types_13 = null, counter_13 = null, species_5 = null):
 		return (not JS.truthy(JS.call_method(counter_13, "get", ["Rock"])))
+	var _t28 = _f13
 	var _f14 = func(movePool_14 = null, moves_14 = null, abilities_14 = null, types_14 = null, counter_14 = null, species_6 = null):
 		return (((not (JS.truthy(JS.call_method(counter_14, "get", ["Steel"])))) and ((not JS.seq(JS.getp(species_6, "id"), "forretress")))))
+	var _t29 = _f14
 	var _f15 = func(movePool_15 = null, moves_15 = null, abilities_15 = null, types_15 = null, counter_15 = null, species_7 = null):
 		return (not JS.truthy(JS.call_method(counter_15, "get", ["Water"])))
-	self.moveEnforcementCheckers = {"Bug": _f1, "Dark": _f2, "Electric": _f3, "Fighting": _f4, "Fire": _f5, "Flying": _f6, "Ghost": _f7, "Ground": _f8, "Ice": _f9, "Normal": _f10, "Poison": _f11, "Psychic": _f12, "Rock": _f13, "Steel": _f14, "Water": _f15}
+	self.moveEnforcementCheckers = {"Bug": _t16, "Dark": _t17, "Electric": _t18, "Fighting": _t19, "Fire": _t20, "Flying": _t21, "Ghost": _t22, "Ground": _t23, "Ice": _t24, "Normal": _t25, "Poison": _t26, "Psychic": _t27, "Rock": _t28, "Steel": _t29, "Water": _f15}
 
 func cullMovePool(types = null, moves = null, abilities = null, counter = null, movePool = null, teamDetails = null, species = null, isLead = null, preferredType = null, role = null, _unused1 = null):
 	var hasHiddenPower = false

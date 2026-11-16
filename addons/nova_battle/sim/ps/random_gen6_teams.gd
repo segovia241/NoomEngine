@@ -17,46 +17,63 @@ func _init(format = null, prng = null) -> void:
 		var _f1 = func(m = null):
 			return JS.includes(movePool, m)
 		return (((JS.some(["megahorn", "pinmissile"], _f1)) or (((not (JS.truthy(JS.call_method(counter, "get", ["Bug"])))) and (JS.includes(abilities, "Tinted Lens"))))))
+	var _t20 = _f2
 	var _f3 = func(movePool_2 = null, moves_2 = null, abilities_2 = null, types_2 = null, counter_2 = null):
 		return (not JS.truthy(JS.call_method(counter_2, "get", ["Dark"])))
+	var _t21 = _f3
 	var _f4 = func(movePool_3 = null, moves_3 = null, abilities_3 = null, types_3 = null, counter_3 = null):
 		return (not JS.truthy(JS.call_method(counter_3, "get", ["Dragon"])))
+	var _t22 = _f4
 	var _f5 = func(movePool_4 = null, moves_4 = null, abilities_4 = null, types_4 = null, counter_4 = null):
 		return (not JS.truthy(JS.call_method(counter_4, "get", ["Electric"])))
+	var _t23 = _f5
 	var _f6 = func(movePool_5 = null, moves_5 = null, abilities_5 = null, types_5 = null, counter_5 = null):
 		return (not JS.truthy(JS.call_method(counter_5, "get", ["Fairy"])))
+	var _t24 = _f6
 	var _f7 = func(movePool_6 = null, moves_6 = null, abilities_6 = null, types_6 = null, counter_6 = null):
 		return (not JS.truthy(JS.call_method(counter_6, "get", ["Fighting"])))
+	var _t25 = _f7
 	var _f8 = func(movePool_7 = null, moves_7 = null, abilities_7 = null, types_7 = null, counter_7 = null):
 		return (not JS.truthy(JS.call_method(counter_7, "get", ["Fire"])))
+	var _t26 = _f8
 	var _f9 = func(movePool_8 = null, moves_8 = null, abilities_8 = null, types_8 = null, counter_8 = null, species = null):
 		return (((((not (JS.truthy(JS.call_method(counter_8, "get", ["Flying"])))) and (not (JS.includes(["aerodactyl", "aerodactylmega", "mantine", "murkrow"], JS.getp(species, "id")))))) and (not (JS.includes(movePool_8, "hiddenpowerflying")))))
+	var _t27 = _f9
 	var _f10 = func(movePool_9 = null, moves_9 = null, abilities_9 = null, types_9 = null, counter_9 = null):
 		return (not JS.truthy(JS.call_method(counter_9, "get", ["Ghost"])))
+	var _t28 = _f10
 	var _f11 = func(movePool_10 = null, moves_10 = null, abilities_10 = null, types_10 = null, counter_10 = null, species_2 = null):
 		return (((not (JS.truthy(JS.call_method(counter_10, "get", ["Grass"])))) and ((((JS.to_num(JS.getp(JS.getp(species_2, "baseStats"), "atk")) >= 100)) or (JS.includes(movePool_10, "leafstorm"))))))
+	var _t29 = _f11
 	var _f12 = func(movePool_11 = null, moves_11 = null, abilities_11 = null, types_11 = null, counter_11 = null):
 		return (not JS.truthy(JS.call_method(counter_11, "get", ["Ground"])))
+	var _t30 = _f12
 	var _f13 = func(movePool_12 = null, moves_12 = null, abilities_12 = null, types_12 = null, counter_12 = null):
 		return (((((not (JS.truthy(JS.call_method(counter_12, "get", ["Ice"])))) or (((moves_12.has("icebeam")) and (JS.includes(movePool_12, "freezedry")))))) or (((JS.includes(abilities_12, "Refrigerate")) and (((JS.includes(movePool_12, "return")) or (JS.includes(movePool_12, "hypervoice"))))))))
+	var _t31 = _f13
 	var _f14 = func(movePool_13 = null):
 		return JS.includes(movePool_13, "boomburst")
+	var _t32 = _f14
 	var _f15 = func(movePool_14 = null, moves_13 = null, abilities_13 = null, types_13 = null, counter_13 = null):
 		return (not JS.truthy(JS.call_method(counter_13, "get", ["Poison"])))
+	var _t33 = _f15
 	var _f16 = func(movePool_15 = null, moves_14 = null, abilities_14 = null, types_14 = null, counter_14 = null):
 		return (((not (JS.truthy(JS.call_method(counter_14, "get", ["Psychic"])))) and (((((types_14.has("Fighting")) or (types_14.has("Fairy")))) or (JS.includes(movePool_15, "calmmind"))))))
+	var _t34 = _f16
 	var _f17 = func(movePool_16 = null, moves_15 = null, abilities_15 = null, types_15 = null, counter_15 = null, species_3 = null):
 		return (((not (JS.truthy(JS.call_method(counter_15, "get", ["Rock"])))) and ((JS.to_num(JS.getp(JS.getp(species_3, "baseStats"), "atk")) >= 80))))
+	var _t35 = _f17
 	var _f18 = func(movePool_17 = null, moves_16 = null, abilities_16 = null, types_16 = null, counter_16 = null, species_4 = null):
 		return (((not (JS.truthy(JS.call_method(counter_16, "get", ["Steel"])))) and ((JS.to_num(JS.getp(JS.getp(species_4, "baseStats"), "atk")) >= 100))))
+	var _t36 = _f18
 	var _f19 = func(movePool_18 = null, moves_17 = null, abilities_17 = null, types_17 = null, counter_17 = null):
 		return (not JS.truthy(JS.call_method(counter_17, "get", ["Water"])))
-	self.moveEnforcementCheckers = {"Bug": _f2, "Dark": _f3, "Dragon": _f4, "Electric": _f5, "Fairy": _f6, "Fighting": _f7, "Fire": _f8, "Flying": _f9, "Ghost": _f10, "Grass": _f11, "Ground": _f12, "Ice": _f13, "Normal": _f14, "Poison": _f15, "Psychic": _f16, "Rock": _f17, "Steel": _f18, "Water": _f19}
-	var _f20 = func(move = null):
+	self.moveEnforcementCheckers = {"Bug": _t20, "Dark": _t21, "Dragon": _t22, "Electric": _t23, "Fairy": _t24, "Fighting": _t25, "Fire": _t26, "Flying": _t27, "Ghost": _t28, "Grass": _t29, "Ground": _t30, "Ice": _t31, "Normal": _t32, "Poison": _t33, "Psychic": _t34, "Rock": _t35, "Steel": _t36, "Water": _f19}
+	var _f37 = func(move = null):
 		return (JS.getp(move, "category") == "Status")
-	var _f21 = func(move_2 = null):
+	var _f38 = func(move_2 = null):
 		return JS.getp(move_2, "id")
-	self.cachedStatusMoves = JS.map(JS.filter(self.dex.moves.all(), _f20), _f21)
+	self.cachedStatusMoves = JS.map(JS.filter(self.dex.moves.all(), _f37), _f38)
 
 func cullMovePool(types = null, moves = null, abilities = null, counter = null, movePool = null, teamDetails = null, species = null, isLead = null, preferredType = null, role = null, _unused1 = null):
 	var hasHiddenPower = false
@@ -697,8 +714,9 @@ func randomFactorySet(species = null, teamData = null, tier = null):
 		var moveSlot = JS.getp(_t9, 1)
 		_i8 += 1
 		moves.append((JS.getp(moveSlot, JS.getp(JS.getp(setData, "moveVariants"), i)) if JS.truthy(JS.getp(setData, "moveVariants")) else self.sample(moveSlot)))
+	var _t11 = (JS.getp(JS.getp(setData, "set"), "name") if JS.truthy(JS.getp(JS.getp(setData, "set"), "name")) else JS.getp(species, "baseSpecies"))
 	var _t10 = (JS.getp(JS.getp(setData, "set"), "gender") if JS.truthy(JS.getp(JS.getp(setData, "set"), "gender")) else JS.getp(species, "gender"))
-	return {"name": (JS.getp(JS.getp(setData, "set"), "name") if JS.truthy(JS.getp(JS.getp(setData, "set"), "name")) else JS.getp(species, "baseSpecies")), "species": JS.getp(JS.getp(setData, "set"), "species"), "gender": (_t10 if JS.truthy(_t10) else (("M" if self.randomChance(1, 2) else "F"))), "item": (JS.getp(JS.getp(setData, "set"), "item") if JS.truthy(JS.getp(JS.getp(setData, "set"), "item")) else ""), "ability": (JS.getp(JS.getp(setData, "set"), "ability") if JS.truthy(JS.getp(JS.getp(setData, "set"), "ability")) else JS.getp(JS.getp(species, "abilities"), "0")), "shiny": (self.randomChance(1, 1024) if (JS.type_of(JS.getp(JS.getp(setData, "set"), "shiny")) == "undefined") else JS.getp(JS.getp(setData, "set"), "shiny")), "level": (self.adjustLevel if JS.truthy(self.adjustLevel) else 100), "happiness": (255 if (JS.type_of(JS.getp(JS.getp(setData, "set"), "happiness")) == "undefined") else JS.getp(JS.getp(setData, "set"), "happiness")), "evs": (JS.getp(JS.getp(setData, "set"), "evs") if JS.truthy(JS.getp(JS.getp(setData, "set"), "evs")) else {"hp": 84, "atk": 84, "def": 84, "spa": 84, "spd": 84, "spe": 84}), "ivs": (JS.getp(JS.getp(setData, "set"), "ivs") if JS.truthy(JS.getp(JS.getp(setData, "set"), "ivs")) else {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}), "nature": (JS.getp(JS.getp(setData, "set"), "nature") if JS.truthy(JS.getp(JS.getp(setData, "set"), "nature")) else "Serious"), "moves": moves}
+	return {"name": _t11, "species": JS.getp(JS.getp(setData, "set"), "species"), "gender": (_t10 if JS.truthy(_t10) else (("M" if self.randomChance(1, 2) else "F"))), "item": (JS.getp(JS.getp(setData, "set"), "item") if JS.truthy(JS.getp(JS.getp(setData, "set"), "item")) else ""), "ability": (JS.getp(JS.getp(setData, "set"), "ability") if JS.truthy(JS.getp(JS.getp(setData, "set"), "ability")) else JS.getp(JS.getp(species, "abilities"), "0")), "shiny": (self.randomChance(1, 1024) if (JS.type_of(JS.getp(JS.getp(setData, "set"), "shiny")) == "undefined") else JS.getp(JS.getp(setData, "set"), "shiny")), "level": (self.adjustLevel if JS.truthy(self.adjustLevel) else 100), "happiness": (255 if (JS.type_of(JS.getp(JS.getp(setData, "set"), "happiness")) == "undefined") else JS.getp(JS.getp(setData, "set"), "happiness")), "evs": (JS.getp(JS.getp(setData, "set"), "evs") if JS.truthy(JS.getp(JS.getp(setData, "set"), "evs")) else {"hp": 84, "atk": 84, "def": 84, "spa": 84, "spd": 84, "spe": 84}), "ivs": (JS.getp(JS.getp(setData, "set"), "ivs") if JS.truthy(JS.getp(JS.getp(setData, "set"), "ivs")) else {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}), "nature": (JS.getp(JS.getp(setData, "set"), "nature") if JS.truthy(JS.getp(JS.getp(setData, "set"), "nature")) else "Serious"), "moves": moves}
 
 func randomFactoryTeam(side = null, depth = null):
 	if depth == null:

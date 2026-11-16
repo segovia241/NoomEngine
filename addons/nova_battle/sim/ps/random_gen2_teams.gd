@@ -13,25 +13,34 @@ func _init(format = null, prng = null) -> void:
 	self.noStab = PSRandomBattlesGen2TeamsMod.NO_STAB
 	var _f1 = func(movePool = null, moves = null, abilities = null, types = null, counter = null):
 		return (not JS.truthy(JS.call_method(counter, "get", ["Electric"])))
+	var _t11 = _f1
 	var _f2 = func(movePool_2 = null, moves_2 = null, abilities_2 = null, types_2 = null, counter_2 = null):
 		return (not JS.truthy(JS.call_method(counter_2, "get", ["Fire"])))
+	var _t12 = _f2
 	var _f3 = func(movePool_3 = null, moves_3 = null, abilities_3 = null, types_3 = null, counter_3 = null, species = null):
 		return (((not (JS.truthy(JS.call_method(counter_3, "get", ["Flying"])))) and (JS.includes(["gligar", "murkrow", "xatu"], JS.getp(species, "id")))))
+	var _t13 = _f3
 	var _f4 = func(movePool_4 = null, moves_4 = null, abilities_4 = null, types_4 = null, counter_4 = null):
 		return (not JS.truthy(JS.call_method(counter_4, "get", ["Ground"])))
+	var _t14 = _f4
 	var _f5 = func(movePool_5 = null, moves_5 = null, abilities_5 = null, types_5 = null, counter_5 = null):
 		return (not JS.truthy(JS.call_method(counter_5, "get", ["Ice"])))
+	var _t15 = _f5
 	var _f6 = func(movePool_6 = null, moves_6 = null, abilities_6 = null, types_6 = null, counter_6 = null):
 		return (not JS.truthy(JS.call_method(counter_6, "get", ["Normal"])))
+	var _t16 = _f6
 	var _f7 = func(movePool_7 = null, moves_7 = null, abilities_7 = null, types_7 = null, counter_7 = null):
 		return (not JS.truthy(JS.call_method(counter_7, "get", ["Poison"])))
+	var _t17 = _f7
 	var _f8 = func(movePool_8 = null, moves_8 = null, abilities_8 = null, types_8 = null, counter_8 = null, species_2 = null):
 		return ((not (JS.truthy(JS.call_method(counter_8, "get", ["Psychic"])))) and ((not JS.seq(JS.getp(species_2, "id"), "starmie"))))
+	var _t18 = _f8
 	var _f9 = func(movePool_9 = null, moves_9 = null, abilities_9 = null, types_9 = null, counter_9 = null, species_3 = null):
 		return ((not (JS.truthy(JS.call_method(counter_9, "get", ["Rock"])))) and ((not JS.seq(JS.getp(species_3, "id"), "magcargo"))))
+	var _t19 = _f9
 	var _f10 = func(movePool_10 = null, moves_10 = null, abilities_10 = null, types_10 = null, counter_10 = null):
 		return (not JS.truthy(JS.call_method(counter_10, "get", ["Water"])))
-	self.moveEnforcementCheckers = {"Electric": _f1, "Fire": _f2, "Flying": _f3, "Ground": _f4, "Ice": _f5, "Normal": _f6, "Poison": _f7, "Psychic": _f8, "Rock": _f9, "Water": _f10}
+	self.moveEnforcementCheckers = {"Electric": _t11, "Fire": _t12, "Flying": _t13, "Ground": _t14, "Ice": _t15, "Normal": _t16, "Poison": _t17, "Psychic": _t18, "Rock": _t19, "Water": _f10}
 
 func cullMovePool(types = null, moves = null, abilities = null, counter = null, movePool = null, teamDetails = null, species = null, isLead = null, preferredType = null, role = null, _unused1 = null):
 	if abilities == null:

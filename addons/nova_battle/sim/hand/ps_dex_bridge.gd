@@ -26,8 +26,9 @@ static func load_base_tables() -> Dictionary:
 		return _base_tables.duplicate()
 	var t: Dictionary = {"Scripts": {"gen": 9}}
 	for table in TABLE_NAMES:
-		t[TABLE_NAMES[table]] = PSLazyTable.new(_entry_loader(table), Array(BattleDex.get_all_ids(table)).map(func(x): return String(x)))
-	var species_ids: Array = Array(BattleDex.get_all_ids("species")).map(func(x): return String(x))
+		# Orden de Showdown (Object.keys de sus archivos de datos), no alfabético
+		t[TABLE_NAMES[table]] = PSLazyTable.new(_entry_loader(table), PSDexIndex.ordered_ids(TABLE_NAMES[table], Array(BattleDex.get_all_ids(table))))
+	var species_ids: Array = PSDexIndex.ordered_ids("FormatsData", Array(BattleDex.get_all_ids("species")))
 	t["FormatsData"] = PSLazyTable.new(_derived_loader("FormatsData", _formats_data_of), null, func() -> Array: return species_ids)
 	t["Learnsets"] = PSLazyTable.new(_derived_loader("Learnsets", _learnset_of), null, _derived_ids("Learnsets", _all_learnset_ids))
 	t["PokemonGoData"] = PSLazyTable.new(_derived_loader("PokemonGoData", _pokemon_go_of), null, _derived_ids("PokemonGoData", _all_pokemon_go_ids))

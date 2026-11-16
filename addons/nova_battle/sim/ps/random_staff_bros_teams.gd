@@ -94,8 +94,13 @@ func randomStaffBrosTeam(options = null):
 			return (JS.getp(x_5, "category") == "Physical")
 		if not (JS.some(JS.map(moves, _f10), _f11)):
 			JS.setp(ivs, "atk", 0)
+		var _t13 = self.sampleIfArray(JS.getp(ssbSet, "item"))
+		var _t14 = self.sampleIfArray(JS.getp(ssbSet, "ability"))
+		var _t15 = ((self.sampleNoReplace(JS.getp(ssbSet, "nature")) if (JS.getp(ssbSet, "nature") is Array) else JS.getp(ssbSet, "nature")) if JS.truthy(JS.getp(ssbSet, "nature")) else "Serious")
+		var _t16 = (self.sampleIfArray(JS.getp(ssbSet, "gender")) if JS.truthy(JS.getp(ssbSet, "gender")) else self.sample(["M", "F", "N"]))
+		var _t17 = (JS.merge([{"hp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0}, JS.getp(ssbSet, "evs")]) if JS.truthy(JS.getp(ssbSet, "evs")) else {"hp": 84, "atk": 84, "def": 84, "spa": 84, "spd": 84, "spe": 84})
 		var _t12 = (self.adjustLevel if JS.truthy(self.adjustLevel) else JS.getp(ssbSet, "level"))
-		var set_ = {"name": name_, "species": JS.getp(ssbSet, "species"), "item": self.sampleIfArray(JS.getp(ssbSet, "item")), "ability": self.sampleIfArray(JS.getp(ssbSet, "ability")), "moves": moves, "nature": ((self.sampleNoReplace(JS.getp(ssbSet, "nature")) if (JS.getp(ssbSet, "nature") is Array) else JS.getp(ssbSet, "nature")) if JS.truthy(JS.getp(ssbSet, "nature")) else "Serious"), "gender": (self.sampleIfArray(JS.getp(ssbSet, "gender")) if JS.truthy(JS.getp(ssbSet, "gender")) else self.sample(["M", "F", "N"])), "evs": (JS.merge([{"hp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0}, JS.getp(ssbSet, "evs")]) if JS.truthy(JS.getp(ssbSet, "evs")) else {"hp": 84, "atk": 84, "def": 84, "spa": 84, "spd": 84, "spe": 84}), "ivs": ivs, "level": (_t12 if JS.truthy(_t12) else 100), "happiness": (JS.getp(ssbSet, "happiness") if (JS.type_of(JS.getp(ssbSet, "happiness")) == "number") else 255), "shiny": (self.randomChance(1, JS.getp(ssbSet, "shiny")) if (JS.type_of(JS.getp(ssbSet, "shiny")) == "number") else (not not (JS.getp(ssbSet, "shiny"))))}
+		var set_ = {"name": name_, "species": JS.getp(ssbSet, "species"), "item": _t13, "ability": _t14, "moves": moves, "nature": _t15, "gender": _t16, "evs": _t17, "ivs": ivs, "level": (_t12 if JS.truthy(_t12) else 100), "happiness": (JS.getp(ssbSet, "happiness") if (JS.type_of(JS.getp(ssbSet, "happiness")) == "number") else 255), "shiny": (self.randomChance(1, JS.getp(ssbSet, "shiny")) if (JS.type_of(JS.getp(ssbSet, "shiny")) == "number") else (not not (JS.getp(ssbSet, "shiny"))))}
 		if (JS.getp(set_, "name") == "Felucia"):
 			var cmIndex = JS.index_of(JS.getp(set_, "moves"), "Calm Mind")
 			if (((cmIndex >= 0)) and (JS.includes(JS.getp(set_, "moves"), "Night Shade"))):

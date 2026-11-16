@@ -43,45 +43,58 @@ func _init(format = null, prng = null) -> void:
 		if JS.truthy(JS.getp(teamDetails, "screens")):
 			return false
 		return (((((moves.has("lightscreen")) and (JS.includes(movePool, "reflect")))) or (((moves.has("reflect")) and (JS.includes(movePool, "lightscreen"))))))
+	var _t30 = _f1
 	var _f4 = func(movePool_2 = null, moves_2 = null, abilities_2 = null, types_2 = null, counter_2 = null, species_2 = null, teamDetails_2 = null):
 		var _f2 = func(moveid = null):
 			return JS.includes(movePool_2, moveid)
 		var _f3 = func(moveid_2 = null):
 			return (not moves_2.has(moveid_2))
 		return (((((((not (not (JS.truthy(JS.call_method(counter_2, "get", ["Status"]))))) and (not (counter_2.setupType)))) and (JS.some(["morningsun", "recover", "roost", "slackoff", "softboiled"], _f2)))) and (JS.every(["healingwish", "switcheroo", "trick", "trickroom"], _f3))))
+	var _t31 = _f4
 	var _f5 = func(movePool_3 = null, moves_3 = null, abilities_3 = null, types_3 = null, counter_3 = null, species_3 = null, teamDetails_3 = null):
 		if ((JS.includes(movePool_3, "milkdrink")) or (JS.includes(movePool_3, "quiverdance"))):
 			return true
 		return ((((JS.includes(movePool_3, "stickyweb")) and (not (counter_3.setupType)))) and (not (JS.truthy(JS.getp(teamDetails_3, "stickyWeb")))))
+	var _t32 = _f5
 	var _f6 = func(movePool_4 = null, moves_4 = null, abilities_4 = null, types_4 = null, counter_4 = null):
 		return (((((((((JS.includes(movePool_4, "stealthrock")) and (not (not (JS.truthy(JS.call_method(counter_4, "get", ["Status"]))))))) and (not (counter_4.setupType)))) and (not (JS.truthy(JS.call_method(counter_4, "get", ["speedsetup"])))))) and (not (moves_4.has("substitute")))))
+	var _t33 = _f6
 	var _f8 = func(movePool_5 = null, moves_5 = null):
 		var _f7 = func(m = null):
 			return JS.includes(movePool_5, m)
 		return (((not (moves_5.has("calmmind"))) and (JS.some(["protect", "substitute", "spikyshield"], _f7))))
+	var _t34 = _f8
 	var _f9 = func(movePool_6 = null):
 		return JS.includes(movePool_6, "megahorn")
+	var _t35 = _f9
 	var _f10 = func(movePool_7 = null, moves_6 = null, abilities_5 = null, types_5 = null, counter_5 = null):
 		if not (JS.truthy(JS.call_method(counter_5, "get", ["Dark"]))):
 			return true
 		return ((moves_6.has("suckerpunch")) and (((JS.includes(movePool_7, "knockoff")) or (JS.includes(movePool_7, "wickedblow")))))
+	var _t36 = _f10
 	var _f11 = func(movePool_8 = null, moves_7 = null, abilities_6 = null, types_6 = null, counter_6 = null):
 		return (((((((not (JS.truthy(JS.call_method(counter_6, "get", ["Dragon"])))) and (not (moves_7.has("dragonascent"))))) and (not (moves_7.has("substitute"))))) and (not (((moves_7.has("rest")) and (moves_7.has("sleeptalk")))))))
+	var _t37 = _f11
 	var _f12 = func(movePool_9 = null, moves_8 = null, abilities_7 = null, types_7 = null, counter_7 = null):
 		return ((not (JS.truthy(JS.call_method(counter_7, "get", ["Electric"])))) or (JS.includes(movePool_9, "thunder")))
+	var _t38 = _f12
 	var _f14 = func(movePool_10 = null, moves_9 = null, abilities_8 = null, types_8 = null, counter_8 = null):
 		var _f13 = func(moveid_3 = null):
 			return JS.includes(movePool_10, moveid_3)
 		return (((not (JS.truthy(JS.call_method(counter_8, "get", ["Fairy"])))) and (JS.some(["dazzlinggleam", "moonblast", "fleurcannon", "playrough", "strangesteam"], _f13))))
+	var _t39 = _f14
 	var _f15 = func(movePool_11 = null, moves_10 = null, abilities_9 = null, types_9 = null, counter_9 = null):
 		return ((not (JS.truthy(JS.call_method(counter_9, "get", ["Fighting"])))) or (not (JS.truthy(JS.call_method(counter_9, "get", ["stab"])))))
+	var _t40 = _f15
 	var _f16 = func(movePool_12 = null, moves_11 = null, abilities_10 = null, types_10 = null, counter_10 = null, species_4 = null):
 		var enteiException = ((moves_11.has("extremespeed")) and (JS.seq(JS.getp(species_4, "id"), "entei")))
 		return ((not (moves_11.has("bellydrum"))) and (((not (JS.truthy(JS.call_method(counter_10, "get", ["Fire"])))) or (((not (enteiException)) and (JS.includes(movePool_12, "flareblitz")))))))
+	var _t41 = _f16
 	var _f18 = func(movePool_13 = null, moves_12 = null, abilities_11 = null, types_11 = null, counter_11 = null):
 		var _f17 = func(moveid_4 = null):
 			return JS.includes(movePool_13, moveid_4)
 		return (((((not (JS.truthy(JS.call_method(counter_11, "get", ["Flying"])))) and (not (types_11.has("Dragon"))))) and (JS.some(["airslash", "bravebird", "dualwingbeat", "oblivionwing"], _f17))))
+	var _t42 = _f18
 	var _f19 = func(movePool_14 = null, moves_13 = null, abilities_12 = null, types_12 = null, counter_12 = null):
 		if moves_13.has("nightshade"):
 			return false
@@ -90,38 +103,47 @@ func _init(format = null, prng = null) -> void:
 		if JS.includes(movePool_14, "poltergeist"):
 			return true
 		return ((JS.includes(movePool_14, "spectralthief")) and (not (JS.truthy(JS.call_method(counter_12, "get", ["Dark"])))))
+	var _t43 = _f19
 	var _f20 = func(movePool_15 = null, moves_14 = null, abilities_13 = null, types_13 = null, counter_13 = null, species_5 = null):
 		if ((JS.includes(movePool_15, "leafstorm")) or (JS.includes(movePool_15, "grassyglide"))):
 			return true
 		return ((not (JS.truthy(JS.call_method(counter_13, "get", ["Grass"])))) and ((JS.to_num(JS.getp(JS.getp(species_5, "baseStats"), "atk")) >= 100)))
+	var _t44 = _f20
 	var _f21 = func(movePool_16 = null, moves_15 = null, abilities_14 = null, types_14 = null, counter_14 = null):
 		return (not JS.truthy(JS.call_method(counter_14, "get", ["Ground"])))
+	var _t45 = _f21
 	var _f22 = func(movePool_17 = null, moves_16 = null, abilities_15 = null, types_15 = null, counter_15 = null):
 		if not (JS.truthy(JS.call_method(counter_15, "get", ["Ice"]))):
 			return true
 		if JS.includes(movePool_17, "iciclecrash"):
 			return true
 		return ((JS.includes(abilities_15, "Snow Warning")) and (JS.includes(movePool_17, "blizzard")))
+	var _t46 = _f22
 	var _f23 = func(movePool_18 = null, moves_17 = null, abilities_16 = null, types_16 = null, counter_16 = null):
 		return (((((JS.includes(abilities_16, "Guts")) and (JS.includes(movePool_18, "facade")))) or (((JS.includes(abilities_16, "Pixilate")) and (not (JS.truthy(JS.call_method(counter_16, "get", ["Normal"]))))))))
+	var _t47 = _f23
 	var _f24 = func(movePool_19 = null, moves_18 = null, abilities_17 = null, types_17 = null, counter_17 = null):
 		if JS.truthy(JS.call_method(counter_17, "get", ["Poison"])):
 			return false
 		return ((((((((types_17.has("Ground")) or (types_17.has("Psychic")))) or (types_17.has("Grass")))) or (not (not (counter_17.setupType))))) or (JS.includes(movePool_19, "gunkshot")))
+	var _t48 = _f24
 	var _f25 = func(movePool_20 = null, moves_19 = null, abilities_18 = null, types_18 = null, counter_18 = null):
 		if JS.truthy(JS.call_method(counter_18, "get", ["Psychic"])):
 			return false
 		if ((types_18.has("Ghost")) or (types_18.has("Steel"))):
 			return false
 		return ((((JS.includes(abilities_18, "Psychic Surge")) or (not (not (counter_18.setupType))))) or (JS.includes(movePool_20, "psychicfangs")))
+	var _t49 = _f25
 	var _f26 = func(movePool_21 = null, moves_20 = null, abilities_19 = null, types_19 = null, counter_19 = null, species_6 = null):
 		return ((not (JS.truthy(JS.call_method(counter_19, "get", ["Rock"])))) and ((JS.to_num(JS.getp(JS.getp(species_6, "baseStats"), "atk")) >= 80)))
+	var _t50 = _f26
 	var _f27 = func(movePool_22 = null, moves_21 = null, abilities_20 = null, types_20 = null, counter_20 = null, species_7 = null):
 		if (JS.to_num(JS.getp(JS.getp(species_7, "baseStats"), "atk")) < 95):
 			return false
 		if JS.includes(movePool_22, "meteormash"):
 			return true
 		return (not JS.truthy(JS.call_method(counter_20, "get", ["Steel"])))
+	var _t51 = _f27
 	var _f29 = func(movePool_23 = null, moves_22 = null, abilities_21 = null, types_21 = null, counter_21 = null, species_8 = null):
 		if ((not (JS.truthy(JS.call_method(counter_21, "get", ["Water"])))) and (not (moves_22.has("hypervoice")))):
 			return true
@@ -130,7 +152,7 @@ func _init(format = null, prng = null) -> void:
 		if JS.some(["hypervoice", "liquidation", "surgingstrikes"], _f28):
 			return true
 		return ((JS.includes(abilities_21, "Huge Power")) and (JS.includes(movePool_23, "aquajet")))
-	self.moveEnforcementCheckers = {"screens": _f1, "recovery": _f4, "misc": _f5, "lead": _f6, "leechseed": _f8, "Bug": _f9, "Dark": _f10, "Dragon": _f11, "Electric": _f12, "Fairy": _f14, "Fighting": _f15, "Fire": _f16, "Flying": _f18, "Ghost": _f19, "Grass": _f20, "Ground": _f21, "Ice": _f22, "Normal": _f23, "Poison": _f24, "Psychic": _f25, "Rock": _f26, "Steel": _f27, "Water": _f29}
+	self.moveEnforcementCheckers = {"screens": _t30, "recovery": _t31, "misc": _t32, "lead": _t33, "leechseed": _t34, "Bug": _t35, "Dark": _t36, "Dragon": _t37, "Electric": _t38, "Fairy": _t39, "Fighting": _t40, "Fire": _t41, "Flying": _t42, "Ghost": _t43, "Grass": _t44, "Ground": _t45, "Ice": _t46, "Normal": _t47, "Poison": _t48, "Psychic": _t49, "Rock": _t50, "Steel": _t51, "Water": _f29}
 	self.poolsCacheKey = null
 	self.cachedPool = null
 	self.cachedSpeciesPool = null

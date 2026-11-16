@@ -573,6 +573,7 @@ func chooseMove(moveText = null, targetLoc = null, event = null):
 			if autoChoose:
 				JS.throw_error(JS.error("autoChoose chose a disabled move", "Error"))
 				return null
+			var _t20 = ("Can't move: " + pokemon.name + "'s " + JS.getp(move_3, "name") + " is disabled")
 			var _f19 = func(req_2 = null):
 				var updated = self.updateDisabledRequest(pokemon, req_2)
 				var _it17 = JS.getp(req_2, "moves")
@@ -589,7 +590,7 @@ func chooseMove(moveText = null, targetLoc = null, event = null):
 							updated = true
 						break
 				return updated
-			return self.emitChoiceError(("Can't move: " + pokemon.name + "'s " + JS.getp(move_3, "name") + " is disabled"), {"pokemon": pokemon, "update": _f19})
+			return self.emitChoiceError(_t20, {"pokemon": pokemon, "update": _f19})
 	var mixandmega = (JS.getp(self.battle.format, "mod") == "mixandmega")
 	var mega = ((event == "mega"))
 	var megax = ((event == "megax"))

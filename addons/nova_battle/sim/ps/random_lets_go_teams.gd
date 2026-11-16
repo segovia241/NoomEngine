@@ -12,23 +12,31 @@ func _init(format = null, prng = null) -> void:
 	self.randomData = JS.require("data/random-battles/gen7letsgo/data.json")
 	var _f1 = func(movePool = null, moves = null, abilities = null, types = null, counter = null):
 		return (not JS.truthy(JS.call_method(counter, "get", ["Dark"])))
+	var _t10 = _f1
 	var _f2 = func(movePool_2 = null, moves_2 = null, abilities_2 = null, types_2 = null, counter_2 = null):
 		return (not JS.truthy(JS.call_method(counter_2, "get", ["Dragon"])))
+	var _t11 = _f2
 	var _f3 = func(movePool_3 = null, moves_3 = null, abilities_3 = null, types_3 = null, counter_3 = null):
 		return (not JS.truthy(JS.call_method(counter_3, "get", ["Electric"])))
+	var _t12 = _f3
 	var _f4 = func(movePool_4 = null, moves_4 = null, abilities_4 = null, types_4 = null, counter_4 = null):
 		return (((not (JS.truthy(JS.call_method(counter_4, "get", ["Fighting"])))) and (((not (not (counter_4.setupType))) or (not (JS.truthy(JS.call_method(counter_4, "get", ["Status"]))))))))
+	var _t13 = _f4
 	var _f5 = func(movePool_5 = null, moves_5 = null, abilities_5 = null, types_5 = null, counter_5 = null):
 		return (not JS.truthy(JS.call_method(counter_5, "get", ["Fire"])))
+	var _t14 = _f5
 	var _f6 = func(movePool_6 = null, moves_6 = null, abilities_6 = null, types_6 = null, counter_6 = null):
 		return ((not (types_6.has("Dark"))) and (not (JS.truthy(JS.call_method(counter_6, "get", ["Ghost"])))))
+	var _t15 = _f6
 	var _f7 = func(movePool_7 = null, moves_7 = null, abilities_7 = null, types_7 = null, counter_7 = null):
 		return (not JS.truthy(JS.call_method(counter_7, "get", ["Ground"])))
+	var _t16 = _f7
 	var _f8 = func(movePool_8 = null, moves_8 = null, abilities_8 = null, types_8 = null, counter_8 = null):
 		return (not JS.truthy(JS.call_method(counter_8, "get", ["Ice"])))
+	var _t17 = _f8
 	var _f9 = func(movePool_9 = null, moves_9 = null, abilities_9 = null, types_9 = null, counter_9 = null):
 		return ((not (JS.truthy(JS.call_method(counter_9, "get", ["Water"])))) or (not (JS.truthy(JS.call_method(counter_9, "get", ["stab"])))))
-	self.moveEnforcementCheckers = {"Dark": _f1, "Dragon": _f2, "Electric": _f3, "Fighting": _f4, "Fire": _f5, "Ghost": _f6, "Ground": _f7, "Ice": _f8, "Water": _f9}
+	self.moveEnforcementCheckers = {"Dark": _t10, "Dragon": _t11, "Electric": _t12, "Fighting": _t13, "Fire": _t14, "Ghost": _t15, "Ground": _t16, "Ice": _t17, "Water": _f9}
 
 func shouldCullMove(move = null, types = null, moves = null, abilities = null, counter = null, movePool = null, teamDetails = null, _unused1 = null, _unused2 = null):
 	var _sw1 = JS.getp(move, "id")

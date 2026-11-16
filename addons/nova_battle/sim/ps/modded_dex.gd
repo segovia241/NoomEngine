@@ -357,8 +357,9 @@ func resolvePokedexTable(englishTable = null, localizedTable = null):
 		var entry_2 = JS.getp(mergedTable, id_3)
 		var species = self.species.get_(id_3)
 		var baseEntry = JS.getp(mergedTable, JS.invoke(PSDexMod.toID, [JS.getp(species, "baseSpecies")]))
+		var _t8 = (JS.getp(entry_2, "name") if (JS.getp(entry_2, "name")) else JS.getp(species, "name"))
 		var _t7 = ((null if JS.nullish(baseEntry) else JS.getp(baseEntry, "name")) if JS.nullish((null if JS.nullish(baseEntry) else JS.getp(baseEntry, "baseSpecies"))) else (null if JS.nullish(baseEntry) else JS.getp(baseEntry, "baseSpecies")))
-		JS.setp(table, id_3, JS.merge([entry_2, {"name": (JS.getp(entry_2, "name") if (JS.getp(entry_2, "name")) else JS.getp(species, "name")), "baseSpecies": (JS.getp(species, "baseSpecies") if JS.nullish(_t7) else _t7)}]))
+		JS.setp(table, id_3, JS.merge([entry_2, {"name": _t8, "baseSpecies": (JS.getp(species, "baseSpecies") if JS.nullish(_t7) else _t7)}]))
 	return table
 
 func resolveTextTable(englishTable = null, localizedTable = null):

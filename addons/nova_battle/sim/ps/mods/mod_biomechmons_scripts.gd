@@ -36,9 +36,11 @@ static func _pokemon_getAbility_2(this_):
 	var abil = [this_.battle.dex.items.getByID(this_.ability)]
 	if not (JS.getp(abil[0], "exists")):
 		abil[0] = this_.battle.dex.moves.getByID(this_.ability)
+	var _t2 = (JS.getp(abil[0], "name") if (JS.getp(abil[0], "name")) else this_.ability)
+	var _t3 = {}
 	var _f1 = func():
 		return (JS.getp(abil[0], "name") if (JS.getp(abil[0], "name")) else JS.getp(this_, "id"))
-	return {"id": this_.ability, "name": (JS.getp(abil[0], "name") if (JS.getp(abil[0], "name")) else this_.ability), "flags": {}, "effectType": "Ability", "toString": _f1}
+	return {"id": this_.ability, "name": _t2, "flags": _t3, "effectType": "Ability", "toString": _f1}
 
 static func _pokemon_hasAbility_3(this_, ability = null):
 	if this_.ignoringAbility():
@@ -73,13 +75,16 @@ static func _pokemon_setAbility_5(this_, ability = null, source = null, sourceEf
 		isTransform = false
 	var _f1 = func(e = null):
 		return JS.getp(e, "thing")
+	var _t5 = JS.iter(JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "abilities")), "map", [_f1]))
 	var _f2 = func(e_2 = null):
 		return JS.getp(e_2, "thing")
+	var _t6 = JS.iter(JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "items")), "map", [_f2]))
 	var _f3 = func(e_3 = null):
 		return JS.getp(e_3, "thing")
+	var _t7 = JS.iter(JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "moves")), "map", [_f3]))
 	var _f4 = func(e_4 = null):
 		return JS.getp(e_4, "move")
-	var allThings = JSSet.new(JS.map(([] + JS.iter(JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "abilities")), "map", [_f1])) + JS.iter(JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "items")), "map", [_f2])) + JS.iter(JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "moves")), "map", [_f3])) + [this_.ability] + JS.iter(JS.map(this_.moveSlots, _f4)) + [this_.item]), this_.battle.toID))
+	var allThings = JSSet.new(JS.map(([] + _t5 + _t6 + _t7 + [this_.ability] + JS.iter(JS.map(this_.moveSlots, _f4)) + [this_.item]), this_.battle.toID))
 	var isBMMAbil = false
 	var isOldBMMAbil = false
 	if not (JS.truthy(this_.hp)):
@@ -92,9 +97,12 @@ static func _pokemon_setAbility_5(this_, ability = null, source = null, sourceEf
 			var abil = [this_.battle.dex.items.get_(abilString)]
 			if not (JS.getp(abil[0], "exists")):
 				abil[0] = this_.battle.dex.moves.get_(abilString)
-			var _f5 = func():
+			var _t9 = (JS.getp(abil[0], "id") if JS.truthy(JS.getp(abil[0], "id")) else abilString)
+			var _t10 = (JS.getp(abil[0], "name") if (JS.getp(abil[0], "name")) else abilString)
+			var _t11 = {}
+			var _f8 = func():
 				return (JS.getp(abil[0], "name") if (JS.getp(abil[0], "name")) else abilString)
-			ability = {"id": (JS.getp(abil[0], "id") if JS.truthy(JS.getp(abil[0], "id")) else abilString), "name": (JS.getp(abil[0], "name") if (JS.getp(abil[0], "name")) else abilString), "flags": {}, "effectType": "Ability", "toString": _f5}
+			ability = {"id": _t9, "name": _t10, "flags": _t11, "effectType": "Ability", "toString": _f8}
 	if ((JS.truthy(JS.getp(ability, "name").length())) and (not (JS.getp(this_.battle.dex.abilities.get_(ability), "exists")))):
 		isBMMAbil = true
 	if ((not (JS.truthy(sourceEffect))) and (JS.truthy(this_.battle.effect))):
@@ -109,9 +117,11 @@ static func _pokemon_setAbility_5(this_, ability = null, source = null, sourceEf
 		else:
 			if not (JS.truthy(this_.battle.runEvent("TakeItem", this_, source, JS.NULL, abil_2[0]))):
 				return false
-		var _f6 = func():
+		var _t13 = (JS.getp(abil_2[0], "name") if (JS.getp(abil_2[0], "name")) else this_.ability)
+		var _t14 = {}
+		var _f12 = func():
 			return (JS.getp(abil_2[0], "name") if (JS.getp(abil_2[0], "name")) else JS.getp(this_, "id"))
-		oldAbility = {"id": this_.ability, "name": (JS.getp(abil_2[0], "name") if (JS.getp(abil_2[0], "name")) else this_.ability), "flags": {}, "effectType": "Ability", "toString": _f6}
+		oldAbility = {"id": this_.ability, "name": _t13, "flags": _t14, "effectType": "Ability", "toString": _f12}
 		isOldBMMAbil = true
 	if allThings.has(JS.getp(ability, "id")):
 		return false
@@ -124,29 +134,29 @@ static func _pokemon_setAbility_5(this_, ability = null, source = null, sourceEf
 			return setAbilityEvent
 	this_.battle.singleEvent("End", oldAbility, this_.abilityState, this_, source)
 	if isOldBMMAbil:
-		var _f7 = func(e_5 = null):
+		var _f15 = func(e_5 = null):
 			return (JS.getp(e_5, "inSlot") == "Ability")
-		var isItem = JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "items")), "findIndex", [_f7])
+		var isItem = JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "items")), "findIndex", [_f15])
 		if (isItem >= 0):
 			this_.removeVolatile(("item:" + JS.string(JS.call_fn(this_.battle.toID, this_.battle, [JS.getp(JS.getp(JS.getp(JS.getp(this_.m, "scrambled"), "items"), isItem), "thing")]))))
 			JS.call_method(JS.getp(JS.getp(this_.m, "scrambled"), "items"), "splice", [isItem, 1])
 		else:
-			var _f8 = func(e_7 = null):
+			var _f16 = func(e_7 = null):
 				return (JS.getp(e_7, "inSlot") == "Ability")
-			if (JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "moves")), "findIndex", [_f8]) >= 0):
-				var _f9 = func(e_8 = null):
+			if (JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "moves")), "findIndex", [_f16]) >= 0):
+				var _f17 = func(e_8 = null):
 					return (JS.getp(e_8, "inSlot") == "Ability")
-				var isMove = JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "moves")), "findIndex", [_f9])
+				var isMove = JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "moves")), "findIndex", [_f17])
 				if not (isTransform):
-					var _f10 = func(m = null):
+					var _f18 = func(m = null):
 						return JS.seq(JS.call_fn(this_.battle.toID, this_.battle, [JS.getp(JS.getp(JS.getp(JS.getp(this_.m, "scrambled"), "moves"), isMove), "thing")]), JS.getp(m, "id"))
-					var indexOfMove = JS.find_index(this_.baseMoveSlots, _f10)
+					var indexOfMove = JS.find_index(this_.baseMoveSlots, _f18)
 					if (indexOfMove >= 0):
 						JS.splice(this_.baseMoveSlots, indexOfMove, 1, [])
 					if (not JS.seq(JS.getp(oldAbility, "id"), "mimic")):
-						var _f11 = func(m_2 = null):
+						var _f19 = func(m_2 = null):
 							return JS.seq(JS.call_fn(this_.battle.toID, this_.battle, [JS.getp(JS.getp(JS.getp(JS.getp(this_.m, "scrambled"), "moves"), isMove), "thing")]), JS.getp(m_2, "id"))
-						indexOfMove = JS.find_index(this_.moveSlots, _f11)
+						indexOfMove = JS.find_index(this_.moveSlots, _f19)
 					if (indexOfMove >= 0):
 						JS.splice(this_.moveSlots, indexOfMove, 1, [])
 				JS.call_method(JS.getp(JS.getp(this_.m, "scrambled"), "moves"), "splice", [isMove, 1])
@@ -186,9 +196,10 @@ static func _pokemon_getItem_6(this_):
 	var bmmItem = [this_.battle.dex.abilities.getByID(this_.item)]
 	if not (JS.getp(bmmItem[0], "exists")):
 		bmmItem[0] = this_.battle.dex.moves.getByID(this_.item)
+	var _t2 = (JS.getp(bmmItem[0], "name") if (JS.getp(bmmItem[0], "name")) else this_.name)
 	var _f1 = func():
 		return (JS.getp(bmmItem[0], "name") if (JS.getp(bmmItem[0], "name")) else JS.getp(this_, "id"))
-	return {"id": this_.item, "name": (JS.getp(bmmItem[0], "name") if (JS.getp(bmmItem[0], "name")) else this_.name), "effectType": "Item", "toString": _f1}
+	return {"id": this_.item, "name": _t2, "effectType": "Item", "toString": _f1}
 
 static func _pokemon_hasItem_7(this_, item = null):
 	if this_.ignoringItem():
@@ -258,13 +269,16 @@ static func _pokemon_takeItem_8(this_, source = null):
 static func _pokemon_setItem_9(this_, item = null, source = null, effect = null):
 	var _f1 = func(e = null):
 		return JS.getp(e, "thing")
+	var _t5 = JS.iter(JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "abilities")), "map", [_f1]))
 	var _f2 = func(e_2 = null):
 		return JS.getp(e_2, "thing")
+	var _t6 = JS.iter(JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "items")), "map", [_f2]))
 	var _f3 = func(e_3 = null):
 		return JS.getp(e_3, "thing")
+	var _t7 = JS.iter(JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "moves")), "map", [_f3]))
 	var _f4 = func(e_4 = null):
 		return JS.getp(e_4, "move")
-	var allThings = JSSet.new(JS.map(([] + JS.iter(JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "abilities")), "map", [_f1])) + JS.iter(JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "items")), "map", [_f2])) + JS.iter(JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "moves")), "map", [_f3])) + [this_.ability] + JS.iter(JS.map(this_.moveSlots, _f4)) + [this_.item]), this_.battle.toID))
+	var allThings = JSSet.new(JS.map(([] + _t5 + _t6 + _t7 + [this_.ability] + JS.iter(JS.map(this_.moveSlots, _f4)) + [this_.item]), this_.battle.toID))
 	var isBMMItem = false
 	var isOldBMMItem = false
 	if ((not (JS.truthy(this_.hp))) or (not (this_.isActive))):
@@ -280,9 +294,11 @@ static func _pokemon_setItem_9(this_, item = null, source = null, effect = null)
 			else:
 				if JS.truthy(JS.getp(JS.getp((newData[0]), "flags"), "failskillswap")):
 					return false
-			var _f5 = func():
+			var _t9 = (JS.getp(newData[0], "id") if JS.truthy(JS.getp(newData[0], "id")) else itemString)
+			var _t10 = (JS.getp(newData[0], "name") if (JS.getp(newData[0], "name")) else itemString)
+			var _f8 = func():
 				return (JS.getp(newData[0], "name") if (JS.getp(newData[0], "name")) else itemString)
-			item = {"id": (JS.getp(newData[0], "id") if JS.truthy(JS.getp(newData[0], "id")) else itemString), "name": (JS.getp(newData[0], "name") if (JS.getp(newData[0], "name")) else itemString), "effectType": "Item", "toString": _f5}
+			item = {"id": _t9, "name": _t10, "effectType": "Item", "toString": _f8}
 	if ((JS.truthy(JS.getp(item, "name").length())) and (not (JS.getp(this_.battle.dex.items.get_(item), "exists")))):
 		isBMMItem = true
 	if allThings.has(JS.getp(item, "id")):
@@ -290,8 +306,8 @@ static func _pokemon_setItem_9(this_, item = null, source = null, effect = null)
 	var effectid = (JS.getp(this_.battle.effect, "id") if JS.truthy(this_.battle.effect) else "")
 	if PSPokemonMod.RESTORATIVE_BERRIES.has("leppaberry"):
 		var inflicted = JS.includes(["trick", "switcheroo"], effectid)
-		var _t6 = (source if (inflicted) else inflicted)
-		var external = ((not source.isAlly(this_)) if (_t6) else _t6)
+		var _t11 = (source if (inflicted) else inflicted)
+		var external = ((not source.isAlly(this_)) if (_t11) else _t11)
 		this_.pendingStaleness = ("external" if external else "internal")
 	else:
 		this_.pendingStaleness = null
@@ -304,28 +320,28 @@ static func _pokemon_setItem_9(this_, item = null, source = null, effect = null)
 	if JS.getp(oldItem, "exists"):
 		this_.battle.singleEvent("End", oldItem, oldItemState, this_)
 	if isOldBMMItem:
-		var _f7 = func(e_5 = null):
+		var _f12 = func(e_5 = null):
 			return (JS.getp(e_5, "inSlot") == "Item")
-		var isAbil = JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "abilities")), "findIndex", [_f7])
+		var isAbil = JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "abilities")), "findIndex", [_f12])
 		if (isAbil >= 0):
 			this_.removeVolatile(("ability:" + JS.string(JS.call_fn(this_.battle.toID, this_.battle, [JS.getp(JS.getp(JS.getp(JS.getp(this_.m, "scrambled"), "items"), isAbil), "thing")]))))
 			JS.call_method(JS.getp(JS.getp(this_.m, "scrambled"), "abilities"), "splice", [isAbil, 1])
 		else:
-			var _f8 = func(e_7 = null):
+			var _f13 = func(e_7 = null):
 				return (JS.getp(e_7, "inSlot") == "Item")
-			if (JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "moves")), "findIndex", [_f8]) >= 0):
-				var _f9 = func(e_8 = null):
+			if (JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "moves")), "findIndex", [_f13]) >= 0):
+				var _f14 = func(e_8 = null):
 					return (JS.getp(e_8, "inSlot") == "Item")
-				var isMove = JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "moves")), "findIndex", [_f9])
-				var _f10 = func(m = null):
+				var isMove = JS.call_method((JS.getp(JS.getp(this_.m, "scrambled"), "moves")), "findIndex", [_f14])
+				var _f15 = func(m = null):
 					return JS.seq(JS.call_fn(this_.battle.toID, this_.battle, [JS.getp(JS.getp(JS.getp(JS.getp(this_.m, "scrambled"), "moves"), isMove), "thing")]), JS.getp(m, "id"))
-				var indexOfMove = JS.find_index(this_.baseMoveSlots, _f10)
+				var indexOfMove = JS.find_index(this_.baseMoveSlots, _f15)
 				if (indexOfMove >= 0):
 					JS.splice(this_.baseMoveSlots, indexOfMove, 1, [])
 				if (not JS.seq(JS.getp(oldItem, "id"), "mimic")):
-					var _f11 = func(m_2 = null):
+					var _f16 = func(m_2 = null):
 						return JS.seq(JS.call_fn(this_.battle.toID, this_.battle, [JS.getp(JS.getp(JS.getp(JS.getp(this_.m, "scrambled"), "moves"), isMove), "thing")]), JS.getp(m_2, "id"))
-					indexOfMove = JS.find_index(this_.moveSlots, _f11)
+					indexOfMove = JS.find_index(this_.moveSlots, _f16)
 				if (indexOfMove >= 0):
 					JS.splice(this_.moveSlots, indexOfMove, 1, [])
 				JS.call_method(JS.getp(JS.getp(this_.m, "scrambled"), "moves"), "splice", [isMove, 1])

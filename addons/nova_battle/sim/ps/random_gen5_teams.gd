@@ -14,42 +14,57 @@ func _init(format = null, prng = null) -> void:
 	self.priorityPokemon = PSRandomBattlesGen5TeamsMod.PRIORITY_POKEMON
 	var _f1 = func(movePool = null, moves = null, abilities = null, types = null, counter = null):
 		return (((not (JS.truthy(JS.call_method(counter, "get", ["Bug"])))) and (((JS.includes(movePool, "megahorn")) or (JS.includes(abilities, "Tinted Lens"))))))
+	var _t17 = _f1
 	var _f2 = func(movePool_2 = null, moves_2 = null, abilities_2 = null, types_2 = null, counter_2 = null):
 		return (not JS.truthy(JS.call_method(counter_2, "get", ["Dark"])))
+	var _t18 = _f2
 	var _f3 = func(movePool_3 = null, moves_3 = null, abilities_3 = null, types_3 = null, counter_3 = null):
 		return (not JS.truthy(JS.call_method(counter_3, "get", ["Dragon"])))
+	var _t19 = _f3
 	var _f4 = func(movePool_4 = null, moves_4 = null, abilities_4 = null, types_4 = null, counter_4 = null):
 		return (not JS.truthy(JS.call_method(counter_4, "get", ["Electric"])))
+	var _t20 = _f4
 	var _f5 = func(movePool_5 = null, moves_5 = null, abilities_5 = null, types_5 = null, counter_5 = null):
 		return (not JS.truthy(JS.call_method(counter_5, "get", ["Fighting"])))
+	var _t21 = _f5
 	var _f6 = func(movePool_6 = null, moves_6 = null, abilities_6 = null, types_6 = null, counter_6 = null):
 		return (not JS.truthy(JS.call_method(counter_6, "get", ["Fire"])))
+	var _t22 = _f6
 	var _f7 = func(movePool_7 = null, moves_7 = null, abilities_7 = null, types_7 = null, counter_7 = null, species = null):
 		return (((((not (JS.truthy(JS.call_method(counter_7, "get", ["Flying"])))) and (not (JS.includes(["aerodactyl", "mandibuzz", "mantine", "murkrow"], JS.getp(species, "id")))))) and (not (JS.includes(movePool_7, "hiddenpowerflying")))))
+	var _t23 = _f7
 	var _f8 = func(movePool_8 = null, moves_8 = null, abilities_8 = null, types_8 = null, counter_8 = null):
 		return (not JS.truthy(JS.call_method(counter_8, "get", ["Ghost"])))
+	var _t24 = _f8
 	var _f9 = func(movePool_9 = null, moves_9 = null, abilities_9 = null, types_9 = null, counter_9 = null, species_2 = null):
 		return (((not (JS.truthy(JS.call_method(counter_9, "get", ["Grass"])))) and ((((JS.to_num(JS.getp(JS.getp(species_2, "baseStats"), "atk")) >= 100)) or (JS.includes(movePool_9, "leafstorm"))))))
+	var _t25 = _f9
 	var _f10 = func(movePool_10 = null, moves_10 = null, abilities_10 = null, types_10 = null, counter_10 = null):
 		return (not JS.truthy(JS.call_method(counter_10, "get", ["Ground"])))
+	var _t26 = _f10
 	var _f11 = func(movePool_11 = null, moves_11 = null, abilities_11 = null, types_11 = null, counter_11 = null):
 		return (not JS.truthy(JS.call_method(counter_11, "get", ["Ice"])))
+	var _t27 = _f11
 	var _f12 = func(movePool_12 = null, moves_12 = null, abilities_12 = null, types_12 = null, counter_12 = null):
 		return (((not (JS.truthy(JS.call_method(counter_12, "get", ["Poison"])))) and (((types_12.has("Grass")) or (types_12.has("Ground"))))))
+	var _t28 = _f12
 	var _f13 = func(movePool_13 = null, moves_13 = null, abilities_13 = null, types_13 = null, counter_13 = null):
 		return (((not (JS.truthy(JS.call_method(counter_13, "get", ["Psychic"])))) and (((types_13.has("Fighting")) or (JS.includes(movePool_13, "calmmind"))))))
+	var _t29 = _f13
 	var _f14 = func(movePool_14 = null, moves_14 = null, abilities_14 = null, types_14 = null, counter_14 = null, species_3 = null):
 		return (((not (JS.truthy(JS.call_method(counter_14, "get", ["Rock"])))) and ((JS.to_num(JS.getp(JS.getp(species_3, "baseStats"), "atk")) >= 80))))
+	var _t30 = _f14
 	var _f15 = func(movePool_15 = null, moves_15 = null, abilities_15 = null, types_15 = null, counter_15 = null, species_4 = null):
 		return (((not (JS.truthy(JS.call_method(counter_15, "get", ["Steel"])))) and (JS.includes(["aggron", "metagross"], JS.getp(species_4, "id")))))
+	var _t31 = _f15
 	var _f16 = func(movePool_16 = null, moves_16 = null, abilities_16 = null, types_16 = null, counter_16 = null):
 		return (not JS.truthy(JS.call_method(counter_16, "get", ["Water"])))
-	self.moveEnforcementCheckers = {"Bug": _f1, "Dark": _f2, "Dragon": _f3, "Electric": _f4, "Fighting": _f5, "Fire": _f6, "Flying": _f7, "Ghost": _f8, "Grass": _f9, "Ground": _f10, "Ice": _f11, "Poison": _f12, "Psychic": _f13, "Rock": _f14, "Steel": _f15, "Water": _f16}
-	var _f17 = func(move = null):
+	self.moveEnforcementCheckers = {"Bug": _t17, "Dark": _t18, "Dragon": _t19, "Electric": _t20, "Fighting": _t21, "Fire": _t22, "Flying": _t23, "Ghost": _t24, "Grass": _t25, "Ground": _t26, "Ice": _t27, "Poison": _t28, "Psychic": _t29, "Rock": _t30, "Steel": _t31, "Water": _f16}
+	var _f32 = func(move = null):
 		return (((JS.getp(move, "category") == "Status")) and ((not JS.seq(JS.getp(move, "id"), "naturepower"))))
-	var _f18 = func(move_2 = null):
+	var _f33 = func(move_2 = null):
 		return JS.getp(move_2, "id")
-	self.cachedStatusMoves = JS.map(JS.filter(self.dex.moves.all(), _f17), _f18)
+	self.cachedStatusMoves = JS.map(JS.filter(self.dex.moves.all(), _f32), _f33)
 
 func cullMovePool(types = null, moves = null, abilities = null, counter = null, movePool = null, teamDetails = null, species = null, isLead = null, preferredType = null, role = null, _unused1 = null):
 	var hasHiddenPower = false

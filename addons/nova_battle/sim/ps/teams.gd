@@ -124,12 +124,17 @@ func unpack(buf = null):
 		if (not JS.seq(j, i)):
 			var evs = JS.split(JS.substring(buf, i, j), ",", 6)
 			var _t5 = JS.to_num(JS.getp(evs, 0))
+			var _t11 = (_t5 if JS.truthy(_t5) else 0)
 			var _t6 = JS.to_num(JS.getp(evs, 1))
+			var _t12 = (_t6 if JS.truthy(_t6) else 0)
 			var _t7 = JS.to_num(JS.getp(evs, 2))
+			var _t13 = (_t7 if JS.truthy(_t7) else 0)
 			var _t8 = JS.to_num(JS.getp(evs, 3))
+			var _t14 = (_t8 if JS.truthy(_t8) else 0)
 			var _t9 = JS.to_num(JS.getp(evs, 4))
+			var _t15 = (_t9 if JS.truthy(_t9) else 0)
 			var _t10 = JS.to_num(JS.getp(evs, 5))
-			JS.setp(set_, "evs", {"hp": (_t5 if JS.truthy(_t5) else 0), "atk": (_t6 if JS.truthy(_t6) else 0), "def": (_t7 if JS.truthy(_t7) else 0), "spa": (_t8 if JS.truthy(_t8) else 0), "spd": (_t9 if JS.truthy(_t9) else 0), "spe": (_t10 if JS.truthy(_t10) else 0)})
+			JS.setp(set_, "evs", {"hp": _t11, "atk": _t12, "def": _t13, "spa": _t14, "spd": _t15, "spe": (_t10 if JS.truthy(_t10) else 0)})
 		i = (j + 1)
 		j = JS.str_index_of(buf, "|", i)
 		if (j < 0):
@@ -142,43 +147,48 @@ func unpack(buf = null):
 			return JS.NULL
 		if (not JS.seq(j, i)):
 			var ivs = JS.split(JS.substring(buf, i, j), ",", 6)
-			var _t12 = null
+			var _t17 = null
 			if (JS.getp(ivs, 0) == ""):
-				_t12 = 31
+				_t17 = 31
 			else:
-				var _t11 = JS.to_num(JS.getp(ivs, 0))
-				_t12 = (_t11 if JS.truthy(_t11) else 0)
-			var _t14 = null
+				var _t16 = JS.to_num(JS.getp(ivs, 0))
+				_t17 = (_t16 if JS.truthy(_t16) else 0)
+			var _t28 = _t17
+			var _t19 = null
 			if (JS.getp(ivs, 1) == ""):
-				_t14 = 31
+				_t19 = 31
 			else:
-				var _t13 = JS.to_num(JS.getp(ivs, 1))
-				_t14 = (_t13 if JS.truthy(_t13) else 0)
-			var _t16 = null
+				var _t18 = JS.to_num(JS.getp(ivs, 1))
+				_t19 = (_t18 if JS.truthy(_t18) else 0)
+			var _t29 = _t19
+			var _t21 = null
 			if (JS.getp(ivs, 2) == ""):
-				_t16 = 31
+				_t21 = 31
 			else:
-				var _t15 = JS.to_num(JS.getp(ivs, 2))
-				_t16 = (_t15 if JS.truthy(_t15) else 0)
-			var _t18 = null
+				var _t20 = JS.to_num(JS.getp(ivs, 2))
+				_t21 = (_t20 if JS.truthy(_t20) else 0)
+			var _t30 = _t21
+			var _t23 = null
 			if (JS.getp(ivs, 3) == ""):
-				_t18 = 31
+				_t23 = 31
 			else:
-				var _t17 = JS.to_num(JS.getp(ivs, 3))
-				_t18 = (_t17 if JS.truthy(_t17) else 0)
-			var _t20 = null
+				var _t22 = JS.to_num(JS.getp(ivs, 3))
+				_t23 = (_t22 if JS.truthy(_t22) else 0)
+			var _t31 = _t23
+			var _t25 = null
 			if (JS.getp(ivs, 4) == ""):
-				_t20 = 31
+				_t25 = 31
 			else:
-				var _t19 = JS.to_num(JS.getp(ivs, 4))
-				_t20 = (_t19 if JS.truthy(_t19) else 0)
-			var _t22 = null
+				var _t24 = JS.to_num(JS.getp(ivs, 4))
+				_t25 = (_t24 if JS.truthy(_t24) else 0)
+			var _t32 = _t25
+			var _t27 = null
 			if (JS.getp(ivs, 5) == ""):
-				_t22 = 31
+				_t27 = 31
 			else:
-				var _t21 = JS.to_num(JS.getp(ivs, 5))
-				_t22 = (_t21 if JS.truthy(_t21) else 0)
-			JS.setp(set_, "ivs", {"hp": _t12, "atk": _t14, "def": _t16, "spa": _t18, "spd": _t20, "spe": _t22})
+				var _t26 = JS.to_num(JS.getp(ivs, 5))
+				_t27 = (_t26 if JS.truthy(_t26) else 0)
+			JS.setp(set_, "ivs", {"hp": _t28, "atk": _t29, "def": _t30, "spa": _t31, "spd": _t32, "spe": _t27})
 		i = (j + 1)
 		j = JS.str_index_of(buf, "|", i)
 		if (j < 0):

@@ -914,6 +914,9 @@ func getMoveRequestData():
 func getSwitchRequestData(forAlly = null):
 	if _dyn.has("getSwitchRequestData"):
 		return JS.call_fn(_dyn["getSwitchRequestData"], self, [forAlly])
+	var _t2 = JS.getp(JS.call_fn(self.getHealth, self, []), "secret")
+	var _t3 = (JS.to_num(self.position) < self.side.active.size())
+	var _t4 = {"atk": JS.getp(self.baseStoredStats, "atk"), "def": JS.getp(self.baseStoredStats, "def"), "spa": JS.getp(self.baseStoredStats, "spa"), "spd": JS.getp(self.baseStoredStats, "spd"), "spe": JS.getp(self.baseStoredStats, "spe")}
 	var _f1 = func(move = null):
 		if (move == "hiddenpower"):
 			return (move + JS.string(JS.invoke(PSDexMod.toID, [self.hpType])) + JS.string(("" if (JS.to_num(self.battle.gen) < 6) else self.hpPower)))
@@ -921,7 +924,7 @@ func getSwitchRequestData(forAlly = null):
 			var basePowerCallback = JS.getp(self.battle.dex.moves.get_(move), "basePowerCallback")
 			return (move + JS.string(JS.invoke(basePowerCallback, [self])))
 		return move
-	var entry = {"ident": self.fullname, "details": self.details, "condition": JS.getp(JS.call_fn(self.getHealth, self, []), "secret"), "active": (JS.to_num(self.position) < self.side.active.size()), "stats": {"atk": JS.getp(self.baseStoredStats, "atk"), "def": JS.getp(self.baseStoredStats, "def"), "spa": JS.getp(self.baseStoredStats, "spa"), "spd": JS.getp(self.baseStoredStats, "spd"), "spe": JS.getp(self.baseStoredStats, "spe")}, "moves": JS.map(JS.getp(self, ("baseMoves" if forAlly else "moves")), _f1), "baseAbility": self.baseAbility, "item": self.item, "pokeball": self.pokeball}
+	var entry = {"ident": self.fullname, "details": self.details, "condition": _t2, "active": _t3, "stats": _t4, "moves": JS.map(JS.getp(self, ("baseMoves" if forAlly else "moves")), _f1), "baseAbility": self.baseAbility, "item": self.item, "pokeball": self.pokeball}
 	if (JS.to_num(self.battle.gen) > 6):
 		JS.setp(entry, "ability", self.ability)
 	if (JS.to_num(self.battle.gen) >= 9):
