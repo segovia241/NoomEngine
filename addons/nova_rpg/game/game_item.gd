@@ -39,7 +39,7 @@ const POCKET_KEY := 8
 ## Precio de venta (-1 = la mitad del precio).
 @export var sell_price := -1
 @export_multiline var description := ""
-## Icono (vacío de momento; la mochila deja el hueco).
+## Icono. Si está vacío se usa res://graphics/items/<id>.png (lo que deja el importador de Nova).
 @export var icon: Texture2D
 
 @export_group("Usos")
@@ -143,3 +143,14 @@ func can_use_in_battle() -> bool:
 ## Nombre en singular o plural.
 func display_name(quantity: int = 1) -> String:
 	return name_plural if quantity != 1 and not name_plural.is_empty() else name
+
+
+const ICONS_DIR := "res://graphics/items"
+
+
+## El icono del objeto: el del recurso o, si no tiene, res://graphics/items/<id>.png.
+func get_icon() -> Texture2D:
+	if icon != null:
+		return icon
+	var p := ICONS_DIR.path_join(String(id) + ".png")
+	return load(p) if ResourceLoader.exists(p) else null

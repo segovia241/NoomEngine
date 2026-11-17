@@ -790,19 +790,29 @@ static func sprite_id(species: String) -> String:
 
 
 ## res://graphics/pokemon/front/<id>.png o back/<id>.png; sin forma, prueba la especie base.
-static func species_texture(species: String, back: bool) -> Texture2D:
+## Variantes: <id>_female_shiny.png, <id>_female.png, <id>_shiny.png y <id>.png (la más cercana).
+static func species_texture(species: String, back: bool, shiny := false, female := false) -> Texture2D:
 	var dir := SPRITES_DIR.path_join("back" if back else "front")
 	var ids := [sprite_id(species)]
 	if species.contains("-"):
 		ids.append(sprite_id(species.get_slice("-", 0)))
+	var suffixes: Array = []
+	if female:
+		suffixes.append("_female_shiny" if shiny else "_female")
+		if shiny:
+			suffixes.append("_female")
+	if shiny:
+		suffixes.append("_shiny")
+	suffixes.append("")
 	for id in ids:
-		var path: String = dir.path_join(id + ".png")
-		if ResourceLoader.exists(path):
-			return load(path) as Texture2D
+		for suf in suffixes:
+			var path: String = dir.path_join(id + suf + ".png")
+			if ResourceLoader.exists(path):
+				return load(path) as Texture2D
 	return null
 
 
-## Grito de una especie: res://audio/cries/<id>.ogg (o <id>_faint.ogg al debilitarse, si existe).
+## Grito de una especie: res://audio/cries/<id>.ogg, .wav o .mp3 (o <id>_faint al debilitarse, si existe).
 ## Sin forma, prueba la especie base. null si no hay.
 static func species_cry(species: String, fainting: bool = false) -> AudioStream:
 	var ids := [sprite_id(species)]
@@ -810,9 +820,10 @@ static func species_cry(species: String, fainting: bool = false) -> AudioStream:
 		ids.append(sprite_id(species.get_slice("-", 0)))
 	for id in ids:
 		for suffix in (["_faint", ""] if fainting else [""]):
-			var path: String = CRIES_DIR.path_join(id + suffix + ".ogg")
-			if ResourceLoader.exists(path):
-				return load(path) as AudioStream
+			for ext in [".ogg", ".wav", ".mp3"]:
+				var path: String = CRIES_DIR.path_join(id + suffix + ext)
+				if ResourceLoader.exists(path):
+					return load(path) as AudioStream
 	return null
 
 

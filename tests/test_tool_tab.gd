@@ -29,6 +29,10 @@ func _ready() -> void:
 	await get_tree().process_frame
 	var tscenes: int = titles.find("Escenas")
 	check(tool.current_tool_index == tscenes and tool.tool_instances[tscenes] is SceneRunnerTool, "la pestaña Escenas abre su herramienta")
+	tool.tab_bar_manager_tool.current_tab = tabs.find("Recursos")
+	await get_tree().process_frame
+	var tassets: int = titles.find("Recursos")
+	check(tabs.has("Recursos") and tool.current_tool_index == tassets and tool.tool_instances[tassets] is AssetImportTool, "la pestaña Recursos abre el importador")
 
 	# Con un proyecto: lista las escenas de la plantilla y ejecuta una (importando antes).
 	var base := OS.get_temp_dir().path_join("nova_tabs_%d" % Time.get_ticks_usec())

@@ -306,7 +306,7 @@ func _in_items() -> bool:
 func _row_info(it: GameItem, qty: int, selected: bool) -> Dictionary:
 	if it == null:
 		return {"text": "???", "quantity": qty, "selected": selected}
-	var info := {"text": it.name, "icon": it.icon, "selected": selected, "enabled": _enabled(it),
+	var info := {"text": it.name, "icon": it.get_icon(), "selected": selected, "enabled": _enabled(it),
 		"favorite": data.bag.is_favorite(it.id), "registered": data.bag.is_registered(it.id),
 		"quantity": -1 if not it.consumable or it.is_key_item() else qty}
 	if it.is_machine() and it.move != &"":
@@ -324,7 +324,7 @@ func _refresh_description() -> void:
 		return
 	var it := _current()
 	%ItemName.text = it.name if it else ""
-	%ItemIcon.texture = it.icon if it else null
+	%ItemIcon.texture = it.get_icon() if it else null
 	%PocketTag.text = _pocket_name(pocket).to_upper()
 	%PocketTag.visible = it != null
 	var desc := it.description if it else ""

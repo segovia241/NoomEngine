@@ -51,7 +51,30 @@ static func texture(species: String, back: bool, shiny := false, female := false
 	var p := animated_path(species, back, shiny, female)
 	if not p.is_empty():
 		return load(p)
-	return BattleStageView.species_texture(species, back)
+	return BattleStageView.species_texture(species, back, shiny, female)
+
+
+## Icono de menú de la especie (res://graphics/pokemon/icons/<id>.png: 2 fotogramas cuadrados en
+## fila, como los de Essentials), con sus variantes _female, _shiny y _female_shiny. null si no hay.
+const ICONS_DIR := "res://graphics/pokemon/icons"
+
+
+static func icon(species: String, shiny := false, female := false) -> Texture2D:
+	var ids := [BattleStageView.sprite_id(species)]
+	if species.contains("-"):
+		ids.append(BattleStageView.sprite_id(species.get_slice("-", 0)))
+	var suffixes: Array = []
+	if female:
+		suffixes.append("_female_shiny" if shiny else "_female")
+	if shiny:
+		suffixes.append("_shiny")
+	suffixes.append("")
+	for id in ids:
+		for suf in suffixes:
+			var p: String = ICONS_DIR.path_join(id + suf + ".png")
+			if ResourceLoader.exists(p):
+				return load(p)
+	return null
 
 
 static func is_animated(tex: Texture2D) -> bool:
