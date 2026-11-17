@@ -29,6 +29,10 @@ var escape_coords := Vector2i.ZERO
 var flags := {}
 ## Pokédex del jugador: especies vistas y capturadas (PokedexState).
 var pokedex := PokedexState.new()
+## NPC que acompaña al jugador (FieldFollowWk de B2W2; vacío = nadie). Lo gestiona RpgFollowers:
+## {"persistent", "graphics" (ruta del RpgObjectGraphics), "name", "message", "trainer",
+##  "scene" y "node" (de dónde salió)}.
+var npc_follower := {}
 
 
 static func new_game() -> PlayerData:
@@ -81,7 +85,7 @@ func to_dict() -> Dictionary:
 		"party": party.map(func(p: PartyPokemon) -> Dictionary: return p.to_dict()),
 		"repel_steps": repel_steps, "repel_item": String(repel_item),
 		"escape_scene": escape_scene, "escape_coords": [escape_coords.x, escape_coords.y], "flags": flags,
-		"pokedex": pokedex.to_dict()}
+		"pokedex": pokedex.to_dict(), "npc_follower": npc_follower}
 
 
 static func from_dict(d: Dictionary) -> PlayerData:
@@ -98,6 +102,7 @@ static func from_dict(d: Dictionary) -> PlayerData:
 	pd.escape_coords = Vector2i(int(ec[0]), int(ec[1]))
 	pd.flags = d.get("flags", {})
 	pd.pokedex = PokedexState.from_dict(d.get("pokedex", {}))
+	pd.npc_follower = d.get("npc_follower", {})
 	for p in pd.party:   # partidas guardadas antes de la Pokédex
 		pd.pokedex.register_pokemon(p)
 	return pd

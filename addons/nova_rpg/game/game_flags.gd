@@ -10,8 +10,14 @@ extends RefCounted
 ##   GameFlags.set_flag("battle_evolution", true)
 ##
 ## Flags propios del juego: GameFlags.define("mi_flag", "nova_rpg/flags/mi_flag", false, "Texto").
+##
+## También hay valores enteros (por defecto int, con mínimo y máximo), p. ej. cuántos Pokémon
+## del equipo te siguen por el mapa:
+##   var n := GameFlags.value("followers")       # 0..6
+##   GameFlags.set_value("followers", 2)
+##   GameFlags.define_int("mi_valor", "nova_rpg/flags/mi_valor", 3, "Texto", 0, 10)
 
-## nombre -> [propiedad del proyecto, valor por defecto, descripción]
+## nombre -> [propiedad del proyecto, valor por defecto, descripción(, mínimo, máximo si es entero)]
 static var defs := {
 	"exp_gain": ["nova_rpg/battle/exp_gain", true, "Experiencia al derrotar Pokémon"],
 	"exp_share": ["nova_rpg/battle/exp_share", true, "Repartir Experiencia (el resto del equipo gana el 50 %)"],
@@ -19,6 +25,7 @@ static var defs := {
 		"Evolución por nivel en mitad del combate (si no, al terminar)"],
 	"evolution_cancel": ["nova_rpg/evolution/can_cancel", true, "Poder cancelar una evolución por nivel con B"],
 	"battle_camera": ["nova_battle/camera/enabled", true, "Cámara dinámica de combate"],
+	"followers": ["nova_rpg/overworld/followers", 1, "Pokémon del equipo que te siguen por el mapa", 0, 6],
 }
 
 const PREFIX := "setting:"
@@ -26,6 +33,52 @@ const PREFIX := "setting:"
 
 static func define(name: String, setting: String, default_value: bool, label: String) -> void:
 	defs[name] = [setting, default_value, label]
+
+
+static func define_int(name: String, setting: String, default_value: int, label: String, min_value: int,
+		max_value: int) -> void:
+	defs[name] = [setting, default_value, label, min_value, max_value]
+
+
+## ¿Es un valor entero (con rango) y no un interruptor?
+static func is_int(name: String) -> bool:
+	return defs.has(name) and typeof(defs[name][1]) == TYPE_INT
+
+
+## [mínimo, máximo] de un valor entero.
+static func int_range(name: String) -> Vector2i:
+	var d: Array = defs.get(name, [])
+	return Vector2i(int(d[3]), int(d[4])) if d.size() >= 5 else Vector2i(0, 100)
+
+
+## Valor entero actual (el de la partida si lo hay), dentro de su rango.
+static func value(name: String) -> int:
+	var pd := PlayerData.current
+	var v: int
+	if pd != null and pd.flags.has(PREFIX + name):
+		v = int(pd.flags[PREFIX + name])
+	else:
+		v = int(default_value_of(name))
+	var r := int_range(name)
+	return clampi(v, r.x, r.y) if is_int(name) else v
+
+
+static func set_value(name: String, v: int) -> void:
+	if is_int(name):
+		var r := int_range(name)
+		v = clampi(v, r.x, r.y)
+	if PlayerData.current != null:
+		PlayerData.current.flags[PREFIX + name] = v
+	var d: Array = defs.get(name, ["", 0, ""])
+	if not String(d[0]).is_empty():
+		ProjectSettings.set_setting(d[0], v)
+
+
+## Valor por defecto tal cual (bool o int): el de la propiedad del proyecto o el de la definición.
+static func default_value_of(name: String) -> Variant:
+	var d: Array = defs.get(name, ["", false, ""])
+	var v: Variant = ProjectSettings.get_setting(d[0], d[1]) if not String(d[0]).is_empty() else d[1]
+	return int(v) if typeof(d[1]) == TYPE_INT else bool(v)
 
 
 static func names() -> Array:
@@ -39,6 +92,8 @@ static func label(name: String) -> String:
 ## Valor actual: el de la partida si lo hay; si no, el de la propiedad del proyecto o el defecto.
 static func is_on(name: String) -> bool:
 	var pd := PlayerData.current
+	if is_int(name):
+		return value(name) > 0
 	if pd != null and pd.flags.has(PREFIX + name):
 		return bool(pd.flags[PREFIX + name])
 	return default_of(name)
@@ -70,4 +125,5 @@ static func apply_saved() -> void:
 		return
 	for name in defs:
 		if PlayerData.current.flags.has(PREFIX + name):
-			ProjectSettings.set_setting(defs[name][0], bool(PlayerData.current.flags[PREFIX + name]))
+			var v: Variant = PlayerData.current.flags[PREFIX + name]
+			ProjectSettings.set_setting(defs[name][0], int(v) if is_int(name) else bool(v))

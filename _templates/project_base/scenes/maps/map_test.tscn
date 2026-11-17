@@ -129,3 +129,10 @@ message = "Me muevo al revés que tú. ¡Intenta pillarme!"
 position = Vector2(976, 32)
 script = ExtResource("10_kunct")
 graphics = ExtResource("12_hxoo6")
+
+[node name="Acompañante" type="Node2D" parent="Objects"]
+position = Vector2(512, 336)
+script = ExtResource("10_kunct")
+graphics = ExtResource("11_tgyvi")
+movement_type = 8
+message = "¿Vamos juntos? ¡Te acompaño!"

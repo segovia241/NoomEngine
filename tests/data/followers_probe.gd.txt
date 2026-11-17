@@ -1,0 +1,220 @@
+extends Node
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+## Anda `n` casillas en una dirección (RpgInput.LEFT...) y espera a que todos acaben el paso.
+func walk(map: RpgMap, key: int, n: int) -> void:
+	for i in n:
+		var from := map.player.current_coords
+		map.forced_held_keys = key
+		for _k in 40:
+			await frames(1)
+			if map.player.current_coords != from:
+				break
+		map.forced_held_keys = 0
+		await frames(20)
+
+func adjacent(a: Vector2i, b: Vector2i) -> bool:
+	return absi(a.x - b.x) + absi(a.y - b.y) <= 1
+
+func mon(species: String, gender := "N", shiny := false, hp := -1) -> PartyPokemon:
+	var p := PartyPokemon.create(species, 30)
+	p.gender = gender
+	p.shiny = shiny
+	if hp >= 0:
+		p.hp = hp
+	return p
+
+func load_map() -> RpgMap:
+	var map: RpgMap = load("res://scenes/maps/map_test.tscn").instantiate()
+	add_child(map)
+	await frames(3)
+	return map
+
+## La cadena entera va pegada: cada seguidor junto a su líder y nadie en la casilla de otro.
+func chain_ok(map: RpgMap) -> bool:
+	var leader: ObjectEvent = map.player
+	var seen := {map.player.current_coords: true}
+	for o in map.followers.chain():
+		if o.follow_leader != leader or not adjacent(o.current_coords, leader.current_coords):
+			return false
+		if seen.has(o.current_coords):
+			return false
+		seen[o.current_coords] = true
+		leader = o
+	return true
+
+func dump(map: RpgMap) -> String:
+	var out := "P%s(f%d)" % [map.player.current_coords, map.player.facing_direction]
+	for o in map.followers.chain():
+		out += " %s%s%s" % [o.name.left(4), o.current_coords, "h" if o.invisible else ""]
+	return out
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	# 1. Hojas de mapa: las mismas variantes que los sprites de combate
+	var mismatch := []
+	for id in DirAccess.get_directories_at("res://graphics/pokemon/animated"):
+		var battle := []
+		for f in DirAccess.get_files_at("res://graphics/pokemon/animated/" + id):
+			if f.begins_with("front") and f.ends_with(".png"):
+				battle.append(f.replace("front", "ow"))
+		var ow := []
+		if DirAccess.dir_exists_absolute("res://graphics/pokemon/overworld/" + id):
+			for f in DirAccess.get_files_at("res://graphics/pokemon/overworld/" + id):
+				if f.ends_with(".png"):
+					ow.append(f)
+		battle.sort(); ow.sort()
+		var battle_only := id.ends_with("mega") or id.ends_with("megax") or id.ends_with("megay") or id.ends_with("gmax")
+		if battle != ow and not (battle_only and ow.is_empty()):
+			mismatch.append("%s %s/%s" % [id, battle, ow])
+	check(mismatch.is_empty(), "hojas de mapa = variantes de combate (salvo Mega/Gigamax) %s" % [mismatch])
+	check(OverworldSprites.path("Pikachu", true, true).ends_with("pikachu/ow_female_shiny.png"), "Pikachu hembra variocolor")
+	check(OverworldSprites.path("Pikachu", false, true).ends_with("pikachu/ow_female.png"), "Pikachu hembra")
+	check(OverworldSprites.path("Eevee", true, true).ends_with("eevee/ow_shiny.png"), "Eevee hembra variocolor (sin hoja de hembra: la variocolor)")
+	check(OverworldSprites.path("Pikachu-World").ends_with("pikachuworld/ow.png"), "forma: Pikachu-World")
+	check(OverworldSprites.path("Charizard-Mega-X").ends_with("charizard/ow.png"), "forma sin hoja: la especie base")
+	var g := OverworldSprites.graphics("Garchomp")
+	check(g != null and g.frame_size == Vector2i(32, 32) and g.frame_region(1, false)[0] == Rect2(64, 0, 32, 32), "6 fotogramas: mirar al norte = fotograma 2")
+	check(g.frame_region(2, true)[1] == true, "el este voltea la izquierda")
+	# 2. Flag entero
+	PlayerData.new_game()
+	check(GameFlags.is_int("followers") and GameFlags.value("followers") == 1, "followers: entero, 1 por defecto (%d)" % GameFlags.value("followers"))
+	GameFlags.set_value("followers", 9)
+	check(GameFlags.value("followers") == 6, "máximo 6")
+	GameFlags.set_value("followers", -2)
+	check(GameFlags.value("followers") == 0, "mínimo 0")
+	var dbg: Node = load("res://scenes/ui/debug/debug_menu.tscn").instantiate()
+	add_child(dbg)
+	await frames(2)
+	var row := dbg.find_child("Flag_followers", true, false)
+	var spin: SpinBox = row.get_node("Value") if row != null else null
+	check(spin != null and spin.max_value == 6 and spin.min_value == 0, "DEBUG > Flags: SpinBox 0..6")
+	if spin != null:
+		spin.value = 3
+	check(GameFlags.value("followers") == 3, "el SpinBox cambia el valor (%d)" % GameFlags.value("followers"))
+	dbg.queue_free()
+	# 3. Seguidores: los primeros con PS
+	var pd := PlayerData.current
+	pd.party.clear()
+	pd.party.append(mon("Pikachu", "F", true))
+	pd.party.append(mon("Garchomp", "M", false, 0))
+	pd.party.append(mon("Eevee"))
+	pd.party.append(mon("Charizard"))
+	pd.party.append(mon("Lucario"))
+	var map := await load_map()
+	var f := map.followers
+	check(f != null and f.pokemon.size() == 3, "3 seguidores (%d)" % (f.pokemon.size() if f else -1))
+	var species := f.pokemon.map(func(o): return (o.get_meta("pokemon") as PartyPokemon).species)
+	check(species == ["Pikachu", "Eevee", "Charizard"], "sin el debilitado: %s" % [species])
+	check(f.pokemon[0].graphics.texture.resource_path.ends_with("pikachu/ow_female_shiny.png"), "Pikachu con su hoja de hembra variocolor")
+	check(chain_ok(map), "en fila detrás del jugador " + dump(map))
+	var start := map.player.current_coords
+	await walk(map, RpgInput.LEFT, 1)
+	await walk(map, RpgInput.UP, 1)
+	await walk(map, RpgInput.LEFT, 2)
+	await walk(map, RpgInput.DOWN, 1)
+	check(map.player.current_coords != start, "el jugador anda (%s -> %s)" % [start, map.player.current_coords])
+	check(chain_ok(map), "al andar, cada uno pisa la casilla que deja el de delante " + dump(map))
+	# Correr: van a su misma velocidad
+	map.forced_held_keys = RpgInput.LEFT | RpgInput.B
+	await frames(40)
+	map.forced_held_keys = 0
+	await frames(30)
+	check(chain_ok(map), "corriendo también " + dump(map))
+	# Darse la vuelta: el seguidor no bloquea, se cambian el sitio
+	var back := f.pokemon[0].current_coords
+	var d := back - map.player.current_coords
+	var key := RpgInput.RIGHT if d.x > 0 else RpgInput.LEFT if d.x < 0 else RpgInput.DOWN if d.y > 0 else RpgInput.UP
+	await walk(map, key, 1)
+	check(map.player.current_coords == back, "el jugador pasa por la casilla del seguidor")
+	# Al dar media vuelta la fila se pliega (como en RPG Maker); unos pasos después vuelve a estar recta.
+	for i in 4:
+		await walk(map, key, 1)
+	check(chain_ok(map), "y la fila se recompone " + dump(map))
+	# Hablar con un Pokémon seguidor
+	check(f.pokemon[0].message.contains(f.pokemon[0].get_meta("pokemon").display_name()), "mensaje al hablarle: " + f.pokemon[0].message)
+	# Cambiar el número / el equipo
+	GameFlags.set_value("followers", 0)
+	f.refresh()
+	check(f.pokemon.is_empty() and map.objects.filter(func(o): return o.is_follower()).is_empty(), "0: nadie")
+	GameFlags.set_value("followers", 6)
+	f.refresh()
+	check(f.pokemon.size() == 4, "6: todos los que tienen PS (%d)" % f.pokemon.size())
+	pd.party[0].hp = 0
+	f.refresh()
+	check(f.pokemon.size() == 3 and (f.pokemon[0].get_meta("pokemon") as PartyPokemon).species == "Eevee", "si se debilita, deja de salir")
+	await frames(2)
+	check(chain_ok(map), "fila tras cambiar el equipo " + dump(map))
+	# 4. Surf: se ocultan
+	map.player.flags |= RpgConst.PLAYER_AVATAR_FLAG_SURFING
+	await frames(2)
+	check(f.chain().all(func(o): return o.invisible and not o.active), "haciendo Surf no se ven")
+	map.player.flags &= ~RpgConst.PLAYER_AVATAR_FLAG_SURFING
+	await frames(2)
+	check(f.chain().all(func(o): return o.active), "al bajar, vuelven")
+	check(chain_ok(map), "al bajar, junto al jugador " + dump(map))
+	await walk(map, RpgInput.RIGHT, 1)
+	await walk(map, RpgInput.RIGHT, 1)
+	await walk(map, RpgInput.RIGHT, 1)
+	check(chain_ok(map) and f.chain().all(func(o): return not o.invisible), "y vuelven a la fila al andar " + dump(map))
+	# 5. NPC acompañante (pair_sys)
+	var npc: ObjectEvent = map.find_child("Acompañante", true, false)
+	check(npc != null, "NPC Acompañante en el mapa")
+	check(f.pair_set(npc, true, "rival_cheren"), "ActorPairSet")
+	check(not f.pair_set(npc, true), "solo uno a la vez")
+	check(f.chain()[0] == npc and npc.follow_leader == map.player and f.pokemon[0].follow_leader == npc, "orden: jugador -> NPC -> Pokémon")
+	check(f.pair_trainer() == "rival_cheren", "ActorPairGetTrID")
+	check(bool(pd.npc_follower.get("persistent", false)) and String(pd.npc_follower["graphics"]).ends_with(".tres"), "se guarda en la partida: %s" % [pd.npc_follower])
+	for k in [RpgInput.LEFT, RpgInput.LEFT, RpgInput.UP, RpgInput.LEFT, RpgInput.LEFT, RpgInput.DOWN, RpgInput.DOWN]:
+		await walk(map, k, 1)
+	check(chain_ok(map), "el NPC sigue al jugador y los Pokémon al NPC " + dump(map))
+	f.pair_set_move_enable(false)
+	var npc_at := npc.current_coords
+	await walk(map, RpgInput.RIGHT, 1)
+	check(npc.current_coords == npc_at, "ActorPairSetMoveEnable(0): se queda quieto")
+	f.pair_set_move_enable(true)
+	await walk(map, RpgInput.RIGHT, 1)
+	check(npc.current_coords != npc_at, "ActorPairSetMoveEnable(1): vuelve a seguir")
+	var saved := PlayerData.from_dict(pd.to_dict())
+	check(saved.npc_follower.get("node") == "Acompañante", "se guarda y se carga")
+	# Mismo mapa (vuelta de un combate): el mismo nodo vuelve detrás del jugador
+	map.queue_free()
+	await frames(2)
+	map = await load_map()
+	f = map.followers
+	check(f.npc != null and f.npc.name == &"Acompañante" and f.npc.follow_leader == map.player, "al recargar el mapa vuelve el mismo NPC")
+	check(chain_ok(map), "detrás del jugador " + dump(map))
+	# Otro mapa: copia si es persistente (TryRespawnFollowActor)
+	pd.npc_follower["scene"] = "res://scenes/otro_mapa.tscn"
+	map.queue_free()
+	await frames(2)
+	map = await load_map()
+	f = map.followers
+	check(f.npc != null and f.npc.graphics.resource_path == pd.npc_follower["graphics"] and f.npc.get_parent() == map.player.get_parent(), "persistente: aparece en otro mapa")
+	# No persistente: se acaba al salir del mapa (ShutdownFollowWork)
+	pd.npc_follower["persistent"] = false
+	map.queue_free()
+	await frames(2)
+	map = await load_map()
+	f = map.followers
+	check(f.npc == null and pd.npc_follower.is_empty(), "no persistente: se acaba en otro mapa")
+	# ActorPairEnd
+	npc = map.find_child("Acompañante", true, false)
+	f.pair_set(npc, false)
+	await walk(map, RpgInput.LEFT, 1)
+	f.pair_end(RpgConst.MOVEMENT_TYPE_FACE_DOWN)
+	var at := npc.current_coords
+	await walk(map, RpgInput.LEFT, 1)
+	await walk(map, RpgInput.LEFT, 1)
+	check(not npc.is_follower() and npc.current_coords == at and pd.npc_follower.is_empty(), "ActorPairEnd: se queda donde estaba")
+	check(f.pokemon[0].follow_leader == map.player and chain_ok(map), "los Pokémon vuelven detrás del jugador " + dump(map) + " npc%s" % npc.current_coords)
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL %s" % [fails])
+	get_tree().quit(0 if fails.is_empty() else 1)

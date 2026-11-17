@@ -37,6 +37,8 @@ const DEFAULT_LAYER_PRIORITIES: PackedInt32Array = [3, 2, 1]
 @export var auto_step: bool = true
 ## Opciones del menú de Start (vacío = Start no hace nada).
 @export var start_menu_items: PackedStringArray = []
+## Los Pokémon del equipo y el NPC acompañante siguen al jugador en este mapa.
+@export var party_followers: bool = true
 ## Efectos de sonido por nombre (wall_hit, ledge, bike_hop...): StringName -> AudioStream.
 @export var sound_effects: Dictionary = {}
 
@@ -47,6 +49,8 @@ var graphic_layers: Array[TileMapLayer] = []
 var tasks: Array[RpgTask] = []
 var field_effects: RpgFieldEffects
 var camera: Camera2D
+## Seguidores del jugador: NPC acompañante y Pokémon del equipo (RpgFollowers).
+var followers: RpgFollowers
 
 ## Entrada (gMain.newKeys / heldKeys) como máscaras de botones; ver RpgInput.
 var new_keys: int = 0
@@ -91,6 +95,11 @@ func _ready() -> void:
 		camera.make_current()
 	for o in objects:
 		o.sync_visual()
+	if player != null and party_followers:
+		followers = RpgFollowers.new(self)
+		add_child(followers)
+		# Después de colocar al jugador (GameState.restore_player en el _ready de la escena).
+		followers.refresh.call_deferred()
 
 
 func _collect_layers() -> void:

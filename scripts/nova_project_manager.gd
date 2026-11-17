@@ -152,6 +152,7 @@ battle/exp_gain=true
 battle/exp_share=true
 battle/evolution_in_battle=false
 evolution/can_cancel=true
+overworld/followers=1
 
 [physics]
 

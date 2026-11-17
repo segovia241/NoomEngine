@@ -458,7 +458,10 @@ func _build_flags_tab() -> Control:
 	_button(row, "Todos por defecto", func() -> void:
 		for n in GameFlags.names():
 			GameFlags.reset(n)
-			GameFlags.set_flag(n, GameFlags.default_of(n))
+			if GameFlags.is_int(n):
+				GameFlags.set_value(n, int(GameFlags.default_value_of(n)))
+			else:
+				GameFlags.set_flag(n, GameFlags.default_of(n))
 			GameFlags.reset(n)
 		_fill_flags()
 		_say("Flags con los valores del proyecto."))
@@ -472,6 +475,30 @@ func _fill_flags() -> void:
 	for c in _flag_box.get_children():
 		c.queue_free()
 	for n in GameFlags.names():
+		var custom_value := PlayerData.current != null and PlayerData.current.flags.has(GameFlags.PREFIX + n)
+		if GameFlags.is_int(n):
+			# Valor entero (p. ej. seguidores 0..6): etiqueta y SpinBox.
+			var row := HBoxContainer.new()
+			row.name = "Flag_" + n
+			var lab := Label.new()
+			lab.text = "%s  (%s)" % [GameFlags.label(n), n]
+			lab.add_theme_font_size_override("font_size", 11)
+			lab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(lab)
+			var spin := SpinBox.new()
+			spin.name = "Value"
+			var r := GameFlags.int_range(n)
+			spin.min_value = r.x
+			spin.max_value = r.y
+			spin.step = 1
+			spin.value = GameFlags.value(n)
+			spin.tooltip_text = "Valor de la partida" if custom_value else "Valor del proyecto"
+			spin.value_changed.connect(func(v: float) -> void:
+				GameFlags.set_value(n, int(v))
+				_say("%s: %d" % [GameFlags.label(n), int(v)]))
+			row.add_child(spin)
+			_flag_box.add_child(row)
+			continue
 		var cb := CheckButton.new()
 		cb.text = "%s  (%s)" % [GameFlags.label(n), n]
 		cb.add_theme_font_size_override("font_size", 11)

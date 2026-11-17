@@ -5,6 +5,8 @@ extends RpgMap
 ##   - Flechas: andar (girar en el sitio si cambias de dirección parado). B: correr.
 ##   - A: hablar / usar Surf frente al agua. Select: subir o bajar de la bici.
 ##   - El Bicicletero cambia la bici registrada entre la de carreras y la acrobática.
+##   - Seguidores: los Pokémon del equipo con PS (cuántos: DEBUG > Flags > followers) y el
+##     Acompañante, que se une al hablarle (como los aliados de B2W2).
 ##   - Start: menú con la POKéDEX, la MOCHILA, la simulación de batalla (vuelve al mismo sitio al terminar)
 ##     y DEBUG (añadir objetos a la mochila y Pokémon al equipo).
 
@@ -59,6 +61,9 @@ func _pause_for(screen: Node) -> void:
 	screen.closed.connect(func() -> void:
 		_overlay_open = false
 		set_physics_process(true)
+		# El equipo o el flag de seguidores pueden haber cambiado (mochila, DEBUG).
+		if followers != null:
+			followers.refresh()
 		release_controls())
 
 
@@ -93,6 +98,16 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_object_interacted(obj: ObjectEvent) -> void:
+	# NPC acompañante (pair_sys de B2W2): se une al hablarle y se queda al volver a hablarle.
+	if obj.name == &"Acompañante" and followers != null:
+		if followers.npc == obj:
+			obj.message = "Me quedo por aquí. ¡Hasta luego!"
+			followers.pair_end(RpgConst.MOVEMENT_TYPE_FACE_DOWN)
+		elif followers.pair_set(obj, true):
+			obj.message = "¡Te acompaño! Te seguiré también si cambias de mapa."
+		return
+	if obj.is_follower() and obj.has_meta("pokemon"):
+		return
 	if obj.name == &"Bicicletero":
 		if player.registered_bike == PlayerAvatar.BIKE_MACH:
 			player.registered_bike = PlayerAvatar.BIKE_ACRO

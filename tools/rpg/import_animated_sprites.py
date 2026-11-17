@@ -8,7 +8,7 @@ Origen (una carpeta por especie, las formas en subcarpetas):
 Destino (una carpeta por id de Showdown; las formas con su id):
   graphics/pokemon/animated/<id>/front.png, back.png, front_shiny.png, back_shiny.png,
   front_female.png, back_female.png, front_female_shiny.png, back_female_shiny.png
-  (charizard/mega_x -> charizardmegax, charizard/gigantamax -> charizardgmax)
+  (charizard/mega_x -> charizardmegax, charizard/gigantamax -> charizardgmax, linoone/galarian -> linoonegalar)
 
 Las hojas son fotogramas de 160×160 en fila o en cuadrícula (como sprite_animator.gd de ese
 proyecto: hframes = ancho / 160, vframes = alto / 160); SpeciesSprites las anima en Nova.
@@ -34,11 +34,22 @@ FILES = {"anim_front.png": "front.png", "anim_front_shiny.png": "front_shiny.png
          "back_shiny.png": "back_shiny.png", "front_female.png": "front_female.png",
          "front_female_shiny.png": "front_female_shiny.png", "back_female.png": "back_female.png",
          "back_female_shiny.png": "back_female_shiny.png"}
-FORM_IDS = {"gigantamax": "gmax"}
+# Carpetas de forma -> sufijo del id de Showdown (Linoone-Galar = linoonegalar).
+FORM_IDS = {"gigantamax": "gmax", "galarian": "galar", "alolan": "alola", "hisuian": "hisui", "paldean": "paldea",
+            "female": "f"}
 
 
 def sid(name):
     return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
+def form_id(sub):
+    """Sufijo del id de Showdown para una carpeta de forma (world_cap -> world: Pikachu-World)."""
+    if sub in FORM_IDS:
+        return FORM_IDS[sub]
+    if sub.endswith("_cap"):
+        sub = sub[:-4]
+    return sid(sub)
 
 
 def copy_folder(src, dest_id, out):
@@ -71,7 +82,7 @@ def main():
         n = copy_folder(folder, base, out)
         for sub in sorted(os.listdir(folder)):
             if os.path.isdir(os.path.join(folder, sub)):
-                n += copy_folder(os.path.join(folder, sub), base + FORM_IDS.get(sub, sid(sub)), out)
+                n += copy_folder(os.path.join(folder, sub), base + form_id(sub), out)
         if n:
             species += 1
             files += n

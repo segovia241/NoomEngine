@@ -120,6 +120,16 @@ var previous_metatile_behavior: int = 0
 var direction_sequence_index: int = 0
 var player_copyable_movement: int = 0
 
+## Seguir a otro objeto (MOVE_CODE_FOLLOW_PLAYER / FOLLOW_PAIRED_TRAINER de B2W2, ver
+## start_following). El líder puede ser el jugador u otro seguidor (cadena de seguidores).
+var follow_leader: ObjectEvent = null
+## ActorPairSetMoveEnable: con false el seguidor se queda quieto (escenas de script).
+var follow_enabled := true
+## Animación en el sitio cuando está parado (Pokémon seguidores, como en HGSS).
+var idle_anim := false
+var _follow_last := Vector2i.ZERO
+var _follow_queue: Array = []
+
 var _visual: Sprite2D
 var _shadow_effect: Node
 
@@ -231,6 +241,10 @@ func sync_visual() -> void:
 	_visual.visible = not invisible and not sprite.invisible
 	_visual.z_index = RpgMap.sprite_z(sprite.priority, sprite.subpriority)
 	_visual.z_as_relative = false
+	# Parado: alterna con el fotograma de paso (los Pokémon se mueven en el sitio, como en HGSS).
+	if idle_anim and not held_movement_active and map != null and sprite.image_value <= 2 \
+			and (map.frame_count / 16) % 2 == 1:
+		_apply_frame([3, 5, 7][sprite.image_value], sprite.h_flip)
 
 
 func _apply_frame(image: int, h_flip: bool) -> void:
@@ -466,10 +480,12 @@ func sprite_callback() -> void:
 func update_current_movement() -> void:
 	do_ground_effects_on_spawn()
 	try_enable_anim()
+	if follow_leader != null:
+		_follow_step()
 	if is_held_movement_active():
 		if _exec_action():
 			held_movement_finished = true
-	elif not frozen:
+	elif not frozen and follow_leader == null:
 		while _movement_type_step():
 			pass
 	do_ground_effects_on_begin_step()
@@ -1019,10 +1035,13 @@ func is_metatile_directionally_impassable(x: int, y: int, direction: int) -> boo
 
 
 ## DoesObjectCollideWithObjectAt: ocupa current Y previous coords.
+## Los seguidores no bloquean al jugador ni a otros seguidores (se cambian de sitio con él).
 func does_object_collide_with_object_at(x: int, y: int) -> bool:
 	var p := Vector2i(x, y)
 	for o in map.objects:
 		if o.active and o != self:
+			if o.follow_leader != null and (is_player or follow_leader != null):
+				continue
 			if o.current_coords == p or o.previous_coords == p:
 				if are_elevations_compatible(current_elevation, o.current_elevation):
 					return true
@@ -1132,6 +1151,151 @@ func do_shadow_field_effect() -> void:
 
 
 ## Hablar con el jugador: el NPC se gira hacia él (faceplayer).
+# ---------------------------------------------------------------------------
+# Seguir a otro objeto (pair_sys.c y field_actor_movecode_pair.c de B2W2)
+# ---------------------------------------------------------------------------
+
+## Empieza a seguir a `leader` (ChangeActorMoveCodeSeq(actor, MOVE_CODE_FOLLOW_PLAYER)): cada vez
+## que el líder cambia de casilla, da un paso hacia la que dejó, a su misma velocidad (correr pasa
+## a andar rápido, como FieldActorMove_GetPlayerCopyAcmd). Se actualiza justo después del líder.
+func start_following(leader: ObjectEvent) -> void:
+	follow_leader = leader
+	_follow_last = leader.current_coords
+	_follow_queue.clear()
+	clear_held_movement()
+	movement_type = RpgConst.MOVEMENT_TYPE_NONE
+
+
+func stop_following() -> void:
+	follow_leader = null
+	_follow_queue.clear()
+
+
+func is_follower() -> bool:
+	return follow_leader != null
+
+
+## Coloca al seguidor junto a su líder (TryRespawnFollowActor): detrás si se puede pisar; si no,
+## a un lado o delante; si no hay sitio, en la misma casilla y oculto hasta que el líder se mueva.
+func place_behind_leader() -> void:
+	var l := follow_leader
+	if l == null:
+		return
+	var back := get_opposite_direction(l.facing_direction)
+	var side := [RpgConst.DIR_WEST, RpgConst.DIR_EAST] if back in [RpgConst.DIR_NORTH, RpgConst.DIR_SOUTH] \
+		else [RpgConst.DIR_NORTH, RpgConst.DIR_SOUTH]
+	var tile := l.current_coords
+	var found := false
+	for d in [back, side[0], side[1], l.facing_direction]:
+		var t: Vector2i = l.current_coords + dir_vector(d)
+		if _can_stand_beside_leader(t):
+			tile = t
+			found = true
+			break
+	clear_held_movement()
+	move_to_map_coords(tile.x, tile.y)
+	current_elevation = l.current_elevation
+	previous_elevation = l.previous_elevation
+	sprite.priority = l.sprite.priority
+	invisible = not found
+	# Mira hacia donde mira el líder (o hacia él si está a un lado).
+	face_direction(l.facing_direction if tile - l.current_coords == dir_vector(back) or not found
+		else _dir_from(l.current_coords - tile))
+	clear_held_movement()
+	_follow_last = l.current_coords
+	_follow_queue.clear()
+
+
+## Casilla libre junto al líder: dentro del mapa, sin colisión, a su altura, sin agua y sin nadie.
+func _can_stand_beside_leader(t: Vector2i) -> bool:
+	if map == null or not map.is_inside(t.x, t.y) or map.get_collision_at(t.x, t.y) != 0:
+		return false
+	var le := map.get_elevation_at(follow_leader.current_coords.x, follow_leader.current_coords.y)
+	var e := map.get_elevation_at(t.x, t.y)
+	if e != le and e != RpgConst.ELEVATION_TRANSITION and le != RpgConst.ELEVATION_TRANSITION \
+			and e != RpgConst.ELEVATION_MULTI_LEVEL and le != RpgConst.ELEVATION_MULTI_LEVEL:
+		return false
+	if RpgMetatileBehavior.MetatileBehavior_IsSurfableWaterOrUnderwater(map.get_metatile_behavior_at(t.x, t.y)):
+		return false
+	for o in map.objects:
+		if o != self and o.active and o.current_coords == t:
+			return false
+	return true
+
+
+func _follow_step() -> void:
+	var l := follow_leader
+	if not is_instance_valid(l) or not l.active:
+		return
+	if l.current_coords != _follow_last:
+		var action := l.movement_action_id if l.held_movement_active else RpgConst.MOVEMENT_ACTION_WALK_NORMAL_DOWN
+		_follow_queue.append([_follow_last, action])
+		_follow_last = l.current_coords
+	if held_movement_active:
+		if not held_movement_finished:
+			return
+		clear_held_movement()
+	if not follow_enabled or frozen:
+		return
+	while not _follow_queue.is_empty():
+		var e: Array = _follow_queue.pop_front()
+		var target: Vector2i = e[0]
+		var d := target - current_coords
+		if d == Vector2i.ZERO:
+			continue
+		invisible = false
+		var dist := absi(d.x) + absi(d.y)
+		var straight := d.x == 0 or d.y == 0
+		if dist == 1:
+			set_held_movement(_follow_action(int(e[1]), _dir_from(d), _follow_queue.size()))
+		elif dist == 2 and straight:
+			# El líder saltó un bordillo: salta igual.
+			set_held_movement(get_jump2_movement_action(_dir_from(d)))
+		else:
+			# Se quedó lejos (teletransporte, escaleras...): aparece en la casilla.
+			move_to_map_coords(target.x, target.y)
+			current_elevation = l.current_elevation
+			continue
+		return
+
+
+static func _dir_from(d: Vector2i) -> int:
+	if absi(d.x) > absi(d.y):
+		return RpgConst.DIR_EAST if d.x > 0 else RpgConst.DIR_WEST
+	return RpgConst.DIR_SOUTH if d.y > 0 else RpgConst.DIR_NORTH
+
+
+## Acción del seguidor para la acción del líder (FieldActorMove_GetPlayerCopyAcmd). Si se ha
+## quedado atrás (`behind` pasos pendientes), va un punto más rápido para alcanzarlo.
+static func _follow_action(leader_action: int, d: int, behind: int) -> int:
+	var speed := 1   # 0 lento, 1 normal, 2 rápido, 3 más rápido, 4 deslizarse, 5 corriente
+	var a := leader_action
+	if a >= RpgConst.MOVEMENT_ACTION_WALK_SLOW_DOWN and a <= RpgConst.MOVEMENT_ACTION_WALK_SLOW_RIGHT:
+		speed = 0
+	elif a >= RpgConst.MOVEMENT_ACTION_WALK_NORMAL_DOWN and a <= RpgConst.MOVEMENT_ACTION_WALK_NORMAL_RIGHT:
+		speed = 1
+	elif (a >= RpgConst.MOVEMENT_ACTION_WALK_FAST_DOWN and a <= RpgConst.MOVEMENT_ACTION_WALK_FAST_RIGHT) \
+			or (a >= RpgConst.MOVEMENT_ACTION_PLAYER_RUN_DOWN and a <= RpgConst.MOVEMENT_ACTION_PLAYER_RUN_RIGHT):
+		speed = 2
+	elif a >= RpgConst.MOVEMENT_ACTION_WALK_FASTER_DOWN and a <= RpgConst.MOVEMENT_ACTION_WALK_FASTER_RIGHT:
+		speed = 3
+	elif a >= RpgConst.MOVEMENT_ACTION_SLIDE_DOWN and a <= RpgConst.MOVEMENT_ACTION_SLIDE_RIGHT:
+		speed = 4
+	elif a >= RpgConst.MOVEMENT_ACTION_RIDE_WATER_CURRENT_DOWN and a <= RpgConst.MOVEMENT_ACTION_RIDE_WATER_CURRENT_RIGHT:
+		speed = 5
+	elif a > RpgConst.MOVEMENT_ACTION_WALK_NORMAL_RIGHT:
+		speed = 2   # bici acrobática y demás
+	if behind >= 2 and speed < 3:
+		speed += 1
+	match speed:
+		0: return get_walk_slow_movement_action(d)
+		2: return get_walk_fast_movement_action(d)
+		3: return get_walk_faster_movement_action(d)
+		4: return get_slide_movement_action(d)
+		5: return get_ride_water_current_movement_action(d)
+	return get_walk_normal_movement_action(d)
+
+
 func face_player() -> void:
 	if map != null and map.player != null:
 		set_held_movement(get_face_direction_movement_action(get_opposite_direction(map.player.facing_direction)))
