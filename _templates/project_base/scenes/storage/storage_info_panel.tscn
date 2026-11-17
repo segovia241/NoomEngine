@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/storage/storage_info_panel.gd" id="1"]
+[ext_resource type="Script" path="res://addons/nova_battle/stage/animated_species_rect.gd" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.07, 0.09, 0.16, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.35, 0.6, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="StorageInfoPanel" type="PanelContainer"]
+custom_minimum_size = Vector2(168, 0)
+theme_override_styles/panel = SubResource("Panel")
+script = ExtResource("1")
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="SpriteArea" type="Control" parent="Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Sprite" type="TextureRect" parent="Box/SpriteArea"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 0
+mouse_filter = 2
+script = ExtResource("2")
+
+[node name="NameRow" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="Box/NameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Pikachu"
+clip_text = true
+
+[node name="GenderLabel" type="Label" parent="Box/NameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "♂"
+
+[node name="Details" type="VBoxContainer" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="NumRow" type="HBoxContainer" parent="Box/Details"]
+layout_mode = 2
+
+[node name="NumberLabel" type="Label" parent="Box/Details/NumRow"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "Nº 025"
+
+[node name="LevelLabel" type="Label" parent="Box/Details/NumRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Nv. 50"
+
+[node name="TypesLabel" type="Label" parent="Box/Details"]
+unique_name_in_owner = true
+modulate = Color(0.75, 0.85, 1, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Eléctrico"
+
+[node name="AbilityCaption" type="Label" parent="Box/Details"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Habilidad"
+
+[node name="AbilityValue" type="Label" parent="Box/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Static"
+clip_text = true
+
+[node name="ItemCaption" type="Label" parent="Box/Details"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Objeto"
+
+[node name="ItemValue" type="Label" parent="Box/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Ninguno"
+clip_text = true
+
+[node name="NatureCaption" type="Label" parent="Box/Details"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Naturaleza"
+
+[node name="NatureValue" type="Label" parent="Box/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Hardy"

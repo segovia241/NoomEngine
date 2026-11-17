@@ -33,6 +33,8 @@ var pokedex := PokedexState.new()
 ## {"persistent", "graphics" (ruta del RpgObjectGraphics), "name", "message", "trainer",
 ##  "scene" y "node" (de dónde salió)}.
 var npc_follower := {}
+## Cajas del PC (PCStorage).
+var storage := PCStorage.new()
 
 
 static func new_game() -> PlayerData:
@@ -47,6 +49,19 @@ func add_to_party(p: PartyPokemon) -> bool:
 	pokedex.register_pokemon(p)
 	party_changed.emit()
 	return true
+
+
+## Un Pokémon nuevo (captura, regalo): al equipo o, si está lleno, al primer hueco del PC.
+## Devuelve "party", "pc" o "" si no cabe en ningún sitio.
+func receive(p: PartyPokemon) -> String:
+	if p == null:
+		return ""
+	if add_to_party(p):
+		return "party"
+	if storage.deposit(p).x >= 0:
+		pokedex.register_pokemon(p)
+		return "pc"
+	return ""
 
 
 func remove_from_party(index: int) -> PartyPokemon:
@@ -85,7 +100,7 @@ func to_dict() -> Dictionary:
 		"party": party.map(func(p: PartyPokemon) -> Dictionary: return p.to_dict()),
 		"repel_steps": repel_steps, "repel_item": String(repel_item),
 		"escape_scene": escape_scene, "escape_coords": [escape_coords.x, escape_coords.y], "flags": flags,
-		"pokedex": pokedex.to_dict(), "npc_follower": npc_follower}
+		"pokedex": pokedex.to_dict(), "npc_follower": npc_follower, "storage": storage.to_dict()}
 
 
 static func from_dict(d: Dictionary) -> PlayerData:
@@ -103,6 +118,12 @@ static func from_dict(d: Dictionary) -> PlayerData:
 	pd.flags = d.get("flags", {})
 	pd.pokedex = PokedexState.from_dict(d.get("pokedex", {}))
 	pd.npc_follower = d.get("npc_follower", {})
+	if d.get("storage") is Dictionary:
+		pd.storage = PCStorage.from_dict(d["storage"])
+		for b in pd.storage.boxes:
+			for s in b["slots"]:
+				if s != null:
+					pd.pokedex.register_pokemon(s)
 	for p in pd.party:   # partidas guardadas antes de la Pokédex
 		pd.pokedex.register_pokemon(p)
 	return pd
@@ -124,4 +145,5 @@ static func load_game(path: String = SAVE_PATH) -> PlayerData:
 		return null
 	current = from_dict(d)
 	GameFlags.apply_saved()
+	NovaLanguage.apply()
 	return current

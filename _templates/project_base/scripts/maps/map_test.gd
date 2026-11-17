@@ -13,6 +13,7 @@ extends RpgMap
 const BATTLE_SCENE := "res://scenes/battle/battle_scene.tscn"
 const MENU_POKEDEX := "POKéDEX"
 const MENU_BAG := "MOCHILA"
+const MENU_PC := "PC"
 const MENU_BATTLE := "SIMULACIÓN DE BATALLA"
 const MENU_DEBUG := "DEBUG"
 const MENU_EXIT := "SALIR"
@@ -26,7 +27,7 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	object_interacted.connect(_on_object_interacted)
-	start_menu_items = PackedStringArray([MENU_POKEDEX, MENU_BAG, MENU_BATTLE, MENU_DEBUG, MENU_EXIT])
+	start_menu_items = PackedStringArray([MENU_POKEDEX, MENU_BAG, MENU_PC, MENU_BATTLE, MENU_DEBUG, MENU_EXIT])
 	start_menu_selected.connect(_on_start_menu_selected)
 	GameState.restore_player(self)
 	# La Cuerda Huida lleva a la entrada de este mapa.
@@ -59,6 +60,8 @@ func _on_start_menu_selected(_index: int, label: String) -> void:
 			_pause_for(DebugMenu.open_overlay(self))
 		MENU_POKEDEX:
 			_pause_for(PokedexScreen.open_overlay(self))
+		MENU_PC:
+			_pause_for(StorageScreen.open_overlay(self))
 
 
 ## El mapa se para mientras hay una pantalla encima (mochila, debug).

@@ -1,0 +1,122 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/storage/storage_screen.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/storage/storage_box_view.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/storage/storage_party_view.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/storage/storage_info_panel.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/storage/storage_action_menu.tscn" id="5"]
+
+[sub_resource type="Gradient" id="Grad"]
+colors = PackedColorArray(0.06, 0.1, 0.22, 1, 0.02, 0.03, 0.08, 1)
+
+[sub_resource type="GradientTexture2D" id="Bg"]
+gradient = SubResource("Grad")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="Bar"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.03, 0.05, 0.1, 0.95)
+border_width_top = 2
+border_color = Color(0.16, 0.55, 0.96, 1)
+
+[node name="StorageScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("Bg")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 400.0
+offset_bottom = 26.0
+theme_override_font_sizes/font_size = 16
+text = "Sistema de almacenamiento"
+
+[node name="InfoPanel" parent="." instance=ExtResource("4")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 30.0
+offset_right = 176.0
+offset_bottom = 306.0
+
+[node name="BoxView" parent="." instance=ExtResource("2")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 186.0
+offset_top = 30.0
+offset_right = 470.0
+offset_bottom = 300.0
+
+[node name="PartyView" parent="." instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 484.0
+offset_top = 30.0
+offset_right = 594.0
+offset_bottom = 190.0
+
+[node name="ActionMenu" parent="." instance=ExtResource("5")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 476.0
+offset_top = 132.0
+offset_right = 632.0
+offset_bottom = 300.0
+
+[node name="Bottom" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_top = 310.0
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_styles/panel = SubResource("Bar")
+
+[node name="Box" type="VBoxContainer" parent="Bottom"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="MessageLabel" type="Label" parent="Bottom/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+
+[node name="HelpLabel" type="Label" parent="Bottom/Box"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+
+[node name="HeldIcon" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+z_index = 10
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Sfx" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true

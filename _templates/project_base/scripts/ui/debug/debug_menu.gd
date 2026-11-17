@@ -452,6 +452,25 @@ func _build_flags_tab() -> Control:
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(box)
 	_flag_box = box
+	# Idioma de los textos del CSV (res://translations/nova.csv).
+	var lang_row := HBoxContainer.new()
+	lang_row.name = "LanguageRow"
+	var lang_label := Label.new()
+	lang_label.text = tr("DEBUG_LANGUAGE")
+	lang_label.add_theme_font_size_override("font_size", 11)
+	lang_row.add_child(lang_label)
+	var lang := OptionButton.new()
+	lang.name = "Language"
+	var codes: Array = NovaLanguage.LOCALES.keys()
+	for c in codes:
+		lang.add_item(NovaLanguage.LOCALES[c])
+	lang.selected = maxi(0, codes.find(NovaLanguage.current()))
+	lang.item_selected.connect(func(i: int) -> void:
+		NovaLanguage.set_language(codes[i])
+		_say("%s: %s" % [tr("DEBUG_LANGUAGE"), NovaLanguage.LOCALES[codes[i]]]))
+	lang_row.add_child(lang)
+	tab.add_child(lang_row)
+	tab.move_child(lang_row, 0)
 	_fill_flags()
 	var row := HBoxContainer.new()
 	tab.add_child(row)

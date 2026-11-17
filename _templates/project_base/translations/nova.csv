@@ -1,0 +1,51 @@
+keys,es,en
+STORAGE_TITLE,Sistema de almacenamiento,Storage System
+STORAGE_BOX,Caja %d,Box %d
+STORAGE_PARTY,Equipo,Party
+STORAGE_MOVE,Mover,Move
+STORAGE_SUMMARY,Datos,Summary
+STORAGE_TAKE_ITEM,Quitar objeto,Take item
+STORAGE_RELEASE,Liberar,Release
+STORAGE_CANCEL,Cancelar,Cancel
+STORAGE_CLOSE,Salir,Exit
+STORAGE_YES,Sí,Yes
+STORAGE_NO,No,No
+STORAGE_CONFIRM_RELEASE,¿Seguro que quieres liberar a %s?,Are you sure you want to release %s?
+STORAGE_RELEASED,"Has liberado a %s. ¡Adiós, %s!","%s was released. Bye-bye, %s!"
+STORAGE_LAST,¡Es tu último Pokémon capaz de combatir!,That's your last Pokémon that can battle!
+STORAGE_HOLDING,Llevas a %s.,You are moving %s.
+STORAGE_WHAT,¿Qué hacer con %s?,What do you want to do with %s?
+STORAGE_NO_ITEM,%s no lleva ningún objeto.,%s isn't holding an item.
+STORAGE_ITEM_TAKEN,Has guardado %s en la Mochila.,You put the %s in the Bag.
+STORAGE_HELP_GRID,↑↓←→ Mover   A Elegir   L/R Caja   Select Coger   B Salir,↑↓←→ Move   A Select   L/R Box   Select Pick up   B Exit
+STORAGE_HELP_HOLD,A Dejar   L/R Caja   B Cancelar,A Place   L/R Box   B Cancel
+STORAGE_HELP_ACTION,↑↓ Elegir   A Aceptar   B Volver,↑↓ Choose   A Confirm   B Back
+INFO_NUMBER,Nº %03d,No. %03d
+INFO_LEVEL,Nv. %d,Lv. %d
+INFO_ABILITY,Habilidad,Ability
+INFO_ITEM,Objeto,Item
+INFO_NATURE,Naturaleza,Nature
+INFO_TYPES,Tipos,Types
+INFO_NONE,Ninguno,None
+INFO_EMPTY,Casilla vacía,Empty slot
+MENU_PC,PC,PC
+DEBUG_LANGUAGE,Idioma,Language
+TYPE_NORMAL,Normal,Normal
+TYPE_FIRE,Fuego,Fire
+TYPE_WATER,Agua,Water
+TYPE_ELECTRIC,Eléctrico,Electric
+TYPE_GRASS,Planta,Grass
+TYPE_ICE,Hielo,Ice
+TYPE_FIGHTING,Lucha,Fighting
+TYPE_POISON,Veneno,Poison
+TYPE_GROUND,Tierra,Ground
+TYPE_FLYING,Volador,Flying
+TYPE_PSYCHIC,Psíquico,Psychic
+TYPE_BUG,Bicho,Bug
+TYPE_ROCK,Roca,Rock
+TYPE_GHOST,Fantasma,Ghost
+TYPE_DRAGON,Dragón,Dragon
+TYPE_DARK,Siniestro,Dark
+TYPE_STEEL,Acero,Steel
+TYPE_FAIRY,Hada,Fairy
+TYPE_STELLAR,Astral,Stellar

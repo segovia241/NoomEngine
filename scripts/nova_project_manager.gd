@@ -146,6 +146,11 @@ texture={
 
 camera/enabled=true
 
+[internationalization]
+
+locale/fallback="es"
+locale/test=""
+
 [nova_rpg]
 
 battle/exp_gain=true
@@ -154,6 +159,7 @@ battle/evolution_in_battle=false
 evolution/can_cancel=true
 overworld/followers=1
 overworld/camera_b2w2=true
+language="es"
 
 [physics]
 

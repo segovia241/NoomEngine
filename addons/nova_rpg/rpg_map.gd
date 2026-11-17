@@ -82,6 +82,7 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
 	RpgRandom.seed(rng_seed if rng_seed != 0 else int(Time.get_ticks_usec() & 0xFFFF))
 	field_effects = RpgFieldEffects.new(self)
 	add_child(field_effects)

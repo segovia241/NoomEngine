@@ -1,0 +1,151 @@
+extends Node
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	# 1. Idiomas (CSV)
+	NovaLanguage.set_language("es")
+	check(tr("STORAGE_MOVE") == "Mover" and tr("TYPE_FIRE") == "Fuego", "CSV en español: %s, %s" % [tr("STORAGE_MOVE"), tr("TYPE_FIRE")])
+	NovaLanguage.set_language("en")
+	check(tr("STORAGE_MOVE") == "Move" and tr("STORAGE_BOX") % 3 == "Box 3", "CSV en inglés: %s, %s" % [tr("STORAGE_MOVE"), tr("STORAGE_BOX") % 3])
+	var b: TranslatedButton = load("res://scenes/ui/common/translated_button.tscn").instantiate()
+	b.text_key = "STORAGE_RELEASE"
+	add_child(b)
+	await frames(1)
+	var en := b.text
+	NovaLanguage.set_language("es")
+	await frames(2)
+	check(en == "Release" and b.text == "Liberar", "TranslatedButton cambia con el idioma (%s -> %s)" % [en, b.text])
+	b.text_key = "STORAGE_CONFIRM_RELEASE"
+	b.text_args = ["Pikachu"]
+	check(b.text == "¿Seguro que quieres liberar a Pikachu?", "TranslatedButton con argumentos: " + b.text)
+	b.queue_free()
+	# 2. Datos
+	var pd := PlayerData.new_game()
+	check(pd.storage.box_count() == 24 and pd.storage.box_size == 30, "24 cajas de 30")
+	for s in ["pikachu", "charizard", "garchomp", "eevee", "gengar", "lucario"]:
+		pd.add_to_party(PartyPokemon.create(s, 20))
+	check(pd.receive(PartyPokemon.create("gyarados", 20)) == "pc" and pd.storage.get_at(0, 0).species.to_lower() == "gyarados", "equipo lleno: el nuevo va al PC")
+	pd.storage.set_at(3, 7, PartyPokemon.create("vaporeon", 33))
+	pd.storage.set_box_name(3, "Agua")
+	var back := PlayerData.from_dict(pd.to_dict())
+	check(back.storage.get_at(3, 7) != null and back.storage.get_at(3, 7).level == 33 and back.storage.box_name(3) == "Agua", "se guarda y se carga")
+	# 3. Pantalla
+	pd.party.resize(2)
+	pd.party[1].item = &"oranberry"
+	pd.storage = PCStorage.new()
+	pd.storage.set_at(0, 0, PartyPokemon.create("eevee", 10))
+	pd.storage.set_at(0, 1, PartyPokemon.create("umbreon", 30))
+	var pc: StorageScreen = load("res://scenes/storage/storage_screen.tscn").instantiate()
+	add_child(pc)
+	await frames(1)
+	var log := []
+	pc.cursor_moved.connect(func(a, i): log.append("cursor:%s:%d" % [a, i]))
+	pc.pokemon_moved.connect(func(p, f, t): log.append("moved:" + p.species.to_lower()))
+	pc.pokemon_released.connect(func(p): log.append("released:" + p.species.to_lower()))
+	pc.box_changed.connect(func(i): log.append("box:%d" % i))
+	pc.open(pd)
+	await frames(1)
+	check(pc.state == StorageScreen.State.GRID and pc.box_view.slots.size() == 30 and (pc.box_view.get_node("%Grid") as GridContainer).columns == 6, "estado cuadrícula: 30 casillas en 6 columnas")
+	check(pc.box_view.slot(0).hovered and not pc.box_view.slot(1).hovered and pc.box_view.slot(0).state == StorageSlot.SlotState.FILLED and pc.box_view.slot(2).state == StorageSlot.SlotState.EMPTY, "estado de las casillas: elegida / no, ocupada / vacía")
+	check((pc.get_node("%InfoPanel/%NameLabel") as Label).text == "Eevee", "datos del Pokémon elegido: " + (pc.get_node("%InfoPanel/%NameLabel") as Label).text)
+	pc._move_cursor(RpgInput.RIGHT)
+	check(pc.index == 1 and pc.box_view.slot(1).hovered and not pc.box_view.slot(0).hovered, "→ mueve el cursor")
+	pc._move_cursor(RpgInput.UP)
+	check(pc.area == "header", "↑ desde la primera fila: la cabecera")
+	pc._move_cursor(RpgInput.RIGHT)
+	check(pc.storage.current_box == 1 and log.has("box:1") and (pc.box_view.get_node("%BoxName") as Label).text == "Caja 2", "→ en la cabecera: otra caja (Caja 2)")
+	pc._grid_input(RpgInput.L)
+	check(pc.storage.current_box == 0, "L: caja anterior")
+	pc._move_cursor(RpgInput.DOWN)
+	for i in 8:
+		if pc.area == "party":
+			break
+		pc._move_cursor(RpgInput.RIGHT)
+	check(pc.area == "party" and pc.party_view.slot(pc.index).hovered, "→ desde la última columna: el equipo")
+	pc._move_cursor(RpgInput.LEFT)
+	check(pc.area == "box" and pc.index % 6 == 5, "← desde el equipo: la caja")
+	# Acción
+	pc.area = "box"
+	pc.index = 1
+	pc._update_cursor()
+	pc._grid_input(RpgInput.A)
+	check(pc.state == StorageScreen.State.ACTION and pc.action_menu.visible and pc.action_menu.keys == StorageScreen.DEFAULT_ACTIONS, "A: estado de acción con sus opciones")
+	check(pc.action_menu.current() == "STORAGE_MOVE" and pc.action_menu._buttons[0].highlighted and pc.action_menu._buttons[0].text == "Mover", "botón elegido traducido")
+	pc._menu_input(RpgInput.B)
+	check(pc.state == StorageScreen.State.GRID and not pc.action_menu.visible, "B: vuelve a la cuadrícula")
+	# Mover de la caja al equipo (hueco)
+	pc._grid_input(RpgInput.A)
+	pc._menu_input(RpgInput.A)   # Mover
+	check(not pc.held.is_empty() and pc.box_view.slot(1).picked, "Mover: lo coge (casilla marcada)")
+	pc.area = "party"
+	pc.index = 2
+	pc._update_cursor()
+	pc._grid_input(RpgInput.A)
+	check(pd.party.size() == 3 and pd.party[2].species.to_lower() == "umbreon" and pd.storage.get_at(0, 1) == null and log.has("moved:umbreon"), "lo deja en el equipo")
+	# Intercambio equipo <-> caja
+	pc.area = "party"
+	pc.index = 0
+	pc._update_cursor()
+	pc.pick_up()
+	pc.place_held({"area": "box", "box": 0, "index": 0})
+	check(pd.party[0].species.to_lower() == "eevee" and pd.storage.get_at(0, 0).species.to_lower() == "pikachu", "intercambio caja <-> equipo")
+	# Último Pokémon que puede combatir
+	for p in pd.party:
+		p.hp = 0
+	pd.party[0].hp = 10
+	pc.area = "party"
+	pc.index = 0
+	pc._update_cursor()
+	pc.pick_up()
+	pc.place_held({"area": "box", "box": 0, "index": 5})
+	check(pd.party[0].species.to_lower() == "eevee" and pc.get_node("%MessageLabel").text == tr("STORAGE_LAST"), "no deja el equipo sin uno capaz de combatir")
+	pc._cancel_held()
+	for p in pd.party:
+		p.hp = -1
+	# Quitar objeto
+	var with_item := -1
+	for i in pd.party.size():
+		if not String(pd.party[i].item).is_empty():
+			with_item = i
+	pc.take_item({"area": "party", "index": with_item})
+	check(pd.bag.quantity(&"oranberry") >= 1 and String(pd.party[with_item].item).is_empty(), "Quitar objeto: a la mochila")
+	# Liberar (con confirmación)
+	pc.area = "box"
+	pc.index = 0
+	pc._update_cursor()
+	pc._grid_input(RpgInput.A)
+	pc.action_menu.cursor = pc.action_menu.keys.find("STORAGE_RELEASE")
+	pc._menu_input(RpgInput.A)
+	check(pc.state == StorageScreen.State.CONFIRM and pc.action_menu.keys == ["STORAGE_NO", "STORAGE_YES"], "Liberar: pide confirmación (No primero)")
+	pc.action_menu.cursor = 1
+	pc._menu_input(RpgInput.A)
+	check(pd.storage.get_at(0, 0) == null and log.has("released:pikachu"), "liberado")
+	# Callbacks: acciones propias
+	var custom := []
+	pc.actions_for = func(p, w): return ["STORAGE_SUMMARY", "STORAGE_CANCEL"]
+	pc.on_action = func(a, p, w):
+		custom.append(a)
+		return true
+	pc.area = "party"
+	pc.index = 0
+	pc._update_cursor()
+	pc._grid_input(RpgInput.A)
+	check(pc.action_menu.keys == ["STORAGE_SUMMARY", "STORAGE_CANCEL"], "actions_for cambia las opciones")
+	pc._menu_input(RpgInput.A)
+	check(custom == ["STORAGE_SUMMARY"] and pc.state == StorageScreen.State.GRID, "on_action hace la acción a su manera")
+	# Salir
+	var closed := [false]
+	pc.closed.connect(func(): closed[0] = true)
+	pc._grid_input(RpgInput.B)
+	check(closed[0] and pc.state == StorageScreen.State.CLOSED, "B: cierra")
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL %s" % [fails])
+	get_tree().quit(0 if fails.is_empty() else 1)
