@@ -1,0 +1,122 @@
+extends Node
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	# 1. Tabla de efectos por terreno
+	var table := EncounterEffects.load_default()
+	var missing := []
+	for z in EncounterEffects.ZONES:
+		if table.for_zone(z) == null:
+			missing.append(z)
+	check(missing.is_empty(), "un efecto para cada terreno %s" % [missing])
+	check(table.for_zone("grass").kind == EncounterEffect.Kind.MODEL and table.for_zone("grass").model_name == "wild_grass", "hierba: modelo 07 de B2W2")
+	check(table.for_zone("water").kind == EncounterEffect.Kind.RIPPLE and table.for_zone("fishing") == table.for_zone("water"), "agua y pesca: onda")
+	check(table.for_zone("trainer_water").model_name == "trainer_water", "entrenador en el agua: modelo 03")
+	check(table.for_zone("nada_de_esto") == table.fallback and table.fallback != null, "terreno desconocido: el de reserva")
+	for k in ["wild_grass", "wild_grass_double", "trainer", "trainer_water", "strong"]:
+		var fx := EncounterEffect.new()
+		fx.model_name = k
+		var anim: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(fx.animation_path()))
+		check(ResourceLoader.exists(fx.model_path()) and int(anim.get("frames", 0)) >= 30 and not (anim.get("bones", {}) as Dictionary).is_empty(), "modelo y animación: " + k)
+	# 2. Terreno del jugador
+	PlayerData.new_game()
+	var map: RpgMap = load("res://scenes/maps/map_test.tscn").instantiate()
+	add_child(map)
+	await frames(3)
+	map.set_physics_process(false)
+	var grass := Vector2i(-1, -1)
+	var water := Vector2i(-1, -1)
+	var used := map.permissions.get_used_rect()
+	for y in range(used.position.y, used.end.y):
+		for x in range(used.position.x, used.end.x):
+			var mb := map.get_metatile_behavior_at(x, y)
+			if grass.x < 0 and RpgMetatileBehavior.MetatileBehavior_IsTallGrass(mb):
+				grass = Vector2i(x, y)
+			if water.x < 0 and RpgMetatileBehavior.MetatileBehavior_IsSurfableWaterOrUnderwater(mb):
+				water = Vector2i(x, y)
+	check(EncounterEffects.zone_for(map) == "ground", "suelo: ground (%s)" % EncounterEffects.zone_for(map))
+	check(EncounterEffects.zone_for(map, true) == "trainer", "entrenador: trainer")
+	check(EncounterEffects.zone_for(map, false, false, true) == "fishing", "pescando: fishing")
+	check(EncounterEffects.zone_for(map, false, false, false, true) == "strong", "fuerte: strong")
+	if grass.x >= 0:
+		map.player.move_to_map_coords(grass.x, grass.y)
+		check(EncounterEffects.zone_for(map) == "grass" and EncounterEffects.zone_for(map, false, true) == "grass_double", "hierba alta %s: grass / grass_double" % grass)
+	if water.x >= 0:
+		map.player.move_to_map_coords(water.x, water.y)
+		check(EncounterEffects.zone_for(map) == "water" and EncounterEffects.zone_for(map, true) == "trainer_water", "agua %s: water / trainer_water" % water)
+	map.player.move_to_map_coords(map.player.initial_coords.x, map.player.initial_coords.y)
+	map.environment = "cave"
+	check(EncounterEffects.zone_for(map) == "cave" and EncounterEffects.zone_for(map, true) == "trainer_indoor", "cueva: cave / trainer_indoor")
+	map.queue_free()
+	await frames(2)
+	# 3. Cada efecto llega al final y tapa la pantalla
+	for z in ["grass", "water", "cave", "ground", "sand", "strong", "trainer_water"]:
+		var fx := table.for_zone(z)
+		var t := EncounterTransition.play(self, fx)
+		var done := [false]
+		var cap := [false]
+		t.captured.connect(func(_i): cap[0] = true)
+		t.finished.connect(func(): done[0] = true)
+		var start := Time.get_ticks_msec()
+		while not done[0] and Time.get_ticks_msec() - start < 8000:
+			await frames(1)
+		check(done[0] and cap[0] and t.get_node("%Fade").color.a >= 0.99, "%s: destellos, captura, efecto y fundido (%.1f s)" % [z, (Time.get_ticks_msec() - start) / 1000.0])
+		if fx.kind == EncounterEffect.Kind.MODEL:
+			check(t._skeleton != null and t._bone_ids.size() >= 3, "%s: huesos de la animación en el modelo (%d)" % [z, t._bone_ids.size()])
+		t.release(2)
+		await frames(6)
+		check(not is_instance_valid(t), "%s: release() la quita" % z)
+	# 4. Combate: cursor de movimientos, barra inferior y sombras
+	var pk := PartyPokemon.create("pikachu", 50)
+	pk.moves = PackedStringArray(["thunderbolt", "quickattack", "irontail", "thunderwave"])
+	pk.reset_pp()
+	PlayerData.current.add_to_party(pk)
+	var b: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	b.battle_seed = "1,2,3,4"
+	add_child(b)
+	var start := Time.get_ticks_msec()
+	while b.mode != 2 and Time.get_ticks_msec() - start < 60000:
+		await frames(1)
+	check(b.mode == 2, "combate listo")
+	await get_tree().create_timer(0.3).timeout
+	var box: Control = b.get_node("%MessageBox")
+	check(absf(box.offset_right - 330.0) < 1.0, "eligiendo: caja de mensajes + menú (%.0f)" % box.offset_right)
+	b._open_moves()
+	b.cursor = 2
+	b._update_menu(RpgInput.B)
+	check(b.mode == 2, "B vuelve al menú")
+	b._open_moves()
+	check(b.cursor == 2, "al volver a LUCHAR sigue en el mismo movimiento (%d)" % b.cursor)
+	b.cursor = 3
+	b._update_menu(RpgInput.A)
+	await get_tree().create_timer(0.3).timeout
+	check(b.mode == 1 and absf(box.offset_right - b.message_full_right) < 1.0 and not b.get_node("%CommandPanel").visible, "mensajes del turno: solo la caja, a lo ancho (%.0f)" % box.offset_right)
+	var t0 := Time.get_ticks_msec()
+	while b.mode != 2 and b.mode != 5 and Time.get_ticks_msec() - t0 < 60000:
+		b._a_pressed = true
+		await frames(1)
+	if b.mode == 2:
+		b._open_moves()
+		check(b.cursor == 3, "en el turno siguiente, el último elegido (%d)" % b.cursor)
+	var view: BattleStageView = b.view
+	view.set_battler(1, "Eevee")
+	await frames(3)
+	var bat := view.get_battler(1)
+	var sh := bat.get_node_or_null("Shadow") as Sprite2D
+	var spr := bat.get_node("Sprite") as Sprite2D
+	check(sh != null and sh.texture == spr.texture and sh.frame == spr.frame and sh.scale.y < 0.0 and sh.get_index() < spr.get_index(), "sombra: copia del sprite, volteada y detrás")
+	await frames(10)
+	check(sh.frame == spr.frame, "la sombra sigue la animación (%d/%d)" % [sh.frame, spr.frame])
+	view.shadows = false
+	check(not sh.visible, "sin sombras")
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL %s" % [fails])
+	get_tree().quit(0 if fails.is_empty() else 1)

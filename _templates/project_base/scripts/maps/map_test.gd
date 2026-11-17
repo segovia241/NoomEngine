@@ -42,7 +42,11 @@ func _on_start_menu_selected(_index: int, label: String) -> void:
 		MENU_BATTLE:
 			GameState.save_player(self)
 			var scene: PackedScene = ResourceLoader.load_threaded_get(BATTLE_SCENE)
-			get_tree().change_scene_to_packed(scene)
+			# Transición de entrada de B2W2 según lo que pisa el jugador (EncounterEffects).
+			set_physics_process(false)
+			player.player_freeze()
+			var fx := EncounterEffects.load_default().for_zone(EncounterEffects.zone_for(self))
+			EncounterTransition.play_into_scene(self, fx, scene)
 		MENU_BAG:
 			var bag := BagScreen.open_overlay(self, BagScreen.Mode.FIELD)
 			_pause_for(bag)

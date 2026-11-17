@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EncounterEffect" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounter/encounter_effect.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+kind = 0
+title = "Entrenador en el agua (modelo 03)"
+end_color = Color(1, 1, 1, 1)
+end_fade_frames = 64
+model_name = "trainer_water"

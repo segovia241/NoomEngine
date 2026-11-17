@@ -121,6 +121,17 @@ enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END, BAG }
 ## Gritos de los Pokémon al salir y al debilitarse (res://audio/cries/<id>.ogg).
 @export var play_cries := true
 
+@export_group("Barra inferior")
+## Mientras corren los mensajes del combate (después de elegir), la parte de abajo es solo la caja
+## de mensajes a lo ancho, como en pokeemerald; al elegir acción o movimiento se vuelve a partir
+## en mensaje + menú (la caja recupera el tamaño que tiene en el editor).
+@export var compact_messages := true
+@export var message_full_left := 8.0
+@export var message_full_right := 632.0
+## Ocultar también la franja oscura de abajo y su línea mientras salen mensajes.
+@export var hide_bottom_bar_in_messages := false
+@export var bottom_layout_time := 0.12
+
 @export_group("Menús")
 ## Botón del menú de acciones y movimientos (cuadrícula de 2×2): escena con setup(info).
 @export var command_button_scene: PackedScene
@@ -143,12 +154,21 @@ var mechanic_kinds: Array = []
 var mechanic_index := -1
 ## La mochila en este combate (PS/estado/PP del equipo de la partida y uso de objetos).
 var bridge: BattleBagBridge
-var mode: Mode = Mode.LOADING
+var mode: Mode = Mode.LOADING:
+	set(v):
+		mode = v
+		if is_node_ready():
+			_apply_bottom_layout()
+var _msg_rect := Vector2.ZERO
+var _layout_tween: Tween
 ## Cola de pasos: String (mensaje que se espera) o Callable (animación; puede usar await).
 var events: Array = []
 var pending_request: Dictionary = {}
 var request: Dictionary = {}
 var cursor: int = 0
+## Último movimiento elegido (o mirado) por cada Pokémon del jugador: al volver a LUCHAR el cursor
+## sigue ahí, como gMoveSelectionCursor de pokeemerald.
+var _move_cursor := {}
 var forced_switch: bool = false
 var _queue_busy := false
 var _a_pressed := false
@@ -205,6 +225,36 @@ func _build_ui() -> void:
 			toggle_mechanic())
 	_menu_panel = %CommandPanel
 	_menu_box = %CommandItems
+	_msg_rect = Vector2(%MessageBox.offset_left, %MessageBox.offset_right)
+	_apply_bottom_layout(true)
+
+
+## Mensajes: solo la caja a lo ancho. Eligiendo: caja + menú, como en el editor.
+func _apply_bottom_layout(instant := false) -> void:
+	if _msg_rect == Vector2.ZERO:
+		return
+	var full := compact_messages and mode in [Mode.LOADING, Mode.MESSAGES, Mode.END]
+	var box: Control = %MessageBox
+	var target := Vector2(message_full_left, message_full_right) if full else _msg_rect
+	var bar_alpha := 0.0 if full and hide_bottom_bar_in_messages else 1.0
+	var bars: Array = [%BottomBar, get_node_or_null("Hud/BottomLine")]
+	if full:
+		%CommandPanel.visible = false
+	if _layout_tween != null:
+		_layout_tween.kill()
+	if instant or bottom_layout_time <= 0.0 or not is_inside_tree():
+		box.offset_left = target.x
+		box.offset_right = target.y
+		for b in bars:
+			if b != null:
+				b.modulate.a = bar_alpha
+		return
+	_layout_tween = create_tween().set_parallel()
+	_layout_tween.tween_property(box, "offset_left", target.x, bottom_layout_time)
+	_layout_tween.tween_property(box, "offset_right", target.y, bottom_layout_time)
+	for b in bars:
+		if b != null:
+			_layout_tween.tween_property(b, "modulate:a", bar_alpha, bottom_layout_time)
 
 
 func _pick_stage() -> BattleStage:
@@ -1058,7 +1108,7 @@ func _sync_player_hp() -> void:
 
 func _open_moves() -> void:
 	mode = Mode.MOVES
-	cursor = 0
+	cursor = clampi(int(_move_cursor.get(active["p1"].get("name", ""), 0)), 0, maxi(0, _move_entries().size() - 1))
 	mechanic_kinds = _available_mechanics()
 	mechanic_index = -1
 	if not mechanic_kinds.is_empty():
@@ -1222,6 +1272,8 @@ func _update_menu(keys: int) -> void:
 		toggle_mechanic()
 	elif keys & RpgInput.B:
 		if mode == Mode.MOVES or (mode == Mode.PARTY and not forced_switch):
+			if mode == Mode.MOVES:
+				_move_cursor[active["p1"].get("name", "")] = cursor
 			cursor = 0
 			_open_main()
 	elif keys & RpgInput.A:
@@ -1240,6 +1292,7 @@ func _update_menu(keys: int) -> void:
 					3:
 						_flee()
 			Mode.MOVES:
+				_move_cursor[active["p1"].get("name", "")] = cursor
 				var kind := current_mechanic()
 				var choice := "move %d" % (cursor + 1)
 				if not kind.is_empty():

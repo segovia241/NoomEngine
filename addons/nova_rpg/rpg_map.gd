@@ -39,6 +39,9 @@ const DEFAULT_LAYER_PRIORITIES: PackedInt32Array = [3, 2, 1]
 @export var start_menu_items: PackedStringArray = []
 ## Los Pokémon del equipo y el NPC acompañante siguen al jugador en este mapa.
 @export var party_followers: bool = true
+## Entorno del mapa para la transición de entrada al combate (EncounterEffects.zone_for) cuando
+## el jugador no pisa agua, hierba ni arena: exterior, cueva o interior.
+@export_enum("ground", "cave", "indoor") var environment: String = "ground"
 ## Efectos de sonido por nombre (wall_hit, ledge, bike_hop...): StringName -> AudioStream.
 @export var sound_effects: Dictionary = {}
 

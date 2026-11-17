@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EncounterEffects" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounter/encounter_effects.gd" id="1"]
+[ext_resource type="Resource" path="res://data/encounter/effects/wild_grass.tres" id="e_wild_grass"]
+[ext_resource type="Resource" path="res://data/encounter/effects/wild_grass_double.tres" id="e_wild_grass_double"]
+[ext_resource type="Resource" path="res://data/encounter/effects/trainer.tres" id="e_trainer"]
+[ext_resource type="Resource" path="res://data/encounter/effects/trainer_water.tres" id="e_trainer_water"]
+[ext_resource type="Resource" path="res://data/encounter/effects/strong.tres" id="e_strong"]
+[ext_resource type="Resource" path="res://data/encounter/effects/water_ripple.tres" id="e_water_ripple"]
+[ext_resource type="Resource" path="res://data/encounter/effects/cells.tres" id="e_cells"]
+[ext_resource type="Resource" path="res://data/encounter/effects/columns.tres" id="e_columns"]
+[ext_resource type="Resource" path="res://data/encounter/effects/spread.tres" id="e_spread"]
+[ext_resource type="Resource" path="res://data/encounter/effects/fade.tres" id="e_fade"]
+
+[resource]
+script = ExtResource("1")
+effects = {
+"grass": ExtResource("e_wild_grass"),
+"grass_double": ExtResource("e_wild_grass_double"),
+"water": ExtResource("e_water_ripple"),
+"fishing": ExtResource("e_water_ripple"),
+"sand": ExtResource("e_spread"),
+"cave": ExtResource("e_cells"),
+"indoor": ExtResource("e_cells"),
+"ground": ExtResource("e_columns"),
+"strong": ExtResource("e_strong"),
+"trainer": ExtResource("e_trainer"),
+"trainer_water": ExtResource("e_trainer_water"),
+"trainer_indoor": ExtResource("e_cells"),
+"trainer_sand": ExtResource("e_spread")
+}
+fallback = ExtResource("e_fade")

@@ -78,6 +78,38 @@ const CAMERA_SETTING := "nova_battle/camera/enabled"
 		camera_enabled = v
 		_update_camera_enabled()
 ## Tamaño y tinte de un Pokémon dinamizado.
+@export_group("Sombras")
+## Sombra de cada Pokémon: una copia de su sprite en negro, volteada, aplastada e inclinada
+## (SpeciesShadow). Se cambia en marcha; `refresh_shadows()` la aplica a los que ya están.
+@export var shadows := true:
+	set(v):
+		shadows = v
+		refresh_shadows()
+@export var shadow_color := Color(0, 0, 0, 0.35):
+	set(v):
+		shadow_color = v
+		refresh_shadows()
+## Alto de la sombra respecto al Pokémon (0..1).
+@export_range(0.0, 1.0, 0.01) var shadow_squash := 0.3:
+	set(v):
+		shadow_squash = v
+		refresh_shadows()
+## Inclinación de la sombra (grados): negativo, hacia la derecha.
+@export_range(-80.0, 80.0, 1.0) var shadow_lean_degrees := -35.0:
+	set(v):
+		shadow_lean_degrees = v
+		refresh_shadows()
+## Desplazamiento desde los pies del Pokémon, para el jugador (espalda) y el rival (frente).
+@export var shadow_offset_player := Vector2(0, 0):
+	set(v):
+		shadow_offset_player = v
+		refresh_shadows()
+@export var shadow_offset_foe := Vector2(0, 0):
+	set(v):
+		shadow_offset_foe = v
+		refresh_shadows()
+@export_group("")
+
 @export var dynamax_scale := 1.6
 @export var dynamax_tint := Color(1.0, 0.82, 0.86)
 ## En el editor, siluetas en los puestos para ver dónde caen los Pokémon.
@@ -319,6 +351,10 @@ func set_battler(index: int, species: String, display_name: String = "", texture
 	var spr := AnimatedSpeciesSprite.new()
 	spr.name = "Sprite"
 	spr.centered = false
+	# La sombra va antes que el sprite: se dibuja detrás.
+	var shadow := SpeciesShadow.new()
+	shadow.source = spr
+	root.add_child(shadow)
 	root.add_child(spr)
 	if texture != null:
 		# Estático: posición de Essentials (abajo en el centro + métricas); animado: los pies.
@@ -327,6 +363,26 @@ func set_battler(index: int, species: String, display_name: String = "", texture
 		_add_placeholder(root, display_name if not display_name.is_empty() else species, back)
 	_battlers[index] = root
 	_layout_battlers()
+	refresh_shadows()
+
+
+## Aplica los ajustes de sombra a los Pokémon que ya están en el escenario.
+func refresh_shadows() -> void:
+	for i in _battlers:
+		var b: Node2D = _battlers[i]
+		if b == null or not is_instance_valid(b):
+			continue
+		var sh := b.get_node_or_null("Shadow") as SpeciesShadow
+		if sh == null:
+			continue
+		sh.color = shadow_color
+		sh.squash = shadow_squash
+		sh.lean = deg_to_rad(shadow_lean_degrees)
+		sh.shift = shadow_offset_player if int(i) % 2 == 0 else shadow_offset_foe
+		sh.set_process(shadows)
+		sh.sync()
+		if not shadows:
+			sh.visible = false
 
 
 ## Borra ya cualquier resto de un Pokémon anterior en el puesto (uno que se estaba debilitando o
@@ -448,6 +504,10 @@ func faint(index: int) -> Tween:
 		b.queue_free()
 		return null
 	var spr := b.get_node_or_null("Sprite") as Sprite2D
+	# La sombra se queda en el suelo: se borra en cuanto empieza a hundirse.
+	var shadow := b.get_node_or_null("Shadow") as Node2D
+	if shadow != null:
+		create_tween().tween_property(shadow, "modulate:a", 0.0, 0.12)
 	var drop := 48.0
 	var duration := 0.5
 	var full := Rect2()

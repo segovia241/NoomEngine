@@ -118,6 +118,27 @@ tienen hoja en `graphics/pokemon/animated/<id>/`: `front.png`, `back.png`, `fron
 - `SpeciesSprites.texture(especie, espalda, variocolor)`: la hoja o el estático.
 - **Variocolor:** el Pokémon variocolor usa su hoja `_shiny` (`BattleStageView.shiny_slots`).
 
+## Sombras
+Cada Pokémon lleva una sombra (`SpeciesShadow`, nodo `Shadow` del combatiente).
+- **Cómo es:** una copia de su sprite en negro translúcido, volteada desde los pies, aplastada
+  contra el suelo e inclinada.
+- **Qué sigue:** copia el sprite en cada fotograma: animación, recorte al debilitarse y Dinamax.
+- **Al debilitarse:** se borra en cuanto el Pokémon empieza a hundirse.
+- **Ajustes** (grupo «Sombras» del inspector de `BattleStageView`): `shadows`, `shadow_color`,
+  `shadow_squash` (alto), `shadow_lean_degrees` (inclinación), `shadow_offset_player` y
+  `shadow_offset_foe`.
+
+## Barra inferior y cursor de movimientos
+- **Barra inferior:** mientras corren los mensajes del turno, después de elegir, la parte de abajo
+  es solo la caja de mensajes a lo ancho, como en pokeemerald. Al elegir acción o movimiento se
+  vuelve a partir en mensaje + menú; la caja recupera el tamaño que tiene en el editor.
+- **Ajustes** (grupo «Barra inferior» de la escena de combate): `compact_messages`,
+  `message_full_left`, `message_full_right`, `hide_bottom_bar_in_messages` y
+  `bottom_layout_time`.
+- **Cursor de movimientos:** se recuerda por Pokémon, como `gMoveSelectionCursor` de pokeemerald.
+  Al volver a LUCHAR (con B o en el turno siguiente) sigue en el último movimiento elegido o
+  mirado.
+
 ## Secuencia del combate
 `scripts/battle/battle_scene.gd` convierte el registro de Showdown en una cola de pasos (mensajes y
 animaciones) y espera a que acabe cada uno antes del siguiente. El orden sale de pokeemerald

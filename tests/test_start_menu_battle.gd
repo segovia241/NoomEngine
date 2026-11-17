@@ -12,6 +12,7 @@ var phase := "map"
 var saved := Vector2i(-1, -1)
 var log := []
 var battle_frames := 0
+var chosen := false
 
 func _ready() -> void:
 	get_parent().remove_child.call_deferred(self)
@@ -35,11 +36,18 @@ func _physics_process(_d: float) -> void:
 			if not scene is RpgMap or t < 20:
 				return
 			var map: RpgMap = scene
+			# Elegido el combate: la transición de entrada (EncounterTransition) dura un rato.
+			if chosen:
+				if t > 2000:
+					_finish(false, "la transición no llevó al combate")
+				return
 			if map.start_menu.is_open():
 				log.append("menu:" + ",".join(map.start_menu.items))
 				saved = map.player.current_coords
 				var want: int = Array(map.start_menu.items).find("SIMULACIÓN DE BATALLA")
 				_tap("nova_down" if map.start_menu.cursor != want else "nova_a", t % 2 == 0)
+				if map.start_menu.cursor == want and t % 2 == 0:
+					chosen = true
 				return
 			_tap("nova_start", t % 2 == 0)
 			if t > 200:

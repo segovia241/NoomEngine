@@ -13,3 +13,13 @@ Cosas que faltan o que quedaron a medias. Al resolver una, se borra de aquí.
   todavía no lo pone a tu lado en dobles.
 - **Variocolor de mapa que falta en la fuente:** unas 40 especies de PokemonGodotPersonal no traen
   `overworld_shiny.png`; se copia la normal, así que en el mapa no se ven variocolores.
+
+## Entrada al combate
+- **Cut-ins 25 y 26 de B2W2** (Pokémon salvajes en suelo, cueva o arena): usan partículas y modelos
+  3D de `fld3d_ci`, que no están portados; esos terrenos usan efectos de cuadros
+  (`docs/ENCOUNTER.md`).
+- **Efectos especiales sin portar:** el de Zoroark (modelo 11), los cut-ins de Reshiram, Zekrom y
+  Kyurem, de las fuerzas de la naturaleza y de los espadachines místicos, y la onda negra de
+  cambio de mapa.
+- **Música:** B2W2 empieza la música de combate con la transición; aquí empieza al cargar el
+  combate.

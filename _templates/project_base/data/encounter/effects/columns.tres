@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EncounterEffect" format=3]
+
+[ext_resource type="Script" path="res://scripts/encounter/encounter_effect.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+kind = 3
+title = "Columnas (suelo)"
+end_color = Color(1, 1, 1, 1)
+end_fade_frames = 16
+cell_tiles = 2
+background_color = Color(1, 1, 1, 1)
