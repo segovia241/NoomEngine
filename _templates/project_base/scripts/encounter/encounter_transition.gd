@@ -27,8 +27,8 @@ const SCENE := "res://scenes/encounter/encounter_transition.tscn"
 const DS_SIZE := Vector2(256, 192)
 
 @export var effect: EncounterEffect
-## Fotogramas del destape de release().
-@export var release_frames := 16
+## Fotogramas del destape de release() (B2W2: BtlvScu_EncountFadeIn(2), 16 pasos de 3 = 48).
+@export var release_frames := 48
 ## Tabla para la demostración (abierta sola).
 @export var demo_table: EncounterEffects
 ## Fondo de la demostración (una pantalla de ejemplo).

@@ -139,6 +139,47 @@ Cada Pokémon lleva una sombra (`SpeciesShadow`, nodo `Shadow` del combatiente).
   Al volver a LUCHAR (con B o en el turno siguiente) sigue en el último movimiento elegido o
   mirado.
 
+## Presentación (de la transición al menú de acción)
+Como `BtlvScu_EncountWildSingle` y `BtlvScu_EncountTrainerSingle` de pokebw2
+(`src/ov167/btlv_scu.c`), con los efectos `res/battle/animations/effects/000`, `001` y `003`. El
+lanzamiento de la Poké Ball es el de Essentials (`PokeballPlayerSendOut`).
+
+**Salvaje** (`encounter = WILD`; el combate del mapa de prueba). Unos 6 s:
+1. La pantalla se destapa del blanco en 48 fotogramas. El rival está en silueta oscura y la cámara
+   se abre desde él.
+2. A los 20 fotogramas recupera el color (12 fotogramas) y grita.
+3. Cuando han acabado la cámara **y el grito** (B2W2: `Wait EFFVM_WAIT_CRY`), «¡Un X salvaje
+   apareció!» (80 fotogramas, A lo adelanta) y su cuadro de PS.
+4. La cámara va al lado del jugador (32 fotogramas) con «¡Adelante, X!».
+5. Tras el gesto de lanzar (34 fotogramas), la Poké Ball vuela en arco, se aplasta, se abre con
+   destello y el Pokémon crece en blanco y recupera el color.
+6. La cámara vuelve al encuadre normal, sale su cuadro de PS y empieza la selección de acción.
+
+**Entrenador** (`encounter = TRAINER`): en el paso 3, «¡El rival quiere luchar!» y «¡El rival envió
+a X!». Su Poké Ball aparece en el sitio y se abre.
+
+**Personalizar** (grupo «Presentación» del inspector de la escena de combate):
+- `encounter` y `trainer_name`;
+- los textos;
+- `intro_message_frames`, `intro_silhouette`, `intro_reveal_delay` y `intro_reveal_time`;
+- `intro_player_camera_time`, `intro_throw_delay` e `intro_after_send_out`;
+- `sound_throw`.
+
+`BattleStageView.send_out()`, `set_silhouette()` y `reveal()` se pueden usar fuera de la
+presentación.
+
+**Combate salvaje:** el rival es `wild_team` (texto de equipo de Showdown) o, si está vacío, los
+primeros de un equipo aleatorio del formato: uno, o dos en dobles.
+
+**Dobles** (`battle_format` con `doubles`; también triples):
+- el escenario se coloca para 2 contra 2;
+- salen los dos salvajes en silueta y sus gritos suenan a la vez; el mensaje
+  «¡Aparecieron X y Y salvajes!» espera a los dos;
+- el jugador lanza las dos Poké Balls escalonadas (`send_out_stagger`, 0,5 s) y se espera a sus
+  gritos.
+
+**Varios gritos a la vez:** si ya suena uno, el siguiente usa otro reproductor y no lo corta.
+
 ## Secuencia del combate
 `scripts/battle/battle_scene.gd` convierte el registro de Showdown en una cola de pasos (mensajes y
 animaciones) y espera a que acabe cada uno antes del siguiente. El orden sale de pokeemerald

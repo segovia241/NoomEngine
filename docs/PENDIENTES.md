@@ -23,3 +23,10 @@ Cosas que faltan o que quedaron a medias. Al resolver una, se borra de aquí.
   cambio de mapa.
 - **Música:** B2W2 empieza la música de combate con la transición; aquí empieza al cargar el
   combate.
+
+## Combate doble
+- **Elegir por cada Pokémon:** la presentación de dobles funciona (salen los dos de cada lado),
+  pero el menú solo elige por el primer Pokémon activo. Faltan la elección para el segundo, los
+  objetivos de los movimientos y el cuadro de PS de cada puesto (ahora hay uno por lado).
+- **Entrenador rival:** no hay sprite de entrenador; en la presentación de entrenador solo salen
+  los mensajes y su Poké Ball.

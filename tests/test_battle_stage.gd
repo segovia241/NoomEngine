@@ -58,6 +58,12 @@ func _ready() -> void:
 	preview._place_battlers()
 	check(view.get_battler(2).position == Vector2(160, 320) and view.get_battler(3).position == Vector2(352, 160), "dobles en la vista")
 	check(view.get_battler(2).z_index > view.get_battler(0).z_index and view.get_battler(1).z_index > view.get_battler(3).z_index, "orden de dibujo de Essentials")
+	var base_z: int = maxi(view._player_base.z_index, view._foe_base.z_index)
+	check(view.get_battler(3).z_index > base_z and view.get_battler(2).z_index > base_z, "en dobles todos por encima de las plataformas (%d, %d > %d)" % [view.get_battler(3).z_index, view.get_battler(2).z_index, base_z])
+	view.foe_side_size = 3
+	view.set_battler(5, "eevee", "Eevee")
+	check(view.get_battler(5).z_index > base_z, "y en triples (%d > %d)" % [view.get_battler(5).z_index, base_z])
+	view.foe_side_size = 2
 
 	# Marcadores editables: mover FoeSpot mueve su suelo y sus Pokémon.
 	var foe_spot: Marker2D = view.get_node("World/FoeSpot")

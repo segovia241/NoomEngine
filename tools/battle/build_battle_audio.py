@@ -6,7 +6,8 @@ _templates/project_base/audio/sfx/battle/ con nombres en minúscula:
 
   hit_normal, hit_super, hit_weak   golpe según la eficacia (Animation::BattlerDamage)
   faint                             Pokémon debilitado (Animation::BattlerFaint, "Pkmn faint")
-  recall, flee, ability             retirar, huir, habilidad
+  recall, flee, ability             retirar (y abrir la Poké Ball), huir, habilidad
+  throw                             lanzar la Poké Ball
   stat_up, stat_down                subir y bajar características (Anim/increase, decrease)
   heal                              recuperar PS
   exp_gain, level_up                experiencia y subir de nivel
@@ -34,6 +35,7 @@ GENERIC = {
     "hit_weak": "Battle damage weak.ogg",
     "faint": "Pkmn faint.ogg",
     "recall": "Battle recall.ogg",
+    "throw": "Battle throw.ogg",
     "flee": "Battle flee.ogg",
     "ability": "Battle ability.ogg",
     "stat_up": "Anim/increase.ogg",

@@ -121,6 +121,35 @@ enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END, BAG }
 ## Gritos de los Pokémon al salir y al debilitarse (res://audio/cries/<id>.ogg).
 @export var play_cries := true
 
+@export_group("Presentación")
+enum Encounter { TRAINER, WILD }
+## Salvaje: un solo Pokémon rival que aparece en silueta («¡Un X salvaje apareció!»). Entrenador:
+## «quiere luchar» y saca a su Pokémon con la Poké Ball.
+@export var encounter: Encounter = Encounter.TRAINER
+@export var trainer_name := "El rival"
+## Pokémon salvajes (texto de equipo de Showdown; vacío = aleatorios del formato: uno, o dos en dobles).
+@export_multiline var wild_team := ""
+@export var wild_intro_text := "¡Un %s salvaje apareció!"
+@export var wild_intro_text_many := "¡Aparecieron %s salvajes!"
+@export var trainer_intro_text := "¡%s quiere luchar!"
+@export var trainer_send_out_text := "¡%s envió a %s!"
+@export var player_send_out_text := "¡Adelante, %s!"
+## Fotogramas de los mensajes de la presentación (B2W2: 80).
+@export var intro_message_frames := 80
+## Negro del rival salvaje al aparecer (B2W2: 12 de 16).
+@export_range(0.0, 1.0, 0.05) var intro_silhouette := 0.75
+## Cuándo recupera el color (B2W2: tras el giro de cámara de 20 fotogramas) y en cuánto (12).
+@export var intro_reveal_delay := 0.33
+@export var intro_reveal_time := 0.2
+## Cámara al lado del jugador (B2W2: 32 fotogramas) y espera del lanzamiento (34).
+@export var intro_player_camera_time := 0.53
+@export var intro_throw_delay := 0.57
+## Pausa tras salir el Pokémon del jugador.
+@export var intro_after_send_out := 0.25
+## Separación entre Pokémon que salen a la vez (dobles; Essentials: 10 fotogramas a 20 fps).
+@export var send_out_stagger := 0.5
+@export var sound_throw: AudioStream
+
 @export_group("Carga")
 ## Si el combate no se precargó, «Cargando…» sale solo tras esperar estos segundos.
 @export var loading_message_delay := 0.4
@@ -175,6 +204,9 @@ var cursor: int = 0
 ## sigue ahí, como gMoveSelectionCursor de pokeemerald.
 var _move_cursor := {}
 var _load_task := -1
+var _intro_pending := true
+var _cry_players: Array = []
+var _intro_entries: Array = []
 var _loading := false
 var _load_waited := false
 var _early_lines := PackedStringArray()
@@ -213,6 +245,8 @@ func _ready() -> void:
 		exp_rules = ExpRules.new()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_build_ui()
+	view.player_side_size = side_size()
+	view.foe_side_size = side_size()
 	_say("")
 	# Ya en el primer fotograma, la cámara en la pose de la presentación.
 	if view != null and view.camera != null:
@@ -445,7 +479,16 @@ func _init_battle(seed: String, r: PSBattleRunner) -> void:
 		if not party[i].is_fainted() and team.size() < 6:
 			team.append(party[i].to_showdown_set())
 			indices.append(i)
-	r.start(battle_format, seed, {"p1": "\n\n".join(team), "p2": ""}, {"p1": "Tú", "p2": "Rival"})
+	var foe_team := ""
+	if encounter == Encounter.WILD:
+		if not wild_team.strip_edges().is_empty():
+			foe_team = wild_team
+		else:
+			# Salvaje: uno (o dos en dobles), los primeros de un equipo aleatorio del formato.
+			var gen: Array = PSTeamsMod.Teams.generate(battle_format, {"seed": PSPRNG.new(seed)})
+			if not gen.is_empty():
+				foe_team = PSTeamsMod.Teams.pack(gen.slice(0, side_size()))
+	r.start(battle_format, seed, {"p1": "\n\n".join(team), "p2": foe_team}, {"p1": "Tú", "p2": "Rival"})
 	r.run_steps(2)   # >start y >player p1: ya existen los Pokémon del jugador
 	bridge = BattleBagBridge.new(r, party if not team.is_empty() else ([] as Array[PartyPokemon]), indices)
 	if not team.is_empty():
@@ -669,6 +712,102 @@ func _common(id: String, slot: int, fallback: AudioStream = null, target: int = 
 		await p.finished)
 
 
+## Pokémon activos por lado según el formato (dobles 2, triples 3).
+func side_size() -> int:
+	if battle_format.contains("triples"):
+		return 3
+	if battle_format.contains("doubles"):
+		return 2
+	return 1
+
+
+## Pone a un Pokémon en su puesto (sin animación ni cuadro de PS).
+func _place(e: Dictionary) -> void:
+	var slot: int = e["slot"]
+	var hp: Array = e["hp"]
+	_species[slot] = e["species"]
+	view.shiny_slots[slot] = e["shiny"]
+	active[e["side"]] = {"name": e["name"], "level": e["level"], "hp": hp[0], "max": hp[1], "status": hp[2],
+		"gender": e["gender"], "types": species_types(e["species"])}
+	view.set_battler(slot, e["species"], e["name"])
+
+
+## Presentación del combate, como BtlvScu_EncountWildSingle / EncountTrainerSingle de B2W2:
+## el rival (salvaje: en silueta mientras la cámara se abre, recupera el color y grita; entrenador:
+## «quiere luchar» y saca a su Pokémon), su mensaje y su cuadro de PS; luego la cámara va al lado
+## del jugador, «¡Adelante, X!», la Poké Ball vuela, sale el Pokémon, la cámara vuelve y su cuadro.
+func _play_intro() -> void:
+	var foes: Array = _intro_entries.filter(func(e: Dictionary) -> bool: return e["side"] == "p2")
+	var mine: Array = _intro_entries.filter(func(e: Dictionary) -> bool: return e["side"] == "p1")
+	_intro_entries = []
+	var wild := encounter == Encounter.WILD
+	_say("")
+	for e in foes:
+		_place(e)
+		if wild:
+			view.set_silhouette(e["slot"], intro_silhouette)
+		else:
+			view.get_battler(e["slot"]).visible = false
+	view.camera.intro()
+	if wild:
+		# B2W2: la cámara gira de vuelta (20 fotogramas), el rival recupera el color (12) y grita;
+		# el mensaje espera a la cámara y a los gritos (Wait EFFVM_WAIT_CAMERA / WAIT_CRY).
+		await _wait_time(intro_reveal_delay)
+		var cry_end := 0.0
+		for e in foes:
+			view.reveal(e["slot"], intro_reveal_time)
+			cry_end = maxf(cry_end, _cry(e["slot"]))
+		await view.camera.wait()
+		await _wait_cries(cry_end)
+		var names: Array = foes.map(func(e: Dictionary) -> String: return e["name"])
+		_say((wild_intro_text % names[0]) if names.size() == 1 else (wild_intro_text_many % " y ".join(names)))
+		await _wait_message(intro_message_frames)
+	else:
+		await view.camera.wait()
+		_say(trainer_intro_text % trainer_name)
+		await _wait_message(intro_message_frames)
+		_say(trainer_send_out_text % [trainer_name, " y ".join(foes.map(func(e: Dictionary) -> String: return e["name"]))])
+		await _wait_cries(await _send_out_all(foes, false))
+		await _wait_message(intro_message_frames / 2)
+	for e in foes:
+		_refresh_panel("p2")
+	_say("")
+	# El jugador: la cámara va a su lado mientras lanza la Poké Ball.
+	for e in mine:
+		_place(e)
+		view.get_battler(e["slot"]).visible = false
+	if not mine.is_empty():
+		view.camera.focus(mine[0]["slot"], -1.0, intro_player_camera_time)
+		_say(player_send_out_text % " y ".join(mine.map(func(e: Dictionary) -> String: return e["name"])))
+		await _wait_time(intro_throw_delay)
+		await _wait_cries(await _send_out_all(mine, true))
+		await _wait_time(intro_after_send_out)
+		view.camera.reset()
+		await view.camera.wait()
+		_refresh_panel("p1")
+		await _wait_time(intro_after_send_out)
+
+
+## Saca a varios a la vez, escalonados medio segundo (Essentials: 10 fotogramas por orden), y
+## grita cada uno al salir. Devuelve lo que falta de grito cuando sale el último.
+func _send_out_all(list: Array, thrown: bool) -> float:
+	var cry_until := [0.0]   # (las lambdas copian los locales: va en un array)
+	var start := Time.get_ticks_msec()
+	for i in list.size():
+		var e: Dictionary = list[i]
+		var last := i == list.size() - 1
+		var job := func() -> void:
+			await view.send_out(e["slot"], thrown, _play, sound_throw if thrown else null, sound_recall,
+				i * send_out_stagger)
+			var cry_len := _cry(e["slot"])
+			cry_until[0] = maxf(cry_until[0], (Time.get_ticks_msec() - start) / 1000.0 + cry_len)
+		if last:
+			await job.call()
+		else:
+			job.call()
+	return cry_until[0] - (Time.get_ticks_msec() - start) / 1000.0
+
+
 func _msg(text: String) -> void:
 	events.append(text)
 
@@ -697,10 +836,30 @@ func _cry(slot: int, fainting := false) -> float:
 	var own_faint := fainting and BattleStageView.species_cry(species, false) != stream
 	var pitch := faint_cry_pitch if fainting and not own_faint else 1.0
 	var cry: AudioStreamPlayer = %Cry
+	if cry.playing:
+		# Varios a la vez (dobles): otro reproductor, que se borra al acabar.
+		var extra := AudioStreamPlayer.new()
+		extra.bus = cry.bus
+		extra.volume_db = cry.volume_db
+		add_child(extra)
+		extra.finished.connect(extra.queue_free)
+		cry = extra
 	cry.stream = stream
 	cry.pitch_scale = pitch
 	cry.play()
+	_cry_players.append(cry)
 	return stream.get_length() / pitch
+
+
+## Espera a que acaben los gritos que suenan (con tope: su duración + 1 s, por si el audio no avanza).
+func _wait_cries(max_time: float) -> void:
+	var limit := Time.get_ticks_msec() + int((max_time + 1.0) * 1000.0)
+	while is_inside_tree() and Time.get_ticks_msec() < limit:
+		_cry_players = _cry_players.filter(func(p) -> bool:
+			return is_instance_valid(p) and p.playing)
+		if _cry_players.is_empty():
+			return
+		await get_tree().process_frame
 
 
 ## Espera a un Tween (o nada si es null o ya acabó).
@@ -793,6 +952,14 @@ func _parse_line(line: String) -> void:
 				if PlayerData.current != null:
 					PlayerData.current.pokedex.register_seen(species, gender, details.has("shiny"))
 			_mark_participation()
+			var entry := {"side": side, "slot": slot, "species": species, "name": name, "level": level, "hp": hp,
+				"gender": gender, "shiny": details.has("shiny")}
+			# Los que salen antes del primer turno van a la presentación (_play_intro), como en B2W2.
+			if _intro_pending:
+				if _intro_entries.is_empty():
+					_anim(_play_intro)
+				_intro_entries.append(entry)
+				return
 			_anim(func() -> void:
 				# Si había otro Pokémon en el puesto, se retira primero.
 				if view.has_battler(slot):
@@ -802,11 +969,7 @@ func _parse_line(line: String) -> void:
 					tw.tween_property(old, "modulate:a", 0.0, 0.25)
 					_panels[side].hide_box()
 					await _wait_tween(tw)
-				_species[slot] = species
-				view.shiny_slots[slot] = details.has("shiny")
-				active[side] = {"name": name, "level": level, "hp": hp[0], "max": hp[1], "status": hp[2], "gender": gender,
-					"types": species_types(species)}
-				view.set_battler(slot, species, name)
+				_place(entry)
 				_refresh_panel(side)
 				_cry(slot))
 			_msg(text)
@@ -1063,6 +1226,7 @@ func _parse_line(line: String) -> void:
 			if TERRAIN_ANIMS.has(t):
 				_common(TERRAIN_ANIMS[t], 0, null, 1)
 		"turn", "upkeep":
+			_intro_pending = false
 			_flush_fx()
 			_cam_back()
 			_mark_participation()
@@ -1135,9 +1299,9 @@ func _run_queue() -> void:
 	_queue_busy = false
 
 
-func _wait_message() -> void:
+func _wait_message(frames: int = -1) -> void:
 	_a_pressed = false
-	var t := message_frames
+	var t := message_frames if frames < 0 else frames
 	while t > 0 and not _a_pressed and is_inside_tree():
 		await get_tree().physics_frame
 		t -= 1

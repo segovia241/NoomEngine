@@ -9,6 +9,52 @@ func frames(n: int) -> void:
 	for i in n:
 		await get_tree().process_frame
 
+## Juega la presentación de un combate salvaje hasta el menú de acción y mide los gritos y el mensaje.
+func intro_run(format: String, party: Array, wild: String) -> Dictionary:
+	PlayerData.new_game()
+	for sp in party:
+		PlayerData.current.add_to_party(PartyPokemon.create(sp, 50))
+	var b: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	b.battle_format = format
+	b.encounter = 1
+	b.wild_team = wild
+	b.battle_seed = "5,6,7,8"
+	add_child(b)
+	var out := {"mode": -1, "msg": "", "cries": [], "cry_playing_at_msg": true, "msg_after_cry": -99.0,
+		"foe_visible": false, "foes_visible": 0, "mine_visible": [], "sides": Vector2i.ZERO}
+	var last_cry_end := 0.0
+	var start := Time.get_ticks_msec()
+	while b.mode != 2 and Time.get_ticks_msec() - start < 40000:
+		await get_tree().process_frame
+		var now := (Time.get_ticks_msec() - start) / 1000.0
+		var any_cry := false
+		for pl in b.find_children("*", "AudioStreamPlayer", true, false):
+			var a := pl as AudioStreamPlayer
+			if a.playing and a.stream != null and a.stream.resource_path.contains("/cries/"):
+				any_cry = true
+				last_cry_end = now
+				var sp := a.stream.resource_path.get_file().get_basename()
+				if not out["cries"].has(sp) and out["msg"].is_empty():
+					out["cries"].append(sp)
+		var txt: String = b._msg_label.text
+		if out["msg"].is_empty() and (txt.begins_with("¡Un ") or txt.begins_with("¡Aparecieron")):
+			out["msg"] = txt
+			out["cry_playing_at_msg"] = any_cry
+			out["msg_after_cry"] = now - last_cry_end
+	out["mode"] = b.mode
+	out["sides"] = Vector2i(b.view.player_side_size, b.view.foe_side_size)
+	for slot in [1, 3, 5]:
+		if b.view.has_battler(slot) and b.view.get_battler(slot).visible:
+			out["foes_visible"] += 1
+	out["foe_visible"] = out["foes_visible"] > 0
+	for slot in [0, 2, 4]:
+		if b.view.has_battler(slot) and b.view.get_battler(slot).visible:
+			out["mine_visible"].append(slot)
+	b.queue_free()
+	await frames(2)
+	return out
+
+
 func _ready() -> void:
 	RpgInput.ensure_actions()
 	# 1. Tabla de efectos por terreno
@@ -118,5 +164,24 @@ func _ready() -> void:
 	check(sh.frame == spr.frame, "la sombra sigue la animación (%d/%d)" % [sh.frame, spr.frame])
 	view.shadows = false
 	check(not sh.visible, "sin sombras")
+	b.queue_free()
+	await frames(2)
+	# 5. Presentación salvaje con grito: el mensaje espera a que acabe el grito del rival.
+	var r1 := await intro_run("gen9randombattle", ["charizard"],
+		"Pikachu\nAbility: Static\nLevel: 15\n- Thunder Shock\n- Quick Attack")
+	check(r1["mode"] == 2, "salvaje individual: llega al menú de acción")
+	check(r1["msg"].begins_with("¡Un Pikachu salvaje apareció!"), "mensaje del salvaje: " + r1["msg"])
+	check(r1["cries"].has("pikachu"), "suena el grito de Pikachu antes del mensaje (%s)" % [r1["cries"]])
+	check(r1["cry_playing_at_msg"] == false and r1["msg_after_cry"] >= -0.05, "el mensaje sale al acabar el grito (%.2f s después)" % r1["msg_after_cry"])
+	check(r1["foe_visible"] and r1["mine_visible"].size() == 1, "rival y Pokémon del jugador en pantalla")
+	# 6. Dobles: dos salvajes, dos gritos a la vez, dos Pokémon del jugador.
+	var r2 := await intro_run("gen9randomdoublesbattle", ["charizard", "garchomp"],
+		"Pikachu\nAbility: Static\nLevel: 15\n- Thunder Shock\n- Quick Attack\n\nEevee\nAbility: Run Away\nLevel: 15\n- Tackle\n- Growl")
+	check(r2["sides"] == Vector2i(2, 2), "dobles: escenario de 2 contra 2 (%s)" % r2["sides"])
+	check(r2["msg"] == "¡Aparecieron Pikachu y Eevee salvajes!", "mensaje de dobles: " + r2["msg"])
+	check(r2["cries"].has("pikachu") and r2["cries"].has("eevee"), "suenan los dos gritos (%s)" % [r2["cries"]])
+	check(r2["cry_playing_at_msg"] == false, "el mensaje espera a los dos gritos")
+	check(r2["mine_visible"].size() == 2 and r2["foes_visible"] == 2, "los cuatro en pantalla (jugador %s, rivales %d)" % [r2["mine_visible"], r2["foes_visible"]])
+	check(r2["mode"] == 2, "dobles: llega al menú de acción (modo %d)" % r2["mode"])
 	print("PROBE ", "OK" if fails.is_empty() else "FAIL %s" % [fails])
 	get_tree().quit(0 if fails.is_empty() else 1)

@@ -82,6 +82,11 @@ func faint_switch() -> void:
 		if txt.begins_with("¡Adelante") and txt != last:
 			last = txt
 			await get_tree().create_timer(0.3).timeout
+			# En la presentación, «¡Adelante!» sale antes del lanzamiento: espera a que salga.
+			var waited := 0.0
+			while waited < 5.0 and not (battle.view.has_battler(0) and battle.view.get_battler(0).visible and battle.view.get_battler(0).scale.x > 0.9):
+				await get_tree().create_timer(0.1).timeout
+				waited += 0.1
 			var shown: Array = battle.view.world.get_children().filter(func(c): return c.has_meta("slot") and int(c.get_meta("slot")) == 0 and c.visible and c.modulate.a > 0.1 and not c.is_queued_for_deletion())
 			var want := txt.trim_prefix("¡Adelante, ").trim_suffix("!")
 			if shown.size() != 1 or String(shown[0].get_meta("species")) != want:

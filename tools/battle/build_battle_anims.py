@@ -161,6 +161,13 @@ def main():
                      ("icon_primal_Groudon.png", "icon_primal_groudon.png"),
                      ("icon_primal_Kyogre.png", "icon_primal_kyogre.png")):
         shutil.copyfile(os.path.join(SRC, "Graphics", "UI", "Battle", src), os.path.join(ui_dir, dst))
+    # Poké Ball del lanzamiento al sacar un Pokémon (Battle::Scene::Animation::PokeballPlayerSendOut):
+    # 8 fotogramas de giro (32×64 cada uno, arriba cerrada), abierta y la chispa del destello.
+    ball_dir = os.path.join(BASE, "graphics", "battle")
+    os.makedirs(ball_dir, exist_ok=True)
+    for src, dst in (("ball_POKEBALL.png", "ball_pokeball.png"), ("ball_POKEBALL_open.png", "ball_pokeball_open.png"),
+                     ("ballBurst_particle.png", "ball_burst_particle.png"), ("ballBurst_ray.png", "ball_burst_ray.png")):
+        shutil.copyfile(os.path.join(SRC, "Graphics", "Battle animations", src), os.path.join(ball_dir, dst))
     with open(os.path.join(out_dir, "_index.json"), "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False, indent=1, sort_keys=True)
     print(f"{len(index)} animaciones, {sum(1 for v in copied_gfx.values() if v)} hojas, "

@@ -48,6 +48,7 @@ func _on_start_menu_selected(_index: int, label: String) -> void:
 			var fx := EncounterEffects.load_default().for_zone(EncounterEffects.zone_for(self))
 			# El combate se prepara mientras se ve la transición: al destapar ya está listo.
 			var battle := scene.instantiate()
+			battle.encounter = battle.Encounter.WILD
 			battle.begin_loading()
 			EncounterTransition.play_into_scene(self, fx, battle)
 		MENU_BAG:
