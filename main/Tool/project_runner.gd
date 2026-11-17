@@ -163,6 +163,9 @@ func _start(scene_path: String, project: String = "") -> void:
 	running_project = project
 	if project.is_empty():
 		project = NovaProject.path_project
+	# El sandbox de la plantilla siempre con lo último de Nova.
+	if project == NovaSandbox.path():
+		print(NovaSandbox.describe(NovaSandbox.sync()))
 	var executable: String = find_executable()
 
 	if executable.is_empty():

@@ -15,6 +15,12 @@ Cada vez que se usa se pone al día con lo último de Nova (`NovaSandbox.sync()`
 - **`project.godot`:** lo regenera con las propiedades nuevas, los plugins y la escena principal.
 - **La partida guardada del sandbox se conserva.**
 
+## Desde la pantalla de inicio
+El botón **«Probar plantilla»**, junto a «Open a project» y «New project», pone al día el sandbox y
+lo abre en las herramientas como proyecto actual. Allí funciona como cualquier proyecto. Run de la
+barra superior y la pestaña Escenas lo vuelven a sincronizar antes de cada ejecución, así que
+siempre se juega con lo último. No se añade a los proyectos recientes.
+
 ## Desde Nova
 Pestaña **Escenas** > interruptor **«Sandbox de la plantilla»**. Mientras está activado:
 - **Lista y botones:** la lista de escenas, los botones de la plantilla y «Ejecutar el juego» usan

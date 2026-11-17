@@ -7,6 +7,7 @@
 [ext_resource type="Theme" uid="uid://ddpu0vx3dmsie" path="res://themes/secondary_button.tres" id="5_3cpbr"]
 [ext_resource type="PackedScene" uid="uid://6v0bxrpasm15" path="res://main/Title/slide_new_project/slide_add_project.tscn" id="6_no6hu"]
 [ext_resource type="Script" uid="uid://cf300juttcldf" path="res://main/Title/projects_container.gd" id="6_tcttt"]
+[ext_resource type="Script" path="res://main/Title/test_sandbox_button.gd" id="7_sandbox"]
 
 [node name="Main_Title" type="Control" unique_id=496220499]
 layout_mode = 3
@@ -106,6 +107,13 @@ size_flags_horizontal = 3
 theme = ExtResource("5_3cpbr")
 text = "New project"
 
+[node name="TestSandboxButton" type="Button" parent="MainContent/MainContainer/VBoxContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("5_3cpbr")
+text = "Probar plantilla"
+script = ExtResource("7_sandbox")
+
 [node name="MarginContainer" type="MarginContainer" parent="MainContent/MainContainer/VBoxContainer" unique_id=698684608]
 layout_mode = 2
 size_flags_vertical = 3
@@ -180,3 +188,4 @@ horizontal_alignment = 1
 [connection signal="new_project_pressed_signal" from="SlideNewProject" to="." method="show_charging"]
 [connection signal="project_created" from="SlideNewProject" to="." method="new_project_create"]
 [connection signal="show_main_title" from="SlideNewProject" to="." method="show_main"]
+[connection signal="sandbox_ready" from="MainContent/MainContainer/VBoxContainer/VBoxContainer/HBoxContainer2/TestSandboxButton" to="." method="open_tools"]

@@ -1,7 +1,8 @@
 extends Node
 ## Sandbox de la plantilla (NovaSandbox): se crea o pone al día en .sandbox/ con los mismos archivos
 ## que la plantilla, solo escribe lo que cambia, borra lo que se quita y deja un proyecto que
-## arranca; y la pestaña Escenas trabaja con él en modo sandbox.
+## arranca; la pestaña Escenas trabaja con él en modo sandbox y el botón «Probar plantilla» de la
+## pantalla de inicio lo abre.
 ##   godot --headless --path . res://tests/test_sandbox.tscn
 
 var failures := 0
@@ -53,5 +54,21 @@ func _ready() -> void:
 	runner.refresh()
 	check(runner._project_root() == root and runner._scenes.has("res://scenes/battle/battle_scene.tscn"), "pestaña Escenas: lista las escenas del sandbox (%d)" % runner._scenes.size())
 	runner.queue_free()
+	# Botón «Probar plantilla» de la pantalla de inicio de Nova.
+	var title: Control = load("res://main/Title/Main.tscn").instantiate()
+	add_child(title)
+	await get_tree().process_frame
+	var btn := title.find_child("TestSandboxButton", true, false) as Button
+	check(btn != null and btn.text == "Probar plantilla", "botón «Probar plantilla» en la pantalla de inicio")
+	if btn != null:
+		# Sin abrir las herramientas (cambiaría de escena y cerraría la prueba).
+		for c in btn.sandbox_ready.get_connections():
+			btn.sandbox_ready.disconnect(c["callable"])
+		var got := [false]
+		btn.sandbox_ready.connect(func() -> void: got[0] = true)
+		NovaProject.path_project = ""
+		await btn.open_sandbox()
+		check(got[0] and NovaProject.path_project == root, "al pulsarlo sincroniza y abre el sandbox como proyecto (%s)" % NovaProject.path_project)
+	title.queue_free()
 	print("\nRESULTADO: %s (%d fallos)" % ["PASA" if failures == 0 else "FALLA", failures])
 	get_tree().quit(1 if failures > 0 else 0)
