@@ -42,6 +42,11 @@ const DEFAULT_LAYER_PRIORITIES: PackedInt32Array = [3, 2, 1]
 ## Entorno del mapa para la transición de entrada al combate (EncounterEffects.zone_for) cuando
 ## el jugador no pisa agua, hierba ni arena: exterior, cueva o interior.
 @export_enum("ground", "cave", "indoor") var environment: String = "ground"
+## Vista como la cámara de Black 2 / White 2: zoom en el jugador y perspectiva (RpgFieldCamera).
+## Se puede apagar en marcha con el flag `camera_b2w2` (menú DEBUG > Flags).
+@export var b2w2_camera: bool = true
+## Ajustes de esa cámara (vacío = los de las rutas de B2W2).
+@export var camera_settings: RpgCameraSettings
 ## Efectos de sonido por nombre (wall_hit, ledge, bike_hop...): StringName -> AudioStream.
 @export var sound_effects: Dictionary = {}
 
@@ -54,6 +59,8 @@ var field_effects: RpgFieldEffects
 var camera: Camera2D
 ## Seguidores del jugador: NPC acompañante y Pokémon del equipo (RpgFollowers).
 var followers: RpgFollowers
+## Vista de la cámara de B2W2 (o null).
+var field_camera: RpgFieldCamera
 
 ## Entrada (gMain.newKeys / heldKeys) como máscaras de botones; ver RpgInput.
 var new_keys: int = 0
@@ -98,11 +105,27 @@ func _ready() -> void:
 		camera.make_current()
 	for o in objects:
 		o.sync_visual()
+	refresh_field_camera()
 	if player != null and party_followers:
 		followers = RpgFollowers.new(self)
 		add_child(followers)
 		# Después de colocar al jugador (GameState.restore_player en el _ready de la escena).
 		followers.refresh.call_deferred()
+
+
+## Pone o quita la vista de B2W2 según `b2w2_camera` y el flag `camera_b2w2`.
+func refresh_field_camera() -> void:
+	if Engine.is_editor_hint() or player == null:
+		return
+	var on := b2w2_camera and GameFlags.is_on("camera_b2w2")
+	if on and field_camera == null:
+		field_camera = RpgFieldCamera.new(camera_settings, self)
+		add_child(field_camera)
+	elif not on and field_camera != null:
+		field_camera.queue_free()
+		field_camera = null
+	elif field_camera != null:
+		field_camera.refresh()
 
 
 func _collect_layers() -> void:

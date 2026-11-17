@@ -68,6 +68,7 @@ func _pause_for(screen: Node) -> void:
 		# El equipo o el flag de seguidores pueden haber cambiado (mochila, DEBUG).
 		if followers != null:
 			followers.refresh()
+		refresh_field_camera()
 		release_controls())
 
 

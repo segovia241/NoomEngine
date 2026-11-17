@@ -111,6 +111,30 @@ func _ready() -> void:
 	pd.party.append(mon("Lucario"))
 	var map := await load_map()
 	var f := map.followers
+	# Cámara de B2W2: zoom entero en la Camera2D, sin remuestrear, dentro del mapa
+	var cam := map.field_camera
+	check(cam != null, "vista de la cámara de B2W2")
+	if cam != null:
+		check(absf(cam.settings.zoom_for(360.0) - 2.0) < 0.001 and map.camera.zoom == Vector2(2, 2) and not cam.rect.visible, "zoom ×2 entero en la Camera2D, sin capa de remuestreo (%s)" % map.camera.zoom)
+		var used := map.permissions.get_used_rect()
+		check(map.camera.limit_left == used.position.x * 16 and map.camera.limit_bottom == used.end.y * 16, "la cámara no enseña lo de fuera del mapa")
+		check(cam.map_to_screen(Vector2(16, 16)) == Vector2(352, 212), "un píxel del mapa = 2×2 de pantalla")
+		# Perspectiva opcional
+		cam.settings.perspective = 1.0
+		cam.refresh()
+		check(cam.rect.visible and map.camera.zoom == Vector2.ONE, "con perspectiva: capa de remuestreo y cámara a ×1")
+		var up := cam.map_to_screen(Vector2(16, -64))
+		var down := cam.map_to_screen(Vector2(16, 64))
+		check(up.x - 320.0 < down.x - 320.0 and 180.0 - up.y < down.y - 180.0, "lo de arriba, más lejos y más pequeño (%s / %s)" % [up, down])
+		cam.settings.perspective = 0.0
+		cam.refresh()
+	GameFlags.set_flag("camera_b2w2", false)
+	map.refresh_field_camera()
+	await frames(1)
+	check(map.field_camera == null and map.camera.zoom == Vector2.ONE, "flag camera_b2w2 apagado: vista de antes (×1)")
+	GameFlags.set_flag("camera_b2w2", true)
+	map.refresh_field_camera()
+	check(map.field_camera != null, "y encendido otra vez")
 	check(f != null and f.pokemon.size() == 3, "3 seguidores (%d)" % (f.pokemon.size() if f else -1))
 	var species := f.pokemon.map(func(o): return (o.get_meta("pokemon") as PartyPokemon).species)
 	check(species == ["Pikachu", "Eevee", "Charizard"], "sin el debilitado: %s" % [species])

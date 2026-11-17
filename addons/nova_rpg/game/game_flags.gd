@@ -26,6 +26,7 @@ static var defs := {
 	"evolution_cancel": ["nova_rpg/evolution/can_cancel", true, "Poder cancelar una evolución por nivel con B"],
 	"battle_camera": ["nova_battle/camera/enabled", true, "Cámara dinámica de combate"],
 	"followers": ["nova_rpg/overworld/followers", 1, "Pokémon del equipo que te siguen por el mapa", 0, 6],
+	"camera_b2w2": ["nova_rpg/overworld/camera_b2w2", true, "Cámara del mapa como B2W2 (cerca y con perspectiva)"],
 }
 
 const PREFIX := "setting:"
