@@ -22,6 +22,18 @@ Todo cuenta en fotogramas de 60 por segundo, como en la DS.
 | `SPREAD` | Cuadros de 16 px que salen volando en ondas desde tres puntos (fondo blanco) | `encounter_effect_spread.c` |
 | `FADE` | Solo los destellos y un fundido | Lo que hace B2W2 cuando falta un cut-in |
 
+## El combate se prepara durante la transición
+Generar los equipos y arrancar el simulador lleva 1-2 s. Para que no se vea un «Cargando…» al
+entrar, el mapa crea la escena de combate al empezar la transición y llama a `begin_loading()`,
+que la prepara en un hilo. Al terminar, `play_into_scene` cambia a ese mismo nodo
+(`change_scene_to_node`), y el combate aparece ya listo.
+
+**La cámara:** desde el primer fotograma está en la pose inicial de la presentación (sobre el
+rival, acercada; `BattleCamera.intro_pose()`), así que `intro()` la abre sin saltos.
+
+**Sin precarga** (el combate abierto solo con F6): «Cargando el combate…» sale solo si la espera
+pasa de `loading_message_delay` (0,4 s).
+
 ## Qué efecto en cada terreno
 `data/encounter/encounter_effects.tres` (`EncounterEffects`) asigna un efecto a cada terreno.
 `EncounterEffects.zone_for(map, entrenador, dobles, pescando, fuerte)` decide el terreno con lo

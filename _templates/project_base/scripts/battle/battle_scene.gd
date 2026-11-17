@@ -121,6 +121,11 @@ enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END, BAG }
 ## Gritos de los Pokémon al salir y al debilitarse (res://audio/cries/<id>.ogg).
 @export var play_cries := true
 
+@export_group("Carga")
+## Si el combate no se precargó, «Cargando…» sale solo tras esperar estos segundos.
+@export var loading_message_delay := 0.4
+@export var loading_text := "Cargando el combate"
+
 @export_group("Barra inferior")
 ## Mientras corren los mensajes del combate (después de elegir), la parte de abajo es solo la caja
 ## de mensajes a lo ancho, como en pokeemerald; al elegir acción o movimiento se vuelve a partir
@@ -169,6 +174,10 @@ var cursor: int = 0
 ## Último movimiento elegido (o mirado) por cada Pokémon del jugador: al volver a LUCHAR el cursor
 ## sigue ahí, como gMoveSelectionCursor de pokeemerald.
 var _move_cursor := {}
+var _load_task := -1
+var _loading := false
+var _load_waited := false
+var _early_lines := PackedStringArray()
 var forced_switch: bool = false
 var _queue_busy := false
 var _a_pressed := false
@@ -204,7 +213,10 @@ func _ready() -> void:
 		exp_rules = ExpRules.new()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_build_ui()
-	_say("Cargando el combate…")
+	_say("")
+	# Ya en el primer fotograma, la cámara en la pose de la presentación.
+	if view != null and view.camera != null:
+		view.camera.intro_pose()
 	_start_battle.call_deferred()
 
 
@@ -362,8 +374,12 @@ func _type_icon(type_name: String) -> Texture2D:
 # Combate
 # ---------------------------------------------------------------------------
 
-func _start_battle() -> void:
-	await get_tree().process_frame
+## Empieza a preparar el combate (equipos y simulador, en un hilo). Se puede llamar antes de que la
+## escena entre en el árbol: el mapa lo hace al empezar la transición de entrada, así el combate
+## ya está listo cuando se destapa la pantalla. Si no se llama, lo hace _start_battle.
+func begin_loading() -> void:
+	if _load_task >= 0:
+		return
 	var seed := battle_seed
 	if seed.is_empty():
 		var r := RandomNumberGenerator.new()
@@ -374,19 +390,53 @@ func _start_battle() -> void:
 	runner.request.connect(func(side: String, rq: Variant) -> void:
 		if side == "p1" and rq is Dictionary:
 			pending_request = rq)
-	# Generar los equipos y empezar el combate lleva un momento: en un hilo, con la pantalla viva.
-	var task := WorkerThreadPool.add_task(_init_battle.bind(seed))
+	_loading = true
+	_load_task = WorkerThreadPool.add_task(_init_battle.bind(seed, runner))
+
+
+## Espera (una sola vez) a que termine la carga.
+func _wait_load() -> void:
+	if _load_task >= 0 and not _load_waited:
+		WorkerThreadPool.wait_for_task_completion(_load_task)
+		_load_waited = true
+
+
+## Si la escena se quita mientras carga, espera al hilo antes de liberarse.
+func _exit_tree() -> void:
+	_wait_load()
+
+
+## ¿Ya está preparado el combate?
+func is_loaded() -> bool:
+	return _load_task >= 0 and WorkerThreadPool.is_task_completed(_load_task)
+
+
+func _start_battle() -> void:
+	await get_tree().process_frame
+	# La cámara, desde el primer fotograma, en la pose de la presentación: sin saltos.
+	view.camera.intro_pose()
+	begin_loading()
+	# «Cargando…» solo si de verdad hay que esperar (si se precargó, no se ve nunca).
+	var waited := 0.0
 	var dots := 0
-	while not WorkerThreadPool.is_task_completed(task):
-		dots = (dots + 1) % 40
-		_say("Cargando el combate" + ".".repeat(1 + dots / 10))
+	while not WorkerThreadPool.is_task_completed(_load_task):
+		waited += get_process_delta_time()
+		if waited >= loading_message_delay:
+			dots = (dots + 1) % 40
+			_say(loading_text + ".".repeat(1 + dots / 10))
 		await get_tree().process_frame
-	WorkerThreadPool.wait_for_task_completion(task)
+	_wait_load()
+	# Las líneas del simulador que llegaron mientras cargaba, ya en el hilo principal.
+	_loading = false
+	var early := _early_lines
+	_early_lines = PackedStringArray()
+	_on_lines(early)
 	view.camera.intro()
 	mode = Mode.MESSAGES
 
 
-func _init_battle(seed: String) -> void:
+func _init_battle(seed: String, r: PSBattleRunner) -> void:
+	# (Hilo de carga) usa `r` y no `runner`, por si la escena se quita mientras tanto.
 	# El equipo de la partida (PlayerData) si tiene Pokémon que puedan luchar; si no, uno aleatorio.
 	var party := PlayerData.current.party
 	var team := PackedStringArray()
@@ -395,17 +445,21 @@ func _init_battle(seed: String) -> void:
 		if not party[i].is_fainted() and team.size() < 6:
 			team.append(party[i].to_showdown_set())
 			indices.append(i)
-	runner.start(battle_format, seed, {"p1": "\n\n".join(team), "p2": ""}, {"p1": "Tú", "p2": "Rival"})
-	runner.run_steps(2)   # >start y >player p1: ya existen los Pokémon del jugador
-	bridge = BattleBagBridge.new(runner, party if not team.is_empty() else ([] as Array[PartyPokemon]), indices)
+	r.start(battle_format, seed, {"p1": "\n\n".join(team), "p2": ""}, {"p1": "Tú", "p2": "Rival"})
+	r.run_steps(2)   # >start y >player p1: ya existen los Pokémon del jugador
+	bridge = BattleBagBridge.new(r, party if not team.is_empty() else ([] as Array[PartyPokemon]), indices)
 	if not team.is_empty():
 		bridge.apply_party_state()
 	var parts := seed.split(",")
-	runner.set_bot("p2", "%s,%s,%s,%s" % [parts[3], parts[2], parts[1], parts[0]])
-	runner.run()
+	r.set_bot("p2", "%s,%s,%s,%s" % [parts[3], parts[2], parts[1], parts[0]])
+	r.run()
 
 
 func _on_lines(lines: PackedStringArray) -> void:
+	if _loading:
+		# Llegan del hilo de carga: se guardan y se leen al terminar, en el hilo principal.
+		_early_lines.append_array(lines)
+		return
 	for line in lines:
 		_parse_line(line)
 

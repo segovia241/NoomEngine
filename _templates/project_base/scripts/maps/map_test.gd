@@ -46,7 +46,10 @@ func _on_start_menu_selected(_index: int, label: String) -> void:
 			set_physics_process(false)
 			player.player_freeze()
 			var fx := EncounterEffects.load_default().for_zone(EncounterEffects.zone_for(self))
-			EncounterTransition.play_into_scene(self, fx, scene)
+			# El combate se prepara mientras se ve la transición: al destapar ya está listo.
+			var battle := scene.instantiate()
+			battle.begin_loading()
+			EncounterTransition.play_into_scene(self, fx, battle)
 		MENU_BAG:
 			var bag := BagScreen.open_overlay(self, BagScreen.Mode.FIELD)
 			_pause_for(bag)

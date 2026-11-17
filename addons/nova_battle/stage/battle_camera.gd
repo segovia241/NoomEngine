@@ -92,6 +92,16 @@ func reset(duration: float = -1.0) -> void:
 	_go([[b[0], b[1], duration]])
 
 
+## Pose inicial de la presentación (sobre el rival, acercada), quieta: para el primer fotograma
+## del combate, así intro() arranca desde donde ya está la cámara, sin saltos.
+func intro_pose() -> void:
+	if not enabled:
+		snap_to_base()
+		return
+	_kill()
+	_set_frame(view.side_center(1), base_frame()[1] * settings.intro_zoom)
+
+
 ## Presentación: empieza sobre el lado rival y se abre al encuadre normal.
 func intro() -> void:
 	if not enabled:

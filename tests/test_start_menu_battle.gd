@@ -31,6 +31,9 @@ func _physics_process(_d: float) -> void:
 	if phase == "map" and scene != null and scene.scene_file_path.ends_with("battle_scene.tscn"):
 		phase = "battle"
 		log.append("battle")
+		# Precargado durante la transición: ya listo al aparecer, sin «Cargando…».
+		if scene.has_method("is_loaded") and scene.is_loaded() and not String(scene._msg_label.text).begins_with("Cargando"):
+			log.append("preloaded")
 	match phase:
 		"map":
 			if not scene is RpgMap or t < 20:
@@ -80,7 +83,7 @@ func _physics_process(_d: float) -> void:
 		var map: RpgMap = get_tree().current_scene
 		if map.player == null:
 			return
-		_finish(map.player.current_coords == saved and saved != Vector2i(-1, -1), "vuelta a %s (antes %s)" % [map.player.current_coords, saved])
+		_finish(map.player.current_coords == saved and saved != Vector2i(-1, -1) and log.has("preloaded"), "vuelta a %s (antes %s), combate precargado: %s" % [map.player.current_coords, saved, log.has("preloaded")])
 
 func _finish(ok: bool, why: String) -> void:
 	print("PROBE ", "OK" if ok else "FAIL", " ", why, " ", log)

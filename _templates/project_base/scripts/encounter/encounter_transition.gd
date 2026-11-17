@@ -87,12 +87,16 @@ static func play(host: Node, fx: EncounterEffect) -> EncounterTransition:
 	return t
 
 
-## Transición, cambio de escena al terminar y destape con la escena nueva debajo.
+## Transición, cambio de escena al terminar y destape con la escena nueva debajo. `scene` puede
+## ser una ruta, un PackedScene o un nodo ya creado (p. ej. el combate, que se prepara durante la
+## transición con begin_loading()).
 static func play_into_scene(host: Node, fx: EncounterEffect, scene: Variant) -> EncounterTransition:
 	var t := play(host, fx)
 	var tree := host.get_tree()
 	t.finished.connect(func() -> void:
-		if scene is PackedScene:
+		if scene is Node:
+			tree.change_scene_to_node(scene)
+		elif scene is PackedScene:
 			tree.change_scene_to_packed(scene)
 		else:
 			tree.change_scene_to_file(String(scene))
