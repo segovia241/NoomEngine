@@ -6,6 +6,10 @@ class_name SceneRunnerTool
 ## la plantilla (mochila, menú de depuración, combate, escenario...) y debajo todas las del
 ## proyecto por carpetas. Usa el runner de la barra superior (ProjectRunner.run_scene), que
 ## importa el proyecto antes de ejecutar.
+##
+## «Sandbox de la plantilla»: en vez del proyecto abierto, usa un proyecto de pruebas fijo
+## (NovaSandbox, en .sandbox/) que se pone al día con lo último de Nova (addons, plantilla y Dex)
+## justo antes de cada ejecución. Así se prueba lo que se integra sin crear un proyecto nuevo.
 
 ## Escenas de la plantilla de proyecto, con su nombre y para qué sirven al abrirlas solas.
 const TEMPLATE_SCENES: Array[Dictionary] = [
@@ -34,6 +38,12 @@ var info_label: Label
 var status_label: Label
 var run_button: Button
 var main_button: Button
+var sandbox_check: CheckButton
+var sandbox_label: Label
+
+## Trabajar con el sandbox de la plantilla en vez del proyecto abierto.
+var sandbox_mode := false
+const SETTINGS_FILE := "user://nova_scene_runner.cfg"
 
 var _scenes: Array[String] = []
 var _selected: String = ""
@@ -42,6 +52,9 @@ var _main_scene: String = ""
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	var cfg := ConfigFile.new()
+	if cfg.load(SETTINGS_FILE) == OK:
+		sandbox_mode = bool(cfg.get_value("scene_runner", "sandbox", false))
 	_build_ui()
 	visibility_changed.connect(func() -> void:
 		if is_visible_in_tree():
@@ -74,7 +87,12 @@ func _build_ui() -> void:
 	main_button.text = "Ejecutar el juego (escena principal)"
 	main_button.pressed.connect(func() -> void:
 		var r := _runner()
-		if r != null:
+		if r == null:
+			return
+		if sandbox_mode:
+			if _sync_sandbox():
+				r.run_in(NovaSandbox.path(), "")
+		else:
 			r.run_project()
 	)
 	head.add_child(main_button)
@@ -82,6 +100,37 @@ func _build_ui() -> void:
 	refresh_button.text = "Actualizar"
 	refresh_button.pressed.connect(refresh)
 	head.add_child(refresh_button)
+
+	# Sandbox de la plantilla
+	var sb := HBoxContainer.new()
+	sb.add_theme_constant_override("separation", 10)
+	root.add_child(sb)
+	sandbox_check = CheckButton.new()
+	sandbox_check.text = "Sandbox de la plantilla"
+	sandbox_check.tooltip_text = "Ejecutar en un proyecto de pruebas (.sandbox/) que se pone al día con lo último de Nova antes de cada ejecución, sin crear un proyecto nuevo."
+	sandbox_check.button_pressed = sandbox_mode
+	sandbox_check.toggled.connect(func(on: bool) -> void:
+		sandbox_mode = on
+		var cfg := ConfigFile.new()
+		cfg.load(SETTINGS_FILE)
+		cfg.set_value("scene_runner", "sandbox", on)
+		cfg.save(SETTINGS_FILE)
+		if on and not NovaSandbox.exists():
+			_sync_sandbox()
+		refresh())
+	sb.add_child(sandbox_check)
+	var sync_button := Button.new()
+	sync_button.text = "Sincronizar ahora"
+	sync_button.tooltip_text = "Copia al sandbox lo que haya cambiado en Nova (addons, plantilla y Dex)."
+	sync_button.pressed.connect(func() -> void:
+		_sync_sandbox()
+		refresh())
+	sb.add_child(sync_button)
+	sandbox_label = Label.new()
+	sandbox_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sandbox_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sandbox_label.modulate = Color(1, 1, 1, 0.6)
+	sb.add_child(sandbox_label)
 
 	# Escenas de la plantilla
 	var tpl_title := Label.new()
@@ -154,11 +203,29 @@ func _runner() -> ProjectRunner:
 	return runner
 
 
-## Vuelve a leer las escenas del proyecto abierto.
+## Proyecto con el que se trabaja: el sandbox o el abierto en Nova.
+func _project_root() -> String:
+	return NovaSandbox.path() if sandbox_mode else NovaProject.path_project
+
+
+## Pone el sandbox al día. Devuelve false si falló.
+func _sync_sandbox() -> bool:
+	status_label.text = "Sincronizando el sandbox…"
+	var info := NovaSandbox.sync()
+	var text := NovaSandbox.describe(info)
+	status_label.text = text
+	sandbox_label.text = text
+	return info.get("error", OK) == OK
+
+
+## Vuelve a leer las escenas del proyecto (el abierto o el sandbox).
 func refresh() -> void:
 	_scenes.clear()
 	_main_scene = ""
-	var project := NovaProject.path_project
+	var project := _project_root()
+	if sandbox_mode and not NovaSandbox.exists():
+		project = ""
+	sandbox_label.text = ("Proyecto de pruebas: %s" % NovaSandbox.path()) if sandbox_mode else "Proyecto abierto en Nova."
 	if not project.is_empty():
 		_scan(project, "")
 		_scenes.sort()
@@ -170,7 +237,7 @@ func refresh() -> void:
 	_fill_tree()
 	main_button.disabled = project.is_empty()
 	if project.is_empty():
-		path_label.text = "No hay un proyecto abierto."
+		path_label.text = "El sandbox aún no existe: pulsa «Sincronizar ahora»." if sandbox_mode else "No hay un proyecto abierto."
 		info_label.text = ""
 	_runner()
 
@@ -256,7 +323,7 @@ func _select(path: String) -> void:
 
 ## Primeras líneas de documentación (##) del script del nodo raíz de la escena.
 func _scene_doc(path: String) -> String:
-	var text := FileAccess.get_file_as_string(NovaProject.path_project.path_join(path.trim_prefix("res://")))
+	var text := FileAccess.get_file_as_string(_project_root().path_join(path.trim_prefix("res://")))
 	var scripts := {}
 	for m in RegEx.create_from_string('\\[ext_resource type="Script"[^\\]]*path="([^"]+)" id="([^"]+)"').search_all(text):
 		scripts[m.get_string(2)] = m.get_string(1)
@@ -268,7 +335,7 @@ func _scene_doc(path: String) -> String:
 	var sm := RegEx.create_from_string('script = ExtResource\\("([^"]+)"\\)').search(root_block)
 	if sm == null or not scripts.has(sm.get_string(1)):
 		return ""
-	var src := FileAccess.get_file_as_string(NovaProject.path_project.path_join(String(scripts[sm.get_string(1)]).trim_prefix("res://")))
+	var src := FileAccess.get_file_as_string(_project_root().path_join(String(scripts[sm.get_string(1)]).trim_prefix("res://")))
 	var lines: Array[String] = []
 	for line in src.split("\n"):
 		if line.begins_with("##"):
@@ -286,6 +353,10 @@ func run_selected() -> void:
 	var r := _runner()
 	if r == null:
 		status_label.text = "No se encontró el botón Run de Nova."
+		return
+	if sandbox_mode:
+		if _sync_sandbox():
+			r.run_in(NovaSandbox.path(), _selected)
 		return
 	r.run_scene(_selected)
 

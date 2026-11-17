@@ -29,6 +29,8 @@ var message_dialog: AcceptDialog
 var process_id: int = -1
 ## Escena que se está ejecutando ("" = la principal).
 var running_scene: String = ""
+## Proyecto que se ejecuta ("" = el abierto en Nova).
+var running_project: String = ""
 
 var _import_thread: Thread
 var _importing: bool = false
@@ -143,22 +145,35 @@ func run_scene(scene_path: String) -> void:
 	_start(scene_path)
 
 
-func _start(scene_path: String) -> void:
+## Ejecuta una escena ("" = la principal) de otro proyecto, como el sandbox de la plantilla.
+func run_in(project: String, scene_path: String = "") -> void:
+	if not FileAccess.file_exists(project.path_join("project.godot")):
+		_show_message("No hay un proyecto en:\n%s" % project)
+		return
+	if not scene_path.is_empty() and not scene_path.begins_with("res://"):
+		scene_path = "res://" + scene_path.trim_prefix("/")
+	_start(scene_path, project)
+
+
+func _start(scene_path: String, project: String = "") -> void:
 	if is_busy():
 		stop()
 
 	running_scene = scene_path
+	running_project = project
+	if project.is_empty():
+		project = NovaProject.path_project
 	var executable: String = find_executable()
 
 	if executable.is_empty():
-		_choose_executable(true)   # al elegirlo, vuelve a _start(running_scene)
+		_choose_executable(true)   # al elegirlo, vuelve a _start(running_scene, running_project)
 		return
 
 	# Guarda lo pendiente (p. ej. el layout abierto) antes de ejecutar
 	get_tree().call_group("nova_savable", "save_if_dirty")
 
 	if not import_before_run:
-		_launch(executable, NovaProject.path_project, scene_path)
+		_launch(executable, project, scene_path)
 		return
 
 	if _import_thread != null:
@@ -168,7 +183,7 @@ func _start(scene_path: String) -> void:
 	set_process(true)
 	state_changed.emit(true)
 	_import_thread = Thread.new()
-	_import_thread.start(_import_project.bind(executable, NovaProject.path_project, scene_path))
+	_import_thread.start(_import_project.bind(executable, project, scene_path))
 
 
 ## (Hilo) importa los recursos del proyecto y vuelve al hilo principal.
@@ -275,7 +290,7 @@ func _choose_executable(run_after: bool = false) -> void:
 				_save_path(path)
 
 				if file_dialog.has_meta("run_after"):
-					_start(running_scene)
+					_start(running_scene, running_project)
 		)
 
 	file_dialog.set_meta("run_after", run_after)
