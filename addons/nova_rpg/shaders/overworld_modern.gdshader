@@ -24,6 +24,8 @@ uniform bool use_clouds = true;
 uniform bool use_sunrays = true;
 uniform bool use_water = true;
 uniform bool use_daynight = false;
+// De noche, luz alrededor del jugador (flag shader_night_light).
+uniform bool use_lantern = true;
 uniform bool use_depth = true;
 uniform bool use_grading = true;
 
@@ -93,6 +95,11 @@ float fbm(vec2 p) {
 	return v;
 }
 
+// 1 de noche, 0 de día (con transiciones al amanecer y al atardecer).
+float night_amount(float h) {
+	return clamp(1.0 - smoothstep(5.0, 7.0, h) + smoothstep(19.0, 21.0, h), 0.0, 1.0);
+}
+
 vec3 blur(vec2 uv, float radius) {
 	vec3 sum = texture(screen_tex, uv).rgb;
 	for (int i = 0; i < 12; i++) {
@@ -125,8 +132,14 @@ void fragment() {
 		if (water > 0.0) {
 			float wave = sin(world.y * 0.55 + sin(world.x * 0.12 + TIME * 0.8) * 2.0 - TIME * 1.6);
 			col += vec3(0.75, 0.9, 1.0) * smoothstep(0.88, 1.0, wave) * water_waves * water;
-			float sp = hash(floor(world / 3.0) + floor(TIME * 3.0));
-			col += vec3(1.0) * step(0.985, sp) * water_sparkle * water;
+			// Destellos en cruz que aparecen y se apagan (uno por celda de 6 px, cada uno a su ritmo).
+			vec2 cell = floor(world / 6.0);
+			vec2 local = world - cell * 6.0 - 2.5;
+			float seed = hash(cell);
+			float phase = fract(TIME * (0.35 + seed * 0.4) + seed * 7.0);
+			float twinkle = smoothstep(0.0, 0.25, phase) * (1.0 - smoothstep(0.25, 0.5, phase)) * step(0.8, seed);
+			float cross_shape = max(step(abs(local.x), 0.5) * step(abs(local.y), 1.5), step(abs(local.y), 0.5) * step(abs(local.x), 1.5));
+			col += vec3(1.0) * cross_shape * twinkle * water_sparkle * water;
 		}
 	}
 
@@ -144,7 +157,10 @@ void fragment() {
 		float across = dot(p, vec2(-dir.y, dir.x));
 		float bands = noise(vec2(across * 0.025, TIME * 0.12)) * noise(vec2(across * 0.06 + 31.0, TIME * 0.07));
 		float fall = clamp(1.0 - (uv.x * 0.6 + uv.y * 0.9), 0.0, 1.0);
-		col += ray_color * smoothstep(0.18, 0.6, bands) * fall * ray_strength;
+		// De noche no hay sol; al amanecer y al atardecer, más anaranjado.
+		float day = use_daynight ? 1.0 - night_amount(hour) : 1.0;
+		vec3 rc = use_daynight ? mix(ray_color, dusk_tint, smoothstep(15.0, 19.0, hour) + 1.0 - smoothstep(6.0, 9.0, hour)) : ray_color;
+		col += rc * smoothstep(0.18, 0.6, bands) * fall * ray_strength * day;
 	}
 
 	// Resplandor, etalonado y viñeta.
@@ -162,14 +178,13 @@ void fragment() {
 
 	// Día y noche.
 	if (use_daynight) {
-		float night = 1.0 - smoothstep(5.0, 7.0, hour) + smoothstep(19.0, 21.0, hour);
-		night = clamp(night, 0.0, 1.0);
+		float night = night_amount(hour);
 		float dawn = smoothstep(5.0, 6.5, hour) * (1.0 - smoothstep(7.0, 9.0, hour));
 		float dusk = smoothstep(16.5, 18.5, hour) * (1.0 - smoothstep(19.0, 20.5, hour));
 		col *= mix(vec3(1.0), dawn_tint, dawn * 0.6);
 		col *= mix(vec3(1.0), dusk_tint, dusk * 0.7);
 		// De noche, oscuro y azulado salvo alrededor del jugador, y las luces cálidas brillan.
-		float lamp = 1.0 - smoothstep(lantern_radius * 0.4, lantern_radius, length((uv - player_uv) * vec2(screen_size.x / screen_size.y, 1.0)));
+		float lamp = use_lantern ? 1.0 - smoothstep(lantern_radius * 0.4, lantern_radius, length((uv - player_uv) * vec2(screen_size.x / screen_size.y, 1.0))) : 0.0;
 		vec3 dark = col * night_tint;
 		vec3 lit = col * mix(night_tint, vec3(1.0, 0.92, 0.75), lamp);
 		float warm = smoothstep(0.75, 0.95, luma0) * step(sharp.b, sharp.r);

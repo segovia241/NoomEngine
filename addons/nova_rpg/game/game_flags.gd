@@ -39,6 +39,7 @@ static var defs := {
 	"shader_grading": ["nova_rpg/shaders/grading", true, "Resplandor, color y viñeta"],
 	"shader_daynight": ["nova_rpg/shaders/daynight", false, "Día y noche (de noche, luz alrededor del jugador)"],
 	"shader_daynight_hour": ["nova_rpg/shaders/daynight_hour", -1, "Hora del día y noche (-1 = el reloj)", -1, 23],
+	"shader_night_light": ["nova_rpg/shaders/night_light", true, "De noche, luz alrededor del jugador"],
 }
 
 const PREFIX := "setting:"

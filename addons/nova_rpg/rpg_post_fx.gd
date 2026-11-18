@@ -9,12 +9,14 @@ extends CanvasLayer
 ##   shader_water               agua viva               shader_depth     desenfoque de profundidad
 ##   shader_grading             resplandor, color, viñeta
 ##   shader_daynight            día y noche (shader_daynight_hour: hora fija, -1 = el reloj)
+##   shader_night_light         de noche, luz alrededor del jugador
 ## Cada fotograma le pasa al shader dónde está la cámara en el mundo (para anclar nubes y agua al
 ## mapa), dónde está el jugador en pantalla y la hora. RpgMap lo pone y lo quita (refresh_post_fx).
 
 const SHADER := "res://addons/nova_rpg/shaders/overworld_modern.gdshader"
 const TOGGLES := {"use_clouds": "shader_clouds", "use_sunrays": "shader_sunrays", "use_water": "shader_water",
-	"use_daynight": "shader_daynight", "use_depth": "shader_depth", "use_grading": "shader_grading"}
+	"use_daynight": "shader_daynight", "use_depth": "shader_depth", "use_grading": "shader_grading",
+	"use_lantern": "shader_night_light"}
 
 var map: RpgMap
 var rect: ColorRect

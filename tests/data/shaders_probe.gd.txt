@@ -30,6 +30,11 @@ func _ready() -> void:
 	GameFlags.set_value("shader_daynight_hour", 21)
 	map.refresh_post_fx()
 	check(m.get_shader_parameter("use_daynight") == true and is_equal_approx(float(m.get_shader_parameter("hour")), 21.0), "día y noche con hora fija (21)")
+	check(m.get_shader_parameter("use_lantern") == true, "de noche, luz alrededor del jugador")
+	GameFlags.set_flag("shader_night_light", false)
+	map.refresh_post_fx()
+	check(m.get_shader_parameter("use_lantern") == false, "flag shader_night_light: sin luz")
+	GameFlags.set_flag("shader_night_light", true)
 	GameFlags.set_flag("shader_clouds", false)
 	GameFlags.set_flag("shader_character_shadows", false)
 	GameFlags.set_flag("shader_particles", false)
@@ -51,7 +56,7 @@ func _ready() -> void:
 	for n in GameFlags.names():
 		if String(n).begins_with("shader_") and tab.find_child("Flag_" + n, true, false) != null:
 			listed += 1
-	check(listed >= 11, "todos los flags de shaders en la pestaña (%d)" % listed)
+	check(listed >= 12, "todos los flags de shaders en la pestaña (%d)" % listed)
 	# El mapa de la prueba no es la escena actual: se refresca a mano tras el cambio.
 	toggle.button_pressed = false
 	map.refresh_post_fx()

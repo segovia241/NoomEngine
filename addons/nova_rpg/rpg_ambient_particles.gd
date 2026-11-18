@@ -1,6 +1,6 @@
 class_name RpgAmbientParticles
 extends CPUParticles2D
-## Partículas de luz flotando en el aire del mapa (polen, motas): aparecen alrededor de la cámara,
+## Partículas de luz flotando en el aire del mapa (polen, motas; de noche, luciérnagas): aparecen alrededor de la cámara,
 ## suben despacio y se apagan, ancladas al mundo (no se mueven con la pantalla). Flag
 ## shader_particles (menú DEBUG > Shaders); RpgMap las pone y las quita (refresh_post_fx).
 
@@ -26,15 +26,36 @@ func _init(m: RpgMap = null) -> void:
 	scale_amount_min = 0.6
 	scale_amount_max = 1.4
 	texture = _dot_texture()
-	var ramp := Gradient.new()
-	ramp.set_color(0, Color(1, 0.95, 0.75, 0.0))
-	ramp.set_color(1, Color(1, 0.95, 0.75, 0.0))
-	ramp.add_point(0.25, Color(1, 0.96, 0.8, 0.85))
-	ramp.add_point(0.75, Color(1, 0.92, 0.72, 0.7))
-	color_ramp = ramp
+	set_night(false)
 	var mat := CanvasItemMaterial.new()
 	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	material = mat
+
+
+## De día, motas cálidas que suben despacio; de noche, luciérnagas verdosas que parpadean.
+func set_night(night: bool) -> void:
+	var ramp := Gradient.new()
+	if night:
+		var c := Color(0.75, 1.0, 0.45)
+		ramp.set_color(0, Color(c, 0.0))
+		ramp.set_color(1, Color(c, 0.0))
+		for i in 6:
+			var t := 0.12 + i * 0.15
+			ramp.add_point(t, Color(c, 0.95 if i % 2 == 0 else 0.15))
+		initial_velocity_min = 2.0
+		initial_velocity_max = 6.0
+		gravity = Vector2(0, 0)
+		spread = 180.0
+	else:
+		ramp.set_color(0, Color(1, 0.95, 0.75, 0.0))
+		ramp.set_color(1, Color(1, 0.95, 0.75, 0.0))
+		ramp.add_point(0.25, Color(1, 0.96, 0.8, 0.85))
+		ramp.add_point(0.75, Color(1, 0.92, 0.72, 0.7))
+		initial_velocity_min = 3.0
+		initial_velocity_max = 9.0
+		gravity = Vector2(4, -3)
+		spread = 50.0
+	color_ramp = ramp
 
 
 static func _dot_texture() -> Texture2D:

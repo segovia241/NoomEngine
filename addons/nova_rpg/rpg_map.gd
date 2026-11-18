@@ -137,6 +137,9 @@ func refresh_post_fx() -> void:
 	elif not want_particles and ambient_particles != null:
 		ambient_particles.queue_free()
 		ambient_particles = null
+	if ambient_particles != null:
+		var h := RpgPostFX.current_hour()
+		ambient_particles.set_night(GameFlags.is_on("shader_daynight") and (h < 6.0 or h >= 20.0))
 	if on and post_fx_layer == null:
 		post_fx_layer = RpgPostFX.new(self, post_fx_material)
 		add_child(post_fx_layer)

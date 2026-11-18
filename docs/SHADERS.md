@@ -15,12 +15,13 @@ la pestaña Flags no los enseña.
 | `shader_character_shadows` | **Sombras suaves** bajo el jugador, los NPC y los Pokémon seguidores: una elipse difuminada en el suelo, detrás del sprite, que no sube con los saltos | Sí |
 | `shader_clouds` | **Sombras de nubes** que cruzan el mapa despacio. Van ancladas al mundo: se quedan en su sitio al andar | Sí |
 | `shader_sunrays` | **Rayos de sol** diagonales desde arriba a la izquierda que se mueven suavemente | Sí |
-| `shader_water` | **Agua viva:** destellos que parpadean y líneas de oleaje sobre el agua | Sí |
-| `shader_particles` | **Partículas de luz** (polen, motas) flotando en el aire | Sí |
+| `shader_water` | **Agua viva:** destellos en cruz que aparecen y se apagan, y líneas de oleaje sobre el agua | Sí |
+| `shader_particles` | **Partículas de luz** flotando en el aire: motas cálidas de día y luciérnagas verdosas que parpadean de noche (con el día y noche encendido) | Sí |
 | `shader_depth` | **Desenfoque de profundidad** (tilt-shift) en las franjas de arriba y abajo | Sí |
 | `shader_grading` | **Resplandor** suave en lo muy claro, **color** (sombras algo frías, luces algo cálidas, un poco más de saturación y contraste) y **viñeta** | Sí |
-| `shader_daynight` | **Día y noche:** amanecer, día, atardecer y noche. De noche, todo azulado salvo un halo de luz alrededor del jugador, y las luces cálidas brillan | No |
+| `shader_daynight` | **Día y noche:** amanecer, día, atardecer y noche. De noche, todo azulado y las luces cálidas brillan. Los rayos de sol se vuelven anaranjados al amanecer y al atardecer, y desaparecen de noche | No |
 | `shader_daynight_hour` | Hora fija para el día y noche (0–23; -1 = el reloj del sistema) | -1 |
+| `shader_night_light` | De noche, **halo de luz alrededor del jugador** | Sí |
 
 Cada flag tiene su propiedad del proyecto en `nova_rpg/shaders/…` (por ejemplo,
 `nova_rpg/shaders/clouds`).
