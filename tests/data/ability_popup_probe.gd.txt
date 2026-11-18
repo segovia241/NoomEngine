@@ -1,0 +1,137 @@
+extends Node
+## Ventana de habilidad de B2W2 en un combate real: Groudon (Sequía) contra Gyarados salvaje
+## (Intimidación). Ver tests/test_ability_popup.gd.
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	# Español, sin depender de los ajustes guardados de quien juegue (no se guardan).
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	GameSettings.set_value("battle_animations", true)
+	PlayerData.new_game()
+	var pk := PartyPokemon.create("groudon", 50)
+	pk.ability = "drought"
+	pk.moves = PackedStringArray(["earthquake"])
+	pk.move_pp = PackedInt32Array([16])
+	PlayerData.current.add_to_party(pk)
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_seed = "11,22,33,44"
+	battle.encounter = 1
+	battle.wild_team = "Gyarados\nAbility: Intimidate\nLevel: 50\n- Waterfall"
+	var shown := []
+	battle.ability_shown.connect(func(side, slot, pokemon, ability): shown.append([side, pokemon, ability]))
+	add_child(battle)
+	var pop_p: BattleAbilityPopup = battle.get_node("%PlayerAbility")
+	var pop_f: BattleAbilityPopup = battle.get_node("%FoeAbility")
+	check(pop_p != null and pop_f != null and pop_p.side == BattleAbilityPopup.Team.PLAYER and pop_f.side == BattleAbilityPopup.Team.FOE,
+		"ventanas de habilidad del jugador y del rival en la escena")
+	check(not pop_p.visible and not pop_f.visible, "ocultas al empezar")
+	check(pop_p.sound_slide != null and pop_p.sound_flash != null, "con sus sonidos (SEQ_SE_SHOOTER y DECIDE6)")
+	var home_p := pop_p.position
+	var home_f := pop_f.position
+	var seen := {"p1": {}, "p2": {}}   # textos, fotograma, destello, desplazada
+	var frame := 0
+	var msg_frames := {}
+	var sun_frame := -1
+	var start := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - start < 90000:
+		await get_tree().process_frame
+		frame += 1
+		for side in ["p1", "p2"]:
+			var pop: BattleAbilityPopup = pop_p if side == "p1" else pop_f
+			if pop.visible:
+				var d: Dictionary = seen[side]
+				if not d.has("frame"):
+					d["frame"] = frame
+				d["text"] = "%s / %s" % [pop.get_node("%Line1").text, pop.get_node("%Line2").text]
+				var f := float((pop.material as ShaderMaterial).get_shader_parameter("flash"))
+				d["flash"] = maxf(d.get("flash", 0.0), f)
+				if pop.position != (home_p if side == "p1" else home_f):
+					d["slid"] = true
+		var text: String = battle.get_node("%MessageLabel").text
+		if text.contains("bajó") and not msg_frames.has("bajó"):
+			msg_frames["bajó"] = frame
+		if sun_frame < 0:
+			for c in battle.view.world.get_children():
+				if String(c.name).begins_with("Anim_") and String(c.name).to_lower().contains("sun"):
+					sun_frame = frame
+		if battle.mode == 2 and shown.size() >= 2 and not pop_p.visible and not pop_f.visible:
+			break
+	print("  habilidades: ", shown)
+	print("  ventanas: ", seen, "  «bajó» en ", msg_frames, "  sol en ", sun_frame)
+	check(shown.has(["p1", "Groudon", "Sequía"]), "Sequía de Groudon")
+	check(shown.has(["p2", "Gyarados", "Intimidación"]), "Intimidación de Gyarados")
+	check(seen["p1"].get("text", "") == "Sequía / de Groudon", "ventana del jugador: %s" % seen["p1"].get("text", ""))
+	check(seen["p2"].get("text", "") == "Intimidación / de Gyarados", "ventana del rival: %s" % seen["p2"].get("text", ""))
+	check(seen["p1"].get("slid", false) and seen["p2"].get("slid", false), "entran deslizándose")
+	check(seen["p1"].get("flash", 0.0) > 0.5 and seen["p2"].get("flash", 0.0) > 0.5, "y destellan en blanco")
+	check(sun_frame < 0 or seen["p1"].get("frame", 99999) <= sun_frame, "la ventana de Sequía sale antes del sol (%d / %d)" % [seen["p1"].get("frame", -1), sun_frame])
+	check(msg_frames.has("bajó") and seen["p2"].get("frame", 99999) < msg_frames["bajó"], "la de Intimidación, antes de «bajó el Ataque»")
+	check(pop_p.global_position.x < 320.0 and pop_f.global_position.x > 320.0, "jugador a la izquierda, rival a la derecha")
+	check(not pop_p.visible and not pop_f.visible, "se van solas tras hold_time")
+	check(battle.mode == 2, "y el combate sigue hasta el menú")
+
+	# Colocación del texto (BtlvScuAbilityWin_DrawText): la segunda línea acaba en 132 y la primera
+	# pasa al menos 12 px de donde empieza la segunda.
+	pop_p.show_ability("Groudon", "Sequía")
+	await frames(2)
+	var l1: Label = pop_p.get_node("%Line1")
+	var l2: Label = pop_p.get_node("%Line2")
+	var w1 := l1.get_theme_font("font").get_string_size(l1.text, 0, -1, l1.get_theme_font_size("font_size")).x
+	var w2 := l2.get_theme_font("font").get_string_size(l2.text, 0, -1, l2.get_theme_font_size("font_size")).x
+	var overlap := l1.position.x + w1 - l2.position.x
+	var end2 := l2.position.x + w2
+	check(end2 <= 132.5 and (absf(end2 - 132.0) < 1.5 or absf(overlap - 12.0) < 1.5), "segunda línea a la derecha (acaba en %.1f)" % end2)
+	check(overlap >= 11.5, "líneas escalonadas (%.1f px)" % overlap)
+	# En inglés, el texto de B2W2
+	GameSettings.set_value("language", "en")
+	pop_f.show_ability("Groudon", "Drought")
+	await frames(2)
+	check(pop_f.get_node("%Line1").text == "Groudon's" and pop_f.get_node("%Line2").text == "Drought", "en inglés: Groudon's / Drought")
+	GameSettings.set_value("language", "es")
+	# Una sola línea: centrada
+	pop_f.text_format = "{ability}"
+	pop_f.show_ability("Groudon", "Sequía")
+	await frames(2)
+	check(not pop_f.get_node("%Line1").visible and pop_f.get_node("%Line2").position.x > 30.0, "una línea: centrada")
+
+	# Qué líneas del simulador activan la ventana
+	var cases := {
+		"|-ability|p2a: Gyarados|Intimidate|boost": [["p2a: Gyarados", "Intimidate"]],
+		"|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Groudon": [["p1a: Groudon", "Drought"]],
+		"|-heal|p1a: Vaporeon|100/100|[from] ability: Water Absorb": [["p1a: Vaporeon", "Water Absorb"]],
+		"|-activate|p2a: Golem|ability: Sturdy": [["p2a: Golem", "Sturdy"]],
+		"|-damage|p1a: Garchomp|80/100|[from] ability: Rough Skin|[of] p2a: Garchomp": [["p2a: Garchomp", "Rough Skin"]],
+		"|-ability|p1a: Gardevoir|Intimidate|[from] ability: Trace|[of] p2a: Gyarados": [["p1a: Gardevoir", "Trace"], ["p1a: Gardevoir", "Intimidate"]],
+		"|-weather|SunnyDay|[upkeep]": [],
+		"|-ability|p1a: X|Pressure|[silent]": [],
+	}
+	var bad := []
+	for line in cases:
+		var got: Array = battle._abilities_in(line.split("|"), line)
+		if got != cases[line]:
+			bad.append([line, got])
+	check(bad.is_empty(), "líneas del simulador reconocidas %s" % [bad])
+	# Nombre propio y apagado
+	battle.ability_names = {"Drought": "SOL ABRASADOR"}
+	battle._last_ability = ""
+	shown.clear()
+	battle._ability_popup("p1a: Groudon", "Drought")
+	await battle._run_queue()
+	check(shown.has(["p1", "Groudon", "SOL ABRASADOR"]), "ability_names cambia el nombre")
+	check(ItemEffects.ability_name("Rough Skin") == "Piel Tosca" and ItemEffects.ability_name("Inventada") == "Inventada", "nombres en español (data/text/abilities_es.json)")
+
+	battle.queue_free()
+	await frames(2)
+	print("PROBE OK" if fails.is_empty() else "PROBE FAIL %s" % [fails])
+	get_tree().quit(0 if fails.is_empty() else 1)

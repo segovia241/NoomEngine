@@ -7,6 +7,7 @@ escribe un GameItem por objeto en _templates/project_base/data/items/<id>.tres, 
 iconos se dejan vacíos (se asignarán después).
 
 También escribe data/text/moves_es.json (id de Showdown -> nombre en español, de PBS/moves.txt)
+y data/text/abilities_es.json (lo mismo para las habilidades, de PBS/abilities.txt)
 para las MT/MO, y data/text/items_index.json (id -> [nombre, bolsillo]).
 
 Uso: python3 tools/rpg/build_items.py [ruta de Essentials]   (por defecto ../LA BASE DE SKY)
@@ -203,6 +204,9 @@ def main():
     os.makedirs(text_dir, exist_ok=True)
     with open(os.path.join(text_dir, "moves_es.json"), "w", encoding="utf-8") as f:
         json.dump(moves, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    abilities = {ab["ID"].lower(): ab.get("Name", ab["ID"]) for ab in parse(os.path.join(SRC, "PBS", "abilities.txt"))}
+    with open(os.path.join(text_dir, "abilities_es.json"), "w", encoding="utf-8") as f:
+        json.dump(abilities, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     # Índice ligero (id -> [nombre, bolsillo]) para listas como el menú de depuración, sin
     # cargar cada .tres. Los objetos nuevos que no estén aquí se listan por su id.
     with open(os.path.join(text_dir, "items_index.json"), "w", encoding="utf-8") as f:

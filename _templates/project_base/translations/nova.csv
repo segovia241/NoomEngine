@@ -97,3 +97,4 @@ OPTIONS_FULLSCREEN,PANTALLA,SCREEN
 OPTIONS_FULLSCREEN_HELP,Puedes jugar en una ventana o a pantalla completa.,You can play in a window or in full screen.
 OPTIONS_WINDOW,VENTANA,WINDOW
 OPTIONS_FULL,COMPLETA,FULL
+BATTLE_ABILITY_POPUP,{ability}\nde {pokemon},{pokemon}'s\n{ability}

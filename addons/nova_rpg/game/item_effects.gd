@@ -313,6 +313,20 @@ static func move_name(move_id: String) -> String:
 	return mv.name if mv else move_id
 
 
+## Nombre en español de una habilidad (id o nombre de Showdown: "drought", "Drought" -> «Sequía»;
+## res://data/text/abilities_es.json, de tools/rpg/build_items.py). Si no está, el que se da.
+static func ability_name(ability: String) -> String:
+	if _ability_names.is_empty() and FileAccess.file_exists("res://data/text/abilities_es.json"):
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/text/abilities_es.json"))
+		_ability_names = d if d is Dictionary else {"": ""}
+	var id := ""
+	for ch in ability.to_lower():
+		if (ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9"):
+			id += ch
+	return String(_ability_names.get(id, ability))
+
+
+static var _ability_names: Dictionary = {}
 static var _names: Dictionary = {}
 static func _move_names() -> Dictionary:
 	if _names.is_empty() and FileAccess.file_exists("res://data/text/moves_es.json"):

@@ -53,6 +53,9 @@ signal mechanic_toggled(kind: String, active: bool)
 ## Una mecánica ocurre en el combate (de cualquier lado): "mega", "primal", "ultra", "zmove",
 ## "dynamax", "tera". info: {name, species, ...}.
 signal mechanic_triggered(kind: String, side: String, slot: int, info: Dictionary)
+## Se activó la habilidad de un Pokémon (ventana de habilidad de B2W2): lado ("p1"/"p2"), puesto,
+## nombre y habilidad (en español si se conoce).
+signal ability_shown(side: String, slot: int, pokemon: String, ability: String)
 const STATUS_NAMES := {"brn": "QUE", "par": "PAR", "slp": "DOR", "frz": "CON", "psn": "ENV", "tox": "ENV"}
 const STATUS_TEXT := {"brn": "se ha quemado", "par": "está paralizado", "slp": "se ha dormido",
 	"frz": "se ha congelado", "psn": "ha sido envenenado", "tox": "ha sido gravemente envenenado"}
@@ -120,6 +123,14 @@ enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END, BAG }
 @export var sound_heal: AudioStream
 ## Gritos de los Pokémon al salir y al debilitarse (res://audio/cries/<id>.ogg).
 @export var play_cries := true
+
+@export_group("Habilidades")
+## Ventana de habilidad de B2W2 al activarse una (nodos %PlayerAbility y %FoeAbility, escenas
+## scenes/battle/battle_ability_popup.tscn). Salen con las líneas «-ability» del simulador y con
+## las que dicen «[from] ability: …» (Sequía al poner el sol, Intimidación al bajar el Ataque...).
+@export var show_ability_popups := true
+## Nombres de habilidad propios (id o nombre de Showdown -> texto); si no, data/text/abilities_es.json.
+@export var ability_names: Dictionary = {}
 
 @export_group("Presentación")
 enum Encounter { TRAINER, WILD }
@@ -234,6 +245,9 @@ var active := {"p1": {}, "p2": {}}   # nombre, nivel, hp, max, estado
 @onready var view: BattleStageView = $Stage
 @onready var _msg_label: Label = %MessageLabel
 @onready var _panels := {"p1": %PlayerHud, "p2": %FoeHud}
+@onready var _ability_popups := {"p1": get_node_or_null("%PlayerAbility"), "p2": get_node_or_null("%FoeAbility")}
+## Última habilidad enseñada (para no repetirla en varias líneas del mismo efecto).
+var _last_ability := ""
 var _menu_panel: Control
 var _menu_box: Container
 var _prev_keys: int = 0
@@ -314,6 +328,58 @@ func _pick_stage() -> BattleStage:
 	if s == null:
 		s = BattleStage.load_id(stage_id)
 	return s
+
+
+## Habilidades que activa una línea del simulador: [[ident del dueño, habilidad], ...].
+##   |-ability|p2a: Gyarados|Intimidate|boost                        -> Gyarados, Intimidate
+##   |-weather|SunnyDay|[from] ability: Drought|[of] p1a: Groudon     -> Groudon, Drought
+##   |-heal|p1a: X|100/100|[from] ability: Water Absorb              -> X (sin [of], el de la línea)
+##   |-activate|p2a: X|ability: Sturdy                                -> X
+##   |-ability|p1a: G|Intimidate|[from] ability: Trace|[of] p2a: Y    -> G, Trace; y G, Intimidate
+func _abilities_in(p: PackedStringArray, line: String) -> Array:
+	var out := []
+	if line.contains("[silent]") or p.size() < 3:
+		return out
+	var from := ""
+	var of := ""
+	for i in range(2, p.size()):
+		if p[i].begins_with("[from] ability: "):
+			from = p[i].trim_prefix("[from] ability: ")
+		elif p[i].begins_with("[of] "):
+			of = p[i].trim_prefix("[of] ")
+	var is_ident := func(s: String) -> bool: return s.length() > 4 and s[0] == "p" and s.contains(": ")
+	if p[1] == "-ability":
+		if from != "":
+			out.append([p[2], from])
+		if p.size() > 3:
+			out.append([p[2], p[3]])
+		return out
+	if from != "":
+		var owner := of if is_ident.call(of) else p[2]
+		if is_ident.call(owner):
+			out.append([owner, from])
+		return out
+	for i in range(3, p.size()):
+		if p[i].begins_with("ability: ") and is_ident.call(p[2]):
+			out.append([p[2], p[i].trim_prefix("ability: ")])
+	return out
+
+
+## La ventana de habilidad en la cola (B2W2 espera a que entre y destelle antes del efecto).
+func _ability_popup(ident: String, ability: String) -> void:
+	var key := ident + "|" + ability
+	if key == _last_ability:
+		return
+	_last_ability = key
+	var side := _side_of(ident)
+	var slot := _slot_of(ident)
+	var pokemon := _name_of(ident)
+	var shown := String(ability_names.get(ability, ability_names.get(ability.to_lower(), ItemEffects.ability_name(ability))))
+	_anim(func() -> void:
+		ability_shown.emit(side, slot, pokemon, shown)
+		var popup: BattleAbilityPopup = _ability_popups.get(side)
+		if popup != null:
+			await popup.show_ability(pokemon, shown))
 
 
 ## Puesto de Essentials de un ident ("p1a: X" -> 0, "p2a" -> 1, "p1b" -> 2, "p2b" -> 3...).
@@ -927,6 +993,11 @@ func _parse_line(line: String) -> void:
 		_split -= 1
 		if _split == 0:
 			return
+	if show_ability_popups:
+		if p[1] in ["move", "switch", "drag", "turn", "upkeep", "faint", "cant"]:
+			_last_ability = ""
+		for ab in _abilities_in(p, line):
+			_ability_popup(ab[0], ab[1])
 	match p[1]:
 		"switch", "drag":
 			_flush_fx()

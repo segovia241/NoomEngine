@@ -28,6 +28,7 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/battle/level_up.ogg" id="s_level_up"]
 [ext_resource type="AudioStream" path="res://audio/sfx/battle/exp_gain.ogg" id="s_exp"]
 
+[ext_resource type="PackedScene" path="res://scenes/battle/battle_ability_popup.tscn" id="ability_popup"]
 [sub_resource type="StyleBoxFlat" id="StyleMessage"]
 content_margin_left = 18.0
 content_margin_top = 10.0
@@ -146,6 +147,24 @@ offset_top = 182.0
 offset_right = 504.0
 offset_bottom = 219.0
 scale = Vector2(2, 2)
+
+[node name="PlayerAbility" parent="Hud" instance=ExtResource("ability_popup")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 152.0
+offset_right = 144.0
+offset_bottom = 184.0
+scale = Vector2(2, 2)
+
+[node name="FoeAbility" parent="Hud" instance=ExtResource("ability_popup")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 368.0
+offset_top = 72.0
+offset_right = 512.0
+offset_bottom = 104.0
+scale = Vector2(2, 2)
+side = 1
 
 [node name="BottomBar" type="ColorRect" parent="Hud"]
 unique_name_in_owner = true

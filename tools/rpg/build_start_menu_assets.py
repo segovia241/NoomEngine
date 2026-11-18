@@ -22,9 +22,8 @@ Opciones (res/graphics/config_panel, src/ov140/config_panel.c, ConfigPanelBg_Ini
   grid.png             tesela de la rejilla de cruces de la pantalla de abajo (pantalla 9, hoja 7,
                        paleta 8)
 
-Sonidos (src/ov162/startmenu.c y config_panel.c: GFL_SndSEPlay), de res/sound: cada secuencia
-(sequences/se/<nombre>/sequence.s, tempo 300, 48 pasos por negra) se toca con su muestra
-(wave_archives/se/wb_<nombre>/000.wav, grabada en C4) a la nota, fuerza y duración de cada nota:
+Sonidos (src/ov162/startmenu.c y config_panel.c: GFL_SndSEPlay), de res/sound, tocados desde sus
+secuencias con tools/rpg/nds_sequence.py:
   select.ogg   SEQ_SE_SELECT1 (mover el cursor)
   decide.ogg   SEQ_SE_DECIDE1 (elegir)
   cancel.ogg   SEQ_SE_CANCEL1 (volver)
@@ -32,10 +31,7 @@ Necesita ffmpeg.
 
 Uso: python3 tools/rpg/build_start_menu_assets.py [ruta de pokebw2]
 """
-import json
 import os
-import re
-import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -43,6 +39,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "battle"))
 from nitro_screen import render  # noqa: E402
 from build_b2w2_hud import write_png_rgba, read_jasc, read_png_indexed  # noqa: E402
+from nds_sequence import render as render_sequence  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 BW2 = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(ROOT), "pokebw2")
@@ -118,63 +115,13 @@ def options():
     print("Opciones:", sorted(os.listdir(OUT_OPTIONS)))
 
 
-# --- Sonidos -----------------------------------------------------------------------------------
-
-NOTES = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
-TICK = 60.0 / (300 * 48)   # tempo 300, 48 pasos por negra
-RELEASE = 0.04             # cola tras soltar la nota (release 100)
-
-
-def semitones_from_c4(note):
-    m = re.fullmatch(r"([A-G])(s|#)?(-?\d)", note)
-    n = NOTES[m.group(1)] + (1 if m.group(2) else 0)
-    return n + (int(m.group(3)) - 4) * 12
-
-
-def read_sequence(name):
-    """Notas (segundo de inicio, semitonos desde C4, fuerza 0..1, duración) de la primera pista."""
-    notes, t = [], 0
-    for line in open(os.path.join(SND, "sequences", "se", name, "sequence.s"), encoding="utf-8"):
-        parts = line.strip().replace(",", " ").split()
-        if not parts:
-            continue
-        if parts[0] == "note":
-            notes.append((t * TICK, semitones_from_c4(parts[1]), int(parts[2]) / 127.0, int(parts[3]) * TICK))
-        elif parts[0] == "rest":
-            t += int(parts[1])
-        elif parts[0] == "end":
-            break
-    seq = json.load(open(os.path.join(SND, "sequences", "se", name, "data.json"), encoding="utf-8"))
-    return notes, seq.get("volume", 127) / 127.0
-
-
-def sample_rate(src):
-    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=sample_rate",
-                          "-of", "csv=p=0", src], capture_output=True, text=True, check=True).stdout
-    return int(out.strip())
-
-
-def render_sequence(name, out):
-    notes, volume = read_sequence(name)
-    src = os.path.join(SND, "wave_archives", "se", "wb_" + name, "000.wav")
-    sr = sample_rate(src)
-    parts, labels = [], []
-    for i, (start, semis, vel, dur) in enumerate(notes):
-        gain = volume * vel * vel   # la fuerza de la DS va en decibelios: más o menos al cuadrado
-        ms = int(start * 1000)
-        parts.append("[0:a]asetrate=%d,aresample=44100,atrim=0:%.4f,afade=t=out:st=%.4f:d=%.4f,volume=%.3f,"
-                     "adelay=%d|%d[n%d]" % (int(sr * 2 ** (semis / 12.0)), dur + RELEASE, dur, RELEASE, gain, ms, ms, i))
-        labels.append("[n%d]" % i)
-    filt = ";".join(parts) + ";%samix=inputs=%d:normalize=0[o]" % ("".join(labels), len(labels))
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-filter_complex", filt, "-map", "[o]",
-                    "-c:a", "libvorbis", "-q:a", "6", out], check=True)
-    print("%-11s <- SEQ_SE_%s (%d notas)" % (os.path.basename(out), name.upper(), len(notes)))
+# --- Sonidos (tools/rpg/nds_sequence.py) ---------------------------------------------------
 
 
 def sounds():
     os.makedirs(OUT_SOUND, exist_ok=True)
     for seq, name in (("select1", "select"), ("decide1", "decide"), ("cancel1", "cancel")):
-        render_sequence(seq, os.path.join(OUT_SOUND, name + ".ogg"))
+        render_sequence(SND, seq, os.path.join(OUT_SOUND, name + ".ogg"))
 
 
 def main():
