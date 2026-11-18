@@ -172,8 +172,12 @@ godot --headless --editor --path . --script res://tools/rpg/build_map_test.gd   
   - la pantalla de título lleva al mapa;
   - en el mapa, el jugador anda y choca sin pisar nunca una casilla bloqueada.
 
+## Puertas, warps y conexiones
+Los warps (`RpgWarp`: puertas animadas, felpudos y escaleras), las conexiones entre mapas, la
+música de cada mapa y el cartel con el nombre del lugar están en `docs/MAPS_TRAVEL.md`. El pueblo
+tiene un Centro Pokémon con puerta y la salida norte lleva a la Ruta 1.
+
 ## Lo que no está portado
-- Avisos de puertas y warps.
 - Hierba que tapa al personaje y huellas.
 - Reflejos en el agua.
 - Encuentros salvajes.

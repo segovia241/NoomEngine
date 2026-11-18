@@ -1,0 +1,152 @@
+extends Node
+## Puertas, warps, conexiones, música y cartel del lugar en un proyecto nuevo (ver
+## tests/test_town_travel.gd). La sonda no es la escena actual: los mapas sí, y cambian solos.
+var fails := []
+var log := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func cur() -> RpgMap:
+	return get_tree().current_scene as RpgMap
+
+func phys(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+## Mantiene una dirección hasta que se cumpla `cond` (o `max_frames`).
+func hold_until(keys: int, cond: Callable, max_frames := 600) -> bool:
+	for i in max_frames:
+		var m := cur()
+		if m != null and is_instance_valid(m):
+			m.forced_held_keys = keys
+		await get_tree().physics_frame
+		_watch()
+		if cond.call():
+			var m2 := cur()
+			if m2 != null:
+				m2.forced_held_keys = 0
+			return true
+	return false
+
+## Espera sin tocar nada hasta que se cumpla `cond`.
+func wait_until(cond: Callable, max_frames := 600) -> bool:
+	for i in max_frames:
+		var m := cur()
+		if m != null and is_instance_valid(m):
+			m.forced_held_keys = 0
+		await get_tree().physics_frame
+		_watch()
+		if cond.call():
+			return true
+	return false
+
+## Lo que pasa en cada fotograma: puerta, jugador invisible, fundido.
+func _watch() -> void:
+	var m := cur()
+	if m == null or not is_instance_valid(m):
+		return
+	for c in m.get_children():
+		if c is Sprite2D and c.visible and c.texture is AtlasTexture:
+			_mark("door_" + m.name)
+	if m.player != null and m.player.invisible:
+		_mark("invisible_" + m.name)
+	if RpgMapTravel.is_black():
+		_mark("black")
+
+func _mark(s: String) -> void:
+	if not log.has(s):
+		log.append(s)
+
+func on_map(path: String) -> bool:
+	var m := cur()
+	return m != null and is_instance_valid(m) and m.scene_file_path == path and m.is_node_ready()
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	PlayerData.new_game()
+	GameFlags.set_flag("camera_b2w2", false)
+	RpgMapTravel.last_place_name = ""
+	var town: RpgMap = load("res://scenes/maps/map_test.tscn").instantiate()
+	get_tree().root.add_child.call_deferred(town)
+	await get_tree().process_frame
+	get_tree().current_scene = town
+	await phys(3)
+	const TOWN := "res://scenes/maps/map_test.tscn"
+	const PC := "res://scenes/maps/pokecenter.tscn"
+	const ROUTE := "res://scenes/maps/route_1.tscn"
+	check(town.map_name == "Pueblo de Prueba" and town.music != null and RpgMusic.current() == town.music,
+		"pueblo: nombre y su música (%s)" % (town.music.title if town.music else "-"))
+	check(town.name_popup != null and town.name_popup.is_showing() and town.name_popup.get_node("%Name").text == "Pueblo de Prueba",
+		"cartel con el nombre del pueblo al empezar")
+	check(town.connected.size() == 1 and not town.is_border_invalid(33, -1) and town.get_collision_at(33, -1) == 0
+		and town.get_collision_at(10, -1) == 1, "la Ruta 1 está conectada al norte (se ve y se puede pisar)")
+	check(town.camera_rect().position.y < 0, "la cámara puede enseñar la ruta")
+	var door := town.warp_at(Vector2i(38, 26))
+	check(door != null and door.kind == RpgWarp.Kind.DOOR and door.target_map == PC and door.door_frame_count() == 4,
+		"puerta del Centro Pokémon: a %s, 4 fotogramas" % (door.target_map.get_file() if door else "-"))
+	check(town.get_collision_at(38, 26) == 1, "la casilla de la puerta no se pisa andando")
+
+	# --- Entrar por la puerta
+	var p := town.player
+	p.move_to_map_coords(38, 27)
+	p.object_event_turn(RpgConst.DIR_NORTH)
+	await phys(2)
+	var ok := await hold_until(RpgInput.UP, func(): return on_map(PC), 400)
+	check(ok, "arriba ante la puerta: se entra al Centro Pokémon")
+	check(log.has("door_MapTest") and log.has("invisible_MapTest") and log.has("black"),
+		"la puerta se abre, el jugador entra y desaparece, fundido a negro %s" % [log])
+	var pc := cur()
+	await wait_until(func(): return not pc.player_controls_locked, 200)
+	check(pc.player.current_coords == Vector2i(5, 9) and pc.player.facing_direction == RpgConst.DIR_NORTH,
+		"aparece en el felpudo mirando arriba %s" % pc.player.current_coords)
+	check(not RpgMapTravel.is_black() and not pc.player_controls_locked, "se quita el fundido y se puede andar")
+	check(RpgMusic.current() == pc.music and pc.music != null, "música del Centro Pokémon")
+	await phys(2)
+	check(pc.name_popup != null and pc.name_popup.get_node("%Name").text == "Centro Pokémon", "cartel: Centro Pokémon")
+
+	# --- Salir por el felpudo
+	log.clear()
+	ok = await hold_until(RpgInput.DOWN, func(): return on_map(TOWN), 400)
+	check(ok, "abajo en el felpudo: se vuelve al pueblo")
+	var town2 := cur()
+	check(town2.player.invisible, "llega dentro de la puerta (invisible)")
+	await wait_until(func(): return not town2.player_controls_locked, 300)
+	check(log.has("door_MapTest"), "la puerta se abre para salir")
+	check(town2.player.current_coords == Vector2i(38, 27) and not town2.player.invisible
+		and town2.player.facing_direction == RpgConst.DIR_SOUTH, "sale un paso hacia abajo %s" % town2.player.current_coords)
+	var door_left := town2.get_children().filter(func(c): return c is Sprite2D and c.texture is AtlasTexture and not c.is_queued_for_deletion())
+	check(door_left.is_empty(), "y la puerta se cierra")
+	check(RpgMusic.current() == town2.music, "vuelve la música del pueblo")
+	check(town2.name_popup != null and town2.name_popup.get_node("%Name").text == "Pueblo de Prueba", "cartel del pueblo otra vez")
+
+	# --- Conexión con la Ruta 1
+	town2.player.move_to_map_coords(33, 1)
+	town2.player.object_event_turn(RpgConst.DIR_NORTH)
+	await phys(2)
+	log.clear()
+	ok = await hold_until(RpgInput.UP, func(): return on_map(ROUTE), 300)
+	check(ok, "andando al norte se entra en la Ruta 1")
+	var route := cur()
+	check(route.player.current_coords == Vector2i(9, 29), "en su casilla de la ruta %s" % route.player.current_coords)
+	check(not log.has("black"), "sin fundido (el mapa de al lado ya se veía)")
+	await phys(2)
+	check(route.name_popup != null and route.name_popup.get_node("%Name").text == "Ruta 1", "cartel: Ruta 1")
+	check(RpgMusic.current() == route.music and route.music != null, "música de la Ruta 1")
+	check(route.connected.size() == 1, "la ruta tiene la conexión de vuelta")
+	ok = await hold_until(RpgInput.DOWN, func(): return on_map(TOWN), 300)
+	var town3 := cur()
+	check(ok and town3.player.current_coords == Vector2i(33, 0), "y al sur se vuelve al pueblo %s" % (town3.player.current_coords if town3 else Vector2i.ZERO))
+
+	# --- Un warp sin destino que exista no deja la pantalla en negro
+	RpgMapTravel.pending = {"kind": "warp", "warp": &"no_existe"}
+	var t4: RpgMap = load(TOWN).instantiate()
+	RpgMapTravel.set_black(true)
+	add_child(t4)
+	await phys(30)
+	check(not RpgMapTravel.is_black() and not t4.player_controls_locked, "warp de llegada inexistente: se quita el negro y se puede andar")
+	t4.queue_free()
+	await phys(2)
+	print("PROBE OK" if fails.is_empty() else "PROBE FAIL %s" % [fails])
+	get_tree().quit(0 if fails.is_empty() else 1)

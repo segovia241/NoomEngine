@@ -96,9 +96,8 @@ func _apply_camera(z: float, limits: bool) -> void:
 	cam.offset = Vector2(0, -settings.center_offset / z) if z > 1.0 else Vector2.ZERO
 	var big := 10000000
 	if limits and map.permissions != null:
-		var r := map.permissions.get_used_rect()
-		if map.map_size != Vector2i.ZERO:
-			r = Rect2i(Vector2i.ZERO, map.map_size)
+		# El mapa y los conectados (RpgMap.camera_rect).
+		var r := map.camera_rect()
 		var px := Rect2i(r.position * RpgMap.TILE, r.size * RpgMap.TILE)
 		cam.limit_left = px.position.x
 		cam.limit_top = px.position.y

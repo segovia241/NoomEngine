@@ -10,7 +10,14 @@ extends Node2D
 ##   ├─ capas gráficas TileMapLayer (orden = de abajo arriba; ver `layer_priorities`)
 ##   ├─ Permissions (TileMapLayer con el tileset de permisos: columna 0 pasable, 1 bloqueado;
 ##   │               fila = elevación 0..15, como la capa de colisión de Porymap)
-##   └─ objetos ObjectEvent / PlayerAvatar (hijos directos o dentro de cualquier nodo)
+##   ├─ objetos ObjectEvent / PlayerAvatar (hijos directos o dentro de cualquier nodo)
+##   └─ warps RpgWarp (puertas, felpudos, escaleras: a dónde llevan; en cualquier nodo)
+##
+## Las capas gráficas pueden tener tiles de 16 px o de 8 px (tilesets dibujados en tiles de 8,
+## como el Outside.png de B2W2): la colisión y la elevación van siempre en casillas de 16.
+## Viajes (RpgMapTravel): los warps llevan a otra escena de mapa; las `connections` pegan los
+## mapas de al lado, que se ven y se cruzan andando. Al entrar en un mapa suena su `music`
+## (RpgMusic) y, si cambia el nombre del lugar, sale su cartel (`map_name`, RpgMapNamePopup).
 ##
 ## Todo corre a 60 ticks por segundo en _physics_process (como el GBA a ~60 fps).
 
@@ -18,6 +25,12 @@ signal object_interacted(object: ObjectEvent)
 signal message_finished
 ## Opción elegida en el menú de Start.
 signal start_menu_selected(index: int, label: String)
+## Se va a cambiar de mapa por un warp (antes del cambio de escena).
+signal warp_started(warp: RpgWarp)
+## Se acabó de llegar a este mapa por un warp (el jugador ya se puede mover).
+signal arrival_finished
+## Se va a cruzar a un mapa conectado.
+signal connection_crossed(connection: RpgMapConnection)
 
 const TILE := 16
 const PERMISSIONS_LAYER := "Permissions"
@@ -56,7 +69,28 @@ const DEFAULT_LAYER_PRIORITIES: PackedInt32Array = [3, 2, 1]
 ## Efectos de sonido por nombre (wall_hit, ledge, bike_hop...): StringName -> AudioStream.
 @export var sound_effects: Dictionary = {}
 
+@export_group("Lugar")
+## Nombre del lugar (cartel al entrar, como el «place» de las zonas de B2W2). Vacío = sin cartel.
+@export var map_name := ""
+## Escudo del cartel (ciudad, ruta N...: graphics/ui/place_name/).
+@export var name_icon: Texture2D
+## Enseñar el cartel al entrar si el nombre cambia (place_display de B2W2).
+@export var show_map_name := true
+## Escena del cartel (vacío = res://scenes/ui/map_name_popup.tscn si existe).
+@export var name_popup_scene: PackedScene
+## Música del mapa (RpgMusicTrack). Vacío = sigue la que suene.
+@export var music: RpgMusicTrack
+## Mapas pegados a este por sus lados (RpgMapConnection).
+@export var connections: Array[RpgMapConnection] = []
+
 var objects: Array[ObjectEvent] = []
+## Los warps del mapa (RpgWarp).
+var warps: Array[RpgWarp] = []
+## El cartel del nombre (o null).
+var name_popup: RpgMapNamePopup
+## Mapas conectados ya montados: {"connection", "rect" (casillas en este mapa), "offset",
+## "permissions", "layers", "size"}.
+var connected: Array[Dictionary] = []
 var player: PlayerAvatar
 var permissions: TileMapLayer
 var graphic_layers: Array[TileMapLayer] = []
@@ -108,6 +142,7 @@ func _ready() -> void:
 	if permissions != null:
 		permissions.visible = show_permissions
 	_collect_objects(self)
+	_build_connections()
 	for o in objects:
 		o.spawn(self)
 	if player != null:
@@ -121,6 +156,9 @@ func _ready() -> void:
 	refresh_field_camera()
 	refresh_weather()
 	refresh_post_fx()
+	_arrive()
+	if music != null:
+		RpgMusic.play(music, get_tree())
 	if player != null and party_followers:
 		followers = RpgFollowers.new(self)
 		add_child(followers)
@@ -215,6 +253,8 @@ func _collect_objects(node: Node) -> void:
 			objects.append(c)
 			if c is PlayerAvatar:
 				player = c
+		elif c is RpgWarp:
+			warps.append(c)
 		_collect_objects(c)
 
 
@@ -236,42 +276,82 @@ func is_inside(x: int, y: int) -> bool:
 	return _rect.has_point(Vector2i(x, y))
 
 
-## GetMapBorderIdAt(x, y) == CONNECTION_INVALID (sin conexiones: fuera del mapa)
+## GetMapBorderIdAt(x, y) == CONNECTION_INVALID: fuera de este mapa y de los conectados.
 func is_border_invalid(x: int, y: int) -> bool:
-	return not is_inside(x, y)
+	return not is_inside(x, y) and connection_at(x, y).is_empty()
 
 
-## MapGridGetCollisionAt: 0 pasable, 1..3 bloqueado. Fuera del mapa, el borde es impasable.
+## El mapa conectado que tiene la casilla (x, y) de este mapa ({} si ninguno).
+func connection_at(x: int, y: int) -> Dictionary:
+	for c in connected:
+		if (c["rect"] as Rect2i).has_point(Vector2i(x, y)):
+			return c
+	return {}
+
+
+## MapGridGetCollisionAt: 0 pasable, 1..3 bloqueado. Fuera del mapa (y de los conectados), el
+## borde es impasable.
 func get_collision_at(x: int, y: int) -> int:
-	if not is_inside(x, y) or permissions == null:
-		return 1 if not is_inside(x, y) else 0
-	var c := permissions.get_cell_atlas_coords(Vector2i(x, y))
-	if c.x < 0:
+	var perm := permissions
+	var cell := Vector2i(x, y)
+	if not is_inside(x, y):
+		var c := connection_at(x, y)
+		if c.is_empty():
+			return 1
+		perm = c["permissions"]
+		cell -= c["offset"] as Vector2i
+	if perm == null:
 		return 0
-	return c.x
+	var a := perm.get_cell_atlas_coords(cell)
+	return a.x if a.x >= 0 else 0
 
 
 ## MapGridGetElevationAt. Fuera del mapa el borde tiene elevación 0.
 func get_elevation_at(x: int, y: int) -> int:
-	if not is_inside(x, y) or permissions == null:
+	var perm := permissions
+	var cell := Vector2i(x, y)
+	if not is_inside(x, y):
+		var c := connection_at(x, y)
+		if c.is_empty():
+			return 0
+		perm = c["permissions"]
+		cell -= c["offset"] as Vector2i
+	if perm == null:
 		return 0
-	var c := permissions.get_cell_atlas_coords(Vector2i(x, y))
-	return maxi(c.y, 0)
+	return maxi(perm.get_cell_atlas_coords(cell).y, 0)
 
 
 ## MapGridGetMetatileBehaviorAt: custom data "behavior" del tile de la capa gráfica más alta
-## que lo defina en esa casilla.
+## que lo defina en esa casilla (en las capas de tiles de 8 px, el de cualquiera de sus 4).
 func get_metatile_behavior_at(x: int, y: int) -> int:
-	if not is_inside(x, y):
+	if is_inside(x, y):
+		return behavior_in_layers(graphic_layers, Vector2i(x, y))
+	var c := connection_at(x, y)
+	if c.is_empty():
 		return RpgConst.MB_NORMAL
-	var cell := Vector2i(x, y)
-	for i in range(graphic_layers.size() - 1, -1, -1):
-		var data := graphic_layers[i].get_cell_tile_data(cell)
-		if data != null and data.has_custom_data("behavior"):
-			var b: int = data.get_custom_data("behavior")
-			if b != 0:
-				return b
+	return behavior_in_layers(c["layers"], Vector2i(x, y) - (c["offset"] as Vector2i))
+
+
+static func behavior_in_layers(layers: Array, cell: Vector2i) -> int:
+	for i in range(layers.size() - 1, -1, -1):
+		var layer: TileMapLayer = layers[i]
+		var ts := layer.tile_set
+		var k := 1 if ts == null or ts.tile_size.x >= TILE else TILE / ts.tile_size.x
+		for j in k * k:
+			var data := layer.get_cell_tile_data(cell * k + Vector2i(j % k, j / k))
+			if data != null and data.has_custom_data("behavior"):
+				var b: int = data.get_custom_data("behavior")
+				if b != 0:
+					return b
 	return RpgConst.MB_NORMAL
+
+
+## Casillas que la cámara puede enseñar: este mapa y los conectados.
+func camera_rect() -> Rect2i:
+	var r := _rect
+	for c in connected:
+		r = r.merge(c["rect"])
+	return r
 
 
 ## CanCameraMoveInDirection: la cámara sigue a la casilla del jugador.
@@ -318,7 +398,7 @@ func step() -> void:
 		player.update_transition_state()
 		var input := player.get_field_input(new_keys, held_keys)
 		if not player_controls_locked:
-			if process_player_field_input(input):
+			if process_player_field_input(input) or try_warp(input):
 				player_controls_locked = true
 			else:
 				player.player_step(input["dpad_direction"], new_keys, held_keys)
@@ -338,6 +418,7 @@ func step() -> void:
 		field_effects.update()
 	for o in objects:
 		o.sync_visual()
+	_check_connection_cross()
 
 
 ## ProcessPlayerFieldInput (solo lo que el RPG base usa: hablar con A, usar Surf/bici).
@@ -452,6 +533,187 @@ func freeze_objects_except_player() -> void:
 	for o in objects:
 		if o != player:
 			o.freeze()
+
+
+# ---------------------------------------------------------------------------
+# Warps y conexiones (field_control_avatar.c: TryStartWarpEventScript, TryArrowWarp, TryDoorWarp)
+# ---------------------------------------------------------------------------
+
+## El warp de una casilla (de un tipo, o de cualquiera con kind = -1), o null.
+func warp_at(t: Vector2i, kind: int = -1) -> RpgWarp:
+	for w in warps:
+		if w.tile() == t and (kind < 0 or w.kind == kind):
+			return w
+	return null
+
+
+## El warp con ese id (para llegar), o null.
+func find_warp(warp_id: StringName) -> RpgWarp:
+	for w in warps:
+		if w.id == warp_id:
+			return w
+	return null
+
+
+## Los warps de pokeemerald, en su orden: al dar un paso sobre uno STEP; con la dirección pulsada
+## hacia donde mira el jugador, el ARROW de su casilla o la puerta (DOOR) de delante.
+func try_warp(input: Dictionary) -> bool:
+	if player == null or warps.is_empty():
+		return false
+	var pos := player.current_coords
+	if input["took_step"]:
+		var w := warp_at(pos, RpgWarp.Kind.STEP)
+		if w != null and not w.target_map.is_empty():
+			start_warp(w)
+			return true
+	var dir: int = input["dpad_direction"]
+	if input["held_direction"] and dir != 0 and dir == player.facing_direction:
+		var a := warp_at(pos, RpgWarp.Kind.ARROW)
+		if a != null and a.enter_direction == dir and not a.target_map.is_empty():
+			start_warp(a)
+			return true
+		var d := warp_at(pos + ObjectEvent.dir_vector(dir), RpgWarp.Kind.DOOR)
+		if d != null and d.enter_direction == dir and not d.target_map.is_empty():
+			start_warp(d)
+			return true
+	return false
+
+
+## Empieza el viaje por un warp (con su animación de puerta o su fundido).
+func start_warp(w: RpgWarp) -> void:
+	player_controls_locked = true
+	player.player_freeze()
+	if w.kind == RpgWarp.Kind.DOOR:
+		add_task(RpgMapTravel.DoorEnterTask.new(self, w))
+	else:
+		add_task(RpgMapTravel.FadeWarpTask.new(self, w))
+
+
+## Monta los mapas conectados: sus capas (gráficas y de permisos) pegadas a este por su lado.
+func _build_connections() -> void:
+	connected.clear()
+	for conn in connections:
+		if conn == null or conn.map.is_empty() or not ResourceLoader.exists(conn.map):
+			continue
+		var scene := RpgMapTravel.map_scene(conn.map)
+		var other := scene.instantiate() as RpgMap
+		if other == null:
+			continue
+		other._collect_layers()
+		var size: Vector2i = other._rect.size
+		var off := Vector2i.ZERO
+		match conn.direction:
+			RpgMapConnection.Direction.NORTH:
+				off = Vector2i(conn.offset, -size.y)
+			RpgMapConnection.Direction.SOUTH:
+				off = Vector2i(conn.offset, _rect.size.y)
+			RpgMapConnection.Direction.WEST:
+				off = Vector2i(-size.x, conn.offset)
+			RpgMapConnection.Direction.EAST:
+				off = Vector2i(_rect.size.x, conn.offset)
+		var layers: Array = []
+		var holder := Node2D.new()
+		holder.name = "Connection_%s" % conn.map.get_file().get_basename()
+		holder.position = Vector2(off * TILE)
+		add_child(holder)
+		for i in other.graphic_layers.size():
+			var l := other.graphic_layers[i]
+			other.remove_child(l)
+			l.owner = null
+			holder.add_child(l)
+			var prio: int = other.layer_priorities[i] if i < other.layer_priorities.size() else 1
+			l.z_index = bg_z(prio)
+			layers.append(l)
+		var perm := other.permissions
+		if perm != null:
+			other.remove_child(perm)
+			perm.owner = null
+			holder.add_child(perm)
+			perm.visible = false
+		other.free()
+		connected.append({"connection": conn, "rect": Rect2i(off, size), "offset": off, "permissions": perm,
+			"layers": layers, "size": size})
+		RpgMapTravel.preload_map(conn.map)
+
+
+## Cruza al mapa conectado cuando el jugador acaba de pisarlo.
+func _check_connection_cross() -> void:
+	if player == null or player_controls_locked or connected.is_empty():
+		return
+	if player.tile_transition_state == RpgConst.T_TILE_TRANSITION:
+		return
+	var pos := player.current_coords
+	if is_inside(pos.x, pos.y):
+		return
+	var c := connection_at(pos.x, pos.y)
+	if c.is_empty():
+		return
+	var conn: RpgMapConnection = c["connection"]
+	player_controls_locked = true
+	connection_crossed.emit(conn)
+	RpgMapTravel.cross(self, conn.map, pos - (c["offset"] as Vector2i))
+
+
+## Al cargar el mapa: si se viene de un warp o una conexión, coloca al jugador, hace la salida de
+## la puerta (o quita el fundido) y enseña el cartel del lugar.
+func _arrive() -> void:
+	var p := RpgMapTravel.pending
+	RpgMapTravel.pending = {}
+	var via_warp := false
+	if player != null and not p.is_empty():
+		match p.get("kind", ""):
+			"warp":
+				var w := find_warp(p.get("warp", &""))
+				if w == null:
+					push_warning("RpgMap: no hay warp «%s» en %s" % [p.get("warp", ""), scene_file_path])
+				else:
+					via_warp = true
+					var t := w.tile()
+					player.move_to_map_coords(t.x, t.y)
+					player_controls_locked = true
+					if w.kind == RpgWarp.Kind.DOOR:
+						player.object_event_turn(w.exit_direction)
+						add_task(RpgMapTravel.DoorExitTask.new(self, w))
+					else:
+						player.object_event_turn(int(p.get("facing", w.exit_direction)))
+						add_task(RpgMapTravel.FadeArrivalTask.new(self, w.fade_time))
+			"connection":
+				var c: Vector2i = p["coords"]
+				player.move_to_map_coords(c.x, c.y)
+				player.object_event_turn(int(p.get("facing", 1)))
+				var fl := int(p.get("flags", 0))
+				if fl & RpgConst.PLAYER_AVATAR_FLAG_SURFING:
+					player.set_transition_flags(PlayerAvatar.TRANS_SURFING)
+				elif fl & RpgConst.PLAYER_AVATAR_FLAG_MACH_BIKE:
+					player.set_transition_flags(PlayerAvatar.TRANS_MACH_BIKE)
+				elif fl & RpgConst.PLAYER_AVATAR_FLAG_ACRO_BIKE:
+					player.set_transition_flags(PlayerAvatar.TRANS_ACRO_BIKE)
+	if RpgMapTravel.is_black() and not via_warp:
+		RpgMapTravel.fade(0.0, 0.25)
+	if via_warp:
+		arrival_finished.connect(show_place_name.bind(false), CONNECT_ONE_SHOT)
+	else:
+		show_place_name()
+
+
+## Enseña el cartel del lugar si el nombre es distinto del último enseñado (IsLocNameIdxChanged).
+func show_place_name(force: bool = false) -> void:
+	if map_name.is_empty() or not show_map_name:
+		return
+	if not force and map_name == RpgMapTravel.last_place_name:
+		return
+	RpgMapTravel.last_place_name = map_name
+	if name_popup == null:
+		var scene := name_popup_scene
+		if scene == null and ResourceLoader.exists("res://scenes/ui/map_name_popup.tscn"):
+			scene = load("res://scenes/ui/map_name_popup.tscn")
+		if scene == null:
+			return
+		name_popup = scene.instantiate() as RpgMapNamePopup
+		if name_popup == null:
+			return
+		add_child(name_popup)
+	name_popup.show_name(tr(map_name), name_icon)
 
 
 func add_task(t: RpgTask) -> RpgTask:
