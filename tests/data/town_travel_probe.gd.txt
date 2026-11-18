@@ -130,12 +130,19 @@ func _ready() -> void:
 	await phys(4)
 	var me := town2.player
 	var fol_before: Array = town2.followers.chain() if town2.followers else []
+	var warmed := town2.warm_map(ROUTE)
+	check(warmed != null and warmed.dormant and warmed.is_inside_tree() and warmed.player == null
+		and not warmed.is_physics_processing(), "cerca del borde, la Ruta 1 ya está precargada (dormida, sin jugador)")
+	check(warmed != null and not (town2.connected[0]["holder"] as Node2D).visible, "y se dibuja ella misma (la copia del pueblo se oculta)")
+	var town_music := RpgMusic.current()
 	log.clear()
 	var gpos: Array = []      # posición del jugador en el mundo, por fotograma
 	var cams: Array = []      # centro de la cámara
 	var screen: Array = []    # dónde se ve el jugador en pantalla
 	var worst_us := 0
 	var t_prev := Time.get_ticks_usec()
+	var cross_i := -1
+	var mus := {}   # fotogramas tras el cruce -> [suena la vieja, su volumen, volumen de la nueva]
 	for i in 160:
 		var m := cur()
 		m.forced_held_keys = RpgInput.UP
@@ -149,12 +156,19 @@ func _ready() -> void:
 			gpos.append(mm.player.global_position)
 			cams.append(mm.camera.get_screen_center_position())
 			screen.append(mm.player.get_global_transform_with_canvas().origin)
-		if on_map(ROUTE) and mm.player.current_coords.y <= 26:
+		if cross_i < 0 and on_map(ROUTE):
+			cross_i = i
+		if cross_i >= 0 and (i - cross_i) in [2, 25]:
+			var fp := RpgMusic.fading_player()
+			mus[i - cross_i] = [fp != null, fp.volume_db if fp else -99.0, RpgMusic.active_player().volume_db]
+		if on_map(ROUTE) and mm.player.current_coords.y <= 26 and cross_i >= 0 and i - cross_i > 26:
 			break
 	cur().forced_held_keys = 0
 	var route := cur()
 	check(on_map(ROUTE), "andando al norte se entra en la Ruta 1")
 	check(route.player == me, "es el mismo jugador (no se vuelve a crear)")
+	check(route == warmed and not route.dormant and route.is_physics_processing(), "se despierta el mapa precargado (no se monta otro)")
+	check(RpgMapTravel.last_cross_ms < 6.0, "el cruce en sí es ligero (%.2f ms)" % RpgMapTravel.last_cross_ms)
 	var fol_after: Array = route.followers.chain() if route.followers else []
 	check(fol_after == fol_before and route.followers != null and fol_after.size() == 1, "y los mismos seguidores (%d)" % fol_after.size())
 	var f: ObjectEvent = fol_after[0] if not fol_after.is_empty() else null
@@ -184,6 +198,12 @@ func _ready() -> void:
 	check(route.player.current_coords.x == 9, "en la columna de la ruta que toca (%d)" % route.player.current_coords.x)
 	check(route.name_popup != null and route.name_popup.get_node("%Name").text == "Ruta 1", "cartel: Ruta 1")
 	check(RpgMusic.current() == route.music and route.music != null, "música de la Ruta 1")
+	print("    música tras el cruce: ", mus)
+	check(mus.has(2) and mus[2][0] and mus[2][2] < -20.0, "la música del pueblo sigue sonando y la de la ruta entra desde el silencio")
+	check(mus.has(25) and mus[25][1] < mus[2][1] and mus[25][2] > mus[2][2], "la vieja baja y la nueva sube (fundido cruzado)")
+	await phys(70)
+	check(RpgMusic.fading_player() == null and absf(RpgMusic.active_player().volume_db - route.music.volume_db) < 0.5,
+		"al acabar solo suena la de la ruta, a su volumen")
 	check(route.connected.size() == 1, "la ruta tiene la conexión de vuelta")
 	check(not is_instance_valid(town2) or town2.is_queued_for_deletion(), "el pueblo se va")
 	var ok2 := await hold_until(RpgInput.DOWN, func(): return on_map(TOWN) and cur().player.current_coords.y >= 1, 300)
@@ -196,7 +216,13 @@ func _ready() -> void:
 	var t5 := cur()
 	check(t5.player.current_coords == Vector2i(33, 1) and t5.get_collision_at(33, 1) == 0 and t5.camera_rect().position.y < 0,
 		"tras varias idas y vueltas sigue bien %s" % t5.player.current_coords)
+	# Al alejarse del borde, la ruta precargada se descarga
+	check(t5.warm_map(ROUTE) != null, "junto al borde la ruta está precargada")
+	await hold_until(RpgInput.DOWN, func(): return cur().player.current_coords.y >= 12, 400)
 	await phys(5)
+	check(t5.warm_map(ROUTE) == null and (t5.connected[0]["holder"] as Node2D).visible,
+		"al alejarse se descarga y vuelve la copia (%s)" % t5.player.current_coords)
+	await phys(20)
 	var orphans := get_tree().root.get_children().filter(func(n): return n is RpgMap)
 	check(orphans.size() == 1, "solo queda un mapa en el árbol (%d)" % orphans.size())
 

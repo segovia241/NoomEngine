@@ -8,20 +8,21 @@ extends RefCounted
 ##                  pantalla y se cambia de mapa.
 ##   DoorExitTask   Task_ExitDoor: el jugador aparece en la puerta abierta, sale un paso, se cierra.
 ##   FadeWarpTask   DoWarp (felpudos con flecha, escaleras): fundido y cambio de mapa.
-## Las conexiones no tienen tarea ni fundido (cross): al pisar el mapa de al lado, ese mapa (ya
-## instanciado de antemano) entra en el árbol en el mismo sitio del mundo y el jugador y sus
-## seguidores pasan a él tal cual, a mitad de paso y con su cámara; el mapa viejo le cede sus capas
-## ya dibujadas como conexión y se va. No hay recarga ni salto: como en pokeemerald, que cambia de
-## mapa sin dejar de andar.
+## Las conexiones no tienen tarea ni fundido. Al acercarse al borde (RpgMap.warm_distance), el mapa
+## de al lado entra dormido en el árbol en su sitio del mundo (warm): sus capas montadas y sus
+## personajes visibles. Al pisarlo (cross), el jugador y sus seguidores pasan a él tal cual, a mitad
+## de paso y con su cámara, el mapa se despierta y el viejo se apaga: no hay que montar nada en ese
+## fotograma. Como en pokeemerald, que cambia de mapa sin dejar de andar.
 
 ## A dónde se llega en el próximo mapa: {"kind": "warp", "warp": id, "facing": dir} o
 ## {"kind": "connection", "coords": Vector2i, "facing": dir, "flags": flags del jugador}.
 static var pending: Dictionary = {}
 ## Nombre del último lugar cuyo cartel se enseñó (para no repetirlo al volver al mismo lugar).
 static var last_place_name := ""
-## Traspaso de un cruce en curso (lo lee el _ready del mapa nuevo): {"from": mapa viejo,
-## "carried": objetos que pasan (jugador y seguidores), "followers": RpgFollowers}.
-static var handoff: Dictionary = {}
+## El mapa que se está precargando dormido (lo mira su _ready).
+static var warming: RpgMap
+## Lo que tardó el último cruce de conexión (ms), para medir.
+static var last_cross_ms := 0.0
 ## Escenas de mapa cargadas (las conexiones se precargan): ruta -> PackedScene.
 static var _scenes := {}
 static var _fade_layer: CanvasLayer
@@ -93,21 +94,57 @@ static func go_through(map: RpgMap, warp: RpgWarp) -> void:
 	map.get_tree().change_scene_to_packed(map_scene(warp.target_map))
 
 
-## Pasa al mapa de una conexión sin cambiar de escena de golpe. `c` es la entrada de
-## RpgMap.connected (su "offset": dónde empieza el otro mapa, en casillas de este).
-static func cross(map: RpgMap, c: Dictionary) -> void:
+## Precarga dormido el mapa de una conexión de `map` (la entrada `c` de RpgMap.connected): entra en
+## el árbol en su sitio del mundo, sin su jugador, y el mapa de ahora oculta su copia de esas capas.
+static func warm(map: RpgMap, c: Dictionary) -> RpgMap:
+	if not is_instance_valid(map) or not map.is_inside_tree():
+		return null
 	var conn: RpgMapConnection = c["connection"]
 	var off: Vector2i = c["offset"]
 	var other: RpgMap = map.take_prepared(conn.map)
 	if other == null:
 		other = map_scene(conn.map).instantiate() as RpgMap
-	# El jugador del otro mapa sobra: pasa el de ahora.
 	var own := _find_player(other)
-	var slot: Node = other
 	if own != null:
-		slot = own.get_parent()
-		slot.remove_child(own)
+		other.set_meta("player_slot", other.get_path_to(own.get_parent()))
+		own.get_parent().remove_child(own)
 		own.free()
+	other.position = map.position + Vector2(off * RpgMap.TILE)
+	warming = other
+	map.get_parent().add_child(other)
+	warming = null
+	(c["holder"] as Node2D).visible = false
+	map._warm[conn.map] = other
+	return other
+
+
+## Saca del árbol un mapa precargado (el jugador se alejó del borde) y vuelve a enseñar la copia.
+static func cool(map: RpgMap, c: Dictionary) -> void:
+	var path: String = (c["connection"] as RpgMapConnection).map
+	var other: RpgMap = map._warm.get(path)
+	map._warm.erase(path)
+	(c["holder"] as Node2D).visible = true
+	if other != null and is_instance_valid(other):
+		other.queue_free()
+	map._prepare_connected.call_deferred()
+
+
+## Pasa al mapa de una conexión: el jugador y sus seguidores pasan tal cual al mapa precargado
+## (o se precarga ahora si no lo estaba), se despierta y el de ahora se apaga.
+static func cross(map: RpgMap, c: Dictionary) -> void:
+	var t0 := Time.get_ticks_usec()
+	var conn: RpgMapConnection = c["connection"]
+	var off: Vector2i = c["offset"]
+	var other := map.warm_map(conn.map)
+	map._warm.erase(conn.map)
+	if other == null:
+		other = warm(map, c)
+		map._warm.erase(conn.map)
+	if other == null:
+		return
+	var slot: Node = other.get_node_or_null(other.get_meta("player_slot", NodePath("."))) if other.has_meta("player_slot") else other
+	if slot == null:
+		slot = other
 	var carried: Array = [map.player]
 	if map.followers != null:
 		carried.append_array(map.followers.chain())
@@ -124,18 +161,13 @@ static func cross(map: RpgMap, c: Dictionary) -> void:
 		map.followers = null
 	# La cámara del jugador sigue igual: el mapa viejo ya no la toca al irse.
 	map.detach_camera()
-	handoff = {"from": map, "carried": carried, "followers": fol, "path": map.scene_file_path}
 	pending = {"kind": "seamless"}
-	other.position = map.position + Vector2(off * RpgMap.TILE)
-	var tree := map.get_tree()
-	var parent := map.get_parent()
-	parent.add_child(other)   # _ready: toma el traspaso (capas del viejo, jugador, seguidores)
-	tree.current_scene = other
-	handoff = {}
-	# Fuera del árbol ya no se ve ni corre; se libera unos fotogramas después, para no sumar ese
-	# coste al fotograma del cruce.
-	parent.remove_child(map)
-	tree.create_timer(0.25).timeout.connect(map.free)
+	other.activate(carried, fol)
+	map.get_tree().current_scene = other
+	map.deactivate()
+	last_cross_ms = (Time.get_ticks_usec() - t0) / 1000.0
+	# Sale del árbol unos fotogramas después, para no sumar ese coste al fotograma del cruce.
+	map.get_tree().create_timer(0.25).timeout.connect(map.queue_free)
 
 
 static func _find_player(n: Node) -> PlayerAvatar:

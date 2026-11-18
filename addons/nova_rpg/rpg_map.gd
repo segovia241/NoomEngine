@@ -82,6 +82,9 @@ const DEFAULT_LAYER_PRIORITIES: PackedInt32Array = [3, 2, 1]
 @export var music: RpgMusicTrack
 ## Mapas pegados a este por sus lados (RpgMapConnection).
 @export var connections: Array[RpgMapConnection] = []
+## A cuántas casillas del borde de un mapa conectado se precarga (dormido en el árbol), para que
+## al cruzar no haya que montar nada.
+@export var warm_distance := 6
 
 var objects: Array[ObjectEvent] = []
 ## Los warps del mapa (RpgWarp).
@@ -91,9 +94,14 @@ var name_popup: RpgMapNamePopup
 ## Mapas conectados ya montados: {"connection", "rect" (casillas en este mapa), "offset",
 ## "permissions", "layers", "size"}.
 var connected: Array[Dictionary] = []
-## Mapas conectados ya instanciados (fuera del árbol), listos para cruzar sin esperar: ruta -> RpgMap.
+## Mapas conectados ya instanciados (fuera del árbol), listos para precargar: ruta -> RpgMap.
 var _prepared: Dictionary = {}
+## Mapas conectados precargados en el árbol, dormidos (al acercarse a su borde): ruta -> RpgMap.
+var _warm: Dictionary = {}
 var _crossing := false
+## Este mapa está precargado como vecino de otro (ver _ready_dormant).
+var dormant := false
+var _connections_built := false
 var player: PlayerAvatar
 var permissions: TileMapLayer
 var graphic_layers: Array[TileMapLayer] = []
@@ -132,9 +140,88 @@ func _ready() -> void:
 		return
 	RpgInput.ensure_actions()
 	NovaLanguage.ensure()
+	_collect_objects(self)
+	if RpgMapTravel.warming == self:
+		_ready_dormant()
+		return
+	_ready_base()
+	for o in objects:
+		o.spawn(self)
+	_finish_setup(null)
+
+
+## Lo que hace todo mapa al entrar en el árbol, despierto o dormido.
+func _ready_base(with_connections := true) -> void:
 	RpgRandom.seed(rng_seed if rng_seed != 0 else int(Time.get_ticks_usec() & 0xFFFF))
 	field_effects = RpgFieldEffects.new(self)
 	add_child(field_effects)
+	if permissions != null:
+		permissions.visible = show_permissions
+	if with_connections:
+		_build_connections()
+		_connections_built = true
+
+
+## Dormido: el mapa conectado precargado junto al que se juega (RpgMapTravel.warm). Ya tiene sus
+## capas montadas y sus personajes en su sitio (se ven, quietos), pero no corre, ni tiene cámara,
+## menús, clima ni música. Sus conexiones están montadas y ocultas (el mapa de al lado se dibuja
+## solo). Se despierta al cruzar (activate).
+func _ready_dormant() -> void:
+	dormant = true
+	set_physics_process(false)
+	# Las conexiones del dormido se montan un fotograma después, para repartir el coste.
+	_ready_base(false)
+	_build_dormant_connections.call_deferred()
+	for o in objects:
+		o.spawn(self)
+		o.sync_visual()
+	_ensure_name_popup()   # oculto hasta que se enseñe: así al cruzar no hay que crearlo
+
+
+func _build_dormant_connections() -> void:
+	await get_tree().process_frame
+	if _connections_built or not dormant or not is_inside_tree():
+		return
+	_build_connections()
+	_connections_built = true
+	for c in connected:
+		(c["holder"] as Node2D).visible = false
+
+
+## Despierta un mapa dormido: llega el jugador (y sus seguidores), ya colocados en él por
+## RpgMapTravel.cross, y el mapa pasa a ser el que se juega.
+func activate(carried: Array, carried_followers: RpgFollowers) -> void:
+	if not _connections_built:
+		_build_connections()
+		_connections_built = true
+	dormant = false
+	for o in carried:
+		if not objects.has(o):
+			objects.append(o)
+	player = carried[0] if not carried.is_empty() else null
+	for c in connected:
+		(c["holder"] as Node2D).visible = true
+	set_physics_process(true)
+	_finish_setup(carried_followers)
+
+
+## Apaga el mapa que se deja al cruzar: deja de verse y de correr ya; sus capas de pantalla se van
+## y él sale del árbol unos fotogramas después (RpgMapTravel.cross).
+func deactivate() -> void:
+	set_physics_process(false)
+	visible = false
+	for n in [message_box, start_menu, field_camera, post_fx_layer, weather_node, name_popup, ambient_particles]:
+		if n != null and is_instance_valid(n):
+			n.queue_free()
+	field_camera = null
+	for m in _warm.values():
+		if is_instance_valid(m):
+			m.queue_free()
+	_warm.clear()
+
+
+## El resto de la puesta en marcha (al cargar el mapa o al despertarlo).
+func _finish_setup(carried_followers: RpgFollowers) -> void:
 	message_box = RpgMessageBox.new()
 	add_child(message_box)
 	message_box.closed.connect(_on_message_closed)
@@ -142,15 +229,6 @@ func _ready() -> void:
 	add_child(start_menu)
 	start_menu.closed.connect(release_controls)
 	start_menu.selected.connect(func(i: int, label: String) -> void: start_menu_selected.emit(i, label))
-	if permissions != null:
-		permissions.visible = show_permissions
-	_collect_objects(self)
-	_build_connections()
-	# Tras cruzar una conexión, el jugador y sus seguidores llegan ya colocados (y a mitad de paso).
-	var carried: Array = RpgMapTravel.handoff.get("carried", [])
-	for o in objects:
-		if not carried.has(o):
-			o.spawn(self)
 	if player != null:
 		camera = player.get_node_or_null("Camera") as Camera2D
 		if camera == null:
@@ -167,14 +245,21 @@ func _ready() -> void:
 	_arrive()
 	if music != null:
 		RpgMusic.play(music, get_tree())
-	var carried_followers: RpgFollowers = RpgMapTravel.handoff.get("followers")
 	if carried_followers != null:
 		followers = carried_followers
 	elif player != null and party_followers:
 		followers = RpgFollowers.new(self)
 		add_child(followers)
-		# Después de colocar al jugador (GameState.restore_player en el _ready de la escena).
+		# Después de colocar al jugador (GameState.restore_player en _on_map_ready).
 		followers.refresh.call_deferred()
+	_prepare_connected.call_deferred()
+	_on_map_ready()
+
+
+## Para los scripts que extienden RpgMap: el mapa ya está en marcha, con su jugador. Lo que use al
+## jugador va aquí y no en _ready (en _ready el mapa puede estar dormido, precargado como vecino).
+func _on_map_ready() -> void:
+	pass
 
 
 ## Clima que toca: el forzado en DEBUG (flag weather_override) o el del mapa.
@@ -430,6 +515,7 @@ func step() -> void:
 	for o in objects:
 		o.sync_visual()
 	_check_connection_cross()
+	_update_warm()
 
 
 ## ProcessPlayerFieldInput (solo lo que el RPG base usa: hablar con A, usar Surf/bici).
@@ -603,20 +689,13 @@ func start_warp(w: RpgWarp) -> void:
 ## Monta los mapas conectados: sus capas (gráficas y de permisos) pegadas a este por su lado.
 func _build_connections() -> void:
 	connected.clear()
-	var from: RpgMap = RpgMapTravel.handoff.get("from")
 	for conn in connections:
 		if conn == null or conn.map.is_empty() or not ResourceLoader.exists(conn.map):
 			continue
-		# Si se viene andando de ese mapa, sus capas ya dibujadas pasan a ser la conexión.
-		var other: RpgMap = from if from != null and from.scene_file_path == conn.map else null
-		var handed := other != null
-		if other == null:
-			var scene := RpgMapTravel.map_scene(conn.map)
-			other = scene.instantiate() as RpgMap
+		var other := RpgMapTravel.map_scene(conn.map).instantiate() as RpgMap
 		if other == null:
 			continue
-		if not handed:
-			other._collect_layers()
+		other._collect_layers()
 		var size: Vector2i = other._rect.size
 		var off := Vector2i.ZERO
 		match conn.direction:
@@ -647,18 +726,18 @@ func _build_connections() -> void:
 			perm.owner = null
 			holder.add_child(perm)
 			perm.visible = false
-		if not handed:
-			other.free()
+		other.free()
 		connected.append({"connection": conn, "rect": Rect2i(off, size), "offset": off, "permissions": perm,
-			"layers": layers, "size": size})
-	_prepare_connected.call_deferred()
+			"layers": layers, "size": size, "holder": holder})
 
 
 ## Deja instanciados (fuera del árbol) los mapas conectados, para cruzar sin esperas.
 func _prepare_connected() -> void:
+	if dormant:
+		return
 	for c in connected:
 		var path: String = (c["connection"] as RpgMapConnection).map
-		if not _prepared.has(path) and is_inside_tree():
+		if not _prepared.has(path) and not _warm.has(path) and is_inside_tree():
 			_prepared[path] = RpgMapTravel.map_scene(path).instantiate()
 
 
@@ -681,6 +760,36 @@ func _exit_tree() -> void:
 		if is_instance_valid(m):
 			m.free()
 	_prepared.clear()
+	for m in _warm.values():
+		if is_instance_valid(m):
+			m.queue_free()
+	_warm.clear()
+
+
+## Precarga por cercanía: el mapa conectado entra dormido en el árbol cuando el jugador está a
+## `warm_distance` casillas o menos de su borde, y sale si se aleja (4 casillas más).
+func _update_warm() -> void:
+	if dormant or player == null or _crossing or connected.is_empty():
+		return
+	for c in connected:
+		var path: String = (c["connection"] as RpgMapConnection).map
+		var r: Rect2i = c["rect"]
+		var p := player.current_coords
+		var dx := maxi(0, maxi(r.position.x - p.x, p.x - (r.end.x - 1)))
+		var dy := maxi(0, maxi(r.position.y - p.y, p.y - (r.end.y - 1)))
+		var d := maxi(dx, dy)
+		if not _warm.has(path) and d <= warm_distance:
+			_warm[path] = null   # en curso (al acabar el fotograma)
+			RpgMapTravel.warm.call_deferred(self, c)
+			return
+		if _warm.get(path) != null and d > warm_distance + 4:
+			RpgMapTravel.cool(self, c)
+
+
+## El mapa conectado precargado (dormido) de una ruta, o null.
+func warm_map(path: String) -> RpgMap:
+	var m: RpgMap = _warm.get(path)
+	return m if m != null and is_instance_valid(m) else null
 
 
 ## Cruza al mapa conectado cuando el jugador acaba de pisarlo.
@@ -749,17 +858,26 @@ func show_place_name(force: bool = false) -> void:
 	if not force and map_name == RpgMapTravel.last_place_name:
 		return
 	RpgMapTravel.last_place_name = map_name
+	if _ensure_name_popup():
+		name_popup.show_name(tr(map_name), name_icon)
+
+
+## Crea el cartel del lugar (oculto) si falta. Devuelve si lo hay.
+func _ensure_name_popup() -> bool:
+	if name_popup != null and is_instance_valid(name_popup):
+		return true
+	if map_name.is_empty() or not show_map_name:
+		return false
+	var scene := name_popup_scene
+	if scene == null and ResourceLoader.exists("res://scenes/ui/map_name_popup.tscn"):
+		scene = load("res://scenes/ui/map_name_popup.tscn")
+	if scene == null:
+		return false
+	name_popup = scene.instantiate() as RpgMapNamePopup
 	if name_popup == null:
-		var scene := name_popup_scene
-		if scene == null and ResourceLoader.exists("res://scenes/ui/map_name_popup.tscn"):
-			scene = load("res://scenes/ui/map_name_popup.tscn")
-		if scene == null:
-			return
-		name_popup = scene.instantiate() as RpgMapNamePopup
-		if name_popup == null:
-			return
-		add_child(name_popup)
-	name_popup.show_name(tr(map_name), name_icon)
+		return false
+	add_child(name_popup)
+	return true
 
 
 func add_task(t: RpgTask) -> RpgTask:

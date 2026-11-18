@@ -69,30 +69,45 @@ de signo, como en pokeemerald. Por ejemplo, el pueblo tiene `NORTH, route_1, 24`
   su lado. Se ve y se puede pisar: la colisión, la elevación y el comportamiento salen de las
   capas del otro mapa.
 - **Cámara:** puede enseñarlo (`RpgMap.camera_rect()`).
-- **Preparación:** el mapa conectado se deja instanciado de antemano, fuera del árbol.
+- **Precarga por cercanía:** cuando el jugador está a `warm_distance` casillas (6 por defecto) o
+  menos del borde, el mapa conectado entra en el árbol **dormido**, en su sitio del mundo. Ya
+  tiene sus capas montadas y sus personajes en su sitio (se ven, quietos), y se dibuja él mismo:
+  la copia de sus capas en el mapa de ahora se oculta. Lo dormido no corre, ni tiene cámara,
+  menús, clima ni música.
+  - **Reparto del coste:** sus propias conexiones se montan un fotograma después.
+  - **Al alejarse:** si el jugador se aleja (4 casillas más), el mapa sale del árbol y vuelve la
+    copia.
 - **Cruce sin cortes** (`RpgMapTravel.cross`), como pokeemerald, que cambia de mapa sin dejar de
   andar. En cuanto el jugador pisa el otro mapa, aunque esté a mitad de paso:
-  - ese mapa entra en el árbol en el mismo sitio del mundo en que se veía;
-  - el jugador y sus seguidores pasan a él tal cual (los mismos nodos, con su paso a medias, su
-    cámara y su bici o Surf);
-  - el mapa viejo le cede sus capas ya dibujadas como conexión y sale del árbol (se libera unos
-    fotogramas después).
+  - el jugador y sus seguidores pasan tal cual al mapa precargado (los mismos nodos, con su paso a
+    medias, su cámara y su bici o Surf);
+  - el mapa precargado se despierta (`activate`) y pasa a ser la escena actual;
+  - el viejo se apaga (`deactivate`): deja de verse y de correr y sale del árbol unos fotogramas
+    después.
 
-  No hay recarga, ni fundido, ni se para el jugador, ni salta nada en pantalla: la escena del
-  mapa cambia, pero lo que se ve es lo mismo. El nuevo mapa ya no está en el origen del mundo,
+  En el fotograma del cruce no hay que montar nada (unos 3 ms): ni recarga, ni fundido, ni se
+  para el jugador, ni salta nada en pantalla. El mapa nuevo ya no está en el origen del mundo,
   y por eso la cámara suma su posición a sus límites.
+- **Scripts de mapa:** un mapa precargado pasa por `_ready` dormido y sin jugador. Lo que use al
+  jugador va en `_on_map_ready()`, que se llama con el mapa ya en marcha (al cargarlo o al
+  despertarlo), como hace `map_test.gd`.
 - **Señal:** `connection_crossed(connection)`.
 
-Los NPC del mapa que se deja desaparecen al cruzar, y los del mapa nuevo aparecen entonces: las
-capas del vecino se ven antes, pero sus NPC no.
+Los NPC del mapa precargado se ven desde que se precarga, pero no se mueven hasta que se cruza.
+Los del mapa que se deja desaparecen al cruzar.
 
 ## Música
 
 `RpgMap.music` es un **`RpgMusicTrack`**: el audio, `loop_offset` (dónde vuelve al acabar) y su
-volumen. **`RpgMusic`** la toca en el bus Music y sobrevive al cambio de escena:
+volumen. **`RpgMusic`** la toca en el bus Music, con dos reproductores colgados de la raíz del árbol
+(sobreviven al cambio de escena):
 - si el mapa nuevo tiene la misma música, sigue sin cortarse;
-- si es otra, la vieja se funde y empieza la nueva;
+- si es otra, se funden: la vieja baja hasta el silencio (`RpgMusic.fade_out_time`, 0,8 s)
+  mientras la nueva sube desde el silencio (`RpgMusic.fade_in_time`, 0,8 s);
 - si el mapa no tiene, sigue la que suene.
+
+Al cruzar una puerta, la música se funde a silencio con la pantalla y la del mapa nuevo entra con
+su fundido.
 
 Las de la plantilla salen de pokebw2 con `tools/rpg/nds_sseq.py`, un reproductor de secuencias
 de la DS en Python (pistas, `call`/`jump`, instrumentos `split` y `drums`, ADSR de la DS,
@@ -158,6 +173,10 @@ godot --headless --editor --path . --script res://tools/rpg/build_town_maps.gd
 `tests/test_town_travel.tscn` juega en un proyecto nuevo y comprueba:
 - entrar al Centro por la puerta: animación, fundido, llegada al felpudo, música y cartel;
 - salir por el felpudo: la puerta se abre, el jugador sale un paso y la puerta se cierra;
-- cruzar andando a la Ruta 1 y volver sin cortes: el mismo jugador y los mismos seguidores, sin
-  pararse, sin saltos del jugador ni de la cámara, sin fotogramas lentos, y varias idas y vueltas;
+- cruzar andando a la Ruta 1 y volver sin cortes:
+  - la ruta precargada al acercarse y despertada al cruzar, con un cruce de pocos ms;
+  - el mismo jugador y los mismos seguidores;
+  - sin pararse, sin saltos del jugador ni de la cámara y sin fotogramas lentos;
+  - la música con fundido cruzado;
+  - varias idas y vueltas, y la precarga descargada al alejarse;
 - que un warp de llegada que no existe no deja la pantalla en negro.

@@ -1,85 +1,131 @@
 class_name RpgMusic
 extends RefCounted
-## Música de los mapas, que sigue sonando al cambiar de escena: un AudioStreamPlayer (bus Music)
-## colgado de la raíz del árbol, no de la escena. Como en pokeemerald (Overworld_PlaySpecialMapMusic
-## / TryFadeOutOldMapMusic): si el mapa nuevo tiene la misma música, sigue sin cortarse; si es otra,
-## la vieja se funde y empieza la nueva.
+## Música de los mapas, que sigue sonando al cambiar de escena: dos AudioStreamPlayer (bus Music)
+## colgados de la raíz del árbol, no de la escena. Al cambiar de música se funden: la que sonaba
+## baja hasta el silencio (`fade_out_time`) mientras la nueva sube desde el silencio
+## (`fade_in_time`). Si el mapa nuevo tiene la misma música, sigue sin cortarse.
 ##
-##   RpgMusic.play(map.music)          # la del mapa (null = silencio)
+##   RpgMusic.play(map.music)          # la del mapa, con fundido (null = sigue la que suene)
 ##   RpgMusic.fade_out(0.5)            # p. ej. al cruzar una puerta
-##   RpgMusic.stop()
+##   RpgMusic.stop()                   # de golpe
 
-## Segundos del fundido de salida de la música anterior.
-static var fade_time := 0.6
-static var _player: AudioStreamPlayer
+## Segundos en que baja la música que sonaba y en que sube la nueva.
+static var fade_out_time := 0.8
+static var fade_in_time := 0.8
+## Volumen (dB) desde el que sube la nueva y hasta el que baja la vieja antes de pararse.
+const SILENCE_DB := -50.0
+
+static var _players: Array[AudioStreamPlayer] = []
+static var _active := 0
 static var _current: RpgMusicTrack
-static var _tween: Tween
+static var _tweens := {}
 
 
-## Pone una música. Si ya suena esa misma, no hace nada (salvo volver a subirla si se estaba fundiendo).
+## Pone una música con fundido. Si ya suena esa misma, sigue (y vuelve a subir si se estaba yendo).
 static func play(track: RpgMusicTrack, tree: SceneTree = null) -> void:
-	var p := _ensure_player(tree)
-	if p == null:
+	if not _ensure_players(tree):
 		return
-	if track != null and track == _current and (p.playing or not p.is_inside_tree()):
-		_kill_tween()
-		p.volume_db = track.volume_db
-		return
+	var cur := _players[_active]
 	if track == null or track.stream == null:
-		stop()
 		return
-	_kill_tween()
+	if track == _current and (cur.playing or not cur.is_inside_tree()):
+		_fade(cur, track.volume_db, fade_in_time, false)
+		return
+	if cur.playing:
+		_fade(cur, SILENCE_DB, fade_out_time, true)
+	_active = 1 - _active
+	var nxt := _players[_active]
+	_kill(nxt)
 	_current = track
-	p.stream = track.prepared_stream()
-	p.volume_db = track.volume_db
-	if p.is_inside_tree():
-		p.play()
+	nxt.stream = track.prepared_stream()
+	nxt.volume_db = SILENCE_DB
+	if nxt.is_inside_tree():
+		nxt.play()
 	else:
-		p.play.call_deferred()   # tras el add_child diferido de _ensure_player
+		nxt.play.call_deferred()   # tras el add_child diferido de _ensure_players
+	_fade(nxt, track.volume_db, fade_in_time, false)
 
 
 ## La música que suena ahora (o null).
 static func current() -> RpgMusicTrack:
-	return _current if _player != null and is_instance_valid(_player) and _player.playing else null
+	if _players.is_empty() or not is_instance_valid(_players[_active]):
+		return null
+	return _current if _players[_active].playing or not _players[_active].is_inside_tree() else null
+
+
+## El reproductor de la música actual (o null).
+static func active_player() -> AudioStreamPlayer:
+	return _players[_active] if not _players.is_empty() and is_instance_valid(_players[_active]) else null
+
+
+## El que se está fundiendo (la música anterior), o null.
+static func fading_player() -> AudioStreamPlayer:
+	if _players.size() < 2:
+		return null
+	var p := _players[1 - _active]
+	return p if is_instance_valid(p) and p.playing else null
 
 
 ## Funde la música a silencio en `seconds` y la para. Devuelve el Tween (o null).
 static func fade_out(seconds: float = -1.0) -> Tween:
-	if _player == null or not is_instance_valid(_player) or not _player.playing:
+	var p := active_player()
+	if p == null or not p.playing:
 		return null
-	_kill_tween()
-	_tween = _player.create_tween()
-	_tween.tween_property(_player, "volume_db", -60.0, fade_time if seconds < 0.0 else seconds)
-	_tween.tween_callback(stop)
-	return _tween
+	_current = null
+	return _fade(p, SILENCE_DB, fade_out_time if seconds < 0.0 else seconds, true)
 
 
 static func stop() -> void:
-	_kill_tween()
 	_current = null
-	if _player != null and is_instance_valid(_player):
-		_player.stop()
+	for p in _players:
+		if is_instance_valid(p):
+			_kill(p)
+			p.stop()
 
 
 static func is_playing() -> bool:
-	return _player != null and is_instance_valid(_player) and _player.playing
+	return current() != null
 
 
-static func _ensure_player(tree: SceneTree) -> AudioStreamPlayer:
-	if _player != null and is_instance_valid(_player):
-		return _player
+static func _fade(p: AudioStreamPlayer, db: float, seconds: float, stop_after: bool) -> Tween:
+	_kill(p)
+	if not p.is_inside_tree() and seconds > 0.0:
+		# Aún no está en el árbol (primer uso): el fundido empieza cuando entre.
+		p.ready.connect(func() -> void: _fade(p, db, seconds, stop_after), CONNECT_ONE_SHOT)
+		return null
+	if seconds <= 0.0:
+		p.volume_db = db
+		if stop_after:
+			p.stop()
+		return null
+	var tw := p.create_tween()
+	tw.tween_property(p, "volume_db", db, seconds)
+	if stop_after:
+		tw.tween_callback(p.stop)
+	_tweens[p.get_instance_id()] = tw
+	return tw
+
+
+static func _kill(p: AudioStreamPlayer) -> void:
+	var tw: Tween = _tweens.get(p.get_instance_id())
+	if tw != null and tw.is_valid():
+		tw.kill()
+	_tweens.erase(p.get_instance_id())
+
+
+static func _ensure_players(tree: SceneTree) -> bool:
+	if _players.size() == 2 and is_instance_valid(_players[0]) and is_instance_valid(_players[1]):
+		return true
 	if tree == null:
 		tree = Engine.get_main_loop() as SceneTree
 	if tree == null or tree.root == null:
-		return null
-	_player = AudioStreamPlayer.new()
-	_player.name = "RpgMusic"
-	_player.bus = &"Music"
-	tree.root.add_child.call_deferred(_player)
-	return _player
-
-
-static func _kill_tween() -> void:
-	if _tween != null and _tween.is_valid():
-		_tween.kill()
-	_tween = null
+		return false
+	_players.clear()
+	for i in 2:
+		var p := AudioStreamPlayer.new()
+		p.name = "RpgMusic%d" % i
+		p.bus = &"Music"
+		tree.root.add_child.call_deferred(p)
+		_players.append(p)
+	_active = 0
+	return true

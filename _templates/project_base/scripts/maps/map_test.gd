@@ -23,10 +23,9 @@ var _overlay_open := false
 var _last_coords := Vector2i(-999, -999)
 
 
-func _ready() -> void:
-	super._ready()
-	if Engine.is_editor_hint():
-		return
+## Con el mapa en marcha (al cargarlo o al llegar andando por una conexión). No en _ready: un mapa
+## precargado como vecino pasa por _ready dormido y sin jugador.
+func _on_map_ready() -> void:
 	object_interacted.connect(_on_object_interacted)
 	start_menu_items = PackedStringArray([MENU_POKEDEX, MENU_BAG, MENU_PC, MENU_BATTLE, MENU_OPTIONS, MENU_DEBUG, MENU_EXIT])
 	start_menu_selected.connect(_on_start_menu_selected)
