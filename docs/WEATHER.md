@@ -22,8 +22,15 @@ viento y relámpagos) encima del mapa y sus shaders (capa 7) y debajo de los tex
 | `DIAMOND_DUST` | Polvo de diamante | 8 | Destellos que flotan | — |
 | `SANDSTORM` | Tormenta de arena | 3 | Granos desde la izquierda; la velocidad sigue un ciclo de 320 fotogramas, como en B2W2, pero más lenta (70–200 px/s; B2W2 mueve 6–20 px por fotograma) | — |
 | `FOG` | Niebla | 9–14 | Niebla blanco rosada (0x7f5f) que se desplaza | — |
+| `SUNNY` | Sol intenso | — | La pantalla se aclara hacia un blanco cálido, más arriba que abajo, y late despacio; los rayos de sol se ven el doble de fuertes | — |
 
-Con mal tiempo (todo menos `CLEAR`) no hay rayos de sol ni partículas de luz de los
+**Sol intenso:** B2W2 no tiene un clima de sol fuerte en el mapa: su `WEATHER_SUNNY` es el
+despejado. Este sale de pokeemerald, `WEATHER_DROUGHT` (la sequía del despertar de Groudon). Allí
+la pantalla se aclara en 6 escalones de 6 fotogramas y luego late con un seno de unos 43
+fotogramas por vuelta (`DroughtStateRun`). Es el mismo clima que en los juegos recientes se llama
+«sol intenso».
+
+Con mal tiempo (todo menos `CLEAR`, `DIAMOND_DUST` y `SUNNY`) no hay rayos de sol ni partículas de luz de los
 [shaders](SHADERS.md) (`RpgWeather.blocks_sun()`).
 
 ## Sonidos
@@ -43,11 +50,19 @@ convierte las muestras (IMA ADPCM, que Godot no importa) a `.ogg` en
 
 ## Usar y personalizar
 
-- **El clima de un mapa:** la propiedad `weather` de `RpgMap` en el inspector.
+- **El clima de un mapa:** la propiedad `weather` de `RpgMap` en el inspector. En la plantilla,
+  el Pueblo de Prueba tiene lluvia y la Ruta 1 sol intenso.
+- **Cambio de clima con fundido:** al pasar andando a un mapa conectado, el nodo del clima pasa al
+  mapa nuevo y cambia con un fundido de `RpgMap.weather_fade_time` segundos (1,5 por defecto):
+  - las partículas viejas dejan de salir y se desvanecen, y las nuevas aparecen;
+  - la capa de pantalla pasa poco a poco a la del nuevo clima;
+  - el sonido de ambiente baja y sube.
+
+  Desde código: `set_weather(kind, intensidad, segundos_de_fundido)`.
 - **Forzarlo en el juego:** menú **DEBUG > Clima**, un botón por clima y la intensidad. Son los
-  flags `weather_override` (-1 = el del mapa, 0–9 = `Kind`) y `weather_intensity` (0–100), que se
+  flags `weather_override` (-1 = el del mapa, 0–10 = `Kind`) y `weather_intensity` (0–100), que se
   guardan con la partida y tienen sus propiedades en `nova_rpg/weather/…`.
-- **Desde código:** `map.weather_node.set_weather(RpgWeather.Kind.SNOW, 0.6)`; `strike()` lanza un
+- **Desde código:** `map.weather_node.set_weather(RpgWeather.Kind.SNOW, 0.6, 1.0)`; `strike()` lanza un
   relámpago. Señales `weather_changed(kind)` y `lightning`.
 - **Otros sonidos:** `sounds` (`Kind` → `AudioStream` en bucle), `thunder_sounds` y `gust_sound`,
   antes de añadir el nodo.

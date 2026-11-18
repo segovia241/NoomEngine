@@ -10,17 +10,19 @@ func frames(n: int) -> void:
 		await get_tree().process_frame
 
 func particles(map: RpgMap) -> Array:
-	return map.get_children().filter(func(c): return c is CPUParticles2D and c.has_meta("weather") and not c.is_queued_for_deletion())
+	var holder: Node = map.weather_node if map.weather_node != null else map
+	return holder.get_children().filter(func(c): return c is CPUParticles2D and c.has_meta("weather") and not c.is_queued_for_deletion())
 
 func _ready() -> void:
 	RpgInput.ensure_actions()
 	PlayerData.new_game()
 	var map: RpgMap = load("res://scenes/maps/map_test.tscn").instantiate()
+	map.weather = RpgWeather.Kind.CLEAR   # el pueblo trae lluvia; la prueba empieza despejada
 	add_child(map)
 	await frames(3)
 	var w := map.weather_node
 	check(w != null and w.kind == RpgWeather.Kind.CLEAR and particles(map).is_empty(), "despejado por defecto: sin partículas")
-	check(RpgWeather.NAMES.size() == 10, "10 climas (los de B2W2)")
+	check(RpgWeather.NAMES.size() == 11, "11 climas (los 10 de B2W2 y el sol intenso de pokeemerald)")
 	# Cada clima
 	var bad := []
 	for k in RpgWeather.NAMES:
@@ -30,7 +32,9 @@ func _ready() -> void:
 		var ps := particles(map)
 		var m: ShaderMaterial = w._overlay.material
 		var any_overlay: bool = float(m.get_shader_parameter("darken")) > 0 or float(m.get_shader_parameter("fog_amount")) > 0 or (m.get_shader_parameter("tint") as Color).a > 0
-		var ok: bool = w.kind == k and (k == RpgWeather.Kind.CLEAR or ps.size() >= 1 or k == RpgWeather.Kind.FOG) and (k == RpgWeather.Kind.CLEAR or any_overlay)
+		var sunny: bool = k == RpgWeather.Kind.SUNNY and w._sun_level > 0.0
+		any_overlay = any_overlay or sunny
+		var ok: bool = w.kind == k and (k in [RpgWeather.Kind.CLEAR, RpgWeather.Kind.FOG, RpgWeather.Kind.SUNNY] or ps.size() >= 1) and (k == RpgWeather.Kind.CLEAR or any_overlay)
 		if not ok:
 			bad.append(RpgWeather.NAMES[k])
 	check(bad.is_empty(), "cada clima con sus partículas y su capa %s" % [bad])
@@ -73,7 +77,7 @@ func _ready() -> void:
 	await frames(2)
 	var tab := dbg.find_child("Clima", true, false)
 	var sand := tab.find_child("Weather_%d" % RpgWeather.Kind.SANDSTORM, true, false) as Button if tab else null
-	check(tab != null and sand != null and tab.find_child("Weathers", true, false).get_child_count() == 10 and dbg.find_child("Flags", true, false).find_child("Flag_weather_override", true, false) == null, "pestaña Clima: un botón por clima (y no en Flags)")
+	check(tab != null and sand != null and tab.find_child("Weathers", true, false).get_child_count() == RpgWeather.NAMES.size() and dbg.find_child("Flags", true, false).find_child("Flag_weather_override", true, false) == null, "pestaña Clima: un botón por clima (y no en Flags)")
 	dbg._set_weather(RpgWeather.Kind.SANDSTORM)
 	map.refresh_weather()
 	check(GameFlags.value("weather_override") == RpgWeather.Kind.SANDSTORM and w.kind == RpgWeather.Kind.SANDSTORM, "el botón fuerza el clima")

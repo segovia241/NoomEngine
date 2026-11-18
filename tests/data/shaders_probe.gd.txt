@@ -14,6 +14,7 @@ func _ready() -> void:
 	PlayerData.new_game()
 	check(GameFlags.is_on("shader_overworld") and GameFlags.value("shader_overworld_strength") == 100, "flags de shaders: activado, intensidad 100")
 	var map: RpgMap = load("res://scenes/maps/map_test.tscn").instantiate()
+	map.weather = RpgWeather.Kind.CLEAR   # el pueblo trae lluvia (sin rayos de sol ni partículas de luz)
 	add_child(map)
 	await frames(3)
 	check(map.post_fx_layer != null and map.post_fx_layer.layer > 5 and map.post_fx_layer.layer < map.message_box.layer, "capa de posprocesado entre el mapa y los textos (%d)" % (map.post_fx_layer.layer if map.post_fx_layer else -1))

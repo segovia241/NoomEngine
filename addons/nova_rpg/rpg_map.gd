@@ -64,6 +64,8 @@ const DEFAULT_LAYER_PRIORITIES: PackedInt32Array = [3, 2, 1]
 @export var post_fx: bool = true
 ## Clima del mapa (RpgWeather; se puede forzar en el menú DEBUG > Clima).
 @export var weather: RpgWeather.Kind = RpgWeather.Kind.CLEAR
+## Segundos del fundido al cambiar de clima al llegar andando desde un mapa conectado.
+@export var weather_fade_time := 1.5
 ## Material propio para el acabado del mapa (vacío = overworld_modern.gdshader con sus valores).
 @export var post_fx_material: ShaderMaterial
 ## Efectos de sonido por nombre (wall_hit, ledge, bike_hop...): StringName -> AudioStream.
@@ -102,6 +104,8 @@ var _crossing := false
 ## Este mapa está precargado como vecino de otro (ver _ready_dormant).
 var dormant := false
 var _connections_built := false
+## Fundido del próximo cambio de clima (lo pone RpgMapTravel.cross al traer el clima del mapa viejo).
+var _weather_fade := 0.0
 var player: PlayerAvatar
 var permissions: TileMapLayer
 var graphic_layers: Array[TileMapLayer] = []
@@ -275,7 +279,9 @@ func refresh_weather() -> void:
 	if weather_node == null:
 		weather_node = RpgWeather.new(self)
 		add_child(weather_node)
-	weather_node.set_weather(current_weather(), GameFlags.value("weather_intensity") / 100.0)
+	var fade := _weather_fade
+	_weather_fade = 0.0
+	weather_node.set_weather(current_weather(), GameFlags.value("weather_intensity") / 100.0, fade)
 	refresh_post_fx()
 
 

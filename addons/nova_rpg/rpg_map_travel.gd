@@ -161,6 +161,18 @@ static func cross(map: RpgMap, c: Dictionary) -> void:
 		map.followers = null
 	# La cámara del jugador sigue igual: el mapa viejo ya no la toca al irse.
 	map.detach_camera()
+	# Lo que se ve encima del mapa tampoco se reinicia: el acabado (shaders), las partículas de luz
+	# y el clima pasan tal cual al mapa nuevo, que cambia de clima con un fundido.
+	for key in ["post_fx_layer", "ambient_particles", "weather_node"]:
+		var n: Node = map.get(key)
+		if n == null or not is_instance_valid(n):
+			continue
+		map.set(key, null)
+		n.get_parent().remove_child(n)
+		other.add_child(n)
+		n.set("map", other)
+		other.set(key, n)
+	other._weather_fade = other.weather_fade_time
 	pending = {"kind": "seamless"}
 	other.activate(carried, fol)
 	map.get_tree().current_scene = other

@@ -83,7 +83,10 @@ de signo, como en pokeemerald. Por ejemplo, el pueblo tiene `NORTH, route_1, 24`
     medias, su cámara y su bici o Surf);
   - el mapa precargado se despierta (`activate`) y pasa a ser la escena actual;
   - el viejo se apaga (`deactivate`): deja de verse y de correr y sale del árbol unos fotogramas
-    después.
+    después;
+  - lo que se ve encima del mapa tampoco se reinicia: el acabado de shaders (`RpgPostFX`), las
+    partículas de luz y el clima pasan al mapa nuevo, que cambia de clima con un fundido
+    (`weather_fade_time`; ver `docs/WEATHER.md`).
 
   En el fotograma del cruce no hay que montar nada (unos 3 ms): ni recarga, ni fundido, ni se
   para el jugador, ni salta nada en pantalla. El mapa nuevo ya no está en el origen del mundo,
@@ -136,7 +139,9 @@ tipo de lugar y el nombre.
 - `map_name` (puede ser una clave de traducción);
 - `name_icon`: los escudos de `graphics/ui/place_name/`: `icon_city`, `icon_route_N`,
   `icon_bridge`, `icon_forest` e `icon_none`;
-- `show_map_name`: apaga el cartel en ese mapa;
+- `show_map_name`: apaga el cartel en ese mapa. El Centro Pokémon lo tiene apagado, como los
+  interiores de B2W2. Como su nombre no cuenta como enseñado, al volver al pueblo tampoco se
+  repite el del pueblo;
 - `name_popup_scene`: otra escena de cartel. Por defecto, `res://scenes/ui/map_name_popup.tscn`.
 
 **En la escena del cartel (`RpgMapNamePopup`):** tiempos y distancias, y sus nodos `%Sign`, `%Plate`

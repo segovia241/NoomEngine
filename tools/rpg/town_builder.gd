@@ -127,6 +127,8 @@ func _make_pokecenter(town: Node) -> void:
 	var root := _new_map("PokemonCenter", town, pc_ts, ["Bottom", "Middle", "Top"])
 	root.set("map_size", size)
 	root.set("map_name", "Centro Pokémon")
+	# En los interiores no sale el cartel (como en B2W2): al volver al pueblo tampoco se repite.
+	root.set("show_map_name", false)
 	root.set("name_icon", load("res://graphics/ui/place_name/icon_city.png"))
 	root.set("music", load("res://data/music/pokemon_center.tres"))
 	root.set("environment", "indoor")
@@ -187,6 +189,7 @@ func _make_route(town: Node) -> void:
 	root.set("map_name", "Ruta 1")
 	root.set("name_icon", load("res://graphics/ui/place_name/icon_route_1.png"))
 	root.set("music", load("res://data/music/route_1.tres"))
+	root.set("weather", RpgWeather.Kind.SUNNY)
 	root.set("environment", "ground")
 	var conn := RpgMapConnection.make(RpgMapConnection.Direction.SOUTH, "res://scenes/maps/map_test.tscn", -ROUTE_OFFSET)
 	root.set("connections", [conn] as Array[RpgMapConnection])
@@ -268,6 +271,7 @@ func _edit_town(town: Node) -> void:
 	town.set("map_name", "Pueblo de Prueba")
 	town.set("name_icon", load("res://graphics/ui/place_name/icon_city.png"))
 	town.set("music", load("res://data/music/nuvema_town.tres"))
+	town.set("weather", RpgWeather.Kind.RAIN)
 	var conn := RpgMapConnection.make(RpgMapConnection.Direction.NORTH, "res://scenes/maps/route_1.tscn", ROUTE_OFFSET)
 	town.set("connections", [conn] as Array[RpgMapConnection])
 	# El Centro Pokémon (outside.png: filas 471-477, columnas 0-7) en una capa de tiles de 8 px,

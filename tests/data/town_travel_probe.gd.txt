@@ -107,7 +107,7 @@ func _ready() -> void:
 	check(not RpgMapTravel.is_black() and not pc.player_controls_locked, "se quita el fundido y se puede andar")
 	check(RpgMusic.current() == pc.music and pc.music != null, "música del Centro Pokémon")
 	await phys(2)
-	check(pc.name_popup != null and pc.name_popup.get_node("%Name").text == "Centro Pokémon", "cartel: Centro Pokémon")
+	check(not pc.show_map_name and (pc.name_popup == null or not pc.name_popup.is_showing()), "en el Centro Pokémon no sale el cartel (show_map_name)")
 
 	# --- Salir por el felpudo
 	log.clear()
@@ -122,7 +122,8 @@ func _ready() -> void:
 	var door_left := town2.get_children().filter(func(c): return c is Sprite2D and c.texture is AtlasTexture and not c.is_queued_for_deletion())
 	check(door_left.is_empty(), "y la puerta se cierra")
 	check(RpgMusic.current() == town2.music, "vuelve la música del pueblo")
-	check(town2.name_popup != null and town2.name_popup.get_node("%Name").text == "Pueblo de Prueba", "cartel del pueblo otra vez")
+	check(town2.name_popup == null or not town2.name_popup.is_showing(), "al salir tampoco se repite el del pueblo (el lugar no cambió)")
+	check(town2.weather == RpgWeather.Kind.RAIN and town2.weather_node.kind == RpgWeather.Kind.RAIN, "en el pueblo llueve (su clima)")
 
 	# --- Conexión con la Ruta 1: sin cambio de escena brusco ni saltos
 	town2.player.move_to_map_coords(33, 2)
@@ -135,6 +136,10 @@ func _ready() -> void:
 		and not warmed.is_physics_processing(), "cerca del borde, la Ruta 1 ya está precargada (dormida, sin jugador)")
 	check(warmed != null and not (town2.connected[0]["holder"] as Node2D).visible, "y se dibuja ella misma (la copia del pueblo se oculta)")
 	var town_music := RpgMusic.current()
+	var fx_before := town2.post_fx_layer
+	var amb_before := town2.ambient_particles
+	var wx_before := town2.weather_node
+	var rain_before: Array = wx_before.get_children().filter(func(c): return c is CPUParticles2D)
 	log.clear()
 	var gpos: Array = []      # posición del jugador en el mundo, por fotograma
 	var cams: Array = []      # centro de la cámara
@@ -142,6 +147,7 @@ func _ready() -> void:
 	var worst_us := 0
 	var t_prev := Time.get_ticks_usec()
 	var cross_i := -1
+	var retiring_at_cross := -1
 	var mus := {}   # fotogramas tras el cruce -> [suena la vieja, su volumen, volumen de la nueva]
 	for i in 160:
 		var m := cur()
@@ -158,6 +164,8 @@ func _ready() -> void:
 			screen.append(mm.player.get_global_transform_with_canvas().origin)
 		if cross_i < 0 and on_map(ROUTE):
 			cross_i = i
+		if cross_i >= 0 and i - cross_i == 2:
+			retiring_at_cross = rain_before.filter(func(p): return is_instance_valid(p) and not p.emitting and p.modulate.a < 1.0).size()
 		if cross_i >= 0 and (i - cross_i) in [2, 25]:
 			var fp := RpgMusic.fading_player()
 			mus[i - cross_i] = [fp != null, fp.volume_db if fp else -99.0, RpgMusic.active_player().volume_db]
@@ -195,6 +203,11 @@ func _ready() -> void:
 	check(scr_jump <= 4.01, "en pantalla el jugador sigue en su sitio (máx. %.1f px)" % scr_jump)
 	check(worst_us < 100000, "sin carga brusca (fotograma más lento: %.1f ms)" % (worst_us / 1000.0))
 	check(not log.has("black"), "sin fundido")
+	check(route.weather_node == wx_before and route.post_fx_layer == fx_before and route.weather_node.map == route,
+		"el clima y los shaders pasan al mapa nuevo (no se reinician)")
+	check(route.post_fx_layer == null or route.post_fx_layer.map == route, "y siguen al mapa nuevo")
+	check(route.weather_node.kind == RpgWeather.Kind.SUNNY, "en la ruta, sol intenso (su clima)")
+	check(rain_before.size() == 2 and retiring_at_cross == 2, "al cruzar, la lluvia deja de caer y se va desvaneciendo (%d de %d)" % [retiring_at_cross, rain_before.size()])
 	check(route.player.current_coords.x == 9, "en la columna de la ruta que toca (%d)" % route.player.current_coords.x)
 	check(route.name_popup != null and route.name_popup.get_node("%Name").text == "Ruta 1", "cartel: Ruta 1")
 	check(RpgMusic.current() == route.music and route.music != null, "música de la Ruta 1")
@@ -204,6 +217,8 @@ func _ready() -> void:
 	await phys(70)
 	check(RpgMusic.fading_player() == null and absf(RpgMusic.active_player().volume_db - route.music.volume_db) < 0.5,
 		"al acabar solo suena la de la ruta, a su volumen")
+	check(route.weather_node._sun_level > 0.1 and rain_before.all(func(p): return not is_instance_valid(p) or p.is_queued_for_deletion()),
+		"tras el fundido: sol intenso y la lluvia ya no está (brillo %.2f)" % route.weather_node._sun_level)
 	check(route.connected.size() == 1, "la ruta tiene la conexión de vuelta")
 	check(not is_instance_valid(town2) or town2.is_queued_for_deletion(), "el pueblo se va")
 	var ok2 := await hold_until(RpgInput.DOWN, func(): return on_map(TOWN) and cur().player.current_coords.y >= 1, 300)

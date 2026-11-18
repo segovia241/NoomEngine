@@ -548,7 +548,7 @@ func _build_weather_tab() -> Control:
 		b.text = RpgWeather.NAMES[k]
 		b.toggle_mode = true
 		b.add_theme_font_size_override("font_size", 11)
-		b.tooltip_text = "B2W2: WEATHER_%s" % RpgWeather.B2W2[k]
+		b.tooltip_text = "WEATHER_%s" % RpgWeather.B2W2[k]
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(func() -> void: _set_weather(k))
 		grid.add_child(b)

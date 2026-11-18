@@ -23,6 +23,11 @@ var rect: ColorRect
 var material: ShaderMaterial
 
 
+## Cuánto más fuertes son los rayos de sol con sol intenso (RpgWeather.Kind.SUNNY).
+var sunny_ray_boost := 2.0
+var _ray_tween: Tween
+
+
 func _init(m: RpgMap = null, custom: ShaderMaterial = null) -> void:
 	map = m
 	name = "PostFX"
@@ -53,9 +58,18 @@ func refresh() -> void:
 	material.set_shader_parameter("strength", GameFlags.value("shader_overworld_strength") / 100.0)
 	for u in TOGGLES:
 		material.set_shader_parameter(u, GameFlags.is_on(TOGGLES[u]))
-	# Con lluvia, nieve, arena o niebla no hay rayos de sol.
-	if map != null and is_instance_valid(map) and map.weather_node != null and map.weather_node.blocks_sun():
+	# Con lluvia, nieve, arena o niebla no hay rayos de sol; con sol intenso son más fuertes.
+	var wx: RpgWeather = map.weather_node if map != null and is_instance_valid(map) else null
+	if wx != null and wx.blocks_sun():
 		material.set_shader_parameter("use_sunrays", false)
+	if not material.has_meta("base_ray_strength"):
+		var base: Variant = material.get_shader_parameter("ray_strength")
+		material.set_meta("base_ray_strength", float(base) if base != null else 0.16)   # 0,16: el del shader
+	var rays: float = material.get_meta("base_ray_strength") * (sunny_ray_boost if wx != null and wx.kind == RpgWeather.Kind.SUNNY else 1.0)
+	if _ray_tween != null and _ray_tween.is_valid():
+		_ray_tween.kill()
+	_ray_tween = create_tween()
+	_ray_tween.tween_property(material, "shader_parameter/ray_strength", rays, 1.0)
 	_process(0.0)
 
 

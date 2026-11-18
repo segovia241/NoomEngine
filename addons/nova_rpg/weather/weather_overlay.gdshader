@@ -24,6 +24,10 @@ uniform vec3 streak_color : source_color = vec3(1.0, 1.0, 1.0);
 uniform float streak_speed = 220.0;
 // Relámpago (0..1).
 uniform float flash : hint_range(0.0, 1.0) = 0.0;
+// Sol intenso (WEATHER_DROUGHT de pokeemerald): la pantalla se aclara hacia un blanco cálido,
+// más arriba (de donde viene el sol) que abajo.
+uniform float sun_glow : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 sun_color : source_color = vec3(1.0, 0.93, 0.72);
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -71,6 +75,9 @@ void fragment() {
 	if (streaks > 0.0) {
 		float band = noise(vec2((world.x - TIME * streak_speed) * 0.01, world.y * 0.18));
 		over(c, a, streak_color, smoothstep(0.55, 0.9, band) * streaks);
+	}
+	if (sun_glow > 0.0) {
+		over(c, a, sun_color, clamp(sun_glow * (1.25 - uv.y * 0.5 - uv.x * 0.15), 0.0, 1.0));
 	}
 	if (flash > 0.0) {
 		over(c, a, vec3(1.0, 1.0, 0.95), flash);

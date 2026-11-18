@@ -25,19 +25,19 @@ extends Node
 signal weather_changed(kind: Kind)
 signal lightning
 
-enum Kind { CLEAR, RAIN, THUNDERSTORM, GUSTY_RAIN, SNOW, FLUTTER, BLIZZARD, DIAMOND_DUST, SANDSTORM, FOG }
+enum Kind { CLEAR, RAIN, THUNDERSTORM, GUSTY_RAIN, SNOW, FLUTTER, BLIZZARD, DIAMOND_DUST, SANDSTORM, FOG, SUNNY }
 
 const NAMES := {
 	Kind.CLEAR: "Despejado", Kind.RAIN: "Lluvia", Kind.THUNDERSTORM: "Tormenta eléctrica",
 	Kind.GUSTY_RAIN: "Lluvia con ráfagas", Kind.SNOW: "Nieve", Kind.FLUTTER: "Copos revoloteantes",
 	Kind.BLIZZARD: "Ventisca", Kind.DIAMOND_DUST: "Polvo de diamante", Kind.SANDSTORM: "Tormenta de arena",
-	Kind.FOG: "Niebla",
+	Kind.FOG: "Niebla", Kind.SUNNY: "Sol intenso",
 }
-## Clima de B2W2 de cada uno (WEATHER_*).
+## Clima de B2W2 de cada uno (WEATHER_*; el sol intenso es el de pokeemerald).
 const B2W2 := {
 	Kind.CLEAR: "SUNNY", Kind.RAIN: "RAIN", Kind.THUNDERSTORM: "THUNDERSTORM", Kind.GUSTY_RAIN: "GUSTY_RAIN",
 	Kind.SNOW: "FLAKE", Kind.FLUTTER: "FLUTTER", Kind.BLIZZARD: "BLIZZARD", Kind.DIAMOND_DUST: "DIAMOND_DUST",
-	Kind.SANDSTORM: "SANDSTORM", Kind.FOG: "TINT",
+	Kind.SANDSTORM: "SANDSTORM", Kind.FOG: "TINT", Kind.SUNNY: "DROUGHT (de pokeemerald; B2W2 no lo tiene)",
 }
 const OVERLAY_SHADER := "res://addons/nova_rpg/weather/weather_overlay.gdshader"
 
@@ -67,6 +67,10 @@ var _gust: AudioStreamPlayer
 var _t := 0.0
 var _next_lightning := 0.0
 var _flash_tween: Tween
+var _overlay_tween: Tween
+var _ambience_tween: Tween
+## Brillo del sol intenso (sin el latido); lo anima el fundido.
+var _sun_level := 0.0
 
 
 func _init(m: RpgMap = null) -> void:
@@ -110,57 +114,55 @@ static func _sound(name: String) -> AudioStream:
 	return load(p) if ResourceLoader.exists(p) else null
 
 
-## Pone un clima (`amount`: intensidad 0..1).
-func set_weather(k: Kind, amount: float = 1.0) -> void:
+## Pone un clima (`amount`: intensidad 0..1). Con `fade` (segundos), del que había al nuevo con un
+## fundido: las partículas viejas dejan de salir y se desvanecen mientras aparecen las nuevas, la
+## capa de pantalla pasa poco a poco a la del nuevo clima y el sonido de ambiente se funde.
+func set_weather(k: Kind, amount: float = 1.0, fade: float = 0.0) -> void:
 	if not is_node_ready():
 		await ready
+	var changed := k != kind
 	kind = k
 	intensity = clampf(amount, 0.0, 1.0)
-	for p in [_main, _extra]:
-		if p != null:
-			p.queue_free()
+	var old: Array = [_main, _extra].filter(func(p): return p != null)
 	_main = null
 	_extra = null
-	for prop in ["darken", "fog_amount", "streaks", "flash"]:
-		_mat.set_shader_parameter(prop, 0.0)
-	_mat.set_shader_parameter("tint", Color(1, 1, 1, 0))
-	var f := intensity
-	match kind:
+	_make_particles(kind, intensity)
+	for p in old:
+		_retire(p, fade)
+	for p in [_main, _extra]:
+		if p != null:
+			add_child(p)
+			if fade > 0.0:
+				p.modulate.a = 0.0
+				create_tween().tween_property(p, "modulate:a", 1.0, fade)
+	_apply_overlay(_overlay_params(kind, intensity), fade)
+	_set_ambience(sounds.get(kind), fade if changed else 0.0)
+	_process(0.0)
+	weather_changed.emit(kind)
+
+
+## Las partículas de un clima (_main y _extra), sin añadir.
+func _make_particles(k: Kind, f: float) -> void:
+	match k:
 		Kind.RAIN:
 			_main = _rain(int(300 * f), 400.0, 0.25)
 			_extra = _splashes(int(90 * f))
-			_mat.set_shader_parameter("darken", 0.26 * f)
-			_mat.set_shader_parameter("darken_color", Color(0.08, 0.1, 0.2))
 		Kind.THUNDERSTORM:
 			_main = _rain(int(340 * f), 520.0, 0.35)
 			_extra = _splashes(int(110 * f))
-			_mat.set_shader_parameter("darken", 0.38 * f)
-			_mat.set_shader_parameter("darken_color", Color(0.04, 0.05, 0.13))
 			_next_lightning = randf_range(2.0, 5.0)
 		Kind.GUSTY_RAIN:
 			_main = _rain(int(340 * f), 440.0, 0.3)
 			_extra = _splashes(int(100 * f))
-			_mat.set_shader_parameter("darken", 0.3 * f)
-			_mat.set_shader_parameter("darken_color", Color(0.08, 0.1, 0.18))
-			_mat.set_shader_parameter("streaks", 0.12 * f)
-			_mat.set_shader_parameter("streak_color", Color(0.8, 0.85, 0.95))
 		Kind.SNOW:
 			_main = _flakes(int(130 * f), _dot(3, Color(1, 1, 1, 0.95)), Vector2(0.1, 1), 16.0, 30.0, 18.0, 6.5)
-			_mat.set_shader_parameter("tint", Color(0.85, 0.92, 1.0, 0.1 * f))
 		Kind.FLUTTER:
 			_main = _flakes(int(70 * f), _dot(4, Color(1, 1, 1, 0.9)), Vector2(0.05, 1), 8.0, 18.0, 36.0, 9.0)
 			_main.angular_velocity_min = -90.0
 			_main.angular_velocity_max = 90.0
-			_mat.set_shader_parameter("tint", Color(0.9, 0.94, 1.0, 0.08 * f))
 		Kind.BLIZZARD:
 			_main = _flakes(int(420 * f), _dot(2, Color(1, 1, 1, 0.95)), Vector2(1, 0.35), 150.0, 230.0, 10.0, 2.4)
 			_from_left(_main)
-			_mat.set_shader_parameter("fog_amount", 0.32 * f)
-			_mat.set_shader_parameter("fog_color", Color(0.92, 0.95, 1.0))
-			_mat.set_shader_parameter("fog_speed", Vector2(140, 30))
-			_mat.set_shader_parameter("streaks", 0.25 * f)
-			_mat.set_shader_parameter("streak_color", Color(1, 1, 1))
-			_mat.set_shader_parameter("streak_speed", 320.0)
 		Kind.DIAMOND_DUST:
 			_main = _flakes(int(60 * f), _sparkle(), Vector2(0.2, 1), 3.0, 9.0, 10.0, 5.0)
 			var ramp := Gradient.new()
@@ -169,41 +171,133 @@ func set_weather(k: Kind, amount: float = 1.0) -> void:
 			for i in 7:
 				ramp.add_point(0.1 + i * 0.12, Color(1, 1, 1, 1.0) if i % 2 == 0 else Color(0.7, 0.9, 1, 0.2))
 			_main.color_ramp = ramp
-			_mat.set_shader_parameter("tint", Color(0.8, 0.9, 1.0, 0.1 * f))
 		Kind.SANDSTORM:
 			_main = _flakes(int(260 * f), _grain(), Vector2(1, 0.08), 70.0, 160.0, 4.0, 4.5)
 			_from_left(_main)
-			_mat.set_shader_parameter("tint", Color(0.85, 0.68, 0.42, 0.22 * f))
-			_mat.set_shader_parameter("fog_amount", 0.25 * f)
-			_mat.set_shader_parameter("fog_color", Color(0.86, 0.7, 0.45))
-			_mat.set_shader_parameter("fog_speed", Vector2(35, 4))
-			_mat.set_shader_parameter("streaks", 0.22 * f)
-			_mat.set_shader_parameter("streak_color", Color(0.9, 0.75, 0.5))
-			_mat.set_shader_parameter("streak_speed", 90.0)
+
+
+## Los valores de la capa de pantalla de un clima (los que no dice, a 0).
+func _overlay_params(k: Kind, f: float) -> Dictionary:
+	var d := {"darken": 0.0, "tint": Color(1, 1, 1, 0), "fog_amount": 0.0, "streaks": 0.0, "sun_glow": 0.0}
+	match k:
+		Kind.RAIN:
+			d["darken"] = 0.26 * f
+			d["darken_color"] = Color(0.08, 0.1, 0.2)
+		Kind.THUNDERSTORM:
+			d["darken"] = 0.38 * f
+			d["darken_color"] = Color(0.04, 0.05, 0.13)
+		Kind.GUSTY_RAIN:
+			d["darken"] = 0.3 * f
+			d["darken_color"] = Color(0.08, 0.1, 0.18)
+			d["streaks"] = 0.12 * f
+			d["streak_color"] = Color(0.8, 0.85, 0.95)
+		Kind.SNOW:
+			d["tint"] = Color(0.85, 0.92, 1.0, 0.1 * f)
+		Kind.FLUTTER:
+			d["tint"] = Color(0.9, 0.94, 1.0, 0.08 * f)
+		Kind.BLIZZARD:
+			d["fog_amount"] = 0.32 * f
+			d["fog_color"] = Color(0.92, 0.95, 1.0)
+			d["fog_speed"] = Vector2(140, 30)
+			d["streaks"] = 0.25 * f
+			d["streak_color"] = Color(1, 1, 1)
+			d["streak_speed"] = 320.0
+		Kind.DIAMOND_DUST:
+			d["tint"] = Color(0.8, 0.9, 1.0, 0.1 * f)
+		Kind.SANDSTORM:
+			d["tint"] = Color(0.85, 0.68, 0.42, 0.22 * f)
+			d["fog_amount"] = 0.25 * f
+			d["fog_color"] = Color(0.86, 0.7, 0.45)
+			d["fog_speed"] = Vector2(35, 4)
+			d["streaks"] = 0.22 * f
+			d["streak_color"] = Color(0.9, 0.75, 0.5)
+			d["streak_speed"] = 90.0
 		Kind.FOG:
 			# B2W2 (climas de tinte): blanco rosado (0x7f5f) a nivel 8 de 16.
-			_mat.set_shader_parameter("tint", Color(1.0, 0.86, 1.0, 0.18 * f))
-			_mat.set_shader_parameter("fog_amount", 0.42 * f)
-			_mat.set_shader_parameter("fog_color", Color(1.0, 0.92, 0.98))
-			_mat.set_shader_parameter("fog_speed", Vector2(8, 3))
-	for p in [_main, _extra]:
-		if p != null:
-			map.add_child(p)
-	_ambience.stream = sounds.get(kind)
-	if _ambience.stream != null:
-		if "loop" in _ambience.stream:
-			_ambience.stream.loop = true
-		_ambience.volume_db = linear_to_db(maxf(0.05, intensity))
-		_ambience.play()
-	else:
-		_ambience.stop()
-	_process(0.0)
-	weather_changed.emit(kind)
+			d["tint"] = Color(1.0, 0.86, 1.0, 0.18 * f)
+			d["fog_amount"] = 0.42 * f
+			d["fog_color"] = Color(1.0, 0.92, 0.98)
+			d["fog_speed"] = Vector2(8, 3)
+		Kind.SUNNY:
+			# WEATHER_DROUGHT de pokeemerald: la pantalla se aclara hacia un blanco cálido
+			# (BLDCNT_EFFECT_LIGHTEN), en 6 escalones, y luego late (DroughtStateRun).
+			d["sun_glow"] = 0.16 * f
+			d["sun_color"] = Color(1.0, 0.93, 0.72)
+			d["tint"] = Color(1.0, 0.82, 0.45, 0.06 * f)
+	return d
+
+
+## Pone los valores de la capa de pantalla, de golpe o con un fundido de `fade` segundos. Los
+## colores de un efecto que se apaga se quedan como estaban (para que no cambien de tono al irse).
+func _apply_overlay(d: Dictionary, fade: float) -> void:
+	if _overlay_tween != null and _overlay_tween.is_valid():
+		_overlay_tween.kill()
+	_overlay_tween = create_tween().set_parallel(true) if fade > 0.0 else null
+	for key in d:
+		var v: Variant = d[key]
+		if key == "sun_glow":
+			if _overlay_tween != null:
+				_overlay_tween.tween_property(self, "_sun_level", float(v), fade)
+			else:
+				_sun_level = float(v)
+			continue
+		if v is Vector2 or (v is float and key.ends_with("speed")):
+			_mat.set_shader_parameter(key, v)
+			continue
+		if _overlay_tween != null:
+			_overlay_tween.tween_property(_mat, "shader_parameter/" + key, v, fade)
+		else:
+			_mat.set_shader_parameter(key, v)
+	if _overlay_tween != null and d.is_empty():
+		_overlay_tween.kill()
+
+
+## Partículas del clima que se va: dejan de salir y se desvanecen (o se quitan de golpe).
+func _retire(p: CPUParticles2D, fade: float) -> void:
+	if fade <= 0.0 or not is_instance_valid(p):
+		p.queue_free()
+		return
+	p.emitting = false
+	var tw := create_tween()
+	tw.tween_property(p, "modulate:a", 0.0, fade)
+	tw.tween_callback(p.queue_free)
+
+
+## Sonido de ambiente: si cambia, el viejo baja y el nuevo sube (`fade` segundos).
+func _set_ambience(stream: AudioStream, fade: float) -> void:
+	if _ambience_tween != null and _ambience_tween.is_valid():
+		_ambience_tween.kill()
+	var target := linear_to_db(maxf(0.05, intensity))
+	if stream == _ambience.stream and _ambience.playing:
+		_ambience.volume_db = target
+		return
+	if stream != null and "loop" in stream:
+		stream.loop = true
+	if fade <= 0.0:
+		_ambience.stream = stream
+		if stream != null:
+			_ambience.volume_db = target
+			_ambience.play()
+		else:
+			_ambience.stop()
+		return
+	_ambience_tween = create_tween()
+	if _ambience.playing:
+		_ambience_tween.tween_property(_ambience, "volume_db", -50.0, fade * 0.5)
+	_ambience_tween.tween_callback(func() -> void:
+		_ambience.stream = stream
+		if stream == null:
+			_ambience.stop()
+			return
+		_ambience.volume_db = -50.0
+		_ambience.play())
+	if stream != null:
+		_ambience_tween.tween_property(_ambience, "volume_db", target, fade * 0.5)
 
 
 ## ¿Tapa el sol? (para apagar los rayos de sol del acabado del mapa)
 func blocks_sun() -> bool:
-	return kind != Kind.CLEAR and kind != Kind.DIAMOND_DUST
+	return kind != Kind.CLEAR and kind != Kind.DIAMOND_DUST and kind != Kind.SUNNY
 
 
 func _process(delta: float) -> void:
@@ -224,6 +318,8 @@ func _process(delta: float) -> void:
 			_main.global_position = center + Vector2(-half.x * 0.3, -half.y - 20)
 	if _extra != null:
 		_extra.global_position = center
+	# Sol intenso: late como DroughtStateRun (seno, ~43 fotogramas por vuelta).
+	_mat.set_shader_parameter("sun_glow", _sun_level * (1.0 + 0.22 * sin(_t * TAU / (128.0 / 3.0 / 60.0))))
 	match kind:
 		Kind.THUNDERSTORM:
 			_next_lightning -= delta
