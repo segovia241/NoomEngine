@@ -28,8 +28,17 @@ static var defs := {
 	"followers": ["nova_rpg/overworld/followers", 1, "Pokémon del equipo que te siguen por el mapa", 0, 6],
 	"camera_b2w2": ["nova_rpg/overworld/camera_b2w2", true, "Cámara del mapa como B2W2 (cerca y con perspectiva)"],
 	# Shaders (menú DEBUG > Shaders): los flags que empiezan por «shader_».
-	"shader_overworld": ["nova_rpg/shaders/overworld", true, "Mapa con acabado moderno (desenfoque de profundidad, resplandor, color)"],
-	"shader_overworld_strength": ["nova_rpg/shaders/overworld_strength", 100, "Intensidad del acabado moderno del mapa (%)", 0, 100],
+	"shader_overworld": ["nova_rpg/shaders/overworld", true, "Mapa: acabado moderno (interruptor general)"],
+	"shader_overworld_strength": ["nova_rpg/shaders/overworld_strength", 100, "Mapa: intensidad del acabado (%)", 0, 100],
+	"shader_character_shadows": ["nova_rpg/shaders/character_shadows", true, "Sombras suaves bajo los personajes y los Pokémon"],
+	"shader_clouds": ["nova_rpg/shaders/clouds", true, "Sombras de nubes que cruzan el mapa"],
+	"shader_sunrays": ["nova_rpg/shaders/sunrays", true, "Rayos de sol"],
+	"shader_water": ["nova_rpg/shaders/water", true, "Agua viva: destellos y oleaje"],
+	"shader_particles": ["nova_rpg/shaders/particles", true, "Partículas de luz flotando en el aire"],
+	"shader_depth": ["nova_rpg/shaders/depth", true, "Desenfoque de profundidad (arriba y abajo)"],
+	"shader_grading": ["nova_rpg/shaders/grading", true, "Resplandor, color y viñeta"],
+	"shader_daynight": ["nova_rpg/shaders/daynight", false, "Día y noche (de noche, luz alrededor del jugador)"],
+	"shader_daynight_hour": ["nova_rpg/shaders/daynight_hour", -1, "Hora del día y noche (-1 = el reloj)", -1, 23],
 }
 
 const PREFIX := "setting:"

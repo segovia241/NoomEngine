@@ -131,6 +131,13 @@ var _follow_last := Vector2i.ZERO
 var _follow_queue: Array = []
 
 var _visual: Sprite2D
+## Sombra suave en el suelo (flag shader_character_shadows; RpgMap.refresh_post_fx la enciende).
+static var soft_shadows := false
+## Opacidad y ancho de la sombra (respecto al ancho del sprite).
+static var soft_shadow_alpha := 0.42
+static var soft_shadow_width := 0.62
+static var _soft_shadow_texture: Texture2D
+var _soft_shadow: Sprite2D
 var _shadow_effect: Node
 
 
@@ -241,10 +248,51 @@ func sync_visual() -> void:
 	_visual.visible = not invisible and not sprite.invisible
 	_visual.z_index = RpgMap.sprite_z(sprite.priority, sprite.subpriority)
 	_visual.z_as_relative = false
+	_update_soft_shadow()
 	# Parado: alterna con el fotograma de paso (los Pokémon se mueven en el sitio, como en HGSS).
 	if idle_anim and not held_movement_active and map != null and sprite.image_value <= 2 \
 			and (map.frame_count / 16) % 2 == 1:
 		_apply_frame([3, 5, 7][sprite.image_value], sprite.h_flip)
+
+
+## Elipse difuminada bajo los pies, en el suelo (no sube con los saltos), detrás del sprite. No la
+## llevan los objetos inanimados (carteles...) ni durante la sombra de salto de Esmeralda.
+func _update_soft_shadow() -> void:
+	var want := soft_shadows and not inanimate and graphics != null and _visual.visible and not has_shadow
+	if not want:
+		if _soft_shadow != null:
+			_soft_shadow.visible = false
+		return
+	if _soft_shadow == null:
+		_soft_shadow = Sprite2D.new()
+		_soft_shadow.name = "SoftShadow"
+		_soft_shadow.texture = soft_shadow_texture()
+		_soft_shadow.z_as_relative = false
+		add_child(_soft_shadow, false, Node.INTERNAL_MODE_FRONT)
+	_soft_shadow.visible = true
+	var w := float(graphics.frame_size.x) * soft_shadow_width
+	_soft_shadow.scale = Vector2(w / 32.0, w / 32.0 * 0.36)
+	_soft_shadow.position = Vector2(8, 14)
+	_soft_shadow.modulate.a = soft_shadow_alpha
+	_soft_shadow.z_index = _visual.z_index - 1
+
+
+## Textura de la sombra suave (degradado radial negro, 32 × 32).
+static func soft_shadow_texture() -> Texture2D:
+	if _soft_shadow_texture == null:
+		var g := Gradient.new()
+		g.set_color(0, Color(0, 0, 0, 1))
+		g.set_color(1, Color(0, 0, 0, 0))
+		g.add_point(0.55, Color(0, 0, 0, 0.75))
+		var t := GradientTexture2D.new()
+		t.gradient = g
+		t.width = 32
+		t.height = 32
+		t.fill = GradientTexture2D.FILL_RADIAL
+		t.fill_from = Vector2(0.5, 0.5)
+		t.fill_to = Vector2(1.0, 0.5)
+		_soft_shadow_texture = t
+	return _soft_shadow_texture
 
 
 func _apply_frame(image: int, h_flip: bool) -> void:

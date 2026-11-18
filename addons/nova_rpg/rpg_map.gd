@@ -67,6 +67,8 @@ var followers: RpgFollowers
 var field_camera: RpgFieldCamera
 ## Shaders de pantalla del mapa (o null).
 var post_fx_layer: RpgPostFX
+## Partículas de luz del mapa (o null).
+var ambient_particles: RpgAmbientParticles
 
 ## Entrada (gMain.newKeys / heldKeys) como máscaras de botones; ver RpgInput.
 var new_keys: int = 0
@@ -121,13 +123,22 @@ func _ready() -> void:
 		followers.refresh.call_deferred()
 
 
-## Pone o quita los shaders de pantalla según `post_fx` y el flag `shader_overworld`.
+## Pone o quita el acabado moderno según `post_fx` y los flags «shader_*»: los shaders de pantalla
+## (RpgPostFX), las sombras suaves de los personajes y las partículas de luz.
 func refresh_post_fx() -> void:
 	if Engine.is_editor_hint():
 		return
 	var on := post_fx and GameFlags.is_on("shader_overworld")
+	ObjectEvent.soft_shadows = on and GameFlags.is_on("shader_character_shadows")
+	var want_particles := on and GameFlags.is_on("shader_particles")
+	if want_particles and ambient_particles == null:
+		ambient_particles = RpgAmbientParticles.new(self)
+		add_child(ambient_particles)
+	elif not want_particles and ambient_particles != null:
+		ambient_particles.queue_free()
+		ambient_particles = null
 	if on and post_fx_layer == null:
-		post_fx_layer = RpgPostFX.new(post_fx_material)
+		post_fx_layer = RpgPostFX.new(self, post_fx_material)
 		add_child(post_fx_layer)
 	elif not on and post_fx_layer != null:
 		post_fx_layer.queue_free()

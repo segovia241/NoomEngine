@@ -19,6 +19,23 @@ func _ready() -> void:
 	check(map.post_fx_layer != null and map.post_fx_layer.layer > 5 and map.post_fx_layer.layer < map.message_box.layer, "capa de posprocesado entre el mapa y los textos (%d)" % (map.post_fx_layer.layer if map.post_fx_layer else -1))
 	var shader: Shader = map.post_fx_layer.material.shader if map.post_fx_layer else null
 	check(shader != null and shader.get_mode() == Shader.MODE_CANVAS_ITEM and not shader.get_shader_uniform_list().is_empty(), "el shader del mapa compila (%d parámetros)" % (shader.get_shader_uniform_list().size() if shader else 0))
+	var m: ShaderMaterial = map.post_fx_layer.material
+	check(m.get_shader_parameter("use_clouds") == true and m.get_shader_parameter("use_daynight") == false and m.get_shader_parameter("use_sunrays") == true, "efectos del shader según sus flags (nubes, rayos; día y noche apagado)")
+	check(ObjectEvent.soft_shadows and map.player.get_children(true).any(func(c): return c.name == "SoftShadow" and c.visible), "sombras suaves bajo los personajes")
+	var sh: Sprite2D = map.player.get_children(true).filter(func(c): return c.name == "SoftShadow")[0]
+	var vis: Sprite2D = map.player.get_children(true).filter(func(c): return c.name == "Sprite")[0]
+	check(sh.z_index < vis.z_index and sh.position.y > 8, "la sombra va detrás del sprite y en el suelo")
+	check(map.ambient_particles != null and map.ambient_particles.emitting, "partículas de luz")
+	GameFlags.set_flag("shader_daynight", true)
+	GameFlags.set_value("shader_daynight_hour", 21)
+	map.refresh_post_fx()
+	check(m.get_shader_parameter("use_daynight") == true and is_equal_approx(float(m.get_shader_parameter("hour")), 21.0), "día y noche con hora fija (21)")
+	GameFlags.set_flag("shader_clouds", false)
+	GameFlags.set_flag("shader_character_shadows", false)
+	GameFlags.set_flag("shader_particles", false)
+	map.refresh_post_fx()
+	await frames(2)
+	check(m.get_shader_parameter("use_clouds") == false and not ObjectEvent.soft_shadows and map.ambient_particles == null, "cada efecto se apaga por separado")
 	GameFlags.set_value("shader_overworld_strength", 40)
 	map.refresh_post_fx()
 	check(is_equal_approx(float(map.post_fx_layer.material.get_shader_parameter("strength")), 0.4), "intensidad al 40 %")
@@ -30,6 +47,11 @@ func _ready() -> void:
 	var toggle := tab.find_child("Flag_shader_overworld", true, false) as CheckButton if tab else null
 	var flags_tab := dbg.find_child("Flags", true, false)
 	check(tab != null and toggle != null and flags_tab.find_child("Flag_shader_overworld", true, false) == null, "pestaña Shaders con sus flags (y no en Flags)")
+	var listed := 0
+	for n in GameFlags.names():
+		if String(n).begins_with("shader_") and tab.find_child("Flag_" + n, true, false) != null:
+			listed += 1
+	check(listed >= 11, "todos los flags de shaders en la pestaña (%d)" % listed)
 	# El mapa de la prueba no es la escena actual: se refresca a mano tras el cambio.
 	toggle.button_pressed = false
 	map.refresh_post_fx()
