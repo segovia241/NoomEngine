@@ -69,10 +69,22 @@ de signo, como en pokeemerald. Por ejemplo, el pueblo tiene `NORTH, route_1, 24`
   su lado. Se ve y se puede pisar: la colisión, la elevación y el comportamiento salen de las
   capas del otro mapa.
 - **Cámara:** puede enseñarlo (`RpgMap.camera_rect()`).
-- **Cruce:** cuando el jugador acaba un paso dentro del otro mapa, el juego pasa a esa escena sin
-  fundido, con el jugador en la casilla equivalente, mirando igual y con la bici o el Surf.
-- **Precarga:** el mapa conectado se carga en segundo plano.
+- **Preparación:** el mapa conectado se deja instanciado de antemano, fuera del árbol.
+- **Cruce sin cortes** (`RpgMapTravel.cross`), como pokeemerald, que cambia de mapa sin dejar de
+  andar. En cuanto el jugador pisa el otro mapa, aunque esté a mitad de paso:
+  - ese mapa entra en el árbol en el mismo sitio del mundo en que se veía;
+  - el jugador y sus seguidores pasan a él tal cual (los mismos nodos, con su paso a medias, su
+    cámara y su bici o Surf);
+  - el mapa viejo le cede sus capas ya dibujadas como conexión y sale del árbol (se libera unos
+    fotogramas después).
+
+  No hay recarga, ni fundido, ni se para el jugador, ni salta nada en pantalla: la escena del
+  mapa cambia, pero lo que se ve es lo mismo. El nuevo mapa ya no está en el origen del mundo,
+  y por eso la cámara suma su posición a sus límites.
 - **Señal:** `connection_crossed(connection)`.
+
+Los NPC del mapa que se deja desaparecen al cruzar, y los del mapa nuevo aparecen entonces: las
+capas del vecino se ven antes, pero sus NPC no.
 
 ## Música
 
@@ -146,5 +158,6 @@ godot --headless --editor --path . --script res://tools/rpg/build_town_maps.gd
 `tests/test_town_travel.tscn` juega en un proyecto nuevo y comprueba:
 - entrar al Centro por la puerta: animación, fundido, llegada al felpudo, música y cartel;
 - salir por el felpudo: la puerta se abre, el jugador sale un paso y la puerta se cierra;
-- cruzar andando a la Ruta 1 y volver;
+- cruzar andando a la Ruta 1 y volver sin cortes: el mismo jugador y los mismos seguidores, sin
+  pararse, sin saltos del jugador ni de la cámara, sin fotogramas lentos, y varias idas y vueltas;
 - que un warp de llegada que no existe no deja la pantalla en negro.

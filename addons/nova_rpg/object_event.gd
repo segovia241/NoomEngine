@@ -1219,6 +1219,14 @@ func stop_following() -> void:
 	_follow_queue.clear()
 
 
+## Al pasar a un mapa conectado (RpgMapTravel.cross): las casillas recordadas del líder se mueven
+## con el resto de coordenadas.
+func shift_follow_state(d: Vector2i) -> void:
+	_follow_last += d
+	for e in _follow_queue:
+		e[0] = (e[0] as Vector2i) + d
+
+
 func is_follower() -> bool:
 	return follow_leader != null
 

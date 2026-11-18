@@ -66,6 +66,9 @@ func on_map(path: String) -> bool:
 func _ready() -> void:
 	RpgInput.ensure_actions()
 	PlayerData.new_game()
+	# Un Pokémon que sigue al jugador (flag followers = 1): tiene que pasar con él de mapa en mapa.
+	PlayerData.current.add_to_party(PartyPokemon.create("Eevee", 10))
+	GameFlags.set_value("followers", 1)
 	GameFlags.set_flag("camera_b2w2", false)
 	RpgMapTravel.last_place_name = ""
 	var town: RpgMap = load("res://scenes/maps/map_test.tscn").instantiate()
@@ -121,23 +124,81 @@ func _ready() -> void:
 	check(RpgMusic.current() == town2.music, "vuelve la música del pueblo")
 	check(town2.name_popup != null and town2.name_popup.get_node("%Name").text == "Pueblo de Prueba", "cartel del pueblo otra vez")
 
-	# --- Conexión con la Ruta 1
-	town2.player.move_to_map_coords(33, 1)
+	# --- Conexión con la Ruta 1: sin cambio de escena brusco ni saltos
+	town2.player.move_to_map_coords(33, 2)
 	town2.player.object_event_turn(RpgConst.DIR_NORTH)
-	await phys(2)
+	await phys(4)
+	var me := town2.player
+	var fol_before: Array = town2.followers.chain() if town2.followers else []
 	log.clear()
-	ok = await hold_until(RpgInput.UP, func(): return on_map(ROUTE), 300)
-	check(ok, "andando al norte se entra en la Ruta 1")
+	var gpos: Array = []      # posición del jugador en el mundo, por fotograma
+	var cams: Array = []      # centro de la cámara
+	var screen: Array = []    # dónde se ve el jugador en pantalla
+	var worst_us := 0
+	var t_prev := Time.get_ticks_usec()
+	for i in 160:
+		var m := cur()
+		m.forced_held_keys = RpgInput.UP
+		await get_tree().physics_frame
+		_watch()
+		var now := Time.get_ticks_usec()
+		worst_us = maxi(worst_us, now - t_prev)
+		t_prev = now
+		var mm := cur()
+		if mm != null and mm.player != null and mm.camera != null:
+			gpos.append(mm.player.global_position)
+			cams.append(mm.camera.get_screen_center_position())
+			screen.append(mm.player.get_global_transform_with_canvas().origin)
+		if on_map(ROUTE) and mm.player.current_coords.y <= 26:
+			break
+	cur().forced_held_keys = 0
 	var route := cur()
-	check(route.player.current_coords == Vector2i(9, 29), "en su casilla de la ruta %s" % route.player.current_coords)
-	check(not log.has("black"), "sin fundido (el mapa de al lado ya se veía)")
-	await phys(2)
+	check(on_map(ROUTE), "andando al norte se entra en la Ruta 1")
+	check(route.player == me, "es el mismo jugador (no se vuelve a crear)")
+	var fol_after: Array = route.followers.chain() if route.followers else []
+	check(fol_after == fol_before and route.followers != null and fol_after.size() == 1, "y los mismos seguidores (%d)" % fol_after.size())
+	var f: ObjectEvent = fol_after[0] if not fol_after.is_empty() else null
+	await wait_until(func(): return route.player.is_standing_still() and (f == null or not f.is_held_movement_active()), 120)
+	await phys(20)
+	check(f != null and f.map == route and (f.current_coords - route.player.current_coords).length() <= 1.5
+		and route.objects.has(f), "el seguidor va detrás del jugador en la ruta %s / %s" % [f.current_coords if f else Vector2i.ZERO, route.player.current_coords])
+	var max_step := 0.0
+	var stalls := 0
+	for i in range(1, gpos.size()):
+		var d: float = (gpos[i] - gpos[i - 1]).length()
+		max_step = maxf(max_step, d)
+		if d < 0.01:
+			stalls += 1
+	check(max_step <= 2.01, "el jugador no salta de sitio (máx. %.1f px por fotograma)" % max_step)
+	check(stalls <= 1, "ni se para al cruzar (%d fotogramas quieto)" % stalls)
+	var cam_jump := 0.0
+	for i in range(1, cams.size()):
+		cam_jump = maxf(cam_jump, (cams[i] - cams[i - 1]).length())
+	check(cam_jump <= 2.01, "la cámara tampoco salta (máx. %.1f px)" % cam_jump)
+	var scr_jump := 0.0
+	for i in range(1, screen.size()):
+		scr_jump = maxf(scr_jump, (screen[i] - screen[i - 1]).length())
+	check(scr_jump <= 4.01, "en pantalla el jugador sigue en su sitio (máx. %.1f px)" % scr_jump)
+	check(worst_us < 100000, "sin carga brusca (fotograma más lento: %.1f ms)" % (worst_us / 1000.0))
+	check(not log.has("black"), "sin fundido")
+	check(route.player.current_coords.x == 9, "en la columna de la ruta que toca (%d)" % route.player.current_coords.x)
 	check(route.name_popup != null and route.name_popup.get_node("%Name").text == "Ruta 1", "cartel: Ruta 1")
 	check(RpgMusic.current() == route.music and route.music != null, "música de la Ruta 1")
 	check(route.connected.size() == 1, "la ruta tiene la conexión de vuelta")
-	ok = await hold_until(RpgInput.DOWN, func(): return on_map(TOWN), 300)
+	check(not is_instance_valid(town2) or town2.is_queued_for_deletion(), "el pueblo se va")
+	var ok2 := await hold_until(RpgInput.DOWN, func(): return on_map(TOWN) and cur().player.current_coords.y >= 1, 300)
 	var town3 := cur()
-	check(ok and town3.player.current_coords == Vector2i(33, 0), "y al sur se vuelve al pueblo %s" % (town3.player.current_coords if town3 else Vector2i.ZERO))
+	check(ok2 and town3.player == me and town3.player.current_coords.x == 33, "y al sur se vuelve al pueblo, andando %s" % (town3.player.current_coords if town3 else Vector2i.ZERO))
+	# Ida y vuelta varias veces: el mundo se desplaza pero todo sigue cuadrando
+	for k in 2:
+		await hold_until(RpgInput.UP, func(): return on_map(ROUTE) and cur().player.current_coords.y <= 27, 300)
+		await hold_until(RpgInput.DOWN, func(): return on_map(TOWN) and cur().player.current_coords.y >= 1, 300)
+	var t5 := cur()
+	check(t5.player.current_coords == Vector2i(33, 1) and t5.get_collision_at(33, 1) == 0 and t5.camera_rect().position.y < 0,
+		"tras varias idas y vueltas sigue bien %s" % t5.player.current_coords)
+	await phys(5)
+	var orphans := get_tree().root.get_children().filter(func(n): return n is RpgMap)
+	check(orphans.size() == 1, "solo queda un mapa en el árbol (%d)" % orphans.size())
 
 	# --- Un warp sin destino que exista no deja la pantalla en negro
 	RpgMapTravel.pending = {"kind": "warp", "warp": &"no_existe"}

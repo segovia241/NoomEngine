@@ -8,13 +8,20 @@ extends RefCounted
 ##                  pantalla y se cambia de mapa.
 ##   DoorExitTask   Task_ExitDoor: el jugador aparece en la puerta abierta, sale un paso, se cierra.
 ##   FadeWarpTask   DoWarp (felpudos con flecha, escaleras): fundido y cambio de mapa.
-## Las conexiones no tienen tarea: al pisar el mapa de al lado, RpgMap cambia de escena sin fundido.
+## Las conexiones no tienen tarea ni fundido (cross): al pisar el mapa de al lado, ese mapa (ya
+## instanciado de antemano) entra en el árbol en el mismo sitio del mundo y el jugador y sus
+## seguidores pasan a él tal cual, a mitad de paso y con su cámara; el mapa viejo le cede sus capas
+## ya dibujadas como conexión y se va. No hay recarga ni salto: como en pokeemerald, que cambia de
+## mapa sin dejar de andar.
 
 ## A dónde se llega en el próximo mapa: {"kind": "warp", "warp": id, "facing": dir} o
 ## {"kind": "connection", "coords": Vector2i, "facing": dir, "flags": flags del jugador}.
 static var pending: Dictionary = {}
 ## Nombre del último lugar cuyo cartel se enseñó (para no repetirlo al volver al mismo lugar).
 static var last_place_name := ""
+## Traspaso de un cruce en curso (lo lee el _ready del mapa nuevo): {"from": mapa viejo,
+## "carried": objetos que pasan (jugador y seguidores), "followers": RpgFollowers}.
+static var handoff: Dictionary = {}
 ## Escenas de mapa cargadas (las conexiones se precargan): ruta -> PackedScene.
 static var _scenes := {}
 static var _fade_layer: CanvasLayer
@@ -86,12 +93,70 @@ static func go_through(map: RpgMap, warp: RpgWarp) -> void:
 	map.get_tree().change_scene_to_packed(map_scene(warp.target_map))
 
 
-## Cambia al mapa de una conexión, con el jugador en `coords` (casillas del otro mapa).
-static func cross(map: RpgMap, scene_path: String, coords: Vector2i) -> void:
-	var p := map.player
-	pending = {"kind": "connection", "coords": coords, "facing": p.facing_direction, "flags": p.flags,
-		"from": map.scene_file_path}
-	map.get_tree().change_scene_to_packed(map_scene(scene_path))
+## Pasa al mapa de una conexión sin cambiar de escena de golpe. `c` es la entrada de
+## RpgMap.connected (su "offset": dónde empieza el otro mapa, en casillas de este).
+static func cross(map: RpgMap, c: Dictionary) -> void:
+	var conn: RpgMapConnection = c["connection"]
+	var off: Vector2i = c["offset"]
+	var other: RpgMap = map.take_prepared(conn.map)
+	if other == null:
+		other = map_scene(conn.map).instantiate() as RpgMap
+	# El jugador del otro mapa sobra: pasa el de ahora.
+	var own := _find_player(other)
+	var slot: Node = other
+	if own != null:
+		slot = own.get_parent()
+		slot.remove_child(own)
+		own.free()
+	var carried: Array = [map.player]
+	if map.followers != null:
+		carried.append_array(map.followers.chain())
+	for o in carried:
+		_shift(o, -off)
+		o.get_parent().remove_child(o)
+		slot.add_child(o)
+		o.map = other
+	var fol := map.followers
+	if fol != null:
+		map.remove_child(fol)
+		other.add_child(fol)
+		fol.map = other
+		map.followers = null
+	# La cámara del jugador sigue igual: el mapa viejo ya no la toca al irse.
+	map.detach_camera()
+	handoff = {"from": map, "carried": carried, "followers": fol, "path": map.scene_file_path}
+	pending = {"kind": "seamless"}
+	other.position = map.position + Vector2(off * RpgMap.TILE)
+	var tree := map.get_tree()
+	var parent := map.get_parent()
+	parent.add_child(other)   # _ready: toma el traspaso (capas del viejo, jugador, seguidores)
+	tree.current_scene = other
+	handoff = {}
+	# Fuera del árbol ya no se ve ni corre; se libera unos fotogramas después, para no sumar ese
+	# coste al fotograma del cruce.
+	parent.remove_child(map)
+	tree.create_timer(0.25).timeout.connect(map.free)
+
+
+static func _find_player(n: Node) -> PlayerAvatar:
+	for c in n.get_children():
+		if c is PlayerAvatar:
+			return c
+		var p := _find_player(c)
+		if p != null:
+			return p
+	return null
+
+
+## Mueve un objeto `d` casillas (todas sus coordenadas y su posición en píxeles).
+static func _shift(o: ObjectEvent, d: Vector2i) -> void:
+	o.current_coords += d
+	o.previous_coords += d
+	o.initial_coords += d
+	o.sprite.x += d.x * RpgMap.TILE
+	o.sprite.y += d.y * RpgMap.TILE
+	o.position = Vector2(o.sprite.x, o.sprite.y)
+	o.shift_follow_state(d)
 
 
 # --- Tareas ----------------------------------------------------------------------------------------

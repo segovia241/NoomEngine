@@ -91,6 +91,9 @@ var name_popup: RpgMapNamePopup
 ## Mapas conectados ya montados: {"connection", "rect" (casillas en este mapa), "offset",
 ## "permissions", "layers", "size"}.
 var connected: Array[Dictionary] = []
+## Mapas conectados ya instanciados (fuera del árbol), listos para cruzar sin esperar: ruta -> RpgMap.
+var _prepared: Dictionary = {}
+var _crossing := false
 var player: PlayerAvatar
 var permissions: TileMapLayer
 var graphic_layers: Array[TileMapLayer] = []
@@ -143,13 +146,18 @@ func _ready() -> void:
 		permissions.visible = show_permissions
 	_collect_objects(self)
 	_build_connections()
+	# Tras cruzar una conexión, el jugador y sus seguidores llegan ya colocados (y a mitad de paso).
+	var carried: Array = RpgMapTravel.handoff.get("carried", [])
 	for o in objects:
-		o.spawn(self)
+		if not carried.has(o):
+			o.spawn(self)
 	if player != null:
-		camera = Camera2D.new()
-		camera.name = "Camera"
-		player.add_child(camera)
-		camera.position = Vector2(8, 8)
+		camera = player.get_node_or_null("Camera") as Camera2D
+		if camera == null:
+			camera = Camera2D.new()
+			camera.name = "Camera"
+			player.add_child(camera)
+			camera.position = Vector2(8, 8)
 		camera.make_current()
 	for o in objects:
 		o.sync_visual()
@@ -159,7 +167,10 @@ func _ready() -> void:
 	_arrive()
 	if music != null:
 		RpgMusic.play(music, get_tree())
-	if player != null and party_followers:
+	var carried_followers: RpgFollowers = RpgMapTravel.handoff.get("followers")
+	if carried_followers != null:
+		followers = carried_followers
+	elif player != null and party_followers:
 		followers = RpgFollowers.new(self)
 		add_child(followers)
 		# Después de colocar al jugador (GameState.restore_player en el _ready de la escena).
@@ -592,14 +603,20 @@ func start_warp(w: RpgWarp) -> void:
 ## Monta los mapas conectados: sus capas (gráficas y de permisos) pegadas a este por su lado.
 func _build_connections() -> void:
 	connected.clear()
+	var from: RpgMap = RpgMapTravel.handoff.get("from")
 	for conn in connections:
 		if conn == null or conn.map.is_empty() or not ResourceLoader.exists(conn.map):
 			continue
-		var scene := RpgMapTravel.map_scene(conn.map)
-		var other := scene.instantiate() as RpgMap
+		# Si se viene andando de ese mapa, sus capas ya dibujadas pasan a ser la conexión.
+		var other: RpgMap = from if from != null and from.scene_file_path == conn.map else null
+		var handed := other != null
+		if other == null:
+			var scene := RpgMapTravel.map_scene(conn.map)
+			other = scene.instantiate() as RpgMap
 		if other == null:
 			continue
-		other._collect_layers()
+		if not handed:
+			other._collect_layers()
 		var size: Vector2i = other._rect.size
 		var off := Vector2i.ZERO
 		match conn.direction:
@@ -630,17 +647,46 @@ func _build_connections() -> void:
 			perm.owner = null
 			holder.add_child(perm)
 			perm.visible = false
-		other.free()
+		if not handed:
+			other.free()
 		connected.append({"connection": conn, "rect": Rect2i(off, size), "offset": off, "permissions": perm,
 			"layers": layers, "size": size})
-		RpgMapTravel.preload_map(conn.map)
+	_prepare_connected.call_deferred()
+
+
+## Deja instanciados (fuera del árbol) los mapas conectados, para cruzar sin esperas.
+func _prepare_connected() -> void:
+	for c in connected:
+		var path: String = (c["connection"] as RpgMapConnection).map
+		if not _prepared.has(path) and is_inside_tree():
+			_prepared[path] = RpgMapTravel.map_scene(path).instantiate()
+
+
+## El mapa conectado ya instanciado (y deja de ser de este), o null.
+func take_prepared(path: String) -> RpgMap:
+	var m: RpgMap = _prepared.get(path)
+	_prepared.erase(path)
+	return m
+
+
+## Suelta la cámara del jugador (que se queda con el mapa nuevo al cruzar una conexión).
+func detach_camera() -> void:
+	if field_camera != null:
+		field_camera.map = null
+	camera = null
+
+
+func _exit_tree() -> void:
+	for m in _prepared.values():
+		if is_instance_valid(m):
+			m.free()
+	_prepared.clear()
 
 
 ## Cruza al mapa conectado cuando el jugador acaba de pisarlo.
+## En cuanto el jugador pisa (o empieza a pisar) el mapa de al lado, pasa a él sin pararse.
 func _check_connection_cross() -> void:
-	if player == null or player_controls_locked or connected.is_empty():
-		return
-	if player.tile_transition_state == RpgConst.T_TILE_TRANSITION:
+	if _crossing or player == null or player_controls_locked or connected.is_empty():
 		return
 	var pos := player.current_coords
 	if is_inside(pos.x, pos.y):
@@ -648,10 +694,10 @@ func _check_connection_cross() -> void:
 	var c := connection_at(pos.x, pos.y)
 	if c.is_empty():
 		return
-	var conn: RpgMapConnection = c["connection"]
-	player_controls_locked = true
-	connection_crossed.emit(conn)
-	RpgMapTravel.cross(self, conn.map, pos - (c["offset"] as Vector2i))
+	_crossing = true
+	connection_crossed.emit(c["connection"])
+	# Al acabar el fotograma (no se puede sacar del árbol al mapa mientras da su paso).
+	RpgMapTravel.cross.call_deferred(self, c)
 
 
 ## Al cargar el mapa: si se viene de un warp o una conexión, coloca al jugador, hace la salida de

@@ -98,7 +98,8 @@ func _apply_camera(z: float, limits: bool) -> void:
 	if limits and map.permissions != null:
 		# El mapa y los conectados (RpgMap.camera_rect).
 		var r := map.camera_rect()
-		var px := Rect2i(r.position * RpgMap.TILE, r.size * RpgMap.TILE)
+		# En píxeles del mundo: el mapa puede no estar en el origen (tras cruzar una conexión).
+		var px := Rect2i(r.position * RpgMap.TILE + Vector2i(map.global_position.round()), r.size * RpgMap.TILE)
 		cam.limit_left = px.position.x
 		cam.limit_top = px.position.y
 		cam.limit_right = px.end.x
