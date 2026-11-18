@@ -49,6 +49,8 @@ const DEFAULT_LAYER_PRIORITIES: PackedInt32Array = [3, 2, 1]
 @export var camera_settings: RpgCameraSettings
 ## Shaders de pantalla del mapa (RpgPostFX; flags «shader_*» del menú DEBUG > Shaders).
 @export var post_fx: bool = true
+## Clima del mapa (RpgWeather; se puede forzar en el menú DEBUG > Clima).
+@export var weather: RpgWeather.Kind = RpgWeather.Kind.CLEAR
 ## Material propio para el acabado del mapa (vacío = overworld_modern.gdshader con sus valores).
 @export var post_fx_material: ShaderMaterial
 ## Efectos de sonido por nombre (wall_hit, ledge, bike_hop...): StringName -> AudioStream.
@@ -69,6 +71,8 @@ var field_camera: RpgFieldCamera
 var post_fx_layer: RpgPostFX
 ## Partículas de luz del mapa (o null).
 var ambient_particles: RpgAmbientParticles
+## El clima (RpgWeather) del mapa.
+var weather_node: RpgWeather
 
 ## Entrada (gMain.newKeys / heldKeys) como máscaras de botones; ver RpgInput.
 var new_keys: int = 0
@@ -115,12 +119,30 @@ func _ready() -> void:
 	for o in objects:
 		o.sync_visual()
 	refresh_field_camera()
+	refresh_weather()
 	refresh_post_fx()
 	if player != null and party_followers:
 		followers = RpgFollowers.new(self)
 		add_child(followers)
 		# Después de colocar al jugador (GameState.restore_player en el _ready de la escena).
 		followers.refresh.call_deferred()
+
+
+## Clima que toca: el forzado en DEBUG (flag weather_override) o el del mapa.
+func current_weather() -> RpgWeather.Kind:
+	var forced := GameFlags.value("weather_override")
+	return forced as RpgWeather.Kind if forced >= 0 else weather
+
+
+## Pone el clima que toca (y su intensidad, flag weather_intensity).
+func refresh_weather() -> void:
+	if Engine.is_editor_hint() or player == null:
+		return
+	if weather_node == null:
+		weather_node = RpgWeather.new(self)
+		add_child(weather_node)
+	weather_node.set_weather(current_weather(), GameFlags.value("weather_intensity") / 100.0)
+	refresh_post_fx()
 
 
 ## Pone o quita el acabado moderno según `post_fx` y los flags «shader_*»: los shaders de pantalla
@@ -130,7 +152,9 @@ func refresh_post_fx() -> void:
 		return
 	var on := post_fx and GameFlags.is_on("shader_overworld")
 	ObjectEvent.soft_shadows = on and GameFlags.is_on("shader_character_shadows")
-	var want_particles := on and GameFlags.is_on("shader_particles")
+	# Las partículas de luz no salen con lluvia, nieve, arena o niebla.
+	var clear_sky := weather_node == null or not weather_node.blocks_sun()
+	var want_particles := on and GameFlags.is_on("shader_particles") and clear_sky
 	if want_particles and ambient_particles == null:
 		ambient_particles = RpgAmbientParticles.new(self)
 		add_child(ambient_particles)

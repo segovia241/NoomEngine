@@ -53,6 +53,9 @@ func refresh() -> void:
 	material.set_shader_parameter("strength", GameFlags.value("shader_overworld_strength") / 100.0)
 	for u in TOGGLES:
 		material.set_shader_parameter(u, GameFlags.is_on(TOGGLES[u]))
+	# Con lluvia, nieve, arena o niebla no hay rayos de sol.
+	if map != null and is_instance_valid(map) and map.weather_node != null and map.weather_node.blocks_sun():
+		material.set_shader_parameter("use_sunrays", false)
 	_process(0.0)
 
 

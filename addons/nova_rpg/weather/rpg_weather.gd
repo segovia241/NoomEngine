@@ -1,0 +1,377 @@
+class_name RpgWeather
+extends Node
+## Clima del mapa, con los de Black 2 / White 2 (pokebw2 include/system/zone_weather.h y los
+## efectos de src/ov075 a ov078). RpgMap lo crea (refresh_weather) con su `weather` o el que se
+## fuerce en el menú DEBUG > Clima (flag weather_override; weather_intensity, la intensidad).
+##
+## Cada clima son partículas en el mundo (píxeles nítidos, ancladas al mapa, alrededor de la
+## cámara) y una capa de pantalla (weather_overlay.gdshader: oscuridad, tinte, niebla, vetas de
+## viento, relámpagos) por encima del mapa y por debajo de los textos:
+##   RAIN          lluvia: gotas inclinadas que salpican en el suelo                (B2W2 2)
+##   THUNDERSTORM  tormenta: más lluvia, el cielo se oscurece y caen relámpagos       (B2W2 6)
+##   GUSTY_RAIN    lluvia con ráfagas: calma y luego ráfagas de viento que la tumban  (B2W2 7)
+##   SNOW          nieve: copos que caen meciéndose                                  (B2W2 1)
+##   FLUTTER       copos grandes que revolotean                                      (B2W2 5)
+##   BLIZZARD      ventisca: copos que cruzan rápido sobre una bruma que se desplaza  (B2W2 4)
+##   DIAMOND_DUST  polvo de diamante: destellos que flotan                           (B2W2 8)
+##   SANDSTORM     tormenta de arena: granos desde la izquierda, ciclo de 320 fotogramas (B2W2 3)
+##   FOG           niebla blanco rosada que se desplaza (climas de tinte, 0x7f5f)      (B2W2 9-14)
+## Sonidos (los de pokebw2 src/ov076/weather_rain.c; tools/rpg/build_weather_sounds.py los
+## convierte a res://audio/sfx/weather/): lluvia en bucle (SEQ_SE_FLD_31), lluvia fuerte de la
+## tormenta (SEQ_SE_FLD_32), truenos con cada relámpago (SEQ_SE_FLD_33) y la ráfaga de viento
+## (SEQ_SE_FLD_99). Nieve, arena y niebla no suenan, como en B2W2 (y en pokeemerald). Se cambian
+## en `sounds` (Kind -> AudioStream en bucle), `thunder_sounds` y `gust_sound`.
+
+signal weather_changed(kind: Kind)
+signal lightning
+
+enum Kind { CLEAR, RAIN, THUNDERSTORM, GUSTY_RAIN, SNOW, FLUTTER, BLIZZARD, DIAMOND_DUST, SANDSTORM, FOG }
+
+const NAMES := {
+	Kind.CLEAR: "Despejado", Kind.RAIN: "Lluvia", Kind.THUNDERSTORM: "Tormenta eléctrica",
+	Kind.GUSTY_RAIN: "Lluvia con ráfagas", Kind.SNOW: "Nieve", Kind.FLUTTER: "Copos revoloteantes",
+	Kind.BLIZZARD: "Ventisca", Kind.DIAMOND_DUST: "Polvo de diamante", Kind.SANDSTORM: "Tormenta de arena",
+	Kind.FOG: "Niebla",
+}
+## Clima de B2W2 de cada uno (WEATHER_*).
+const B2W2 := {
+	Kind.CLEAR: "SUNNY", Kind.RAIN: "RAIN", Kind.THUNDERSTORM: "THUNDERSTORM", Kind.GUSTY_RAIN: "GUSTY_RAIN",
+	Kind.SNOW: "FLAKE", Kind.FLUTTER: "FLUTTER", Kind.BLIZZARD: "BLIZZARD", Kind.DIAMOND_DUST: "DIAMOND_DUST",
+	Kind.SANDSTORM: "SANDSTORM", Kind.FOG: "TINT",
+}
+const OVERLAY_SHADER := "res://addons/nova_rpg/weather/weather_overlay.gdshader"
+
+const SOUND_DIR := "res://audio/sfx/weather"
+
+## Sonido de ambiente por clima (Kind -> AudioStream, en bucle). Vacío: los de B2W2.
+var sounds: Dictionary = {}
+## Truenos (uno al azar con cada relámpago).
+var thunder_sounds: Array = []
+## Ráfaga de viento (lluvia con ráfagas).
+var gust_sound: AudioStream
+var _gusting := false
+
+var map: RpgMap
+var kind: Kind = Kind.CLEAR
+## 0..1
+var intensity := 1.0
+
+var _layer: CanvasLayer
+var _overlay: ColorRect
+var _mat: ShaderMaterial
+var _main: CPUParticles2D
+var _extra: CPUParticles2D
+var _ambience: AudioStreamPlayer
+var _thunder: AudioStreamPlayer
+var _gust: AudioStreamPlayer
+var _t := 0.0
+var _next_lightning := 0.0
+var _flash_tween: Tween
+
+
+func _init(m: RpgMap = null) -> void:
+	map = m
+	name = "Weather"
+
+
+func _ready() -> void:
+	if sounds.is_empty():
+		var rain := _sound("rain")
+		var heavy := _sound("rain_heavy")
+		sounds = {Kind.RAIN: rain, Kind.GUSTY_RAIN: rain, Kind.THUNDERSTORM: heavy if heavy != null else rain}
+	if thunder_sounds.is_empty():
+		thunder_sounds = [_sound("thunder"), _sound("thunder_far")].filter(func(x): return x != null)
+	if gust_sound == null:
+		gust_sound = _sound("gust")
+	_layer = CanvasLayer.new()
+	_layer.name = "WeatherLayer"
+	_layer.layer = 7   # sobre el mapa y sus shaders (5, 6), bajo los textos (10)
+	add_child(_layer)
+	_overlay = ColorRect.new()
+	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_mat = ShaderMaterial.new()
+	_mat.shader = load(OVERLAY_SHADER)
+	_overlay.material = _mat
+	_layer.add_child(_overlay)
+	_ambience = AudioStreamPlayer.new()
+	add_child(_ambience)
+	_thunder = AudioStreamPlayer.new()
+	add_child(_thunder)
+	_gust = AudioStreamPlayer.new()
+	add_child(_gust)
+
+
+static func _sound(name: String) -> AudioStream:
+	var p := SOUND_DIR.path_join(name + ".ogg")
+	return load(p) if ResourceLoader.exists(p) else null
+
+
+## Pone un clima (`amount`: intensidad 0..1).
+func set_weather(k: Kind, amount: float = 1.0) -> void:
+	if not is_node_ready():
+		await ready
+	kind = k
+	intensity = clampf(amount, 0.0, 1.0)
+	for p in [_main, _extra]:
+		if p != null:
+			p.queue_free()
+	_main = null
+	_extra = null
+	for prop in ["darken", "fog_amount", "streaks", "flash"]:
+		_mat.set_shader_parameter(prop, 0.0)
+	_mat.set_shader_parameter("tint", Color(1, 1, 1, 0))
+	var f := intensity
+	match kind:
+		Kind.RAIN:
+			_main = _rain(int(300 * f), 400.0, 0.25)
+			_extra = _splashes(int(90 * f))
+			_mat.set_shader_parameter("darken", 0.26 * f)
+			_mat.set_shader_parameter("darken_color", Color(0.08, 0.1, 0.2))
+		Kind.THUNDERSTORM:
+			_main = _rain(int(340 * f), 520.0, 0.35)
+			_extra = _splashes(int(110 * f))
+			_mat.set_shader_parameter("darken", 0.38 * f)
+			_mat.set_shader_parameter("darken_color", Color(0.04, 0.05, 0.13))
+			_next_lightning = randf_range(2.0, 5.0)
+		Kind.GUSTY_RAIN:
+			_main = _rain(int(340 * f), 440.0, 0.3)
+			_extra = _splashes(int(100 * f))
+			_mat.set_shader_parameter("darken", 0.3 * f)
+			_mat.set_shader_parameter("darken_color", Color(0.08, 0.1, 0.18))
+			_mat.set_shader_parameter("streaks", 0.12 * f)
+			_mat.set_shader_parameter("streak_color", Color(0.8, 0.85, 0.95))
+		Kind.SNOW:
+			_main = _flakes(int(130 * f), _dot(3, Color(1, 1, 1, 0.95)), Vector2(0.1, 1), 16.0, 30.0, 18.0, 6.5)
+			_mat.set_shader_parameter("tint", Color(0.85, 0.92, 1.0, 0.1 * f))
+		Kind.FLUTTER:
+			_main = _flakes(int(70 * f), _dot(4, Color(1, 1, 1, 0.9)), Vector2(0.05, 1), 8.0, 18.0, 36.0, 9.0)
+			_main.angular_velocity_min = -90.0
+			_main.angular_velocity_max = 90.0
+			_mat.set_shader_parameter("tint", Color(0.9, 0.94, 1.0, 0.08 * f))
+		Kind.BLIZZARD:
+			_main = _flakes(int(420 * f), _dot(2, Color(1, 1, 1, 0.95)), Vector2(1, 0.35), 150.0, 230.0, 10.0, 2.4)
+			_from_left(_main)
+			_mat.set_shader_parameter("fog_amount", 0.32 * f)
+			_mat.set_shader_parameter("fog_color", Color(0.92, 0.95, 1.0))
+			_mat.set_shader_parameter("fog_speed", Vector2(140, 30))
+			_mat.set_shader_parameter("streaks", 0.25 * f)
+			_mat.set_shader_parameter("streak_color", Color(1, 1, 1))
+			_mat.set_shader_parameter("streak_speed", 320.0)
+		Kind.DIAMOND_DUST:
+			_main = _flakes(int(60 * f), _sparkle(), Vector2(0.2, 1), 3.0, 9.0, 10.0, 5.0)
+			var ramp := Gradient.new()
+			ramp.set_color(0, Color(1, 1, 1, 0))
+			ramp.set_color(1, Color(0.8, 0.95, 1, 0))
+			for i in 7:
+				ramp.add_point(0.1 + i * 0.12, Color(1, 1, 1, 1.0) if i % 2 == 0 else Color(0.7, 0.9, 1, 0.2))
+			_main.color_ramp = ramp
+			_mat.set_shader_parameter("tint", Color(0.8, 0.9, 1.0, 0.1 * f))
+		Kind.SANDSTORM:
+			_main = _flakes(int(260 * f), _grain(), Vector2(1, 0.08), 70.0, 160.0, 4.0, 4.5)
+			_from_left(_main)
+			_mat.set_shader_parameter("tint", Color(0.85, 0.68, 0.42, 0.22 * f))
+			_mat.set_shader_parameter("fog_amount", 0.25 * f)
+			_mat.set_shader_parameter("fog_color", Color(0.86, 0.7, 0.45))
+			_mat.set_shader_parameter("fog_speed", Vector2(35, 4))
+			_mat.set_shader_parameter("streaks", 0.22 * f)
+			_mat.set_shader_parameter("streak_color", Color(0.9, 0.75, 0.5))
+			_mat.set_shader_parameter("streak_speed", 90.0)
+		Kind.FOG:
+			# B2W2 (climas de tinte): blanco rosado (0x7f5f) a nivel 8 de 16.
+			_mat.set_shader_parameter("tint", Color(1.0, 0.86, 1.0, 0.18 * f))
+			_mat.set_shader_parameter("fog_amount", 0.42 * f)
+			_mat.set_shader_parameter("fog_color", Color(1.0, 0.92, 0.98))
+			_mat.set_shader_parameter("fog_speed", Vector2(8, 3))
+	for p in [_main, _extra]:
+		if p != null:
+			map.add_child(p)
+	_ambience.stream = sounds.get(kind)
+	if _ambience.stream != null:
+		if "loop" in _ambience.stream:
+			_ambience.stream.loop = true
+		_ambience.volume_db = linear_to_db(maxf(0.05, intensity))
+		_ambience.play()
+	else:
+		_ambience.stop()
+	_process(0.0)
+	weather_changed.emit(kind)
+
+
+## ¿Tapa el sol? (para apagar los rayos de sol del acabado del mapa)
+func blocks_sun() -> bool:
+	return kind != Kind.CLEAR and kind != Kind.DIAMOND_DUST
+
+
+func _process(delta: float) -> void:
+	if map == null or not is_instance_valid(map) or map.camera == null:
+		return
+	_t += delta
+	var center := map.camera.get_screen_center_position()
+	var zoom := map.camera.zoom.x
+	var vs := get_viewport().get_visible_rect().size
+	_mat.set_shader_parameter("world_center", center)
+	_mat.set_shader_parameter("world_zoom", zoom)
+	_mat.set_shader_parameter("screen_size", vs)
+	var half := vs / zoom / 2.0
+	if _main != null:
+		if _main.has_meta("from_left"):
+			_main.global_position = center + Vector2(-half.x - 30, -20)
+		else:
+			_main.global_position = center + Vector2(-half.x * 0.3, -half.y - 20)
+	if _extra != null:
+		_extra.global_position = center
+	match kind:
+		Kind.THUNDERSTORM:
+			_next_lightning -= delta
+			if _next_lightning <= 0.0:
+				strike()
+				_next_lightning = randf_range(3.0, 9.0)
+		Kind.GUSTY_RAIN:
+			# Calma y ráfaga (B2W2 7): la lluvia se tumba y se acelera.
+			var gust := clampf(sin(_t * 0.9) * 1.4, 0.0, 1.0)
+			# Al empezar cada ráfaga, el viento (SEQ_SE_FLD_99).
+			if gust > 0.05 and not _gusting and gust_sound != null:
+				_gust.stream = gust_sound
+				_gust.play()
+			_gusting = gust > 0.05
+			_main.direction = Vector2(0.25 + gust * 1.1, 1.0)
+			_main.initial_velocity_min = 420.0 + gust * 220.0
+			_main.initial_velocity_max = 480.0 + gust * 260.0
+			_mat.set_shader_parameter("streaks", (0.05 + gust * 0.25) * intensity)
+		Kind.SANDSTORM:
+			# B2W2 3: la velocidad cambia con un ciclo de 320 fotogramas.
+			var cyc := 0.5 + 0.5 * sin(_t * TAU / (320.0 / 60.0))
+			_main.initial_velocity_min = 70.0 + cyc * 50.0
+			_main.initial_velocity_max = 120.0 + cyc * 80.0
+			_mat.set_shader_parameter("streak_speed", 70.0 + cyc * 50.0)
+
+
+## Un relámpago: dos destellos y, poco después, el trueno.
+func strike() -> void:
+	if _flash_tween != null and _flash_tween.is_valid():
+		_flash_tween.kill()
+	_flash_tween = create_tween()
+	var set_flash := func(v: float) -> void: _mat.set_shader_parameter("flash", v)
+	_flash_tween.tween_method(set_flash, 0.0, 0.75, 0.04)
+	_flash_tween.tween_method(set_flash, 0.75, 0.1, 0.08)
+	_flash_tween.tween_method(set_flash, 0.1, 0.85, 0.04)
+	_flash_tween.tween_method(set_flash, 0.85, 0.0, 0.35)
+	if not thunder_sounds.is_empty():
+		# El trueno llega un poco después del destello (más tarde si es lejano).
+		_thunder.stream = thunder_sounds.pick_random()
+		_flash_tween.tween_interval(randf_range(0.05, 0.6))
+		_flash_tween.tween_callback(_thunder.play)
+	lightning.emit()
+
+
+# ---------------------------------------------------------------------------
+# Partículas (en el mundo, píxeles nítidos)
+# ---------------------------------------------------------------------------
+
+func _base(amount: int, tex: Texture2D, life: float) -> CPUParticles2D:
+	var p := CPUParticles2D.new()
+	p.name = "WeatherParticles"
+	p.set_meta("weather", true)
+	p.amount = maxi(1, amount)
+	p.lifetime = life
+	p.preprocess = life
+	p.local_coords = false
+	p.texture = tex
+	p.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	p.z_as_relative = false
+	p.z_index = 3950
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.gravity = Vector2.ZERO
+	return p
+
+
+func _rain(amount: int, speed: float, slant: float) -> CPUParticles2D:
+	var p := _base(amount, _drop(), 0.7)
+	p.emission_rect_extents = Vector2(260, 6)
+	p.direction = Vector2(slant, 1)
+	p.spread = 2.0
+	p.initial_velocity_min = speed * 0.9
+	p.initial_velocity_max = speed * 1.1
+	p.particle_flag_align_y = true
+	return p
+
+
+func _splashes(amount: int) -> CPUParticles2D:
+	var p := _base(amount, _ring(), 0.3)
+	p.preprocess = 0.0
+	p.emission_rect_extents = Vector2(190, 110)
+	p.initial_velocity_min = 0.0
+	p.initial_velocity_max = 0.0
+	p.scale_amount_min = 0.7
+	p.scale_amount_max = 1.2
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(0.85, 0.92, 1, 0.8))
+	ramp.set_color(1, Color(0.85, 0.92, 1, 0))
+	p.color_ramp = ramp
+	return p
+
+
+func _flakes(amount: int, tex: Texture2D, dir: Vector2, vmin: float, vmax: float, sway: float, life: float) -> CPUParticles2D:
+	var p := _base(amount, tex, life)
+	p.emission_rect_extents = Vector2(260, 10)
+	p.direction = dir
+	p.spread = 12.0
+	p.initial_velocity_min = vmin
+	p.initial_velocity_max = vmax
+	p.tangential_accel_min = -sway
+	p.tangential_accel_max = sway
+	p.scale_amount_min = 0.7
+	p.scale_amount_max = 1.2
+	return p
+
+
+## Partículas que entran por la izquierda (ventisca, arena).
+func _from_left(p: CPUParticles2D) -> void:
+	p.set_meta("from_left", true)
+	p.emission_rect_extents = Vector2(6, 150)
+
+
+static func _img_tex(w: int, h: int, paint: Callable) -> Texture2D:
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	paint.call(img)
+	return ImageTexture.create_from_image(img)
+
+
+static func _drop() -> Texture2D:
+	# Veta de 1 × 9 px, más opaca abajo (la cabeza de la gota).
+	return _img_tex(1, 9, func(img: Image) -> void:
+		for y in 9:
+			img.set_pixel(0, y, Color(0.92, 0.96, 1.0, 0.35 + 0.075 * y)))
+
+
+static func _ring() -> Texture2D:
+	return _img_tex(5, 3, func(img: Image) -> void:
+		for x in [1, 2, 3]:
+			img.set_pixel(x, 0, Color(1, 1, 1, 0.8))
+			img.set_pixel(x, 2, Color(1, 1, 1, 0.8))
+		img.set_pixel(0, 1, Color(1, 1, 1, 0.8))
+		img.set_pixel(4, 1, Color(1, 1, 1, 0.8)))
+
+
+static func _dot(size: int, c: Color) -> Texture2D:
+	return _img_tex(size, size, func(img: Image) -> void:
+		for y in size:
+			for x in size:
+				var corner := (x == 0 or x == size - 1) and (y == 0 or y == size - 1)
+				if not corner or size <= 2:
+					img.set_pixel(x, y, c))
+
+
+static func _sparkle() -> Texture2D:
+	return _img_tex(5, 5, func(img: Image) -> void:
+		for i in 5:
+			img.set_pixel(2, i, Color(1, 1, 1, 0.9 if i == 2 else 0.6))
+			img.set_pixel(i, 2, Color(1, 1, 1, 0.9 if i == 2 else 0.6)))
+
+
+static func _grain() -> Texture2D:
+	return _img_tex(2, 1, func(img: Image) -> void:
+		img.set_pixel(0, 0, Color(0.95, 0.82, 0.55, 0.9))
+		img.set_pixel(1, 0, Color(0.85, 0.7, 0.45, 0.7)))

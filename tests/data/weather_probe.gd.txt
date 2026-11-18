@@ -1,0 +1,81 @@
+extends Node
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+func particles(map: RpgMap) -> Array:
+	return map.get_children().filter(func(c): return c is CPUParticles2D and c.has_meta("weather") and not c.is_queued_for_deletion())
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	PlayerData.new_game()
+	var map: RpgMap = load("res://scenes/maps/map_test.tscn").instantiate()
+	add_child(map)
+	await frames(3)
+	var w := map.weather_node
+	check(w != null and w.kind == RpgWeather.Kind.CLEAR and particles(map).is_empty(), "despejado por defecto: sin partículas")
+	check(RpgWeather.NAMES.size() == 10, "10 climas (los de B2W2)")
+	# Cada clima
+	var bad := []
+	for k in RpgWeather.NAMES:
+		GameFlags.set_value("weather_override", k)
+		map.refresh_weather()
+		await frames(2)
+		var ps := particles(map)
+		var m: ShaderMaterial = w._overlay.material
+		var any_overlay: bool = float(m.get_shader_parameter("darken")) > 0 or float(m.get_shader_parameter("fog_amount")) > 0 or (m.get_shader_parameter("tint") as Color).a > 0
+		var ok: bool = w.kind == k and (k == RpgWeather.Kind.CLEAR or ps.size() >= 1 or k == RpgWeather.Kind.FOG) and (k == RpgWeather.Kind.CLEAR or any_overlay)
+		if not ok:
+			bad.append(RpgWeather.NAMES[k])
+	check(bad.is_empty(), "cada clima con sus partículas y su capa %s" % [bad])
+	# Lluvia: sin sol ni partículas de luz
+	GameFlags.set_value("weather_override", RpgWeather.Kind.RAIN)
+	map.refresh_weather()
+	await frames(2)
+	check(map.post_fx_layer == null or map.post_fx_layer.material.get_shader_parameter("use_sunrays") == false, "con lluvia no hay rayos de sol")
+	check(map.ambient_particles == null, "ni partículas de luz")
+	check(w._ambience.stream != null and w._ambience.stream.resource_path.ends_with("rain.ogg") and w._ambience.stream.loop, "suena la lluvia de B2W2 en bucle (SEQ_SE_FLD_31)")
+	var rain_amount: int = particles(map)[0].amount
+	GameFlags.set_value("weather_intensity", 30)
+	map.refresh_weather()
+	await frames(2)
+	check(particles(map)[0].amount < rain_amount, "la intensidad cambia la cantidad (%d -> %d)" % [rain_amount, particles(map)[0].amount])
+	GameFlags.set_value("weather_intensity", 100)
+	# Tormenta: relámpagos
+	GameFlags.set_value("weather_override", RpgWeather.Kind.THUNDERSTORM)
+	map.refresh_weather()
+	check(w._ambience.stream != null and w._ambience.stream.resource_path.ends_with("rain_heavy.ogg") and w.thunder_sounds.size() == 2, "tormenta: lluvia fuerte y truenos")
+	var flashed := [false]
+	w.lightning.connect(func(): flashed[0] = true)
+	w.strike()
+	await get_tree().create_timer(0.06).timeout
+	check(flashed[0] and float(w._overlay.material.get_shader_parameter("flash")) > 0.2, "relámpago: destello")
+	# El del mapa
+	GameFlags.set_value("weather_override", -1)
+	map.weather = RpgWeather.Kind.SNOW
+	map.refresh_weather()
+	await frames(2)
+	check(w.kind == RpgWeather.Kind.SNOW and map.current_weather() == RpgWeather.Kind.SNOW, "sin forzar: el clima del mapa (nieve)")
+	check(w._ambience.stream == null, "la nieve no suena (como en B2W2)")
+	map.weather = RpgWeather.Kind.CLEAR
+	map.refresh_weather()
+	await frames(2)
+	check(map.ambient_particles != null, "despejado: vuelven las partículas de luz")
+	# Menú DEBUG > Clima
+	var dbg: Node = load("res://scenes/ui/debug/debug_menu.tscn").instantiate()
+	map.add_child(dbg)
+	await frames(2)
+	var tab := dbg.find_child("Clima", true, false)
+	var sand := tab.find_child("Weather_%d" % RpgWeather.Kind.SANDSTORM, true, false) as Button if tab else null
+	check(tab != null and sand != null and tab.find_child("Weathers", true, false).get_child_count() == 10 and dbg.find_child("Flags", true, false).find_child("Flag_weather_override", true, false) == null, "pestaña Clima: un botón por clima (y no en Flags)")
+	dbg._set_weather(RpgWeather.Kind.SANDSTORM)
+	map.refresh_weather()
+	check(GameFlags.value("weather_override") == RpgWeather.Kind.SANDSTORM and w.kind == RpgWeather.Kind.SANDSTORM, "el botón fuerza el clima")
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL %s" % [fails])
+	get_tree().quit(0 if fails.is_empty() else 1)

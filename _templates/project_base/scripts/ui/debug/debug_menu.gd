@@ -67,6 +67,7 @@ func _ready() -> void:
 	tabs.add_child(_build_game_tab())
 	tabs.add_child(_build_flags_tab())
 	tabs.add_child(_build_shaders_tab())
+	tabs.add_child(_build_weather_tab())
 	_status = Label.new()
 	_status.add_theme_font_size_override("font_size", 11)
 	_status.add_theme_color_override("font_color", Color(0.6, 0.9, 0.6))
@@ -492,7 +493,7 @@ var _flag_box: VBoxContainer
 
 
 func _fill_flags() -> void:
-	_fill_flag_list(_flag_box, func(n: String) -> bool: return not n.begins_with("shader_"))
+	_fill_flag_list(_flag_box, func(n: String) -> bool: return not n.begins_with("shader_") and not n.begins_with("weather_"))
 
 
 # --- Shaders ----------------------------------------------------------------
@@ -518,6 +519,86 @@ func _build_shaders_tab() -> Control:
 	scroll.add_child(_shader_box)
 	_fill_flag_list(_shader_box, func(n: String) -> bool: return n.begins_with("shader_"))
 	return tab
+
+
+# --- Clima -------------------------------------------------------------------
+
+var _weather_buttons := {}
+var _weather_info: Label
+
+
+## Climas de Black 2 / White 2 (RpgWeather): uno forzado o el del mapa, y su intensidad.
+func _build_weather_tab() -> Control:
+	var tab := VBoxContainer.new()
+	tab.name = "Clima"
+	var info := Label.new()
+	info.text = "Climas de Black 2 / White 2. Se ven al momento en el mapa y se guardan con la partida."
+	info.add_theme_font_size_override("font_size", 11)
+	info.modulate = Color(1, 1, 1, 0.7)
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tab.add_child(info)
+	var grid := GridContainer.new()
+	grid.name = "Weathers"
+	grid.columns = 2
+	tab.add_child(grid)
+	for k in RpgWeather.NAMES:
+		var b := Button.new()
+		b.name = "Weather_%d" % k
+		b.text = RpgWeather.NAMES[k]
+		b.toggle_mode = true
+		b.add_theme_font_size_override("font_size", 11)
+		b.tooltip_text = "B2W2: WEATHER_%s" % RpgWeather.B2W2[k]
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.pressed.connect(func() -> void: _set_weather(k))
+		grid.add_child(b)
+		_weather_buttons[k] = b
+	var row := HBoxContainer.new()
+	tab.add_child(row)
+	_button(row, "Usar el del mapa", func() -> void: _set_weather(-1))
+	var lab := Label.new()
+	lab.text = "Intensidad (%)"
+	lab.add_theme_font_size_override("font_size", 11)
+	row.add_child(lab)
+	var spin := SpinBox.new()
+	spin.name = "Intensity"
+	spin.min_value = 0
+	spin.max_value = 100
+	spin.step = 10
+	spin.value = GameFlags.value("weather_intensity")
+	spin.value_changed.connect(func(v: float) -> void:
+		GameFlags.set_value("weather_intensity", int(v))
+		_refresh_map_weather())
+	row.add_child(spin)
+	_weather_info = Label.new()
+	_weather_info.add_theme_font_size_override("font_size", 11)
+	tab.add_child(_weather_info)
+	_mark_weather()
+	return tab
+
+
+func _set_weather(k: int) -> void:
+	GameFlags.set_value("weather_override", k)
+	_refresh_map_weather()
+	_mark_weather()
+	_say("Clima: %s" % (RpgWeather.NAMES[k] if k >= 0 else "el del mapa"))
+
+
+func _mark_weather() -> void:
+	var forced := GameFlags.value("weather_override")
+	var scene := get_tree().current_scene if is_inside_tree() else null
+	var current: int = forced
+	if forced < 0 and scene is RpgMap:
+		current = (scene as RpgMap).weather
+	for k in _weather_buttons:
+		_weather_buttons[k].button_pressed = k == current
+	if _weather_info != null:
+		_weather_info.text = ("Forzado: %s" % RpgWeather.NAMES[forced]) if forced >= 0 else "El del mapa%s" % ((": " + RpgWeather.NAMES[current]) if current >= 0 else "")
+
+
+func _refresh_map_weather() -> void:
+	var scene := get_tree().current_scene
+	if scene != null and scene.has_method("refresh_weather"):
+		scene.refresh_weather()
 
 
 ## El mapa de debajo vuelve a mirar los flags de shaders.
