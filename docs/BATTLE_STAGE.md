@@ -99,8 +99,13 @@ tienen hoja en `graphics/pokemon/animated/<id>/`: `front.png`, `back.png`, `fron
   `gigantamax` a `…gmax`.
 
 **Cómo se animan** (como `sprite_animator.gd` de PokemonGodotPersonal):
-- La hoja son fotogramas de **160×160**, en fila o en cuadrícula: `hframes = ancho / 160` y
-  `vframes = alto / 160`.
+- La hoja son fotogramas de **160×160** leídos de izquierda a derecha y de arriba abajo:
+  `hframes = ancho / 160` y `vframes = alto / 160`.
+  - **Varias filas:** una textura de Godot no puede pasar de 16384 px, así que las animaciones
+    largas van en varias filas. El importador de Nova reparte solo las tiras más largas.
+  - **El tamaño se puede cambiar:** el 160 es la propiedad del proyecto
+    `nova_battle/sprites/animated_frame_size` (`SpeciesSprites.frame_size()`).
+  - **Si no se puede dividir así** (por ejemplo, 64×64): un solo fotograma.
 - Cada fotograma dura **0,12 s** (`SpeciesSprites.frame_time`) y la animación va en bucle.
 - **Además, en Nova**, `SpeciesSprites.sheet_info` mira la imagen una vez por hoja:
   - qué fotogramas tienen algo, porque la última fila de una cuadrícula puede venir a medias

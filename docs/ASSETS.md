@@ -62,7 +62,7 @@ Opciones:
 | Tipo | Requisitos | Dónde queda en el proyecto |
 |---|---|---|
 | Combate fijo (frente / espalda) | PNG **cuadrado** (Essentials: 192×192; vale cualquier tamaño cuadrado), fondo transparente, el Pokémon con los pies abajo en el centro | `graphics/pokemon/front/<id>.png`, `back/<id>.png` |
-| Combate animado (frente / espalda) | PNG con **fotogramas cuadrados**: en fila (alto = lado; ancho = n × alto) o en cuadrícula de 160×160 (PokemonGodotPersonal). Los fotogramas vacíos del final se ignoran; va a 0,12 s por fotograma | `graphics/pokemon/animated/<id>/front.png`, `back.png` |
+| Combate animado (frente / espalda) | PNG con fotogramas de **160×160** leídos de izquierda a derecha y de arriba abajo: ancho y alto, múltiplos de 160. Las animaciones largas van en varias filas porque Godot no admite texturas de más de 16384 px; una tira más larga se reparte sola al importarla. Los fotogramas vacíos del final se ignoran; va a 0,12 s por fotograma. El 160 es la propiedad del proyecto `nova_battle/sprites/animated_frame_size` | `graphics/pokemon/animated/<id>/front.png`, `back.png` |
 | Mapa (Pokémon que te sigue) | Fotogramas cuadrados de 32×32 o 64×64, en uno de estos formatos; se convierte solo al de Nova (ver debajo) | `graphics/pokemon/overworld/<id>/ow.png` |
 | Icono de menú | **2 fotogramas cuadrados** en fila (Essentials: 128×64) o en columna (PokemonGodotPersonal: 32×64); con uno solo, no se anima | `graphics/pokemon/icons/<id>.png` |
 | Grito | **.ogg** (recomendado), .wav o .mp3. «_faint» en el nombre: el grito al debilitarse | `audio/cries/<id>.ogg` |

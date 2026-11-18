@@ -144,6 +144,8 @@ texture={
 
 [nova_battle]
 
+sprites/animated_frame_size=160
+
 camera/enabled=true
 
 [internationalization]

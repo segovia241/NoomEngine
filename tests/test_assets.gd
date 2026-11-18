@@ -44,7 +44,7 @@ func _ready() -> void:
 		ess.path_join("Graphics/Pokemon/Front/BULBASAUR.png"),
 		ess.path_join("Graphics/Pokemon/Back shiny/CHARIZARD.png"),
 		ess.path_join("Graphics/Pokemon/Front/CHARIZARD_1.png"),
-		ess.path_join("Graphics/Pokemon/Icons/BULBASAUR.png"),
+		ess.path_join("Graphics/Pokemon/Icons/CHIKORITA.png"),
 		ess.path_join("Graphics/Characters/Followers/BULBASAUR.png"),
 		ess.path_join("Graphics/Items/POTION.png"),
 		ess.path_join("Audio/SE/Cries/BULBASAUR.ogg"),
@@ -56,7 +56,7 @@ func _ready() -> void:
 	check(r.get("kind") == NovaAssetImporter.Kind.FRONT and r.get("status") == NovaAssetImporter.Status.OK, "Front/BULBASAUR.png: sprite de frente")
 	check(not row_for(rows, "graphics/pokemon/back/charizard_shiny.png").is_empty(), "Back shiny/CHARIZARD.png: espalda variocolor")
 	check(not row_for(rows, "graphics/pokemon/front/charizardmegax.png").is_empty(), "CHARIZARD_1.png: Mega-Charizard X (tabla de formas de Essentials)")
-	check(row_for(rows, "graphics/pokemon/icons/bulbasaur.png").get("status") == NovaAssetImporter.Status.OK, "Icons/BULBASAUR.png: icono (128×64)")
+	check(row_for(rows, "graphics/pokemon/icons/chikorita.png").get("status") == NovaAssetImporter.Status.OK, "Icons/CHIKORITA.png: icono (128×64)")
 	check(row_for(rows, "graphics/pokemon/overworld/bulbasaur/ow.png").get("convert") == "ow4x4", "Followers/BULBASAUR.png: mapa en 4×4, se convierte")
 	check(not row_for(rows, "graphics/items/potion.png").is_empty(), "Items/POTION.png: icono de la Poción")
 	check(not row_for(rows, "audio/cries/bulbasaur.ogg").is_empty(), "Cries/BULBASAUR.ogg: grito")
@@ -82,6 +82,35 @@ func _ready() -> void:
 	# Errores claros.
 	var bad := NovaAssetImporter.new(proj).plan(PackedStringArray([ess.path_join("Graphics/Pokemon/Front/000.png"), ess.path_join("Graphics/Titles/title.png")]))
 	check(bad.size() <= 1 and (bad.is_empty() or bad[0]["status"] == NovaAssetImporter.Status.ERROR or bad[0]["status"] == NovaAssetImporter.Status.WARN), "000.png se ignora; una imagen cualquiera no se importa sin decir qué es")
+	# Animación más larga que el límite de Godot (16384 px): se reparte en filas, en el mismo orden.
+	var strip := Image.create(160 * 125, 160, false, Image.FORMAT_RGBA8)
+	for i in 125:
+		strip.fill_rect(Rect2i(i * 160 + 40, 40, 80, 80), Color8(i, 255 - i, 128, 255))
+	var strip_path := base.path_join("PIDGEY_anim.png")
+	strip.save_png(strip_path)
+	var wide := NovaAssetImporter.new(proj)
+	wide.force_kind = NovaAssetImporter.Kind.ANIM_FRONT
+	var wrows := wide.plan(PackedStringArray([strip_path]))
+	check(wrows.size() == 1 and String(wrows[0]["convert"]) == "grid:160", "tira de 20000 px: se reparte (%s)" % [wrows[0]["info"] if wrows.size() > 0 else []])
+	wide.apply(wrows)
+	var grid := Image.load_from_file(proj.path_join("graphics/pokemon/animated/pidgey/front.png"))
+	var ordered := grid != null and grid.get_width() <= 16384 and grid.get_width() % 160 == 0 and grid.get_height() == 320
+	if ordered:
+		var cols := grid.get_width() / 160
+		for i in [0, cols - 1, cols, 124]:
+			var c := grid.get_pixel((i % cols) * 160 + 80, (i / cols) * 160 + 80)
+			ordered = ordered and c.r8 == i
+	check(ordered, "cuadrícula de %s, fotogramas en orden (izquierda a derecha, arriba abajo)" % [grid.get_size() if grid else null])
+	check(NovaAssetImporter.new(proj).frame_size == 160, "tamaño de fotograma del proyecto: 160")
+	var cfg := FileAccess.get_file_as_string(proj.path_join("project.godot")).replace("sprites/animated_frame_size=160", "sprites/animated_frame_size=96")
+	var fw := FileAccess.open(proj.path_join("project.godot"), FileAccess.WRITE)
+	fw.store_string(cfg)
+	fw.close()
+	check(NovaAssetImporter.new(proj).frame_size == 96, "si el proyecto dice otro tamaño, se usa (96)")
+	cfg = cfg.replace("sprites/animated_frame_size=96", "sprites/animated_frame_size=160")
+	fw = FileAccess.open(proj.path_join("project.godot"), FileAccess.WRITE)
+	fw.store_string(cfg)
+	fw.close()
 	# 5. La pestaña «Recursos»
 	NovaProject.path_project = proj
 	var tab: AssetImportTool = load("res://main/Tool/assets/AssetTool.tscn").instantiate()
@@ -98,9 +127,13 @@ func _ready() -> void:
 func _ready() -> void:
 	var ok := []
 	ok.append(BattleStageView.species_texture("Charizard", true, true) != null and BattleStageView.species_texture("Charizard", true, true).resource_path.ends_with("charizard_shiny.png"))
-	ok.append(SpeciesSprites.icon("Bulbasaur") != null)
+	ok.append(SpeciesSprites.icon("Chikorita") != null)
 	ok.append(GameItem.get_item(&"potion").get_icon() != null)
 	ok.append(BattleStageView.species_cry("Bulbasaur") != null)
+	ok.append(SpeciesSprites.frame_size() == 160)
+	var pid: Texture2D = load("res://graphics/pokemon/animated/pidgey/front.png")
+	var inf := SpeciesSprites.sheet_info(pid)
+	ok.append(int(inf.get("frames", 0)) == 125 and inf.get("size") == Vector2i(160, 160))
 	ok.append(OverworldSprites.graphics("Bulbasaur") != null and OverworldSprites.graphics("Bulbasaur").frame_size.x == 32 or OverworldSprites.graphics("Bulbasaur").frame_size.x == 64)
 	print("PROBE ", "OK" if not ok.has(false) else "FAIL %s" % [ok])
 	get_tree().quit()

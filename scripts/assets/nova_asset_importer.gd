@@ -33,7 +33,7 @@ const KIND_NAMES := {
 const REQUIREMENTS := {
 	Kind.FRONT: "PNG cuadrado (Essentials: 192×192; cualquier tamaño cuadrado vale). El Pokémon con los pies abajo en el centro. Fondo transparente.",
 	Kind.BACK: "Igual que el de frente, visto de espaldas.",
-	Kind.ANIM_FRONT: "PNG con fotogramas cuadrados: en fila (alto = lado del fotograma, ancho = n × alto) o en cuadrícula de 160×160 (como PokemonGodotPersonal). Fotogramas vacíos al final se ignoran. A 0,12 s por fotograma.",
+	Kind.ANIM_FRONT: "PNG con fotogramas de 160×160 (el tamaño del proyecto: nova_battle/sprites/animated_frame_size), leídos de izquierda a derecha y de arriba abajo; ancho y alto, múltiplos de 160. Las animaciones largas van en varias filas porque Godot no admite texturas de más de 16384 px: una tira más larga se reparte sola. Los fotogramas vacíos del final se ignoran. A 0,12 s por fotograma.",
 	Kind.ANIM_BACK: "Igual que el animado de frente, visto de espaldas.",
 	Kind.OVERWORLD: "PNG con fotogramas cuadrados (32×32 o 64×64). Formatos: fila de 6 (abajo ×2, arriba ×2, izquierda ×2; Nova y PokemonGodotPersonal), fila de 8 (arriba, abajo, izquierda, derecha ×2; pokebw2) o cuadrícula 4×4 de Essentials (filas abajo, izquierda, derecha, arriba). Se convierte solo al de Nova.",
 	Kind.ICON: "PNG de 2 fotogramas cuadrados en fila (Essentials: 128×64) o en columna (PokemonGodotPersonal: 32×64); con uno solo, no se anima.",
@@ -58,6 +58,10 @@ const NOISE := ["front", "back", "anim", "animated", "shiny", "female", "male", 
 
 ## Ruta absoluta del proyecto.
 var project := ""
+## Lado de los fotogramas de las hojas animadas (el del proyecto: nova_battle/sprites/animated_frame_size).
+var frame_size := 160
+## Lado máximo de una textura en Godot.
+const MAX_TEXTURE_SIZE := 16384
 ## No tocar lo que ya existe (false: se sobrescribe).
 var only_missing := true
 ## Tipo de todos los archivos (AUTO = detectarlo).
@@ -82,6 +86,7 @@ var _items: Dictionary = {}
 
 func _init(project_path: String = "") -> void:
 	project = project_path
+	frame_size = project_frame_size(project_path)
 	_load_catalog()
 	_load_items()
 
@@ -129,6 +134,16 @@ func _load_items() -> void:
 		for f in DirAccess.get_files_at(dir):
 			if f.ends_with(".tres"):
 				_items[f.get_basename()] = true
+
+
+## Lado de los fotogramas animados de un proyecto (su project.godot; 160 si no lo dice).
+static func project_frame_size(project_path: String) -> int:
+	var cfg := project_path.path_join("project.godot")
+	if FileAccess.file_exists(cfg):
+		var m := RegEx.create_from_string("(?m)^sprites/animated_frame_size\\s*=\\s*(\\d+)").search(FileAccess.get_file_as_string(cfg))
+		if m != null:
+			return maxi(1, int(m.get_string(1)))
+	return 160
 
 
 static func catalog() -> Dictionary:
@@ -452,7 +467,7 @@ func _finish(row: Dictionary) -> Dictionary:
 			kind = Kind.ICON
 		elif (w == 6 * h or w == 8 * h) and h <= 64:
 			kind = Kind.OVERWORLD
-		elif w % h == 0 or (w % 160 == 0 and h % 160 == 0):
+		elif _frames(w, h) > 1:
 			kind = Kind.ANIM_FRONT
 		else:
 			return _error(row, "no se sabe qué es (%d×%d): elige el tipo" % [w, h])
@@ -463,7 +478,7 @@ func _finish(row: Dictionary) -> Dictionary:
 			row["info"].append("tiene %d fotogramas: animado" % _frames(w, h))
 		else:
 			return _error(row, "un sprite de combate tiene que ser cuadrado (%d×%d)" % [w, h])
-	if kind in [Kind.ANIM_FRONT, Kind.ANIM_BACK] and w == h and w != 160:
+	if kind in [Kind.ANIM_FRONT, Kind.ANIM_BACK] and w == h and w != frame_size:
 		kind = Kind.FRONT if kind == Kind.ANIM_FRONT else Kind.BACK
 		row["info"].append("un solo fotograma: sprite fijo")
 	row["kind"] = kind
@@ -474,7 +489,12 @@ func _finish(row: Dictionary) -> Dictionary:
 			row["dest"] = "graphics/pokemon/%s/%s%s.png" % ["front" if kind == Kind.FRONT else "back", id, suf]
 		Kind.ANIM_FRONT, Kind.ANIM_BACK:
 			if _frames(w, h) < 1:
-				return _error(row, "los fotogramas tienen que ser cuadrados (%d×%d)" % [w, h])
+				return _error(row, "no se divide en fotogramas de %d×%d (%d×%d): ancho y alto tienen que ser múltiplos de %d" % [frame_size, frame_size, w, h, frame_size])
+			if w > MAX_TEXTURE_SIZE or h > MAX_TEXTURE_SIZE:
+				row["convert"] = "grid:%d" % frame_size
+				var n := _frames(w, h)
+				var cols := MAX_TEXTURE_SIZE / frame_size
+				row["info"].append("pasa de %d px (Godot no lo admite): %d fotogramas en %d filas de %d" % [MAX_TEXTURE_SIZE, n, ceili(float(n) / cols), cols])
 			var side := "front" if kind == Kind.ANIM_FRONT else "back"
 			row["dest"] = "graphics/pokemon/animated/%s/%s%s.png" % [id, side, suf]
 		Kind.OVERWORLD:
@@ -501,10 +521,11 @@ func _finish(row: Dictionary) -> Dictionary:
 	return _check_dest(row)
 
 
-static func _frames(w: int, h: int) -> int:
-	if w % 160 == 0 and h % 160 == 0 and (w > 160 or h > 160):
-		return (w / 160) * (h / 160)
-	return w / h if h > 0 and w % h == 0 else 0
+## Fotogramas de una hoja de w × h con fotogramas de `frame_size` (0 si no se divide así).
+func _frames(w: int, h: int) -> int:
+	if w % frame_size == 0 and h % frame_size == 0:
+		return (w / frame_size) * (h / frame_size)
+	return 0
 
 
 func _check_dest(row: Dictionary) -> Dictionary:
@@ -575,8 +596,24 @@ func apply(rows: Array) -> Dictionary:
 	return {"written": written, "failed": failed}
 
 
+## Reparte los fotogramas de una hoja (leídos de izquierda a derecha y de arriba abajo) en una
+## cuadrícula que no pase de `max_size` px de ancho, en el mismo orden.
+static func reflow(img: Image, fs: int, max_size: int = MAX_TEXTURE_SIZE) -> Image:
+	var in_cols := img.get_width() / fs
+	var n := in_cols * (img.get_height() / fs)
+	var cols := mini(n, maxi(1, max_size / fs))
+	var rows := ceili(float(n) / cols)
+	var out := Image.create(cols * fs, rows * fs, false, Image.FORMAT_RGBA8)
+	for i in n:
+		var src := Rect2i((i % in_cols) * fs, (i / in_cols) * fs, fs, fs)
+		out.blit_rect(img, src, Vector2i((i % cols) * fs, (i / cols) * fs))
+	return out
+
+
 ## Pasa los formatos de mapa e icono al de Nova.
 static func _convert(img: Image, how: String) -> Image:
+	if how.begins_with("grid:"):
+		return reflow(img, int(how.get_slice(":", 1)), MAX_TEXTURE_SIZE)
 	match how:
 		"ow8", "ow4x4", "ow6":
 			var frames: Array = []

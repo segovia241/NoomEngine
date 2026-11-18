@@ -4,15 +4,22 @@ extends RefCounted
 ## front_shiny.png..., importados con tools/rpg/import_animated_sprites.py) y, si no hay, los
 ## estáticos de Essentials (res://graphics/pokemon/front|back/<id>.png).
 ##
-## Una hoja animada son fotogramas de 160×160 en fila o en cuadrícula, como los anima
-## sprite_animator.gd de PokemonGodotPersonal: hframes = ancho / 160, vframes = alto / 160, a
-## 0,12 s por fotograma. Aquí además se mira con la imagen qué fotogramas tienen algo (la última
+## Una hoja animada son fotogramas cuadrados de `frame_size()` px (por defecto 160; propiedad del
+## proyecto nova_battle/sprites/animated_frame_size) leídos de izquierda a derecha y de arriba
+## abajo, como los anima sprite_animator.gd de PokemonGodotPersonal: hframes = ancho / 160,
+## vframes = alto / 160, a 0,12 s por fotograma. Las animaciones largas van en varias filas porque
+## una textura de Godot no puede pasar de 16384 px de ancho ni de alto (el importador de Nova las
+## reparte solo). Una imagen que no se puede dividir así (p. ej. 64×64) es un solo fotograma. Aquí además se mira con la imagen qué fotogramas tienen algo (la última
 ## fila de una cuadrícula puede venir a medias) y dónde está el Pokémon dentro del fotograma
 ## (unión de los píxeles usados de todos): sus pies van al suelo y se puede recortar el hueco.
 ## Los animados son de píxel ×1 (estilo DS) y los de Essentials ×2: `animated_scale` los iguala.
 
 const ANIMATED_DIR := "res://graphics/pokemon/animated"
-const FRAME := 160
+## Lado de cada fotograma de las hojas animadas si el proyecto no dice otro.
+const DEFAULT_FRAME_SIZE := 160
+const FRAME_SIZE_SETTING := "nova_battle/sprites/animated_frame_size"
+## Lado máximo de una textura en Godot: las hojas más largas van en cuadrícula.
+const MAX_TEXTURE_SIZE := 16384
 
 ## Escala de los animados para que midan como los de Essentials (192 px = 96 de la DS ×2).
 static var animated_scale := 2.0
@@ -22,6 +29,11 @@ static var frame_time := 0.12
 static var use_animated := true
 
 static var _info := {}
+
+
+## Lado de cada fotograma de las hojas animadas (propiedad del proyecto; por defecto 160).
+static func frame_size() -> int:
+	return maxi(1, int(ProjectSettings.get_setting(FRAME_SIZE_SETTING, DEFAULT_FRAME_SIZE)))
 
 
 ## Hoja animada de una especie (o "" si no hay). Prueba hembra, variocolor y la especie base.
@@ -94,9 +106,15 @@ static func sheet_info(tex: Texture2D) -> Dictionary:
 	var info := {"hframes": 1, "vframes": 1, "frames": 1, "size": Vector2i(w, h), "used": Rect2i(0, 0, w, h),
 		"scale": 1.0, "animated": false}
 	if is_animated(tex):
-		var fs := FRAME if w % FRAME == 0 and h % FRAME == 0 else h
-		var hf := maxi(1, w / fs)
-		var vf := maxi(1, h / fs)
+		# Fotogramas de frame_size() de izquierda a derecha y de arriba abajo; una imagen que no se
+		# puede dividir así es un solo fotograma.
+		var fs := frame_size()
+		var hf := w / fs
+		var vf := h / fs
+		if w % fs != 0 or h % fs != 0 or hf < 1 or vf < 1:
+			fs = mini(w, h)
+			hf = 1
+			vf = 1
 		info["hframes"] = hf
 		info["vframes"] = vf
 		info["size"] = Vector2i(fs, fs)
