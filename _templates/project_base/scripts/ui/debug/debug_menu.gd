@@ -66,6 +66,7 @@ func _ready() -> void:
 	tabs.add_child(_build_pokemon_tab())
 	tabs.add_child(_build_game_tab())
 	tabs.add_child(_build_flags_tab())
+	tabs.add_child(_build_shaders_tab())
 	_status = Label.new()
 	_status.add_theme_font_size_override("font_size", 11)
 	_status.add_theme_color_override("font_color", Color(0.6, 0.9, 0.6))
@@ -491,9 +492,47 @@ var _flag_box: VBoxContainer
 
 
 func _fill_flags() -> void:
-	for c in _flag_box.get_children():
+	_fill_flag_list(_flag_box, func(n: String) -> bool: return not n.begins_with("shader_"))
+
+
+# --- Shaders ----------------------------------------------------------------
+
+var _shader_box: VBoxContainer
+
+
+## Flags de shaders (los que empiezan por «shader_»): se aplican en vivo al mapa de debajo.
+func _build_shaders_tab() -> Control:
+	var tab := VBoxContainer.new()
+	tab.name = "Shaders"
+	var info := Label.new()
+	info.text = "Efectos de pantalla. Se ven al momento en el mapa de debajo y se guardan con la partida."
+	info.add_theme_font_size_override("font_size", 11)
+	info.modulate = Color(1, 1, 1, 0.7)
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tab.add_child(info)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	tab.add_child(scroll)
+	_shader_box = VBoxContainer.new()
+	_shader_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(_shader_box)
+	_fill_flag_list(_shader_box, func(n: String) -> bool: return n.begins_with("shader_"))
+	return tab
+
+
+## El mapa de debajo vuelve a mirar los flags de shaders.
+func _refresh_map_shaders() -> void:
+	var scene := get_tree().current_scene
+	if scene != null and scene.has_method("refresh_post_fx"):
+		scene.refresh_post_fx()
+
+
+func _fill_flag_list(box: VBoxContainer, include: Callable) -> void:
+	for c in box.get_children():
 		c.queue_free()
 	for n in GameFlags.names():
+		if not include.call(n):
+			continue
 		var custom_value := PlayerData.current != null and PlayerData.current.flags.has(GameFlags.PREFIX + n)
 		if GameFlags.is_int(n):
 			# Valor entero (p. ej. seguidores 0..6): etiqueta y SpinBox.
@@ -514,9 +553,10 @@ func _fill_flags() -> void:
 			spin.tooltip_text = "Valor de la partida" if custom_value else "Valor del proyecto"
 			spin.value_changed.connect(func(v: float) -> void:
 				GameFlags.set_value(n, int(v))
+				_refresh_map_shaders()
 				_say("%s: %d" % [GameFlags.label(n), int(v)]))
 			row.add_child(spin)
-			_flag_box.add_child(row)
+			box.add_child(row)
 			continue
 		var cb := CheckButton.new()
 		cb.text = "%s  (%s)" % [GameFlags.label(n), n]
@@ -524,10 +564,12 @@ func _fill_flags() -> void:
 		cb.button_pressed = GameFlags.is_on(n)
 		var custom := PlayerData.current != null and PlayerData.current.flags.has(GameFlags.PREFIX + n)
 		cb.tooltip_text = "Valor de la partida" if custom else "Valor del proyecto"
+		cb.name = "Flag_" + n
 		cb.toggled.connect(func(on: bool) -> void:
 			GameFlags.set_flag(n, on)
+			_refresh_map_shaders()
 			_say("%s: %s" % [GameFlags.label(n), "sí" if on else "no"]))
-		_flag_box.add_child(cb)
+		box.add_child(cb)
 
 
 func _button(parent: Control, text: String, action: Callable) -> Button:

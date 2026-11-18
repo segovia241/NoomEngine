@@ -162,6 +162,8 @@ evolution/can_cancel=true
 overworld/followers=1
 overworld/camera_b2w2=true
 language="es"
+shaders/overworld=true
+shaders/overworld_strength=100
 
 [physics]
 

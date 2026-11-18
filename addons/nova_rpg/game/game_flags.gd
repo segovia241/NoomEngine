@@ -27,6 +27,9 @@ static var defs := {
 	"battle_camera": ["nova_battle/camera/enabled", true, "Cámara dinámica de combate"],
 	"followers": ["nova_rpg/overworld/followers", 1, "Pokémon del equipo que te siguen por el mapa", 0, 6],
 	"camera_b2w2": ["nova_rpg/overworld/camera_b2w2", true, "Cámara del mapa como B2W2 (cerca y con perspectiva)"],
+	# Shaders (menú DEBUG > Shaders): los flags que empiezan por «shader_».
+	"shader_overworld": ["nova_rpg/shaders/overworld", true, "Mapa con acabado moderno (desenfoque de profundidad, resplandor, color)"],
+	"shader_overworld_strength": ["nova_rpg/shaders/overworld_strength", 100, "Intensidad del acabado moderno del mapa (%)", 0, 100],
 }
 
 const PREFIX := "setting:"

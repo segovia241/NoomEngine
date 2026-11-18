@@ -76,6 +76,7 @@ func _pause_for(screen: Node) -> void:
 		if followers != null:
 			followers.refresh()
 		refresh_field_camera()
+		refresh_post_fx()
 		release_controls())
 
 

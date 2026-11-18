@@ -47,6 +47,10 @@ const DEFAULT_LAYER_PRIORITIES: PackedInt32Array = [3, 2, 1]
 @export var b2w2_camera: bool = true
 ## Ajustes de esa cámara (vacío = los de las rutas de B2W2).
 @export var camera_settings: RpgCameraSettings
+## Shaders de pantalla del mapa (RpgPostFX; flags «shader_*» del menú DEBUG > Shaders).
+@export var post_fx: bool = true
+## Material propio para el acabado del mapa (vacío = overworld_modern.gdshader con sus valores).
+@export var post_fx_material: ShaderMaterial
 ## Efectos de sonido por nombre (wall_hit, ledge, bike_hop...): StringName -> AudioStream.
 @export var sound_effects: Dictionary = {}
 
@@ -61,6 +65,8 @@ var camera: Camera2D
 var followers: RpgFollowers
 ## Vista de la cámara de B2W2 (o null).
 var field_camera: RpgFieldCamera
+## Shaders de pantalla del mapa (o null).
+var post_fx_layer: RpgPostFX
 
 ## Entrada (gMain.newKeys / heldKeys) como máscaras de botones; ver RpgInput.
 var new_keys: int = 0
@@ -107,11 +113,27 @@ func _ready() -> void:
 	for o in objects:
 		o.sync_visual()
 	refresh_field_camera()
+	refresh_post_fx()
 	if player != null and party_followers:
 		followers = RpgFollowers.new(self)
 		add_child(followers)
 		# Después de colocar al jugador (GameState.restore_player en el _ready de la escena).
 		followers.refresh.call_deferred()
+
+
+## Pone o quita los shaders de pantalla según `post_fx` y el flag `shader_overworld`.
+func refresh_post_fx() -> void:
+	if Engine.is_editor_hint():
+		return
+	var on := post_fx and GameFlags.is_on("shader_overworld")
+	if on and post_fx_layer == null:
+		post_fx_layer = RpgPostFX.new(post_fx_material)
+		add_child(post_fx_layer)
+	elif not on and post_fx_layer != null:
+		post_fx_layer.queue_free()
+		post_fx_layer = null
+	elif post_fx_layer != null:
+		post_fx_layer.refresh()
 
 
 ## Pone o quita la vista de B2W2 según `b2w2_camera` y el flag `camera_b2w2`.
