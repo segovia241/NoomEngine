@@ -33,7 +33,11 @@ static func load_translations() -> void:
 				TranslationServer.add_translation(t)
 
 
+## El de Opciones (GameSettings «language») si se eligió; si no, el de la partida o el del proyecto.
 static func current() -> String:
+	var chosen := String(GameSettings.value("language"))
+	if chosen != "":
+		return chosen
 	var pd := PlayerData.current
 	if pd != null and pd.flags.has(FLAG):
 		return String(pd.flags[FLAG])
@@ -57,5 +61,6 @@ static func set_language(code: String) -> void:
 	load_translations()
 	if PlayerData.current != null:
 		PlayerData.current.flags[FLAG] = code
+	GameSettings.set_value("language", code, false)
 	TranslationServer.set_locale(code)
 	_applied = true

@@ -2,10 +2,9 @@ class_name RpgMessageBox
 extends CanvasLayer
 ## Caja de mensajes del RPG base (msgbox de los scripts): muestra el texto abajo de la
 ## pantalla, letra a letra, y se cierra con A o B. Un párrafo en blanco ("\n\n") separa páginas.
+## La velocidad es la de Opciones (GameSettings: 1, 2 o 4 letras por fotograma).
 
 signal closed
-
-const CHARS_PER_TICK := 1
 
 var _panel: PanelContainer
 var _label: Label
@@ -61,7 +60,7 @@ func update(new_keys: int) -> void:
 		return
 	var page := _pages[_page]
 	if _shown < page.length():
-		_shown = mini(page.length(), _shown + CHARS_PER_TICK)
+		_shown = mini(page.length(), _shown + GameSettings.text_chars_per_tick())
 		if new_keys & (RpgInput.A | RpgInput.B):
 			_shown = page.length()
 		_label.text = page.substr(0, _shown)

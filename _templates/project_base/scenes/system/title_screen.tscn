@@ -9,7 +9,7 @@
 
 [node name="TitleScreen" type="Node2D"]
 script = ExtResource("1_script")
-next_scene = "res://scenes/maps/map_test.tscn"
+next_scene = "res://scenes/system/start_menu/start_menu.tscn"
 splash_textures = Array[Texture2D]([ExtResource("2_splash1"), ExtResource("3_splash2")])
 
 [node name="Background" type="ColorRect" parent="."]
@@ -34,4 +34,5 @@ texture = ExtResource("5_start")
 centered = false
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
 stream = ExtResource("6_bgm")

@@ -119,7 +119,9 @@ text = "¿Eh? ¡Eevee está evolucionando!"
 autowrap_mode = 3
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
 unique_name_in_owner = true
 
 [node name="Cry" type="AudioStreamPlayer" parent="."]
+bus = &"Cries"
 unique_name_in_owner = true

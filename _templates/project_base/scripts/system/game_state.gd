@@ -35,6 +35,30 @@ static func restore_player(map: RpgMap) -> bool:
 	return true
 
 
+## Guarda la partida (PlayerData.current) con el sitio del jugador en `map` (si hay), para que
+## el menú de inicio vuelva ahí al Continuar.
+static func save_game(map: RpgMap = null) -> Error:
+	var pd := PlayerData.current
+	if map != null and map.player != null:
+		pd.location_scene = map.scene_file_path
+		pd.location_coords = map.player.current_coords
+		pd.location_facing = map.player.facing_direction
+	return pd.save()
+
+
+## Prepara la vuelta al sitio guardado de la partida activa (lo usa Continuar): el mapa lo
+## coloca con restore_player. Devuelve la escena del sitio ("" si no hay).
+static func resume_location() -> String:
+	var pd := PlayerData.current
+	if pd.location_scene.is_empty() or not ResourceLoader.exists(pd.location_scene):
+		return ""
+	return_scene = pd.location_scene
+	return_coords = pd.location_coords
+	return_facing = pd.location_facing
+	return_flags = 0
+	return pd.location_scene
+
+
 ## Escena a la que vuelve un combate al terminar.
 static func back_scene() -> String:
 	return return_scene

@@ -453,4 +453,5 @@ layout_mode = 2
 theme_override_constants/separation = 2
 
 [node name="Sfx" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
 unique_name_in_owner = true

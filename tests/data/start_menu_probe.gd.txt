@@ -1,0 +1,251 @@
+extends Node
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+func press(node: Node, action: StringName) -> void:
+	var ev := InputEventAction.new()
+	ev.action = action
+	ev.pressed = true
+	node._unhandled_input(ev)
+	await frames(2)
+
+## Espera (como mucho ~10 s) a que se cumpla `cond`.
+func wait_for(cond: Callable) -> void:
+	var t := 0.0
+	while not cond.call() and t < 10.0:
+		await get_tree().process_frame
+		t += get_process_delta_time() if get_process_delta_time() > 0.0 else 0.016
+
+func ids(menu: StartMenu) -> Array:
+	return menu.visible_entries.map(func(e): return String(e.id))
+
+func child_of_type(node: Node, script_class: String) -> Node:
+	for c in node.get_children():
+		if c.get_script() != null and c.get_script().get_global_name() == script_class:
+			return c
+	return null
+
+func bus_linear(bus: String) -> float:
+	return db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index(bus)))
+
+func has_mono() -> bool:
+	var idx := AudioServer.get_bus_index("Master")
+	for i in AudioServer.get_bus_effect_count(idx):
+		if AudioServer.get_bus_effect(idx, i) is AudioEffectStereoEnhance:
+			return true
+	return false
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(PlayerData.SAVE_PATH))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(GameSettings.PATH))
+	GameSettings.load_settings()
+	NovaLanguage.set_language("es")
+	GameSettings.set_value("language", "", false)
+	TranslationServer.set_locale("es")
+	check(AudioServer.get_bus_index("Music") >= 0 and AudioServer.get_bus_index("SFX") >= 0 and AudioServer.get_bus_index("Cries") >= 0,
+		"buses Music, SFX y Cries")
+	var title: Node = load("res://scenes/system/title_screen.tscn").instantiate()
+	check(title.next_scene == "res://scenes/system/start_menu/start_menu.tscn" and title.get_node("Music").bus == &"Music",
+		"el título lleva al menú de inicio (y su música va al bus Music)")
+	title.free()
+
+	# --- Sin partida guardada
+	var menu: StartMenu = load("res://scenes/system/start_menu/start_menu.tscn").instantiate()
+	menu.change_scene = false
+	var requested := []
+	menu.scene_requested.connect(func(p): requested.append(p))
+	add_child(menu)
+	await frames(3)
+	check(ids(menu) == ["new_game", "options"], "sin partida: NUEVA PARTIDA y OPCIONES %s" % [ids(menu)])
+	check(menu.items[0].get_node("%Label").text == "NUEVA PARTIDA", "textos traducidos (%s)" % menu.items[0].get_node("%Label").text)
+	check(menu.items[0].get_node("%Frame").texture == menu.items[0].frame_cursor and menu.items[1].get_node("%Frame").texture == menu.items[1].frame_normal,
+		"marco con el cursor en la primera")
+	await press(menu, &"nova_down")
+	check(menu.current_id() == &"options" and menu.items[1].selected, "↓ mueve el cursor")
+	await press(menu, &"nova_down")
+	check(menu.current_id() == &"options", "no pasa de la última")
+	await press(menu, &"nova_up")
+
+	# --- Con partida guardada
+	var pd := PlayerData.new()
+	pd.player_name = "ROJO"
+	pd.badges = [&"a", &"b", &"c"]
+	pd.play_time = 3723.0
+	pd.location_scene = "res://scenes/maps/map_test.tscn"
+	pd.location_coords = Vector2i(5, 6)
+	pd.location_facing = 2
+	check(pd.save() == OK, "partida guardada")
+	menu.refresh()
+	check(ids(menu) == ["continue", "new_game", "options"], "con partida: CONTINUAR primero %s" % [ids(menu)])
+	var cont := menu.items[0]
+	check(cont is StartMenuContinueItem and cont.get_node("%Name").text == "ROJO" and cont.get_node("%Badges").text == "Medallas: 3"
+		and cont.get_node("%Time").text.begins_with("Tiempo: 1:02"), "CONTINUAR con la partida: %s, %s, %s" % [cont.get_node("%Name").text, cont.get_node("%Time").text, cont.get_node("%Badges").text])
+	check(cont.size.y > menu.items[1].size.y * 3, "CONTINUAR es el panel grande")
+
+	# --- Opción oculta, visibilidad y acción propias
+	var gift_called := []
+	menu.register_visibility(&"mystery_gift", func(m): return true)
+	menu.register_action(&"mystery_gift", func(m): gift_called.append(m))
+	check(ids(menu).has("mystery_gift"), "register_visibility enseña REGALO MISTERIOSO")
+	var gift_item: StartMenuItem = menu.items[ids(menu).find("mystery_gift")]
+	check(gift_item.get_node("%New").visible, "con la marca NEW")
+	var chosen := []
+	menu.item_chosen.connect(func(id): chosen.append(id))
+	menu.select(&"mystery_gift")
+	await menu.choose()
+	check(gift_called.size() == 1 and chosen == [&"mystery_gift"] and requested.is_empty(), "register_action sustituye a lo de serie")
+	# Muchas opciones: la lista se desplaza para seguir al cursor
+	check((menu.get_node("%List") as Control).position.y < 0.0, "la lista se desplaza (%.0f)" % (menu.get_node("%List") as Control).position.y)
+
+	# --- NUEVA PARTIDA con partida guardada: aviso
+	PlayerData.current.player_name = "OTRO"
+	menu.select(&"new_game")
+	menu.choose()
+	await wait_for(func(): return child_of_type(menu, "MenuDialog") != null)
+	var dialog: MenuDialog = child_of_type(menu, "MenuDialog")
+	check(dialog != null and dialog.get_node("%Title").text == "¡Atención!", "aviso al empezar con partida guardada")
+	if dialog != null:
+		await press(dialog, &"nova_b")
+	await frames(3)
+	check(requested.is_empty() and PlayerData.current.player_name == "OTRO", "B en el aviso: vuelve al menú")
+	menu.select(&"new_game")
+	menu.choose()
+	await wait_for(func(): return child_of_type(menu, "MenuDialog") != null)
+	dialog = child_of_type(menu, "MenuDialog")
+	if dialog != null:
+		await press(dialog, &"nova_a")
+	await frames(3)
+	check(requested == ["res://scenes/maps/map_test.tscn"] and PlayerData.current.player_name == "Jugador", "A en el aviso: partida nueva %s" % [requested])
+	requested.clear()
+
+	# --- CONTINUAR
+	menu.busy = false
+	menu.select(&"continue")
+	await menu.choose()
+	check(PlayerData.current.player_name == "ROJO" and PlayerData.current.badges.size() == 3, "CONTINUAR carga la partida")
+	check(requested == ["res://scenes/maps/map_test.tscn"] and GameState.return_scene == "res://scenes/maps/map_test.tscn"
+		and GameState.return_coords == Vector2i(5, 6) and GameState.return_facing == 2, "y vuelve a su sitio %s" % [requested])
+	requested.clear()
+
+	# --- OPCIONES
+	menu.busy = false
+	menu.select(&"options")
+	menu.choose()
+	await wait_for(func(): return child_of_type(menu, "OptionsMenu") != null)
+	var opts: OptionsMenu = child_of_type(menu, "OptionsMenu")
+	check(opts != null and opts.rows.size() == 9, "OPCIONES abre las opciones (%d filas)" % (opts.rows.size() if opts else 0))
+	check(opts.get_node("%Title").text == "OPCIONES" and opts.get_node("%Description").text.begins_with("Puedes elegir entre tres"),
+		"título y explicación de la fila")
+	check(opts.rows[0].entry.index_of(opts.rows[0].current) == 1, "velocidad del texto: MEDIA por defecto")
+	await press(opts, &"nova_right")
+	check(GameSettings.value("text_speed") == 2 and GameSettings.text_chars_per_tick() == 4, "→ la cambia a RÁPIDA")
+	var box := RpgMessageBox.new()
+	add_child(box)
+	box.show_message("abcdefghij")
+	box.update(0)
+	check(box._label.text == "abcd", "la caja de mensajes escribe a esa velocidad (%s)" % box._label.text)
+	box.queue_free()
+	await press(opts, &"nova_down")
+	await press(opts, &"nova_right")
+	check(GameSettings.battle_animations() == false, "animaciones de combate: NO")
+	await press(opts, &"nova_down")
+	await press(opts, &"nova_right")
+	check(has_mono(), "sonido MONO en el bus Master")
+	await press(opts, &"nova_down")
+	await press(opts, &"nova_left")
+	check(GameSettings.value("volume_master") == 90 and is_equal_approx(bus_linear("Master"), 0.9), "volumen general al 90 %")
+	await press(opts, &"nova_down")
+	await press(opts, &"nova_left")
+	check(GameSettings.value("volume_music") == 70 and is_equal_approx(bus_linear("Music"), 0.7), "música al 70 %")
+	for i in 3:
+		await press(opts, &"nova_down")
+	check(opts.rows[opts.cursor].entry.setting == "language", "fila del idioma")
+	check((opts.get_node("%Rows") as Control).position.y < 0.0, "las filas se desplazan")
+	await press(opts, &"nova_right")
+	check(TranslationServer.get_locale().begins_with("en") and opts.get_node("%Title").text == "OPTIONS", "idioma: English al momento (%s)" % opts.get_node("%Title").text)
+	# B con cambios: pregunta; No los deshace
+	await press(opts, &"nova_b")
+	await frames(3)
+	var ask: MenuDialog = child_of_type(opts, "MenuDialog")
+	check(ask != null, "B con cambios: pregunta si se guardan")
+	if ask != null:
+		await press(ask, &"nova_b")
+	await frames(3)
+	check(GameSettings.value("text_speed") == 1 and GameSettings.battle_animations() and not has_mono()
+		and is_equal_approx(bus_linear("Master"), 1.0) and TranslationServer.get_locale().begins_with("es"), "No: todo vuelve a como estaba")
+	check(not FileAccess.file_exists(GameSettings.PATH), "y no se guarda nada")
+	check(not is_instance_valid(opts) or opts.is_queued_for_deletion(), "las opciones se cierran")
+	await wait_for(func(): return not menu.busy)
+	check(not menu.busy and menu.current_id() == &"options", "y se vuelve al menú")
+
+	# Otra vez: cambiar y confirmar con Start
+	menu.choose()
+	await wait_for(func(): return child_of_type(menu, "OptionsMenu") != null)
+	opts = child_of_type(menu, "OptionsMenu")
+	await press(opts, &"nova_left")
+	await press(opts, &"nova_start")
+	await frames(5)
+	check(FileAccess.file_exists(GameSettings.PATH), "Start guarda (user://settings.cfg)")
+	GameSettings.load_settings()
+	check(GameSettings.value("text_speed") == 0, "y se lee al volver a cargar (LENTA)")
+	check(GameSettings.text_chars_per_tick() == 1, "lenta: 1 letra por fotograma")
+
+	# --- Botones de abajo: SALIR sin cambios cierra sin preguntar
+	menu.busy = false
+	menu.choose()
+	await wait_for(func(): return child_of_type(menu, "OptionsMenu") != null)
+	opts = child_of_type(menu, "OptionsMenu")
+	for i in 12:
+		await press(opts, &"nova_down")
+	await press(opts, &"nova_right")
+	check(opts.cursor == opts.rows.size() and opts.button == 1 and opts.get_node("%Description").text == "Vuelve sin guardar los cambios.", "botones CONFIRMAR / SALIR")
+	await press(opts, &"nova_a")
+	await frames(5)
+	check(child_of_type(menu, "MenuDialog") == null and (not is_instance_valid(opts) or opts.is_queued_for_deletion()), "SALIR sin cambios: cierra")
+	menu.queue_free()
+
+	# --- B vuelve al título
+	var menu2: StartMenu = load("res://scenes/system/start_menu/start_menu.tscn").instantiate()
+	menu2.change_scene = false
+	var req2 := []
+	menu2.scene_requested.connect(func(p): req2.append(p))
+	add_child(menu2)
+	await frames(3)
+	await press(menu2, &"nova_b")
+	check(req2 == ["res://scenes/system/title_screen.tscn"], "B vuelve a la pantalla de título")
+	menu2.queue_free()
+
+	# --- OPCIONES en el menú de pausa del mapa
+	PlayerData.new_game()
+	var map: RpgMap = load("res://scenes/maps/map_test.tscn").instantiate()
+	add_child(map)
+	await frames(3)
+	check(map.start_menu_items.has("OPCIONES"), "OPCIONES en el menú de Start del mapa")
+	map._on_start_menu_selected(0, "OPCIONES")
+	await frames(3)
+	var layer_opts: OptionsMenu = null
+	for c in map.get_children():
+		if c is CanvasLayer and c.get_child_count() > 0 and c.get_child(0) is OptionsMenu:
+			layer_opts = c.get_child(0)
+	check(layer_opts != null and map._overlay_open, "se abren encima del mapa")
+	if layer_opts != null:
+		await press(layer_opts, &"nova_b")
+	await frames(5)
+	check(not map._overlay_open, "y al salir el mapa sigue")
+	map.queue_free()
+	# El mapa de prueba prepara el combate en segundo plano: se espera a que acabe antes de salir.
+	ResourceLoader.load_threaded_get("res://scenes/battle/battle_scene.tscn")
+
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(PlayerData.SAVE_PATH))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(GameSettings.PATH))
+	await frames(2)
+	print("PROBE OK" if fails.is_empty() else "PROBE FAIL %s" % [fails])
+	get_tree().quit(0 if fails.is_empty() else 1)

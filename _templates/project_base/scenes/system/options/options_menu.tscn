@@ -1,0 +1,229 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/system/options/options_menu.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/system/options/option_entry.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/system/options/option_row.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://graphics/ui/options/grid.png" id="4"]
+[ext_resource type="Texture2D" path="res://graphics/ui/options/title_bar.png" id="5"]
+[ext_resource type="AudioStream" path="res://audio/sfx/ui/select.ogg" id="6"]
+[ext_resource type="AudioStream" path="res://audio/sfx/ui/decide.ogg" id="7"]
+[ext_resource type="AudioStream" path="res://audio/sfx/ui/cancel.ogg" id="8"]
+
+[sub_resource type="Resource" id="opt_text_speed"]
+script = ExtResource("2")
+setting = "text_speed"
+label = "OPTIONS_TEXT_SPEED"
+description = "OPTIONS_TEXT_SPEED_HELP"
+choices = PackedStringArray("OPTIONS_SLOW", "OPTIONS_MID", "OPTIONS_FAST")
+
+[sub_resource type="Resource" id="opt_battle_scene"]
+script = ExtResource("2")
+setting = "battle_animations"
+label = "OPTIONS_BATTLE_SCENE"
+description = "OPTIONS_BATTLE_SCENE_HELP"
+choices = PackedStringArray("OPTIONS_ON", "OPTIONS_OFF")
+values = [true, false]
+
+[sub_resource type="Resource" id="opt_sound"]
+script = ExtResource("2")
+setting = "sound_mode"
+label = "OPTIONS_SOUND"
+description = "OPTIONS_SOUND_HELP"
+choices = PackedStringArray("OPTIONS_STEREO", "OPTIONS_MONO")
+
+[sub_resource type="Resource" id="opt_master"]
+script = ExtResource("2")
+setting = "volume_master"
+label = "OPTIONS_VOLUME_MASTER"
+description = "OPTIONS_VOLUME_MASTER_HELP"
+kind = 1
+
+[sub_resource type="Resource" id="opt_music"]
+script = ExtResource("2")
+setting = "volume_music"
+label = "OPTIONS_VOLUME_MUSIC"
+description = "OPTIONS_VOLUME_MUSIC_HELP"
+kind = 1
+
+[sub_resource type="Resource" id="opt_sfx"]
+script = ExtResource("2")
+setting = "volume_sfx"
+label = "OPTIONS_VOLUME_SFX"
+description = "OPTIONS_VOLUME_SFX_HELP"
+kind = 1
+
+[sub_resource type="Resource" id="opt_cries"]
+script = ExtResource("2")
+setting = "volume_cries"
+label = "OPTIONS_VOLUME_CRIES"
+description = "OPTIONS_VOLUME_CRIES_HELP"
+kind = 1
+
+[sub_resource type="Resource" id="opt_language"]
+script = ExtResource("2")
+setting = "language"
+label = "OPTIONS_LANGUAGE"
+description = "OPTIONS_LANGUAGE_HELP"
+choices = PackedStringArray("Español", "English")
+values = ["es", "en"]
+
+[sub_resource type="Resource" id="opt_fullscreen"]
+script = ExtResource("2")
+setting = "fullscreen"
+label = "OPTIONS_FULLSCREEN"
+description = "OPTIONS_FULLSCREEN_HELP"
+choices = PackedStringArray("OPTIONS_WINDOW", "OPTIONS_FULL")
+values = [false, true]
+
+[sub_resource type="StyleBoxFlat" id="panel_style"]
+bg_color = Color(0.0627451, 0.0627451, 0.0627451, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.384314, 0.705882, 0.705882, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="button_style"]
+bg_color = Color(0.160784, 0.192157, 0.192157, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.384314, 0.705882, 0.705882, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="OptionsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+entries = Array[ExtResource("2")]([SubResource("opt_text_speed"), SubResource("opt_battle_scene"), SubResource("opt_sound"), SubResource("opt_master"), SubResource("opt_music"), SubResource("opt_sfx"), SubResource("opt_cries"), SubResource("opt_language"), SubResource("opt_fullscreen")])
+row_scene = ExtResource("3")
+sound_cursor = ExtResource("6")
+sound_change = ExtResource("6")
+sound_select = ExtResource("7")
+sound_cancel = ExtResource("8")
+
+[node name="Grid" type="TextureRect" parent="."]
+texture_filter = 1
+texture_repeat = 2
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("4")
+stretch_mode = 1
+
+[node name="TitleBar" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 48.0
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="TitleBar"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_right = 616.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 20
+text = "OPCIONES"
+vertical_alignment = 1
+
+[node name="Viewport" type="Control" parent="."]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 0
+offset_left = 64.0
+offset_top = 56.0
+offset_right = 576.0
+offset_bottom = 264.0
+mouse_filter = 2
+
+[node name="Rows" type="Control" parent="Viewport"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 512.0
+mouse_filter = 2
+
+[node name="DescriptionPanel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 272.0
+offset_right = 624.0
+offset_bottom = 318.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("panel_style")
+
+[node name="Description" type="Label" parent="DescriptionPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "Explicación."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Confirm" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 324.0
+offset_right = 316.0
+offset_bottom = 352.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("button_style")
+
+[node name="ConfirmLabel" type="Label" parent="Confirm"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "CONFIRMAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Quit" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 324.0
+offset_top = 324.0
+offset_right = 624.0
+offset_bottom = 352.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("button_style")
+
+[node name="QuitLabel" type="Label" parent="Quit"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "SALIR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sfx" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+bus = &"SFX"

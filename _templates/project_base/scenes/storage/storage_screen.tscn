@@ -119,4 +119,5 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Sfx" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
 unique_name_in_owner = true

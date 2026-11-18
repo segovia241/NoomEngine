@@ -549,8 +549,10 @@ theme_override_font_sizes/font_size = 11
 text = "A Ficha"
 
 [node name="Sfx" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
 unique_name_in_owner = true
 
 [node name="Cry" type="AudioStreamPlayer" parent="."]
+bus = &"Cries"
 unique_name_in_owner = true
 

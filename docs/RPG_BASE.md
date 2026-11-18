@@ -6,7 +6,9 @@ Todo es un **port del código de Pokémon Esmeralda** (`../pokeemerald`), fotogr
 La escena de ejemplo nace del `MapTest` de PokeDestiny (`../PokeDestiny/Pkm_Framework/mockup/map_test.tscn`),
 con sus gráficos.
 
-- Al pulsar Start en la pantalla de título se entra en `res://scenes/maps/map_test.tscn`.
+- Al pulsar Start en la pantalla de título se abre el menú de inicio de B2W2 (CONTINUAR, NUEVA
+  PARTIDA, OPCIONES; ver `docs/START_MENU.md`), y NUEVA PARTIDA entra en
+  `res://scenes/maps/map_test.tscn`.
 - Controles: flechas (o WASD) para andar, **B** (X) para correr, **A** (Z o Espacio) para hablar
   o usar Surf frente al agua, **Select** (Shift) para subir o bajar de la bici y **Start**
   (Enter) para abrir el menú. El NPC «Bicicletero»
@@ -17,8 +19,8 @@ Start abre el menú del mapa (`RpgStartMenu`, arriba a la derecha, como en Esmer
 - Mientras está abierto, los NPC se congelan y el jugador no se mueve.
 - Las opciones salen de `RpgMap.start_menu_items`, y la elegida se emite con
   `start_menu_selected`.
-- En la escena base el menú ofrece **MOCHILA**, **SIMULACIÓN DE BATALLA**, **DEBUG** y
-  **SALIR** (ver `docs/BAG.md`). Mientras la mochila o el debug están abiertos, el mapa se para.
+- En la escena base el menú ofrece **MOCHILA**, **SIMULACIÓN DE BATALLA**, **OPCIONES**
+  (`docs/START_MENU.md`), **DEBUG** y **SALIR** (ver `docs/BAG.md`). Mientras la mochila o el debug están abiertos, el mapa se para.
 
 La simulación (`scenes/battle/battle_scene.tscn`) es un combate individual con equipos
 aleatorios (`gen9randombattle`) contra la IA, jugado con el motor nativo de Showdown

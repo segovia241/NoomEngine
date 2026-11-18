@@ -237,6 +237,7 @@ func play_se(se: StringName) -> void:
 		return
 	if _audio == null:
 		_audio = AudioStreamPlayer.new()
+		_audio.bus = &"SFX"
 		add_child(_audio)
 	_audio.stream = map.sound_effects[se]
 	_audio.play()

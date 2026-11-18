@@ -95,10 +95,13 @@ func _ready() -> void:
 	_overlay.material = _mat
 	_layer.add_child(_overlay)
 	_ambience = AudioStreamPlayer.new()
+	_ambience.bus = &"SFX"
 	add_child(_ambience)
 	_thunder = AudioStreamPlayer.new()
+	_thunder.bus = &"SFX"
 	add_child(_thunder)
 	_gust = AudioStreamPlayer.new()
+	_gust.bus = &"SFX"
 	add_child(_gust)
 
 

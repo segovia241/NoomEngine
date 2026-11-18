@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/system/common/menu_dialog.gd" id="1"]
+[ext_resource type="Texture2D" path="res://graphics/ui/start_menu/continue.png" id="2"]
+[ext_resource type="AudioStream" path="res://audio/sfx/ui/decide.ogg" id="3"]
+[ext_resource type="AudioStream" path="res://audio/sfx/ui/cancel.ogg" id="4"]
+
+[node name="MenuDialog" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+sound_accept = ExtResource("3")
+sound_cancel = ExtResource("4")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Panel" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 112.0
+offset_top = 68.0
+offset_right = 528.0
+offset_bottom = 292.0
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 4.0
+offset_right = 380.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 18
+text = "¡Atención!"
+vertical_alignment = 1
+
+[node name="Message" type="Label" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 40.0
+offset_right = 388.0
+offset_bottom = 148.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 15
+text = "Mensaje."
+autowrap_mode = 3
+
+[node name="Accept" type="Label" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 156.0
+offset_right = 388.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(0.55, 0.9, 0.9, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 16
+text = "A: Aceptar"
+vertical_alignment = 1
+
+[node name="Cancel" type="Label" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 184.0
+offset_right = 388.0
+offset_bottom = 208.0
+theme_override_colors/font_color = Color(0.55, 0.9, 0.9, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 16
+text = "B: Cancelar"
+vertical_alignment = 1
+
+[node name="Sfx" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+bus = &"SFX"

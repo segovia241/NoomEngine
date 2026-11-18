@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/system/start_menu/start_menu.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/system/start_menu/start_menu_entry.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/system/start_menu/start_menu_item.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/system/start_menu/start_menu_continue_item.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/system/options/options_menu.tscn" id="5"]
+[ext_resource type="Texture2D" path="res://graphics/ui/start_menu/background_b2.png" id="6"]
+[ext_resource type="AudioStream" path="res://audio/sfx/ui/select.ogg" id="7"]
+[ext_resource type="AudioStream" path="res://audio/sfx/ui/decide.ogg" id="8"]
+[ext_resource type="AudioStream" path="res://audio/sfx/ui/cancel.ogg" id="9"]
+
+[sub_resource type="Resource" id="entry_continue"]
+script = ExtResource("2")
+id = &"continue"
+text = "START_MENU_CONTINUE"
+show = 1
+item_scene = ExtResource("4")
+
+[sub_resource type="Resource" id="entry_new_game"]
+script = ExtResource("2")
+id = &"new_game"
+text = "START_MENU_NEW_GAME"
+
+[sub_resource type="Resource" id="entry_mystery_gift"]
+script = ExtResource("2")
+id = &"mystery_gift"
+text = "START_MENU_MYSTERY_GIFT"
+show = 3
+is_new = true
+
+[sub_resource type="Resource" id="entry_options"]
+script = ExtResource("2")
+id = &"options"
+text = "START_MENU_OPTIONS"
+open_scene = ExtResource("5")
+
+[node name="StartMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+entries = Array[ExtResource("2")]([SubResource("entry_continue"), SubResource("entry_new_game"), SubResource("entry_mystery_gift"), SubResource("entry_options")])
+default_item_scene = ExtResource("3")
+sound_cursor = ExtResource("7")
+sound_select = ExtResource("8")
+sound_cancel = ExtResource("9")
+
+[node name="Background" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6")
+expand_mode = 1
+
+[node name="Viewport" type="Control" parent="."]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 0
+offset_left = 112.0
+offset_right = 528.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="List" type="Control" parent="Viewport"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 416.0
+mouse_filter = 2
+
+[node name="Fade" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Sfx" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+bus = &"SFX"
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+bus = &"Music"

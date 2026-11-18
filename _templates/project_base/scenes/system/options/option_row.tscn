@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/system/options/option_row.gd" id="1"]
+[ext_resource type="Texture2D" path="res://graphics/ui/options/row.png" id="2"]
+[ext_resource type="Texture2D" path="res://graphics/ui/options/row_cursor.png" id="3"]
+
+[node name="OptionRow" type="Control"]
+custom_minimum_size = Vector2(512, 48)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 512.0
+offset_bottom = 48.0
+mouse_filter = 2
+script = ExtResource("1")
+frame_normal = ExtResource("2")
+frame_cursor = ExtResource("3")
+
+[node name="Frame" type="TextureRect" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_right = 212.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 16
+text = "OPCIÓN"
+vertical_alignment = 1
+
+[node name="Choices" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 228.0
+offset_top = 8.0
+offset_right = 500.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Slider" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 236.0
+offset_top = 14.0
+offset_right = 420.0
+offset_bottom = 34.0
+mouse_filter = 2
+
+[node name="Back" type="ColorRect" parent="Slider"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0941176, 0.0941176, 0.0941176, 1)
+
+[node name="Fill" type="ColorRect" parent="Slider"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.384314, 0.705882, 0.705882, 1)
+
+[node name="Amount" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 428.0
+offset_right = 500.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 16
+text = "100%"
+horizontal_alignment = 2
+vertical_alignment = 1

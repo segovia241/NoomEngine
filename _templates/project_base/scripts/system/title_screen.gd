@@ -4,7 +4,8 @@ extends Node2D
 ##   1. Splashes que aparecen y desaparecen (se saltan con Aceptar).
 ##   2. Fondo del título + "Pulsa Enter" parpadeando y música de título.
 ##   3. Al pulsar Aceptar: fundido de salida y se emite `start_pressed`
-##      (y se cambia a `next_scene` si está asignada).
+##      (y se cambia a `next_scene` si está asignada: el menú de inicio, StartMenu).
+## Al empezar aplica los ajustes del jugador (GameSettings: volúmenes, idioma...).
 
 signal start_pressed
 
@@ -33,6 +34,7 @@ var flash_tween: Tween
 
 
 func _ready() -> void:
+	GameSettings.ensure()
 	splash.modulate.a = 0.0
 	title.modulate.a = 0.0
 	if music.stream is AudioStreamOggVorbis:

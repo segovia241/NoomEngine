@@ -233,7 +233,9 @@ layout_mode = 2
 theme_override_constants/separation = 1
 
 [node name="Sfx" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
 unique_name_in_owner = true
 
 [node name="Cry" type="AudioStreamPlayer" parent="."]
+bus = &"Cries"
 unique_name_in_owner = true

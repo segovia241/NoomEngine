@@ -292,6 +292,7 @@ func _play_se(t: Dictionary) -> void:
 	if stream == null:
 		return
 	var p := AudioStreamPlayer.new()
+	p.bus = &"SFX"
 	p.stream = stream
 	p.volume_db = volume_db + linear_to_db(clampf(float(t.get("volume", 80)) / 100.0, 0.01, 1.0))
 	p.pitch_scale = maxf(0.1, float(t.get("pitch", 100)) / 100.0)

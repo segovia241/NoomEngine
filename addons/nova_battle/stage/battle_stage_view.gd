@@ -143,6 +143,7 @@ func _init() -> void:
 	add_child(camera, false, Node.INTERNAL_MODE_FRONT)
 	music_player = AudioStreamPlayer.new()
 	music_player.name = "Music"
+	music_player.bus = &"Music"
 	add_child(music_player, false, Node.INTERNAL_MODE_FRONT)
 
 
@@ -588,6 +589,9 @@ func get_battler(index: int) -> Node2D:
 ## "paralysis", "mega_evolution"): del puesto `user` al `target` (común: target = user).
 ## Devuelve el BattleAnimPlayer (await player.finished) o null si no existe.
 func play_animation(id: String, user: int, target: int = -1) -> BattleAnimPlayer:
+	# Opciones > Animaciones de combate: NO (como BATTLE SCENE de B2W2).
+	if not Engine.is_editor_hint() and not GameSettings.battle_animations():
+		return null
 	var data := BattleAnimPlayer.load_anim(id)
 	if data.is_empty() or world == null or not is_inside_tree():
 		return null

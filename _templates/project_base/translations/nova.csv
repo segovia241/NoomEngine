@@ -49,3 +49,51 @@ TYPE_DARK,Siniestro,Dark
 TYPE_STEEL,Acero,Steel
 TYPE_FAIRY,Hada,Fairy
 TYPE_STELLAR,Astral,Stellar
+START_MENU_CONTINUE,CONTINUAR,CONTINUE
+START_MENU_NEW_GAME,NUEVA PARTIDA,NEW GAME
+START_MENU_MYSTERY_GIFT,REGALO MISTERIOSO,MYSTERY GIFT
+START_MENU_OPTIONS,OPCIONES,OPTIONS
+START_MENU_TIME,Tiempo: %s,Time: %s
+START_MENU_POKEDEX,Pokédex: %d,Pokédex: %d
+START_MENU_BADGES,Medallas: %d,Badges: %d
+START_MENU_WARNING,¡Atención!,Warning!
+START_MENU_OVERWRITE,"Ya hay una partida guardada. Si empiezas una aventura nueva y guardas, se borrará la anterior. ¿Quieres empezar de todos modos?","There's already a saved game file. If you start a new adventure and save, the old one will be erased. Are you sure you want to start anyway?"
+START_MENU_BEGIN,A: Empezar la aventura,A Button: Begin adventure
+START_MENU_BACK,B: Volver al menú,B Button: Return to the menu
+DIALOG_ACCEPT,A: Aceptar,A: OK
+DIALOG_CANCEL,B: Cancelar,B: Cancel
+DIALOG_YES,A: Sí,A: Yes
+DIALOG_NO,B: No,B: No
+OPTIONS_TITLE,OPCIONES,OPTIONS
+OPTIONS_CONFIRM,CONFIRMAR,CONFIRM
+OPTIONS_QUIT,SALIR,QUIT
+OPTIONS_CONFIRM_HELP,Guarda los cambios y vuelve.,Save the changes and go back.
+OPTIONS_QUIT_HELP,Vuelve sin guardar los cambios.,Go back without saving the changes.
+OPTIONS_SAVE_CHANGES,¿Quieres guardar estos cambios?,Would you like to make these changes?
+OPTIONS_TEXT_SPEED,VELOCIDAD DEL TEXTO,TEXT SPEED
+OPTIONS_TEXT_SPEED_HELP,Puedes elegir entre tres velocidades para el texto.,You can choose from three different text-scrolling speeds.
+OPTIONS_SLOW,LENTA,SLOW
+OPTIONS_MID,MEDIA,MID
+OPTIONS_FAST,RÁPIDA,FAST
+OPTIONS_BATTLE_SCENE,ANIMACIONES,BATTLE SCENE
+OPTIONS_BATTLE_SCENE_HELP,Puedes elegir si ver las animaciones en los combates.,You can choose whether to view move animations.
+OPTIONS_ON,SÍ,ON
+OPTIONS_OFF,NO,OFF
+OPTIONS_SOUND,SONIDO,SOUND
+OPTIONS_SOUND_HELP,Puedes elegir cómo suena el juego.,You can choose the way the game sounds.
+OPTIONS_STEREO,ESTÉREO,STEREO
+OPTIONS_MONO,MONO,MONO
+OPTIONS_VOLUME_MASTER,VOLUMEN GENERAL,MASTER VOLUME
+OPTIONS_VOLUME_MASTER_HELP,El volumen de todo el juego.,The volume of the whole game.
+OPTIONS_VOLUME_MUSIC,MÚSICA,MUSIC
+OPTIONS_VOLUME_MUSIC_HELP,El volumen de la música.,The volume of the music.
+OPTIONS_VOLUME_SFX,EFECTOS,SOUND EFFECTS
+OPTIONS_VOLUME_SFX_HELP,El volumen de los efectos de sonido.,The volume of the sound effects.
+OPTIONS_VOLUME_CRIES,GRITOS,CRIES
+OPTIONS_VOLUME_CRIES_HELP,El volumen de los gritos de los Pokémon.,The volume of the Pokémon cries.
+OPTIONS_LANGUAGE,IDIOMA,LANGUAGE
+OPTIONS_LANGUAGE_HELP,El idioma de los textos del juego.,The language of the game's text.
+OPTIONS_FULLSCREEN,PANTALLA,SCREEN
+OPTIONS_FULLSCREEN_HELP,Puedes jugar en una ventana o a pantalla completa.,You can play in a window or in full screen.
+OPTIONS_WINDOW,VENTANA,WINDOW
+OPTIONS_FULL,COMPLETA,FULL

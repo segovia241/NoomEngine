@@ -15,6 +15,7 @@ const MENU_POKEDEX := "POKéDEX"
 const MENU_BAG := "MOCHILA"
 const MENU_PC := "PC"
 const MENU_BATTLE := "SIMULACIÓN DE BATALLA"
+const MENU_OPTIONS := "OPCIONES"
 const MENU_DEBUG := "DEBUG"
 const MENU_EXIT := "SALIR"
 
@@ -27,7 +28,7 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	object_interacted.connect(_on_object_interacted)
-	start_menu_items = PackedStringArray([MENU_POKEDEX, MENU_BAG, MENU_PC, MENU_BATTLE, MENU_DEBUG, MENU_EXIT])
+	start_menu_items = PackedStringArray([MENU_POKEDEX, MENU_BAG, MENU_PC, MENU_BATTLE, MENU_OPTIONS, MENU_DEBUG, MENU_EXIT])
 	start_menu_selected.connect(_on_start_menu_selected)
 	GameState.restore_player(self)
 	# La Cuerda Huida lleva a la entrada de este mapa.
@@ -56,6 +57,8 @@ func _on_start_menu_selected(_index: int, label: String) -> void:
 			var bag := BagScreen.open_overlay(self, BagScreen.Mode.FIELD)
 			_pause_for(bag)
 			bag.field_action.connect(_on_field_item)
+		MENU_OPTIONS:
+			_pause_for(OptionsMenu.open_overlay(self))
 		MENU_DEBUG:
 			_pause_for(DebugMenu.open_overlay(self))
 		MENU_POKEDEX:
@@ -69,7 +72,8 @@ func _pause_for(screen: Node) -> void:
 	_overlay_open = true
 	set_physics_process(false)
 	player.player_freeze()
-	screen.closed.connect(func() -> void:
+	# Algunas pantallas emiten `closed` con un valor (OptionsMenu: si se guardó).
+	screen.closed.connect(func(_result: Variant = null) -> void:
 		_overlay_open = false
 		set_physics_process(true)
 		# El equipo o el flag de seguidores pueden haber cambiado (mochila, DEBUG).

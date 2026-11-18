@@ -106,7 +106,10 @@ func _ready() -> void:
 	ok = ok and ProjectSettings.get_setting("physics/common/physics_ticks_per_second") == 60
 	ok = ok and InputMap.has_action("nova_a") and InputMap.has_action("nova_up")
 	var title: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
-	var next_scene: String = title.instantiate().next_scene
+	# Título -> menú de inicio -> NUEVA PARTIDA -> mapa de prueba.
+	var menu_scene: String = title.instantiate().next_scene
+	ok = ok and menu_scene == "res://scenes/system/start_menu/start_menu.tscn"
+	var next_scene: String = load(menu_scene).instantiate().new_game_scene
 	ok = ok and next_scene == "res://scenes/maps/map_test.tscn"
 	var map: RpgMap = load(next_scene).instantiate()
 	map.auto_step = false

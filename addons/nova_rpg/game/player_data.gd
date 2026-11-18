@@ -35,11 +35,33 @@ var pokedex := PokedexState.new()
 var npc_follower := {}
 ## Cajas del PC (PCStorage).
 var storage := PCStorage.new()
+## Segundos jugados hasta el último guardado o carga (play_seconds() suma los de ahora).
+var play_time := 0.0
+## Medallas conseguidas (ids libres del juego, p. ej. &"trio_badge").
+var badges: Array = []
+## Dónde se guardó: escena, casilla y dirección del jugador ("" = sin sitio; lo pone
+## GameState.save_game). El menú de inicio vuelve ahí al Continuar.
+var location_scene := ""
+var location_coords := Vector2i.ZERO
+var location_facing := 0
+## Cuándo empezó a contar el tiempo de esta sesión (Time.get_ticks_msec()).
+var _session_start := Time.get_ticks_msec()
 
 
 static func new_game() -> PlayerData:
 	current = PlayerData.new()
 	return current
+
+
+## Segundos jugados, contando los de esta sesión.
+func play_seconds() -> float:
+	return play_time + (Time.get_ticks_msec() - _session_start) / 1000.0
+
+
+## «H:MM» del tiempo jugado (máximo 999:59, como en los juegos).
+func play_time_text() -> String:
+	var minutes := mini(int(play_seconds()) / 60, 999 * 60 + 59)
+	return "%d:%02d" % [minutes / 60, minutes % 60]
 
 
 func add_to_party(p: PartyPokemon) -> bool:
@@ -100,7 +122,9 @@ func to_dict() -> Dictionary:
 		"party": party.map(func(p: PartyPokemon) -> Dictionary: return p.to_dict()),
 		"repel_steps": repel_steps, "repel_item": String(repel_item),
 		"escape_scene": escape_scene, "escape_coords": [escape_coords.x, escape_coords.y], "flags": flags,
-		"pokedex": pokedex.to_dict(), "npc_follower": npc_follower, "storage": storage.to_dict()}
+		"pokedex": pokedex.to_dict(), "npc_follower": npc_follower, "storage": storage.to_dict(),
+		"play_time": play_seconds(), "badges": badges.map(func(b: Variant) -> String: return str(b)),
+		"location": {"scene": location_scene, "coords": [location_coords.x, location_coords.y], "facing": location_facing}}
 
 
 static func from_dict(d: Dictionary) -> PlayerData:
@@ -126,6 +150,13 @@ static func from_dict(d: Dictionary) -> PlayerData:
 					pd.pokedex.register_pokemon(s)
 	for p in pd.party:   # partidas guardadas antes de la Pokédex
 		pd.pokedex.register_pokemon(p)
+	pd.play_time = float(d.get("play_time", 0.0))
+	pd.badges = (d.get("badges", []) as Array).map(func(b: Variant) -> StringName: return StringName(b))
+	var loc: Dictionary = d.get("location", {})
+	pd.location_scene = String(loc.get("scene", ""))
+	var lc: Array = loc.get("coords", [0, 0])
+	pd.location_coords = Vector2i(int(lc[0]), int(lc[1]))
+	pd.location_facing = int(loc.get("facing", 0))
 	return pd
 
 
@@ -137,13 +168,23 @@ func save(path: String = SAVE_PATH) -> Error:
 	return OK
 
 
-static func load_game(path: String = SAVE_PATH) -> PlayerData:
+static func has_save(path: String = SAVE_PATH) -> bool:
+	return FileAccess.file_exists(path)
+
+
+## Lee una partida guardada sin cambiar la activa (para enseñarla, p. ej. en Continuar).
+static func read_save(path: String = SAVE_PATH) -> PlayerData:
 	if not FileAccess.file_exists(path):
 		return null
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if not d is Dictionary:
+	return from_dict(d) if d is Dictionary else null
+
+
+static func load_game(path: String = SAVE_PATH) -> PlayerData:
+	var pd := read_save(path)
+	if pd == null:
 		return null
-	current = from_dict(d)
+	current = pd
 	GameFlags.apply_saved()
 	NovaLanguage.apply()
 	return current

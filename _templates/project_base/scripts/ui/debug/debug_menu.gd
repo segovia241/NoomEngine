@@ -407,7 +407,8 @@ func _build_game_tab() -> Control:
 		_refresh_bag_info()
 		_say("Dinero: %d" % data.money))
 	_button(tab, "Guardar partida (user://save.json)", func() -> void:
-		_say("Guardada." if data.save() == OK else "No se pudo guardar."))
+		var scene := get_tree().current_scene
+		_say("Guardada." if GameState.save_game(scene as RpgMap if scene is RpgMap else null) == OK else "No se pudo guardar."))
 	_button(tab, "Cargar partida", func() -> void:
 		var pd := PlayerData.load_game()
 		if pd == null:
