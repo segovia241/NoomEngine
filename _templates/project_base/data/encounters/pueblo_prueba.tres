@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EncounterTable" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/encounters/encounter_table.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Pueblo de Prueba (hierba de la Ruta 19, agua de Ciudad Aspertia)"
+grass = Array[Dictionary]([{"species": "patrat", "min": 2, "max": 2}, {"species": "purrloin", "min": 2, "max": 2}, {"species": "patrat", "min": 3, "max": 3}, {"species": "purrloin", "min": 3, "max": 3}, {"species": "patrat", "min": 4, "max": 4}, {"species": "purrloin", "min": 4, "max": 4}, {"species": "patrat", "min": 4, "max": 4}, {"species": "purrloin", "min": 4, "max": 4}, {"species": "patrat", "min": 4, "max": 4}, {"species": "purrloin", "min": 4, "max": 4}, {"species": "patrat", "min": 4, "max": 4}, {"species": "purrloin", "min": 4, "max": 4}])
+dark_grass = Array[Dictionary]([])
+shaking_grass = Array[Dictionary]([{"species": "patrat", "min": 2, "max": 2}, {"species": "patrat", "min": 2, "max": 2}, {"species": "patrat", "min": 3, "max": 3}, {"species": "patrat", "min": 3, "max": 3}, {"species": "patrat", "min": 4, "max": 4}, {"species": "patrat", "min": 4, "max": 4}, {"species": "patrat", "min": 4, "max": 4}, {"species": "patrat", "min": 4, "max": 4}, {"species": "patrat", "min": 4, "max": 4}, {"species": "patrat", "min": 4, "max": 4}, {"species": "patrat", "min": 4, "max": 4}, {"species": "patrat", "min": 4, "max": 4}])
+surf = Array[Dictionary]([{"species": "basculin", "min": 5, "max": 15}, {"species": "basculin", "min": 5, "max": 15}, {"species": "basculin", "min": 5, "max": 15}, {"species": "basculin", "min": 5, "max": 15}, {"species": "basculin", "min": 5, "max": 15}])
+rippling_surf = Array[Dictionary]([{"species": "basculinbluestriped", "min": 5, "max": 15}, {"species": "basculinbluestriped", "min": 5, "max": 15}, {"species": "basculinbluestriped", "min": 5, "max": 15}, {"species": "basculinbluestriped", "min": 5, "max": 15}, {"species": "basculinbluestriped", "min": 5, "max": 15}])
+fishing = Array[Dictionary]([{"species": "goldeen", "min": 40, "max": 60}, {"species": "basculin", "min": 40, "max": 60}, {"species": "goldeen", "min": 50, "max": 70}, {"species": "goldeen", "min": 50, "max": 70}, {"species": "goldeen", "min": 50, "max": 70}])
+rippling_fishing = Array[Dictionary]([{"species": "goldeen", "min": 40, "max": 60}, {"species": "basculinbluestriped", "min": 40, "max": 60}, {"species": "seaking", "min": 50, "max": 70}, {"species": "seaking", "min": 50, "max": 70}, {"species": "seaking", "min": 50, "max": 70}])
+rates = {"grass": 1, "dark_grass": 0, "shaking_grass": 1, "surf": 10, "rippling_surf": 1, "fishing": 50, "rippling_fishing": 1}
+source = "aspertia_city, route_19"

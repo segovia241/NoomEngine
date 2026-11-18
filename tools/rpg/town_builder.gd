@@ -14,6 +14,10 @@ const PC_DOOR := Vector2i(38, 26)          # casilla de la puerta del Centro en 
 const ROUTE_SIZE := Vector2i(20, 30)
 const ROUTE_OFFSET := 24                   # x de la ruta respecto al pueblo (camino x 9-10 = 33-34)
 const ELEVATION := 3
+## Hierba alta del tileset de pokeemerald (Outside de PokeDestiny, MB_TALL_GRASS) y su variante
+## oscura (tile alternativo con MB_LONG_GRASS: la hierba oscura de B2W2, con combates dobles).
+const TALL_GRASS := Vector2i(1, 1)
+const DARK_GRASS_ALT := 1
 
 var outside_ts: TileSet
 var pc_ts: TileSet
@@ -190,6 +194,7 @@ func _make_route(town: Node) -> void:
 	root.set("name_icon", load("res://graphics/ui/place_name/icon_route_1.png"))
 	root.set("music", load("res://data/music/route_1.tres"))
 	root.set("weather", RpgWeather.Kind.SUNNY)
+	root.set("encounter_table", load("res://data/encounters/route_1.tres"))
 	root.set("environment", "ground")
 	var conn := RpgMapConnection.make(RpgMapConnection.Direction.SOUTH, "res://scenes/maps/map_test.tscn", -ROUTE_OFFSET)
 	root.set("connections", [conn] as Array[RpgMapConnection])
@@ -222,6 +227,18 @@ func _make_route(town: Node) -> void:
 		for x in ROUTE_SIZE.x:
 			if x < 3 or x >= ROUTE_SIZE.x - 3 or y < 2:
 				_perm(perm, x, y, true)
+	# Hierba (capa de tiles de 16 con la hierba alta de pokeemerald: Outside.png no trae): hierba alta
+	# a la izquierda del camino y hierba oscura (MB_LONG_GRASS: dobles) a la derecha.
+	var grass := _layer("Grass", _emerald_with_dark_grass())
+	root.add_child(grass)
+	root.move_child(grass, bottom.get_index() + 1)
+	root.set("layer_priorities", PackedInt32Array([3, 3, 2, 1]))
+	for y in range(9, 15):
+		for x in range(4, 8):
+			grass.set_cell(Vector2i(x, y), 0, TALL_GRASS)
+	for y in range(18, 24):
+		for x in range(12, 16):
+			grass.set_cell(Vector2i(x, y), 0, TALL_GRASS, DARK_GRASS_ALT)
 	# Cartel
 	var sign: Node = town.find_child("Cartel_30_18", true, false).duplicate()
 	sign.name = "Cartel_Ruta1"
@@ -232,6 +249,20 @@ func _make_route(town: Node) -> void:
 	player.position = Vector2(9, 27) * TILE
 	_own_all(root)
 	_save_scene(root, "res://scenes/maps/route_1.tscn")
+
+
+## El tileset de pokeemerald con la hierba oscura: el tile de hierba alta más oscuro y con
+## MB_LONG_GRASS (se guarda en data/tilesets/emerald.tres).
+func _emerald_with_dark_grass() -> TileSet:
+	var ts: TileSet = load("res://data/tilesets/emerald.tres")
+	var src := ts.get_source(0) as TileSetAtlasSource
+	if not src.has_alternative_tile(TALL_GRASS, DARK_GRASS_ALT):
+		src.create_alternative_tile(TALL_GRASS, DARK_GRASS_ALT)
+	var d := src.get_tile_data(TALL_GRASS, DARK_GRASS_ALT)
+	d.modulate = Color(0.62, 0.78, 0.62)
+	d.set_custom_data("behavior", RpgConst.MB_LONG_GRASS)
+	_save(ts, "res://data/tilesets/emerald.tres")
+	return ts
 
 
 ## Un rectángulo de camino (en tiles de 8): el borde con hierba del bloque de 4x4 (filas 12-15,
@@ -272,6 +303,7 @@ func _edit_town(town: Node) -> void:
 	town.set("name_icon", load("res://graphics/ui/place_name/icon_city.png"))
 	town.set("music", load("res://data/music/nuvema_town.tres"))
 	town.set("weather", RpgWeather.Kind.RAIN)
+	town.set("encounter_table", load("res://data/encounters/pueblo_prueba.tres"))
 	var conn := RpgMapConnection.make(RpgMapConnection.Direction.NORTH, "res://scenes/maps/route_1.tscn", ROUTE_OFFSET)
 	town.set("connections", [conn] as Array[RpgMapConnection])
 	# El Centro Pokémon (outside.png: filas 471-477, columnas 0-7) en una capa de tiles de 8 px,

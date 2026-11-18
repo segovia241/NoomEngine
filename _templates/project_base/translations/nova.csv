@@ -98,3 +98,7 @@ OPTIONS_FULLSCREEN_HELP,Puedes jugar en una ventana o a pantalla completa.,You c
 OPTIONS_WINDOW,VENTANA,WINDOW
 OPTIONS_FULL,COMPLETA,FULL
 BATTLE_ABILITY_POPUP,{ability}\nde {pokemon},{pokemon}'s\n{ability}
+FISHING_LANDED,¡Has pescado un Pokémon!,Landed a Pokémon!
+FISHING_NO_BITE,Ni siquiera pican...,Not even a nibble...
+FISHING_TOO_EARLY,¡Has tirado de la caña demasiado pronto!,Reeled it in too quickly!
+FISHING_TOO_LATE,¡Has tirado de la caña demasiado tarde!,Reeled it in too late!

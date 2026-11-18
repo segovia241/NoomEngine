@@ -10,7 +10,7 @@ extends SceneTree
 ## Retoca el map_test.tscn que haya (se puede relanzar: quita lo que añadió antes); después de
 ## build_map_test.gd hay que volver a lanzarlo.
 
-const OUTPUTS := {"data/tilesets": ["unova_outside.tres", "unova_pokecenter.tres"],
+const OUTPUTS := {"data/tilesets": ["unova_outside.tres", "unova_pokecenter.tres", "emerald.tres"],
 	"scenes/maps": ["map_test.tscn", "pokecenter.tscn", "route_1.tscn"]}
 
 

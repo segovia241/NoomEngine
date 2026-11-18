@@ -22,28 +22,32 @@ static var _tweens := {}
 
 
 ## Pone una música con fundido. Si ya suena esa misma, sigue (y vuelve a subir si se estaba yendo).
-static func play(track: RpgMusicTrack, tree: SceneTree = null) -> void:
+## `fade` (segundos) cambia los dos fundidos; 0 = de golpe (la música de combate al encontrar un
+## Pokémon salvaje, como en B2W2).
+static func play(track: RpgMusicTrack, tree: SceneTree = null, fade: float = -1.0) -> void:
+	var t_out := fade_out_time if fade < 0.0 else fade
+	var t_in := fade_in_time if fade < 0.0 else fade
 	if not _ensure_players(tree):
 		return
 	var cur := _players[_active]
 	if track == null or track.stream == null:
 		return
 	if track == _current and (cur.playing or not cur.is_inside_tree()):
-		_fade(cur, track.volume_db, fade_in_time, false)
+		_fade(cur, track.volume_db, t_in, false)
 		return
 	if cur.playing:
-		_fade(cur, SILENCE_DB, fade_out_time, true)
+		_fade(cur, SILENCE_DB, t_out, true)
 	_active = 1 - _active
 	var nxt := _players[_active]
 	_kill(nxt)
 	_current = track
 	nxt.stream = track.prepared_stream()
-	nxt.volume_db = SILENCE_DB
+	nxt.volume_db = SILENCE_DB if t_in > 0.0 else track.volume_db
 	if nxt.is_inside_tree():
 		nxt.play()
 	else:
 		nxt.play.call_deferred()   # tras el add_child diferido de _ensure_players
-	_fade(nxt, track.volume_db, fade_in_time, false)
+	_fade(nxt, track.volume_db, t_in, false)
 
 
 ## La música que suena ahora (o null).

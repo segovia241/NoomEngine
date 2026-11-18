@@ -31,6 +31,9 @@ signal warp_started(warp: RpgWarp)
 signal arrival_finished
 ## Se va a cruzar a un mapa conectado.
 signal connection_crossed(connection: RpgMapConnection)
+## Encuentro salvaje (RpgEncounters): {"kind", "pokemon": [{"species", "level"}], "double", "zone",
+## "stage"}. Quien lo escuche empieza el combate (la plantilla: map_test.gd).
+signal wild_encounter(info: Dictionary)
 
 const TILE := 16
 const PERMISSIONS_LAYER := "Permissions"
@@ -84,6 +87,10 @@ const DEFAULT_LAYER_PRIORITIES: PackedInt32Array = [3, 2, 1]
 @export var music: RpgMusicTrack
 ## Mapas pegados a este por sus lados (RpgMapConnection).
 @export var connections: Array[RpgMapConnection] = []
+## Encuentros salvajes del mapa (EncounterTable: hierba, hierba oscura, surf, pesca...).
+@export var encounter_table: EncounterTable
+## Si es false, no hay encuentros al andar (sí al pescar).
+@export var wild_encounters := true
 ## A cuántas casillas del borde de un mapa conectado se precarga (dormido en el árbol), para que
 ## al cruzar no haya que montar nada.
 @export var warm_distance := 6
@@ -93,6 +100,8 @@ var objects: Array[ObjectEvent] = []
 var warps: Array[RpgWarp] = []
 ## El cartel del nombre (o null).
 var name_popup: RpgMapNamePopup
+## Los encuentros salvajes (RpgEncounters) del mapa.
+var encounters: RpgEncounters
 ## Mapas conectados ya montados: {"connection", "rect" (casillas en este mapa), "offset",
 ## "permissions", "layers", "size"}.
 var connected: Array[Dictionary] = []
@@ -256,6 +265,9 @@ func _finish_setup(carried_followers: RpgFollowers) -> void:
 		add_child(followers)
 		# Después de colocar al jugador (GameState.restore_player en _on_map_ready).
 		followers.refresh.call_deferred()
+	if player != null and encounters == null:
+		encounters = RpgEncounters.new(self)
+		add_child(encounters)
 	_prepare_connected.call_deferred()
 	_on_map_ready()
 
@@ -500,7 +512,7 @@ func step() -> void:
 		player.update_transition_state()
 		var input := player.get_field_input(new_keys, held_keys)
 		if not player_controls_locked:
-			if process_player_field_input(input) or try_warp(input):
+			if process_player_field_input(input) or try_warp(input) or try_wild_encounter(input):
 				player_controls_locked = true
 			else:
 				player.player_step(input["dpad_direction"], new_keys, held_keys)
@@ -620,7 +632,7 @@ func show_message(text: String) -> void:
 
 func _on_message_closed() -> void:
 	message_finished.emit()
-	if not tasks.any(func(t: RpgTask) -> bool: return t is InteractionScript):
+	if not tasks.any(func(t: RpgTask) -> bool: return t is InteractionScript or t.keeps_controls):
 		release_controls()
 
 
@@ -680,6 +692,44 @@ func try_warp(input: Dictionary) -> bool:
 			start_warp(d)
 			return true
 	return false
+
+
+## Encuentro salvaje al dar un paso (CheckStandardWildEncounter / EventWildBattleCall_CreateRandom).
+func try_wild_encounter(input: Dictionary) -> bool:
+	if not input["took_step"] or encounters == null or encounter_table == null:
+		return false
+	var info := encounters.on_step(player.current_coords)
+	if info.is_empty() or not (wild_encounters or info["kind"] in ["shaking_grass", "rippling_surf"]):
+		return false
+	begin_wild_encounter(info)
+	return true
+
+
+## Empieza un encuentro: congela el mapa y avisa (wild_encounter). Sin nadie que lo escuche, no pasa nada.
+func begin_wild_encounter(info: Dictionary) -> void:
+	if wild_encounter.get_connections().is_empty():
+		release_controls()
+		return
+	player_controls_locked = true
+	for o in objects:
+		if o != player:
+			o.freeze()
+	player.player_freeze()
+	wild_encounter.emit(info)
+
+
+## Pesca hacia donde mira el jugador (con cualquier caña: en B2W2 solo hay una). Devuelve false si
+## no hay agua delante o el mapa no tiene pesca.
+func start_fishing() -> bool:
+	if player == null or encounters == null or player_controls_locked or not player.is_standing_still():
+		return false
+	var front := player.get_in_front_position()
+	if not RpgMetatileBehavior.MetatileBehavior_IsSurfableWaterOrUnderwater(get_metatile_behavior_at(front.x, front.y)):
+		return false
+	var rippling: bool = not encounters.spot.is_empty() and encounters.spot["water"] and encounters.spot["tile"] == front
+	player_controls_locked = true
+	add_task(RpgFishing.new(self, rippling))
+	return true
 
 
 ## Empieza el viaje por un warp (con su animación de puerta o su fundido).

@@ -11,6 +11,10 @@ extends RpgMap
 ##     y DEBUG (añadir objetos a la mochila y Pokémon al equipo).
 
 const BATTLE_SCENE := "res://scenes/battle/battle_scene.tscn"
+## Música de los combates salvajes: empieza con el encuentro, no al abrir el combate (B2W2).
+const WILD_BATTLE_MUSIC := "res://data/music/battle_wild.tres"
+## Cañas de pescar (en B2W2 solo hay una; aquí cualquiera pesca en la tabla del mapa).
+const RODS: Array[StringName] = [&"oldrod", &"goodrod", &"superrod"]
 const MENU_POKEDEX := "POKéDEX"
 const MENU_BAG := "MOCHILA"
 const MENU_PC := "PC"
@@ -27,6 +31,7 @@ var _last_coords := Vector2i(-999, -999)
 ## precargado como vecino pasa por _ready dormido y sin jugador.
 func _on_map_ready() -> void:
 	object_interacted.connect(_on_object_interacted)
+	wild_encounter.connect(_on_wild_encounter)
 	start_menu_items = PackedStringArray([MENU_POKEDEX, MENU_BAG, MENU_PC, MENU_BATTLE, MENU_OPTIONS, MENU_DEBUG, MENU_EXIT])
 	start_menu_selected.connect(_on_start_menu_selected)
 	GameState.restore_player(self)
@@ -42,7 +47,7 @@ func _on_start_menu_selected(_index: int, label: String) -> void:
 	match label:
 		MENU_BATTLE:
 			GameState.save_player(self)
-			var scene: PackedScene = ResourceLoader.load_threaded_get(BATTLE_SCENE)
+			var scene := _battle_scene()
 			# Transición de entrada de B2W2 según lo que pisa el jugador (EncounterEffects).
 			set_physics_process(false)
 			player.player_freeze()
@@ -64,6 +69,37 @@ func _on_start_menu_selected(_index: int, label: String) -> void:
 			_pause_for(PokedexScreen.open_overlay(self))
 		MENU_PC:
 			_pause_for(StorageScreen.open_overlay(self))
+
+
+## La escena de combate (precargada en segundo plano al llegar al mapa).
+func _battle_scene() -> PackedScene:
+	var st := ResourceLoader.load_threaded_get_status(BATTLE_SCENE)
+	if st == ResourceLoader.THREAD_LOAD_LOADED or st == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		return ResourceLoader.load_threaded_get(BATTLE_SCENE)
+	return load(BATTLE_SCENE)
+
+
+## Encuentro salvaje (RpgEncounters): la música de combate empieza ya; la transición de B2W2 según
+## el terreno (hierba, hierba oscura doble, agua, pesca, hierba que se mueve) y, debajo, el combate
+## con esos Pokémon y su escenario.
+func _on_wild_encounter(info: Dictionary) -> void:
+	GameState.save_player(self)
+	GameState.battle_stage_id = String(info.get("stage", ""))
+	set_physics_process(false)
+	if ResourceLoader.exists(WILD_BATTLE_MUSIC):
+		RpgMusic.play(load(WILD_BATTLE_MUSIC), get_tree(), 0.0)
+	var battle := _battle_scene().instantiate()
+	battle.encounter = battle.Encounter.WILD
+	var sets := PackedStringArray()
+	for p in info["pokemon"]:
+		sets.append(PartyPokemon.create(String(p["species"]), int(p["level"])).to_showdown_set())
+	battle.wild_team = "\n\n".join(sets)
+	if info.get("double", false):
+		battle.battle_format = "gen9randomdoublesbattle"
+	battle.use_encounter_music()
+	battle.begin_loading()
+	var fx := EncounterEffects.load_default().for_zone(String(info.get("zone", "grass")))
+	EncounterTransition.play_into_scene(self, fx, battle)
 
 
 ## El mapa se para mientras hay una pantalla encima (mochila, debug).
@@ -89,6 +125,12 @@ func _on_field_item(item: GameItem, action: String) -> void:
 		"bicycle":
 			if not player.try_toggle_bike():
 				show_message("¡No puedes usar eso aquí!")
+		"field_hook":
+			if item.id in RODS:
+				if not start_fishing():
+					show_message("¡No hay agua delante para pescar!")
+			else:
+				show_message("%s: ¡Este no es momento de usar eso!" % item.name)
 		"escape_rope":
 			var pd := PlayerData.current
 			if pd.escape_scene == scene_file_path:

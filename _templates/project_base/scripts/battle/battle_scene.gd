@@ -477,6 +477,14 @@ func _type_icon(type_name: String) -> Texture2D:
 ## Empieza a preparar el combate (equipos y simulador, en un hilo). Se puede llamar antes de que la
 ## escena entre en el árbol: el mapa lo hace al empezar la transición de entrada, así el combate
 ## ya está listo cuando se destapa la pantalla. Si no se llama, lo hace _start_battle.
+## La música ya empezó con el encuentro (RpgMusic): el escenario no pone la suya. Antes de añadir
+## la escena al árbol.
+func use_encounter_music() -> void:
+	var stage_view := get_node_or_null("Stage")
+	if stage_view != null:
+		stage_view.autoplay_music = false
+
+
 func begin_loading() -> void:
 	if _load_task >= 0:
 		return

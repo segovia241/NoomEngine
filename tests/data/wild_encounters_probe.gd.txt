@@ -1,0 +1,256 @@
+extends Node
+## Encuentros salvajes (ver tests/test_wild_encounters.gd). La sonda no es la escena actual: los
+## mapas sí (y el combate, que los sustituye).
+var fails := []
+var got := []   # encuentros recogidos
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func phys(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+func cur() -> RpgMap:
+	return get_tree().current_scene as RpgMap
+
+## Carga un mapa como escena actual y engancha los encuentros a la sonda (sin empezar combates).
+func open_map(path: String) -> RpgMap:
+	var old := get_tree().current_scene
+	var m: RpgMap = load(path).instantiate()
+	get_tree().root.add_child.call_deferred(m)
+	await get_tree().process_frame
+	get_tree().current_scene = m
+	if old != null and old != self and is_instance_valid(old):
+		old.queue_free()
+	await phys(3)
+	for c in m.wild_encounter.get_connections():
+		m.wild_encounter.disconnect(c["callable"])
+	m.wild_encounter.connect(func(info): got.append(info))
+	return m
+
+## Anda arriba y abajo hasta que haya `n` encuentros nuevos (o `max_steps` pasos).
+func walk_until(m: RpgMap, n: int, max_frames := 6000) -> bool:
+	var want := got.size() + n
+	var dir := RpgInput.UP
+	var start := m.player.current_coords
+	for i in max_frames:
+		if got.size() >= want:
+			m.forced_held_keys = 0
+			return true
+		if m.player_controls_locked and got.size() > 0:
+			m.release_controls()
+		var c := m.player.current_coords
+		if c.y <= start.y - 2:
+			dir = RpgInput.DOWN
+		elif c.y >= start.y + 2:
+			dir = RpgInput.UP
+		m.forced_held_keys = dir
+		await get_tree().physics_frame
+	m.forced_held_keys = 0
+	return false
+
+func water_tile(m: RpgMap, need_shore := false) -> Array:
+	# Una casilla de agua (y, si se pide, la de tierra de debajo para pescar mirando arriba).
+	for y in range(m._rect.position.y + 1, m._rect.end.y - 1):
+		for x in range(m._rect.position.x, m._rect.end.x):
+			if RpgMetatileBehavior.MetatileBehavior_IsSurfableWaterOrUnderwater(m.get_metatile_behavior_at(x, y)):
+				if not need_shore:
+					return [Vector2i(x, y)]
+				var below := Vector2i(x, y + 1)
+				if not RpgMetatileBehavior.MetatileBehavior_IsSurfableWaterOrUnderwater(m.get_metatile_behavior_at(below.x, below.y)) \
+						and m.get_collision_at(below.x, below.y) == 0:
+					return [Vector2i(x, y), below]
+	return []
+
+## Pesca y pulsa A cuando pica (o enseguida si `early`). Devuelve el final: "landed", "early",
+## "late", "nothing".
+func fish(m: RpgMap, early := false) -> String:
+	if not m.start_fishing():
+		return "no"
+	var task: RpgFishing = m.tasks.filter(func(t): return t is RpgFishing)[0]
+	var before := got.size()
+	for i in 600:
+		var press := false
+		if early and task.step == RpgFishing.Step.WAIT_BITE and task.timer == 3:
+			press = true
+		if not early and task.step == RpgFishing.Step.WAIT_HOOK and task.timer == 5:
+			press = true
+		# Cierra los mensajes con A.
+		if m.message_box.is_open() and i % 4 == 0:
+			press = true
+		m.forced_held_keys = RpgInput.A if press else 0
+		await get_tree().physics_frame
+		if task.done:
+			break
+	m.forced_held_keys = 0
+	await phys(2)
+	if got.size() > before:
+		return "landed"
+	return task.result_text if task.result_text != "" else "done"
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	PlayerData.new_game()
+	PlayerData.current.add_to_party(PartyPokemon.create("Eevee", 30))
+	PlayerData.current.add_to_party(PartyPokemon.create("Pikachu", 30))
+	GameFlags.set_value("followers", 0)
+
+	# --- La tabla: huecos y probabilidades de B2W2
+	var t: EncounterTable = load("res://data/encounters/route_1.tres")
+	check(t.grass.size() == 12 and t.surf.size() == 5 and t.fishing.size() == 5 and t.has("grass") and t.has("dark_grass")
+		and t.has("shaking_grass") and t.has("surf") and t.has("fishing"), "tabla de la Ruta 1 (Ruta 20 de B2W2): 7 tipos")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var hist := {}
+	for i in 4000:
+		var s: int = t.pick("grass", rng)["slot"]
+		hist[s] = hist.get(s, 0) + 1
+	check(absf(hist.get(0, 0) / 4000.0 - 0.20) < 0.03 and absf(hist.get(6, 0) / 4000.0 - 0.05) < 0.02 and hist.get(10, 0) < 120,
+		"huecos de hierba con los %% de B2W2 (20, 20, 10... 1): %s" % [hist])
+	var lv := t.pick("grass", rng)
+	check(lv["species"] in ["patrat", "pidove", "purrloin", "sewaddle"] and int(lv["level"]) >= 2 and int(lv["level"]) <= 4,
+		"Pokémon de la Ruta 20: %s nv. %d" % [lv["species"], lv["level"]])
+
+	# --- Hierba de la Ruta 1
+	var route := await open_map("res://scenes/maps/route_1.tscn")
+	check(route.encounters != null and route.encounter_table == t, "la Ruta 1 tiene sus encuentros")
+	route.encounters.phenomena = false
+	route.player.move_to_map_coords(5, 12)
+	check(route.encounters.kind_at(Vector2i(5, 12)) == "grass" and route.encounters.kind_at(Vector2i(13, 20)) == "dark_grass"
+		and route.encounters.kind_at(Vector2i(9, 20)) == "", "hierba alta, hierba oscura y camino")
+	var ok := await walk_until(route, 3)
+	check(ok, "andando por la hierba salen Pokémon (%d encuentros)" % got.size())
+	if not got.is_empty():
+		var e: Dictionary = got[0]
+		check(e["kind"] == "grass" and e["zone"] == "grass" and e["stage"] == "grass" and not e["double"]
+			and e["pokemon"].size() == 1, "encuentro de hierba: %s" % [e["pokemon"]])
+	# Hierba oscura: con dos Pokémon, a veces doble
+	route.release_controls()
+	got.clear()
+	route.player.move_to_map_coords(13, 21)
+	await walk_until(route, 12)
+	var doubles := got.filter(func(e): return e["double"])
+	check(got.size() == 12 and got.all(func(e): return e["kind"] == "dark_grass"), "en la hierba oscura: dark_grass")
+	check(doubles.size() >= 1 and doubles.size() <= 11 and doubles.all(func(e): return e["pokemon"].size() == 2 and e["zone"] == "grass_double"),
+		"a veces dobles (%d de 12)" % doubles.size())
+	# Repelente: no salen los de nivel menor que el primero del equipo
+	route.release_controls()
+	got.clear()
+	PlayerData.current.repel_steps = 999
+	route.player.move_to_map_coords(5, 12)
+	var any := await walk_until(route, 1, 1500)
+	check(not any, "con repelente y el equipo a nivel 30, no salen los de nivel 2-4")
+	PlayerData.current.repel_steps = 0
+	# Hierba que se mueve
+	route.release_controls()
+	got.clear()
+	route.encounters.place_spot(Vector2i(5, 10), false)
+	route.player.move_to_map_coords(5, 12)
+	route.player.object_event_turn(RpgConst.DIR_NORTH)
+	await phys(2)
+	for i in 200:
+		route.forced_held_keys = RpgInput.UP
+		await get_tree().physics_frame
+		if not got.is_empty():
+			break
+	route.forced_held_keys = 0
+	check(not got.is_empty() and got[0]["kind"] == "shaking_grass" and got[0]["zone"] == "strong"
+		and got[0]["pokemon"][0]["species"] in ["audino", "dunsparce"], "al pisar la hierba que se mueve: %s" % [got[0]["pokemon"] if not got.is_empty() else []])
+	check(route.encounters.spot.is_empty(), "y el fenómeno se va")
+	# Los fenómenos salen solos (cada 20 pasos, el 10 %)
+	route.release_controls()
+	route.encounters.phenomena = true
+	RpgEncounters.phenomenon_steps = 0
+	var appeared := false
+	for i in 2000:   # 100 intentos al 10 %
+		route.encounters._update_phenomenon(Vector2i(5, 12))
+		if not route.encounters.spot.is_empty():
+			appeared = true
+			break
+	check(appeared and route.encounters.kind_at(route.encounters.spot["tile"]) != "", "aparece hierba que se mueve sola (en hierba)")
+	route.encounters.clear_spot()
+
+	# --- Agua del pueblo: surf y pesca
+	var town := await open_map("res://scenes/maps/map_test.tscn")
+	town.encounters.phenomena = false
+	got.clear()
+	var w := water_tile(town, true)
+	check(not w.is_empty(), "el pueblo tiene agua con orilla")
+	if not w.is_empty():
+		town.player.move_to_map_coords(w[0].x, w[0].y)
+		town.player.flags |= RpgConst.PLAYER_AVATAR_FLAG_SURFING
+		check(town.encounters.kind_at(w[0]) == "surf", "haciendo Surf en el agua: surf")
+		var surf_hit := {}
+		for i in 400:
+			var r := town.encounters.on_step(w[0])
+			if not r.is_empty():
+				surf_hit = r
+				break
+		check(surf_hit.get("kind", "") == "surf" and surf_hit["zone"] == "water" and surf_hit["stage"] == "water"
+			and surf_hit["pokemon"][0]["species"].begins_with("basculin"), "encuentro de surf: %s" % [surf_hit.get("pokemon", [])])
+		town.player.flags &= ~RpgConst.PLAYER_AVATAR_FLAG_SURFING
+		# Pesca desde la orilla
+		town.player.move_to_map_coords(w[1].x, w[1].y)
+		town.player.object_event_turn(RpgConst.DIR_NORTH)
+		await phys(3)
+		var landed := ""
+		for k in 8:
+			var r := await fish(town)
+			if r == "landed":
+				landed = r
+				break
+		check(landed == "landed" and got[-1]["kind"] == "fishing" and got[-1]["zone"] == "fishing", "pescando: pica y se pesca (%s)" % [got[-1]["pokemon"] if not got.is_empty() else []])
+		town.release_controls()
+		await phys(3)
+		var too_early := ""
+		for k in 8:
+			too_early = await fish(town, true)
+			if too_early != "nothing" and too_early != RpgFishing.TEXT_NO_BITE:
+				break
+		check(too_early == RpgFishing.TEXT_TOO_EARLY, "tirar antes de que pique: «demasiado pronto» (%s)" % too_early)
+		check(not town.player.invisible and not town.player_controls_locked, "tras pescar, el jugador vuelve")
+		# Agua que burbujea delante: siempre pica (rippling_fishing)
+		town.encounters.place_spot(w[0], true)
+		got.clear()
+		var r2 := await fish(town)
+		check(r2 == "landed" and got[-1]["kind"] == "rippling_fishing", "en agua que burbujea siempre pica: %s" % [got[-1]["pokemon"] if not got.is_empty() else []])
+		town.release_controls()
+
+	# --- Un encuentro de verdad: la música de combate empieza con el encuentro
+	var town2: RpgMap = load("res://scenes/maps/map_test.tscn").instantiate()
+	get_tree().root.add_child.call_deferred(town2)
+	await get_tree().process_frame
+	var old := get_tree().current_scene
+	get_tree().current_scene = town2
+	if old != self and is_instance_valid(old):
+		old.queue_free()
+	await phys(5)
+	var town_music := RpgMusic.current()
+	town2.begin_wild_encounter({"kind": "grass", "pokemon": [{"species": "patrat", "level": 3}], "double": false,
+		"zone": "grass", "stage": "grass"})
+	await phys(2)
+	var wild_music: RpgMusicTrack = load("res://data/music/battle_wild.tres")
+	check(RpgMusic.current() == wild_music and town_music != wild_music, "al encontrarlo ya suena la música de combate salvaje de B2W2")
+	var saw_transition := false
+	var battle: Node = null
+	for i in 900:
+		await get_tree().physics_frame
+		if not saw_transition and get_tree().root.find_children("*", "", true, false).any(func(n): return n is EncounterTransition):
+			saw_transition = true
+		var sc := get_tree().current_scene
+		if sc != null and sc.scene_file_path.ends_with("battle_scene.tscn"):
+			battle = sc
+			break
+	check(saw_transition, "con la transición de encuentro de B2W2")
+	check(battle != null, "llega el combate")
+	if battle != null:
+		check(battle.encounter == battle.Encounter.WILD and battle.wild_team.begins_with("Patrat"), "salvaje: %s" % battle.wild_team.get_slice("\n", 0))
+		check(not battle.view.music_player.playing and RpgMusic.current() == wild_music, "el combate no vuelve a empezar la música")
+		check(GameState.battle_stage_id == "grass" or battle.view.stage != null, "escenario de hierba")
+	print("PROBE OK" if fails.is_empty() else "PROBE FAIL %s" % [fails])
+	get_tree().quit(0 if fails.is_empty() else 1)

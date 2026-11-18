@@ -177,11 +177,14 @@ Los warps (`RpgWarp`: puertas animadas, felpudos y escaleras), las conexiones en
 música de cada mapa y el cartel con el nombre del lugar están en `docs/MAPS_TRAVEL.md`. El pueblo
 tiene un Centro Pokémon con puerta y la salida norte lleva a la Ruta 1.
 
+## Encuentros salvajes
+Hierba, hierba oscura, hierba que se mueve, surf y pesca, como en Black 2 / White 2: ver
+`docs/WILD_ENCOUNTERS.md`.
+
 ## Lo que no está portado
 - Hierba que tapa al personaje y huellas.
 - Reflejos en el agua.
-- Encuentros salvajes.
-- Pesca y buceo.
+- Buceo.
 - Bases secretas, alfombras de salto, compuertas giratorias y rocas de Fuerza.
 - La secuencia del Pokémon al usar Surf.
 

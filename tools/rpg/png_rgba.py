@@ -12,8 +12,12 @@ def read_png_rgba(path):
         elif t == b"IDAT": idat += c
     raw = zlib.decompress(idat)
     bpp = {6: 4, 2: 3, 3: 1, 0: 1, 4: 2}[ct]
-    assert bd == 8, bd
-    stride = w * bpp; out = []; prev = bytearray(stride); p = 0
+    assert bd == 8 or (ct == 3 and bd in (1, 2, 4)), bd
+    # Con paleta de 1, 2 o 4 bits: filas de (w * bd + 7) // 8 bytes, filtro con 1 byte por píxel.
+    stride = w * bpp if bd == 8 else (w * bd + 7) // 8
+    if bd != 8:
+        bpp = 1
+    out = []; prev = bytearray(stride); p = 0
     for y in range(h):
         f = raw[p]; p += 1; line = bytearray(raw[p:p+stride]); p += stride
         for x in range(stride):
@@ -30,7 +34,12 @@ def read_png_rgba(path):
             if ct == 6: row.append(tuple(line[x*4:x*4+4]))
             elif ct == 2: row.append(tuple(line[x*3:x*3+3]) + (255,))
             elif ct == 3:
-                k = line[x]; a_ = trns[k] if trns and k < len(trns) else 255
+                if bd == 8:
+                    k = line[x]
+                else:
+                    per = 8 // bd
+                    k = (line[x // per] >> (8 - bd * (x % per + 1))) & ((1 << bd) - 1)
+                a_ = trns[k] if trns and k < len(trns) else 255
                 row.append(plte[k] + (a_,))
         out.append(row)
     return w, h, out

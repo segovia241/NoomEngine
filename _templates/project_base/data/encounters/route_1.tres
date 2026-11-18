@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EncounterTable" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/encounters/encounter_table.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Ruta 1 (Ruta 20 de B2W2)"
+grass = Array[Dictionary]([{"species": "pidove", "min": 2, "max": 2}, {"species": "sewaddle", "min": 2, "max": 2}, {"species": "patrat", "min": 3, "max": 3}, {"species": "purrloin", "min": 3, "max": 3}, {"species": "patrat", "min": 3, "max": 3}, {"species": "sewaddle", "min": 3, "max": 3}, {"species": "pidove", "min": 4, "max": 4}, {"species": "sewaddle", "min": 4, "max": 4}, {"species": "purrloin", "min": 4, "max": 4}, {"species": "sunkern", "min": 4, "max": 4}, {"species": "purrloin", "min": 4, "max": 4}, {"species": "sunkern", "min": 4, "max": 4}])
+dark_grass = Array[Dictionary]([{"species": "pidove", "min": 9, "max": 9}, {"species": "venipede", "min": 10, "max": 10}, {"species": "patrat", "min": 10, "max": 10}, {"species": "purrloin", "min": 10, "max": 10}, {"species": "patrat", "min": 10, "max": 10}, {"species": "sewaddle", "min": 11, "max": 11}, {"species": "pidove", "min": 10, "max": 10}, {"species": "sewaddle", "min": 10, "max": 10}, {"species": "purrloin", "min": 11, "max": 11}, {"species": "sunkern", "min": 11, "max": 11}, {"species": "purrloin", "min": 11, "max": 11}, {"species": "sunkern", "min": 11, "max": 11}])
+shaking_grass = Array[Dictionary]([{"species": "audino", "min": 2, "max": 2}, {"species": "audino", "min": 2, "max": 2}, {"species": "audino", "min": 3, "max": 3}, {"species": "dunsparce", "min": 3, "max": 3}, {"species": "audino", "min": 4, "max": 4}, {"species": "audino", "min": 4, "max": 4}, {"species": "audino", "min": 4, "max": 4}, {"species": "audino", "min": 4, "max": 4}, {"species": "audino", "min": 4, "max": 4}, {"species": "audino", "min": 4, "max": 4}, {"species": "audino", "min": 4, "max": 4}, {"species": "audino", "min": 4, "max": 4}])
+surf = Array[Dictionary]([{"species": "basculin", "min": 5, "max": 15}, {"species": "azurill", "min": 5, "max": 15}, {"species": "basculin", "min": 5, "max": 15}, {"species": "basculin", "min": 5, "max": 15}, {"species": "basculin", "min": 5, "max": 15}])
+rippling_surf = Array[Dictionary]([{"species": "basculinbluestriped", "min": 5, "max": 15}, {"species": "marill", "min": 5, "max": 15}, {"species": "basculinbluestriped", "min": 5, "max": 15}, {"species": "azumarill", "min": 5, "max": 15}, {"species": "azumarill", "min": 5, "max": 15}])
+fishing = Array[Dictionary]([{"species": "poliwag", "min": 40, "max": 60}, {"species": "basculin", "min": 40, "max": 60}, {"species": "poliwag", "min": 50, "max": 70}, {"species": "poliwag", "min": 50, "max": 70}, {"species": "poliwag", "min": 50, "max": 70}])
+rippling_fishing = Array[Dictionary]([{"species": "poliwhirl", "min": 40, "max": 60}, {"species": "basculinbluestriped", "min": 40, "max": 60}, {"species": "poliwhirl", "min": 50, "max": 70}, {"species": "politoed", "min": 50, "max": 70}, {"species": "politoed", "min": 50, "max": 70}])
+rates = {"grass": 1, "dark_grass": 3, "shaking_grass": 1, "surf": 10, "rippling_surf": 1, "fishing": 50, "rippling_fishing": 1}
+source = "route_20"
