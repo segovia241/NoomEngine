@@ -1,0 +1,31 @@
+# Guía para Claude Code: portar cosas de B2W2 (pokebw2) a NoomEngine
+
+Esta carpeta explica **cómo se hizo** la integración de los encuentros salvajes de Black 2 / White 2
+(commit `6fd0a808`, rama `claude-wild-encounters`) y, en general, cómo se sacan recursos (música,
+sonidos, gráficos, datos) de los repositorios vecinos y se meten en la plantilla de proyecto de
+Nova. Úsala como receta antes de tocar encuentros, música o cualquier otro port de B2W2.
+
+| Archivo | Qué cuenta |
+|---|---|
+| [01_fuentes_y_flujo.md](01_fuentes_y_flujo.md) | Los repositorios de origen, dónde vive cada cosa, la plantilla `.novatpl`, cómo regenerarla y cómo probar |
+| [02_audio_pokebw2.md](02_audio_pokebw2.md) | Cómo se convierte música (SSEQ) y efectos de sonido de la DS a `.ogg` con punto de bucle |
+| [03_encuentros_salvajes.md](03_encuentros_salvajes.md) | El proceso completo de los encuentros salvajes, paso a paso, y recetas para modificarlos |
+| [04_checklist_nuevo_port.md](04_checklist_nuevo_port.md) | Lista de comprobación para el próximo port desde pokebw2 |
+
+La documentación funcional (qué hace el sistema, para el usuario) está en
+[`docs/WILD_ENCOUNTERS.md`](../WILD_ENCOUNTERS.md). Esta carpeta es la de **proceso** (cómo se
+construyó y cómo cambiarlo sin romper nada).
+
+## Lo más importante en 6 líneas
+
+1. **Nunca se edita a mano lo generado**: los `.tres`, `.ogg` y `.png` de
+   `_templates/project_base/` salen de scripts en `tools/`. Cambia el script y vuelve a lanzarlo.
+2. **Las fuentes están al lado** de NoomEngine: `../pokebw2`, `../pokeemerald`,
+   `../LA BASE DE SKY` (Essentials), `../PokemonGodotPersonal-main`.
+3. **La lógica se porta del C de pokebw2** (nombres de función y constantes citados en los
+   comentarios), no se inventa.
+4. **Tras cambiar `addons/` o `_templates/project_base/` hay que regenerar
+   `_templates/nova_template.novatpl`**; si no, los proyectos nuevos no ven el cambio.
+5. **Cada sistema tiene su prueba** en `tests/` que crea un proyecto nuevo desde la plantilla y lo
+   ejercita; se añade a `tests/run_all.sh`.
+6. **Todo (código, comentarios, docs, commits) va en español**, con el estilo de los existentes.

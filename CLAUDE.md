@@ -1,0 +1,13 @@
+# NoomEngine (Nova)
+
+Antes de portar o modificar sistemas o recursos de Black 2 / White 2 (encuentros, música, sonidos,
+gráficos, mapas), lee `docs/guia_claude/README.md`: explica de dónde sale cada recurso
+(`../pokebw2`, `../pokeemerald`, `../LA BASE DE SKY`, `../PokemonGodotPersonal-main`), qué scripts
+de `tools/` lo extraen y el orden para regenerar y probar.
+
+Reglas básicas:
+- Lo de `_templates/project_base/` es generado por `tools/`: cambia el script, no el resultado.
+- Tras tocar `addons/` o `_templates/project_base/`, regenera la plantilla:
+  `godot --headless --editor --path . --script res://tools/battle/build_template.gd`.
+- Cada sistema tiene su prueba en `tests/` (y en `tests/run_all.sh`).
+- Código, comentarios, docs y commits en español. `../pokebw2` es de solo lectura.
