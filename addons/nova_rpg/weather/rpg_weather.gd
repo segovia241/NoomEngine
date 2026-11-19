@@ -237,11 +237,13 @@ func _apply_overlay(d: Dictionary, fade: float) -> void:
 	if _overlay_tween != null and _overlay_tween.is_valid():
 		_overlay_tween.kill()
 	_overlay_tween = create_tween().set_parallel(true) if fade > 0.0 else null
+	var tweened := 0
 	for key in d:
 		var v: Variant = d[key]
 		if key == "sun_glow":
 			if _overlay_tween != null:
 				_overlay_tween.tween_property(self, "_sun_level", float(v), fade)
+				tweened += 1
 			else:
 				_sun_level = float(v)
 			continue
@@ -249,11 +251,27 @@ func _apply_overlay(d: Dictionary, fade: float) -> void:
 			_mat.set_shader_parameter(key, v)
 			continue
 		if _overlay_tween != null:
-			_overlay_tween.tween_property(_mat, "shader_parameter/" + key, v, fade)
+			tween_shader_parameter(_overlay_tween, _mat, key, v, fade)
+			tweened += 1
 		else:
 			_mat.set_shader_parameter(key, v)
-	if _overlay_tween != null and d.is_empty():
+	# Un Tween sin nada que animar da error al arrancar.
+	if _overlay_tween != null and tweened == 0:
 		_overlay_tween.kill()
+		_overlay_tween = null
+
+
+## Anima un parámetro de shader con un Tween. No vale tween_property(mat, "shader_parameter/x"):
+## en el juego (sin el inspector) el ShaderMaterial no conoce esas propiedades hasta que se ponen,
+## y el Tween falla («The tweened property ... does not exist»). Empieza en su valor actual o, si
+## nunca se puso, en el del shader.
+static func tween_shader_parameter(tw: Tween, mat: ShaderMaterial, key: String, to: Variant, duration: float) -> void:
+	var from: Variant = mat.get_shader_parameter(key)
+	if from == null and mat.shader != null:
+		from = RenderingServer.shader_get_parameter_default(mat.shader.get_rid(), key)
+	if from == null or typeof(from) != typeof(to):
+		from = to if from == null else type_convert(from, typeof(to))
+	tw.tween_method(func(x: Variant) -> void: mat.set_shader_parameter(key, x), from, to, duration)
 
 
 ## Partículas del clima que se va: dejan de salir y se desvanecen (o se quitan de golpe).

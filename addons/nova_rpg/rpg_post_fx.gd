@@ -69,7 +69,7 @@ func refresh() -> void:
 	if _ray_tween != null and _ray_tween.is_valid():
 		_ray_tween.kill()
 	_ray_tween = create_tween()
-	_ray_tween.tween_property(material, "shader_parameter/ray_strength", rays, 1.0)
+	RpgWeather.tween_shader_parameter(_ray_tween, material, "ray_strength", rays, 1.0)
 	_process(0.0)
 
 
