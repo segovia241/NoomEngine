@@ -40,6 +40,9 @@ tienen sonido, y en pokeemerald tampoco. `tools/rpg/build_weather_sounds.py [rut
 convierte las muestras (IMA ADPCM, que Godot no importa) a `.ogg` en
 `_templates/project_base/audio/sfx/weather/` con la nota de su secuencia. Necesita `ffmpeg`.
 
+Suenan en su propio bus, **Weather** (`RpgWeather.WEATHER_BUS`), con su volumen en las Opciones
+(«CLIMA», `GameSettings` `volume_weather`), aparte del de los efectos. Por defecto está a la mitad.
+
 | Archivo | Secuencia | Muestra |
 |---|---|---|
 | `rain.ogg` | `SEQ_SE_FLD_31` (bucle) | `wb_fld_rain` |

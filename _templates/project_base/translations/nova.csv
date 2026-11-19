@@ -89,6 +89,8 @@ OPTIONS_VOLUME_MUSIC,MÚSICA,MUSIC
 OPTIONS_VOLUME_MUSIC_HELP,El volumen de la música.,The volume of the music.
 OPTIONS_VOLUME_SFX,EFECTOS,SOUND EFFECTS
 OPTIONS_VOLUME_SFX_HELP,El volumen de los efectos de sonido.,The volume of the sound effects.
+OPTIONS_VOLUME_WEATHER,CLIMA,WEATHER
+OPTIONS_VOLUME_WEATHER_HELP,"El volumen de la lluvia, el viento y los truenos.","The volume of the rain, wind and thunder."
 OPTIONS_VOLUME_CRIES,GRITOS,CRIES
 OPTIONS_VOLUME_CRIES_HELP,El volumen de los gritos de los Pokémon.,The volume of the Pokémon cries.
 OPTIONS_LANGUAGE,IDIOMA,LANGUAGE

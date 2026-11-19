@@ -56,6 +56,8 @@ signal mechanic_triggered(kind: String, side: String, slot: int, info: Dictionar
 ## Se activó la habilidad de un Pokémon (ventana de habilidad de B2W2): lado ("p1"/"p2"), puesto,
 ## nombre y habilidad (en español si se conoce).
 signal ability_shown(side: String, slot: int, pokemon: String, ability: String)
+## El jugador ha ganado el combate (antes de los mensajes del final).
+signal battle_won
 const STATUS_NAMES := {"brn": "QUE", "par": "PAR", "slp": "DOR", "frz": "CON", "psn": "ENV", "tox": "ENV"}
 const STATUS_TEXT := {"brn": "se ha quemado", "par": "está paralizado", "slp": "se ha dormido",
 	"frz": "se ha congelado", "psn": "ha sido envenenado", "tox": "ha sido gravemente envenenado"}
@@ -142,6 +144,8 @@ enum Encounter { TRAINER, WILD }
 ## «quiere luchar» y saca a su Pokémon con la Poké Ball.
 @export var encounter: Encounter = Encounter.TRAINER
 @export var trainer_name := "El rival"
+## Equipo del entrenador (texto de equipo de Showdown; "" = uno aleatorio del formato).
+@export_multiline var trainer_team := ""
 ## Pokémon salvajes (texto de equipo de Showdown; vacío = aleatorios del formato: uno, o dos en dobles).
 @export_multiline var wild_team := ""
 @export var wild_intro_text := "¡Un %s salvaje apareció!"
@@ -594,9 +598,13 @@ func _init_battle(seed: String, r: PSBattleRunner) -> void:
 			var gen: Array = PSTeamsMod.Teams.generate(battle_format, {"seed": PSPRNG.new(seed)})
 			if not gen.is_empty():
 				foe_team = PSTeamsMod.Teams.pack(gen.slice(0, side_size()))
+	elif not trainer_team.strip_edges().is_empty():
+		foe_team = trainer_team
 	r.start(battle_format, seed, {"p1": "\n\n".join(team), "p2": foe_team}, {"p1": "Tú", "p2": "Rival"})
 	r.run_steps(2)   # >start y >player p1: ya existen los Pokémon del jugador
 	bridge = BattleBagBridge.new(r, party if not team.is_empty() else ([] as Array[PartyPokemon]), indices)
+	# Contra salvajes la mochila deja lanzar Poké Balls (y la Cuerda Huida); contra entrenadores no.
+	bridge.wild = encounter == Encounter.WILD
 	if not team.is_empty():
 		bridge.apply_party_state()
 	var parts := seed.split(",")
@@ -1704,6 +1712,7 @@ func _finish_battle() -> void:
 	var player: String = pd.player_name if pd != null else "Jugador"
 	var wild := encounter == Encounter.WILD
 	if winner == "Tú":
+		battle_won.emit()
 		if not wild:
 			_play_bgm(_win_music(false))
 			await _show(trainer_defeated_text % trainer_name)

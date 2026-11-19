@@ -236,7 +236,7 @@ final, que avanzan solos o con A, y se vuelve al mapa.
 `win_trainer_music`; vacías, las de `data/music/battle_win_*.tres`), `prize_money`,
 `trainer_lose_text`, los textos y los tiempos.
 
-**Las músicas** salen de `tools/rpg/build_battle_win_music.py`.
+**Las músicas** salen de `tools/rpg/build_battle_music.py`.
 
 **Combate salvaje:** el rival es `wild_team` (texto de equipo de Showdown) o, si está vacío, los
 primeros de un equipo aleatorio del formato: uno, o dos en dobles.

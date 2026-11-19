@@ -141,7 +141,7 @@ func _ready() -> void:
 	menu.choose()
 	await wait_for(func(): return child_of_type(menu, "OptionsMenu") != null)
 	var opts: OptionsMenu = child_of_type(menu, "OptionsMenu")
-	check(opts != null and opts.rows.size() == 9, "OPCIONES abre las opciones (%d filas)" % (opts.rows.size() if opts else 0))
+	check(opts != null and opts.rows.size() == 10, "OPCIONES abre las opciones (%d filas)" % (opts.rows.size() if opts else 0))
 	check(opts.get_node("%Title").text == "OPCIONES" and opts.get_node("%Description").text.begins_with("Puedes elegir entre tres"),
 		"título y explicación de la fila")
 	check(opts.rows[0].entry.index_of(opts.rows[0].current) == 1, "velocidad del texto: MEDIA por defecto")
@@ -165,7 +165,13 @@ func _ready() -> void:
 	await press(opts, &"nova_down")
 	await press(opts, &"nova_left")
 	check(GameSettings.value("volume_music") == 70 and is_equal_approx(bus_linear("Music"), 0.7), "música al 70 %")
-	for i in 3:
+	await press(opts, &"nova_down")
+	await press(opts, &"nova_down")
+	check(opts.rows[opts.cursor].entry.setting == "volume_weather" and GameSettings.value("volume_weather") == 50,
+		"fila CLIMA (aparte de los efectos), a la mitad")
+	await press(opts, &"nova_left")
+	check(GameSettings.value("volume_weather") == 40 and is_equal_approx(bus_linear("Weather"), 0.4), "clima al 40 %")
+	for i in 2:
 		await press(opts, &"nova_down")
 	check(opts.rows[opts.cursor].entry.setting == "language", "fila del idioma")
 	check((opts.get_node("%Rows") as Control).position.y < 0.0, "las filas se desplazan")

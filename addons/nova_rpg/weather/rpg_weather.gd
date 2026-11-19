@@ -27,6 +27,8 @@ signal lightning
 
 enum Kind { CLEAR, RAIN, THUNDERSTORM, GUSTY_RAIN, SNOW, FLUTTER, BLIZZARD, DIAMOND_DUST, SANDSTORM, FOG, SUNNY }
 
+## Bus de audio de los sonidos del clima (GameSettings "volume_weather").
+const WEATHER_BUS := &"Weather"
 const NAMES := {
 	Kind.CLEAR: "Despejado", Kind.RAIN: "Lluvia", Kind.THUNDERSTORM: "Tormenta eléctrica",
 	Kind.GUSTY_RAIN: "Lluvia con ráfagas", Kind.SNOW: "Nieve", Kind.FLUTTER: "Copos revoloteantes",
@@ -98,14 +100,16 @@ func _ready() -> void:
 	_mat.shader = load(OVERLAY_SHADER)
 	_overlay.material = _mat
 	_layer.add_child(_overlay)
+	# Su propio bus (volumen «CLIMA» de las Opciones, aparte de los efectos); se crea si falta.
+	GameSettings.bus_index(WEATHER_BUS)
 	_ambience = AudioStreamPlayer.new()
-	_ambience.bus = &"SFX"
+	_ambience.bus = WEATHER_BUS
 	add_child(_ambience)
 	_thunder = AudioStreamPlayer.new()
-	_thunder.bus = &"SFX"
+	_thunder.bus = WEATHER_BUS
 	add_child(_thunder)
 	_gust = AudioStreamPlayer.new()
-	_gust.bus = &"SFX"
+	_gust.bus = WEATHER_BUS
 	add_child(_gust)
 
 

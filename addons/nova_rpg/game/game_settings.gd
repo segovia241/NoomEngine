@@ -14,13 +14,15 @@ extends RefCounted
 ##   GameSettings.define("vibration", true, func(v): Input.vibrate_handheld(100) if v else null)
 ## La escena de Opciones (scenes/system/options/) enseña los que tenga en su lista.
 ##
-## Volúmenes: buses de audio Music, SFX y Cries (res://default_bus_layout.tres; si faltan, se
-## crean al aplicar). Un AudioStreamPlayer suena con el volumen de su bus (`bus = &"Music"`).
+## Volúmenes: buses de audio Music, SFX, Cries y Weather (res://default_bus_layout.tres; si faltan,
+## se crean al aplicar). Weather (lluvia, viento, truenos de RpgWeather) va aparte de los efectos y
+## empieza a la mitad, porque el clima suena mucho más fuerte que el resto. Un AudioStreamPlayer suena con el volumen de su bus (`bus = &"Music"`).
 
 const PATH := "user://settings.cfg"
 const SECTION := "settings"
 ## Buses de los volúmenes (ajuste -> bus).
-const BUSES := {"volume_master": &"Master", "volume_music": &"Music", "volume_sfx": &"SFX", "volume_cries": &"Cries"}
+const BUSES := {"volume_master": &"Master", "volume_music": &"Music", "volume_sfx": &"SFX", "volume_cries": &"Cries",
+	"volume_weather": &"Weather"}
 ## Caracteres por fotograma de cada velocidad del texto (lenta, media, rápida).
 const TEXT_SPEEDS: Array[int] = [1, 2, 4]
 
@@ -33,6 +35,7 @@ static var defaults := {
 	"volume_music": 80,
 	"volume_sfx": 100,
 	"volume_cries": 100,
+	"volume_weather": 50,
 	"language": "",    # "" = el del proyecto (NovaLanguage)
 	"fullscreen": false,
 }

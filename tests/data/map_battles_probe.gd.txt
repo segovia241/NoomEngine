@@ -1,0 +1,175 @@
+extends Node
+## NPC de combate del mapa de prueba y volumen del clima, en un proyecto nuevo.
+## Ver tests/test_map_battles.gd.
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+func tap(action: String) -> void:
+	Input.action_press(action)
+	await frames(3)
+	Input.action_release(action)
+	await frames(3)
+
+
+func _ready() -> void:
+	get_parent().remove_child.call_deferred(self)
+	get_tree().root.add_child.call_deferred(self)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.reset_to_defaults()
+	GameSettings.set_value("language", "es")
+	_weather_volume()
+	PlayerData.new_game()
+	var pk := PartyPokemon.create("groudon", 50)
+	pk.moves = PackedStringArray(["earthquake"])
+	pk.move_pp = PackedInt32Array([16])
+	PlayerData.current.add_to_party(pk)
+	get_tree().change_scene_to_file("res://scenes/maps/map_test.tscn")
+	var map := await _wait_map()
+	if map == null:
+		_end()
+		return
+	var mon: ObjectEvent = map.get_node("Objects/PokemonSalvaje")
+	var trainer: ObjectEvent = map.get_node("Objects/Entrenador")
+	check(mon.graphics != null and mon.graphics.texture != null and mon.graphics.texture.resource_path.contains("lucario"),
+		"el Pokémon del mapa lleva el gráfico de Lucario")
+	check(trainer.message.contains("hay que luchar"), "el entrenador dice su frase")
+	await _trainer(map, trainer)
+	map = get_tree().current_scene as RpgMap
+	if map != null:
+		await _wild(map)
+	_end()
+
+
+func _end() -> void:
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+## El volumen del clima: aparte de los efectos y a la mitad.
+func _weather_volume() -> void:
+	check(int(GameSettings.value("volume_weather")) == 50, "volumen del clima a la mitad por defecto")
+	var idx := AudioServer.get_bus_index(&"Weather")
+	check(idx >= 0, "bus Weather")
+	check(absf(AudioServer.get_bus_volume_db(idx) - linear_to_db(0.5)) < 0.1, "al 50 %% (%.1f dB)" % AudioServer.get_bus_volume_db(idx))
+	check(AudioServer.get_bus_send(idx) == &"Master", "manda a Master, no a SFX")
+	GameSettings.set_value("volume_sfx", 0)
+	check(not AudioServer.is_bus_mute(idx) and absf(AudioServer.get_bus_volume_db(idx) - linear_to_db(0.5)) < 0.1, "bajar los efectos no baja el clima")
+	GameSettings.set_value("volume_sfx", 100)
+	var menu: OptionsMenu = load("res://scenes/system/options/options_menu.tscn").instantiate()
+	var settings: Array = menu.entries.map(func(e): return e.setting)
+	check(settings.find("volume_weather") == settings.find("volume_sfx") + 1, "fila CLIMA en las Opciones, tras EFECTOS: %s" % [settings])
+	menu.free()
+	check(tr("OPTIONS_VOLUME_WEATHER") == "CLIMA", "texto «CLIMA» (%s)" % tr("OPTIONS_VOLUME_WEATHER"))
+	var w := RpgWeather.new()
+	add_child(w)
+	var buses := w.get_children().filter(func(c): return c is AudioStreamPlayer).map(func(c): return String(c.bus))
+	check(not buses.is_empty() and buses.all(func(b): return b == "Weather"), "los sonidos del clima van al bus Weather: %s" % [buses])
+	w.queue_free()
+
+
+func _wait_map() -> RpgMap:
+	for i in 1200:
+		await frames(1)
+		var m := get_tree().current_scene as RpgMap
+		if m != null and m.player != null and not RpgMapTravel.is_black() and i > 20:
+			await frames(10)
+			return m
+	check(false, "vuelta al mapa")
+	return null
+
+
+func _wait_battle() -> Node:
+	for i in 1500:
+		await frames(1)
+		var cur := get_tree().current_scene
+		if cur != null and cur.scene_file_path.ends_with("battle_scene.tscn"):
+			return cur
+	return null
+
+
+## Ponerse delante (a la izquierda) de `obj` mirando hacia él y pulsar A.
+func _talk(map: RpgMap, obj: ObjectEvent) -> void:
+	var c := obj.current_coords - Vector2i(1, 0)
+	map.player.move_to_map_coords(c.x, c.y)
+	map.player.object_event_turn(RpgConst.DIR_EAST)
+	await frames(5)
+	await tap("nova_a")
+
+
+func _trainer(map: RpgMap, trainer: ObjectEvent) -> void:
+	print("  -- entrenador")
+	await _talk(map, trainer)
+	check(map.message_box.is_open(), "al hablarle sale su frase")
+	# Pasar la frase con A hasta que empiece el combate.
+	var battle: Node = null
+	for i in 40:
+		if map.message_box.is_open():
+			await tap("nova_a")
+		else:
+			await frames(5)
+		var cur := get_tree().current_scene
+		if RpgMusic.current() != null and RpgMusic.current().resource_path.ends_with("battle_trainer.tres"):
+			break
+	check(RpgMusic.current() != null and RpgMusic.current().resource_path.ends_with("battle_trainer.tres"),
+		"su música (SEQ_BGM_VS_TRAINER) empieza al acabar la frase")
+	battle = await _wait_battle()
+	check(battle != null, "combate de entrenador")
+	if battle == null:
+		return
+	check(battle.encounter == 0 and battle.trainer_name == "Joven Teo", "contra Joven Teo")
+	check(battle.trainer_team.contains("Patrat") and battle.trainer_team.contains("Purrloin"), "con su equipo")
+	check(battle.prize_money == 112, "y su premio")
+	while battle.mode != 2:
+		await frames(1)
+	check(String(battle.active["p2"].get("name", "")) == "Patrat", "saca a Patrat (%s)" % battle.active["p2"].get("name", ""))
+	var r: Dictionary = battle.bridge.use_item(GameItem.get_item(&"pokeball"))
+	check(String(r.get("message", "")).contains("Entrenador ha bloqueado"), "contra un entrenador la Poké Ball se bloquea")
+	var money := PlayerData.current.money
+	battle.winner = "Tú"
+	battle._finish_battle()
+	map = await _wait_map()
+	if map == null:
+		return
+	check(PlayerData.current.money == money + 112, "cobra el premio")
+	check(bool(PlayerData.current.flags.get("trainer_defeated:map_test:Entrenador", false)), "queda vencido en la partida")
+	trainer = map.get_node("Objects/Entrenador")
+	check(trainer.message.contains("entrenar más"), "y ya solo dice su frase de después")
+	await _talk(map, trainer)
+	for i in 6:
+		if map.message_box.is_open():
+			await tap("nova_a")
+		await frames(10)
+	await frames(60)
+	check(get_tree().current_scene == map, "no vuelve a luchar")
+
+
+func _wild(map: RpgMap) -> void:
+	print("  -- Pokémon del mapa")
+	var mon: ObjectEvent = map.get_node("Objects/PokemonSalvaje")
+	await _talk(map, mon)
+	var battle := await _wait_battle()
+	check(battle != null, "combate salvaje al hablarle")
+	if battle == null:
+		return
+	check(battle.encounter == 1 and battle.wild_team.contains("Lucario") and battle.wild_team.contains("Level: 10"),
+		"contra Lucario de nivel 10")
+	while battle.mode != 2:
+		await frames(1)
+	var r: Dictionary = battle.bridge.use_item(GameItem.get_item(&"pokeball"))
+	print("  Poké Ball: ", r)
+	check(not String(r.get("message", "")).contains("Entrenador"), "contra salvajes no sale el aviso del entrenador")
+	check(bool(r.get("ok", false)), "la Poké Ball se lanza")
+	battle._flee()
+	map = await _wait_map()
+	check(map != null, "huye y vuelve al mapa")

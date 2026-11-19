@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Música de victoria del combate de Black 2 / White 2 (pokebw2 res/sound) -> plantilla.
+"""Música de combate de Black 2 / White 2 (pokebw2 res/sound) -> plantilla.
 
+  audio/bgm/battle/vs_trainer.ogg  + data/music/battle_trainer.tres      SEQ_BGM_VS_TRAINER
+      la de los entrenadores normales: empieza de golpe al verte / hablarle, antes de la
+      transición (EventBattleCall_DecideEnvTrainer de enceff.c; BATTLE_CALL_STEP_PLAY_BGM).
   audio/bgm/battle/win_wild.ogg    + data/music/battle_win_wild.tres     SEQ_BGM_WIN1
       la del combate salvaje: suena al debilitarse el último Pokémon salvaje, antes de la
       experiencia (btl_server_flow.c, SC_PLAY_BGM con GetWinBGM; btl_setup.c: winBgm = WIN1).
@@ -8,7 +11,9 @@
       la de los entrenadores normales: suena con «¡Has vencido a…!» (BattleClient_ExitTrainerBattle;
       btl_setup.c: winBgm = WIN2; WIN3 a WIN6 son de líderes, Alto Mando, Campeón...).
 
-Uso: python3 tools/rpg/build_battle_win_music.py     (necesita ffmpeg)
+(La de los salvajes, SEQ_BGM_VS_NORAPOKE, la hace build_encounters.py.)
+
+Uso: python3 tools/rpg/build_battle_music.py     (necesita ffmpeg)
 """
 import os
 import sys
@@ -22,6 +27,7 @@ BW2 = os.path.join(os.path.dirname(ROOT), "pokebw2")
 BASE = os.path.join(ROOT, "_templates", "project_base")
 
 TRACKS = [
+    ("vs_trainer", "vs_trainer", "battle_trainer", "Combate contra entrenador (pokebw2 SEQ_BGM_VS_TRAINER)"),
     # (secuencia, ogg, tres, título)
     ("win1", "win_wild", "battle_win_wild", "Victoria contra Pokémon salvaje (pokebw2 SEQ_BGM_WIN1)"),
     ("win2", "win_trainer", "battle_win_trainer", "Victoria contra entrenador (pokebw2 SEQ_BGM_WIN2)"),

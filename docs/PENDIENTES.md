@@ -24,6 +24,11 @@ Cosas que faltan o que quedaron a medias. Al resolver una, se borra de aquí.
 - **Música:** B2W2 empieza la música de combate con la transición; aquí empieza al cargar el
   combate.
 
+## NPC de combate
+- **Entrenadores:** luchan al hablarles; falta que te vean y vengan (línea de visión de B2W2) y
+  su sprite en el combate.
+- **Pokémon fijos:** no desaparecen al vencerlos o capturarlos.
+
 ## Final del combate
 - **Al perder:** se vuelve al mapa en el mismo sitio; en B2W2 se aparece en el último Centro
   Pokémon (`EventBattleLose`).
@@ -34,6 +39,8 @@ Cosas que faltan o que quedaron a medias. Al resolver una, se borra de aquí.
   la de entrenador.
 
 ## Poké Balls
+- **Captura:** contra salvajes la Poké Ball se gasta pero el Pokémon siempre escapa: falta la
+  fórmula de captura y añadirlo al equipo o a la caja (`BattleBagBridge.catch_handler`).
 - **Captura y retirada:** las animaciones de Essentials (`ballBurstCapture`, `ballBurstRecall`,
   `PokeballThrowCapture`) no están portadas. Al retirarse, el Pokémon se desvanece.
 - **Dos Pokémon iguales sin mote:** el registro del combate los identifica por nombre, así que los

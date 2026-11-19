@@ -52,6 +52,13 @@ label = "OPTIONS_VOLUME_SFX"
 description = "OPTIONS_VOLUME_SFX_HELP"
 kind = 1
 
+[sub_resource type="Resource" id="opt_weather"]
+script = ExtResource("2")
+setting = "volume_weather"
+label = "OPTIONS_VOLUME_WEATHER"
+description = "OPTIONS_VOLUME_WEATHER_HELP"
+kind = 1
+
 [sub_resource type="Resource" id="opt_cries"]
 script = ExtResource("2")
 setting = "volume_cries"
@@ -111,7 +118,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
-entries = Array[ExtResource("2")]([SubResource("opt_text_speed"), SubResource("opt_battle_scene"), SubResource("opt_sound"), SubResource("opt_master"), SubResource("opt_music"), SubResource("opt_sfx"), SubResource("opt_cries"), SubResource("opt_language"), SubResource("opt_fullscreen")])
+entries = Array[ExtResource("2")]([SubResource("opt_text_speed"), SubResource("opt_battle_scene"), SubResource("opt_sound"), SubResource("opt_master"), SubResource("opt_music"), SubResource("opt_sfx"), SubResource("opt_weather"), SubResource("opt_cries"), SubResource("opt_language"), SubResource("opt_fullscreen")])
 row_scene = ExtResource("3")
 sound_cursor = ExtResource("6")
 sound_change = ExtResource("6")

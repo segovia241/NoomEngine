@@ -88,7 +88,7 @@ mapa coloca al jugador con `GameState.restore_player(self)`, como hace `map_test
 ## Opciones
 
 Las filas de B2W2 (velocidad del texto, animaciones de combate y sonido estéreo/mono) y además:
-volumen general, música, efectos, gritos, idioma y pantalla completa. «Guardar antes de
+volumen general, música, efectos, clima, gritos, idioma y pantalla completa. «Guardar antes de
 infrarrojos» y «estilo de combate» no se incluyen: el motor no tiene infrarrojos y el combate
 aún no pregunta si cambiar de Pokémon.
 
@@ -115,11 +115,12 @@ título, que los aplica al empezar.
 | `battle_animations` | sí / no | Con «no», `BattleStageView.play_animation` no anima |
 | `sound_mode` | 0 estéreo, 1 mono | Mono: `AudioEffectStereoEnhance` sin lados en el bus Master |
 | `volume_master/music/sfx/cries` | 0–100 | Volumen de los buses Master, Music, SFX y Cries |
+| `volume_weather` | 0–100 (50 por defecto) | Volumen del bus Weather: lluvia, viento y truenos de `RpgWeather`, aparte de los efectos. Empieza a la mitad porque el clima suena mucho más fuerte que el resto |
 | `language` | `""`, `es`, `en`… | Idioma; manda sobre el de la partida (`""` = el de la partida o el del proyecto) |
 | `fullscreen` | sí / no | Pantalla completa |
 
 Los buses están en `default_bus_layout.tres`; si faltan, `GameSettings` los crea. Los
-reproductores de la plantilla ya tienen su bus (música → Music, efectos → SFX, gritos → Cries).
+reproductores de la plantilla ya tienen su bus (música → Music, efectos → SFX, gritos → Cries, clima → Weather).
 Si añades uno, ponle `bus = &"SFX"` (o el que toque).
 
 Para un ajuste propio y su fila:
