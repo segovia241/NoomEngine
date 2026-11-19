@@ -215,6 +215,13 @@ hace la Meteoróloga del Pueblo de prueba). El clima forzado del menú DEBUG man
 ### Sonido y especiales
 | Comando | Qué hace |
 |---|---|
+| `playbgm(MUS_X, TRUE)`, `savebgm(MUS_X)`, `fadenewbgm(MUS_X)`, `fadedefaultbgm`, `fadeoutbgm(V)` / `fadeinbgm(V)` | Música (`MUS_X` es `data/music/x.tres`) |
+| `playfanfare(item)` + `waitfanfare` | Fanfarria de `audio/me/` con la música pausada |
+| `fadescreen(FADE_TO_BLACK)`, `fadescreenspeed(FADE_X, V)` | Funde la pantalla a negro o blanco y espera |
+| `warp(MAP_X, X, Y)`, `warpsilent(...)` | Viaja a otro mapa (a una casilla, a un warp por su nombre o al centro); el script acaba |
+| `setrespawn`, `setrespawn(MAP_X, X, Y)` | Dónde reaparece el jugador al perder |
+| `checkpartymove(MOVE_X)` | `VAR_RESULT` = puesto del Pokémon que lo sabe (6 si ninguno) |
+| `addobject(ID)`, `showobjectat(ID, MAP_X)`, `hideobjectat(ID, MAP_X)` | Hace salir, muestra u oculta un objeto del mapa |
 | `playse(SE_X)` | Efecto del mapa (`SE_WALL_HIT` = el `wall_hit` de `RpgMap.sound_effects`) |
 | `playmoncry(SPECIES_X, 0)` + `waitmoncry` | Grito |
 | `special(Nombre)` / `specialvar(VAR, Nombre)` | Funciones del juego. Vienen `HealPlayerParty`, `GetBattleOutcome` y `GetPlayerFacingDirection` |
@@ -291,11 +298,12 @@ juego los empieza; en la plantilla lo hace `map_test.gd`, `_on_battle_requested`
 
 ## Diferencias con pokeemerald
 
-- **Mensajes:** `msgbox` cierra el mensaje al pulsar A. Para dejar uno abierto, usa `message` +
-  `waitmessage`.
+- **Mensajes:** `msgbox` (MSGBOX_DEFAULT) deja la caja abierta tras la pulsación, como pokeemerald,
+  hasta `release`, `closemessage`, el final del script, un combate o el siguiente mensaje. Si el
+  script sigue con otra cosa (un combate a mano, un movimiento largo), pon `closemessage` antes.
 - **Opciones de `multichoice`:** se escriben en el propio script (`"A|B|C"`) en vez de usar las
   listas `MULTI_*` del juego.
-- **Comandos de la GBA:** los de memoria, gráficos y BG (`setmetatile`, `loadword`,
+- **Comandos de la GBA:** los de memoria, gráficos y BG (`setmetatile` (los tiles de Nova no tienen número de metatile), `giveegg` (el equipo aún no tiene huevos), `loadword`,
   `special(DoSomethingBg)`…) no existen. Un comando que no existe da error con su línea y el script
   sigue.
 - **Comandos que faltan** (lista en `docs/PENDIENTES.md`): warps (`warp`), tiendas (`pokemart`),

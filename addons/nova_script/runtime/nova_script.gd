@@ -44,6 +44,24 @@ static var specials: Dictionary = {}
 static var screens: Dictionary = {}
 ## {NOMBRE} en los textos: nombre -> Callable() -> String.
 static var placeholders: Dictionary = {}
+## Mapas por nombre (MAP_X de los scripts) -> ruta de la escena. Los que no estén aquí se buscan
+## en MAP_DIRS («MAP_ROUTE_1» -> res://scenes/maps/route_1.tscn).
+static var maps: Dictionary = {}
+const MAP_DIRS: PackedStringArray = ["res://scenes/maps"]
+## Músicas por nombre (MUS_X) -> ruta del RpgMusicTrack. Las que no estén aquí se buscan en
+## MUSIC_DIRS («MUS_ROUTE_1» -> res://data/music/route_1.tres).
+static var music_tracks: Dictionary = {}
+const MUSIC_DIRS: PackedStringArray = ["res://data/music"]
+## Música guardada por playbgm(X, TRUE) o savebgm(X) y la que se apagó con fadeoutbgm (la
+## recupera fadeinbgm).
+static var saved_music: RpgMusicTrack
+## Fanfarrias (ME) por nombre -> ruta. Las que no estén aquí se buscan en FANFARE_DIRS
+## («MUS_OBTAIN_ITEM» no existe: usa el nombre del archivo, p. ej. «item» -> res://audio/me/item.ogg).
+static var fanfares: Dictionary = {}
+const FANFARE_DIRS: PackedStringArray = ["res://audio/me"]
+## La fanfarria que suena ahora (la música del mapa se pausa mientras tanto).
+static var _fanfare: AudioStreamPlayer
+static var paused_music: RpgMusicTrack
 static var _constants: Dictionary = {}
 static var _movements: Dictionary = {}
 static var _programs: Dictionary = {}
@@ -210,6 +228,84 @@ static func species_id(value: String) -> String:
 ## Id de GameItem de ITEM_X («ITEM_POKE_BALL» -> «pokeball»).
 static func item_id(value: String) -> String:
 	return _prefixed_id(value, "ITEM_")
+
+
+## Escena de un mapa de MAP_X (o de una ruta res://...), o "" si no existe.
+static func map_scene_path(value: String) -> String:
+	return _named_resource(value, "MAP_", maps, MAP_DIRS, ".tscn")
+
+
+## La música de MUS_X / SEQ_BGM_X (o de una ruta res://...), o null si no existe.
+static func music_track(value: String) -> RpgMusicTrack:
+	var v := PksProgram.unquote(value)
+	for prefix in ["MUS_", "SEQ_BGM_"]:
+		if v.begins_with(prefix):
+			v = "MUS_" + v.substr(prefix.length())
+	var path := _named_resource(v, "MUS_", music_tracks, MUSIC_DIRS, ".tres")
+	return load(path) as RpgMusicTrack if not path.is_empty() else null
+
+
+static func _named_resource(value: String, prefix: String, table: Dictionary, dirs: PackedStringArray, ext: String) -> String:
+	var v := PksProgram.unquote(value)
+	if v.begins_with("res://"):
+		return v if ResourceLoader.exists(v) else ""
+	if table.has(v):
+		return String(table[v])
+	if v.begins_with(prefix):
+		v = v.substr(prefix.length())
+	v = v.to_lower()
+	for d in dirs:
+		var path := "%s/%s%s" % [d, v, ext]
+		if ResourceLoader.exists(path):
+			return path
+	return ""
+
+
+## Toca una fanfarria (ME) sobre la música, que se pausa hasta que acabe. `value`: nombre del
+## archivo de res://audio/me (con o sin MUS_ / SEQ_ME_), una ruta res:// o una de `fanfares`.
+## Devuelve false si no existe.
+static func play_fanfare(value: String) -> bool:
+	var v := PksProgram.unquote(value)
+	for prefix in ["MUS_", "SEQ_ME_", "ME_"]:
+		if v.begins_with(prefix):
+			v = v.substr(prefix.length())
+	var path := ""
+	if v.begins_with("res://"):
+		path = v
+	elif fanfares.has(PksProgram.unquote(value)):
+		path = String(fanfares[PksProgram.unquote(value)])
+	else:
+		for d in FANFARE_DIRS:
+			var candidate := "%s/%s.ogg" % [d, v.to_lower()]
+			if ResourceLoader.exists(candidate):
+				path = candidate
+				break
+	var tree := Engine.get_main_loop() as SceneTree
+	if path.is_empty() or not ResourceLoader.exists(path) or tree == null:
+		return false
+	if _fanfare != null and is_instance_valid(_fanfare):
+		_fanfare.stop()
+		_fanfare.queue_free()
+	var player := AudioStreamPlayer.new()
+	player.bus = &"SFX"
+	player.stream = load(path)
+	var music := RpgMusic.active_player()
+	var paused_music := music != null and music.playing and not music.stream_paused
+	if paused_music:
+		music.stream_paused = true
+	player.finished.connect(func() -> void:
+		if paused_music and is_instance_valid(music):
+			music.stream_paused = false
+		player.queue_free())
+	tree.root.add_child(player)
+	player.play()
+	_fanfare = player
+	return true
+
+
+## ¿Sigue sonando la fanfarria?
+static func fanfare_playing() -> bool:
+	return _fanfare != null and is_instance_valid(_fanfare) and _fanfare.playing
 
 
 static func move_id(value: String) -> String:

@@ -20,7 +20,8 @@ func _ready() -> void:
 	check(manager.create_project(base, "MvpScreens") == OK, "proyecto creado")
 	var proj := manager.project_path
 	for f in ["scripts/ui/save/save_screen.gd", "scripts/ui/shop/shop_screen.gd", "scripts/ui/name_input/name_input_screen.gd",
-			"scripts/system/new_game_intro.gd", "scenes/system/new_game_intro.tscn", "data/characters/item_ball.tres", "data/characters/player_girl.tres"]:
+			"scripts/system/new_game_intro.gd", "scenes/system/new_game_intro.tscn", "data/characters/item_ball.tres", "data/characters/player_girl.tres",
+			"audio/me/item.ogg", "audio/me/key_item.ogg", "audio/sfx/ui/shop_buy.ogg"]:
 		check(FileAccess.file_exists(proj.path_join(f)), "en el proyecto: " + f)
 	var fl := FileAccess.open(proj.path_join("probe.gd"), FileAccess.WRITE)
 	fl.store_string(FileAccess.get_file_as_string("res://tests/data/mvp_screens_probe.gd.txt"))

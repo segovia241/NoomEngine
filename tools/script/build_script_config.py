@@ -7,7 +7,7 @@
   constants.json   constantes que los scripts usan como números: MSGBOX_*, YES/NO
                    (asm/macros/event.inc), B_OUTCOME_* (include/constants/battle.h), DIR_*,
                    MALE/FEMALE (include/constants/global.h), LOCALID_PLAYER/CAMERA y OBJ_EVENT_ID_*
-                   (include/constants/event_objects.h), MULTI_B_PRESSED (include/constants/script_menu.h).
+                   (include/constants/event_objects.h), MULTI_B_PRESSED (include/constants/script_menu.h), FADE_* (include/constants/field_weather.h).
                    Las de cada juego se añaden con NovaScript.register_constant o con «const» en el .pks.
 
 Los font_config.json y command_config.json del addon son los de Poryscript (../poryscript).
@@ -48,7 +48,8 @@ def main():
     for rel, pat in (("include/constants/battle.h", r"B_OUTCOME_\w+"),
                      ("include/constants/global.h", r"DIR_(?:NONE|SOUTH|NORTH|WEST|EAST|SOUTHWEST|SOUTHEAST|NORTHWEST|NORTHEAST)|MALE|FEMALE"),
                      ("include/constants/event_objects.h", r"LOCALID_(?:PLAYER|CAMERA)"),
-                     ("include/constants/script_menu.h", r"MULTI_B_PRESSED")):
+                     ("include/constants/script_menu.h", r"MULTI_B_PRESSED"),
+                     ("include/constants/field_weather.h", r"FADE_(?:FROM|TO)_(?:BLACK|WHITE)")):
         for name, value in defines(rel, pat).items():
             if re.fullmatch(r"-?(0x[0-9a-fA-F]+|\d+)", value):
                 consts[name] = int(value, 0)

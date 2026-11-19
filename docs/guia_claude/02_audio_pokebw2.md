@@ -83,12 +83,20 @@ Músicas ya extraídas (para no repetirlas):
 | `audio/bgm/battle/vs_trainer.ogg` | `SEQ_BGM_VS_TRAINER` | `build_battle_music.py` |
 | `audio/bgm/battle/win_wild.ogg` | `SEQ_BGM_WIN1` | `build_battle_music.py` |
 | `audio/bgm/battle/win_trainer.ogg` | `SEQ_BGM_WIN2` | `build_battle_music.py` |
+| `audio/me/item.ogg`, `key_item.ogg` | `SEQ_ME_ITEM`, `SEQ_ME_KEYITEM` (fanfarria de objeto: `finditem`, `giveitem`) | `tools/rpg/build_shop_sounds.py` |
+| `audio/sfx/ui/shop_buy.ogg` | `SEQ_SE_SYS_22` (pagar en la tienda; instrumento PSG) | `tools/rpg/build_shop_sounds.py` |
 | `audio/sfx/field/door_*.ogg` | `SEQ_SE_FLD_20/21/22` | `build_town_assets.py` |
 | `audio/sfx/field/fishing_cast.ogg` | `SEQ_SE_FLD_19` | `build_encounters.py` |
 | `audio/sfx/weather/*.ogg` | `SEQ_SE_FLD_31/32/33/99` | `build_weather_sounds.py` |
 
 Los **gritos** no salen de pokebw2: vienen de Essentials (`LA BASE DE SKY/Audio/SE/Cries`,
 `<ESPECIE>.ogg` y `<ESPECIE>_faint.ogg`) y se copian a `audio/cries/<id>.ogg`.
+
+## Instrumentos PSG
+
+Algunos efectos (`BANK_SE_WB_SYS_22`…) usan instrumentos `"type": "psg"` (onda cuadrada con `duty`)
+en vez de muestras. `nds_sseq.py` los toca con una onda cuadrada de 256 puntos y su ciclo de
+trabajo (`psg_wave`); los de ruido (`"noise"`) aún no se tocan (la nota se salta).
 
 ## Problemas conocidos
 

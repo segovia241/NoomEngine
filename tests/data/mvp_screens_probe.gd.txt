@@ -148,6 +148,7 @@ func _shop() -> void:
 	await tap("nova_up")
 	await tap("nova_a")
 	check(pd.bag.quantity(&"potion") == 2 and pd.money == 3000 - 2 * potion.price, "comprar 2: mochila y dinero (%d $)" % pd.money)
+	check(shop._sfx != null and shop._sfx.stream == shop.sound_buy, "comprar suena con el sonido de pago")
 	await tap("nova_a")   # cierra el mensaje
 	# Sin dinero suficiente no vende.
 	pd.money = 0
@@ -198,6 +199,7 @@ func _find_items() -> void:
 	await _talk(ball1)
 	check(await _until(func() -> bool: return not is_instance_valid(ball1) or ball1.is_queued_for_deletion() or map.get_node_or_null("Objects/PokeBallSuelo1") == null), "se quita del mapa")
 	check(pd.bag.quantity(&"potion") == potions + 1, "finditem da el objeto")
+	check(NovaScript.fanfare_playing(), "finditem suena con la fanfarria de objeto")
 	check(NovaScript.get_flag("FLAG_MAPTEST_ITEM_POCION"), "y pone su event_flag")
 	await _until(func() -> bool: return map.tasks.is_empty() and not map.message_box.is_open())
 	var balls := pd.bag.quantity(&"pokeball")

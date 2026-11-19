@@ -106,6 +106,9 @@ const DEFAULT_LAYER_PRIORITIES: PackedInt32Array = [3, 2, 1]
 @export var map_scripts_label := ""
 
 var objects: Array[ObjectEvent] = []
+## Objetos que no salieron al cargar porque su event_flag estaba puesto (FLAG_HIDE_*): fuera del
+## árbol, con su padre, para que `addobject` pueda hacerlos aparecer. Se liberan al salir el mapa.
+var hidden_objects: Array[Dictionary] = []
 ## Los warps del mapa (RpgWarp).
 var warps: Array[RpgWarp] = []
 ## El cartel del nombre (o null).
@@ -388,7 +391,8 @@ func _collect_objects(node: Node) -> void:
 		if c is ObjectEvent:
 			# Con su flag puesto no sale (los FLAG_HIDE_* de pokeemerald, removeobject).
 			if not c.event_flag.is_empty() and not Engine.is_editor_hint() and NovaScript.get_flag(c.event_flag):
-				c.queue_free()
+				hidden_objects.append({"node": c, "parent": node})
+				node.remove_child(c)
 				continue
 			objects.append(c)
 			if c is PlayerAvatar:
@@ -842,6 +846,10 @@ func detach_camera() -> void:
 
 
 func _exit_tree() -> void:
+	for h in hidden_objects:
+		if is_instance_valid(h["node"]) and not (h["node"] as Node).is_inside_tree():
+			(h["node"] as Node).free()
+	hidden_objects.clear()
 	for m in _prepared.values():
 		if is_instance_valid(m):
 			m.free()
@@ -918,6 +926,22 @@ func _arrive() -> void:
 					else:
 						player.object_event_turn(int(p.get("facing", w.exit_direction)))
 						add_task(RpgMapTravel.FadeArrivalTask.new(self, w.fade_time))
+			"script_warp":
+				# warp / warpsilent / warpteleport: a un warp del mapa, a unas casillas o al centro.
+				var wid := String(p.get("warp", ""))
+				var w2 := find_warp(StringName(wid)) if not wid.is_empty() else null
+				var dest: Vector2i = p.get("coords", Vector2i(-1, -1))
+				if w2 != null:
+					dest = w2.tile()
+				elif dest.x < 0 or dest.y < 0:
+					if not wid.is_empty():
+						push_warning("RpgMap: no hay warp «%s» en %s" % [wid, scene_file_path])
+					dest = _rect.get_center()
+				via_warp = true
+				player.move_to_map_coords(dest.x, dest.y)
+				player.object_event_turn(int(p.get("facing", RpgConst.DIR_SOUTH)))
+				player_controls_locked = true
+				add_task(RpgMapTravel.FadeArrivalTask.new(self, 0.25))
 			"connection":
 				var c: Vector2i = p["coords"]
 				player.move_to_map_coords(c.x, c.y)
@@ -1072,6 +1096,23 @@ func request_battle(info: Dictionary) -> bool:
 
 
 ## Quita un objeto del mapa (removeobject).
+## addobject: hace aparecer un objeto que no salió al cargar el mapa por su event_flag (TrySpawnObjectEvent).
+## Devuelve el objeto, o null si no hay ninguno con ese local_id (o ya está en el mapa).
+func spawn_hidden_object(local_id: int) -> ObjectEvent:
+	for i in hidden_objects.size():
+		var o := hidden_objects[i]["node"] as ObjectEvent
+		if o == null or o.local_id != local_id:
+			continue
+		var parent: Node = hidden_objects[i]["parent"]
+		hidden_objects.remove_at(i)
+		parent.add_child(o, true)
+		objects.append(o)
+		o.spawn(self)
+		o.sync_visual()
+		return o
+	return null
+
+
 func remove_object(o: ObjectEvent) -> void:
 	objects.erase(o)
 	if is_instance_valid(o):

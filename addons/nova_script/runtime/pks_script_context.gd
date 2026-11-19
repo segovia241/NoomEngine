@@ -209,6 +209,9 @@ func _step_movements() -> void:
 ## Guarda el script para retomarlo tras el combate y lo pide al mapa (RpgMap.request_battle).
 ## Si nadie lo atiende, sigue al momento con `outcome_if_none`.
 func start_battle(info: Dictionary, outcome_if_none := 0) -> Variant:
+	# El combate empieza con la caja de mensajes cerrada (un msgbox la deja abierta).
+	if map != null and map.message_box != null and map.message_box.is_holding():
+		map.message_box.close()
 	NovaScript.pending = save_state()
 	NovaScript.pending["kind"] = info.get("kind", "")
 	NovaScript.pending["info"] = info

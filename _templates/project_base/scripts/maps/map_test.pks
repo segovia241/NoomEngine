@@ -33,6 +33,7 @@ script MapTest_EventScript_Lucario {
     faceplayer
     playmoncry(SPECIES_LUCARIO, 0)
     msgbox("¡Gruaah!")
+    closemessage
     waitmoncry
     setwildbattle(SPECIES_LUCARIO, 10)
     dowildbattle

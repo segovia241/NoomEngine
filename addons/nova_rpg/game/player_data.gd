@@ -47,6 +47,11 @@ var badges: Array = []
 var location_scene := ""
 var location_coords := Vector2i.ZERO
 var location_facing := 0
+## Dónde reaparece el jugador al perder (setrespawn: el último Centro Pokémon): escena, casilla y
+## dirección ("" = sin sitio). Lo usa la vuelta tras perder un combate.
+var respawn_scene := ""
+var respawn_coords := Vector2i.ZERO
+var respawn_facing := 1
 ## Cuándo empezó a contar el tiempo de esta sesión (Time.get_ticks_msec()).
 var _session_start := Time.get_ticks_msec()
 
@@ -127,7 +132,8 @@ func to_dict() -> Dictionary:
 		"escape_scene": escape_scene, "escape_coords": [escape_coords.x, escape_coords.y], "flags": flags,
 		"pokedex": pokedex.to_dict(), "npc_follower": npc_follower, "storage": storage.to_dict(),
 		"play_time": play_seconds(), "badges": badges.map(func(b: Variant) -> String: return str(b)),
-		"location": {"scene": location_scene, "coords": [location_coords.x, location_coords.y], "facing": location_facing}}
+		"location": {"scene": location_scene, "coords": [location_coords.x, location_coords.y], "facing": location_facing},
+		"respawn": {"scene": respawn_scene, "coords": [respawn_coords.x, respawn_coords.y], "facing": respawn_facing}}
 
 
 static func from_dict(d: Dictionary) -> PlayerData:
@@ -161,6 +167,11 @@ static func from_dict(d: Dictionary) -> PlayerData:
 	var lc: Array = loc.get("coords", [0, 0])
 	pd.location_coords = Vector2i(int(lc[0]), int(lc[1]))
 	pd.location_facing = int(loc.get("facing", 0))
+	var rs: Dictionary = d.get("respawn", {})
+	pd.respawn_scene = String(rs.get("scene", ""))
+	var rc: Array = rs.get("coords", [0, 0])
+	pd.respawn_coords = Vector2i(int(rc[0]), int(rc[1]))
+	pd.respawn_facing = int(rs.get("facing", 1))
 	return pd
 
 

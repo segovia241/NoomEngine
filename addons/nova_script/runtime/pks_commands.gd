@@ -282,6 +282,8 @@ static func register_all() -> void:
 		var text := ("¡Has obtenido %s!" % name) if qty <= 1 else ("¡Has obtenido %d %s!" % [qty, it.name_plural if it != null and not it.name_plural.is_empty() else name])
 		if not ok:
 			text = "No te queda sitio en la mochila..."
+		elif not ctx.immediate:
+			NovaScript.play_fanfare("key_item" if it != null and it.is_key_item() else "item")
 		_show(ctx, text, false)
 		return _wait_closed(ctx)
 	# finditem OBJETO[, CANTIDAD]: un objeto del suelo (Std_FindItem de pokeemerald). Si cabe en la
@@ -299,6 +301,8 @@ static func register_all() -> void:
 			what = "%d %s" % [qty, what]
 		var who := PlayerData.current.player_name
 		if ok:
+			if not ctx.immediate:
+				NovaScript.play_fanfare("key_item" if it != null and it.is_key_item() else "item")
 			var o := ctx.object
 			if o != null and o != ctx.map.player:
 				if not o.event_flag.is_empty():
@@ -323,6 +327,109 @@ static func register_all() -> void:
 	c["checkmoney"] = func(_ctx: PksScriptContext, a: Array) -> Variant:
 		NovaScript.set_var("VAR_RESULT", 1 if PlayerData.current.money >= NovaScript.value(_arg(a, 0)) else 0)
 		return null
+
+	# --- Música (playbgm, savebgm, fadedefaultbgm, fadenewbgm, fadeoutbgm, fadeinbgm)
+	# MUS_X se busca en data/music (NovaScript.music_track). playbgm cambia de golpe; las demás
+	# se funden. fadeoutbgm apaga la música "por un rato": fadeinbgm la recupera.
+	c["playbgm"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var t := _track(a, 0)
+		if t != null:
+			if NovaScript.value(_arg(a, 1, "0")) != 0:
+				NovaScript.saved_music = t
+			if not ctx.immediate and ctx.map != null:
+				RpgMusic.play(t, ctx.map.get_tree(), 0.0)
+		return null
+	c["savebgm"] = func(_ctx: PksScriptContext, a: Array) -> Variant:
+		NovaScript.saved_music = _track(a, 0)
+		return null
+	c["fadedefaultbgm"] = func(ctx: PksScriptContext, _a: Array) -> Variant:
+		NovaScript.saved_music = null
+		if not ctx.immediate and ctx.map != null and ctx.map.music != null:
+			RpgMusic.play(ctx.map.music, ctx.map.get_tree())
+		return null
+	c["fadenewbgm"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var t := _track(a, 0)
+		if t != null and not ctx.immediate and ctx.map != null:
+			RpgMusic.play(t, ctx.map.get_tree())
+		return null
+	c["fadeoutbgm"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		if ctx.immediate or ctx.map == null:
+			return null
+		NovaScript.paused_music = RpgMusic.current()
+		return _wait_tween(RpgMusic.fade_out(_fade_seconds(NovaScript.value(_arg(a, 0, "0")))))
+	c["playfanfare"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		if not ctx.immediate and not NovaScript.play_fanfare(_arg(a, 0)):
+			push_warning("NovaScript: no existe la fanfarria «%s» (res://audio/me/<nombre>.ogg)" % _arg(a, 0))
+		return null
+	c["waitfanfare"] = func(ctx: PksScriptContext, _a: Array) -> Variant:
+		if ctx.immediate:
+			return null
+		return func() -> bool: return not NovaScript.fanfare_playing()
+	c["fadeinbgm"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var t := NovaScript.paused_music
+		NovaScript.paused_music = null
+		if t != null and not ctx.immediate and ctx.map != null:
+			RpgMusic.play(t, ctx.map.get_tree(), _fade_seconds(NovaScript.value(_arg(a, 0, "0"))))
+		return null
+
+	# --- Pantalla: fadescreen MODO[, VELOCIDAD] (FADE_TO_BLACK, FADE_FROM_BLACK, FADE_TO_WHITE,
+	# FADE_FROM_WHITE). Espera a que acabe el fundido; la pantalla se queda como la deja.
+	c["fadescreen"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		return _fade_screen(ctx, NovaScript.value(_arg(a, 0)), 0)
+	c["fadescreenspeed"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		return _fade_screen(ctx, NovaScript.value(_arg(a, 0)), NovaScript.value(_arg(a, 1, "0")))
+
+	# --- Viajes: warp MAPA[, WARP | X, Y | WARP, X, Y]. warp suena y funde; warpsilent funde sin
+	# sonido; warpteleport es como warp. El script acaba al irse. Ver _warp.
+	c["warp"] = func(ctx: PksScriptContext, a: Array) -> Variant: return _warp(ctx, a, false)
+	c["warpsilent"] = func(ctx: PksScriptContext, a: Array) -> Variant: return _warp(ctx, a, true)
+	c["warpteleport"] = c["warp"]
+	# setrespawn: el sitio al que vuelve el jugador al perder, sin argumentos donde está ahora, o
+	# setrespawn(MAPA, X, Y[, DIRECCIÓN]).
+	c["setrespawn"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var pd := PlayerData.current
+		if a.is_empty():
+			if ctx.map != null and ctx.map.player != null:
+				pd.respawn_scene = ctx.map.scene_file_path
+				pd.respawn_coords = ctx.map.player.current_coords
+				pd.respawn_facing = ctx.map.player.facing_direction
+			return null
+		var scene := NovaScript.map_scene_path(_arg(a, 0))
+		if scene.is_empty():
+			push_error("setrespawn: no existe el mapa «%s»" % _arg(a, 0))
+			return null
+		pd.respawn_scene = scene
+		pd.respawn_coords = Vector2i(NovaScript.value(_arg(a, 1, "0")), NovaScript.value(_arg(a, 2, "0")))
+		pd.respawn_facing = NovaScript.value(_arg(a, 3, "DIR_SOUTH")) if a.size() > 3 else RpgConst.DIR_SOUTH
+		return null
+
+	# --- Equipo: checkpartymove MOVIMIENTO. VAR_RESULT = puesto del primer Pokémon que lo sabe
+	# (0..5) o 6 si ninguno; VAR_0x8004 = ese puesto y STR_VAR_1 = su especie.
+	c["checkpartymove"] = func(_ctx: PksScriptContext, a: Array) -> Variant:
+		var move := NovaScript.move_id(_arg(a, 0))
+		var party := PlayerData.current.party
+		NovaScript.set_var("VAR_RESULT", PlayerData.MAX_PARTY)
+		for i in party.size():
+			if not party[i].is_egg() and party[i].knows_move(move):
+				NovaScript.set_var("VAR_RESULT", i)
+				NovaScript.set_var("VAR_0x8004", i)
+				NovaScript.set_string_var("STR_VAR_1", _species_name(party[i].species))
+				break
+		return null
+
+	# --- Objetos del mapa. addobject hace salir uno que no salió por su event_flag (FLAG_HIDE_*);
+	# showobjectat / hideobjectat lo muestran o lo ocultan sin quitarlo (sigue ocupando su casilla).
+	# El MAPA es opcional: si es otro mapa, no hacen nada.
+	c["addobject"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		if ctx.map != null and _same_map(ctx, _arg(a, 1)):
+			var id := NovaScript.value(_arg(a, 0))
+			if NovaScript.find_object(ctx.map, id) == null:
+				ctx.map.spawn_hidden_object(id)
+		return null
+	c["showobjectat"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		return _set_invisible(ctx, a, false)
+	c["hideobjectat"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		return _set_invisible(ctx, a, true)
 
 	# --- Clima (setweather guarda; doweather lo pone con fundido; resetweather vuelve al del mapa)
 	c["setweather"] = func(ctx: PksScriptContext, a: Array) -> Variant:
@@ -468,9 +575,94 @@ static func _msgbox(ctx: PksScriptContext, a: Array) -> Variant:
 			_show(ctx, text, true)
 			return _then(func() -> bool: return ctx.map.message_box.is_printed(),
 				_choose(ctx, PackedStringArray(["Sí", "No"]), 0, true, 0, true))
+		MSGBOX_DEFAULT:
+			# Std_MsgboxDefault: message, waitmessage, waitbuttonpress. La caja se queda abierta
+			# (con el texto escrito) hasta release, closemessage, el final del script o el
+			# siguiente mensaje, como en pokeemerald.
+			_show(ctx, text, true)
+			return _hold_until_press(ctx)
 		_:
 			_show(ctx, text, false)
 			return _wait_closed(ctx)
+
+
+## La música del argumento `i` (o null, con aviso).
+static func _track(a: Array, i: int) -> RpgMusicTrack:
+	var t := NovaScript.music_track(_arg(a, i))
+	if t == null:
+		push_warning("NovaScript: no existe la música «%s»" % _arg(a, i))
+	return t
+
+
+## Segundos de un fundido de música con la velocidad de pokeemerald (0 = la de siempre; más = más rápido).
+static func _fade_seconds(speed: int) -> float:
+	return 1.0 / maxf(1.0, float(speed))
+
+
+## Espera a que acabe un fundido (Tween, o null si no hay).
+static func _wait_tween(tw: Tween) -> Variant:
+	if tw == null or not tw.is_valid():
+		return null
+	return func() -> bool: return not tw.is_valid() or not tw.is_running()
+
+
+## fadescreen: 0 FADE_FROM_BLACK, 1 FADE_TO_BLACK, 2 FADE_FROM_WHITE, 3 FADE_TO_WHITE.
+static func _fade_screen(ctx: PksScriptContext, mode: int, speed: int) -> Variant:
+	if ctx.immediate or ctx.map == null:
+		return null
+	var seconds := 0.3 / maxf(1.0, float(speed))
+	var white := mode >= 2
+	var to_color := mode == 1 or mode == 3
+	return _wait_tween(RpgMapTravel.fade_to(Color.WHITE if white else Color.BLACK, 1.0 if to_color else 0.0, seconds))
+
+
+## warp / warpsilent: a otra escena de mapa (MAP_X), al warp de ese nombre, a unas casillas (x, y) o
+## al centro. Los números solos no valen como warp (los warps de Nova tienen nombre): usa x, y.
+static func _warp(ctx: PksScriptContext, a: Array, silent: bool) -> Variant:
+	var scene := NovaScript.map_scene_path(_arg(a, 0))
+	if scene.is_empty():
+		push_error("warp: no existe el mapa «%s» (res://scenes/maps/<nombre>.tscn o NovaScript.maps)" % _arg(a, 0))
+		return null
+	if ctx.immediate or ctx.map == null or ctx.map.player == null:
+		return null
+	var warp_id := &""
+	var coords := Vector2i(-1, -1)
+	match a.size():
+		1:
+			pass
+		2:
+			var w := PksProgram.unquote(_arg(a, 1))
+			if w.is_valid_int() or NovaScript.is_var_name(w):
+				push_warning("warp: «%s» no es un warp con nombre; usa warp(MAPA, X, Y) o el nombre del warp" % w)
+			else:
+				warp_id = StringName(w)
+		3:
+			coords = Vector2i(NovaScript.value(_arg(a, 1)), NovaScript.value(_arg(a, 2)))
+		_:
+			var w2 := PksProgram.unquote(_arg(a, 1))
+			if not w2.is_valid_int():
+				warp_id = StringName(w2)
+			coords = Vector2i(NovaScript.value(_arg(a, 2)), NovaScript.value(_arg(a, 3)))
+	RpgMapTravel.start_script_warp(ctx.map, scene, warp_id, coords, silent)
+	return func() -> bool: return false   # el mapa se va: el script no sigue
+
+
+## ¿El MAPA opcional de un comando es el de ahora? (sin MAPA o desconocido, sí).
+static func _same_map(ctx: PksScriptContext, arg: String) -> bool:
+	if arg.is_empty():
+		return true
+	var path := NovaScript.map_scene_path(arg)
+	return path.is_empty() or path == ctx.map.scene_file_path
+
+
+static func _set_invisible(ctx: PksScriptContext, a: Array, hide: bool) -> Variant:
+	if ctx.map == null or not _same_map(ctx, _arg(a, 1)):
+		return null
+	var o := NovaScript.find_object(ctx.map, NovaScript.value(_arg(a, 0)))
+	if o != null:
+		o.invisible = hide
+		o.sync_visual()
+	return null
 
 
 ## Abre una pantalla del juego (NovaScript.register_screen) y espera a que se cierre. Sin pantalla
@@ -484,6 +676,21 @@ static func _open_screen(ctx: PksScriptContext, name: String, args: Array) -> Va
 	var state := [false]
 	(screen as Object).connect("closed", func(_a: Variant = null) -> void: state[0] = true)
 	return func() -> bool: return state[0]
+
+
+## waitmessage + waitbuttonpress: espera a que la última página esté escrita y a que se pulse A o B
+## después. Si la caja se cierra por otro lado, sigue.
+static func _hold_until_press(ctx: PksScriptContext) -> Callable:
+	var printed_at := [-1]
+	return func() -> bool:
+		var box := ctx.map.message_box
+		if box == null or not box.is_open():
+			return true
+		if printed_at[0] < 0:
+			if box.is_printed():
+				printed_at[0] = ctx.map.frame_count
+			return false
+		return ctx.map.frame_count > printed_at[0] and (ctx.map.new_keys & (RpgInput.A | RpgInput.B)) != 0
 
 
 ## Encadena dos esperas.

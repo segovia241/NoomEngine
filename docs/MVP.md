@@ -181,15 +181,21 @@ en pokebw2 (y en pokeemerald si allí es más simple).
     - comando `finditem` (da el objeto, quita el `ObjectEvent` y pone su `event_flag`);
     - Poké Ball del suelo (`data/characters/item_ball.tres`) y un objeto oculto (un ObjectEvent sin
       gráfico) en el Pueblo de prueba.
-12. **Comandos de script que faltan para el contenido:**
-    - `warp` / `warpsilent` (usando `RpgMapTravel`);
-    - `setrespawn`;
-    - `playbgm` / `fadedefaultbgm`;
-    - `addobject` / `hideobjectat`;
-    - `fadescreen`;
+12. ✅ **Comandos de script que faltan para el contenido:** hechos (`SCRIPTING_REFERENCIA.md`,
+    «Viajes y equipo»):
+    - `warp` / `warpsilent` / `warpteleport` (por `RpgMapTravel`: fundido, llegada a un warp, a unas
+      casillas o al centro);
+    - `setrespawn` (guarda el sitio en `PlayerData.respawn_*`; lo usará el punto 3, perder);
+    - `playbgm`, `savebgm`, `fadenewbgm`, `fadedefaultbgm`, `fadeoutbgm` / `fadeinbgm`, y
+      `playfanfare` / `waitfanfare`;
+    - `addobject`, `showobjectat` y `hideobjectat`;
+    - `fadescreen` y `fadescreenspeed` (a negro o blanco);
     - `checkpartymove`.
+    - Quedan fuera `setmetatile` y `giveegg` (ver `PENDIENTES.md`).
 
-    La lista está en `PENDIENTES.md`.
+    Además, `msgbox` deja la caja abierta hasta `release`, como pokeemerald, y `finditem` y
+    `giveitem` suenan con la fanfarria de objeto de B2W2.
+
 13. **Movimientos de campo con requisito** (`hm_event.c`, `fldeff_cut.c`, `field_gimmick*`):
     - Corte (árbol);
     - Fuerza (roca que se empuja);

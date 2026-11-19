@@ -44,6 +44,7 @@ func _ready() -> void:
 	await _trainer()
 	await _wild()
 	await _persistence()
+	await _commands()
 	_end()
 
 
@@ -269,3 +270,207 @@ func _persistence() -> void:
 	var saved := PlayerData.from_dict(JSON.parse_string(JSON.stringify(PlayerData.current.to_dict())))
 	check(bool(saved.flags.get("flag:FLAG_MAPTEST_RECIBIO_EEVEE", false)) and int(saved.flags.get("var:VAR_MAPTEST_CLIMA", 0)) == 2
 		and bool(saved.flags.get("trainer:TRAINER_JOVEN_TEO", false)), "flags, vars y entrenadores se guardan con la partida")
+
+
+# ---------------------------------------------------------------------------
+# Comandos de música, pantalla, objetos, equipo y viajes (docs/SCRIPTING_REFERENCIA.md)
+# ---------------------------------------------------------------------------
+
+const CMDS := """
+script Cmds_Moves {
+    checkpartymove(MOVE_EARTHQUAKE)
+    copyvar(VAR_0x8005, VAR_RESULT)
+    checkpartymove(MOVE_SURF)
+    end
+}
+script Cmds_Fade {
+    fadescreen(FADE_TO_BLACK)
+    setvar(VAR_0x8005, 1)
+    fadescreen(FADE_FROM_BLACK)
+    setvar(VAR_0x8006, 1)
+    fadescreenspeed(FADE_TO_WHITE, 2)
+    setvar(VAR_0x8007, 1)
+    fadescreen(FADE_FROM_WHITE)
+    setvar(VAR_0x8008, 1)
+    end
+}
+script Cmds_Objects {
+    hideobjectat(5, MAP_MAP_TEST)
+    setvar(VAR_0x8005, 1)
+    delay(3)
+    showobjectat(5, MAP_MAP_TEST)
+    end
+}
+script Cmds_Hide {
+    hideobjectat(5, MAP_MAP_TEST)
+    hideobjectat(5, MAP_ROUTE_1)
+    end
+}
+script Cmds_AddObject {
+    addobject(2)
+    end
+}
+script Cmds_Respawn {
+    setrespawn
+    end
+}
+script Cmds_RespawnAt {
+    setrespawn(MAP_ROUTE_1, 5, 6, DIR_NORTH)
+    end
+}
+script Cmds_Music {
+    playbgm(MUS_ROUTE_1, TRUE)
+    setvar(VAR_0x8005, 1)
+    fadenewbgm(MUS_POKEMON_CENTER)
+    setvar(VAR_0x8006, 1)
+    fadedefaultbgm
+    end
+}
+script Cmds_MusicOut {
+    fadeoutbgm(4)
+    setvar(VAR_0x8005, 1)
+    fadeinbgm(4)
+    end
+}
+script Cmds_Msg {
+    msgbox("Uno")
+    setvar(VAR_0x8005, 1)
+    delay(40)
+    release
+    end
+}
+script Cmds_Fanfare {
+    playfanfare(item)
+    setvar(VAR_0x8005, 1)
+    waitfanfare
+    setvar(VAR_0x8006, 1)
+    end
+}
+script Cmds_Warp {
+    warp(MAP_ROUTE_1, 5, 5)
+    end
+}
+script Cmds_WarpSilent {
+    warpsilent(MAP_MAP_TEST, 20, 20)
+    end
+}
+"""
+
+
+func _run_script(label: String, limit := 900) -> PksScriptContext:
+	var ctx := NovaScript.run(map, "user://cmds.pks", label)
+	if ctx == null:
+		check(false, "el script %s se ejecuta" % label)
+		return null
+	for i in limit:
+		await frames(2)
+		if ctx.done:
+			break
+	return ctx
+
+
+func _commands() -> void:
+	print("  -- comandos (música, pantalla, objetos, equipo y viajes)")
+	var f := FileAccess.open("user://cmds.pks", FileAccess.WRITE)
+	f.store_string(CMDS)
+	f.close()
+	NovaScript.clear_cache()
+	PlayerData.new_game()
+	var pk := PartyPokemon.create("groudon", 50)
+	pk.moves = PackedStringArray(["earthquake"])
+	pk.move_pp = PackedInt32Array([16])
+	PlayerData.current.add_to_party(pk)
+	NovaScript.set_flag("FLAG_HIDE_MAPTEST_LUCARIO", true)   # Lucario no sale: addobject lo hace salir
+	await _load_map()
+	if map == null:
+		return
+	check(NovaScript.load_program("user://cmds.pks").error.is_empty(), "los scripts de prueba compilan")
+
+	# checkpartymove
+	var ctx := await _run_script("Cmds_Moves")
+	check(NovaScript.get_var("VAR_0x8005") == 0, "checkpartymove: el puesto del Pokémon que sabe el movimiento (0)")
+	check(NovaScript.get_var("VAR_RESULT") == PlayerData.MAX_PARTY, "checkpartymove: 6 si ninguno lo sabe")
+
+	# fadescreen
+	ctx = await _run_script("Cmds_Fade")
+	check(ctx != null and ctx.done and NovaScript.get_var("VAR_0x8008") == 1, "fadescreen: espera a cada fundido y el script sigue")
+	check(not RpgMapTravel.is_black(), "fadescreen: FROM_BLACK y FROM_WHITE dejan la pantalla limpia")
+
+	# objetos
+	var contador := _npc("Contador")
+	ctx = await _run_script("Cmds_Objects")
+	check(contador != null and not contador.invisible, "hideobjectat y showobjectat: el objeto vuelve a verse")
+	NovaScript.set_var("VAR_0x8005", 0)
+	NovaScript.run(map, "user://cmds.pks", "Cmds_Hide")
+	await frames(10)
+	check(contador != null and contador.invisible, "hideobjectat(5, MAP_MAP_TEST) lo oculta")
+	contador.invisible = false
+	check(_npc("PokemonSalvaje") == null, "Lucario no sale (su flag)")
+	NovaScript.run(map, "user://cmds.pks", "Cmds_AddObject")
+	await frames(10)
+	var lucario := _npc("PokemonSalvaje")
+	check(lucario != null and lucario.active and map.objects.has(lucario), "addobject hace salir al objeto de su flag")
+	NovaScript.run(map, "user://cmds.pks", "Cmds_AddObject")
+	await frames(10)
+	check(map.objects.count(lucario) == 1, "addobject no lo repite")
+
+	# setrespawn
+	await _run_script("Cmds_Respawn")
+	check(PlayerData.current.respawn_scene == map.scene_file_path and PlayerData.current.respawn_coords == map.player.current_coords,
+		"setrespawn: aquí")
+	await _run_script("Cmds_RespawnAt")
+	check(PlayerData.current.respawn_scene == "res://scenes/maps/route_1.tscn" and PlayerData.current.respawn_coords == Vector2i(5, 6)
+		and PlayerData.current.respawn_facing == RpgConst.DIR_NORTH, "setrespawn(MAPA, X, Y, DIR)")
+	var saved := PlayerData.from_dict(JSON.parse_string(JSON.stringify(PlayerData.current.to_dict())))
+	check(saved.respawn_scene == "res://scenes/maps/route_1.tscn" and saved.respawn_coords == Vector2i(5, 6), "el sitio de reaparición se guarda")
+
+	# música
+	var route := NovaScript.music_track("MUS_ROUTE_1")
+	check(route != null and NovaScript.music_track("MUS_NO_EXISTE") == null, "MUS_X se busca en data/music")
+	await _run_script("Cmds_Music")
+	check(NovaScript.get_var("VAR_0x8006") == 1 and RpgMusic.current() == map.music, "playbgm, fadenewbgm y fadedefaultbgm (acaba la del mapa)")
+	check(NovaScript.saved_music == null, "fadedefaultbgm olvida la música guardada")
+	await _run_script("Cmds_MusicOut")
+	await frames(60)
+	check(NovaScript.get_var("VAR_0x8005") == 1 and RpgMusic.current() == map.music, "fadeoutbgm y fadeinbgm devuelven la música")
+
+	# msgbox: la caja se queda abierta hasta release
+	NovaScript.set_var("VAR_0x8005", 0)
+	ctx = NovaScript.run(map, "user://cmds.pks", "Cmds_Msg")
+	await frames(120)
+	check(map.message_box.is_open() and NovaScript.get_var("VAR_0x8005") == 0, "msgbox espera la pulsación con el texto escrito")
+	await tap("nova_a")
+	await frames(6)
+	check(NovaScript.get_var("VAR_0x8005") == 1 and map.message_box.is_open(), "msgbox sigue con la caja abierta tras la pulsación")
+	for i in 100:
+		await frames(2)
+		if ctx.done:
+			break
+	await frames(4)
+	check(ctx.done and not map.message_box.is_open(), "release la cierra")
+
+	# fanfarria
+	NovaScript.set_var("VAR_0x8006", 0)
+	NovaScript.run(map, "user://cmds.pks", "Cmds_Fanfare")
+	await frames(10)
+	check(NovaScript.get_var("VAR_0x8005") == 1 and NovaScript.fanfare_playing(), "playfanfare suena")
+	for i in 600:
+		await frames(2)
+		if NovaScript.get_var("VAR_0x8006") == 1:
+			break
+	check(NovaScript.get_var("VAR_0x8006") == 1 and not NovaScript.fanfare_playing(), "waitfanfare espera a que acabe")
+	await frames(10)
+
+	# viajes
+	var origin := map.scene_file_path
+	NovaScript.run(map, "user://cmds.pks", "Cmds_Warp")
+	await _wait_map()
+	check(map != null and map.scene_file_path == "res://scenes/maps/route_1.tscn", "warp: cambia de mapa")
+	check(map != null and map.player.current_coords == Vector2i(5, 5), "warp: a las casillas (5, 5) (%s)" % [map.player.current_coords if map != null else null])
+	check(not RpgMapTravel.is_black(), "warp: la pantalla vuelve a verse")
+	await frames(30)
+	NovaScript.run(map, "user://cmds.pks", "Cmds_WarpSilent")
+	await _wait_map()
+	check(map != null and map.scene_file_path == origin and map.player.current_coords == Vector2i(20, 20), "warpsilent: vuelve a (20, 20)")
+	await frames(40)
+	check(map != null and not map.player_controls_locked, "tras el viaje el jugador puede moverse")

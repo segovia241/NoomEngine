@@ -56,7 +56,15 @@ static func _fade_node() -> ColorRect:
 
 ## Funde a negro (alpha 1) o desde negro (alpha 0). Devuelve el Tween.
 static func fade(alpha: float, seconds: float) -> Tween:
+	return fade_to(Color.BLACK, alpha, seconds)
+
+
+## Como fade, pero hacia un color (negro o blanco: fadescreen de los scripts). El color solo cambia
+## cuando el fundido está del todo transparente o ya es de ese color, para no teñir uno a medias.
+static func fade_to(color: Color, alpha: float, seconds: float) -> Tween:
 	var r := _fade_node()
+	if r.color.a < 0.01 or alpha > r.color.a:
+		r.color = Color(color.r, color.g, color.b, r.color.a)
 	# Del árbol y no del nodo: la primera vez el fundido aún no ha entrado (add_child diferido) y un
 	# Tween del nodo fuera del árbol no avanzaría.
 	var tw := (Engine.get_main_loop() as SceneTree).create_tween()
@@ -93,6 +101,14 @@ static func map_scene(path: String) -> PackedScene:
 		s = load(path)
 	_scenes[path] = s
 	return s
+
+
+## Warp de un script (warp, warpsilent, warpteleport): cambia a la escena `scene` y llega a la
+## casilla de `warp_id` (si ese warp existe) o a `coords` (si no es (-1, -1)); si no, al centro del
+## mapa. El jugador mantiene hacia dónde mira. Lo hace una tarea: fundido, cambio de mapa y llegada.
+static func start_script_warp(map: RpgMap, scene: String, warp_id: StringName, coords: Vector2i,
+		silent: bool, fade_time := 0.25) -> RpgTask:
+	return map.add_task(ScriptWarpTask.new(map, scene, warp_id, coords, silent, fade_time))
 
 
 ## Cambia al mapa de destino de un warp (sin animación: la hacen las tareas).
@@ -407,6 +423,46 @@ class FadeWarpTask:
 		if wait <= 0:
 			done = true
 			RpgMapTravel.go_through(map, warp)
+
+
+## DoWarp / DoDiveWarp de los scripts: congela, funde (con el sonido de salida si no es silenciosa)
+## y cambia de mapa.
+class ScriptWarpTask:
+	extends RpgTask
+	var map: RpgMap
+	var scene: String
+	var warp_id: StringName
+	var coords: Vector2i
+	var silent := false
+	var fade_time := 0.25
+	var wait := -1
+
+	func _init(m: RpgMap, target: String, id: StringName, c: Vector2i, quiet: bool, seconds: float) -> void:
+		map = m
+		scene = target
+		warp_id = id
+		coords = c
+		silent = quiet
+		fade_time = seconds
+		keeps_controls = true
+
+	func run() -> void:
+		if wait < 0:
+			map.player_controls_locked = true
+			map.player.player_freeze()
+			for o in map.objects:
+				o.freeze()
+			if not silent and map.field_effects != null:
+				map.field_effects.play_se(&"exit")
+			RpgMapTravel.fade(1.0, fade_time)
+			wait = int(fade_time * 60.0) + 2
+			return
+		wait -= 1
+		if wait <= 0:
+			done = true
+			RpgMapTravel.pending = {"kind": "script_warp", "warp": warp_id, "coords": coords,
+				"facing": map.player.facing_direction, "from": map.scene_file_path}
+			map.get_tree().change_scene_to_packed(RpgMapTravel.map_scene(scene))
 
 
 ## Llegada sin puerta: el jugador ya está en su casilla; se quita el fundido.

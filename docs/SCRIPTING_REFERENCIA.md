@@ -333,7 +333,7 @@ Poryscript se convierten en ellos.
 ### Mensajes y elecciones
 | Comando | Argumentos | Qué hace |
 |---|---|---|
-| `msgbox` | TEXTO[, TIPO] | Espera. **`MSGBOX_DEFAULT`** (o sin tipo): mensaje hasta A. **`MSGBOX_NPC`**: lock + faceplayer + mensaje + release. **`MSGBOX_SIGN`**: lockall + mensaje + releaseall. **`MSGBOX_YESNO`**: mensaje + Sí/No → VAR_RESULT (`YES` 1, `NO` 0; B = No). **`MSGBOX_AUTOCLOSE`** y los demás: como DEFAULT |
+| `msgbox` | TEXTO[, TIPO] | Espera. **`MSGBOX_DEFAULT`** (o sin tipo): escribe el mensaje, espera a A o B y **deja la caja abierta** (como `Std_MsgboxDefault`) hasta `release`, `closemessage`, el final del script, un combate o el siguiente mensaje. **`MSGBOX_NPC`**: lock + faceplayer + mensaje + release. **`MSGBOX_SIGN`**: lockall + mensaje + releaseall. **`MSGBOX_YESNO`**: mensaje + Sí/No → VAR_RESULT (`YES` 1, `NO` 0; B = No). **`MSGBOX_AUTOCLOSE`** y los demás: mensaje que se cierra solo al pulsar A |
 | `message` | TEXTO | Abre un mensaje que no se cierra al acabar (no espera) |
 | `waitmessage` | | Espera a que el mensaje se escriba entero |
 | `closemessage` | | Cierra el mensaje |
@@ -357,6 +357,8 @@ Poryscript se convierten en ellos.
 | `waitmovement` | OBJETO o 0 | Espera a que acaben los de ese objeto (0 = todos) |
 | `turnobject` | OBJETO, DIR_X | Gira |
 | `removeobject` | OBJETO | Lo quita del mapa y pone su `event_flag` |
+| `addobject` | LOCALID[, MAPA] | Hace salir un objeto que no salió al cargar el mapa porque su `event_flag` estaba puesto (`FLAG_HIDE_*`); no toca el flag. Si el objeto ya está, no hace nada. Con un MAPA que no es el de ahora, no hace nada |
+| `showobjectat` / `hideobjectat` | LOCALID, MAPA | Lo muestra o lo oculta sin quitarlo (sigue ocupando su casilla). Con un MAPA que no es el de ahora, no hace nada |
 | `setobjectxy` | OBJETO, X, Y | Lo pone en esa casilla |
 
 ### Combates
@@ -393,6 +395,16 @@ siguiente (sección 11).
 | `setweather` | WEATHER_X | Apunta el clima de script del mapa |
 | `doweather` | | Lo pone con fundido |
 | `resetweather` | | Vuelve al del mapa (para verlo, `doweather`) |
+| `playbgm` | MUS_X, GUARDAR | Cambia de golpe a esa música; con `TRUE` la guarda (`NovaScript.saved_music`). `MUS_X` es `res://data/music/x.tres` (o una ruta, o `NovaScript.music_tracks`) |
+| `savebgm` | MUS_X | La guarda sin sonarla |
+| `fadenewbgm` | MUS_X | La cruza con la que suena |
+| `fadedefaultbgm` | | Vuelve a la música del mapa con fundido |
+| `fadeoutbgm` | VELOCIDAD | Apaga la música (más velocidad, más rápido; 0 = 1 s) y espera. `fadeinbgm` la recupera |
+| `fadeinbgm` | VELOCIDAD | Vuelve a subir la que apagó `fadeoutbgm` |
+| `playfanfare` | NOMBRE | Una fanfarria de `res://audio/me/nombre.ogg` (`item`, `key_item`, `level_up`…; también una ruta `res://`), con la música pausada hasta que acabe |
+| `waitfanfare` | | Espera a que acabe |
+| `fadescreen` | FADE_X | `FADE_TO_BLACK`, `FADE_FROM_BLACK`, `FADE_TO_WHITE`, `FADE_FROM_WHITE`: funde la pantalla y espera. Queda como la deje (hay que deshacerlo) |
+| `fadescreenspeed` | FADE_X, VELOCIDAD | Igual, más rápido cuanto mayor es la velocidad (0 = la de siempre, 0,3 s) |
 | `playse` | SE_X | Suena `RpgMap.sound_effects["x"]` (`SE_WALL_HIT` = `wall_hit`) |
 | `waitse` | | Nada (no espera) |
 | `playmoncry` | SPECIES, MODO | El grito (el modo no se usa) |
@@ -409,6 +421,18 @@ siguiente (sección 11).
 | `GetPlayerFacingDirection` | Devuelve `DIR_*` |
 
 **Especiales y comandos del juego:** `NovaScript.register_special` y `NovaScript.register_command`.
+
+### Viajes y equipo
+| Comando | Argumentos | Qué hace |
+|---|---|---|
+| `warp` | MAPA[, WARP \| X, Y \| WARP, X, Y] | Con sonido de salida (`exit` de `RpgMap.sound_effects`), funde y cambia de mapa. Llega a la casilla del warp con ese nombre, o a (X, Y), o al centro del mapa. El jugador mantiene hacia dónde mira. **El script acaba** |
+| `warpsilent` | igual | Igual, sin sonido |
+| `warpteleport` | igual | Como `warp` |
+| `setrespawn` | [MAPA, X, Y[, DIR_X]] | Apunta dónde reaparece el jugador al perder (`PlayerData.respawn_*`, se guarda). Sin argumentos, donde está ahora |
+| `checkpartymove` | MOVE_X | `VAR_RESULT` = puesto (0..5) del primer Pokémon que lo sabe, o 6 si ninguno. `VAR_0x8004` = el puesto y `STR_VAR_1` = su especie |
+
+`MAPA` es `MAP_X` (= `res://scenes/maps/x.tscn`), una ruta `res://` o un nombre de `NovaScript.maps`. `WARP` es
+el nombre (`id`) de un `RpgWarp` del mapa de llegada; un número solo no vale (los warps de Nova tienen nombre): usa `X, Y`.
 
 ### Mapscripts
 `mapscripts` no es un comando, sino una tabla (ver `SCRIPTING.md`). `ON_TRANSITION` y `ON_LOAD`

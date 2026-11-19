@@ -10,6 +10,9 @@ extends CanvasLayer
 ## Compra: se cobra `GameItem.price` por unidad (si la mochila no tiene sitio no se cobra). Venta:
 ## `GameItem.get_sell_price()` por unidad; los objetos clave y los que valen 0 no se venden.
 ## A elige, B vuelve. Se borra solo al cerrarse.
+##
+## Sonidos (audio/sfx/ui): el cursor, aceptar y cancelar de siempre y `shop_buy.ogg` (SEQ_SE_SYS_22
+## de B2W2, tools/rpg/build_shop_sounds.py) al pagar o cobrar. Se cambian con `sound_*`.
 
 signal closed
 signal bought(item: GameItem, quantity: int)
@@ -18,6 +21,11 @@ signal sold(item: GameItem, quantity: int)
 enum State { MENU, BUY, SELL, QUANTITY, MESSAGE, CLOSED }
 
 const MENU_ENTRIES := ["COMPRAR", "VENDER", "SALIR"]
+## Sonidos (cursor, aceptar, cancelar y pagar).
+@export var sound_cursor: AudioStream = preload("res://audio/sfx/ui/select.ogg")
+@export var sound_decide: AudioStream = preload("res://audio/sfx/ui/decide.ogg")
+@export var sound_cancel: AudioStream = preload("res://audio/sfx/ui/cancel.ogg")
+@export var sound_buy: AudioStream = preload("res://audio/sfx/ui/shop_buy.ogg")
 const VISIBLE_ROWS := 8
 
 var data: PlayerData
@@ -43,6 +51,7 @@ var _money_label: Label
 var _info_label: Label
 var _qty_panel: PanelContainer
 var _qty_label: Label
+var _sfx: AudioStreamPlayer
 
 
 static func open_overlay(host: Node, items: Array, player_data: PlayerData = null) -> ShopScreen:
@@ -58,6 +67,9 @@ func _init() -> void:
 
 func _ready() -> void:
 	RpgInput.ensure_actions()
+	_sfx = AudioStreamPlayer.new()
+	_sfx.bus = &"SFX"
+	add_child(_sfx)
 	_menu_panel = _panel(Vector2(4, 4), Vector2(78, 0))
 	_menu_label = _label(_menu_panel)
 	_money_label = _label(_panel(Vector2(4, 70), Vector2(78, 0)))
@@ -78,6 +90,13 @@ func open(items: Array, player_data: PlayerData) -> void:
 			stock.append(StringName(i))
 	_enter_menu()
 	_prev = RpgInput.read_held()
+
+
+func _play(stream: AudioStream) -> void:
+	if stream == null or _sfx == null:
+		return
+	_sfx.stream = stream
+	_sfx.play()
 
 
 func _panel(pos: Vector2, size: Vector2, stretch := false, bottom := false) -> PanelContainer:
@@ -227,15 +246,19 @@ func _physics_process(_d: float) -> void:
 func _input_menu(keys: int) -> void:
 	if keys & RpgInput.UP:
 		cursor = (cursor - 1 + MENU_ENTRIES.size()) % MENU_ENTRIES.size()
+		_play(sound_cursor)
 	elif keys & RpgInput.DOWN:
 		cursor = (cursor + 1) % MENU_ENTRIES.size()
+		_play(sound_cursor)
 	elif keys & RpgInput.A:
+		_play(sound_decide if cursor < 2 else sound_cancel)
 		match cursor:
 			0: _enter_list(false)
 			1: _enter_list(true)
 			_: _close()
 		return
 	elif keys & RpgInput.B:
+		_play(sound_cancel)
 		_close()
 		return
 	_refresh()
@@ -244,12 +267,16 @@ func _input_menu(keys: int) -> void:
 func _input_list(keys: int) -> void:
 	if keys & RpgInput.UP:
 		cursor = (cursor - 1 + rows.size()) % rows.size()
+		_play(sound_cursor)
 	elif keys & RpgInput.DOWN:
 		cursor = (cursor + 1) % rows.size()
+		_play(sound_cursor)
 	elif keys & RpgInput.A:
+		_play(sound_decide)
 		_pick(rows[cursor])
 		return
 	elif keys & RpgInput.B:
+		_play(sound_cancel)
 		_enter_menu()
 		return
 	scroll = clampi(scroll, maxi(0, cursor - VISIBLE_ROWS + 1), cursor)
@@ -259,6 +286,7 @@ func _input_list(keys: int) -> void:
 func _pick(id: StringName) -> void:
 	_item = GameItem.get_item(id)
 	if not selling and data.money < _item.price:
+		_play(sound_cancel)
 		_say("No tienes dinero suficiente.", State.BUY)
 		return
 	quantity = 1
@@ -282,16 +310,22 @@ func _input_quantity(keys: int) -> void:
 	var top := max_quantity()
 	if keys & RpgInput.UP:
 		quantity = quantity + 1 if quantity < top else 1
+		_play(sound_cursor)
 	elif keys & RpgInput.DOWN:
 		quantity = quantity - 1 if quantity > 1 else top
+		_play(sound_cursor)
 	elif keys & RpgInput.RIGHT:
 		quantity = mini(top, quantity + 10)
+		_play(sound_cursor)
 	elif keys & RpgInput.LEFT:
 		quantity = maxi(1, quantity - 10)
+		_play(sound_cursor)
 	elif keys & RpgInput.A:
+		_play(sound_decide)
 		_confirm()
 		return
 	elif keys & RpgInput.B:
+		_play(sound_cancel)
 		state = State.SELL if selling else State.BUY
 	_refresh()
 
@@ -304,6 +338,7 @@ func _confirm() -> void:
 			_say("No tienes tantos.", back)
 			return
 		data.add_money(quantity * _item.get_sell_price())
+		_play(sound_buy)
 		sold.emit(_item, quantity)
 		_say("Te doy %d $ por %s. ¡Gracias!" % [quantity * _item.get_sell_price(), _label_for(_item, quantity)], back)
 		# Si ya no queda ninguno, se quita de la lista.
@@ -315,12 +350,15 @@ func _confirm() -> void:
 		return
 	var cost := quantity * _item.price
 	if data.money < cost:
+		_play(sound_cancel)
 		_say("No tienes dinero suficiente.", back)
 	elif not data.bag.can_add(_item.id, quantity):
+		_play(sound_cancel)
 		_say("No te queda sitio en la mochila.", back)
 	else:
 		data.bag.add(_item.id, quantity)
 		data.add_money(-cost)
+		_play(sound_buy)
 		bought.emit(_item, quantity)
 		_say("¡Aquí tienes %s! ¡Gracias!" % _label_for(_item, quantity), back)
 
@@ -331,5 +369,9 @@ func _label_for(it: GameItem, qty: int) -> String:
 
 func _close() -> void:
 	state = State.CLOSED
+	# El sonido de aceptar o cancelar sigue sonando aunque la pantalla se borre.
+	if _sfx != null and _sfx.playing:
+		_sfx.reparent(get_tree().root)
+		_sfx.finished.connect(_sfx.queue_free)
 	closed.emit()
 	queue_free()

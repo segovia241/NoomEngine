@@ -213,9 +213,26 @@ def region_for(inst, key):
         k = key - key_number(inst["first_key"])
         keys = inst["keys"]
         return keys[k] if 0 <= k < len(keys) and keys[k] else None
-    if inst["type"] == "wave":
+    if inst["type"] in ("wave", "psg"):
         return inst
     return None
+
+
+PSG_POINTS = 256        # muestras de un periodo de la onda cuadrada del PSG
+PSG_DUTY = (0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875)   # SND_PSG_DUTY_*: parte del periodo en alto
+PSG_LEVEL = 0.5         # amplitud de la onda (las muestras de WAV van de -1 a 1)
+_psg = {}
+
+
+def psg_wave(duty):
+    """Onda cuadrada del PSG con su ciclo de trabajo (duty 0..6): (muestras, frecuencia de muestreo,
+    inicio del bucle). La frecuencia de muestreo hace que la nota base (C4) suene a su tono."""
+    if duty not in _psg:
+        high = int(round(PSG_POINTS * PSG_DUTY[min(max(duty, 0), len(PSG_DUTY) - 1)]))
+        data = [PSG_LEVEL if i < high else -PSG_LEVEL for i in range(PSG_POINTS)]
+        data.append(data[0])   # el interpolador mira una muestra más allá del final
+        _psg[duty] = (data, 261.6256 * PSG_POINTS, 0)
+    return _psg[duty]
 
 
 # --- Mezcla ----------------------------------------------------------------------------------------
@@ -255,10 +272,13 @@ def render(snd, name, out, group="bgm", one_shot=False):
     for (tick, key, vel, dur, tr) in notes:
         prog = ctl_at(tr.ctl["program"], tick)
         reg = region_for(insts.get(prog), key + ctl_at(tr.ctl["transpose"], tick))
-        if reg is None or reg.get("type") != "wave":
+        if reg is None or reg.get("type") not in ("wave", "psg"):
             continue
-        wave_group, wave_archive = _split_id(reg["wave_archive"])
-        wave, sr, loop_start = load_wave(snd, wave_group, wave_archive, reg["wave"])
+        if reg["type"] == "psg":
+            wave, sr, loop_start = psg_wave(int(reg.get("duty", 3)))
+        else:
+            wave_group, wave_archive = _split_id(reg["wave_archive"])
+            wave, sr, loop_start = load_wave(snd, wave_group, wave_archive, reg["wave"])
         start = to_sec(tick)
         off_sec = to_sec(tick + dur) - start
         base = key + ctl_at(tr.ctl["transpose"], tick) - key_number(reg["base_key"])
