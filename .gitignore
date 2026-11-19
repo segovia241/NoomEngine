@@ -1,19 +1,43 @@
-# Godot 4+ specific ignores
+# --- Godot 4 ---------------------------------------------------------------------------------------
+# Caché del editor y de importación (se regenera al abrir el proyecto). Los .import y .uid de los
+# recursos sí se versionan: guardan los ajustes de importación y los identificadores.
 .godot/
-.nomedia
-
-# Godot-specific ignores
 .import/
+.nomedia
+# Traducciones importadas (se generan desde los .csv)
+*.translation
+# Exportación: credenciales y ajustes locales
 export.cfg
 export_credentials.cfg
 
-# Imported translations (automatically generated from CSV files)
-*.translation
-
-# Mono-specific ignores
+# --- Godot Mono / C# -------------------------------------------------------------------------------
 .mono/
 data_*/
 mono_crash.*.json
 
+# --- Nova ------------------------------------------------------------------------------------------
 # Sandbox de la plantilla (NovaSandbox, tools/dev/sandbox.sh)
 .sandbox/
+# Scripts temporales que se copian a la raíz para ejecutarlos con --script
+/_tmp_*
+
+# --- Herramientas (tools/) -------------------------------------------------------------------------
+# Python (tools/rpg, tools/battle)
+__pycache__/
+*.py[cod]
+# Node (tools/battle/transpiler tiene además su propio .gitignore)
+node_modules/
+
+# --- Sistema y editores ----------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+*.swo
+*.orig
+*.rej
+.idea/
+# De .vscode solo se versionan los ajustes compartidos
+.vscode/*
+!.vscode/settings.json
