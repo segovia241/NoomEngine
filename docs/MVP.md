@@ -66,7 +66,7 @@ La columna «pokebw2» dice de dónde sale cada sistema en B2W2.
 | Transición al combate según terreno | 🟡 | `enceff.c`, ov148–154 | Faltan los cut-ins 3D 25 y 26 y los especiales de legendarios (`ENCOUNTER.md`) |
 | Seguidores (equipo y NPC acompañante) | 🟡 | `pair_sys.c` | El acompañante no lucha a tu lado |
 | Repelente, Cuerda Huida | ✅ | `itemuse_event.c` | |
-| Scripts de eventos (NPC, mapscripts, flags, vars) | ✅ | `script_sys.c`, `scrcmd_*.c` | `.pks` (Poryscript), 88 comandos; `SCRIPTING.md` |
+| Scripts de eventos (NPC, mapscripts, flags, vars) | ✅ | `script_sys.c`, `scrcmd_*.c` | `.pks` (Poryscript), 90 comandos; `SCRIPTING.md` |
 | Mapas de ejemplo | 🟡 | — | 3: Pueblo de prueba, Ruta 1, Centro Pokémon (sin NPC) |
 
 ### Combate

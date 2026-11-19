@@ -38,6 +38,8 @@ var view: BattleStageView
 var user_slot := -1
 var target_slot := -1
 var volume_db := 0.0
+## Sin los sonidos de la animación (cuando la escena pone los suyos, como la subida de nivel de B2W2).
+var mute := false
 
 var _frame := -1
 var _time := 0.0
@@ -282,6 +284,8 @@ func _play_timings(f: int) -> void:
 
 
 func _play_se(t: Dictionary) -> void:
+	if mute:
+		return
 	var name: String = t.get("name", "")
 	var stream: AudioStream = null
 	if name.is_empty():

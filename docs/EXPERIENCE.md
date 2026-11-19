@@ -72,16 +72,55 @@ Los datos de cada especie (experiencia base, curva y EV que da) salen de `PBS/po
   Exp. también la usan.
 
 ## En el combate
-Tras «¡X se debilitó!» (rival):
+Como Black 2 / White 2 (pokebw2 `src/ov167/btl_client.c`, `BattleClient_ScExpGain`). Tras «¡X se
+debilitó!» (rival):
 1. «¡X obtuvo N puntos de experiencia!» por cada participante.
-2. **Barra de experiencia:** la del Pokémon que está en el campo se llena con su sonido, nivel a
-   nivel (`BattleHud.animate_exp`).
+2. **Barra de experiencia** (`BattleHud.animate_exp`): la del Pokémon que está en el campo se
+   llena (`exp_fill_time` por barra entera) con `sound_exp` (`SEQ_SE_EXP`, que se corta al parar).
+   La barra no se salta con A, como en B2W2.
 3. **Por cada nivel:**
-   - suena la subida de nivel;
-   - «¡X subió al nivel N!»;
-   - se actualizan el nivel del cuadro y sus PS;
+   - la barra llena suena (`sound_exp_full`, `SEQ_SE_EXPMAX`);
+   - en su cuadro, el nivel nuevo, y los PS suben lo que sube el máximo;
+   - el efecto de subida sobre el Pokémon (`level_up_animation`, la animación común `level_up`, sin
+     su sonido);
+   - «¡X subió al nivel N!» con la fanfarria (`sound_level_up`, `SEQ_ME_LVUP`). La música del
+     combate se pausa y sigue al acabar;
+   - A o B (o `level_up_wait_frames`, 80 fotogramas): se abre la **ventana de estadísticas** con lo
+     que ha subido cada una («PS máx. +2»…);
+   - A o B: pasa a los valores nuevos;
+   - A o B: se cierra;
    - aprende los movimientos de ese nivel si tiene hueco. Si ya sabe cuatro, se avisa.
-4. «¡Tus otros Pokémon también ganaron puntos de experiencia!» si los hay.
+4. **Después del último nivel,** la barra sigue desde 0 hasta lo que sobra.
+5. «¡Tus otros Pokémon también ganaron puntos de experiencia!» si los hay. Los que no están en el
+   campo y suben de nivel tienen su mensaje, su fanfarria y su ventana, sin la barra ni el efecto
+   (como en B2W2).
+6. **Evolución:** sin el flag `battle_evolution`, al terminar el combate (antes del fundido de
+   salida); con él, al momento, sin salir del combate (`docs/EVOLUTION.md`).
+
+### La ventana de estadísticas
+Es una escena propia, para darle el diseño que se quiera:
+`scenes/battle/battle_level_up_window.tscn` (`BattleLevelUpWindow`). En la escena de combate es
+el nodo `Hud/LevelUpWindow`. Si se quita, sirve `level_up_window_scene`.
+
+| Qué | Dónde |
+|---|---|
+| Marco (color, borde, esquinas) | `Frame`, su StyleBox |
+| Filas | `Frame/Margin/Rows`: un `HBoxContainer` por característica, en el orden PS, Ataque, Defensa, At. Esp., Def. Esp., Velocidad, con un Label `Name` y otro `Value` (fuente, color, sombra, tamaño) |
+| Textos | `stat_names` (los nombres) y `gain_format` (`"+%d"`) |
+| Posición y tamaño | En `battle_scene.tscn` (va a escala de la DS, ×2, a la derecha) |
+| Entrar y salir deslizándose | `slide_time` (0 = de golpe, como B2W2) y `slide_offset` |
+| Sonidos | `sound_open`, `sound_stats` y `sound_close` (en B2W2 es `SEQ_SE_MESSAGE`, que es mudo) |
+
+**Desde código:** `await win.show_gains({...})`, `win.show_stats({...})` y `await win.close()`.
+
+### Sonidos
+`tools/battle/build_level_up_sounds.py` los saca de pokebw2:
+
+| Archivo | Secuencia |
+|---|---|
+| `audio/me/level_up.ogg` | `SEQ_ME_LVUP` |
+| `audio/sfx/battle/exp_gauge.ogg` | `SEQ_SE_EXP` |
+| `audio/sfx/battle/exp_full.ogg` | `SEQ_SE_EXPMAX` |
 
 **El nuevo nivel cuenta ya en el combate:** `BattleBagBridge.apply_level_up` le da al Pokémon del
 simulador el nuevo nivel y los EV, recalcula sus estadísticas y suma a sus PS lo que crecen los
@@ -98,13 +137,15 @@ hay a quién dársela.
 - **Movimientos aprendidos en combate:** se guardan en la partida, pero el Pokémon no los puede
   usar hasta el siguiente combate.
 - **Si ya conoce cuatro movimientos:** no se pregunta cuál olvidar; solo se avisa.
-- **Evolución tras el combate:** no hay todavía.
 - **Experiencia al capturar** (Gen 6+): no hay captura todavía. `_award_exp(nombre)` de la escena
   de combate sirve para darla.
 - **Pokémon de otro entrenador** (×1,5, o ×1,7 de otro idioma) **y afecto** (×1,2): `PartyPokemon`
   aún no guarda el entrenador original ni el afecto.
 
 ## Fuentes
+- pokebw2: `src/ov167/btl_client.c` (`BattleClient_ScExpGain`), `src/ov167/btlv_scu.c`
+  (`BtlvScu_LevelUpWin*`), `src/ov168/btlv_gauge.c` (barra y sus sonidos), `src/ov167/btl_string.c`
+  (textos 0x10 y 0x11 del banco 0020).
 - Pokémon Essentials: `Data/Scripts/028_Battle/004_Battle_ExpAndMoveLearning.rb`, `001_Settings/003_BattleSettings.rb`
   (`SCALED_EXP_FORMULA`, `SPLIT_EXP_BETWEEN_GAINERS`, `MORE_EXP_FROM_TRAINER_POKEMON`).
 - [Bulbapedia: Exp. Share](https://bulbapedia.bulbagarden.net/wiki/Exp._Share): desde la Gen 6, no se reparte, y los que no

@@ -33,6 +33,10 @@ render_se(snd, "fld_19", ".../audio/sfx/field/fishing_cast.ogg")
 
 Tarda unos segundos por canción (Python puro). Necesita `ffmpeg` en el PATH.
 
+**Fanfarrias (ME) y efectos con varias notas o pitch bend:** `nds_sseq.render(snd, nombre, salida,
+"me" o "se", one_shot=True)` los toca enteros, sin buscar bucle. Saca el banco y las muestras del
+propio nombre del banco (`BANK_ME_WB_LVUP` = `banks/me/wb_lvup`).
+
 ## El bucle de la música
 
 `nds_sseq.render` saca **la introducción + una vuelta del bucle** (con las colas de las notas, así
@@ -73,6 +77,8 @@ Músicas ya extraídas (para no repetirlas):
 | `audio/bgm/field/route_1.ogg` | `SEQ_BGM_R_A` | `build_town_assets.py` |
 | `audio/bgm/field/pokemon_center.ogg` | `SEQ_BGM_POKECEN` | `build_town_assets.py` |
 | `audio/bgm/battle/wild_b2w2.ogg` | `SEQ_BGM_VS_NORAPOKE` | `build_encounters.py` |
+| `audio/me/level_up.ogg` | `SEQ_ME_LVUP` (fanfarria) | `tools/battle/build_level_up_sounds.py` |
+| `audio/sfx/battle/exp_gauge.ogg`, `exp_full.ogg` | `SEQ_SE_EXP`, `SEQ_SE_EXPMAX` | `tools/battle/build_level_up_sounds.py` |
 | `audio/bgm/battle/vs_trainer.ogg` | `SEQ_BGM_VS_TRAINER` | `build_battle_music.py` |
 | `audio/bgm/battle/win_wild.ogg` | `SEQ_BGM_WIN1` | `build_battle_music.py` |
 | `audio/bgm/battle/win_trainer.ogg` | `SEQ_BGM_WIN2` | `build_battle_music.py` |

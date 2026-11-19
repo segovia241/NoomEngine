@@ -569,7 +569,7 @@ func get_battler(index: int) -> Node2D:
 ## Animación de combate de Essentials (res://data/battle/animations/<id>.json, p. ej. "stat_up",
 ## "paralysis", "mega_evolution"): del puesto `user` al `target` (común: target = user).
 ## Devuelve el BattleAnimPlayer (await player.finished) o null si no existe.
-func play_animation(id: String, user: int, target: int = -1) -> BattleAnimPlayer:
+func play_animation(id: String, user: int, target: int = -1, mute := false) -> BattleAnimPlayer:
 	# Opciones > Animaciones de combate: NO (como BATTLE SCENE de B2W2).
 	if not Engine.is_editor_hint() and not GameSettings.battle_animations():
 		return null
@@ -578,6 +578,7 @@ func play_animation(id: String, user: int, target: int = -1) -> BattleAnimPlayer
 		return null
 	var p := BattleAnimPlayer.new()
 	p.name = "Anim_" + id
+	p.mute = mute
 	p.setup(self, data, user, target)
 	world.add_child(p)
 	return p

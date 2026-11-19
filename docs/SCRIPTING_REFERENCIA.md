@@ -376,6 +376,8 @@ siguiente (sección 11).
 |---|---|---|
 | `givemon` | SPECIES, NIVEL[, ITEM] | `PartyPokemon.create` + `PlayerData.receive` (equipo, o PC si está lleno; la Pokédex lo registra). VAR_RESULT: 0 equipo, 1 PC, 2 no cabe |
 | `getpartysize` | | VAR_RESULT = Pokémon del equipo |
+| `setmonexp` | PUESTO, EXP | **Nova.** El Pokémon del equipo en PUESTO (0 = el primero) pasa a tener EXP de experiencia total, con el nivel que le toque. VAR_RESULT 1 si existe |
+| `setmonexpleft` | PUESTO, PUNTOS | **Nova.** Le deja a PUNTOS de subir al nivel siguiente, sin cambiar el nivel. VAR_RESULT 1 si existe |
 | `giveitem` | ITEM[, N] | Lo añade y espera al mensaje «¡Has obtenido X!» (o «N Xs» con su plural). VAR_RESULT 1 si cupo |
 | `additem` / `removeitem` | ITEM[, N] | Sin mensaje. VAR_RESULT 1 si se pudo |
 | `checkitem` | ITEM[, N] | VAR_RESULT 1 si tiene al menos N |

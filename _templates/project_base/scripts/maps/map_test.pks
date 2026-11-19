@@ -128,3 +128,35 @@ script MapTest_EventScript_Contador {
     release
     end
 }
+
+// Un Charmander de nivel 34 al que le falta 1 punto de experiencia para el 35: para probar la
+// subida de nivel en combate (barra, fanfarria, ventana de estadísticas) y la evolución.
+// setmonexpleft es un comando de Nova (docs/SCRIPTING_REFERENCIA.md). Se puede pedir más de una vez.
+script MapTest_EventScript_Criadora {
+    lock
+    faceplayer
+    msgbox("¡Hola, {PLAYER}! Este Charmander está a punto de subir de nivel:
+            le falta un solo punto de experiencia para el 35.
+
+            ¿Lo quieres?", MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO) {
+        msgbox("Cuando quieras, aquí estaré.")
+    } else {
+        givemon(SPECIES_CHARMANDER, 34)
+        switch (var(VAR_RESULT)) {
+            case 0:
+                // Es el último del equipo: puesto = tamaño del equipo - 1.
+                getpartysize
+                setmonexpleft(VAR_RESULT - 1, 1)
+                msgbox("¡{PLAYER} ha recibido un Charmander!
+                        Gana un combate con él y verás cómo sube.")
+            case 1:
+                msgbox("Tu equipo está lleno: lo he mandado al PC.
+                        Desde el PC no puedo ajustarle la experiencia...")
+            default:
+                msgbox("Uy, no te cabe ningún Pokémon más...")
+        }
+    }
+    release
+    end
+}

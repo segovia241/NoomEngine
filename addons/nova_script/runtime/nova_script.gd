@@ -289,7 +289,7 @@ static func weather_kind(name: String) -> int:
 
 static func is_var_name(s: String) -> bool:
 	if s.begins_with("VAR_"):
-		return true
+		return s.is_valid_identifier()   # «VAR_RESULT - 1» es una expresión, no una var
 	if s.begins_with("0x") or s.begins_with("0X"):
 		var n := s.substr(2).hex_to_int()
 		return (n >= 0x4000 and n <= 0x40FF) or (n >= 0x8000 and n <= 0x8015)

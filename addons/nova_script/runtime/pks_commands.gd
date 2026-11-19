@@ -233,6 +233,29 @@ static func register_all() -> void:
 				"pc": result = 1
 		NovaScript.set_var("VAR_RESULT", result)
 		return null
+	# Nova: setmonexp PUESTO, EXP — el Pokémon del equipo en ese puesto (0 = el primero) pasa a tener
+	# esa experiencia total (y el nivel que le toque). VAR_RESULT 1 si existe.
+	c["setmonexp"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var pk := _party_mon(ctx, _arg(a, 0))
+		if pk != null:
+			var curve := GrowthRate.curve_of(pk.species)
+			var exp := clampi(NovaScript.value(_arg(a, 1)), 0, pk.exp_at(PartyPokemon.MAX_LEVEL))
+			var lv := clampi(GrowthRate.level_for(curve, exp), 1, PartyPokemon.MAX_LEVEL)
+			if lv != pk.level:
+				pk.experience = 0
+				pk.set_level(lv)
+			pk.experience = exp
+		NovaScript.set_var("VAR_RESULT", 1 if pk != null else 0)
+		return null
+	# Nova: setmonexpleft PUESTO, PUNTOS — le deja a PUNTOS de experiencia de subir al nivel
+	# siguiente, sin cambiar su nivel (setmonexpleft(0, 1): le falta 1 punto).
+	c["setmonexpleft"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var pk := _party_mon(ctx, _arg(a, 0))
+		if pk != null and pk.level < PartyPokemon.MAX_LEVEL:
+			var left := clampi(NovaScript.value(_arg(a, 1)), 1, pk.exp_at(pk.level + 1) - pk.exp_at(pk.level))
+			pk.experience = pk.exp_at(pk.level + 1) - left
+		NovaScript.set_var("VAR_RESULT", 1 if pk != null else 0)
+		return null
 	c["getpartysize"] = func(_ctx: PksScriptContext, _a: Array) -> Variant:
 		NovaScript.set_var("VAR_RESULT", PlayerData.current.party.size() if PlayerData.current != null else 0)
 		return null
@@ -489,6 +512,16 @@ static func _object(ctx: PksScriptContext, id: String) -> ObjectEvent:
 	if o == null:
 		ctx.fail("no hay ningún objeto «%s» en el mapa (nombre del nodo, local_id u OBJ_EVENT_ID_PLAYER)" % id)
 	return o
+
+
+## Pokémon del equipo en el puesto `arg` (0 = el primero), o null (avisa).
+static func _party_mon(ctx: PksScriptContext, arg: String) -> PartyPokemon:
+	var i := NovaScript.value(arg)
+	var party: Array = PlayerData.current.party if PlayerData.current != null else []
+	if i < 0 or i >= party.size():
+		ctx.fail("no hay Pokémon en el puesto %d del equipo" % i)
+		return null
+	return party[i]
 
 
 static func _bag() -> PlayerBag:

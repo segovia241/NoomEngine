@@ -202,6 +202,14 @@ movement_type = 8
 local_id = 5
 script_label = "MapTest_EventScript_Contador"
 
+[node name="Criadora" type="Node2D" parent="Objects" unique_id=1630594422]
+position = Vector2(528, 352)
+script = ExtResource("10_kunct")
+graphics = ExtResource("11_tgyvi")
+movement_type = 9
+local_id = 6
+script_label = "MapTest_EventScript_Criadora"
+
 [node name="Warps" type="Node2D" parent="." unique_id=1904905856]
 
 [node name="Warp_pokecenter_door" type="Node2D" parent="Warps" unique_id=1269987975]

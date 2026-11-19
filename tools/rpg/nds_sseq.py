@@ -220,21 +220,34 @@ def region_for(inst, key):
 
 # --- Mezcla ----------------------------------------------------------------------------------------
 
-def render(snd, name, out, group="bgm"):
+def _split_id(ident):
+    """BANK_MUS_WB_T_01 / WAVE_SE_WB_EXP -> ("mus", "wb_t_01") / ("se", "wb_exp")."""
+    parts = ident.split("_", 2)
+    return parts[1].lower(), parts[2].lower()
+
+
+def render(snd, name, out, group="bgm", one_shot=False):
+    """Toca la secuencia `group/name` a `out` (.ogg). Música: introducción + una vuelta del bucle,
+    devuelve dónde empieza el bucle (s). `one_shot` (efectos SE y fanfarrias ME, sin bucle): entera,
+    hasta que se apaga la última nota; devuelve None."""
     seq_dir = os.path.join(snd, "sequences", group, name)
     data = json.load(open(os.path.join(seq_dir, "data.json"), encoding="utf-8"))
-    bank_name = data["bank"][len("BANK_MUS_"):].lower()   # BANK_MUS_WB_T_01 -> wb_t_01
-    bank = json.load(open(os.path.join(snd, "banks", "mus", bank_name, "data.json"), encoding="utf-8"))
+    bank_group, bank_name = _split_id(data["bank"])   # BANK_MUS_WB_T_01 -> mus, wb_t_01
+    bank = json.load(open(os.path.join(snd, "banks", bank_group, bank_name, "data.json"), encoding="utf-8"))
     insts = {i["program"]: i for i in bank["instruments"]}
     cmds, labels = parse_sequence(os.path.join(seq_dir, "sequence.s"))
-    _, _, _, loop = run_tracks(cmds, labels, 48 * 4 * 400)
-    if loop is None:
+    notes, tracks, tempos, loop = run_tracks(cmds, labels, 48 * 4 * 400)
+    if loop is None and not one_shot:
         raise SystemExit("%s: sin bucle" % name)
-    loop_len = loop[1] - loop[0]
-    notes, tracks, tempos, _ = run_tracks(cmds, labels, loop[1] + loop_len + 1)
+    if not one_shot:
+        loop_len = loop[1] - loop[0]
+        notes, tracks, tempos, _ = run_tracks(cmds, labels, loop[1] + loop_len + 1)
     to_sec = tick_to_sec_fn(tempos)
     seq_amp = amp(db_square(data.get("volume", 127)))
-    end_sec = to_sec(loop[1] + loop_len) + 3.0
+    if one_shot:
+        end_sec = max([to_sec(t + d) for (t, _k, _v, d, _tr) in notes] or [0.0]) + 3.0
+    else:
+        end_sec = to_sec(loop[1] + loop_len) + 3.0
     n_out = int(end_sec * OUT_SR) + 1
     left = array("f", bytes(4 * n_out))
     right = array("f", bytes(4 * n_out))
@@ -244,7 +257,8 @@ def render(snd, name, out, group="bgm"):
         reg = region_for(insts.get(prog), key + ctl_at(tr.ctl["transpose"], tick))
         if reg is None or reg.get("type") != "wave":
             continue
-        wave, sr, loop_start = load_wave(snd, "mus", reg["wave_archive"][len("WAVE_MUS_"):].lower(), reg["wave"])
+        wave_group, wave_archive = _split_id(reg["wave_archive"])
+        wave, sr, loop_start = load_wave(snd, wave_group, wave_archive, reg["wave"])
         start = to_sec(tick)
         off_sec = to_sec(tick + dur) - start
         base = key + ctl_at(tr.ctl["transpose"], tick) - key_number(reg["base_key"])
@@ -316,11 +330,18 @@ def render(snd, name, out, group="bgm"):
             frame_i += 1
             if t_note > off_sec + 8.0:
                 break
-    # Introducción + la segunda vuelta del bucle (que ya lleva las colas de la primera)
-    intro_end = int(to_sec(loop[0]) * OUT_SR)
-    body_start = int(to_sec(loop[1]) * OUT_SR)
-    body_end = int(to_sec(loop[1] + loop_len) * OUT_SR)
-    idx = list(range(0, intro_end)) + list(range(body_start, min(body_end, n_out)))
+    if one_shot:
+        # Entera, sin el silencio del final.
+        last = n_out - 1
+        while last > 0 and abs(left[last]) < 1e-4 and abs(right[last]) < 1e-4:
+            last -= 1
+        idx = list(range(0, last + 1))
+    else:
+        # Introducción + la segunda vuelta del bucle (que ya lleva las colas de la primera)
+        intro_end = int(to_sec(loop[0]) * OUT_SR)
+        body_start = int(to_sec(loop[1]) * OUT_SR)
+        body_end = int(to_sec(loop[1] + loop_len) * OUT_SR)
+        idx = list(range(0, intro_end)) + list(range(body_start, min(body_end, n_out)))
     peak = max(max(abs(left[i]) for i in idx), max(abs(right[i]) for i in idx), 1e-6)
     gain = 0.89 / peak
     pcm = bytearray()
@@ -330,6 +351,10 @@ def render(snd, name, out, group="bgm"):
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(OUT_SR), "-ac", "2", "-i", "-",
                     "-c:a", "libvorbis", "-q:a", "5", out], input=bytes(pcm), check=True)
+    if one_shot:
+        print("%-14s <- SEQ_%s_%s: %.2f s (%d notas)" % (os.path.basename(out), group.upper(), name.upper(),
+                                                       len(idx) / OUT_SR, len(notes)))
+        return None
     loop_offset = intro_end / OUT_SR
     print("%-14s <- SEQ_%s: %.1f s (bucle desde %.2f s, %d notas)" % (os.path.basename(out), name.upper(),
                                                                          len(idx) / OUT_SR, loop_offset, len(notes)))

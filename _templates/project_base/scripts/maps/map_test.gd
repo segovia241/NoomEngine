@@ -10,7 +10,7 @@ extends RpgMap
 ##   - NPC con scripts .pks (script_file = res://scripts/maps/map_test.pks; docs/SCRIPTING.md):
 ##     Joven Teo (combate de entrenador), Lucario (combate salvaje; desaparece al vencerlo o
 ##     capturarlo), la Profesora (regala un Pokémon una vez), la Meteoróloga (cambia el clima) y el
-##     Contador (vars y switch). Los combates que piden los scripts los empieza
+##     Contador (vars y switch) y la Criadora (un Charmander a 1 punto del nivel 35: setmonexpleft). Los combates que piden los scripts los empieza
 ##     _on_battle_requested, como los de la hierba.
 ##   - Un NPC Pokémon lleva el metadato «overworld_species» (p. ej. "lucario"): su gráfico de mapa.
 ##   - Start: menú con la POKéDEX, la MOCHILA, la simulación de batalla (vuelve al mismo sitio al terminar)

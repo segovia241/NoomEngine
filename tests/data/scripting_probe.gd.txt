@@ -38,6 +38,7 @@ func _ready() -> void:
 		return _end()
 	_check_setup()
 	await _gift()
+	await _almost_level()
 	await _counter()
 	await _weather()
 	await _trainer()
@@ -117,7 +118,8 @@ func _check_setup() -> void:
 	var lucario := _npc("PokemonSalvaje")
 	check(lucario != null and lucario.local_id == 2 and lucario.script_label == "MapTest_EventScript_Lucario", "Lucario con su local_id y su script")
 	check(lucario != null and lucario.graphics != null, "Lucario con su gráfico de mapa")
-	check(_npc("Profesora") != null and _npc("Meteorologa") != null and _npc("Contador") != null and _npc("Entrenador") != null, "los NPC de los scripts")
+	check(_npc("Profesora") != null and _npc("Meteorologa") != null and _npc("Contador") != null and _npc("Entrenador") != null
+		and _npc("Criadora") != null, "los NPC de los scripts")
 
 
 func _gift() -> void:
@@ -144,6 +146,26 @@ func _gift() -> void:
 	await _advance(seen)
 	check(seen.size() == 1 and seen[0].contains("Qué tal con Eevee"), "con el flag puesto, otro texto: %s" % [seen])
 	check(PlayerData.current.party.size() == 2, "y no regala otro")
+
+
+## La Criadora: un Charmander de nivel 34 al que le falta 1 punto para el 35 (setmonexpleft).
+func _almost_level() -> void:
+	print("  -- Charmander a 1 punto del nivel 35")
+	var size := PlayerData.current.party.size()
+	await _talk(_npc("Criadora"))
+	var seen: Array = []
+	await _advance(seen)
+	check(_choice() != null, "pregunta Sí/No")
+	await tap("nova_a")
+	await _advance(seen)
+	print("  textos: ", seen)
+	check(PlayerData.current.party.size() == size + 1, "givemon: al equipo")
+	var pk: PartyPokemon = PlayerData.current.party[-1]
+	check(pk.species == "Charmander" and pk.level == 34, "Charmander de nivel 34 (%s %d)" % [pk.species, pk.level])
+	check(pk.exp_at(35) - pk.experience == 1, "setmonexpleft(VAR_RESULT - 1, 1): le falta 1 punto para el 35 (%d)" % (pk.exp_at(35) - pk.experience))
+	check(seen.any(func(t): return t.contains("ha recibido un Charmander")), "su mensaje")
+	var gained := pk.add_exp(1)
+	check(gained == 1 and pk.level == 35, "con 1 punto más, nivel 35")
 
 
 func _counter() -> void:

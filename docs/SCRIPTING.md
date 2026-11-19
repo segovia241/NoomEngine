@@ -193,6 +193,8 @@ clic derecho > *Create New* > *Resource* > *TrainerData*.
 |---|---|
 | `givemon(SPECIES_X, NIVEL[, ITEM_X])` | Lo da: `VAR_RESULT` 0 = al equipo, 1 = al PC, 2 = no cabe |
 | `getpartysize` | `VAR_RESULT` = Pokémon del equipo |
+| `setmonexp(PUESTO, EXP)` | **Nova:** el Pokémon de ese puesto del equipo (0 = el primero) pasa a tener esa experiencia total y su nivel |
+| `setmonexpleft(PUESTO, PUNTOS)` | **Nova:** le deja a PUNTOS de subir de nivel, sin cambiarlo (`getpartysize` + `setmonexpleft(VAR_RESULT - 1, 1)`: al último que llegó le falta 1 punto) |
 | `giveitem(ITEM_X[, N])` | Lo da con «¡Has obtenido X!» (`VAR_RESULT` 1 si cupo) |
 | `additem`, `removeitem`, `checkitem`, `checkitemspace` `(ITEM_X[, N])` | Sin mensaje; `VAR_RESULT` 1/0 |
 | `addmoney(N)`, `removemoney(N)`, `checkmoney(N)` | Dinero (`checkmoney`: `VAR_RESULT` 1 si llega) |

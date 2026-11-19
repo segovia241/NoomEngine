@@ -1,0 +1,171 @@
+extends Node
+## Experiencia y subida de nivel como B2W2, en un proyecto nuevo. Ver tests/test_level_up.gd.
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _ready() -> void:
+	await get_tree().process_frame
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	GameSettings.set_value("battle_animations", true)
+	await _window()
+	await _battle(false)
+	await _battle(true)
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+## La ventana sola: lo que sube y los valores nuevos.
+func _window() -> void:
+	print("  -- ventana")
+	var win: BattleLevelUpWindow = load("res://scenes/battle/battle_level_up_window.tscn").instantiate()
+	add_child(win)
+	await frames(2)
+	check(not win.visible, "empieza oculta")
+	await win.show_gains({"hp": 3, "atk": 2, "def": 1, "spa": 2, "spd": 1, "spe": 4})
+	check(win.visible and win.shown_values() == {"hp": "+3", "atk": "+2", "def": "+1", "spa": "+2", "spd": "+1", "spe": "+4"},
+		"show_gains: «+N» en cada fila (%s)" % [win.shown_values()])
+	win.show_stats({"hp": 45, "atk": 30, "def": 28, "spa": 33, "spd": 29, "spe": 40})
+	check(win.shown_values()["hp"] == "45" and win.shown_values()["spe"] == "40", "show_stats: los valores nuevos")
+	await win.close()
+	check(not win.visible, "close: se va")
+	win.queue_free()
+
+
+func _battle(in_battle_evolution: bool) -> void:
+	print("  -- combate (evolución en combate: %s)" % in_battle_evolution)
+	GameFlags.set_flag("battle_evolution", in_battle_evolution)
+	PlayerData.new_game()
+	var pk := PartyPokemon.create("charmander", 15)
+	pk.experience = GrowthRate.exp_for(GrowthRate.curve_of("charmander"), 16) - 10
+	pk.moves = PackedStringArray(["ember"])
+	pk.reset_pp()
+	PlayerData.current.add_to_party(pk)
+	var st15 := _stats(pk, 15)
+	var st16 := _stats(pk, 16)
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_seed = "1,2,3,4"
+	battle.encounter = 1
+	battle.wild_team = "Patrat\nLevel: 12\n- Splash"
+	GameState.return_scene = ""
+	get_tree().root.add_child(battle)
+	get_tree().current_scene = battle
+	var evolved := [false]
+	battle.evolved_in_battle.connect(func(_i, _sp): evolved[0] = true)
+	var seen := {"bar_full": false, "exp_se": false, "exp_full_se": false, "me": false, "music_paused": false,
+		"level_label": "", "window_gains": {}, "window_stats": {}, "window_waited": 0, "msg_level": false,
+		"last_bar": -1.0, "hp_max": 0}
+	var hud: Control = battle.get_node("%PlayerHud")
+	var win: BattleLevelUpWindow = battle.get_node("%LevelUpWindow")
+	var t := 0
+	var window_frames := 0
+	while t < 60 * 180:
+		await frames(1)
+		t += 1
+		if not is_instance_valid(battle) or get_tree().current_scene != battle:
+			break
+		var bar := hud.get_node_or_null("%ExpFill") as TextureProgressBar
+		if bar != null:
+			seen["last_bar"] = bar.value
+			if bar.value >= 0.999:
+				seen["bar_full"] = true
+		var ep: AudioStreamPlayer = battle._exp_player
+		if ep != null and ep.playing:
+			if ep.stream == battle.sound_exp:
+				seen["exp_se"] = true
+			elif ep.stream == battle.sound_exp_full:
+				seen["exp_full_se"] = true
+		# La música del combate (la del escenario o la del mapa, RpgMusic) se pausa con la fanfarria
+		# y sigue al acabar.
+		var mp: AudioStreamPlayer = battle._me_player
+		var music: AudioStreamPlayer = RpgMusic.active_player() if RpgMusic.active_player() != null else battle.view.music_player
+		if mp != null and mp.playing:
+			seen["me"] = true
+			if music != null and music.stream_paused:
+				seen["music_paused"] = true
+		elif seen["me"] and music != null and not music.stream_paused:
+			seen["music_resumed"] = true
+		var text: String = battle.get_node("%MessageLabel").text
+		if text == "¡Charmander subió al nivel 16!":
+			seen["msg_level"] = true
+			seen["level_label"] = (hud.get_node("%LevelLabel") as Label).text
+		# Ventana: 2 s sin pulsar nada (tiene que esperar), luego A.
+		if win.visible:
+			window_frames += 1
+			var v := win.shown_values()
+			if String(v.get("hp", "")).begins_with("+"):
+				seen["window_gains"] = v
+			else:
+				seen["window_stats"] = v
+			if window_frames == 120:
+				seen["window_waited"] = 120
+			if window_frames >= 120 and window_frames % 20 == 0:
+				_tap()
+			continue
+		window_frames = 0
+		# Fuera de la ventana: A de vez en cuando para pasar mensajes (no durante la fanfarria).
+		if battle.mode == 1 and t % 30 == 0:
+			_tap()
+		if battle.mode == 2:
+			var foe: PSPokemon = battle.bridge.get_battle().p2.active[0]
+			if foe != null and not foe.fainted:
+				foe.hp = 1
+			battle._choose("move 1")
+	Input.action_release("nova_a")
+	print("  visto: ", seen)
+	var gains := {}
+	for k in st16:
+		gains[k] = "+%d" % (int(st16[k]) - int(st15[k]))
+	var stats := {}
+	for k in st16:
+		stats[k] = str(st16[k])
+	check(seen["exp_se"], "la barra suena mientras se llena (SEQ_SE_EXP)")
+	check(seen["bar_full"] and seen["exp_full_se"], "se llena y suena la barra llena (SEQ_SE_EXPMAX)")
+	check(seen["msg_level"] and seen["level_label"] == "16", "«¡Charmander subió al nivel 16!» con el nivel 16 en su cuadro")
+	check(seen["me"], "fanfarria de subida de nivel (SEQ_ME_LVUP)")
+	check(seen["music_paused"], "la música del combate se pausa durante la fanfarria")
+	check(seen.get("music_resumed", false), "y sigue al acabar la fanfarria")
+	check(seen["window_waited"] == 120, "la ventana espera a A o B (sigue abierta tras 2 s)")
+	check(seen["window_gains"] == gains, "ventana: lo que ha subido cada característica %s (esperado %s)" % [seen["window_gains"], gains])
+	check(seen["window_stats"] == stats, "con A, los valores nuevos %s (esperado %s)" % [seen["window_stats"], stats])
+	check(absf(float(seen["last_bar"]) - pk.exp_progress()) < 0.01, "la barra acaba en la experiencia real (%.3f / %.3f)" % [seen["last_bar"], pk.exp_progress()])
+	if in_battle_evolution:
+		check(evolved[0], "con el flag battle_evolution, evoluciona durante el combate")
+	else:
+		check(not evolved[0], "sin el flag, no evoluciona en el combate")
+	check(pk.species == "Charmeleon", "Charmander de nivel 16 evoluciona en Charmeleon (%s)" % pk.species)
+	check(pk.level == 16, "nivel 16 (%d)" % pk.level)
+	if is_instance_valid(battle):
+		battle.queue_free()
+	# Al salir, el combate cambia al mapa: se quita para el siguiente.
+	for i in 300:
+		await frames(1)
+		if get_tree().current_scene is RpgMap:
+			break
+	if get_tree().current_scene is RpgMap:
+		get_tree().current_scene.queue_free()
+	await frames(5)
+
+
+func _stats(pk: PartyPokemon, lv: int) -> Dictionary:
+	var saved := pk.level
+	pk.level = lv
+	var s := pk.stats()
+	pk.level = saved
+	return s
+
+
+func _tap() -> void:
+	Input.action_press("nova_a")
+	await frames(3)
+	Input.action_release("nova_a")

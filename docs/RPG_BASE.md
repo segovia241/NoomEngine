@@ -14,7 +14,8 @@ con sus gráficos.
   (Enter) para abrir el menú. El NPC «Bicicletero»
   cambia entre la bici de carreras y la acrobática.
 - **NPC con scripts `.pks`** (`scripts/maps/map_test.pks`, ver `docs/SCRIPTING.md`): los de
-  combate, la Profesora (regalo de Pokémon), la Meteoróloga (clima) y el Contador (vars). Los de
+  combate, la Profesora (regalo de Pokémon), la Meteoróloga (clima), el Contador (vars) y la Criadora (un Charmander
+  de nivel 34 al que le falta 1 punto para el 35, para probar la subida de nivel). Los de
   combate:
   - **Joven Teo** (`trainerbattle_single(TRAINER_JOVEN_TEO, ...)`, `data/trainers/joven_teo.tres`):
     al hablarle dice su frase. Su música (`SEQ_BGM_VS_TRAINER`, `data/music/battle_trainer.tres`)

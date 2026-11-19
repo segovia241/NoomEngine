@@ -86,9 +86,25 @@ const LOST_MONEY_MULTIPLIERS := [2, 4, 6, 9, 12, 16, 20, 25, 30]
 ## Reglas de experiencia (por defecto las de las últimas generaciones). `enabled` la activa o
 ## desactiva en este combate; la propiedad del proyecto nova_rpg/battle/exp_gain, en todo el juego.
 @export var exp_rules: ExpRules
-## Sonido al subir de nivel.
+## Subida de nivel como B2W2 (BattleClient_ScExpGain de pokebw2): la barra se llena con
+## `sound_exp`, al llenarse suena `sound_exp_full`, nivel y PS nuevos, el efecto
+## `level_up_animation` sobre el Pokémon, «¡X subió al nivel N!» con la fanfarria `sound_level_up`
+## (la música se pausa), A o B (o `level_up_wait_frames`), la ventana con lo que sube cada
+## característica (%LevelUpWindow), A o B, los valores nuevos, A o B, se cierra y aprende sus
+## movimientos. Sonidos de pokebw2: tools/battle/build_level_up_sounds.py.
+## Fanfarria de la subida de nivel (SEQ_ME_LVUP).
 @export var sound_level_up: AudioStream
+## Sonido de la barra de experiencia mientras se llena (SEQ_SE_EXP; se corta al parar).
 @export var sound_exp: AudioStream
+## Sonido de la barra llena (SEQ_SE_EXPMAX).
+@export var sound_exp_full: AudioStream
+## Efecto sobre el Pokémon al subir de nivel (animación común; "" = ninguno). Sin su sonido.
+@export var level_up_animation := "level_up"
+## Fotogramas que espera tras el mensaje antes de abrir la ventana de estadísticas si no se pulsa
+## A o B (B2W2: 80).
+@export var level_up_wait_frames := 80
+## Ventana de estadísticas si la escena no tiene %LevelUpWindow.
+@export var level_up_window_scene: PackedScene
 
 @export_group("Mecánicas")
 ## Qué mecánicas se ofrecen al jugador (si el combate las permite).
@@ -257,6 +273,10 @@ var _early_lines := PackedStringArray()
 var forced_switch: bool = false
 var _queue_busy := false
 var _a_pressed := false
+## A o B pulsado desde el último _wait_button (ventana de subida de nivel).
+var _button_pressed := false
+var _exp_player: AudioStreamPlayer
+var _me_player: AudioStreamPlayer
 var _species := {}          # puesto -> especie (para el grito)
 var _fx := {}               # puesto -> {"crit": bool, "eff": "super"/"weak"/""}, hasta su -damage
 var _cam_away := false      # la cámara está fuera del encuadre normal por un ataque
@@ -715,13 +735,13 @@ func _award_exp(foe_name: String) -> void:
 		else:
 			await _show("¡%s obtuvo %d puntos de experiencia!" % [pk.display_name(), gain])
 		if on_field:
-			_play(sound_exp)
-			# La barra se llena nivel a nivel.
+			# La barra se llena nivel a nivel; tras cada nivel, la subida (_level_up), y al final
+			# hasta lo que sobra.
 			for lv in range(old_level, pk.level):
-				await _wait_tween(_panels["p1"].animate_exp(start, 1.0))
+				await _fill_exp(start, 1.0)
 				start = 0.0
 				await _level_up(i, pk, lv + 1, on_field)
-			await _wait_tween(_panels["p1"].animate_exp(start, pk.exp_progress()))
+			await _fill_exp(start, pk.exp_progress())
 		else:
 			for lv in range(old_level, pk.level):
 				await _level_up(i, pk, lv + 1, false)
@@ -784,13 +804,42 @@ func _run_pending_evolutions() -> void:
 	_pending_evolutions.clear()
 
 
-## Un nivel más: sonido, mensaje y los movimientos que aprende en ese nivel (si tiene hueco).
+## Un nivel más, como B2W2 (BattleClient_ScExpGain, EXP_SEQ_LEVEL_UP en adelante):
+##   1. En el campo: nivel y PS nuevos en su cuadro (los PS suben lo que sube el máximo) y el efecto
+##      de subida sobre el Pokémon (efecto 0x25d de B2W2; aquí `level_up_animation`).
+##   2. «¡X subió al nivel N!» con la fanfarria (SEQ_ME_LVUP): la música se pausa hasta que acaba.
+##   3. A o B (o `level_up_wait_frames`): la ventana con lo que ha subido cada característica.
+##   4. A o B: los valores nuevos. 5. A o B: se cierra.
+##   6. Los movimientos que aprende en ese nivel.
+## Los que no están en el campo (Repartir Exp.) hacen lo mismo sin el cuadro ni el efecto.
 func _level_up(i: int, pk: PartyPokemon, lv: int, on_field: bool) -> void:
-	_play(sound_level_up)
+	var before := _stats_at(pk, lv - 1)
+	var after := _stats_at(pk, lv)
 	if on_field:
-		_panels["p1"].set_level(lv)
+		var mx := int(after["hp"])
+		var hp := mini(mx, int(active["p1"].get("hp", mx)) + mx - int(before["hp"]))
+		active["p1"]["level"] = lv
+		active["p1"]["hp"] = hp
+		active["p1"]["max"] = mx
+		_panels["p1"].set_level(lv, hp, mx)
+		if not level_up_animation.is_empty():
+			var anim := view.play_animation(level_up_animation, 0, -1, true)
+			if anim != null:
+				await anim.finished
 	leveled_up.emit(i, lv)
-	await _show("¡%s subió al nivel %d!" % [pk.display_name(), lv])
+	_say("¡%s subió al nivel %d!" % [pk.display_name(), lv])
+	await _fanfare()
+	await _wait_button(level_up_wait_frames)
+	var win := _level_up_window()
+	if win != null:
+		var gains := {}
+		for k in after:
+			gains[k] = int(after[k]) - int(before[k])
+		await win.show_gains(gains)
+		await _wait_button()
+		win.show_stats(after)
+		await _wait_button()
+		await win.close()
 	for mv in pk.moves_learned_at(lv):
 		if pk.knows_move(mv):
 			continue
@@ -799,6 +848,92 @@ func _level_up(i: int, pk: PartyPokemon, lv: int, on_field: bool) -> void:
 			await _show("¡%s aprendió %s!" % [pk.display_name(), ItemEffects.move_name(mv)])
 		else:
 			await _show("%s quiere aprender %s, pero ya conoce cuatro movimientos." % [pk.display_name(), ItemEffects.move_name(mv)])
+
+
+## Las características de `pk` a otro nivel (para lo que sube en cada nivel).
+static func _stats_at(pk: PartyPokemon, lv: int) -> Dictionary:
+	var saved := pk.level
+	pk.level = lv
+	var st := pk.stats()
+	pk.level = saved
+	return st
+
+
+## La barra de experiencia del cuadro del jugador de `from` a `to` (0..1), como BtlvGauge: suena
+## SEQ_SE_EXP mientras se mueve y se corta al parar; si se llena, SEQ_SE_EXPMAX (y se espera a que
+## acabe, como B2W2 antes de la subida).
+func _fill_exp(from: float, to: float) -> void:
+	if to - from <= 0.0001:
+		return
+	if _exp_player == null:
+		_exp_player = _make_player(&"SFX")
+	if sound_exp != null:
+		_exp_player.stream = sound_exp
+		_exp_player.play()
+	await _wait_tween(_panels["p1"].animate_exp(from, to))
+	_exp_player.stop()
+	if to >= 1.0 and sound_exp_full != null:
+		_exp_player.stream = sound_exp_full
+		_exp_player.play()
+		await _wait_player(_exp_player, 1.5)
+
+
+## La fanfarria de la subida de nivel: pausa la música del combate, suena y espera a que acaben
+## ella y el mensaje (A lo adelanta, la fanfarria no); luego la música sigue donde iba.
+func _fanfare() -> void:
+	if sound_level_up == null:
+		await _wait_message()
+		return
+	if _me_player == null:
+		_me_player = _make_player(&"Music")
+	_pause_battle_music(true)
+	_me_player.stream = sound_level_up
+	_me_player.play()
+	await _wait_message()
+	await _wait_player(_me_player, 5.0)
+	_pause_battle_music(false)
+
+
+func _pause_battle_music(on: bool) -> void:
+	if view != null and view.music_player != null:
+		view.music_player.stream_paused = on
+	var p := RpgMusic.active_player()
+	if p != null:
+		p.stream_paused = on
+
+
+func _make_player(bus: StringName) -> AudioStreamPlayer:
+	var p := AudioStreamPlayer.new()
+	p.bus = bus
+	add_child(p)
+	return p
+
+
+func _wait_player(p: AudioStreamPlayer, max_seconds: float) -> void:
+	var limit := Time.get_ticks_msec() + int(max_seconds * 1000.0)
+	while is_inside_tree() and p.playing and Time.get_ticks_msec() < limit:
+		await get_tree().process_frame
+
+
+## Espera a que se pulse A o B (o `max_frames` fotogramas, si es > 0).
+func _wait_button(max_frames := -1) -> void:
+	_button_pressed = false
+	var t := 0
+	while is_inside_tree() and not _button_pressed and (max_frames <= 0 or t < max_frames):
+		await get_tree().physics_frame
+		t += 1
+
+
+## La ventana de subida de nivel: %LevelUpWindow de la escena o una de `level_up_window_scene`.
+func _level_up_window() -> BattleLevelUpWindow:
+	var win := get_node_or_null("%LevelUpWindow") as BattleLevelUpWindow
+	if win == null and level_up_window_scene != null:
+		win = level_up_window_scene.instantiate() as BattleLevelUpWindow
+		win.name = "LevelUpWindow"
+		win.unique_name_in_owner = true
+		get_node("Hud").add_child(win)
+		win.owner = self
+	return win
 
 
 ## Mensaje dentro de un paso de la cola (espera como los demás).
@@ -1387,6 +1522,8 @@ func _physics_process(_delta: float) -> void:
 	_prev_keys = held
 	match mode:
 		Mode.MESSAGES:
+			if keys & (RpgInput.A | RpgInput.B):
+				_button_pressed = true
 			_update_messages(keys)
 		Mode.MAIN, Mode.MOVES, Mode.PARTY:
 			_update_menu(keys)

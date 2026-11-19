@@ -25,8 +25,10 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/battle/stat_up.ogg" id="s_stat_up"]
 [ext_resource type="AudioStream" path="res://audio/sfx/battle/stat_down.ogg" id="s_stat_down"]
 [ext_resource type="AudioStream" path="res://audio/sfx/battle/heal.ogg" id="s_heal"]
-[ext_resource type="AudioStream" path="res://audio/sfx/battle/level_up.ogg" id="s_level_up"]
-[ext_resource type="AudioStream" path="res://audio/sfx/battle/exp_gain.ogg" id="s_exp"]
+[ext_resource type="AudioStream" path="res://audio/me/level_up.ogg" id="s_level_up"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/exp_gauge.ogg" id="s_exp"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/exp_full.ogg" id="s_exp_full"]
+[ext_resource type="PackedScene" path="res://scenes/battle/battle_level_up_window.tscn" id="level_up_window"]
 
 [ext_resource type="PackedScene" path="res://scenes/battle/battle_ability_popup.tscn" id="ability_popup"]
 [sub_resource type="StyleBoxFlat" id="StyleMessage"]
@@ -91,6 +93,7 @@ sound_stat_down = ExtResource("s_stat_down")
 sound_heal = ExtResource("s_heal")
 sound_level_up = ExtResource("s_level_up")
 sound_exp = ExtResource("s_exp")
+sound_exp_full = ExtResource("s_exp_full")
 
 [node name="Stage" type="Node2D" parent="."]
 script = ExtResource("2_view")
@@ -165,6 +168,15 @@ offset_right = 512.0
 offset_bottom = 104.0
 scale = Vector2(2, 2)
 side = 1
+
+[node name="LevelUpWindow" parent="Hud" instance=ExtResource("level_up_window")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 464.0
+offset_top = 60.0
+offset_right = 544.0
+offset_bottom = 156.0
+scale = Vector2(2, 2)
 
 [node name="BottomBar" type="ColorRect" parent="Hud"]
 unique_name_in_owner = true
