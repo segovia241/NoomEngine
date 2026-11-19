@@ -8,7 +8,7 @@ por separado.
 
 ```
 title_screen.tscn ──A──▶ start_menu/start_menu.tscn ──CONTINUAR──▶ sitio guardado
-                              │  ▲                    ──NUEVA PARTIDA──▶ map_test.tscn
+                              │  ▲                    ──NUEVA PARTIDA──▶ new_game_intro.tscn ──▶ map_test.tscn
                               B  └── OPCIONES ──▶ options/options_menu.tscn (encima)
 ```
 

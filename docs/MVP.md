@@ -3,7 +3,7 @@
 Qué tiene ya Nova, qué tiene Black 2 / White 2 (`../pokebw2`) y qué falta para un **MVP
 bastante jugable**: un juego corto, de principio a fin, hecho con un proyecto que genera Nova.
 
-Estado al 19/11/2026, rama `claude-scripting`. **Al cerrar un punto**, márcalo aquí y quítalo de
+Estado al 19/11/2026, rama `claude-mvp-fase2`. **Al cerrar un punto**, márcalo aquí y quítalo de
 `PENDIENTES.md` si estaba allí.
 
 ## Qué es «MVP jugable»
@@ -67,7 +67,7 @@ La columna «pokebw2» dice de dónde sale cada sistema en B2W2.
 | Seguidores (equipo y NPC acompañante) | 🟡 | `pair_sys.c` | El acompañante no lucha a tu lado |
 | Repelente, Cuerda Huida | ✅ | `itemuse_event.c` | |
 | Scripts de eventos (NPC, mapscripts, flags, vars) | ✅ | `script_sys.c`, `scrcmd_*.c` | `.pks` (Poryscript), 90 comandos; `SCRIPTING.md` |
-| Mapas de ejemplo | 🟡 | — | 3: Pueblo de prueba, Ruta 1, Centro Pokémon (sin NPC) |
+| Mapas de ejemplo | 🟡 | — | 3: Pueblo de prueba (con tendera y objetos en el suelo), Ruta 1, Centro Pokémon (sin NPC) |
 
 ### Combate
 | Sistema | Estado | pokebw2 | En Nova |
@@ -94,16 +94,16 @@ La columna «pokebw2» dice de dónde sale cada sistema en B2W2.
 | Sistema | Estado | pokebw2 | En Nova |
 |---|---|---|---|
 | Título, menú de inicio, Opciones (volúmenes, idioma) | ✅ | `title.c`, `startmenu.c` (ov162), `config_panel.c` (ov140) | `START_MENU.md` |
-| Guardar / cargar (Continuar) | 🟡 | `event_save.c`, `report.c` | Funciona, pero **solo se guarda desde DEBUG**: falta GUARDAR en el menú |
-| Menú del mapa (Start) | 🟡 | `field_menu.c` | Pokédex, Mochila, PC, Opciones (y DEBUG). Faltan POKéMON, GUARDAR y Ficha de entrenador |
+| Guardar / cargar (Continuar) | ✅ | `event_save.c`, `report.c` | GUARDAR en el menú del mapa (`SaveScreen`: resumen y «¿Quieres guardar?») y Continuar |
+| Menú del mapa (Start) | 🟡 | `field_menu.c` | Pokédex, Mochila, PC, GUARDAR, Opciones (y DEBUG). Faltan POKéMON y Ficha de entrenador |
 | Mochila en el mapa | ✅ | `itemmenu.c` (ov142) | `BAG.md` |
 | PC (cajas) | ✅ | `box2*.c` (ov255) | `STORAGE.md` |
 | Pokédex | ✅ | `pokedex*.c` (ov296–304) | `POKEDEX.md` |
 | **Lista del equipo en el mapa** (ordenar, usar objeto, ver datos) | ❌ | `pokelist.c`, `plist_*.c` (ov165) | El combate tiene su propia lista; el mapa no |
 | **Ficha de un Pokémon** (stats, movimientos, habilidad) | ❌ | `p_status.c`, `p_sta_*.c` (ov207) | |
 | Ficha de entrenador, medallas | ❌ | `trainer_card.c`, `badge_view.c` (ov186) | `PlayerData.badges` existe |
-| Escribir un nombre (jugador, mote) | ❌ | `name_input*.c` (ov280) | El jugador se llama «Jugador» |
-| Nueva partida: presentación, profesor, inicial | ❌ | `new_game.c` (ov279), `intro*.c` (ov294) | Empieza directamente en el mapa |
+| Escribir un nombre (jugador, mote) | ✅ | `name_input*.c` (ov280) | `NameInputScreen`; falta usarla para el mote al capturar |
+| Nueva partida: presentación, profesor, inicial | 🟡 | `new_game.c` (ov279), `intro*.c` (ov294) | `NewGameIntro`: el profesor se presenta, chico o chica y nombre. Falta elegir el inicial |
 | Mapa de la región / Vuelo | ❌ | `townmap*.c` (ov144), `event_fly.c` | |
 | Datos de la partida: dinero, tiempo, flags, vars, Dex | ✅ | `savedata` | `PlayerData` |
 
@@ -149,8 +149,9 @@ en pokebw2 (y en pokeemerald si allí es más simple).
    - **La enfermera:** un script que pregunta, cura (`special(HealPlayerParty)`), con la animación de
      las Balls si se puede (`event_pokemon_center.c`, `scrcmd_pokemon_center.c`) y `setrespawn`.
    - **NPC en `pokecenter.tscn`** y el PC del Centro abriendo `StorageScreen`.
-5. **GUARDAR en el menú del mapa** (`event_save.c`): «¿Quieres guardar?», el resumen (nombre,
-   medallas, Dex, tiempo) y `GameState.save_game`.
+5. ✅ **GUARDAR en el menú del mapa** (`event_save.c`): hecho con `SaveScreen`
+   (`scripts/ui/save/save_screen.gd`): resumen (nombre, medallas, Dex, tiempo), «¿Quieres
+   guardar?» y `GameState.save_game`.
 6. **Lista del equipo en el mapa** (ov165 `pokelist.c`):
    - ordenar;
    - dar y quitar objetos;
@@ -171,15 +172,15 @@ en pokebw2 (y en pokeemerald si allí es más simple).
 9. **Sprites de entrenador en el combate:** rival al empezar y al perder, y el del jugador
    lanzando (`btlv_effect.c`). Necesita gráficos (Essentials `Graphics/Trainers` o B2W2) y
    `TrainerData.sprite`.
-10. **Tienda** (`scrcmd_shop.c`):
-    - `pokemart(Lista)` en los scripts (el `mart` ya se compila: `PksProgram.mart`);
-    - pantalla de comprar y vender con la mochila y el dinero;
-    - dependiente en un mapa de ejemplo.
-11. **Objetos en el suelo y ocultos** (`hidden_item.c`, pokeemerald `finditem`):
-    - un `ObjectEvent` Poké Ball con `giveitem` y `removeobject`;
-    - los ocultos con flag.
-
-    Casi todo se puede hacer con scripts: falta un comando `finditem` y el gráfico.
+10. ✅ **Tienda** (`scrcmd_shop.c`): hecha.
+    - `pokemart(Lista)` en los scripts; el juego registra la pantalla con
+      `NovaScript.register_screen("shop", ...)`;
+    - `ShopScreen` (`scripts/ui/shop/shop_screen.gd`): comprar y vender con la mochila y el dinero;
+    - la Tendera del Pueblo de prueba.
+11. ✅ **Objetos en el suelo y ocultos** (`hidden_item.c`, pokeemerald `finditem`): hecho.
+    - comando `finditem` (da el objeto, quita el `ObjectEvent` y pone su `event_flag`);
+    - Poké Ball del suelo (`data/characters/item_ball.tres`) y un objeto oculto (un ObjectEvent sin
+      gráfico) en el Pueblo de prueba.
 12. **Comandos de script que faltan para el contenido:**
     - `warp` / `warpsilent` (usando `RpgMapTravel`);
     - `setrespawn`;
@@ -198,12 +199,14 @@ en pokebw2 (y en pokeemerald si allí es más simple).
     Con `checkpartymove` y objetos de mapa.
 
 ### Fase 3 · Principio y final
-14. **Escribir un nombre** (ov280 `name_input.c`): el del jugador al empezar y el mote al capturar.
-15. **Nueva partida** (ov279 `new_game.c`, ov294 `intro*.c`):
-    - presentación del profesor (puede ser un `.pks` en un mapa propio, con `msgbox` y un sprite
-      grande);
-    - nombre y aspecto (chico o chica: ya hay hojas de personaje);
-    - mapa de inicio.
+14. 🟡 **Escribir un nombre** (ov280 `name_input.c`): `NameInputScreen` hecha y usada para el
+    jugador al empezar; falta engancharla al mote al capturar (con el punto 1).
+15. ✅ **Nueva partida** (ov279 `new_game.c`, ov294 `intro*.c`): hecha con `NewGameIntro`
+    (`scenes/system/new_game_intro.tscn`):
+    - presentación del profesor, con su texto en el inspector;
+    - aspecto (`PlayerData.appearance`: chico o chica) y nombre;
+    - NUEVA PARTIDA va a la presentación y esta al mapa de inicio.
+    - Falta el inicial (punto 16).
 16. **Elegir el inicial** (`psel.c`, ov316): pantalla de tres Balls o un script con `multichoice` y
     `givemon`.
 17. **Medallas y gimnasio de ejemplo:**
@@ -252,9 +255,9 @@ adelante, pero no bloquea:
 
 | Área | ✅ | 🟡 | ❌ para el MVP |
 |---|---|---|---|
-| Mundo | Movimiento, NPC, mapas y viajes, clima, día/noche, encuentros, scripts | Surf sin requisito, transiciones 3D, acompañante en combate | Entrenadores que te ven, objetos en el suelo, movimientos de campo, tienda, Centro Pokémon con enfermera |
+| Mundo | Movimiento, NPC, mapas y viajes, clima, día/noche, encuentros, scripts, objetos en el suelo, tienda | Surf sin requisito, transiciones 3D, acompañante en combate | Entrenadores que te ven, movimientos de campo, Centro Pokémon con enfermera |
 | Combate | Simulador, IA, escena individual, mecánicas, experiencia, final | Dobles, olvidar movimientos, evolución especial | **Captura**, **perder (Centro)**, sprites de entrenador |
-| Pantallas | Título, inicio, opciones, mochila, PC, Pokédex, guardar/cargar (datos) | Menú del mapa, guardar solo en DEBUG | **Lista del equipo**, **ficha del Pokémon**, nombre, nueva partida e inicial, ficha de entrenador, mapa y Vuelo, fin |
+| Pantallas | Título, inicio, opciones, mochila, PC, Pokédex, guardar/cargar, nombre | Menú del mapa, nueva partida (sin inicial) | **Lista del equipo**, **ficha del Pokémon**, inicial, ficha de entrenador, mapa y Vuelo, fin |
 
 **Lo más corto para un juego que se pueda terminar:** la fase 1 completa más los puntos 8, 10,
 11, 12, 14, 15, 16, 17 y 18. Con eso se puede hacer un juego de un pueblo, una ruta y un gimnasio:

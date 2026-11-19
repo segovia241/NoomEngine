@@ -160,3 +160,49 @@ script MapTest_EventScript_Criadora {
     release
     end
 }
+
+// Tienda: pokemart abre COMPRAR / VENDER con la lista de abajo (precio de cada GameItem).
+mart MapTest_Mart {
+    ITEM_POKE_BALL
+    ITEM_GREAT_BALL
+    ITEM_POTION
+    ITEM_SUPER_POTION
+    ITEM_ANTIDOTE
+    ITEM_REPEL
+    ITEM_ESCAPE_ROPE
+    ITEM_NONE
+}
+
+script MapTest_EventScript_Tendera {
+    lock
+    faceplayer
+    msgbox("¡Bienvenido a la tienda del pueblo!")
+    pokemart(MapTest_Mart)
+    msgbox("¡Vuelve cuando quieras!")
+    release
+    end
+}
+
+// Objetos en el suelo: finditem los coge y quita el objeto del mapa (su event_flag se pone y no
+// vuelve a salir). Si la mochila está llena, se queda donde está.
+script MapTest_EventScript_Pocion {
+    lock
+    finditem(ITEM_POTION)
+    release
+    end
+}
+
+script MapTest_EventScript_Pokeballs {
+    lock
+    finditem(ITEM_POKE_BALL, 3)
+    release
+    end
+}
+
+// Objeto oculto: un ObjectEvent sin gráfico (invisible) con su script.
+script MapTest_EventScript_BayaOculta {
+    lock
+    finditem(ITEM_ORAN_BERRY)
+    release
+    end
+}

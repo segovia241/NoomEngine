@@ -196,6 +196,8 @@ clic derecho > *Create New* > *Resource* > *TrainerData*.
 | `setmonexp(PUESTO, EXP)` | **Nova:** el Pokémon de ese puesto del equipo (0 = el primero) pasa a tener esa experiencia total y su nivel |
 | `setmonexpleft(PUESTO, PUNTOS)` | **Nova:** le deja a PUNTOS de subir de nivel, sin cambiarlo (`getpartysize` + `setmonexpleft(VAR_RESULT - 1, 1)`: al último que llegó le falta 1 punto) |
 | `giveitem(ITEM_X[, N])` | Lo da con «¡Has obtenido X!» (`VAR_RESULT` 1 si cupo) |
+| `finditem(ITEM_X[, N])` | Un objeto del suelo: «¡X encontró Y!», lo quita del mapa y pone su `event_flag` (si no cabe, se queda). `VAR_RESULT` 1 si lo cogió. Un objeto oculto es un ObjectEvent sin gráfico con el mismo script |
+| `pokemart(Lista)` | Abre la tienda (`ShopScreen`, COMPRAR / VENDER) con los objetos de `mart Lista { ITEM_X ... ITEM_NONE }` y espera a que se cierre |
 | `additem`, `removeitem`, `checkitem`, `checkitemspace` `(ITEM_X[, N])` | Sin mensaje; `VAR_RESULT` 1/0 |
 | `addmoney(N)`, `removemoney(N)`, `checkmoney(N)` | Dinero (`checkmoney`: `VAR_RESULT` 1 si llega) |
 

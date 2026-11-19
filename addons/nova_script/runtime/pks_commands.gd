@@ -284,6 +284,36 @@ static func register_all() -> void:
 			text = "No te queda sitio en la mochila..."
 		_show(ctx, text, false)
 		return _wait_closed(ctx)
+	# finditem OBJETO[, CANTIDAD]: un objeto del suelo (Std_FindItem de pokeemerald). Si cabe en la
+	# mochila dice «¡X encontró Y!» y quita el objeto del mapa (con su event_flag, para que no vuelva
+	# a salir); si no cabe, se queda donde estaba. VAR_RESULT = 1 si lo cogió. Un objeto oculto es
+	# un ObjectEvent sin gráfico con el mismo script.
+	c["finditem"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var id := StringName(NovaScript.item_id(_arg(a, 0)))
+		var qty := NovaScript.value(_arg(a, 1, "1"))
+		var ok := _bag().add(id, qty)
+		NovaScript.set_var("VAR_RESULT", 1 if ok else 0)
+		var it := GameItem.get_item(id)
+		var what := (it.display_name(qty) if it != null else String(id))
+		if qty > 1:
+			what = "%d %s" % [qty, what]
+		var who := PlayerData.current.player_name
+		if ok:
+			var o := ctx.object
+			if o != null and o != ctx.map.player:
+				if not o.event_flag.is_empty():
+					NovaScript.set_flag(o.event_flag, true)
+				ctx.map.remove_object(o)
+			_show(ctx, "¡%s encontró %s!" % [who, what], false)
+		else:
+			_show(ctx, "%s encontró %s, pero no le queda sitio en la mochila..." % [who, what], false)
+		return _wait_closed(ctx)
+	# pokemart LISTA: la tienda con los objetos de la lista (`mart(Lista) { ITEM_X ... }`).
+	c["pokemart"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var items: Array = []
+		for i in ctx.program.mart(_arg(a, 0)):
+			items.append(NovaScript.item_id(String(i)))
+		return _open_screen(ctx, "shop", [items])
 	c["addmoney"] = func(_ctx: PksScriptContext, a: Array) -> Variant:
 		PlayerData.current.add_money(NovaScript.value(_arg(a, 0)))
 		return null
@@ -441,6 +471,19 @@ static func _msgbox(ctx: PksScriptContext, a: Array) -> Variant:
 		_:
 			_show(ctx, text, false)
 			return _wait_closed(ctx)
+
+
+## Abre una pantalla del juego (NovaScript.register_screen) y espera a que se cierre. Sin pantalla
+## registrada (o en una prueba sin mapa) no hace nada.
+static func _open_screen(ctx: PksScriptContext, name: String, args: Array) -> Variant:
+	if ctx.immediate or ctx.map == null or not NovaScript.screens.has(name):
+		return null
+	var screen: Variant = (NovaScript.screens[name] as Callable).call(ctx.map, args)
+	if screen == null or not is_instance_valid(screen):
+		return null
+	var state := [false]
+	(screen as Object).connect("closed", func(_a: Variant = null) -> void: state[0] = true)
+	return func() -> bool: return state[0]
 
 
 ## Encadena dos esperas.

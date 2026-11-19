@@ -16,6 +16,9 @@ const SAVE_PATH := "user://save.json"
 static var current: PlayerData = PlayerData.new()
 
 var player_name := "Jugador"
+## Aspecto del jugador en el mapa: 0 = chico, 1 = chica (lo elige la nueva partida; el mapa del
+## juego lo aplica con `RpgObjectGraphics` propios).
+var appearance := 0
 var money := 3000
 var bag := PlayerBag.new()
 var party: Array[PartyPokemon] = []
@@ -118,7 +121,7 @@ func step_repel() -> bool:
 
 
 func to_dict() -> Dictionary:
-	return {"player_name": player_name, "money": money, "bag": bag.to_dict(),
+	return {"player_name": player_name, "appearance": appearance, "money": money, "bag": bag.to_dict(),
 		"party": party.map(func(p: PartyPokemon) -> Dictionary: return p.to_dict()),
 		"repel_steps": repel_steps, "repel_item": String(repel_item),
 		"escape_scene": escape_scene, "escape_coords": [escape_coords.x, escape_coords.y], "flags": flags,
@@ -130,6 +133,7 @@ func to_dict() -> Dictionary:
 static func from_dict(d: Dictionary) -> PlayerData:
 	var pd := PlayerData.new()
 	pd.player_name = String(d.get("player_name", pd.player_name))
+	pd.appearance = int(d.get("appearance", 0))
 	pd.money = int(d.get("money", pd.money))
 	pd.bag.from_dict(d.get("bag", {}))
 	for pdict in d.get("party", []):

@@ -13,7 +13,8 @@ extends RpgMap
 ##     Contador (vars y switch) y la Criadora (un Charmander a 1 punto del nivel 35: setmonexpleft). Los combates que piden los scripts los empieza
 ##     _on_battle_requested, como los de la hierba.
 ##   - Un NPC Pokémon lleva el metadato «overworld_species» (p. ej. "lucario"): su gráfico de mapa.
-##   - Start: menú con la POKéDEX, la MOCHILA, la simulación de batalla (vuelve al mismo sitio al terminar)
+##   - La Tendera (pokemart: tienda con COMPRAR / VENDER) y dos Poké Balls en el suelo (finditem).
+##   - Start: menú con la POKéDEX, la MOCHILA, el PC, GUARDAR, la simulación de batalla (vuelve al mismo sitio al terminar)
 ##     y DEBUG (añadir objetos a la mochila y Pokémon al equipo).
 
 const BATTLE_SCENE := "res://scenes/battle/battle_scene.tscn"
@@ -23,10 +24,14 @@ const WILD_BATTLE_MUSIC := "res://data/music/battle_wild.tres"
 const TRAINER_BATTLE_MUSIC := "res://data/music/battle_trainer.tres"
 ## Cañas de pescar (en B2W2 solo hay una; aquí cualquiera pesca en la tabla del mapa).
 const RODS: Array[StringName] = [&"oldrod", &"goodrod", &"superrod"]
+## Aspectos del jugador (PlayerData.appearance 0 y 1).
+const BOY_GRAPHICS := "res://data/characters/player_normal.tres"
+const GIRL_GRAPHICS := "res://data/characters/player_girl.tres"
 const MENU_POKEDEX := "POKéDEX"
 const MENU_BAG := "MOCHILA"
 const MENU_PC := "PC"
 const MENU_BATTLE := "SIMULACIÓN DE BATALLA"
+const MENU_SAVE := "GUARDAR"
 const MENU_OPTIONS := "OPCIONES"
 const MENU_DEBUG := "DEBUG"
 const MENU_EXIT := "SALIR"
@@ -41,9 +46,16 @@ func _on_map_ready() -> void:
 	object_interacted.connect(_on_object_interacted)
 	wild_encounter.connect(_on_wild_encounter)
 	battle_requested.connect(_on_battle_requested)
-	start_menu_items = PackedStringArray([MENU_POKEDEX, MENU_BAG, MENU_PC, MENU_BATTLE, MENU_OPTIONS, MENU_DEBUG, MENU_EXIT])
+	start_menu_items = PackedStringArray([MENU_POKEDEX, MENU_BAG, MENU_PC, MENU_SAVE, MENU_BATTLE, MENU_OPTIONS, MENU_DEBUG, MENU_EXIT])
 	start_menu_selected.connect(_on_start_menu_selected)
 	GameState.restore_player(self)
+	# Aspecto elegido en la nueva partida (PlayerData.appearance: 0 chico, 1 chica).
+	if PlayerData.current.appearance == 1:
+		player.graphics_normal = load(GIRL_GRAPHICS)
+		if player.graphics != null and player.graphics.texture == (load(BOY_GRAPHICS) as RpgObjectGraphics).texture:
+			player.set_graphics_id(player.graphics_normal)
+	# Pantallas que abren los scripts (pokemart).
+	NovaScript.register_screen("shop", func(m: RpgMap, args: Array) -> Object: return ShopScreen.open_overlay(m, args[0]))
 	# Los NPC Pokémon (metadato overworld_species) con su gráfico de mapa.
 	for o in objects:
 		if o.has_meta("overworld_species"):
@@ -84,6 +96,8 @@ func _on_start_menu_selected(_index: int, label: String) -> void:
 			_pause_for(PokedexScreen.open_overlay(self))
 		MENU_PC:
 			_pause_for(StorageScreen.open_overlay(self))
+		MENU_SAVE:
+			_pause_for(SaveScreen.open_overlay(self))
 
 
 ## La escena de combate (precargada en segundo plano al llegar al mapa).

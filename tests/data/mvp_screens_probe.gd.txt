@@ -1,0 +1,284 @@
+extends Node
+## Pantallas del MVP en un proyecto nuevo: GUARDAR, tienda, finditem, escribir un nombre y la nueva
+## partida. Ver tests/test_mvp_screens.gd.
+var fails := []
+var map: RpgMap
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+func tap(action: String) -> void:
+	Input.action_press(action)
+	await frames(3)
+	Input.action_release(action)
+	await frames(3)
+
+
+func _ready() -> void:
+	get_parent().remove_child.call_deferred(self)
+	get_tree().root.add_child.call_deferred(self)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	PlayerData.new_game()
+	PlayerData.current.player_name = "Ana"
+	await _load_map()
+	if map == null:
+		return _end()
+	await _save()
+	await _shop()
+	await _shop_npc()
+	await _find_items()
+	await _name_input()
+	await _new_game()
+	_end()
+
+
+func _end() -> void:
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func _load_map() -> void:
+	get_tree().change_scene_to_file("res://scenes/maps/map_test.tscn")
+	map = null
+	for i in 1500:
+		await frames(1)
+		var m := get_tree().current_scene as RpgMap
+		if m != null and m.player != null and not RpgMapTravel.is_black() and i > 20:
+			await frames(10)
+			map = m
+			return
+	check(false, "el mapa carga")
+
+
+func _npc(name: String) -> ObjectEvent:
+	return map.get_node_or_null("Objects/" + name) as ObjectEvent
+
+
+func _screen(type: Variant) -> Node:
+	for c in map.get_children():
+		if is_instance_of(c, type):
+			return c
+	return null
+
+
+## Ponerse a la izquierda de `obj` mirándolo y pulsar A.
+func _talk(obj: ObjectEvent) -> void:
+	await frames(30)   # que termine el paso que dieran las flechas de otras pantallas
+	var c := obj.current_coords - Vector2i(1, 0)
+	map.player.move_to_map_coords(c.x, c.y)
+	map.player.object_event_turn(RpgConst.DIR_EAST)
+	await frames(5)
+	await tap("nova_a")
+
+
+## Pasa mensajes con A hasta que `until` sea cierto (o se acaben los intentos).
+func _until(until: Callable, limit := 80) -> bool:
+	for i in limit:
+		if until.call():
+			return true
+		await frames(4)
+		if map.message_box.is_open():
+			await tap("nova_a")
+	return until.call()
+
+
+## Como _pause_for de map_test.gd: el mapa no lee las teclas que son de la pantalla.
+func _pause_map(paused: bool) -> void:
+	map.set_physics_process(not paused)
+	if paused:
+		map.player.player_freeze()
+	else:
+		map.release_controls()
+
+
+func _save() -> void:
+	print("  -- guardar")
+	_pause_map(true)
+	check("GUARDAR" in map.start_menu_items, "el menú del mapa tiene GUARDAR")
+	var pd := PlayerData.current
+	pd.badges = [&"trio_badge"]
+	check(SaveScreen.summary_text(pd).contains("Ana") and SaveScreen.summary_text(pd).contains("MEDALLAS  1"), "el resumen: nombre y medallas")
+	if FileAccess.file_exists(PlayerData.SAVE_PATH):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(PlayerData.SAVE_PATH))
+	# B = No: no guarda.
+	var s := SaveScreen.open_overlay(map)
+	await frames(5)
+	await tap("nova_b")
+	check(not PlayerData.has_save() and _screen(SaveScreen) == null, "B cierra sin guardar")
+	# A en «Sí»: guarda y apunta el sitio del jugador.
+	var results: Array = []
+	s = SaveScreen.open_overlay(map)
+	s.closed.connect(func(saved: bool) -> void: results.append(saved))
+	await frames(5)
+	await tap("nova_a")
+	check(PlayerData.has_save(), "Sí guarda la partida")
+	check(PlayerData.current.location_scene == map.scene_file_path, "guarda el mapa del jugador")
+	await tap("nova_a")
+	check(results == [true] and _screen(SaveScreen) == null, "al cerrar avisa de que guardó")
+	var back := PlayerData.read_save()
+	check(back != null and back.player_name == "Ana" and back.badges.size() == 1, "lo guardado se lee de vuelta")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(PlayerData.SAVE_PATH))
+	_pause_map(false)
+
+
+func _shop() -> void:
+	print("  -- tienda")
+	_pause_map(true)
+	var pd := PlayerData.current
+	pd.money = 3000
+	var potion := GameItem.get_item(&"potion")
+	var shop := ShopScreen.open_overlay(map, [&"potion", &"pokeball", &"noexiste"])
+	await frames(5)
+	check(shop.stock == [&"potion", &"pokeball"], "la lista ignora objetos que no existen")
+	# COMPRAR > primer objeto > cantidad 2 > A.
+	await tap("nova_a")
+	check(shop.state == ShopScreen.State.BUY, "COMPRAR abre la lista")
+	await tap("nova_a")
+	check(shop.state == ShopScreen.State.QUANTITY, "elegir un objeto pregunta la cantidad")
+	await tap("nova_up")
+	await tap("nova_a")
+	check(pd.bag.quantity(&"potion") == 2 and pd.money == 3000 - 2 * potion.price, "comprar 2: mochila y dinero (%d $)" % pd.money)
+	await tap("nova_a")   # cierra el mensaje
+	# Sin dinero suficiente no vende.
+	pd.money = 0
+	var balls_before := pd.bag.quantity(&"pokeball")
+	await tap("nova_down")
+	await tap("nova_a")
+	check(pd.bag.quantity(&"pokeball") == balls_before and shop.state == ShopScreen.State.MESSAGE, "sin dinero no se compra")
+	await tap("nova_a")
+	# VENDER: la Poción de la mochila.
+	await tap("nova_b")
+	check(shop.state == ShopScreen.State.MENU, "B vuelve al menú de la tienda")
+	await tap("nova_down")
+	await tap("nova_a")
+	check(shop.state == ShopScreen.State.SELL and shop.rows.has(&"potion"), "VENDER lista la mochila")
+	var before := pd.money
+	await tap("nova_a")
+	await tap("nova_a")   # 1 unidad
+	check(pd.bag.quantity(&"potion") == 1 and pd.money == before + potion.get_sell_price(), "vender 1: se paga la mitad")
+	check(not shop.rows.is_empty() or shop.state == ShopScreen.State.MESSAGE, "la tienda sigue abierta")
+	shop._close()
+	await frames(3)
+	check(_screen(ShopScreen) == null, "al salir se borra la pantalla")
+	_pause_map(false)
+
+
+func _shop_npc() -> void:
+	print("  -- tendera (pokemart)")
+	var t := _npc("Tendera")
+	check(t != null and t.script_label == "MapTest_EventScript_Tendera", "la Tendera con su script")
+	if t == null:
+		return
+	await _talk(t)
+	await frames(30)
+	check(await _until(func() -> bool: return _screen(ShopScreen) != null), "pokemart abre la tienda")
+	var shop := _screen(ShopScreen) as ShopScreen
+	check(shop != null and shop.stock.has(&"pokeball") and shop.stock.has(&"potion"), "con los objetos de la lista del script")
+	await tap("nova_b")
+	await tap("nova_b")
+	check(await _until(func() -> bool: return map.tasks.is_empty() and not map.message_box.is_open()), "al salir, el script sigue y acaba")
+
+
+func _find_items() -> void:
+	print("  -- objetos en el suelo")
+	var pd := PlayerData.current
+	var potions := pd.bag.quantity(&"potion")
+	var ball1 := _npc("PokeBallSuelo1")
+	check(ball1 != null and ball1.graphics != null and ball1.script_label == "MapTest_EventScript_Pocion", "la Poké Ball del suelo")
+	await _talk(ball1)
+	check(await _until(func() -> bool: return not is_instance_valid(ball1) or ball1.is_queued_for_deletion() or map.get_node_or_null("Objects/PokeBallSuelo1") == null), "se quita del mapa")
+	check(pd.bag.quantity(&"potion") == potions + 1, "finditem da el objeto")
+	check(NovaScript.get_flag("FLAG_MAPTEST_ITEM_POCION"), "y pone su event_flag")
+	await _until(func() -> bool: return map.tasks.is_empty() and not map.message_box.is_open())
+	var balls := pd.bag.quantity(&"pokeball")
+	await _talk(_npc("PokeBallSuelo2"))
+	await _until(func() -> bool: return map.get_node_or_null("Objects/PokeBallSuelo2") == null)
+	check(pd.bag.quantity(&"pokeball") == balls + 3, "finditem con cantidad (3 Poké Balls)")
+	await _until(func() -> bool: return map.tasks.is_empty() and not map.message_box.is_open())
+	var hidden := _npc("ObjetoOculto")
+	check(hidden != null and hidden.graphics == null, "el objeto oculto no tiene gráfico")
+	await _talk(hidden)
+	await _until(func() -> bool: return map.get_node_or_null("Objects/ObjetoOculto") == null)
+	check(pd.bag.quantity(&"oranberry") == 1 and NovaScript.get_flag("FLAG_MAPTEST_ITEM_OCULTO"), "el objeto oculto también se recoge")
+	await _until(func() -> bool: return map.tasks.is_empty() and not map.message_box.is_open())
+
+
+func _name_input() -> void:
+	print("  -- escribir un nombre")
+	_pause_map(true)
+	var results: Array = []
+	var s := NameInputScreen.open_overlay(map, "¿Cómo te llamas?", 5, "Nova")
+	s.finished.connect(func(n: String) -> void: results.append(n))
+	await frames(3)
+	s.press(RpgInput.A)                # A
+	s.press(RpgInput.RIGHT)
+	s.press(RpgInput.A)                # B
+	s.press(RpgInput.SELECT)           # minúsculas
+	s.press(RpgInput.A)                # b (la casilla 1)
+	check(s.text == "ABb", "escribe con A y cambia de página con Select (%s)" % s.text)
+	s.press(RpgInput.B)
+	check(s.text == "AB", "B borra la última letra")
+	for i in 6:
+		s.press(RpgInput.A)
+	check(s.text.length() == 5, "no pasa de la longitud máxima")
+	s.press(RpgInput.START)
+	check(results.size() == 1 and results[0].length() == 5, "Start acepta")
+	# Vacío = nombre por defecto.
+	results.clear()
+	var s2 := NameInputScreen.open_overlay(map, "?", 5, "Nova")
+	s2.finished.connect(func(n: String) -> void: results.append(n))
+	await frames(3)
+	s2.press(RpgInput.START)
+	check(results == ["Nova"], "vacío devuelve el nombre por defecto")
+	_pause_map(false)
+
+
+func _new_game() -> void:
+	print("  -- nueva partida")
+	PlayerData.new_game()
+	var intro: NewGameIntro = (load("res://scenes/system/new_game_intro.tscn") as PackedScene).instantiate()
+	intro.change_scene = false
+	var done := [false]
+	intro.finished.connect(func() -> void: done[0] = true)
+	map.add_child(intro)
+	# Quien pulsa: A en los mensajes, ↓ A en «Chica», A en la letra y Start en el nombre.
+	var asked_gender := false
+	for i in 400:
+		if done[0]:
+			break
+		await frames(4)
+		var ns := _screen_in(intro, NameInputScreen) as NameInputScreen
+		var cb := _screen_in(intro, PksChoiceBox) as PksChoiceBox
+		if ns != null:
+			ns.press(RpgInput.A)
+			ns.press(RpgInput.START)
+		elif cb != null:
+			if not asked_gender:
+				asked_gender = true
+				await tap("nova_down")
+			await tap("nova_a")
+		else:
+			await tap("nova_a")
+	check(done[0], "la presentación termina")
+	check(PlayerData.current.appearance == 1, "eligió «Chica»")
+	check(PlayerData.current.player_name == "A", "y el nombre que escribió (%s)" % PlayerData.current.player_name)
+	intro.queue_free()
+	var start_menu_src := FileAccess.get_file_as_string("res://scripts/system/start_menu/start_menu.gd")
+	check("new_game_intro.tscn" in start_menu_src, "NUEVA PARTIDA va a la presentación")
+
+
+func _screen_in(host: Node, type: Variant) -> Node:
+	for c in host.get_children():
+		if is_instance_of(c, type):
+			return c
+	return null

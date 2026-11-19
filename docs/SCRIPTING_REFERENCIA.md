@@ -379,6 +379,8 @@ siguiente (sección 11).
 | `setmonexp` | PUESTO, EXP | **Nova.** El Pokémon del equipo en PUESTO (0 = el primero) pasa a tener EXP de experiencia total, con el nivel que le toque. VAR_RESULT 1 si existe |
 | `setmonexpleft` | PUESTO, PUNTOS | **Nova.** Le deja a PUNTOS de subir al nivel siguiente, sin cambiar el nivel. VAR_RESULT 1 si existe |
 | `giveitem` | ITEM[, N] | Lo añade y espera al mensaje «¡Has obtenido X!» (o «N Xs» con su plural). VAR_RESULT 1 si cupo |
+| `finditem` | ITEM[, N] | Objeto del suelo (Std_FindItem): «¡{PLAYER} encontró X!», quita `ctx.object` del mapa y pone su `event_flag`; si no cabe, se queda. VAR_RESULT 1 si lo cogió |
+| `pokemart` | LISTA | Abre la pantalla registrada como `shop` (`NovaScript.register_screen`; en la plantilla, `ShopScreen`) con los objetos de `mart LISTA` y espera a que se cierre |
 | `additem` / `removeitem` | ITEM[, N] | Sin mensaje. VAR_RESULT 1 si se pudo |
 | `checkitem` | ITEM[, N] | VAR_RESULT 1 si tiene al menos N |
 | `checkitemspace` | ITEM[, N] | VAR_RESULT 1 si caben |

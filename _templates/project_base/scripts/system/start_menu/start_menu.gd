@@ -36,7 +36,7 @@ signal scene_requested(path: String)
 
 @export_group("Escenas")
 ## Adónde lleva NUEVA PARTIDA.
-@export_file("*.tscn") var new_game_scene := "res://scenes/maps/map_test.tscn"
+@export_file("*.tscn") var new_game_scene := "res://scenes/system/new_game_intro.tscn"
 ## Adónde lleva CONTINUAR si la partida no tiene sitio guardado.
 @export_file("*.tscn") var continue_fallback_scene := "res://scenes/maps/map_test.tscn"
 ## Adónde vuelve B (vacío = no se puede volver).

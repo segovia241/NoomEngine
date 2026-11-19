@@ -18,6 +18,7 @@
 [ext_resource type="Resource" path="res://data/characters/pokedestiny_player_ow_b.tres" id="11_tgyvi"]
 [ext_resource type="Resource" path="res://data/characters/pokedestiny_player_ow.tres" id="12_hxoo6"]
 [ext_resource type="Script" path="res://addons/nova_rpg/rpg_warp.gd" id="17_hxoo6"]
+[ext_resource type="Resource" path="res://data/characters/item_ball.tres" id="20_ball"]
 [ext_resource type="Texture2D" path="res://graphics/tilesets/unova/doors_b.png" id="18_hkde1"]
 [ext_resource type="AudioStream" path="res://audio/sfx/field/door_auto.ogg" id="19_tmyuj"]
 
@@ -209,6 +210,36 @@ graphics = ExtResource("11_tgyvi")
 movement_type = 9
 local_id = 6
 script_label = "MapTest_EventScript_Criadora"
+
+[node name="Tendera" type="Node2D" parent="Objects"]
+position = Vector2(480, 352)
+script = ExtResource("10_kunct")
+graphics = ExtResource("12_hxoo6")
+local_id = 7
+script_label = "MapTest_EventScript_Tendera"
+
+[node name="PokeBallSuelo1" type="Node2D" parent="Objects"]
+position = Vector2(528, 320)
+script = ExtResource("10_kunct")
+graphics = ExtResource("20_ball")
+local_id = 8
+script_label = "MapTest_EventScript_Pocion"
+event_flag = "FLAG_MAPTEST_ITEM_POCION"
+
+[node name="PokeBallSuelo2" type="Node2D" parent="Objects"]
+position = Vector2(560, 336)
+script = ExtResource("10_kunct")
+graphics = ExtResource("20_ball")
+local_id = 9
+script_label = "MapTest_EventScript_Pokeballs"
+event_flag = "FLAG_MAPTEST_ITEM_POKEBALLS"
+
+[node name="ObjetoOculto" type="Node2D" parent="Objects"]
+position = Vector2(576, 352)
+script = ExtResource("10_kunct")
+local_id = 10
+script_label = "MapTest_EventScript_BayaOculta"
+event_flag = "FLAG_MAPTEST_ITEM_OCULTO"
 
 [node name="Warps" type="Node2D" parent="." unique_id=1904905856]
 

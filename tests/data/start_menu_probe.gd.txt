@@ -123,7 +123,7 @@ func _ready() -> void:
 	if dialog != null:
 		await press(dialog, &"nova_a")
 	await frames(3)
-	check(requested == ["res://scenes/maps/map_test.tscn"] and PlayerData.current.player_name == "Jugador", "A en el aviso: partida nueva %s" % [requested])
+	check(requested == ["res://scenes/system/new_game_intro.tscn"] and PlayerData.current.player_name == "Jugador", "A en el aviso: partida nueva %s" % [requested])
 	requested.clear()
 
 	# --- CONTINUAR

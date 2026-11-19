@@ -38,6 +38,10 @@ static var commands: Dictionary = {}
 ## special(Nombre) / specialvar(VAR, Nombre): nombre -> Callable(ctx) -> Variant (lo que devuelve
 ## va a la var de specialvar).
 static var specials: Dictionary = {}
+## Pantallas del juego que abren los comandos (pokemart...): nombre -> Callable(map: RpgMap,
+## args: Array) -> Object con la señal `closed` (o null si no se pudo abrir). El juego las registra
+## con register_screen; el script espera a que se cierren.
+static var screens: Dictionary = {}
 ## {NOMBRE} en los textos: nombre -> Callable() -> String.
 static var placeholders: Dictionary = {}
 static var _constants: Dictionary = {}
@@ -166,6 +170,11 @@ static func register_command(name: String, handler: Callable) -> void:
 static func register_special(name: String, handler: Callable) -> void:
 	_ensure()
 	specials[name] = handler
+
+
+static func register_screen(name: String, opener: Callable) -> void:
+	_ensure()
+	screens[name] = opener
 
 
 static func register_placeholder(name: String, handler: Callable) -> void:
