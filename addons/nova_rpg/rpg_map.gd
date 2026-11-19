@@ -900,11 +900,21 @@ func _arrive() -> void:
 				elif fl & RpgConst.PLAYER_AVATAR_FLAG_ACRO_BIKE:
 					player.set_transition_flags(PlayerAvatar.TRANS_ACRO_BIKE)
 	if RpgMapTravel.is_black() and not via_warp:
-		RpgMapTravel.fade(0.0, 0.25)
+		var t := RpgMapTravel.next_arrival_fade
+		_fade_in_after_load(t if t >= 0.0 else RpgMapTravel.ARRIVAL_FADE)
+	RpgMapTravel.next_arrival_fade = -1.0
 	if via_warp:
 		arrival_finished.connect(show_place_name.bind(false), CONNECT_ONE_SHOT)
 	else:
 		show_place_name()
+
+
+## Quita el negro de la llegada tras dos fotogramas: el de la carga del mapa dura mucho y se
+## comería el fundido entero (lo mismo que EncounterTransition.play_into_scene).
+func _fade_in_after_load(seconds: float) -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	RpgMapTravel.fade(0.0, seconds)
 
 
 ## Enseña el cartel del lugar si el nombre es distinto del último enseñado (IsLocNameIdxChanged).

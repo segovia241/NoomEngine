@@ -23,6 +23,13 @@ static var last_place_name := ""
 static var warming: RpgMap
 ## Lo que tardó el último cruce de conexión (ms), para medir.
 static var last_cross_ms := 0.0
+## Segundos del fundido desde negro al llegar a un mapa que no viene por un warp (al volver del
+## combate o al cargar partida).
+const ARRIVAL_FADE := 0.25
+## Si es >= 0, el próximo fundido de llegada dura esto (y vuelve a ARRIVAL_FADE). El combate lo pone
+## a 8 fotogramas de B2W2 (EventBattleCall: CallFieldMapEntranceInTransition FADE_BLACK, que
+## aclara 2 de 16 pasos por fotograma).
+static var next_arrival_fade := -1.0
 ## Escenas de mapa cargadas (las conexiones se precargan): ruta -> PackedScene.
 static var _scenes := {}
 static var _fade_layer: CanvasLayer
@@ -50,7 +57,9 @@ static func _fade_node() -> ColorRect:
 ## Funde a negro (alpha 1) o desde negro (alpha 0). Devuelve el Tween.
 static func fade(alpha: float, seconds: float) -> Tween:
 	var r := _fade_node()
-	var tw := r.create_tween()
+	# Del árbol y no del nodo: la primera vez el fundido aún no ha entrado (add_child diferido) y un
+	# Tween del nodo fuera del árbol no avanzaría.
+	var tw := (Engine.get_main_loop() as SceneTree).create_tween()
 	tw.tween_property(r, "color:a", alpha, maxf(seconds, 0.001))
 	return tw
 

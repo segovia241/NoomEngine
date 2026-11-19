@@ -77,7 +77,10 @@ En la plantilla lo atiende `map_test.gd` (`_on_wild_encounter`):
   hace que el escenario no ponga la suya).
 - **Transición:** la de B2W2 de esa zona.
 - **Combate:** debajo, el combate salvaje con esos Pokémon (doble si toca) y su escenario.
-- **Al volver al mapa:** su música entra con el fundido de siempre.
+- **Al ganar:** suena la música de victoria de B2W2 (`SEQ_BGM_WIN1`) al debilitarse el último
+  salvaje, y al acabar se vuelve sola al mapa (`docs/BATTLE_STAGE.md`, *Final del combate*).
+- **Al volver al mapa:** la pantalla se aclara desde negro en 8 fotogramas y su música entra con el
+  fundido de siempre.
 
 Sin nadie escuchando `wild_encounter`, no pasa nada.
 

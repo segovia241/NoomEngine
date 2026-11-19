@@ -48,6 +48,9 @@ const NATURES := ["Hardy", "Lonely", "Brave", "Adamant", "Naughty", "Bold", "Doc
 @export var tera_type: String = ""
 ## Factor Gigamax (Gen 8): al dinamizarse usa su forma Gigamax si la tiene.
 @export var gigantamax := false
+## Poké Ball en la que vive (id de GameItem: &"pokeball", &"greatball"...). Se ve al sacarlo en
+## combate: el gráfico de la Ball, su destello y el color del Pokémon al salir (BallBurst).
+@export var poke_ball: StringName = &"pokeball"
 
 
 ## Nuevo Pokémon con lo que tendría uno salvaje: los últimos 4 movimientos aprendidos por nivel,
@@ -324,14 +327,14 @@ func to_dict() -> Dictionary:
 		"shiny": shiny, "nature": nature, "ability": ability, "ability_slot": ability_slot,
 		"item": String(item), "moves": Array(moves), "move_pp": Array(move_pp), "pp_ups": Array(pp_ups),
 		"ivs": ivs, "evs": evs, "hp": hp, "status": status, "happiness": happiness,
-		"tera_type": tera_type, "gigantamax": gigantamax}
+		"tera_type": tera_type, "gigantamax": gigantamax, "poke_ball": String(poke_ball)}
 
 
 static func from_dict(d: Dictionary) -> PartyPokemon:
 	var p := PartyPokemon.new()
 	for k in d:
 		match k:
-			"item": p.item = StringName(d[k])
+			"item", "poke_ball": p.set(k, StringName(d[k]))
 			"moves": p.moves = PackedStringArray(d[k])
 			"move_pp": p.move_pp = PackedInt32Array(d[k])
 			"pp_ups": p.pp_ups = PackedInt32Array(d[k])

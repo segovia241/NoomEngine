@@ -156,8 +156,9 @@ lanzamiento de la Poké Ball es el de Essentials (`PokeballPlayerSendOut`).
 3. Cuando han acabado la cámara **y el grito** (B2W2: `Wait EFFVM_WAIT_CRY`), «¡Un X salvaje
    apareció!» (80 fotogramas, A lo adelanta) y su cuadro de PS.
 4. La cámara va al lado del jugador (32 fotogramas) con «¡Adelante, X!».
-5. Tras el gesto de lanzar (34 fotogramas), la Poké Ball vuela en arco, se aplasta, se abre con
-   destello y el Pokémon crece en blanco y recupera el color.
+5. Tras el gesto de lanzar (34 fotogramas), la Poké Ball vuela en arco girando, se aplasta, se
+   abre con el destello de esa Ball y el Pokémon crece del color de la Ball y lo pierde (ver
+   *Poké Balls*).
 6. La cámara vuelve al encuadre normal, sale su cuadro de PS y empieza la selección de acción.
 
 **Entrenador** (`encounter = TRAINER`): en el paso 3, «¡El rival quiere luchar!» y «¡El rival envió
@@ -172,6 +173,70 @@ a X!». Su Poké Ball aparece en el sitio y se abre.
 
 `BattleStageView.send_out()`, `set_silhouette()` y `reveal()` se pueden usar fuera de la
 presentación.
+
+## Poké Balls
+Al sacar a un Pokémon, en la presentación y en los relevos, sale de su Poké Ball como en
+Essentials (`PokeballPlayerSendOut`, `PokeballTrainerSendOut` y `ballBurst` de
+`BallAnimationMixin`, a 20 fotogramas por segundo):
+- **El jugador la lanza:** vuela 12 fotogramas desde abajo a la izquierda. Avanza en línea recta en
+  horizontal y sube en una parábola que pasa por la cima, 144 px sobre el puesto. Mientras, da
+  3 vueltas y recorre su hoja de giro.
+- **El entrenador rival:** su Ball aparece ya en el puesto. Los Pokémon salvajes no salen de Ball:
+  aparecen en silueta.
+- **Se abre:** se aplasta y se desvanece, y suena al abrirse. Sale el destello: dos destellos que
+  crecen, 10 rayos girados que se estiran y 15 parejas de partículas que vuelan hacia fuera,
+  cambian de tono y se apagan.
+- **El Pokémon:** crece de 0 a su tamaño en 5 fotogramas, del color de su Ball, y lo pierde
+  en 10.
+- **En los relevos:** «¡Adelante, X!» (o «¡X envió a Y!») y la misma salida.
+
+**Cada Pokémon tiene su Ball:** `PartyPokemon.poke_ball` (`&"pokeball"` por defecto; se guarda con
+la partida). Los del rival usan la Poké Ball.
+
+**Cambian con la Ball:** el gráfico, las piezas del destello (burbujas en la Buceo Ball, telaraña en
+la Malla Ball, remolino en la Ocaso Ball...), sus tonos y el color del Pokémon.
+
+**Archivos** (todos los genera `tools/battle/build_battle_anims.py`):
+- `data/battle/ball_burst.json`: lo que cambia con cada Ball, leído de
+  `008_Battle_Scene_BaseAnimation.rb`. No se edita a mano.
+- `graphics/battle/ball_<id>.png` y `ball_<id>_open.png`: las 26 Balls de Essentials, con el id de
+  `GameItem`.
+- `graphics/battle/ball_burst_*.png`: las piezas del destello.
+
+**Una Ball sin gráfico** usa la Poké Ball.
+
+**Desde código:** `BallBurst.play(world, posición, &"ultraball")` hace el destello y
+`BallBurst.battler_color(&"ultraball")` da el color.
+
+## Final del combate
+Como B2W2 (`BattleClient_ExitWildBattleWin`, `ExitWildBattleLose` y `ExitTrainerBattle` de
+`src/ov167/btl_client.c`): al acabar **no se espera a ninguna tecla**. Salen los mensajes del
+final, que avanzan solos o con A, y se vuelve al mapa.
+- **Salvaje ganado:** la música de victoria (`SEQ_BGM_WIN1`) suena cuando se debilita el último
+  salvaje, antes de la experiencia. Después no hay más mensajes.
+- **Entrenador ganado:** suena su música de victoria (`SEQ_BGM_WIN2`) con «¡Has vencido a X!». Sigue
+  lo que dice el entrenador al perder (`trainer_lose_text`) y, si `prize_money` > 0, «¡Y ha
+  ganado N $ por la victoria!». El dinero se suma.
+- **Perdido:** «¡A Y no le quedan Pokémon que puedan luchar!» y luego el dinero perdido.
+  - **El dinero perdido:** nivel más alto del equipo × 4 × un multiplicador según las medallas
+    (`CalcLossMoney`), sin pasar de lo que se tiene.
+  - **El mensaje del dinero:** contra salvajes, «Y dejó caer N $ presa del pánico...»; contra
+    entrenadores, «Y pagó N $ al ganador...».
+  - **Al final:** «¡Y se ha desmayado!».
+- **Huir:** «¡Escapaste sin problemas!» y se sale.
+- **Empate:** «¡El combate contra X ha terminado en empate!» y se sale.
+
+**La salida** (`BtlMain_ProcExit` y `EventBattleCall`):
+- La música baja en 30 fotogramas (`exit_music_fade`).
+- La pantalla se funde a negro en 16 (`exit_fade_time`).
+- Ya en negro se cambia al mapa, que se aclara en 8 (`return_fade_time`, con
+  `RpgMapTravel.next_arrival_fade`). Su música vuelve con su fundido.
+
+**Personalizar** (grupo «Final del combate» del inspector): las dos músicas (`win_wild_music` y
+`win_trainer_music`; vacías, las de `data/music/battle_win_*.tres`), `prize_money`,
+`trainer_lose_text`, los textos y los tiempos.
+
+**Las músicas** salen de `tools/rpg/build_battle_win_music.py`.
 
 **Combate salvaje:** el rival es `wild_team` (texto de equipo de Showdown) o, si está vacío, los
 primeros de un equipo aleatorio del formato: uno, o dos en dobles.

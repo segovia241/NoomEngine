@@ -28,8 +28,9 @@ aleatorios (`gen9randombattle`) contra la IA, jugado con el motor nativo de Show
 - **Pantalla:** paneles con nivel y PS, y una caja de mensajes en español que narra el log del
   combate.
 - **Menús:** LUCHAR, POKéMON y HUIR; arriba y abajo eligen, A confirma, B vuelve atrás.
-- **Al terminar:** `GameState` devuelve al jugador al mapa en la misma casilla y dirección,
-  también si iba en bici o haciendo Surf.
+- **Al terminar:** sin pulsar nada, salen los mensajes del final de B2W2 y la pantalla se funde a
+  negro (`docs/BATTLE_STAGE.md`, *Final del combate*). `GameState` devuelve al jugador al mapa en la
+  misma casilla y dirección, también si iba en bici o haciendo Surf.
 
 ## Dónde está cada cosa
 

@@ -63,6 +63,10 @@ const STAT_NAMES := {"atk": "Ataque", "def": "Defensa", "spa": "At. Esp.", "spd"
 	"spe": "Velocidad", "accuracy": "Precisión", "evasion": "Evasión"}
 
 enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END, BAG }
+const WIN_WILD_MUSIC := "res://data/music/battle_win_wild.tres"
+const WIN_TRAINER_MUSIC := "res://data/music/battle_win_trainer.tres"
+## Multiplicador del dinero perdido por número de medallas (pokebw2 LOST_MONEY_MULTIPLIERS).
+const LOST_MONEY_MULTIPLIERS := [2, 4, 6, 9, 12, 16, 20, 25, 30]
 
 ## Escena a la que volver si no la indica GameState (p. ej. al abrirla con F6).
 @export_file("*.tscn") var fallback_scene: String = "res://scenes/maps/map_test.tscn"
@@ -161,6 +165,31 @@ enum Encounter { TRAINER, WILD }
 @export var send_out_stagger := 0.5
 @export var sound_throw: AudioStream
 
+@export_group("Final del combate")
+## Como B2W2 (BattleClient_ExitTrainerBattle / ExitWildBattleWin / ExitWildBattleLose de
+## pokebw2): al acabar no se espera a ninguna tecla; salen los mensajes del final (cada uno avanza
+## solo o con A) y se vuelve al mapa con un fundido a negro.
+## Música de victoria contra salvajes (SEQ_BGM_WIN1): suena al debilitarse el último salvaje.
+@export var win_wild_music: RpgMusicTrack
+## Música de victoria contra entrenadores (SEQ_BGM_WIN2): suena con «¡Has vencido a…!».
+@export var win_trainer_music: RpgMusicTrack
+## Dinero que da el entrenador al perder (0 = nada).
+@export var prize_money := 0
+## Lo que dice el entrenador al perder ("" = nada).
+@export_multiline var trainer_lose_text := ""
+@export var trainer_defeated_text := "¡Has vencido a %s!"
+@export var prize_text := "¡%s ha ganado %d $ por la victoria!"
+@export var out_of_pokemon_text := "¡A %s no le quedan Pokémon que puedan luchar!"
+@export var loss_wild_text := "%s dejó caer %d $ presa del pánico..."
+@export var loss_trainer_text := "%s pagó %d $ al ganador..."
+@export var blackout_text := "¡%s se ha desmayado!"
+## Segundos del fundido a negro al salir (BtlMain_ProcExit: 16 pasos de brillo, uno por fotograma).
+@export var exit_fade_time := 16.0 / 60.0
+## Segundos en que baja la música al salir (GFL_SndBGMFadeOut(30)).
+@export var exit_music_fade := 30.0 / 60.0
+## Segundos del fundido desde negro del mapa al volver (FIELD_TRANSITION_FADE_BLACK: 8 fotogramas).
+@export var return_fade_time := 8.0 / 60.0
+
 @export_group("Carga")
 ## Si el combate no se precargó, «Cargando…» sale solo tras esperar estos segundos.
 @export var loading_message_delay := 0.4
@@ -240,6 +269,9 @@ var _foe_info := {}
 ## Pokémon de la partida que han subido de nivel y pueden evolucionar al terminar el combate.
 var _pending_evolutions: Array[int] = []
 var winner: String = ""
+var _foe_team_size := 0
+var _foes_fainted := 0
+var _finishing := false
 var active := {"p1": {}, "p2": {}}   # nombre, nivel, hp, max, estado
 
 @onready var view: BattleStageView = $Stage
@@ -872,7 +904,7 @@ func _send_out_all(list: Array, thrown: bool) -> float:
 		var last := i == list.size() - 1
 		var job := func() -> void:
 			await view.send_out(e["slot"], thrown, _play, sound_throw if thrown else null, sound_recall,
-				i * send_out_stagger)
+				i * send_out_stagger, e.get("ball", BallBurst.DEFAULT_BALL))
 			var cry_len := _cry(e["slot"])
 			cry_until[0] = maxf(cry_until[0], (Time.get_ticks_msec() - start) / 1000.0 + cry_len)
 		if last:
@@ -1023,7 +1055,7 @@ func _parse_line(line: String) -> void:
 				if d.begins_with("L"):
 					level = int(d.substr(1))
 			var hp := _parse_hp(p[4], side, name)
-			var text := ("¡Adelante, %s!" % name) if side == "p1" else ("¡El rival envió a %s!" % name)
+			var text := (player_send_out_text % name) if side == "p1" else (trainer_send_out_text % [trainer_name, name])
 			_field[side] = name
 			if side == "p2":
 				_foe_info[name] = {"species": species, "level": level}
@@ -1032,13 +1064,15 @@ func _parse_line(line: String) -> void:
 					PlayerData.current.pokedex.register_seen(species, gender, details.has("shiny"))
 			_mark_participation()
 			var entry := {"side": side, "slot": slot, "species": species, "name": name, "level": level, "hp": hp,
-				"gender": gender, "shiny": details.has("shiny")}
+				"gender": gender, "shiny": details.has("shiny"), "ball": _ball_of(side, name)}
 			# Los que salen antes del primer turno van a la presentación (_play_intro), como en B2W2.
 			if _intro_pending:
 				if _intro_entries.is_empty():
 					_anim(_play_intro)
 				_intro_entries.append(entry)
 				return
+			var thrown := side == "p1"
+			var from_ball := thrown or encounter != Encounter.WILD
 			_anim(func() -> void:
 				# Si había otro Pokémon en el puesto, se retira primero.
 				if view.has_battler(slot):
@@ -1049,9 +1083,15 @@ func _parse_line(line: String) -> void:
 					_panels[side].hide_box()
 					await _wait_tween(tw)
 				_place(entry)
+				# «¡Adelante, X!» y sale de su Poké Ball (el jugador la lanza; el entrenador rival la
+				# abre en su sitio), como en la presentación.
+				_say(text)
+				if from_ball:
+					await _wait_cries(await _send_out_all([entry], thrown))
+				else:
+					_cry(slot)
 				_refresh_panel(side)
-				_cry(slot))
-			_msg(text)
+				await _wait_message(message_frames / 2))
 		"move":
 			_flush_fx()
 			_cam_back()
@@ -1161,6 +1201,11 @@ func _parse_line(line: String) -> void:
 				_field["p1"] = ""
 			else:
 				_field["p2"] = ""
+				_foes_fainted += 1
+				# B2W2 (ServerControl_HandleExp): contra salvajes, la música de victoria suena al
+				# debilitarse el último, antes de la experiencia.
+				if encounter == Encounter.WILD and _foes_fainted >= _foe_team_size and _foe_team_size > 0:
+					_anim(func() -> void: _play_bgm(_win_music(true)))
 				_anim(func() -> void: await _award_exp(fainted_name))
 		"-status":
 			var side := _side_of(p[2])
@@ -1304,6 +1349,9 @@ func _parse_line(line: String) -> void:
 			var t := p[2].trim_prefix("move: ")
 			if TERRAIN_ANIMS.has(t):
 				_common(TERRAIN_ANIMS[t], 0, null, 1)
+		"teamsize":
+			if p.size() > 3 and p[2] == "p2":
+				_foe_team_size = int(p[3])
 		"turn", "upkeep":
 			_intro_pending = false
 			_flush_fx()
@@ -1313,12 +1361,12 @@ func _parse_line(line: String) -> void:
 			_flush_fx()
 			_cam_back()
 			winner = p[2]
-			_msg("¡%s ha ganado el combate!" % ("Has" if p[2] == "Tú" else "El rival"))
+			# Los mensajes del final (B2W2) los pone _finish_battle al vaciarse la cola.
 		"tie":
 			_flush_fx()
 			_cam_back()
 			winner = "-"
-			_msg("¡El combate ha terminado en empate!")
+			_msg("¡El combate contra %s ha terminado en empate!" % (trainer_name if encounter != Encounter.WILD else "el Pokémon salvaje"))
 
 
 # ---------------------------------------------------------------------------
@@ -1335,8 +1383,9 @@ func _physics_process(_delta: float) -> void:
 		Mode.MAIN, Mode.MOVES, Mode.PARTY:
 			_update_menu(keys)
 		Mode.END:
-			if keys & (RpgInput.A | RpgInput.B):
-				_leave()
+			# Los mensajes del final avanzan solos o con A (_wait_message); no se espera ninguna tecla.
+			if keys & RpgInput.A:
+				_a_pressed = true
 
 
 ## Ejecuta la cola de pasos y, al vaciarse, abre el menú que pida el combate.
@@ -1349,8 +1398,7 @@ func _update_messages(keys: int) -> void:
 		_run_queue()
 		return
 	if not winner.is_empty():
-		mode = Mode.END
-		_say(_msg_label.text + "\n(Pulsa A para volver)")
+		_finish_battle()
 		return
 	if not pending_request.is_empty() and not pending_request.has("wait"):
 		request = pending_request
@@ -1632,22 +1680,112 @@ func _flee() -> void:
 	_menu_panel.visible = false
 	events.clear()
 	_play(sound_flee)
-	_say("¡Escapaste sin problemas!")
 	winner = "-"
 	mode = Mode.END
+	await _show("¡Escapaste sin problemas!")
+	_leave()
+
+
+## El final de B2W2 según el resultado, sin esperar ninguna tecla (cada mensaje avanza solo o con A):
+##   salvaje ganado (ExitWildBattleWin): nada más (la música de victoria ya suena desde que cayó);
+##   entrenador ganado (ExitTrainerBattle): música de victoria, «¡Has vencido a X!», lo que dice al
+##     perder y el premio («¡Y ha ganado N $ por la victoria!»);
+##   perdido (ExitWildBattleLose / la derrota de ExitTrainerBattle): «¡A Y no le quedan Pokémon…!»,
+##     el dinero perdido (dejado caer contra salvajes, pagado al ganador contra entrenadores) y
+##     «¡Y se ha desmayado!».
+## Luego se sale con el fundido de _leave().
+func _finish_battle() -> void:
+	if _finishing:
+		return
+	_finishing = true
+	mode = Mode.END
+	_menu_panel.visible = false
+	var pd := PlayerData.current
+	var player: String = pd.player_name if pd != null else "Jugador"
+	var wild := encounter == Encounter.WILD
+	if winner == "Tú":
+		if not wild:
+			_play_bgm(_win_music(false))
+			await _show(trainer_defeated_text % trainer_name)
+			if not trainer_lose_text.is_empty():
+				await _show(trainer_lose_text)
+			if prize_money > 0:
+				if pd != null:
+					pd.add_money(prize_money)
+				await _show(prize_text % [player, prize_money])
+	elif winner == "Rival":
+		await _show(out_of_pokemon_text % player)
+		var loss := lost_money()
+		if loss > 0:
+			pd.add_money(-loss)
+			await _show((loss_wild_text if wild else loss_trainer_text) % [player, loss])
+		await _show(blackout_text % player)
+	_leave()
+
+
+## Dinero que se pierde al perder (pokebw2 CalcLossMoney / BtlCalc_GetLostMoney): nivel más alto del
+## equipo × 4 × el multiplicador de las medallas, sin pasar de lo que se tiene.
+func lost_money() -> int:
+	var pd := PlayerData.current
+	if pd == null:
+		return 0
+	var max_level := 1
+	for pk in pd.party:
+		max_level = maxi(max_level, pk.level)
+	var mult: int = LOST_MONEY_MULTIPLIERS[mini(pd.badges.size(), LOST_MONEY_MULTIPLIERS.size() - 1)]
+	return mini(max_level * 4 * mult, pd.money)
+
+
+## Poké Ball de un Pokémon que sale (la suya si es del equipo; la normal si es del rival).
+func _ball_of(side: String, name: String) -> StringName:
+	if side == "p1":
+		var pk := _party_mon(name)
+		if pk != null and pk.poke_ball != &"":
+			return pk.poke_ball
+	return BallBurst.DEFAULT_BALL
+
+
+func _win_music(wild: bool) -> RpgMusicTrack:
+	var t := win_wild_music if wild else win_trainer_music
+	if t == null:
+		var path := WIN_WILD_MUSIC if wild else WIN_TRAINER_MUSIC
+		t = load(path) if ResourceLoader.exists(path) else null
+	return t
+
+
+## Cambia la música del combate de golpe (SC_PLAY_BGM de B2W2), venga del mapa o del escenario.
+func _play_bgm(track: RpgMusicTrack) -> void:
+	if track == null:
+		return
+	view.stop_music()
+	RpgMusic.play(track, get_tree(), 0.0)
 
 
 var _leaving := false
 
 
+## Vuelta al mapa como B2W2 (BtlMain_ProcExit y EventBattleCall): la música baja en 30 fotogramas y
+## la pantalla se funde a negro en 16; ya en negro se cambia de escena y el mapa se aclara en 8
+## (RpgMapTravel.next_arrival_fade) con su música.
 func _leave() -> void:
 	if _leaving:
 		return
 	_leaving = true
-	view.stop_music()
+	mode = Mode.END
 	if bridge != null and not bridge.sim_team.is_empty():
 		bridge.sync_to_party()   # los PS, estados y PP se quedan como acabó el combate
 	await _run_pending_evolutions()
+	var music := RpgMusic.fade_out(exit_music_fade)
+	var own := view.music_player
+	var own_fade: Tween = null
+	if own != null and own.playing:
+		own_fade = create_tween()
+		own_fade.tween_property(own, "volume_db", RpgMusic.SILENCE_DB, exit_music_fade)
+	await _wait_tween(RpgMapTravel.fade(1.0, exit_fade_time))
+	await _wait_tween(music)
+	await _wait_tween(own_fade)
+	view.stop_music()
 	GameState.battle_stage_id = ""
+	RpgMapTravel.next_arrival_fade = return_fade_time
 	var back := GameState.back_scene()
 	get_tree().change_scene_to_file(back if not back.is_empty() else fallback_scene)

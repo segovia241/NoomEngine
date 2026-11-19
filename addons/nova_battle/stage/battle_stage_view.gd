@@ -373,10 +373,6 @@ func set_battler(index: int, species: String, display_name: String = "", texture
 # Entrada de los Pokémon (presentación del combate)
 # ---------------------------------------------------------------------------
 
-## Poké Ball del lanzamiento (Essentials Graphics/Battle animations/ball_POKEBALL*.png).
-const BALL_TEXTURE := "res://graphics/battle/ball_pokeball.png"
-const BALL_OPEN_TEXTURE := "res://graphics/battle/ball_pokeball_open.png"
-const BALL_PARTICLE_TEXTURE := "res://graphics/battle/ball_burst_particle.png"
 ## Fotogramas de Essentials por segundo (sus animaciones de combate van a 20).
 const ANIM_FPS := 20.0
 
@@ -419,14 +415,17 @@ func _battler_sprite(index: int) -> Sprite2D:
 
 
 ## Saca al Pokémon del puesto con su Poké Ball, como Essentials (PokeballPlayerSendOut y
-## PokeballTrainerSendOut, a 20 fotogramas por segundo):
-##   `thrown` (el jugador): la Poké Ball vuela en arco desde abajo a la izquierda (12 fotogramas);
-##   si no (un entrenador rival), aparece en su sitio.
-##   Se aplasta, se abre (`open_sound`), destello, y el Pokémon crece de 0 a su tamaño en blanco
-##   (5 fotogramas) y recupera su color (10). La sombra aparece con él.
+## PokeballTrainerSendOut con BallAnimationMixin, a 20 fotogramas por segundo):
+##   `thrown` (el jugador): la Ball vuela desde abajo a la izquierda en 12 fotogramas (x lineal, y en
+##   parábola que pasa por la cima, 144 px sobre el puesto), girando 3 vueltas y con su hoja de giro;
+##   si no (un entrenador rival), aparece en su sitio. 4 fotogramas después (`delay`) se aplasta y se
+##   desvanece, suena `open_sound` al abrirse y sale el destello de esa Ball (BallBurst); a la vez el
+##   Pokémon crece de 0 a su tamaño (5 fotogramas) del color de la Ball y lo pierde (10). La sombra
+##   aparece con él.
+## `ball`: id de la Poké Ball (GameItem: &"greatball"...); `start_delay` (segundos) escalona a varios.
 ## `play_sound`: func(AudioStream) para los sonidos. Esperar con `await`.
 func send_out(index: int, thrown: bool, play_sound: Callable = Callable(), throw_sound: AudioStream = null,
-		open_sound: AudioStream = null, start_delay: float = 0.0) -> void:
+		open_sound: AudioStream = null, start_delay: float = 0.0, ball: StringName = BallBurst.DEFAULT_BALL) -> void:
 	var b: Node2D = _battlers.get(index)
 	if b == null or world == null or not is_inside_tree():
 		return
@@ -439,61 +438,67 @@ func send_out(index: int, thrown: bool, play_sound: Callable = Callable(), throw
 	var spot := b.position
 	b.visible = false
 	var end := spot + Vector2(0, -18)
-	var ball := Sprite2D.new()
-	ball.name = "SendOutBall"
-	ball.texture = load(BALL_TEXTURE) if ResourceLoader.exists(BALL_TEXTURE) else null
-	ball.hframes = 8
-	ball.z_index = 50
-	ball.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	world.add_child(ball)
+	var ball_id := BallBurst.resolve(ball)
+	var spr := Sprite2D.new()
+	spr.name = "SendOutBall"
+	spr.texture = BallBurst.texture(ball_id)
+	spr.hframes = BallBurst.frame_count(spr.texture)
+	spr.z_index = 50
+	spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	world.add_child(spr, true)
+	var delay := 6   # PokeballTrainerSendOut: totalDuration + 6
 	if thrown:
-		# Desde abajo a la izquierda, en arco (cima 144 px por encima del puesto).
+		# createBallTrajectory: x lineal; y = a·t² + b·t + c, que pasa por la cima en t = 0,5.
 		var start := Vector2(-6, 202)
-		var mid := Vector2((start.x + end.x) * 0.5, end.y - 144)
-		ball.position = start
+		var mid_y := spot.y - 144.0
+		var qa := 2.0 * start.y - 4.0 * mid_y + 2.0 * end.y
+		var qb := 4.0 * mid_y - 3.0 * start.y - end.y
+		var frames := spr.hframes
+		spr.position = start
 		if play_sound.is_valid() and throw_sound != null:
 			play_sound.call(throw_sound)
 		var tw := create_tween()
 		tw.tween_method(func(t: float) -> void:
-			var a := start.lerp(mid, t)
-			var c := mid.lerp(end, t)
-			ball.position = a.lerp(c, t)
-			ball.frame = int(t * 16.0) % 8, 0.0, 1.0, 12 * f)
+			spr.position = Vector2(lerpf(start.x, end.x, t), qa * t * t + qb * t + start.y)
+			spr.frame = int(frames * t) % frames   # createBallTumbling: una vuelta de la hoja
+			spr.rotation = -TAU * 3.0 * t, 0.0, 1.0, 12 * f)   # moveAngle 1080 (RGSS gira al revés)
 		await tw.finished
-		await get_tree().create_timer(2 * f).timeout
+		if not is_instance_valid(spr) or not is_instance_valid(b):
+			return
+		spr.frame = 0
+		spr.rotation = 0.0
+		delay = 4   # PokeballPlayerSendOut: la trayectoria + 4
 	else:
-		ball.position = end + Vector2(0, -4)
-		await get_tree().create_timer(4 * f).timeout
-	if not is_instance_valid(ball) or not is_instance_valid(b):
+		spr.position = end + Vector2(0, -4)
+	# Desde aquí, `delay` es el fotograma del destello (Essentials cuenta desde que acaba el vuelo).
+	var d := float(delay)
+	# ballOpenUp(delay - 2): se aplasta (1), se desaplasta 5 después y se abre con el sonido; la Ball
+	# se desvanece en delay + 2 (2 fotogramas).
+	var sq := create_tween().set_parallel()
+	sq.tween_property(spr, "scale", Vector2(1.2, 0.8), f).set_delay((d - 2) * f)
+	sq.tween_property(spr, "scale", Vector2.ONE, f).set_delay((d + 3) * f)
+	sq.tween_property(spr, "modulate:a", 0.0, 2 * f).set_delay((d + 2) * f)
+	sq.tween_callback(func() -> void:
+		spr.texture = BallBurst.texture(ball_id, true)
+		spr.hframes = BallBurst.frame_count(spr.texture)
+		spr.frame = 0
+		if play_sound.is_valid() and open_sound != null:
+			play_sound.call(open_sound)).set_delay((d + 4) * f)
+	sq.chain().tween_callback(spr.queue_free)
+	BallBurst.play(world, end, ball_id, 51, delay)
+	await get_tree().create_timer(d * f).timeout
+	if not is_instance_valid(b):
 		return
-	# Se aplasta y se abre.
-	var sq := create_tween()
-	sq.tween_property(ball, "scale", Vector2(1.2, 0.8), f)
-	sq.tween_property(ball, "scale", Vector2.ONE, f)
-	await sq.finished
-	await get_tree().create_timer(4 * f).timeout
-	if not is_instance_valid(ball) or not is_instance_valid(b):
-		return
-	ball.texture = load(BALL_OPEN_TEXTURE) if ResourceLoader.exists(BALL_OPEN_TEXTURE) else ball.texture
-	ball.hframes = 1
-	ball.frame = 0
-	if play_sound.is_valid() and open_sound != null:
-		play_sound.call(open_sound)
-	_ball_burst(end)
-	var fade := create_tween()
-	fade.tween_interval(2 * f)
-	fade.tween_property(ball, "modulate:a", 0.0, 2 * f)
-	fade.tween_callback(ball.queue_free)
-	# El Pokémon sale: de 0 a su tamaño, en blanco, y recupera su color.
+	# battlerAppear: de 0 a su tamaño en 5 fotogramas, del color de la Ball, que pierde en 10.
 	var full := b.scale
 	b.scale = Vector2.ZERO
 	b.visible = true
-	set_silhouette(index, 1.0, Color.WHITE)
+	set_silhouette(index, 1.0, BallBurst.battler_color(ball_id))
 	var shadow := b.get_node_or_null("Shadow") as Node2D
 	if shadow != null:
 		shadow.modulate.a = 0.0
 	var grow := create_tween()
-	grow.tween_property(b, "scale", full, 5 * f).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	grow.tween_property(b, "scale", full, 5 * f)
 	await grow.finished
 	if shadow != null and is_instance_valid(shadow):
 		create_tween().tween_property(shadow, "modulate:a", 1.0, 10 * f)
@@ -503,30 +508,6 @@ func send_out(index: int, thrown: bool, play_sound: Callable = Callable(), throw
 func _wait_or_null(tw: Tween) -> void:
 	if tw != null and tw.is_valid() and tw.is_running():
 		await tw.finished
-
-
-## Destello al abrirse la Poké Ball: chispas que salen hacia fuera y se apagan.
-func _ball_burst(at: Vector2) -> void:
-	if not ResourceLoader.exists(BALL_PARTICLE_TEXTURE):
-		return
-	var tex: Texture2D = load(BALL_PARTICLE_TEXTURE)
-	var add := CanvasItemMaterial.new()
-	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	var n := 10
-	for i in n:
-		var p := Sprite2D.new()
-		p.texture = tex
-		p.material = add
-		p.z_index = 51
-		p.position = at
-		p.scale = Vector2.ONE * 0.25
-		world.add_child(p)
-		var dir := Vector2.RIGHT.rotated(TAU * i / n)
-		var tw := create_tween().set_parallel()
-		tw.tween_property(p, "position", at + dir * 48.0, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		tw.tween_property(p, "scale", Vector2.ONE * 0.1, 0.5)
-		tw.tween_property(p, "modulate:a", 0.0, 0.5).set_delay(0.15)
-		tw.chain().tween_callback(p.queue_free)
 
 
 ## Aplica los ajustes de sombra a los Pokémon que ya están en el escenario.

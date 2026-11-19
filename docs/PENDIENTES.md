@@ -24,6 +24,21 @@ Cosas que faltan o que quedaron a medias. Al resolver una, se borra de aquí.
 - **Música:** B2W2 empieza la música de combate con la transición; aquí empieza al cargar el
   combate.
 
+## Final del combate
+- **Al perder:** se vuelve al mapa en el mismo sitio; en B2W2 se aparece en el último Centro
+  Pokémon (`EventBattleLose`).
+- **Entrenador al perder:** B2W2 lo hace entrar en pantalla con su frase; aquí solo sale la frase
+  (no hay sprite de entrenador).
+- **Dinero extra** (Día de Pago, «¡Y recogió N $!»): no se cuenta.
+- **Músicas de victoria de líderes, Alto Mando y Campeón** (`SEQ_BGM_WIN3` a `WIN6`): todos usan
+  la de entrenador.
+
+## Poké Balls
+- **Captura y retirada:** las animaciones de Essentials (`ballBurstCapture`, `ballBurstRecall`,
+  `PokeballThrowCapture`) no están portadas. Al retirarse, el Pokémon se desvanece.
+- **Dos Pokémon iguales sin mote:** el registro del combate los identifica por nombre, así que los
+  dos usan la Ball (y la experiencia) del primero.
+
 ## Combate doble
 - **Elegir por cada Pokémon:** la presentación de dobles funciona (salen los dos de cada lado),
   pero el menú solo elige por el primer Pokémon activo. Faltan la elección para el segundo, los

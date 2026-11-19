@@ -1,0 +1,206 @@
+extends Node
+## Poké Balls al sacar a los Pokémon (Essentials) y final del combate de B2W2, en un proyecto nuevo.
+## Ver tests/test_battle_end.gd.
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	await _burst()
+	await _wild_win()
+	await _trainer_loss()
+	await _trainer_win()
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+## El destello solo: piezas, colores de cada Ball y limpieza.
+func _burst() -> void:
+	check(BallBurst.battler_color(&"pokeball") == Color8(255, 181, 247), "color de la Poké Ball (rosa)")
+	check(BallBurst.battler_color(&"greatball") == Color8(132, 189, 247), "color de la Super Ball (azul)")
+	check(BallBurst.battler_color(&"sportball") == Color8(255, 181, 247), "Ball sin color propio: la de la Poké Ball")
+	check(BallBurst.resolve(&"noexiste") == &"pokeball" and BallBurst.resolve(&"ultraball") == &"ultraball", "Ball sin gráfico: la Poké Ball")
+	check(BallBurst.frame_count(BallBurst.texture(&"pokeball")) == 8, "hoja de giro de 8 fotogramas")
+	check(BallBurst.texture(&"masterball", true) != null, "Ball abierta")
+	var pk := PartyPokemon.create("pikachu", 5)
+	check(pk.poke_ball == &"pokeball", "un Pokémon nuevo vive en una Poké Ball")
+	pk.poke_ball = &"ultraball"
+	check(PartyPokemon.from_dict(JSON.parse_string(JSON.stringify(pk.to_dict()))).poke_ball == &"ultraball", "la Ball se guarda con la partida")
+	var host := Node2D.new()
+	add_child(host)
+	var t := BallBurst.play(host, Vector2(100, 100), &"diveball")
+	await frames(3)
+	var pieces := host.get_children().filter(func(c): return String(c.name).begins_with("BallBurst"))
+	check(pieces.size() == 2 + 10 + 30, "destello: 2 destellos, 10 rayos y 30 partículas (%d)" % pieces.size())
+	var files := {}
+	for p in pieces:
+		files[(p as Sprite2D).texture.resource_path.get_file()] = true
+	check(files.has("ball_burst_bubble.png") and files.has("ball_burst_ray.png"), "la Buceo Ball usa burbujas: %s" % files.keys())
+	check(t > 0.9 and t < 1.3, "dura ~1 s (%.2f)" % t)
+	await get_tree().create_timer(t + 0.2).timeout
+	check(host.get_child_count() == 0, "las piezas se borran solas")
+	host.queue_free()
+
+
+## Prepara un combate como escena actual (el cambio de escena al final no borra la sonda).
+func _open(encounter: int, wild_team: String, seed: String) -> Node:
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_seed = seed
+	battle.encounter = encounter
+	battle.wild_team = wild_team
+	GameState.return_scene = ""
+	get_tree().root.add_child(battle)
+	get_tree().current_scene = battle
+	return battle
+
+
+## Sigue el combate sin pulsar ninguna tecla (solo elige con _choose) hasta que vuelve al mapa.
+## Devuelve lo visto: mensajes, Balls lanzadas, música, fundido...
+func _run(battle: Node, pick: Callable) -> Dictionary:
+	var seen := {"msgs": [], "balls": {}, "ball_textures": {}, "bursts": 0, "music": [], "end_frame": -1,
+		"black_frame": -1, "map_ms": -1, "map_frame": -1, "clear_frame": -1, "pulsa": false}
+	var frame := 0
+	var start := Time.get_ticks_msec()
+	var last_mode := -1
+	while Time.get_ticks_msec() - start < 240000:
+		await get_tree().process_frame
+		frame += 1
+		var cur := get_tree().current_scene
+		if cur is RpgMap:
+			if seen["map_frame"] < 0:
+				seen["map_frame"] = frame
+			if seen.get("map_ms", -1) < 0:
+				seen["map_ms"] = Time.get_ticks_msec()
+			if not RpgMapTravel.is_black() and RpgMapTravel._fade_rect.color.a < 0.01:
+				seen["clear_frame"] = frame
+				seen["clear_ms"] = Time.get_ticks_msec() - seen["map_ms"]
+				break
+			continue
+		if cur != battle or not is_instance_valid(battle):
+			continue
+		var text: String = battle.get_node("%MessageLabel").text
+		if not text.is_empty() and (seen["msgs"].is_empty() or seen["msgs"][-1] != text):
+			seen["msgs"].append(text)
+		if text.contains("Pulsa"):
+			seen["pulsa"] = true
+		for c in battle.view.world.get_children():
+			if String(c.name).begins_with("SendOutBall"):
+				seen["balls"][c.get_instance_id()] = true
+				var tx: Texture2D = (c as Sprite2D).texture
+				if tx != null:
+					seen["ball_textures"][tx.resource_path.get_file()] = true
+			elif String(c.name).begins_with("BallBurst"):
+				seen["bursts"] += 1
+		var m := RpgMusic.current()
+		if m != null and (seen["music"].is_empty() or seen["music"][-1] != m.resource_path.get_file()):
+			seen["music"].append(m.resource_path.get_file())
+		if battle.mode == 5 and seen["end_frame"] < 0:
+			seen["end_frame"] = frame
+		if RpgMapTravel.is_black() and seen["black_frame"] < 0:
+			seen["black_frame"] = frame
+		if battle.mode != last_mode or battle.mode in [2, 4]:
+			last_mode = battle.mode
+			if battle.mode in [2, 4]:
+				pick.call(battle)
+	seen["frames"] = frame
+	return seen
+
+
+func _wild_win() -> void:
+	print("  -- salvaje ganado")
+	PlayerData.new_game()
+	var pk := PartyPokemon.create("groudon", 50)
+	pk.moves = PackedStringArray(["earthquake"])
+	pk.move_pp = PackedInt32Array([16])
+	pk.poke_ball = &"greatball"
+	PlayerData.current.add_to_party(pk)
+	var money := PlayerData.current.money
+	var battle := _open(1, "Patrat\nLevel: 2\n- Tackle", "1,2,3,4")
+	var seen := await _run(battle, func(b): b._choose("move 1"))
+	print("  mensajes: ", seen["msgs"])
+	print("  música: ", seen["music"], "  Balls: ", seen["ball_textures"].keys(), "  final ", seen["end_frame"],
+		" negro ", seen["black_frame"], " mapa ", seen["map_frame"], " claro ", seen["clear_frame"])
+	check(seen["ball_textures"].has("ball_greatball.png"), "Groudon sale de su Super Ball")
+	check(seen["bursts"] > 0, "con su destello")
+	check(not seen["pulsa"], "sin «Pulsa A para volver»")
+	check(seen["music"].has("battle_win_wild.tres"), "música de victoria contra salvajes")
+	var exp_i := -1
+	for i in seen["msgs"].size():
+		if seen["msgs"][i].contains("puntos de experiencia"):
+			exp_i = i
+	check(exp_i >= 0, "experiencia")
+	check(not seen["msgs"].any(func(t): return t.contains("ha ganado el combate")), "sin «¡Has ganado el combate!»")
+	check(seen["map_frame"] > 0, "vuelve solo al mapa, sin pulsar nada")
+	check(seen["black_frame"] > 0 and seen["black_frame"] < seen["map_frame"], "fundido a negro antes de cambiar de escena")
+	var gap: int = seen["clear_frame"] - seen["map_frame"]
+	check(gap >= 3 and gap < 40, "el mapa se aclara poco a poco y enseguida (%d fotogramas, %d ms)" % [gap, seen.get("clear_ms", -1)])
+	check(PlayerData.current.money == money, "contra salvajes no cambia el dinero")
+	check(RpgMapTravel.next_arrival_fade < 0.0, "el fundido especial se usa una sola vez")
+
+
+func _trainer_loss() -> void:
+	print("  -- entrenador perdido")
+	PlayerData.new_game()
+	for i in 2:
+		var pk := PartyPokemon.create("magikarp", 1)
+		pk.moves = PackedStringArray(["splash"])
+		pk.move_pp = PackedInt32Array([40])
+		if i == 1:
+			pk.poke_ball = &"ultraball"
+			pk.nickname = "Karpi"   # (el registro identifica por nombre: dos iguales sin mote se confunden)
+		PlayerData.current.add_to_party(pk)
+	PlayerData.current.money = 3000
+	var battle := _open(0, "", "9,8,7,6")
+	var want: int = battle.lost_money() if battle.has_method("lost_money") else -1
+	check(want == 1 * 4 * 2, "dinero que se pierde: nivel 1 × 4 × 2 sin medallas (%d)" % want)
+	var seen := await _run(battle, func(b):
+		if b.mode == 4:
+			b._choose("switch 2")
+		else:
+			b._choose("move 1"))
+	print("  mensajes: ", seen["msgs"])
+	print("  Balls: ", seen["ball_textures"].keys(), " (", seen["balls"].size(), ")")
+	check(seen["balls"].size() >= 3, "Balls: los dos Magikarp y el rival (%d)" % seen["balls"].size())
+	check(seen["ball_textures"].has("ball_ultraball.png"), "el relevo sale de su Ultra Ball")
+	var txt := "\n".join(seen["msgs"])
+	check(txt.contains("no le quedan Pokémon"), "«¡A Jugador no le quedan Pokémon…!»")
+	check(txt.contains("pagó 8 $ al ganador"), "«…pagó 8 $ al ganador…»")
+	check(txt.contains("se ha desmayado"), "«¡Jugador se ha desmayado!»")
+	check(PlayerData.current.money == 3000 - 8, "pierde el dinero (%d)" % PlayerData.current.money)
+	check(not seen["pulsa"] and seen["map_frame"] > 0, "vuelve solo al mapa")
+
+
+func _trainer_win() -> void:
+	print("  -- entrenador ganado (final)")
+	PlayerData.new_game()
+	PlayerData.current.add_to_party(PartyPokemon.create("pikachu", 10))
+	PlayerData.current.money = 100
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.trainer_name = "Joven Teo"
+	battle.prize_money = 240
+	battle.trainer_lose_text = "¡Vaya, qué fuerte eres!"
+	get_tree().root.add_child(battle)
+	get_tree().current_scene = battle
+	while battle.mode != 2:
+		await frames(1)
+	battle.winner = "Tú"
+	battle._finish_battle()
+	var seen := await _run(battle, func(b): pass)
+	print("  mensajes: ", seen["msgs"], "  música: ", seen["music"])
+	check(seen["msgs"].has("¡Has vencido a Joven Teo!"), "«¡Has vencido a Joven Teo!»")
+	check(seen["msgs"].has("¡Vaya, qué fuerte eres!"), "lo que dice el entrenador")
+	check(seen["msgs"].has("¡Jugador ha ganado 240 $ por la victoria!"), "el premio")
+	check(PlayerData.current.money == 340, "y se suma (%d)" % PlayerData.current.money)
+	check(seen["music"].has("battle_win_trainer.tres"), "música de victoria contra entrenadores")
+	check(seen["map_frame"] > 0, "vuelve solo al mapa")

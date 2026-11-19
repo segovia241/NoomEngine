@@ -9,6 +9,8 @@ Evolución, Regresión Primigenia, Ultraexplosión, Poder Z, objetos, bayas...) 
   _templates/project_base/graphics/battle_anims/<hoja>.png   hojas de 192×192 por celda
   _templates/project_base/audio/sfx/anim/<sonido>             sonidos de las animaciones
   _templates/project_base/graphics/ui/battle/                 botón ACCIÓN e iconos Mega/Primigenia
+  _templates/project_base/graphics/battle/                    Poké Balls (ball_<id>.png, _open) y
+                                                              piezas de su destello (ball_burst_*.png)
 
 Formato del JSON (lo reproduce BattleAnimPlayer en addons/nova_battle/stage/):
   {"name", "graphic", "hue", "position", "speed",
@@ -161,17 +163,72 @@ def main():
                      ("icon_primal_Groudon.png", "icon_primal_groudon.png"),
                      ("icon_primal_Kyogre.png", "icon_primal_kyogre.png")):
         shutil.copyfile(os.path.join(SRC, "Graphics", "UI", "Battle", src), os.path.join(ui_dir, dst))
-    # Poké Ball del lanzamiento al sacar un Pokémon (Battle::Scene::Animation::PokeballPlayerSendOut):
-    # 8 fotogramas de giro (32×64 cada uno, arriba cerrada), abierta y la chispa del destello.
+    # Poké Balls del lanzamiento al sacar un Pokémon (Battle::Scene::Animation::PokeballPlayerSendOut y
+    # BallAnimationMixin#ballBurst): de cada Ball, la hoja de giro (fotogramas de alto/2 × alto, arriba
+    # cerrada) y la abierta, como ball_<id>.png / ball_<id>_open.png con el id de GameItem
+    # (ball_POKEBALL.png -> ball_pokeball.png); y las piezas del destello (ballBurst_<x>.png ->
+    # ball_burst_<x>.png: rayo, partículas, destellos, burbuja, telaraña...). ring4 es un .bmp y solo
+    # lo usa la captura, que aún no está portada.
     ball_dir = os.path.join(BASE, "graphics", "battle")
     os.makedirs(ball_dir, exist_ok=True)
-    for src, dst in (("ball_POKEBALL.png", "ball_pokeball.png"), ("ball_POKEBALL_open.png", "ball_pokeball_open.png"),
-                     ("ballBurst_particle.png", "ball_burst_particle.png"), ("ballBurst_ray.png", "ball_burst_ray.png")):
-        shutil.copyfile(os.path.join(SRC, "Graphics", "Battle animations", src), os.path.join(ball_dir, dst))
+    anim_gfx = os.path.join(SRC, "Graphics", "Battle animations")
+    n_balls = 0
+    for src in sorted(os.listdir(anim_gfx)):
+        if not src.endswith(".png"):
+            continue
+        if src.startswith("ball_"):
+            dst = src.lower()
+            n_balls += 0 if src.endswith("_open.png") else 1
+        elif src.startswith("ballBurst_"):
+            dst = "ball_burst_" + src[len("ballBurst_"):].lower()
+        else:
+            continue
+        shutil.copyfile(os.path.join(anim_gfx, src), os.path.join(ball_dir, dst))
+    print(f"{n_balls} Poké Balls con su destello")
+    ball_burst_table(os.path.join(BASE, "data", "battle", "ball_burst.json"))
     with open(os.path.join(out_dir, "_index.json"), "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False, indent=1, sort_keys=True)
     print(f"{len(index)} animaciones, {sum(1 for v in copied_gfx.values() if v)} hojas, "
           f"{sum(1 for v in copied_se.values() if v)} sonidos")
+
+
+def ball_burst_table(dst):
+    """Lo que cambia según la Poké Ball, leído de BallAnimationMixin (008_Battle_Scene_BaseAnimation.rb):
+
+    "colors":    color del Pokémon al salir o entrar (getBattlerColorFromPokeBall), [r, g, b] 0..255;
+                 "default" para las que no salen (Poké Ball, Sport Ball, Bonguri...).
+    "send_out":  BALL_BURST_VARIANCES, el destello al salir: por Ball
+                 {"ray": [tono inicial, final], "top_particle"/"bottom_particle"/"top_glare"/"bottom_glare":
+                  [archivo, tono inicial, final]}; tono = Tone de RGSS [r, g, b] (-255..255, se suma).
+    Ids en minúsculas, como GameItem (POKEBALL -> pokeball).
+    """
+    src = os.path.join(SRC, "Data", "Scripts", "031_Scene", "008_Battle_Scene_BaseAnimation.rb")
+    with open(src, encoding="utf-8") as f:
+        rb = f.read()
+    colors = {}
+    m = re.search(r"def getBattlerColorFromPokeBall.*?\n  end", rb, re.S)
+    for ball, r, g, b in re.findall(r"when :(\w+)\s+then return Color\.new\((\d+),\s*(\d+),\s*(\d+)\)", m.group(0)):
+        colors[ball.lower()] = [int(r), int(g), int(b)]
+    r, g, b = re.search(r"return Color\.new\((\d+),\s*(\d+),\s*(\d+)\)\s+# Poké Ball", m.group(0)).groups()
+    colors["default"] = [int(r), int(g), int(b)]
+    body = re.search(r"BALL_BURST_VARIANCES = \{(.*?)\n  \}", rb, re.S).group(1)
+    tone = r"Tone\.new\((-?\d+),\s*(-?\d+),\s*(-?\d+)\)"
+    send_out = {}
+    for ball, entry in re.findall(r":(\w+)\s*=>\s*\[(.*?)\]", body, re.S):
+        entry = re.sub(r"#[^\n]*", "", entry)   # comentarios
+        tones = [[int(x) for x in t] for t in re.findall(tone, entry)]
+        files = re.findall(r'"(\w+)"', entry)
+        assert len(tones) == 10 and len(files) == 4, ball
+        send_out[ball.lower()] = {
+            "ray": tones[0:2],
+            "top_particle": [files[0]] + tones[2:4],
+            "bottom_particle": [files[1]] + tones[4:6],
+            "top_glare": [files[2]] + tones[6:8],
+            "bottom_glare": [files[3]] + tones[8:10],
+        }
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    with open(dst, "w", encoding="utf-8") as f:
+        json.dump({"colors": colors, "send_out": send_out}, f, ensure_ascii=False, indent=1, sort_keys=True)
 
 
 if __name__ == "__main__":

@@ -73,6 +73,8 @@ Músicas ya extraídas (para no repetirlas):
 | `audio/bgm/field/route_1.ogg` | `SEQ_BGM_R_A` | `build_town_assets.py` |
 | `audio/bgm/field/pokemon_center.ogg` | `SEQ_BGM_POKECEN` | `build_town_assets.py` |
 | `audio/bgm/battle/wild_b2w2.ogg` | `SEQ_BGM_VS_NORAPOKE` | `build_encounters.py` |
+| `audio/bgm/battle/win_wild.ogg` | `SEQ_BGM_WIN1` | `build_battle_win_music.py` |
+| `audio/bgm/battle/win_trainer.ogg` | `SEQ_BGM_WIN2` | `build_battle_win_music.py` |
 | `audio/sfx/field/door_*.ogg` | `SEQ_SE_FLD_20/21/22` | `build_town_assets.py` |
 | `audio/sfx/field/fishing_cast.ogg` | `SEQ_SE_FLD_19` | `build_encounters.py` |
 | `audio/sfx/weather/*.ogg` | `SEQ_SE_FLD_31/32/33/99` | `build_weather_sounds.py` |
