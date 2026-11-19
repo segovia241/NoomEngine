@@ -149,7 +149,8 @@ func _ready() -> void:
 	# Hierba que se mueve
 	route.release_controls()
 	got.clear()
-	route.encounters.place_spot(Vector2i(5, 10), false)
+	# Justo delante: si hubiera que cruzar hierba normal, podría salir antes un encuentro normal.
+	route.encounters.place_spot(Vector2i(5, 11), false)
 	route.player.move_to_map_coords(5, 12)
 	route.player.object_event_turn(RpgConst.DIR_NORTH)
 	await phys(2)

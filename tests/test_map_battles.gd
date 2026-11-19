@@ -1,6 +1,6 @@
 extends Node
 ## NPC de combate del mapa de prueba y volumen del clima, en un proyecto nuevo
-## (tests/data/map_battles_probe.gd.txt): el bus Weather y su fila CLIMA en las Opciones (a la
+## (tests/data/map_battles_probe.gd.txt; los NPC son scripts .pks, ver test_scripting): el bus Weather y su fila CLIMA en las Opciones (a la
 ## mitad y aparte de los efectos); el entrenador (frase, su música, combate con su equipo, la Poké
 ## Ball bloqueada, premio, queda vencido y no repite) y el Pokémon del mapa (gráfico de Lucario,
 ## combate salvaje al hablarle, la Poké Ball se lanza sin el aviso del entrenador).

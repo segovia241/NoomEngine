@@ -34,6 +34,9 @@ signal connection_crossed(connection: RpgMapConnection)
 ## Encuentro salvaje (RpgEncounters): {"kind", "pokemon": [{"species", "level"}], "double", "zone",
 ## "stage"}. Quien lo escuche empieza el combate (la plantilla: map_test.gd).
 signal wild_encounter(info: Dictionary)
+## Un script pide un combate (trainerbattle, dowildbattle): info {kind: "wild"/"trainer", ...}
+## (ver PksScriptContext.start_battle). El juego lo empieza; el script sigue al volver al mapa.
+signal battle_requested(info: Dictionary)
 
 const TILE := 16
 const PERMISSIONS_LAYER := "Permissions"
@@ -94,6 +97,13 @@ const DEFAULT_LAYER_PRIORITIES: PackedInt32Array = [3, 2, 1]
 ## A cuántas casillas del borde de un mapa conectado se precarga (dormido en el árbol), para que
 ## al cruzar no haya que montar nada.
 @export var warm_distance := 6
+
+@export_group("Scripts")
+## Scripts .pks del mapa (lenguaje de Poryscript; docs/SCRIPTING.md). Los NPC usan sus etiquetas
+## en ObjectEvent.script_label, y sus mapscripts corren al llegar.
+@export_file("*.pks") var script_file := ""
+## Etiqueta de los mapscripts ("" = los primeros del archivo).
+@export var map_scripts_label := ""
 
 var objects: Array[ObjectEvent] = []
 ## Los warps del mapa (RpgWarp).
@@ -253,6 +263,7 @@ func _finish_setup(carried_followers: RpgFollowers) -> void:
 	for o in objects:
 		o.sync_visual()
 	refresh_field_camera()
+	_run_arrival_map_scripts()
 	refresh_weather()
 	refresh_post_fx()
 	_arrive()
@@ -270,6 +281,8 @@ func _finish_setup(carried_followers: RpgFollowers) -> void:
 		add_child(encounters)
 	_prepare_connected.call_deferred()
 	_on_map_ready()
+	# El script que esperaba un combate sigue (ya con el jugador en su sitio).
+	NovaScript.resume_pending(self)
 
 
 ## Para los scripts que extienden RpgMap: el mapa ya está en marcha, con su jugador. Lo que use al
@@ -281,7 +294,16 @@ func _on_map_ready() -> void:
 ## Clima que toca: el forzado en DEBUG (flag weather_override) o el del mapa.
 func current_weather() -> RpgWeather.Kind:
 	var forced := GameFlags.value("weather_override")
-	return forced as RpgWeather.Kind if forced >= 0 else weather
+	if forced >= 0:
+		return forced as RpgWeather.Kind
+	var scripted := NovaScript.map_weather(self)
+	return scripted as RpgWeather.Kind if scripted >= 0 else weather
+
+
+## doweather: pone el clima que toca con su fundido.
+func refresh_weather_with_fade() -> void:
+	_weather_fade = weather_fade_time
+	refresh_weather()
 
 
 ## Pone el clima que toca (y su intensidad, flag weather_intensity).
@@ -364,6 +386,10 @@ func _collect_layers() -> void:
 func _collect_objects(node: Node) -> void:
 	for c in node.get_children():
 		if c is ObjectEvent:
+			# Con su flag puesto no sale (los FLAG_HIDE_* de pokeemerald, removeobject).
+			if not c.event_flag.is_empty() and not Engine.is_editor_hint() and NovaScript.get_flag(c.event_flag):
+				c.queue_free()
+				continue
 			objects.append(c)
 			if c is PlayerAvatar:
 				player = c
@@ -521,6 +547,8 @@ func step() -> void:
 		message_box.update(new_keys)
 	if start_menu != null and start_menu.is_open():
 		start_menu.update(new_keys)
+	if not player_controls_locked and tasks.is_empty():
+		_check_frame_scripts()
 	for t in tasks.duplicate():
 		t.run()
 	tasks = tasks.filter(func(t: RpgTask) -> bool: return not t.done)
@@ -571,6 +599,8 @@ func open_start_menu() -> void:
 
 ## Script estándar de un NPC al hablarle: lock, faceplayer, msgbox, release.
 func _start_object_interaction(obj: ObjectEvent) -> void:
+	if not obj.script_label.is_empty() and _run_object_script(obj):
+		return
 	add_task(InteractionScript.new(self, obj))
 
 
@@ -949,3 +979,100 @@ func _ensure_name_popup() -> bool:
 func add_task(t: RpgTask) -> RpgTask:
 	tasks.append(t)
 	return t
+
+
+# ---------------------------------------------------------------------------
+# Scripts .pks (NovaScript)
+# ---------------------------------------------------------------------------
+
+## El programa de script_file (null si no tiene).
+func script_program() -> PksProgram:
+	if script_file.is_empty():
+		return null
+	var p := NovaScript.load_program(script_file)
+	return p if p.error.is_empty() else null
+
+
+## Etiqueta de los mapscripts del mapa ("" si no hay).
+func _map_scripts_label(p: PksProgram) -> String:
+	if not map_scripts_label.is_empty():
+		return map_scripts_label
+	return p.mapscripts_labels[0] if not p.mapscripts_labels.is_empty() else ""
+
+
+## Al llegar (cargar, warp o conexión), antes de poner el clima: se borran los FLAG_TEMP_* / VAR_TEMP_*
+## y el clima de script, y corren MAP_SCRIPT_ON_TRANSITION y ON_LOAD (al instante). Al volver de un
+## combate no (el mapa sigue como estaba), como en pokeemerald.
+func _run_arrival_map_scripts() -> void:
+	if Engine.is_editor_hint():
+		return
+	var from_battle := NovaScript.returning_from_battle
+	NovaScript.returning_from_battle = false
+	if from_battle:
+		return
+	NovaScript.clear_temp()
+	NovaScript.set_map_weather(self, -1)
+	var p := script_program()
+	if p == null:
+		return
+	var label := _map_scripts_label(p)
+	for entry in p.map_scripts(label):
+		if entry[0] == "MAP_SCRIPT_ON_TRANSITION" or entry[0] == "MAP_SCRIPT_ON_LOAD":
+			PksScriptContext.run_immediate(self, p, entry[1])
+
+
+## MAP_SCRIPT_ON_FRAME_TABLE: si la var de una fila vale lo suyo, corre su script (que debe
+## cambiar la var para no repetirse). Solo con el jugador libre y sin otro script.
+func _check_frame_scripts() -> void:
+	if script_file.is_empty() or player == null:
+		return
+	var p := script_program()
+	if p == null:
+		return
+	var label := _map_scripts_label(p)
+	for entry in p.map_scripts(label):
+		if entry[0] != "MAP_SCRIPT_ON_FRAME_TABLE":
+			continue
+		for row in p.map_script_table(entry[1]):
+			if NovaScript.get_var(row[0]) == NovaScript.value(row[1]):
+				player_controls_locked = true
+				add_task(PksScriptContext.new(self, p, row[2]))
+				return
+
+
+## El script del NPC: su etiqueta en script_file, o "res://otro.pks:Etiqueta". Devuelve false si
+## no se pudo (y se hace lo de siempre: su message).
+func _run_object_script(obj: ObjectEvent) -> bool:
+	var path := script_file
+	var label := obj.script_label
+	if label.contains(".pks:"):
+		path = label.get_slice(".pks:", 0) + ".pks"
+		label = label.get_slice(".pks:", 1)
+	if path.is_empty():
+		push_error("RpgMap: %s tiene script_label pero el mapa no tiene script_file" % obj.name)
+		return false
+	NovaScript.set_var("VAR_LAST_TALKED", obj.local_id)
+	NovaScript.set_var("VAR_FACING", player.facing_direction if player != null else 0)
+	return NovaScript.run(self, path, label, obj) != null
+
+
+## Pide un combate para un script. false si nadie atiende battle_requested.
+func request_battle(info: Dictionary) -> bool:
+	if battle_requested.get_connections().is_empty():
+		push_warning("RpgMap: un script pide un combate, pero nadie atiende battle_requested")
+		return false
+	player_controls_locked = true
+	for o in objects:
+		if o != player:
+			o.freeze()
+	if player != null:
+		player.player_freeze()
+	battle_requested.emit(info)
+	return true
+
+
+## Quita un objeto del mapa (removeobject).
+func remove_object(o: ObjectEvent) -> void:
+	objects.erase(o)
+	if is_instance_valid(o):
+		o.queue_free()

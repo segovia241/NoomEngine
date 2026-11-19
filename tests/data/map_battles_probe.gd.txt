@@ -43,7 +43,7 @@ func _ready() -> void:
 	var trainer: ObjectEvent = map.get_node("Objects/Entrenador")
 	check(mon.graphics != null and mon.graphics.texture != null and mon.graphics.texture.resource_path.contains("lucario"),
 		"el Pokémon del mapa lleva el gráfico de Lucario")
-	check(trainer.message.contains("hay que luchar"), "el entrenador dice su frase")
+	check(trainer.script_label == "MapTest_EventScript_JovenTeo", "el entrenador tiene su script .pks")
 	await _trainer(map, trainer)
 	map = get_tree().current_scene as RpgMap
 	if map != null:
@@ -142,9 +142,8 @@ func _trainer(map: RpgMap, trainer: ObjectEvent) -> void:
 	if map == null:
 		return
 	check(PlayerData.current.money == money + 112, "cobra el premio")
-	check(bool(PlayerData.current.flags.get("trainer_defeated:map_test:Entrenador", false)), "queda vencido en la partida")
+	check(NovaScript.trainer_defeated("TRAINER_JOVEN_TEO"), "queda vencido en la partida")
 	trainer = map.get_node("Objects/Entrenador")
-	check(trainer.message.contains("entrenar más"), "y ya solo dice su frase de después")
 	await _talk(map, trainer)
 	for i in 6:
 		if map.message_box.is_open():
@@ -158,6 +157,14 @@ func _wild(map: RpgMap) -> void:
 	print("  -- Pokémon del mapa")
 	var mon: ObjectEvent = map.get_node("Objects/PokemonSalvaje")
 	await _talk(map, mon)
+	# Su grito y «¡Gruaah!» (script .pks): pasar el mensaje.
+	for i in 40:
+		if get_tree().current_scene != map:
+			break
+		if map.message_box.is_open():
+			await tap("nova_a")
+		else:
+			await frames(5)
 	var battle := await _wait_battle()
 	check(battle != null, "combate salvaje al hablarle")
 	if battle == null:

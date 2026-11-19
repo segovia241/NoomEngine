@@ -1,0 +1,42 @@
+{
+  "script": {
+    "prefix": "script",
+    "body": ["script ${1:Mapa_EventScript_Nombre} {", "\tlock", "\tfaceplayer", "\t$0", "\trelease", "\tend", "}"],
+    "description": "Script de un NPC (lock, faceplayer ... release, end)"
+  },
+  "msgbox": {
+    "prefix": "msgbox",
+    "body": ["msgbox(\"${1:Texto}\")$0"],
+    "description": "Mensaje (MSGBOX_DEFAULT)"
+  },
+  "msgbox yes/no": {
+    "prefix": "msgboxyesno",
+    "body": ["msgbox(\"${1:¿Pregunta?}\", MSGBOX_YESNO)", "if (var(VAR_RESULT) == YES) {", "\t$0", "} else {", "\t", "}"],
+    "description": "Pregunta Sí/No"
+  },
+  "if flag": {
+    "prefix": "ifflag",
+    "body": ["if (flag(${1:FLAG_X})) {", "\t$0", "} else {", "\t", "}"],
+    "description": "if (flag(...))"
+  },
+  "trainerbattle": {
+    "prefix": "trainerbattle",
+    "body": ["trainerbattle_single(${1:TRAINER_X}, \"${2:¡Luchemos!}\", \"${3:¡He perdido!}\")", "msgbox(\"${4:Texto tras vencerle}\")$0"],
+    "description": "Combate de entrenador (data/trainers/<id>.tres)"
+  },
+  "wildbattle": {
+    "prefix": "wildbattle",
+    "body": ["setwildbattle(${1:SPECIES_X}, ${2:5})", "dowildbattle", "if (var(VAR_RESULT) == B_OUTCOME_WON || var(VAR_RESULT) == B_OUTCOME_CAUGHT) {", "\t$0", "}"],
+    "description": "Combate salvaje; VAR_RESULT = B_OUTCOME_*"
+  },
+  "givemon": {
+    "prefix": "givemon",
+    "body": ["givemon(${1:SPECIES_X}, ${2:5})", "if (var(VAR_RESULT) == 2) {", "\tmsgbox(\"No te cabe ningún Pokémon más...\")", "} else {", "\tsetflag(${3:FLAG_RECIBIO_X})", "\t$0", "}"],
+    "description": "Pokémon de regalo (VAR_RESULT 0 equipo, 1 PC, 2 no cabe)"
+  },
+  "mapscripts": {
+    "prefix": "mapscripts",
+    "body": ["mapscripts ${1:Mapa}_MapScripts {", "\tMAP_SCRIPT_ON_TRANSITION {", "\t\t$0", "\t}", "}"],
+    "description": "Scripts del mapa al llegar"
+  }
+}

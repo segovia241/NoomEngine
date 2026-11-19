@@ -28,6 +28,7 @@ offset = 24
 
 [node name="MapTest" type="Node2D" unique_id=258781241]
 script = ExtResource("1_8ja7w")
+script_file = "res://scripts/maps/map_test.pks"
 map_size = Vector2i(79, 45)
 layer_priorities = PackedInt32Array(3, 2, 2, 1)
 start_menu_items = PackedStringArray()
@@ -166,19 +167,40 @@ position = Vector2(592, 352)
 script = ExtResource("10_kunct")
 graphics = ExtResource("12_hxoo6")
 movement_type = 9
-message = "¡Eh, tú! ¡Si nuestras miradas se cruzan, hay que luchar!"
-metadata/trainer_name = "Joven Teo"
-metadata/trainer_team = "Patrat\nLevel: 6\n- Tackle\n- Leer\n- Bite\n\nPurrloin\nLevel: 7\n- Scratch\n- Growl\n- Assist\n- Sand Attack"
-metadata/trainer_prize = 112
-metadata/trainer_lose = "¡Vaya! ¡Qué fuerte eres!"
-metadata/trainer_after = "Perdí... Tengo que entrenar más con mis Pokémon."
+local_id = 1
+script_label = "MapTest_EventScript_JovenTeo"
 
 [node name="PokemonSalvaje" type="Node2D" parent="Objects" unique_id=880413577]
 position = Vector2(640, 336)
 script = ExtResource("10_kunct")
 movement_type = 9
-metadata/wild_species = "lucario"
-metadata/wild_level = 10
+local_id = 2
+script_label = "MapTest_EventScript_Lucario"
+event_flag = "FLAG_HIDE_MAPTEST_LUCARIO"
+metadata/overworld_species = "lucario"
+
+[node name="Profesora" type="Node2D" parent="Objects" unique_id=1203476611]
+position = Vector2(480, 336)
+script = ExtResource("10_kunct")
+graphics = ExtResource("11_tgyvi")
+local_id = 3
+script_label = "MapTest_EventScript_Profesora"
+
+[node name="Meteorologa" type="Node2D" parent="Objects" unique_id=1488201377]
+position = Vector2(448, 320)
+script = ExtResource("10_kunct")
+graphics = ExtResource("12_hxoo6")
+movement_type = 8
+local_id = 4
+script_label = "MapTest_EventScript_Meteorologa"
+
+[node name="Contador" type="Node2D" parent="Objects" unique_id=572920114]
+position = Vector2(448, 352)
+script = ExtResource("10_kunct")
+graphics = ExtResource("11_tgyvi")
+movement_type = 8
+local_id = 5
+script_label = "MapTest_EventScript_Contador"
 
 [node name="Warps" type="Node2D" parent="." unique_id=1904905856]
 

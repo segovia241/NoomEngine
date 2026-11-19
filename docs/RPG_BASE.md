@@ -13,15 +13,16 @@ con sus gráficos.
   o usar Surf frente al agua, **Select** (Shift) para subir o bajar de la bici y **Start**
   (Enter) para abrir el menú. El NPC «Bicicletero»
   cambia entre la bici de carreras y la acrobática.
-- **NPC de combate** (metadatos del `ObjectEvent` en la escena; se cambian en el inspector, en
-  *Metadata*):
-  - **Joven Teo** (`trainer_name`, `trainer_team` con texto de equipo de Showdown,
-    `trainer_prize`, `trainer_lose`, `trainer_after`): al hablarle dice su `message`. Su música
-    (`SEQ_BGM_VS_TRAINER`, `data/music/battle_trainer.tres`) empieza de golpe y lucha, con la
-    transición de entrenador del terreno. Si le ganas, queda marcado en la partida
-    (`PlayerData.flags["trainer_defeated:map_test:Entrenador"]`) y ya solo dice `trainer_after`.
-  - **Lucario** (`wild_species`, `wild_level`): su gráfico de mapa sale de la especie. Al hablarle
-    grita y empieza un combate salvaje contra él, como los Pokémon fijos de B2W2.
+- **NPC con scripts `.pks`** (`scripts/maps/map_test.pks`, ver `docs/SCRIPTING.md`): los de
+  combate, la Profesora (regalo de Pokémon), la Meteoróloga (clima) y el Contador (vars). Los de
+  combate:
+  - **Joven Teo** (`trainerbattle_single(TRAINER_JOVEN_TEO, ...)`, `data/trainers/joven_teo.tres`):
+    al hablarle dice su frase. Su música (`SEQ_BGM_VS_TRAINER`, `data/music/battle_trainer.tres`)
+    empieza de golpe y lucha, con la transición de entrenador del terreno. Si le ganas, queda
+    vencido en la partida (`defeated(TRAINER_JOVEN_TEO)`) y ya solo dice su frase de después.
+  - **Lucario** (`setwildbattle` + `dowildbattle`; su gráfico de mapa sale del metadato
+    `overworld_species`): grita y empieza un combate salvaje. Si lo vences o lo capturas, se va
+    (`removeobject` y su `event_flag`).
   - Contra salvajes se pueden lanzar Poké Balls desde la mochila; contra entrenadores, no.
 
 ## Menú de Start y simulación de batalla

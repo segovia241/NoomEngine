@@ -1689,6 +1689,7 @@ func _flee() -> void:
 	events.clear()
 	_play(sound_flee)
 	winner = "-"
+	NovaScript.battle_outcome = NovaScript.OUTCOME_RAN
 	mode = Mode.END
 	await _show("¡Escapaste sin problemas!")
 	_leave()
@@ -1711,6 +1712,13 @@ func _finish_battle() -> void:
 	var pd := PlayerData.current
 	var player: String = pd.player_name if pd != null else "Jugador"
 	var wild := encounter == Encounter.WILD
+	# Para los scripts .pks que pidieron el combate (VAR_RESULT = B_OUTCOME_*).
+	if winner == "Tú":
+		NovaScript.battle_outcome = NovaScript.OUTCOME_WON
+	elif winner == "Rival":
+		NovaScript.battle_outcome = NovaScript.OUTCOME_LOST
+	elif NovaScript.battle_outcome == 0:
+		NovaScript.battle_outcome = NovaScript.OUTCOME_DREW
 	if winner == "Tú":
 		battle_won.emit()
 		if not wild:
@@ -1796,5 +1804,7 @@ func _leave() -> void:
 	view.stop_music()
 	GameState.battle_stage_id = ""
 	RpgMapTravel.next_arrival_fade = return_fade_time
+	# El mapa no repite sus scripts de llegada y retoma el script que pidió el combate.
+	NovaScript.returning_from_battle = true
 	var back := GameState.back_scene()
 	get_tree().change_scene_to_file(back if not back.is_empty() else fallback_scene)

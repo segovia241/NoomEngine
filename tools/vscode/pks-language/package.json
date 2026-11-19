@@ -1,0 +1,24 @@
+{
+  "name": "pks-language",
+  "displayName": "Nova Script (.pks)",
+  "description": "Coloreado y fragmentos para los scripts .pks de Nova (lenguaje de Poryscript para NoomEngine).",
+  "version": "0.1.0",
+  "publisher": "nova",
+  "license": "MIT",
+  "engines": { "vscode": "^1.60.0" },
+  "categories": ["Programming Languages", "Snippets"],
+  "contributes": {
+    "languages": [{
+      "id": "pks",
+      "aliases": ["Nova Script", "pks"],
+      "extensions": [".pks"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "pks",
+      "scopeName": "source.pks",
+      "path": "./syntaxes/pks.tmLanguage.json"
+    }],
+    "snippets": [{ "language": "pks", "path": "./snippets/pks.json" }]
+  }
+}

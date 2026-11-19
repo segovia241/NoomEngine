@@ -82,6 +82,15 @@ const STEP_PIXELS: Array = [
 @export var trainer_range: int = 0
 ## Texto que dice al hablarle con A (msgbox). Vacío = solo emite RpgMap.object_interacted.
 @export_multiline var message: String = ""
+## Número del objeto en el mapa (local id de pokeemerald): applymovement(2, ...), removeobject(2).
+## 0 = sin número (en los scripts se le puede nombrar por el nombre de su nodo).
+@export var local_id: int = 0
+## Script .pks al hablarle con A: una etiqueta del script_file del mapa, o "res://x.pks:Etiqueta".
+## Si tiene, manda sobre `message` (docs/SCRIPTING.md).
+@export var script_label: String = ""
+## Si este flag está puesto, el objeto no sale en el mapa (FLAG_HIDE_* de pokeemerald). removeobject
+## lo pone.
+@export var event_flag: String = ""
 
 # --- Estado (struct ObjectEvent)
 var map: RpgMap

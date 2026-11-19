@@ -1,0 +1,433 @@
+class_name NovaScript
+extends RefCounted
+## Scripts .pks del juego (el lenguaje de Poryscript): lo que el juego y el resto de Nova usan.
+## Guía completa: docs/SCRIPTING.md.
+##
+##   NovaScript.load_program("res://scripts/maps/map_test.pks")  # compila (con caché)
+##   NovaScript.run(map, "res://scripts/maps/map_test.pks", "MapTest_EventScript_Joven", npc)
+##
+## Flags y vars (como en pokeemerald; se guardan con la partida, en PlayerData.flags):
+##   NovaScript.set_flag("FLAG_RECIBIO_LUCARIO", true)    NovaScript.get_flag("FLAG_...")
+##   NovaScript.set_var("VAR_HISTORIA", 3)                 NovaScript.get_var("VAR_HISTORIA")
+##   FLAG_TEMP_* y VAR_TEMP_* se borran al cambiar de mapa; VAR_RESULT, VAR_0x8000-0x800F y
+##   STR_VAR_1-3 viven solo en memoria. Los entrenadores vencidos: defeated(TRAINER_X).
+##
+## Ampliar el lenguaje sin tocar el addon (ver docs/SCRIPTING.md, «Añadir comandos»):
+##   NovaScript.register_command("curar_equipo", func(ctx, args): ...)   # comando nuevo
+##   NovaScript.register_special("HealPlayerParty", func(ctx): ...)      # special(Nombre)
+##   NovaScript.register_placeholder("RIVAL", func(): return "Matís")    # {RIVAL} en los textos
+##   NovaScript.register_constant("MI_CONSTANTE", 7)
+
+const CONSTANTS := "res://addons/nova_script/config/constants.json"
+const MOVEMENTS := "res://addons/nova_script/config/movements.json"
+const TRAINERS_DIR := "res://data/trainers"
+## Prefijo de las claves en PlayerData.flags.
+const FLAG_KEY := "flag:"
+const VAR_KEY := "var:"
+const TRAINER_KEY := "trainer:"
+
+## Resultados de combate (gBattleOutcome / B_OUTCOME_* de pokeemerald).
+const OUTCOME_WON := 1
+const OUTCOME_LOST := 2
+const OUTCOME_DREW := 3
+const OUTCOME_RAN := 4
+const OUTCOME_CAUGHT := 7
+
+## Comandos: nombre -> Callable(ctx: PksScriptContext, args: Array) -> Variant (ver PksCommands).
+static var commands: Dictionary = {}
+## special(Nombre) / specialvar(VAR, Nombre): nombre -> Callable(ctx) -> Variant (lo que devuelve
+## va a la var de specialvar).
+static var specials: Dictionary = {}
+## {NOMBRE} en los textos: nombre -> Callable() -> String.
+static var placeholders: Dictionary = {}
+static var _constants: Dictionary = {}
+static var _movements: Dictionary = {}
+static var _programs: Dictionary = {}
+static var _temp_flags: Dictionary = {}
+static var _temp_vars: Dictionary = {}
+static var _special_vars: Dictionary = {}
+static var _loaded := false
+
+## Script esperando a que acabe un combate: {path, pc, stack, map, object, kind, info,
+## comparison}. RpgMap lo retoma al volver (resume_pending). Lo pone PksScriptContext.
+static var pending: Dictionary = {}
+## Resultado del último combate (OUTCOME_*): lo pone la escena de combate al terminar.
+static var battle_outcome := 0
+## La escena de combate lo pone al volver al mapa: así el mapa no repite sus scripts de llegada.
+static var returning_from_battle := false
+## Clima puesto por setweather en cada mapa: ruta de la escena -> RpgWeather.Kind.
+static var _map_weather: Dictionary = {}
+
+
+static func _ensure() -> void:
+	if _loaded:
+		return
+	_loaded = true
+	_constants = _read_json(CONSTANTS)
+	_movements = _read_json(MOVEMENTS)
+	PksCommands.register_all()
+
+
+static func _read_json(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return d if d is Dictionary else {}
+
+
+# ---------------------------------------------------------------------------
+# Programas
+# ---------------------------------------------------------------------------
+
+## Compila (una vez) y devuelve el programa de un .pks. Si hay error, el programa lo lleva en
+## `error` (y se avisa con push_error).
+static func load_program(path: String, reload := false) -> PksProgram:
+	_ensure()
+	if not reload and _programs.has(path):
+		return _programs[path]
+	var p: PksProgram
+	if not FileAccess.file_exists(path):
+		p = PksProgram.new()
+		p.path = path
+		p.error = "%s: no existe el archivo" % path
+	else:
+		p = PksProgram.from_source(FileAccess.get_file_as_string(path), path)
+	if not p.error.is_empty():
+		push_error("NovaScript: " + p.error)
+	_programs[path] = p
+	return p
+
+
+## Olvida los programas compilados (para recargar los .pks cambiados).
+static func clear_cache() -> void:
+	_programs.clear()
+
+
+## Ejecuta `label` de `path` en `map` como una tarea del mapa (ScriptContext). `object`: con
+## quién se habla (lock/faceplayer). Devuelve el contexto (o null si no se pudo).
+static func run(map: RpgMap, path: String, label: String, object: ObjectEvent = null) -> PksScriptContext:
+	var p := load_program(path)
+	if not p.error.is_empty() or not p.has_label(label):
+		if p.error.is_empty():
+			push_error("NovaScript: no hay etiqueta «%s» en %s" % [label, path])
+		return null
+	var ctx := PksScriptContext.new(map, p, label, object)
+	map.add_task(ctx)
+	return ctx
+
+
+## Retoma el script que esperaba un combate (lo llama RpgMap al llegar).
+static func resume_pending(map: RpgMap) -> PksScriptContext:
+	if pending.is_empty() or map == null:
+		return null
+	if String(pending.get("map", "")) != map.scene_file_path:
+		return null
+	var state := pending
+	pending = {}
+	var p := load_program(String(state["path"]))
+	if not p.error.is_empty():
+		return null
+	var obj: ObjectEvent = find_object(map, String(state.get("object", "")))
+	var ctx := PksScriptContext.new(map, p, "", obj)
+	ctx.restore(state, battle_outcome)
+	map.add_task(ctx)
+	return ctx
+
+
+## Un objeto del mapa por su nombre de nodo, su local_id o OBJ_EVENT_ID_PLAYER.
+static func find_object(map: RpgMap, id: Variant) -> ObjectEvent:
+	if map == null:
+		return null
+	if id is String and String(id).is_empty():
+		return null
+	if id is int or (id is String and String(id).is_valid_int()):
+		var n := int(id)
+		if n == int(constant("OBJ_EVENT_ID_PLAYER", 255)):
+			return map.player
+		for o in map.objects:
+			if o.local_id == n and o != map.player:
+				return o
+		return null
+	for o in map.objects:
+		if String(o.name) == String(id):
+			return o
+	return null
+
+
+# ---------------------------------------------------------------------------
+# Constantes y valores
+# ---------------------------------------------------------------------------
+
+static func register_command(name: String, handler: Callable) -> void:
+	_ensure()
+	commands[name] = handler
+
+
+static func register_special(name: String, handler: Callable) -> void:
+	_ensure()
+	specials[name] = handler
+
+
+static func register_placeholder(name: String, handler: Callable) -> void:
+	_ensure()
+	placeholders[name] = handler
+
+
+static func register_constant(name: String, value: Variant) -> void:
+	_ensure()
+	_constants[name] = value
+
+
+static func constant(name: String, default_value: Variant = null) -> Variant:
+	_ensure()
+	return _constants.get(name, default_value)
+
+
+## Acción de movimiento (MOVEMENT_ACTION_*) de un comando de movimiento («walk_left»), o -1.
+static func movement_action(name: String) -> int:
+	_ensure()
+	var c: String = _movements.get(name, "")
+	if c.is_empty():
+		return -1
+	var m: Dictionary = (RpgConst as Script).get_script_constant_map()
+	return int(m.get(c, -1))
+
+
+## Id de especie de Showdown de SPECIES_X («SPECIES_MR_MIME» -> «mrmime»), o el texto tal cual.
+static func species_id(value: String) -> String:
+	return _prefixed_id(value, "SPECIES_")
+
+
+## Id de GameItem de ITEM_X («ITEM_POKE_BALL» -> «pokeball»).
+static func item_id(value: String) -> String:
+	return _prefixed_id(value, "ITEM_")
+
+
+static func move_id(value: String) -> String:
+	return _prefixed_id(value, "MOVE_")
+
+
+static func _prefixed_id(value: String, prefix: String) -> String:
+	var v := PksProgram.unquote(value)
+	if v.begins_with(prefix):
+		v = v.substr(prefix.length())
+	return v.to_lower().replace("_", "")
+
+
+## Valor numérico de un argumento: número (decimal o 0x), constante, var (VAR_X o 0x4000...)
+## o expresión simple (A + B, (A | B), A << 2...).
+static func value(arg: String) -> int:
+	_ensure()
+	var s := arg.strip_edges()
+	if s.is_empty():
+		return 0
+	if is_var_name(s):
+		return get_var(s)
+	return _eval(s)
+
+
+## Como value(), pero sin leer vars (compare_var_to_value, setvar: el número tal cual).
+static func raw_value(arg: String) -> int:
+	_ensure()
+	return _eval(arg.strip_edges())
+
+
+static func _eval(s: String) -> int:
+	if s.is_valid_int():
+		return int(s)
+	if s.begins_with("0x") or s.begins_with("0X"):
+		return s.substr(2).hex_to_int()
+	if s.begins_with("-0x"):
+		return -s.substr(3).hex_to_int()
+	if _constants.has(s):
+		return int(_constants[s])
+	if s == "TRUE" or s == "true":
+		return 1
+	if s == "FALSE" or s == "false":
+		return 0
+	if s.begins_with("WEATHER_"):
+		return weather_kind(s)
+	if s.is_valid_identifier():
+		push_warning("NovaScript: constante desconocida «%s» (vale 0; NovaScript.register_constant)" % s)
+		return 0
+	# Expresión: se traduce a una de Godot con los valores ya puestos.
+	var re := RegEx.new()
+	re.compile("[A-Za-z_][A-Za-z0-9_]*|0[xX][0-9a-fA-F]+|\\d+|<<|>>|[-+*/%&|^~()]")
+	var expr := ""
+	for m in re.search_all(s):
+		var t := m.get_string()
+		if t.is_valid_int() or t.begins_with("0x") or t.begins_with("0X"):
+			expr += str(_eval(t))
+		elif t.is_valid_identifier():
+			expr += str(value(t))
+		else:
+			expr += t
+		expr += " "
+	var e := Expression.new()
+	if e.parse(expr) != OK:
+		push_warning("NovaScript: no entiendo el valor «%s»" % s)
+		return 0
+	var r: Variant = e.execute()
+	return int(r) if r != null else 0
+
+
+## Clima de WEATHER_X (los de pokeemerald y los de Nova: WEATHER_RAIN, WEATHER_GUSTY_RAIN...).
+static func weather_kind(name: String) -> int:
+	var aliases := {"NONE": "CLEAR", "SUNNY_CLOUDS": "CLEAR", "RAIN_THUNDERSTORM": "THUNDERSTORM",
+		"DOWNPOUR": "THUNDERSTORM", "DROUGHT": "SUNNY", "FOG_HORIZONTAL": "FOG", "FOG_DIAGONAL": "FOG",
+		"SNOW": "SNOW", "SANDSTORM": "SANDSTORM", "SHADE": "CLEAR", "VOLCANIC_ASH": "CLEAR", "UNDERWATER": "CLEAR"}
+	var k := name.trim_prefix("WEATHER_")
+	if k == "SUNNY":
+		k = "CLEAR"   # pokeemerald: WEATHER_SUNNY es el cielo normal; el sol intenso es DROUGHT
+	k = aliases.get(k, k)
+	return int(RpgWeather.Kind.get(k, RpgWeather.Kind.CLEAR))
+
+
+# ---------------------------------------------------------------------------
+# Flags y vars
+# ---------------------------------------------------------------------------
+
+static func is_var_name(s: String) -> bool:
+	if s.begins_with("VAR_"):
+		return true
+	if s.begins_with("0x") or s.begins_with("0X"):
+		var n := s.substr(2).hex_to_int()
+		return (n >= 0x4000 and n <= 0x40FF) or (n >= 0x8000 and n <= 0x8015)
+	return false
+
+
+static func _var_key(name: String) -> String:
+	if name.begins_with("0x") or name.begins_with("0X"):
+		var n := name.substr(2).hex_to_int()
+		if n == 0x800D:
+			return "VAR_RESULT"   # en pokeemerald VAR_RESULT es la var 0x800D
+		return "VAR_0x%04X" % n
+	return name
+
+
+static func _is_special_var(key: String) -> bool:
+	return key == "VAR_RESULT" or key.begins_with("VAR_0x80") or key.begins_with("VAR_SPECIAL") \
+		or key == "VAR_FACING" or key == "VAR_LAST_TALKED"
+
+
+static func get_var(name: String) -> int:
+	var key := _var_key(name)
+	if key.begins_with("VAR_TEMP_"):
+		return int(_temp_vars.get(key, 0))
+	if _is_special_var(key):
+		return int(_special_vars.get(key, 0))
+	var pd := PlayerData.current
+	return int(pd.flags.get(VAR_KEY + key, 0)) if pd != null else 0
+
+
+static func set_var(name: String, v: int) -> void:
+	var key := _var_key(name)
+	v &= 0xFFFF   # u16, como en pokeemerald
+	if key.begins_with("VAR_TEMP_"):
+		_temp_vars[key] = v
+	elif _is_special_var(key):
+		_special_vars[key] = v
+	elif PlayerData.current != null:
+		PlayerData.current.flags[VAR_KEY + key] = v
+
+
+static func get_flag(name: String) -> bool:
+	if name.begins_with("FLAG_TEMP_"):
+		return bool(_temp_flags.get(name, false))
+	var pd := PlayerData.current
+	return bool(pd.flags.get(FLAG_KEY + name, false)) if pd != null else false
+
+
+static func set_flag(name: String, on: bool) -> void:
+	if name.begins_with("FLAG_TEMP_"):
+		_temp_flags[name] = on
+		return
+	if PlayerData.current == null:
+		return
+	if on:
+		PlayerData.current.flags[FLAG_KEY + name] = true
+	else:
+		PlayerData.current.flags.erase(FLAG_KEY + name)
+
+
+## Al cambiar de mapa: los FLAG_TEMP_* y VAR_TEMP_* vuelven a 0 (ClearTempFieldEventData).
+static func clear_temp() -> void:
+	_temp_flags.clear()
+	_temp_vars.clear()
+
+
+static func trainer_defeated(trainer: String) -> bool:
+	var pd := PlayerData.current
+	return pd != null and bool(pd.flags.get(TRAINER_KEY + trainer, false))
+
+
+static func set_trainer_defeated(trainer: String, on: bool) -> void:
+	if PlayerData.current == null:
+		return
+	if on:
+		PlayerData.current.flags[TRAINER_KEY + trainer] = true
+	else:
+		PlayerData.current.flags.erase(TRAINER_KEY + trainer)
+
+
+## Datos del entrenador de TRAINER_X: res://data/trainers/<x>.tres («TRAINER_JOVEN_TEO» -> joven_teo).
+static func trainer_data(trainer: String) -> TrainerData:
+	var id := trainer.trim_prefix("TRAINER_").to_lower()
+	var path := TRAINERS_DIR.path_join(id + ".tres")
+	return load(path) as TrainerData if ResourceLoader.exists(path) else null
+
+
+## Clima de script de un mapa (-1 = el del mapa).
+static func map_weather(map: RpgMap) -> int:
+	return int(_map_weather.get(map.scene_file_path, -1)) if map != null else -1
+
+
+static func set_map_weather(map: RpgMap, kind: int) -> void:
+	if map == null:
+		return
+	if kind < 0:
+		_map_weather.erase(map.scene_file_path)
+	else:
+		_map_weather[map.scene_file_path] = kind
+
+
+# ---------------------------------------------------------------------------
+# Textos
+# ---------------------------------------------------------------------------
+
+## Texto de pokeemerald -> texto de Nova: \n y \l, salto; \p, página nueva (párrafo en blanco);
+## {PLAYER}, {STR_VAR_1}... y los registrados con register_placeholder.
+static func format_text(text: String) -> String:
+	_ensure()
+	text = text.replace("\\p", "\n\n").replace("\\n", "\n").replace("\\l", "\n")
+	if not text.contains("{"):
+		return text
+	var re := RegEx.new()
+	re.compile("\\{([A-Z0-9_]+)\\}")
+	var out := ""
+	var last := 0
+	for m in re.search_all(text):
+		out += text.substr(last, m.get_start() - last)
+		out += _placeholder(m.get_string(1), m.get_string())
+		last = m.get_end()
+	return out + text.substr(last)
+
+
+static func _placeholder(name: String, original: String) -> String:
+	if placeholders.has(name):
+		return str((placeholders[name] as Callable).call())
+	match name:
+		"PLAYER":
+			return PlayerData.current.player_name if PlayerData.current != null else "Jugador"
+		"STR_VAR_1", "STR_VAR_2", "STR_VAR_3":
+			return String(_special_vars.get(name, ""))
+		"PKMN":
+			return "POKéMON"
+	if name.begins_with("PAUSE") or name.begins_with("COLOR") or name.begins_with("SHADOW") \
+			or name.begins_with("FONT") or name.begins_with("PLAY_") or name == "RESET_FONT":
+		return ""   # códigos de control del GBA que la caja de Nova no usa
+	return original
+
+
+static func set_string_var(name: String, text: String) -> void:
+	_special_vars[name] = text

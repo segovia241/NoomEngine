@@ -3,6 +3,9 @@ extends CanvasLayer
 ## Caja de mensajes del RPG base (msgbox de los scripts): muestra el texto abajo de la
 ## pantalla, letra a letra, y se cierra con A o B. Un párrafo en blanco ("\n\n") separa páginas.
 ## La velocidad es la de Opciones (GameSettings: 1, 2 o 4 letras por fotograma).
+##
+## Con `hold` (show_message(texto, true), el «message» de los scripts) la última página no se
+## cierra con A: se queda escrita (is_printed) hasta close(), para preguntar Sí/No debajo.
 
 signal closed
 
@@ -12,6 +15,7 @@ var _pages: PackedStringArray = []
 var _page: int = 0
 var _shown: int = 0
 var _open: bool = false
+var _hold := false
 
 
 func _ready() -> void:
@@ -45,7 +49,8 @@ func is_open() -> bool:
 	return _open
 
 
-func show_message(text: String) -> void:
+func show_message(text: String, hold := false) -> void:
+	_hold = hold
 	_pages = text.split("\n\n")
 	_page = 0
 	_shown = 0
@@ -65,6 +70,8 @@ func update(new_keys: int) -> void:
 			_shown = page.length()
 		_label.text = page.substr(0, _shown)
 		return
+	if _hold and _page >= _pages.size() - 1:
+		return   # última página escrita: espera a close()
 	if new_keys & (RpgInput.A | RpgInput.B):
 		_page += 1
 		if _page >= _pages.size():
@@ -74,3 +81,23 @@ func update(new_keys: int) -> void:
 		else:
 			_shown = 0
 			_label.text = ""
+
+
+## ¿Mensaje retenido (hold)?
+func is_holding() -> bool:
+	return _open and _hold
+
+
+## ¿Ya se ha escrito entero (la última página)? (waitmessage)
+func is_printed() -> bool:
+	return _open and _page >= _pages.size() - 1 and _shown >= _pages[_page].length()
+
+
+## Cierra el mensaje (closemessage, o al soltar un script).
+func close() -> void:
+	if not _open:
+		return
+	_open = false
+	_hold = false
+	_panel.visible = false
+	closed.emit()

@@ -5,6 +5,9 @@ gráficos, mapas), lee `docs/guia_claude/README.md`: explica de dónde sale cada
 (`../pokebw2`, `../pokeemerald`, `../LA BASE DE SKY`, `../PokemonGodotPersonal-main`), qué scripts
 de `tools/` lo extraen y el orden para regenerar y probar.
 
+Scripts de eventos (`.pks`, el lenguaje de Poryscript; `addons/nova_script`): uso en
+`docs/SCRIPTING.md` y `docs/SCRIPTING_REFERENCIA.md`, proceso y cómo ampliarlo en `docs/guia_claude/05_scripting.md`.
+
 Reglas básicas:
 - Lo de `_templates/project_base/` es generado por `tools/`: cambia el script, no el resultado.
 - Tras tocar `addons/` o `_templates/project_base/`, regenera la plantilla:

@@ -1,0 +1,580 @@
+# Referencia de los scripts .pks
+
+Todo lo que traen los scripts y cómo funciona por dentro:
+- cómo se reconocen los flags, las vars, los objetos, las especies, los entrenadores y los climas;
+- qué hace cada comando, con sus argumentos y su resultado;
+- cómo se ejecuta un script;
+- la API de GDScript.
+
+La introducción está en [`SCRIPTING.md`](SCRIPTING.md), y el proceso para ampliar el sistema en
+[`guia_claude/05_scripting.md`](guia_claude/05_scripting.md).
+
+**Índice:**
+1. [De .pks a lo que pasa en el juego](#1-de-pks-a-lo-que-pasa-en-el-juego)
+2. [Cómo se leen los argumentos](#2-cómo-se-leen-los-argumentos)
+3. [Flags](#3-flags)
+4. [Vars](#4-vars)
+5. [Textos: marcadores y STR_VAR](#5-textos-marcadores-y-str_var)
+6. [Especies, objetos, movimientos de combate y entrenadores](#6-especies-objetos-movimientos-de-combate-y-entrenadores)
+7. [Clima](#7-clima)
+8. [Objetos del mapa (NPC)](#8-objetos-del-mapa-npc)
+9. [Comandos](#9-comandos)
+10. [Movimientos (applymovement / moves)](#10-movimientos-applymovement--moves)
+11. [Cómo se ejecuta un script](#11-cómo-se-ejecuta-un-script)
+12. [API de GDScript](#12-api-de-gdscript)
+
+---
+
+## 1. De .pks a lo que pasa en el juego
+
+```
+mapa.pks --PksCompiler--> ensamblador de pokeemerald (.inc) --PksProgram--> instrucciones --PksScriptContext--> comandos
+```
+
+1. **`PksCompiler`** (port de Poryscript) convierte el lenguaje con `if`/`while`/`switch` en
+   instrucciones planas de pokeemerald. Ejemplo:
+
+   ```
+   if (flag(FLAG_X)) { msgbox("Hola") }
+   ```
+
+   queda así:
+
+   ```
+   goto_if_set FLAG_X, Script_2
+   ...
+   Script_2:
+   	msgbox Script_Text_0
+   ```
+
+   Los textos van aparte, con su etiqueta: `Script_Text_0: .string "Hola$"`.
+2. **`PksProgram`** lee ese ensamblador: cada línea es una instrucción `{op, args, line}` y cada
+   `Etiqueta:` apunta a la instrucción que la sigue.
+3. **`PksScriptContext`** (la VM) ejecuta desde una etiqueta. En cada instrucción busca el comando
+   por su nombre en `NovaScript.commands` y le pasa los argumentos **como texto**
+   (`["FLAG_X", "Script_2"]`). **Cada comando decide cómo leerlos** (sección 2).
+
+**Nada se declara.** Los flags, las vars, las especies y los objetos se nombran en el script y se
+interpretan al ejecutarse. Un nombre mal escrito no es un error de compilación: es un flag nuevo,
+o una constante desconocida (que vale 0 y da un aviso en la salida de Godot).
+
+**Para ver lo que genera el compilador:**
+
+```gdscript
+print(PksCompiler.compile(FileAccess.get_file_as_string("res://scripts/maps/map_test.pks"))["output"])
+```
+
+## 2. Cómo se leen los argumentos
+
+Cada comando lee sus argumentos de una de estas formas:
+
+| Forma | Para | Cómo |
+|---|---|---|
+| **Nombre** | Flags, vars, etiquetas, entrenadores | Tal cual: `FLAG_X` es el flag «FLAG_X» |
+| **Número** (`NovaScript.value`) | Niveles, cantidades, valores de comparación | Ver abajo |
+| **Número literal** (`NovaScript.raw_value`) | El valor de `setvar` y `addvar`, el de `compare_var_to_value` | Igual, pero un `VAR_X` **no** se lee como var (como en pokeemerald) |
+| **Especie / objeto / movimiento** | `SPECIES_X`, `ITEM_X`, `MOVE_X` | Se convierten en ids de Nova (sección 6) |
+| **Texto** | `msgbox`, `message`, `bufferstring`… | La etiqueta de un texto del programa. Los `"..."` del `.pks` ya llegan convertidos en etiqueta |
+| **Objeto** | `applymovement`, `removeobject`… | Sección 8 |
+
+**Cómo se calcula un número**, en este orden (`NovaScript.value`):
+1. **Una var:** si empieza por `VAR_`, o es `0x4000`–`0x40FF` / `0x8000`–`0x8015` (las vars de
+   pokeemerald por número), se lee la var (sección 4).
+2. **Un número:** `12`, `-3`, `0x1F`.
+3. **Una constante conocida:** las de `addons/nova_script/config/constants.json`, las registradas
+   con `NovaScript.register_constant` y `TRUE`/`FALSE`.
+4. **`WEATHER_X`:** el clima de Nova (sección 7).
+5. **Una expresión:** `VAR_BASE + 2`, `(A | B) << 1`, con `+ - * / % & | ^ ~ << >>` y paréntesis.
+   Cada nombre se calcula con estas mismas reglas.
+6. **Otro nombre suelto:** vale **0** y da el aviso «constante desconocida».
+
+**Las `const` del `.pks`** no llegan aquí: el compilador ya las sustituye por su valor
+(`const LOCALID_LUCARIO = 2` hace que `removeobject(LOCALID_LUCARIO)` llegue como `removeobject 2`).
+
+**Constantes que trae Nova** (`constants.json`; las genera `tools/script/build_script_config.py`
+desde las cabeceras de pokeemerald):
+
+| Constantes | Valores |
+|---|---|
+| `MSGBOX_NPC` 2, `MSGBOX_SIGN` 3, `MSGBOX_DEFAULT` 4, `MSGBOX_YESNO` 5, `MSGBOX_AUTOCLOSE` 6, `MSGBOX_GETPOINTS` 9, `MSGBOX_POKENAV` 10 | Tipos de `msgbox` |
+| `YES` 1, `NO` 0, `TRUE` 1, `FALSE` 0 | |
+| `B_OUTCOME_WON` 1, `LOST` 2, `DREW` 3, `RAN` 4, `PLAYER_TELEPORTED` 5, `MON_FLED` 6, `CAUGHT` 7, `NO_SAFARI_BALLS` 8, `FORFEITED` 9, `MON_TELEPORTED` 10 | Resultado de un combate |
+| `DIR_NONE` 0, `DIR_SOUTH` 1, `DIR_NORTH` 2, `DIR_WEST` 3, `DIR_EAST` 4 (y las diagonales 5–8) | Direcciones |
+| `MALE` 0, `FEMALE` 1 | |
+| `OBJ_EVENT_ID_PLAYER` / `LOCALID_PLAYER` 255, `OBJ_EVENT_ID_CAMERA` / `LOCALID_CAMERA` 127 | Ids especiales de objeto |
+| `MULTI_B_PRESSED` 127 | `multichoice` cancelado con B |
+
+## 3. Flags
+
+**Un flag es un sí/no con nombre.** No se crean ni se declaran: **existen en cuanto se
+nombran**. Uno que nunca se ha puesto vale «no».
+
+| Nombre | Dónde se guarda | Dura |
+|---|---|---|
+| `FLAG_CUALQUIER_COSA` | `PlayerData.current.flags["flag:FLAG_CUALQUIER_COSA"] = true` | **Siempre**: se guarda con la partida |
+| `FLAG_TEMP_*` | En memoria (`NovaScript`) | Hasta cambiar de mapa (al llegar se borran todos) |
+
+- **Poner y quitar:** `setflag(FLAG_X)` / `clearflag(FLAG_X)`. Al quitarlo, se borra la clave del
+  diccionario.
+- **Leer:** `flag(FLAG_X)` en un `if`/`while`, `goto_if_set`, `checkflag`.
+- **Un flag cualquiera sirve de nombre:** `FLAG_MAPTEST_RECIBIO_EEVEE`, `FLAG_HABLÓ_CON_MAMÁ`…
+  Por costumbre: `FLAG_` + mapa + qué pasó.
+- **Ocultar NPC:** el *Event Flag* de un NPC es un flag normal. Si está puesto, el NPC no aparece al
+  cargar el mapa, y `removeobject` lo pone.
+- **Entrenadores vencidos:** no son flags `FLAG_*`, sino `trainer:TRAINER_X` en el mismo
+  diccionario (sección 6).
+- **Desde GDScript:** `NovaScript.get_flag("FLAG_X")` y `NovaScript.set_flag("FLAG_X", true)`.
+- **Ver los de una partida:** están en el guardado, bajo `"flags"`, con sus prefijos.
+
+## 4. Vars
+
+**Una var es un número con nombre**, de 0 a 65535 (`u16`, como en pokeemerald: `65535 + 1` da 0 y
+`0 - 1` da 65535). Tampoco se declaran. Una que nunca se ha cambiado vale 0.
+
+| Nombre | Dónde | Dura |
+|---|---|---|
+| `VAR_CUALQUIER_COSA` | `PlayerData.current.flags["var:VAR_CUALQUIER_COSA"]` | **Siempre** (se guarda) |
+| `VAR_TEMP_*` | Memoria | Hasta cambiar de mapa |
+| `VAR_RESULT` (= `0x800D`) | Memoria | Resultado del último comando que lo pone |
+| `VAR_0x8000`–`VAR_0x800F` (o `0x8000`…) | Memoria | Para pasar datos entre comandos (`switch` usa `VAR_0x8000`) |
+| `VAR_LAST_TALKED` | Memoria | Local Id del último NPC con quien se habló |
+| `VAR_FACING` | Memoria | Dirección del jugador al hablar (`DIR_*`) |
+| `0x4000`–`0x40FF` | Se guardan como `var:VAR_0x40XX` | Las vars de pokeemerald por número |
+
+**Leer:** `var(VAR_X) >= 3` en condiciones, `switch (var(VAR_X))`, `compare`, cualquier
+argumento numérico.
+
+**Escribir:**
+
+| Comando | Qué hace |
+|---|---|
+| `setvar(VAR_X, 5)` | VAR_X = 5 (número literal) |
+| `addvar(VAR_X, 1)` / `subvar(VAR_X, 1)` | Suma / resta |
+| `copyvar(VAR_X, VAR_Y)` | VAR_X = VAR_Y |
+| `setorcopyvar(VAR_X, A)` | Copia si A es una var; si no, pone el número |
+| `random(N)` | VAR_RESULT = 0..N-1 |
+
+**Comandos que dejan su resultado en VAR_RESULT** (los «autovar» de Poryscript, en
+`config/command_config.json`). Se pueden usar directamente en una condición:
+`if (checkitem(ITEM_POTION)) { ... }` equivale a `checkitem(ITEM_POTION)` + `if (var(VAR_RESULT))`.
+Son `msgbox` (con `MSGBOX_YESNO`), `yesnobox`, `multichoice`, `multichoicedefault`, `givemon`,
+`getpartysize`, `additem`, `removeitem`, `checkitem`, `checkitemspace`, `checkmoney`, `random` y
+`dowildbattle`. `specialvar(VAR, Nombre)` deja el suyo en la var que se le dé.
+
+**Desde GDScript:** `NovaScript.get_var("VAR_X")` y `NovaScript.set_var("VAR_X", 3)`.
+
+## 5. Textos: marcadores y STR_VAR
+
+**Saltos y páginas:** los textos llegan con las marcas de pokeemerald y `NovaScript.format_text`
+las traduce para la caja de mensajes de Nova:
+
+| En el texto | En la caja |
+|---|---|
+| `\n`, `\l` | Salto de línea |
+| `\p` | Página nueva (se pasa con A) |
+| Varias líneas dentro de `"..."` | El compilador pone `\n`/`\l` en cada salto y `\p` en cada línea en blanco |
+| `$` final | Se quita (el compilador lo añade, como en pokeemerald) |
+
+**Marcadores `{...}`:**
+
+| Marcador | Qué pone |
+|---|---|
+| `{PLAYER}` | `PlayerData.current.player_name` |
+| `{STR_VAR_1}`, `{STR_VAR_2}`, `{STR_VAR_3}` | Lo que se guardó con `bufferstring`, `bufferspeciesname`, `bufferitemname` o `buffernumberstring` |
+| `{PKMN}` | «POKéMON» |
+| `{PAUSE_*}`, `{COLOR_*}`, `{SHADOW_*}`, `{FONT_*}`, `{PLAY_*}`, `{RESET_FONT}` | Nada (códigos de la GBA) |
+| Los de `NovaScript.register_placeholder("NOMBRE", func(): ...)` | Lo que devuelva la función |
+| Cualquier otro | Se queda tal cual, para que se note |
+
+**Reemplazos del compilador:** se aplican antes de nada (`config/font_config.json`, los de
+Poryscript):
+
+| Se escribe | Sale |
+|---|---|
+| `\e` | é |
+| `\.` | … |
+| `\m` | ♂ |
+| `\f` | ♀ |
+| `\qo` / `\qc` | “ ” |
+| `\h30` | `{PAUSE_30}` |
+
+## 6. Especies, objetos, movimientos de combate y entrenadores
+
+**Se nombran a la manera de pokeemerald y se convierten en los ids de Nova** quitando el prefijo,
+pasando a minúsculas y quitando los `_`:
+
+| En el script | Id de Nova | Dónde está (si no existe, el comando avisa o no hace nada) |
+|---|---|---|
+| `SPECIES_EEVEE` | `eevee` | El Dex: `res://data/dex/species/eevee.tres` (1.518 especies y formas, ids de Showdown) |
+| `SPECIES_MR_MIME` | `mrmime` | `mrmime.tres`; `SPECIES_NIDORAN_F` = `nidoranf`, `SPECIES_HO_OH` = `hooh`, `SPECIES_MR_MIME_GALAR` = `mrmimegalar` |
+| `ITEM_POKE_BALL` | `pokeball` | Los objetos: `res://data/items/pokeball.tres` (`GameItem`; el nombre del archivo es el id) |
+| `ITEM_RARE_CANDY` | `rarecandy` | `rarecandy.tres` |
+| `MOVE_THUNDERBOLT` | `thunderbolt` | `res://data/dex/moves/` |
+| `TRAINER_JOVEN_TEO` | `joven_teo` (este **mantiene** los `_`) | `res://data/trainers/joven_teo.tres` (`TrainerData`) |
+
+**Si no sabes el id**, busca el archivo en esas carpetas. El id es el nombre del archivo sin
+`.tres`, y basta con escribirlo con el prefijo en mayúsculas (`ITEM_` + nombre).
+
+**Otras formas de escribirlo:** el nombre puede ir sin prefijo o con mayúsculas y guiones bajos
+(`EEVEE`, `Eevee`), porque solo se pasa a minúsculas y se le quitan los `_`.
+
+**Entrenadores** (`TrainerData`; se crean desde el FileSystem: *Create New > Resource > TrainerData*):
+
+| Campo | Qué es |
+|---|---|
+| `trainer_class`, `trainer_name` | «Joven» + «Teo» = «Joven Teo» (lo que dice el combate) |
+| `team` | Su equipo, en el formato de exportación de Showdown (el mismo texto que exporta Showdown) |
+| `prize_money` | Dinero que da al perder |
+| `lose_text` | Lo que dice al perder, si el script no da otro texto |
+| `battle_format` | Formato del simulador (vacío = el de la escena de combate) |
+
+**Vencido o no:** se guarda como `trainer:TRAINER_X` en `PlayerData.flags`. Se consulta con
+`defeated(TRAINER_X)`, `checktrainerflag` o `NovaScript.trainer_defeated`, y se cambia con
+`settrainerflag` / `cleartrainerflag`.
+
+## 7. Clima
+
+**`WEATHER_X` → `RpgWeather.Kind`.** Valen los nombres de Nova y los de pokeemerald:
+
+| Script | Clima de Nova |
+|---|---|
+| `WEATHER_CLEAR`, `WEATHER_NONE`, `WEATHER_SUNNY`, `WEATHER_SUNNY_CLOUDS`, `WEATHER_SHADE`, `WEATHER_VOLCANIC_ASH`, `WEATHER_UNDERWATER` | Despejado |
+| `WEATHER_RAIN` | Lluvia |
+| `WEATHER_THUNDERSTORM`, `WEATHER_RAIN_THUNDERSTORM`, `WEATHER_DOWNPOUR` | Tormenta eléctrica |
+| `WEATHER_GUSTY_RAIN` | Lluvia con ráfagas |
+| `WEATHER_SNOW` | Nieve |
+| `WEATHER_FLUTTER` | Copos revoloteantes |
+| `WEATHER_BLIZZARD` | Ventisca |
+| `WEATHER_DIAMOND_DUST` | Polvo de diamante |
+| `WEATHER_SANDSTORM` | Tormenta de arena |
+| `WEATHER_FOG`, `WEATHER_FOG_HORIZONTAL`, `WEATHER_FOG_DIAGONAL` | Niebla |
+| `WEATHER_DROUGHT` | Sol intenso (en pokeemerald, `WEATHER_SUNNY` es el cielo normal) |
+
+**Qué clima se ve** (`RpgMap.current_weather`), por orden:
+1. El forzado en DEBUG > Clima.
+2. El de script de este mapa (`setweather`).
+3. El de la escena del mapa (`weather`).
+
+**Cuánto dura:**
+- **El clima de script** se borra al llegar al mapa por una carga, un warp o una conexión, pero no
+  al volver de un combate.
+- **`setweather` solo lo apunta.** `doweather` lo pone con el fundido del mapa (`weather_fade_time`).
+- **En `MAP_SCRIPT_ON_TRANSITION`** basta con `setweather`, porque esos scripts corren antes de
+  que el mapa ponga su clima.
+
+## 8. Objetos del mapa (NPC)
+
+Los comandos de objetos (`applymovement`, `waitmovement`, `turnobject`, `removeobject`,
+`setobjectxy`) buscan el objeto así:
+
+| Se escribe | Busca |
+|---|---|
+| `2`, `0x2`, o una `const LOCALID_X = 2` | El `ObjectEvent` con **Local Id** 2 |
+| `OBJ_EVENT_ID_PLAYER` / `LOCALID_PLAYER` (255) | El jugador |
+| `Profesora` | El `ObjectEvent` cuyo **nombre de nodo** es «Profesora» |
+
+**Si no lo encuentra**, avisa con la línea y el comando no hace nada. El script sigue.
+
+**Campos del `ObjectEvent`:**
+
+| Campo | Para |
+|---|---|
+| `local_id` | Su número (0 = sin número; entonces, por su nombre) |
+| `script_label` | Qué script corre al hablarle (manda sobre `message`) |
+| `event_flag` | Si está puesto, no aparece; `removeobject` lo pone |
+| `message` | Lo de siempre: el texto que dice si no tiene script |
+
+**Con quién se habla:** el NPC que inició el script es `ctx.object`. Lo usan `lock`,
+`faceplayer` y `msgbox(..., MSGBOX_NPC)`.
+
+## 9. Comandos
+
+**Notación:**
+- `[...]` es opcional.
+- «Espera» = el script se para ahí hasta que acaba lo que hace.
+- Las referencias a pokeemerald son `asm/macros/event.inc` (argumentos) y `src/scrcmd.c` (efecto).
+
+### Flujo
+| Comando | Argumentos | Qué hace |
+|---|---|---|
+| `end` | | Acaba el script (y suelta al jugador si no se hizo `release`) |
+| `return` | | Vuelve del último `call`; sin `call`, acaba |
+| `goto` | ETIQUETA | Salta |
+| `call` | ETIQUETA | Salta y vuelve con `return` (hasta 20 anidados) |
+| `goto_if_set` / `goto_if_unset` | FLAG, ETIQUETA | Salta si el flag está / no está |
+| `call_if_set` / `call_if_unset` | FLAG, ETIQUETA | Igual, con call |
+| `compare` | A, B | Compara dos números (A suele ser una var) para los `goto_if_*` |
+| `compare_var_to_value` | VAR, NÚMERO | Igual, pero el número es literal (`value()` de Poryscript) |
+| `compare_var_to_var` | VAR, VAR | Igual que compare |
+| `goto_if_lt`, `_le`, `_eq`, `_ne`, `_gt`, `_ge` | ETIQUETA o A, B, ETIQUETA | Salta según el último compare (o compara A y B) |
+| `call_if_lt` … `call_if_ge` | Igual | Con call |
+| `goto_if` / `call_if` | CONDICIÓN, ETIQUETA | Condición 0 lt, 1 eq, 2 gt, 3 le, 4 ge, 5 ne contra el último compare (lo usa `defeated()`) |
+| `switch` | VALOR | `VAR_0x8000` = VALOR (macro de pokeemerald) |
+| `case` | VALOR, ETIQUETA | Salta si `VAR_0x8000` == VALOR |
+| `delay` | FOTOGRAMAS | Espera |
+| `nop`, `nop1`, `waitstate` | | Nada |
+
+**Lo normal es no escribir estos comandos a mano:** los `if`, `while`, `switch` y `break` de
+Poryscript se convierten en ellos.
+
+### Flags, vars y entrenadores
+| Comando | Argumentos | Qué hace |
+|---|---|---|
+| `setflag` / `clearflag` | FLAG | Pone / quita |
+| `checkflag` | FLAG | Para `goto_if_eq` (1 si está) |
+| `setvar` | VAR, NÚMERO | VAR = número literal |
+| `addvar` / `subvar` | VAR, NÚMERO | Suma / resta |
+| `copyvar` | VAR, VAR | Copia |
+| `setorcopyvar` | VAR, VALOR | Copia una var o pone un número |
+| `random` | N | VAR_RESULT = 0..N-1 (con `RpgRandom`) |
+| `checktrainerflag` | TRAINER | Para `goto_if` (1 si está vencido) |
+| `settrainerflag` / `cleartrainerflag` | TRAINER | Marcar vencido / no vencido |
+
+### Mensajes y elecciones
+| Comando | Argumentos | Qué hace |
+|---|---|---|
+| `msgbox` | TEXTO[, TIPO] | Espera. **`MSGBOX_DEFAULT`** (o sin tipo): mensaje hasta A. **`MSGBOX_NPC`**: lock + faceplayer + mensaje + release. **`MSGBOX_SIGN`**: lockall + mensaje + releaseall. **`MSGBOX_YESNO`**: mensaje + Sí/No → VAR_RESULT (`YES` 1, `NO` 0; B = No). **`MSGBOX_AUTOCLOSE`** y los demás: como DEFAULT |
+| `message` | TEXTO | Abre un mensaje que no se cierra al acabar (no espera) |
+| `waitmessage` | | Espera a que el mensaje se escriba entero |
+| `closemessage` | | Cierra el mensaje |
+| `waitbuttonpress` | | Espera a A o B |
+| `yesnobox` | [X, Y] | Sí/No → VAR_RESULT (X e Y no se usan: sale a la derecha) |
+| `multichoice` | X, Y, OPCIONES, IGNORAR_B | Lista → VAR_RESULT = índice (desde 0); con B (si IGNORAR_B es FALSE) = `MULTI_B_PRESSED`. **Las OPCIONES son un texto: `"Agua\|Fuego\|Planta"`** (o una por línea) |
+| `multichoicedefault` | X, Y, OPCIONES, CURSOR, IGNORAR_B | Igual, con el cursor en CURSOR |
+| `bufferstring` | STR_VAR_N, TEXTO | Guarda un texto |
+| `bufferspeciesname` | STR_VAR_N, SPECIES | El nombre de la especie (del Dex) |
+| `bufferitemname` | STR_VAR_N, ITEM | El nombre del objeto (`GameItem.name`) |
+| `buffernumberstring` | STR_VAR_N, VALOR | Un número (o una var) como texto |
+
+### Personajes
+| Comando | Argumentos | Qué hace |
+|---|---|---|
+| `lock` | | Bloquea al jugador, congela a los demás NPC (no a con quien habla) y espera a que el jugador y él se paren |
+| `lockall` | | Igual, congelando a todos |
+| `release` / `releaseall` | | Descongela a todos, cierra un mensaje retenido y devuelve el control |
+| `faceplayer` | | Con quien se habla mira al jugador |
+| `applymovement` | OBJETO, MOVIMIENTO | Empieza los movimientos (una etiqueta `movement` o `moves(...)` en línea). No espera |
+| `waitmovement` | OBJETO o 0 | Espera a que acaben los de ese objeto (0 = todos) |
+| `turnobject` | OBJETO, DIR_X | Gira |
+| `removeobject` | OBJETO | Lo quita del mapa y pone su `event_flag` |
+| `setobjectxy` | OBJETO, X, Y | Lo pone en esa casilla |
+
+### Combates
+| Comando | Argumentos | Qué hace |
+|---|---|---|
+| `trainerbattle_single` | TRAINER, INTRO, DERROTA[, SCRIPT_DESPUÉS] | Si está vencido: sigue con la siguiente instrucción. Si no: dice INTRO, empieza el combate (DERROTA = lo que dice al perder) y el script espera. Al volver, si se ganó, queda vencido y va a SCRIPT_DESPUÉS (o acaba); si se perdió, acaba |
+| `trainerbattle_no_intro` | TRAINER, DERROTA | Sin INTRO |
+| `setwildbattle` | SPECIES, NIVEL[, ITEM] | Prepara un combate salvaje |
+| `dowildbattle` | | Lo empieza; **al volver sigue** con VAR_RESULT = `B_OUTCOME_*` |
+
+**El script espera al combate.** Su estado se guarda en `NovaScript.pending`, el juego cambia a la
+escena de combate y, al volver al mapa, `NovaScript.resume_pending` lo retoma en la instrucción
+siguiente (sección 11).
+
+### Pokémon, objetos y dinero
+| Comando | Argumentos | Qué hace |
+|---|---|---|
+| `givemon` | SPECIES, NIVEL[, ITEM] | `PartyPokemon.create` + `PlayerData.receive` (equipo, o PC si está lleno; la Pokédex lo registra). VAR_RESULT: 0 equipo, 1 PC, 2 no cabe |
+| `getpartysize` | | VAR_RESULT = Pokémon del equipo |
+| `giveitem` | ITEM[, N] | Lo añade y espera al mensaje «¡Has obtenido X!» (o «N Xs» con su plural). VAR_RESULT 1 si cupo |
+| `additem` / `removeitem` | ITEM[, N] | Sin mensaje. VAR_RESULT 1 si se pudo |
+| `checkitem` | ITEM[, N] | VAR_RESULT 1 si tiene al menos N |
+| `checkitemspace` | ITEM[, N] | VAR_RESULT 1 si caben |
+| `addmoney` / `removemoney` | N | Dinero (entre 0 y el máximo) |
+| `checkmoney` | N | VAR_RESULT 1 si tiene al menos N |
+
+### Clima, sonido y especiales
+| Comando | Argumentos | Qué hace |
+|---|---|---|
+| `setweather` | WEATHER_X | Apunta el clima de script del mapa |
+| `doweather` | | Lo pone con fundido |
+| `resetweather` | | Vuelve al del mapa (para verlo, `doweather`) |
+| `playse` | SE_X | Suena `RpgMap.sound_effects["x"]` (`SE_WALL_HIT` = `wall_hit`) |
+| `waitse` | | Nada (no espera) |
+| `playmoncry` | SPECIES, MODO | El grito (el modo no se usa) |
+| `waitmoncry` | | Espera a que acabe el grito |
+| `special` | NOMBRE | Llama a un especial |
+| `specialvar` | VAR, NOMBRE | Igual, y guarda en VAR lo que devuelva |
+
+**Especiales que trae Nova:**
+
+| Especial | Qué hace |
+|---|---|
+| `HealPlayerParty` | Cura el equipo |
+| `GetBattleOutcome` | Devuelve el último `B_OUTCOME_*` |
+| `GetPlayerFacingDirection` | Devuelve `DIR_*` |
+
+**Especiales y comandos del juego:** `NovaScript.register_special` y `NovaScript.register_command`.
+
+### Mapscripts
+`mapscripts` no es un comando, sino una tabla (ver `SCRIPTING.md`). `ON_TRANSITION` y `ON_LOAD`
+corren al instante al llegar, sin esperas: los mensajes y movimientos no se ven. `ON_FRAME_TABLE`
+corre como un script normal.
+
+## 10. Movimientos (applymovement / moves)
+
+**Cómo se escriben:**
+- **En línea:** `applymovement(2, moves(walk_left * 3, face_down))`.
+- **Con nombre:** con `movement Nombre { ... }`.
+
+`* N` repite el movimiento. La lista termina sola en `step_end`.
+
+**Cada nombre es una acción de pokeemerald** (`asm/macros/movement.inc` → `MOVEMENT_ACTION_*`, con
+los valores de `RpgConst`). Los ejecuta el `ObjectEvent` con sus animaciones, como
+`ScriptMovement_TakeStep`. Un nombre desconocido da aviso y se salta. Están todos los de
+pokeemerald (159, en `config/movements.json`):
+
+| Grupo | Movimientos |
+|---|---|
+| `acro_end_wheelie_face` | `acro_end_wheelie_face_down`, `acro_end_wheelie_face_left`, `acro_end_wheelie_face_right`, `acro_end_wheelie_face_up` |
+| `acro_end_wheelie_move` | `acro_end_wheelie_move_down`, `acro_end_wheelie_move_left`, `acro_end_wheelie_move_right`, `acro_end_wheelie_move_up` |
+| `acro_pop_wheelie` | `acro_pop_wheelie_down`, `acro_pop_wheelie_left`, `acro_pop_wheelie_right`, `acro_pop_wheelie_up` |
+| `acro_pop_wheelie_move` | `acro_pop_wheelie_move_down`, `acro_pop_wheelie_move_left`, `acro_pop_wheelie_move_right`, `acro_pop_wheelie_move_up` |
+| `acro_wheelie` | `acro_wheelie_in_place_down`, `acro_wheelie_in_place_left`, `acro_wheelie_in_place_right`, `acro_wheelie_in_place_up` |
+| `acro_wheelie_face` | `acro_wheelie_face_down`, `acro_wheelie_face_left`, `acro_wheelie_face_right`, `acro_wheelie_face_up` |
+| `acro_wheelie_hop` | `acro_wheelie_hop_down`, `acro_wheelie_hop_left`, `acro_wheelie_hop_right`, `acro_wheelie_hop_up` |
+| `acro_wheelie_hop_face` | `acro_wheelie_hop_face_down`, `acro_wheelie_hop_face_left`, `acro_wheelie_hop_face_right`, `acro_wheelie_hop_face_up` |
+| `acro_wheelie_jump` | `acro_wheelie_jump_down`, `acro_wheelie_jump_left`, `acro_wheelie_jump_right`, `acro_wheelie_jump_up` |
+| `acro_wheelie_move` | `acro_wheelie_move_down`, `acro_wheelie_move_left`, `acro_wheelie_move_right`, `acro_wheelie_move_up` |
+| `clear_affine_anim` | `clear_affine_anim` |
+| `clear_fixed_priority` | `clear_fixed_priority` |
+| `cut_tree` | `cut_tree` |
+| `delay` | `delay_1`, `delay_16`, `delay_2`, `delay_4`, `delay_8` |
+| `destroy_extra_task` | `destroy_extra_task` |
+| `disable_anim` | `disable_anim` |
+| `disable_jump_landing_ground_effect` | `disable_jump_landing_ground_effect` |
+| `emote_exclamation_mark` | `emote_exclamation_mark` |
+| `emote_heart` | `emote_heart` |
+| `emote_question_mark` | `emote_question_mark` |
+| `enable_jump_landing_ground_effect` | `enable_jump_landing_ground_effect` |
+| `face` | `face_down`, `face_left`, `face_right`, `face_up` |
+| `face_away_player` | `face_away_player` |
+| `face_original_direction` | `face_original_direction` |
+| `face_player` | `face_player` |
+| `figure` | `figure_8` |
+| `fly` | `fly_down`, `fly_up` |
+| `hide_reflection` | `hide_reflection` |
+| `init_affine_anim` | `init_affine_anim` |
+| `jump` | `jump_down`, `jump_in_place_down`, `jump_in_place_down_up`, `jump_in_place_left`, `jump_in_place_left_right`, `jump_in_place_right`, `jump_in_place_right_left`, `jump_in_place_up`, `jump_in_place_up_down`, `jump_left`, `jump_right`, `jump_up` |
+| `jump_2` | `jump_2_down`, `jump_2_left`, `jump_2_right`, `jump_2_up` |
+| `jump_special` | `jump_special_down`, `jump_special_left`, `jump_special_right`, `jump_special_up` |
+| `levitate` | `levitate` |
+| `lock_anim` | `lock_anim` |
+| `lock_facing_direction` | `lock_facing_direction` |
+| `nurse_joy_bow` | `nurse_joy_bow` |
+| `player_run` | `player_run_down`, `player_run_left`, `player_run_right`, `player_run_up` |
+| `restore_anim` | `restore_anim` |
+| `reveal_trainer` | `reveal_trainer` |
+| `ride_water_current` | `ride_water_current_down`, `ride_water_current_left`, `ride_water_current_right`, `ride_water_current_up` |
+| `rock_smash_break` | `rock_smash_break` |
+| `set_fixed_priority` | `set_fixed_priority` |
+| `set_invisible` | `set_invisible` |
+| `set_visible` | `set_visible` |
+| `show_reflection` | `show_reflection` |
+| `slide` | `slide_down`, `slide_left`, `slide_right`, `slide_up` |
+| `start_anim_in_direction` | `start_anim_in_direction` |
+| `step_end` | `step_end` |
+| `stop_levitate` | `stop_levitate` |
+| `unlock_anim` | `unlock_anim` |
+| `unlock_facing_direction` | `unlock_facing_direction` |
+| `walk` | `walk_down`, `walk_in_place_down`, `walk_in_place_fast_down`, `walk_in_place_fast_left`, `walk_in_place_fast_right`, `walk_in_place_fast_up`, `walk_in_place_faster_down`, `walk_in_place_faster_left`, `walk_in_place_faster_right`, `walk_in_place_faster_up`, `walk_in_place_left`, `walk_in_place_right`, `walk_in_place_slow_down`, `walk_in_place_slow_left`, `walk_in_place_slow_right`, `walk_in_place_slow_up`, `walk_in_place_up`, `walk_left`, `walk_right`, `walk_up` |
+| `walk_diag_northeast` | `walk_diag_northeast` |
+| `walk_diag_northwest` | `walk_diag_northwest` |
+| `walk_diag_southeast` | `walk_diag_southeast` |
+| `walk_diag_southwest` | `walk_diag_southwest` |
+| `walk_down_affine` | `walk_down_affine` |
+| `walk_down_start_affine` | `walk_down_start_affine` |
+| `walk_fast` | `walk_fast_down`, `walk_fast_left`, `walk_fast_right`, `walk_fast_up` |
+| `walk_faster` | `walk_faster_down`, `walk_faster_left`, `walk_faster_right`, `walk_faster_up` |
+| `walk_left_affine` | `walk_left_affine` |
+| `walk_right_affine` | `walk_right_affine` |
+| `walk_slow` | `walk_slow_down`, `walk_slow_left`, `walk_slow_right`, `walk_slow_up` |
+| `walk_slow_diag_northeast` | `walk_slow_diag_northeast` |
+| `walk_slow_diag_northwest` | `walk_slow_diag_northwest` |
+| `walk_slow_diag_southeast` | `walk_slow_diag_southeast` |
+| `walk_slow_diag_southwest` | `walk_slow_diag_southwest` |
+
+## 11. Cómo se ejecuta un script
+
+1. **Arranque:**
+   - Al hablar con un NPC que tiene `script_label`: `RpgMap._run_object_script` →
+     `NovaScript.run(mapa, archivo, etiqueta, npc)`. Pone `VAR_LAST_TALKED` y `VAR_FACING`.
+   - Los `ON_FRAME_TABLE` arrancan solos.
+   - Desde GDScript: `NovaScript.run(...)`.
+2. **Fotogramas:** el script es una tarea del mapa (`PksScriptContext`, un `RpgTask`). En cada
+   fotograma, después de los mensajes y antes de mover a los personajes, ejecuta instrucciones
+   hasta que una espera o hasta 4.000 (un bucle sin esperas no cuelga el juego).
+3. **Controles:** mientras corre, el jugador no se mueve (`keeps_controls`). `lock` además
+   congela a los NPC.
+4. **Al acabar:** con `end`, `return` sin `call`, o al llegar a los datos. Si no hubo `release`,
+   descongela a todos y devuelve el control solo.
+5. **Errores al ejecutar:** un comando desconocido, una etiqueta que no existe, un objeto que no
+   está… se avisan en la salida de Godot como `archivo.pks:línea: mensaje` (la línea del `.pks`) y
+   el script sigue con la siguiente instrucción.
+6. **Errores al compilar:** salen al cargar el `.pks` (`NovaScript.load_program`), como
+   `archivo.pks: line N: mensaje`, y ese mapa no corre scripts.
+7. **Caché:** cada `.pks` se compila una vez por partida (`NovaScript.clear_cache()` para recargar).
+8. **Combates:** el script guarda dónde iba (`NovaScript.pending`: archivo, instrucción, pila de
+   `call`, resultado de `compare`, mapa y NPC) y para. Al volver al mapa:
+   - El mapa no repite `ON_TRANSITION` / `ON_LOAD` (`NovaScript.returning_from_battle`).
+   - `NovaScript.resume_pending` crea el contexto otra vez, pone VAR_RESULT con el resultado
+     (`NovaScript.battle_outcome`, que pone la escena de combate) y sigue.
+
+## 12. API de GDScript
+
+**`NovaScript` (todo estático):**
+
+| Función | Qué hace |
+|---|---|
+| `load_program(ruta, recargar := false) -> PksProgram` | Compila un `.pks` (con caché). Si falla, `programa.error` |
+| `run(mapa, ruta, etiqueta, npc := null) -> PksScriptContext` | Ejecuta una etiqueta como tarea del mapa |
+| `get_flag(nombre)` / `set_flag(nombre, bool)` | Flags |
+| `get_var(nombre)` / `set_var(nombre, int)` | Vars |
+| `trainer_defeated(TRAINER_X)` / `set_trainer_defeated(TRAINER_X, bool)` | Entrenadores |
+| `trainer_data(TRAINER_X) -> TrainerData` | Sus datos |
+| `value(texto) -> int` / `raw_value(texto) -> int` | Calcular un argumento (sección 2) |
+| `species_id(texto)` / `item_id(texto)` / `move_id(texto)` | `SPECIES_X` → id (sección 6) |
+| `weather_kind(WEATHER_X) -> int` | Clima (sección 7) |
+| `movement_action(nombre) -> int` | `walk_left` → `MOVEMENT_ACTION_*` |
+| `format_text(texto) -> String` | Texto de pokeemerald → texto de la caja (sección 5) |
+| `set_string_var(STR_VAR_N, texto)` | Rellenar un STR_VAR |
+| `register_command(nombre, func(ctx, args))` | Comando nuevo |
+| `register_special(nombre, func(ctx))` | Especial nuevo |
+| `register_placeholder(nombre, func())` | `{NOMBRE}` en los textos |
+| `register_constant(nombre, valor)` | Constante nueva |
+| `find_object(mapa, id)` | Objeto por Local Id, nombre o `OBJ_EVENT_ID_PLAYER` |
+| `clear_cache()` / `clear_temp()` | Olvidar los programas / borrar los temporales |
+| `pending`, `battle_outcome`, `returning_from_battle` | Estado de los combates (sección 11) |
+
+**`PksScriptContext`**, el `ctx` de los comandos:
+
+| Miembro | Qué es |
+|---|---|
+| `map` | El mapa |
+| `object` | Con quién se habla |
+| `program` | El `PksProgram` |
+| `data` | Diccionario libre |
+| `comparison` | Resultado del último compare |
+| `goto_label(e)`, `call_label(e)`, `do_return()`, `finish()`, `release_all()` | Control del flujo |
+| `start_movement(obj, [nombres])`, `movement_finished(obj)` | Movimientos |
+| `start_battle(info, resultado_si_nadie)` | Pedir un combate |
+| `fail(mensaje)` | Avisar de un error con la línea del `.pks` |
+
+Valores que devuelve un comando:
+- `null`: sigue con la siguiente instrucción;
+- `Callable -> bool`: espera hasta que devuelva `true`;
+- `PksScriptContext.STOP`: el script se para.
+
+**`PksProgram`:**
+
+| Miembro | Qué es |
+|---|---|
+| `labels` | Etiqueta → índice |
+| `ops` | Las instrucciones |
+| `text(etiqueta)`, `movement(e)`, `mart(e)`, `map_scripts(e)`, `map_script_table(e)` | Lo que hay detrás de una etiqueta |
+| `error` | El error de compilación |
+| `source_inc` | El ensamblador generado |
+
+**`PksCompiler.compile(texto, opciones) -> {ok, output, error}`:** las opciones son las de
+Poryscript (`optimize`, `line_markers`, `path`, `switches`, `font_config`, `command_config`,
+`font_id`, `max_line_length`).

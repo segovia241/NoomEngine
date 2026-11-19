@@ -7,13 +7,12 @@ extends RpgMap
 ##   - El Bicicletero cambia la bici registrada entre la de carreras y la acrobática.
 ##   - Seguidores: los Pokémon del equipo con PS (cuántos: DEBUG > Flags > followers) y el
 ##     Acompañante, que se une al hablarle (como los aliados de B2W2).
-##   - Entrenador (Joven Teo): al hablarle dice su frase y lucha; vencido, ya no vuelve a luchar.
-##   - Pokémon (Lucario): al hablarle grita y empieza un combate salvaje contra él.
-##   NPC de combate: metadatos del ObjectEvent en la escena (inspector > Metadata), ver
-##   _on_object_interacted:
-##     wild_species, wild_level                    un Pokémon salvaje (su gráfico de mapa sale solo)
-##     trainer_name, trainer_team (texto de Showdown), trainer_prize, trainer_lose, trainer_after
-##                                                 un entrenador; `message` es lo que dice antes
+##   - NPC con scripts .pks (script_file = res://scripts/maps/map_test.pks; docs/SCRIPTING.md):
+##     Joven Teo (combate de entrenador), Lucario (combate salvaje; desaparece al vencerlo o
+##     capturarlo), la Profesora (regala un Pokémon una vez), la Meteoróloga (cambia el clima) y el
+##     Contador (vars y switch). Los combates que piden los scripts los empieza
+##     _on_battle_requested, como los de la hierba.
+##   - Un NPC Pokémon lleva el metadato «overworld_species» (p. ej. "lucario"): su gráfico de mapa.
 ##   - Start: menú con la POKéDEX, la MOCHILA, la simulación de batalla (vuelve al mismo sitio al terminar)
 ##     y DEBUG (añadir objetos a la mochila y Pokémon al equipo).
 
@@ -41,18 +40,16 @@ var _last_coords := Vector2i(-999, -999)
 func _on_map_ready() -> void:
 	object_interacted.connect(_on_object_interacted)
 	wild_encounter.connect(_on_wild_encounter)
+	battle_requested.connect(_on_battle_requested)
 	start_menu_items = PackedStringArray([MENU_POKEDEX, MENU_BAG, MENU_PC, MENU_BATTLE, MENU_OPTIONS, MENU_DEBUG, MENU_EXIT])
 	start_menu_selected.connect(_on_start_menu_selected)
 	GameState.restore_player(self)
-	# Los Pokémon del mapa (wild_species) con su gráfico; los entrenadores vencidos, con su frase
-	# de después.
+	# Los NPC Pokémon (metadato overworld_species) con su gráfico de mapa.
 	for o in objects:
-		if o.has_meta("wild_species"):
-			var g := OverworldSprites.graphics(String(o.get_meta("wild_species")))
+		if o.has_meta("overworld_species"):
+			var g := OverworldSprites.graphics(String(o.get_meta("overworld_species")))
 			if g != null:
 				o.set_graphics(g)
-		if o.has_meta("trainer_name") and _trainer_defeated(o):
-			o.message = String(o.get_meta("trainer_after", ""))
 	# La Cuerda Huida lleva a la entrada de este mapa.
 	PlayerData.current.escape_scene = scene_file_path
 	PlayerData.current.escape_coords = player.current_coords
@@ -116,7 +113,13 @@ func _start_wild_battle(info: Dictionary) -> void:
 	battle.encounter = battle.Encounter.WILD
 	var sets := PackedStringArray()
 	for p in info["pokemon"]:
-		sets.append(PartyPokemon.create(String(p["species"]), int(p["level"])).to_showdown_set())
+		var pk := PartyPokemon.create(String(p["species"]), int(p["level"]))
+		if pk == null:
+			push_error("map_test: especie desconocida «%s»" % p["species"])
+			continue
+		if not String(p.get("item", "")).is_empty() and String(p.get("item", "")) != "none":
+			pk.item = StringName(p["item"])
+		sets.append(pk.to_showdown_set())
 	battle.wild_team = "\n\n".join(sets)
 	if info.get("double", false):
 		battle.battle_format = "gen9randomdoublesbattle"
@@ -180,15 +183,6 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_object_interacted(obj: ObjectEvent) -> void:
-	if obj.has_meta("wild_species"):
-		# Diferido: sin `message`, el mapa suelta los controles justo después de esta señal.
-		_wild_npc.call_deferred(obj)
-		return
-	if obj.has_meta("trainer_name"):
-		if not _trainer_defeated(obj):
-			# Tras su frase (`message`, que enseña el mapa), el combate.
-			message_finished.connect(_start_trainer_battle.bind(obj), CONNECT_ONE_SHOT)
-		return
 	# NPC acompañante (pair_sys de B2W2): se une al hablarle y se queda al volver a hablarle.
 	if obj.name == &"Acompañante" and followers != null:
 		if followers.npc == obj:
@@ -208,40 +202,21 @@ func _on_object_interacted(obj: ObjectEvent) -> void:
 			obj.message = "Te cambio la bici por la de CARRERAS.\n\nAcelera poco a poco hasta ir muy rápido.\n\nPulsa Select para subirte o bajarte."
 
 
-## Pokémon del mapa (como los fijos de B2W2: EventWildBattleCall_CreateStatic): grita y, al acabar
-## el grito, combate salvaje contra él con la transición del terreno.
-func _wild_npc(obj: ObjectEvent) -> void:
-	player_controls_locked = true
-	player.player_freeze()
-	var species := String(obj.get_meta("wild_species"))
-	var cry := BattleStageView.species_cry(species, false)
-	if cry != null:
-		var p := AudioStreamPlayer.new()
-		p.bus = &"Cries"
-		p.stream = cry
-		add_child(p)
-		p.play()
-		await p.finished
-		p.queue_free()
-	_start_wild_battle({"pokemon": [{"species": species, "level": int(obj.get_meta("wild_level", 5))}],
-		"zone": EncounterEffects.zone_for(self), "stage": ""})
+## Combate pedido por un script (trainerbattle, dowildbattle: PksScriptContext.start_battle). El
+## script se queda esperando y sigue al volver al mapa (NovaScript.resume_pending).
+func _on_battle_requested(info: Dictionary) -> void:
+	match String(info.get("kind", "")):
+		"wild":
+			_start_wild_battle({"pokemon": info.get("pokemon", []), "zone": EncounterEffects.zone_for(self),
+				"stage": String(info.get("stage", ""))})
+		"trainer":
+			_start_trainer_battle(info)
 
 
-func _trainer_flag(obj: ObjectEvent) -> String:
-	return "trainer_defeated:%s:%s" % [scene_file_path.get_file().get_basename(), obj.name]
-
-
-func _trainer_defeated(obj: ObjectEvent) -> bool:
-	var pd := PlayerData.current
-	return pd != null and bool(pd.flags.get(_trainer_flag(obj), false))
-
-
-## Combate contra un entrenador del mapa (EventTrainerBattleCall de B2W2): su música empieza de
-## golpe, la transición de entrenador del terreno y debajo el combate con su equipo. Si se le
-## vence, queda marcado en la partida (PlayerData.flags) y ya solo dice `trainer_after`.
-func _start_trainer_battle(obj: ObjectEvent) -> void:
-	if not is_instance_valid(obj):
-		return
+## Combate contra un entrenador (EventTrainerBattleCall de B2W2): su música empieza de golpe, la
+## transición de entrenador del terreno y debajo el combate con su equipo (info de
+## PksCommands._trainer_battle: name, team, prize, lose_text, format).
+func _start_trainer_battle(info: Dictionary) -> void:
 	GameState.save_player(self)
 	set_physics_process(false)
 	player.player_freeze()
@@ -249,14 +224,12 @@ func _start_trainer_battle(obj: ObjectEvent) -> void:
 		RpgMusic.play(load(TRAINER_BATTLE_MUSIC), get_tree(), 0.0)
 	var battle := _battle_scene().instantiate()
 	battle.encounter = battle.Encounter.TRAINER
-	battle.trainer_name = String(obj.get_meta("trainer_name"))
-	battle.trainer_team = String(obj.get_meta("trainer_team", ""))
-	battle.prize_money = int(obj.get_meta("trainer_prize", 0))
-	battle.trainer_lose_text = String(obj.get_meta("trainer_lose", ""))
-	var flag := _trainer_flag(obj)
-	battle.battle_won.connect(func() -> void:
-		if PlayerData.current != null:
-			PlayerData.current.flags[flag] = true)
+	battle.trainer_name = String(info.get("name", ""))
+	battle.trainer_team = String(info.get("team", ""))
+	battle.prize_money = int(info.get("prize", 0))
+	battle.trainer_lose_text = String(info.get("lose_text", ""))
+	if not String(info.get("format", "")).is_empty():
+		battle.battle_format = String(info["format"])
 	battle.use_encounter_music()
 	battle.begin_loading()
 	var fx := EncounterEffects.load_default().for_zone(EncounterEffects.zone_for(self, true))

@@ -1,0 +1,207 @@
+{
+ "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+ "name": "Nova Script (.pks)",
+ "scopeName": "source.pks",
+ "fileTypes": [
+  "pks"
+ ],
+ "patterns": [
+  {
+   "include": "#comment"
+  },
+  {
+   "include": "#raw"
+  },
+  {
+   "include": "#toplevel"
+  },
+  {
+   "include": "#body"
+  }
+ ],
+ "repository": {
+  "comment": {
+   "patterns": [
+    {
+     "name": "comment.line.double-slash.pks",
+     "match": "//.*$"
+    },
+    {
+     "name": "comment.line.number-sign.pks",
+     "match": "#.*$"
+    }
+   ]
+  },
+  "raw": {
+   "name": "meta.embedded.raw.pks",
+   "begin": "\\b(raw)\\s*(`)",
+   "end": "`",
+   "beginCaptures": {
+    "1": {
+     "name": "storage.type.raw.pks"
+    },
+    "2": {
+     "name": "punctuation.definition.raw.begin.pks"
+    }
+   },
+   "endCaptures": {
+    "0": {
+     "name": "punctuation.definition.raw.end.pks"
+    }
+   },
+   "patterns": [
+    {
+     "name": "entity.name.label.pks",
+     "match": "^\\s*\\w+::?"
+    },
+    {
+     "name": "string.quoted.double.pks",
+     "match": "\"(?:[^\"\\\\]|\\\\.)*\""
+    },
+    {
+     "name": "keyword.other.directive.pks",
+     "match": "\\.[a-z0-9]+\\b"
+    },
+    {
+     "name": "constant.numeric.pks",
+     "match": "\\b(0x[0-9a-fA-F]+|\\d+)\\b"
+    }
+   ]
+  },
+  "toplevel": {
+   "patterns": [
+    {
+     "match": "\\b(script|text|movement|mart|mapscripts)\\b(?:\\s*\\(\\s*(global|local)\\s*\\))?\\s+([A-Za-z_]\\w*)",
+     "captures": {
+      "1": {
+       "name": "storage.type.pks"
+      },
+      "2": {
+       "name": "storage.modifier.pks"
+      },
+      "3": {
+       "name": "entity.name.function.pks"
+      }
+     }
+    },
+    {
+     "match": "\\b(const)\\s+([A-Za-z_]\\w*)",
+     "captures": {
+      "1": {
+       "name": "storage.type.const.pks"
+      },
+      "2": {
+       "name": "variable.other.constant.pks"
+      }
+     }
+    }
+   ]
+  },
+  "body": {
+   "patterns": [
+    {
+     "include": "#comment"
+    },
+    {
+     "include": "#string"
+    },
+    {
+     "name": "keyword.control.pks",
+     "match": "\\b(if|elif|else|while|do|break|continue|switch|case|default|poryswitch)\\b"
+    },
+    {
+     "name": "keyword.control.flow.pks",
+     "match": "\\b(end|return|goto|call)\\b"
+    },
+    {
+     "name": "support.function.operator.pks",
+     "match": "\\b(flag|var|defeated|value|moves|format)\\s*(?=\\()"
+    },
+    {
+     "name": "constant.language.boolean.pks",
+     "match": "\\b(TRUE|FALSE|true|false|YES|NO)\\b"
+    },
+    {
+     "name": "entity.name.label.pks",
+     "match": "^\\s*(?!(?:default|case)\\b)[A-Za-z_]\\w*(?:\\s*\\(\\s*(?:global|local)\\s*\\))?\\s*:(?!:)\\s*$"
+    },
+    {
+     "name": "support.constant.map-script.pks",
+     "match": "\\bMAP_SCRIPT_[A-Z0-9_]+\\b"
+    },
+    {
+     "name": "variable.other.flag.pks",
+     "match": "\\bFLAG_[A-Za-z0-9_]+\\b"
+    },
+    {
+     "name": "variable.other.var.pks",
+     "match": "\\b(VAR_[A-Za-z0-9_]+|STR_VAR_[1-3])\\b"
+    },
+    {
+     "name": "constant.other.game.pks",
+     "match": "\\b(SPECIES|ITEM|MOVE|TRAINER|WEATHER|MSGBOX|B_OUTCOME|DIR|OBJ_EVENT_ID|LOCALID|SE|MUS|MAP)_[A-Z0-9_]+\\b"
+    },
+    {
+     "name": "support.function.command.pks",
+     "match": "\\b(trainerbattle_no_intro|compare_var_to_value|trainerbattle_single|buffernumberstring|multichoicedefault|compare_var_to_var|bufferspeciesname|checktrainerflag|cleartrainerflag|waitbuttonpress|checkitemspace|settrainerflag|bufferitemname|goto_if_unset|applymovement|call_if_unset|setwildbattle|resetweather|closemessage|dowildbattle|waitmovement|bufferstring|removeobject|getpartysize|setorcopyvar|goto_if_set|waitmessage|setobjectxy|removemoney|call_if_set|multichoice|releaseall|call_if_lt|goto_if_eq|goto_if_le|playmoncry|checkmoney|specialvar|call_if_le|call_if_ge|goto_if_lt|call_if_ne|goto_if_ge|setweather|removeitem|call_if_eq|faceplayer|goto_if_ne|goto_if_gt|turnobject|waitmoncry|call_if_gt|checkitem|doweather|clearflag|checkflag|waitstate|giveitem|yesnobox|addmoney|special|copyvar|goto_if|lockall|message|release|call_if|compare|givemon|setflag|additem|addvar|switch|return|setvar|waitse|playse|msgbox|random|subvar|delay|case|goto|nop1|lock|call|end|nop)\\b"
+    },
+    {
+     "name": "support.function.movement.pks",
+     "match": "\\b(disable_jump_landing_ground_effect|enable_jump_landing_ground_effect|acro_wheelie_hop_face_right|acro_pop_wheelie_move_right|acro_end_wheelie_face_right|acro_end_wheelie_move_right|acro_wheelie_in_place_right|acro_pop_wheelie_move_left|acro_end_wheelie_face_down|acro_pop_wheelie_move_down|acro_end_wheelie_face_left|acro_end_wheelie_move_down|acro_wheelie_hop_face_left|acro_wheelie_in_place_left|acro_wheelie_hop_face_down|acro_wheelie_in_place_down|acro_end_wheelie_move_left|walk_in_place_faster_right|walk_in_place_faster_left|walk_in_place_faster_down|walk_slow_diag_southwest|walk_in_place_fast_right|ride_water_current_right|walk_slow_diag_northwest|walk_slow_diag_northeast|walk_slow_diag_southeast|acro_end_wheelie_move_up|acro_end_wheelie_face_up|jump_in_place_left_right|walk_in_place_slow_right|acro_wheelie_hop_face_up|jump_in_place_right_left|acro_pop_wheelie_move_up|acro_wheelie_in_place_up|walk_in_place_slow_down|acro_wheelie_move_right|walk_in_place_faster_up|walk_in_place_slow_left|walk_in_place_fast_down|ride_water_current_left|start_anim_in_direction|ride_water_current_down|unlock_facing_direction|acro_wheelie_face_right|face_original_direction|acro_wheelie_jump_right|walk_in_place_fast_left|walk_down_start_affine|acro_pop_wheelie_right|acro_wheelie_jump_down|acro_wheelie_face_left|acro_wheelie_move_left|acro_wheelie_jump_left|acro_wheelie_face_down|acro_wheelie_move_down|emote_exclamation_mark|acro_wheelie_hop_right|acro_pop_wheelie_down|lock_facing_direction|jump_in_place_down_up|ride_water_current_up|acro_wheelie_hop_down|acro_wheelie_hop_left|walk_in_place_fast_up|walk_in_place_slow_up|acro_pop_wheelie_left|jump_in_place_up_down|acro_wheelie_move_up|acro_wheelie_jump_up|clear_fixed_priority|acro_wheelie_face_up|walk_diag_southwest|acro_wheelie_hop_up|jump_in_place_right|emote_question_mark|walk_diag_northeast|acro_pop_wheelie_up|walk_in_place_right|walk_diag_southeast|walk_diag_northwest|jump_in_place_down|walk_in_place_left|walk_in_place_down|destroy_extra_task|jump_special_right|jump_in_place_left|set_fixed_priority|clear_affine_anim|jump_special_down|walk_right_affine|jump_special_left|walk_faster_right|walk_faster_left|face_away_player|walk_faster_down|walk_left_affine|init_affine_anim|walk_down_affine|jump_in_place_up|rock_smash_break|walk_in_place_up|player_run_right|hide_reflection|walk_slow_right|player_run_left|player_run_down|show_reflection|jump_special_up|walk_fast_right|walk_fast_down|walk_faster_up|reveal_trainer|walk_fast_left|walk_slow_down|walk_slow_left|player_run_up|set_invisible|stop_levitate|nurse_joy_bow|jump_2_right|restore_anim|walk_slow_up|disable_anim|walk_fast_up|emote_heart|jump_2_down|slide_right|face_player|jump_2_left|unlock_anim|set_visible|slide_left|slide_down|face_right|walk_right|jump_right|walk_down|jump_2_up|face_down|jump_left|face_left|lock_anim|walk_left|jump_down|levitate|cut_tree|slide_up|delay_16|fly_down|step_end|figure_8|delay_8|delay_4|face_up|delay_2|jump_up|delay_1|walk_up|fly_up)\\b"
+    },
+    {
+     "name": "constant.numeric.pks",
+     "match": "-?\\b(0x[0-9a-fA-F]+|\\d+)\\b"
+    },
+    {
+     "name": "keyword.operator.pks",
+     "match": "==|!=|<=|>=|&&|\\|\\||[<>!*=]"
+    },
+    {
+     "name": "variable.other.constant.pks",
+     "match": "\\b[A-Z][A-Z0-9_]+\\b"
+    }
+   ]
+  },
+  "string": {
+   "patterns": [
+    {
+     "name": "string.quoted.double.pks",
+     "begin": "(?:\\b([a-z]+))?(\")",
+     "end": "\"",
+     "beginCaptures": {
+      "1": {
+       "name": "storage.type.string.pks"
+      },
+      "2": {
+       "name": "punctuation.definition.string.begin.pks"
+      }
+     },
+     "endCaptures": {
+      "0": {
+       "name": "punctuation.definition.string.end.pks"
+      }
+     },
+     "patterns": [
+      {
+       "name": "constant.character.escape.linebreak.pks",
+       "match": "\\\\[nlpN]"
+      },
+      {
+       "name": "constant.character.escape.pks",
+       "match": "\\\\."
+      },
+      {
+       "name": "variable.parameter.placeholder.pks",
+       "match": "\\{[A-Z0-9_]+\\}"
+      },
+      {
+       "name": "punctuation.terminator.string.pks",
+       "match": "\\$(?=\")"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

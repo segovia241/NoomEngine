@@ -1,0 +1,249 @@
+extends Node
+## Scripts .pks en un proyecto nuevo: los NPC de scripts/maps/map_test.pks hablando con A de
+## verdad. Ver tests/test_scripting.gd.
+var fails := []
+var map: RpgMap
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+func tap(action: String) -> void:
+	Input.action_press(action)
+	await frames(3)
+	Input.action_release(action)
+	await frames(3)
+
+
+func _ready() -> void:
+	get_parent().remove_child.call_deferred(self)
+	get_tree().root.add_child.call_deferred(self)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	PlayerData.new_game()
+	var pk := PartyPokemon.create("groudon", 50)
+	pk.moves = PackedStringArray(["earthquake"])
+	pk.move_pp = PackedInt32Array([16])
+	PlayerData.current.add_to_party(pk)
+	await _load_map()
+	if map == null:
+		return _end()
+	_check_setup()
+	await _gift()
+	await _counter()
+	await _weather()
+	await _trainer()
+	await _wild()
+	await _persistence()
+	_end()
+
+
+func _end() -> void:
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func _load_map() -> void:
+	get_tree().change_scene_to_file("res://scenes/maps/map_test.tscn")
+	await _wait_map()
+
+
+func _wait_map() -> void:
+	map = null
+	for i in 1500:
+		await frames(1)
+		var m := get_tree().current_scene as RpgMap
+		if m != null and m.player != null and not RpgMapTravel.is_black() and i > 20:
+			await frames(10)
+			map = m
+			return
+	check(false, "el mapa carga")
+
+
+func _npc(name: String) -> ObjectEvent:
+	return map.get_node_or_null("Objects/" + name) as ObjectEvent
+
+
+func _message() -> String:
+	return map.message_box._label.text if map.message_box.is_open() else ""
+
+
+func _choice() -> PksChoiceBox:
+	for c in map.get_children():
+		if c is PksChoiceBox:
+			return c
+	return null
+
+
+## Ponerse a la izquierda de `obj` mirándolo y pulsar A.
+func _talk(obj: ObjectEvent) -> void:
+	await frames(5)
+	var c := obj.current_coords - Vector2i(1, 0)
+	map.player.move_to_map_coords(c.x, c.y)
+	map.player.object_event_turn(RpgConst.DIR_EAST)
+	await frames(5)
+	await tap("nova_a")
+
+
+## Pasa los mensajes con A hasta que el script acabe (o hasta `until`), apuntando los textos.
+func _advance(seen: Array, until: Callable = Callable(), limit := 60) -> void:
+	for i in limit:
+		await frames(4)
+		var t := _message()
+		if not t.is_empty() and (seen.is_empty() or seen[-1] != t):
+			# Esperar a que se escriba entero.
+			await frames(40)
+			t = _message()
+			seen.append(t)
+		if until.is_valid() and until.call():
+			return
+		if _choice() != null:
+			return
+		if map.tasks.is_empty() and not map.message_box.is_open():
+			return
+		await tap("nova_a")
+
+
+func _check_setup() -> void:
+	check(map.script_file == "res://scripts/maps/map_test.pks" and map.script_program() != null, "el mapa tiene su script .pks y compila")
+	var lucario := _npc("PokemonSalvaje")
+	check(lucario != null and lucario.local_id == 2 and lucario.script_label == "MapTest_EventScript_Lucario", "Lucario con su local_id y su script")
+	check(lucario != null and lucario.graphics != null, "Lucario con su gráfico de mapa")
+	check(_npc("Profesora") != null and _npc("Meteorologa") != null and _npc("Contador") != null and _npc("Entrenador") != null, "los NPC de los scripts")
+
+
+func _gift() -> void:
+	print("  -- regalo")
+	var balls := PlayerData.current.bag.quantity(&"pokeball")
+	await _talk(_npc("Profesora"))
+	var seen: Array = []
+	await _advance(seen)
+	check(seen.size() > 0 and seen[0].contains("Hola, Jugador!") and seen[0].contains("\n"), "{PLAYER} y salto de línea: %s" % [seen])
+	var box := _choice()
+	check(box != null and box.options == PackedStringArray(["Sí", "No"]), "MSGBOX_YESNO: Sí / No")
+	await tap("nova_a")   # Sí
+	await _advance(seen)
+	print("  textos: ", seen)
+	check(PlayerData.current.party.size() == 2 and PlayerData.current.party[1].species.to_lower() == "eevee", "givemon: Eevee al equipo")
+	check(NovaScript.get_flag("FLAG_MAPTEST_RECIBIO_EEVEE"), "setflag FLAG_MAPTEST_RECIBIO_EEVEE")
+	check(seen.has("¡Jugador ha recibido un Eevee!"), "mensaje del regalo")
+	check(seen.any(func(t): return t.contains("Has obtenido") and t.contains("Poké Ball")), "giveitem: «¡Has obtenido 5 Poké Balls!»")
+	check(PlayerData.current.bag.quantity(&"pokeball") == balls + 5, "y van a la mochila (%d)" % PlayerData.current.bag.quantity(&"pokeball"))
+	check(not map.player_controls_locked and map.tasks.is_empty(), "release: el jugador vuelve a moverse")
+	# Otra vez: ya no regala.
+	seen = []
+	await _talk(_npc("Profesora"))
+	await _advance(seen)
+	check(seen.size() == 1 and seen[0].contains("Qué tal con Eevee"), "con el flag puesto, otro texto: %s" % [seen])
+	check(PlayerData.current.party.size() == 2, "y no regala otro")
+
+
+func _counter() -> void:
+	print("  -- vars")
+	var candies := PlayerData.current.bag.quantity(&"rarecandy")
+	var all: Array = []
+	for i in 5:
+		var seen: Array = []
+		await _talk(_npc("Contador"))
+		await _advance(seen)
+		all.append(seen)
+	print("  textos: ", all)
+	check(NovaScript.get_var("VAR_MAPTEST_CHARLAS") == 5, "addvar: 5 charlas (%d)" % NovaScript.get_var("VAR_MAPTEST_CHARLAS"))
+	check(all[1].has("Ya hemos hablado 2 veces."), "buffernumberstring + {STR_VAR_1}")
+	check(PlayerData.current.bag.quantity(&"rarecandy") == candies + 1 and NovaScript.get_flag("FLAG_MAPTEST_PREMIO_CHARLAS"), "a la quinta, el premio (giveitem)")
+
+
+func _weather() -> void:
+	print("  -- clima")
+	await _talk(_npc("Meteorologa"))
+	var seen: Array = []
+	await _advance(seen)
+	var box := _choice()
+	check(box != null and box.options.size() == 4 and box.options[1] == "Sol intenso", "multichoice con 4 opciones: %s" % [box.options if box else []])
+	check(map.message_box.is_open() and _message().contains("cambiar el tiempo"), "message + waitmessage: la pregunta se queda escrita")
+	await tap("nova_down")
+	await tap("nova_a")
+	await _advance(seen)
+	check(NovaScript.get_var("VAR_MAPTEST_CLIMA") == 2, "switch: setvar VAR_MAPTEST_CLIMA 2")
+	check(map.current_weather() == RpgWeather.Kind.SUNNY, "setweather WEATHER_DROUGHT + doweather: sol intenso")
+	check(map.weather_node != null and map.weather_node.kind == RpgWeather.Kind.SUNNY, "y el mapa lo pone")
+
+
+func _trainer() -> void:
+	print("  -- entrenador")
+	await _talk(_npc("Entrenador"))
+	var seen: Array = []
+	await _advance(seen, func(): return get_tree().current_scene != map)
+	check(seen.size() > 0 and seen[0].contains("miradas se cruzan"), "su frase antes del combate")
+	var battle := await _wait_battle()
+	check(battle != null and battle.trainer_name == "Joven Teo" and battle.trainer_team.contains("Purrloin"), "trainerbattle_single: combate contra Joven Teo con su equipo (data/trainers/joven_teo.tres)")
+	if battle == null:
+		return
+	check(battle.trainer_lose_text == "¡Vaya! ¡Qué fuerte eres!", "con el texto de derrota del script")
+	while battle.mode != 2:
+		await frames(1)
+	battle.winner = "Tú"
+	battle._finish_battle()
+	await _wait_map()
+	await frames(30)
+	check(NovaScript.trainer_defeated("TRAINER_JOVEN_TEO"), "al ganar, queda vencido (defeated)")
+	check(map.current_weather() == RpgWeather.Kind.SUNNY, "el clima sigue al volver del combate")
+	await frames(30)
+	check(map.tasks.is_empty() and not map.player_controls_locked, "el script acaba tras el combate")
+	seen = []
+	await _talk(_npc("Entrenador"))
+	await _advance(seen)
+	check(seen.size() == 1 and seen[0].contains("Tengo que entrenar más"), "vencido: ya no lucha, dice su frase: %s" % [seen])
+	check(get_tree().current_scene == map, "y no hay combate")
+
+
+func _wait_battle() -> Node:
+	for i in 1500:
+		await frames(1)
+		var cur := get_tree().current_scene
+		if cur != null and cur.scene_file_path.ends_with("battle_scene.tscn"):
+			return cur
+	return null
+
+
+func _wild() -> void:
+	print("  -- Pokémon salvaje")
+	await _talk(_npc("PokemonSalvaje"))
+	var seen: Array = []
+	await _advance(seen, func(): return get_tree().current_scene != map)
+	check(seen.has("¡Gruaah!"), "su grito y su texto")
+	var battle := await _wait_battle()
+	check(battle != null and battle.encounter == 1 and battle.wild_team.contains("Lucario") and battle.wild_team.contains("Level: 10"), "setwildbattle + dowildbattle: Lucario de nivel 10")
+	if battle == null:
+		return
+	while battle.mode != 2:
+		await frames(1)
+	battle.winner = "Tú"
+	battle._finish_battle()
+	await _wait_map()
+	seen = []
+	await _advance(seen)
+	print("  textos: ", seen)
+	check(seen.has("Lucario se ha marchado..."), "el script sigue tras el combate (VAR_RESULT = B_OUTCOME_WON)")
+	check(_npc("PokemonSalvaje") == null or not map.objects.has(_npc("PokemonSalvaje")), "removeobject: Lucario se va")
+	check(NovaScript.get_flag("FLAG_HIDE_MAPTEST_LUCARIO"), "y su event_flag queda puesto")
+
+
+func _persistence() -> void:
+	print("  -- al volver al mapa")
+	await _load_map()
+	if map == null:
+		return
+	check(_npc("PokemonSalvaje") == null, "con su flag puesto, Lucario ya no sale")
+	check(map.current_weather() == RpgWeather.Kind.SUNNY, "MAP_SCRIPT_ON_TRANSITION vuelve a poner el clima de la var")
+	var saved := PlayerData.from_dict(JSON.parse_string(JSON.stringify(PlayerData.current.to_dict())))
+	check(bool(saved.flags.get("flag:FLAG_MAPTEST_RECIBIO_EEVEE", false)) and int(saved.flags.get("var:VAR_MAPTEST_CLIMA", 0)) == 2
+		and bool(saved.flags.get("trainer:TRAINER_JOVEN_TEO", false)), "flags, vars y entrenadores se guardan con la partida")

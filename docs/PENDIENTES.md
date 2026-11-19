@@ -25,9 +25,20 @@ Cosas que faltan o que quedaron a medias. Al resolver una, se borra de aquí.
   combate.
 
 ## NPC de combate
-- **Entrenadores:** luchan al hablarles; falta que te vean y vengan (línea de visión de B2W2) y
-  su sprite en el combate.
-- **Pokémon fijos:** no desaparecen al vencerlos o capturarlos.
+- **Entrenadores:** luchan al hablarles; falta que te vean y vengan (línea de visión de B2W2,
+  `trainer_type`/`trainer_range` del ObjectEvent) y su sprite en el combate.
+
+## Scripts (.pks)
+- **Comandos por portar:** `warp`/`warpsilent` (con RpgMapTravel), `pokemart` (el `mart` ya se
+  compila: `PksProgram.mart`), `trainerbattle_double` y los demás tipos de trainerbattle,
+  `playbgm`/`fadedefaultbgm`, `setrespawn`, `addobject`/`showobjectat`, `hideobjectat`, `fadescreen`,
+  `setmetatile`, `checkpartymove`, `giveegg`.
+- **Mensajes:** `msgbox` se cierra al pulsar A; en pokeemerald `MSGBOX_DEFAULT` deja la caja abierta
+  hasta `release`.
+- **Exportar:** los `.pks` hay que incluirlos a mano en el filtro de exportación (`*.pks`). Un
+  `EditorImportPlugin` que los compile al importar lo evitaría.
+- **Al perder un combate de script:** el script acaba (como en pokeemerald), pero no hay vuelta al
+  Centro Pokémon (ver «Final del combate»).
 
 ## Final del combate
 - **Al perder:** se vuelve al mapa en el mismo sitio; en B2W2 se aparece en el último Centro

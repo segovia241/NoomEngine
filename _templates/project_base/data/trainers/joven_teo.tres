@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TrainerData" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/trainer_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trainer_class = "Joven"
+trainer_name = "Teo"
+team = "Patrat
+Level: 6
+- Tackle
+- Leer
+- Bite
+
+Purrloin
+Level: 7
+- Scratch
+- Growl
+- Assist
+- Sand Attack"
+prize_money = 112
+lose_text = "¡Vaya! ¡Qué fuerte eres!"
