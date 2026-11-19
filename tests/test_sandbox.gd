@@ -14,6 +14,73 @@ func check(cond: bool, label: String) -> void:
 		failures += 1
 
 
+## En los dos sentidos: lo editado en el sandbox (en el editor de Godot) vuelve a la plantilla, sin
+## los uid de importación; lo nuevo del sandbox también; si cambia en los dos, conflicto. Deja la
+## plantilla como estaba.
+func _two_way(root: String) -> void:
+	var rel := "scenes/battle/battle_level_up_window.tscn"
+	var tpl := ProjectSettings.globalize_path("res://_templates/project_base/" + rel)
+	var original := FileAccess.get_file_as_bytes(tpl)
+	# 1. Editado en el sandbox -> a la plantilla.
+	var text := original.get_string_from_utf8()
+	_put(root.path_join(rel), text.replace("offset_right = 80.0", "offset_right = 81.0"))
+	var r := NovaSandbox.sync()
+	check(r["pulled"] == 1 and r["pulled_files"] == [rel] and FileAccess.get_file_as_string(tpl).contains("offset_right = 81.0"),
+		"lo editado en el sandbox vuelve a la plantilla (%s)" % [r["pulled_files"]])
+	check(NovaSandbox.sync()["written"] == 0, "y queda en paz: la siguiente sincronización no escribe nada")
+	# 2. Sin los uid de las texturas (cambian en cada proyecto); con el del script.
+	var popup := "scenes/battle/battle_ability_popup.tscn"
+	var popup_tpl := ProjectSettings.globalize_path("res://_templates/project_base/" + popup)
+	var popup_orig := FileAccess.get_file_as_bytes(popup_tpl)
+	var ptext := popup_orig.get_string_from_utf8()
+	ptext = ptext.replace('[ext_resource type="Texture2D" path="res://graphics/ui/battle/ability/bar_player.png" id="2"]',
+		'[ext_resource type="Texture2D" uid="uid://bnovaprueba01" path="res://graphics/ui/battle/ability/bar_player.png" id="2"]')
+	ptext = ptext.replace('[ext_resource type="Script" path="res://scripts/battle/battle_ability_popup.gd" id="1"]',
+		'[ext_resource type="Script" uid="uid://bnovaprueba02" path="res://scripts/battle/battle_ability_popup.gd" id="1"]')
+	_put(root.path_join(popup), ptext)
+	NovaSandbox.sync()
+	var pulled := FileAccess.get_file_as_string(popup_tpl)
+	check(not pulled.contains("uid://bnovaprueba01") and pulled.contains('path="res://graphics/ui/battle/ability/bar_player.png"'),
+		"sin el uid de la textura (se queda la ruta)")
+	check(pulled.contains("uid://bnovaprueba02"), "con el uid del script")
+	# 3. Un archivo nuevo del sandbox -> a la plantilla.
+	var new_rel := "scenes/zz_nueva_escena.tscn"
+	_put(root.path_join(new_rel), '[gd_scene format=3]\n\n[node name="Nueva" type="Node"]\n')
+	r = NovaSandbox.sync()
+	var new_tpl := ProjectSettings.globalize_path("res://_templates/project_base/" + new_rel)
+	check(r["pulled_files"].has(new_rel) and FileAccess.file_exists(new_tpl), "un archivo nuevo del sandbox va a la plantilla")
+	_put(root.path_join("_nota.txt"), "no")
+	check(not NovaSandbox.sync()["pulled_files"].has("_nota.txt"), "lo que no es de la plantilla no se trae")
+	DirAccess.remove_absolute(root.path_join("_nota.txt"))
+	DirAccess.remove_absolute(new_tpl)
+	NovaSandbox.sync()
+	check(not FileAccess.file_exists(root.path_join(new_rel)), "y si se quita de la plantilla, se va del sandbox")
+	# 4. Cambiado en los dos: gana la plantilla; lo del sandbox, aparte.
+	_put(root.path_join(rel), original.get_string_from_utf8().replace("offset_bottom = 96.0", "offset_bottom = 97.0"))
+	_put(tpl, original.get_string_from_utf8().replace("offset_bottom = 96.0", "offset_bottom = 98.0"))
+	r = NovaSandbox.sync()
+	check(r["conflicts"] == [rel] and FileAccess.get_file_as_string(root.path_join(rel)).contains("offset_bottom = 98.0")
+		and FileAccess.get_file_as_string(root.path_join(rel) + ".conflicto").contains("offset_bottom = 97.0"),
+		"cambiado en los dos: gana la plantilla y lo del sandbox queda en .conflicto")
+	DirAccess.remove_absolute(root.path_join(rel) + ".conflicto")
+	# Todo como estaba.
+	_put_bytes(tpl, original)
+	_put_bytes(popup_tpl, popup_orig)
+	NovaSandbox.sync()
+	check(FileAccess.get_file_as_bytes(root.path_join(rel)) == original and FileAccess.get_file_as_bytes(tpl) == original,
+		"la plantilla y el sandbox vuelven a como estaban")
+
+
+func _put(abs_path: String, text: String) -> void:
+	_put_bytes(abs_path, text.to_utf8_buffer())
+
+
+func _put_bytes(abs_path: String, bytes: PackedByteArray) -> void:
+	var f := FileAccess.open(abs_path, FileAccess.WRITE)
+	f.store_buffer(bytes)
+	f.close()
+
+
 func _ready() -> void:
 	var info := NovaSandbox.sync()
 	var root: String = info["path"]
@@ -38,6 +105,7 @@ func _ready() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(probe))
 	var removed := NovaSandbox.sync()
 	check(removed["removed"] == 1 and not FileAccess.file_exists(root.path_join("scripts/zz_sandbox_test.gd")), "uno quitado de la plantilla se borra")
+	await _two_way(root)
 	# El sandbox arranca.
 	var exe := OS.get_executable_path()
 	var out: Array = []

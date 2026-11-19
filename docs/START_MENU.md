@@ -85,6 +85,21 @@ de DEBUG ya lo usa. Al continuar, `GameState.resume_location()` deja preparada l
 mapa coloca al jugador con `GameState.restore_player(self)`, como hace `map_test.gd`.
 `PlayerData.read_save()` lee una partida sin cambiar la activa.
 
+### DEBUG > Combate
+
+Un combate de prueba con los equipos que se quieran
+(`scripts/ui/debug/debug_menu.gd`, `_build_battle_tab`):
+- **Mi equipo:** se busca la especie, se elige el nivel y «→ Mi equipo» la mete en el equipo de la
+  partida.
+- **Rival:** «→ Rival» la añade a su lista (`DebugMenu.battle_foe`).
+- **Tipo:** salvaje o entrenador (con su nombre), individual o doble.
+- **Comenzar combate:** `start_battle()` arma el combate con `battle_info()` y lo lanza con
+  `map.request_battle()`, con la misma transición que uno de verdad. Sin mapa, abre la escena de
+  combate directamente.
+
+Comprueba antes que el rival tenga Pokémon, que tu equipo pueda luchar y que en dobles cada lado
+tenga al menos dos. Prueba: `tests/test_debug_battle.tscn`.
+
 ## Opciones
 
 Las filas de B2W2 (velocidad del texto, animaciones de combate y sonido estéreo/mono) y además:

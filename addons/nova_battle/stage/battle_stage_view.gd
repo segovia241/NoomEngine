@@ -584,6 +584,53 @@ func play_animation(id: String, user: int, target: int = -1, mute := false) -> B
 	return p
 
 
+## Efecto de B2W2 (Bw2EffectPlayer: clima al empezar y subida/bajada de características, con las
+## partículas, sonidos, fundidos y cámara de pokebw2) de `user`, o null (sin animaciones o sin
+## ese efecto).
+func play_bw2_effect(id: String, user: int, mute := false) -> Bw2EffectPlayer:
+	if not Engine.is_editor_hint() and not GameSettings.battle_animations():
+		return null
+	if not Bw2EffectPlayer.has_effect(id) or world == null or not is_inside_tree():
+		return null
+	var p := Bw2EffectPlayer.new()
+	p.name = "Bw2_" + id
+	p.mute = mute
+	p.setup(self, id, user)
+	add_child(p)
+	return p
+
+
+## Funde el escenario (fondo y bases; BtlvStage y BtlvField de B2W2) hacia `color` (0..1).
+func set_stage_fade(amount: float, color: Color = Color.BLACK) -> void:
+	var sprites: Array = [_bg, _player_base, _foe_base]
+	sprites.append_array(_bg_mirrors)
+	for spr in sprites:
+		if spr == null:
+			continue
+		if amount <= 0.0:
+			if spr.material is ShaderMaterial and spr.has_meta("_stage_fade"):
+				spr.material = null
+				spr.remove_meta("_stage_fade")
+			continue
+		var m := spr.material as ShaderMaterial
+		if m == null or not spr.has_meta("_stage_fade"):
+			m = BattleAnimPlayer.material_for(0)
+			spr.material = m
+			spr.set_meta("_stage_fade", true)
+		m.set_shader_parameter("flash_color", Color(color.r, color.g, color.b, amount))
+
+
+## Fundido actual del escenario (alfa = cuánto), para pruebas.
+func stage_fade() -> Color:
+	var m := _bg.material as ShaderMaterial if _bg != null else null
+	return m.get_shader_parameter("flash_color") if m != null else Color(0, 0, 0, 0)
+
+
+## Puestos con Pokémon.
+func battler_slots() -> Array:
+	return _battlers.keys()
+
+
 ## Dinamax/Gigamax (Gen 8): el Pokémon crece desde su base con un destello rojo, o vuelve a su
 ## tamaño. Essentials no trae animación; los ajustes están en dynamax_scale/dynamax_tint.
 ## Devuelve el Tween (o null).

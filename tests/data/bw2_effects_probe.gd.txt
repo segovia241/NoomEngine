@@ -1,0 +1,154 @@
+extends Node
+## Efectos de combate de B2W2 (Bw2EffectPlayer + SplEmitter). Ver tests/test_bw2_effects.gd.
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _ready() -> void:
+	await get_tree().process_frame
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	GameSettings.set_value("battle_animations", true)
+	await _emitter()
+	await _effects()
+	await _battle()
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+## El emisor de la subida de características (partícula 155) a mano, paso a paso.
+func _emitter() -> void:
+	print("  -- emisor SPL")
+	var res := SplEmitter.load_resource("res://graphics/battle/particles/155")
+	check(res["emitters"].size() == 1 and res["textures"].size() == 2, "partícula 155: 1 emisor y 2 texturas")
+	var e := SplEmitter.create("res://graphics/battle/particles/155", 0)
+	add_child(e)
+	e.set_process(false)
+	var counts := []
+	var steps := 0
+	while not e.is_done() and steps < 400:
+		e._step()
+		steps += 1
+		counts.append(e.particle_count())
+	print("  pasos: %d, partículas a los 4/5/20/50/80: %s" % [steps, [counts[3], counts[4], counts[19], counts[49], counts[79]]])
+	check(counts[3] == 0 and counts[5] > 0, "startDelay 4: empieza a soltar en el 5.º paso")
+	check(counts.max() > 20, "suelta una partícula (y su hija) por paso (%d como mucho)" % counts.max())
+	check(e.is_done() and steps >= 50 and steps <= 92, "acaba cuando su vida (45) y la de sus partículas (40) se gastan (%d pasos)" % steps)
+	e.queue_free()
+
+
+func _new_battle(team: String) -> Node:
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_seed = "1,2,3,4"
+	battle.encounter = 1
+	battle.wild_team = team
+	GameState.return_scene = ""
+	get_tree().root.add_child(battle)
+	get_tree().current_scene = battle
+	return battle
+
+
+## Cada efecto en el escenario, sin combate de por medio.
+func _effects() -> void:
+	print("  -- efectos")
+	PlayerData.new_game()
+	var pk := PartyPokemon.create("pikachu", 20)
+	pk.moves = PackedStringArray(["thundershock"])
+	pk.reset_pp()
+	PlayerData.current.add_to_party(pk)
+	var battle := _new_battle("Patrat\nLevel: 5\n- Splash")
+	while battle.mode != 2:
+		await frames(1)
+	var view: BattleStageView = battle.view
+	for id in ["rain", "hail", "sandstorm", "sun", "stat_up", "stat_down"]:
+		for slot in ([0] if not id.begins_with("stat") else [0, 1]):
+			var p := view.play_bw2_effect(id, slot)
+			check(p != null, "%s (%d): empieza" % [id, slot])
+			if p == null:
+				continue
+			var seen := {"particles": 0, "fade": 0.0, "fade_color": Color.BLACK, "mon_fade": 0.0, "camera": false, "se": false}
+			var t := 0
+			while is_instance_valid(p) and not p.is_done() and t < 60 * 10:
+				await frames(1)
+				t += 1
+				var n := 0
+				for c in view.world.get_children():
+					if c is SplEmitter:
+						n += c.particle_count()
+				seen["particles"] = maxi(seen["particles"], n)
+				var f := view.stage_fade()
+				if f.a > seen["fade"]:
+					seen["fade"] = f.a
+					seen["fade_color"] = Color(f.r, f.g, f.b)
+				var spr := view.get_battler(slot).get_node_or_null("Sprite") as CanvasItem if view.has_battler(slot) else null
+				if spr != null and spr.material is ShaderMaterial:
+					seen["mon_fade"] = maxf(seen["mon_fade"], (spr.material as ShaderMaterial).get_shader_parameter("flash_color").a)
+				if view.camera.is_busy():
+					seen["camera"] = true
+				if is_instance_valid(p):
+					for c in p.get_children():
+						if c is AudioStreamPlayer and c.playing:
+							seen["se"] = true
+			print("  %s (%d): %d fotogramas, %s" % [id, slot, t, seen])
+			check(not is_instance_valid(p) or p.is_done(), "%s (%d): acaba (%d fotogramas)" % [id, slot, t])
+			check(seen["particles"] > 5, "%s (%d): con sus partículas de B2W2 (%d)" % [id, slot, seen["particles"]])
+			check(seen["se"], "%s (%d): con su sonido" % [id, slot])
+			match id:
+				"rain", "hail":
+					check(absf(seen["fade"] - 10.0 / 16.0) < 0.01 and seen["fade_color"].is_equal_approx(Color.BLACK), "%s: el escenario se oscurece (PaletteFade 2, 0, 10, negro)" % id)
+				"sandstorm", "sun":
+					check(absf(seen["fade"] - 6.0 / 16.0) < 0.01 and seen["fade_color"].is_equal_approx(Color(1, 1, 0)), "%s: el escenario se tiñe de amarillo (PaletteFade 2, 0, 6, 0x3ff)" % id)
+					check(absf(seen["mon_fade"] - 6.0 / 16.0) < 0.01, "%s: y los Pokémon (McssPalFade 0, 6)" % id)
+				_:
+					check(seen["camera"], "%s (%d): la cámara va al Pokémon y vuelve (CameraMovePreset 15/17)" % [id, slot])
+			check(view.stage_fade().a == 0.0, "%s: el escenario vuelve a su color" % id)
+			await frames(5)
+	battle.queue_free()
+	await frames(5)
+
+
+## Un combate: Pelipper con Llovizna saca la lluvia, usa Agilidad y Patrat usa Malicioso.
+func _battle() -> void:
+	print("  -- combate")
+	PlayerData.new_game()
+	var pk := PartyPokemon.create("pelipper", 50)
+	pk.ability = "drizzle"
+	pk.moves = PackedStringArray(["agility"])
+	pk.reset_pp()
+	PlayerData.current.add_to_party(pk)
+	var battle := _new_battle("Patrat\nLevel: 50\n- Leer")
+	var seen := {}
+	var t := 0
+	var turns := 0
+	while t < 60 * 90 and seen.size() < 3:
+		await frames(1)
+		t += 1
+		for c in battle.view.get_children():
+			if c is Bw2EffectPlayer:
+				seen[c.effect_id] = true
+		if battle.mode == 1 and t % 30 == 0:
+			Input.action_press("nova_a")
+			await frames(2)
+			Input.action_release("nova_a")
+		if battle.mode == 2 and turns < 4:
+			turns += 1
+			battle._choose("move 1")
+	print("  efectos vistos: ", seen.keys())
+	check(seen.has("rain"), "Llovizna: la lluvia de B2W2 al empezar (efecto 055)")
+	check(seen.has("stat_up"), "Agilidad: la subida de B2W2 (efecto 048)")
+	check(seen.has("stat_down"), "Malicioso: la bajada de B2W2 (efecto 049)")
+	battle.winner = "Tú"
+	battle._finish_battle()
+	for i in 300:
+		await frames(1)
+		if get_tree().current_scene is RpgMap:
+			break

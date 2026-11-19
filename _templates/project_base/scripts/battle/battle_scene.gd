@@ -961,6 +961,22 @@ func _common(id: String, slot: int, fallback: AudioStream = null, target: int = 
 		await p.finished)
 
 
+## Efecto de B2W2 (Bw2EffectPlayer: clima al empezar, subida/bajada de características) con las
+## partículas, sonidos y fundidos de pokebw2; si el proyecto no lo tiene, la animación común de
+## Essentials del mismo nombre.
+func _bw2_effect(id: String, slot: int, fallback: AudioStream = null) -> void:
+	_anim(func() -> void:
+		var p := view.play_bw2_effect(id, slot)
+		if p != null:
+			await p.finished
+			return
+		var a := view.play_animation(id, slot, 1 if WEATHER_ANIMS.values().has(id) else -1)
+		if a == null:
+			_play(fallback)
+			return
+		await a.finished)
+
+
 ## Pokémon activos por lado según el formato (dobles 2, triples 3).
 func side_size() -> int:
 	if battle_format.contains("triples"):
@@ -1369,7 +1385,7 @@ func _parse_line(line: String) -> void:
 			var amount := int(p[4]) if p.size() > 4 else 1
 			var up := p[1] == "-boost"
 			var word := ("subió" if amount < 2 else "subió mucho") if up else ("bajó" if amount < 2 else "bajó mucho")
-			_common("stat_up" if up else "stat_down", _slot_of(p[2]), sound_stat_up if up else sound_stat_down)
+			_bw2_effect("stat_up" if up else "stat_down", _slot_of(p[2]), sound_stat_up if up else sound_stat_down)
 			_msg("¡%s de %s %s!" % [STAT_NAMES.get(p[3], p[3]), _who(p[2]), word])
 		"-terastallize":
 			var side := _side_of(p[2])
@@ -1487,7 +1503,7 @@ func _parse_line(line: String) -> void:
 		"-weather":
 			var w := p[2]
 			if WEATHER_ANIMS.has(w):
-				_common(WEATHER_ANIMS[w], 0, null, 1)
+				_bw2_effect(WEATHER_ANIMS[w], 0)
 		"-fieldstart":
 			var t := p[2].trim_prefix("move: ")
 			if TERRAIN_ANIMS.has(t):

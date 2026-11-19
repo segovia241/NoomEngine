@@ -10,6 +10,11 @@ class_name SceneRunnerTool
 ## «Sandbox de la plantilla»: en vez del proyecto abierto, usa un proyecto de pruebas fijo
 ## (NovaSandbox, en .sandbox/) que se pone al día con lo último de Nova (addons, plantilla y Dex)
 ## justo antes de cada ejecución. Así se prueba lo que se integra sin crear un proyecto nuevo.
+##
+## «Editar la plantilla en Godot»: abre el sandbox en el editor de Godot para cambiar las escenas
+## de la plantilla (mochila, Pokédex, combate...) como en cualquier proyecto. Lo que se guarde allí
+## vuelve a _templates/project_base en la siguiente sincronización (NovaSandbox.sync), y de ahí a
+## cada proyecto nuevo.
 
 ## Escenas de la plantilla de proyecto, con su nombre y para qué sirven al abrirlas solas.
 const TEMPLATE_SCENES: Array[Dictionary] = [
@@ -121,11 +126,22 @@ func _build_ui() -> void:
 	sb.add_child(sandbox_check)
 	var sync_button := Button.new()
 	sync_button.text = "Sincronizar ahora"
-	sync_button.tooltip_text = "Copia al sandbox lo que haya cambiado en Nova (addons, plantilla y Dex)."
+	sync_button.tooltip_text = "Pone al día el sandbox y la plantilla: copia al sandbox lo que haya cambiado en Nova (addons, plantilla y Dex) y trae a la plantilla lo que se haya editado en el sandbox."
 	sync_button.pressed.connect(func() -> void:
 		_sync_sandbox()
 		refresh())
 	sb.add_child(sync_button)
+	var edit_button := Button.new()
+	edit_button.text = "Editar la plantilla en Godot"
+	edit_button.tooltip_text = "Abre el sandbox en el editor de Godot: cambia allí las escenas de la plantilla (mochila, Pokédex, combate...) y guarda. Al sincronizar (este botón, «Sincronizar ahora» o Run) vuelven a la plantilla y a cada proyecto nuevo."
+	edit_button.pressed.connect(func() -> void:
+		status_label.text = "Abriendo el sandbox en el editor de Godot…"
+		var info := NovaSandbox.open_editor()
+		var text := NovaSandbox.describe(info)
+		status_label.text = text + " Editor de Godot abierto: lo que guardes volverá a la plantilla al sincronizar."
+		sandbox_label.text = text
+		refresh())
+	sb.add_child(edit_button)
 	sandbox_label = Label.new()
 	sandbox_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sandbox_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

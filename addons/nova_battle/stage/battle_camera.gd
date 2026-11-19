@@ -220,6 +220,17 @@ func reset_b2w2() -> void:
 	_go([[b[0], b[1], 0.0, {"frames": settings.return_frames, "brake": settings.return_brake}]])
 
 
+## CameraMovePreset de los efectos de B2W2 (btlv_effvm.c): 15 al Pokémon de `slot`, 16 al de
+## enfrente, 17 (y el resto) al encuadre normal; en `frames` fotogramas con `brake`.
+func preset_b2w2(preset: int, slot: int, frames: int, brake: int = 0) -> void:
+	var f: Array
+	match preset:
+		15: f = slot_frame(slot)
+		16: f = slot_frame(slot ^ 1)
+		_: f = base_frame()
+	_go([[f[0], f[1], 0.0, {"frames": frames, "brake": brake}]])
+
+
 ## Temblor (BtlvCamera_Shake): `horizontal` o vertical, amplitud en unidades 3D de B2W2, cada paso
 ## dura `step_frames` (+ `wait`) fotogramas, y cada vuelta son 4 pasos (0 -> +A -> 0 -> -A -> 0).
 func shake(horizontal: bool, amplitude: float, step_frames: int = 2, wait: int = 0, count: int = 4) -> void:

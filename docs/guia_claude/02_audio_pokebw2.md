@@ -79,6 +79,7 @@ Músicas ya extraídas (para no repetirlas):
 | `audio/bgm/battle/wild_b2w2.ogg` | `SEQ_BGM_VS_NORAPOKE` | `build_encounters.py` |
 | `audio/me/level_up.ogg` | `SEQ_ME_LVUP` (fanfarria) | `tools/battle/build_level_up_sounds.py` |
 | `audio/sfx/battle/exp_gauge.ogg`, `exp_full.ogg` | `SEQ_SE_EXP`, `SEQ_SE_EXPMAX` | `tools/battle/build_level_up_sounds.py` |
+| `audio/sfx/battle/effects/be_se_*.ogg` | `SEQ_SE_BE_SE_12/13` (características), `_017-020` (clima) | `tools/battle/build_bw2_effects.py` |
 | `audio/bgm/battle/vs_trainer.ogg` | `SEQ_BGM_VS_TRAINER` | `build_battle_music.py` |
 | `audio/bgm/battle/win_wild.ogg` | `SEQ_BGM_WIN1` | `build_battle_music.py` |
 | `audio/bgm/battle/win_trainer.ogg` | `SEQ_BGM_WIN2` | `build_battle_music.py` |

@@ -1,7 +1,8 @@
 class_name DebugMenu
 extends PanelContainer
-## Menú de depuración (Start > DEBUG): añadir objetos a la mochila, Pokémon al equipo y
-## cambiar datos de la partida (PlayerData.current). Pensado para teclado y ratón: Tab/flechas
+## Menú de depuración (Start > DEBUG): añadir objetos a la mochila, Pokémon al equipo,
+## cambiar datos de la partida (PlayerData.current) y preparar un combate de prueba (pestaña
+## Combate: tu equipo, el del rival y «Comenzar combate»). Pensado para teclado y ratón: Tab/flechas
 ## para moverse, Enter para pulsar, Escape para cerrar.
 ##   var menu := DebugMenu.open_overlay(self); menu.closed.connect(...)
 
@@ -64,6 +65,7 @@ func _ready() -> void:
 	root.add_child(tabs)
 	tabs.add_child(_build_items_tab())
 	tabs.add_child(_build_pokemon_tab())
+	tabs.add_child(_build_battle_tab())
 	tabs.add_child(_build_game_tab())
 	tabs.add_child(_build_flags_tab())
 	tabs.add_child(_build_shaders_tab())
@@ -76,6 +78,7 @@ func _ready() -> void:
 	_load_species()
 	_refresh_party()
 	_refresh_bag_info()
+	_fill_battle_lists()
 	_item_filter.grab_focus.call_deferred()
 
 
@@ -386,6 +389,234 @@ func _refresh_party() -> void:
 		var held := GameItem.get_item(p.item)
 		_party_list.add_item("%s Nv.%d  PS %d/%d %s %s" % [p.display_name(), p.level, p.hp, p.max_hp(),
 			p.status.to_upper(), ("◆ " + held.name) if held else ""])
+
+
+# --- Combate de prueba ---------------------------------------------------------
+
+## El rival del combate de prueba: [{species, level}]. Se recuerda mientras se juega.
+static var battle_foe: Array = []
+static var battle_kind := 1          # 0 salvaje, 1 entrenador
+static var battle_double := false
+static var battle_trainer_name := "Rival de prueba"
+
+const BATTLE_SINGLE_FORMAT := "gen9randombattle"
+const BATTLE_DOUBLE_FORMAT := "gen9randomdoublesbattle"
+
+var _battle_species: ItemList
+var _battle_filter: LineEdit
+var _battle_level: SpinBox
+var _battle_mine: ItemList
+var _battle_foe_list: ItemList
+var _battle_kind: OptionButton
+var _battle_double_check: CheckBox
+var _battle_name: LineEdit
+
+
+## Pestaña Combate: una lista de especies (buscar, nivel) que se añade a tu equipo (el de la
+## partida) o al del rival, las dos listas y «Comenzar combate».
+func _build_battle_tab() -> Control:
+	var tab := HBoxContainer.new()
+	tab.name = "Combate"
+	var left := VBoxContainer.new()
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tab.add_child(left)
+	_battle_filter = LineEdit.new()
+	_battle_filter.placeholder_text = "Buscar especie…"
+	_battle_filter.text_changed.connect(func(_t: String) -> void: _fill_battle_species())
+	left.add_child(_battle_filter)
+	_battle_species = ItemList.new()
+	_battle_species.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_battle_species.add_theme_font_size_override("font_size", 11)
+	left.add_child(_battle_species)
+	var lrow := HBoxContainer.new()
+	left.add_child(lrow)
+	var ll := Label.new()
+	ll.text = "Nivel"
+	lrow.add_child(ll)
+	_battle_level = SpinBox.new()
+	_battle_level.min_value = 1
+	_battle_level.max_value = 100
+	_battle_level.value = 30
+	lrow.add_child(_battle_level)
+	var addrow := HBoxContainer.new()
+	left.add_child(addrow)
+	_button(addrow, "→ Mi equipo", _battle_add_mine)
+	_button(addrow, "→ Rival", _battle_add_foe)
+	# Mi equipo (la partida)
+	var mid := VBoxContainer.new()
+	mid.custom_minimum_size = Vector2(190, 0)
+	tab.add_child(mid)
+	var ml := Label.new()
+	ml.text = "Mi equipo (el de la partida)"
+	mid.add_child(ml)
+	_battle_mine = ItemList.new()
+	_battle_mine.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_battle_mine.add_theme_font_size_override("font_size", 10)
+	mid.add_child(_battle_mine)
+	var mrow := HBoxContainer.new()
+	mid.add_child(mrow)
+	_button(mrow, "Quitar", func() -> void:
+		var sel := _battle_mine.get_selected_items()
+		if not sel.is_empty():
+			data.remove_from_party(sel[0])
+			_fill_battle_lists())
+	_button(mrow, "Curar", func() -> void:
+		data.heal_party()
+		_fill_battle_lists())
+	# Rival
+	var right := VBoxContainer.new()
+	right.custom_minimum_size = Vector2(190, 0)
+	tab.add_child(right)
+	var rl := Label.new()
+	rl.text = "Rival"
+	right.add_child(rl)
+	_battle_foe_list = ItemList.new()
+	_battle_foe_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_battle_foe_list.add_theme_font_size_override("font_size", 10)
+	right.add_child(_battle_foe_list)
+	var rrow := HBoxContainer.new()
+	right.add_child(rrow)
+	_button(rrow, "Quitar", func() -> void:
+		var sel := _battle_foe_list.get_selected_items()
+		if not sel.is_empty():
+			battle_foe.remove_at(sel[0])
+			_fill_battle_lists())
+	_button(rrow, "Vaciar", func() -> void:
+		battle_foe.clear()
+		_fill_battle_lists())
+	_battle_kind = OptionButton.new()
+	_battle_kind.add_item("Salvaje")
+	_battle_kind.add_item("Entrenador")
+	_battle_kind.selected = battle_kind
+	_battle_kind.item_selected.connect(func(i: int) -> void: battle_kind = i)
+	right.add_child(_battle_kind)
+	_battle_name = LineEdit.new()
+	_battle_name.text = battle_trainer_name
+	_battle_name.placeholder_text = "Nombre del entrenador"
+	_battle_name.text_changed.connect(func(t: String) -> void: battle_trainer_name = t)
+	right.add_child(_battle_name)
+	_battle_double_check = CheckBox.new()
+	_battle_double_check.text = "Combate doble"
+	_battle_double_check.button_pressed = battle_double
+	_battle_double_check.toggled.connect(func(on: bool) -> void: battle_double = on)
+	right.add_child(_battle_double_check)
+	_button(right, "Comenzar combate", start_battle)
+	return tab
+
+
+func _fill_battle_species() -> void:
+	if _battle_species == null:
+		return
+	_battle_species.clear()
+	var f := BattleUtils.to_id(_battle_filter.text)
+	for id in _species_ids:
+		if f.is_empty() or id.contains(f):
+			_battle_species.add_item(id)
+	if _battle_species.item_count > 0:
+		var pick := 0
+		for i in _battle_species.item_count:
+			if _battle_species.get_item_text(i) == f:
+				pick = i
+				break
+		_battle_species.select(pick)
+
+
+func _fill_battle_lists() -> void:
+	if _battle_mine == null:
+		return
+	if _battle_species.item_count == 0:
+		_fill_battle_species()
+	_battle_mine.clear()
+	for p in data.party:
+		_battle_mine.add_item("%s Nv.%d  PS %d/%d" % [p.display_name(), p.level, p.hp, p.max_hp()])
+	_battle_foe_list.clear()
+	for e in battle_foe:
+		_battle_foe_list.add_item("%s Nv.%d" % [e["species"], e["level"]])
+
+
+func _battle_pick() -> String:
+	var sel := _battle_species.get_selected_items()
+	return _battle_species.get_item_text(sel[0]) if not sel.is_empty() else ""
+
+
+func _battle_add_mine() -> void:
+	var sp := _battle_pick()
+	if sp.is_empty():
+		return
+	if data.party.size() >= PlayerData.MAX_PARTY:
+		_say("Tu equipo está lleno.")
+		return
+	var p := PartyPokemon.create(sp, int(_battle_level.value))
+	if p == null or not data.add_to_party(p):
+		_say("No se pudo añadir.")
+		return
+	_say("A tu equipo: %s Nv.%d." % [p.display_name(), p.level])
+	_fill_battle_lists()
+	_refresh_party()
+
+
+func _battle_add_foe() -> void:
+	var sp := _battle_pick()
+	if sp.is_empty():
+		return
+	if battle_foe.size() >= PlayerData.MAX_PARTY:
+		_say("El equipo del rival está lleno (6).")
+		return
+	battle_foe.append({"species": sp, "level": int(_battle_level.value)})
+	_say("Al rival: %s Nv.%d." % [sp, int(_battle_level.value)])
+	_fill_battle_lists()
+
+
+## Lo que se le pide al mapa (RpgMap.request_battle, como los scripts .pks): salvaje con los
+## Pokémon del rival o entrenador con ese equipo (texto de Showdown) y nombre.
+func battle_info() -> Dictionary:
+	var fmt := BATTLE_DOUBLE_FORMAT if battle_double else BATTLE_SINGLE_FORMAT
+	if battle_kind == 0:
+		var mons: Array = []
+		for e in battle_foe:
+			mons.append({"species": e["species"], "level": e["level"]})
+		return {"kind": "wild", "pokemon": mons, "double": battle_double, "format": fmt}
+	var sets := PackedStringArray()
+	for e in battle_foe:
+		var pk := PartyPokemon.create(String(e["species"]), int(e["level"]))
+		if pk != null:
+			sets.append(pk.to_showdown_set())
+	return {"kind": "trainer", "name": battle_trainer_name, "team": "\n\n".join(sets), "prize": 0,
+		"lose_text": "", "format": fmt}
+
+
+## «Comenzar combate»: con los dos equipos. Desde el mapa, se lo pide (con su transición); abierto
+## solo (F6), abre la escena de combate.
+func start_battle() -> void:
+	if battle_foe.is_empty():
+		_say("Añade al menos un Pokémon al rival.")
+		return
+	if data.party.filter(func(p: PartyPokemon) -> bool: return not p.is_fainted()).is_empty():
+		_say("Tu equipo necesita al menos un Pokémon que pueda luchar.")
+		return
+	if battle_double and (battle_foe.size() < 2 or data.party.filter(func(p: PartyPokemon) -> bool: return not p.is_fainted()).size() < 2):
+		_say("Un combate doble necesita al menos dos Pokémon en cada equipo.")
+		return
+	var info := battle_info()
+	var map := get_tree().current_scene as RpgMap
+	var tree := get_tree()
+	close()
+	if map != null and map.request_battle(info):
+		return
+	# Sin mapa: la escena de combate directamente.
+	var battle: Node = (load("res://scenes/battle/battle_scene.tscn") as PackedScene).instantiate()
+	if info["kind"] == "wild":
+		battle.encounter = battle.Encounter.WILD
+		var sets := PackedStringArray()
+		for m in info["pokemon"]:
+			sets.append(PartyPokemon.create(String(m["species"]), int(m["level"])).to_showdown_set())
+		battle.wild_team = "\n\n".join(sets)
+	else:
+		battle.encounter = battle.Encounter.TRAINER
+		battle.trainer_name = info["name"]
+		battle.trainer_team = info["team"]
+	battle.battle_format = info["format"]
+	tree.change_scene_to_node(battle)
 
 
 # --- Partida ----------------------------------------------------------------

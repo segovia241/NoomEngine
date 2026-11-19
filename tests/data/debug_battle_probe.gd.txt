@@ -1,0 +1,91 @@
+extends Node
+## Combate de prueba del menú DEBUG (pestaña Combate). Ver tests/test_debug_battle.gd.
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _ready() -> void:
+	get_parent().remove_child.call_deferred(self)
+	get_tree().root.add_child.call_deferred(self)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	PlayerData.new_game()
+	await _run(1, "entrenador")
+	await _run(0, "salvaje")
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func _map() -> RpgMap:
+	for i in 1500:
+		await frames(1)
+		var m := get_tree().current_scene as RpgMap
+		if m != null and m.player != null and not RpgMapTravel.is_black() and i > 20:
+			await frames(10)
+			return m
+	return null
+
+
+func _run(kind: int, label: String) -> void:
+	print("  -- %s" % label)
+	get_tree().change_scene_to_file("res://scenes/maps/map_test.tscn")
+	var map := await _map()
+	check(map != null, "el mapa carga")
+	if map == null:
+		return
+	var menu: DebugMenu = DebugMenu.open_overlay(map)
+	await frames(3)
+	check(menu.find_child("Combate", true, false) != null, "pestaña Combate en el menú DEBUG")
+	# Mi equipo: vacío y luego Garchomp Nv.50 con los botones de la pestaña.
+	while not PlayerData.current.party.is_empty():
+		PlayerData.current.remove_from_party(0)
+	menu._battle_filter.text = "garchomp"
+	menu._fill_battle_species()
+	menu._battle_level.value = 50
+	menu._battle_add_mine()
+	check(PlayerData.current.party.size() == 1 and PlayerData.current.party[0].species == "Garchomp" and PlayerData.current.party[0].level == 50,
+		"«→ Mi equipo»: Garchomp Nv.50 en el equipo de la partida")
+	# Rival: Pikachu Nv.12 y Eevee Nv.14.
+	DebugMenu.battle_foe.clear()
+	for e in [["pikachu", 12], ["eevee", 14]]:
+		menu._battle_filter.text = e[0]
+		menu._fill_battle_species()
+		menu._battle_level.value = e[1]
+		menu._battle_add_foe()
+	check(DebugMenu.battle_foe == [{"species": "pikachu", "level": 12}, {"species": "eevee", "level": 14}], "«→ Rival»: Pikachu Nv.12 y Eevee Nv.14")
+	check(menu._battle_foe_list.item_count == 2 and menu._battle_mine.item_count == 1, "las dos listas se ven")
+	DebugMenu.battle_kind = kind
+	DebugMenu.battle_double = false
+	DebugMenu.battle_trainer_name = "Rival de prueba"
+	menu.start_battle()
+	var battle: Node = null
+	for i in 1500:
+		await frames(1)
+		var cur := get_tree().current_scene
+		if cur != null and cur.scene_file_path.ends_with("battle_scene.tscn"):
+			battle = cur
+			break
+	check(battle != null, "«Comenzar combate» abre el combate (con su transición)")
+	if battle == null:
+		return
+	if kind == 1:
+		check(battle.encounter == 0 and battle.trainer_name == "Rival de prueba", "contra el entrenador «Rival de prueba»")
+		check(battle.trainer_team.contains("Pikachu") and battle.trainer_team.contains("Level: 12") and battle.trainer_team.contains("Eevee"), "con el equipo del rival")
+	else:
+		check(battle.encounter == 1 and battle.wild_team.contains("Pikachu") and battle.wild_team.contains("Eevee"), "salvaje con los Pokémon del rival")
+	while battle.mode != 2:
+		await frames(1)
+	check(String(battle.active["p1"].get("name", "")) == "Garchomp", "saca a mi Garchomp (%s)" % battle.active["p1"].get("name", ""))
+	check(String(battle.active["p2"].get("name", "")) == "Pikachu", "el rival saca a Pikachu (%s)" % battle.active["p2"].get("name", ""))
+	battle.winner = "Tú"
+	battle._finish_battle()
+	await _map()

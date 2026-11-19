@@ -12,6 +12,9 @@ const OUTPUT := "res://_templates/nova_template." + NovaTemplateArchive.EXTENSIO
 
 func _run() -> void:
 	print("== Nova: plantilla de proyecto")
+	# Lo editado en el sandbox (en el editor de Godot) entra antes en la plantilla.
+	if NovaSandbox.exists():
+		print(NovaSandbox.describe(NovaSandbox.sync()))
 	var files: Dictionary = {}
 	if NovaTemplateSource.collect_all(files) != OK:
 		return

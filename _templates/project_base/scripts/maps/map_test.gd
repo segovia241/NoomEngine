@@ -208,7 +208,7 @@ func _on_battle_requested(info: Dictionary) -> void:
 	match String(info.get("kind", "")):
 		"wild":
 			_start_wild_battle({"pokemon": info.get("pokemon", []), "zone": EncounterEffects.zone_for(self),
-				"stage": String(info.get("stage", ""))})
+				"stage": String(info.get("stage", "")), "double": bool(info.get("double", false))})
 		"trainer":
 			_start_trainer_battle(info)
 

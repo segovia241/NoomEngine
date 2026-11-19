@@ -13,6 +13,8 @@ se pueden editar los escenarios que trae y crear otros nuevos.
 | `BattleCameraSettings` (Resource) | Ajuste fino de la cámara: zooms de cada encuadre, tiempos, curva y balanceo en reposo |
 | `BattleStageView` (Node2D, `@tool`) | Dibuja un `BattleStage`, coloca a los Pokémon por puesto, toca la música y mueve la cámara. En el editor se ve al momento |
 | `BattleCamera` (Node) | La cámara dinámica; la crea `BattleStageView` (`view.camera`) |
+| `Bw2EffectPlayer` (Node) | Un efecto de B2W2 (clima al empezar, subida/bajada de características) con sus comandos de pokebw2 |
+| `SplEmitter` (Node2D) | Emisor de partículas SPL de la DS (traducción de pokebw2 `lib/spl`) |
 
 ## En el proyecto generado
 
@@ -372,7 +374,7 @@ await p.finished
 **En el combate:**
 | Línea de Showdown | Animación |
 |---|---|
-| `-boost` / `-unboost` | `stat_up` / `stat_down` |
+| `-boost` / `-unboost` | `stat_up` / `stat_down` de B2W2 (ver abajo); sin ellos, los de Essentials |
 | `-status` | `burn`, `paralysis`, `poison`, `toxic`, `sleep`, `frozen` |
 | `cant` por parálisis, sueño o congelación | La de su estado |
 | Daño de veneno o quemadura al final del turno | La de su estado, antes del daño |
@@ -381,8 +383,41 @@ await p.finished
 | `-heal` | `health_up`, o `use_item` si es un objeto |
 | Baya comida | `eat_berry` |
 | Protección | `protect` |
-| Clima y terrenos | La suya |
+| Lluvia, sol, arena y granizo (`-weather`) | `rain`, `sun`, `sandstorm`, `hail` de B2W2 (ver abajo) |
+| Otros climas y terrenos | La suya (Essentials) |
 | Mecánicas especiales | Ver `docs/BATTLE_MECHANICS.md` |
+
+## Efectos de B2W2: clima y características
+El clima al empezar y la subida y bajada de características son los de Black 2 / White 2, con los
+mismos gráficos, movimiento, sonidos y tiempos. `tools/battle/build_bw2_effects.py` los saca de
+pokebw2:
+- **Guiones:** `res/battle/animations/effects/NNN.s` (efecto `0x231 + NNN`): 048 subida
+  (`BtlvCore_StartRankUpEffect`), 049 bajada, 055 lluvia, 056 granizo, 057 arena, 058 sol
+  (`sWeatherStartTable` de `btl_client.c`). Quedan en `data/battle/bw2_effects.json` como lista de
+  comandos: fundido del escenario (`PaletteFade`) y de los Pokémon (`McssPalFade`), cámara
+  (`CameraMovePreset` 15 al Pokémon, 17 de vuelta), sonido (`PlaySE`), partículas
+  (`EmitterAddOrtho`) y esperas.
+- **Partículas:** `graphics/battle/particles/<N>/` (`particles.json` y texturas, tal cual): 155, 156,
+  371, 411, 412 y 428.
+- **Sonidos:** `audio/sfx/battle/effects/be_se_*.ogg` (`SEQ_SE_BE_SE_12/13/017-020`, con
+  `tools/rpg/nds_sseq.py`).
+- **Posiciones:** el script proyecta los puestos de B2W2 (`btlv_mcss.c`) con la cámara de
+  combate (`btlv_camera.c`) como `BtlvEffvm_ProjectToScreen`. La subida y bajada se colocan
+  respecto a los pies del Pokémon de Nova; el clima, respecto al centro del encuadre normal.
+
+`Bw2EffectPlayer` hace los comandos a 60 pasos por segundo. `SplEmitter` es la traducción de
+`lib/spl` de pokebw2 (emisión, generador aleatorio, animaciones de tamaño, color, opacidad y
+textura, partículas hijas, billboards y polígonos). Las partículas no crecen con el acercamiento
+de la cámara, como las ortográficas de la DS. Las escalas de `EmitterAddOrtho` solo valen para el
+lado rival, como en `BtlvEffvm_InitEmitter`.
+
+```gdscript
+var p := view.play_bw2_effect("stat_up", slot)   # null sin animaciones o sin el efecto
+if p: await p.finished
+```
+
+Si un proyecto borra `data/battle/bw2_effects.json` o un efecto, el combate usa la animación de
+Essentials del mismo nombre. Prueba: `tests/test_bw2_effects.tscn`.
 
 ## Cámara de B2W2
 `tools/battle/build_b2w2_camera.py` saca de los guiones de animación de pokebw2

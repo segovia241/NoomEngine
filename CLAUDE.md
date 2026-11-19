@@ -11,7 +11,10 @@ Scripts de eventos (`.pks`, el lenguaje de Poryscript; `addons/nova_script`): us
 Qué falta para un juego jugable (comparado con B2W2, por fases): `docs/MVP.md`.
 
 Reglas básicas:
-- Lo de `_templates/project_base/` es generado por `tools/`: cambia el script, no el resultado.
+- Lo de `_templates/project_base/` que genera `tools/` (gráficos, sonidos, datos) se cambia en su
+  script, no en el resultado. Las escenas y scripts de la plantilla se editan a mano o en el editor
+  de Godot sobre el sandbox (pestaña Escenas > «Editar la plantilla en Godot»; `docs/SANDBOX.md`):
+  al sincronizar vuelven a `_templates/project_base`.
 - Tras tocar `addons/` o `_templates/project_base/`, regenera la plantilla:
   `godot --headless --editor --path . --script res://tools/battle/build_template.gd`.
 - Cada sistema tiene su prueba en `tests/` (y en `tests/run_all.sh`).
