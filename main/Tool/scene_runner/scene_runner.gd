@@ -57,12 +57,13 @@ var _main_scene: String = ""
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	var cfg := ConfigFile.new()
-	if cfg.load(SETTINGS_FILE) == OK:
-		sandbox_mode = bool(cfg.get_value("scene_runner", "sandbox", false))
+	sandbox_mode = sandbox_enabled()
 	_build_ui()
 	visibility_changed.connect(func() -> void:
 		if is_visible_in_tree():
+			# El interruptor del sandbox lo comparte la pestaña «Jugar»: puede haber cambiado allí.
+			sandbox_mode = sandbox_enabled()
+			sandbox_check.set_pressed_no_signal(sandbox_mode)
 			refresh()
 	)
 	refresh.call_deferred()
@@ -116,10 +117,7 @@ func _build_ui() -> void:
 	sandbox_check.button_pressed = sandbox_mode
 	sandbox_check.toggled.connect(func(on: bool) -> void:
 		sandbox_mode = on
-		var cfg := ConfigFile.new()
-		cfg.load(SETTINGS_FILE)
-		cfg.set_value("scene_runner", "sandbox", on)
-		cfg.save(SETTINGS_FILE)
+		set_sandbox_enabled(on)
 		if on and not NovaSandbox.exists():
 			_sync_sandbox()
 		refresh())
@@ -211,6 +209,22 @@ func _build_ui() -> void:
 	right.add_child(hint)
 
 
+## ¿Está activado el «Sandbox de la plantilla»? Se recuerda entre sesiones y lo comparten esta
+## pestaña y la de «Jugar».
+static func sandbox_enabled() -> bool:
+	var cfg := ConfigFile.new()
+	if cfg.load(SETTINGS_FILE) != OK:
+		return false
+	return bool(cfg.get_value("scene_runner", "sandbox", false))
+
+
+static func set_sandbox_enabled(on: bool) -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_FILE)
+	cfg.set_value("scene_runner", "sandbox", on)
+	cfg.save(SETTINGS_FILE)
+
+
 func _runner() -> ProjectRunner:
 	if runner == null or not is_instance_valid(runner):
 		runner = ProjectRunner.find(get_tree())
@@ -245,10 +259,7 @@ func refresh() -> void:
 	if not project.is_empty():
 		_scan(project, "")
 		_scenes.sort()
-		var text := FileAccess.get_file_as_string(project.path_join("project.godot"))
-		var m := RegEx.create_from_string('run/main_scene="([^"]+)"').search(text)
-		if m != null:
-			_main_scene = m.get_string(1)
+		_main_scene = main_scene_of(project)
 	_fill_templates()
 	_fill_tree()
 	main_button.disabled = project.is_empty()
@@ -259,16 +270,30 @@ func refresh() -> void:
 
 
 func _scan(base: String, rel: String) -> void:
+	_scenes.append_array(list_scenes(base, rel))
+
+
+## Escenas (.tscn) de un proyecto, como rutas res://, sin ordenar (lo usa también la pestaña «Jugar»).
+static func list_scenes(base: String, rel := "") -> Array[String]:
+	var out: Array[String] = []
 	var dir := DirAccess.open(base.path_join(rel))
 	if dir == null:
-		return
+		return out
 	for d in dir.get_directories():
 		if d.begins_with(".") or (rel.is_empty() and d in SKIP_DIRS):
 			continue
-		_scan(base, rel.path_join(d) if not rel.is_empty() else d)
+		out.append_array(list_scenes(base, rel.path_join(d) if not rel.is_empty() else d))
 	for f in dir.get_files():
 		if f.get_extension() == "tscn":
-			_scenes.append("res://" + (rel.path_join(f) if not rel.is_empty() else f))
+			out.append("res://" + (rel.path_join(f) if not rel.is_empty() else f))
+	return out
+
+
+## Escena principal (run/main_scene) del proyecto, o "".
+static func main_scene_of(project: String) -> String:
+	var text := FileAccess.get_file_as_string(project.path_join("project.godot"))
+	var m := RegEx.create_from_string('run/main_scene="([^"]+)"').search(text)
+	return m.get_string(1) if m != null else ""
 
 
 func _fill_templates() -> void:

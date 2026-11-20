@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://ddooyoqmddqes" path="res://assets/graphics/ui/icon-browser.png" id="14_browser"]
 [ext_resource type="PackedScene" path="res://main/Tool/assets/AssetTool.tscn" id="15_assets"]
 [ext_resource type="Texture2D" path="res://assets/graphics/ui/icon-folder.png" id="16_folder"]
+[ext_resource type="PackedScene" path="res://main/Tool/play/PlayTool.tscn" id="17_play"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ui/play-solid.png" id="18_play_icon"]
 
 [sub_resource type="Resource" id="Resource_v3xt0"]
 script = ExtResource("2_6fitb")
@@ -78,6 +80,13 @@ icon = ExtResource("16_folder")
 scene = ExtResource("15_assets")
 metadata/_custom_type_script = "uid://bp6f16d4fxcom"
 
+[sub_resource type="Resource" id="Resource_play"]
+script = ExtResource("2_6fitb")
+title = "Jugar"
+icon = ExtResource("18_play_icon")
+scene = ExtResource("17_play")
+metadata/_custom_type_script = "uid://bp6f16d4fxcom"
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_blfm3"]
 bg_color = Color(0.050980393, 0.05882353, 0.06666667, 1)
 border_width_bottom = 3
@@ -91,7 +100,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_orpit")
-tools = Array[ExtResource("2_6fitb")]([SubResource("Resource_v3xt0"), SubResource("Resource_xlxp6"), SubResource("Resource_jul46"), SubResource("Resource_scenes"), SubResource("Resource_assets"), SubResource("Resource_battle"), SubResource("Resource_sim"), SubResource("Resource_lab")])
+tools = Array[ExtResource("2_6fitb")]([SubResource("Resource_v3xt0"), SubResource("Resource_xlxp6"), SubResource("Resource_jul46"), SubResource("Resource_scenes"), SubResource("Resource_assets"), SubResource("Resource_play"), SubResource("Resource_battle"), SubResource("Resource_sim"), SubResource("Resource_lab")])
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1962096861]
 layout_mode = 1

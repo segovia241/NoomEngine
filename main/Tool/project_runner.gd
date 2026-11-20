@@ -9,8 +9,16 @@ class_name ProjectRunner
 ## título) o con una escena concreta (run_scene). Guarda antes lo pendiente (grupo
 ## "nova_savable"). Click derecho: elegir el ejecutable.
 ## Se registra en el grupo "nova_project_runner" para que otras herramientas lo usen.
+##
+## La pestaña «Jugar» (PlayTool) usa otro ProjectRunner propio, sin botón ni grupo (`global =
+## false`) y con `capture_output`: así comparte la importación previa, la sincronización del
+## sandbox y la elección del ejecutable, y además recoge la salida del juego (stdout/stderr).
 
 signal state_changed(running: bool)
+## Salida del juego (solo con capture_output): un trozo de texto de stdout o de stderr.
+signal output_received(text: String, is_error: bool)
+## El juego ya está en marcha (tras importar), con su pid.
+signal launched(pid: int)
 
 const GROUP: StringName = &"nova_project_runner"
 const SETTINGS_PATH: String = "user://settings.cfg"
@@ -22,6 +30,11 @@ const EXECUTABLE_NAMES: Array[String] = ["godot", "godot4", "Godot", "godot.exe"
 var extra_args: PackedStringArray = PackedStringArray()
 ## Importar el proyecto antes de cada ejecución.
 var import_before_run: bool = true
+## El runner de la barra superior: botón visible, grupo GROUP y F5. Con false, uno privado de
+## otra herramienta (sin botón visible ni atajo).
+var global: bool = true
+## Recoger stdout y stderr del juego (output_received) en vez de dejarlos en la terminal de Nova.
+var capture_output: bool = false
 
 var button: Button
 var file_dialog: FileDialog
@@ -34,6 +47,8 @@ var running_project: String = ""
 
 var _import_thread: Thread
 var _importing: bool = false
+var _stdio: FileAccess
+var _stderr: FileAccess
 
 
 ## El runner de la barra superior (o null).
@@ -42,7 +57,8 @@ static func find(tree: SceneTree) -> ProjectRunner:
 
 
 func _ready() -> void:
-	add_to_group(GROUP)
+	if global:
+		add_to_group(GROUP)
 	button = Button.new()
 	button.text = "Run"
 	button.custom_minimum_size = Vector2(96, 0)
@@ -51,6 +67,7 @@ func _ready() -> void:
 	button.gui_input.connect(_on_button_gui_input)
 	button.pressed.connect(_on_pressed)
 	add_child(button)
+	button.visible = global
 
 	message_dialog = AcceptDialog.new()
 	add_child(message_dialog)
@@ -59,6 +76,8 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	if not global:
+		stop()   # el de una herramienta: el juego no sobrevive a la herramienta (ni a Nova)
 	if _import_thread != null:
 		_import_thread.wait_to_finish()
 		_import_thread = null
@@ -67,7 +86,7 @@ func _exit_tree() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 
-	if key != null and key.pressed and not key.echo and key.keycode == KEY_F5 and is_visible_in_tree():
+	if global and key != null and key.pressed and not key.echo and key.keycode == KEY_F5 and is_visible_in_tree():
 		_on_pressed()
 		get_viewport().set_input_as_handled()
 
@@ -83,7 +102,10 @@ func is_busy() -> bool:
 func _process(_delta: float) -> void:
 	if _importing:
 		return
+	_read_output()
 	if not is_running():
+		_read_output()
+		_close_output()
 		process_id = -1
 		_set_running(false)
 
@@ -111,6 +133,8 @@ func stop() -> void:
 		return
 	if is_running():
 		OS.kill(process_id)
+	_read_output()
+	_close_output()
 	process_id = -1
 	_set_running(false)
 
@@ -215,7 +239,13 @@ func _launch(executable: String, project: String, scene_path: String) -> void:
 		args.append(scene_path)
 	args.append_array(extra_args)
 
-	process_id = OS.create_process(executable, args)
+	if capture_output:
+		var piped := OS.execute_with_pipe(executable, args, false)
+		process_id = int(piped.get("pid", -1))
+		_stdio = piped.get("stdio")
+		_stderr = piped.get("stderr")
+	else:
+		process_id = OS.create_process(executable, args)
 
 	if process_id <= 0:
 		_set_running(false)
@@ -223,6 +253,27 @@ func _launch(executable: String, project: String, scene_path: String) -> void:
 		return
 
 	_set_running(true)
+	launched.emit(process_id)
+
+
+## (capture_output) Lo que el juego haya escrito desde la última vez. Las tuberías no bloquean y
+## hay que vaciarlas siempre: si se llenan, el juego se queda parado al escribir.
+func _read_output() -> void:
+	for pipe: FileAccess in [_stdio, _stderr]:
+		if pipe == null or not pipe.is_open():
+			continue
+		var chunk := pipe.get_buffer(65536)
+		while chunk.size() > 0:
+			output_received.emit(chunk.get_string_from_utf8(), pipe == _stderr)
+			chunk = pipe.get_buffer(65536)
+
+
+func _close_output() -> void:
+	for pipe: FileAccess in [_stdio, _stderr]:
+		if pipe != null and pipe.is_open():
+			pipe.close()
+	_stdio = null
+	_stderr = null
 
 
 func _has_main_scene() -> bool:
