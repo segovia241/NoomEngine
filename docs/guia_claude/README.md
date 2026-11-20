@@ -12,6 +12,7 @@ Nova. Úsala como receta antes de tocar encuentros, música o cualquier otro por
 | [03_encuentros_salvajes.md](03_encuentros_salvajes.md) | El proceso completo de los encuentros salvajes, paso a paso, y recetas para modificarlos |
 | [04_checklist_nuevo_port.md](04_checklist_nuevo_port.md) | Lista de comprobación para el próximo port desde pokebw2 |
 | [05_scripting.md](05_scripting.md) | Los scripts `.pks` (Poryscript portado): cómo está hecho, dónde se engancha, cómo añadir comandos y mantener el compilador igual que Poryscript |
+| [06_sprites_entrenadores.md](06_sprites_entrenadores.md) | Cómo se hornean los sprites de entrenador de B2W2 (MCSS) a fotogramas, la trampa de las unidades y la música de entrenadores |
 
 La documentación funcional (qué hace el sistema, para el usuario) está en
 [`docs/WILD_ENCOUNTERS.md`](../WILD_ENCOUNTERS.md). Esta carpeta es la de **proceso** (cómo se

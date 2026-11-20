@@ -205,6 +205,8 @@ static func register_all() -> void:
 	# después, si lo hay; si no, el script acaba).
 	c["trainerbattle_single"] = func(ctx: PksScriptContext, a: Array) -> Variant:
 		return _trainer_battle(ctx, _arg(a, 0), _arg(a, 1), _arg(a, 2), _arg(a, 3))
+	c["trainerbattle_two_trainers"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		return _two_trainers_battle(ctx, a)
 	c["trainerbattle_no_intro"] = func(ctx: PksScriptContext, a: Array) -> Variant:
 		return _trainer_battle(ctx, _arg(a, 0), "", _arg(a, 1), "")
 	c["setwildbattle"] = func(ctx: PksScriptContext, a: Array) -> Variant:
@@ -807,26 +809,94 @@ static func _special(ctx: PksScriptContext, name: String, var_name: String) -> V
 	return r if r is Callable else null
 
 
-static func _trainer_battle(ctx: PksScriptContext, trainer: String, intro: String, defeat: String, cont: String) -> Variant:
-	if NovaScript.trainer_defeated(trainer):
-		return null
+static func _trainer_data_or_fail(ctx: PksScriptContext, trainer: String) -> TrainerData:
 	var td := NovaScript.trainer_data(trainer)
 	if td == null:
 		ctx.fail("no hay datos del entrenador %s (res://data/trainers/%s.tres)" % [trainer, trainer.trim_prefix("TRAINER_").to_lower()])
+	return td
+
+
+## Lo que el combate necesita de un entrenador (map_test._start_trainer_battle); su sprite y sus
+## músicas, las suyas o las de su clase (TrainerData.class_id).
+static func _trainer_info(ctx: PksScriptContext, trainer: String, td: TrainerData, defeat: String) -> Dictionary:
+	return {"trainer": trainer, "name": td.display_name(), "team": td.team, "prize": td.prize(),
+		"lose_text": NovaScript.format_text(_text(ctx, defeat)) if not defeat.is_empty() else td.lose_text,
+		"format": td.battle_format, "data": td, "sprite": td.battle_sprite(),
+		"battle_music": td.battle_track(), "win_music": td.victory_track()}
+
+
+static func _trainer_battle(ctx: PksScriptContext, trainer: String, intro: String, defeat: String, cont: String) -> Variant:
+	if NovaScript.trainer_defeated(trainer):
 		return null
-	var info := {"kind": "trainer", "trainer": trainer, "name": td.display_name(), "team": td.team,
-		"prize": td.prize_money, "lose_text": NovaScript.format_text(_text(ctx, defeat)) if not defeat.is_empty() else td.lose_text,
-		"format": td.battle_format, "continue": cont, "data": td}
-	if intro.is_empty():
+	var td := _trainer_data_or_fail(ctx, trainer)
+	if td == null:
+		return null
+	var info := _trainer_info(ctx, trainer, td, defeat)
+	info.merge({"kind": "trainer", "continue": cont})
+	return _intros_then_battle(ctx, info, [[td, intro]] if not intro.is_empty() else [])
+
+
+## trainerbattle_two_trainers A, INICIO_A, DERROTA_A, B, INICIO_B, DERROTA_B[, SCRIPT_DESPUÉS]: un
+## combate doble contra dos entrenadores a la vez (el multi de B2W2: BtlvScu_StepTwoTrainersAppear).
+## Habla cada uno, cada uno saca a su primer Pokémon y, al ganar, quedan vencidos los dos. El premio
+## es la suma. Si los dos ya estaban vencidos, sigue.
+static func _two_trainers_battle(ctx: PksScriptContext, a: Array) -> Variant:
+	var t1 := _arg(a, 0)
+	var t2 := _arg(a, 3)
+	if NovaScript.trainer_defeated(t1) and NovaScript.trainer_defeated(t2):
+		return null
+	var td1 := _trainer_data_or_fail(ctx, t1)
+	var td2 := _trainer_data_or_fail(ctx, t2)
+	if td1 == null or td2 == null:
+		return null
+	var info := _trainer_info(ctx, t1, td1, _arg(a, 2))
+	var second := _trainer_info(ctx, t2, td2, _arg(a, 5))
+	info.merge({"kind": "trainer", "continue": _arg(a, 6), "trainer2": t2, "second": second,
+		"team": interleave_teams(td1.team, td2.team), "prize": td1.prize() + td2.prize()})
+	if String(info["format"]).is_empty() or not String(info["format"]).contains("doubles"):
+		info["format"] = "gen9randomdoublesbattle"
+	var intros := []
+	for p in [[td1, _arg(a, 1)], [td2, _arg(a, 4)]]:
+		if not String(p[1]).is_empty():
+			intros.append(p)
+	return _intros_then_battle(ctx, info, intros)
+
+
+## Los dos equipos (formato de Showdown) en uno, alternando: así sale el primero de cada entrenador.
+static func interleave_teams(a: String, b: String) -> String:
+	var sa := Array(a.strip_edges().split("\n\n", false))
+	var sb := Array(b.strip_edges().split("\n\n", false))
+	var out := PackedStringArray()
+	for i in maxi(sa.size(), sb.size()):
+		if i < sa.size():
+			out.append(String(sa[i]).strip_edges())
+		if i < sb.size():
+			out.append(String(sb[i]).strip_edges())
+	return "\n\n".join(out)
+
+
+## Dice el texto de cada entrenador (con su música de «te ha visto»: pokeemerald
+## PlayTrainerEncounterMusic, B2W2 SEQ_BGM_EYE_*) y luego empieza el combate.
+static func _intros_then_battle(ctx: PksScriptContext, info: Dictionary, intros: Array) -> Variant:
+	if intros.is_empty():
 		return ctx.start_battle(info, NovaScript.OUTCOME_WON)
-	_show(ctx, _text(ctx, intro), false)
-	var started := [false]
+	var say := func(i: int) -> void:
+		var td: TrainerData = intros[i][0]
+		var music := td.encounter_track()
+		var now := RpgMusic.current()
+		if music != null and (now == null or now.stream != music.stream):
+			RpgMusic.play(music, ctx.map.get_tree(), 0.0)
+		_show(ctx, _text(ctx, intros[i][1]), false)
+	say.call(0)
+	var step := [0]
 	return func() -> bool:
 		if ctx.map.message_box.is_open():
 			return false
-		if not started[0]:
-			started[0] = true
-			var r: Variant = ctx.start_battle(info, NovaScript.OUTCOME_WON)
-			if r is StringName and r == PksScriptContext.STOP:
-				ctx.done = true
+		step[0] += 1
+		if step[0] < intros.size():
+			say.call(step[0])
+			return false
+		var r: Variant = ctx.start_battle(info, NovaScript.OUTCOME_WON)
+		if r is StringName and r == PksScriptContext.STOP:
+			ctx.done = true
 		return true

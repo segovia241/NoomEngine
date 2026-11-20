@@ -83,6 +83,13 @@ func _ready() -> void:
 		"pueblo: nombre y su música (%s)" % (town.music.title if town.music else "-"))
 	check(town.name_popup != null and town.name_popup.is_showing() and town.name_popup.get_node("%Name").text == "Pueblo de Prueba",
 		"cartel con el nombre del pueblo al empezar")
+	if town.name_popup != null:
+		# B2W2 (mapa a 30 fps): 11 + 31 + 1 fotogramas quieto y 13 + 6 para irse: ~2,1 s en total.
+		var t0 := Time.get_ticks_msec()
+		while town.name_popup.is_showing() and Time.get_ticks_msec() - t0 < 4000:
+			await get_tree().process_frame
+		var shown := (Time.get_ticks_msec() - t0) / 1000.0
+		check(shown > 1.7 and shown < 2.6, "el cartel dura lo de B2W2, ~2 s (%.2f s)" % shown)
 	check(town.connected.size() == 1 and not town.is_border_invalid(33, -1) and town.get_collision_at(33, -1) == 0
 		and town.get_collision_at(10, -1) == 1, "la Ruta 1 está conectada al norte (se ve y se puede pisar)")
 	check(town.camera_rect().position.y < 0, "la cámara puede enseñar la ruta")

@@ -180,7 +180,8 @@ Tienen los nombres y argumentos de pokeemerald (`asm/macros/event.inc`), salvo d
 ### Combates
 | Comando | Qué hace |
 |---|---|
-| `trainerbattle_single(TRAINER_X, INTRO, DERROTA[, SCRIPT_DESPUÉS])` | Si ya está vencido, sigue. Si no: dice INTRO, combate (DERROTA es lo que dice al perder) y, si se gana, queda vencido. Tras el combate el script acaba (o va a SCRIPT_DESPUÉS) |
+| `trainerbattle_single(TRAINER_X, INTRO, DERROTA[, SCRIPT_DESPUÉS])` | Si ya está vencido, sigue. Si no: dice INTRO, combate (DERROTA es lo que dice al perder) y, si se gana, queda vencido. Tras el combate el script acaba (o va a SCRIPT_DESPUÉS). Su música de «te ha visto» suena desde INTRO y su sprite sale en el combate (los suyos o los de su `class_id`) |
+| `trainerbattle_two_trainers(TRAINER_A, INTRO_A, DERROTA_A, TRAINER_B, INTRO_B, DERROTA_B[, SCRIPT_DESPUÉS])` | Combate doble contra dos entrenadores a la vez: habla cada uno, salen los dos, cada uno saca a su primer Pokémon y al ganar quedan vencidos los dos (premio sumado). Si los dos ya estaban vencidos, sigue |
 | `trainerbattle_no_intro(TRAINER_X, DERROTA)` | Igual, sin texto de inicio |
 | `setwildbattle(SPECIES_X, NIVEL[, ITEM_X])` + `dowildbattle` | Combate salvaje. **Al volver, el script sigue** con `VAR_RESULT` = `B_OUTCOME_WON`, `LOST`, `RAN`, `DREW` o `CAUGHT` |
 

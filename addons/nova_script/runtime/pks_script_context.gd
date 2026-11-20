@@ -258,6 +258,9 @@ func after_battle(info: Dictionary, outcome: int) -> void:
 		var trainer := String(info.get("trainer", ""))
 		if outcome == NovaScript.OUTCOME_WON and not trainer.is_empty():
 			NovaScript.set_trainer_defeated(trainer, true)
+		var trainer2 := String(info.get("trainer2", ""))   # trainerbattle_two_trainers
+		if outcome == NovaScript.OUTCOME_WON and not trainer2.is_empty():
+			NovaScript.set_trainer_defeated(trainer2, true)
 		var cont := String(info.get("continue", ""))
 		if outcome == NovaScript.OUTCOME_WON and not cont.is_empty():
 			goto_label(cont)

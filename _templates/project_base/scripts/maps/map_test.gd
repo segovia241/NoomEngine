@@ -234,14 +234,27 @@ func _start_trainer_battle(info: Dictionary) -> void:
 	GameState.save_player(self)
 	set_physics_process(false)
 	player.player_freeze()
-	if ResourceLoader.exists(TRAINER_BATTLE_MUSIC):
-		RpgMusic.play(load(TRAINER_BATTLE_MUSIC), get_tree(), 0.0)
+	# La de su clase (líderes, rival…: TrainerData.battle_track) o la de entrenador.
+	var music: RpgMusicTrack = info.get("battle_music")
+	if music == null and ResourceLoader.exists(TRAINER_BATTLE_MUSIC):
+		music = load(TRAINER_BATTLE_MUSIC)
+	if music != null:
+		RpgMusic.play(music, get_tree(), 0.0)
 	var battle := _battle_scene().instantiate()
 	battle.encounter = battle.Encounter.TRAINER
 	battle.trainer_name = String(info.get("name", ""))
 	battle.trainer_team = String(info.get("team", ""))
 	battle.prize_money = int(info.get("prize", 0))
 	battle.trainer_lose_text = String(info.get("lose_text", ""))
+	battle.trainer_sprite = String(info.get("sprite", ""))
+	if info.get("win_music") != null:
+		battle.win_trainer_music = info["win_music"]
+	# trainerbattle_two_trainers: el segundo entrenador.
+	var second: Dictionary = info.get("second", {})
+	if not second.is_empty():
+		battle.trainer2_name = String(second.get("name", ""))
+		battle.trainer2_lose_text = String(second.get("lose_text", ""))
+		battle.trainer2_sprite = String(second.get("sprite", ""))
 	if not String(info.get("format", "")).is_empty():
 		battle.battle_format = String(info["format"])
 	battle.use_encounter_music()

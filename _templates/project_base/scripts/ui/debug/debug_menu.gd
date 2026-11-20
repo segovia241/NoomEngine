@@ -398,6 +398,10 @@ static var battle_foe: Array = []
 static var battle_kind := 1          # 0 salvaje, 1 entrenador
 static var battle_double := false
 static var battle_trainer_name := "Rival de prueba"
+## Lo que dice el rival de prueba al perder.
+static var battle_trainer_lose_text := "¡Vaya! ¡Me has ganado!"
+## Clase del rival de prueba (data/trainer_classes.json): su sprite y su dinero base.
+const DEBUG_TRAINER_CLASS := "pkmn_trainer_rival"
 
 const BATTLE_SINGLE_FORMAT := "gen9randombattle"
 const BATTLE_DOUBLE_FORMAT := "gen9randomdoublesbattle"
@@ -581,8 +585,15 @@ func battle_info() -> Dictionary:
 		var pk := PartyPokemon.create(String(e["species"]), int(e["level"]))
 		if pk != null:
 			sets.append(pk.to_showdown_set())
-	return {"kind": "trainer", "name": battle_trainer_name, "team": "\n\n".join(sets), "prize": 0,
-		"lose_text": "", "format": fmt}
+	# Como un TrainerData de la clase del rival (sprite y dinero base de data/trainer_classes.json):
+	# premio = nivel del último × base × 4 (BtlCalc_GetTrainerPrizeMoney).
+	var td := TrainerData.new()
+	td.class_id = DEBUG_TRAINER_CLASS
+	td.team = "\n\n".join(sets)
+	td.lose_text = battle_trainer_lose_text
+	return {"kind": "trainer", "name": battle_trainer_name, "team": td.team, "prize": td.prize(),
+		"lose_text": td.lose_text, "format": fmt, "sprite": td.battle_sprite(),
+		"battle_music": td.battle_track(), "win_music": td.victory_track()}
 
 
 ## «Comenzar combate»: con los dos equipos. Desde el mapa, se lo pide (con su transición); abierto
@@ -615,6 +626,9 @@ func start_battle() -> void:
 		battle.encounter = battle.Encounter.TRAINER
 		battle.trainer_name = info["name"]
 		battle.trainer_team = info["team"]
+		battle.trainer_sprite = String(info.get("sprite", ""))
+		battle.prize_money = int(info.get("prize", 0))
+		battle.trainer_lose_text = String(info.get("lose_text", ""))
 	battle.battle_format = info["format"]
 	tree.change_scene_to_node(battle)
 

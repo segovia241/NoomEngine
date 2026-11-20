@@ -183,6 +183,28 @@ enum Encounter { TRAINER, WILD }
 @export var intro_after_send_out := 0.25
 ## Separación entre Pokémon que salen a la vez (dobles; Essentials: 10 fotogramas a 20 fps).
 @export var send_out_stagger := 0.5
+## Sprite de combate del rival (BattleTrainerSprite: res://graphics/battle/trainers/front/<sprite>;
+## lo pone TrainerData.sprite). Vacío = sin sprite, solo sus mensajes.
+@export var trainer_sprite := ""
+## Espalda del jugador que lanza la Poké Ball (graphics/battle/trainers/back/<sprite>). Vacío = la
+## de PlayerData.appearance: pkmn_trainer_nate (chico) o pkmn_trainer_rosa (chica).
+@export var player_trainer_sprite := ""
+## Los sprites de entrenador son de píxel ×1 de la DS, como los animados de los Pokémon.
+@export var trainer_sprite_scale := 2.0
+## Dónde se ponen sus pies respecto a los del Pokémon de su lado.
+@export var player_trainer_offset := Vector2(-64, 56)
+@export var foe_trainer_offset := Vector2(0, -6)
+## Cuánto se aparta el rival al sacar a su Pokémon (B2W2: McssMoveXY 9, 1, -0x1000, 0x1000 en 20
+## fotogramas, una unidad del mundo a la izquierda y otra arriba).
+@export var foe_trainer_leave := Vector2(-30, -30)
+## Segundo entrenador rival (trainerbattle_two_trainers; el multi de B2W2, puestos 11 y 13): su
+## nombre, sprite y frase al perder. Vacío = uno solo.
+@export var trainer2_name := ""
+@export var trainer2_sprite := ""
+@export_multiline var trainer2_lose_text := ""
+## Al vencerle, el rival vuelve a entrar con su frase (efecto BTLV_EFFECT_FIRST + 63): pose quieta,
+## entra deslizándose `foe_trainer_win_slide` píxeles en 16 fotogramas mientras aparece.
+@export var foe_trainer_win_slide := Vector2(60, 0)
 @export var sound_throw: AudioStream
 
 @export_group("Final del combate")
@@ -193,12 +215,17 @@ enum Encounter { TRAINER, WILD }
 @export var win_wild_music: RpgMusicTrack
 ## Música de victoria contra entrenadores (SEQ_BGM_WIN2): suena con «¡Has vencido a…!».
 @export var win_trainer_music: RpgMusicTrack
-## Dinero que da el entrenador al perder (0 = nada).
+## Dinero que da el entrenador al perder (0 = nada); TrainerData.prize() lo calcula como B2W2
+## (nivel de su último Pokémon × su dinero base × 4) y aquí se dobla con la Moneda Amuleto.
 @export var prize_money := 0
 ## Lo que dice el entrenador al perder ("" = nada).
 @export_multiline var trainer_lose_text := ""
 @export var trainer_defeated_text := "¡Has vencido a %s!"
 @export var prize_text := "¡%s ha ganado %d $ por la victoria!"
+## Lo recogido con Día de Pago (STD 0x3b de B2W2).
+@export var bonus_text := "¡%s ha recogido %d $!"
+## Fotogramas que espera cada mensaje del final tras escribirse (B2W2: 80).
+@export var end_message_frames := 80
 @export var out_of_pokemon_text := "¡A %s no le quedan Pokémon que puedan luchar!"
 @export var loss_wild_text := "%s dejó caer %d $ presa del pánico..."
 @export var loss_trainer_text := "%s pagó %d $ al ganador..."
@@ -293,6 +320,13 @@ var _foe_info := {}
 ## Pokémon de la partida que han subido de nivel y pueden evolucionar al terminar el combate.
 var _pending_evolutions: Array[int] = []
 var winner: String = ""
+## Dinero del final como B2W2 (btl_main.c): el que recoge Día de Pago (AddBonusMoney) y si se
+## dobla (SetMoneyDoubled: un Pokémon del jugador con la Moneda Amuleto o el Incienso Duplo salió).
+var _bonus_money := 0
+var _money_doubled := false
+var _last_move_user := ""
+const MAX_MONEY := 99999
+const MONEY_DOUBLING_ITEMS: Array[StringName] = [&"amuletcoin", &"luckincense"]
 var _foe_team_size := 0
 var _foes_fainted := 0
 var _finishing := false
@@ -1028,10 +1062,35 @@ func _play_intro() -> void:
 		_say((wild_intro_text % names[0]) if names.size() == 1 else (wild_intro_text_many % " y ".join(names)))
 		await _wait_message(intro_message_frames)
 	else:
+		# BTLV_EFFECT_FIRST + 6 (0x237): el rival en negro mientras la cámara se abre, recupera el
+		# color y hace su animación de aparecer (McssPlayAnim 9, 0).
+		# Con dos entrenadores (BtlvScu_StepTwoTrainersAppear), cada uno detrás de su Pokémon.
+		var trs: Array[BattleTrainerSprite] = []
+		for i in _foe_trainer_count():
+			var s := _add_trainer(trainer_sprite if i == 0 else trainer2_sprite, false, 0, Vector2.ZERO)
+			if s != null:
+				s.position = _foe_trainer_spot(i, foes)
+				s.modulate = Color.BLACK
+				trs.append(s)
+		if not trs.is_empty():
+			await _wait_time(intro_reveal_delay)
+			for s in trs:
+				create_tween().tween_property(s, "modulate", Color.WHITE, intro_reveal_time)
 		await view.camera.wait()
-		_say(trainer_intro_text % trainer_name)
+		for s in trs:
+			s.play(BattleTrainerSprite.SEQ_APPEAR, false)
+		_say(trainer_intro_text % _foe_trainer_names())
 		await _wait_message(intro_message_frames)
-		_say(trainer_send_out_text % [trainer_name, " y ".join(foes.map(func(e: Dictionary) -> String: return e["name"]))])
+		for s in trs:
+			await s.wait_finished()   # + 7 (0x238): Wait EFFVM_WAIT_TRAINER_ANIM
+		if _foe_trainer_count() == 2 and foes.size() >= 2:
+			# Cada uno saca al suyo (trainerbattle_two_trainers alterna los equipos).
+			_say(trainer_send_out_text % [trainer_name, foes[0]["name"]] + "\n"
+				+ trainer_send_out_text % [trainer2_name, foes[1]["name"]])
+		else:
+			_say(trainer_send_out_text % [trainer_name, " y ".join(foes.map(func(e: Dictionary) -> String: return e["name"]))])
+		for s in trs:
+			_foe_trainer_leave(s)
 		await _wait_cries(await _send_out_all(foes, false))
 		await _wait_message(intro_message_frames / 2)
 	for e in foes:
@@ -1043,14 +1102,126 @@ func _play_intro() -> void:
 		view.get_battler(e["slot"]).visible = false
 	if not mine.is_empty():
 		view.camera.focus(mine[0]["slot"], -1.0, intro_player_camera_time)
+		# BTLV_EFFECT_FIRST + 1 (0x232) lo pone y + 3 (0x234) lanza: McssPlayAnim 8, 1 y a los 34
+		# fotogramas (intro_throw_delay) sale la Poké Ball.
+		var me := _add_trainer(_player_back_sprite(), true, mine[0]["slot"], player_trainer_offset)
 		_say(player_send_out_text % " y ".join(mine.map(func(e: Dictionary) -> String: return e["name"])))
+		if me != null:
+			me.play(BattleTrainerSprite.SEQ_THROW, false)
 		await _wait_time(intro_throw_delay)
+		if me != null:
+			_player_trainer_leave(me)
 		await _wait_cries(await _send_out_all(mine, true))
 		await _wait_time(intro_after_send_out)
 		view.camera.reset()
 		await view.camera.wait()
 		_refresh_panel("p1")
 		await _wait_time(intro_after_send_out)
+
+
+const PLAYER_BACK_SPRITES: Array[String] = ["pkmn_trainer_nate", "pkmn_trainer_rosa"]
+
+
+## Pone el sprite de un entrenador (BtlvMcss_AddTrainer) con los pies junto a los del Pokémon de
+## `slot`; el jugador delante de todo y el rival detrás de su Pokémon. null si no hay sprite.
+func _add_trainer(sprite: String, back: bool, slot: int, offset: Vector2) -> BattleTrainerSprite:
+	var s := BattleTrainerSprite.create(sprite, back)
+	if s == null:
+		return null
+	s.scale = Vector2.ONE * trainer_sprite_scale
+	s.position = view.slot_position(slot) + offset
+	s.z_index = BattleStageView.BATTLER_Z + (20 if back else -10)
+	view.world.add_child(s)
+	view.add_shadow(s, back)   # MCSS le dibuja la sombra como a los Pokémon
+	return s
+
+
+## Cuántos entrenadores rivales se ven: 2 con trainer2_name (trainerbattle_two_trainers).
+func _foe_trainer_count() -> int:
+	return 2 if not trainer2_name.is_empty() else 1
+
+
+func _foe_trainer_names() -> String:
+	return trainer_name if trainer2_name.is_empty() else "%s y %s" % [trainer_name, trainer2_name]
+
+
+## Dónde van los pies del entrenador rival `i`: detrás de su Pokémon; uno solo en un doble, entre
+## los dos (el puesto 9 de B2W2).
+func _foe_trainer_spot(i: int, foes: Array) -> Vector2:
+	var slots: Array = foes.map(func(e: Dictionary) -> int: return e["slot"])
+	if slots.is_empty():
+		slots = [1]
+	var at: Vector2
+	if _foe_trainer_count() == 2 and slots.size() >= 2:
+		at = view.slot_position(slots[i])
+	elif slots.size() >= 2:
+		at = (view.slot_position(slots[0]) + view.slot_position(slots[1])) / 2.0
+	else:
+		at = view.slot_position(slots[0])
+	return at + foe_trainer_offset
+
+
+## Puestos del rival en este combate (para colocar a sus entrenadores al final, ya sin Pokémon).
+func _foe_slots() -> Array:
+	var out := []
+	for i in side_size():
+		out.append({"slot": 1 + 2 * i})
+	return out
+
+
+## BTLV_EFFECT_FIRST + 63 (0x270), al vencerle (BattleClient_ExitTrainerBattle): el entrenador en
+## su pose quieta (BtlvMcss_SetAnimation 9, 1) entra deslizándose en 16 fotogramas mientras aparece
+## (TrainerMove 9, 1 y McssAlpha 9, 1, 31, 16). Devuelve el sprite (null si no hay).
+func _foe_trainer_enter(i: int) -> BattleTrainerSprite:
+	var s := _add_trainer(trainer_sprite if i == 0 else trainer2_sprite, false, 0, Vector2.ZERO)
+	if s == null:
+		return null
+	s.set_sequence(1)
+	var spot := _foe_trainer_spot(i, _foe_slots())
+	s.position = spot - foe_trainer_win_slide
+	s.modulate.a = 0.0
+	view.camera.reset()
+	var tw := create_tween().set_parallel()
+	tw.tween_property(s, "position", spot, 16 / 60.0)
+	tw.tween_property(s, "modulate:a", 1.0, 16 / 60.0)
+	await _wait_tween(tw)
+	return s
+
+
+## BTLV_EFFECT_FIRST + 64 (0x271): el primero de dos se aparta para que entre el otro (McssMoveXY 9,
+## 1, -0x2000 y McssAlpha 9 hasta 8 de 31 en 16 fotogramas; DeleteMcss 9).
+func _foe_trainer_exit(s: BattleTrainerSprite) -> void:
+	if s == null:
+		return
+	var tw := create_tween().set_parallel()
+	tw.tween_property(s, "position", s.position - foe_trainer_win_slide, 16 / 60.0)
+	tw.tween_property(s, "modulate:a", 8 / 31.0, 16 / 60.0)
+	await _wait_tween(tw)
+	s.queue_free()
+
+
+func _player_back_sprite() -> String:
+	if not player_trainer_sprite.is_empty():
+		return player_trainer_sprite
+	var pd := PlayerData.current
+	return PLAYER_BACK_SPRITES[1] if pd != null and pd.appearance == 1 else PLAYER_BACK_SPRITES[0]
+
+
+## BTLV_EFFECT_FIRST + 8 (0x239): a los 6 fotogramas de lanzar, el rival se aparta y se desvanece
+## en 20 (McssMoveXY 9 y McssAlpha 9 hasta 2 de 31) y se quita (DeleteMcss 9).
+func _foe_trainer_leave(s: BattleTrainerSprite) -> void:
+	var tw := create_tween().set_parallel()
+	tw.tween_property(s, "position", s.position + foe_trainer_leave, 20 / 60.0).set_delay(6 / 60.0)
+	tw.tween_property(s, "modulate:a", 2 / 31.0, 20 / 60.0).set_delay(6 / 60.0)
+	tw.chain().tween_callback(s.queue_free)
+
+
+## BTLV_EFFECT_FIRST + 3: 30 fotogramas después de lanzar, el jugador se oscurece y se desvanece en
+## 16 (McssPalFade 8, 0, 16 y McssAlpha 8 hasta 1 de 31) y se quita (DeleteMcss 8).
+func _player_trainer_leave(s: BattleTrainerSprite) -> void:
+	var tw := create_tween()
+	tw.tween_property(s, "modulate", Color(0, 0, 0, 1 / 31.0), 16 / 60.0).set_delay(30 / 60.0)
+	tw.tween_callback(s.queue_free)
 
 
 ## Saca a varios a la vez, escalonados medio segundo (Essentials: 10 fotogramas por orden), y
@@ -1203,6 +1374,8 @@ func _parse_line(line: String) -> void:
 			_cam_back()
 			var side := _side_of(p[2])
 			var name := _name_of(p[2])
+			if side == "p1":
+				_note_amulet_coin(name)
 			var details := p[3].split(", ")
 			var species := details[0]
 			var slot := _slot_of(p[2])
@@ -1254,6 +1427,7 @@ func _parse_line(line: String) -> void:
 		"move":
 			_flush_fx()
 			_cam_back()
+			_last_move_user = p[2]
 			var user := _slot_of(p[2])
 			var target := _slot_of(p[4]) if p.size() > 4 and p[4].length() > 2 else -1
 			var spread := false
@@ -1504,6 +1678,11 @@ func _parse_line(line: String) -> void:
 			var w := p[2]
 			if WEATHER_ANIMS.has(w):
 				_bw2_effect(WEATHER_ANIMS[w], 0)
+		"-fieldactivate":
+			# Día de Pago (HandlerPayDay): nivel de quien lo usa × 5, de cualquier lado.
+			if p[2].trim_prefix("move: ") == "Pay Day" and not _last_move_user.is_empty():
+				var lv := int(active.get(_side_of(_last_move_user), {}).get("level", 0))
+				_bonus_money = mini(_bonus_money + lv * 5, MAX_MONEY)
 		"-fieldstart":
 			var t := p[2].trim_prefix("move: ")
 			if TERRAIN_ANIMS.has(t):
@@ -1876,21 +2055,56 @@ func _finish_battle() -> void:
 		battle_won.emit()
 		if not wild:
 			_play_bgm(_win_music(false))
-			await _show(trainer_defeated_text % trainer_name)
-			if not trainer_lose_text.is_empty():
-				await _show(trainer_lose_text)
-			if prize_money > 0:
+			await _show_end(trainer_defeated_text % _foe_trainer_names())
+			# Cada uno entra con su frase (+ 63) y, si son dos, el primero se aparta (+ 64).
+			var lose_texts := [trainer_lose_text, trainer2_lose_text]
+			for i in _foe_trainer_count():
+				var tr := await _foe_trainer_enter(i)
+				if not String(lose_texts[i]).is_empty():
+					await _show_end(lose_texts[i])
+				if i + 1 < _foe_trainer_count():
+					await _foe_trainer_exit(tr)
+			# FixPrizeMoney: ×2 con la Moneda Amuleto.
+			var prize := prize_money * (2 if _money_doubled else 1)
+			if prize > 0:
 				if pd != null:
-					pd.add_money(prize_money)
-				await _show(prize_text % [player, prize_money])
+					pd.add_money(prize)
+				await _show_end(prize_text % [player, prize])
+		# GetBonusMoney (ExitTrainerBattle y ExitWildBattleWin): lo de Día de Pago, ×2 con la Moneda.
+		var bonus := bonus_money()
+		if bonus > 0:
+			if pd != null:
+				pd.add_money(bonus)
+			await _show_end(bonus_text % [player, bonus])
 	elif winner == "Rival":
-		await _show(out_of_pokemon_text % player)
+		await _show_end(out_of_pokemon_text % player)
 		var loss := lost_money()
 		if loss > 0:
 			pd.add_money(-loss)
-			await _show((loss_wild_text if wild else loss_trainer_text) % [player, loss])
-		await _show(blackout_text % player)
+			await _show_end((loss_wild_text if wild else loss_trainer_text) % [player, loss])
+		await _show_end(blackout_text % player)
 	_leave()
+
+
+## Lo recogido con Día de Pago (GetBonusMoney: ×2 con la Moneda Amuleto, hasta 99999).
+func bonus_money() -> int:
+	return mini(_bonus_money * (2 if _money_doubled else 1), MAX_MONEY)
+
+
+## BTL_EVENT_MEMBER_IN de la Moneda Amuleto / el Incienso Duplo: al salir uno del jugador que la
+## lleva, el dinero del final se dobla.
+func _note_amulet_coin(name: String) -> void:
+	var pk := _party_mon(name)
+	if pk != null and pk.item in MONEY_DOUBLING_ITEMS:
+		_money_doubled = true
+
+
+## Un mensaje del final: B2W2 lo escribe y espera 80 fotogramas (BtlvScu_StartMsg con 0x50), o a
+## que se pulse A. Aquí sale entero, así que se suma un fotograma por letra (lo que tardaría en
+## escribirse).
+func _show_end(text: String) -> void:
+	_say(text)
+	await _wait_message(end_message_frames + text.length())
 
 
 ## Dinero que se pierde al perder (pokebw2 CalcLossMoney / BtlCalc_GetLostMoney): nivel más alto del

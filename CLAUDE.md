@@ -10,6 +10,10 @@ Scripts de eventos (`.pks`, el lenguaje de Poryscript; `addons/nova_script`): us
 
 Qué falta para un juego jugable (comparado con B2W2, por fases): `docs/MVP.md`.
 
+Extractor general de recursos de B2W2 a `extraido/bw2/` (PNG, OGG, JSON; no se versiona):
+`tools/extract/extract_bw2.py` (`docs/EXTRACTOR_BW2.md`). De momento: sprites de entrenador animados y
+su música.
+
 Reglas básicas:
 - Lo de `_templates/project_base/` que genera `tools/` (gráficos, sonidos, datos) se cambia en su
   script, no en el resultado. Las escenas y scripts de la plantilla se editan a mano o en el editor

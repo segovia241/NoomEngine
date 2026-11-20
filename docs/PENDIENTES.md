@@ -52,11 +52,9 @@ Cosas que faltan o que quedaron a medias. Al resolver una, se borra de aquí.
 ## Final del combate
 - **Al perder:** se vuelve al mapa en el mismo sitio; en B2W2 se aparece en el último Centro
   Pokémon (`EventBattleLose`).
-- **Entrenador al perder:** B2W2 lo hace entrar en pantalla con su frase; aquí solo sale la frase
-  (no hay sprite de entrenador).
-- **Dinero extra** (Día de Pago, «¡Y recogió N $!»): no se cuenta.
-- **Músicas de victoria de líderes, Alto Mando y Campeón** (`SEQ_BGM_WIN3` a `WIN6`): todos usan
-  la de entrenador.
+- **Músicas de victoria de líderes, Alto Mando y Campeón** (`SEQ_BGM_WIN3` a `WIN6`): ya las elige
+  la clase (`TrainerData.class_id`), pero la plantilla no las lleva: hay que copiarlas del extractor
+  a `audio/bgm/trainer/`.
 
 ## Poké Balls
 - **Captura:** contra salvajes la Poké Ball se gasta pero el Pokémon siempre escapa: falta la
@@ -70,5 +68,16 @@ Cosas que faltan o que quedaron a medias. Al resolver una, se borra de aquí.
 - **Elegir por cada Pokémon:** la presentación de dobles funciona (salen los dos de cada lado),
   pero el menú solo elige por el primer Pokémon activo. Faltan la elección para el segundo, los
   objetivos de los movimientos y el cuadro de PS de cada puesto (ahora hay uno por lado).
-- **Entrenador rival:** no hay sprite de entrenador; en la presentación de entrenador solo salen
-  los mensajes y su Poké Ball.
+- **Compañero del jugador en dobles** (multi con aliado): hay dos rivales
+  (`trainerbattle_two_trainers`), pero no un segundo entrenador en el lado del jugador.
+
+## Sprites y música de entrenadores (B2W2)
+- **Entrada al vencerle aproximada:** el efecto + 63 coloca al entrenador y mueve la cámara con
+  `TrainerMove` / `CameraMove` en coordenadas del mundo 3D (el intérprete de efectos no está
+  decompilado); aquí entra en su sitio de la presentación deslizándose desde la izquierda.
+- **Música de la plantilla:** solo lleva `eye_01` y `eye_02`; las demás (líderes, rival, Plasma…)
+  salen solas por clase si se copian del extractor a `audio/bgm/trainer/`.
+- **Prueba con el mapa cargado:** si una sonda que ha cargado `map_test` contiene una llamada a
+  `NovaScript.trainer_data` (aunque no se ejecute), Godot 4.7 aborta al cerrar («corrupted size vs.
+  prev_size»); `tests/data/trainer_sprites_probe.gd.txt` usa `load` por eso. Solo se ha visto al
+  cerrar el proceso de la prueba, pero apunta a algo que se libera mal al salir; sin investigar.

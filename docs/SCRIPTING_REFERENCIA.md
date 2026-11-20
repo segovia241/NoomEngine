@@ -364,7 +364,8 @@ Poryscript se convierten en ellos.
 ### Combates
 | Comando | Argumentos | Qué hace |
 |---|---|---|
-| `trainerbattle_single` | TRAINER, INTRO, DERROTA[, SCRIPT_DESPUÉS] | Si está vencido: sigue con la siguiente instrucción. Si no: dice INTRO, empieza el combate (DERROTA = lo que dice al perder) y el script espera. Al volver, si se ganó, queda vencido y va a SCRIPT_DESPUÉS (o acaba); si se perdió, acaba |
+| `trainerbattle_single` | TRAINER, INTRO, DERROTA[, SCRIPT_DESPUÉS] | Si está vencido: sigue con la siguiente instrucción. Si no: dice INTRO, empieza el combate (DERROTA = lo que dice al perder) y el script espera. Al volver, si se ganó, queda vencido y va a SCRIPT_DESPUÉS (o acaba); si se perdió, acaba. Con INTRO, su música de «te ha visto» suena desde el texto (pokeemerald `PlayTrainerEncounterMusic`). El sprite y las músicas de «te ha visto», combate y victoria son las del TrainerData o, si están vacías, las de su `class_id` (`data/trainer_classes.json`) |
+| `trainerbattle_two_trainers` | A, INTRO_A, DERROTA_A, B, INTRO_B, DERROTA_B[, SCRIPT_DESPUÉS] | El multi de B2W2 (`BtlvScu_StepTwoTrainersAppear`): dice INTRO_A y luego INTRO_B (cada uno con su música), combate doble (`gen9randomdoublesbattle` si el de A no es doble) con los equipos alternados, premio sumado. Al ganar quedan vencidos los dos y cada uno vuelve a entrar con su frase. Si los dos ya estaban vencidos, sigue |
 | `trainerbattle_no_intro` | TRAINER, DERROTA | Sin INTRO |
 | `setwildbattle` | SPECIES, NIVEL[, ITEM] | Prepara un combate salvaje |
 | `dowildbattle` | | Lo empieza; **al volver sigue** con VAR_RESULT = `B_OUTCOME_*` |

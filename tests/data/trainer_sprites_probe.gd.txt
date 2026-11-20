@@ -1,0 +1,218 @@
+extends Node
+## Entrenadores de B2W2 en un proyecto nuevo: BattleTrainerSprite (frente y espalda), su entrada en
+## el combate (el rival aparece y se aparta, el jugador lanza y se va, con sombra), su vuelta al
+## vencerle, dos rivales (trainerbattle_two_trainers), la clase (TrainerData.class_id: sprite y
+## músicas) y la música de «te ha visto». Ver tests/test_trainer_sprites.gd.
+var fails := []
+const EYE_MUSIC := "res://data/music/trainer_eye_01.tres"
+const EYE_MUSIC_2 := "res://data/music/trainer_eye_02.tres"
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func _ready() -> void:
+	get_parent().remove_child.call_deferred(self)
+	get_tree().root.add_child.call_deferred(self)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	PlayerData.new_game()
+	await _sprites()
+	await _eye_music()
+	_trainer_data()
+	await _battle_intro()
+	await _two_trainers_battle()
+	print("PROBE " + ("OK" if fails.is_empty() else "FAIL %s" % [fails]))
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func _sprites() -> void:
+	check(BattleTrainerSprite.create("no_existe") == null, "un sprite que no existe da null")
+	var foe := BattleTrainerSprite.create("youngster")
+	check(foe != null, "sprite de frente: youngster")
+	if foe == null:
+		return
+	add_child(foe)
+	check(foe.sequence_count() >= 1, "tiene la secuencia de aparecer")
+	var r := foe.frame_rect()
+	check(r.size.x > 20 and r.size.y > 40, "su fotograma tiene tamaño (%s)" % r)
+	check(absf(r.end.y) <= 12, "el origen son los pies (abajo en %d)" % r.end.y)
+	foe.queue_free()
+	var me := BattleTrainerSprite.create("pkmn_trainer_nate", true)
+	check(me != null and me.sequence_count() >= 2, "espalda del jugador con la secuencia de lanzar")
+	if me == null:
+		return
+	add_child(me)
+	var first := me.region_rect
+	me.play(BattleTrainerSprite.SEQ_THROW, false)
+	var seen_change := [false]
+	var done := [false]
+	me.finished.connect(func() -> void: done[0] = true)
+	# El sprite avanza con el tiempo (delta); en headless los fotogramas van más rápido.
+	var until := Time.get_ticks_msec() + int(me.sequence_seconds(BattleTrainerSprite.SEQ_THROW) * 1000) + 2000
+	while Time.get_ticks_msec() < until:
+		await frames(1)
+		if me.region_rect != first:
+			seen_change[0] = true
+		if done[0]:
+			break
+	check(seen_change[0], "la animación de lanzar cambia de fotograma")
+	check(done[0] and not me.is_playing(), "y acaba (finished) sin repetirse")
+	me.queue_free()
+	check(BattleTrainerSprite.exists("pkmn_trainer_rosa", true), "espalda de la jugadora (Rosa)")
+
+
+func _trainer_data() -> void:
+	# (load y no NovaScript.trainer_data: con esa llamada en la sonda, Godot 4.7 aborta al cerrar si
+	# se ha cargado map_test; trainerbattle ya usa trainer_data más abajo.)
+	var td := load("res://data/trainers/joven_teo.tres") as TrainerData
+	check(td != null and td.class_id == "youngster" and td.sprite.is_empty(), "el Joven Teo solo dice su clase")
+	if td == null:
+		return
+	check(td.battle_sprite() == "youngster", "y el sprite sale de la clase")
+	var eye := td.encounter_track()
+	check(eye != null and eye.resource_path == EYE_MUSIC, "y su «te ha visto» (SEQ_BGM_EYE_01)")
+	check(td.battle_track() == null and td.victory_track() == null, "sin música de combate propia: la de siempre")
+	var ana := load("res://data/trainers/chica_ana.tres") as TrainerData
+	check(ana != null and ana.battle_sprite() == "lass" and ana.encounter_track() != null
+		and ana.encounter_track().resource_path == EYE_MUSIC_2, "la Chica Ana: lass y SEQ_BGM_EYE_02")
+	var leader := TrainerData.new()
+	leader.class_id = "leader_cheren"
+	check(leader.class_info().get("battle_music") == "vs_gymleader" and leader.class_info().get("win_music") == "win3",
+		"un líder: vs_gymleader y win3 (tr_tool.c, enceff.c, btl_setup.c)")
+	check(leader.battle_track() == null, "y si el juego no tiene esa música, la de siempre")
+	var own := RpgMusicTrack.new()
+	td.encounter_music = own
+	check(td.encounter_track() == own, "la que se ponga a mano gana a la de la clase")
+	td.encounter_music = null
+	check(PksCommands.interleave_teams("A\n- x\n\nB", "C\n\nD\n\nE") == "A\n- x\n\nC\n\nB\n\nD\n\nE",
+		"dos equipos se alternan (sale el primero de cada uno)")
+
+
+func _eye_music() -> void:
+	get_tree().change_scene_to_file("res://scenes/maps/map_test.tscn")
+	var map: RpgMap = null
+	for i in 1500:
+		await get_tree().physics_frame
+		var m := get_tree().current_scene as RpgMap
+		if m != null and m.player != null and not RpgMapTravel.is_black() and i > 20:
+			map = m
+			break
+	check(map != null, "el mapa carga")
+	if map == null:
+		return
+	var f := FileAccess.open("user://eye.pks", FileAccess.WRITE)
+	f.store_string('script Eye {\n    trainerbattle_two_trainers(TRAINER_JOVEN_TEO, "¡Eh, tú!", "Vaya.", TRAINER_CHICA_ANA, "¡Y yo!", "Jo.")\n}\n')
+	f.close()
+	NovaScript.run(map, "user://eye.pks", "Eye")
+	await frames(10)
+	var cur := RpgMusic.current()
+	check(cur != null and cur.resource_path == EYE_MUSIC, "trainerbattle pone la música de su clase al hablar")
+	check(map.message_box.is_open(), "y dice su texto")
+	map.message_box.close()
+	await frames(10)
+	cur = RpgMusic.current()
+	check(map.message_box.is_open(), "trainerbattle_two_trainers: habla el segundo")
+	check(cur != null and cur.resource_path == EYE_MUSIC_2, "con la música de la suya (SEQ_BGM_EYE_02)")
+	check(NovaScript.pending.is_empty(), "y el combate aún no ha empezado")
+	# El mapa se queda (con el script esperando su texto); el combate de la presentación va encima.
+	map.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+func _battle_intro() -> void:
+	PlayerData.current = PlayerData.new_game()
+	PlayerData.current.appearance = 1
+	PlayerData.current.add_to_party(PartyPokemon.create("charizard", 50))
+	var b: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	b.encounter = 0
+	b.trainer_name = "Joven Teo"
+	b.trainer_sprite = "youngster"
+	b.trainer_team = "Patrat\nLevel: 6\n- Tackle"
+	b.battle_seed = "3,4,5,6"
+	get_tree().root.add_child(b)
+	check(b._player_back_sprite() == "pkmn_trainer_rosa", "la chica lanza con la espalda de Rosa")
+	var seen_foe := false
+	var seen_me := false
+	var seen_shadow := false
+	for i in 60 * 40:
+		await frames(1)
+		if b.view != null and b.view.world != null:
+			for c in b.view.world.get_children():
+				if c is BattleTrainerSprite:
+					if c.sprite_id == "youngster":
+						seen_foe = true
+					elif c.sprite_id == "pkmn_trainer_rosa":
+						seen_me = true
+				elif c is SpeciesShadow and String(c.name).begins_with("Shadow_Trainer"):
+					seen_shadow = true
+		if b.mode == 2:
+			break
+	check(b.mode == 2, "la presentación acaba y se puede elegir")
+	check(seen_foe, "el rival sale en la presentación")
+	check(seen_me, "el jugador sale a lanzar")
+	var left := 0
+	for c in b.view.world.get_children():
+		if c is BattleTrainerSprite and not c.is_queued_for_deletion():
+			left += 1
+	check(left == 0, "y los dos se van (quedan %d)" % left)
+	check(seen_shadow, "los entrenadores llevan sombra")
+	var shadows_left := 0
+	for c in b.view.world.get_children():
+		if c is SpeciesShadow and not c.is_queued_for_deletion() and String(c.name).begins_with("Shadow_Trainer"):
+			shadows_left += 1
+	check(shadows_left == 0, "y se va con ellos (quedan %d)" % shadows_left)
+	# Al vencerle (+ 63): vuelve a entrar, quieto, y aparece.
+	var tr: BattleTrainerSprite = await b._foe_trainer_enter(0)
+	check(tr != null and tr.sprite_id == "youngster" and not tr.is_playing(), "al vencerle el rival vuelve a entrar en su pose")
+	if tr != null:
+		check(is_equal_approx(tr.modulate.a, 1.0), "del todo visible")
+		check(tr.position.distance_to(b._foe_trainer_spot(0, b._foe_slots())) < 0.5, "en su sitio")
+	b.queue_free()
+	await frames(10)
+
+
+func _two_trainers_battle() -> void:
+	PlayerData.current = PlayerData.new_game()
+	PlayerData.current.add_to_party(PartyPokemon.create("charizard", 50))
+	PlayerData.current.add_to_party(PartyPokemon.create("blastoise", 50))
+	var b: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	b.encounter = 0
+	b.battle_format = "gen9randomdoublesbattle"
+	b.trainer_name = "Joven Teo"
+	b.trainer_sprite = "youngster"
+	b.trainer2_name = "Chica Ana"
+	b.trainer2_sprite = "lass"
+	b.trainer_team = PksCommands.interleave_teams("Patrat\nLevel: 6\n- Tackle", "Lillipup\nLevel: 6\n- Tackle")
+	b.battle_seed = "3,4,5,6"
+	get_tree().root.add_child(b)
+	var seen := {}
+	var spots := {}
+	for i in 60 * 40:
+		await frames(1)
+		if b.view != null and b.view.world != null:
+			for c in b.view.world.get_children():
+				if c is BattleTrainerSprite and not c.sprite_id.begins_with("pkmn_trainer_"):
+					seen[c.sprite_id] = true
+					if not spots.has(c.sprite_id):
+						spots[c.sprite_id] = c.position
+		if b.mode == 2:
+			break
+	check(b.mode == 2, "dos rivales: la presentación acaba")
+	check(seen.has("youngster") and seen.has("lass"), "salen los dos entrenadores (%s)" % [seen.keys()])
+	check(spots.size() == 2 and spots["youngster"].distance_to(spots["lass"]) > 20, "cada uno en su sitio")
+	var first: BattleTrainerSprite = await b._foe_trainer_enter(0)
+	await b._foe_trainer_exit(first)
+	check(not is_instance_valid(first) or first.is_queued_for_deletion(), "al final el primero se aparta (+ 64)")
+	var second: BattleTrainerSprite = await b._foe_trainer_enter(1)
+	check(second != null and second.sprite_id == "lass", "y entra el segundo")
+	b.queue_free()
+	await frames(10)

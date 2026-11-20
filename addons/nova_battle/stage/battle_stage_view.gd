@@ -511,6 +511,28 @@ func _wait_or_null(tw: Tween) -> void:
 
 
 ## Aplica los ajustes de sombra a los Pokémon que ya están en el escenario.
+## Sombra para otro sprite del mundo (BattleTrainerSprite: MCSS se la dibuja a los entrenadores
+## igual que a los Pokémon, de las mismas piezas), con los ajustes `shadow_*` de su lado. Va
+## detrás del sprite y se quita con él. null si las sombras están apagadas.
+func add_shadow(source: Sprite2D, player_side: bool) -> SpeciesShadow:
+	if not shadows or source == null or world == null:
+		return null
+	var sh := SpeciesShadow.new()
+	sh.name = "Shadow_" + source.name
+	sh.source = source
+	sh.color = shadow_color
+	sh.squash = shadow_squash
+	sh.lean = deg_to_rad(shadow_lean_degrees)
+	sh.shift = shadow_offset_player if player_side else shadow_offset_foe
+	sh.texture_filter = source.texture_filter
+	sh.z_index = source.z_index - 1
+	world.add_child(sh)
+	world.move_child(sh, source.get_index())
+	source.tree_exiting.connect(sh.queue_free)
+	sh.sync()
+	return sh
+
+
 func refresh_shadows() -> void:
 	for i in _battlers:
 		var b: Node2D = _battlers[i]

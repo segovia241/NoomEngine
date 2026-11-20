@@ -41,3 +41,6 @@ desktop.ini
 # De .vscode solo se versionan los ajustes compartidos
 .vscode/*
 !.vscode/settings.json
+
+# --- Recursos extraídos de pokebw2 (tools/extract/extract_bw2.py; se regeneran) ---------------------
+/extraido/

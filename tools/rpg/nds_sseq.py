@@ -251,8 +251,19 @@ def render(snd, name, out, group="bgm", one_shot=False):
     data = json.load(open(os.path.join(seq_dir, "data.json"), encoding="utf-8"))
     bank_group, bank_name = _split_id(data["bank"])   # BANK_MUS_WB_T_01 -> mus, wb_t_01
     bank = json.load(open(os.path.join(snd, "banks", bank_group, bank_name, "data.json"), encoding="utf-8"))
-    insts = {i["program"]: i for i in bank["instruments"]}
-    cmds, labels = parse_sequence(os.path.join(seq_dir, "sequence.s"))
+    # Un instrumento puede servir a varios programas ("program": [61, 63, ...]); las entradas sin
+    # programa son restos sin uso ("unused").
+    insts = {}
+    for i in bank["instruments"]:
+        if "program" not in i:
+            continue
+        for program in (i["program"] if isinstance(i["program"], list) else [i["program"]]):
+            insts[program] = i
+    seq_file = os.path.join(seq_dir, "sequence.s")
+    if not os.path.exists(seq_file) and data.get("file"):
+        # Alias: la secuencia es la de otra (SEQ_BGM_VS_ELITE_PLASMA toca SEQ_BGM_VS_NEO_PLASMA).
+        seq_file = os.path.join(snd, "sequences", group, _split_id(data["file"])[1], "sequence.s")
+    cmds, labels = parse_sequence(seq_file)
     notes, tracks, tempos, loop = run_tracks(cmds, labels, 48 * 4 * 400)
     if loop is None and not one_shot:
         raise SystemExit("%s: sin bucle" % name)

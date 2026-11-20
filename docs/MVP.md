@@ -88,7 +88,7 @@ La columna «pokebw2» dice de dónde sale cada sistema en B2W2.
 | **Captura** | ❌ | `btl_server_flow.c` (lanzar Ball), `btl_calc.c` (fórmula) | La Ball se gasta y el Pokémon siempre escapa |
 | Final: mensajes, premio, música de victoria, fundido | ✅ | `btl_client.c` (`ExitTrainerBattle`...) | |
 | **Perder (volver al Centro Pokémon)** | ❌ | `event_battle_lose.c` | Vuelve al mismo sitio |
-| Sprites de entrenador (rival y jugador) | ❌ | `btlv_effect.c` | Solo mensajes |
+| Sprites de entrenador (rival y jugador) | ✅ | `btlv_effect.c`, `mcss.c`, `btl_client.c` | El rival aparece, se aparta y vuelve al vencerle; el jugador lanza; dos rivales; sombra |
 
 ### Pantallas y datos de la partida
 | Sistema | Estado | pokebw2 | En Nova |
@@ -169,9 +169,17 @@ en pokebw2 (y en pokeemerald si allí es más simple).
    - acercarse;
    - correr su script (`trainerbattle_single`);
    - su música desde que te ve.
-9. **Sprites de entrenador en el combate:** rival al empezar y al perder, y el del jugador
-   lanzando (`btlv_effect.c`). Necesita gráficos (Essentials `Graphics/Trainers` o B2W2) y
-   `TrainerData.sprite`.
+9. ✅ **Sprites de entrenador en el combate** (`btlv_effect.c`, `mcss.c`): hecho.
+   - Los 219 sprites de B2W2 (frente y espalda) con sus animaciones horneadas a fotogramas:
+     `tools/extract/extract_bw2.py entrenadores` (`docs/EXTRACTOR_BW2.md`); la plantilla lleva los
+     suyos (`tools/battle/build_trainer_sprites.py`) y los dibuja `BattleTrainerSprite`.
+   - El rival (`TrainerData.sprite`) aparece en negro, recupera el color, hace su animación y se
+     aparta al sacar a su Pokémon; el jugador (Nate o Rosa según `PlayerData.appearance`) lanza la
+     Poké Ball y se desvanece (efectos `BTLV_EFFECT_FIRST` + 1, 3, 6, 7 y 8).
+   - Música de «te ha visto» (`TrainerData.encounter_music`, `SEQ_BGM_EYE_*`) desde su texto.
+   - Al vencerle vuelve a entrar con su frase (efectos + 63 y + 64); con
+     `trainerbattle_two_trainers`, dos rivales (uno por Pokémon); sombra como la de los Pokémon.
+   - Por clase (`TrainerData.class_id`): sprite y músicas de «te ha visto», combate y victoria.
 10. ✅ **Tienda** (`scrcmd_shop.c`): hecha.
     - `pokemart(Lista)` en los scripts; el juego registra la pantalla con
       `NovaScript.register_screen("shop", ...)`;

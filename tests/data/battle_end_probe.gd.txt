@@ -184,8 +184,13 @@ func _trainer_loss() -> void:
 func _trainer_win() -> void:
 	print("  -- entrenador ganado (final)")
 	PlayerData.new_game()
-	PlayerData.current.add_to_party(PartyPokemon.create("pikachu", 10))
+	var pika := PartyPokemon.create("pikachu", 10)
+	pika.item = &"amuletcoin"
+	PlayerData.current.add_to_party(pika)
 	PlayerData.current.money = 100
+	# El premio como B2W2 (BtlCalc_GetTrainerPrizeMoney): nivel del último × base × 4.
+	var td := load("res://data/trainers/joven_teo.tres") as TrainerData
+	check(td != null and td.prize() == 7 * 4 * 4, "premio del Joven Teo: nivel 7 × 4 (Youngster) × 4 (%d)" % (td.prize() if td else -1))
 	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
 	battle.trainer_name = "Joven Teo"
 	battle.prize_money = 240
@@ -194,13 +199,24 @@ func _trainer_win() -> void:
 	get_tree().current_scene = battle
 	while battle.mode != 2:
 		await frames(1)
+	battle._note_amulet_coin(pika.nickname if not pika.nickname.is_empty() else "Pikachu")
+	check(battle._money_doubled, "Pikachu con la Moneda Amuleto sale: el dinero se dobla")
+	battle._last_move_user = "p1a: Pikachu"
+	battle.active["p1"] = {"level": 10}
+	battle._parse_line("|-fieldactivate|move: Pay Day")
+	check(battle._bonus_money == 50, "Día de Pago: nivel 10 × 5 (%d)" % battle._bonus_money)
 	battle.winner = "Tú"
 	battle._finish_battle()
 	var seen := await _run(battle, func(b): pass)
 	print("  mensajes: ", seen["msgs"], "  música: ", seen["music"])
-	check(seen["msgs"].has("¡Has vencido a Joven Teo!"), "«¡Has vencido a Joven Teo!»")
-	check(seen["msgs"].has("¡Vaya, qué fuerte eres!"), "lo que dice el entrenador")
-	check(seen["msgs"].has("¡Jugador ha ganado 240 $ por la victoria!"), "el premio")
-	check(PlayerData.current.money == 340, "y se suma (%d)" % PlayerData.current.money)
+	var order := ["¡Has vencido a Joven Teo!", "¡Vaya, qué fuerte eres!", "¡Jugador ha ganado 480 $ por la victoria!",
+		"¡Jugador ha recogido 100 $!"]
+	check(seen["msgs"].has(order[0]), "«¡Has vencido a Joven Teo!»")
+	check(seen["msgs"].has(order[1]), "lo que dice el entrenador")
+	check(seen["msgs"].has(order[2]), "el premio, doblado por la Moneda Amuleto")
+	check(seen["msgs"].has(order[3]), "lo de Día de Pago, también doblado")
+	var idx := order.map(func(m): return seen["msgs"].find(m))
+	check(idx[0] < idx[1] and idx[1] < idx[2] and idx[2] < idx[3], "en el orden de B2W2 (%s)" % [idx])
+	check(PlayerData.current.money == 100 + 480 + 100, "y se suma (%d)" % PlayerData.current.money)
 	check(seen["music"].has("battle_win_trainer.tres"), "música de victoria contra entrenadores")
 	check(seen["map_frame"] > 0, "vuelve solo al mapa")
