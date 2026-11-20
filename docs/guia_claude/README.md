@@ -16,6 +16,7 @@ Nova. Úsala como receta antes de tocar encuentros, música o cualquier otro por
 | [07_eleccion_genero.md](07_eleccion_genero.md) | La elección de chico o chica de la presentación: el modelo 3D de B2W2 horneado a sprites y tabla por fotograma (`build_gender_select.py`), botones y toque |
 | [08_pantalla_nombres.md](08_pantalla_nombres.md) | La pantalla de escribir nombres (overlay 280): de dónde sale cada gráfico, el truco de los bancos de paleta del cursor, la disposición de las dos pantallas en 640×360 y qué se portó del C |
 | [09_estaciones.md](09_estaciones.md) | Las estaciones de B2W2: qué se portó de `season.c` y `event_season_banner.c` (30 fps), los carteles y cómo se sacan los tilesets por estación de las texturas 3D (y la trampa de los JSON de áreas) |
+| [10_tilesets_emerald.md](10_tilesets_emerald.md) | El convertidor de tilesets y mapas de pokeemerald (`tools/emerald`): formato de pokeemerald, capas del GBA → capas de Nova, animaciones, puertas, trampas, tabla de comportamientos y el Pueblo Esmeralda |
 
 La documentación funcional (qué hace el sistema, para el usuario) está en
 [`docs/WILD_ENCOUNTERS.md`](../WILD_ENCOUNTERS.md). Esta carpeta es la de **proceso** (cómo se

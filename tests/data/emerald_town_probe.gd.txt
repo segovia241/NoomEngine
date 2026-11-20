@@ -1,0 +1,250 @@
+extends Node
+## El TileSet convertido de pokeemerald y el Pueblo Esmeralda en un proyecto nuevo (ver
+## tests/test_emerald_tileset.gd). Con un argumento (-- CARPETA) y sin --headless guarda capturas.
+var fails := []
+
+const TOWN := "res://scenes/maps/emerald_town.tscn"
+const PC := "res://scenes/maps/emerald_pokecenter.tscn"
+const MAP_TEST := "res://scenes/maps/map_test.tscn"
+const TS := "res://data/tilesets/pokeemerald_general_petalburg.tres"
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func cur() -> RpgMap:
+	return get_tree().current_scene as RpgMap
+
+func on_map(path: String) -> bool:
+	var m := cur()
+	return m != null and is_instance_valid(m) and m.scene_file_path == path and m.is_node_ready()
+
+func phys(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+func hold_until(keys: int, cond: Callable, max_frames := 600) -> bool:
+	for i in max_frames:
+		var m := cur()
+		if m != null and is_instance_valid(m):
+			m.forced_held_keys = keys
+		await get_tree().physics_frame
+		if cond.call():
+			var m2 := cur()
+			if m2 != null:
+				m2.forced_held_keys = 0
+			return true
+	if cur() != null:
+		cur().forced_held_keys = 0
+	return false
+
+func wait_until(cond: Callable, max_frames := 600) -> bool:
+	for i in max_frames:
+		var m := cur()
+		if m != null and is_instance_valid(m):
+			m.forced_held_keys = 0
+		await get_tree().physics_frame
+		if cond.call():
+			return true
+	return false
+
+## Pulsa A (dos fotogramas: physics_frame salta antes del _physics_process del mapa).
+func press_a() -> void:
+	cur().forced_held_keys = 0
+	await phys(2)
+	cur().forced_held_keys = RpgInput.A
+	await phys(2)
+	cur().forced_held_keys = 0
+	await phys(2)
+
+## Cierra los mensajes que haya pulsando A hasta que el jugador quede libre.
+func close_messages(max_frames := 900) -> bool:
+	for i in max_frames:
+		var m := cur()
+		if not m.player_controls_locked and m.tasks.is_empty():
+			m.forced_held_keys = 0
+			return true
+		m.forced_held_keys = RpgInput.A if i % 8 < 2 else 0
+		await get_tree().physics_frame
+	return false
+
+func place(p: PlayerAvatar, t: Vector2i, dir: int) -> void:
+	p.move_to_map_coords(t.x, t.y)
+	p.object_event_turn(dir)
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	PlayerData.new_game()
+	PlayerData.current.add_to_party(PartyPokemon.create("Eevee", 10))
+	GameFlags.set_value("followers", 0)
+	GameFlags.set_flag("camera_b2w2", false)
+	var capture := ""
+	var args := OS.get_cmdline_user_args()
+	if not args.is_empty():
+		capture = args[0]
+
+	# --- El TileSet convertido
+	var ts: TileSet = load(TS)
+	check(ts != null and ts.get_source_count() == 4, "TileSet con 4 fuentes (abajo, arriba y sus animadas)")
+	var names := []
+	for i in ts.get_custom_data_layers_count():
+		names.append(ts.get_custom_data_layer_name(i))
+	check(names == ["behavior", "metatile", "layer_type", "collision", "elevation"], "custom data %s" % [names])
+	var bottom := ts.get_source(0) as TileSetAtlasSource
+	var grass := bottom.get_tile_data(Vector2i(0x0D % 8, 0x0D / 8), 0)   # METATILE_General_TallGrass
+	check(grass != null and grass.get_custom_data("behavior") == RpgConst.MB_TALL_GRASS and grass.get_custom_data("metatile") == 0x0D,
+		"hierba alta (0x00D): MB_TALL_GRASS")
+	var tree := bottom.get_tile_data(Vector2i(0x1D4 % 8, 0x1D4 / 8), 0)
+	check(tree != null and tree.get_custom_data("collision") == 1, "árbol (0x1D4): colisión sugerida 1")
+	var img := bottom.texture.get_image()
+	var c1 := img.get_pixel((0x1D4 % 8) * 16 + 4, (0x1D4 / 8) * 16 + 4)
+	var c2 := img.get_pixel((0x1D4 % 8) * 16 + 8, (0x1D4 / 8) * 16 + 10)
+	# Valores del .pal de pokeemerald (comprobados contra los tiles en las pruebas de Python)
+	check(c1.to_rgba32() == Color8(57, 139, 49).to_rgba32() and c2.to_rgba32() == Color8(180, 255, 131).to_rgba32(),
+		"colores reales del árbol (%s, %s)" % [c1.to_html(false), c2.to_html(false)])
+	var anim := ts.get_source(2) as TileSetAtlasSource
+	var animated := 0
+	var max_frames := 0
+	for i in anim.get_tiles_count():
+		var at := anim.get_tile_id(i)
+		var n := anim.get_tile_animation_frames_count(at)
+		max_frames = maxi(max_frames, n)
+		if n > 1:
+			animated += 1
+	check(animated > 100 and max_frames == 8 and is_equal_approx(anim.get_tile_animation_frame_duration(anim.get_tile_id(0), 0), 16.0 / 60.0),
+		"%d metatiles animados (agua: 8 fotogramas de 16 ticks)" % animated)
+
+	# --- El pueblo
+	RpgMapTravel.last_place_name = ""
+	var town: RpgMap = load(TOWN).instantiate()
+	get_tree().root.add_child.call_deferred(town)
+	await get_tree().process_frame
+	get_tree().current_scene = town
+	await phys(3)
+	var p := town.player
+	check(p != null and town.map_size == Vector2i(30, 26) and town.map_name == "Pueblo Esmeralda", "el pueblo carga (30x26, con jugador)")
+	check(town.music != null and RpgMusic.current() == town.music, "con su música")
+	check(town.encounter_table != null and town.script_file.ends_with("emerald_town.pks"), "con encuentros y scripts")
+	check(town.graphic_layers.size() == 3 and town.permissions != null, "capas Bottom/Middle/Top y Permissions")
+	check(town.get_metatile_behavior_at(18, 20) == RpgConst.MB_TALL_GRASS
+		and RpgMetatileBehavior.MetatileBehavior_IsLandWildEncounter(town.get_metatile_behavior_at(18, 20)), "hierba alta con encuentros")
+	check(RpgMetatileBehavior.MetatileBehavior_IsSurfableWaterOrUnderwater(town.get_metatile_behavior_at(6, 16))
+		and town.get_elevation_at(6, 16) == RpgConst.ELEVATION_SURF,
+		"estanque: agua para Surf a elevación 1")
+	check(town.get_metatile_behavior_at(18, 18) == RpgConst.MB_JUMP_SOUTH and town.get_collision_at(18, 18) == 1, "salientes (MB_JUMP_SOUTH)")
+	check(town.get_collision_at(0, 5) == 1 and town.get_collision_at(5, 7) == 1 and town.get_collision_at(13, 5) == 0,
+		"colisión: árboles y edificios bloquean, el camino no")
+	var door := town.warp_at(Vector2i(5, 9))
+	check(door != null and door.kind == RpgWarp.Kind.DOOR and door.target_map == PC and door.door_frame_count() == 4,
+		"puerta del Centro Pokémon con su animación de pokeemerald (4 fotogramas)")
+	check(town.get_metatile_behavior_at(5, 9) == RpgConst.MB_ANIMATED_DOOR, "y su metatile es MB_ANIMATED_DOOR")
+	var o := {}
+	for ob in town.objects:
+		o[String(ob.name)] = ob
+	check(o.has("Vecina") and o["Vecina"].script_label == "EmeraldTown_EventScript_Vecina", "PNJ con msgbox")
+	check(o.has("Entrenadora") and o["Entrenadora"].trainer_type == ObjectEvent.TRAINER_TYPE_NORMAL and o["Entrenadora"].trainer_range == 4,
+		"entrenadora (trainer_type 1, rango 4)")
+	check(o.has("SuperBall") and o["SuperBall"].event_flag == "FLAG_EMERALDTOWN_ITEM_SUPERBALL" and o.has("ObjetoOculto"), "objetos en el suelo y oculto")
+	check(o.has("Cartel") and o["Cartel"].movement_type == RpgConst.MOVEMENT_TYPE_INVISIBLE and town.get_collision_at(16, 4) == 1, "cartel")
+	check(town.connected.size() == 1 and town.get_collision_at(13, -1) == 0 and not town.is_border_invalid(13, -1),
+		"conectado al sur de map_test (se ve y se pisa)")
+	if not capture.is_empty():
+		await phys(30)
+		await _capture(capture.path_join("emerald_town.png"))
+
+	# --- Andar
+	await wait_until(func(): return not town.player_controls_locked, 120)
+	var start := p.current_coords
+	var ok := await hold_until(RpgInput.DOWN, func(): return p.current_coords.y >= start.y + 2 and p.is_standing_still(), 200)
+	check(ok, "se anda hacia abajo por el camino (%s -> %s)" % [start, p.current_coords])
+	place(p, Vector2i(2, 5), RpgConst.DIR_WEST)
+	await phys(2)
+	await hold_until(RpgInput.LEFT, func(): return false, 40)
+	check(p.current_coords == Vector2i(2, 5), "los árboles del borde no se cruzan (%s)" % p.current_coords)
+
+	# --- Hablar con el Pescador (msgbox; está quieto mirando al estanque)
+	var v: ObjectEvent = o["Pescador"]
+	await phys(2)
+	place(p, v.current_coords + Vector2i(0, 1), RpgConst.DIR_NORTH)
+	await phys(2)
+	await press_a()
+	var opened := await wait_until(func(): return town.message_box.is_open(), 60)
+	check(opened, "el Pescador habla (msgbox)")
+	check(await close_messages(), "y se cierra su mensaje")
+
+	# --- Coger la Super Ball
+	var ball: ObjectEvent = o["SuperBall"]
+	place(p, ball.current_coords + Vector2i(-1, 0), RpgConst.DIR_EAST)
+	await phys(2)
+	await press_a()
+	await close_messages()
+	check(not is_instance_valid(ball) or not ball.is_inside_tree(), "finditem: la Super Ball desaparece del suelo")
+	check(NovaScript.get_flag("FLAG_EMERALDTOWN_ITEM_SUPERBALL"), "y se pone su flag")
+
+	# --- Surf en el estanque
+	place(p, Vector2i(6, 13), RpgConst.DIR_SOUTH)
+	await phys(2)
+	await press_a()
+	var surfing := await wait_until(func(): return p.test_flags(RpgConst.PLAYER_AVATAR_FLAG_SURFING) and not town.player_controls_locked and p.is_standing_still(), 400)
+	check(surfing and p.current_coords == Vector2i(6, 14), "A ante el agua: se hace Surf (%s)" % p.current_coords)
+	if surfing:
+		await hold_until(RpgInput.DOWN, func(): return p.current_coords.y >= 16 and p.is_standing_still(), 200)
+		check(p.current_coords.y >= 16, "se navega por el estanque")
+
+	# --- Entrar en el Centro Pokémon y volver (el pueblo de nuevo, con el jugador a pie)
+	var town2: RpgMap = load(TOWN).instantiate()
+	town.queue_free()
+	await get_tree().process_frame
+	get_tree().root.add_child(town2)
+	get_tree().current_scene = town2
+	await phys(3)
+	p = town2.player
+	place(p, Vector2i(5, 10), RpgConst.DIR_NORTH)
+	await phys(2)
+	ok = await hold_until(RpgInput.UP, func(): return on_map(PC), 400)
+	check(ok, "arriba ante la puerta: se entra en el Centro Pokémon de Esmeralda")
+	var pc := cur()
+	await wait_until(func(): return not pc.player_controls_locked, 300)
+	check(pc.player.current_coords == Vector2i(7, 8), "aparece en el felpudo (%s)" % pc.player.current_coords)
+	check(pc.environment == "indoor" and pc.get_collision_at(0, 0) == 1, "interior convertido de LAYOUT_POKEMON_CENTER_1F")
+	if not capture.is_empty():
+		await phys(20)
+		await _capture(capture.path_join("emerald_pokecenter.png"))
+	# La enfermera cura a través del mostrador
+	PlayerData.current.party[0].hp = 1
+	place(pc.player, Vector2i(7, 4), RpgConst.DIR_NORTH)
+	await phys(2)
+	check(RpgMetatileBehavior.MetatileBehavior_IsCounter(pc.get_metatile_behavior_at(7, 3)), "el mostrador es MB_COUNTER")
+	await press_a()
+	await close_messages()
+	check(PlayerData.current.party[0].hp > 1, "la enfermera cura al equipo (HealPlayerParty)")
+	place(pc.player, Vector2i(7, 8), RpgConst.DIR_SOUTH)
+	await phys(2)
+	ok = await hold_until(RpgInput.DOWN, func(): return on_map(TOWN), 400)
+	check(ok, "abajo en el felpudo: se vuelve al pueblo")
+	var town3 := cur()
+	await wait_until(func(): return not town3.player_controls_locked, 300)
+	check(town3.player.current_coords == Vector2i(5, 10), "sale por la puerta (%s)" % town3.player.current_coords)
+
+	# --- Cruzar a map_test por el norte
+	place(town3.player, Vector2i(13, 1), RpgConst.DIR_NORTH)
+	await phys(2)
+	ok = await hold_until(RpgInput.UP, func(): return on_map(MAP_TEST) and cur().player != null and cur().player.is_standing_still(), 400)
+	check(ok, "andando al norte se llega a map_test (conexión)")
+	if ok:
+		check(cur().player.current_coords == Vector2i(34, 44) or cur().player.current_coords.y >= 43,
+			"y se aparece en su borde sur (%s)" % cur().player.current_coords)
+		if not capture.is_empty():
+			await phys(30)
+			await _capture(capture.path_join("emerald_connection.png"))
+
+	print("PROBE OK" if fails.is_empty() else "PROBE FAIL %s" % [fails])
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+func _capture(path: String) -> void:
+	# Con la ventana tapada o la pantalla bloqueada Godot no dibuja solo: se fuerza un dibujado.
+	await get_tree().process_frame
+	RenderingServer.force_draw(true, 0.0)
+	var im := get_viewport().get_texture().get_image()
+	im.save_png(path)
+	print("captura ", path)
