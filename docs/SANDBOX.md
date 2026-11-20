@@ -68,7 +68,8 @@ Pestaña **Escenas** > interruptor **«Sandbox de la plantilla»**. Mientras est
   el sandbox.
 - **Al ejecutar:** sincroniza justo antes.
 - **«Sincronizar ahora»:** lo pone al día sin ejecutar.
-- **El interruptor se recuerda** entre sesiones.
+- **El interruptor se recuerda** entre sesiones, y es el mismo que el de la pestaña **Jugar**
+  (`docs/JUGAR_EN_NOVA.md`): con él activado, se juega en el sandbox dentro de Nova.
 
 ## Desde la terminal
 ```

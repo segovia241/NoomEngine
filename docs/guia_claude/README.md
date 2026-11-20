@@ -18,6 +18,11 @@ Nova. Úsala como receta antes de tocar encuentros, música o cualquier otro por
 | [09_estaciones.md](09_estaciones.md) | Las estaciones de B2W2: qué se portó de `season.c` y `event_season_banner.c` (30 fps), los carteles y cómo se sacan los tilesets por estación de las texturas 3D (y la trampa de los JSON de áreas) |
 | [10_tilesets_emerald.md](10_tilesets_emerald.md) | El convertidor de tilesets y mapas de pokeemerald (`tools/emerald`): formato de pokeemerald, capas del GBA → capas de Nova, animaciones, puertas, trampas, tabla de comportamientos y el Pueblo Esmeralda |
 
+Para **probar jugando** sin salir de Nova está la pestaña **Jugar** (el juego entero dentro de la
+ventana de Nova, con el sandbox si está activado): [`docs/JUGAR_EN_NOVA.md`](../JUGAR_EN_NOVA.md).
+Si un addon nuevo necesita un autoload en los proyectos, va en `NovaProjectManager.ADDON_AUTOLOADS`
+(como `NovaEmbed`).
+
 La documentación funcional (qué hace el sistema, para el usuario) está en
 [`docs/WILD_ENCOUNTERS.md`](../WILD_ENCOUNTERS.md). Esta carpeta es la de **proceso** (cómo se
 construyó y cómo cambiarlo sin romper nada).
