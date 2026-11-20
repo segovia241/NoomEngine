@@ -104,6 +104,15 @@ desde las cabeceras de pokeemerald):
 | `OBJ_EVENT_ID_PLAYER` / `LOCALID_PLAYER` 255, `OBJ_EVENT_ID_CAMERA` / `LOCALID_CAMERA` 127 | Ids especiales de objeto |
 | `MULTI_B_PRESSED` 127 | `multichoice` cancelado con B |
 
+**Constantes de las cinemáticas** (las registra `PksCommands._register_cutscene_commands`):
+
+| Constantes | Valores |
+|---|---|
+| `CAMERA_LINEAR` 0, `CAMERA_SMOOTH` 1, `CAMERA_EASE_IN` 2, `CAMERA_EASE_OUT` 3 | Suavizado de los movimientos de cámara (`RpgEventCamera.EASE_*`) |
+| `EMOTE_EXCLAMATION` 0, `EMOTE_QUESTION` 1, `EMOTE_NOTE` 2, `EMOTE_ELLIPSIS` 3, `EMOTE_HEART` 4 | Globos de `emote` (`RpgFieldEffects.EMOTION_*`) |
+| `SPEED_NORMAL` 0, `SPEED_SLOW` 1, `SPEED_FAST` 2, `SPEED_FASTER` 3 | Velocidad de `walkto` y `approachplayer` (16, 32, 8 y 4 fotogramas por casilla) |
+| `AXIS_X_FIRST` 0, `AXIS_Y_FIRST` 1 | Por qué eje empieza `walkto` |
+
 ## 3. Flags
 
 **Un flag es un sí/no con nombre.** No se crean ni se declaran: **existen en cuanto se
@@ -360,6 +369,59 @@ Poryscript se convierten en ellos.
 | `addobject` | LOCALID[, MAPA] | Hace salir un objeto que no salió al cargar el mapa porque su `event_flag` estaba puesto (`FLAG_HIDE_*`); no toca el flag. Si el objeto ya está, no hace nada. Con un MAPA que no es el de ahora, no hace nada |
 | `showobjectat` / `hideobjectat` | LOCALID, MAPA | Lo muestra o lo oculta sin quitarlo (sigue ocupando su casilla). Con un MAPA que no es el de ahora, no hace nada |
 | `setobjectxy` | OBJETO, X, Y | Lo pone en esa casilla |
+| `hideobject` / `showobject` | OBJETO | **Nova.** Lo oculta o lo enseña sin quitarlo (por nombre, local_id u `OBJ_EVENT_ID_PLAYER`) |
+
+### Cinemáticas (eventos de mapa de B2W2)
+Los comandos de **Nova** para los eventos como los de Black 2 / White 2. Patrones y fuentes en pokebw2:
+`docs/guia_claude/11_eventos_mapa.md`. Los FOTOGRAMAS son de Nova (60 por segundo; B2W2 va a 30).
+
+| Comando | Argumentos | Qué hace |
+|---|---|---|
+| `camerafree` | | La cámara deja de seguir al jugador y se queda donde está (`EvCameraInit` + `EvCameraUnbind`). Los demás comandos de cámara la sueltan solos |
+| `cameramoveto` | OBJETO, FOTOGRAMAS[, SUAVIZADO] | Va a enfocar el centro de la casilla del objeto (o del jugador con `OBJ_EVENT_ID_PLAYER`) en ese tiempo (`EvCameraMoveTo`). 0 fotogramas = de golpe. No espera |
+| `cameramovetoxy` | X, Y, FOTOGRAMAS[, SUAVIZADO] | Al centro de la casilla (X, Y) |
+| `cameramoveby` | DX, DY, FOTOGRAMAS[, SUAVIZADO] | DX, DY casillas desde donde mira ahora |
+| `camerawait` | | Espera a que llegue (`EvCameraWait`) |
+| `camerareturn` | FOTOGRAMAS[, SUAVIZADO] | Vuelve al jugador (aunque se mueva) y, al llegar, le sigue otra vez (`EvCameraMoveToDefault` + `EvCameraRebind` + `EvCameraEnd`). No espera |
+| `camerabind` | | Le sigue otra vez, de golpe (`EvCameraRebind`) |
+| `camerashake` | AMPLITUD_X, AMPLITUD_Y[, FOTOGRAMAS] | Tiembla ± esos píxeles, cada vez menos, y espera (`EvCameraShake`; 30 fotogramas si no se dice) |
+| `emote` | OBJETO, EMOTE_X[, ESPERAR] | Globo sobre su cabeza con su sonido (el «!» `SEQ_SE_FLD_07`, el «?» `SEQ_SE_SYS_62`, la nota `SEQ_SE_SYS_63`; «...» y corazón sin sonido). Da un saltito, se queda 1 s y se va. Espera a que se vaya, salvo con `FALSE` |
+| `walkto` | OBJETO, X, Y[, EJE[, VELOCIDAD]] | Anda hasta (X, Y): primero el eje `AXIS_X_FIRST` (por defecto) o `AXIS_Y_FIRST`, en L y sin rodear nada (`ActorWalkRoute` sin sus rodeos). Como `applymovement`: no espera |
+| `approachplayer` | OBJETO[, VELOCIDAD] | Anda hasta la casilla de al lado del jugador por la que se llega antes (el eje corto primero, para llegar de frente) y le mira (`face_player`). No espera |
+| `faceobject` | A, B | A se gira hacia B |
+| `faceeachother` | A, B | Se giran el uno hacia el otro (`ActorSetEyeToEye`) |
+
+**SUAVIZADO:** `CAMERA_LINEAR` (por defecto: en línea recta y a velocidad constante, como
+`FieldCameraCalc_LerpScalar` de B2W2), `CAMERA_SMOOTH` (acelera y frena), `CAMERA_EASE_IN`,
+`CAMERA_EASE_OUT`.
+
+**Cómo funciona la cámara** (`RpgEventCamera`, `map.event_cam()`): la `Camera2D` del mapa cuelga del
+jugador en `(8, 8)`; al soltarla pasa a `top_level` y su `global_position` se interpola en cada
+`RpgMap.step`. Al volver se cuelga otra vez. Los límites del mapa siguen valiendo. **Al acabar el
+script** (con `end` o solo), si la cámara sigue suelta, vuelve al jugador de golpe
+(`FieldScriptSubEventFinish_EvCamera` de B2W2).
+
+**La cámara de pokeemerald** (un objeto invisible que anda) también funciona:
+`special(SpawnCameraObject)` la suelta, `applymovement(OBJ_EVENT_ID_CAMERA, moves(...))` la mueve casilla a
+casilla (`walk_*` 16 fotogramas, `walk_slow_*` 32, `walk_fast_*` 8, `walk_faster_*` 4, `slide_*` 2,
+`delay_N` espera; los demás no hacen nada), `waitmovement(OBJ_EVENT_ID_CAMERA)` la espera y
+`special(RemoveCameraObject)` la vuelve a enganchar. `waitmovement(0)` no espera a la cámara.
+
+### Disparadores de casillas (RpgCoordEvent)
+No es un comando: un nodo de la escena del mapa (`addons/nova_rpg/rpg_coord_event.gd`), como las
+coord_events de pokeemerald y los `triggers` de B2W2 (`res/field/events/<zona>.json`).
+
+| Campo | Qué es |
+|---|---|
+| posición | Su primera casilla (arriba a la izquierda) |
+| `size` | Ancho y alto en casillas |
+| `script_label` | Etiqueta del `script_file` del mapa (o `res://otro.pks:Etiqueta`) |
+| `trigger_var`, `trigger_value` | Solo salta si la var vale eso (vacía = siempre) |
+| `done_flag` | No salta si ese flag está puesto |
+
+`RpgMap.try_coord_event` lo comprueba cuando el jugador **acaba un paso** (`took_step`) dentro del
+rectángulo, antes de los warps y de los encuentros salvajes (`TryStartCoordEventScript`). Corre el
+script sin objeto (`ctx.object` = null: usa `lockall`, no `lock`/`faceplayer`).
 
 ### Combates
 | Comando | Argumentos | Qué hace |
@@ -451,7 +513,12 @@ corre como un script normal.
 **Cada nombre es una acción de pokeemerald** (`asm/macros/movement.inc` → `MOVEMENT_ACTION_*`, con
 los valores de `RpgConst`). Los ejecuta el `ObjectEvent` con sus animaciones, como
 `ScriptMovement_TakeStep`. Un nombre desconocido da aviso y se salta. Están todos los de
-pokeemerald (159, en `config/movements.json`):
+pokeemerald (159, en `config/movements.json`) y dos de Nova (`NovaScript.NOVA_MOVEMENTS`).
+
+**Los globos** (`emote_*`): sale el globo sobre la cabeza con su sonido y la acción **acaba cuando
+el globo se va** (unos 74 fotogramas), como `ACMD_MARK_WAIT_*` de B2W2; en pokeemerald acababa al
+momento. Gráficos: `graphics/field_effects/emotion_bubble_*.png` (de B2W2; el corazón, de
+pokeemerald), que saca `tools/rpg/build_field_events.py`.
 
 | Grupo | Movimientos |
 |---|---|
@@ -475,6 +542,7 @@ pokeemerald (159, en `config/movements.json`):
 | `emote_exclamation_mark` | `emote_exclamation_mark` |
 | `emote_heart` | `emote_heart` |
 | `emote_question_mark` | `emote_question_mark` |
+| `emote_note`, `emote_ellipsis` | **Nova** (los globos de nota y «...» de B2W2; acciones 158 y 159, `ObjectEvent.MOVEMENT_ACTION_EMOTE_*`) |
 | `enable_jump_landing_ground_effect` | `enable_jump_landing_ground_effect` |
 | `face` | `face_down`, `face_left`, `face_right`, `face_up` |
 | `face_away_player` | `face_away_player` |
@@ -529,6 +597,7 @@ pokeemerald (159, en `config/movements.json`):
    - Al hablar con un NPC que tiene `script_label`: `RpgMap._run_object_script` →
      `NovaScript.run(mapa, archivo, etiqueta, npc)`. Pone `VAR_LAST_TALKED` y `VAR_FACING`.
    - Los `ON_FRAME_TABLE` arrancan solos.
+   - Al pisar un disparador de casillas (`RpgCoordEvent`): `RpgMap.try_coord_event`.
    - Desde GDScript: `NovaScript.run(...)`.
 2. **Fotogramas:** el script es una tarea del mapa (`PksScriptContext`, un `RpgTask`). En cada
    fotograma, después de los mensajes y antes de mover a los personajes, ejecuta instrucciones
@@ -572,6 +641,16 @@ pokeemerald (159, en `config/movements.json`):
 | `register_placeholder(nombre, func())` | `{NOMBRE}` en los textos |
 | `register_constant(nombre, valor)` | Constante nueva |
 | `find_object(mapa, id)` | Objeto por Local Id, nombre o `OBJ_EVENT_ID_PLAYER` |
+| `NOVA_MOVEMENTS` | Movimientos de Nova que no son de pokeemerald (`emote_note`, `emote_ellipsis`) |
+
+**Cinemáticas desde GDScript:**
+
+| Qué | Cómo |
+|---|---|
+| La cámara de evento | `map.event_cam()` (`RpgEventCamera`): `unbind()`, `move_to(punto, fotogramas, suavizado)`, `return_to_player(f, s)`, `bind()`, `shake(amplitud, f)`, `is_moving()`, `point()`, `RpgEventCamera.object_point(obj)` |
+| Un globo | `map.field_effects.start_emotion_bubble(obj, RpgFieldEffects.EMOTION_QUESTION)` (devuelve el efecto: `alive`); `emotion_bubbles(obj)` |
+| Los disparadores | `map.coord_events` (`RpgCoordEvent`: `covers(casilla)`, `can_trigger()`) |
+| Rutas de andar | `PksCommands.walk_route(desde, hasta, eje, velocidad)`, `PksCommands.approach_route(desde, objetivo, velocidad)` (nombres de movimientos) |
 | `clear_cache()` / `clear_temp()` | Olvidar los programas / borrar los temporales |
 | `pending`, `battle_outcome`, `returning_from_battle` | Estado de los combates (sección 11) |
 

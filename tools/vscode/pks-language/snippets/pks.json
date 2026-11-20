@@ -38,5 +38,25 @@
     "prefix": "mapscripts",
     "body": ["mapscripts ${1:Mapa}_MapScripts {", "\tMAP_SCRIPT_ON_TRANSITION {", "\t\t$0", "\t}", "}"],
     "description": "Scripts del mapa al llegar"
+  },
+  "evento te ve": {
+    "prefix": "eventoteve",
+    "body": ["script ${1:Mapa_EventScript_TeVe} {", "\tlockall", "\tcamerafree", "\tcameramoveto(${2:LOCALID_PNJ}, 40, CAMERA_SMOOTH)", "\tcamerawait", "\tapplymovement($2, moves(emote_exclamation_mark))", "\twaitmovement($2)", "\tplaybgm(${3:MUS_EVENT_FOLLOW_ME}, FALSE)", "\tapproachplayer($2)", "\tcamerareturn(60, CAMERA_SMOOTH)", "\twaitmovement($2)", "\tcamerawait", "\tfaceobject(OBJ_EVENT_ID_PLAYER, $2)", "\tmsgbox(\"$0\")", "\tclosemessage", "\tsetflag(${4:FLAG_MAPA_EVENTO})", "\tfadedefaultbgm", "\treleaseall", "\tend", "}"],
+    "description": "Evento de B2W2: un PNJ te ve («!»), la cámara va a él, viene hasta ti y habla"
+  },
+  "camara a": {
+    "prefix": "camara",
+    "body": ["camerafree", "cameramoveto(${1:LOCALID_PNJ}, ${2:40}, CAMERA_SMOOTH)", "camerawait", "$0", "camerareturn(${3:40}, CAMERA_SMOOTH)", "camerawait"],
+    "description": "La cámara va a un PNJ y vuelve al jugador"
+  },
+  "emote": {
+    "prefix": "emote",
+    "body": ["emote(${1:LOCALID_PNJ}, ${2|EMOTE_EXCLAMATION,EMOTE_QUESTION,EMOTE_NOTE,EMOTE_ELLIPSIS,EMOTE_HEART|})"],
+    "description": "Globo de emoción sobre un PNJ (espera a que se vaya)"
+  },
+  "fundido": {
+    "prefix": "fundido",
+    "body": ["fadescreen(FADE_TO_BLACK)", "$0", "fadescreen(FADE_FROM_BLACK)"],
+    "description": "Fundido a negro y vuelta"
   }
 }

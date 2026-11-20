@@ -48,6 +48,19 @@ la fila del jugador se ve a `180 / (237 · tan 20°)` = ×2,09.
   Propiedad del proyecto: `nova_rpg/overworld/camera_b2w2`.
 - **Colocar algo de la interfaz sobre el mapa:** `map.field_camera.map_to_screen(desplazamiento)`.
 
+## Cámara de evento (cinemáticas)
+En los eventos de los scripts, la cámara deja de seguir al jugador y se mueve sola: es la EvCamera
+de B2W2 (`src/ov036/scrcmd_camera.c`), en `RpgEventCamera` (`map.event_cam()`).
+- **Soltarla** (`camerafree`): la `Camera2D` pasa a `top_level` y se queda donde estaba.
+- **Moverla** (`cameramoveto`, `cameramovetoxy`, `cameramoveby`): interpola su posición en N
+  fotogramas (a 60 por segundo), en línea recta como B2W2 o con suavizado (`CAMERA_SMOOTH`...).
+- **Volver** (`camerareturn`): va al jugador y al llegar vuelve a colgar de él; `camerabind`, de
+  golpe. Al acabar el script vuelve sola.
+- **Temblar** (`camerashake`): mueve el `offset` y lo deja como estaba.
+- Los límites del mapa (`keep_inside_map`) siguen valiendo: cerca del borde la vista no pasa de él.
+
+Comandos en `docs/SCRIPTING.md`; cómo son los eventos en B2W2, en `docs/guia_claude/11_eventos_mapa.md`.
+
 ## Perspectiva opcional
 Con `perspective` > 0 (1 = la de B2W2), `RpgFieldCamera` deja la cámara a ×1 y una capa de
 posprocesado vuelve a pintar el mapa:

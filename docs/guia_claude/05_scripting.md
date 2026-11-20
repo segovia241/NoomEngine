@@ -59,7 +59,11 @@ _templates/project_base/
   data/trainers/joven_teo.tres
 tests/test_pks_compiler.gd   compilador == Poryscript (en Nova, sin proyecto)
 tests/test_scripting.gd      integración en un proyecto nuevo (NPC con A, combates, flags...)
+tests/test_field_events.gd   cinemáticas: cámara de evento, globos, disparadores (11_eventos_mapa.md)
 ```
+
+**Cinemáticas** (cámara de evento, globos de emoción, `walkto`/`approachplayer`, disparadores de
+casillas `RpgCoordEvent`): cómo son en B2W2 y cómo se replican en [`11_eventos_mapa.md`](11_eventos_mapa.md).
 
 ## Dónde se engancha con el resto de Nova
 
@@ -149,6 +153,7 @@ los pasa tal cual.
 | `test_pks_compiler` | Compilador = Poryscript (759 casos) | ~1 s |
 | `test_scripting` | En un proyecto nuevo: los 5 NPC de `map_test.pks` con A (regalo, vars, clima, entrenador, salvaje, persistencia) | ~2 min |
 | `test_map_battles` | Volumen del clima y Poké Balls en los combates de los NPC | ~2 min |
+| `test_field_events` | Los 3 eventos de ejemplo (cámara, globos, disparador, música, fundidos) | ~2 min |
 
 **Solo hay que lanzar las pruebas de lo que se toca** (memoria del usuario). **Tras tocar `addons/`
 o `_templates/project_base/`** hay que regenerar la plantilla antes de las pruebas de proyecto:

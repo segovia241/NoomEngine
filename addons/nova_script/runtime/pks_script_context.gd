@@ -109,6 +109,9 @@ func finish() -> void:
 	done = true
 	if immediate or map == null:
 		return
+	# FieldScriptSubEventFinish_EvCamera de B2W2: la cámara de evento no se queda suelta.
+	if map.event_camera != null and (map.event_camera.unbound or map.event_camera.is_shaking()):
+		map.event_camera.bind()
 	if not released:
 		release_all()
 

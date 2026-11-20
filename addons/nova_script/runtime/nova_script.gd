@@ -79,6 +79,11 @@ static var battle_outcome := 0
 static var returning_from_battle := false
 ## Clima puesto por setweather en cada mapa: ruta de la escena -> RpgWeather.Kind.
 static var _map_weather: Dictionary = {}
+## Movimientos de Nova que pokeemerald no tiene (los globos «...» y nota de B2W2).
+const NOVA_MOVEMENTS := {
+	"emote_ellipsis": ObjectEvent.MOVEMENT_ACTION_EMOTE_ELLIPSIS,
+	"emote_note": ObjectEvent.MOVEMENT_ACTION_EMOTE_NOTE,
+}
 
 
 static func _ensure() -> void:
@@ -213,6 +218,8 @@ static func constant(name: String, default_value: Variant = null) -> Variant:
 ## Acción de movimiento (MOVEMENT_ACTION_*) de un comando de movimiento («walk_left»), o -1.
 static func movement_action(name: String) -> int:
 	_ensure()
+	if NOVA_MOVEMENTS.has(name):
+		return NOVA_MOVEMENTS[name]
 	var c: String = _movements.get(name, "")
 	if c.is_empty():
 		return -1

@@ -126,6 +126,10 @@ var objects: Array[ObjectEvent] = []
 var hidden_objects: Array[Dictionary] = []
 ## Los warps del mapa (RpgWarp).
 var warps: Array[RpgWarp] = []
+## Los disparadores de casillas del mapa (RpgCoordEvent).
+var coord_events: Array[RpgCoordEvent] = []
+## La cámara de evento de los scripts (RpgEventCamera; ver event_cam()).
+var event_camera: RpgEventCamera
 ## El cartel del nombre (o null).
 var name_popup: RpgMapNamePopup
 ## Los encuentros salvajes (RpgEncounters) del mapa.
@@ -261,6 +265,8 @@ func deactivate() -> void:
 		if n != null and is_instance_valid(n):
 			n.queue_free()
 	field_camera = null
+	if event_camera != null:
+		event_camera.bind()
 	for m in _warm.values():
 		if is_instance_valid(m):
 			m.queue_free()
@@ -420,6 +426,8 @@ func _collect_objects(node: Node) -> void:
 				player = c
 		elif c is RpgWarp:
 			warps.append(c)
+		elif c is RpgCoordEvent:
+			coord_events.append(c)
 		_collect_objects(c)
 
 
@@ -563,7 +571,7 @@ func step() -> void:
 		player.update_transition_state()
 		var input := player.get_field_input(new_keys, held_keys)
 		if not player_controls_locked:
-			if process_player_field_input(input) or try_warp(input) or try_wild_encounter(input):
+			if process_player_field_input(input) or try_coord_event(input) or try_warp(input) or try_wild_encounter(input):
 				player_controls_locked = true
 			else:
 				player.player_step(input["dpad_direction"], new_keys, held_keys)
@@ -577,6 +585,8 @@ func step() -> void:
 	for t in tasks.duplicate():
 		t.run()
 	tasks = tasks.filter(func(t: RpgTask) -> bool: return not t.done)
+	if event_camera != null:
+		event_camera.update()
 	for o in objects:
 		if o.active:
 			o.sprite_callback()
@@ -1187,6 +1197,39 @@ func _run_object_script(obj: ObjectEvent) -> bool:
 		return false
 	NovaScript.set_var("VAR_LAST_TALKED", obj.local_id)
 	NovaScript.set_var("VAR_FACING", player.facing_direction if player != null else 0)
+	return NovaScript.run(self, path, label, obj) != null
+
+
+## La cámara de evento (RpgEventCamera), creada al pedirla.
+func event_cam() -> RpgEventCamera:
+	if event_camera == null:
+		event_camera = RpgEventCamera.new(self)
+	return event_camera
+
+
+## TryStartCoordEventScript: al acabar un paso sobre un disparador de casillas (RpgCoordEvent) que
+## pueda saltar, corre su script.
+func try_coord_event(input: Dictionary) -> bool:
+	if not input["took_step"] or coord_events.is_empty() or player == null:
+		return false
+	var pos := player.current_coords
+	for c in coord_events:
+		if is_instance_valid(c) and c.covers(pos) and c.can_trigger():
+			if _run_label(c.script_label, null):
+				return true
+	return false
+
+
+## Corre una etiqueta del script_file del mapa (o "res://otro.pks:Etiqueta").
+func _run_label(script_label: String, obj: ObjectEvent) -> bool:
+	var path := script_file
+	var label := script_label
+	if label.contains(".pks:"):
+		path = label.get_slice(".pks:", 0) + ".pks"
+		label = label.get_slice(".pks:", 1)
+	if path.is_empty():
+		push_error("RpgMap: «%s» necesita el script_file del mapa" % script_label)
+		return false
 	return NovaScript.run(self, path, label, obj) != null
 
 

@@ -4,6 +4,10 @@
 
 const LOCALID_LUCARIO = 2
 const VAR_CLIMA = VAR_MAPTEST_CLIMA
+const LOCALID_VIGILANTE = 11
+const LOCALID_GUIA = 12
+const LOCALID_ANA = 13
+const LOCALID_LEO = 14
 
 mapscripts MapTest_MapScripts {
     // Al llegar al mapa: el clima que eligió la Meteoróloga (se guarda en una var de la partida).
@@ -14,6 +18,12 @@ mapscripts MapTest_MapScripts {
             case 3: setweather(WEATHER_SNOW)
         }
     }
+    // Eventos al entrar en el mapa: cada fotograma, con el jugador libre, si la var vale lo que
+    // dice la fila, corre su script (como los init scripts de B2W2 con su EVENT_WORK). La visita
+    // guiada la arma la Guía (VAR_MAPTEST_VISITA = 1) y el script la pone a 2: sale una vez.
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_MAPTEST_VISITA, 1: MapTest_EventScript_VisitaGuiada
+    ]
 }
 
 // Combate de entrenador: si ya está vencido, trainerbattle_single sigue al momento.
@@ -205,5 +215,137 @@ script MapTest_EventScript_BayaOculta {
     lock
     finditem(ITEM_ORAN_BERRY)
     release
+    end
+}
+
+// ---------------------------------------------------------------------------------------------
+// Eventos de mapa (cinemáticas) como los de Black 2 / White 2. Guía del proceso y de los patrones
+// de B2W2: docs/guia_claude/11_eventos_mapa.md.
+// ---------------------------------------------------------------------------------------------
+
+// 1. Te ven al pisar una casilla. El disparador «DisparadorVigilante» (RpgCoordEvent de la escena)
+//    corre este script al pisar su columna de casillas mientras FLAG_MAPTEST_VIGILANTE no esté puesto.
+//    La Vigilante se sorprende («!»), la cámara va hacia ella, viene hasta ti con su música, habla,
+//    vuelve a su sitio y la cámara vuelve contigo.
+script MapTest_EventScript_VigilanteTeVe {
+    lockall
+    camerafree
+    cameramoveto(LOCALID_VIGILANTE, 40, CAMERA_SMOOTH)
+    camerawait
+    applymovement(LOCALID_VIGILANTE, moves(emote_exclamation_mark))
+    waitmovement(LOCALID_VIGILANTE)
+    playbgm(MUS_EVENT_FOLLOW_ME, FALSE)
+    // Mientras viene, la cámara vuelve al jugador (EvCameraMoveToDefault de B2W2).
+    approachplayer(LOCALID_VIGILANTE)
+    camerareturn(60, CAMERA_SMOOTH)
+    waitmovement(LOCALID_VIGILANTE)
+    camerawait
+    faceobject(OBJ_EVENT_ID_PLAYER, LOCALID_VIGILANTE)
+    msgbox("¡Alto ahí! Esta parte del pueblo la vigilo yo.")
+    msgbox("Bah, tienes cara de buena gente.
+            Puedes pasar cuando quieras.")
+    closemessage
+    setflag(FLAG_MAPTEST_VIGILANTE)
+    walkto(LOCALID_VIGILANTE, 72, 30)
+    waitmovement(LOCALID_VIGILANTE)
+    turnobject(LOCALID_VIGILANTE, DIR_WEST)
+    fadedefaultbgm
+    releaseall
+    end
+}
+
+// La Vigilante, ya tranquila.
+script MapTest_EventScript_Vigilante {
+    lock
+    faceplayer
+    msgbox("Sigo vigilando, pero ya sé que eres de fiar.")
+    release
+    end
+}
+
+// 2. Evento al entrar en el mapa. La Guía arma la visita (VAR_MAPTEST_VISITA = 1) y te lleva a la
+//    entrada sur con warpsilent; al llegar, la fila de MAP_SCRIPT_ON_FRAME_TABLE corre la visita:
+//    música de evento, fundidos y la cámara enseñando dos sitios del pueblo.
+script MapTest_EventScript_Guia {
+    lock
+    faceplayer
+    if (var(VAR_MAPTEST_VISITA) >= 2) {
+        msgbox("¿Te gustó la visita? Si quieres, te la vuelvo a hacer.", MSGBOX_YESNO)
+    } else {
+        msgbox("¡Hola! Soy la guía del pueblo.
+                ¿Quieres que te lo enseñe? Empezamos por la entrada.", MSGBOX_YESNO)
+    }
+    if (var(VAR_RESULT) == NO) {
+        msgbox("Cuando quieras, aquí estaré.")
+        release
+        end
+    }
+    setvar(VAR_MAPTEST_VISITA, 1)
+    closemessage
+    warpsilent(MAP_MAP_TEST, 34, 42)
+    end
+}
+
+script MapTest_EventScript_VisitaGuiada {
+    lockall
+    playbgm(MUS_EVENT_FOLLOW_ME, FALSE)
+    fadescreen(FADE_TO_BLACK)
+    camerafree
+    cameramovetoxy(38, 25, 0)
+    fadescreen(FADE_FROM_BLACK)
+    msgbox("Este es el Centro Pokémon: allí curan a tus Pokémon gratis.")
+    closemessage
+    cameramovetoxy(68, 8, 120, CAMERA_SMOOTH)
+    camerawait
+    msgbox("Y al nordeste está el estanque, para hacer Surf y pescar.")
+    closemessage
+    fadescreen(FADE_TO_BLACK)
+    camerabind
+    fadescreen(FADE_FROM_BLACK)
+    fadedefaultbgm
+    msgbox("¡Eso es todo! Disfruta del pueblo.")
+    setvar(VAR_MAPTEST_VISITA, 2)
+    releaseall
+    end
+}
+
+// 3. Dos vecinos conversan. Al hablar con cualquiera de los dos: la cámara se pone entre ellos,
+//    se miran, globos («...», «?», corazón, nota), un salto, Leo se va y desaparece, y tras un
+//    fundido vuelve a su sitio.
+script MapTest_EventScript_Vecinos {
+    lockall
+    camerafree
+    cameramovetoxy(64, 25, 30, CAMERA_SMOOTH)
+    camerawait
+    playbgm(MUS_EVENT_EMOTION, FALSE)
+    faceeachother(LOCALID_ANA, LOCALID_LEO)
+    msgbox("Ana: Leo, ¿has visto qué día tan bonito hace hoy?")
+    closemessage
+    emote(LOCALID_LEO, EMOTE_ELLIPSIS)
+    msgbox("Leo: Pues... yo venía a decirte una cosa.")
+    closemessage
+    emote(LOCALID_ANA, EMOTE_QUESTION)
+    applymovement(LOCALID_LEO, moves(jump_in_place_left))
+    waitmovement(LOCALID_LEO)
+    msgbox("Leo: ¡Que me han dado mi primer Pokémon!")
+    closemessage
+    emote(LOCALID_ANA, EMOTE_HEART)
+    msgbox("Ana: ¡Qué ilusión! ¡Ve a enseñárselo a todos!")
+    closemessage
+    emote(LOCALID_LEO, EMOTE_NOTE)
+    applymovement(LOCALID_LEO, moves(walk_fast_right * 4, set_invisible))
+    waitmovement(LOCALID_LEO)
+    msgbox("Ana: Siempre con tantas prisas...")
+    closemessage
+    camerareturn(30, CAMERA_SMOOTH)
+    camerawait
+    fadescreen(FADE_TO_BLACK)
+    setobjectxy(LOCALID_LEO, 65, 25)
+    showobject(LOCALID_LEO)
+    turnobject(LOCALID_LEO, DIR_WEST)
+    turnobject(LOCALID_ANA, DIR_EAST)
+    fadescreen(FADE_FROM_BLACK)
+    fadedefaultbgm
+    releaseall
     end
 }

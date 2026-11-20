@@ -3,7 +3,7 @@
 
 Gramática TextMate con las palabras clave de Poryscript, los comandos de
 addons/nova_script/runtime/pks_commands.gd (los c["nombre"]) y los movimientos de
-addons/nova_script/config/movements.json. Volver a lanzarla tras añadir comandos al addon (los
+addons/nova_script/config/movements.json (más los de Nova: NOVA_MOVEMENTS de nova_script.gd). Volver a lanzarla tras añadir comandos al addon (los
 registrados desde el juego con NovaScript.register_command se pueden añadir en EXTRA_COMMANDS).
 
 Uso: python3 tools/script/build_vscode_grammar.py
@@ -15,6 +15,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 COMMANDS = os.path.join(ROOT, "addons", "nova_script", "runtime", "pks_commands.gd")
 MOVEMENTS = os.path.join(ROOT, "addons", "nova_script", "config", "movements.json")
+NOVA_SCRIPT = os.path.join(ROOT, "addons", "nova_script", "runtime", "nova_script.gd")
 OUT = os.path.join(ROOT, "tools", "vscode", "pks-language", "syntaxes", "pks.tmLanguage.json")
 ## Comandos propios del juego (NovaScript.register_command) que también se quieren colorear.
 EXTRA_COMMANDS = []
@@ -31,7 +32,11 @@ def main():
         cmds.update(("goto_if_" + cond, "call_if_" + cond))
     cmds.update(EXTRA_COMMANDS)
     with open(MOVEMENTS, encoding="utf-8") as f:
-        moves = json.load(f).keys()
+        moves = set(json.load(f).keys())
+    with open(NOVA_SCRIPT, encoding="utf-8") as f:
+        block = re.search(r"const NOVA_MOVEMENTS := \{(.*?)\}", f.read(), re.S)
+    if block:
+        moves.update(re.findall(r'"([a-z_0-9]+)"\s*:', block.group(1)))
     grammar = {
         "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
         "name": "Nova Script (.pks)",
@@ -68,7 +73,7 @@ def main():
                 {"name": "variable.other.flag.pks", "match": "\\bFLAG_[A-Za-z0-9_]+\\b"},
                 {"name": "variable.other.var.pks", "match": "\\b(VAR_[A-Za-z0-9_]+|STR_VAR_[1-3])\\b"},
                 {"name": "constant.other.game.pks",
-                 "match": "\\b(SPECIES|ITEM|MOVE|TRAINER|WEATHER|MSGBOX|B_OUTCOME|DIR|OBJ_EVENT_ID|LOCALID|SE|MUS|MAP)_[A-Z0-9_]+\\b"},
+                 "match": "\\b(SPECIES|ITEM|MOVE|TRAINER|WEATHER|MSGBOX|B_OUTCOME|DIR|OBJ_EVENT_ID|LOCALID|SE|MUS|MAP|CAMERA|EMOTE|SPEED|AXIS|FADE)_[A-Z0-9_]+\\b"},
                 {"name": "support.function.command.pks", "match": "\\b(" + alternation(cmds) + ")\\b"},
                 {"name": "support.function.movement.pks", "match": "\\b(" + alternation(moves) + ")\\b"},
                 {"name": "constant.numeric.pks", "match": "-?\\b(0x[0-9a-fA-F]+|\\d+)\\b"},
