@@ -1,0 +1,171 @@
+extends Node
+## Elección de chico o chica de B2W2 en un proyecto nuevo: gráficos, GenderSelect con botones y con
+## toques, PlayerData.appearance y NewGameIntro eligiendo con toques. Ver tests/test_gender_select.gd.
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+func tap(action: String) -> void:
+	Input.action_press(action)
+	await frames(3)
+	Input.action_release(action)
+	await frames(3)
+
+## Clic (o toque emulado como ratón) en `pos`, en coordenadas del viewport.
+func click(pos: Vector2) -> void:
+	for pressed in [true, false]:
+		var ev := InputEventMouseButton.new()
+		ev.button_index = MOUSE_BUTTON_LEFT
+		ev.pressed = pressed
+		ev.position = pos
+		ev.global_position = pos
+		get_viewport().push_input(ev, true)
+		await frames(2)
+
+func until(cond: Callable, limit := 400) -> bool:
+	for i in limit:
+		if cond.call():
+			return true
+		await frames(1)
+	return cond.call()
+
+
+func _ready() -> void:
+	get_parent().remove_child.call_deferred(self)
+	get_tree().root.add_child.call_deferred(self)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	PlayerData.new_game()
+	_graphics()
+	await _buttons_and_touch()
+	await _new_game_touch()
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func _graphics() -> void:
+	print("  -- gráficos")
+	for n in ["boy", "boy_dim", "girl", "girl_dim"]:
+		var t := load("res://graphics/ui/gender_select/%s.png" % n) as Texture2D
+		check(t != null and t.get_size() == Vector2(128, 256), "%s.png de 128×256" % n)
+	for n in ["band_boy_b2", "band_girl_dim_w2", "background_b2", "background_w2"]:
+		check(load("res://graphics/ui/gender_select/%s.png" % n) is Texture2D, "%s.png" % n)
+	var bg := load("res://graphics/ui/gender_select/background_b2.png") as Texture2D
+	check(bg != null and bg.get_size() == Vector2(320, 180), "fondo de 320×180")
+	for v in ["b2", "w2"]:
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/intro/gender_select_%s.json" % v))
+		check(d is Dictionary and int(d["choose"]["frames"]) == 121 and d["open"]["nodes"].has("girl"), "animación %s: 121 fotogramas de la elección y la apertura" % v)
+		if d is Dictionary:
+			var boy: Dictionary = d["choose"]["nodes"]["boy"]
+			var girl: Dictionary = d["choose"]["nodes"]["girl"]
+			# Fotograma 60: los dos a 4 unidades del centro; 50: el chico delante y la chica apagada.
+			check(is_equal_approx(float(boy["x"][60]), -64.0) and is_equal_approx(float(girl["x"][60]), 64.0), "%s: fotograma 60 con los dos" % v)
+			check(boy["lit"][50] and not girl["lit"][50] and girl["lit"][70] and not boy["lit"][70], "%s: el de delante iluminado y el otro apagado" % v)
+			check(float(girl["alpha"][0]) == 0.0 and float(boy["alpha"][120]) == 0.0, "%s: el que no se elige desaparece" % v)
+
+
+func _buttons_and_touch() -> void:
+	print("  -- GenderSelect con botones")
+	var gs: GenderSelect = (load("res://scenes/system/gender_select.tscn") as PackedScene).instantiate()
+	get_tree().root.add_child(gs)
+	await frames(1)
+	await gs.open()
+	check(gs.is_open and gs.frame == 60, "se abre con los dos (fotograma 60)")
+	PlayerData.current.appearance = 0
+	var res := [-1]
+	var run := func() -> void: res[0] = await gs.choose()
+	run.call()
+	check(await until(func() -> bool: return gs.waiting), "espera a que se elija")
+	check(gs.preview == 0 and gs.frame == 50, "empieza con el chico delante (fotograma 50)")
+	var boy: Sprite2D = gs.get_node("Stage/Boy")
+	var girl: Sprite2D = gs.get_node("Stage/Girl")
+	check(boy.texture == gs.boy_texture and girl.texture == gs.girl_dim_texture, "el chico iluminado y la chica apagada")
+	await tap("nova_b")
+	await tap("nova_left")
+	check(gs.waiting and gs.preview == 0, "B y ← no hacen nada con el chico delante")
+	await tap("nova_right")
+	check(await until(func() -> bool: return gs.waiting and gs.preview == 1), "→ pone a la chica delante")
+	check(gs.frame == 70 and girl.texture == gs.girl_texture, "fotograma 70, la chica iluminada")
+	await tap("nova_a")
+	check(await until(func() -> bool: return res[0] != -1), "A elige")
+	check(res[0] == 1 and PlayerData.current.appearance == 1, "eligió chica y lo escribe en PlayerData.appearance")
+	check(gs.frame == 120 and is_zero_approx(boy.modulate.a), "la chica sola en el centro (fotograma 120)")
+	await gs.go_back()
+	check(gs.frame == 60, "go_back vuelve a los dos (IntroCmd_ModelBack)")
+
+	print("  -- GenderSelect con toques")
+	res[0] = -1
+	run.call()
+	await until(func() -> bool: return gs.waiting)
+	var girl_rect := gs.character_rect(1)
+	var boy_rect := gs.character_rect(0)
+	check(girl_rect.size.x > 0 and boy_rect.size.x > 0 and not girl_rect.intersects(boy_rect), "cada personaje tiene su sitio que tocar")
+	check(gs.character_at(Vector2(-10, -10)) == -1, "fuera de los dos no toca nada")
+	await click(girl_rect.get_center())
+	check(await until(func() -> bool: return gs.waiting and gs.preview == 1), "tocar a la chica la pone delante")
+	check(res[0] == -1, "sin elegirla todavía")
+	await click(gs.character_rect(0).get_center())
+	check(await until(func() -> bool: return gs.waiting and gs.preview == 0), "tocar al chico lo pone delante")
+	await click(gs.character_rect(0).get_center())
+	check(await until(func() -> bool: return res[0] != -1), "tocar al que está delante lo elige")
+	check(res[0] == 0 and PlayerData.current.appearance == 0, "eligió chico (appearance 0)")
+	check(gs.frame == 0 and is_zero_approx(girl.modulate.a), "el chico solo en el centro (fotograma 0)")
+	await gs.go_back()
+	gs.tap_confirms_at_once = true
+	res[0] = -1
+	run.call()
+	await until(func() -> bool: return gs.waiting)
+	await click(gs.character_rect(1).get_center())
+	check(await until(func() -> bool: return res[0] != -1) and res[0] == 1, "con tap_confirms_at_once un toque basta")
+	await gs.close()
+	check(not gs.visible, "close la oculta")
+	gs.queue_free()
+
+
+func _new_game_touch() -> void:
+	print("  -- nueva partida eligiendo con toques")
+	PlayerData.new_game()
+	PlayerData.current.appearance = 0
+	var intro: NewGameIntro = (load("res://scenes/system/new_game_intro.tscn") as PackedScene).instantiate()
+	intro.change_scene = false
+	var done := [false]
+	intro.finished.connect(func() -> void: done[0] = true)
+	get_tree().root.add_child(intro)
+	var touched := 0
+	for i in 600:
+		if done[0]:
+			break
+		await frames(4)
+		var gs := intro.gender_select
+		var cb: PksChoiceBox = null
+		var ns: NameInputScreen = null
+		for c in intro.get_children():
+			if c is PksChoiceBox:
+				cb = c
+			elif c is NameInputScreen:
+				ns = c
+		if ns != null:
+			ns.press(RpgInput.A)
+			ns.press(RpgInput.START)
+		elif gs != null and gs.waiting:
+			touched += 1
+			await click(gs.character_rect(1).get_center())
+		elif cb != null:
+			await tap("nova_a")
+		elif gs == null or not gs.is_open or not gs.visible or gs.frame in [0, 120]:
+			await click(Vector2(320, 300))   # tocar pasa los mensajes
+	check(done[0], "la presentación termina")
+	check(touched >= 2, "dos toques en la chica: ponerla delante y elegirla (%d)" % touched)
+	check(PlayerData.current.appearance == 1, "appearance = 1 (chica)")
+	check(intro.gender_select != null and not intro.gender_select.visible, "la elección se cierra antes de despedirse")
+	intro.queue_free()

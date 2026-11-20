@@ -252,29 +252,46 @@ func _new_game() -> void:
 	intro.change_scene = false
 	var done := [false]
 	intro.finished.connect(func() -> void: done[0] = true)
+	# Las teclas de la presentación no deben mover al jugador del mapa de debajo (→ lo llevaría
+	# a otro sitio); en el juego la presentación es su propia escena.
+	_pause_map(true)
 	map.add_child(intro)
-	# Quien pulsa: A en los mensajes, ↓ A en «Chica», A en la letra y Start en el nombre.
-	var asked_gender := false
-	for i in 400:
-		if done[0]:
+	# Quien pulsa: A en los mensajes; en la elección (GenderSelect) → y A sobre la chica; en la
+	# primera confirmación ↓ A («No»: vuelve a la elección) y luego A; A en la letra y Start en el nombre.
+	var said_no := false
+	var gender_rounds := 0
+	for i in 600:
+		if done[0] or not is_instance_valid(intro):
 			break
 		await frames(4)
+		if not is_instance_valid(intro):
+			break
 		var ns := _screen_in(intro, NameInputScreen) as NameInputScreen
 		var cb := _screen_in(intro, PksChoiceBox) as PksChoiceBox
+		var gs := _screen_in(intro, GenderSelect) as GenderSelect
 		if ns != null:
 			ns.press(RpgInput.A)
 			ns.press(RpgInput.START)
+		elif gs != null and gs.waiting:
+			gender_rounds += 1
+			await tap("nova_right")
+			await _until(func() -> bool: return gs.waiting and gs.preview == 1, 60)
+			await tap("nova_a")
 		elif cb != null:
-			if not asked_gender:
-				asked_gender = true
+			if not said_no:
+				said_no = true
 				await tap("nova_down")
 			await tap("nova_a")
-		else:
+		elif gs == null or not gs.is_open or not gs.visible or gs.frame in [0, 120]:
 			await tap("nova_a")
+	check(gender_rounds == 2, "«No» en la confirmación vuelve a la elección (%d veces)" % gender_rounds)
+	check(is_instance_valid(intro), "la presentación sigue en pie hasta el final")
 	check(done[0], "la presentación termina")
 	check(PlayerData.current.appearance == 1, "eligió «Chica»")
 	check(PlayerData.current.player_name == "A", "y el nombre que escribió (%s)" % PlayerData.current.player_name)
-	intro.queue_free()
+	if is_instance_valid(intro):
+		intro.queue_free()
+	_pause_map(false)
 	var start_menu_src := FileAccess.get_file_as_string("res://scripts/system/start_menu/start_menu.gd")
 	check("new_game_intro.tscn" in start_menu_src, "NUEVA PARTIDA va a la presentación")
 

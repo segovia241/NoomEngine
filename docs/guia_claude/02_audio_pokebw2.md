@@ -85,6 +85,7 @@ Músicas ya extraídas (para no repetirlas):
 | `audio/bgm/battle/win_trainer.ogg` | `SEQ_BGM_WIN2` | `build_battle_music.py` |
 | `audio/me/item.ogg`, `key_item.ogg` | `SEQ_ME_ITEM`, `SEQ_ME_KEYITEM` (fanfarria de objeto: `finditem`, `giveitem`) | `tools/rpg/build_shop_sounds.py` |
 | `audio/sfx/ui/shop_buy.ogg` | `SEQ_SE_SYS_22` (pagar en la tienda; instrumento PSG) | `tools/rpg/build_shop_sounds.py` |
+| `audio/sfx/ui/intro_open.ogg`, `intro_decide.ogg` | `SEQ_SE_OPEN2`, `SEQ_SE_DECIDE2` (elección de chico o chica) | `tools/rpg/build_gender_select.py` |
 | `audio/sfx/field/door_*.ogg` | `SEQ_SE_FLD_20/21/22` | `build_town_assets.py` |
 | `audio/sfx/field/fishing_cast.ogg` | `SEQ_SE_FLD_19` | `build_encounters.py` |
 | `audio/sfx/weather/*.ogg` | `SEQ_SE_FLD_31/32/33/99` | `build_weather_sounds.py` |
