@@ -8,7 +8,8 @@ con sus gráficos.
 
 - Al pulsar Start en la pantalla de título se abre el menú de inicio de B2W2 (CONTINUAR, NUEVA
   PARTIDA, OPCIONES; ver `docs/START_MENU.md`), y NUEVA PARTIDA entra en
-  `res://scenes/maps/map_test.tscn`.
+  `res://scenes/maps/map_test.tscn`. El nombre del jugador (y los motes) se escriben con la
+  pantalla de nombres de B2W2 (`docs/NAME_INPUT.md`).
 - Controles: flechas (o WASD) para andar, **B** (X) para correr, **A** (Z o Espacio) para hablar
   o usar Surf frente al agua, **Select** (Shift) para subir o bajar de la bici y **Start**
   (Enter) para abrir el menú. El NPC «Bicicletero»

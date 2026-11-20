@@ -42,8 +42,8 @@ Cosas que faltan o que quedaron a medias. Al resolver una, se borra de aquí.
   Centro Pokémon (ver «Final del combate»).
 
 ## Pantallas nuevas
-- **Mote al capturar:** `NameInputScreen` ya existe (se usa para el nombre del jugador); falta
-  llamarla al capturar, cuando haya captura.
+- **Mote al capturar:** `NameInputScreen.open_pokemon` ya hace el mote (con el icono del Pokémon;
+  `docs/NAME_INPUT.md`); falta llamarla al capturar, cuando haya captura.
 - **Objetos ocultos:** son un ObjectEvent sin gráfico con `finditem`; no hay el aviso del «Buscaobjetos».
 - **Tienda:** sin objetos de decoración y sin precios distintos por tienda.
 - **Nueva partida:** sin elegir el inicial; el profesor y el jugador usan los sprites de mapa

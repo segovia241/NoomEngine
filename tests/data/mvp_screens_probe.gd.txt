@@ -222,26 +222,34 @@ func _name_input() -> void:
 	var s := NameInputScreen.open_overlay(map, "¿Cómo te llamas?", 5, "Nova")
 	s.finished.connect(func(n: String) -> void: results.append(n))
 	await frames(3)
+	# Como en B2W2 (más en tests/test_name_input.gd): Select cambia de teclado y lleva el cursor a
+	# su pestaña; Start lleva el cursor a OK y A lo pulsa; al llenarse el nombre el cursor va a OK.
+	s.page = NameInputScreen.Page.UPPER
 	s.press(RpgInput.A)                # A
 	s.press(RpgInput.RIGHT)
 	s.press(RpgInput.A)                # B
 	s.press(RpgInput.SELECT)           # minúsculas
-	s.press(RpgInput.A)                # b (la casilla 1)
-	check(s.text == "ABb", "escribe con A y cambia de página con Select (%s)" % s.text)
+	await _until(func() -> bool: return not s.is_busy())
+	s.press(RpgInput.DOWN)             # de la pestaña «abc» a la columna 2 de arriba
+	s.press(RpgInput.A)                # c
+	check(s.text == "ABc", "escribe con A y cambia de teclado con Select (%s)" % s.text)
 	s.press(RpgInput.B)
 	check(s.text == "AB", "B borra la última letra")
-	for i in 6:
+	for i in 3:
 		s.press(RpgInput.A)
-	check(s.text.length() == 5, "no pasa de la longitud máxima")
-	s.press(RpgInput.START)
-	check(results.size() == 1 and results[0].length() == 5, "Start acepta")
+	check(s.text.length() == 5 and s.kind_at(s.cursor) == NameInputScreen.Kind.OK, "no pasa de la longitud máxima y el cursor va a OK")
+	s.press(RpgInput.A)
+	check(await _until(func() -> bool: return results.size() == 1) and results[0].length() == 5, "OK acepta")
 	# Vacío = nombre por defecto.
 	results.clear()
 	var s2 := NameInputScreen.open_overlay(map, "?", 5, "Nova")
 	s2.finished.connect(func(n: String) -> void: results.append(n))
 	await frames(3)
 	s2.press(RpgInput.START)
-	check(results == ["Nova"], "vacío devuelve el nombre por defecto")
+	s2.press(RpgInput.A)
+	check(await _until(func() -> bool: return results.size() == 1) and results == ["Nova"], "vacío devuelve el nombre por defecto")
+	# La pantalla recuerda el último teclado (minúsculas): la nueva partida debe abrir en mayúsculas.
+	NameInputScreen.forget_pages()
 	_pause_map(false)
 
 
