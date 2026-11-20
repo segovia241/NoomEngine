@@ -13,6 +13,7 @@ Nova. Úsala como receta antes de tocar encuentros, música o cualquier otro por
 | [04_checklist_nuevo_port.md](04_checklist_nuevo_port.md) | Lista de comprobación para el próximo port desde pokebw2 |
 | [05_scripting.md](05_scripting.md) | Los scripts `.pks` (Poryscript portado): cómo está hecho, dónde se engancha, cómo añadir comandos y mantener el compilador igual que Poryscript |
 | [06_sprites_entrenadores.md](06_sprites_entrenadores.md) | Cómo se hornean los sprites de entrenador de B2W2 (MCSS) a fotogramas, la trampa de las unidades y la música de entrenadores |
+| [07_tilesets_emerald.md](07_tilesets_emerald.md) | El convertidor de tilesets y mapas de pokeemerald (`tools/emerald`): formato de pokeemerald, capas del GBA → capas de Nova, animaciones, puertas, trampas, tabla de comportamientos y el Pueblo Esmeralda |
 
 La documentación funcional (qué hace el sistema, para el usuario) está en
 [`docs/WILD_ENCOUNTERS.md`](../WILD_ENCOUNTERS.md). Esta carpeta es la de **proceso** (cómo se

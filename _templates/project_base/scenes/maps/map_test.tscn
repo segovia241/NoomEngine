@@ -27,6 +27,12 @@ script = ExtResource("4_kunct")
 map = "res://scenes/maps/route_1.tscn"
 offset = 24
 
+[sub_resource type="Resource" id="Resource_emerald"]
+script = ExtResource("4_kunct")
+direction = 1
+map = "res://scenes/maps/emerald_town.tscn"
+offset = 21
+
 [node name="MapTest" type="Node2D" unique_id=258781241]
 script = ExtResource("1_8ja7w")
 script_file = "res://scripts/maps/map_test.pks"
@@ -37,7 +43,7 @@ weather = 1
 map_name = "Pueblo de Prueba"
 name_icon = ExtResource("2_6ltsf")
 music = ExtResource("3_bc7u3")
-connections = Array[ExtResource("4_kunct")]([SubResource("Resource_kunct")])
+connections = Array[ExtResource("4_kunct")]([SubResource("Resource_kunct"), SubResource("Resource_emerald")])
 encounter_table = ExtResource("5_bc7u3")
 
 [node name="Bottom" type="TileMapLayer" parent="." unique_id=588035304]

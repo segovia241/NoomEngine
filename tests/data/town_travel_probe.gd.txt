@@ -90,7 +90,8 @@ func _ready() -> void:
 			await get_tree().process_frame
 		var shown := (Time.get_ticks_msec() - t0) / 1000.0
 		check(shown > 1.7 and shown < 2.6, "el cartel dura lo de B2W2, ~2 s (%.2f s)" % shown)
-	check(town.connected.size() == 1 and not town.is_border_invalid(33, -1) and town.get_collision_at(33, -1) == 0
+	# Dos conexiones: la Ruta 1 al norte y el Pueblo Esmeralda al sur (tools/emerald).
+	check(town.connected.size() == 2 and not town.is_border_invalid(33, -1) and town.get_collision_at(33, -1) == 0
 		and town.get_collision_at(10, -1) == 1, "la Ruta 1 está conectada al norte (se ve y se puede pisar)")
 	check(town.camera_rect().position.y < 0, "la cámara puede enseñar la ruta")
 	var door := town.warp_at(Vector2i(38, 26))
