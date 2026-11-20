@@ -1,6 +1,102 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/system/new_game_intro.gd" id="1_intro"]
+[ext_resource type="Script" path="res://scripts/system/new_game_intro/steps/intro_step_fade.gd" id="2_fade"]
+[ext_resource type="Script" path="res://scripts/system/new_game_intro/steps/intro_step_music.gd" id="3_music"]
+[ext_resource type="Script" path="res://scripts/system/new_game_intro/steps/intro_step_wait.gd" id="4_wait"]
+[ext_resource type="Script" path="res://scripts/system/new_game_intro/steps/intro_step_message.gd" id="5_message"]
+[ext_resource type="Script" path="res://scripts/system/new_game_intro/steps/intro_step_professor.gd" id="6_professor"]
+[ext_resource type="Script" path="res://scripts/system/new_game_intro/steps/intro_step_pokemon.gd" id="7_pokemon"]
+[ext_resource type="Script" path="res://scripts/system/new_game_intro/steps/intro_step_gender.gd" id="8_gender"]
+[ext_resource type="Script" path="res://scripts/system/new_game_intro/steps/intro_step_name.gd" id="9_name"]
+[ext_resource type="Script" path="res://scripts/system/new_game_intro/steps/intro_step_finish.gd" id="10_finish"]
+[ext_resource type="Resource" path="res://data/music/nuvema_town.tres" id="11_track"]
+[ext_resource type="Script" path="res://scripts/system/new_game_intro/steps/new_game_intro_step.gd" id="12_step"]
+
+[sub_resource type="Resource" id="s01_professor"]
+script = ExtResource("6_professor")
+note = "El profesor en su sitio (aún en negro)"
+action = 3
+
+[sub_resource type="Resource" id="s02_fade"]
+script = ExtResource("2_fade")
+note = "Desde negro: 16 pasos, slowness 2"
+mode = 0
+frames = 48
+
+[sub_resource type="Resource" id="s03_music"]
+script = ExtResource("3_music")
+note = "Sube en 90 fotogramas (B2W2: SEQ_BGM_STARTING2)"
+track = ExtResource("11_track")
+fade_frames = 90
+
+[sub_resource type="Resource" id="s04_wait"]
+script = ExtResource("4_wait")
+frames = 90
+
+[sub_resource type="Resource" id="s05_hello"]
+script = ExtResource("5_message")
+note = "Saludo"
+clear_after = true
+lines = PackedStringArray("¡Hola! ¡Te doy la bienvenida al mundo de los POKéMON!", "Me dedico a estudiar a los POKéMON de esta región. Por aquí todos me llaman, sin más, «el profesor».")
+
+[sub_resource type="Resource" id="s06_move"]
+script = ExtResource("6_professor")
+note = "Se aparta para dejar sitio al Pokémon"
+action = 2
+frames = 40
+offset_x = 96.0
+
+[sub_resource type="Resource" id="s07_pokemon"]
+script = ExtResource("7_pokemon")
+note = "Saca a su Pokémon de la Poké Ball"
+species = "eevee"
+
+[sub_resource type="Resource" id="s08_about"]
+script = ExtResource("5_message")
+note = "Sobre los POKéMON"
+lines = PackedStringArray("Este es mi compañero. Los POKéMON viven con nosotros en todas partes: en la hierba alta, en el agua, en las ciudades...", "Hay quien viaja con ellos, quien combate a su lado y quien, como yo, intenta entenderlos un poco mejor cada día.")
+
+[sub_resource type="Resource" id="s09_retire"]
+script = ExtResource("7_pokemon")
+action = 1
+
+[sub_resource type="Resource" id="s10_back"]
+script = ExtResource("6_professor")
+note = "Vuelve al centro"
+action = 2
+frames = 40
+offset_x = 0.0
+
+[sub_resource type="Resource" id="s11_you"]
+script = ExtResource("5_message")
+lines = PackedStringArray("Pero ya está bien de hablar de mí. Ahora quiero saber cosas de ti.")
+
+[sub_resource type="Resource" id="s12_leave"]
+script = ExtResource("6_professor")
+note = "Se va antes de la elección"
+action = 1
+frames = 16
+
+[sub_resource type="Resource" id="s13_gender"]
+script = ExtResource("8_gender")
+
+[sub_resource type="Resource" id="s14_name"]
+script = ExtResource("9_name")
+
+[sub_resource type="Resource" id="s15_bye"]
+script = ExtResource("5_message")
+note = "Despedida"
+lines = PackedStringArray("¡Encantado, {nombre}! Desde hoy, esta historia es la tuya.", "Te esperan POKéMON y personas de todo tipo. ¡Sal ahí fuera y descubre el mundo por ti mismo!")
+
+[sub_resource type="Resource" id="s16_leave"]
+script = ExtResource("6_professor")
+action = 1
+frames = 16
+
+[sub_resource type="Resource" id="s17_finish"]
+script = ExtResource("10_finish")
+note = "La música baja en 60 y la pantalla a negro en 112"
 
 [node name="NewGameIntro" type="Control"]
 layout_mode = 3
@@ -8,3 +104,4 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_intro")
+steps = Array[ExtResource("12_step")]([SubResource("s01_professor"), SubResource("s02_fade"), SubResource("s03_music"), SubResource("s04_wait"), SubResource("s05_hello"), SubResource("s06_move"), SubResource("s07_pokemon"), SubResource("s08_about"), SubResource("s09_retire"), SubResource("s10_back"), SubResource("s11_you"), SubResource("s12_leave"), SubResource("s13_gender"), SubResource("s14_name"), SubResource("s15_bye"), SubResource("s16_leave"), SubResource("s17_finish")])

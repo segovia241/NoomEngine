@@ -17,6 +17,10 @@ su música.
 Tilesets y mapas de Pokémon Esmeralda (pokeemerald) a mapas de Nova: `tools/emerald/convert_emerald_tileset.py`
 (`docs/CONVERTIR_EMERALD.md`; proceso, formato y trampas en `docs/guia_claude/10_tilesets_emerald.md`).
 
+Presentación de nueva partida (la escena del profesor, secuencia de pasos editable en el inspector):
+`docs/NEW_GAME_INTRO.md`; cómo es en B2W2 y qué se replicó: `docs/guia_claude/12_presentacion_profesor.md`.
+Prueba: `tests/test_new_game_intro.gd`.
+
 Jugar el juego dentro de la ventana de Nova (pestaña «Jugar», addon `addons/nova_embed`, transmisión
 de fotogramas por TCP local): `docs/JUGAR_EN_NOVA.md` (uso, protocolo, cómo se esconde la ventana real,
 limitaciones por plataforma y rendimiento). Prueba: `tests/test_play_tab.gd`.

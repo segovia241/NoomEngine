@@ -71,9 +71,9 @@ entrada; `character_rect(aspecto)` para saber dónde tocar.
 
 Todo se cambia en el inspector de `gender_select.tscn`: las 10 texturas (se pueden poner las
 `_w2` o las de otro juego; sin banda = vacía), el JSON, la escala, los fotogramas de cada pose, la
-velocidad, quién empieza delante, el toque y los sonidos. En `new_game_intro.tscn`: las preguntas
-(`gender_question`, `gender_confirm_questions`), `confirm_gender` y `gender_select_scene` (vacía =
-lista «Chico / Chica» de antes). Los textos son propios de la plantilla, no los del profesor de
+velocidad, quién empieza delante, el toque y los sonidos. En `new_game_intro.tscn`, el paso `IntroStepGender` de la secuencia: las preguntas
+(`question`, `confirm_questions`), `confirm` y `scene` (vacía = lista «Chico / Chica» de antes);
+el resto de la presentación en [12_presentacion_profesor.md](12_presentacion_profesor.md). Los textos son propios de la plantilla, no los del profesor de
 B2W2.
 
 Prueba: `tests/test_gender_select.tscn` (sonda `tests/data/gender_select_probe.gd.txt`); la nueva
