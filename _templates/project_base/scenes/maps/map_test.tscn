@@ -21,6 +21,7 @@
 [ext_resource type="Resource" path="res://data/characters/item_ball.tres" id="20_ball"]
 [ext_resource type="Texture2D" path="res://graphics/tilesets/unova/doors_b.png" id="18_hkde1"]
 [ext_resource type="AudioStream" path="res://audio/sfx/field/door_auto.ogg" id="19_tmyuj"]
+[ext_resource type="Script" path="res://addons/nova_rpg/rpg_coord_event.gd" id="21_coord"]
 
 [sub_resource type="Resource" id="Resource_kunct"]
 script = ExtResource("4_kunct")
@@ -246,6 +247,46 @@ script = ExtResource("10_kunct")
 local_id = 10
 script_label = "MapTest_EventScript_BayaOculta"
 event_flag = "FLAG_MAPTEST_ITEM_OCULTO"
+
+[node name="Vigilante" type="Node2D" parent="Objects"]
+position = Vector2(1152, 480)
+script = ExtResource("10_kunct")
+graphics = ExtResource("11_tgyvi")
+movement_type = 9
+local_id = 11
+script_label = "MapTest_EventScript_Vigilante"
+
+[node name="Guia" type="Node2D" parent="Objects"]
+position = Vector2(912, 400)
+script = ExtResource("10_kunct")
+graphics = ExtResource("12_hxoo6")
+local_id = 12
+script_label = "MapTest_EventScript_Guia"
+
+[node name="Ana" type="Node2D" parent="Objects"]
+position = Vector2(1008, 400)
+script = ExtResource("10_kunct")
+graphics = ExtResource("11_tgyvi")
+movement_type = 10
+local_id = 13
+script_label = "MapTest_EventScript_Vecinos"
+
+[node name="Leo" type="Node2D" parent="Objects"]
+position = Vector2(1040, 400)
+script = ExtResource("10_kunct")
+graphics = ExtResource("12_hxoo6")
+movement_type = 9
+local_id = 14
+script_label = "MapTest_EventScript_Vecinos"
+
+[node name="Eventos" type="Node2D" parent="."]
+
+[node name="DisparadorVigilante" type="Node2D" parent="Eventos"]
+position = Vector2(992, 448)
+script = ExtResource("21_coord")
+script_label = "MapTest_EventScript_VigilanteTeVe"
+size = Vector2i(1, 6)
+done_flag = "FLAG_MAPTEST_VIGILANTE"
 
 [node name="Warps" type="Node2D" parent="." unique_id=1904905856]
 

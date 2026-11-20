@@ -1,0 +1,316 @@
+extends Node
+## Eventos de mapa (cinemáticas) en un proyecto nuevo: los ejemplos de scripts/maps/map_test.pks
+## jugados de verdad (teclas forzadas). Ver tests/test_field_events.gd.
+var fails := []
+var map: RpgMap
+## Lo que se ve en cada fotograma mientras corre un evento (ver _sample).
+var s := {}
+
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _ready() -> void:
+	get_parent().remove_child.call_deferred(self)
+	get_tree().root.add_child.call_deferred(self)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	PlayerData.new_game()
+	PlayerData.current.add_to_party(PartyPokemon.create("eevee", 10))
+	get_tree().change_scene_to_file("res://scenes/maps/map_test.tscn")
+	await _wait_map()
+	if map == null:
+		return _end()
+	_check_setup()
+	await _vigilante()
+	await _vecinos()
+	await _camera_commands()
+	await _visita()
+	_end()
+
+
+func _end() -> void:
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func _wait_map() -> void:
+	map = null
+	for i in 1500:
+		await frames(1)
+		var m := get_tree().current_scene as RpgMap
+		if m != null and m.player != null and not RpgMapTravel.is_black() and i > 20:
+			await frames(10)
+			map = m
+			return
+	check(false, "el mapa carga")
+
+
+func _npc(name: String) -> ObjectEvent:
+	return map.get_node_or_null("Objects/" + name) as ObjectEvent
+
+
+func _message() -> String:
+	return map.message_box._label.text if map.message_box != null and map.message_box.is_open() else ""
+
+
+func _choice() -> PksChoiceBox:
+	for c in map.get_children():
+		if c is PksChoiceBox:
+			return c
+	return null
+
+
+func _place(t: Vector2i, dir: int) -> void:
+	map.forced_held_keys = 0
+	await frames(3)
+	map.player.move_to_map_coords(t.x, t.y)
+	map.player.object_event_turn(dir)
+	await frames(3)
+
+
+func _press(keys: int) -> void:
+	map.forced_held_keys = keys
+	await frames(2)
+	map.forced_held_keys = 0
+	await frames(2)
+
+
+func _music() -> String:
+	var t := RpgMusic.current()
+	return t.resource_path.get_file().get_basename() if t != null else ""
+
+
+## Apunta lo que pasa en este fotograma.
+func _sample() -> void:
+	var m := get_tree().current_scene as RpgMap
+	if m == null or m.player == null:
+		return
+	if m != map:
+		map = m
+	s["frames"] = s.get("frames", 0) + 1
+	if m.player_controls_locked:
+		s["locked"] = s.get("locked", 0) + 1
+	var cam := m.event_camera
+	if cam != null and cam.unbound:
+		s["unbound"] = s.get("unbound", 0) + 1
+		s["points"].append(cam.point())
+	if m.field_effects != null:
+		for e in m.field_effects.emotion_bubbles():
+			var key := "%s:%s" % [e.owner.name, e.node.texture.resource_path.get_file().get_basename() if e.node.texture else "?"]
+			if not s["bubbles"].has(key):
+				s["bubbles"].append(key)
+				s["bubble_above"].append(e.node.position.y < e.owner.position.y)
+	s["music"][_music()] = true
+	if RpgMapTravel.is_black():
+		s["black"] = s.get("black", 0) + 1
+	for n in s["watch"]:
+		var o := m.get_node_or_null("Objects/" + n) as ObjectEvent
+		if o != null:
+			if o.invisible:
+				s["invisible"][n] = true
+
+
+## Pasa los mensajes con A hasta que el evento acabe; apunta cada texto entero. Con `yes` elige Sí
+## en las cajas Sí/No.
+func _run_event(watch := [], limit := 3000) -> void:
+	s = {"points": [], "bubbles": [], "bubble_above": [], "music": {}, "texts": [], "watch": watch,
+		"invisible": {}, "first_text_coords": {}}
+	var last := ""
+	var idle := 0
+	for i in limit:
+		await frames(1)
+		_sample()
+		if not is_instance_valid(map) or not map.is_inside_tree() or map.message_box == null:
+			continue   # cambio de mapa (warp)
+		var t := _message()
+		if not t.is_empty() and map.message_box.is_printed() and t != last:
+			last = t
+			s["texts"].append(t)
+			if s["texts"].size() == 1:
+				for n in watch:
+					var o := _npc(n)
+					if o != null:
+						s["first_text_coords"][n] = o.current_coords
+			await frames(8)
+			if _choice() != null:
+				await frames(4)
+			await _press(RpgInput.A)
+		elif _choice() != null:
+			await frames(6)
+			await _press(RpgInput.A)
+		if t.is_empty():
+			last = ""
+		if map.tasks.is_empty() and not map.player_controls_locked and not map.message_box.is_open():
+			idle += 1
+			if idle > 20 and s.get("frames", 0) > 30:
+				return
+		else:
+			idle = 0
+
+
+func _has_text(part: String) -> int:
+	for i in s["texts"].size():
+		if part in String(s["texts"][i]):
+			return i
+	return -1
+
+
+func _near(points: Array, p: Vector2, tol := 1.0) -> bool:
+	for q in points:
+		if (q as Vector2).distance_to(p) <= tol:
+			return true
+	return false
+
+
+func _check_setup() -> void:
+	check(map.coord_events.size() == 1 and map.coord_events[0].script_label == "MapTest_EventScript_VigilanteTeVe"
+		and map.coord_events[0].covers(Vector2i(62, 30)) and not map.coord_events[0].covers(Vector2i(61, 30)),
+		"el disparador de casillas de la Vigilante (columna x 62, y 28-33)")
+	for n in ["Vigilante", "Guia", "Ana", "Leo"]:
+		check(_npc(n) != null and not _npc(n).script_label.is_empty(), "PNJ del evento: " + n)
+	check(map.script_program() != null and map.script_program().has_label("MapTest_EventScript_VisitaGuiada"), "el .pks compila con los eventos")
+	check(NovaScript.movement_action("emote_note") == ObjectEvent.MOVEMENT_ACTION_EMOTE_NOTE
+		and NovaScript.movement_action("emote_ellipsis") == ObjectEvent.MOVEMENT_ACTION_EMOTE_ELLIPSIS, "movimientos emote_note y emote_ellipsis")
+	check(NovaScript.value("EMOTE_HEART") == 4 and NovaScript.value("CAMERA_SMOOTH") == 1, "constantes EMOTE_* y CAMERA_*")
+
+
+func _vigilante() -> void:
+	print("  -- La Vigilante te ve (disparador de casillas)")
+	var vig := _npc("Vigilante")
+	var vig_point := RpgEventCamera.object_point(vig)
+	var town_music := _music()
+	await _place(Vector2i(61, 30), RpgConst.DIR_EAST)
+	check(not map.player_controls_locked, "el jugador tiene el control antes")
+	map.forced_held_keys = RpgInput.RIGHT
+	for i in 60:
+		await frames(1)
+		if map.player_controls_locked:
+			break
+	map.forced_held_keys = 0
+	check(map.player.current_coords == Vector2i(62, 30) and map.player_controls_locked, "al pisar la casilla salta el evento y se bloquea el control")
+	await _run_event(["Vigilante"])
+	check(s.get("locked", 0) > 100, "control bloqueado durante el evento (%d fotogramas)" % s.get("locked", 0))
+	check(s.get("unbound", 0) > 0 and _near(s["points"], vig_point), "la cámara se suelta y va hasta la Vigilante %s" % vig_point)
+	check(s["bubbles"].has("Vigilante:emotion_bubble_exclamation") and s["bubble_above"].all(func(b): return b), "sale el globo «!» sobre su cabeza (%s)" % [s["bubbles"]])
+	check(map.field_effects.emotion_bubbles().is_empty(), "y el globo se va")
+	check(s["first_text_coords"].get("Vigilante", Vector2i(-1, -1)) == Vector2i(63, 30), "camina hasta el jugador antes de hablar (%s)" % s["first_text_coords"].get("Vigilante"))
+	var a := _has_text("Alto ahí")
+	var b := _has_text("buena gente")
+	check(a == 0 and b == 1 and s["texts"].size() == 2, "los mensajes salen en orden (%s)" % [s["texts"]])
+	check(s["music"].has("event_follow_me"), "suena la música de evento (%s)" % [s["music"].keys()])
+	await frames(10)
+	check(_music() == town_music, "y vuelve la del mapa (%s)" % _music())
+	check(map.event_camera != null and not map.event_camera.unbound and not map.camera.top_level
+		and map.camera.position == Vector2(8, 8), "la cámara vuelve a seguir al jugador")
+	check(map.camera.global_position.distance_to(RpgEventCamera.object_point(map.player)) < 0.5, "y está sobre él")
+	check(vig.current_coords == Vector2i(72, 30) and vig.facing_direction == RpgConst.DIR_WEST, "la Vigilante vuelve a su sitio")
+	check(NovaScript.get_flag("FLAG_MAPTEST_VIGILANTE"), "queda puesto su flag")
+	check(not map.player_controls_locked and map.tasks.is_empty(), "el jugador recupera el control")
+	# Una sola vez: pisar otra vez la casilla no hace nada.
+	await _place(Vector2i(61, 30), RpgConst.DIR_EAST)
+	map.forced_held_keys = RpgInput.RIGHT
+	await frames(40)
+	map.forced_held_keys = 0
+	await frames(5)
+	check(map.player.current_coords.x > 62 and map.tasks.is_empty(), "con el flag puesto ya no salta (anda hasta x=%d)" % map.player.current_coords.x)
+
+
+func _vecinos() -> void:
+	print("  -- Dos vecinos conversan")
+	var leo := _npc("Leo")
+	var town_music := _music()
+	await _place(Vector2i(63, 26), RpgConst.DIR_NORTH)
+	await _press(RpgInput.A)
+	await _run_event(["Leo", "Ana"])
+	check(s.get("unbound", 0) > 0 and _near(s["points"], Vector2(64.5, 25.5) * RpgMap.TILE), "la cámara se pone entre los dos")
+	var order := ["Ana: Leo", "Leo: Pues", "primer Pokémon", "Qué ilusión", "tantas prisas"]
+	var idx := order.map(func(p): return _has_text(p))
+	check(idx == [0, 1, 2, 3, 4], "los cinco mensajes en orden (%s)" % [s["texts"]])
+	for k in ["Leo:emotion_bubble_ellipsis", "Ana:emotion_bubble_question", "Ana:emotion_bubble_heart", "Leo:emotion_bubble_note"]:
+		check(s["bubbles"].has(k), "globo " + k)
+	check(s["music"].has("event_emotion") and _music() == town_music, "música de evento y vuelta a la del mapa")
+	check(s["invisible"].get("Leo", false), "Leo se va y desaparece")
+	check(leo.current_coords == Vector2i(65, 25) and not leo.invisible, "y tras el fundido vuelve a su sitio")
+	check(s.get("black", 0) > 0 and not RpgMapTravel.is_black(), "fundido a negro y vuelta")
+	check(not map.event_camera.unbound and not map.player_controls_locked, "cámara y control devueltos")
+
+
+## Los comandos de cámara sueltos, con un script de prueba: los pasos de la cámara de pokeemerald,
+## el temblor, walkto y que al acabar un script con la cámara suelta, vuelva al jugador.
+func _camera_commands() -> void:
+	print("  -- Comandos de cámara")
+	var src := """
+script Prueba_Camara {
+    lockall
+    special(SpawnCameraObject)
+    applymovement(OBJ_EVENT_ID_CAMERA, moves(walk_right * 2, walk_up))
+    waitmovement(OBJ_EVENT_ID_CAMERA)
+    setvar(VAR_0x8001, 1)
+    camerashake(2, 2, 20)
+    cameramoveby(0, 2, 10)
+    camerawait
+    walkto(Guia, 59, 26, AXIS_Y_FIRST)
+    waitmovement(Guia)
+    walkto(Guia, 57, 25, AXIS_X_FIRST, SPEED_FAST)
+    waitmovement(Guia)
+    releaseall
+    end
+}
+"""
+	var f := FileAccess.open("user://prueba_camara.pks", FileAccess.WRITE)
+	f.store_string(src)
+	f.close()
+	await _place(Vector2i(40, 20), RpgConst.DIR_SOUTH)
+	var offset := map.camera.offset
+	var start := RpgEventCamera.object_point(map.player)
+	var ctx := NovaScript.run(map, "user://prueba_camara.pks", "Prueba_Camara")
+	check(ctx != null, "el script de prueba corre")
+	var after_steps := Vector2.ZERO
+	var guia_mid := false
+	for i in 400:
+		await frames(1)
+		if after_steps == Vector2.ZERO and NovaScript.get_var("VAR_0x8001") == 1:
+			after_steps = map.event_camera.point()
+		if _npc("Guia").current_coords == Vector2i(59, 26):
+			guia_mid = true
+		if ctx.done:
+			break
+	check(after_steps.distance_to(start + Vector2(32, -16)) < 0.5, "applymovement(OBJ_EVENT_ID_CAMERA, ...) mueve la cámara casilla a casilla (%s)" % (after_steps - start))
+	check(guia_mid and _npc("Guia").current_coords == Vector2i(57, 25), "walkto lleva a la Guía y la devuelve")
+	check(ctx.done and not map.event_camera.unbound and map.camera.position == Vector2(8, 8) and map.camera.offset == offset,
+		"al acabar el script la cámara vuelve sola al jugador")
+	NovaScript.set_var("VAR_0x8001", 0)
+
+
+func _visita() -> void:
+	print("  -- Visita guiada (evento al entrar en el mapa)")
+	var town_music := _music()
+	await _place(Vector2i(57, 26), RpgConst.DIR_NORTH)
+	await _press(RpgInput.A)
+	await _run_event([])
+	check(get_tree().current_scene is RpgMap and map.player.current_coords.y >= 40, "la Guía lleva al jugador a la entrada (warpsilent, %s)" % map.player.current_coords)
+	var hola := _has_text("guía del pueblo")
+	var c1 := _has_text("Centro Pokémon")
+	var c2 := _has_text("estanque")
+	var c3 := _has_text("Eso es todo")
+	check(hola == 0 and c1 > hola and c2 > c1 and c3 > c2, "al llegar corre la visita, con los mensajes en orden (%s)" % [s["texts"]])
+	check(_near(s["points"], Vector2(38.5, 25.5) * RpgMap.TILE) and _near(s["points"], Vector2(68.5, 8.5) * RpgMap.TILE),
+		"la cámara enseña el Centro Pokémon y el estanque")
+	check(s.get("black", 0) > 0, "con fundidos")
+	check(s["music"].has("event_follow_me") and _music() == town_music, "con música de evento y vuelta a la del mapa")
+	check(NovaScript.get_var("VAR_MAPTEST_VISITA") == 2 and not map.player_controls_locked and not map.event_camera.unbound,
+		"acaba una vez (VAR_MAPTEST_VISITA = 2), con el control y la cámara devueltos")
+	await frames(60)
+	check(map.tasks.is_empty() and not map.player_controls_locked, "no se repite")

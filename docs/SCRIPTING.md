@@ -33,7 +33,9 @@ El ejemplo completo es `scripts/maps/map_test.pks` del proyecto (el Pueblo de pr
 - un Pokémon fijo;
 - un regalo;
 - el clima;
-- un contador.
+- un contador;
+- tres eventos de mapa (cinemáticas): un PNJ que te ve al pisar unas casillas, una visita guiada al
+  llegar al pueblo y dos vecinos que conversan (ver «Cinemáticas»).
 
 ## Empezar
 
@@ -57,7 +59,7 @@ El ejemplo completo es `scripts/maps/map_test.pks` del proyecto (el Pueblo de pr
 
 La extensión está en `tools/vscode/pks-language` (en el repositorio de Nova). Trae colores,
 fragmentos (`script`, `msgbox`, `msgboxyesno`, `ifflag`, `trainerbattle`, `wildbattle`, `givemon`,
-`mapscripts`) y cierre de llaves y comillas. Para instalarla:
+`mapscripts`, `eventoteve`, `camara`, `emote`, `fundido`) y cierre de llaves y comillas. Para instalarla:
 - **Windows:** `powershell -ExecutionPolicy Bypass -File tools\vscode\pks-language\install.ps1`.
 - **Linux o macOS:** `tools/vscode/pks-language/install.sh`.
 
@@ -237,6 +239,78 @@ Ver `docs/SEASONS.md`.
 | `playmoncry(SPECIES_X, 0)` + `waitmoncry` | Grito |
 | `special(Nombre)` / `specialvar(VAR, Nombre)` | Funciones del juego. Vienen `HealPlayerParty`, `GetBattleOutcome` y `GetPlayerFacingDirection` |
 
+### Cinemáticas (eventos de mapa de B2W2)
+Los momentos en los que pasa algo en el mapa: la cámara va a otro personaje, sale un globo «!», el
+PNJ viene hasta ti, hablan, suena una música de evento... Cómo son en Black 2 / White 2 y sus
+patrones: `docs/guia_claude/11_eventos_mapa.md`.
+
+| Comando | Qué hace |
+|---|---|
+| `camerafree` | La cámara deja de seguir al jugador (se queda donde está) |
+| `cameramoveto(ID, FOTOGRAMAS[, SUAVIZADO])` | Va a enfocar a un PNJ (o a `OBJ_EVENT_ID_PLAYER`). No espera |
+| `cameramovetoxy(X, Y, FOTOGRAMAS[, SUAVIZADO])` / `cameramoveby(DX, DY, ...)` | A una casilla / tantas casillas desde donde está |
+| `camerawait` | Espera a que la cámara llegue |
+| `camerareturn(FOTOGRAMAS[, SUAVIZADO])` | Vuelve al jugador y le sigue otra vez al llegar (no espera: `camerawait`) |
+| `camerabind` | Vuelve a seguir al jugador, de golpe |
+| `camerashake(AX, AY, FOTOGRAMAS)` | Tiembla y espera |
+| `emote(ID, EMOTE_X[, FALSE])` | Globo sobre su cabeza (`EMOTE_EXCLAMATION`, `_QUESTION`, `_NOTE`, `_ELLIPSIS`, `_HEART`), con su sonido; espera a que se vaya (con `FALSE`, no) |
+| `walkto(ID, X, Y[, EJE[, VELOCIDAD]])` | Anda hasta la casilla, primero en horizontal (`AXIS_X_FIRST`) o en vertical (`AXIS_Y_FIRST`). Velocidad: `SPEED_NORMAL`, `_SLOW`, `_FAST`, `_FASTER`. No espera: `waitmovement` |
+| `approachplayer(ID[, VELOCIDAD])` | Anda hasta la casilla de al lado del jugador y le mira |
+| `faceobject(A, B)` / `faceeachother(A, B)` | A mira a B / se miran los dos (también el jugador) |
+| `hideobject(ID)` / `showobject(ID)` | Lo oculta / lo enseña sin quitarlo |
+
+**Suavizado:** `CAMERA_LINEAR` (el de B2W2, por defecto), `CAMERA_SMOOTH`, `CAMERA_EASE_IN`,
+`CAMERA_EASE_OUT`. **Fotogramas:** 60 por segundo. **Al acabar el script**, la cámara vuelve sola al
+jugador. La cámara de pokeemerald también vale: `special(SpawnCameraObject)`,
+`applymovement(OBJ_EVENT_ID_CAMERA, moves(walk_up * 3))`, `waitmovement(OBJ_EVENT_ID_CAMERA)` y
+`special(RemoveCameraObject)`.
+
+**Movimientos para eventos** (en `applymovement`/`moves`): `emote_exclamation_mark`,
+`emote_question_mark`, `emote_heart` y los de B2W2 `emote_note` y `emote_ellipsis` (esperan a que se
+vaya el globo); `face_player`, `face_away_player`; `jump_*`, `jump_in_place_*`; `set_invisible` /
+`set_visible`.
+
+**Lo de siempre que sirve en un evento:** `lockall`/`releaseall`, `playbgm(MUS_EVENT_FOLLOW_ME, FALSE)`
++ `fadedefaultbgm` (música de evento y vuelta a la del mapa; vienen `MUS_EVENT_FOLLOW_ME` y
+`MUS_EVENT_EMOTION`, de B2W2), `fadescreen`, `setobjectxy`, `addobject`, `removeobject`, `delay`.
+
+```
+script Mapa_EventScript_TeVe {
+    lockall
+    camerafree
+    cameramoveto(LOCALID_PNJ, 40, CAMERA_SMOOTH)
+    camerawait
+    applymovement(LOCALID_PNJ, moves(emote_exclamation_mark))
+    waitmovement(LOCALID_PNJ)
+    playbgm(MUS_EVENT_FOLLOW_ME, FALSE)
+    approachplayer(LOCALID_PNJ)
+    camerareturn(60, CAMERA_SMOOTH)
+    waitmovement(LOCALID_PNJ)
+    camerawait
+    msgbox("¡Eh, tú! ¡Espera!")
+    closemessage
+    setflag(FLAG_MAPA_TEVE)
+    fadedefaultbgm
+    releaseall
+    end
+}
+```
+
+### Disparadores de casillas
+Para que un evento salte **al pisar unas casillas** (las coord_events de pokeemerald, los
+«triggers» de B2W2), pon en la escena del mapa un nodo con el script
+`addons/nova_rpg/rpg_coord_event.gd` (**RpgCoordEvent**) sobre la primera casilla:
+
+| Campo | Para |
+|---|---|
+| `script_label` | El script que corre (del `script_file` del mapa, o `res://otro.pks:Etiqueta`) |
+| `size` | Casillas que ocupa (ancho, alto) |
+| `trigger_var` + `trigger_value` | Solo si la var vale eso (vacía = siempre). El script cambia la var para no repetirse |
+| `done_flag` | Si el flag está puesto, no salta (el script lo pone: una sola vez) |
+
+Salta al acabar un paso dentro, antes de los warps y los encuentros. En el editor se ve como un
+recuadro verde.
+
 ## Scripts del mapa (mapscripts)
 
 ```
@@ -258,7 +332,7 @@ mapscripts MapTest_MapScripts {
 | Tipo | Cuándo |
 |---|---|
 | `MAP_SCRIPT_ON_TRANSITION`, `MAP_SCRIPT_ON_LOAD` | Al llegar al mapa (cargar, warp o conexión), antes de poner el clima. Corren enteros al instante, sin mensajes ni esperas. Al volver de un combate no corren: el mapa sigue como estaba |
-| `MAP_SCRIPT_ON_FRAME_TABLE` | Cada fotograma con el jugador libre: si la var vale lo indicado, corre ese script. Tiene que cambiar la var, o se repetiría |
+| `MAP_SCRIPT_ON_FRAME_TABLE` | Cada fotograma con el jugador libre: si la var vale lo indicado, corre ese script. Tiene que cambiar la var, o se repetiría. Es el sitio de los eventos **al entrar en el mapa** (como las condiciones de los scripts de entrada de B2W2); una fila también puede ir a una etiqueta: `VAR_X, 1: Mapa_EventScript_Llegada` |
 
 **Cuáles se usan:** los primeros `mapscripts` del archivo, u otros con *Map Scripts Label* del
 mapa. **Al llegar** se borran los `FLAG_TEMP_*`, los `VAR_TEMP_*` y el clima de script.
@@ -312,6 +386,8 @@ juego los empieza; en la plantilla lo hace `map_test.gd`, `_on_battle_requested`
 - **Mensajes:** `msgbox` (MSGBOX_DEFAULT) deja la caja abierta tras la pulsación, como pokeemerald,
   hasta `release`, `closemessage`, el final del script, un combate o el siguiente mensaje. Si el
   script sigue con otra cosa (un combate a mano, un movimiento largo), pon `closemessage` antes.
+- **Globos (`emote_*`):** la acción acaba cuando el globo se va (como los `ACMD_MARK_WAIT_*` de
+  B2W2); en pokeemerald acababa al momento y el globo se quedaba solo.
 - **Opciones de `multichoice`:** se escriben en el propio script (`"A|B|C"`) en vez de usar las
   listas `MULTI_*` del juego.
 - **Comandos de la GBA:** los de memoria, gráficos y BG (`setmetatile` (los tiles de Nova no tienen número de metatile), `giveegg` (el equipo aún no tiene huevos), `loadword`,

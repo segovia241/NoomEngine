@@ -6,7 +6,8 @@ gráficos, mapas), lee `docs/guia_claude/README.md`: explica de dónde sale cada
 de `tools/` lo extraen y el orden para regenerar y probar.
 
 Scripts de eventos (`.pks`, el lenguaje de Poryscript; `addons/nova_script`): uso en
-`docs/SCRIPTING.md` y `docs/SCRIPTING_REFERENCIA.md`, proceso y cómo ampliarlo en `docs/guia_claude/05_scripting.md`.
+`docs/SCRIPTING.md` y `docs/SCRIPTING_REFERENCIA.md`, proceso y cómo ampliarlo en `docs/guia_claude/05_scripting.md`. Eventos de mapa / cinemáticas
+(cámara de evento, globos, disparadores de casillas) como en B2W2: `docs/guia_claude/11_eventos_mapa.md`.
 
 Qué falta para un juego jugable (comparado con B2W2, por fases): `docs/MVP.md`.
 

@@ -5,7 +5,8 @@ extends Node2D
 ##   - polvo y salpicaduras al aterrizar (FldEff_Dust, FldEff_JumpSmallSplash/BigSplash,
 ##     FldEff_JumpTallGrass/LongGrass; UpdateJumpImpactEffect)
 ##   - el Pokémon de Surf con su balanceo (FldEff_SurfBlob / UpdateSurfBlobFieldEffect)
-## Los gráficos son los de pokeemerald, en res://graphics/field_effects/.
+##   - los globos de emoción («!», «?», nota, «...», corazón) de B2W2 (fldeff_emotion_bubble.c)
+## Los gráficos son los de pokeemerald (y los globos, de B2W2), en res://graphics/field_effects/.
 
 const BOB_NONE := 0
 const BOB_PLAYER_AND_MON := 1
@@ -26,6 +27,26 @@ const ANIM_SURF_BLOB := [
 const SHADOW_FILES := ["shadow_small.png", "shadow_medium.png", "shadow_large.png", "shadow_extra_large.png"]
 const SHADOW_SIZES := [Vector2i(8, 8), Vector2i(16, 8), Vector2i(32, 8), Vector2i(64, 32)]
 const SHADOW_VERTICAL_OFFSETS := [4, 4, 4, 16]
+
+## Globos de emoción (EMOTION_BUBBLE_* de pokebw2; el corazón es de pokeemerald).
+const EMOTION_EXCLAMATION := 0
+const EMOTION_QUESTION := 1
+const EMOTION_NOTE := 2
+const EMOTION_ELLIPSIS := 3
+const EMOTION_HEART := 4
+const EMOTION_NAMES := ["exclamation", "question", "note", "ellipsis", "heart"]
+## FldeffEmotionBubble_PlaySe: SEQ_SE_FLD_07, SYS_62, SYS_63; el «...» y el corazón no suenan. Un
+## RpgMap.sound_effects["emote_<nombre>"] manda sobre el archivo.
+const EMOTION_SOUNDS := ["res://audio/sfx/field/emote_exclamation.ogg", "res://audio/sfx/field/emote_question.ogg",
+	"res://audio/sfx/field/emote_note.ogg", "", ""]
+## FldeffEmotionBubble_StepAnimation (a 30 fps): sube con velocidad 6 que baja de 2 en 2 hasta volver
+## a 0 (alturas 6, 10, 12, 12, 10, 6, 0) y se queda 30 fotogramas. Aquí, a 60 por segundo, cada
+## altura dura 2 fotogramas y la espera 60.
+const EMOTION_HOP := [6, 10, 12, 12, 10, 6, 0]
+const EMOTION_WAIT := 60
+## Altura del globo sobre los pies del personaje (VecFx32 offset = {0, 22, 0}): su centro queda
+## 6 px por encima de la cabeza de un sprite de 32.
+const EMOTION_ABOVE_HEAD := 6
 
 
 class Effect:
@@ -100,6 +121,8 @@ func update() -> void:
 				_update_shadow(e)
 			&"surf_blob":
 				_update_surf_blob(e)
+			&"emotion":
+				_update_emotion(e)
 			_:
 				# UpdateJumpImpactEffect: se destruye al terminar la animación
 				if e.sprite.anim_ended:
@@ -227,6 +250,70 @@ func _update_surf_blob(e: Effect) -> void:
 			e.sprite.x = c.x
 			e.sprite.y = c.y + 8
 	e.sprite.priority = p.sprite.priority
+
+
+# --- Globos de emoción (fldeff_emotion_bubble.c de pokebw2) -------------------
+
+## FldeffEmotionBubble_StartHeld: un globo (EMOTION_*) sobre la cabeza de `o`, con su sonido. Da un
+## saltito, se queda un momento y se va solo (`alive` pasa a false); también si `o` desaparece.
+func start_emotion_bubble(o: ObjectEvent, kind: int, play_sound := true) -> Effect:
+	kind = clampi(kind, 0, EMOTION_NAMES.size() - 1)
+	var file := "emotion_bubble_%s.png" % EMOTION_NAMES[kind]
+	if _texture(file) == null and kind == EMOTION_EXCLAMATION:
+		file = "emotion_exclamation.png"   # el de pokeemerald (la pesca), si faltan los de B2W2
+	var e := _create(&"emotion", file, Vector2i(16, 16), ANIM_STILL, Vector2i.ZERO, 0)
+	e.owner = o
+	e.sprite.priority = 0
+	_place_emotion(e)
+	if play_sound:
+		play_emotion_sound(kind)
+	return e
+
+
+## Los globos de emoción en marcha (de un objeto, o de todos con null).
+func emotion_bubbles(o: ObjectEvent = null) -> Array[Effect]:
+	var out: Array[Effect] = []
+	for e in effects:
+		if e.kind == &"emotion" and (o == null or e.owner == o):
+			out.append(e)
+	return out
+
+
+func play_emotion_sound(kind: int) -> void:
+	var se := StringName("emote_" + EMOTION_NAMES[clampi(kind, 0, EMOTION_NAMES.size() - 1)])
+	if map != null and map.sound_effects.has(se):
+		play_se(se)
+		return
+	var path: String = EMOTION_SOUNDS[clampi(kind, 0, EMOTION_SOUNDS.size() - 1)]
+	if path.is_empty() or not ResourceLoader.exists(path):
+		return
+	var a := AudioStreamPlayer.new()
+	a.bus = &"SFX"
+	a.stream = load(path)
+	add_child(a)
+	a.finished.connect(a.queue_free)
+	a.play()
+
+
+func _update_emotion(e: Effect) -> void:
+	if e.owner == null or not is_instance_valid(e.owner) or not e.owner.is_inside_tree():
+		stop(e)
+		return
+	e.timer += 1
+	if e.timer >= EMOTION_HOP.size() * 2 + EMOTION_WAIT:
+		stop(e)
+		return
+	_place_emotion(e)
+
+
+## Sobre la cabeza del objeto, con la altura del saltito.
+func _place_emotion(e: Effect) -> void:
+	var o := e.owner
+	var h: int = o.graphics.frame_size.y if o.graphics != null else 32
+	var hop: int = EMOTION_HOP[e.timer / 2] if e.timer / 2 < EMOTION_HOP.size() else 0
+	var feet := o.get_pixel_position()
+	e.sprite.x = feet.x + 8
+	e.sprite.y = feet.y + 16 - h - EMOTION_ABOVE_HEAD - hop
 
 
 # --- Sonido -------------------------------------------------------------------

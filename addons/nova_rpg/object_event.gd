@@ -148,6 +148,21 @@ static var soft_shadow_width := 0.62
 static var _soft_shadow_texture: Texture2D
 var _soft_shadow: Sprite2D
 var _shadow_effect: Node
+## El globo de emoción de la acción emote_* en curso (RpgFieldEffects.start_emotion_bubble).
+var _emote: RpgFieldEffects.Effect
+
+## Acciones de movimiento de Nova, después de las de pokeemerald (rpg_const.gd se genera): los globos
+## de B2W2 que pokeemerald no tiene (ACMD_MARK_WAIT_ELLIPSIS / ACMD_MARK_WAIT_NOTE).
+const MOVEMENT_ACTION_EMOTE_ELLIPSIS := 158
+const MOVEMENT_ACTION_EMOTE_NOTE := 159
+## Acción emote_* -> tipo de globo (RpgFieldEffects.EMOTION_*).
+const EMOTE_ACTIONS := {
+	RpgConst.MOVEMENT_ACTION_EMOTE_EXCLAMATION_MARK: 0,
+	RpgConst.MOVEMENT_ACTION_EMOTE_QUESTION_MARK: 1,
+	MOVEMENT_ACTION_EMOTE_NOTE: 2,
+	MOVEMENT_ACTION_EMOTE_ELLIPSIS: 3,
+	RpgConst.MOVEMENT_ACTION_EMOTE_HEART: 4,
+}
 
 
 # ---------------------------------------------------------------------------
@@ -569,6 +584,8 @@ func try_enable_anim() -> void:
 func _exec_action() -> bool:
 	var id := movement_action_id
 	var step: int = sprite.data[2]
+	if EMOTE_ACTIONS.has(id):
+		return _emote_action(EMOTE_ACTIONS[id], step)
 	if id <= RpgConst.MOVEMENT_ACTION_FACE_RIGHT:
 		if step == 0:
 			face_direction(id - RpgConst.MOVEMENT_ACTION_FACE_DOWN + 1)
@@ -736,6 +753,24 @@ func _exec_action() -> bool:
 			return _finish_step(update_movement_normal())
 		return _pause_sprite_anim()
 	# Acción no portada: termina en el acto.
+	return true
+
+
+## emote_*: el globo sale sobre la cabeza (con su sonido) y la acción acaba cuando se va, como
+## ACMD_MARK_WAIT_* de B2W2 (field_actor_acmd.c: espera a FldeffEmotionBubble_IsFinished). En
+## pokeemerald la acción acaba al momento y el globo se queda solo; aquí waitmovement espera al globo.
+func _emote_action(kind: int, step: int) -> bool:
+	if step == 0:
+		_emote = null
+		if map != null and map.field_effects != null:
+			_emote = map.field_effects.start_emotion_bubble(self, kind)
+		sprite.data[2] = 1
+		return _emote == null
+	if step == 1:
+		if _emote != null and _emote.alive:
+			return false
+		_emote = null
+		sprite.data[2] = 2
 	return true
 
 

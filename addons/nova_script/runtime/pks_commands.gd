@@ -167,12 +167,17 @@ static func register_all() -> void:
 			ctx.object.face_player()
 		return null
 	c["applymovement"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		if _is_camera(_arg(a, 0)):
+			_camera_steps(ctx, ctx.program.movement(_arg(a, 1)))
+			return null
 		var o := _object(ctx, _arg(a, 0))
 		if o != null:
 			ctx.start_movement(o, ctx.program.movement(_arg(a, 1)))
 		return null
 	c["waitmovement"] = func(ctx: PksScriptContext, a: Array) -> Variant:
 		var id := _arg(a, 0, "0")
+		if _is_camera(id):
+			return _wait_camera(ctx)
 		var o: ObjectEvent = null if id == "0" else _object(ctx, id)
 		return func() -> bool: return ctx.movement_finished(o)
 	c["turnobject"] = func(ctx: PksScriptContext, a: Array) -> Variant:
@@ -198,6 +203,9 @@ static func register_all() -> void:
 		if o != null:
 			o.move_to_map_coords(NovaScript.value(_arg(a, 1)), NovaScript.value(_arg(a, 2)))
 		return null
+
+	# --- Cinemáticas (los eventos de B2W2; docs/guia_claude/11_eventos_mapa.md)
+	_register_cutscene_commands(c)
 
 	# --- Combates
 	# trainerbattle_single TRAINER, TEXTO_INICIO, TEXTO_DERROTA[, SCRIPT_DESPUÉS]: si ya está
@@ -500,6 +508,216 @@ static func register_all() -> void:
 		return NovaScript.battle_outcome
 	NovaScript.specials["GetPlayerFacingDirection"] = func(ctx: PksScriptContext) -> Variant:
 		return ctx.map.player.facing_direction if ctx.map != null and ctx.map.player != null else 0
+	# La cámara de pokeemerald es un objeto: SpawnCameraObject la suelta del jugador (y luego se mueve
+	# con applymovement(OBJ_EVENT_ID_CAMERA, ...)); RemoveCameraObject la vuelve a enganchar.
+	NovaScript.specials["SpawnCameraObject"] = func(ctx: PksScriptContext) -> Variant:
+		if ctx.map != null and not ctx.immediate:
+			ctx.map.event_cam().unbind()
+		return null
+	NovaScript.specials["RemoveCameraObject"] = func(ctx: PksScriptContext) -> Variant:
+		if ctx.map != null:
+			ctx.map.event_cam().bind()
+		return null
+
+
+## Constantes de las cinemáticas (NovaScript.register_constant).
+const CUTSCENE_CONSTANTS := {
+	"CAMERA_LINEAR": RpgEventCamera.EASE_LINEAR, "CAMERA_SMOOTH": RpgEventCamera.EASE_SMOOTH,
+	"CAMERA_EASE_IN": RpgEventCamera.EASE_IN, "CAMERA_EASE_OUT": RpgEventCamera.EASE_OUT,
+	"EMOTE_EXCLAMATION": RpgFieldEffects.EMOTION_EXCLAMATION, "EMOTE_QUESTION": RpgFieldEffects.EMOTION_QUESTION,
+	"EMOTE_NOTE": RpgFieldEffects.EMOTION_NOTE, "EMOTE_ELLIPSIS": RpgFieldEffects.EMOTION_ELLIPSIS,
+	"EMOTE_HEART": RpgFieldEffects.EMOTION_HEART,
+	"SPEED_NORMAL": 0, "SPEED_SLOW": 1, "SPEED_FAST": 2, "SPEED_FASTER": 3,
+	"AXIS_X_FIRST": 0, "AXIS_Y_FIRST": 1,
+}
+## Prefijo del movimiento de andar por velocidad (SPEED_*) y fotogramas por casilla (a 60 por segundo).
+const WALK_PREFIX := ["walk_", "walk_slow_", "walk_fast_", "walk_faster_"]
+const DIR_NAMES := {RpgConst.DIR_SOUTH: "down", RpgConst.DIR_NORTH: "up", RpgConst.DIR_WEST: "left", RpgConst.DIR_EAST: "right"}
+## Fotogramas por casilla de los movimientos que mueven la cámara de pokeemerald (applymovement con
+## OBJ_EVENT_ID_CAMERA): el prefijo del movimiento -> fotogramas.
+const CAMERA_STEP_FRAMES := {"walk_slow_": 32, "walk_fast_": 8, "walk_faster_": 4, "slide_": 2, "player_run_": 8, "walk_": 16}
+
+
+## Los comandos de las cinemáticas de B2W2: cámara de evento (scrcmd_camera.c), globos de emoción
+## (ACMD_MARK_WAIT_*), andar hasta una casilla o hasta el jugador (ActorWalkRoute), mirarse
+## (ActorSetEyeToEye) y ocultar/mostrar.
+static func _register_cutscene_commands(c: Dictionary) -> void:
+	for k in CUTSCENE_CONSTANTS:
+		NovaScript.register_constant(k, CUTSCENE_CONSTANTS[k])
+	# camerafree: la cámara deja de seguir al jugador y se queda donde está (EvCameraInit + Unbind).
+	c["camerafree"] = func(ctx: PksScriptContext, _a: Array) -> Variant:
+		if ctx.map != null and not ctx.immediate:
+			ctx.map.event_cam().unbind()
+		return null
+	# cameramoveto OBJETO, FOTOGRAMAS[, SUAVIZADO]: va a enfocar a un objeto (o al jugador) en ese
+	# tiempo (EvCameraMoveTo). No espera: camerawait.
+	c["cameramoveto"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var o := _object(ctx, _arg(a, 0))
+		if o != null:
+			_camera_move(ctx, RpgEventCamera.object_point(o), a, 1)
+		return null
+	# cameramovetoxy X, Y, FOTOGRAMAS[, SUAVIZADO]: al centro de una casilla.
+	c["cameramovetoxy"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var t := Vector2(NovaScript.value(_arg(a, 0)), NovaScript.value(_arg(a, 1)))
+		_camera_move(ctx, (t + Vector2(0.5, 0.5)) * RpgMap.TILE + (ctx.map.global_position if ctx.map != null else Vector2.ZERO), a, 2)
+		return null
+	# cameramoveby DX, DY, FOTOGRAMAS[, SUAVIZADO]: tantas casillas desde donde está.
+	c["cameramoveby"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		if ctx.map != null:
+			var d := Vector2(NovaScript.value(_arg(a, 0)), NovaScript.value(_arg(a, 1))) * RpgMap.TILE
+			_camera_move(ctx, ctx.map.event_cam().point() + d, a, 2)
+		return null
+	# camerawait: espera a que la cámara llegue (EvCameraWait).
+	c["camerawait"] = func(ctx: PksScriptContext, _a: Array) -> Variant:
+		return _wait_camera(ctx)
+	# camerareturn FOTOGRAMAS[, SUAVIZADO]: vuelve al jugador y se engancha al llegar
+	# (EvCameraMoveToDefault + EvCameraRebind + EvCameraEnd). No espera: camerawait.
+	c["camerareturn"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		if ctx.map != null and not ctx.immediate:
+			ctx.map.event_cam().return_to_player(NovaScript.value(_arg(a, 0, "0")), NovaScript.value(_arg(a, 1, "0")))
+		return null
+	# camerabind: se engancha ya al jugador, de golpe (EvCameraRebind).
+	c["camerabind"] = func(ctx: PksScriptContext, _a: Array) -> Variant:
+		if ctx.map != null:
+			ctx.map.event_cam().bind()
+		return null
+	# camerashake AMPLITUD_X, AMPLITUD_Y, FOTOGRAMAS: tiembla (píxeles) y espera (EvCameraShake).
+	c["camerashake"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		if ctx.map == null or ctx.immediate:
+			return null
+		var cam := ctx.map.event_cam()
+		cam.shake(Vector2(NovaScript.value(_arg(a, 0)), NovaScript.value(_arg(a, 1))), NovaScript.value(_arg(a, 2, "30")))
+		return func() -> bool: return not cam.is_shaking()
+	# emote OBJETO, EMOTE_X[, ESPERAR]: un globo de emoción sobre su cabeza, con su sonido; espera a
+	# que se vaya (con FALSE, no). Es el ACMD_MARK_WAIT_* de B2W2 (ActorCmdExec con Move 75...).
+	c["emote"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var o := _object(ctx, _arg(a, 0))
+		if o == null or ctx.map == null or ctx.map.field_effects == null or ctx.immediate:
+			return null
+		var e := ctx.map.field_effects.start_emotion_bubble(o, NovaScript.value(_arg(a, 1, "0")))
+		if a.size() > 2 and NovaScript.value(_arg(a, 2)) == 0:
+			return null
+		return func() -> bool: return not e.alive
+	# walkto OBJETO, X, Y[, EJE[, VELOCIDAD]]: anda hasta la casilla (X, Y), primero en horizontal
+	# (AXIS_X_FIRST) o en vertical (AXIS_Y_FIRST), como ActorWalkRoute. No espera: waitmovement.
+	c["walkto"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var o := _object(ctx, _arg(a, 0))
+		if o != null:
+			var to := Vector2i(NovaScript.value(_arg(a, 1)), NovaScript.value(_arg(a, 2)))
+			ctx.start_movement(o, walk_route(o.current_coords, to, NovaScript.value(_arg(a, 3, "0")), NovaScript.value(_arg(a, 4, "0"))))
+		return null
+	# approachplayer OBJETO[, VELOCIDAD]: anda hasta la casilla de al lado del jugador y le mira (lo
+	# que hace el entrenador que te ve). No espera: waitmovement.
+	c["approachplayer"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var o := _object(ctx, _arg(a, 0))
+		if o != null and ctx.map != null and ctx.map.player != null and o != ctx.map.player:
+			ctx.start_movement(o, approach_route(o.current_coords, ctx.map.player.current_coords, NovaScript.value(_arg(a, 1, "0"))))
+		return null
+	# faceobject A, B: A se gira hacia B (también el jugador).
+	c["faceobject"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var o := _object(ctx, _arg(a, 0))
+		var t := _object(ctx, _arg(a, 1))
+		if o != null and t != null and o != t:
+			_turn(ctx, o, ObjectEvent.get_direction_to_face(o.current_coords.x, o.current_coords.y, t.current_coords.x, t.current_coords.y))
+		return null
+	# faceeachother A, B: los dos se miran (ActorSetEyeToEye, con dos objetos cualesquiera).
+	c["faceeachother"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var o := _object(ctx, _arg(a, 0))
+		var t := _object(ctx, _arg(a, 1))
+		if o != null and t != null and o != t:
+			var d := ObjectEvent.get_direction_to_face(o.current_coords.x, o.current_coords.y, t.current_coords.x, t.current_coords.y)
+			_turn(ctx, o, d)
+			_turn(ctx, t, ObjectEvent.get_opposite_direction(d))
+		return null
+	# hideobject / showobject OBJETO: lo oculta o lo enseña sin quitarlo (por nombre o local_id).
+	c["hideobject"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var o := _object(ctx, _arg(a, 0))
+		if o != null:
+			o.invisible = true
+			o.sync_visual()
+		return null
+	c["showobject"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var o := _object(ctx, _arg(a, 0))
+		if o != null:
+			o.invisible = false
+			o.sync_visual()
+		return null
+
+
+## Movimientos de andar de `from` a `to`: primero un eje y luego el otro (ActorWalkRoute, sin rodeos).
+static func walk_route(from: Vector2i, to: Vector2i, axis: int, speed: int) -> Array:
+	var prefix: String = WALK_PREFIX[clampi(speed, 0, WALK_PREFIX.size() - 1)]
+	var d := to - from
+	var hx := [prefix + ("right" if d.x > 0 else "left"), absi(d.x)]
+	var vy := [prefix + ("down" if d.y > 0 else "up"), absi(d.y)]
+	var out: Array = []
+	for p in ([hx, vy] if axis == 0 else [vy, hx]):
+		for i in int(p[1]):
+			out.append(p[0])
+	return out
+
+
+## Movimientos para llegar junto a `target` (la casilla de al lado por la que se llega antes) y
+## mirarle: por el eje más corto primero, para acabar de frente.
+static func approach_route(from: Vector2i, target: Vector2i, speed: int) -> Array:
+	var d := from - target
+	var side := Vector2i(signi(d.x), 0) if absi(d.x) >= absi(d.y) else Vector2i(0, signi(d.y))
+	if side == Vector2i.ZERO:
+		side = Vector2i(0, 1)
+	var dest := target + side
+	# El eje mayor al final: así el último paso va hacia el objetivo.
+	var axis := 1 if side.x != 0 else 0
+	var out := walk_route(from, dest, axis, speed)
+	out.append("face_player")
+	return out
+
+
+static func _turn(ctx: PksScriptContext, o: ObjectEvent, d: int) -> void:
+	if o == ctx.map.player:
+		ctx.map.player.object_event_turn(d)
+	else:
+		o.clear_held_movement_if_active()
+		o.set_held_movement(ObjectEvent.get_face_direction_movement_action(d))
+
+
+## ¿El OBJETO de un comando es la cámara (OBJ_EVENT_ID_CAMERA / LOCALID_CAMERA, 127)?
+static func _is_camera(id: String) -> bool:
+	var v: Variant = NovaScript.constant(id)
+	if v == null and (id.is_valid_int() or id.begins_with("0x")):
+		v = NovaScript.raw_value(id)
+	return v != null and int(v) == int(NovaScript.constant("OBJ_EVENT_ID_CAMERA", 127))
+
+
+static func _camera_move(ctx: PksScriptContext, target: Vector2, a: Array, frames_arg: int) -> void:
+	if ctx.map == null or ctx.immediate:
+		return
+	ctx.map.event_cam().move_to(target, NovaScript.value(_arg(a, frames_arg, "0")), NovaScript.value(_arg(a, frames_arg + 1, "0")))
+
+
+static func _wait_camera(ctx: PksScriptContext) -> Variant:
+	if ctx.map == null or ctx.immediate or ctx.map.event_camera == null:
+		return null
+	var cam := ctx.map.event_camera
+	return func() -> bool: return not cam.is_moving()
+
+
+## applymovement(OBJ_EVENT_ID_CAMERA, ...): los pasos de la cámara de pokeemerald (walk_*, delay_*).
+static func _camera_steps(ctx: PksScriptContext, steps: Array) -> void:
+	if ctx.map == null or ctx.immediate:
+		return
+	var cam := ctx.map.event_cam()
+	for s in steps:
+		var n := String(s)
+		if n.begins_with("delay_"):
+			cam.queue_step(Vector2.ZERO, int(n.trim_prefix("delay_")))
+			continue
+		for prefix in CAMERA_STEP_FRAMES:
+			if n.begins_with(prefix):
+				var dir := n.trim_prefix(prefix)
+				for d in DIR_NAMES:
+					if DIR_NAMES[d] == dir:
+						cam.queue_step(Vector2(ObjectEvent.dir_vector(d)) * RpgMap.TILE, CAMERA_STEP_FRAMES[prefix])
+				break
 
 
 # ---------------------------------------------------------------------------
