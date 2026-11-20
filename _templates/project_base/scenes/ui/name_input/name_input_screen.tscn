@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/name_input/name_input_screen.gd" id="1"]
+[ext_resource type="FontFile" path="res://fonts/power_clear.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://graphics/ui/name_input/background.png" id="3"]
+[ext_resource type="Texture2D" path="res://graphics/ui/name_input/keys_alpha.png" id="4"]
+[ext_resource type="Texture2D" path="res://graphics/ui/name_input/keys_alpha_lit.png" id="5"]
+[ext_resource type="Texture2D" path="res://graphics/ui/name_input/frame_alpha.png" id="6"]
+[ext_resource type="Texture2D" path="res://graphics/ui/name_input/frame_alpha_lit.png" id="7"]
+[ext_resource type="Texture2D" path="res://graphics/ui/name_input/frame_alpha_blank.png" id="8"]
+[ext_resource type="Texture2D" path="res://graphics/ui/name_input/frame_alpha_blank_lit.png" id="9"]
+[ext_resource type="Texture2D" path="res://graphics/ui/name_input/keys_qwerty.png" id="10"]
+[ext_resource type="Texture2D" path="res://graphics/ui/name_input/keys_qwerty_lit.png" id="11"]
+[ext_resource type="Texture2D" path="res://graphics/ui/name_input/keys_qwerty_blank.png" id="12"]
+[ext_resource type="Texture2D" path="res://graphics/ui/name_input/keys_qwerty_blank_lit.png" id="13"]
+[ext_resource type="Texture2D" path="res://graphics/ui/name_input/name_bar.png" id="14"]
+[ext_resource type="Texture2D" path="res://graphics/ui/name_input/cursor_left.png" id="15"]
+[ext_resource type="Texture2D" path="res://graphics/ui/name_input/cursor_right.png" id="16"]
+[ext_resource type="AudioStream" path="res://audio/sfx/ui/select.ogg" id="17"]
+[ext_resource type="AudioStream" path="res://audio/sfx/ui/decide.ogg" id="18"]
+[ext_resource type="AudioStream" path="res://audio/sfx/ui/name_input_delete.ogg" id="19"]
+[ext_resource type="AudioStream" path="res://audio/sfx/ui/name_input_switch.ogg" id="20"]
+[ext_resource type="AudioStream" path="res://audio/sfx/ui/name_input_accept.ogg" id="21"]
+[ext_resource type="AudioStream" path="res://audio/sfx/ui/beep.ogg" id="22"]
+
+[node name="NameInputScreen" type="CanvasLayer"]
+layer = 40
+script = ExtResource("1")
+font = ExtResource("2")
+background_texture = ExtResource("3")
+keys_alpha_texture = ExtResource("4")
+keys_alpha_lit_texture = ExtResource("5")
+frame_alpha_texture = ExtResource("6")
+frame_alpha_lit_texture = ExtResource("7")
+frame_alpha_blank_texture = ExtResource("8")
+frame_alpha_blank_lit_texture = ExtResource("9")
+keys_qwerty_texture = ExtResource("10")
+keys_qwerty_lit_texture = ExtResource("11")
+keys_qwerty_blank_texture = ExtResource("12")
+keys_qwerty_blank_lit_texture = ExtResource("13")
+name_bar_texture = ExtResource("14")
+cursor_left_texture = ExtResource("15")
+cursor_right_texture = ExtResource("16")
+sound_cursor = ExtResource("17")
+sound_type = ExtResource("18")
+sound_delete = ExtResource("19")
+sound_switch = ExtResource("20")
+sound_accept = ExtResource("21")
+sound_error = ExtResource("22")

@@ -102,7 +102,7 @@ La columna «pokebw2» dice de dónde sale cada sistema en B2W2.
 | **Lista del equipo en el mapa** (ordenar, usar objeto, ver datos) | ❌ | `pokelist.c`, `plist_*.c` (ov165) | El combate tiene su propia lista; el mapa no |
 | **Ficha de un Pokémon** (stats, movimientos, habilidad) | ❌ | `p_status.c`, `p_sta_*.c` (ov207) | |
 | Ficha de entrenador, medallas | ❌ | `trainer_card.c`, `badge_view.c` (ov186) | `PlayerData.badges` existe |
-| Escribir un nombre (jugador, mote) | ✅ | `name_input*.c` (ov280) | `NameInputScreen`; falta usarla para el mote al capturar |
+| Escribir un nombre (jugador, mote) | ✅ | `name_input*.c` (ov280) | `NameInputScreen` con los gráficos, teclados, táctil y sonidos de B2W2 (`docs/NAME_INPUT.md`); `open_pokemon` para el mote, falta llamarla al capturar |
 | Nueva partida: presentación, profesor, inicial | 🟡 | `new_game.c` (ov279), `intro*.c` (ov294) | `NewGameIntro`: el profesor se presenta, chico o chica con la pantalla de B2W2 (`GenderSelect`, cruceta o toque) y nombre. Falta elegir el inicial |
 | Mapa de la región / Vuelo | ❌ | `townmap*.c` (ov144), `event_fly.c` | |
 | Datos de la partida: dinero, tiempo, flags, vars, Dex | ✅ | `savedata` | `PlayerData` |
@@ -213,8 +213,8 @@ en pokebw2 (y en pokeemerald si allí es más simple).
     Con `checkpartymove` y objetos de mapa.
 
 ### Fase 3 · Principio y final
-14. 🟡 **Escribir un nombre** (ov280 `name_input.c`): `NameInputScreen` hecha y usada para el
-    jugador al empezar; falta engancharla al mote al capturar (con el punto 1).
+14. 🟡 **Escribir un nombre** (ov280 `name_input.c`): `NameInputScreen` (la de B2W2, `docs/NAME_INPUT.md`) usada para el
+    jugador al empezar; `NameInputScreen.open_pokemon` hace el mote, falta llamarla al capturar (con el punto 1).
 15. ✅ **Nueva partida** (ov279 `new_game.c`, ov294 `intro*.c`): hecha con `NewGameIntro`
     (`scenes/system/new_game_intro.tscn`):
     - presentación del profesor, con su texto en el inspector;

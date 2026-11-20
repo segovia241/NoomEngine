@@ -1,0 +1,319 @@
+extends Node
+## Pantalla de escribir nombres (NameInputScreen) en un proyecto nuevo. Ver tests/test_name_input.gd.
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+func _until(cond: Callable, max_frames := 300) -> bool:
+	for i in max_frames:
+		if cond.call():
+			return true
+		await get_tree().physics_frame
+	return cond.call()
+
+
+func _ready() -> void:
+	get_parent().remove_child.call_deferred(self)
+	get_tree().root.add_child.call_deferred(self)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	PlayerData.new_game()
+	_graphics()
+	await _buttons()
+	await _touch()
+	await _defaults_and_checks()
+	await _nickname()
+	print("PROBE " + ("OK" if fails.is_empty() else "FAIL %s" % [fails]))
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func _graphics() -> void:
+	print("  -- gráficos")
+	for f in ["background", "keys_alpha", "keys_alpha_lit", "frame_alpha", "frame_alpha_lit", "frame_alpha_blank",
+			"frame_alpha_blank_lit", "keys_qwerty", "keys_qwerty_lit", "keys_qwerty_blank", "keys_qwerty_blank_lit",
+			"name_bar", "cursor_left", "cursor_right", "icon_box"]:
+		var t := load("res://graphics/ui/name_input/%s.png" % f) as Texture2D
+		check(t != null, "se carga %s.png" % f)
+	var bg := load("res://graphics/ui/name_input/background.png") as Texture2D
+	check(bg != null and bg.get_size() == Vector2(320, 180), "el fondo es de 320×180")
+	var keys := load("res://graphics/ui/name_input/keys_alpha.png") as Texture2D
+	check(keys != null and keys.get_size() == Vector2(256, 192), "las teclas son de una pantalla de la DS")
+
+
+## Una pantalla nueva sin recordar el teclado de la anterior.
+func _open(length: int, default_text := "", setup := Callable()) -> NameInputScreen:
+	var s := NameInputScreen.create()
+	s.remember_page = false
+	s.max_length = length
+	s.default_name = default_text
+	if setup.is_valid():
+		setup.call(s)
+	add_child(s)
+	await frames(3)
+	return s
+
+
+func _results(s: NameInputScreen) -> Array:
+	var r: Array = []
+	s.finished.connect(func(n: String) -> void: r.append(n))
+	return r
+
+
+func _buttons() -> void:
+	print("  -- con botones")
+	var s := NameInputScreen.open_overlay(self, "¿Cómo te llamas?", 5, "Nova")
+	var res := _results(s)
+	await frames(3)
+	check(s.title == "¿Cómo te llamas?" and s.max_length == 5 and s.default_name == "Nova", "open_overlay pone la pregunta, la longitud y el nombre por defecto")
+	check(s.icon_mode == NameInputScreen.IconMode.PLAYER, "el icono es el del jugador")
+	check(s._icon_tex != null, "con su gráfico de mapa")
+	s.page = NameInputScreen.Page.UPPER
+	s.cursor = Vector2i.ZERO
+	s.press(RpgInput.A)
+	s.press(RpgInput.RIGHT)
+	s.press(RpgInput.A)
+	check(s.text == "AB", "A escribe la tecla del cursor (%s)" % s.text)
+	s.press(RpgInput.B)
+	check(s.text == "A", "B borra la última letra")
+	s.press(RpgInput.R)
+	check(s.text == "a", "R cambia la última letra a minúscula (%s)" % s.text)
+	s.press(RpgInput.R)
+	s.press(RpgInput.SELECT)
+	check(s.is_busy(), "Select empieza a cambiar de teclado (las teclas se deslizan)")
+	check(s.cursor == s.find_kind(NameInputScreen.Kind.TYPE_LOWER), "y el cursor va a la pestaña «abc»")
+	s.press(RpgInput.A)
+	check(s.text == "A", "mientras se desliza no se escribe")
+	await _until(func() -> bool: return not s.is_busy())
+	check(s.page == NameInputScreen.Page.LOWER, "teclado de minúsculas")
+	# De la pestaña 1 de abajo se sube/baja a la columna que recuerda (sDefaultKeyMemory[1] = 2).
+	s.press(RpgInput.DOWN)
+	check(s.cursor == Vector2i(2, 0), "de la pestaña se baja a su columna (%s)" % s.cursor)
+	s.press(RpgInput.A)
+	check(s.text == "Ac", "escribe en minúsculas (%s)" % s.text)
+	# Bajar desde la última fila de letras a la fila de abajo: columnas 6-9 -> BORRAR, 10-12 -> OK.
+	s.cursor = Vector2i(7, 4)
+	s.press(RpgInput.DOWN)
+	check(s.kind_at(s.cursor) == NameInputScreen.Kind.BACKSPACE, "de la columna 7 se baja a BORRAR")
+	s.press(RpgInput.UP)
+	check(s.cursor == Vector2i(7, 4), "y se vuelve a la columna 7")
+	s.press(RpgInput.START)
+	check(s.kind_at(s.cursor) == NameInputScreen.Kind.OK, "Start lleva el cursor a OK")
+	check(res.is_empty(), "Start no acepta solo")
+	# Al QWERTY y vuelta con Select.
+	s.press(RpgInput.SELECT)
+	await _until(func() -> bool: return not s.is_busy())
+	s.press(RpgInput.SELECT)
+	await _until(func() -> bool: return not s.is_busy())
+	check(s.page == NameInputScreen.Page.QWERTY, "Select llega al QWERTY")
+	check(s.kind_at(s.cursor) == NameInputScreen.Kind.TYPE_QWERTY, "con el cursor en su pestaña")
+	s.press(RpgInput.UP)
+	check(s.kind_at(s.cursor) == NameInputScreen.Kind.CHAR, "en el QWERTY se sube a las letras (%s)" % s.cursor)
+	s.cursor = Vector2i(0, 0)
+	s.press(RpgInput.A)
+	check(s.text == "Acq", "escribe en el QWERTY (%s)" % s.text)
+	s.press(RpgInput.SELECT)
+	await _until(func() -> bool: return not s.is_busy())
+	check(s.page == NameInputScreen.Page.UPPER, "Select vuelve a las mayúsculas")
+	s.press(RpgInput.START)
+	s.press(RpgInput.A)
+	check(await _until(func() -> bool: return res.size() == 1), "OK acepta (tras el fundido)")
+	check(res == ["Acq"], "devuelve lo escrito (%s)" % [res])
+	await frames(2)
+	check(not is_instance_valid(s), "la pantalla se cierra")
+
+
+func _touch() -> void:
+	print("  -- táctil y ratón")
+	var s: NameInputScreen = await _open(5, "Nova")
+	var res := _results(s)
+	await _tap_char(s, "N", true)
+	await _tap_char(s, "Ñ", false)
+	check(s.text == "NÑ", "tocar teclas escribe (toque y ratón: %s)" % s.text)
+	check(s.using_touch, "con el táctil no se ve el cursor")
+	await _tap_kind(s, NameInputScreen.Kind.BACKSPACE, false)
+	check(s.text == "N", "tocar BORRAR borra")
+	await _tap_kind(s, NameInputScreen.Kind.TYPE_LOWER, true)
+	check(s.is_busy(), "tocar la pestaña «abc» cambia de teclado")
+	await _until(func() -> bool: return not s.is_busy())
+	check(s.page == NameInputScreen.Page.LOWER, "teclado de minúsculas")
+	await _tap_char(s, "a", true)
+	check(s.text == "Na", "escribe en minúsculas (%s)" % s.text)
+	var before := s.cursor
+	s.press(RpgInput.RIGHT)
+	check(s.cursor == before and not s.using_touch, "tras tocar, el primer botón solo enseña el cursor")
+	await _tap_kind(s, NameInputScreen.Kind.TYPE_QWERTY, false)
+	await _until(func() -> bool: return not s.is_busy())
+	check(s.page == NameInputScreen.Page.QWERTY, "tocar la pestaña QWERTY")
+	await _tap_char(s, "ñ", true)
+	check(s.text == "Nañ", "escribe la ñ del QWERTY (%s)" % s.text)
+	await _tap_kind(s, NameInputScreen.Kind.SWITCH_PAGE, true)
+	check(s.qwerty_shift and s.find_char("Q").x >= 0, "Mayús cambia a las mayúsculas del QWERTY")
+	await _tap_kind(s, NameInputScreen.Kind.SPACE, false)
+	await _tap_char(s, "Q", true)
+	check(s.text == "Nañ Q", "Espacio y Q (%s)" % s.text)
+	check(s.kind_at(s.cursor) == NameInputScreen.Kind.OK, "lleno: el cursor salta a OK")
+	await _tap_char(s, "W", true)
+	check(s.text == "Nañ Q", "lleno no escribe más")
+	# Un toque fuera de las teclas no hace nada.
+	check(not s.touch(Vector2(300, 170)), "tocar fuera no hace nada")
+	await _tap_kind(s, NameInputScreen.Kind.OK, true)
+	check(await _until(func() -> bool: return res.size() == 1), "tocar OK acepta")
+	check(res == ["Nañ Q"], "devuelve lo tocado (%s)" % [res])
+
+
+## Toca (InputEventScreenTouch) o hace clic (InputEventMouseButton) en el centro de una tecla.
+func _tap(s: NameInputScreen, pos: Vector2i, screen_touch: bool) -> void:
+	var p := s.to_viewport(s.key_center(pos))
+	if screen_touch:
+		var ev := InputEventScreenTouch.new()
+		ev.position = p
+		ev.pressed = true
+		get_viewport().push_input(ev)
+		var up := InputEventScreenTouch.new()
+		up.position = p
+		get_viewport().push_input(up)
+	else:
+		var ev := InputEventMouseButton.new()
+		ev.position = p
+		ev.global_position = p
+		ev.button_index = MOUSE_BUTTON_LEFT
+		ev.pressed = true
+		get_viewport().push_input(ev)
+		var up := InputEventMouseButton.new()
+		up.position = p
+		up.global_position = p
+		up.button_index = MOUSE_BUTTON_LEFT
+		get_viewport().push_input(up)
+	await frames(2)
+
+
+func _tap_char(s: NameInputScreen, ch: String, screen_touch: bool) -> void:
+	var pos := s.find_char(ch)
+	if pos.x < 0:
+		check(false, "la tecla %s está en el teclado" % ch)
+		return
+	await _tap(s, pos, screen_touch)
+
+
+func _tap_kind(s: NameInputScreen, kind: int, screen_touch: bool) -> void:
+	await _tap(s, s.find_kind(kind), screen_touch)
+
+
+func _defaults_and_checks() -> void:
+	print("  -- vacío, filtro y números")
+	var s: NameInputScreen = await _open(5, "Nova")
+	var res := _results(s)
+	s.press(RpgInput.START)
+	s.press(RpgInput.A)
+	check(await _until(func() -> bool: return res.size() == 1), "vacío se acepta")
+	check(res == ["Nova"], "y devuelve el nombre por defecto (%s)" % [res])
+	# Sin nombre por defecto hay que escribir algo (NameInput_Text_PleaseEnterName).
+	s = await _open(5, "")
+	res = _results(s)
+	s.press(RpgInput.START)
+	s.press(RpgInput.A)
+	await frames(30)
+	check(res.is_empty() and s.message == s.message_empty, "sin nombre por defecto, vacío no se acepta y avisa")
+	s.press(RpgInput.B)
+	check(s.message == s.title, "el siguiente botón vuelve a la pregunta")
+	# Solo espacios cuenta como vacío (NameBox_HasVisibleChar).
+	s.cursor = Vector2i(10, 0)
+	s.press(RpgInput.A)
+	check(s.text == " ", "las teclas en blanco escriben un espacio")
+	s.press(RpgInput.START)
+	s.press(RpgInput.A)
+	await frames(30)
+	check(res.is_empty(), "un nombre de solo espacios no se acepta")
+	# Palabra del filtro (profane_words.txt: se compara el nombre entero en mayúsculas).
+	s.text = "Fuck"
+	s.press(RpgInput.START)
+	s.press(RpgInput.A)
+	await frames(30)
+	check(res.is_empty() and s.is_banned("fUcK"), "una palabra del filtro no se acepta")
+	s.text = "12345"
+	s.press(RpgInput.START)
+	s.press(RpgInput.A)
+	await frames(30)
+	check(res.is_empty() and s.message.contains("4"), "más de 4 números no se acepta y avisa (%s)" % s.message)
+	s.text = "Ana12"
+	s.press(RpgInput.START)
+	s.press(RpgInput.A)
+	check(await _until(func() -> bool: return res.size() == 1) and res == ["Ana12"], "con 4 números o menos sí")
+	# Configurable: otra longitud, sin filtro, con palabras propias y letras de otro teclado.
+	s = await _open(3, "", func(x: NameInputScreen) -> void:
+		x.profanity_filter = false
+		x.extra_banned_words = PackedStringArray(["bob"])
+		x.upper_rows = PackedStringArray(["ÆBO", "", "", "", ""]))
+	res = _results(s)
+	check(s.char_at(Vector2i(0, 0)) == "Æ" and s.char_at(Vector2i(5, 0)) == " ", "las filas del teclado salen del inspector")
+	s.cursor = Vector2i(1, 0)
+	s.press(RpgInput.A)
+	s.press(RpgInput.RIGHT)
+	s.press(RpgInput.A)
+	s.press(RpgInput.LEFT)
+	s.press(RpgInput.A)
+	check(s.text == "BOB" and s.kind_at(s.cursor) == NameInputScreen.Kind.OK, "escribe con las filas propias y, lleno, salta a OK (%s)" % s.text)
+	s.press(RpgInput.A)
+	await frames(30)
+	check(res.is_empty(), "extra_banned_words filtra")
+	check(not s.is_banned("fuck"), "sin profanity_filter no se mira la lista de B2W2")
+	s.text = "BOA"
+	s.press(RpgInput.A)
+	check(await _until(func() -> bool: return res.size() == 1) and res == ["BOA"], "y acepta lo demás")
+	# El teclado se recuerda entre una pantalla y otra (remember_page).
+	var a := NameInputScreen.create()
+	add_child(a)
+	await frames(3)
+	a.press(RpgInput.SELECT)
+	await _until(func() -> bool: return not a.is_busy())
+	a.press(RpgInput.START)
+	a.press(RpgInput.A)
+	a.text = "x"
+	a.press(RpgInput.A)
+	await _until(func() -> bool: return not is_instance_valid(a))
+	var b := NameInputScreen.create()
+	add_child(b)
+	await frames(3)
+	check(b.page == NameInputScreen.Page.LOWER, "se abre con el último teclado usado")
+	b.queue_free()
+
+
+func _nickname() -> void:
+	print("  -- mote")
+	var p := PartyPokemon.create("eevee", 5)
+	p.gender = "F"
+	var s := NameInputScreen.open_pokemon(self, p)
+	var res := _results(s)
+	await frames(3)
+	check(s.icon_mode == NameInputScreen.IconMode.POKEMON and s._icon_tex != null, "el mote enseña el icono del Pokémon")
+	check(s.title.contains(NameInputScreen.species_name("eevee")), "y pregunta por su especie (%s)" % s.title)
+	check(s.max_length == 10, "10 letras")
+	# Tocar el icono: salta y escribe el nombre de la especie (NameEntry_GetPresetName).
+	var ev := InputEventScreenTouch.new()
+	ev.position = s.to_viewport(s.icon_position)
+	ev.pressed = true
+	get_viewport().push_input(ev)
+	await frames(2)
+	check(s._bounce >= 0, "tocar el icono lo hace saltar")
+	await frames(14)
+	check(s.text == NameInputScreen.species_name("eevee"), "y escribe la especie (%s)" % s.text)
+	s.press(RpgInput.START)
+	s.press(RpgInput.A)
+	check(await _until(func() -> bool: return res.size() == 1) and res[0] == NameInputScreen.species_name("eevee"), "acepta el mote")
+	# Vacío = sin mote.
+	s = NameInputScreen.open_species(self, "eevee", "M")
+	res = _results(s)
+	await frames(3)
+	s.press(RpgInput.START)
+	s.press(RpgInput.A)
+	check(await _until(func() -> bool: return res.size() == 1) and res == [""], "el mote vacío devuelve \"\"")
