@@ -1,11 +1,15 @@
 class_name NewGameIntro
 extends Control
 ## Nueva partida (new_game.c / intro de B2W2, simplificada): tras NUEVA PARTIDA, el profesor se
-## presenta, se elige el aspecto (chico o chica) y el nombre (NameInputScreen), se confirma y se
-## entra al mapa de inicio. Escribe `PlayerData.current.player_name` y `.appearance`.
+## presenta, se elige el aspecto (chico o chica) con la pantalla de B2W2 (GenderSelect,
+## scenes/system/gender_select.tscn: cruceta + A o toque sobre el personaje), se confirma, se
+## escribe el nombre (NameInputScreen) y se entra al mapa de inicio. Escribe
+## `PlayerData.current.player_name` y `.appearance` (0 chico, 1 chica).
 ##
 ## Se cambia en el inspector de la escena (scenes/system/new_game_intro.tscn): el texto del
-## profesor (`intro_lines`), la escena a la que va (`next_scene`) y el nombre por defecto.
+## profesor (`intro_lines`), las preguntas, la escena de la elección (`gender_select_scene`: sus
+## gráficos, tiempos y sonidos se cambian en su propia escena), la escena a la que va
+## (`next_scene`) y el nombre por defecto. Los textos son propios de la plantilla.
 ## `start()` es la secuencia entera (la usan las pruebas, que no pasan por A de verdad).
 
 signal finished
@@ -17,16 +21,24 @@ signal finished
 	"Tú también empiezas hoy tu aventura. Antes de nada, cuéntame un poco sobre ti.",
 ]
 @export var gender_question := "¿Eres chico o chica?"
+## Pregunta de confirmación tras elegir (IntroCmd_YesNo de B2W2): [chico, chica]. «No» vuelve a
+## la elección.
+@export var gender_confirm_questions: PackedStringArray = [
+	"Entonces, eres un chico, ¿verdad?",
+	"Entonces, eres una chica, ¿verdad?",
+]
+## Si es false, no pregunta si es correcto tras elegir.
+@export var confirm_gender := true
+## La pantalla de la elección (GenderSelect). Vacía = pregunta con una lista «Chico / Chica».
+@export var gender_select_scene: PackedScene = preload("res://scenes/system/gender_select.tscn")
 @export var name_question := "¿Cómo te llamas?"
 @export var closing_lines: PackedStringArray = [
 	"¡Muy bien, %s! Tu aventura empieza ahora.",
 ]
 @export var default_name := "Jugador"
 @export_file("*.tscn") var next_scene := "res://scenes/maps/map_test.tscn"
-## Texturas del profesor y de cada aspecto (el primer fotograma de la hoja de personaje).
+## Textura del profesor (el primer fotograma de la hoja de personaje).
 @export var professor_texture: Texture2D = preload("res://graphics/characters/pokedestiny/test_player_ow_b.png")
-@export var boy_texture: Texture2D = preload("res://graphics/characters/pokedestiny/test_player_ow.png")
-@export var girl_texture: Texture2D = preload("res://graphics/characters/pokedestiny/test_player_ow_b.png")
 ## Si es false no cambia de escena al acabar (pruebas).
 @export var change_scene := true
 
@@ -35,8 +47,11 @@ var _panel: PanelContainer
 var _label: Label
 var _choice: PksChoiceBox
 var _fade: ColorRect
+## La elección de chico o chica (null hasta que se usa).
+var gender_select: GenderSelect
 var _prev := 0
 var _a_pressed := false
+var _touched := false
 
 
 func _ready() -> void:
@@ -94,15 +109,17 @@ func start() -> void:
 	await _fade_to(0.0)
 	for line in intro_lines:
 		await say(line)
-	var appearance := await ask(gender_question, PackedStringArray(["Chico", "Chica"]))
+	var appearance := await choose_appearance()
 	PlayerData.current.appearance = appearance
-	_show_portrait(girl_texture if appearance == 1 else boy_texture)
 	while true:
 		var typed := await _ask_name()
 		PlayerData.current.player_name = typed
 		var ok := await ask("¿Así que te llamas %s?" % typed, PackedStringArray(["Sí", "No"]))
 		if ok == 0:
 			break
+	if gender_select != null:
+		await gender_select.close()
+	_show_portrait(professor_texture)
 	for line in closing_lines:
 		await say(line % PlayerData.current.player_name if "%s" in line else line)
 	await _fade_to(1.0)
@@ -137,6 +154,32 @@ func ask(text: String, options: PackedStringArray) -> int:
 	return r
 
 
+## Chico o chica (sScriptGender de intro_script.c): el profesor se va, se abre la elección, se
+## elige y se confirma; con «No» se vuelve a los dos y se elige otra vez. Devuelve 0 o 1.
+func choose_appearance() -> int:
+	if gender_select_scene == null:
+		return await ask(gender_question, PackedStringArray(["Chico", "Chica"]))
+	_show_portrait(null)
+	if gender_select == null:
+		gender_select = gender_select_scene.instantiate() as GenderSelect
+		add_child(gender_select)
+		move_child(gender_select, _panel.get_index())   # debajo de la caja de texto
+	_panel.visible = false
+	await gender_select.open()
+	while true:
+		_label.text = gender_question
+		_panel.visible = true
+		var appearance := await gender_select.choose()
+		if not confirm_gender:
+			return appearance
+		var q := gender_confirm_questions[appearance] if appearance < gender_confirm_questions.size() else ""
+		var ok := await ask(q, PackedStringArray(["Sí", "No"]))
+		if ok == 0:
+			return appearance
+		await gender_select.go_back()
+	return 0
+
+
 func _ask_name() -> String:
 	_panel.visible = false
 	var s := NameInputScreen.open_overlay(self, name_question, 10, default_name)
@@ -145,15 +188,24 @@ func _ask_name() -> String:
 	return typed
 
 
+## Espera a A, B o un toque (IntroMsg_UpdatePrint de B2W2 también pasa el texto tocando).
 func _wait_a() -> void:
 	_prev = RpgInput.read_held()
+	_touched = false
 	while true:
 		await get_tree().physics_frame
 		var held := RpgInput.read_held()
 		var keys := held & ~_prev
 		_prev = held
-		if keys & (RpgInput.A | RpgInput.B):
+		if keys & (RpgInput.A | RpgInput.B) or _touched:
+			_touched = false
 			return
+
+
+func _input(event: InputEvent) -> void:
+	var mb := event as InputEventMouseButton
+	if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and _choice == null:
+		_touched = true
 
 
 func _show_portrait(tex: Texture2D) -> void:

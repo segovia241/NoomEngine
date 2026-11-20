@@ -103,7 +103,7 @@ La columna «pokebw2» dice de dónde sale cada sistema en B2W2.
 | **Ficha de un Pokémon** (stats, movimientos, habilidad) | ❌ | `p_status.c`, `p_sta_*.c` (ov207) | |
 | Ficha de entrenador, medallas | ❌ | `trainer_card.c`, `badge_view.c` (ov186) | `PlayerData.badges` existe |
 | Escribir un nombre (jugador, mote) | ✅ | `name_input*.c` (ov280) | `NameInputScreen`; falta usarla para el mote al capturar |
-| Nueva partida: presentación, profesor, inicial | 🟡 | `new_game.c` (ov279), `intro*.c` (ov294) | `NewGameIntro`: el profesor se presenta, chico o chica y nombre. Falta elegir el inicial |
+| Nueva partida: presentación, profesor, inicial | 🟡 | `new_game.c` (ov279), `intro*.c` (ov294) | `NewGameIntro`: el profesor se presenta, chico o chica con la pantalla de B2W2 (`GenderSelect`, cruceta o toque) y nombre. Falta elegir el inicial |
 | Mapa de la región / Vuelo | ❌ | `townmap*.c` (ov144), `event_fly.c` | |
 | Datos de la partida: dinero, tiempo, flags, vars, Dex | ✅ | `savedata` | `PlayerData` |
 
@@ -218,7 +218,10 @@ en pokebw2 (y en pokeemerald si allí es más simple).
 15. ✅ **Nueva partida** (ov279 `new_game.c`, ov294 `intro*.c`): hecha con `NewGameIntro`
     (`scenes/system/new_game_intro.tscn`):
     - presentación del profesor, con su texto en el inspector;
-    - aspecto (`PlayerData.appearance`: chico o chica) y nombre;
+    - aspecto (`PlayerData.appearance`: chico o chica) con la pantalla de B2W2 (`GenderSelect`,
+      `scenes/system/gender_select.tscn`: los dos personajes y sus bandas, cruceta + A o toque,
+      «¿seguro?» y vuelta atrás; gráficos de `tools/rpg/build_gender_select.py`,
+      `docs/guia_claude/07_eleccion_genero.md`) y nombre;
     - NUEVA PARTIDA va a la presentación y esta al mapa de inicio.
     - Falta el inicial (punto 16).
 16. **Elegir el inicial** (`psel.c`, ov316): pantalla de tres Balls o un script con `multichoice` y
