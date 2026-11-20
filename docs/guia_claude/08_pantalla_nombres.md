@@ -40,7 +40,7 @@ es 1D de 128K, así que el carácter N empieza en el tile 4N de la hoja (que es 
 | `keys_qwerty.png`, `_lit`, `_blank`, `_blank_lit` | `10.nscr` |
 | `name_bar.png` | celdas 0-3 (secuencias `name_bar`/`name_bar2`: la casilla actual late 3,2,1,0,1,2) |
 | `cursor_left.png`, `cursor_right.png` | celdas 5-7 y 8-10 (`cur_l`/`cur_r`), en lienzos de 32×32 con el origen en el centro |
-| `icon_box.png` | celda 4 (`boxicon`), por si se quiere nombrar cajas |
+| `icon_box.png` | celda 4 (`boxicon`): el icono del modo caja (`box_icon_texture`) |
 
 Quitar los textos de los botones (`erase_labels`): dentro de cada botón (rectángulos de
 `AlphaLayout_GetRect` / `QwertyLayout_GetRect`), los índices de color 1, 4 y 8 (letra, sombreado y
@@ -73,6 +73,25 @@ rejilla los suyos, que son iguales en cada fila. Si cambias `OX`/`OY` del script
 - Animaciones: `Keyboard_UpdateSlide` (7 fotogramas de salida y 7 de entrada, 48 px), parpadeo y
   destello (`sKeyBlinkStep` = 0x51E y 0x1999 por fotograma), salto del icono (`NameEntryIcon_Bounce`,
   12 px, 8 fotogramas), rayas y esquinas con las duraciones de `06.nanr`.
+
+- Modos (`NameEntryParam.mode`, `NameEntry_GetIconType`, `NameEntry_GetPresetName`,
+  `NameEntry_IsNameAcceptable`): `Mode` PLAYER, POKEMON, BOX, RIVAL y CUSTOM. Longitudes de quien
+  la abre: jugador 7 (`ov162/game_start.c`), rival 7 y mote 10 (`ov036/event_name_entry.c`), caja
+  8 (`ov255/box2_main.c`). Jugador y rival no aceptan vacío; el resto vacío = se cancela (el mote
+  queda sin mote, la caja como estaba). Tocar el icono: la especie en el mote, el nombre de partida
+  en caja y rival, nada en el jugador. El teclado recordado va por modo (`slot` de B2W2).
+
+Longitud y sin límite (no está en B2W2, que siempre tiene `maxLength` y un máximo de 10 casillas):
+`max_length` <= 0 = sin límite. Todo lo que dependía de la longitud pasa por `_has_room()` y
+`_clip()` (escribir, lleno → OK, icono, texto inicial) y `uses_field()` (casillas o recuadro). El
+recuadro (`_draw_field`) es un `Control` hijo del tablero con `clip_contents`, para que el texto
+largo no se salga; el fundido pasó a otro `ColorRect` (`_fade_rect`) por encima de él (antes se
+pintaba en el `_draw` del tablero y el recuadro quedaría encima). Las propiedades que se ven tienen
+`set` que marca `_dirty`; `refresh()` vuelve a aplicar fuente, icono, recorte y recuadro.
+
+Usos en el PC (`StorageScreen`): A en la cabecera → `rename_box()` (estado `NAMING` mientras está
+abierta) y la acción `STORAGE_NICKNAME` («Mote») → `rename_pokemon()`. No hay menú del equipo
+aparte en la plantilla.
 
 Cambios a propósito:
 - Vacío: B2W2 no deja aceptar un nombre de jugador vacío; aquí se devuelve `default_name` (la API

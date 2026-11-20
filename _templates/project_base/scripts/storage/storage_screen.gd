@@ -10,9 +10,12 @@ extends Control
 ##   GRID     moverse por la caja, el equipo y la cabecera (←/→ en la cabecera o L/R: otra caja).
 ##            A sobre un Pokémon abre ACTION; con uno en la mano, A lo deja (o lo cambia por el que
 ##            haya) y B lo devuelve. Select coge el de la casilla directamente. B sale.
-##   ACTION   elegir qué hacer con el Pokémon: Mover, Datos, Quitar objeto, Liberar, Cancelar
-##            (`actions_for` cambia la lista; `on_action` añade las tuyas).
+##            A en la cabecera: ponerle nombre a la caja (NameInputScreen.open_box, como B2W2).
+##   ACTION   elegir qué hacer con el Pokémon: Mover, Datos, Mote, Quitar objeto, Liberar, Cancelar
+##            (`actions_for` cambia la lista; `on_action` añade las tuyas). Mote abre
+##            NameInputScreen.open_pokemon (vacío = sin mote).
 ##   CONFIRM  Sí / No (liberar).
+##   NAMING   la pantalla de nombres está abierta encima (no se hace nada hasta que se cierra).
 ## No se puede dejar el equipo sin un Pokémon capaz de combatir.
 ##
 ##   var pc := StorageScreen.open_overlay(self)
@@ -33,8 +36,11 @@ signal pokemon_moved(pokemon: PartyPokemon, from: Dictionary, to: Dictionary)
 signal pokemon_released(pokemon: PartyPokemon)
 signal summary_requested(pokemon: PartyPokemon)
 signal item_taken(pokemon: PartyPokemon, item: StringName)
+## Se ha cambiado el nombre de una caja ("" = el de por defecto, «Caja N») o el mote de un Pokémon.
+signal box_renamed(index: int, name: String)
+signal pokemon_renamed(pokemon: PartyPokemon, nickname: String)
 
-enum State { GRID, ACTION, CONFIRM, CLOSED }
+enum State { GRID, ACTION, CONFIRM, CLOSED, NAMING }
 
 const DEFAULT_SCENE := "res://scenes/storage/storage_screen.tscn"
 const REPEAT_DELAY := 18
@@ -51,7 +57,7 @@ var can_release: Callable
 ## Qué hacer con «Datos»: func(pkmn) -> void (si no, solo emite summary_requested).
 var summary_handler: Callable
 
-const DEFAULT_ACTIONS := ["STORAGE_MOVE", "STORAGE_SUMMARY", "STORAGE_TAKE_ITEM", "STORAGE_RELEASE", "STORAGE_CANCEL"]
+const DEFAULT_ACTIONS := ["STORAGE_MOVE", "STORAGE_SUMMARY", "STORAGE_NICKNAME", "STORAGE_TAKE_ITEM", "STORAGE_RELEASE", "STORAGE_CANCEL"]
 
 @export_group("Distribución")
 ## Columnas de la caja (B2W2: 6).
@@ -60,6 +66,11 @@ const DEFAULT_ACTIONS := ["STORAGE_MOVE", "STORAGE_SUMMARY", "STORAGE_TAKE_ITEM"
 @export var show_party := true
 ## Columnas del equipo.
 @export var party_columns := 2
+@export_group("Nombres")
+## A en la cabecera abre la pantalla de nombres para la caja (B2W2: «Nombre» en el menú de la caja).
+@export var allow_box_rename := true
+## La opción «Mote» del menú de acciones (no sale con los huevos).
+@export var allow_nickname := true
 @export_group("Sonidos")
 @export var sound_cursor: AudioStream
 @export var sound_select: AudioStream
@@ -334,6 +345,9 @@ func change_box(step: int) -> void:
 
 func _on_accept() -> void:
 	if area == "header":
+		if allow_box_rename and held.is_empty():
+			_play(sound_select)
+			rename_box()
 		return
 	var where := _cursor_where()
 	if not held.is_empty():
@@ -344,6 +358,8 @@ func _on_accept() -> void:
 		return
 	_play(sound_select)
 	var actions: Array = actions_for.call(p, where) if actions_for.is_valid() else DEFAULT_ACTIONS
+	if not allow_nickname or p.is_egg():
+		actions = actions.filter(func(a) -> bool: return a != "STORAGE_NICKNAME")
 	action_menu.open(actions, "STORAGE_WHAT", [p.display_name()])
 	_place_menu.call_deferred()
 	_set_state(State.ACTION)
@@ -404,6 +420,9 @@ func _on_action_menu_chosen(action: String) -> void:
 			if summary_handler.is_valid():
 				summary_handler.call(p)
 			_back_to_grid()
+		"STORAGE_NICKNAME":
+			_back_to_grid()
+			rename_pokemon(where)
 		"STORAGE_TAKE_ITEM":
 			_back_to_grid()
 			take_item(where)
@@ -520,6 +539,46 @@ func _do_release() -> void:
 		pokemon_released.emit(p)
 	else:
 		_set_state(State.GRID)
+
+
+## Ponerle nombre a una caja (la actual si `box` < 0) con la pantalla de nombres de B2W2
+## (NameInputScreen.open_box: icono de caja, 8 letras, empieza con su nombre; vacío = se queda como
+## estaba). Devuelve la pantalla (o null si no hay).
+func rename_box(box: int = -1) -> NameInputScreen:
+	if box < 0:
+		box = storage.current_box
+	var s := NameInputScreen.open_box(self, storage, box)
+	_wait_naming(s, func(_n: String) -> void:
+		var n := storage.box_name(box)
+		box_view.show_box(storage, storage.current_box)
+		box_renamed.emit(box, n))
+	return s
+
+
+## Cambiar el mote del Pokémon de `where` (el del cursor si está vacío) con la pantalla de nombres
+## (NameInputScreen.open_pokemon: su icono y su especie; vacío = sin mote).
+func rename_pokemon(where: Dictionary = {}) -> NameInputScreen:
+	if where.is_empty():
+		where = _cursor_where()
+	var p := pokemon_at(where)
+	if p == null or p.is_egg():
+		return null
+	var s := NameInputScreen.open_pokemon(self, p)
+	_wait_naming(s, func(n: String) -> void:
+		p.nickname = n
+		_refresh_all()
+		pokemon_renamed.emit(p, n))
+	return s
+
+
+func _wait_naming(s: NameInputScreen, done: Callable) -> void:
+	_set_state(State.NAMING)
+	s.finished.connect(func(n: String) -> void:
+		done.call(n)
+		if state == State.NAMING:
+			_prev = RpgInput.read_held()
+			_set_state(State.GRID)
+			_update_cursor())
 
 
 ## Quita el objeto del Pokémon y lo guarda en la mochila.

@@ -33,6 +33,11 @@ func _ready() -> void:
 	await _touch()
 	await _defaults_and_checks()
 	await _nickname()
+	await _limits()
+	await _unlimited()
+	await _modes()
+	await _live_properties()
+	await _integrated()
 	print("PROBE " + ("OK" if fails.is_empty() else "FAIL %s" % [fails]))
 	get_tree().quit(0 if fails.is_empty() else 1)
 
@@ -317,3 +322,243 @@ func _nickname() -> void:
 	s.press(RpgInput.START)
 	s.press(RpgInput.A)
 	check(await _until(func() -> bool: return res.size() == 1) and res == [""], "el mote vacío devuelve \"\"")
+
+
+func _accept(s: NameInputScreen) -> Array:
+	var res := _results(s)
+	s.press(RpgInput.START)
+	s.press(RpgInput.A)
+	await _until(func() -> bool: return res.size() == 1)
+	return res
+
+
+func _limits() -> void:
+	print("  -- límite fijo")
+	var s: NameInputScreen = await _open(3)
+	s.cursor = Vector2i.ZERO
+	for i in 5:
+		s.press(RpgInput.A)
+	check(s.text == "AAA", "con max_length 3 no deja escribir más (%s)" % s.text)
+	check(s.kind_at(s.cursor) == NameInputScreen.Kind.OK, "lleno: el cursor salta a OK")
+	check(not s.uses_field() and s.visible_text() == "AAA", "3 letras: casillas de B2W2")
+	check(s._clip("ABCDEFG") == "ABC", "lo que se escribe solo (icono, texto inicial) se recorta")
+	s.queue_free()
+	# Más letras de las que caben en casillas: recuadro, pero con límite.
+	s = await _open(20)
+	check(s.uses_field() and s._field.visible, "20 letras (más que max_boxes): recuadro")
+	s.cursor = Vector2i.ZERO
+	for i in 25:
+		s.press(RpgInput.A)
+	check(s.text.length() == 20 and s.kind_at(s.cursor) == NameInputScreen.Kind.OK, "y para en 20 con el cursor en OK")
+	check(s.length_counter() == "20/20", "contador 20/20")
+	s.name_display = NameInputScreen.NameDisplay.BOXES
+	check(not s.uses_field(), "name_display BOXES fuerza las casillas")
+	s.queue_free()
+
+
+func _field_ok(s: NameInputScreen, label: String) -> void:
+	var f := s.name_field_rect
+	var tr_ := s.field_text_rect()
+	var vis := s.visible_text()
+	check(s.uses_field() and s._field.visible and s._field.clip_contents, label + ": recuadro que recorta")
+	check(Rect2(Vector2.ZERO, NameInputScreen.SCREEN_SIZE).encloses(f), label + ": el recuadro cabe en la pantalla")
+	check(s.field_scroll() > 0.0 and tr_.position.x < f.position.x, label + ": el texto se desplaza (%.0f px)" % s.field_scroll())
+	check(tr_.end.x + s.box_spacing <= f.end.x + 0.5, label + ": el final del texto y la raya caen dentro (%.0f <= %.0f)" % [tr_.end.x + s.box_spacing, f.end.x])
+	check(s.text.ends_with(vis) and vis.length() > 0 and vis.length() < s.text.length(), label + ": se ve el final (%s)" % vis)
+	check(s.text_width(vis) <= f.size.x, label + ": lo visible no se sale del recuadro (%.0f <= %.0f)" % [s.text_width(vis), f.size.x])
+
+
+func _unlimited() -> void:
+	print("  -- sin límite")
+	var s: NameInputScreen = await _open(NameInputScreen.UNLIMITED)
+	check(s.is_unlimited() and s.uses_field(), "max_length 0: sin límite, con el recuadro")
+	for i in 40:
+		s.cursor = Vector2i(i % 10, 0)
+		s.press(RpgInput.A)
+	check(s.text.length() == 40, "40 letras con botones (%d)" % s.text.length())
+	check(s.kind_at(s.cursor) == NameInputScreen.Kind.CHAR, "sin límite el cursor no salta a OK")
+	check(s.length_counter() == "40", "contador sin máximo (%s)" % s.length_counter())
+	await frames(2)
+	_field_ok(s, "botones")
+	var res := await _accept(s)
+	check(res.size() == 1 and res[0].length() == 40, "acepta las 40 letras")
+	# Con toques, y -1 también es sin límite.
+	s = await _open(-1)
+	for i in 40:
+		await _tap_char(s, "ABCDEFGHIJ"[i % 10], i % 2 == 0)
+	check(s.text.length() == 40 and s.using_touch, "40 letras con toques (%d)" % s.text.length())
+	_field_ok(s, "toques")
+	s.press(RpgInput.B)
+	s.press(RpgInput.B)
+	check(s.text.length() == 39, "borrar con el recuadro (%d)" % s.text.length())
+	s.text = "Ana"
+	await frames(1)
+	check(s.field_scroll() == 0.0 and s.visible_text() == "Ana", "un nombre corto no se desplaza")
+	s.queue_free()
+
+
+func _modes() -> void:
+	print("  -- modos")
+	NameInputScreen.forget_pages()
+	# Jugador
+	var s := NameInputScreen.open_player(self, "Nova")
+	await frames(3)
+	check(s.mode == NameInputScreen.Mode.PLAYER and s.icon_mode == NameInputScreen.IconMode.PLAYER and s._icon_tex != null, "jugador: su icono")
+	check(s.max_length == s.player_length and s.max_length == 7 and s.title == s.player_prompt, "jugador: 7 letras y su pregunta")
+	var res := await _accept(s)
+	check(res == ["Nova"], "jugador: vacío devuelve el nombre por defecto (%s)" % [res])
+	s = NameInputScreen.open_player(self, "", {"length": 12, "prompt": "¿Nombre?"})
+	await frames(3)
+	check(s.max_length == 12 and s.title == "¿Nombre?" and not s.allow_empty, "jugador con options")
+	s.queue_free()
+	# Mote
+	var p := PartyPokemon.create("eevee", 5)
+	p.gender = "M"
+	p.nickname = "Vee"
+	s = NameInputScreen.open_pokemon(self, p)
+	await frames(3)
+	check(s.mode == NameInputScreen.Mode.POKEMON and s._icon_tex != null and s.max_length == 10, "mote: icono y 10 letras")
+	check(s.text == "Vee" and s.title.contains(NameInputScreen.species_name("eevee")), "mote: empieza con el mote y pregunta por la especie")
+	for i in 3:
+		s.press(RpgInput.B)
+	res = await _accept(s)
+	check(res == [""], "mote: vacío = sin mote (%s)" % [res])
+	s = NameInputScreen.open_pokemon(self, p, 0)
+	await frames(3)
+	check(s.is_unlimited(), "mote con length 0: sin límite")
+	s.queue_free()
+	# Caja
+	var st := PCStorage.new()
+	s = NameInputScreen.open_box(self, st, 2)
+	await frames(3)
+	check(s.mode == NameInputScreen.Mode.BOX and s.icon_mode == NameInputScreen.IconMode.BOX, "caja: modo e icono de caja")
+	check(s._icon_tex != null and s._icon_tex == s.box_icon_texture, "caja: con icon_box.png")
+	check(s.max_length == 8 and s.title == s.box_prompt, "caja: 8 letras y su pregunta")
+	check(s.text == "Caja 3" and s.default_name == "Caja 3", "caja: empieza con su nombre por defecto (%s)" % s.text)
+	res = await _accept(s)
+	check(res == ["Caja 3"] and st.box_name(2) == "", "caja: sin cambiarlo sigue con el nombre por defecto (se guarda vacío)")
+	s = NameInputScreen.open_box(self, st, 2)
+	await frames(3)
+	s.text = "Agua"
+	res = await _accept(s)
+	check(st.box_name(2) == "Agua", "caja: open_box con storage la renombra")
+	s = NameInputScreen.open_box(self, st, 2)
+	await frames(3)
+	check(s.text == "Agua", "caja: empieza con el nombre que tiene")
+	for i in 4:
+		s.press(RpgInput.B)
+	res = await _accept(s)
+	check(res == ["Agua"] and st.box_name(2) == "Agua", "caja: vacía se queda como estaba")
+	# Rival
+	s = NameInputScreen.open_rival(self, "Matís")
+	await frames(3)
+	check(s.mode == NameInputScreen.Mode.RIVAL and s.max_length == 7 and s.title == s.rival_prompt, "rival: 7 letras y su pregunta")
+	res = await _accept(s)
+	check(res == ["Matís"], "rival: nombre por defecto")
+	# Personalizado
+	var tex := load("res://graphics/ui/name_input/icon_box.png") as Texture2D
+	s = NameInputScreen.open_custom(self, {"prompt": "¿Contraseña?", "length": 0, "icon": tex, "text": "abc",
+		"profanity_filter": false, "max_digits": 0})
+	await frames(3)
+	check(s.mode == NameInputScreen.Mode.CUSTOM and s.title == "¿Contraseña?" and s.is_unlimited(), "personalizado: pregunta y sin límite")
+	check(s.icon_mode == NameInputScreen.IconMode.CUSTOM and s._icon_tex == tex and s.text == "abc", "personalizado: icono y texto inicial")
+	s.text = "123456789"
+	res = await _accept(s)
+	check(res == ["123456789"], "personalizado: max_digits 0 deja los números")
+	s = NameInputScreen.open_custom(self)
+	await frames(3)
+	check(s.icon_mode == NameInputScreen.IconMode.NONE and s._icon_tex == null, "personalizado sin icono")
+	s.queue_free()
+
+
+func _live_properties() -> void:
+	print("  -- propiedades desde código")
+	var s: NameInputScreen = await _open(10)
+	s.text = "ABCDEF"
+	s.max_length = 4
+	check(s.text == "ABCD", "bajar max_length recorta lo escrito")
+	s.title = "Otra pregunta"
+	check(s.message == "Otra pregunta", "cambiar la pregunta se ve")
+	s.background_color = Color.RED
+	check(s._bg.color == Color.RED, "el color de fondo se aplica")
+	s.icon_mode = NameInputScreen.IconMode.BOX
+	s.max_length = 0
+	s.name_field_rect = Rect2(100, 8, 150, 24)
+	await frames(2)
+	check(s._icon_tex == s.box_icon_texture, "cambiar el icono se aplica")
+	check(s._field.visible and s._field.position == Vector2(100, 8) and s._field.size.x == 150, "sin límite y otro recuadro se aplican")
+	var w := s.text_width("ABCD")
+	s.font_size = 24
+	check(s.text_width("ABCD") > w, "font_size se aplica")
+	s.upper_rows = PackedStringArray(["XYZ", "", "", "", ""])
+	check(s.char_at(Vector2i(0, 0)) == "X", "las filas del teclado se aplican")
+	s.configure({"length": 6, "prompt": "Con configure"})
+	check(s.max_length == 6 and s.message == "Con configure" and not s.uses_field(), "configure() con la pantalla abierta")
+	s.queue_free()
+
+
+func _integrated() -> void:
+	print("  -- en el PC: nombre de caja y mote")
+	var pd := PlayerData.new_game()
+	pd.party.clear()
+	pd.add_to_party(PartyPokemon.create("pikachu", 10))
+	pd.add_to_party(PartyPokemon.create("eevee", 10))
+	pd.storage = PCStorage.new()
+	pd.storage.set_at(0, 0, PartyPokemon.create("eevee", 10))
+	var pc: StorageScreen = load("res://scenes/storage/storage_screen.tscn").instantiate()
+	add_child(pc)
+	await frames(1)
+	pc.open(pd)
+	await frames(1)
+	var log := []
+	pc.box_renamed.connect(func(i, n): log.append("box:%d:%s" % [i, n]))
+	pc.pokemon_renamed.connect(func(p, n): log.append("mote:" + n))
+	pc.area = "header"
+	pc._update_cursor()
+	pc._grid_input(RpgInput.A)
+	var ns := _name_screen(pc)
+	check(pc.state == StorageScreen.State.NAMING and ns != null, "A en la cabecera abre la pantalla de nombres")
+	if ns != null:
+		await frames(3)
+		check(ns.mode == NameInputScreen.Mode.BOX and ns.text == "Caja 1" and ns._icon_tex != null, "con el modo caja y su nombre (%s)" % ns.text)
+		await frames(2)
+		check(pc.state == StorageScreen.State.NAMING and pc.visible, "el PC espera mientras se escribe")
+		ns.text = "Fuego"
+		await _accept(ns)
+		await frames(1)
+		check(pd.storage.box_name(0) == "Fuego" and (pc.box_view.get_node("%BoxName") as Label).text == "Fuego", "la caja se llama Fuego")
+		check(pc.state == StorageScreen.State.GRID and log.has("box:0:Fuego"), "vuelve a la cuadrícula y avisa (box_renamed)")
+	# Mote desde el equipo del PC.
+	pc.area = "party"
+	pc.index = 1
+	pc._update_cursor()
+	pc._grid_input(RpgInput.A)
+	check(pc.action_menu.keys.has("STORAGE_NICKNAME") and tr("STORAGE_NICKNAME") == "Mote", "el menú tiene «Mote»")
+	pc.action_menu.cursor = pc.action_menu.keys.find("STORAGE_NICKNAME")
+	pc._menu_input(RpgInput.A)
+	ns = _name_screen(pc)
+	check(pc.state == StorageScreen.State.NAMING and ns != null, "Mote abre la pantalla de nombres")
+	if ns != null:
+		await frames(3)
+		check(ns.mode == NameInputScreen.Mode.POKEMON and ns.species.to_lower() == "eevee" and ns._icon_tex != null, "con el icono y la especie del Pokémon")
+		ns.text = "Chispa"
+		await _accept(ns)
+		await frames(1)
+		check(pd.party[1].nickname == "Chispa" and pd.party[1].display_name() == "Chispa" and log.has("mote:Chispa"), "el Pokémon del equipo se llama Chispa")
+		check(pc.state == StorageScreen.State.GRID, "vuelve a la cuadrícula")
+	ns = pc.rename_pokemon({"area": "party", "index": 1})
+	await frames(3)
+	check(ns.text == "Chispa", "empieza con el mote que tiene")
+	for i in 6:
+		ns.press(RpgInput.B)
+	await _accept(ns)
+	await frames(1)
+	check(pd.party[1].nickname == "", "vacío le quita el mote")
+	pc.queue_free()
+
+
+func _name_screen(n: Node) -> NameInputScreen:
+	for c in n.get_children():
+		if c is NameInputScreen and not c.is_queued_for_deletion():
+			return c
+	return null
