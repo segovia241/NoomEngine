@@ -1,0 +1,314 @@
+extends Node
+## Presentación de nueva partida (NewGameIntro, secuencia de pasos) en un proyecto nuevo: la
+## secuencia por defecto con botones y con toques, el orden y los tiempos de la música, los sonidos
+## y los efectos, quitar / reordenar / sustituir pasos (y guardarlo en una escena, como el
+## inspector), y que al final escribe nombre y aspecto y va a la escena siguiente.
+## Ver tests/test_new_game_intro.gd. Con un argumento (carpeta) hace capturas.
+var fails := []
+var capture := ""
+var _shots := {}
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+func tap(action: String) -> void:
+	Input.action_press(action)
+	await frames(3)
+	Input.action_release(action)
+	await frames(3)
+
+func click(pos: Vector2) -> void:
+	for pressed in [true, false]:
+		var ev := InputEventMouseButton.new()
+		ev.button_index = MOUSE_BUTTON_LEFT
+		ev.pressed = pressed
+		ev.position = pos
+		ev.global_position = pos
+		get_viewport().push_input(ev, true)
+		await frames(2)
+
+func until(cond: Callable, limit := 400) -> bool:
+	for i in limit:
+		if cond.call():
+			return true
+		await frames(1)
+	return cond.call()
+
+
+func _ready() -> void:
+	get_parent().remove_child.call_deferred(self)
+	get_tree().root.add_child.call_deferred(self)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var args := OS.get_cmdline_user_args()
+	if not args.is_empty():
+		capture = args[0]
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	_assets()
+	await _default_buttons()
+	await _default_touch()
+	await _edited_sequence()
+	await _custom_scene_step()
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func _assets() -> void:
+	print("  -- recursos")
+	for f in ["intro_throw", "intro_land", "intro_burst", "intro_appear", "intro_open", "intro_decide"]:
+		check(load("res://audio/sfx/ui/%s.ogg" % f) is AudioStream, "sonido %s.ogg" % f)
+	var scene := load("res://scenes/system/new_game_intro.tscn") as PackedScene
+	var intro: NewGameIntro = scene.instantiate()
+	var kinds := []
+	for s in intro.steps:
+		kinds.append(s.describe())
+	print("    pasos: ", kinds)
+	check(intro.steps.size() >= 15, "la secuencia por defecto tiene sus pasos (%d)" % intro.steps.size())
+	check(intro.steps.any(func(s): return s is IntroStepPokemon) and intro.steps.any(func(s): return s is IntroStepGender)
+		and intro.steps.any(func(s): return s is IntroStepName) and intro.steps[-1] is IntroStepFinish,
+		"con Pokémon, aspecto, nombre y fin")
+	intro.free()
+
+
+## Lanza una presentación como escena actual y la lleva hasta el final. `touch`: pasa los
+## mensajes y elige tocando. Devuelve {events, frames (fotograma de cada evento), intro, done}.
+func _run(intro: NewGameIntro, touch: bool, next: String, extra: Callable = Callable()) -> Dictionary:
+	var res := {"events": [], "frames": [], "done": false, "touched": 0, "gender_rounds": 0}
+	intro.next_scene = next
+	intro.event_logged.connect(func(t: String) -> void:
+		res["events"].append(t)
+		res["frames"].append(Engine.get_physics_frames())
+		if not capture.is_empty():
+			_queue_shot(intro, t))
+	intro.finished.connect(func() -> void: res["done"] = true)
+	PlayerData.new_game()
+	PlayerData.current.appearance = 0
+	get_tree().root.add_child(intro)
+	get_tree().current_scene = intro
+	var said_no := false
+	for i in 1500:
+		if res["done"] or not is_instance_valid(intro):
+			break
+		await frames(2)
+		if not is_instance_valid(intro) or res["done"]:
+			break
+		if extra.is_valid():
+			await extra.call(intro)
+		await _shoot(intro)
+		var ns: NameInputScreen = null
+		var cb: PksChoiceBox = null
+		for c in intro.get_children():
+			if c is NameInputScreen:
+				ns = c
+			elif c is PksChoiceBox:
+				cb = c
+		var gs := intro.gender_select
+		if ns != null:
+			ns.press(RpgInput.A)
+			ns.press(RpgInput.START)
+			await frames(4)
+		elif gs != null and gs.visible and gs.waiting:
+			res["gender_rounds"] += 1
+			if touch:
+				res["touched"] += 1
+				await click(gs.character_rect(1).get_center())
+				await until(func() -> bool: return not gs.waiting or gs.preview == 1, 60)
+				if gs.waiting:
+					res["touched"] += 1
+					await click(gs.character_rect(1).get_center())
+			else:
+				await tap("nova_right")
+				await until(func() -> bool: return gs.waiting and gs.preview == 1, 60)
+				await tap("nova_a")
+			await until(func() -> bool: return not gs.waiting, 60)
+		elif cb != null:
+			if not said_no and not touch:
+				said_no = true   # «No» en la primera confirmación: vuelve a la elección
+				await tap("nova_down")
+			await tap("nova_a")
+		elif intro._panel.visible:
+			if touch:
+				await click(Vector2(320, 300))
+			else:
+				await tap("nova_a")
+	return res
+
+
+## Índice del primer evento que empieza por `prefix` desde `from` (-1 si no hay).
+func _find(events: Array, prefix: String, from := 0) -> int:
+	for i in range(from, events.size()):
+		if String(events[i]).begins_with(prefix):
+			return i
+	return -1
+
+
+## Comprueba que los eventos salen en este orden.
+func _in_order(events: Array, wanted: Array) -> bool:
+	var at := 0
+	for w in wanted:
+		var i := _find(events, w, at)
+		if i < 0:
+			print("    falta «%s» después del evento %d" % [w, at])
+			return false
+		at = i + 1
+	return true
+
+
+func _default_buttons() -> void:
+	print("  -- secuencia por defecto con botones")
+	var intro: NewGameIntro = (load("res://scenes/system/new_game_intro.tscn") as PackedScene).instantiate()
+	var watch := {"moved": false, "music": null, "mon_flip": false, "prof_hidden_in_gender": false}
+	var extra := func(it: NewGameIntro) -> void:
+		var st := it.current_step
+		if st >= 0 and it.steps[st] is IntroStepPokemon and (it.steps[st] as IntroStepPokemon).action == 0:
+			watch["moved"] = is_equal_approx(it.professor.position.x, it.professor_position.x + 96.0)
+		if watch["music"] == null and RpgMusic.current() != null:
+			watch["music"] = RpgMusic.current()
+		if it.pokemon != null and it.pokemon.visible:
+			watch["mon_flip"] = it.pokemon.flip_h
+		if it.gender_select != null and it.gender_select.waiting:
+			watch["prof_hidden_in_gender"] = not it.professor.visible
+	var r := await _run(intro, false, "res://next_probe.tscn", extra)
+	var ev: Array = r["events"]
+	var fr: Array = r["frames"]
+	print("    eventos: ", ev.filter(func(e): return not String(e).begins_with("paso")))
+	check(r["done"], "la presentación termina")
+	check(_in_order(ev, ["paso 0", "fundido desde negro", "música nuvema_town", "paso 4: mensaje",
+		"paso 5: profesor se mueve", "sonido intro_throw", "sonido intro_land", "sonido intro_burst",
+		"destello de la Ball", "destello blanco", "sonido intro_appear", "grito eevee", "paso 8: retirar Pokémon",
+		"paso 11: profesor se va", "elección de aspecto abierta", "aspecto: otra vez", "aspecto 1",
+		"fundido a negro", "pantalla de nombre", "nombre A", "fundido desde negro", "paso 14: mensaje",
+		"bajar música", "fundido a negro", "fin"]), "música, sonidos y efectos en el orden de B2W2")
+	# Tiempos de sScriptPokemon: NAGERU → 60 → KON → 26 → BOWA2.
+	var t0 := _find(ev, "sonido intro_throw")
+	var t1 := _find(ev, "sonido intro_land")
+	var t2 := _find(ev, "sonido intro_burst")
+	if t0 >= 0 and t1 >= 0 and t2 >= 0:
+		var a: int = fr[t1] - fr[t0]
+		var b: int = fr[t2] - fr[t1]
+		check(abs(a - 60) <= 3 and abs(b - 26) <= 3, "vuelo de 60 fotogramas y 26 hasta abrirse (%d, %d)" % [a, b])
+	var tm := _find(ev, "música")
+	var tf := _find(ev, "fundido desde negro")
+	if tm >= 0 and tf >= 0:
+		check(abs(fr[tm] - fr[tf] - 48) <= 3, "la música empieza al acabar el fundido de 48 fotogramas (%d)" % (fr[tm] - fr[tf]))
+	check(watch["moved"], "el profesor se aparta antes de sacar al Pokémon")
+	check(watch["music"] != null and (watch["music"] as RpgMusicTrack).resource_path.ends_with("nuvema_town.tres"), "suena la música del paso")
+	check(watch["mon_flip"], "el Pokémon sale volteado, como en B2W2")
+	check(watch["prof_hidden_in_gender"], "el profesor no está durante la elección")
+	check(r["gender_rounds"] == 2, "«No» en la confirmación vuelve a la elección (%d)" % r["gender_rounds"])
+	check(PlayerData.current.appearance == 1 and PlayerData.current.player_name == "A",
+		"escribe aspecto (1) y nombre (A): %d %s" % [PlayerData.current.appearance, PlayerData.current.player_name])
+	await frames(4)
+	var cur := get_tree().current_scene
+	check(cur != null and cur.scene_file_path == "res://next_probe.tscn", "y va a la escena siguiente (%s)" % (cur.scene_file_path if cur else "nada"))
+	check(not is_instance_valid(intro), "la presentación se ha ido")
+	if cur != null and cur != self:
+		cur.queue_free()
+	await frames(2)
+
+
+func _default_touch() -> void:
+	print("  -- secuencia por defecto con toques")
+	var intro: NewGameIntro = (load("res://scenes/system/new_game_intro.tscn") as PackedScene).instantiate()
+	intro.speed = 3.0
+	intro.change_scene = false
+	var r := await _run(intro, true, "")
+	check(r["done"], "termina pasando los mensajes con toques")
+	check(r["touched"] >= 2, "dos toques en la chica: ponerla delante y elegirla (%d)" % r["touched"])
+	check(PlayerData.current.appearance == 1, "appearance = 1 (chica)")
+	check(_find(r["events"], "grito eevee") >= 0 and _find(r["events"], "destello blanco") >= 0, "con su Pokémon, su grito y el destello")
+	check(intro.gender_select != null and not intro.gender_select.visible, "la elección se cierra antes de despedirse")
+	intro.queue_free()
+	await frames(2)
+
+
+## Quitar y reordenar pasos (lo que se hace en el inspector), guardado en una escena y cargado.
+func _edited_sequence() -> void:
+	print("  -- pasos quitados y reordenados")
+	var intro: NewGameIntro = (load("res://scenes/system/new_game_intro.tscn") as PackedScene).instantiate()
+	var steps: Array[NewGameIntroStep] = []
+	for s in intro.steps:
+		if s is IntroStepPokemon:
+			continue   # quitar: sin Pokémon
+		steps.append(s.duplicate())
+	var gi := steps.find(steps.filter(func(s): return s is IntroStepGender)[0])
+	var ni := steps.find(steps.filter(func(s): return s is IntroStepName)[0])
+	var g := steps[gi]
+	steps[gi] = steps[ni]
+	steps[ni] = g   # reordenar: primero el nombre y luego el aspecto
+	steps[4].enabled = false   # desactivar el saludo
+	intro.steps = steps
+	intro.speed = 4.0
+	intro.change_scene = false
+	var packed := PackedScene.new()
+	check(packed.pack(intro) == OK and ResourceSaver.save(packed, "res://edited_intro.tscn") == OK, "la secuencia cambiada se guarda en una escena")
+	intro.free()
+	var loaded: NewGameIntro = (load("res://edited_intro.tscn") as PackedScene).instantiate()
+	check(loaded.steps.size() == steps.size() and not loaded.steps.any(func(s): return s is IntroStepPokemon), "y se carga sin los pasos quitados (%d)" % loaded.steps.size())
+	var r := await _run(loaded, false, "")
+	var ev: Array = r["events"]
+	check(r["done"], "termina")
+	check(_find(ev, "sonido intro_throw") < 0 and _find(ev, "grito") < 0, "sin Pokémon no hay Ball ni grito")
+	check(_find(ev, "paso 4") < 0, "el paso desactivado no se hace")
+	check(_in_order(ev, ["pantalla de nombre", "nombre A", "elección de aspecto abierta", "aspecto 1", "fin"]), "el nombre va antes que el aspecto")
+	check(PlayerData.current.appearance == 1 and PlayerData.current.player_name == "A", "y escribe los dos")
+	loaded.queue_free()
+	await frames(2)
+
+
+## Sustituir un paso por una escena propia (IntroStepScene).
+func _custom_scene_step() -> void:
+	print("  -- paso sustituido por una escena propia")
+	var intro: NewGameIntro = (load("res://scenes/system/new_game_intro.tscn") as PackedScene).instantiate()
+	var steps: Array[NewGameIntroStep] = []
+	for s in intro.steps:
+		if s is IntroStepGender:
+			var sc := IntroStepScene.new()
+			sc.scene = load("res://custom_step.tscn")
+			steps.append(sc)
+		else:
+			steps.append(s)
+	intro.steps = steps
+	intro.speed = 4.0
+	intro.change_scene = false
+	var r := await _run(intro, false, "")
+	var ev: Array = r["events"]
+	check(r["done"], "termina")
+	check(_in_order(ev, ["grito eevee", "escena custom_step.tscn", "mi escena: elige chica", "pantalla de nombre", "fin"]), "la escena propia va en el sitio del paso")
+	check(intro.gender_select == null, "sin la elección de la plantilla")
+	check(PlayerData.current.appearance == 1, "la escena propia escribe el aspecto")
+	intro.queue_free()
+	await frames(2)
+
+
+# --- Capturas (con un argumento: carpeta) ----------------------------------------------------
+
+func _queue_shot(intro: NewGameIntro, t: String) -> void:
+	if intro.speed != 1.0:
+		return
+	var names := {"paso 4: mensaje": ["01_saludo", 40], "sonido intro_throw": ["02_lanza", 30],
+		"destello de la Ball": ["03_destello", 6], "grito eevee": ["04_pokemon", 10],
+		"elección de aspecto abierta": ["05_aspecto", 20], "paso 14: mensaje": ["06_despedida", 8],
+		"fin": ["07_fin", 0]}
+	if names.has(t) and not _shots.has(names[t][0]):
+		_shots[names[t][0]] = Engine.get_physics_frames() + int(names[t][1])
+
+
+func _shoot(_intro: NewGameIntro) -> void:
+	for n in _shots.keys():
+		var at: int = _shots[n]
+		if at >= 0 and Engine.get_physics_frames() >= at:
+			_shots[n] = -1
+			await get_tree().process_frame
+			RenderingServer.force_draw(true, 0.0)
+			var im := get_viewport().get_texture().get_image()
+			im.save_png(capture.path_join(n + ".png"))
+			print("captura ", capture.path_join(n + ".png"))

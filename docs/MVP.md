@@ -104,7 +104,7 @@ La columna «pokebw2» dice de dónde sale cada sistema en B2W2.
 | **Ficha de un Pokémon** (stats, movimientos, habilidad) | ❌ | `p_status.c`, `p_sta_*.c` (ov207) | |
 | Ficha de entrenador, medallas | ❌ | `trainer_card.c`, `badge_view.c` (ov186) | `PlayerData.badges` existe |
 | Escribir un nombre (jugador, mote) | ✅ | `name_input*.c` (ov280) | `NameInputScreen` con los gráficos, teclados, táctil y sonidos de B2W2 (`docs/NAME_INPUT.md`); `open_pokemon` para el mote, falta llamarla al capturar |
-| Nueva partida: presentación, profesor, inicial | 🟡 | `new_game.c` (ov279), `intro*.c` (ov294) | `NewGameIntro`: el profesor se presenta, chico o chica con la pantalla de B2W2 (`GenderSelect`, cruceta o toque) y nombre. Falta elegir el inicial |
+| Nueva partida: presentación, profesor, inicial | 🟡 | `new_game.c` (ov279), `intro*.c` (ov294) | `NewGameIntro` (secuencia de pasos, `NEW_GAME_INTRO.md`): el profesor se presenta y saca a su Pokémon, chico o chica con la pantalla de B2W2 (`GenderSelect`, cruceta o toque) y nombre. Falta elegir el inicial |
 | Mapa de la región / Vuelo | ❌ | `townmap*.c` (ov144), `event_fly.c` | |
 | Datos de la partida: dinero, tiempo, flags, vars, Dex | ✅ | `savedata` | `PlayerData` |
 
@@ -218,7 +218,10 @@ en pokebw2 (y en pokeemerald si allí es más simple).
     jugador al empezar; `NameInputScreen.open_pokemon` hace el mote, falta llamarla al capturar (con el punto 1).
 15. ✅ **Nueva partida** (ov279 `new_game.c`, ov294 `intro*.c`): hecha con `NewGameIntro`
     (`scenes/system/new_game_intro.tscn`):
-    - presentación del profesor, con su texto en el inspector;
+    - presentación del profesor como en B2W2 (fundidos, música que sube, el profesor se aparta y
+      saca a su Pokémon de la Poké Ball con su vuelo, destello, caída y grito), hecha como una
+      secuencia de pasos editable en el inspector (`docs/NEW_GAME_INTRO.md`,
+      `docs/guia_claude/12_presentacion_profesor.md`);
     - aspecto (`PlayerData.appearance`: chico o chica) con la pantalla de B2W2 (`GenderSelect`,
       `scenes/system/gender_select.tscn`: los dos personajes y sus bandas, cruceta + A o toque,
       «¿seguro?» y vuelta atrás; gráficos de `tools/rpg/build_gender_select.py`,

@@ -18,6 +18,7 @@ Nova. Úsala como receta antes de tocar encuentros, música o cualquier otro por
 | [09_estaciones.md](09_estaciones.md) | Las estaciones de B2W2: qué se portó de `season.c` y `event_season_banner.c` (30 fps), los carteles y cómo se sacan los tilesets por estación de las texturas 3D (y la trampa de los JSON de áreas) |
 | [10_tilesets_emerald.md](10_tilesets_emerald.md) | El convertidor de tilesets y mapas de pokeemerald (`tools/emerald`): formato de pokeemerald, capas del GBA → capas de Nova, animaciones, puertas, trampas, tabla de comportamientos y el Pueblo Esmeralda |
 | [11_eventos_mapa.md](11_eventos_mapa.md) | Los eventos de mapa (cinemáticas) de B2W2: comandos de cámara, globos, movimientos, música, fundidos y disparadores en pokebw2, los patrones que usan sus scripts y cómo se replican en `.pks` (con los eventos de ejemplo del Pueblo de prueba) |
+| [12_presentacion_profesor.md](12_presentacion_profesor.md) | La escena del profesor de la nueva partida: los guiones de ov294 (`intro_script.c`, `intro_cmd.c`), sus tiempos, música y sonidos, el encadenado con ov162/ov280, y la secuencia de pasos de `NewGameIntro` que lo replica (`build_intro_sounds.py`) |
 
 Para **probar jugando** sin salir de Nova está la pestaña **Jugar** (el juego entero dentro de la
 ventana de Nova, con el sandbox si está activado): [`docs/JUGAR_EN_NOVA.md`](../JUGAR_EN_NOVA.md).
