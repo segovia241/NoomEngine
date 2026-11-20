@@ -61,6 +61,7 @@ La columna «pokebw2» dice de dónde sale cada sistema en B2W2.
 | Cámara de B2W2 | ✅ | `field_camera.c` | `FIELD_CAMERA.md` |
 | Puertas, warps, conexiones sin cortes, cartel del lugar, música por mapa | ✅ | `event_mapchange.c`, `field_place_name.c`, `entrance_camera.c` | `MAPS_TRAVEL.md` |
 | Clima (11 de B2W2) con sonidos y volumen propio | ✅ | `weather*.c` (ov074–078) | `WEATHER.md` |
+| Estaciones (por mes): tiles por estación, cartel con sus tiempos, Deerling/Sawsbuck, encuentros por estación | 🟡 | `season.c`, `event_season_banner.c`, `season_form.c` | `SEASONS.md`; sin luz, música ni hierba por estación |
 | Día/noche y acabado moderno (shaders) | ✅ | `ev_time.c`, `field_light.c` | `SHADERS.md` (por shaders, no por paletas) |
 | Encuentros salvajes: hierba, hierba oscura (dobles), fenómenos, surf, pesca | ✅ | `field_encount.c`, `enc_pokeset.c`, `effect_encount.c`, `event_fishing.c` | `WILD_ENCOUNTERS.md` |
 | Transición al combate según terreno | 🟡 | `enceff.c`, ov148–154 | Faltan los cut-ins 3D 25 y 26 y los especiales de legendarios (`ENCOUNTER.md`) |

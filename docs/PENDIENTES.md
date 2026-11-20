@@ -14,6 +14,18 @@ Cosas que faltan o que quedaron a medias. Al resolver una, se borra de aquí.
 - **Variocolor de mapa que falta en la fuente:** unas 40 especies de PokemonGodotPersonal no traen
   `overworld_shiny.png`; se copia la normal, así que en el mapa no se ven variocolores.
 
+## Estaciones
+- **Cartel al empezar la partida:** `RpgSeasonBanner` tiene el tipo `STANDALONE` (el de
+  `EventGameOpening`), pero la plantilla no lo enseña al empezar.
+- **Por portar:** luz y horas del día por estación (`rtc.c` `LIGHT_CHANGE_HOURS`), música por
+  estación (`DecideZoneHeaderBGMID`), hierba que se mueve por estación (`fldeff_grass.c`), clima del
+  calendario (`zone_weather.c`), Shaymin, registrar en la Pokédex la forma nueva de Deerling/Sawsbuck,
+  cambiar la estación con Cuerda Huida/Excavar.
+- **Tilesets:** las variantes salen de recolorear la vegetación con los colores de B2W2; no hay nieve
+  dibujada en invierno ni árboles naranjas del todo en otoño (`docs/guia_claude/07_estaciones.md`).
+- **Sprites de las formas:** Deerling/Sawsbuck cambian de especie (`Deerling-Summer`…); la plantilla
+  no trae sprites de esas formas.
+
 ## Entrada al combate
 - **Cut-ins 25 y 26 de B2W2** (Pokémon salvajes en suelo, cueva o arena): usan partículas y modelos
   3D de `fld3d_ci`, que no están portados; esos terrenos usan efectos de cuadros

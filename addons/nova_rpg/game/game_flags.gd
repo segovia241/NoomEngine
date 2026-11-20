@@ -43,6 +43,9 @@ static var defs := {
 	# Clima (menú DEBUG > Clima): los flags que empiezan por «weather_».
 	"weather_override": ["nova_rpg/weather/override", -1, "Clima forzado (-1 = el del mapa)", -1, 10],
 	"weather_intensity": ["nova_rpg/weather/intensity", 100, "Intensidad del clima (%)", 0, 100],
+	# Estaciones (menú DEBUG > Estación, RpgSeason): los flags que empiezan por «season_».
+	"season_override": ["nova_rpg/season/override", -1, "Estación forzada (-1 = la del reloj; 0 primavera .. 3 invierno)", -1, 3],
+	"season_banner": ["nova_rpg/season/show_banner", true, "Cartel de la estación al cambiar (como B2W2)"],
 }
 
 const PREFIX := "setting:"

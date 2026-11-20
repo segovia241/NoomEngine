@@ -37,6 +37,8 @@ signal wild_encounter(info: Dictionary)
 ## Un script pide un combate (trainerbattle, dowildbattle): info {kind: "wild"/"trainer", ...}
 ## (ver PksScriptContext.start_battle). El juego lo empieza; el script sigue al volver al mapa.
 signal battle_requested(info: Dictionary)
+## Cambió la estación del mundo (RpgSeason) con este mapa en marcha; sus tiles ya son los nuevos.
+signal season_changed(previous: int, season: int)
 
 const TILE := 16
 const PERMISSIONS_LAYER := "Permissions"
@@ -105,6 +107,19 @@ const DEFAULT_LAYER_PRIORITIES: PackedInt32Array = [3, 2, 1]
 ## Etiqueta de los mapscripts ("" = los primeros del archivo).
 @export var map_scripts_label := ""
 
+@export_group("Estación")
+## El mapa cambia con las estaciones (RpgSeason; AreaData_HasSeasons de B2W2): sus capas usan las
+## variantes de textura de la estación y, al llegar a él por un warp, la estación del mundo pasa a
+## la que toca (con su cartel). Los mapas con environment «indoor» nunca cambian.
+@export var seasonal := true
+## Variantes propias de las texturas de los tilesets: ruta de la textura original -> [primavera,
+## verano, otoño, invierno] (Texture2D o ruta; vacío = la original). Sin esto se buscan por nombre
+## (outside.png -> outside_autumn.png, ver RpgSeason.texture_for).
+@export var season_textures: Dictionary = {}
+## Encuentros de cada estación ([primavera, verano, otoño, invierno]; null = encounter_table), como
+## las tablas por estación de B2W2 (EventData_LoadEncData con GameData_GetSeason).
+@export var season_encounter_tables: Array[EncounterTable] = []
+
 var objects: Array[ObjectEvent] = []
 ## Objetos que no salieron al cargar porque su event_flag estaba puesto (FLAG_HIDE_*): fuera del
 ## árbol, con su padre, para que `addobject` pueda hacerlos aparecer. Se liberan al salir el mapa.
@@ -144,6 +159,10 @@ var post_fx_layer: RpgPostFX
 var ambient_particles: RpgAmbientParticles
 ## El clima (RpgWeather) del mapa.
 var weather_node: RpgWeather
+## La estación que tienen puesta las capas (-1 = ninguna todavía).
+var season := -1
+## El cartel de la estación que se está enseñando (o null).
+var season_banner: RpgSeasonBanner
 
 ## Entrada (gMain.newKeys / heldKeys) como máscaras de botones; ver RpgInput.
 var new_keys: int = 0
@@ -164,6 +183,8 @@ func _ready() -> void:
 	_collect_layers()
 	if Engine.is_editor_hint():
 		return
+	apply_season(RpgSeason.current())
+	RpgSeason.events().changed.connect(_on_season_changed)
 	RpgInput.ensure_actions()
 	NovaLanguage.ensure()
 	_collect_objects(self)
@@ -730,7 +751,7 @@ func try_warp(input: Dictionary) -> bool:
 
 ## Encuentro salvaje al dar un paso (CheckStandardWildEncounter / EventWildBattleCall_CreateRandom).
 func try_wild_encounter(input: Dictionary) -> bool:
-	if not input["took_step"] or encounters == null or encounter_table == null:
+	if not input["took_step"] or encounters == null or current_encounter_table() == null:
 		return false
 	var info := encounters.on_step(player.current_coords)
 	if info.is_empty() or not (wild_encounters or info["kind"] in ["shaking_grass", "rippling_surf"]):
@@ -810,15 +831,18 @@ func _build_connections() -> void:
 			var prio: int = other.layer_priorities[i] if i < other.layer_priorities.size() else 1
 			l.z_index = bg_z(prio)
 			layers.append(l)
+		if other.is_seasonal():
+			RpgSeason.apply_to_layers(layers, RpgSeason.current(), other.season_textures)
 		var perm := other.permissions
 		if perm != null:
 			other.remove_child(perm)
 			perm.owner = null
 			holder.add_child(perm)
 			perm.visible = false
-		other.free()
 		connected.append({"connection": conn, "rect": Rect2i(off, size), "offset": off, "permissions": perm,
-			"layers": layers, "size": size, "holder": holder})
+			"layers": layers, "size": size, "holder": holder, "seasonal": other.is_seasonal(),
+			"season_textures": other.season_textures})
+		other.free()
 
 
 ## Deja instanciados (fuera del árbol) los mapas conectados, para cruzar sin esperas.
@@ -846,6 +870,8 @@ func detach_camera() -> void:
 
 
 func _exit_tree() -> void:
+	if RpgSeason.events().changed.is_connected(_on_season_changed):
+		RpgSeason.events().changed.disconnect(_on_season_changed)
 	for h in hidden_objects:
 		if is_instance_valid(h["node"]) and not (h["node"] as Node).is_inside_tree():
 			(h["node"] as Node).free()
@@ -953,6 +979,8 @@ func _arrive() -> void:
 					player.set_transition_flags(PlayerAvatar.TRANS_MACH_BIKE)
 				elif fl & RpgConst.PLAYER_AVATAR_FLAG_ACRO_BIKE:
 					player.set_transition_flags(PlayerAvatar.TRANS_ACRO_BIKE)
+	if via_warp:
+		_season_on_warp_arrival()
 	if RpgMapTravel.is_black() and not via_warp:
 		var t := RpgMapTravel.next_arrival_fade
 		_fade_in_after_load(t if t >= 0.0 else RpgMapTravel.ARRIVAL_FADE)
@@ -961,6 +989,88 @@ func _arrive() -> void:
 		arrival_finished.connect(show_place_name.bind(false), CONNECT_ONE_SHOT)
 	else:
 		show_place_name()
+
+
+# ---------------------------------------------------------------------------
+# Estaciones (RpgSeason; pokebw2 src/system/season.c, src/ov035/event_mapchange.c)
+# ---------------------------------------------------------------------------
+
+## ¿Cambia este mapa con las estaciones? (los interiores, no).
+func is_seasonal() -> bool:
+	return seasonal and environment != "indoor"
+
+
+## Pone a las capas (y a las de los mapas conectados que cambien con la estación) las texturas de
+## la estación `s`.
+func apply_season(s: int) -> void:
+	season = s
+	if is_seasonal():
+		RpgSeason.apply_to_layers(graphic_layers, s, season_textures)
+	for c in connected:
+		if c.get("seasonal", false):
+			RpgSeason.apply_to_layers(c["layers"], s, c.get("season_textures", {}))
+
+
+func _on_season_changed(previous: int, s: int) -> void:
+	apply_season(s)
+	if not dormant:
+		season_changed.emit(previous, s)
+
+
+## EventMapChange_LoadSeasons + CORE_RUN_CHECKS: al llegar por un warp a un exterior, si la
+## estación del mundo no es la que toca, cambia (Season_Set, formas de Deerling...) y sale el cartel
+## de cada estación pasada (EventGameTransition_SeasonBanner_Create, en lugar del fundido de entrada).
+func _season_on_warp_arrival() -> void:
+	if not is_seasonal() or not RpgSeason.has_pending():
+		return
+	var p := RpgSeason.pending()
+	RpgSeason.set_current(p[1])
+	if GameFlags.is_on("season_banner"):
+		show_season_banner(RpgSeason.next(p[0]), p[1])
+
+
+## Cambia ya la estación del mundo a la que toca (el menú DEBUG, el comando setseason) y, con
+## `banner`, enseña el cartel de las estaciones que pasen. Devuelve si cambió.
+func refresh_season(banner := false) -> bool:
+	if not RpgSeason.has_pending():
+		apply_season(RpgSeason.current())
+		return false
+	var p := RpgSeason.pending()
+	RpgSeason.set_current(p[1])
+	if banner and is_seasonal() and player != null:
+		show_season_banner(RpgSeason.next(p[0]), p[1])
+	return true
+
+
+## Enseña el cartel de las estaciones de `first` a `last` sobre el mapa (tipo FIELD, a 30 fps). El
+## jugador no se mueve hasta que acaba (las llegadas por warp esperan a que acabe).
+func show_season_banner(first: int, last: int) -> RpgSeasonBanner:
+	if season_banner_active():
+		season_banner.queue_free()
+	season_banner = RpgSeasonBanner.new(first, last, RpgSeasonBanner.Type.FIELD)
+	add_child(season_banner)
+	# El cartel empieza en negro y tapa la pantalla: el negro del fundido del warp ya no hace falta
+	# (al final el cartel se funde directamente con el mapa, como en B2W2).
+	RpgMapTravel.set_black(false)
+	var was_locked := player_controls_locked
+	player_controls_locked = true
+	season_banner.finished.connect(func() -> void:
+		season_banner = null
+		if not was_locked and tasks.is_empty():
+			release_controls())
+	return season_banner
+
+
+func season_banner_active() -> bool:
+	return season_banner != null and is_instance_valid(season_banner) and not season_banner.done
+
+
+## La tabla de encuentros de la estación del mundo (season_encounter_tables) o encounter_table.
+func current_encounter_table() -> EncounterTable:
+	var s := RpgSeason.current()
+	if s >= 0 and s < season_encounter_tables.size() and season_encounter_tables[s] != null:
+		return season_encounter_tables[s]
+	return encounter_table
 
 
 ## Quita el negro de la llegada tras dos fotogramas: el de la carga del mapa dura mucho y se

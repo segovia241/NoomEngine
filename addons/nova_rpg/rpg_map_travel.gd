@@ -372,6 +372,8 @@ class DoorExitTask:
 		var p := map.player
 		match state:
 			0:
+				if map.season_banner_active():
+					return   # el cartel de la estación va primero (tapa la pantalla)
 				for o in map.objects:
 					if o != p:
 						o.freeze()
@@ -477,6 +479,8 @@ class FadeArrivalTask:
 		time = seconds
 
 	func run() -> void:
+		if map.season_banner_active():
+			return   # el cartel de la estación va primero (tapa la pantalla)
 		if wait < 0:
 			RpgMapTravel.fade(0.0, time)
 			wait = int(time * 60.0)

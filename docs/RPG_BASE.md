@@ -190,6 +190,10 @@ Los warps (`RpgWarp`: puertas animadas, felpudos y escaleras), las conexiones en
 música de cada mapa y el cartel con el nombre del lugar están en `docs/MAPS_TRAVEL.md`. El pueblo
 tiene un Centro Pokémon con puerta y la salida norte lleva a la Ruta 1.
 
+## Estaciones
+Primavera, verano, otoño e invierno como en Black 2 / White 2 (cambian cada mes; tiles por estación
+y el cartel al cambiar): ver `docs/SEASONS.md`.
+
 ## Encuentros salvajes
 Hierba, hierba oscura, hierba que se mueve, surf y pesca, como en Black 2 / White 2: ver
 `docs/WILD_ENCOUNTERS.md`.
