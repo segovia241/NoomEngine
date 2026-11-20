@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Convierte tilesets y mapas de la decompilación de Pokémon Esmeralda (pokeemerald) al formato de
 mapas de Nova (addons/nova_rpg: RpgMap con capas TileMapLayer Bottom / Middle / Top y la capa de
-permisos Permissions). Guía: docs/CONVERTIR_EMERALD.md; formato y trampas: docs/guia_claude/07_tilesets_emerald.md.
+permisos Permissions). Guía: docs/CONVERTIR_EMERALD.md; formato y trampas: docs/guia_claude/10_tilesets_emerald.md.
 
 Uso (la ruta de pokeemerald es siempre el primer argumento tras el modo):
 
