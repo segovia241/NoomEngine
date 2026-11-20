@@ -213,6 +213,16 @@ clic derecho > *Create New* > *Resource* > *TrainerData*.
 combate. Para que dure siempre, guárdalo en una var y ponlo en `MAP_SCRIPT_ON_TRANSITION` (como
 hace la Meteoróloga del Pueblo de prueba). El clima forzado del menú DEBUG manda sobre todo.
 
+### Estaciones (B2W2)
+| Comando | Qué hace |
+|---|---|
+| `getseason(VAR)` | La estación del mundo en la var (0 primavera … 3 invierno) |
+| `setseason(SEASON_X)` | La fuerza y la pone ya, sin cartel (`SEASON_SPRING`, `_SUMMER`, `_AUTUMN`, `_WINTER`) |
+| `resetseason` | Vuelve a la del reloj (por mes) |
+| `seasonbanner` | Enseña el cartel de la estación y espera |
+
+Ver `docs/SEASONS.md`.
+
 ### Sonido y especiales
 | Comando | Qué hace |
 |---|---|

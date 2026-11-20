@@ -445,6 +445,32 @@ static func register_all() -> void:
 			ctx.map.refresh_weather_with_fade()
 		return null
 
+	# --- Estaciones (RpgSeason). getseason VAR: la estación del mundo (Scrcmd_GameState_RTCGetSeason
+	# de B2W2: 0 primavera .. 3 invierno). setseason SEASON_X la fuerza y la pone ya (sin cartel);
+	# resetseason vuelve a la del reloj. seasonbanner enseña el cartel de la estación actual y espera
+	# (Scrcmd_Fade_CallSeasonBanner).
+	c["getseason"] = func(_ctx: PksScriptContext, a: Array) -> Variant:
+		NovaScript.set_var(_arg(a, 0, "VAR_RESULT"), RpgSeason.current())
+		return null
+	c["setseason"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		RpgSeason.force(NovaScript.value(_arg(a, 0)))
+		if ctx.map != null:
+			ctx.map.refresh_season(false)
+		else:
+			RpgSeason.set_current(RpgSeason.target())
+		return null
+	c["resetseason"] = func(ctx: PksScriptContext, _a: Array) -> Variant:
+		RpgSeason.force(-1)
+		if ctx.map != null:
+			ctx.map.refresh_season(false)
+		return null
+	c["seasonbanner"] = func(ctx: PksScriptContext, _a: Array) -> Variant:
+		if ctx.map == null or ctx.immediate:
+			return null
+		var s := RpgSeason.current()
+		var b := ctx.map.show_season_banner(s, s)
+		return func() -> bool: return b.done or not is_instance_valid(b)
+
 	# --- Sonido y esperas
 	c["delay"] = func(ctx: PksScriptContext, a: Array) -> Variant:
 		var until := ctx.map.frame_count + NovaScript.value(_arg(a, 0))

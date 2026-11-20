@@ -1,0 +1,360 @@
+extends Node
+## Estaciones de B2W2 en un proyecto nuevo (RpgSeason, RpgSeasonBanner). Ver tests/test_seasons.gd.
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+func layer_texture(map: RpgMap, layer_name: String) -> String:
+	var l := map.get_node_or_null(layer_name) as TileMapLayer
+	if l == null or l.tile_set == null:
+		return ""
+	var src := l.tile_set.get_source(l.tile_set.get_source_id(0)) as TileSetAtlasSource
+	return src.texture.resource_path.get_file() if src != null and src.texture != null else ""
+
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	PlayerData.new_game()
+	_calc()
+	_graphics()
+	_banner_timings()
+	await _map_tiles()
+	await _warp_arrival()
+	_forms_and_encounters()
+	_scripts()
+	await _debug_menu()
+	_save()
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL %s" % [fails])
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+# --- Cálculo (season.c) --------------------------------------------------------
+
+func _calc() -> void:
+	var got := []
+	for m in range(1, 13):
+		got.append(RpgSeason.of_month_b2w2(m))
+	check(got == [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3], "por mes como B2W2: (mes - 1) %% 4 %s" % [got])
+	RpgSeason.month_override = 11
+	check(RpgSeason.real_time() == RpgSeason.Season.AUTUMN, "noviembre es otoño")
+	RpgSeason.month_override = 1
+	check(RpgSeason.real_time() == RpgSeason.Season.SPRING, "enero es primavera")
+	check(RpgSeason.of_month_meteorological(3) == 0 and RpgSeason.of_month_meteorological(6) == 1
+		and RpgSeason.of_month_meteorological(9) == 2 and RpgSeason.of_month_meteorological(12) == 3
+		and RpgSeason.of_month_meteorological(2) == 3, "modo meteorológico: marzo, junio, septiembre, diciembre")
+	ProjectSettings.set_setting(RpgSeason.SETTING_MODE, RpgSeason.Mode.FIXED)
+	ProjectSettings.set_setting(RpgSeason.SETTING_FIXED, RpgSeason.Season.WINTER)
+	check(RpgSeason.real_time() == RpgSeason.Season.WINTER, "modo fijo (Project Settings)")
+	ProjectSettings.set_setting(RpgSeason.SETTING_MODE, RpgSeason.Mode.MONTH_B2W2)
+	RpgSeason.calculator = func() -> int: return 6   # 6 % 4 = otoño
+	check(RpgSeason.real_time() == RpgSeason.Season.AUTUMN, "cálculo propio (RpgSeason.calculator)")
+	RpgSeason.calculator = Callable()
+	check(RpgSeason.next(3) == 0 and RpgSeason.previous(0) == 3, "Season_GetNext / Season_GetPrevious")
+	check(RpgSeason.chain(0, 2) == PackedInt32Array([1, 2]) and RpgSeason.chain(3, 1) == PackedInt32Array([0, 1])
+		and RpgSeason.chain(2, 2) == PackedInt32Array([2]), "cadena del cartel (las estaciones que pasan)")
+	# Partida nueva: la del reloj; forzar
+	check(not PlayerData.current.flags.has(RpgSeason.SAVE_KEY) and RpgSeason.current() == RpgSeason.Season.SPRING,
+		"partida nueva: la estación del reloj")
+	RpgSeason.force(RpgSeason.Season.SUMMER)
+	check(RpgSeason.target() == RpgSeason.Season.SUMMER and GameFlags.value("season_override") == 1, "forzar una estación (flag season_override)")
+	check(RpgSeason.has_pending(), "forzada distinta: hay cambio pendiente (GameData_GetSeasons)")
+	RpgSeason.force(-1)
+	check(not RpgSeason.has_pending(), "sin forzar: la del reloj")
+
+
+# --- Gráficos ----------------------------------------------------------------
+
+func _graphics() -> void:
+	var bad := []
+	for n in RpgSeason.FILE_NAMES:
+		var t := load("res://graphics/ui/season_banner/%s.png" % n) as Texture2D
+		if t == null or t.get_size() != Vector2(256, 192):
+			bad.append(n)
+	check(bad.is_empty(), "carteles de las 4 estaciones (256x192) %s" % [bad])
+	bad = []
+	for base in ["res://graphics/tilesets/unova/outside", "res://graphics/tilesets/emerald/Outside"]:
+		var orig := load(base + ".png") as Texture2D
+		for n in ["spring", "autumn", "winter"]:
+			var t := load("%s_%s.png" % [base, n]) as Texture2D
+			if t == null or t.get_size() != orig.get_size():
+				bad.append("%s_%s" % [base.get_file(), n])
+			elif n == "autumn":
+				var a := orig.get_image()
+				var b := t.get_image()
+				var diff := 0
+				for y in range(0, a.get_height(), 7):
+					for x in range(0, a.get_width(), 3):
+						if not a.get_pixel(x, y).is_equal_approx(b.get_pixel(x, y)):
+							diff += 1
+				if diff < 50:
+					bad.append("%s_%s igual al original" % [base.get_file(), n])
+	check(bad.is_empty(), "variantes por estación de los tilesets (mismo tamaño, distintas) %s" % [bad])
+	check(RpgSeason.banner_texture(RpgSeason.Season.WINTER) != null, "RpgSeason.banner_texture")
+
+
+# --- El cartel (event_season_banner.c) -----------------------------------------
+
+func _run(b: RpgSeasonBanner) -> int:
+	b.auto_step = false
+	var n := 0
+	while not b.done and n < 5000:
+		b.step()
+		n += 1
+	return n
+
+
+## [estado, estación, fotogramas que duró] de cada estado del cartel.
+func _spans(b: RpgSeasonBanner, total: int) -> Array:
+	var out := []
+	for i in b.history.size():
+		var end_frame: int = b.history[i + 1][2] if i + 1 < b.history.size() else total
+		out.append([b.history[i][0], b.history[i][1], end_frame - int(b.history[i][2])])
+	return out
+
+
+func _banner_timings() -> void:
+	var S := RpgSeasonBanner.State
+	var b := RpgSeasonBanner.new(RpgSeason.Season.AUTUMN, RpgSeason.Season.AUTUMN)
+	add_child(b)
+	var total := _run(b)
+	var sp := _spans(b, total)
+	# INIT 1, LOAD 1, FADE_IN 10+1, STAY 60+1, FADE_OUT 20+1, END 1
+	check(sp.map(func(e): return [e[0], e[2]]) == [[S.INIT, 1], [S.LOAD, 1], [S.FADE_IN, 11], [S.STAY, 61], [S.FADE_OUT, 21], [S.END, 1]],
+		"cartel de mapa: entrada 10, quieto 60, salida 20 (+1 de CheckTimerEnd) %s" % [sp])
+	check(sp[1][1] == RpgSeason.Season.AUTUMN and total == 96 and RpgSeasonBanner.total_frames(2, 2) == 96, "una estación: 96 fotogramas")
+	b = RpgSeasonBanner.new(RpgSeason.Season.SUMMER, RpgSeason.Season.AUTUMN)
+	add_child(b)
+	total = _run(b)
+	sp = _spans(b, total)
+	var want := [[S.INIT, 0, 1], [S.LOAD, 1, 1], [S.FADE_IN, 1, 11], [S.STAY, 1, 31], [S.FADE_OUT, 1, 11],
+		[S.LOAD, 2, 1], [S.FADE_IN, 2, 11], [S.STAY, 2, 61], [S.FADE_OUT, 2, 21], [S.END, 2, 1]]
+	check(sp == want, "cadena verano -> otoño: la intermedia quieta 30 y salida 10 %s" % [sp])
+	b = RpgSeasonBanner.new(RpgSeason.Season.SPRING, RpgSeason.Season.SPRING, RpgSeasonBanner.Type.STANDALONE)
+	add_child(b)
+	total = _run(b)
+	sp = _spans(b, total)
+	check(sp.map(func(e): return e[2]) == [1, 1, 31, 121, 61, 1], "cartel STANDALONE: entrada 30, quieto 120, salida 60 %s" % [sp.map(func(e): return e[2])])
+	# Velocidad: el de mapa a 30 fps (un fotograma cada 2 ticks), el STANDALONE a 60
+	b = RpgSeasonBanner.new(0, 0)
+	add_child(b)
+	b.auto_step = false
+	for i in 20:
+		b.tick()
+	var s := RpgSeasonBanner.new(0, 0, RpgSeasonBanner.Type.STANDALONE)
+	add_child(s)
+	s.auto_step = false
+	for i in 20:
+		s.tick()
+	check(b.fps() == 30 and b.frames == 10 and s.fps() == 60 and s.frames == 20, "el de mapa va a 30 fps y el STANDALONE a 60 (%d, %d)" % [b.frames, s.frames])
+	b.queue_free()
+	s.queue_free()
+	# Fundidos: entrada desde negro; salida intermedia a negro; salida final se funde con el mapa
+	b = RpgSeasonBanner.new(RpgSeason.Season.WINTER, RpgSeason.Season.SPRING)
+	add_child(b)
+	b.auto_step = false
+	var seen := {"in_dark": false, "in_mid": false, "mid_black": false, "final_alpha": false, "final_bright": true}
+	while not b.done:
+		b.step()
+		if b.done:
+			break
+		if b.state == S.FADE_IN and b.timer == 1:
+			seen["in_dark"] = b.brightness() < 0.2
+		if b.state == S.FADE_IN and b.timer == 6:
+			seen["in_mid"] = b.brightness() > 0.3 and b.brightness() < 0.8
+		if b.state == S.FADE_OUT and b.season == RpgSeason.Season.WINTER and b.timer == 10:
+			seen["mid_black"] = b.brightness() < 0.15 and b.opacity() > 0.99
+		if b.state == S.FADE_OUT and b.season == RpgSeason.Season.SPRING and b.timer == 18:
+			seen["final_alpha"] = b.opacity() < 0.25
+			seen["final_bright"] = b.brightness() > 0.99
+	check(seen.values().all(func(v): return v), "fundidos: desde negro, la intermedia a negro, la última se funde con el mapa %s" % [seen])
+	# Saltar con A: el STAY acaba ya (y el de las que faltan)
+	b = RpgSeasonBanner.new(RpgSeason.Season.SPRING, RpgSeason.Season.WINTER)
+	add_child(b)
+	b.skip()
+	total = _run(b)
+	var stays: Array = _spans(b, total).filter(func(e): return e[0] == S.STAY).map(func(e): return e[2])
+	check(stays == [1, 1, 1, 1], "saltar (A): cada STAY dura 1 fotograma %s" % [stays])
+	var t2 := RpgSeasonBanner.new(0, 0, RpgSeasonBanner.Type.STANDALONE)
+	t2.skip()
+	check(not t2.cancelled, "el STANDALONE no se salta")
+	t2.free()
+
+
+# --- Tiles del mapa ------------------------------------------------------------
+
+func _map_tiles() -> void:
+	RpgSeason.set_current(RpgSeason.Season.SPRING)
+	var map: RpgMap = load("res://scenes/maps/map_test.tscn").instantiate()
+	add_child(map)
+	await frames(3)
+	check(map.is_seasonal() and map.season == RpgSeason.Season.SPRING, "el pueblo cambia con las estaciones")
+	check(layer_texture(map, "Bottom") == "Outside_spring.png" and layer_texture(map, "Buildings") == "outside_spring.png",
+		"primavera: el pueblo usa outside_spring.png y Outside_spring.png (%s, %s)" % [layer_texture(map, "Bottom"), layer_texture(map, "Buildings")])
+	var buildings := map.get_node("Buildings") as TileMapLayer
+	var base_ts: TileSet = buildings.get_meta(&"season_base")
+	var base_src := base_ts.get_source(0) as TileSetAtlasSource
+	var src := buildings.tile_set.get_source(0) as TileSetAtlasSource
+	check(base_ts != buildings.tile_set and base_src.get_tiles_count() == src.get_tiles_count()
+		and base_src.texture.resource_path.ends_with("unova/outside.png"), "la copia tiene los mismos tiles y el original no se toca")
+	var cell := buildings.get_used_cells()[0]
+	check(buildings.get_cell_tile_data(cell) != null, "las casillas siguen teniendo su tile")
+	var conn_tex := ""
+	if not map.connected.is_empty():
+		var l: TileMapLayer = map.connected[0]["layers"][0]
+		conn_tex = (l.tile_set.get_source(0) as TileSetAtlasSource).texture.resource_path.get_file()
+	check(conn_tex == "outside_spring.png", "la Ruta 1 conectada también (%s)" % conn_tex)
+	var changed := []
+	map.season_changed.connect(func(a, b): changed.append([a, b]))
+	RpgSeason.set_current(RpgSeason.Season.AUTUMN)
+	check(layer_texture(map, "Bottom") == "Outside_autumn.png" and layer_texture(map, "Buildings") == "outside_autumn.png", "otoño: cambian al momento")
+	check(changed == [[0, 2]], "señal season_changed %s" % [changed])
+	RpgSeason.set_current(RpgSeason.Season.SUMMER)
+	check(layer_texture(map, "Bottom") == "Outside.png" and layer_texture(map, "Buildings") == "outside.png", "verano: el dibujo original (sin variante)")
+	RpgSeason.set_current(RpgSeason.Season.WINTER)
+	check(layer_texture(map, "Bottom") == "Outside_winter.png", "invierno")
+	# Variantes propias del mapa (season_textures)
+	map.season_textures = {"res://graphics/tilesets/unova/outside.png": ["", "", "", "res://graphics/tilesets/unova/outside_spring.png"]}
+	map.apply_season(RpgSeason.Season.WINTER)
+	check(layer_texture(map, "Buildings") == "outside_spring.png", "variantes propias del mapa (season_textures)")
+	map.season_textures = {}
+	map.apply_season(RpgSeason.current())
+	map.queue_free()
+	await frames(2)
+	var pc: RpgMap = load("res://scenes/maps/pokecenter.tscn").instantiate()
+	check(not pc.is_seasonal(), "el Centro Pokémon (interior) no cambia")
+	pc.free()
+	var route: RpgMap = load("res://scenes/maps/route_1.tscn").instantiate()
+	add_child(route)
+	await frames(2)
+	check(layer_texture(route, "Bottom") == "outside_winter.png" and layer_texture(route, "Grass") == "Outside_winter.png", "la Ruta 1 en invierno")
+	route.queue_free()
+	await frames(2)
+
+
+# --- Llegada por un warp (EventMapChange_LoadSeasons) ---------------------------
+
+func _warp_arrival() -> void:
+	PlayerData.current.flags[RpgSeason.SAVE_KEY] = RpgSeason.Season.SPRING
+	RpgSeason.month_override = 3   # marzo: otoño
+	check(RpgSeason.pending() == PackedInt32Array([0, 2]), "pendiente: de primavera a otoño")
+	RpgMapTravel.pending = {"kind": "script_warp", "coords": Vector2i(30, 20), "facing": RpgConst.DIR_SOUTH}
+	RpgMapTravel.set_black(true)
+	var map: RpgMap = load("res://scenes/maps/map_test.tscn").instantiate()
+	add_child(map)
+	await frames(2)
+	var b := map.season_banner
+	check(b != null and b.start_season == RpgSeason.Season.SUMMER and b.end_season == RpgSeason.Season.AUTUMN,
+		"al llegar por un warp sale el cartel: verano y otoño")
+	check(RpgSeason.current() == RpgSeason.Season.AUTUMN and layer_texture(map, "Bottom") == "Outside_autumn.png",
+		"la estación del mundo ya es otoño y el mapa también")
+	check(map.player_controls_locked and not RpgMapTravel.is_black(), "el jugador espera y el cartel tapa (sin el negro del fundido)")
+	var waited := 0
+	while map.season_banner_active() and waited < 1200:
+		await get_tree().physics_frame
+		waited += 1
+	# 2 + 11 + 31 + 11 + 1 + 11 + 61 + 21 + 1 fotogramas a 30 fps = 300 ticks
+	check(waited >= 280 and waited <= 320, "el cartel dura lo de B2W2 a 30 fps (%d ticks de física)" % waited)
+	await frames(30)
+	var w2 := 0
+	while map.player_controls_locked and w2 < 120:
+		await get_tree().physics_frame
+		w2 += 1
+	check(not map.player_controls_locked, "después, el jugador ya se mueve")
+	map.queue_free()
+	await frames(2)
+	# Sin cambio pendiente no sale
+	RpgMapTravel.pending = {"kind": "script_warp", "coords": Vector2i(30, 20)}
+	map = load("res://scenes/maps/map_test.tscn").instantiate()
+	add_child(map)
+	await frames(2)
+	check(map.season_banner == null, "sin cambio pendiente no hay cartel")
+	map.queue_free()
+	await frames(2)
+	# A un interior no cambia (EventMapChange_LoadSeasons: solo exteriores)
+	RpgSeason.month_override = 4   # invierno
+	RpgMapTravel.pending = {"kind": "script_warp", "coords": Vector2i(5, 5)}
+	map = load("res://scenes/maps/pokecenter.tscn").instantiate()
+	add_child(map)
+	await frames(2)
+	check(map.season_banner == null and RpgSeason.current() == RpgSeason.Season.AUTUMN, "al entrar en un interior no cambia")
+	map.queue_free()
+	await frames(2)
+	RpgMapTravel.set_black(false)
+
+
+# --- Formas (season_form.c) y encuentros ---------------------------------------
+
+func _forms_and_encounters() -> void:
+	var d := PartyPokemon.create("deerling", 10)
+	var s := PartyPokemon.create("sawsbuck", 40)
+	var p := PartyPokemon.create("pikachu", 5)
+	PlayerData.current.party = [d, s, p]
+	RpgSeason.set_current(RpgSeason.Season.WINTER)
+	check(d.species == "Deerling-Winter" and s.species == "Sawsbuck-Winter" and p.species == "Pikachu", "Deerling y Sawsbuck toman la forma de la estación (%s, %s)" % [d.species, s.species])
+	check(BattleDex.get_species(d.species) != null, "la forma existe en el Dex de combate")
+	RpgSeason.set_current(RpgSeason.Season.SPRING)
+	check(d.species == "Deerling" and s.species == "Sawsbuck", "primavera: la forma normal")
+	PlayerData.current.party = []
+	var map: RpgMap = load("res://scenes/maps/route_1.tscn").instantiate()
+	var t := EncounterTable.new()
+	map.season_encounter_tables = [null, null, null, t]
+	check(map.current_encounter_table() == map.encounter_table, "encuentros: sin tabla de la estación, la del mapa")
+	RpgSeason.set_current(RpgSeason.Season.WINTER)
+	check(map.current_encounter_table() == t, "encuentros: la tabla de invierno")
+	map.free()
+
+
+# --- Scripts -------------------------------------------------------------------
+
+func _scripts() -> void:
+	check(NovaScript.value("SEASON_SPRING") == 0 and NovaScript.value("SEASON_WINTER") == 3, "constantes SEASON_X")
+	var c := NovaScript.commands
+	check(c.has("getseason") and c.has("setseason") and c.has("resetseason") and c.has("seasonbanner"), "comandos getseason, setseason, resetseason, seasonbanner")
+	var ctx := PksScriptContext.new(null, null)
+	c["setseason"].call(ctx, ["SEASON_SUMMER"])
+	c["getseason"].call(ctx, ["VAR_RESULT"])
+	check(RpgSeason.current() == RpgSeason.Season.SUMMER and NovaScript.get_var("VAR_RESULT") == 1, "setseason lo pone y getseason lo lee")
+	c["resetseason"].call(ctx, [])
+	check(GameFlags.value("season_override") == -1, "resetseason vuelve a la del reloj")
+
+
+# --- Menú DEBUG > Estación -------------------------------------------------------
+
+func _debug_menu() -> void:
+	RpgSeason.month_override = 1
+	RpgSeason.set_current(RpgSeason.Season.SPRING)
+	var map: RpgMap = load("res://scenes/maps/map_test.tscn").instantiate()
+	add_child(map)
+	await frames(2)
+	var dbg: Node = load("res://scenes/ui/debug/debug_menu.tscn").instantiate()
+	map.add_child(dbg)
+	await frames(2)
+	var tab := dbg.find_child("Estación", true, false)
+	check(tab != null and tab.find_child("Seasons", true, false).get_child_count() == 4
+		and dbg.find_child("Flags", true, false).find_child("Flag_season_override", true, false) == null,
+		"pestaña Estación: un botón por estación (y no en Flags)")
+	dbg._set_season(RpgSeason.Season.WINTER)
+	check(GameFlags.value("season_override") == 3 and RpgSeason.current() == RpgSeason.Season.WINTER
+		and layer_texture(map, "Bottom") == "Outside_winter.png", "el botón fuerza la estación y el mapa cambia")
+	map.refresh_season(true)
+	check(map.season_banner == null, "ya puesta: refresh_season no enseña cartel")
+	RpgSeason.force(RpgSeason.Season.SUMMER)
+	map.refresh_season(true)
+	check(map.season_banner != null and map.season_banner.start_season == 0 and map.season_banner.end_season == 1,
+		"refresh_season con cartel: de invierno a verano pasa por primavera")
+	map.queue_free()
+	await frames(2)
+	RpgSeason.force(-1)
+
+
+func _save() -> void:
+	RpgSeason.set_current(RpgSeason.Season.AUTUMN)
+	var pd := PlayerData.from_dict(PlayerData.current.to_dict())
+	check(int(pd.flags.get(RpgSeason.SAVE_KEY, -1)) == RpgSeason.Season.AUTUMN, "la estación se guarda con la partida")

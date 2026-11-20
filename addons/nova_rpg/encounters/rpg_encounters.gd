@@ -57,7 +57,7 @@ func _init(m: RpgMap = null) -> void:
 
 
 func table() -> EncounterTable:
-	return map.encounter_table if map != null else null
+	return map.current_encounter_table() if map != null else null
 
 
 ## El tipo de encuentro de una casilla ("" si no hay).

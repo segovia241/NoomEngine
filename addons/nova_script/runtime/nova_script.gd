@@ -352,6 +352,11 @@ static func _eval(s: String) -> int:
 		return 0
 	if s.begins_with("WEATHER_"):
 		return weather_kind(s)
+	if s.begins_with("SEASON_"):
+		# SEASON_SPRING 0, SEASON_SUMMER 1, SEASON_AUTUMN 2, SEASON_WINTER 3 (system/season.h);
+		# SEASON_AUTO / SEASON_NONE -1 (la del reloj, para setseason).
+		var i := Array(RpgSeason.FILE_NAMES).find(s.trim_prefix("SEASON_").to_lower())
+		return i if i >= 0 else -1
 	if s.is_valid_identifier():
 		push_warning("NovaScript: constante desconocida «%s» (vale 0; NovaScript.register_constant)" % s)
 		return 0

@@ -70,6 +70,7 @@ func _ready() -> void:
 	tabs.add_child(_build_flags_tab())
 	tabs.add_child(_build_shaders_tab())
 	tabs.add_child(_build_weather_tab())
+	tabs.add_child(_build_season_tab())
 	_status = Label.new()
 	_status.add_theme_font_size_override("font_size", 11)
 	_status.add_theme_color_override("font_color", Color(0.6, 0.9, 0.6))
@@ -739,7 +740,7 @@ var _flag_box: VBoxContainer
 
 
 func _fill_flags() -> void:
-	_fill_flag_list(_flag_box, func(n: String) -> bool: return not n.begins_with("shader_") and not n.begins_with("weather_"))
+	_fill_flag_list(_flag_box, func(n: String) -> bool: return not n.begins_with("shader_") and not n.begins_with("weather_") and not n.begins_with("season_"))
 
 
 # --- Shaders ----------------------------------------------------------------
@@ -845,6 +846,89 @@ func _refresh_map_weather() -> void:
 	var scene := get_tree().current_scene
 	if scene != null and scene.has_method("refresh_weather"):
 		scene.refresh_weather()
+
+
+# --- Estación -----------------------------------------------------------------
+
+var _season_buttons := {}
+var _season_info: Label
+var _season_banner_check: CheckButton
+
+
+## Estaciones de Black 2 / White 2 (RpgSeason): una forzada o la del reloj (por mes, como B2W2), con
+## o sin el cartel. El cambio se ve al momento en el mapa de debajo y se guarda con la partida.
+func _build_season_tab() -> Control:
+	var tab := VBoxContainer.new()
+	tab.name = "Estación"
+	var info := Label.new()
+	info.text = "Estaciones de Black 2 / White 2: cambian cada mes (enero primavera, febrero verano...). " \
+		+ "Forzar una la pone ya en el mapa; en el juego cambia al entrar por una puerta a un exterior."
+	info.add_theme_font_size_override("font_size", 11)
+	info.modulate = Color(1, 1, 1, 0.7)
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tab.add_child(info)
+	var grid := GridContainer.new()
+	grid.name = "Seasons"
+	grid.columns = 2
+	tab.add_child(grid)
+	for k in RpgSeason.COUNT:
+		var b := Button.new()
+		b.name = "Season_%d" % k
+		b.text = RpgSeason.name_of(k)
+		b.toggle_mode = true
+		b.add_theme_font_size_override("font_size", 11)
+		b.tooltip_text = "SEASON_%s" % RpgSeason.FILE_NAMES[k].to_upper()
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.pressed.connect(func() -> void: _set_season(k))
+		grid.add_child(b)
+		_season_buttons[k] = b
+	var row := HBoxContainer.new()
+	tab.add_child(row)
+	_button(row, "La del reloj (por mes)", func() -> void: _set_season(-1))
+	_button(row, "Ver el cartel", func() -> void:
+		var scene := get_tree().current_scene
+		if scene is RpgMap:
+			close()
+			var s := RpgSeason.current()
+			(scene as RpgMap).show_season_banner(s, s))
+	_season_banner_check = CheckButton.new()
+	_season_banner_check.name = "Banner"
+	_season_banner_check.text = "Cartel al cambiar"
+	_season_banner_check.add_theme_font_size_override("font_size", 11)
+	_season_banner_check.button_pressed = GameFlags.is_on("season_banner")
+	_season_banner_check.toggled.connect(func(on: bool) -> void: GameFlags.set_flag("season_banner", on))
+	row.add_child(_season_banner_check)
+	_season_info = Label.new()
+	_season_info.add_theme_font_size_override("font_size", 11)
+	tab.add_child(_season_info)
+	_mark_season()
+	return tab
+
+
+## Fuerza la estación `k` (-1 = la del reloj) y la pone ya en el mapa; con el cartel marcado, se
+## cierra el menú para verlo (con las estaciones intermedias, como en B2W2).
+func _set_season(k: int) -> void:
+	RpgSeason.force(k)
+	var scene := get_tree().current_scene if is_inside_tree() else null
+	var banner := GameFlags.is_on("season_banner") and scene is RpgMap and RpgSeason.has_pending()
+	if scene is RpgMap:
+		(scene as RpgMap).refresh_season(banner)
+	else:
+		RpgSeason.set_current(RpgSeason.target())
+	_mark_season()
+	_say("Estación: %s" % (RpgSeason.name_of(k) if k >= 0 else "la del reloj (%s)" % RpgSeason.name_of(RpgSeason.target())))
+	if banner:
+		close()
+
+
+func _mark_season() -> void:
+	var forced := GameFlags.value("season_override")
+	var current := RpgSeason.current()
+	for k in _season_buttons:
+		_season_buttons[k].button_pressed = k == current
+	if _season_info != null:
+		_season_info.text = "Ahora: %s (%s). Por el reloj: %s (mes %d)." % [RpgSeason.name_of(current),
+			"forzada" if forced >= 0 else "la del reloj", RpgSeason.name_of(RpgSeason.real_time()), RpgSeason.month()]
 
 
 ## El mapa de debajo vuelve a mirar los flags de shaders.
