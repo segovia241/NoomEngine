@@ -132,7 +132,8 @@ static func apply(name: String) -> void:
 			NovaLanguage.load_translations()
 			TranslationServer.set_locale(String(v) if String(v) != "" else NovaLanguage.current())
 		"fullscreen":
-			if DisplayServer.get_name() != "headless":
+			# Jugando dentro de Nova (NovaEmbed) la ventana real va escondida: no se toca.
+			if DisplayServer.get_name() != "headless" and not Engine.has_meta("nova_embed"):
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if v else DisplayServer.WINDOW_MODE_WINDOWED)
 
 

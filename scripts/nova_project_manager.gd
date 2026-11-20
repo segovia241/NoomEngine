@@ -11,6 +11,11 @@ const GAME_WIDTH := 640
 const GAME_HEIGHT := 360
 ## Tamaño inicial de la ventana (escala x2).
 const WINDOW_SCALE := 2
+## Autoloads de los addons (nombre -> script), si el addon está en el proyecto.
+## NovaEmbed: «Jugar en Nova» (docs/JUGAR_EN_NOVA.md); sin --nova-embed no hace nada.
+const ADDON_AUTOLOADS: Dictionary = {
+	"NovaEmbed": "res://addons/nova_embed/nova_embed.gd",
+}
 
 var project_path: String = ""
 var project_name: String = ""
@@ -107,6 +112,7 @@ func _create_godot_project(path: String, name: String) -> Error:
 	var version_string := "%d.%d" % [engine_version.major, engine_version.minor]
 
 	var plugins_section := _build_enabled_plugins_section(path)
+	var autoload_section := build_autoload_section(path)
 
 	var main_scene_line := ""
 	var main_scene_file := path.path_join(MAIN_SCENE_PATH.trim_prefix("res://"))
@@ -123,7 +129,7 @@ config_version=5
 
 config/name="%s"
 %sconfig/features=PackedStringArray("%s", "GL Compatibility")
-
+%s
 [display]
 
 window/size/viewport_width=%d
@@ -179,7 +185,7 @@ textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 """ % [
-		name, main_scene_line, version_string,
+		name, main_scene_line, version_string, autoload_section,
 		GAME_WIDTH, GAME_HEIGHT, GAME_WIDTH * WINDOW_SCALE, GAME_HEIGHT * WINDOW_SCALE,
 		plugins_section, _build_input_section(),
 	]
@@ -187,6 +193,18 @@ renderer/rendering_method.mobile="gl_compatibility"
 	file.store_string(content)
 	file.close()
 	return OK
+
+
+## Sección [autoload] con los autoloads de los addons que tiene el proyecto ("" si ninguno).
+static func build_autoload_section(target_project_path: String) -> String:
+	var lines: Array[String] = []
+	for autoload_name in ADDON_AUTOLOADS:
+		var script: String = ADDON_AUTOLOADS[autoload_name]
+		if FileAccess.file_exists(target_project_path.path_join(script.trim_prefix("res://"))):
+			lines.append('%s="*%s"' % [autoload_name, script])
+	if lines.is_empty():
+		return ""
+	return "\n[autoload]\n\n%s\n" % "\n".join(lines)
 
 
 ## Controles del RPG base (RpgInput): las acciones nova_* con teclado y mando.
