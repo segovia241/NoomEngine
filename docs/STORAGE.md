@@ -39,9 +39,10 @@ se usan con `tr("CLAVE")`; en las escenas, con `TranslatedButton` (abajo).
 
 | Estado | Qué se hace |
 |---|---|
-| **Cuadrícula** (`GRID`) | Mover el cursor por la caja, la cabecera y el equipo. ↑ desde la primera fila: la cabecera, donde ←/→ cambian de caja; L/R cambian de caja en cualquier momento; → desde la última columna: el equipo. A sobre un Pokémon: estado de acción. Select: lo coge directamente. B: salir |
-| **Acción** (`ACTION`) | Elegir qué hacer: Mover, Datos, Quitar objeto (a la mochila), Liberar, Cancelar. ↑/↓ y A; B vuelve |
+| **Cuadrícula** (`GRID`) | Mover el cursor por la caja, la cabecera y el equipo. ↑ desde la primera fila: la cabecera, donde ←/→ cambian de caja y A le pone nombre (pantalla de nombres, `rename_box`); L/R cambian de caja en cualquier momento; → desde la última columna: el equipo. A sobre un Pokémon: estado de acción. Select: lo coge directamente. B: salir |
+| **Acción** (`ACTION`) | Elegir qué hacer: Mover, Datos, Mote (pantalla de nombres, `rename_pokemon`; también para el equipo), Quitar objeto (a la mochila), Liberar, Cancelar. ↑/↓ y A; B vuelve |
 | **Confirmar** (`CONFIRM`) | Sí / No (liberar) |
+| **Nombre** (`NAMING`) | La pantalla de nombres (`NameInputScreen`, `docs/NAME_INPUT.md`) está abierta encima; al cerrarla vuelve a la cuadrícula (`box_renamed`, `pokemon_renamed`) |
 
 **Mover:** el Pokémon queda «en la mano» (su casilla se marca y él va dibujado sobre el cursor).
 En la cuadrícula, A lo deja; si hay otro Pokémon, se cambian el sitio. B lo devuelve. El equipo no

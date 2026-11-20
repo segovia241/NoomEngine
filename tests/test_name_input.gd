@@ -2,7 +2,10 @@ extends Node
 ## Pantalla de escribir nombres de B2W2 (NameInputScreen) en un proyecto nuevo
 ## (tests/data/name_input_probe.gd.txt): gráficos de tools/rpg/build_name_input_assets.py, escribir
 ## con botones y con toques (InputEventScreenTouch / InputEventMouseButton), borrar, cambiar de
-## teclado, aceptar, nombre por defecto, filtro de palabras y de números, y el mote con su icono.
+## teclado, aceptar, nombre por defecto, filtro de palabras y de números, el mote con su icono,
+## límite fijo y sin límite (40 letras con botones y toques, el texto no se sale del recuadro), los
+## modos (jugador, mote, caja, rival, personalizado), propiedades cambiadas desde código y los usos
+## en el PC (renombrar caja y mote de un Pokémon del equipo).
 ##   godot --headless --path . res://tests/test_name_input.tscn
 
 var failures := 0

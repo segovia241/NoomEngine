@@ -4,6 +4,7 @@ STORAGE_BOX,Caja %d,Box %d
 STORAGE_PARTY,Equipo,Party
 STORAGE_MOVE,Mover,Move
 STORAGE_SUMMARY,Datos,Summary
+STORAGE_NICKNAME,Mote,Nickname
 STORAGE_TAKE_ITEM,Quitar objeto,Take item
 STORAGE_RELEASE,Liberar,Release
 STORAGE_CANCEL,Cancelar,Cancel

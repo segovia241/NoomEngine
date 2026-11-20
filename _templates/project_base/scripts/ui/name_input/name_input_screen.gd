@@ -1,12 +1,21 @@
 class_name NameInputScreen
 extends CanvasLayer
 ## Escribir un nombre: la pantalla de nombres de Pokémon Black 2 / White 2 (pokebw2 overlay 280,
-## src/ov280/name_input.c), con sus gráficos (tools/rpg/build_name_input_assets.py). Sirve para el
-## nombre del jugador al empezar y para el mote de un Pokémon.
+## src/ov280/name_input.c), con sus gráficos (tools/rpg/build_name_input_assets.py). Sirve para
+## todo lo que se nombra, con los modos de B2W2 (NAME_ENTRY_*, include/app/name_entry.h) y sus
+## valores por defecto (longitud, pregunta, icono), que se cambian en la escena (grupo «Modos»):
 ##
-##   var s := NameInputScreen.open_overlay(self, "¿Cómo te llamas?", 10, "Jugador")
+##   var s := NameInputScreen.open_player(self, "Nova")           # jugador: 7 letras, su icono
+##   var m := NameInputScreen.open_pokemon(self, pokemon)          # mote: 10, icono; vacío = sin mote
+##   var b := NameInputScreen.open_box(self, storage, 3)           # caja: 8, icono de caja; la renombra
+##   var r := NameInputScreen.open_rival(self, "Matís")            # rival: 7
+##   var c := NameInputScreen.open_custom(self, {"prompt": "¿Contraseña?", "length": 0, "icon": tex})
 ##   s.finished.connect(func(name: String): ...)
-##   var m := NameInputScreen.open_pokemon(self, pokemon)      # mote: su icono y «¿Qué mote...?»
+##   NameInputScreen.open_overlay(self, "¿Cómo te llamas?", 10, "Jugador")   # la de siempre
+##
+## Longitud: `max_length` letras, o 0 (o negativo) = sin límite. Hasta `max_boxes` letras se ven las
+## casillas con rayas de B2W2; con más (o sin límite) el nombre va en un recuadro (`name_field_rect`)
+## por el que el texto se desplaza para que siempre se vea el final (ver _draw_field).
 ##
 ## Escena: scenes/ui/name_input/name_input_screen.tscn (todo lo de abajo se cambia en el inspector:
 ## teclados, textos, longitudes, filtro, icono, gráficos y sonidos). Si no está, se crea con
@@ -46,7 +55,20 @@ const SCREEN_SIZE := Vector2(320, 180)
 ## Dónde cae la esquina de la pantalla de abajo de la DS (256×192) en la de 320×180.
 const BOARD_OFFSET := Vector2(32, -4)
 
-enum IconMode { PLAYER, POKEMON, CUSTOM, NONE }
+## max_length = UNLIMITED (o cualquier número <= 0): sin límite de letras.
+const UNLIMITED := 0
+## En los parámetros `length` de open_*: usar la longitud del modo (player_length, box_length...).
+const MODE_LENGTH := -1000
+
+## Para qué es la pantalla (NAME_ENTRY_*): decide los valores de apply_mode, qué escribe tocar el
+## icono y en qué hueco se recuerda el teclado. CUSTOM: lo que se configure.
+enum Mode { CUSTOM, PLAYER, POKEMON, BOX, RIVAL }
+## Icono de la izquierda (ICON_TYPE_*): BOX es el de la caja (icon_box.png) y RIVAL el gráfico de
+## mapa de rival_graphics.
+enum IconMode { PLAYER, POKEMON, CUSTOM, NONE, BOX, RIVAL }
+## Cómo se ve el nombre: AUTO (casillas hasta max_boxes letras; si no, recuadro con desplazamiento),
+## BOXES (siempre casillas, salvo sin límite) o SCROLL (siempre el recuadro).
+enum NameDisplay { AUTO, BOXES, SCROLL }
 ## Teclados (KEYBOARD_TYPE_*): son también las pestañas, de izquierda a derecha.
 enum Page { UPPER, LOWER, SYMBOLS, QWERTY }
 ## Qué hay en una posición del teclado (KEY_KIND_*).
@@ -67,10 +89,17 @@ const BAR_ANIM := [[3, 32], [2, 6], [1, 6], [0, 6], [1, 6], [2, 6]]
 const CURSOR_ANIM := [[0, 6], [1, 6], [2, 32], [1, 6]]
 
 @export_group("Textos")
-## La pregunta (open_overlay la cambia).
-@export var title := "¿Cómo te llamas?"
+## La pregunta (open_* la cambian). Cambiarla con la pantalla abierta se ve al momento.
+@export var title := "¿Cómo te llamas?":
+	set(v):
+		title = v
+		if not _message_pending:
+			message = v
 ## Pregunta del mote (%s = la especie).
 @export var nickname_prompt := "¿Qué mote le pones a %s?"
+@export var player_prompt := "¿Cómo te llamas?"
+@export var box_prompt := "¿Qué nombre le pones a la caja?"
+@export var rival_prompt := "¿Cómo se llama tu rival?"
 ## Al aceptar sin nombre (NameInput_Text_PleaseEnterName).
 @export var message_empty := "Escribe un nombre."
 ## Con demasiados números (%d = max_digits; NameInput_Text_NumbersMayContainOnly).
@@ -105,8 +134,35 @@ const CURSOR_ANIM := [[0, 6], [1, 6], [2, 32], [1, 6]]
 @export var start_page: Page = Page.UPPER
 @export var remember_page := true
 
+@export_group("Modos")
+## Para qué es (lo ponen open_*; apply_mode pone sus valores por defecto, los de abajo).
+@export var mode: Mode = Mode.CUSTOM
+## Letras de cada modo, como B2W2: jugador y rival 7 (game_start.c, event_name_entry.c), mote 10,
+## caja 8 (box2_main.c). 0 = sin límite.
+@export_range(0, 99, 1, "or_greater") var player_length := 7
+@export_range(0, 99, 1, "or_greater") var pokemon_length := 10
+@export_range(0, 99, 1, "or_greater") var box_length := 8
+@export_range(0, 99, 1, "or_greater") var rival_length := 7
+## Icono de la caja (celda «boxicon» de B2W2).
+@export var box_icon_texture: Texture2D:
+	set(v):
+		box_icon_texture = v
+		_changed()
+## Gráfico de mapa del rival (se ve mirando abajo, como el del jugador). Sin él, no hay icono.
+@export var rival_graphics: RpgObjectGraphics:
+	set(v):
+		rival_graphics = v
+		_changed()
+
 @export_group("Nombre")
-@export_range(1, 16) var max_length := 10
+## Letras como mucho; 0 (o negativo) = sin límite. Cambiarla con la pantalla abierta recorta lo
+## escrito.
+@export_range(0, 99, 1, "or_greater") var max_length := 10:
+	set(v):
+		max_length = v
+		if not is_unlimited() and text.length() > max_length:
+			text = text.left(max_length)
+		_changed()
 ## Lo que se devuelve si se acepta sin escribir nada (vacío = hay que escribir algo, salvo allow_empty).
 @export var default_name := ""
 ## Texto con el que empieza la casilla.
@@ -121,30 +177,78 @@ const CURSOR_ANIM := [[0, 6], [1, 6], [2, 32], [1, 6]]
 @export var extra_banned_words: PackedStringArray = []
 
 @export_group("Icono")
-@export var icon_mode: IconMode = IconMode.PLAYER
+@export var icon_mode: IconMode = IconMode.PLAYER:
+	set(v):
+		icon_mode = v
+		_changed()
 ## POKEMON: especie (id de Showdown), sexo ("M", "F", "N": su ♂ o ♀ al lado) y variocolor.
-@export var species := ""
+@export var species := "":
+	set(v):
+		species = v
+		_changed()
 @export_enum("M", "F", "N") var pokemon_gender := "N"
-@export var shiny := false
+@export var shiny := false:
+	set(v):
+		shiny = v
+		_changed()
 ## CUSTOM: la imagen (se centra en icon_position).
-@export var icon_texture: Texture2D
+@export var icon_texture: Texture2D:
+	set(v):
+		icon_texture = v
+		_changed()
 ## PLAYER: gráfico de mapa por aspecto (PlayerData.appearance 0, 1...): se ve mirando abajo.
 @export var player_graphics: Array[RpgObjectGraphics] = []
 ## Centro del icono (en píxeles de la pantalla de 320×180).
 @export var icon_position := Vector2(46, 16)
+## Escala del gráfico de mapa (jugador y rival).
 @export var player_icon_scale := 1.0
-## Lo que escribe tocar el icono, salvo en el mote (que escribe la especie). Vacío = borra.
+## Lo que escribe tocar el icono. Vacío: en el mote, el nombre de la especie (o el mote que tenía);
+## en la caja y el rival, el nombre con el que se abrió; en el resto, borra (NameEntry_GetPresetName).
 @export var icon_fill_text := ""
 
+@export_group("Recuadro del nombre")
+@export var name_display: NameDisplay = NameDisplay.AUTO:
+	set(v):
+		name_display = v
+		_changed()
+## Casillas que caben (B2W2: 10). Con más letras (o sin límite) se usa el recuadro.
+@export_range(1, 16) var max_boxes := 10:
+	set(v):
+		max_boxes = v
+		_changed()
+## Ancho de cada casilla (las rayas de name_bar, 14 en B2W2).
+@export var box_spacing := 14
+## El recuadro del nombre largo, en píxeles de la pantalla de 320×180: el texto no sale de él; si no
+## cabe, se desplaza a la izquierda para que se vea el final, con `overflow_marker` delante.
+@export var name_field_rect := Rect2(98, 9, 204, 24):
+	set(v):
+		name_field_rect = v
+		_changed()
+## Lo que se ve al principio del recuadro cuando el texto no cabe ("" = nada).
+@export var overflow_marker := "…"
+## Hueco que se deja a la derecha del cursor del recuadro.
+@export var field_margin := 2.0
+## Enseñar las letras escritas («12/20», o «12» sin límite) a la derecha de la pregunta cuando se
+## usa el recuadro.
+@export var show_length_counter := true
+
 @export_group("Gráficos")
-@export var font: Font
+@export var font: Font:
+	set(v):
+		font = v
+		_font_dirty = true
+		_changed()
 @export var font_size := 16
 @export var text_color := Color8(246, 246, 246)
 @export var text_shadow := Color8(123, 123, 123)
 @export var label_color := Color8(205, 238, 230)
 @export var male_color := Color8(74, 148, 255)
 @export var female_color := Color8(255, 98, 98)
-@export var background_color := Color8(8, 24, 41)
+@export var background_color := Color8(8, 24, 41):
+	set(v):
+		background_color = v
+		if _bg != null:
+			_bg.color = v
 @export var background_texture: Texture2D
 @export var keys_alpha_texture: Texture2D
 @export var keys_alpha_lit_texture: Texture2D
@@ -175,7 +279,7 @@ const CURSOR_ANIM := [[0, 6], [1, 6], [2, 32], [1, 6]]
 @export var repeat_delay := 14
 @export var repeat_rate := 4
 
-## El último teclado usado por tipo de icono (remember_page).
+## El último teclado usado por modo (o por tipo de icono en CUSTOM) (remember_page).
 static var _last_pages := {}
 static var _banned_cache := {}
 
@@ -195,7 +299,15 @@ var _message_pending := false
 var _prev := 0
 var _hold := 0
 var _root: Control
+var _bg: ColorRect
 var _board: Control
+## El recuadro del nombre largo (recorta lo que se sale) y el fundido, encima de todo.
+var _field: Control
+var _fade_rect: ColorRect
+## Cuánto se ha desplazado el texto del recuadro a la izquierda (píxeles).
+var _field_scroll := 0.0
+var _dirty := false
+var _font_dirty := false
 var _sfx: AudioStreamPlayer
 var _font: Font
 var _fade := 1.0
@@ -224,11 +336,13 @@ var _icon_region := Rect2()
 var _player_graphics: RpgObjectGraphics
 
 
-## Abre la pantalla encima de `host` (la de la escena si existe). `length`: letras como mucho;
-## `default_text`: lo que se devuelve si se acepta sin escribir nada.
+## Abre la pantalla encima de `host` (la de la escena si existe). `length`: letras como mucho (0 =
+## sin límite); `default_text`: lo que se devuelve si se acepta sin escribir nada. Es la de siempre
+## (la usa NewGameIntro): icono del jugador y los valores de la escena.
 static func open_overlay(host: Node, prompt: String = "¿Cómo te llamas?", length: int = 10,
 		default_text: String = "") -> NameInputScreen:
 	var s := create()
+	s.mode = Mode.PLAYER
 	s.title = prompt
 	s.max_length = length
 	s.default_name = default_text
@@ -236,26 +350,192 @@ static func open_overlay(host: Node, prompt: String = "¿Cómo te llamas?", leng
 	return s
 
 
-## El mote de un Pokémon: su icono (y su ♂ o ♀), «¿Qué mote le pones a X?» y tocar el icono escribe
-## el nombre de la especie. Vacío = sin mote (devuelve "").
-static func open_pokemon(host: Node, pokemon: PartyPokemon, length: int = 10, prompt: String = "") -> NameInputScreen:
-	return open_species(host, pokemon.species, pokemon.gender, length, prompt, pokemon.shiny, pokemon.nickname)
-
-
-static func open_species(host: Node, species_id: String, gender: String = "N", length: int = 10,
-		prompt: String = "", is_shiny: bool = false, current_name: String = "") -> NameInputScreen:
+## El nombre del jugador (NAME_ENTRY_PLAYER): su icono, player_prompt y player_length letras (7).
+## No se acepta vacío: devuelve `default_text` si hay; si no, pide un nombre.
+static func open_player(host: Node, default_text: String = "", options: Dictionary = {}) -> NameInputScreen:
 	var s := create()
-	s.icon_mode = IconMode.POKEMON
+	s.apply_mode(Mode.PLAYER)
+	s.default_name = default_text
+	s.configure(options)
+	host.add_child(s)
+	return s
+
+
+## El nombre del rival (NAME_ENTRY_RIVAL): rival_graphics de icono, rival_prompt y rival_length (7).
+static func open_rival(host: Node, default_text: String = "", options: Dictionary = {}) -> NameInputScreen:
+	var s := create()
+	s.apply_mode(Mode.RIVAL)
+	s.default_name = default_text
+	s.configure(options)
+	host.add_child(s)
+	return s
+
+
+## El mote de un Pokémon (NAME_ENTRY_POKEMON): su icono (y su ♂ o ♀), «¿Qué mote le pones a X?»,
+## empieza con el mote que tenga y tocar el icono escribe el nombre de la especie. Vacío = sin mote
+## (devuelve ""). `length`: MODE_LENGTH = pokemon_length (10).
+static func open_pokemon(host: Node, pokemon: PartyPokemon, length: int = MODE_LENGTH, prompt: String = "",
+		options: Dictionary = {}) -> NameInputScreen:
+	return open_species(host, pokemon.species, pokemon.gender, length, prompt, pokemon.shiny, pokemon.nickname, options)
+
+
+static func open_species(host: Node, species_id: String, gender: String = "N", length: int = MODE_LENGTH,
+		prompt: String = "", is_shiny: bool = false, current_name: String = "",
+		options: Dictionary = {}) -> NameInputScreen:
+	var s := create()
 	s.species = species_id
 	s.pokemon_gender = gender
 	s.shiny = is_shiny
-	s.max_length = length
-	s.allow_empty = true
-	s.default_name = ""
+	s.apply_mode(Mode.POKEMON)
+	if length != MODE_LENGTH:
+		s.max_length = length
 	s.initial_text = current_name
-	s.title = prompt if not prompt.is_empty() else s.nickname_prompt % species_name(species_id)
+	if not prompt.is_empty():
+		s.title = prompt
+	s.configure(options)
 	host.add_child(s)
 	return s
+
+
+## El nombre de una caja del PC (NAME_ENTRY_BOX, box2_main.c): icono de caja, box_prompt,
+## box_length (8) y empieza con su nombre («Caja 4» si no tiene). Vacío = se queda como estaba. Con
+## `storage`, al aceptar la renombra (set_box_name; el nombre por defecto se guarda como "" para que
+## siga traduciéndose). `box` < 0: la caja actual de `storage`.
+static func open_box(host: Node, storage: PCStorage = null, box: int = -1, options: Dictionary = {}) -> NameInputScreen:
+	if box < 0:
+		box = storage.current_box if storage != null else 0
+	var fallback := default_box_name(box)
+	var current := storage.box_name(box) if storage != null else ""
+	var s := create()
+	s.apply_mode(Mode.BOX)
+	s.initial_text = current if not current.is_empty() else fallback
+	s.default_name = s.initial_text
+	s.configure(options)
+	if storage != null:
+		s.finished.connect(func(n: String) -> void:
+			storage.set_box_name(box, "" if n == fallback else n))
+	host.add_child(s)
+	return s
+
+
+## Cualquier otra cosa (NAME_ENTRY_CUSTOM): sin icono salvo que se dé, y lo que digan `options`
+## (ver configure: "prompt", "length", "icon", "text", "default"... o cualquier propiedad).
+static func open_custom(host: Node, options: Dictionary = {}) -> NameInputScreen:
+	var s := create()
+	s.apply_mode(Mode.CUSTOM)
+	s.icon_mode = IconMode.NONE
+	s.configure(options)
+	host.add_child(s)
+	return s
+
+
+## «Caja N» (la clave STORAGE_BOX del CSV, como el PC).
+static func default_box_name(box: int) -> String:
+	var t := TranslationServer.translate("STORAGE_BOX")
+	if t == "STORAGE_BOX" or not t.contains("%d"):
+		t = "Caja %d"
+	return t % (box + 1)
+
+
+## Pone los valores por defecto de un modo (los del grupo «Modos» de la escena): pregunta, longitud,
+## icono y si se acepta vacío. open_* la llaman antes de sus parámetros y de `options`.
+func apply_mode(m: Mode) -> void:
+	mode = m
+	match m:
+		Mode.PLAYER:
+			icon_mode = IconMode.PLAYER
+			title = player_prompt
+			max_length = player_length
+			allow_empty = false
+		Mode.RIVAL:
+			icon_mode = IconMode.RIVAL
+			title = rival_prompt
+			max_length = rival_length
+			allow_empty = false
+		Mode.POKEMON:
+			icon_mode = IconMode.POKEMON
+			title = nickname_prompt % species_name(species) if "%s" in nickname_prompt else nickname_prompt
+			max_length = pokemon_length
+			allow_empty = true
+			default_name = ""
+		Mode.BOX:
+			icon_mode = IconMode.BOX
+			title = box_prompt
+			max_length = box_length
+			allow_empty = true
+
+
+## Cambia propiedades de golpe: cualquier propiedad por su nombre, y estos atajos: "prompt" (title),
+## "length" (max_length; 0 = sin límite), "text" (initial_text), "default" (default_name), "icon"
+## (una Texture2D: icon_texture con icon_mode CUSTOM; null: sin icono) y "mode" (apply_mode).
+func configure(options: Dictionary) -> NameInputScreen:
+	if options.has("mode"):
+		apply_mode(options["mode"])
+	for k in options:
+		var v: Variant = options[k]
+		match String(k):
+			"mode":
+				pass
+			"prompt":
+				title = v
+			"length":
+				max_length = v
+			"text":
+				initial_text = v
+				if is_node_ready():
+					text = _clip(v)
+			"default":
+				default_name = v
+			"icon":
+				icon_texture = v
+				icon_mode = IconMode.CUSTOM if v != null else IconMode.NONE
+			_:
+				if String(k) in self:
+					set(k, v)
+				else:
+					push_warning("NameInputScreen: no hay propiedad «%s»" % k)
+	return self
+
+
+## Sin límite de letras (max_length <= 0).
+func is_unlimited() -> bool:
+	return max_length <= 0
+
+
+## Si el nombre va en el recuadro con desplazamiento (no en casillas).
+func uses_field() -> bool:
+	if is_unlimited() or name_display == NameDisplay.SCROLL:
+		return true
+	return name_display == NameDisplay.AUTO and max_length > max_boxes
+
+
+func _has_room() -> bool:
+	return is_unlimited() or text.length() < max_length
+
+
+func _clip(s: String) -> String:
+	return s if is_unlimited() else s.left(max_length)
+
+
+## Una propiedad que se ve ha cambiado: se aplica en el siguiente fotograma (o con refresh()).
+func _changed() -> void:
+	_dirty = true
+
+
+## Vuelve a aplicar lo que depende de las propiedades (fuente, icono, recuadro, colores): lo hace
+## sola al cambiarlas, pero se puede llamar para verlo en el mismo fotograma.
+func refresh() -> void:
+	_dirty = false
+	if not is_node_ready() or _board == null:
+		return
+	if _font_dirty:
+		_font_dirty = false
+		_make_font()
+	text = _clip(text)
+	_setup_icon()
+	_place_field()
+	_board.queue_redraw()
+	_field.queue_redraw()
 
 
 ## Una pantalla nueva: la escena (con lo que diga su inspector) o, si no hay, el script solo.
@@ -289,21 +569,27 @@ func _init() -> void:
 func _ready() -> void:
 	RpgInput.ensure_actions()
 	_load_defaults()
-	text = initial_text.left(max_length)
+	text = _clip(initial_text)
 	message = title
 	page = start_page
-	if remember_page and _last_pages.has(icon_mode):
-		page = _last_pages[icon_mode]
+	if remember_page and _last_pages.has(_page_slot()):
+		page = _last_pages[_page_slot()]
 	if page == Page.QWERTY and not qwerty_enabled:
 		page = Page.UPPER
 	_next_page = page
 	_hl_page = page
 	_build()
 	_setup_icon()
+	_dirty = false
 	_hl_set(Highlight.BLINK, _rect(cursor))
 	_prev = RpgInput.read_held()
 	_fade = 1.0 if fade_time > 0.0 else 0.0
 	_fade_dir = -1.0
+
+
+## Hueco en el que se recuerda el teclado: el modo (el de B2W2) o, en CUSTOM, el tipo de icono.
+func _page_slot() -> String:
+	return "m%d" % mode if mode != Mode.CUSTOM else "i%d" % icon_mode
 
 
 func _load_defaults() -> void:
@@ -326,6 +612,7 @@ func _load_defaults() -> void:
 	name_bar_texture = tex.call(name_bar_texture, "name_bar.png")
 	cursor_left_texture = tex.call(cursor_left_texture, "cursor_left.png")
 	cursor_right_texture = tex.call(cursor_right_texture, "cursor_right.png")
+	box_icon_texture = tex.call(box_icon_texture, "icon_box.png")
 	var snd := func(s: AudioStream, file: String) -> AudioStream:
 		if s != null:
 			return s
@@ -339,6 +626,11 @@ func _load_defaults() -> void:
 	sound_error = snd.call(sound_error, "beep.ogg")
 	if font == null and ResourceLoader.exists("res://fonts/power_clear.ttf"):
 		font = load("res://fonts/power_clear.ttf")
+	_make_font()
+
+
+func _make_font() -> void:
+	_font_dirty = false
 	_font = font
 	if font is FontFile:
 		# Letra de píxeles: sin suavizado, como la de la DS.
@@ -356,11 +648,11 @@ func _build() -> void:
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_root)
-	var bg := ColorRect.new()
-	bg.color = background_color
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.add_child(bg)
+	_bg = ColorRect.new()
+	_bg.color = background_color
+	_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_bg)
 	_board = Control.new()
 	_board.name = "Board"
 	_board.size = SCREEN_SIZE
@@ -369,6 +661,21 @@ func _build() -> void:
 	_board.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_board.draw.connect(_draw_board)
 	_root.add_child(_board)
+	# El recuadro del nombre largo: un Control que recorta (clip_contents) lo que se sale.
+	_field = Control.new()
+	_field.name = "NameField"
+	_field.clip_contents = true
+	_field.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_field.draw.connect(_draw_field)
+	_board.add_child(_field)
+	_place_field()
+	# El fundido va encima de todo (también del recuadro).
+	_fade_rect = ColorRect.new()
+	_fade_rect.name = "Fade"
+	_fade_rect.size = SCREEN_SIZE
+	_fade_rect.color = Color(0, 0, 0, _fade)
+	_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_board.add_child(_fade_rect)
 	_root.resized.connect(_center_board)
 	_center_board()
 	_sfx = AudioStreamPlayer.new()
@@ -381,9 +688,24 @@ func _center_board() -> void:
 		_board.position = ((_root.size - SCREEN_SIZE * SCALE) / 2.0).floor()
 
 
+func _place_field() -> void:
+	if _field == null:
+		return
+	_field.position = name_field_rect.position
+	_field.size = name_field_rect.size
+	_field.visible = uses_field()
+
+
 func _setup_icon() -> void:
 	_icon_tex = null
+	_player_graphics = null
 	match icon_mode:
+		IconMode.BOX:
+			_icon_tex = box_icon_texture
+		IconMode.RIVAL:
+			_player_graphics = rival_graphics
+			if rival_graphics != null:
+				_icon_tex = rival_graphics.texture
 		IconMode.PLAYER:
 			var gs := player_graphics
 			if gs.is_empty():
@@ -408,7 +730,7 @@ func _update_icon_region() -> void:
 	if _icon_tex == null:
 		return
 	match icon_mode:
-		IconMode.PLAYER:
+		IconMode.PLAYER, IconMode.RIVAL:
 			# Mirando abajo: quieto, paso, quieto, paso (imágenes 0, 3, 0, 4 de pokeemerald).
 			var image: int = [0, 3, 0, 4][(_frame_count / 16) % 4]
 			_icon_region = _player_graphics.frame_region(image, false)[0]
@@ -723,6 +1045,8 @@ func _move(d: Vector2i) -> void:
 
 func _physics_process(_d: float) -> void:
 	_frame_count += 1
+	if _dirty:
+		refresh()
 	_update_fade()
 	if not _done and _slide_stage < 0:
 		var held := RpgInput.read_held()
@@ -746,6 +1070,8 @@ func _physics_process(_d: float) -> void:
 	_update_icon_region()
 	if _board != null:
 		_board.queue_redraw()
+		_field.queue_redraw()
+		_fade_rect.color = Color(0, 0, 0, _fade)
 
 
 func _input(event: InputEvent) -> void:
@@ -867,14 +1193,14 @@ func _select(at: Vector2i, by_position: bool, button: int) -> void:
 			var ch := char_at(cursor)
 			if ch == " " and kind == Kind.CHAR and not blank_keys_type_space:
 				_play(sound_error)
-			elif text.length() < max_length:
+			elif _has_room():
 				text += ch
 				_bar_time = 0
 				_play(sound_type)
 			else:
 				_play(sound_error)
-			# KEYBOARD_STATE_CHECK_FULL: con el nombre lleno, el cursor va a OK.
-			if text.length() >= max_length:
+			# KEYBOARD_STATE_CHECK_FULL: con el nombre lleno, el cursor va a OK (sin límite, nunca).
+			if not _has_room():
 				cursor = find_kind(Kind.OK)
 		Kind.TYPE_UPPER, Kind.TYPE_LOWER, Kind.TYPE_SYMBOLS, Kind.TYPE_QWERTY:
 			var t: int = kind - Kind.TYPE_UPPER
@@ -930,7 +1256,7 @@ func _accept() -> void:
 			return
 	_play(sound_accept)
 	if remember_page:
-		_last_pages[icon_mode] = page
+		_last_pages[_page_slot()] = page
 	_done = true
 	_result = result
 	_fade_dir = 1.0
@@ -1119,9 +1445,12 @@ func _update_icon() -> void:
 			_bounce = -1
 			# NameEntry_GetPresetName: el nombre que ofrece el icono.
 			var preset := icon_fill_text
-			if icon_mode == IconMode.POKEMON:
-				preset = initial_text if not initial_text.is_empty() else species_name(species)
-			text = preset.left(max_length)
+			if preset.is_empty():
+				if mode == Mode.POKEMON or icon_mode == IconMode.POKEMON:
+					preset = initial_text if not initial_text.is_empty() else species_name(species)
+				elif mode == Mode.BOX or mode == Mode.RIVAL:
+					preset = initial_text
+			text = _clip(preset)
 			_bar_time = 0
 			if _message_pending:
 				_restore_message()
@@ -1203,10 +1532,13 @@ func _draw_board() -> void:
 		var f := _anim_frame(CURSOR_ANIM, _cursor_time)
 		_draw_frame(cursor_left_texture, f, 32, BOARD_OFFSET + Vector2(_hl_rect.position.x * 8 + 7, cy) - Vector2(16, 16))
 		_draw_frame(cursor_right_texture, f, 32, BOARD_OFFSET + Vector2(_hl_rect.end.x * 8 - 7, cy) - Vector2(16, 16))
-	# La pregunta, en la banda de arriba.
+	# La pregunta, en la banda de arriba (y, con el recuadro, cuántas letras van).
 	_text(Vector2(100, -1), tr(message), text_color, text_shadow)
-	if _fade > 0.0:
-		b.draw_rect(Rect2(Vector2.ZERO, SCREEN_SIZE), Color(0, 0, 0, _fade))
+	if uses_field() and show_length_counter:
+		var c := length_counter()
+		var w := _font.get_string_size(c, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+		_text(Vector2(name_field_rect.end.x - w, -1), c, label_color, text_shadow)
+	# El fundido lo dibuja _fade_rect, encima del recuadro del nombre.
 
 
 ## Rectángulos encendidos: [rect en tiles, cuánto]. La tecla del cursor, la pestaña del teclado que
@@ -1254,11 +1586,14 @@ func _button_label(k: int, pos: Vector2i) -> String:
 	return ""
 
 
-## Las casillas del nombre (name_bar: la actual late) y sus letras (NameBox_Update).
+## Las casillas del nombre (name_bar: la actual late) y sus letras (NameBox_Update). Con el recuadro
+## (nombre largo o sin límite) lo dibuja _draw_field.
 func _draw_name() -> void:
+	if uses_field():
+		return
 	var start := _name_left()
 	for i in max_length:
-		var x := start + i * 14
+		var x := start + i * box_spacing
 		var cell := 0
 		if i == text.length():
 			cell = _anim_frame(BAR_ANIM, _bar_time)
@@ -1266,15 +1601,83 @@ func _draw_name() -> void:
 		if i < text.length():
 			var ch := text[i]
 			var w := _font.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-			_text(BOARD_OFFSET + Vector2(x + 7 - floorf(w / 2.0), 16), ch, text_color, text_shadow)
+			_text(BOARD_OFFSET + Vector2(x + box_spacing / 2 - floorf(w / 2.0), 16), ch, text_color, text_shadow)
 
 
 ## x de la primera casilla en la pantalla de la DS: centradas si caben 8 o menos (NameBox_Init).
 func _name_left() -> int:
 	var off := 0
 	if max_length <= 8:
-		off = maxi(0, 64 - max_length * 14 / 2)
+		off = maxi(0, 64 - max_length * box_spacing / 2)
 	return 64 + off
+
+
+## «12/20», o «12» sin límite.
+func length_counter() -> String:
+	return str(text.length()) if is_unlimited() else "%d/%d" % [text.length(), max_length]
+
+
+## Ancho del texto con la fuente de la pantalla.
+func text_width(s: String) -> float:
+	if s.is_empty() or _font == null:
+		return 0.0
+	return _font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+
+
+## Cuánto hay que desplazar el texto del recuadro para que se vea el final y el cursor de escritura
+## (la raya que late) quepa detrás.
+func field_scroll() -> float:
+	var caret := float(box_spacing)
+	return maxf(0.0, text_width(text) + caret + field_margin - name_field_rect.size.x)
+
+
+## Dónde queda el texto del recuadro (en la pantalla de 320×180), antes de recortar: empieza a la
+## izquierda del recuadro si está desplazado; su final siempre cae dentro.
+func field_text_rect() -> Rect2:
+	var top := BOARD_OFFSET.y + 16.0
+	return Rect2(name_field_rect.position.x - field_scroll(), top, text_width(text), _font.get_height(font_size))
+
+
+## Lo que se ve del nombre en el recuadro: las letras enteras que caen dentro (con la marca de
+## desbordamiento delante, si la hay, tapando el principio).
+func visible_text() -> String:
+	if not uses_field():
+		return text
+	var scroll := field_scroll()
+	var left := scroll + (text_width(overflow_marker) + 2.0 if scroll > 0.0 and not overflow_marker.is_empty() else 0.0)
+	for i in text.length() + 1:
+		if text_width(text.left(i)) >= left - 0.01:
+			return text.substr(i)
+	return ""
+
+
+## El recuadro del nombre largo: rayas a lo ancho, el texto desplazado para que se vea el final, la
+## raya que late detrás de la última letra y, si no cabe, `overflow_marker` al principio. Se recorta
+## en el recuadro (clip_contents).
+func _draw_field() -> void:
+	if not uses_field():
+		return
+	var f := _field
+	var r := name_field_rect
+	var scroll := field_scroll()
+	_field_scroll = scroll
+	var bar_y := BOARD_OFFSET.y + 29.0 - r.position.y
+	var text_y := BOARD_OFFSET.y + 16.0 - r.position.y
+	var end_x := text_width(text) - scroll
+	# Rayas fijas por todo el ancho (se mueven con el texto) y la que late donde va la siguiente letra.
+	var step := float(box_spacing)
+	var x := -fmod(scroll, step)
+	while x < r.size.x:
+		if x + step <= end_x or x >= end_x + step:
+			_draw_frame_on(f, name_bar_texture, 0, 16, Vector2(x, bar_y))
+		x += step
+	var caret := _anim_frame(BAR_ANIM, _bar_time) if _has_room() else 0
+	_draw_frame_on(f, name_bar_texture, caret, 16, Vector2(end_x, bar_y))
+	_text(Vector2(-scroll, text_y), text, text_color, text_shadow, 1.0, f)
+	if scroll > 0.0 and not overflow_marker.is_empty():
+		var mw := text_width(overflow_marker)
+		f.draw_rect(Rect2(0, 0, mw + 2.0, r.size.y), background_color)
+		_text(Vector2(0, text_y), overflow_marker, label_color, text_shadow, 1.0, f)
 
 
 func _draw_icon() -> void:
@@ -1284,9 +1687,9 @@ func _draw_icon() -> void:
 	if _bounce >= 0:
 		center.y -= 12.0 * sin(_bounce * PI / 8.0)
 	var size := Vector2(32, 32)
-	if icon_mode == IconMode.PLAYER:
+	if icon_mode == IconMode.PLAYER or icon_mode == IconMode.RIVAL:
 		size = _icon_region.size * player_icon_scale
-	elif icon_mode == IconMode.CUSTOM:
+	elif icon_mode == IconMode.CUSTOM or icon_mode == IconMode.BOX:
 		size = _icon_region.size
 	_board.draw_texture_rect_region(_icon_tex, Rect2((center - size / 2.0).round(), size), _icon_region)
 	if icon_mode == IconMode.POKEMON and pokemon_gender != "N":
@@ -1307,21 +1710,27 @@ func _anim_frame(anim: Array, t: int) -> int:
 
 
 func _draw_frame(tex: Texture2D, index: int, w: int, pos: Vector2) -> void:
+	_draw_frame_on(_board, tex, index, w, pos)
+
+
+func _draw_frame_on(ci: CanvasItem, tex: Texture2D, index: int, w: int, pos: Vector2) -> void:
 	if tex == null:
 		return
 	var h := tex.get_height()
-	_board.draw_texture_rect_region(tex, Rect2(pos, Vector2(w, h)), Rect2(index * w, 0, w, h))
+	ci.draw_texture_rect_region(tex, Rect2(pos, Vector2(w, h)), Rect2(index * w, 0, w, h))
 
 
-func _text(top_left: Vector2, s: String, color: Color, shadow: Color, alpha: float = 1.0) -> void:
+func _text(top_left: Vector2, s: String, color: Color, shadow: Color, alpha: float = 1.0, ci: CanvasItem = null) -> void:
 	if s.is_empty():
 		return
+	if ci == null:
+		ci = _board
 	var base := top_left + Vector2(0, _font.get_ascent(font_size))
 	if shadow.a > 0.0:
 		var sh := Color(shadow, shadow.a * alpha)
 		for o in [Vector2(1, 0), Vector2(0, 1), Vector2(1, 1)]:
-			_board.draw_string(_font, base + o, s, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, sh)
-	_board.draw_string(_font, base, s, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(color, color.a * alpha))
+			ci.draw_string(_font, base + o, s, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, sh)
+	ci.draw_string(_font, base, s, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(color, color.a * alpha))
 
 
 func _text_centered(center: Vector2, s: String, color: Color, shadow: Color, alpha: float = 1.0) -> void:

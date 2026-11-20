@@ -22,10 +22,12 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/ui/name_input_switch.ogg" id="20"]
 [ext_resource type="AudioStream" path="res://audio/sfx/ui/name_input_accept.ogg" id="21"]
 [ext_resource type="AudioStream" path="res://audio/sfx/ui/beep.ogg" id="22"]
+[ext_resource type="Texture2D" path="res://graphics/ui/name_input/icon_box.png" id="23"]
 
 [node name="NameInputScreen" type="CanvasLayer"]
 layer = 40
 script = ExtResource("1")
+box_icon_texture = ExtResource("23")
 font = ExtResource("2")
 background_texture = ExtResource("3")
 keys_alpha_texture = ExtResource("4")
