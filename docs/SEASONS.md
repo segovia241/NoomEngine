@@ -3,7 +3,7 @@
 Las estaciones de Black 2 / White 2 en el mapa: el mundo tiene una estación (primavera, verano,
 otoño o invierno), los mapas exteriores cambian sus tiles con ella y, al cambiar, sale el cartel de
 B2W2 («Spring», «Summer»…). Código en `addons/nova_rpg/season/` (`RpgSeason`, `RpgSeasonBanner`);
-recursos de `tools/rpg/build_seasons.py` (de dónde salen: `docs/guia_claude/07_estaciones.md`).
+recursos de `tools/rpg/build_seasons.py` (de dónde salen: `docs/guia_claude/09_estaciones.md`).
 
 ## Cómo funciona en B2W2
 

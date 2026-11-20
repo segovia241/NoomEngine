@@ -22,7 +22,7 @@ Cosas que faltan o que quedaron a medias. Al resolver una, se borra de aquí.
   calendario (`zone_weather.c`), Shaymin, registrar en la Pokédex la forma nueva de Deerling/Sawsbuck,
   cambiar la estación con Cuerda Huida/Excavar.
 - **Tilesets:** las variantes salen de recolorear la vegetación con los colores de B2W2; no hay nieve
-  dibujada en invierno ni árboles naranjas del todo en otoño (`docs/guia_claude/07_estaciones.md`).
+  dibujada en invierno ni árboles naranjas del todo en otoño (`docs/guia_claude/09_estaciones.md`).
 - **Sprites de las formas:** Deerling/Sawsbuck cambian de especie (`Deerling-Summer`…); la plantilla
   no trae sprites de esas formas.
 

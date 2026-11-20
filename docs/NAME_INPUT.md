@@ -3,7 +3,7 @@
 La pantalla de escribir nombres de Pokémon Black 2 / White 2 (pokebw2, overlay 280:
 `src/ov280/name_input.c`), con sus gráficos y sonidos, que saca de pokebw2
 `tools/rpg/build_name_input_assets.py` (proceso en
-[`guia_claude/07_pantalla_nombres.md`](guia_claude/07_pantalla_nombres.md)). Se usa para el
+[`guia_claude/08_pantalla_nombres.md`](guia_claude/08_pantalla_nombres.md)). Se usa para el
 nombre del jugador en la nueva partida y para el mote de un Pokémon. Funciona con botones
 (`RpgInput`) y con el táctil o el ratón.
 

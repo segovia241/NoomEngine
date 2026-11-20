@@ -14,8 +14,8 @@ Nova. Úsala como receta antes de tocar encuentros, música o cualquier otro por
 | [05_scripting.md](05_scripting.md) | Los scripts `.pks` (Poryscript portado): cómo está hecho, dónde se engancha, cómo añadir comandos y mantener el compilador igual que Poryscript |
 | [06_sprites_entrenadores.md](06_sprites_entrenadores.md) | Cómo se hornean los sprites de entrenador de B2W2 (MCSS) a fotogramas, la trampa de las unidades y la música de entrenadores |
 | [07_eleccion_genero.md](07_eleccion_genero.md) | La elección de chico o chica de la presentación: el modelo 3D de B2W2 horneado a sprites y tabla por fotograma (`build_gender_select.py`), botones y toque |
-| [07_pantalla_nombres.md](07_pantalla_nombres.md) | La pantalla de escribir nombres (overlay 280): de dónde sale cada gráfico, el truco de los bancos de paleta del cursor, la disposición de las dos pantallas en 640×360 y qué se portó del C |
-| [07_estaciones.md](07_estaciones.md) | Las estaciones de B2W2: qué se portó de `season.c` y `event_season_banner.c` (30 fps), los carteles y cómo se sacan los tilesets por estación de las texturas 3D (y la trampa de los JSON de áreas) |
+| [08_pantalla_nombres.md](08_pantalla_nombres.md) | La pantalla de escribir nombres (overlay 280): de dónde sale cada gráfico, el truco de los bancos de paleta del cursor, la disposición de las dos pantallas en 640×360 y qué se portó del C |
+| [09_estaciones.md](09_estaciones.md) | Las estaciones de B2W2: qué se portó de `season.c` y `event_season_banner.c` (30 fps), los carteles y cómo se sacan los tilesets por estación de las texturas 3D (y la trampa de los JSON de áreas) |
 
 La documentación funcional (qué hace el sistema, para el usuario) está en
 [`docs/WILD_ENCOUNTERS.md`](../WILD_ENCOUNTERS.md). Esta carpeta es la de **proceso** (cómo se

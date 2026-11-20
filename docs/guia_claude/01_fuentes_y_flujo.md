@@ -72,7 +72,7 @@ cd ~/Documents/GitHub/NoomEngine
 # Extraer recursos (Python 3 + ffmpeg en el PATH)
 python3 tools/rpg/build_encounters.py            # tablas + música + sonidos + especies
 python3 tools/rpg/build_encounters.py --no-species
-python3 tools/rpg/build_seasons.py               # carteles y tilesets por estación (07_estaciones.md)
+python3 tools/rpg/build_seasons.py               # carteles y tilesets por estación (09_estaciones.md)
 
 # Mapas (si cambia town_builder.gd: Ruta 1, pueblo, Centro)
 godot --headless --editor --path . --script res://tools/rpg/build_town_maps.gd
