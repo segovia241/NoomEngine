@@ -93,7 +93,20 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func is_running() -> bool:
-	return process_id > 0 and OS.is_process_running(process_id)
+	return process_id > 0 and pid_alive(process_id)
+
+
+## Si el proceso sigue vivo. OS.is_process_running hace waitpid y, si el proceso ya lo recogió
+## otro (p. ej. al cerrarse las tuberías de execute_with_pipe o al matarlo desde fuera), imprime
+## «The process N does not exist or is not a child» en vez de devolver false. En Linux se mira
+## antes /proc/<pid>: si no está, ya ha terminado y recogido, y no se pregunta a Godot. Si está
+## (vivo o zombi), OS.is_process_running lo resuelve y recoge al zombi.
+static func pid_alive(pid: int) -> bool:
+	if pid <= 0:
+		return false
+	if OS.get_name() == "Linux" and not DirAccess.dir_exists_absolute("/proc/%d" % pid):
+		return false
+	return OS.is_process_running(pid)
 
 
 func is_busy() -> bool:

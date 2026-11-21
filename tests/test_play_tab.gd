@@ -242,14 +242,14 @@ func _test_embedded(play: PlayTool, proj: String) -> void:
 	# Parar mata el proceso.
 	pid = play.runner.process_id
 	play.stop()
-	var dead := await _wait(func() -> bool: return not OS.is_process_running(pid), 60 * 5)
+	var dead := await _wait(func() -> bool: return not ProjectRunner.pid_alive(pid), 60 * 5)
 	check(dead and play.state == PlayTool.State.STOPPED, "Parar cierra el juego (pid %d)" % pid)
 	# Cambiar de proyecto en Nova también lo para.
 	play.run()
 	await _wait(func() -> bool: return play.state == PlayTool.State.PLAYING, 60 * 240)
 	pid = play.runner.process_id
 	NovaProject.path_project = proj.get_base_dir().path_join("otro")
-	var dead2 := await _wait(func() -> bool: return play.state == PlayTool.State.STOPPED and not OS.is_process_running(pid), 60 * 10)
+	var dead2 := await _wait(func() -> bool: return play.state == PlayTool.State.STOPPED and not ProjectRunner.pid_alive(pid), 60 * 10)
 	check(pid > 0 and dead2, "al cambiar de proyecto se para el juego (pid %d)" % pid)
 	NovaProject.path_project = proj
 
