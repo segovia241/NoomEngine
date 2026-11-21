@@ -115,6 +115,7 @@ func _build_ui() -> void:
 	run_button = _button(bar, "Ejecutar", "Lanza el juego y lo muestra aquí (importa el proyecto antes)", run)
 	stop_button = _button(bar, "Parar", "Cierra el juego", stop)
 	restart_button = _button(bar, "Reiniciar", "Cierra el juego y lo vuelve a lanzar", restart)
+	run_button.theme_type_variation = NovaEstilo.BOTON_PRIMARIO
 	scene_option = OptionButton.new()
 	scene_option.tooltip_text = "Escena con la que empieza el juego"
 	scene_option.custom_minimum_size.x = 260
@@ -166,11 +167,11 @@ func _build_ui() -> void:
 	root.add_child(status_bar)
 	status_label = Label.new()
 	status_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	status_label.modulate = Color(0.6, 0.85, 1.0)
+	status_label.theme_type_variation = NovaEstilo.TEXTO_ESTADO
 	status_label.clip_text = true
 	status_bar.add_child(status_label)
 	stats_label = Label.new()
-	stats_label.modulate = Color(1, 1, 1, 0.6)
+	stats_label.theme_type_variation = NovaEstilo.TEXTO_PEQUENO
 	status_bar.add_child(stats_label)
 
 	view = NovaGameView.new()
@@ -183,7 +184,7 @@ func _build_ui() -> void:
 	root.add_child(console_bar)
 	console_toggle = Button.new()
 	console_toggle.text = "▸ Consola del juego"
-	console_toggle.flat = true
+	console_toggle.theme_type_variation = NovaEstilo.BOTON_PLANO
 	console_toggle.focus_mode = Control.FOCUS_NONE
 	console_toggle.pressed.connect(func() -> void:
 		console_box.visible = not console_box.visible
@@ -191,7 +192,7 @@ func _build_ui() -> void:
 	console_bar.add_child(console_toggle)
 	var clear_button := Button.new()
 	clear_button.text = "Limpiar"
-	clear_button.flat = true
+	clear_button.theme_type_variation = NovaEstilo.BOTON_PLANO
 	clear_button.focus_mode = Control.FOCUS_NONE
 	clear_button.pressed.connect(func() -> void: console.text = "")
 	console_bar.add_child(clear_button)
@@ -202,7 +203,7 @@ func _build_ui() -> void:
 	console.editable = false
 	console.custom_minimum_size.y = 180
 	console.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
-	console.add_theme_font_override("font", SystemFont.new())
+	console.theme_type_variation = NovaEstilo.CONSOLA
 	console_box.add_child(console)
 
 	install_dialog = ConfirmationDialog.new()

@@ -107,11 +107,11 @@ func _build_ui() -> void:
 	root.add_child(head)
 	var title := Label.new()
 	title.text = "Importar recursos"
-	title.add_theme_font_size_override("font_size", 22)
+	title.theme_type_variation = NovaEstilo.SUBTITULO
 	head.add_child(title)
 	coverage_label = Label.new()
 	coverage_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	coverage_label.modulate = Color(1, 1, 1, 0.7)
+	coverage_label.theme_type_variation = NovaEstilo.TEXTO_SECUNDARIO
 	coverage_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	head.add_child(coverage_label)
 	var req := Button.new()
@@ -122,12 +122,7 @@ func _build_ui() -> void:
 	# Zona para soltar.
 	var drop := PanelContainer.new()
 	drop.custom_minimum_size = Vector2(0, 86)
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.12, 0.13, 0.16)
-	sb.border_color = Color(0.4, 0.55, 0.9, 0.8)
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(8)
-	drop.add_theme_stylebox_override("panel", sb)
+	drop.theme_type_variation = NovaEstilo.ZONA_SOLTAR
 	root.add_child(drop)
 	var drop_box := VBoxContainer.new()
 	drop_box.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -232,12 +227,14 @@ func _build_ui() -> void:
 	var foot := HBoxContainer.new()
 	root.add_child(foot)
 	summary_label = Label.new()
+	summary_label.theme_type_variation = NovaEstilo.TEXTO_SECUNDARIO
 	summary_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	summary_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	foot.add_child(summary_label)
 	import_button = Button.new()
 	import_button.text = "Importar"
 	import_button.custom_minimum_size = Vector2(200, 42)
+	import_button.theme_type_variation = NovaEstilo.BOTON_PRIMARIO
 	import_button.disabled = true
 	import_button.pressed.connect(import_now)
 	foot.add_child(import_button)

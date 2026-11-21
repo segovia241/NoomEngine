@@ -2,78 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://bmrw5mfhpruwt" path="res://main/Tool/map/Pixel Art Forest Town Map.png" id="1_7slqr"]
 [ext_resource type="Script" uid="uid://b2w03u8j1vyki" path="res://main/Tool/layout/button_layout_option/button_layout_option.gd" id="1_43e4m"]
-[ext_resource type="Theme" uid="uid://rybpwsctllj5" path="res://themes/sub_title_ui.tres" id="2_hm0sl"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3l4wj"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
-bg_color = Color(0.2901961, 0.023529412, 0.08627451, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.84313726, 0.023529412, 0.16078432, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aeb06"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
-bg_color = Color(0.2901961, 0.023529412, 0.08627451, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.84313726, 0.023529412, 0.16078432, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v5kqg"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
-bg_color = Color(0.050980393, 0.05882353, 0.06666667, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.101960786, 0.105882354, 0.11372549, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joorw"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
-bg_color = Color(0.2901961, 0.023529412, 0.08627451, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.84313726, 0.023529412, 0.16078432, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="Theme" id="Theme_43e4m"]
-Button/styles/focus = SubResource("StyleBoxFlat_3l4wj")
-Button/styles/hover = SubResource("StyleBoxFlat_aeb06")
-Button/styles/normal = SubResource("StyleBoxFlat_v5kqg")
-Button/styles/pressed = SubResource("StyleBoxFlat_joorw")
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hm0sl"]
 corner_radius_top_left = 8
 corner_radius_top_right = 8
@@ -97,8 +25,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_43e4m")
 toggle_mode = true
+theme_type_variation = &"BotonTarjeta"
 
 [node name="MarginContainer2" type="MarginContainer" parent="MainButtonLayout" unique_id=1499764511]
 layout_mode = 1
@@ -155,11 +83,10 @@ max_lines_visible = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 0
-theme = ExtResource("2_hm0sl")
-theme_override_font_sizes/font_size = 14
 text = "Size: 40 x 28"
 clip_text = true
 text_overrun_behavior = 3
 max_lines_visible = 1
+theme_type_variation = &"TextoPequeno"
 
 [connection signal="pressed" from="MainButtonLayout" to="." method="_on_pressed"]

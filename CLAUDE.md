@@ -27,6 +27,12 @@ Jugar el juego dentro de la ventana de Nova (pestaña «Jugar», addon `addons/n
 de fotogramas por TCP local): `docs/JUGAR_EN_NOVA.md` (uso, protocolo, cómo se esconde la ventana real,
 limitaciones por plataforma y rendimiento). Prueba: `tests/test_play_tab.gd`.
 
+Estilo de la app Nova (no del juego): tema global `themes/nova_theme.tres` generado por
+`tools/ui/build_nova_theme.gd` desde la paleta de `main/components/nova_estilo.gd`, variantes
+(`BotonPrimario`, `Titulo`, `PanelTarjeta`…) y componentes en `main/components/`; nada de `theme` por
+nodo ni overrides de estilo sueltos. Uso, paleta y cómo añadir una pantalla: `docs/ESTILO_NOVA.md`.
+Prueba: `tests/test_nova_theme.gd`; capturas: `tools/ui/capture_nova_ui.tscn`.
+
 Reglas básicas:
 - Lo de `_templates/project_base/` que genera `tools/` (gráficos, sonidos, datos) se cambia en su
   script, no en el resultado. Las escenas y scripts de la plantilla se editan a mano o en el editor

@@ -49,6 +49,15 @@ func _ready() -> void:
 			tool.open_tool(i)
 		await _frames(20)
 		await _shot("%02d_%s" % [10 + i, data.title.to_lower().replace(" ", "_")])
+	# Un diálogo de verdad de una pestaña: «nuevo layout» (LineEdit y SpinBox dentro).
+	var layout_tool: Control = tool.tool_instances[1] if tool.tool_instances.size() > 1 else null
+	var nuevo := layout_tool.find_child("ConfirmationDialog", true, false) as ConfirmationDialog if layout_tool else null
+	if nuevo:
+		tool.open_tool(1)
+		nuevo.popup_centered()
+		await _shot("20_dialogo_nuevo_layout")
+		nuevo.hide()
+		await _frames(2)
 	tool.queue_free()
 	await _frames(2)
 

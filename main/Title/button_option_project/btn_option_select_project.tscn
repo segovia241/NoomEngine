@@ -2,79 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dgsr4brf27yyp" path="res://main/Title/button_option_project/btn_option_select_project.gd" id="1_fvcqv"]
 [ext_resource type="Texture2D" uid="uid://bmrw5mfhpruwt" path="res://main/Tool/map/Pixel Art Forest Town Map.png" id="1_stynp"]
-[ext_resource type="Theme" uid="uid://rybpwsctllj5" path="res://themes/sub_title_ui.tres" id="2_f576t"]
 [ext_resource type="Texture2D" uid="uid://clmof3w7sr8hl" path="res://assets/graphics/ui/icon-folder.png" id="2_fvcqv"]
 [ext_resource type="Texture2D" uid="uid://b7qrh5fs8drjb" path="res://assets/graphics/ui/clock-regular.png" id="5_erslx"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3l4wj"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
-bg_color = Color(0.2901961, 0.023529412, 0.08627451, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.84313726, 0.023529412, 0.16078432, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aeb06"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
-bg_color = Color(0.2901961, 0.023529412, 0.08627451, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.84313726, 0.023529412, 0.16078432, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v5kqg"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
-bg_color = Color(0.050980393, 0.05882353, 0.06666667, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.101960786, 0.105882354, 0.11372549, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joorw"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
-bg_color = Color(0.2901961, 0.023529412, 0.08627451, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.84313726, 0.023529412, 0.16078432, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="Theme" id="Theme_fvcqv"]
-Button/styles/focus = SubResource("StyleBoxFlat_3l4wj")
-Button/styles/hover = SubResource("StyleBoxFlat_aeb06")
-Button/styles/normal = SubResource("StyleBoxFlat_v5kqg")
-Button/styles/pressed = SubResource("StyleBoxFlat_joorw")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stynp"]
 bg_color = Color(0.6, 0.6, 0, 0)
@@ -116,7 +45,7 @@ theme_override_constants/margin_bottom = 0
 
 [node name="MainButton" type="Button" parent="MarginContainer" unique_id=1319604677]
 layout_mode = 2
-theme = SubResource("Theme_fvcqv")
+theme_type_variation = &"BotonTarjeta"
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MainButton" unique_id=754871187]
 layout_mode = 1
@@ -191,11 +120,11 @@ unique_name_in_owner = true
 custom_maximum_size = Vector2(400, 30)
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 22
 text = "Pokémon Destiny"
 clip_text = true
 text_overrun_behavior = 3
 max_lines_visible = 1
+theme_type_variation = &"Subtitulo"
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1755048930]
 layout_mode = 2
@@ -220,12 +149,12 @@ custom_maximum_size = Vector2(360, 30)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
-theme = ExtResource("2_f576t")
 theme_override_font_sizes/font_size = 18
 text = "res://projects/nova"
 clip_text = true
 text_overrun_behavior = 3
 max_lines_visible = 1
+theme_type_variation = &"TextoSecundario"
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/MainButton/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1329665498]
 layout_mode = 2
@@ -243,11 +172,11 @@ custom_maximum_size = Vector2(360, 30)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
-theme = ExtResource("2_f576t")
 theme_override_font_sizes/font_size = 18
 text = "5 mar 2025"
 clip_text = true
 text_overrun_behavior = 3
 max_lines_visible = 1
+theme_type_variation = &"TextoSecundario"
 
 [connection signal="pressed" from="MarginContainer/MainButton" to="." method="project_selected_emit"]

@@ -165,7 +165,7 @@ func _build_form() -> void:
 
 	var title := Label.new()
 	title.text = "Map properties"
-	title.add_theme_font_size_override("font_size", 32)
+	title.theme_type_variation = NovaEstilo.TITULO
 	form_root.add_child(title)
 
 	name_input = LineEdit.new()
@@ -207,22 +207,13 @@ func _build_form() -> void:
 	var btn_save := Button.new()
 	btn_save.text = "Save map"
 	btn_save.custom_minimum_size = Vector2(0, 44)
+	btn_save.theme_type_variation = NovaEstilo.BOTON_PRIMARIO
 	btn_save.pressed.connect(_on_save_pressed)
 	form_root.add_child(btn_save)
 
 
 func _add_row(label_text: String, control: Control) -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-
-	var label := Label.new()
-	label.text = label_text
-	label.custom_minimum_size = Vector2(110, 0)
-	row.add_child(label)
-
-	control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(control)
-	form_root.add_child(row)
+	form_root.add_child(NovaFilaCampo.crear(label_text, control))
 
 
 func _refresh_references_options() -> void:

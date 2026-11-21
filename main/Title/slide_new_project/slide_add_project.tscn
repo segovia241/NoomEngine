@@ -1,17 +1,9 @@
 [gd_scene format=3 uid="uid://6v0bxrpasm15"]
 
 [ext_resource type="Script" uid="uid://cppkrwu5o0xgi" path="res://main/Title/slide_new_project/slide_new_project.gd" id="1_vuhpu"]
-[ext_resource type="Theme" uid="uid://c5uuda34fqqx6" path="res://themes/input_ui.tres" id="2_hgne2"]
-[ext_resource type="Theme" uid="uid://lqalh0orrc8d" path="res://themes/primary_button.tres" id="2_p3jm8"]
-[ext_resource type="Theme" uid="uid://ddpu0vx3dmsie" path="res://themes/secondary_button.tres" id="3_hgne2"]
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pt0ay"]
 bg_color = Color(0.047058824, 0.050980393, 0.05882353, 1)
 shadow_size = 10
-
-[sub_resource type="Theme" id="Theme_j6r1a"]
-Label/colors/font_color = Color(0.75, 0.75, 0.75, 1)
-Label/font_sizes/font_size = 12
 
 [node name="Control" type="Control" unique_id=313845573]
 clip_contents = true
@@ -82,13 +74,13 @@ size_flags_stretch_ratio = 0.15
 
 [node name="Label" type="Label" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title" unique_id=20729964]
 layout_mode = 2
-theme = SubResource("Theme_j6r1a")
 text = "POKÉMON NOVA"
+theme_type_variation = &"TextoPequeno"
 
 [node name="Label2" type="Label" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title" unique_id=1755281748]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
 text = "New Project"
+theme_type_variation = &"Subtitulo"
 
 [node name="title2" type="VBoxContainer" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=1670289588]
 layout_mode = 2
@@ -97,13 +89,13 @@ alignment = 1
 
 [node name="Label" type="Label" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title2" unique_id=217075659]
 layout_mode = 2
-theme_override_font_sizes/font_size = 19
 text = "Project name"
+theme_type_variation = &"Encabezado"
 
 [node name="txtTitle" type="LineEdit" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title2" unique_id=276820294]
 layout_mode = 2
-theme = ExtResource("2_hgne2")
 caret_blink = true
+theme_type_variation = &"CampoTexto"
 
 [node name="title3" type="VBoxContainer" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=1554812018]
 layout_mode = 2
@@ -112,8 +104,8 @@ alignment = 1
 [node name="Project icon" type="Label" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title3" unique_id=862536339]
 visible = false
 layout_mode = 2
-theme_override_font_sizes/font_size = 19
 text = "Project icon"
+theme_type_variation = &"Encabezado"
 
 [node name="title4" type="VBoxContainer" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=1243919153]
 layout_mode = 2
@@ -124,14 +116,14 @@ alignment = 1
 
 [node name="Button" type="Button" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title4" unique_id=1163669847]
 layout_mode = 2
-theme = ExtResource("2_p3jm8")
 disabled = true
 text = "Create my project"
+theme_type_variation = &"BotonPrimario"
 
 [node name="Button2" type="Button" parent="Control/HBoxContainer/Panel/MarginContainer/VBoxContainer/title4" unique_id=1914944377]
 layout_mode = 2
-theme = ExtResource("3_hgne2")
 text = "Cancel"
+theme_type_variation = &"BotonSecundario"
 
 [node name="FileDialog" type="FileDialog" parent="." unique_id=1840025792]
 title = "Open a Directory"

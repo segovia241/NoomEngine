@@ -1,18 +1,10 @@
 [gd_scene format=3 uid="uid://dw7s3hcjit8of"]
 
-[ext_resource type="Theme" uid="uid://cyoaxauwtk1f1" path="res://themes/panel_primary.tres" id="1_k8m5x"]
 [ext_resource type="Script" uid="uid://dcgtufmfndsia" path="res://main/Tool/region/region_tool.gd" id="1_vb515"]
-[ext_resource type="Theme" uid="uid://dmp8wbh5ayhmp" path="res://themes/button_ui.tres" id="2_vb515"]
 [ext_resource type="Texture2D" uid="uid://bcfhxd8vu2c0g" path="res://assets/graphics/ui/plus-solid.png" id="3_l4ugw"]
 [ext_resource type="Texture2D" uid="uid://ntnw5tda2dlh" path="res://assets/graphics/ui/trash-can-regular.png" id="4_buwfb"]
-[ext_resource type="Theme" uid="uid://c5uuda34fqqx6" path="res://themes/input_ui.tres" id="5_p67pm"]
 [ext_resource type="Texture2D" uid="uid://ddooyoqmddqes" path="res://assets/graphics/ui/icon-browser.png" id="6_ly1th"]
-[ext_resource type="Theme" uid="uid://svcf4dq065ri" path="res://themes/title_ui.tres" id="7_caxjj"]
-[ext_resource type="Theme" uid="uid://rybpwsctllj5" path="res://themes/sub_title_ui.tres" id="8_j8xrq"]
-[ext_resource type="Theme" uid="uid://cjtpgcif0h6w5" path="res://themes/list_ui.tres" id="8_l4ugw"]
-[ext_resource type="Theme" uid="uid://lqalh0orrc8d" path="res://themes/primary_button.tres" id="9_t5bi7"]
 [ext_resource type="Texture2D" uid="uid://cmi5hesgecwnb" path="res://assets/graphics/ui/floppy-disk-regular.png" id="10_in0rc"]
-[ext_resource type="Theme" uid="uid://d0p8c41v8fa7q" path="res://themes/list_ui_b.tres" id="13_buwfb"]
 [ext_resource type="Script" uid="uid://c6li4gsgs0hxr" path="res://main/Tool/region/btn_create_location.gd" id="13_p67pm"]
 
 [node name="RegionTool" type="Control" unique_id=457660510]
@@ -37,7 +29,6 @@ theme_override_constants/separation = 32
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.25
-theme = ExtResource("1_k8m5x")
 
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/Panel" unique_id=1810867597]
 layout_mode = 1
@@ -64,41 +55,40 @@ theme_override_constants/separation = 8
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 5.5
-theme_override_font_sizes/font_size = 32
 text = "Regions"
+theme_type_variation = &"Titulo"
 
 [node name="BtnCreateRegion" type="Button" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=429651320]
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
-theme = ExtResource("2_vb515")
 icon = ExtResource("3_l4ugw")
 icon_alignment = 1
 expand_icon = true
+theme_type_variation = &"BotonIcono"
 
 [node name="BtnDeleteRegion" type="Button" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1612558951]
 visible = false
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
-theme = ExtResource("2_vb515")
 icon = ExtResource("4_buwfb")
 icon_alignment = 1
 expand_icon = true
+theme_type_variation = &"BotonIcono"
 
 [node name="SearchInput" type="LineEdit" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=430658839]
 visible = false
 layout_mode = 2
-theme = ExtResource("5_p67pm")
 theme_override_font_sizes/font_size = 18
 placeholder_text = "Search regions..."
 caret_blink = true
 right_icon = ExtResource("6_ly1th")
 icon_expand_mode = 1
+theme_type_variation = &"CampoTexto"
 
 [node name="ListRegionControl" type="ItemList" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=835553294]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource("8_l4ugw")
 item_count = 11
 item_0/text = "Unova"
 item_1/text = "Kanto"
@@ -111,11 +101,11 @@ item_7/text = "ccc"
 item_8/text = "ffff"
 item_9/text = "ggg"
 item_10/text = "hhhh"
+theme_type_variation = &"ListaGrande"
 
 [node name="Panel2" type="Panel" parent="HBoxContainer" unique_id=153935683]
 layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource("1_k8m5x")
 
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/Panel2" unique_id=350872574]
 layout_mode = 1
@@ -143,23 +133,23 @@ size_flags_stretch_ratio = 7.5
 
 [node name="Label" type="Label" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=523291481]
 layout_mode = 2
-theme = ExtResource("7_caxjj")
 text = "Region Properties"
+theme_type_variation = &"Subtitulo"
 
 [node name="Label2" type="Label" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=527107100]
 layout_mode = 2
-theme = ExtResource("8_j8xrq")
 text = "Edit the details and appearance for this region."
+theme_type_variation = &"TextoSecundario"
 
 [node name="BtnSaveRegion" type="Button" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=805105788]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
-theme = ExtResource("9_t5bi7")
 theme_override_font_sizes/font_size = 20
 text = "Save Region"
 icon = ExtResource("10_in0rc")
 expand_icon = true
+theme_type_variation = &"BotonPrimario"
 
 [node name="HSeparator" type="HSeparator" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer" unique_id=1123867936]
 layout_mode = 2
@@ -184,14 +174,14 @@ text = "Region Name"
 
 [node name="Label2" type="Label" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=770119606]
 layout_mode = 2
-theme = ExtResource("8_j8xrq")
 text = "Internal name used to identify this region."
+theme_type_variation = &"TextoSecundario"
 
 [node name="RegionNameInput" type="LineEdit" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1531171797]
 unique_name_in_owner = true
 layout_mode = 2
-theme = ExtResource("5_p67pm")
 caret_blink = true
+theme_type_variation = &"CampoTexto"
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1315956458]
 layout_mode = 2
@@ -204,14 +194,14 @@ text = "Display Name"
 
 [node name="Label2" type="Label" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1557447591]
 layout_mode = 2
-theme = ExtResource("8_j8xrq")
 text = "The name shown to players in-game."
+theme_type_variation = &"TextoSecundario"
 
 [node name="RegionNameDisplayInput" type="LineEdit" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=801110029]
 unique_name_in_owner = true
 layout_mode = 2
-theme = ExtResource("5_p67pm")
 caret_blink = true
+theme_type_variation = &"CampoTexto"
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1450873473]
 layout_mode = 2
@@ -224,14 +214,14 @@ text = "Description"
 
 [node name="Label2" type="Label" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/VBoxContainer/VBoxContainer2" unique_id=1514732817]
 layout_mode = 2
-theme = ExtResource("8_j8xrq")
 text = "A short description of the region."
+theme_type_variation = &"TextoSecundario"
 
 [node name="RegionDescriptionInput" type="LineEdit" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/VBoxContainer/VBoxContainer2" unique_id=1959799790]
 unique_name_in_owner = true
 layout_mode = 2
-theme = ExtResource("5_p67pm")
 caret_blink = true
+theme_type_variation = &"CampoTexto"
 
 [node name="HSeparator2" type="HSeparator" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer" unique_id=1413839696]
 layout_mode = 2
@@ -253,22 +243,22 @@ layout_mode = 2
 [node name="Label" type="Label" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/HBoxContainer" unique_id=2038825161]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
 text = "Locations"
+theme_type_variation = &"Encabezado"
 
 [node name="BtnCreateLocation" type="Button" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/HBoxContainer" unique_id=976693741]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
-theme = ExtResource("2_vb515")
 icon = ExtResource("3_l4ugw")
 expand_icon = true
 script = ExtResource("13_p67pm")
+theme_type_variation = &"BotonIcono"
 
 [node name="ItemLocationList" type="ItemList" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1507179328]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 340)
 layout_mode = 2
-theme = ExtResource("13_buwfb")
+theme_type_variation = &"ListaGrande"
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=733940676]
 layout_mode = 2
@@ -281,21 +271,21 @@ layout_mode = 2
 [node name="Label" type="Label" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/HBoxContainer" unique_id=2101705438]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
 text = "Groups"
+theme_type_variation = &"Encabezado"
 
 [node name="BtnCreateGroup" type="Button" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/HBoxContainer" unique_id=84820318]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
-theme = ExtResource("2_vb515")
 icon = ExtResource("3_l4ugw")
 expand_icon = true
+theme_type_variation = &"BotonIcono"
 
 [node name="ItemGroupList" type="ItemList" parent="HBoxContainer/Panel2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=1394116883]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 340)
 layout_mode = 2
-theme = ExtResource("13_buwfb")
+theme_type_variation = &"ListaGrande"
 
 [connection signal="pressed" from="HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer/BtnCreateRegion" to="." method="_on_btn_create_region_pressed"]
 [connection signal="item_selected" from="HBoxContainer/Panel/MarginContainer/VBoxContainer/ListRegionControl" to="." method="_render_selected_region"]

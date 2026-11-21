@@ -33,12 +33,6 @@ func set_value(id: String, label: String = "") -> void:
 
 func _build_popup() -> void:
 	_popup = PopupPanel.new()
-	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color(0.13, 0.14, 0.16)
-	bg.border_color = Color(0.35, 0.37, 0.42)
-	bg.set_border_width_all(1)
-	bg.set_content_margin_all(6)
-	_popup.add_theme_stylebox_override("panel", bg)
 	var v := VBoxContainer.new()
 	v.custom_minimum_size = Vector2(380, 420)
 	_popup.add_child(v)

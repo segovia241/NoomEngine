@@ -133,11 +133,11 @@ func colores_boton(tipo: StringName, normal: Color, activo: Color, desactivado :
 
 func _boton_base() -> Dictionary:
 	return {
-		"normal": caja(E.SUPERFICIE_2, E.BORDE_2, 1, E.RADIO_PEQUENO, 12, 6),
-		"hover": caja(E.SUPERFICIE_3, E.BORDE_HOVER, 1, E.RADIO_PEQUENO, 12, 6),
-		"pressed": caja(E.ACENTO_FONDO, E.ACENTO_OSCURO, 1, E.RADIO_PEQUENO, 12, 6),
-		"hover_pressed": caja(E.ACENTO_FONDO, E.ACENTO_CLARO, 1, E.RADIO_PEQUENO, 12, 6),
-		"disabled": caja(E.SUPERFICIE, E.BORDE, 1, E.RADIO_PEQUENO, 12, 6),
+		"normal": caja(E.SUPERFICIE_2, E.BORDE_2, 1, E.RADIO_PEQUENO, 10, 6),
+		"hover": caja(E.SUPERFICIE_3, E.BORDE_HOVER, 1, E.RADIO_PEQUENO, 10, 6),
+		"pressed": caja(E.ACENTO_FONDO, E.ACENTO_OSCURO, 1, E.RADIO_PEQUENO, 10, 6),
+		"hover_pressed": caja(E.ACENTO_FONDO, E.ACENTO_CLARO, 1, E.RADIO_PEQUENO, 10, 6),
+		"disabled": caja(E.SUPERFICIE, E.BORDE, 1, E.RADIO_PEQUENO, 10, 6),
 		"focus": foco(E.RADIO_PEQUENO),
 	}
 
@@ -148,7 +148,7 @@ func _botones() -> void:
 	colores_boton(&"Button", E.TEXTO, Color.WHITE)
 	constantes(&"Button", {"h_separation": 8, "outline_size": 0})
 	estilos(&"MenuButton", {
-		"normal": caja(Color.TRANSPARENT, Color.TRANSPARENT, 0, E.RADIO_PEQUENO, 12, 6),
+		"normal": caja(Color.TRANSPARENT, Color.TRANSPARENT, 0, E.RADIO_PEQUENO, 10, 6),
 		"hover": base["hover"], "pressed": base["pressed"], "disabled": vacio(12, 6),
 		"focus": foco(E.RADIO_PEQUENO),
 	})
@@ -156,11 +156,11 @@ func _botones() -> void:
 	var opt := base.duplicate()
 	for k in ["normal", "hover", "pressed", "disabled"]:
 		var s: StyleBoxFlat = (opt[k] as StyleBoxFlat).duplicate()
-		s.content_margin_right = 30
+		s.content_margin_right = 28
 		opt[k] = s
 		var m: StyleBoxFlat = s.duplicate()
-		m.content_margin_right = 12
-		m.content_margin_left = 30
+		m.content_margin_right = 10
+		m.content_margin_left = 28
 		opt[k + "_mirrored"] = m
 	opt.erase("hover_pressed")
 	estilos(&"OptionButton", opt)
@@ -177,22 +177,22 @@ func _botones() -> void:
 func _variantes_botones() -> void:
 	variante(E.BOTON_PRIMARIO, &"Button")
 	estilos(E.BOTON_PRIMARIO, {
-		"normal": caja(E.ACENTO_OSCURO, Color.TRANSPARENT, 0, E.RADIO, 16, 10),
-		"hover": caja(E.ACENTO_CLARO, Color.TRANSPARENT, 0, E.RADIO, 16, 10),
-		"pressed": caja(E.ACENTO, Color.TRANSPARENT, 0, E.RADIO, 16, 10),
-		"hover_pressed": caja(E.ACENTO_CLARO, Color.TRANSPARENT, 0, E.RADIO, 16, 10),
-		"disabled": caja(Color("4a1520"), Color.TRANSPARENT, 0, E.RADIO, 16, 10),
+		"normal": caja(E.ACENTO_OSCURO, Color.TRANSPARENT, 0, E.RADIO, 8, 12),
+		"hover": caja(E.ACENTO_CLARO, Color.TRANSPARENT, 0, E.RADIO, 8, 12),
+		"pressed": caja(E.ACENTO, Color.TRANSPARENT, 0, E.RADIO, 8, 12),
+		"hover_pressed": caja(E.ACENTO_CLARO, Color.TRANSPARENT, 0, E.RADIO, 8, 12),
+		"disabled": caja(Color("4a1520"), Color.TRANSPARENT, 0, E.RADIO, 8, 12),
 		"focus": foco(E.RADIO),
 	})
 	colores_boton(E.BOTON_PRIMARIO, Color.WHITE, Color.WHITE, Color(1, 1, 1, 0.45))
 
 	variante(E.BOTON_SECUNDARIO, &"Button")
 	estilos(E.BOTON_SECUNDARIO, {
-		"normal": caja(Color("110f14"), E.ACENTO, 2, E.RADIO, 16, 10),
-		"hover": caja(Color("1d1419"), E.ACENTO_CLARO, 2, E.RADIO, 16, 10),
-		"pressed": caja(E.ACENTO_FONDO, E.ACENTO_CLARO, 2, E.RADIO, 16, 10),
-		"hover_pressed": caja(E.ACENTO_FONDO, E.ACENTO_CLARO, 2, E.RADIO, 16, 10),
-		"disabled": caja(E.SUPERFICIE, Color("4a1520"), 2, E.RADIO, 16, 10),
+		"normal": caja(Color("110f14"), E.ACENTO, 2, E.RADIO, 8, 12),
+		"hover": caja(Color("1d1419"), E.ACENTO_CLARO, 2, E.RADIO, 8, 12),
+		"pressed": caja(E.ACENTO_FONDO, E.ACENTO_CLARO, 2, E.RADIO, 8, 12),
+		"hover_pressed": caja(E.ACENTO_FONDO, E.ACENTO_CLARO, 2, E.RADIO, 8, 12),
+		"disabled": caja(E.SUPERFICIE, Color("4a1520"), 2, E.RADIO, 8, 12),
 		"focus": foco(E.RADIO),
 	})
 	colores_boton(E.BOTON_SECUNDARIO, E.TEXTO, Color.WHITE)
@@ -200,11 +200,11 @@ func _variantes_botones() -> void:
 	variante(E.BOTON_PELIGRO, &"Button")
 	var rojo := Color("e5484d")
 	estilos(E.BOTON_PELIGRO, {
-		"normal": caja(Color("2b1012"), Color("6e2328"), 1, E.RADIO_PEQUENO, 12, 6),
-		"hover": caja(Color("4a1418"), rojo, 1, E.RADIO_PEQUENO, 12, 6),
-		"pressed": caja(Color("641a1f"), rojo, 1, E.RADIO_PEQUENO, 12, 6),
-		"hover_pressed": caja(Color("641a1f"), rojo, 1, E.RADIO_PEQUENO, 12, 6),
-		"disabled": caja(E.SUPERFICIE, E.BORDE, 1, E.RADIO_PEQUENO, 12, 6),
+		"normal": caja(Color("2b1012"), Color("6e2328"), 1, E.RADIO_PEQUENO, 10, 6),
+		"hover": caja(Color("4a1418"), rojo, 1, E.RADIO_PEQUENO, 10, 6),
+		"pressed": caja(Color("641a1f"), rojo, 1, E.RADIO_PEQUENO, 10, 6),
+		"hover_pressed": caja(Color("641a1f"), rojo, 1, E.RADIO_PEQUENO, 10, 6),
+		"disabled": caja(E.SUPERFICIE, E.BORDE, 1, E.RADIO_PEQUENO, 10, 6),
 		"focus": foco(E.RADIO_PEQUENO),
 	})
 	colores_boton(E.BOTON_PELIGRO, Color("ffb3b3"), Color.WHITE)
