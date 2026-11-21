@@ -23,11 +23,14 @@ const ACTIONS := {
 }
 
 
-## gMain.heldKeys a partir de Input.
+## gMain.heldKeys a partir de Input. Cuenta también lo pulsado en este fotograma aunque ya se haya
+## soltado: si la pulsación y la suelta llegan juntas (un toque muy rápido, el juego a pocos FPS o
+## la entrada reenviada desde la pestaña «Jugar» de Nova), `is_action_pressed` ya da false al
+## leerla y el toque se perdería; `is_action_just_pressed` lo conserva ese fotograma.
 static func read_held() -> int:
 	var held := 0
 	for action in ACTIONS:
-		if InputMap.has_action(action) and Input.is_action_pressed(action):
+		if InputMap.has_action(action) and (Input.is_action_pressed(action) or Input.is_action_just_pressed(action)):
 			held |= ACTIONS[action]
 	return held
 
