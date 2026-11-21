@@ -228,10 +228,9 @@ func _build_board_toolbar() -> void:
 	column.add_theme_constant_override("separation", 8)
 	margin.add_child(column)
 
-	var toolbar := HFlowContainer.new()
-	toolbar.add_theme_constant_override("h_separation", 6)
-	toolbar.add_theme_constant_override("v_separation", 6)
-	column.add_child(toolbar)
+	var barra := NovaBarraHerramientas.new()
+	column.add_child(barra)
+	var toolbar := barra.fila
 
 	board_area.reparent(column)
 
@@ -242,14 +241,17 @@ func _build_board_toolbar() -> void:
 	cell_label = Label.new()
 	cell_label.text = "Cell: -"
 	cell_label.custom_minimum_size = Vector2(130, 0)
+	cell_label.theme_type_variation = NovaEstilo.TEXTO_SECUNDARIO
 	status_bar.add_child(cell_label)
 
 	zoom_label = Label.new()
 	zoom_label.text = "Zoom: 100%"
 	zoom_label.custom_minimum_size = Vector2(110, 0)
+	zoom_label.theme_type_variation = NovaEstilo.TEXTO_SECUNDARIO
 	status_bar.add_child(zoom_label)
 
 	status_label = Label.new()
+	status_label.theme_type_variation = NovaEstilo.TEXTO_ESTADO
 	status_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	status_label.clip_text = true
 	status_bar.add_child(status_label)
@@ -674,6 +676,7 @@ func _build_layer_ui() -> void:
 	var btn_add := Button.new()
 	btn_add.icon = PLUS_ICON
 	btn_add.expand_icon = true
+	btn_add.theme_type_variation = NovaEstilo.BOTON_ICONO
 	btn_add.custom_minimum_size = Vector2(36, 36)
 	btn_add.tooltip_text = "Nueva capa"
 	btn_add.focus_mode = Control.FOCUS_NONE

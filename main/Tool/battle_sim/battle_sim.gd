@@ -106,7 +106,7 @@ func _ready() -> void:
 
 	turn_label = Label.new()
 	turn_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	turn_label.add_theme_font_size_override("font_size", 26)
+	turn_label.theme_type_variation = NovaEstilo.SUBTITULO
 	root.add_child(turn_label)
 	field_label = Label.new()
 	field_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -123,10 +123,10 @@ func _ready() -> void:
 	var cv := VBoxContainer.new()
 	choice_panel.add_child(cv)
 	choice_title = Label.new()
-	choice_title.add_theme_font_size_override("font_size", 18)
+	choice_title.theme_type_variation = NovaEstilo.ENCABEZADO
 	cv.add_child(choice_title)
 	choice_msg = Label.new()
-	choice_msg.add_theme_color_override("font_color", Color(1, 0.55, 0.4))
+	choice_msg.theme_type_variation = NovaEstilo.TEXTO_ERROR
 	cv.add_child(choice_msg)
 	choice_box = VBoxContainer.new()
 	cv.add_child(choice_box)
@@ -235,15 +235,15 @@ func _build_side(id: String) -> Control:
 	panel.add_child(box)
 
 	var title := Label.new()
-	title.add_theme_font_size_override("font_size", 18)
-	title.add_theme_color_override("font_color", Color(SIDE_COLORS[id]))
+	title.theme_type_variation = NovaEstilo.ENCABEZADO
+	title.add_theme_color_override("font_color", Color(SIDE_COLORS[id]))  # color del lado (datos)
 	box.add_child(title)
 	var flags := Label.new()   # mecánicas ya gastadas por el lado
-	flags.add_theme_color_override("font_color", Color(0.7, 0.7, 0.75))
+	flags.theme_type_variation = NovaEstilo.TEXTO_SECUNDARIO
 	box.add_child(flags)
 	var conds := Label.new()   # condiciones de lado (hazards, pantallas…)
 	conds.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	conds.add_theme_color_override("font_color", Color(0.85, 0.75, 0.4))
+	conds.theme_type_variation = NovaEstilo.TEXTO_AVISO
 	box.add_child(conds)
 
 	var slots_row := HBoxContainer.new()
@@ -255,10 +255,10 @@ func _build_side(id: String) -> Control:
 		sbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		slots_row.add_child(sbox)
 		var mon := Label.new()
-		mon.add_theme_font_size_override("font_size", 20)
+		mon.theme_type_variation = NovaEstilo.ENCABEZADO
 		sbox.add_child(mon)
 		var tags := Label.new()
-		tags.add_theme_color_override("font_color", Color(1, 0.8, 0.3))
+		tags.theme_type_variation = NovaEstilo.TEXTO_AVISO
 		sbox.add_child(tags)
 		var bar := ProgressBar.new()
 		bar.max_value = 100.0
@@ -1234,6 +1234,7 @@ func _refresh_slot(w: Dictionary, m: Dictionary) -> void:
 	var pct := _pct(m)
 	w["bar"].value = pct if has_mon else 0.0
 	var fill := StyleBoxFlat.new()
+	fill.set_corner_radius_all(NovaEstilo.RADIO_PEQUENO)
 	fill.bg_color = Color(0.3, 0.8, 0.35) if pct > 50.0 else (Color(0.95, 0.75, 0.2) if pct > 20.0 else Color(0.9, 0.3, 0.25))
 	w["bar"].add_theme_stylebox_override("fill", fill)
 	w["hp"].text = ("HP %d / %d  (%.0f%%)" % [m["hp"], m["max"], pct]) if has_mon else ""

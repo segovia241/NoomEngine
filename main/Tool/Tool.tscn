@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://dh0k1p18624wo" path="res://assets/graphics/ui/layer-group-solid.png" id="5_r476y"]
 [ext_resource type="PackedScene" uid="uid://d14b17v8e725q" path="res://main/Tool/layout/layout_editor.tscn" id="6_i2vla"]
 [ext_resource type="PackedScene" uid="uid://b2f1f05iu8gjg" path="res://main/Tool/map/MapTool.tscn" id="7_4q0ff"]
-[ext_resource type="Theme" uid="uid://dovcrfqk0dixa" path="res://themes/tab_bar.tres" id="8_blfm3"]
 [ext_resource type="PackedScene" path="res://main/Tool/battle_test/BattleTest.tscn" id="9_battle"]
 [ext_resource type="PackedScene" path="res://main/Tool/battle_sim/BattleSim.tscn" id="11_sim"]
 [ext_resource type="PackedScene" path="res://main/Tool/battle_lab/BattleLab.tscn" id="12_lab"]
@@ -87,11 +86,6 @@ icon = ExtResource("18_play_icon")
 scene = ExtResource("17_play")
 metadata/_custom_type_script = "uid://bp6f16d4fxcom"
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_blfm3"]
-bg_color = Color(0.050980393, 0.05882353, 0.06666667, 1)
-border_width_bottom = 3
-border_color = Color(0.101960786, 0.105882354, 0.11372549, 1)
-
 [node name="Tool" type="Control" unique_id=1696038385]
 layout_mode = 3
 anchors_preset = 15
@@ -123,7 +117,7 @@ grow_vertical = 2
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.09
-theme_override_styles/panel = SubResource("StyleBoxFlat_blfm3")
+theme_type_variation = &"BarraSuperior"
 
 [node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Panel" unique_id=824168077]
 layout_mode = 1
@@ -155,14 +149,13 @@ expand_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1479667259]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
 text = "Pokémon Nova"
+theme_type_variation = &"Subtitulo"
 
 [node name="TabBarManagerTool" type="TabBar" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1979605252]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource("8_blfm3")
 theme_override_constants/tab_separation = 8
 current_tab = 0
 tab_count = 2

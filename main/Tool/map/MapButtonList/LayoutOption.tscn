@@ -2,78 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bpea2dh1mkjn5" path="res://main/Tool/map/MapButtonList/layout_option_map.gd" id="1_2foli"]
 [ext_resource type="Texture2D" uid="uid://bmrw5mfhpruwt" path="res://main/Tool/map/Pixel Art Forest Town Map.png" id="1_kghnv"]
-[ext_resource type="Theme" uid="uid://rybpwsctllj5" path="res://themes/sub_title_ui.tres" id="2_2foli"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2foli"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
-bg_color = Color(0.2901961, 0.023529412, 0.08627451, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.84313726, 0.023529412, 0.16078432, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8vcj3"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
-bg_color = Color(0.2901961, 0.023529412, 0.08627451, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.84313726, 0.023529412, 0.16078432, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ndq2t"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
-bg_color = Color(0.050980393, 0.05882353, 0.06666667, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.101960786, 0.105882354, 0.11372549, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x3s4p"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
-bg_color = Color(0.2901961, 0.023529412, 0.08627451, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.84313726, 0.023529412, 0.16078432, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="Theme" id="Theme_aeb06"]
-Button/styles/focus = SubResource("StyleBoxFlat_2foli")
-Button/styles/hover = SubResource("StyleBoxFlat_8vcj3")
-Button/styles/normal = SubResource("StyleBoxFlat_ndq2t")
-Button/styles/pressed = SubResource("StyleBoxFlat_x3s4p")
-
 [node name="LayoutOption" type="Control" unique_id=1322468881]
 custom_minimum_size = Vector2(0, 124)
 layout_mode = 3
@@ -99,7 +27,7 @@ theme_override_constants/margin_bottom = 4
 
 [node name="Button" type="Button" parent="MarginContainer" unique_id=1860312568]
 layout_mode = 2
-theme = SubResource("Theme_aeb06")
+theme_type_variation = &"BotonTarjeta"
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Button" unique_id=619181293]
 layout_mode = 1
@@ -139,41 +67,38 @@ alignment = 1
 custom_maximum_size = Vector2(200, 30)
 layout_mode = 2
 size_flags_vertical = 0
-theme_override_font_sizes/font_size = 18
 text = "Aspertia City"
 clip_text = true
 text_overrun_behavior = 3
 max_lines_visible = 1
+theme_type_variation = &"Encabezado"
 
 [node name="Group" type="Label" parent="MarginContainer/Button/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=352973982]
 custom_maximum_size = Vector2(200, 30)
 layout_mode = 2
 size_flags_vertical = 0
-theme = ExtResource("2_2foli")
-theme_override_font_sizes/font_size = 14
 text = "Group: Unova"
 clip_text = true
 text_overrun_behavior = 3
 max_lines_visible = 1
+theme_type_variation = &"TextoPequeno"
 
 [node name="Location" type="Label" parent="MarginContainer/Button/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=34026121]
 custom_maximum_size = Vector2(200, 30)
 layout_mode = 2
 size_flags_vertical = 0
-theme = ExtResource("2_2foli")
-theme_override_font_sizes/font_size = 14
 text = "Location: City"
 clip_text = true
 text_overrun_behavior = 3
 max_lines_visible = 1
+theme_type_variation = &"TextoPequeno"
 
 [node name="Size" type="Label" parent="MarginContainer/Button/MarginContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=1023877032]
 custom_maximum_size = Vector2(200, 30)
 layout_mode = 2
 size_flags_vertical = 0
-theme = ExtResource("2_2foli")
-theme_override_font_sizes/font_size = 14
 text = "Size: 40 x 28"
 clip_text = true
 text_overrun_behavior = 3
 max_lines_visible = 1
+theme_type_variation = &"TextoPequeno"

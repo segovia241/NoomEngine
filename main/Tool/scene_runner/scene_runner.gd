@@ -86,7 +86,7 @@ func _build_ui() -> void:
 	root.add_child(head)
 	var title := Label.new()
 	title.text = "Ejecutar escenas del proyecto"
-	title.add_theme_font_size_override("font_size", 22)
+	title.theme_type_variation = NovaEstilo.SUBTITULO
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
 	main_button = Button.new()
@@ -143,14 +143,13 @@ func _build_ui() -> void:
 	sandbox_label = Label.new()
 	sandbox_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sandbox_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	sandbox_label.modulate = Color(1, 1, 1, 0.6)
+	sandbox_label.theme_type_variation = NovaEstilo.TEXTO_SECUNDARIO
 	sb.add_child(sandbox_label)
 
 	# Escenas de la plantilla
 	var tpl_title := Label.new()
 	tpl_title.text = "Escenas de la plantilla"
-	tpl_title.add_theme_font_size_override("font_size", 16)
-	tpl_title.modulate = Color(1, 1, 1, 0.75)
+	tpl_title.theme_type_variation = NovaEstilo.TEXTO_SECUNDARIO
 	root.add_child(tpl_title)
 	templates_box = GridContainer.new()
 	templates_box.columns = 3
@@ -185,27 +184,28 @@ func _build_ui() -> void:
 	split.add_child(right)
 	path_label = Label.new()
 	path_label.text = "Elige una escena"
-	path_label.add_theme_font_size_override("font_size", 18)
+	path_label.theme_type_variation = NovaEstilo.ENCABEZADO
 	path_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	right.add_child(path_label)
 	info_label = Label.new()
 	info_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info_label.modulate = Color(1, 1, 1, 0.8)
+	info_label.theme_type_variation = NovaEstilo.TEXTO_SECUNDARIO
 	right.add_child(info_label)
 	run_button = Button.new()
 	run_button.text = "Ejecutar escena"
 	run_button.custom_minimum_size = Vector2(0, 44)
+	run_button.theme_type_variation = NovaEstilo.BOTON_PRIMARIO
 	run_button.disabled = true
 	run_button.pressed.connect(run_selected)
 	right.add_child(run_button)
 	status_label = Label.new()
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	status_label.modulate = Color(0.6, 0.85, 1.0)
+	status_label.theme_type_variation = NovaEstilo.TEXTO_ESTADO
 	right.add_child(status_label)
 	var hint := Label.new()
 	hint.text = "Doble clic en una escena para ejecutarla. Antes de ejecutar se importa el proyecto (la primera vez tarda un poco). Run / Stop de la barra superior para pararla."
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.modulate = Color(1, 1, 1, 0.5)
+	hint.theme_type_variation = NovaEstilo.TEXTO_PEQUENO
 	right.add_child(hint)
 
 

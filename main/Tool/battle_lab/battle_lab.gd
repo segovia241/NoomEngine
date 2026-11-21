@@ -78,7 +78,7 @@ func _build_bar() -> Control:
 	row.add_theme_constant_override("h_separation", 8)
 	var title := Label.new()
 	title.text = "Battle Lab"
-	title.add_theme_font_size_override("font_size", 22)
+	title.theme_type_variation = NovaEstilo.SUBTITULO
 	row.add_child(title)
 
 	mode_opt = OptionButton.new()
@@ -105,6 +105,7 @@ func _build_bar() -> Control:
 
 	start_btn = Button.new()
 	start_btn.text = "Comenzar combate"
+	start_btn.theme_type_variation = NovaEstilo.BOTON_PRIMARIO
 	start_btn.pressed.connect(start)
 	row.add_child(start_btn)
 
@@ -185,4 +186,4 @@ func _on_battle_finished(winner: String) -> void:
 
 func _set_status(text: String, warn: bool = false) -> void:
 	status_label.text = text
-	status_label.add_theme_color_override("font_color", Color(1, 0.6, 0.4) if warn else Color(0.75, 0.75, 0.8))
+	status_label.theme_type_variation = NovaEstilo.TEXTO_ERROR if warn else NovaEstilo.TEXTO_SECUNDARIO

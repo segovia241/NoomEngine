@@ -61,6 +61,7 @@ func _ready() -> void:
 		add_to_group(GROUP)
 	button = Button.new()
 	button.text = "Run"
+	button.theme_type_variation = NovaEstilo.BOTON_PRIMARIO
 	button.custom_minimum_size = Vector2(96, 0)
 	button.focus_mode = Control.FOCUS_NONE
 	button.tooltip_text = "Ejecutar el proyecto desde su escena principal (F5)\nClick derecho: elegir el ejecutable de Godot"
@@ -283,6 +284,7 @@ func _has_main_scene() -> bool:
 
 func _set_running(running: bool) -> void:
 	button.text = "Stop" if running else "Run"
+	button.theme_type_variation = NovaEstilo.BOTON_PELIGRO if running else NovaEstilo.BOTON_PRIMARIO
 	set_process(running)
 	if not running:
 		running_scene = ""

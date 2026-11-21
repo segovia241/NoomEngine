@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://detr8a7w6n0xa" path="res://main/Title/main_b.gd" id="1_xfyan"]
 [ext_resource type="Texture2D" uid="uid://7vq140pvv6nj" path="res://assets/graphics/icon.png" id="2_ryhma"]
-[ext_resource type="Theme" uid="uid://lqalh0orrc8d" path="res://themes/primary_button.tres" id="3_tcttt"]
 [ext_resource type="Script" uid="uid://11vvj7ctsy1g" path="res://main/Title/open_project_button.gd" id="4_8rhse"]
-[ext_resource type="Theme" uid="uid://ddpu0vx3dmsie" path="res://themes/secondary_button.tres" id="5_3cpbr"]
 [ext_resource type="PackedScene" uid="uid://6v0bxrpasm15" path="res://main/Title/slide_new_project/slide_add_project.tscn" id="6_no6hu"]
 [ext_resource type="Script" uid="uid://cf300juttcldf" path="res://main/Title/projects_container.gd" id="6_tcttt"]
 [ext_resource type="Script" path="res://main/Title/test_sandbox_button.gd" id="7_sandbox"]
@@ -74,10 +72,10 @@ expand_mode = 2
 
 [node name="ProjectNameLabel" type="Label" parent="MainContent/MainContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=603596178]
 layout_mode = 2
-theme_override_font_sizes/font_size = 60
 text = "Pokémon Nova"
 horizontal_alignment = 1
 vertical_alignment = 1
+theme_type_variation = &"TituloPortada"
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="MainContent/MainContainer/VBoxContainer/VBoxContainer" unique_id=1581376827]
 custom_minimum_size = Vector2(560, 0)
@@ -89,9 +87,9 @@ alignment = 1
 [node name="OpenProjectButton" type="Button" parent="MainContent/MainContainer/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1942233454]
 layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource("3_tcttt")
 text = "Open a project"
 script = ExtResource("4_8rhse")
+theme_type_variation = &"BotonPrimario"
 
 [node name="OpenProjectButtonFileDialog" type="FileDialog" parent="MainContent/MainContainer/VBoxContainer/VBoxContainer/HBoxContainer2/OpenProjectButton" unique_id=184181433]
 unique_name_in_owner = true
@@ -104,15 +102,15 @@ use_native_dialog = true
 [node name="NewProjectButton" type="Button" parent="MainContent/MainContainer/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1622868300]
 layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource("5_3cpbr")
 text = "New project"
+theme_type_variation = &"BotonSecundario"
 
 [node name="TestSandboxButton" type="Button" parent="MainContent/MainContainer/VBoxContainer/VBoxContainer/HBoxContainer2"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme = ExtResource("5_3cpbr")
 text = "Probar plantilla"
 script = ExtResource("7_sandbox")
+theme_type_variation = &"BotonSecundario"
 
 [node name="MarginContainer" type="MarginContainer" parent="MainContent/MainContainer/VBoxContainer" unique_id=698684608]
 layout_mode = 2
@@ -128,8 +126,8 @@ theme_override_constants/separation = 16
 
 [node name="Label" type="Label" parent="MainContent/MainContainer/VBoxContainer/MarginContainer/VBoxContainer2" unique_id=1861725349]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
 text = "Recent projects"
+theme_type_variation = &"Subtitulo"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MainContent/MainContainer/VBoxContainer/MarginContainer/VBoxContainer2" unique_id=1226298307]
 custom_minimum_size = Vector2(0, 400)
@@ -176,9 +174,9 @@ alignment = 1
 
 [node name="Label" type="Label" parent="Loading/ColorRect/VBoxContainer" unique_id=2031237874]
 layout_mode = 2
-theme_override_font_sizes/font_size = 26
 text = "Loading ..."
 horizontal_alignment = 1
+theme_type_variation = &"Subtitulo"
 
 [connection signal="pressed" from="MainContent/MainContainer/VBoxContainer/VBoxContainer/HBoxContainer2/OpenProjectButton" to="MainContent/MainContainer/VBoxContainer/VBoxContainer/HBoxContainer2/OpenProjectButton" method="open_project"]
 [connection signal="project_selected" from="MainContent/MainContainer/VBoxContainer/VBoxContainer/HBoxContainer2/OpenProjectButton" to="." method="open_tools"]

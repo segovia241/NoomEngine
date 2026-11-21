@@ -2,135 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dqpyyxgr0tkft" path="res://main/Tool/map/map_tool.gd" id="1_idu0r"]
 [ext_resource type="Texture2D" uid="uid://blattkg8jqh5y" path="res://assets/graphics/ui/earth-oceania-solid.png" id="2_veuwc"]
-[ext_resource type="Theme" uid="uid://cyoaxauwtk1f1" path="res://themes/panel_primary.tres" id="3_1fawb"]
 [ext_resource type="Texture2D" uid="uid://58lkmjys56pc" path="res://assets/graphics/ui/map-regular.png" id="3_xr7pv"]
-[ext_resource type="Theme" uid="uid://dmp8wbh5ayhmp" path="res://themes/button_ui.tres" id="4_pxa2y"]
 [ext_resource type="Texture2D" uid="uid://bcfhxd8vu2c0g" path="res://assets/graphics/ui/plus-solid.png" id="5_alke6"]
 [ext_resource type="Texture2D" uid="uid://ntnw5tda2dlh" path="res://assets/graphics/ui/trash-can-regular.png" id="6_idu0r"]
-[ext_resource type="Theme" uid="uid://c5uuda34fqqx6" path="res://themes/input_ui.tres" id="7_7r0d6"]
 [ext_resource type="Script" uid="uid://bbnf0m5pddesc" path="res://main/Tool/map/map_container_tool.gd" id="7_idu0r"]
 [ext_resource type="Texture2D" uid="uid://ddooyoqmddqes" path="res://assets/graphics/ui/icon-browser.png" id="8_gtai6"]
 [ext_resource type="PackedScene" uid="uid://djv23wy14l3l3" path="res://main/Tool/map/MapButtonList/LayoutOption.tscn" id="9_alke6"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_orpit"]
-content_margin_left = 32.0
-content_margin_top = 16.0
-content_margin_right = 32.0
-content_margin_bottom = 16.0
-bg_color = Color(0.16470589, 0.047058824, 0.07058824, 1)
-border_width_left = 3
-border_width_top = 1
-border_width_right = 3
-border_width_bottom = 6
-border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6fitb"]
-content_margin_left = 32.0
-content_margin_top = 16.0
-content_margin_right = 32.0
-content_margin_bottom = 16.0
-bg_color = Color(0.16, 0.046400003, 0.069120035, 0)
-border_width_left = 3
-border_width_top = 1
-border_width_right = 3
-border_width_bottom = 6
-border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4q0ff"]
-content_margin_left = 32.0
-content_margin_top = 16.0
-content_margin_right = 32.0
-content_margin_bottom = 16.0
-bg_color = Color(0.16, 0.046400003, 0.069120035, 0)
-border_width_left = 3
-border_width_top = 1
-border_width_right = 3
-border_width_bottom = 6
-border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xwmm"]
-content_margin_left = 32.0
-content_margin_top = 16.0
-content_margin_right = 32.0
-content_margin_bottom = 16.0
-bg_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
-border_width_left = 3
-border_width_top = 1
-border_width_right = 3
-border_width_bottom = 6
-border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v3xt0"]
-content_margin_left = 32.0
-content_margin_top = 16.0
-content_margin_right = 32.0
-content_margin_bottom = 16.0
-bg_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
-border_width_left = 3
-border_width_top = 1
-border_width_right = 3
-border_width_bottom = 6
-border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wt33y"]
-content_margin_left = 32.0
-content_margin_top = 16.0
-content_margin_right = 32.0
-content_margin_bottom = 16.0
-bg_color = Color(0.16470589, 0.047058824, 0.07058824, 1)
-border_width_left = 3
-border_width_top = 1
-border_width_right = 3
-border_width_bottom = 6
-border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oco2j"]
-content_margin_left = 32.0
-content_margin_top = 16.0
-content_margin_right = 32.0
-content_margin_bottom = 16.0
-bg_color = Color(0.16, 0.046400003, 0.069120035, 0)
-border_color = Color(0.7490196, 0.05882353, 0.16470589, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="Theme" id="Theme_ciedu"]
-TabBar/constants/h_separation = 16
-TabBar/constants/icon_max_width = 24
-TabBar/font_sizes/font_size = 16
-TabBar/styles/button_highlight = SubResource("StyleBoxFlat_orpit")
-TabBar/styles/button_pressed = SubResource("StyleBoxFlat_6fitb")
-TabBar/styles/tab_disabled = SubResource("StyleBoxFlat_4q0ff")
-TabBar/styles/tab_focus = SubResource("StyleBoxFlat_0xwmm")
-TabBar/styles/tab_hovered = SubResource("StyleBoxFlat_v3xt0")
-TabBar/styles/tab_selected = SubResource("StyleBoxFlat_wt33y")
-TabBar/styles/tab_unselected = SubResource("StyleBoxFlat_oco2j")
 
 [node name="MapTool" type="Control" unique_id=632968537]
 layout_mode = 3
@@ -175,7 +52,6 @@ theme_override_constants/separation = 24
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.25
-theme = ExtResource("3_1fawb")
 
 [node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel" unique_id=1501345851]
 layout_mode = 1
@@ -202,36 +78,36 @@ theme_override_constants/separation = 8
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 5.5
-theme_override_font_sizes/font_size = 32
 text = "Maps"
+theme_type_variation = &"Titulo"
 
 [node name="BtnCreateMap" type="Button" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=605230441]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
-theme = ExtResource("4_pxa2y")
 icon = ExtResource("5_alke6")
 icon_alignment = 1
 expand_icon = true
+theme_type_variation = &"BotonIcono"
 
 [node name="BtnDeleteMap" type="Button" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=260224694]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
-theme = ExtResource("4_pxa2y")
 icon = ExtResource("6_idu0r")
 icon_alignment = 1
 expand_icon = true
+theme_type_variation = &"BotonIcono"
 
 [node name="SearchMaps" type="LineEdit" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=435627136]
 unique_name_in_owner = true
 layout_mode = 2
-theme = ExtResource("7_7r0d6")
 theme_override_font_sizes/font_size = 18
 placeholder_text = "Search maps..."
 caret_blink = true
 right_icon = ExtResource("8_gtai6")
 icon_expand_mode = 1
+theme_type_variation = &"CampoTexto"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Control/LayoutEditorTab/HBoxContainer/Panel/MarginContainer/VBoxContainer" unique_id=1719297658]
 layout_mode = 2
@@ -256,7 +132,6 @@ theme_override_constants/separation = 16
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme = SubResource("Theme_ciedu")
 theme_override_constants/tab_separation = 8
 current_tab = 0
 tab_count = 3

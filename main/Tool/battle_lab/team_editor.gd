@@ -118,8 +118,8 @@ func _ready() -> void:
 	add_child(head)
 	var t := Label.new()
 	t.text = title
-	t.add_theme_font_size_override("font_size", 20)
-	t.add_theme_color_override("font_color", accent)
+	t.theme_type_variation = NovaEstilo.ENCABEZADO
+	t.add_theme_color_override("font_color", accent)  # color del lado (datos), no del estilo
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(t)
 	mode_opt = OptionButton.new()
@@ -133,7 +133,7 @@ func _ready() -> void:
 	random_box = Label.new()
 	(random_box as Label).text = "Se generará un equipo aleatorio del formato al empezar el combate.\nCambia a «Personalizado» para crearlo o editarlo."
 	(random_box as Label).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	random_box.add_theme_color_override("font_color", Color(0.7, 0.7, 0.75))
+	random_box.theme_type_variation = NovaEstilo.TEXTO_SECUNDARIO
 	add_child(random_box)
 
 	var scroll := ScrollContainer.new()
@@ -294,7 +294,7 @@ func _build_member_editor() -> Control:
 			spins[s] = sp
 		w[row[0]] = spins
 	var stats := Label.new()
-	stats.add_theme_color_override("font_color", Color(0.75, 0.85, 1.0))
+	stats.theme_type_variation = NovaEstilo.TEXTO_ESTADO
 	stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(stats)
 	w["stats"] = stats
@@ -796,7 +796,7 @@ func _refresh_stats() -> void:
 
 func _msg(text: String, warn: bool = false) -> void:
 	msg_label.text = text
-	msg_label.add_theme_color_override("font_color", Color(1, 0.6, 0.4) if warn else Color(0.6, 0.9, 0.6))
+	NovaEstilo.marcar_mensaje(msg_label, warn)
 
 
 # ===========================================================================

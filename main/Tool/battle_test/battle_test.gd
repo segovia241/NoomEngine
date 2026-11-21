@@ -351,7 +351,7 @@ func _build_stats_tab() -> Control:
 	for h in ["Stat", "Base", "IV (0-31)", "EV (0-252)", "Etapa (-6..+6)", "Final", "Con etapa"]:
 		var l := Label.new()
 		l.text = h
-		l.add_theme_color_override("font_color", Color.GRAY)
+		l.theme_type_variation = NovaEstilo.TEXTO_SECUNDARIO
 		grid.add_child(l)
 
 	for s in BattleUtils.STAT_IDS:
@@ -369,7 +369,7 @@ func _build_stats_tab() -> Control:
 		row["boost"].editable = s != "hp"
 		grid.add_child(row["boost"])
 		row["final"] = Label.new()
-		row["final"].add_theme_font_size_override("font_size", 20)
+		row["final"].theme_type_variation = NovaEstilo.ENCABEZADO
 		grid.add_child(row["final"])
 		row["boosted"] = Label.new()
 		grid.add_child(row["boosted"])
@@ -394,7 +394,7 @@ func _labeled(text: String, control: Control) -> Control:
 	var box := VBoxContainer.new()
 	var label := Label.new()
 	label.text = text
-	label.add_theme_color_override("font_color", Color.GRAY)
+	label.theme_type_variation = NovaEstilo.TEXTO_SECUNDARIO
 	box.add_child(label)
 	box.add_child(control)
 	return box
