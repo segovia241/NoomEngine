@@ -12,7 +12,8 @@ Qué falta para un juego jugable (comparado con B2W2, por fases): `docs/MVP.md`.
 
 Extractor general de recursos de B2W2 a `extraido/bw2/` (PNG, OGG, JSON; no se versiona):
 `tools/extract/extract_bw2.py` (`docs/EXTRACTOR_BW2.md`). De momento: sprites de entrenador animados y
-su música.
+su música, y los sprites del mapa (overworld) en el orden de Nova (`docs/guia_claude/13_sprites_overworld.md`;
+los de la plantilla, en `graphics/characters/bw2/` y `data/characters/bw2/`).
 
 Tilesets y mapas de Pokémon Esmeralda (pokeemerald) a mapas de Nova: `tools/emerald/convert_emerald_tileset.py`
 (`docs/CONVERTIR_EMERALD.md`; proceso, formato y trampas en `docs/guia_claude/10_tilesets_emerald.md`).

@@ -5,8 +5,10 @@ especial (PNG, OGG y JSON) en **`extraido/bw2/`**. Esa carpeta no se versiona (`
 lleva un `.gdignore` para que el editor de NoomEngine no la importe: es un almacén del que copiar a
 un juego lo que haga falta.
 
-De momento hay una categoría, **entrenadores**: sus sprites de combate animados y su música. El
-resto (gráficos de pantallas, efectos, sonidos…) irá entrando por categorías con el mismo comando.
+De momento hay dos categorías: **entrenadores** (sus sprites de combate animados y su música) y
+**overworld** (los sprites del mapa: personas, el jugador en todas sus formas, objetos y Pokémon que
+pasean, en el orden de fotogramas de Nova). El resto (gráficos de pantallas, efectos, sonidos…) irá
+entrando por categorías con el mismo comando.
 
 ```bash
 python3 tools/extract/extract_bw2.py entrenadores                 # todo (la música necesita ffmpeg)
@@ -15,6 +17,8 @@ python3 tools/extract/extract_bw2.py entrenadores --solo-musica -j 6
 python3 tools/extract/extract_bw2.py entrenadores --sprites front/hiker,back/pkmn_trainer_nate
 python3 tools/extract/extract_bw2.py entrenadores --solo-musica --pistas eye_01,vs_rival
 python3 tools/extract/extract_bw2.py entrenadores --pokebw2 /otra/ruta/pokebw2
+python3 tools/extract/extract_bw2.py overworld                    # los 968, ~10 s
+python3 tools/extract/extract_bw2.py overworld --sprites hero,youngster,pokemon/axew
 ```
 
 ## Qué sale
@@ -119,3 +123,82 @@ Ajustes en la escena de combate (grupo *Presentación*): `trainer_sprite`, `play
 
 Prueba: `tests/test_trainer_sprites.tscn`. Cómo está hecho el horneado (el formato MCSS y sus
 trampas): `docs/guia_claude/06_sprites_entrenadores.md`.
+
+## Sprites del mapa (overworld)
+
+```
+extraido/bw2/overworld/
+  <carpeta>/            la de res/field/actors/ de pokebw2: youngster, hero, 232, pokemon/axew…
+    andar.png           3×4 de 32×32: filas arriba, abajo, izquierda, derecha; columnas quieto,
+                        paso 1, paso 2 (la hoja de personaje de Nova, RpgObjectGraphics.from_sheet_3x4)
+    correr.png          3×4 (solo el jugador: hero, heroine y los de B/N)
+    andar_correr.png    3×8: andar y correr debajo (la del jugador de Nova)
+    quieto.png          1×4: la pose de parado cuando no es la de andar (la bici)
+    direcciones.png     n×4: una fila por dirección con sus fotogramas (surf, pescar de 64×64…)
+    ow.png              Pokémon: 6 (u 8) fotogramas en fila en el orden de OverworldSprites
+    original.png        la tira de pokebw2 tal cual (para las animaciones especiales)
+  overworld.json        el índice
+  animaciones_bw2.json  los juegos de animaciones de B2W2 (FIELD_BILLBOARD_ANIM_SETS), por número
+```
+
+Salen **968 sprites**: 620 Pokémon (`ow.png`), 287 con `andar.png` (personas, el jugador, la bici;
+4 de ellos con correr: Nate, Rosa y los protagonistas de B/N), 12 con `direcciones.png` (surf, pescar
+y brazos abiertos del jugador, también los de B/N) y 49 solo
+con `original.png` (objetos, Poké Balls, escenas, formas especiales). Los modelos 3D (`type: model`) y
+los códigos sin gráfico no salen.
+
+`overworld.json`:
+
+```json
+{
+ "orden_direcciones": ["arriba", "abajo", "izquierda", "derecha"],
+ "jugador": {"nate": {"normal": "hero", "bici": "232", "surf": "233", "pescar": "239", …},
+             "rosa": {"normal": "heroine", "bici": "241", …}},
+ "formas_jugador": {"normal": "andar y correr", "bici": "en bici", …},
+ "sprites": {
+  "youngster": {"codigo": "OBJ_CODE_YOUNGSTER", "valor": 11, "tipo": "persona_u_objeto",
+                "celda": 32, "fotogramas": 7, "animacion_bw2": 2, "genero": "GENDER_MALE",
+                "hojas": {"andar": {"archivo": "andar.png", "columnas": 3, "filas": 4,
+                                    "celdas": [[[0, false], [1, false], [1, true]], …]},
+                          "original": {…}}},
+  "hero": {…, "tipo": "jugador", "jugador": [{"quien": "nate", "forma": "normal"}]}
+ }
+}
+```
+
+`celdas` dice de qué fotograma de `sprite.png` de pokebw2 sale cada celda y si va volteado. El nombre
+de la carpeta es el del código (`OBJ_CODE_YOUNGSTER` → `youngster`); la mayoría de códigos no tiene
+nombre (`10`, `249`…): la clase de entrenador está en el nombre cuando la hay. Formato de pokebw2,
+juegos de animaciones y la tabla de conversión: `docs/guia_claude/13_sprites_overworld.md`.
+
+### En la plantilla
+
+`tools/rpg/build_bw2_overworld.py` (mismo código) deja en `graphics/characters/bw2/` (con
+`indice.json`) y `data/characters/bw2/` (los `RpgObjectGraphics`):
+
+| Nombre | De pokebw2 | Hojas | Recursos |
+|---|---|---|---|
+| `nate`, `rosa` | `hero` / `heroine`, bici `232` / `241`, surf `233` / `242` | `andar_correr.png` (3×8), `bici.png` (3×4), `bici_quieto.png` (1×4), `surf.png` (1×4) | `nate.tres` (andar y correr, tabla del jugador), `nate_bici.tres`, `nate_surf.tres` (igual `rosa*`) |
+| `youngster` | `youngster` | `andar.png` | `youngster.tres` |
+| `lass` | `lass` | ídem | `lass.tres` |
+| `hiker` | `hiker` (montañero) | ídem | `hiker.tres` |
+| `nurse` | `nurse` (enfermera) | ídem | `nurse.tres` |
+| `clerk_m`, `clerk_f` | `clerk_m_67`, `clerk_f` (dependiente/a) | ídem | `clerk_m.tres`, `clerk_f.tres` |
+| `scientist_m` | `scientist_m_52` (científico; profesor genérico) | ídem | `scientist_m.tres` |
+| `rival` | `10` (Matís/Hugh, reconocido por la imagen) | ídem | `rival.tres` |
+| `bianca` | `249` (Bel) | ídem | `bianca.tres` |
+
+**Usarlos** (la plantilla sigue con sus gráficos de antes):
+
+- Un PNJ: en su `ObjectEvent`, `graphics = res://data/characters/bw2/<nombre>.tres` (en el editor
+  o con `o.set_graphics(load(...))`). Cualquier otro de `extraido/bw2/overworld/<x>/andar.png`
+  sirve igual con `RpgObjectGraphics.from_sheet_3x4(load(".../andar.png"))` o copiando un `.tres`.
+- El jugador: en la escena del mapa, nodo `Player`: `graphics = nate.tres`,
+  `graphics_mach_bike` / `graphics_acro_bike = nate_bici.tres`, `graphics_surfing = nate_surf.tres`.
+  En `scripts/maps/map_test.gd`, `BOY_GRAPHICS` / `GIRL_GRAPHICS` (el aspecto de la nueva partida) a
+  `data/characters/bw2/nate.tres` / `rosa.tres`. Con correr: la hoja de 8 filas ya lo trae.
+- Pescar: Nova usa la hoja de pokeemerald (`rpg_fishing.gd`); la de B2W2 (`pescar`, 64×64) está en el
+  extractor (`239/direcciones.png`) pero no se puede poner sin tocar `rpg_fishing.gd`.
+
+Prueba: `tests/test_bw2_overworld.tscn` (tamaños, transparencia, cada celda contra pokebw2 píxel a
+píxel y el jugador y un PNJ andando en `map_test`).

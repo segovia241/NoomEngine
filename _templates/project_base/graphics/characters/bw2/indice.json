@@ -1,0 +1,1173 @@
+{
+ "youngster": {
+  "pokebw2": "youngster",
+  "que": "Joven (OBJ_CODE_YOUNGSTER)",
+  "celda": 32,
+  "fotogramas": 7,
+  "animacion_bw2": 2,
+  "genero": "GENDER_MALE",
+  "hojas": {
+   "andar": {
+    "archivo": "andar.png",
+    "columnas": 3,
+    "filas": 4,
+    "celdas": [
+     [
+      [
+       0,
+       false
+      ],
+      [
+       1,
+       false
+      ],
+      [
+       1,
+       true
+      ]
+     ],
+     [
+      [
+       2,
+       false
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       3,
+       true
+      ]
+     ],
+     [
+      [
+       4,
+       false
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       false
+      ]
+     ],
+     [
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       true
+      ],
+      [
+       6,
+       true
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ "lass": {
+  "pokebw2": "lass",
+  "que": "Chica (OBJ_CODE_LASS)",
+  "celda": 32,
+  "fotogramas": 7,
+  "animacion_bw2": 2,
+  "genero": "GENDER_FEMALE",
+  "hojas": {
+   "andar": {
+    "archivo": "andar.png",
+    "columnas": 3,
+    "filas": 4,
+    "celdas": [
+     [
+      [
+       0,
+       false
+      ],
+      [
+       1,
+       false
+      ],
+      [
+       1,
+       true
+      ]
+     ],
+     [
+      [
+       2,
+       false
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       3,
+       true
+      ]
+     ],
+     [
+      [
+       4,
+       false
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       false
+      ]
+     ],
+     [
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       true
+      ],
+      [
+       6,
+       true
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ "hiker": {
+  "pokebw2": "hiker",
+  "que": "Montañero (OBJ_CODE_HIKER)",
+  "celda": 32,
+  "fotogramas": 7,
+  "animacion_bw2": 2,
+  "genero": "GENDER_MALE",
+  "hojas": {
+   "andar": {
+    "archivo": "andar.png",
+    "columnas": 3,
+    "filas": 4,
+    "celdas": [
+     [
+      [
+       0,
+       false
+      ],
+      [
+       1,
+       false
+      ],
+      [
+       1,
+       true
+      ]
+     ],
+     [
+      [
+       2,
+       false
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       3,
+       true
+      ]
+     ],
+     [
+      [
+       4,
+       false
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       false
+      ]
+     ],
+     [
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       true
+      ],
+      [
+       6,
+       true
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ "nurse": {
+  "pokebw2": "nurse",
+  "que": "Enfermera del Centro Pokémon (OBJ_CODE_NURSE)",
+  "celda": 32,
+  "fotogramas": 7,
+  "animacion_bw2": 2,
+  "genero": "GENDER_FEMALE",
+  "hojas": {
+   "andar": {
+    "archivo": "andar.png",
+    "columnas": 3,
+    "filas": 4,
+    "celdas": [
+     [
+      [
+       0,
+       false
+      ],
+      [
+       1,
+       false
+      ],
+      [
+       1,
+       true
+      ]
+     ],
+     [
+      [
+       2,
+       false
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       3,
+       true
+      ]
+     ],
+     [
+      [
+       4,
+       false
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       false
+      ]
+     ],
+     [
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       true
+      ],
+      [
+       6,
+       true
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ "clerk_m": {
+  "pokebw2": "clerk_m_67",
+  "que": "Dependiente (OBJ_CODE_CLERK_M_67)",
+  "celda": 32,
+  "fotogramas": 12,
+  "animacion_bw2": 3,
+  "genero": "GENDER_MALE",
+  "hojas": {
+   "andar": {
+    "archivo": "andar.png",
+    "columnas": 3,
+    "filas": 4,
+    "celdas": [
+     [
+      [
+       0,
+       false
+      ],
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       false
+      ]
+     ],
+     [
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       false
+      ],
+      [
+       5,
+       false
+      ]
+     ],
+     [
+      [
+       6,
+       false
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       false
+      ]
+     ],
+     [
+      [
+       9,
+       false
+      ],
+      [
+       10,
+       false
+      ],
+      [
+       11,
+       false
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ "clerk_f": {
+  "pokebw2": "clerk_f",
+  "que": "Dependienta (OBJ_CODE_CLERK_F)",
+  "celda": 32,
+  "fotogramas": 12,
+  "animacion_bw2": 3,
+  "genero": "GENDER_FEMALE",
+  "hojas": {
+   "andar": {
+    "archivo": "andar.png",
+    "columnas": 3,
+    "filas": 4,
+    "celdas": [
+     [
+      [
+       0,
+       false
+      ],
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       false
+      ]
+     ],
+     [
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       false
+      ],
+      [
+       5,
+       false
+      ]
+     ],
+     [
+      [
+       6,
+       false
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       false
+      ]
+     ],
+     [
+      [
+       9,
+       false
+      ],
+      [
+       10,
+       false
+      ],
+      [
+       11,
+       false
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ "scientist_m": {
+  "pokebw2": "scientist_m_52",
+  "que": "Científico, sirve de profesor genérico (OBJ_CODE_SCIENTIST_M_52)",
+  "celda": 32,
+  "fotogramas": 7,
+  "animacion_bw2": 2,
+  "genero": "GENDER_FEMALE",
+  "hojas": {
+   "andar": {
+    "archivo": "andar.png",
+    "columnas": 3,
+    "filas": 4,
+    "celdas": [
+     [
+      [
+       0,
+       false
+      ],
+      [
+       1,
+       false
+      ],
+      [
+       1,
+       true
+      ]
+     ],
+     [
+      [
+       2,
+       false
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       3,
+       true
+      ]
+     ],
+     [
+      [
+       4,
+       false
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       false
+      ]
+     ],
+     [
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       true
+      ],
+      [
+       6,
+       true
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ "rival": {
+  "pokebw2": "10",
+  "que": "El rival, Matís/Hugh (OBJ_CODE_10; identificado por la imagen y por salir en su casa de Ciudad Hiún y en Pueblo Floccesy)",
+  "celda": 32,
+  "fotogramas": 7,
+  "animacion_bw2": 2,
+  "genero": "GENDER_FEMALE",
+  "hojas": {
+   "andar": {
+    "archivo": "andar.png",
+    "columnas": 3,
+    "filas": 4,
+    "celdas": [
+     [
+      [
+       0,
+       false
+      ],
+      [
+       1,
+       false
+      ],
+      [
+       1,
+       true
+      ]
+     ],
+     [
+      [
+       2,
+       false
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       3,
+       true
+      ]
+     ],
+     [
+      [
+       4,
+       false
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       false
+      ]
+     ],
+     [
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       true
+      ],
+      [
+       6,
+       true
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ "bianca": {
+  "pokebw2": "249",
+  "que": "Bel/Bianca (OBJ_CODE_249; identificada por la imagen; tiene 8 fotogramas más de una animación especial que aquí no se usan)",
+  "celda": 32,
+  "fotogramas": 15,
+  "animacion_bw2": 17,
+  "genero": "GENDER_FEMALE",
+  "hojas": {
+   "andar": {
+    "archivo": "andar.png",
+    "columnas": 3,
+    "filas": 4,
+    "celdas": [
+     [
+      [
+       0,
+       false
+      ],
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       false
+      ]
+     ],
+     [
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       false
+      ],
+      [
+       5,
+       false
+      ]
+     ],
+     [
+      [
+       6,
+       false
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       false
+      ]
+     ],
+     [
+      [
+       9,
+       false
+      ],
+      [
+       10,
+       false
+      ],
+      [
+       11,
+       false
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ "nate": {
+  "que": "El jugador (Nate): PLAYER_SPRITE_MAP de src/ov036/field_player.c",
+  "hojas": {
+   "andar_correr": {
+    "archivo": "andar_correr.png",
+    "columnas": 3,
+    "filas": 8,
+    "celdas": [
+     [
+      [
+       0,
+       false
+      ],
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       false
+      ]
+     ],
+     [
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       false
+      ],
+      [
+       5,
+       false
+      ]
+     ],
+     [
+      [
+       6,
+       false
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       false
+      ]
+     ],
+     [
+      [
+       9,
+       false
+      ],
+      [
+       10,
+       false
+      ],
+      [
+       11,
+       false
+      ]
+     ],
+     [
+      [
+       12,
+       false
+      ],
+      [
+       13,
+       false
+      ],
+      [
+       14,
+       false
+      ]
+     ],
+     [
+      [
+       15,
+       false
+      ],
+      [
+       16,
+       false
+      ],
+      [
+       17,
+       false
+      ]
+     ],
+     [
+      [
+       18,
+       false
+      ],
+      [
+       19,
+       false
+      ],
+      [
+       20,
+       false
+      ]
+     ],
+     [
+      [
+       21,
+       false
+      ],
+      [
+       22,
+       false
+      ],
+      [
+       23,
+       false
+      ]
+     ]
+    ],
+    "pokebw2": "hero",
+    "forma": "normal"
+   },
+   "bici": {
+    "archivo": "bici.png",
+    "columnas": 3,
+    "filas": 4,
+    "celdas": [
+     [
+      [
+       0,
+       false
+      ],
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       false
+      ]
+     ],
+     [
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       false
+      ],
+      [
+       5,
+       false
+      ]
+     ],
+     [
+      [
+       6,
+       false
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       false
+      ]
+     ],
+     [
+      [
+       9,
+       false
+      ],
+      [
+       10,
+       false
+      ],
+      [
+       11,
+       false
+      ]
+     ]
+    ],
+    "pokebw2": "232",
+    "forma": "bici"
+   },
+   "bici_quieto": {
+    "archivo": "bici_quieto.png",
+    "columnas": 1,
+    "filas": 4,
+    "celdas": [
+     [
+      [
+       12,
+       false
+      ]
+     ],
+     [
+      [
+       13,
+       false
+      ]
+     ],
+     [
+      [
+       14,
+       false
+      ]
+     ],
+     [
+      [
+       15,
+       false
+      ]
+     ]
+    ],
+    "pokebw2": "232",
+    "forma": "bici"
+   },
+   "surf": {
+    "archivo": "surf.png",
+    "columnas": 1,
+    "filas": 4,
+    "celdas": [
+     [
+      [
+       0,
+       false
+      ]
+     ],
+     [
+      [
+       1,
+       false
+      ]
+     ],
+     [
+      [
+       2,
+       false
+      ]
+     ],
+     [
+      [
+       3,
+       false
+      ]
+     ]
+    ],
+    "pokebw2": "233",
+    "forma": "surf"
+   }
+  }
+ },
+ "rosa": {
+  "que": "El jugador (Rosa): PLAYER_SPRITE_MAP de src/ov036/field_player.c",
+  "hojas": {
+   "andar_correr": {
+    "archivo": "andar_correr.png",
+    "columnas": 3,
+    "filas": 8,
+    "celdas": [
+     [
+      [
+       0,
+       false
+      ],
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       false
+      ]
+     ],
+     [
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       false
+      ],
+      [
+       5,
+       false
+      ]
+     ],
+     [
+      [
+       6,
+       false
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       false
+      ]
+     ],
+     [
+      [
+       9,
+       false
+      ],
+      [
+       10,
+       false
+      ],
+      [
+       11,
+       false
+      ]
+     ],
+     [
+      [
+       12,
+       false
+      ],
+      [
+       13,
+       false
+      ],
+      [
+       14,
+       false
+      ]
+     ],
+     [
+      [
+       15,
+       false
+      ],
+      [
+       16,
+       false
+      ],
+      [
+       17,
+       false
+      ]
+     ],
+     [
+      [
+       18,
+       false
+      ],
+      [
+       19,
+       false
+      ],
+      [
+       20,
+       false
+      ]
+     ],
+     [
+      [
+       21,
+       false
+      ],
+      [
+       22,
+       false
+      ],
+      [
+       23,
+       false
+      ]
+     ]
+    ],
+    "pokebw2": "heroine",
+    "forma": "normal"
+   },
+   "bici": {
+    "archivo": "bici.png",
+    "columnas": 3,
+    "filas": 4,
+    "celdas": [
+     [
+      [
+       0,
+       false
+      ],
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       false
+      ]
+     ],
+     [
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       false
+      ],
+      [
+       5,
+       false
+      ]
+     ],
+     [
+      [
+       6,
+       false
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       false
+      ]
+     ],
+     [
+      [
+       9,
+       false
+      ],
+      [
+       10,
+       false
+      ],
+      [
+       11,
+       false
+      ]
+     ]
+    ],
+    "pokebw2": "241",
+    "forma": "bici"
+   },
+   "bici_quieto": {
+    "archivo": "bici_quieto.png",
+    "columnas": 1,
+    "filas": 4,
+    "celdas": [
+     [
+      [
+       12,
+       false
+      ]
+     ],
+     [
+      [
+       13,
+       false
+      ]
+     ],
+     [
+      [
+       14,
+       false
+      ]
+     ],
+     [
+      [
+       15,
+       false
+      ]
+     ]
+    ],
+    "pokebw2": "241",
+    "forma": "bici"
+   },
+   "surf": {
+    "archivo": "surf.png",
+    "columnas": 1,
+    "filas": 4,
+    "celdas": [
+     [
+      [
+       0,
+       false
+      ]
+     ],
+     [
+      [
+       1,
+       false
+      ]
+     ],
+     [
+      [
+       2,
+       false
+      ]
+     ],
+     [
+      [
+       3,
+       false
+      ]
+     ]
+    ],
+    "pokebw2": "242",
+    "forma": "surf"
+   }
+  }
+ }
+}

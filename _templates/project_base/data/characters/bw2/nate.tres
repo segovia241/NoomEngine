@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RpgObjectGraphics" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/rpg_object_graphics.gd" id="1"]
+[ext_resource type="Texture2D" path="res://graphics/characters/bw2/nate/andar_correr.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+texture = ExtResource("2")
+frame_size = Vector2i(32, 32)
+frame_map = PackedInt32Array(3, 0, 6, 4, 5, 1, 2, 7, 8, 15, 12, 18, 16, 17, 13, 14, 19, 20)
+east_frame_map = {
+2: 9,
+7: 10,
+8: 11,
+11: 21,
+16: 22,
+17: 23
+}
+anim_table = 2
