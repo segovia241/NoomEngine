@@ -44,16 +44,18 @@ func _ready() -> void:
 	if get_parent() == get_tree().root and FileAccess.file_exists(PlayerData.SAVE_PATH):
 		PlayerData.load_game()
 	data = PlayerData.current
+	# El tema del juego (res://themes/juego.tres, GameTheme): todos los controles de abajo lo heredan.
 	if theme == null:
-		theme = Theme.new()
-		theme.default_font_size = 11
+		GameTheme.apply(self)
+	if theme_type_variation == &"":
+		theme_type_variation = GameTheme.PANEL_HERRAMIENTA
 	var root := VBoxContainer.new()
 	add_child(root)
 	var head := HBoxContainer.new()
 	root.add_child(head)
 	var title := Label.new()
 	title.text = "DEBUG"
-	title.add_theme_color_override("font_color", Color(0.95, 0.55, 0.2))
+	title.theme_type_variation = GameTheme.TITULO
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
 	var close_btn := Button.new()
@@ -72,8 +74,7 @@ func _ready() -> void:
 	tabs.add_child(_build_weather_tab())
 	tabs.add_child(_build_season_tab())
 	_status = Label.new()
-	_status.add_theme_font_size_override("font_size", 11)
-	_status.add_theme_color_override("font_color", Color(0.6, 0.9, 0.6))
+	_status.theme_type_variation = GameTheme.ESTADO
 	root.add_child(_status)
 	_load_items()
 	_load_species()
@@ -126,7 +127,6 @@ func _build_items_tab() -> Control:
 	row.add_child(_pocket_filter)
 	_item_list = ItemList.new()
 	_item_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_item_list.add_theme_font_size_override("font_size", 11)
 	_item_list.item_selected.connect(func(_i: int) -> void: _show_item())
 	_item_list.item_activated.connect(func(_i: int) -> void: _add_item())
 	left.add_child(_item_list)
@@ -136,7 +136,6 @@ func _build_items_tab() -> Control:
 	_item_info = Label.new()
 	_item_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_item_info.custom_minimum_size = Vector2(200, 90)
-	_item_info.add_theme_font_size_override("font_size", 10)
 	right.add_child(_item_info)
 	var qrow := HBoxContainer.new()
 	right.add_child(qrow)
@@ -148,14 +147,14 @@ func _build_items_tab() -> Control:
 	_qty.max_value = PlayerBag.MAX_PER_SLOT
 	_qty.value = 1
 	qrow.add_child(_qty)
-	_button(right, "Añadir a la mochila", _add_item)
+	_button(right, "Añadir a la mochila", _add_item).theme_type_variation = GameTheme.BOTON_PRINCIPAL
 	_button(right, "99 de cada uno de la lista", _add_all_listed)
 	_button(right, "Vaciar la mochila", func() -> void:
 		data.bag.clear()
 		_refresh_bag_info()
 		_say("Mochila vacía."))
 	_bag_info = Label.new()
-	_bag_info.add_theme_font_size_override("font_size", 10)
+	_bag_info.theme_type_variation = GameTheme.TENUE
 	right.add_child(_bag_info)
 	return tab
 
@@ -256,7 +255,6 @@ func _build_pokemon_tab() -> Control:
 	left.add_child(_species_filter)
 	_species_list = ItemList.new()
 	_species_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_species_list.add_theme_font_size_override("font_size", 11)
 	_species_list.item_activated.connect(func(_i: int) -> void: _add_pokemon())
 	left.add_child(_species_list)
 	var right := VBoxContainer.new()
@@ -272,13 +270,12 @@ func _build_pokemon_tab() -> Control:
 	_level.max_value = 100
 	_level.value = 30
 	lrow.add_child(_level)
-	_button(right, "Añadir al equipo", _add_pokemon)
+	_button(right, "Añadir al equipo", _add_pokemon).theme_type_variation = GameTheme.BOTON_PRINCIPAL
 	var pl := Label.new()
 	pl.text = "Equipo (%d máx.)" % PlayerData.MAX_PARTY
 	right.add_child(pl)
 	_party_list = ItemList.new()
 	_party_list.custom_minimum_size = Vector2(220, 110)
-	_party_list.add_theme_font_size_override("font_size", 10)
 	right.add_child(_party_list)
 	var brow := HBoxContainer.new()
 	right.add_child(brow)
@@ -299,7 +296,6 @@ func _build_pokemon_tab() -> Control:
 		_say("Equipo dañado (para probar las medicinas)."))
 	# Evoluciones del Pokémon elegido (EvolutionTree): forzar una con la escena de evolución.
 	_evo_pick = OptionButton.new()
-	_evo_pick.add_theme_font_size_override("font_size", 10)
 	_evo_pick.fit_to_longest_item = false
 	right.add_child(_evo_pick)
 	_party_list.item_selected.connect(func(_i: int) -> void: _fill_evolutions())
@@ -431,7 +427,6 @@ func _build_battle_tab() -> Control:
 	left.add_child(_battle_filter)
 	_battle_species = ItemList.new()
 	_battle_species.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_battle_species.add_theme_font_size_override("font_size", 11)
 	left.add_child(_battle_species)
 	var lrow := HBoxContainer.new()
 	left.add_child(lrow)
@@ -456,7 +451,6 @@ func _build_battle_tab() -> Control:
 	mid.add_child(ml)
 	_battle_mine = ItemList.new()
 	_battle_mine.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_battle_mine.add_theme_font_size_override("font_size", 10)
 	mid.add_child(_battle_mine)
 	var mrow := HBoxContainer.new()
 	mid.add_child(mrow)
@@ -477,7 +471,6 @@ func _build_battle_tab() -> Control:
 	right.add_child(rl)
 	_battle_foe_list = ItemList.new()
 	_battle_foe_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_battle_foe_list.add_theme_font_size_override("font_size", 10)
 	right.add_child(_battle_foe_list)
 	var rrow := HBoxContainer.new()
 	right.add_child(rrow)
@@ -505,7 +498,7 @@ func _build_battle_tab() -> Control:
 	_battle_double_check.button_pressed = battle_double
 	_battle_double_check.toggled.connect(func(on: bool) -> void: battle_double = on)
 	right.add_child(_battle_double_check)
-	_button(right, "Comenzar combate", start_battle)
+	_button(right, "Comenzar combate", start_battle).theme_type_variation = GameTheme.BOTON_PRINCIPAL
 	return tab
 
 
@@ -706,7 +699,6 @@ func _build_flags_tab() -> Control:
 	lang_row.name = "LanguageRow"
 	var lang_label := Label.new()
 	lang_label.text = tr("DEBUG_LANGUAGE")
-	lang_label.add_theme_font_size_override("font_size", 11)
 	lang_row.add_child(lang_label)
 	var lang := OptionButton.new()
 	lang.name = "Language"
@@ -754,8 +746,7 @@ func _build_shaders_tab() -> Control:
 	tab.name = "Shaders"
 	var info := Label.new()
 	info.text = "Efectos de pantalla. Se ven al momento en el mapa de debajo y se guardan con la partida."
-	info.add_theme_font_size_override("font_size", 11)
-	info.modulate = Color(1, 1, 1, 0.7)
+	info.theme_type_variation = GameTheme.TENUE
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tab.add_child(info)
 	var scroll := ScrollContainer.new()
@@ -780,8 +771,7 @@ func _build_weather_tab() -> Control:
 	tab.name = "Clima"
 	var info := Label.new()
 	info.text = "Climas de Black 2 / White 2. Se ven al momento en el mapa y se guardan con la partida."
-	info.add_theme_font_size_override("font_size", 11)
-	info.modulate = Color(1, 1, 1, 0.7)
+	info.theme_type_variation = GameTheme.TENUE
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tab.add_child(info)
 	var grid := GridContainer.new()
@@ -793,7 +783,7 @@ func _build_weather_tab() -> Control:
 		b.name = "Weather_%d" % k
 		b.text = RpgWeather.NAMES[k]
 		b.toggle_mode = true
-		b.add_theme_font_size_override("font_size", 11)
+		b.theme_type_variation = GameTheme.BOTON_ALTERNAR
 		b.tooltip_text = "WEATHER_%s" % RpgWeather.B2W2[k]
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(func() -> void: _set_weather(k))
@@ -804,7 +794,6 @@ func _build_weather_tab() -> Control:
 	_button(row, "Usar el del mapa", func() -> void: _set_weather(-1))
 	var lab := Label.new()
 	lab.text = "Intensidad (%)"
-	lab.add_theme_font_size_override("font_size", 11)
 	row.add_child(lab)
 	var spin := SpinBox.new()
 	spin.name = "Intensity"
@@ -817,7 +806,7 @@ func _build_weather_tab() -> Control:
 		_refresh_map_weather())
 	row.add_child(spin)
 	_weather_info = Label.new()
-	_weather_info.add_theme_font_size_override("font_size", 11)
+	_weather_info.theme_type_variation = GameTheme.TENUE
 	tab.add_child(_weather_info)
 	_mark_weather()
 	return tab
@@ -863,8 +852,7 @@ func _build_season_tab() -> Control:
 	var info := Label.new()
 	info.text = "Estaciones de Black 2 / White 2: cambian cada mes (enero primavera, febrero verano...). " \
 		+ "Forzar una la pone ya en el mapa; en el juego cambia al entrar por una puerta a un exterior."
-	info.add_theme_font_size_override("font_size", 11)
-	info.modulate = Color(1, 1, 1, 0.7)
+	info.theme_type_variation = GameTheme.TENUE
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tab.add_child(info)
 	var grid := GridContainer.new()
@@ -876,7 +864,7 @@ func _build_season_tab() -> Control:
 		b.name = "Season_%d" % k
 		b.text = RpgSeason.name_of(k)
 		b.toggle_mode = true
-		b.add_theme_font_size_override("font_size", 11)
+		b.theme_type_variation = GameTheme.BOTON_ALTERNAR
 		b.tooltip_text = "SEASON_%s" % RpgSeason.FILE_NAMES[k].to_upper()
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(func() -> void: _set_season(k))
@@ -894,12 +882,11 @@ func _build_season_tab() -> Control:
 	_season_banner_check = CheckButton.new()
 	_season_banner_check.name = "Banner"
 	_season_banner_check.text = "Cartel al cambiar"
-	_season_banner_check.add_theme_font_size_override("font_size", 11)
 	_season_banner_check.button_pressed = GameFlags.is_on("season_banner")
 	_season_banner_check.toggled.connect(func(on: bool) -> void: GameFlags.set_flag("season_banner", on))
 	row.add_child(_season_banner_check)
 	_season_info = Label.new()
-	_season_info.add_theme_font_size_override("font_size", 11)
+	_season_info.theme_type_variation = GameTheme.TENUE
 	tab.add_child(_season_info)
 	_mark_season()
 	return tab
@@ -951,7 +938,6 @@ func _fill_flag_list(box: VBoxContainer, include: Callable) -> void:
 			row.name = "Flag_" + n
 			var lab := Label.new()
 			lab.text = "%s  (%s)" % [GameFlags.label(n), n]
-			lab.add_theme_font_size_override("font_size", 11)
 			lab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			row.add_child(lab)
 			var spin := SpinBox.new()
@@ -971,7 +957,6 @@ func _fill_flag_list(box: VBoxContainer, include: Callable) -> void:
 			continue
 		var cb := CheckButton.new()
 		cb.text = "%s  (%s)" % [GameFlags.label(n), n]
-		cb.add_theme_font_size_override("font_size", 11)
 		cb.button_pressed = GameFlags.is_on(n)
 		var custom := PlayerData.current != null and PlayerData.current.flags.has(GameFlags.PREFIX + n)
 		cb.tooltip_text = "Valor de la partida" if custom else "Valor del proyecto"
@@ -986,7 +971,6 @@ func _fill_flag_list(box: VBoxContainer, include: Callable) -> void:
 func _button(parent: Control, text: String, action: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.add_theme_font_size_override("font_size", 11)
 	b.pressed.connect(action)
 	parent.add_child(b)
 	return b

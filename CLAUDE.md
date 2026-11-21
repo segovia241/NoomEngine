@@ -27,6 +27,10 @@ Jugar el juego dentro de la ventana de Nova (pestaña «Jugar», addon `addons/n
 de fotogramas por TCP local): `docs/JUGAR_EN_NOVA.md` (uso, protocolo, cómo se esconde la ventana real,
 limitaciones por plataforma y rendimiento). Prueba: `tests/test_play_tab.gd`.
 
+Tema del juego (menú de depuración F6, tienda, guardar; `themes/juego.tres` de la plantilla, lo genera
+`tools/rpg/build_game_theme.py`): `docs/TEMA_JUEGO.md` (variantes, cómo cambiarlo en un fangame) y
+`docs/guia_claude/14_tema_juego.md`. Prueba: `tests/test_game_theme.gd`.
+
 Reglas básicas:
 - Lo de `_templates/project_base/` que genera `tools/` (gráficos, sonidos, datos) se cambia en su
   script, no en el resultado. Las escenas y scripts de la plantilla se editan a mano o en el editor

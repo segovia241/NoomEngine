@@ -41,8 +41,7 @@ func _ready() -> void:
 	RpgInput.ensure_actions()
 	_summary = _make_panel(Vector2(4, 4), Vector2.ZERO, false)
 	_message = _make_panel(Vector2(4, -4), Vector2(-8, 0), true)
-	_choice_panel = PanelContainer.new()
-	_choice_panel.add_theme_stylebox_override("panel", _style())
+	_choice_panel = _themed_panel()
 	_choice_panel.anchor_left = 1.0
 	_choice_panel.anchor_right = 1.0
 	_choice_panel.anchor_top = 1.0
@@ -57,8 +56,7 @@ func _ready() -> void:
 	_choice_panel.add_child(box)
 	for i in 2:
 		var l := Label.new()
-		l.add_theme_color_override("font_color", Color(0.25, 0.25, 0.25))
-		l.add_theme_font_size_override("font_size", 10)
+		l.theme_type_variation = GameTheme.ETIQUETA_MENSAJE
 		box.add_child(l)
 		_choices.append(l)
 
@@ -79,20 +77,17 @@ static func summary_text(pd: PlayerData) -> String:
 		pd.player_name, pd.badges.size(), pd.pokedex.caught.size(), pd.play_time_text()]
 
 
-func _style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.97, 0.97, 0.97)
-	style.border_color = Color(0.29, 0.39, 0.53)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(3)
-	style.set_content_margin_all(6)
-	return style
+## Un panel con la caja blanca de la DS del tema del juego (themes/juego.tres, variante PanelMensaje).
+func _themed_panel() -> PanelContainer:
+	var panel := PanelContainer.new()
+	GameTheme.apply(panel)
+	panel.theme_type_variation = GameTheme.PANEL_MENSAJE
+	return panel
 
 
 ## Un panel con un Label: arriba a la izquierda (el resumen) o abajo, ancho completo (el mensaje).
 func _make_panel(pos: Vector2, extra: Vector2, bottom: bool) -> Label:
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", _style())
+	var panel := _themed_panel()
 	if bottom:
 		panel.anchor_top = 1.0
 		panel.anchor_right = 1.0
@@ -107,9 +102,11 @@ func _make_panel(pos: Vector2, extra: Vector2, bottom: bool) -> Label:
 		panel.offset_top = pos.y
 	add_child(panel)
 	var l := Label.new()
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_color_override("font_color", Color(0.25, 0.25, 0.25))
-	l.add_theme_font_size_override("font_size", 10)
+	# Solo el mensaje (ancho completo) parte líneas: el resumen no tiene ancho fijo y, partiendo,
+	# se quedaba en una columna de una letra.
+	if bottom:
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.theme_type_variation = GameTheme.ETIQUETA_MENSAJE
 	panel.add_child(l)
 	return l
 
