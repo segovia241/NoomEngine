@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://chuuf4vfxkosn" path="res://scripts/storage/storage_screen.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/storage/storage_box_view.tscn" id="2"]
-[ext_resource type="Texture2D" path="res://scenes/storage/ui/backgroun_storage.png" id="2_8bq11"]
+[ext_resource type="Texture2D" path="res://graphics/ui/storage/storage_background.png" id="2_8bq11"]
 [ext_resource type="PackedScene" path="res://scenes/storage/storage_party_view.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/storage/storage_info_panel.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/storage/storage_action_menu.tscn" id="5"]
