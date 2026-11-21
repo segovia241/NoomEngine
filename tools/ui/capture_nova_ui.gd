@@ -49,13 +49,14 @@ func _ready() -> void:
 			tool.open_tool(i)
 		await _frames(20)
 		await _shot("%02d_%s" % [10 + i, data.title.to_lower().replace(" ", "_")])
-	# Un diálogo de verdad de una pestaña: «nuevo layout» (LineEdit y SpinBox dentro).
+	# Un diálogo de verdad de una pestaña: «nuevo layout» (LineEdit y SpinBox dentro). Es una
+	# ventana aparte (force_native): se captura su propia imagen.
 	var layout_tool: Control = tool.tool_instances[1] if tool.tool_instances.size() > 1 else null
 	var nuevo := layout_tool.find_child("ConfirmationDialog", true, false) as ConfirmationDialog if layout_tool else null
 	if nuevo:
 		tool.open_tool(1)
 		nuevo.popup_centered()
-		await _shot("20_dialogo_nuevo_layout")
+		await _shot("20_dialogo_nuevo_layout", nuevo)
 		nuevo.hide()
 		await _frames(2)
 	tool.queue_free()
@@ -101,9 +102,10 @@ func _frames(n: int) -> void:
 		await get_tree().process_frame
 
 
-func _shot(name: String) -> void:
+## Guarda lo que se ve en la ventana principal (o en `vista`, p. ej. un diálogo nativo aparte).
+func _shot(name: String, vista: Viewport = null) -> void:
 	await _frames(6)
 	RenderingServer.force_draw(true, 0.0)
-	var img := get_viewport().get_texture().get_image()
+	var img := (vista if vista else get_viewport()).get_texture().get_image()
 	img.save_png(out_dir.path_join(name + ".png"))
 	print("  captura ", name)
