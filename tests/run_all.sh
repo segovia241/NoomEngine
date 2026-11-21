@@ -7,4 +7,17 @@ for t in test_battle_prng test_battle_core test_battle_resources test_battle_nat
 	timeout 3000 godot --headless --path . "res://tests/$t.tscn" 2>&1 | grep -E "FAIL|RESULTADO" 
 	[ "${PIPESTATUS[0]}" -eq 0 ] || rc=1
 done
+# Editor de mapas (docs/EDITOR_MAPAS_DISENO.md): una prueba por línea; cada paquete añade la suya.
+EDITOR_MAPAS=(
+	test_editor_mapas_tscn
+	test_editor_mapas_modelo_tileset
+	test_editor_mapas_historial
+	test_editor_mapas_modelo_proyecto
+	test_editor_mapas_modelo_mapa
+)
+for t in "${EDITOR_MAPAS[@]}"; do
+	echo "=== $t"
+	timeout 1800 godot --headless --path . "res://tests/$t.tscn" 2>&1 | grep -E "FAIL|RESULTADO"
+	[ "${PIPESTATUS[0]}" -eq 0 ] || rc=1
+done
 exit $rc

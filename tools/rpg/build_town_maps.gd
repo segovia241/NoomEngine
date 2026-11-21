@@ -53,11 +53,15 @@ func _build_template() -> void:
 
 
 ## Copia .tres/.tscn quitando los UID de las referencias externas (cada proyecto importa las
-## imágenes con UID propios; con la ruta basta).
-func _copy_files(src: String, dst: String, files: Array) -> void:
+## imágenes con UID propios; con la ruta basta). Las .tscn que ya existan en el destino no se
+## copian (decisión 6 del editor de mapas: las escenas existentes se editan a mano en Nova).
+static func _copy_files(src: String, dst: String, files: Array) -> void:
 	DirAccess.make_dir_recursive_absolute(dst)
 	var re := RegEx.create_from_string('(\\[ext_resource[^\\]]*?) uid="uid://[a-z0-9]+"')
 	for f in files:
+		if not EscenasProtegidas.puede_escribir(dst.path_join(f)):
+			print("%s ya existe, no se reescribe" % dst.path_join(f))
+			continue
 		var text := FileAccess.get_file_as_string(src.path_join(f))
 		text = re.sub(text, "$1", true)
 		var out := FileAccess.open(dst.path_join(f), FileAccess.WRITE)

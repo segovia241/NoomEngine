@@ -181,8 +181,9 @@ def write_town(pe, project, manifest):
         ('script_label', '"EmeraldTown_EventScript_SuperBall"'), ('event_flag', '"FLAG_EMERALDTOWN_ITEM_SUPERBALL"')])
     obj(w, 'ObjetoOculto', (10, 20), [('local_id', '6'), ('script_label', '"EmeraldTown_EventScript_Oculto"'),
         ('event_flag', '"FLAG_EMERALDTOWN_ITEM_OCULTO"')])
-    path = cv.write_text(project, TOWN, w.text_scene())
-    print('pueblo ->', path)
+    path = cv.escribir_escena_nueva(project, TOWN, w.text_scene())
+    if path:
+        print('pueblo ->', path)
     return g
 
 
@@ -206,8 +207,9 @@ def write_interior(pe, project, layout, scene, name, exits, town_warp, objects, 
     for o in objects:
         obj(w, o[0], o[1], [(k, res(w, 'Resource', v[4:]) if isinstance(v, str) and v.startswith('res:res://') else v)
                             for k, v in o[2]])
-    path = cv.write_text(project, scene, w.text_scene())
-    print(layout, '->', path)
+    path = cv.escribir_escena_nueva(project, scene, w.text_scene())
+    if path:
+        print(layout, '->', path)
 
 
 def main():

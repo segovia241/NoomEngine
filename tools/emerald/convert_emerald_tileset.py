@@ -783,6 +783,22 @@ def write_text(project, res_path, text):
     return path
 
 
+def escribir_escena_nueva(project, res_path, text):
+    """Escribe una escena solo si no existe (decisión 6 del editor de mapas: las escenas que ya
+    existen se editan a mano en Nova y ninguna herramienta las reescribe). Devuelve la ruta en
+    disco o None (e imprime «ya existe, no se reescribe») si ya estaba."""
+    path = os.path.join(project, res_path[len('res://'):])
+    if os.path.exists(path):
+        print('%s ya existe, no se reescribe' % path)
+        return None
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + '.tmp'
+    with open(tmp, 'w') as f:
+        f.write(text)
+    os.replace(tmp, path)
+    return path
+
+
 def convert_layout(pe, key, project=TEMPLATE, scene=None, script='res://addons/nova_rpg/rpg_map.gd',
                    player=True, margin=8, name=None, verbose=True):
     layout = find_layout(pe, key)
@@ -797,8 +813,8 @@ def convert_layout(pe, key, project=TEMPLATE, scene=None, script='res://addons/n
     props = [('environment', '"indoor"')] if indoor else []
     writer = map_scene(manifest, w, h, blocks, border, camel(lname), script, props, margin,
                        player_tile=(w // 2, h // 2) if player else None)
-    path = write_text(project, scene, writer.text_scene())
-    if verbose:
+    path = escribir_escena_nueva(project, scene, writer.text_scene())
+    if verbose and path:
         print('%s (%dx%d, %s + %s) -> %s' % (layout['id'], w, h, primary, secondary, path))
     return layout, manifest, writer, scene
 
@@ -882,8 +898,8 @@ def convert_map(pe, map_name, project=TEMPLATE, scene=None, script='res://addons
             ('position', 'Vector2(%d, %d)' % (int(bg['x']) * 16, int(bg['y']) * 16)), ('script', oscript),
             ('movement_type', '76'),   # MOVEMENT_TYPE_INVISIBLE
             ('message', gd_str('(%s)' % bg.get('script', '')))])
-    path = write_text(project, scene, w.text_scene())
-    if verbose:
+    path = escribir_escena_nueva(project, scene, w.text_scene())
+    if verbose and path:
         print('%s (%s, %dx%d): %d warps, %d conexiones -> %s' % (map_name, layout['id'], width, height,
               len(data.get('warp_events') or []), len(conn_subs), path))
     return path

@@ -187,7 +187,9 @@ class TestMapas(unittest.TestCase):
         self.assertEqual(struct.unpack('<HhhHHHH', raw), (0, 3, -2, 1, 5, 7, 0))
 
     def test_layout_a_escena(self):
-        layout, manifest, writer, scene = cv.convert_layout(PE, 'LAYOUT_OLDALE_TOWN', TMP, verbose=False)
+        # Escena propia: la de por defecto (emerald_oldale_town.tscn) es la de test_mapa_con_warps
+        layout, manifest, writer, scene = cv.convert_layout(PE, 'LAYOUT_OLDALE_TOWN', TMP,
+                                                            'res://scenes/maps/prueba_layout_oldale.tscn', verbose=False)
         text = open(os.path.join(TMP, scene[len('res://'):])).read()
         for n in ('Bottom', 'Middle', 'Top', 'Permissions', 'Border', 'Objects', 'Player', 'Warps'):
             self.assertIn('[node name="%s"' % n, text)
@@ -209,6 +211,16 @@ class TestMapas(unittest.TestCase):
             r'path="res://addons/nova_rpg/rpg_warp.gd" id="([^"]+)"', text).group(1)), 4)
         self.assertIn('door_frames', text)
         self.assertIn('emerald_route101.tscn', text)   # conexión al sur con la Ruta 101
+
+    def test_escena_existente_no_se_reescribe(self):
+        # Decisión 6 del editor de mapas: una escena que ya existe no se reescribe.
+        res = 'res://scenes/maps/prueba_protegida.tscn'
+        self.assertIsNotNone(cv.escribir_escena_nueva(TMP, res, '[gd_scene format=3]\n'))
+        self.assertIsNone(cv.escribir_escena_nueva(TMP, res, 'otro texto'))
+        self.assertEqual(open(os.path.join(TMP, res[len('res://'):])).read(), '[gd_scene format=3]\n')
+        layout, manifest, writer, scene = cv.convert_layout(PE, 'LAYOUT_OLDALE_TOWN', TMP, res, verbose=False)
+        self.assertEqual(open(os.path.join(TMP, res[len('res://'):])).read(), '[gd_scene format=3]\n')
+        self.assertFalse(os.path.exists(os.path.join(TMP, res[len('res://'):]) + '.tmp'))
 
 
 if __name__ == '__main__':
