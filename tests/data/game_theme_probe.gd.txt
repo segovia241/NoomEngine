@@ -1,0 +1,176 @@
+extends Node
+## Tema del juego en un proyecto nuevo (ver tests/test_game_theme.gd): themes/juego.tres con sus
+## variantes, el menú de depuración entero con él (nada con el tema por defecto de Godot), la
+## tienda y guardar con PanelMensaje, y la escena del PC con su fondo.
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	PlayerData.new_game()
+	_theme_file()
+	await _debug_menu()
+	await _message_screens()
+	_storage()
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL %s" % [fails])
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func _theme_file() -> void:
+	check(ResourceLoader.exists(GameTheme.PATH), "existe " + GameTheme.PATH)
+	var raw := load(GameTheme.PATH) as Theme
+	check(raw != null and raw.default_font != null and raw.default_font_size > 0, "es un Theme con letra y tamaño")
+	var t := GameTheme.get_theme()
+	check(t != null, "GameTheme.get_theme()")
+	if t == null:
+		return
+	var f := t.default_font as FontFile
+	check(f != null and f.antialiasing == TextServer.FONT_ANTIALIASING_NONE, "letra de píxeles sin suavizado")
+	check(t == GameTheme.get_theme(), "se carga una sola vez")
+	for v in GameTheme.VARIANTES:
+		check(t.is_type_variation(v, t.get_type_variation_base(v)) and t.get_type_variation_base(v) != &"", "variante %s (de %s)" % [v, t.get_type_variation_base(v)])
+	# Lo de cada control de las herramientas.
+	var needed := {
+		"Button": [["styles", "normal"], ["styles", "hover"], ["styles", "pressed"], ["styles", "disabled"], ["styles", "focus"]],
+		"CheckBox": [["icons", "checked"], ["icons", "unchecked"], ["icons", "radio_checked"], ["icons", "radio_unchecked"]],
+		"CheckButton": [["icons", "checked"], ["icons", "unchecked"], ["icons", "checked_mirrored"]],
+		"OptionButton": [["styles", "normal"], ["icons", "arrow"]],
+		"PopupMenu": [["styles", "panel"], ["styles", "hover"], ["icons", "radio_checked"], ["icons", "checked"]],
+		"LineEdit": [["styles", "normal"], ["styles", "focus"]],
+		"SpinBox": [["icons", "up"], ["icons", "down"], ["styles", "up_background"]],
+		"HSlider": [["styles", "slider"], ["icons", "grabber"]],
+		"VScrollBar": [["styles", "scroll"], ["styles", "grabber"]],
+		"HScrollBar": [["styles", "scroll"], ["styles", "grabber"]],
+		"ItemList": [["styles", "panel"], ["styles", "selected"], ["styles", "hovered"]],
+		"TabContainer": [["styles", "tab_selected"], ["styles", "tab_unselected"], ["styles", "panel"]],
+		"TabBar": [["styles", "tab_selected"]],
+		"TooltipPanel": [["styles", "panel"]],
+		"PanelContainer": [["styles", "panel"]],
+	}
+	var missing := []
+	for ty in needed:
+		for item in needed[ty]:
+			var ok := t.has_stylebox(item[1], ty) if item[0] == "styles" else t.has_icon(item[1], ty)
+			if ok and item[0] == "icons":
+				ok = t.get_icon(item[1], ty) != null
+			if not ok:
+				missing.append("%s/%s/%s" % [ty, item[0], item[1]])
+	check(missing.is_empty(), "estilos e iconos de botones, pestañas, listas, casillas, desplegables, campos, SpinBox, deslizadores, barras, paneles y tooltips %s" % [missing])
+	var flat_aa := 0
+	for ty in t.get_stylebox_type_list():
+		for n in t.get_stylebox_list(ty):
+			var sb := t.get_stylebox(n, ty) as StyleBoxFlat
+			if sb != null and sb.anti_aliasing:
+				flat_aa += 1
+	check(flat_aa == 0, "ningún StyleBoxFlat con suavizado (%d)" % flat_aa)
+
+
+## El tema que manda en un nodo: el del primer Control o Window de arriba que tenga uno.
+func theme_of(n: Node) -> Theme:
+	var p := n
+	while p != null:
+		if p is Control and (p as Control).theme != null:
+			return (p as Control).theme
+		if p is Window and (p as Window).theme != null:
+			return (p as Window).theme
+		p = p.get_parent()
+	return null
+
+
+func all_nodes(n: Node, out: Array) -> void:
+	out.append(n)
+	for c in n.get_children(true):
+		all_nodes(c, out)
+
+
+func _debug_menu() -> void:
+	var menu: Control = DebugMenu.open_overlay(self)
+	await frames(3)
+	var t := GameTheme.get_theme()
+	check(menu.theme == t, "el menú de depuración tiene el tema del juego")
+	check(menu.theme_type_variation == GameTheme.PANEL_HERRAMIENTA, "y su panel es PanelHerramienta")
+	var tabs := menu.find_children("*", "TabContainer", true, false)
+	check(tabs.size() == 1 and (tabs[0] as TabContainer).get_tab_count() == 8, "8 pestañas")
+	# Abre los desplegables (sus PopupMenu) y recorre cada pestaña para que todo exista.
+	for ob in menu.find_children("*", "OptionButton", true, false):
+		(ob as OptionButton).show_popup()
+		await frames(1)
+		(ob as OptionButton).get_popup().hide()
+	for i in (tabs[0] as TabContainer).get_tab_count():
+		(tabs[0] as TabContainer).current_tab = i
+		await frames(1)
+	var nodes := []
+	all_nodes(menu, nodes)
+	var controls := 0
+	var bad := []
+	var bad_font := []
+	var bad_var := []
+	var kinds := {}
+	for n in nodes:
+		if not (n is Control or n is Window):
+			continue
+		controls += 1
+		kinds[n.get_class()] = true
+		if theme_of(n) != t:
+			bad.append("%s (%s)" % [n.name, n.get_class()])
+		var font: Font = (n as Control).get_theme_default_font() if n is Control else (n as Window).get_theme_default_font()
+		if font != t.default_font:
+			bad_font.append("%s (%s)" % [n.name, n.get_class()])
+		if n is Control and (n as Control).theme_type_variation != &"" and not t.is_type_variation((n as Control).theme_type_variation, t.get_type_variation_base((n as Control).theme_type_variation)):
+			bad_var.append("%s: %s" % [n.name, (n as Control).theme_type_variation])
+	check(controls > 150, "controles del menú, también los internos y los menús emergentes (%d)" % controls)
+	for k in ["Button", "CheckButton", "OptionButton", "PopupMenu", "LineEdit", "SpinBox", "ItemList", "TabContainer", "TabBar", "VScrollBar", "ScrollContainer", "Label", "GridContainer"]:
+		check(kinds.has(k), "hay %s y usa el tema" % k)
+	check(bad.is_empty(), "ninguno con el tema por defecto de Godot %s" % [bad.slice(0, 8)])
+	check(bad_font.is_empty(), "todos con la letra del tema %s" % [bad_font.slice(0, 8)])
+	check(bad_var.is_empty(), "las variantes que usan existen %s" % [bad_var.slice(0, 8)])
+	var no_overrides := []
+	for n in nodes:
+		# Los hijos internos de Godot (TabBar de un TabContainer...) llevan los suyos: no cuentan.
+		if n is Control and not String(n.name).begins_with("@") and ((n as Control).has_theme_font_size_override("font_size") or (n as Control).has_theme_color_override("font_color")):
+			no_overrides.append(n.name)
+	check(no_overrides.is_empty(), "sin tamaños ni colores sueltos (todo del tema) %s" % [no_overrides.slice(0, 8)])
+	menu.close()
+	await frames(2)
+
+
+func _message_screens() -> void:
+	var t := GameTheme.get_theme()
+	var shop := ShopScreen.open_overlay(self, [&"potion"], PlayerData.current)
+	await frames(2)
+	var panels := shop.find_children("*", "PanelContainer", true, false)
+	check(not panels.is_empty() and panels.all(func(p: PanelContainer) -> bool: return p.theme == t and p.theme_type_variation == GameTheme.PANEL_MENSAJE), "tienda: paneles PanelMensaje del tema")
+	var labels := shop.find_children("*", "Label", true, false)
+	check(not labels.is_empty() and labels.all(func(l: Label) -> bool: return theme_of(l) == t and l.theme_type_variation == GameTheme.ETIQUETA_MENSAJE), "tienda: textos EtiquetaMensaje")
+	shop.queue_free()
+	var save := SaveScreen.open_overlay(self, null, PlayerData.current)
+	await frames(2)
+	panels = save.find_children("*", "PanelContainer", true, false)
+	check(panels.size() == 3 and panels.all(func(p: PanelContainer) -> bool: return p.theme == t and p.theme_type_variation == GameTheme.PANEL_MENSAJE), "guardar: paneles PanelMensaje del tema")
+	var summary := (panels[0] as PanelContainer).get_child(0) as Label if not panels.is_empty() else null
+	check(summary != null and summary.size.x > 60, "guardar: el resumen no se parte letra a letra (ancho %s)" % [summary.size.x if summary else 0])
+	save.queue_free()
+	await frames(1)
+
+
+func _storage() -> void:
+	var path := "res://scenes/storage/storage_screen.tscn"
+	var text := FileAccess.get_file_as_string(path)
+	check(not "backgroun_storage" in text, "el PC ya no apunta al fondo que faltaba (scenes/storage/ui)")
+	var ps := load(path) as PackedScene
+	check(ps != null, "la escena del PC carga")
+	if ps == null:
+		return
+	var pc := ps.instantiate()
+	var bg := pc.get_node_or_null("Background") as TextureRect
+	check(bg != null and bg.texture != null and bg.texture.get_size() == Vector2(640, 360), "su fondo existe (640×360)")
+	pc.free()

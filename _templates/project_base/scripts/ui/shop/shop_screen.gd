@@ -100,14 +100,10 @@ func _play(stream: AudioStream) -> void:
 
 
 func _panel(pos: Vector2, size: Vector2, stretch := false, bottom := false) -> PanelContainer:
+	# Caja blanca de la DS del tema del juego (themes/juego.tres, variante PanelMensaje).
 	var p := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.97, 0.97, 0.97)
-	style.border_color = Color(0.29, 0.39, 0.53)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(3)
-	style.set_content_margin_all(6)
-	p.add_theme_stylebox_override("panel", style)
+	GameTheme.apply(p)
+	p.theme_type_variation = GameTheme.PANEL_MENSAJE
 	if bottom:
 		p.anchor_top = 1.0
 		p.anchor_right = 1.0
@@ -131,8 +127,7 @@ func _panel(pos: Vector2, size: Vector2, stretch := false, bottom := false) -> P
 func _label(panel: PanelContainer) -> Label:
 	var l := Label.new()
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_color_override("font_color", Color(0.25, 0.25, 0.25))
-	l.add_theme_font_size_override("font_size", 10)
+	l.theme_type_variation = GameTheme.ETIQUETA_MENSAJE
 	panel.add_child(l)
 	return l
 

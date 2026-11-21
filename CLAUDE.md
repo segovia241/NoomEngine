@@ -32,6 +32,9 @@ Estilo de la app Nova (no del juego): tema global `themes/nova_theme.tres` gener
 (`BotonPrimario`, `Titulo`, `PanelTarjeta`…) y componentes en `main/components/`; nada de `theme` por
 nodo ni overrides de estilo sueltos. Uso, paleta y cómo añadir una pantalla: `docs/ESTILO_NOVA.md`.
 Prueba: `tests/test_nova_theme.gd`; capturas: `tools/ui/capture_nova_ui.tscn`.
+Tema del juego (menú de depuración F6, tienda, guardar; `themes/juego.tres` de la plantilla, lo genera
+`tools/rpg/build_game_theme.py`): `docs/TEMA_JUEGO.md` (variantes, cómo cambiarlo en un fangame) y
+`docs/guia_claude/14_tema_juego.md`. Prueba: `tests/test_game_theme.gd`.
 
 Reglas básicas:
 - Lo de `_templates/project_base/` que genera `tools/` (gráficos, sonidos, datos) se cambia en su
