@@ -1145,6 +1145,17 @@ Las pestañas «Layout Map» y «Maps» pasan a `visible = false`.
 - Crear un NPC con «Nuevo script» y probarlo desde su casilla: dice su texto.
 - Mover el warp del Centro, probar, entrar y salir.
 - Un disparador de 3×1 salta al pisar cualquiera de sus casillas.
+- **Sprites de overworld (petición del usuario):** al crear o editar un PNJ/objeto se elige su
+  sprite en un selector con vista previa (todos los `RpgObjectGraphics` del proyecto:
+  `ProyectoMapas.graficos_personajes()`, incluidos los de B2W2 de `data/characters/bw2/` — Nate,
+  Rosa, joven, chica, montañero, enfermera, dependientes, científico, rival, Bel) y su dirección;
+  el lienzo lo dibuja con ese sprite y mirando a esa dirección.
+- **Scripts `.pks` (petición del usuario):** a cada evento que admite script (PNJ, cartel, objeto
+  oculto, disparador de casillas, y al mapa: scripts de entrada) se le asigna archivo `.pks` y
+  etiqueta desde una lista sacada del archivo (`PksEtiquetas`), con «Nuevo script» (crea el
+  archivo/la etiqueta con una plantilla), «Abrir» y aviso si la etiqueta no existe.
+- Prueba de punta a punta: crear un PNJ en el editor, ponerle un sprite de B2W2 y un script nuevo,
+  guardar, jugar el mapa y comprobar que se ve con ese sprite y que al hablarle ejecuta el script.
 
 | Paquete | Archivos que posee | Prueba |
 |---|---|---|
