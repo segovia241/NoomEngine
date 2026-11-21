@@ -1,6 +1,6 @@
 extends Node
-## Pestañas de Nova (Tool.tscn): las herramientas de batalla siguen en la lista y abren, pero no
-## tienen pestaña; la pestaña "Escenas" lista las escenas del proyecto abierto y las ejecuta
+## Pestañas de Nova (Tool.tscn): las herramientas de batalla (y «Maps» y «Layout Map», que sustituye
+## «Mapas») siguen en la lista y abren, pero no tienen pestaña; «Mapas» abre el editor de mapas; la pestaña "Escenas" lista las escenas del proyecto abierto y las ejecuta
 ## con el runner (que importa antes).
 ##   godot --headless --path . res://tests/test_tool_tab.tscn
 var fails := 0
@@ -18,7 +18,16 @@ func _ready() -> void:
 	for i in tool.tab_bar_manager_tool.tab_count:
 		tabs.append(tool.tab_bar_manager_tool.get_tab_title(i))
 	check(not tabs.has("Battle Test") and not tabs.has("Battle Sim") and not tabs.has("Battle Lab"), "sin pestañas de batalla (%s)" % [tabs])
-	check(tabs.has("Escenas") and tabs.has("Maps"), "pestaña Escenas")
+	check(tabs.has("Escenas"), "pestaña Escenas")
+	# Editor de mapas (docs/EDITOR_MAPAS_DISENO.md, decisión 1): «Mapas» sustituye a «Layout Map» y
+	# «Maps», que se ocultan (siguen en la lista hasta borrarlas tras la fase 4).
+	check(tabs.has("Mapas") and not tabs.has("Maps") and not tabs.has("Layout Map"),
+		"pestaña Mapas; Maps y Layout Map ocultas (%s)" % [tabs])
+	check(titles.has("Maps") and titles.has("Layout Map"), "Maps y Layout Map siguen en la lista")
+	tool.tab_bar_manager_tool.current_tab = tabs.find("Mapas")
+	await get_tree().process_frame
+	var tmapas: int = titles.find("Mapas")
+	check(tool.current_tool_index == tmapas and tool.tool_instances[tmapas] is EditorMapas, "la pestaña Mapas abre el editor de mapas")
 	var idx: int = titles.find("Battle Test")
 	tool.open_tool(idx)
 	await get_tree().process_frame

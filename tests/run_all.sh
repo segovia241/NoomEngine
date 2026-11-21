@@ -14,6 +14,11 @@ EDITOR_MAPAS=(
 	test_editor_mapas_historial
 	test_editor_mapas_modelo_proyecto
 	test_editor_mapas_modelo_mapa
+	test_editor_mapas_ui_lienzo
+	test_editor_mapas_ui_paleta
+	test_editor_mapas_herramientas
+	test_editor_mapas_ui_pestana
+	test_editor_mapas_fase1
 )
 for t in "${EDITOR_MAPAS[@]}"; do
 	echo "=== $t"

@@ -10,7 +10,7 @@ final) antes de que nadie la use.
 - **Provisional** (fases 2 a 8): nombres, archivos y dueños fijos; los detalles se cierran al
   lanzar la fase (INT los pasa a «fijo»).
 
-Versión del contrato: **1** (2026-11-21).
+Versión del contrato: **2** (2026-11-21).
 
 Índice:
 1. Convenciones comunes
@@ -18,7 +18,7 @@ Versión del contrato: **1** (2026-11-21).
 3. Modelo de mapa: `MapaDoc` y sus partes
 4. Tilesets: `LectorTileset`, `CatalogoMetatiles`
 5. Historial: `Comando`, `Historial`, comandos base
-6. Herramientas y sesión: `Herramienta`, `SeleccionMetatiles`, `SesionEditor`
+6. Herramientas, sesión e interfaz de pintar: `Herramienta`, `SeleccionMetatiles`, `SesionEditor`, `LienzoMapa`, `PaletaMetatiles`
 7. Proyecto: `ProyectoMapas`, `IndiceMapas`, `ClasesProyecto`, `EscenasProtegidas`
 8. Interfaces de fases posteriores
 9. Tabla de dueños y usuarios
@@ -907,6 +907,113 @@ func avisar(texto: String, tipo: int = TipoEstado.INFO) -> void   # emite estado
 La pestaña (`EditorMapas`, 1D) crea la sesión, registra las herramientas y conecta la interfaz.
 `EditorMapas` no tiene API pública para otros paquetes salvo `var sesion: SesionEditor`.
 
+Públicos añadidos por 1C (fijos desde la versión 2): `registrar_herramientas_base()` (las 7 de la
+fase 1 y el lápiz), `herramienta_por_atajo(tecla) -> Herramienta`, `pulsar_atajo(tecla, mods) -> bool`,
+`seleccion_activa() -> SeleccionMetatiles` (la de permisos en Colisión, la de pintura en Mapa) y
+`liberar()` (rompe el ciclo sesión ↔ herramientas; la pestaña la llama al liberarse o al cambiar de
+proyecto). `navegacion` va como `RefCounted` hasta que 4B cree `Navegacion`. En `Herramienta`:
+`en_trazo()`, `vale_en(modo)` y `color_permiso(colision, elevacion)` (estática).
+
+Rejilla de trabajo (INT, versión 2): en modo capa, la herramienta trabaja en la rejilla de la capa
+(la de la selección de celdas o la capa activa): en una capa de 8 px (`Buildings` de `map_test`) las
+casillas que recibe son celdas de 8 px y el límite del mapa es `tamano * 16 / 8`
+(`Herramienta._tam_rejilla()`, `_dentro(c)`), igual que `LienzoMapa.tam_rejilla()`. Los bloques
+`-1` de una selección (huecos de la paleta, casillas sin metatile conocido del cuentagotas) no se
+pintan; el borrador sí vacía con `Bloque.crear(-1)`.
+
+### 6.4 `LienzoMapa` — `ui/lienzo/lienzo_mapa.gd` (fijo; 1A)
+
+`Control` con `clip_contents` (no un `SubViewportContainer`: ver el diseño, 3.5) que dibuja las
+`TileMapLayer` reales del `MapaDoc` bajo un `Node2D` (zoom = escala, desplazamiento = posición) y
+una superposición de pantalla (rejilla, cursor, vista previa, contorno, números). Va dentro de un
+`PanelHundido` (no pinta fondo). Las capas son del `MapaDoc`: las mete en su árbol y las saca al
+cambiar de mapa o al liberarse (nunca las libera).
+
+```gdscript
+class_name LienzoMapa
+extends Control
+
+signal vista_cambiada(zoom: float, desplazamiento: Vector2)
+
+var vista                              # controles_vista.gd: zoom, desplazamiento, mundo_a_pantalla, pantalla_a_mundo
+var sesion: SesionEditor               # la pone conectar_sesion (null = opciones locales)
+var mapa: MapaDoc
+var ver_colision: bool                 # superposiciones de datos propias del lienzo
+var ver_elevacion: bool
+var ver_comportamientos: bool
+var atajos_propios: bool = true        # false = la pestaña reparte los atajos y llama a manejar_atajo
+
+func conectar_sesion(s: SesionEditor) -> void   # escucha mapa_activado, modo, herramienta, selección, cursor y opciones
+func mostrar_mapa(m: MapaDoc) -> void           # null = nada; recuerda el zoom de cada mapa; la primera vez ajusta
+func zoom() -> float                            # 1.0 = 100 %
+func poner_zoom(z: float, punto: Vector2 = Vector2(-1, -1)) -> void
+func acercar(punto := Vector2(-1, -1)) -> void
+func alejar(punto := Vector2(-1, -1)) -> void
+func zoom_100() -> void
+func ajustar() -> void                          # el mapa entero a la vista
+func desplazar(delta: Vector2) -> void
+func centrar_en(c: Vector2i) -> void
+func pixel_a_casilla(p: Vector2) -> Vector2i    # casillas de 16 px
+func casilla_a_pixel(c: Vector2i) -> Vector2
+func pixel_a_celda(p: Vector2, ruta_capa: String) -> Vector2i   # en la rejilla de esa capa (8 px en Buildings)
+func rect_casillas_visible() -> Rect2i
+func tam_rejilla() -> Vector2i                  # la de la opción «capa_activa» (8 o 16 px)
+func poner_capa_visible(ruta: String, visible_: bool) -> void
+func capa_visible(ruta: String) -> bool
+func opcion(clave: StringName) -> Variant       # la de la sesión, o la local sin sesión
+func poner_opcion(clave: StringName, valor: Variant) -> void
+func manejar_atajo(ev: InputEvent) -> bool      # Ctrl++/−/0/9, Ctrl+G, C, Esc (cancela el trazo)
+func vista_previa_actual() -> Array
+func contorno_actual() -> Rect2i
+func cursor_visible() -> bool
+func rect_cursor() -> Rect2i                    # con el lápiz, del tamaño de la selección
+func comportamiento_en(c: Vector2i) -> int      # custom data «behavior» (RpgConst.MB_*)
+func estadisticas() -> Dictionary               # para la prueba de rendimiento
+static func color_elevacion(e: int) -> Color
+static func color_comportamiento(b: int) -> Color
+```
+
+Ratón: rueda = zoom en el puntero (Mayús: horizontal); botón central, Espacio + arrastrar o la
+herramienta Mover = desplazar; botones izquierdo y derecho a la herramienta (`pulsar` / `arrastrar`
+/ `soltar` en la rejilla de `tam_rejilla()`) y cada casilla nueva a `SesionEditor.mover_cursor` y
+`Herramienta.mover_cursor`. Uso (`EditorMapas._montar`):
+`var l := LienzoMapa.new(); l.atajos_propios = false; zona_lienzo.add_child(l); l.conectar_sesion(sesion)`.
+
+### 6.5 `PaletaMetatiles` — `ui/paleta/paleta_metatiles.gd` (fijo; 1B)
+
+Columna derecha de la pestaña Mapa: tileset y selección actual con vista previa; pestaña
+«Metatiles» (metatiles compuestos con primario / secundario, o el atlas de una capa en modo capa,
+con selector de capa y de fuente, buscador, zoom e «Pintar colisión sugerida») y pestaña
+«Colisión» (selector de permisos, colisión y elevación, opacidad). Lo elegido va a
+`SesionEditor.poner_seleccion`; la capa elegida es la opción «capa_activa» ("" = metatiles);
+cambiar de pestaña cambia el modo (MAPA / COLISION) y al revés.
+
+```gdscript
+class_name PaletaMetatiles
+extends VBoxContainer
+
+signal elemento_senalado(texto: String)          # lo que hay bajo el ratón ("" al salir)
+
+var sesion: SesionEditor
+var mapa: MapaDoc
+var rejilla                                      # rejilla_paleta.gd (pública para las pruebas)
+
+func conectar(s: SesionEditor) -> void           # null = desengancha
+func mostrar_mapa(m: MapaDoc) -> void            # lo llama ella misma con mapa_activado
+func mostrar_capa(ruta: String, elegir: bool = true) -> void   # "" = metatiles; pone «capa_activa»
+func seleccionar_rect(r: Rect2i) -> void         # como si se arrastrara en la rejilla
+func seleccionar_id(id: int) -> bool             # un metatile por id (modo metatile)
+func buscar(texto: String) -> PackedInt32Array   # id («0x61») o etiqueta / comportamiento («TALL_GRASS»)
+func zoom() -> float
+func poner_zoom(z: float) -> void
+func ir_a_pestana(i: int) -> void                # 0 Metatiles, 1 Colisión
+func ir_a(p: Vector2i) -> void
+func texto_metatile(id: int) -> String
+static func nombre_comportamiento(mb: int) -> String
+```
+
+Uso: `var p := PaletaMetatiles.new(); columna_derecha.add_child(p); p.conectar(sesion)`.
+
 ---
 
 ## 7. Proyecto (`nucleo/proyecto/`)
@@ -1378,6 +1485,8 @@ sección `editor_mapas` (claves = `SesionEditor.OPCIONES` + `atajo_<accion>`).
 | `CmdConexion*` | provisional | 3B | 3B |
 | `CmdBorde`, `CmdRedimensionar`, `CmdDesplazar` | provisional | 3C | 3C |
 | `Herramienta`, `SeleccionMetatiles`, `Herr*` de la fase 1 (`nucleo/herramientas/`) | fijo | 1C | 1A, 1B, 1D, 4D |
+| `LienzoMapa` (`ui/lienzo/`) | fijo | 1A; desde la fase 2, INT | 1D; las fases que dibujan en el lienzo (eventos, conexiones, borde) |
+| `PaletaMetatiles` (`ui/paleta/`) | fijo | 1B; desde la fase 2, INT | 1D, 4D |
 | `HerrEventoLapiz` | provisional | 2A | 1D (registro vía INT) |
 | `HerrDesplazar` | provisional | 3C | 1D (registro vía INT) |
 | `SmartPaths`, `Prefabs` | provisional | 4D | 1C (lápiz), ui/paleta |
@@ -1420,3 +1529,4 @@ Nombres del motor comprobados en `addons/nova_rpg/` (2026-11-21): `RpgMap` (`map
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 1 | 2026-11-21 | Primera versión (INT). Respecto al diseño: `TscnSeccion` en su propio archivo; `TscnRef`, `TscnArrayTipado`, `TscnCrudo`, `EntradaMapa`, `EscenasProtegidas`, `CampoEvento`, `EncuentrosDoc` (carpeta `nucleo/encuentros/`) y `Problema` nuevos; índice sin `generados` (decisión 6); celdas como `Vector4i`; errores con `error: String` + `Error`. |
+| 2 | 2026-11-21 | Integración de la fase 1 (INT): `LienzoMapa` (6.4) y `PaletaMetatiles` (6.5) con su API real; públicos nuevos de 1C en `SesionEditor` y `Herramienta`; rejilla de trabajo de 8 px en modo capa y bloques `-1` que no se pintan (6.3); `EditorMapas` monta lienzo y paleta y tipa `sesion: SesionEditor` (sin sustituto provisional). |

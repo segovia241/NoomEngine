@@ -739,9 +739,14 @@ con lápiz o cubo hace de cuentagotas, como en Porymap.
 ### 3.5 Lienzo y rendimiento
 
 - Las capas se dibujan con `TileMapLayer` reales (Godot ya las agrupa en cuadrantes) bajo un
-  `Node2D` dentro de un `SubViewportContainer` con filtro *nearest*. El zoom es la escala del
-  `Node2D` y el pan su posición: no se reconstruye nada al hacer zoom. Se reutiliza la lógica de
-  `layout_board_controls.gd`.
+  `Node2D` dentro del propio lienzo, un **`Control` con `clip_contents`** y filtro *nearest*
+  (`LienzoMapa`, `ui/lienzo/lienzo_mapa.gd`). El zoom es la escala del `Node2D` y el pan su
+  posición: no se reconstruye nada al hacer zoom. Se reutiliza la lógica de
+  `layout_board_controls.gd`. *Corregido en la fase 1:* no es un `SubViewportContainer` (como
+  decía este diseño) porque Nova usa el stretch `canvas_items` (base 1920×1080 escalada a la
+  ventana): un `SubViewport` se dibuja a tamaño lógico y luego se reduce, con lo que las líneas de
+  1 px de la rejilla desaparecen y los tiles pierden píxeles. Dibujando en el canvas de la ventana
+  con `clip_contents`, todo sale a la resolución real y sin textura intermedia.
 - La colisión, como hoy: una `TileMapLayer` con el TileSet de permisos y su opacidad.
 - Rejilla, cursor, vista previa, selección, regla, vista del jugador y eventos elegidos: **una**
   superposición que dibuja solo el rectángulo visible. Hoy `board_overlay.gd` dibuja todas las

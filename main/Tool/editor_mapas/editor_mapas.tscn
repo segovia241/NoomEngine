@@ -1,0 +1,115 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://main/Tool/editor_mapas/editor_mapas.gd" id="1_editor"]
+[ext_resource type="Script" path="res://main/Tool/editor_mapas/ui/lista/lista_mapas.gd" id="2_lista"]
+
+[node name="EditorMapas" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_editor")
+
+[node name="Division" type="HSplitContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColumnaLista" type="PanelContainer" parent="Division"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+
+[node name="Lista" type="VBoxContainer" parent="Division/ColumnaLista"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_lista")
+
+[node name="DivisionDerecha" type="HSplitContainer" parent="Division"]
+layout_mode = 2
+
+[node name="Centro" type="VBoxContainer" parent="Division/DivisionDerecha"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Pestanas" type="TabBar" parent="Division/DivisionDerecha/Centro"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PestanasSeccion"
+current_tab = 0
+tab_count = 7
+tab_0/title = "Mapa"
+tab_1/title = "Eventos"
+tab_2/title = "Cabecera"
+tab_3/title = "Conexiones"
+tab_4/title = "Encuentros"
+tab_5/title = "Tileset"
+tab_6/title = "Región"
+
+[node name="ZonaBarra" type="VBoxContainer" parent="Division/DivisionDerecha/Centro"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Paginas" type="PanelContainer" parent="Division/DivisionDerecha/Centro"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"PanelTransparente"
+
+[node name="ZonaLienzo" type="PanelContainer" parent="Division/DivisionDerecha/Centro/Paginas"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PanelHundido"
+
+[node name="SinMapa" type="Label" parent="Division/DivisionDerecha/Centro/Paginas/ZonaLienzo"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"TextoSecundario"
+text = "Elige un mapa de la lista (o crea uno con +)."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BarraEstado" type="HBoxContainer" parent="Division/DivisionDerecha/Centro"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="EstadoCasilla" type="Label" parent="Division/DivisionDerecha/Centro/BarraEstado"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TextoSecundario"
+text = "Casilla —"
+
+[node name="EstadoZoom" type="Label" parent="Division/DivisionDerecha/Centro/BarraEstado"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TextoSecundario"
+text = "Zoom —"
+
+[node name="EstadoMensaje" type="Label" parent="Division/DivisionDerecha/Centro/BarraEstado"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TextoEstado"
+horizontal_alignment = 2
+text_overrun_behavior = 3
+
+[node name="ColumnaDerecha" type="PanelContainer" parent="Division/DivisionDerecha"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+
+[node name="HuecoPaleta" type="Label" parent="Division/DivisionDerecha/ColumnaDerecha"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_type_variation = &"TextoSecundario"
+text = "Paleta"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
