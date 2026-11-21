@@ -19,6 +19,7 @@ Nova. Úsala como receta antes de tocar encuentros, música o cualquier otro por
 | [10_tilesets_emerald.md](10_tilesets_emerald.md) | El convertidor de tilesets y mapas de pokeemerald (`tools/emerald`): formato de pokeemerald, capas del GBA → capas de Nova, animaciones, puertas, trampas, tabla de comportamientos y el Pueblo Esmeralda |
 | [11_eventos_mapa.md](11_eventos_mapa.md) | Los eventos de mapa (cinemáticas) de B2W2: comandos de cámara, globos, movimientos, música, fundidos y disparadores en pokebw2, los patrones que usan sus scripts y cómo se replican en `.pks` (con los eventos de ejemplo del Pueblo de prueba) |
 | [12_presentacion_profesor.md](12_presentacion_profesor.md) | La escena del profesor de la nueva partida: los guiones de ov294 (`intro_script.c`, `intro_cmd.c`), sus tiempos, música y sonidos, el encadenado con ov162/ov280, y la secuencia de pasos de `NewGameIntro` que lo replica (`build_intro_sounds.py`) |
+| [13_sprites_overworld.md](13_sprites_overworld.md) | Los sprites del mapa de B2W2 (personas, jugador, Pokémon): formato de pokebw2 (tira + juegos de animaciones), el orden de fotogramas de Nova y la tabla de conversión; los de la plantilla |
 
 Para **probar jugando** sin salir de Nova está la pestaña **Jugar** (el juego entero dentro de la
 ventana de Nova, con el sandbox si está activado): [`docs/JUGAR_EN_NOVA.md`](../JUGAR_EN_NOVA.md).

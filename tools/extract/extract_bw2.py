@@ -5,7 +5,7 @@ Lo deja todo en NoomEngine/extraido/bw2/ (no se versiona: .gitignore; y con .gdi
 editor de NoomEngine no lo importe). De ahí se copia a un juego lo que haga falta; la plantilla
 toma lo suyo con sus propios scripts (tools/battle/build_trainer_sprites.py).
 
-Categorías (de momento):
+Categorías:
 
   entrenadores   Sprites de combate de los entrenadores, de frente (los rivales) y de espalda (el
                  jugador y sus compañeros), con todas sus animaciones horneadas a fotogramas
@@ -20,10 +20,18 @@ Categorías (de momento):
                      win*   (victorias)
                    extraido/bw2/musica/entrenadores/musica.json   {secuencia: {"loop_offset": s}}
 
+  overworld      Los sprites del mapa (personajes, el jugador en todas sus formas, objetos y Pokémon
+                 que pasean) en hojas PNG en el orden de fotogramas de Nova (tools/extract/bw2_overworld.py):
+                   extraido/bw2/overworld/<carpeta de pokebw2>/andar.png, correr.png, andar_correr.png,
+                     quieto.png, direcciones.png, ow.png (Pokémon) y original.png
+                   extraido/bw2/overworld/overworld.json        el índice (hojas, celdas, jugador)
+                   extraido/bw2/overworld/animaciones_bw2.json  los juegos de animaciones de B2W2
+
 Uso:
   python3 tools/extract/extract_bw2.py entrenadores [--solo-graficos | --solo-musica] [-j N]
   python3 tools/extract/extract_bw2.py entrenadores --sprites front/hiker,back/pkmn_trainer_nate
   python3 tools/extract/extract_bw2.py entrenadores --solo-musica --pistas eye_01,vs_rival
+  python3 tools/extract/extract_bw2.py overworld [--sprites hero,youngster,pokemon/axew]
   (pokebw2 se busca al lado de NoomEngine; otra ruta con --pokebw2 RUTA. La música necesita ffmpeg.)
 """
 import argparse
@@ -42,6 +50,16 @@ OUT = os.path.join(ROOT, "extraido", "bw2")
 # Música de combate de Pokémon (salvajes y legendarios), que no es de entrenadores.
 NOT_TRAINER_MUSIC = {"vs_norapoke", "vs_movepoke", "vs_setpoke", "vs_tsuyopoke", "vs_regi", "vs_rai",
                      "vs_kyuramu", "vs_kyuromu", "vs_dplegend", "vs_uma", "vs_mu"}
+
+
+def default_pokebw2():
+    """pokebw2 al lado de NoomEngine; desde una copia de trabajo (.claude/worktrees/...), el de más arriba."""
+    d = ROOT
+    while True:
+        cand = os.path.join(os.path.dirname(d), "pokebw2")
+        if os.path.isdir(cand) or os.path.dirname(d) == d:
+            return cand
+        d = os.path.dirname(d)
 
 
 def trainer_music(pokebw2):
@@ -93,13 +111,22 @@ def extract_trainers(pokebw2, graphics=True, music=True, sprites=None, jobs=4, t
             json.dump(index, f, indent=1, sort_keys=True)
 
 
+def extract_overworld(pokebw2, sprites=None):
+    import bw2_overworld
+    os.makedirs(OUT, exist_ok=True)
+    open(os.path.join(ROOT, "extraido", ".gdignore"), "w").close()
+    print("Sprites del mapa (overworld):")
+    done = bw2_overworld.extract(pokebw2, os.path.join(OUT, "overworld"), sprites)
+    print(f"  {len(done)} sprites")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("categoria", choices=["entrenadores"])
-    ap.add_argument("--pokebw2", default=os.path.join(os.path.dirname(ROOT), "pokebw2"))
+    ap.add_argument("categoria", choices=["entrenadores", "overworld"])
+    ap.add_argument("--pokebw2", default=default_pokebw2())
     ap.add_argument("--solo-graficos", action="store_true")
     ap.add_argument("--solo-musica", action="store_true")
-    ap.add_argument("--sprites", help="solo estos sprites: front/hiker,back/pkmn_trainer_nate")
+    ap.add_argument("--sprites", help="solo estos sprites: front/hiker,back/pkmn_trainer_nate (overworld: hero,pokemon/axew)")
     ap.add_argument("--pistas", help="solo estas pistas de música: eye_01,vs_rival")
     ap.add_argument("-j", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     a = ap.parse_args()
@@ -107,6 +134,8 @@ def main():
         extract_trainers(a.pokebw2, graphics=not a.solo_musica, music=not a.solo_graficos,
                          sprites=set(a.sprites.split(",")) if a.sprites else None, jobs=a.j,
                          tracks=set(a.pistas.split(",")) if a.pistas else None)
+    elif a.categoria == "overworld":
+        extract_overworld(a.pokebw2, set(a.sprites.split(",")) if a.sprites else None)
 
 
 if __name__ == "__main__":

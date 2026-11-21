@@ -1,0 +1,168 @@
+extends Node
+## Sonda de tests/test_bw2_overworld.gd, dentro de un proyecto nuevo: los sprites del mapa de B2W2 de
+## la plantilla (graphics/characters/bw2/, data/characters/bw2/) cargan, y el jugador (Nate) y un PNJ
+## (el joven) con ellos se dibujan y animan en map_test al andar (y correr) en cada dirección.
+## Argumento opcional: carpeta donde guardar capturas (sin --headless).
+
+const DIRS := {RpgInput.UP: ["arriba", 0], RpgInput.DOWN: ["abajo", 1], RpgInput.LEFT: ["izquierda", 2], RpgInput.RIGHT: ["derecha", 3]}
+const NPC_WALK := {RpgConst.MOVEMENT_ACTION_WALK_NORMAL_UP: ["arriba", 0], RpgConst.MOVEMENT_ACTION_WALK_NORMAL_DOWN: ["abajo", 1],
+	RpgConst.MOVEMENT_ACTION_WALK_NORMAL_LEFT: ["izquierda", 2], RpgConst.MOVEMENT_ACTION_WALK_NORMAL_RIGHT: ["derecha", 3]}
+var fails := []
+var capture := ""
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+## Fotogramas (fila, columna, volteo) que enseña un objeto durante `n` fotogramas.
+func record(o: ObjectEvent, n: int, until := Callable()) -> Dictionary:
+	var seen := {}
+	for i in n:
+		await frames(1)
+		var v: Sprite2D = o._visual
+		if v != null and v.visible and v.texture != null:
+			var r := v.region_rect
+			seen[Vector3i(int(r.position.y) / 32, int(r.position.x) / 32, 1 if v.flip_h else 0)] = true
+		if until.is_valid() and until.call():
+			break
+	return seen
+
+func rows_of(seen: Dictionary) -> Array:
+	var out := []
+	for k in seen:
+		if not out.has(k.x): out.append(k.x)
+	out.sort()
+	return out
+
+func cols_of(seen: Dictionary) -> Array:
+	var out := []
+	for k in seen:
+		if not out.has(k.y): out.append(k.y)
+	out.sort()
+	return out
+
+func no_flip(seen: Dictionary) -> bool:
+	for k in seen:
+		if k.z != 0: return false
+	return true
+
+func _ready() -> void:
+	var args := OS.get_cmdline_user_args()
+	if not args.is_empty():
+		capture = args[0]
+		DirAccess.make_dir_recursive_absolute(capture)
+	RpgInput.ensure_actions()
+	# 1. Recursos
+	var names := ["youngster", "lass", "hiker", "nurse", "clerk_m", "clerk_f", "scientist_m", "rival", "bianca"]
+	for n in names:
+		var g: RpgObjectGraphics = load("res://data/characters/bw2/%s.tres" % n)
+		check(g != null and g.texture != null and g.texture.get_size() == Vector2(96, 128) and g.frame_size == Vector2i(32, 32)
+			and g.anim_table == RpgObjectGraphics.AnimTable.STANDARD, "PNJ %s: 3×4 de 32×32, tabla STANDARD" % n)
+	for who in ["nate", "rosa"]:
+		var g: RpgObjectGraphics = load("res://data/characters/bw2/%s.tres" % who)
+		check(g != null and g.texture.get_size() == Vector2(96, 256) and g.anim_table == RpgObjectGraphics.AnimTable.BRENDAN_MAY_NORMAL,
+			"%s: andar y correr (3×8), tabla del jugador" % who)
+		var h := RpgObjectGraphics.from_sheet_3x4(g.texture, true)
+		check(h.frame_map == g.frame_map and h.east_frame_map == g.east_frame_map and h.frame_size == Vector2i(32, 32),
+			"%s: from_sheet_3x4 con 8 filas da los mismos mapas (correr en las filas 4-7)" % who)
+		check(g.frame_region(0, false)[0] == Rect2(0, 32, 32, 32), "%s: mirar al sur = fila 1, columna 0" % who)
+		check(g.frame_region(9, false)[0] == Rect2(0, 160, 32, 32) and g.frame_region(16, true) == [Rect2(32, 224, 32, 32), false],
+			"%s: correr al sur = fila 5; correr al este = fila 7 sin voltear" % who)
+		var b: RpgObjectGraphics = load("res://data/characters/bw2/%s_bici.tres" % who)
+		check(b != null and b.texture.get_size() == Vector2(96, 128), "%s en bici: 3×4" % who)
+		var s: RpgObjectGraphics = load("res://data/characters/bw2/%s_surf.tres" % who)
+		check(s != null and s.texture.get_size() == Vector2(32, 128) and s.anim_table == RpgObjectGraphics.AnimTable.SURFING
+			and s.frame_region(1, false)[0] == Rect2(0, 0, 32, 32) and s.frame_region(2, true) == [Rect2(0, 96, 32, 32), false],
+			"%s haciendo surf: 1×4 (norte fila 0, este fila 3 sin voltear)" % who)
+	var idx: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://graphics/characters/bw2/indice.json"))
+	check(idx.has("nate") and idx.has("rival") and idx["rival"]["pokebw2"] == "10", "indice.json: de dónde sale cada uno")
+
+	# 2. En el mapa
+	PlayerData.new_game()
+	var map: RpgMap = load("res://scenes/maps/map_test.tscn").instantiate()
+	add_child(map)
+	await frames(5)
+	var nate: RpgObjectGraphics = load("res://data/characters/bw2/nate.tres")
+	var p := map.player
+	p.graphics_normal = nate
+	p.set_graphics_id(nate)
+	p.graphics_mach_bike = load("res://data/characters/bw2/nate_bici.tres")
+	p.graphics_surfing = load("res://data/characters/bw2/nate_surf.tres")
+	await frames(2)
+	check(p._visual.texture == nate.texture and p._visual.region_rect.size == Vector2(32, 32), "el jugador se dibuja con la hoja de Nate")
+	if not capture.is_empty():
+		await _capture(capture.path_join("nate_quieto.png"))
+	var moved := -1
+	for key in [RpgInput.DOWN, RpgInput.RIGHT, RpgInput.UP, RpgInput.LEFT]:
+		var from := p.current_coords
+		map.forced_held_keys = key
+		var seen := await record(p, 24)
+		map.forced_held_keys = 0
+		await record(p, 20)
+		var row: int = DIRS[key][1]
+		var ok := rows_of(seen) == [row] and cols_of(seen).size() >= 2 and no_flip(seen)
+		if p.current_coords != from and moved < 0:
+			moved = key
+		check(ok, "Nate anda %s: fila %d, columnas %s, sin voltear (%s; %s)" % [DIRS[key][0], row, cols_of(seen), seen.keys(),
+			"se movió" if p.current_coords != from else "bloqueado, anda en el sitio"])
+		if not capture.is_empty() and key == RpgInput.RIGHT:
+			map.forced_held_keys = key
+			await frames(4)
+			await _capture(capture.path_join("nate_andando.png"))
+			map.forced_held_keys = 0
+			await frames(20)
+	# Correr (B) en una dirección por la que se pueda andar.
+	var run_ok := false
+	for key in [RpgInput.DOWN, RpgInput.UP, RpgInput.LEFT, RpgInput.RIGHT]:
+		var from := p.current_coords
+		map.forced_held_keys = key | RpgInput.B
+		var seen := await record(p, 30)
+		map.forced_held_keys = 0
+		await record(p, 20)
+		if p.current_coords != from:
+			var row: int = DIRS[key][1] + 4
+			check(row in rows_of(seen) and no_flip(seen), "Nate corre %s: fila de correr %d (%s)" % [DIRS[key][0], row, rows_of(seen)])
+			run_ok = true
+			break
+	check(run_ok, "Nate ha podido correr en alguna dirección")
+
+	# 3. Un PNJ con la hoja del joven, andando por movimientos (como applymovement)
+	var npc: ObjectEvent = null
+	for o in map.objects:
+		if o != p and o.graphics != null and not o.graphics.inanimate and not o.has_meta("overworld_species") \
+				and not o.has_meta("pokemon") and o.follow_leader == null and not o.invisible:
+			npc = o
+			break
+	check(npc != null, "hay un PNJ en map_test")
+	if npc != null:
+		var young: RpgObjectGraphics = load("res://data/characters/bw2/youngster.tres")
+		npc.set_graphics(young)
+		await frames(2)
+		check(npc._visual.texture == young.texture, "el PNJ se dibuja con la hoja del joven")
+		for action in NPC_WALK:
+			# Como applymovement: fuera lo que estuviera haciendo su tipo de movimiento.
+			npc.clear_object_event_movement()
+			var busy := npc.set_held_movement(action)
+			check(not busy, "el PNJ acepta el movimiento %d" % action)
+			await frames(1)   # el primer fotograma aún enseña la dirección de antes
+			var seen := await record(npc, 40, func(): return npc.check_held_movement_status() != 0)
+			await frames(4)
+			var row: int = NPC_WALK[action][1]
+			check(rows_of(seen) == [row] and cols_of(seen).size() >= 2 and no_flip(seen),
+				"el joven anda %s: fila %d, columnas %s (%s)" % [NPC_WALK[action][0], row, cols_of(seen), seen.keys()])
+			if not capture.is_empty() and action == RpgConst.MOVEMENT_ACTION_WALK_NORMAL_LEFT:
+				await _capture(capture.path_join("joven.png"))
+	print("PROBE OK" if fails.is_empty() else "PROBE FAIL %s" % [fails])
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+func _capture(path: String) -> void:
+	await get_tree().process_frame
+	RenderingServer.force_draw(true, 0.0)
+	var im := get_viewport().get_texture().get_image()
+	if im != null:
+		im.save_png(path)
+		print("captura ", path)
