@@ -46,9 +46,14 @@ func _ready() -> void:
 	get_tree().quit(1 if failures > 0 else 0)
 
 
+## Borra la carpeta entera, también las ocultas (.godot del proyecto), para no llenar /tmp.
 func _remove_recursive(path: String) -> void:
-	for d in DirAccess.get_directories_at(path):
+	var dir := DirAccess.open(path)
+	if dir == null:
+		return
+	dir.include_hidden = true
+	for d in dir.get_directories():
 		_remove_recursive(path.path_join(d))
-	for f in DirAccess.get_files_at(path):
+	for f in dir.get_files():
 		DirAccess.remove_absolute(path.path_join(f))
 	DirAccess.remove_absolute(path)
