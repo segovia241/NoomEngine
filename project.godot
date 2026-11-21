@@ -33,6 +33,7 @@ window/stretch/aspect="expand"
 
 [gui]
 
+theme/custom="res://themes/nova_theme.tres"
 theme/custom_font="uid://d1sedx07ib1hw"
 
 [input]
