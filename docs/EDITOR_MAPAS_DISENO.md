@@ -1285,7 +1285,21 @@ uno con su carpeta (`nucleo/exportar_imagen.gd`, `ui/dialogos/atajos.gd`, `nucle
 
 ---
 
-## 6. Decisiones abiertas
+## 6. Decisiones tomadas
+
+El usuario decidió el 2026-11-21:
+
+| # | Decisión |
+|---|---|
+| 1 | «Layout Map» y «Maps» se **ocultan** al acabar la fase 1 y se **borran** tras la fase 4. |
+| 2 | **Cada mapa con sus propios tiles**; «Duplicar mapa» y «Copiar tiles de otro mapa» en vez de layouts compartidos. |
+| 3 | Grupos, secciones y orden en **`data/mapas/indice.json`** (recomendación). |
+| 4 | **Atajos de Porymap** (N, P, B, E, M, S…) más R y D: B pasa a ser el cubo. |
+| 5 | Nodo nuevo **`RpgBgEvent`** para carteles y objetos ocultos (recomendación). |
+| 6 | Las escenas que hoy genera `tools/` (`emerald_town`, `emerald_pokecenter`, `emerald_mart`, `route_1`, `pokecenter`…) **dejan de generarse**: pasan a hechas a mano y se editan solo en Nova. Las herramientas siguen generando tilesets, gráficos y datos, y pueden crear escenas *nuevas*, pero nunca reescriben una que ya exista (la fase 0D lo implementa y lo prueba). |
+| 7 | **Sin** paletas ni tiles de 8×8 en el editor de tilesets (recomendación). |
+
+## Decisiones abiertas originales (contexto)
 
 1. **¿Sustituir «Layout Map» y «Maps» por la pestaña nueva?** Recomiendo **sí**: ocultarlas al
    acabar la fase 1 (`ToolData.visible = false`) y borrarlas con sus datos antiguos tras la fase 4.
