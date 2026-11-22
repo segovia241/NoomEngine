@@ -52,6 +52,42 @@ const NATURES := ["Hardy", "Lonely", "Brave", "Adamant", "Naughty", "Bold", "Doc
 ## combate: el gráfico de la Ball, su destello y el color del Pokémon al salir (BallBurst).
 @export var poke_ball: StringName = &"pokeball"
 
+@export_group("Origen")
+## Entrenador original (nombre, ID 0-65535 y sexo) y su idioma («ES», «EN»...). Los pone
+## PlayerData.marcar_origen al recibirlo si están vacíos.
+@export var ot_name := ""
+@export var ot_id := 0
+@export_enum("M", "F") var ot_gender := "M"
+@export var language := "ES"
+## Dónde, a qué nivel y cuándo («AAAA-MM-DD») se obtuvo.
+@export var met_location := ""
+@export var met_level := 0
+@export var met_date := ""
+## Juego y región de origen (p. ej. «B2», «Teselia»).
+@export var origin_game := ""
+@export var origin_region := ""
+## Si nació de un Huevo: dónde y cuándo se recibió el Huevo (vacío = no).
+@export var egg_location := ""
+@export var egg_date := ""
+## Valor de personalidad (desempata la característica, como el PID; 0 = sin sortear).
+@export var personality := 0
+
+@export_group("Marcas y cintas")
+## Marcas de la caja: bit 0 círculo, 1 triángulo, 2 cuadrado, 3 corazón, 4 estrella, 5 rombo.
+@export var markings := 0
+## Cintas y emblemas obtenidos (número de graphics/ui/resumen/cintas.json).
+@export var ribbons: PackedInt32Array = []
+## Título activo (el de una cinta o emblema; "" = ninguno).
+@export var title := ""
+
+@export_group("Especiales")
+## Nivel Dinamax (Gen 8), 0-10.
+@export_range(0, 10) var dynamax_level := 0
+## Pokémon alfa (Leyendas: Arceus).
+@export var alpha := false
+## Condiciones de concurso (Gen 3-4, 6) y lustre.
+@export var contest := {"cool": 0, "beauty": 0, "cute": 0, "smart": 0, "tough": 0, "sheen": 0}
+
 
 ## Nuevo Pokémon con lo que tendría uno salvaje: los últimos 4 movimientos aprendidos por nivel,
 ## habilidad y naturaleza aleatorias.
@@ -79,6 +115,8 @@ static func create(species_id: String, lvl: int = 5, rng: RandomNumberGenerator 
 		var male: float = sp.gender_ratio.get("M", 0.5)
 		p.gender = "M" if rng.randf() < male else "F"
 	p.shiny = rng.randi() % 4096 == 0
+	# Con el aleatorio global, no con `rng`: no cambia lo que salga después con la misma semilla.
+	p.personality = randi()
 	p.moves = level_up_moves(sp, p.level)
 	p.reset_pp()
 	p.hp = p.max_hp()
@@ -327,7 +365,13 @@ func to_dict() -> Dictionary:
 		"shiny": shiny, "nature": nature, "ability": ability, "ability_slot": ability_slot,
 		"item": String(item), "moves": Array(moves), "move_pp": Array(move_pp), "pp_ups": Array(pp_ups),
 		"ivs": ivs, "evs": evs, "hp": hp, "status": status, "happiness": happiness,
-		"tera_type": tera_type, "gigantamax": gigantamax, "poke_ball": String(poke_ball)}
+		"tera_type": tera_type, "gigantamax": gigantamax, "poke_ball": String(poke_ball),
+		"ot_name": ot_name, "ot_id": ot_id, "ot_gender": ot_gender, "language": language,
+		"met_location": met_location, "met_level": met_level, "met_date": met_date,
+		"origin_game": origin_game, "origin_region": origin_region, "egg_location": egg_location,
+		"egg_date": egg_date, "personality": personality, "markings": markings,
+		"ribbons": Array(ribbons), "title": title, "dynamax_level": dynamax_level, "alpha": alpha,
+		"contest": contest}
 
 
 static func from_dict(d: Dictionary) -> PartyPokemon:
@@ -338,6 +382,7 @@ static func from_dict(d: Dictionary) -> PartyPokemon:
 			"moves": p.moves = PackedStringArray(d[k])
 			"move_pp": p.move_pp = PackedInt32Array(d[k])
 			"pp_ups": p.pp_ups = PackedInt32Array(d[k])
-			"level", "experience", "hp", "happiness": p.set(k, int(d[k]))
+			"level", "experience", "hp", "happiness", "ot_id", "met_level", "personality", "markings", "dynamax_level": p.set(k, int(d[k]))
+			"ribbons": p.ribbons = PackedInt32Array(d[k])
 			_: p.set(k, d[k])
 	return p

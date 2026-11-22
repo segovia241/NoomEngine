@@ -1,0 +1,482 @@
+[
+ {
+  "n": 0,
+  "nombre": "Champion Ribbon",
+  "icono": "cintas/00.png",
+  "categoria": "league"
+ },
+ {
+  "n": 1,
+  "nombre": "Sinnoh Champ Ribbon",
+  "icono": "cintas/01.png",
+  "categoria": "league"
+ },
+ {
+  "n": 2,
+  "nombre": "Cool Ribbon",
+  "icono": "cintas/02.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 3,
+  "nombre": "Cool Ribbon Super",
+  "icono": "cintas/03.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 4,
+  "nombre": "Cool Ribbon Hyper",
+  "icono": "cintas/04.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 5,
+  "nombre": "Cool Ribbon Master",
+  "icono": "cintas/05.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 6,
+  "nombre": "Beauty Ribbon",
+  "icono": "cintas/06.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 7,
+  "nombre": "Beauty Ribbon Super",
+  "icono": "cintas/07.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 8,
+  "nombre": "Beauty Ribbon Hyper",
+  "icono": "cintas/08.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 9,
+  "nombre": "Beauty Ribbon Master",
+  "icono": "cintas/09.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 10,
+  "nombre": "Cute Ribbon",
+  "icono": "cintas/10.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 11,
+  "nombre": "Cute Ribbon Super",
+  "icono": "cintas/11.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 12,
+  "nombre": "Cute Ribbon Hyper",
+  "icono": "cintas/12.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 13,
+  "nombre": "Cute Ribbon Master",
+  "icono": "cintas/13.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 14,
+  "nombre": "Smart Ribbon",
+  "icono": "cintas/14.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 15,
+  "nombre": "Smart Ribbon Super",
+  "icono": "cintas/15.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 16,
+  "nombre": "Smart Ribbon Hyper",
+  "icono": "cintas/16.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 17,
+  "nombre": "Smart Ribbon Master",
+  "icono": "cintas/17.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 18,
+  "nombre": "Tough Ribbon",
+  "icono": "cintas/18.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 19,
+  "nombre": "Tough Ribbon Super",
+  "icono": "cintas/19.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 20,
+  "nombre": "Tough Ribbon Hyper",
+  "icono": "cintas/20.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 21,
+  "nombre": "Tough Ribbon Master",
+  "icono": "cintas/21.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 22,
+  "nombre": "Cool Ribbon",
+  "icono": "cintas/22.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 23,
+  "nombre": "Cool Ribbon Great",
+  "icono": "cintas/23.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 24,
+  "nombre": "Cool Ribbon Ultra",
+  "icono": "cintas/24.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 25,
+  "nombre": "Cool Ribbon Master",
+  "icono": "cintas/25.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 26,
+  "nombre": "Beauty Ribbon",
+  "icono": "cintas/26.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 27,
+  "nombre": "Beauty Ribbon Great",
+  "icono": "cintas/27.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 28,
+  "nombre": "Beauty Ribbon Ultra",
+  "icono": "cintas/28.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 29,
+  "nombre": "Beauty Ribbon Master",
+  "icono": "cintas/29.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 30,
+  "nombre": "Cute Ribbon",
+  "icono": "cintas/30.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 31,
+  "nombre": "Cute Ribbon Great",
+  "icono": "cintas/31.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 32,
+  "nombre": "Cute Ribbon Ultra",
+  "icono": "cintas/32.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 33,
+  "nombre": "Cute Ribbon Master",
+  "icono": "cintas/33.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 34,
+  "nombre": "Smart Ribbon",
+  "icono": "cintas/34.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 35,
+  "nombre": "Smart Ribbon Great",
+  "icono": "cintas/35.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 36,
+  "nombre": "Smart Ribbon Ultra",
+  "icono": "cintas/36.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 37,
+  "nombre": "Smart Ribbon Master",
+  "icono": "cintas/37.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 38,
+  "nombre": "Tough Ribbon",
+  "icono": "cintas/38.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 39,
+  "nombre": "Tough Ribbon Great",
+  "icono": "cintas/39.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 40,
+  "nombre": "Tough Ribbon Ultra",
+  "icono": "cintas/40.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 41,
+  "nombre": "Tough Ribbon Master",
+  "icono": "cintas/41.png",
+  "categoria": "contest"
+ },
+ {
+  "n": 42,
+  "nombre": "Winning Ribbon",
+  "icono": "cintas/42.png",
+  "categoria": "tower"
+ },
+ {
+  "n": 43,
+  "nombre": "Victory Ribbon",
+  "icono": "cintas/43.png",
+  "categoria": "tower"
+ },
+ {
+  "n": 44,
+  "nombre": "Ability Ribbon",
+  "icono": "cintas/44.png",
+  "categoria": "tower"
+ },
+ {
+  "n": 45,
+  "nombre": "Great Ability Ribbon",
+  "icono": "cintas/45.png",
+  "categoria": "tower"
+ },
+ {
+  "n": 46,
+  "nombre": "Double Ability Ribbon",
+  "icono": "cintas/46.png",
+  "categoria": "tower"
+ },
+ {
+  "n": 47,
+  "nombre": "Multi Ability Ribbon",
+  "icono": "cintas/47.png",
+  "categoria": "tower"
+ },
+ {
+  "n": 48,
+  "nombre": "Pair Ability Ribbon",
+  "icono": "cintas/48.png",
+  "categoria": "tower"
+ },
+ {
+  "n": 49,
+  "nombre": "World Ability Ribbon",
+  "icono": "cintas/49.png",
+  "categoria": "tower"
+ },
+ {
+  "n": 50,
+  "nombre": "Artist Ribbon",
+  "icono": "cintas/50.png",
+  "categoria": "memorial"
+ },
+ {
+  "n": 51,
+  "nombre": "Effort Ribbon",
+  "icono": "cintas/51.png",
+  "categoria": "memorial"
+ },
+ {
+  "n": 52,
+  "nombre": "Alert Ribbon",
+  "icono": "cintas/52.png",
+  "categoria": "memorial"
+ },
+ {
+  "n": 53,
+  "nombre": "Shock Ribbon",
+  "icono": "cintas/53.png",
+  "categoria": "memorial"
+ },
+ {
+  "n": 54,
+  "nombre": "Downcast Ribbon",
+  "icono": "cintas/54.png",
+  "categoria": "memorial"
+ },
+ {
+  "n": 55,
+  "nombre": "Careless Ribbon",
+  "icono": "cintas/55.png",
+  "categoria": "memorial"
+ },
+ {
+  "n": 56,
+  "nombre": "Relax Ribbon",
+  "icono": "cintas/56.png",
+  "categoria": "memorial"
+ },
+ {
+  "n": 57,
+  "nombre": "Snooze Ribbon",
+  "icono": "cintas/57.png",
+  "categoria": "memorial"
+ },
+ {
+  "n": 58,
+  "nombre": "Smile Ribbon",
+  "icono": "cintas/58.png",
+  "categoria": "memorial"
+ },
+ {
+  "n": 59,
+  "nombre": "Gorgeous Ribbon",
+  "icono": "cintas/59.png",
+  "categoria": "memorial"
+ },
+ {
+  "n": 60,
+  "nombre": "Royal Ribbon",
+  "icono": "cintas/60.png",
+  "categoria": "memorial"
+ },
+ {
+  "n": 61,
+  "nombre": "Gorgeous Royal Ribbon",
+  "icono": "cintas/61.png",
+  "categoria": "memorial"
+ },
+ {
+  "n": 62,
+  "nombre": "Footprint Ribbon",
+  "icono": "cintas/62.png",
+  "categoria": "memorial"
+ },
+ {
+  "n": 63,
+  "nombre": "Record Ribbon",
+  "icono": "cintas/63.png",
+  "categoria": "memorial"
+ },
+ {
+  "n": 64,
+  "nombre": "Legend Ribbon",
+  "icono": "cintas/64.png",
+  "categoria": "memorial"
+ },
+ {
+  "n": 65,
+  "nombre": "Country Ribbon",
+  "icono": "cintas/65.png",
+  "categoria": "gift"
+ },
+ {
+  "n": 66,
+  "nombre": "National Ribbon",
+  "icono": "cintas/66.png",
+  "categoria": "gift"
+ },
+ {
+  "n": 67,
+  "nombre": "Earth Ribbon",
+  "icono": "cintas/67.png",
+  "categoria": "gift"
+ },
+ {
+  "n": 68,
+  "nombre": "World Ribbon",
+  "icono": "cintas/68.png",
+  "categoria": "gift"
+ },
+ {
+  "n": 69,
+  "nombre": "Classic Ribbon",
+  "icono": "cintas/69.png",
+  "categoria": "gift"
+ },
+ {
+  "n": 70,
+  "nombre": "Premier Ribbon",
+  "icono": "cintas/70.png",
+  "categoria": "gift"
+ },
+ {
+  "n": 71,
+  "nombre": "Event Ribbon",
+  "icono": "cintas/71.png",
+  "categoria": "gift"
+ },
+ {
+  "n": 72,
+  "nombre": "Birthday Ribbon",
+  "icono": "cintas/72.png",
+  "categoria": "gift"
+ },
+ {
+  "n": 73,
+  "nombre": "Special Ribbon",
+  "icono": "cintas/73.png",
+  "categoria": "gift"
+ },
+ {
+  "n": 74,
+  "nombre": "Souvenir Ribbon",
+  "icono": "cintas/74.png",
+  "categoria": "gift"
+ },
+ {
+  "n": 75,
+  "nombre": "Wishing Ribbon",
+  "icono": "cintas/75.png",
+  "categoria": "gift"
+ },
+ {
+  "n": 76,
+  "nombre": "Battle Champion Ribbon",
+  "icono": "cintas/76.png",
+  "categoria": "gift"
+ },
+ {
+  "n": 77,
+  "nombre": "Regional Champion Ribbon",
+  "icono": "cintas/77.png",
+  "categoria": "gift"
+ },
+ {
+  "n": 78,
+  "nombre": "National Champion Ribbon",
+  "icono": "cintas/78.png",
+  "categoria": "gift"
+ },
+ {
+  "n": 79,
+  "nombre": "World Champion Ribbon",
+  "icono": "cintas/79.png",
+  "categoria": "gift"
+ }
+]

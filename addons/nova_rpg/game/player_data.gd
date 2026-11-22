@@ -19,6 +19,8 @@ var player_name := "Jugador"
 ## Aspecto del jugador en el mapa: 0 = chico, 1 = chica (lo elige la nueva partida; el mapa del
 ## juego lo aplica con `RpgObjectGraphics` propios).
 var appearance := 0
+## Número de entrenador (ID No. de la ficha y de la tarjeta), 0-65535. Se sortea en new_game.
+var trainer_id := 0
 var money := 3000
 var bag := PlayerBag.new()
 var party: Array[PartyPokemon] = []
@@ -58,6 +60,7 @@ var _session_start := Time.get_ticks_msec()
 
 static func new_game() -> PlayerData:
 	current = PlayerData.new()
+	current.trainer_id = randi() % 65536
 	return current
 
 
@@ -75,6 +78,7 @@ func play_time_text() -> String:
 func add_to_party(p: PartyPokemon) -> bool:
 	if p == null or party.size() >= MAX_PARTY:
 		return false
+	marcar_origen(p)
 	party.append(p)
 	pokedex.register_pokemon(p)
 	party_changed.emit()
@@ -88,10 +92,27 @@ func receive(p: PartyPokemon) -> String:
 		return ""
 	if add_to_party(p):
 		return "party"
+	marcar_origen(p)
 	if storage.deposit(p).x >= 0:
 		pokedex.register_pokemon(p)
 		return "pc"
 	return ""
+
+
+## Si el Pokémon aún no tiene entrenador original, este jugador lo es: su nombre, su ID, el sitio
+## (el último cartel del lugar), el nivel y la fecha de hoy (los datos de la ficha, página Origen).
+func marcar_origen(p: PartyPokemon) -> void:
+	if p == null or not p.ot_name.is_empty():
+		return
+	p.ot_name = player_name
+	p.ot_id = trainer_id
+	p.ot_gender = "F" if appearance == 1 else "M"
+	if p.met_location.is_empty():
+		p.met_location = RpgMapTravel.last_place_name
+	if p.met_level <= 0:
+		p.met_level = p.level
+	if p.met_date.is_empty():
+		p.met_date = Time.get_date_string_from_system()
 
 
 func remove_from_party(index: int) -> PartyPokemon:
@@ -126,7 +147,7 @@ func step_repel() -> bool:
 
 
 func to_dict() -> Dictionary:
-	return {"player_name": player_name, "appearance": appearance, "money": money, "bag": bag.to_dict(),
+	return {"player_name": player_name, "appearance": appearance, "trainer_id": trainer_id, "money": money, "bag": bag.to_dict(),
 		"party": party.map(func(p: PartyPokemon) -> Dictionary: return p.to_dict()),
 		"repel_steps": repel_steps, "repel_item": String(repel_item),
 		"escape_scene": escape_scene, "escape_coords": [escape_coords.x, escape_coords.y], "flags": flags,
@@ -140,6 +161,7 @@ static func from_dict(d: Dictionary) -> PlayerData:
 	var pd := PlayerData.new()
 	pd.player_name = String(d.get("player_name", pd.player_name))
 	pd.appearance = int(d.get("appearance", 0))
+	pd.trainer_id = int(d.get("trainer_id", 0))
 	pd.money = int(d.get("money", pd.money))
 	pd.bag.from_dict(d.get("bag", {}))
 	for pdict in d.get("party", []):

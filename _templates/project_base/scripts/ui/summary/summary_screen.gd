@@ -1,0 +1,314 @@
+class_name SummaryScreen
+extends Control
+## La ficha del Pokémon (Summary), con los gráficos de la de B2W2 (overlay 207, p_status) adaptados a
+## una pantalla de 640 × 360 con cuatro páginas: Información, Estadísticas, Movimientos y Origen.
+## Escena: scenes/ui/summary/summary_screen.tscn. Cada componente (lateral,
+## cabecera, paneles, barras, hexágono, marcas, casillas de movimientos, pestañas, ayudas...) es su
+## propia escena en scenes/ui/summary/, y cada página también (summary_page_*.tscn).
+##
+## Dos estados:
+##   - vista general: L / R cambian de página, arriba / abajo de Pokémon (saltándose los Huevos), B
+##     cierra; A entra en la página si tiene algo con lo que interactuar (las marcas, los movimientos,
+##     los apartados del origen); X, Y y Select son de cada página (SummaryPage.entrada_general).
+##   - dentro de la página: los botones son de la página (SummaryPage.entrada); B vuelve a la vista
+##     general.
+##
+## Personalizar:
+##   - `paginas`: las escenas de las páginas (quitar, cambiar el orden, añadir una propia que extienda
+##     SummaryPage).
+##   - `perfil` (SummaryProfile): qué mecánicas se ven (teratipo, nivel Dinamax, factor Gigamax).
+##   - `acciones[id] = func(pagina, id, datos) -> bool`: cambia lo que hace una acción de una página
+##     (devolviendo true no se hace lo de por defecto). Todas pasan también por la señal `accion`.
+##   - `proveedor_datos = func(pokemon, clave) -> Variant`: datos que el Pokémon no tiene (o para
+##     cambiarlos): &"caracteristica", &"descripcion_movimiento", &"sprite_entrenador". null = lo de
+##     por defecto.
+##
+## Uso:
+##   var ficha := SummaryScreen.open_overlay(self, PlayerData.current.party, 0)
+##   ficha.closed.connect(...)
+
+signal closed
+signal pagina_cambiada(indice: int)
+signal pokemon_cambiado(indice: int)
+## Al entrar en una página (A) y al volver a la vista general.
+signal interaccion_cambiada(dentro: bool)
+signal accion(pagina: SummaryPage, id: StringName, datos: Variant)
+
+const ESCENA := "res://scenes/ui/summary/summary_screen.tscn"
+
+@export var paginas: Array[PackedScene] = []
+@export var perfil: SummaryProfile
+@export var titulo_vertical := "POKéMON SUMMARY":
+	set(v):
+		titulo_vertical = v
+		if is_node_ready():
+			%TituloVertical.text = v
+@export_group("Fondo")
+@export var paralaje := true
+@export var autoscroll_fondo := Vector2(-12, 12)
+@export_group("Fundidos")
+@export var con_fundidos := true
+@export var fundido_entra := 6.0 / 30.0
+@export var fundido_sale := 6.0 / 30.0
+@export_group("Sonidos")
+@export var sonidos := {
+	&"cursor": preload("res://audio/sfx/ui/select.ogg"),
+	&"pagina": preload("res://audio/sfx/ui/select.ogg"),
+	&"pestana": preload("res://audio/sfx/ui/select.ogg"),
+	&"marcar": preload("res://audio/sfx/ui/decide.ogg"),
+	&"cambio": preload("res://audio/sfx/ui/cambio_entra.ogg"),
+	&"cerrar": preload("res://audio/sfx/ui/cancel.ogg"),
+	&"error": preload("res://audio/sfx/ui/beep.ogg"),
+}
+
+## Los Pokémon que se pueden ver (el equipo o una caja) y el que se ve.
+var lista: Array = []
+var indice := 0
+var pagina := 0
+## Callbacks (ver arriba).
+var acciones: Dictionary = {}
+var proveedor_datos: Callable = Callable()
+var paginas_vivas: Array[SummaryPage] = []
+## Dentro de la página (no en la vista general).
+var interactuando := false
+@export_group("Textos")
+@export var texto_pagina := "Página"
+@export var texto_volver := "Volver"
+@export var texto_salir := "Salir"
+var _previas := 0
+var _ocupada := true
+var _audio: AudioStreamPlayer
+
+
+static func open_overlay(host: Node, pokemon: Array, inicio := 0, opciones: Dictionary = {},
+		scene_path: String = ESCENA) -> SummaryScreen:
+	var capa := CanvasLayer.new()
+	capa.layer = 31
+	host.add_child(capa)
+	var ficha: SummaryScreen = (load(scene_path) as PackedScene).instantiate()
+	capa.add_child(ficha)
+	ficha.closed.connect(capa.queue_free)
+	ficha.acciones = opciones.get("acciones", {})
+	ficha.proveedor_datos = opciones.get("proveedor_datos", Callable())
+	if opciones.has("perfil"):
+		ficha.perfil = opciones["perfil"]
+	ficha.con_fundidos = bool(opciones.get("con_fundidos", ficha.con_fundidos))
+	ficha.open(pokemon, inicio, int(opciones.get("pagina", 0)))
+	return ficha
+
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	if perfil == null:
+		perfil = SummaryProfile.new()
+	%TituloVertical.text = titulo_vertical
+	%Fondo.autoscroll = autoscroll_fondo if paralaje else Vector2.ZERO
+	_audio = AudioStreamPlayer.new()
+	_audio.bus = &"SFX"
+	add_child(_audio)
+	for escena in paginas:
+		if escena == null:
+			continue
+		var pg := escena.instantiate() as SummaryPage
+		if pg == null:
+			continue
+		pg.pantalla = self
+		pg.visible = false
+		%Contenido.add_child(pg)
+		pg.accion.connect(func(id: StringName, datos: Variant) -> void: accion.emit(pg, id, datos))
+		paginas_vivas.append(pg)
+	var titulos := PackedStringArray()
+	var iconos: Array[Texture2D] = []
+	for pg in paginas_vivas:
+		titulos.append(pg.titulo)
+		iconos.append(pg.icono)
+	%Pestanas.textos = titulos
+	%Pestanas.iconos = iconos
+
+
+## Abre la ficha con los Pokémon de `pokemon` empezando por `inicio`, en la página `en_pagina`.
+func open(pokemon: Array, inicio := 0, en_pagina := 0) -> void:
+	lista = pokemon
+	indice = clampi(inicio, 0, maxi(lista.size() - 1, 0))
+	pagina = clampi(en_pagina, 0, maxi(paginas_vivas.size() - 1, 0))
+	# Lo que ya estaba pulsado al abrir (la A del menú) no cuenta como pulsado en la ficha.
+	_previas = RpgInput.read_held()
+	_poner_pagina()
+	_poner_pokemon()
+	if con_fundidos:
+		RpgMapTravel.set_black(true)
+		await get_tree().process_frame
+		await RpgMapTravel.fade(0.0, fundido_entra).finished
+	_ocupada = false
+
+
+func actual() -> PartyPokemon:
+	return lista[indice] if indice >= 0 and indice < lista.size() else null
+
+
+func pagina_actual() -> SummaryPage:
+	return paginas_vivas[pagina] if pagina < paginas_vivas.size() else null
+
+
+func cerrar() -> void:
+	if _ocupada:
+		return
+	_ocupada = true
+	sonido(&"cerrar")
+	if con_fundidos:
+		await RpgMapTravel.fade(1.0, fundido_sale).finished
+	closed.emit()
+	queue_free()
+	if con_fundidos:
+		RpgMapTravel.fade(0.0, fundido_entra)
+
+
+func _process(_delta: float) -> void:
+	var held := RpgInput.read_held()
+	var nuevas := held & ~_previas
+	_previas = held
+	if _ocupada or nuevas == 0:
+		return
+	var pg := pagina_actual()
+	if pg == null:
+		return
+	if interactuando:
+		# Dentro de la página: B (o que la página lo pida) vuelve a la vista general.
+		if nuevas & RpgInput.B or not pg.entrada(nuevas):
+			salir_de_pagina()
+		return
+	if nuevas & RpgInput.L:
+		cambiar_pagina(pagina - 1)
+	elif nuevas & RpgInput.R:
+		cambiar_pagina(pagina + 1)
+	elif nuevas & RpgInput.UP:
+		cambiar_pokemon(-1)
+	elif nuevas & RpgInput.DOWN:
+		cambiar_pokemon(1)
+	elif nuevas & RpgInput.A:
+		entrar_en_pagina()
+	elif pg.entrada_general(nuevas):
+		pass
+	elif nuevas & RpgInput.B:
+		cerrar()
+
+
+## A en la vista general: entra en la página si tiene algo con lo que interactuar.
+func entrar_en_pagina() -> void:
+	var pg := pagina_actual()
+	if pg == null or not pg.puede_interactuar():
+		return
+	interactuando = true
+	sonido(&"cursor")
+	pg.empezar_interaccion()
+	actualizar_botones()
+	interaccion_cambiada.emit(true)
+
+
+func salir_de_pagina() -> void:
+	var pg := pagina_actual()
+	interactuando = false
+	if pg != null and pg.interactuando:
+		pg.terminar_interaccion()
+	actualizar_botones()
+	interaccion_cambiada.emit(false)
+
+
+func cambiar_pagina(n: int) -> void:
+	if paginas_vivas.is_empty():
+		return
+	n = wrapi(n, 0, paginas_vivas.size())
+	if n == pagina:
+		return
+	var pg := pagina_actual()
+	if interactuando:
+		salir_de_pagina()
+	if pg != null:
+		pg.al_salir()
+	pagina = n
+	sonido(&"pagina")
+	_poner_pagina()
+	pagina_actual().mostrar(actual())
+	pagina_cambiada.emit(pagina)
+
+
+## El siguiente (paso 1) o el anterior (-1) Pokémon que no sea un Huevo.
+func cambiar_pokemon(paso: int) -> void:
+	if lista.size() < 2:
+		return
+	var n := indice
+	for i in lista.size():
+		n = wrapi(n + paso, 0, lista.size())
+		var p: PartyPokemon = lista[n]
+		if p != null and not p.is_egg():
+			break
+	if n == indice:
+		return
+	if interactuando:
+		salir_de_pagina()
+	indice = n
+	sonido(&"cursor")
+	_poner_pokemon()
+	pokemon_cambiado.emit(indice)
+
+
+func _poner_pagina() -> void:
+	for i in paginas_vivas.size():
+		paginas_vivas[i].visible = i == pagina
+	%Pestanas.actual = pagina
+	var pg := pagina_actual()
+	if pg != null:
+		pg.al_entrar()
+	actualizar_botones()
+
+
+func _poner_pokemon() -> void:
+	var pg := pagina_actual()
+	if pg != null:
+		pg.mostrar(actual())
+	actualizar_botones()
+
+
+## Las ayudas de los botones: en la vista general L / R, A (si se puede entrar en la página), los de la
+## página y B; dentro de la página, los de la página y B.
+func actualizar_botones() -> void:
+	var pg := pagina_actual()
+	if pg == null:
+		return
+	var pistas: Array = []
+	if interactuando:
+		pistas.append_array(pg.botones_interaccion)
+		pistas.append(["B", texto_volver])
+	else:
+		pistas.append(["L", ""])
+		pistas.append(["R", texto_pagina])
+		if pg.puede_interactuar():
+			pistas.append(["A", pg.texto_entrar])
+		pistas.append_array(pg.botones)
+		pistas.append(["B", texto_salir])
+	%Botones.pistas = pistas
+
+
+## Lo que piden las páginas (SummaryPage.dato).
+func dato(p: PartyPokemon, clave: StringName, defecto: Variant) -> Variant:
+	if proveedor_datos.is_valid():
+		var v: Variant = proveedor_datos.call(p, clave)
+		if v != null:
+			return v
+	return defecto
+
+
+## Lo que piden las páginas (SummaryPage.hacer): el callback de `acciones[id]`, si lo hay.
+func llamar_accion(pg: SummaryPage, id: StringName, datos: Variant) -> bool:
+	var c: Variant = acciones.get(id)
+	if c is Callable and (c as Callable).is_valid():
+		return bool((c as Callable).call(pg, id, datos))
+	return false
+
+
+func sonido(nombre: StringName) -> void:
+	var s: AudioStream = sonidos.get(nombre)
+	if s == null or _audio == null:
+		return
+	_audio.stream = s
+	_audio.play()

@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/summary/summary_screen.gd" id="1_cfpkk"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_page_info.tscn" id="2_chct5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_page_stats.tscn" id="3_2rx4u"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_page_moves.tscn" id="4_xny3c"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_page_origin.tscn" id="5_ihr72"]
+[ext_resource type="Resource" path="res://data/resumen/perfil_nova.tres" id="6_6fhj0"]
+[ext_resource type="Texture2D" path="res://graphics/ui/resumen/fondo.png" id="7_j8jay"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_panel.tscn" id="8_wrllq"]
+[ext_resource type="Shader" path="res://addons/nova_rpg/mensajes/texto_bw2.gdshader" id="9_uiwqa"]
+[ext_resource type="FontFile" path="res://graphics/ui/mensajes/fuente_bw2.fnt" id="10_csj2w"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_tabs.tscn" id="11_iwfyt"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_button_hints.tscn" id="12_7qll4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u1fbv"]
+shader = ExtResource("9_uiwqa")
+shader_parameter/letra = Color(0.078431375, 0.101960786, 0.14901961, 1)
+shader_parameter/sombra = Color(0.7764706, 0.80784315, 0.84705883, 1)
+shader_parameter/extra = Color(0, 0, 0, 0)
+
+[node name="SummaryScreen" type="Control" unique_id=1348511660]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+script = ExtResource("1_cfpkk")
+paginas = Array[PackedScene]([ExtResource("2_chct5"), ExtResource("3_2rx4u"), ExtResource("4_xny3c"), ExtResource("5_ihr72")])
+perfil = ExtResource("6_6fhj0")
+
+[node name="Fondo" type="Parallax2D" parent="." unique_id=988302478]
+unique_name_in_owner = true
+repeat_size = Vector2(256, 256)
+autoscroll = Vector2(-12, 12)
+repeat_times = 4
+ignore_camera_scroll = true
+
+[node name="Cuadricula" type="Sprite2D" parent="Fondo" unique_id=966813000]
+texture_filter = 1
+texture = ExtResource("7_j8jay")
+centered = false
+
+[node name="Escenario" type="Control" parent="." unique_id=1624727819]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Lateral" type="Control" parent="Escenario" unique_id=1785639767]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 176.0
+offset_bottom = 330.0
+mouse_filter = 2
+
+[node name="BandaTitulo" parent="Escenario/Lateral" unique_id=1393667626 instance=ExtResource("8_wrllq")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = 8.0
+offset_right = 30.0
+offset_bottom = 324.0
+cortes = Vector4(0, 0, 0, 10)
+sombra = Vector2(0, 0)
+
+[node name="TituloVertical" type="Label" parent="Escenario/Lateral" unique_id=1201562448]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_u1fbv")
+layout_mode = 0
+offset_left = 9.0
+offset_top = 312.0
+offset_right = 309.0
+offset_bottom = 335.0
+rotation = -1.5707964
+theme_override_fonts/font = ExtResource("10_csj2w")
+theme_override_font_sizes/font_size = 15
+text = "POKéMON SUMMARY"
+
+[node name="Pestanas" parent="Escenario/Lateral" unique_id=65781729 instance=ExtResource("11_iwfyt")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 36.0
+offset_top = 14.0
+offset_right = 172.0
+offset_bottom = 224.0
+textos = PackedStringArray("INFORMACIÓN", "ESTADÍSTICAS", "MOVIMIENTOS", "ORIGEN")
+vertical = true
+separacion = 6.0
+
+[node name="Marco" parent="Escenario" unique_id=550412280 instance=ExtResource("8_wrllq")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 176.0
+offset_top = 4.0
+offset_right = 636.0
+offset_bottom = 328.0
+cortes = Vector4(16, 0, 0, 16)
+sombra = Vector2(3, 3)
+color_sombra = Color(0, 0, 0, 0.4)
+
+[node name="Contenido" type="Control" parent="Escenario" unique_id=1646151235]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 178.0
+offset_top = 6.0
+offset_right = 634.0
+offset_bottom = 326.0
+mouse_filter = 2
+
+[node name="Abajo" type="ColorRect" parent="Escenario" unique_id=903922535]
+layout_mode = 0
+offset_top = 330.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.078431375, 0.101960786, 0.14901961, 1)
+
+[node name="Botones" parent="Escenario" unique_id=2028037664 instance=ExtResource("12_7qll4")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 330.0
+offset_right = 632.0
+offset_bottom = 360.0

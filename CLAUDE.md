@@ -38,6 +38,11 @@ Lista del equipo de B2W2 (POKéMON en el menú del mapa: placas con sus estados,
 posición, objetos; escenas personalizables con callbacks): `docs/EQUIPO.md`,
 `tools/rpg/build_bw2_equipo.py`. Prueba: `tests/test_party_screen.gd`.
 
+Ficha del Pokémon (Summary: cuatro páginas Información, Estadísticas, Movimientos y Origen con
+los gráficos de la ficha de B2W2; un componente por escena en `scenes/ui/summary/`, callbacks de acciones
+y de datos, perfil de juego): `docs/FICHA_POKEMON.md`, `tools/rpg/build_bw2_resumen.py`. Prueba:
+`tests/test_summary_screen.gd`.
+
 Cartel del nombre del lugar de B2W2 (dos bandas: escudo y nombre arriba, estación abajo; animación
 fotograma a fotograma, interrupción, `place_display`): `docs/NOMBRE_LUGAR.md`, `tools/rpg/build_place_name.py`.
 Prueba: `tests/test_nombre_lugar.gd`.

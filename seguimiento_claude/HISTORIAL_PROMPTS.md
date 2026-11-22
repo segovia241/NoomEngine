@@ -709,3 +709,38 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 163 · 2026-11-22 14:08 · resuelto
 
 > vas a tener que continuar con lo siguiente : revisa pokebw2 como pasa del primer pueblo a la ruta 1, tiene que pasar primero por un interior , vas a hacerlo y eempezar a implementar el entrar a interiores y salir de ellos replicando como funciona en pokebw2, tendras que hacer ese primer interior y la ruta 1 para empezar con las pruebas
+
+## 164 · 2026-11-22 14:40 · resuelto
+
+> verifica si los cambios estaan hechos y puusheados
+
+## 165 · 2026-11-22 14:45 · resuelto
+
+> lanza una prueba quiero visualizar completo
+
+## 166 · 2026-11-22 15:12 · resuelto
+
+> despues de hacer push, vamos a hacer el summary screeen, extrae los graficos de aummary screen de pokebw2 y adaptalos paara que se vean asi, cada componnente una eacena y que sea customizable añade callbacks necwsarios, 5 paginas (4 imágenes de referencia + descripción de las 5 páginas: Información, Estadísticas, Movimientos, Especiales, Origen)
+
+## 167 · 2026-11-22 16:35 · resuelto
+
+> 2oom
+
+## 168 · 2026-11-22 16:45 · resuelto
+
+> ejecuta el juego para visuakizr los cambios que hiciste quiero ver
+
+## 169 · 2026-11-22 16:55 · resuelto
+
+> vamos a quitar de la interfaz Ñ hora, ir, onkine, bateria, el mensaje de abajo a ka izquierda,  redistruibuir la ui, dejalo bien y con todo el funcionamoento del summary sxreen
+
+## 170 · 2026-11-22 17:20 · resuelto
+
+> vamos a mantener el mismo tamaño del sprite en todas las secciones, quitamos la region de la primera pestaña, quitamos la visualización de equipo de la primera pestaña, unicamente nos podremos mover entre las paginas con L y R, quitamos lo que dice "b2w2" y el icono a su izquierda de esto, lo de variocolor solo lo identificamos con una marca la misma manera que se identifica los variocolor en pokebw2. en la segunda pestaña quitamos abajo donde dice "ivs, evs, training" "avs", "nivel esfuerzo" , "sp", en esa pestaña solo nos sirve el boton select, para intercambiar entre vista grafia de stats, ivs, evs . dicho eso distribuyyes los espacios vacios depsues de quitar, en la segunda pestaña quitas "+ stat" "-stat" debajo del sprite porque eso ya lo identificamos con los colores,en la tercera pestaña : cambiamos el sprite completo y lo reemplazamos por el icon sprite, quitamos la info de ; detalles, efectos, combate, concurso, y le daremos más espacio a la descripción del movimiento, redistribuyes, en la cuarta pestaña quitar lo de poder ver otras formas, quitar la card que dice "habilidades especiales", mejor dicho eliminaremos toda la cuarta pestaña y la informacion : teratipo, nivel dinamax, factor gigamax : las pondremos en otra pestaña dejo a tu criterio cual, ahora el summary screen tiene 2 estados, cuando estamos viendo vista general y cuando estamos interactuando dentro de la pestaña si es que se puede porque si presionamos flecha hacia abajo en la seccion de movimientos entonces se termina haciendo focus al movimiento y no se quiere eso
+> quitamos las descripciones de cada pestaña que aparece abajo arriba de los botones
+> la sección de marcas las hacemos más pequeñas, igual que en pokebw2
+> de la primera pestaña quita lo que dice "page 1 / 5"
+
+## 171 · 2026-11-22 16:55 · pendiente
+
+> revisa lo ultimo que se hizo en noom engine, has commit y push, luego de eso vamos a modificar el summary screen, quitaremos del lado izquierdo el label de "pokemon summary" y las etiquetas de "informacion", "estadisticas", "movimientos", "oriigen", y vamos a reemplazar las pestañas por un icono minimalista : cuadritos 1:1 para identificar el orden de pagina y en cual estmaos, en el lado izquierdo de maner avertical colocaremos 6 espacios que tendran los icon de las especies para saber cual estamos revisando en ese momento , que se puedan clickear para ir a ver su información eso será una escena y la colocaremos ahi, despues de hacer esos cambios vamos a redistribuir las cosas para que queden mejor puestas, en la sección de movimientos no pareciera que está todo bien distribuido parece que desperdiciamos espacios

@@ -1,0 +1,245 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/summary/summary_page_moves.gd" id="1_70sor"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_page_dots.tscn" id="2_qq31a"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_header.tscn" id="3_n4r10"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_move_slot.tscn" id="4_tpppf"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_panel.tscn" id="5_r1hk6"]
+[ext_resource type="Shader" path="res://addons/nova_rpg/mensajes/texto_bw2.gdshader" id="6_dr7bn"]
+[ext_resource type="FontFile" path="res://graphics/ui/mensajes/fuente_bw2.fnt" id="7_3shhm"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_type_badge.tscn" id="8_3ydep"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e4d55"]
+shader = ExtResource("6_dr7bn")
+shader_parameter/letra = Color(1, 1, 1, 1)
+shader_parameter/sombra = Color(0.23529412, 0.2901961, 0.3764706, 1)
+shader_parameter/extra = Color(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j1sxj"]
+shader = ExtResource("6_dr7bn")
+shader_parameter/letra = Color(0.11372549, 0.37254903, 0.61960787, 1)
+shader_parameter/sombra = Color(0.7764706, 0.80784315, 0.84705883, 1)
+shader_parameter/extra = Color(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xc1pf"]
+shader = ExtResource("6_dr7bn")
+shader_parameter/letra = Color(0.23529412, 0.2901961, 0.3764706, 1)
+shader_parameter/sombra = Color(0.7764706, 0.80784315, 0.84705883, 1)
+shader_parameter/extra = Color(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qauu6"]
+shader = ExtResource("6_dr7bn")
+shader_parameter/letra = Color(0.15686275, 0.19215687, 0.25882354, 1)
+shader_parameter/sombra = Color(0.7764706, 0.80784315, 0.84705883, 1)
+shader_parameter/extra = Color(0, 0, 0, 0)
+
+[node name="SummaryPageMoves" type="Control" unique_id=641873111]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 456.0
+offset_bottom = 320.0
+mouse_filter = 2
+script = ExtResource("1_70sor")
+titulo = "MOVIMIENTOS"
+
+[node name="Paginador" parent="." unique_id=1093619823 instance=ExtResource("2_qq31a")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 176.0
+offset_right = 280.0
+paginas = 4
+
+[node name="Cabecera" parent="." unique_id=894906324 instance=ExtResource("3_n4r10")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 10.0
+offset_right = 452.0
+offset_bottom = 32.0
+
+[node name="Mov0" parent="." unique_id=1527415768 instance=ExtResource("4_tpppf")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 44.0
+offset_right = 188.0
+offset_bottom = 80.0
+
+[node name="Mov1" parent="." unique_id=178548835 instance=ExtResource("4_tpppf")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 90.0
+offset_right = 188.0
+offset_bottom = 126.0
+
+[node name="Mov2" parent="." unique_id=1600475462 instance=ExtResource("4_tpppf")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 136.0
+offset_right = 188.0
+offset_bottom = 172.0
+
+[node name="Mov3" parent="." unique_id=1433356892 instance=ExtResource("4_tpppf")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 182.0
+offset_right = 188.0
+offset_bottom = 218.0
+
+[node name="Detalle" parent="." unique_id=1393667626 instance=ExtResource("5_r1hk6")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 198.0
+offset_top = 38.0
+offset_right = 452.0
+offset_bottom = 312.0
+cortes = Vector4(0, 12, 0, 0)
+
+[node name="CabMov" parent="Detalle" unique_id=671291356 instance=ExtResource("5_r1hk6")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 22.0
+fondo = Color(0.12156863, 0.16470589, 0.23921569, 1)
+borde = Color(0.17254902, 0.22745098, 0.32156864, 1)
+cortes = Vector4(0, 10, 0, 0)
+sombra = Vector2(0, 0)
+
+[node name="NombreMov" type="Label" parent="Detalle" unique_id=467176035]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_e4d55")
+layout_mode = 0
+offset_left = 10.0
+offset_top = 3.0
+offset_right = 170.0
+offset_bottom = 26.0
+theme_override_fonts/font = ExtResource("7_3shhm")
+theme_override_font_sizes/font_size = 15
+
+[node name="Icono" type="TextureRect" parent="Detalle" unique_id=484409851]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 0
+offset_left = 186.0
+offset_top = -8.0
+offset_right = 250.0
+offset_bottom = 56.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TipoMov" parent="Detalle" unique_id=166840317 instance=ExtResource("8_3ydep")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 30.0
+offset_right = 42.0
+offset_bottom = 46.0
+
+[node name="Categoria" parent="Detalle" unique_id=211520080 instance=ExtResource("8_3ydep")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 48.0
+offset_top = 30.0
+offset_right = 80.0
+offset_bottom = 46.0
+tipo = "categoria:special"
+
+[node name="TextoCategoria" type="Label" parent="Detalle" unique_id=17865580]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_j1sxj")
+layout_mode = 0
+offset_left = 86.0
+offset_top = 30.0
+offset_right = 182.0
+offset_bottom = 53.0
+theme_override_fonts/font = ExtResource("7_3shhm")
+theme_override_font_sizes/font_size = 15
+
+[node name="CabPotencia" type="Label" parent="Detalle" unique_id=1932789292]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_xc1pf")
+layout_mode = 0
+offset_left = 10.0
+offset_top = 58.0
+offset_right = 86.0
+offset_bottom = 81.0
+theme_override_fonts/font = ExtResource("7_3shhm")
+theme_override_font_sizes/font_size = 15
+text = "Potencia"
+
+[node name="Potencia" type="Label" parent="Detalle" unique_id=1319692560]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_qauu6")
+layout_mode = 0
+offset_left = 10.0
+offset_top = 76.0
+offset_right = 86.0
+offset_bottom = 99.0
+theme_override_fonts/font = ExtResource("7_3shhm")
+theme_override_font_sizes/font_size = 15
+text = "-"
+
+[node name="CabPrecision" type="Label" parent="Detalle" unique_id=1991499006]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_xc1pf")
+layout_mode = 0
+offset_left = 90.0
+offset_top = 58.0
+offset_right = 166.0
+offset_bottom = 81.0
+theme_override_fonts/font = ExtResource("7_3shhm")
+theme_override_font_sizes/font_size = 15
+text = "Precisión"
+
+[node name="Precision" type="Label" parent="Detalle" unique_id=443526341]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_qauu6")
+layout_mode = 0
+offset_left = 90.0
+offset_top = 76.0
+offset_right = 166.0
+offset_bottom = 99.0
+theme_override_fonts/font = ExtResource("7_3shhm")
+theme_override_font_sizes/font_size = 15
+text = "-"
+
+[node name="CabPPMov" type="Label" parent="Detalle" unique_id=367969689]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_xc1pf")
+layout_mode = 0
+offset_left = 170.0
+offset_top = 58.0
+offset_right = 246.0
+offset_bottom = 81.0
+theme_override_fonts/font = ExtResource("7_3shhm")
+theme_override_font_sizes/font_size = 15
+text = "PP"
+
+[node name="PPMov" type="Label" parent="Detalle" unique_id=881621717]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_qauu6")
+layout_mode = 0
+offset_left = 170.0
+offset_top = 76.0
+offset_right = 246.0
+offset_bottom = 99.0
+theme_override_fonts/font = ExtResource("7_3shhm")
+theme_override_font_sizes/font_size = 15
+text = "-"
+
+[node name="DescripcionMov" type="Label" parent="Detalle" unique_id=2131607659]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_qauu6")
+layout_mode = 0
+offset_left = 10.0
+offset_top = 104.0
+offset_right = 246.0
+offset_bottom = 268.0
+theme_override_fonts/font = ExtResource("7_3shhm")
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+clip_text = true

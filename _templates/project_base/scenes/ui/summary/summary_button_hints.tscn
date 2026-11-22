@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/summary/summary_button_hints.gd" id="1_1auan"]
+
+[node name="SummaryButtonHints" type="Control" unique_id=2028037664]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 620.0
+offset_bottom = 30.0
+mouse_filter = 2
+script = ExtResource("1_1auan")

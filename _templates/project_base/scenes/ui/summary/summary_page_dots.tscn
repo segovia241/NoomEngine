@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/summary/summary_page_dots.gd" id="1_wtmwg"]
+
+[node name="SummaryPageDots" type="Control" unique_id=1093619823]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 104.0
+offset_bottom = 8.0
+mouse_filter = 2
+script = ExtResource("1_wtmwg")

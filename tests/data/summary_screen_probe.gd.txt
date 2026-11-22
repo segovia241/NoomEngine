@@ -1,0 +1,172 @@
+extends Node
+## Sonda de test_summary_screen (dentro de un proyecto nuevo): la ficha del Pokémon (SummaryScreen).
+
+var failures := 0
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func _press(action: String, on: bool) -> void:
+	var e := InputEventAction.new()
+	e.action = action
+	e.pressed = on
+	Input.parse_input_event(e)
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func _tap(action: String) -> void:
+	_press(action, true)
+	await _frames(2)
+	_press(action, false)
+	await _frames(2)
+
+
+func _pokemon() -> PartyPokemon:
+	var p := PartyPokemon.create("serperior", 50)
+	p.nature = "Timid"
+	p.ability = "contrary"
+	p.moves = PackedStringArray(["leafstorm", "glare", "leechseed", "dragonpulse"])
+	p.reset_pp()
+	p.gender = "M"
+	p.markings = 0b000101
+	p.ribbons = PackedInt32Array([0, 2, 6])
+	p.dynamax_level = 5
+	p.ivs = {"hp": 31, "atk": 0, "def": 30, "spa": 31, "spd": 25, "spe": 31}
+	p.evs = {"hp": 4, "atk": 0, "def": 0, "spa": 252, "spd": 0, "spe": 252}
+	return p
+
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	await _frames(2)
+	PlayerData.new_game()
+	PlayerData.current.player_name = "Nico"
+	RpgMapTravel.last_place_name = "Ruta 19"
+	var p := _pokemon()
+	PlayerData.current.add_to_party(p)
+	PlayerData.current.add_to_party(PartyPokemon.create("charizard", 36))
+	check(p.ot_name == "Nico" and p.ot_id == PlayerData.current.trainer_id and p.met_location == "Ruta 19" and p.met_level == 50 and not p.met_date.is_empty(), "al recibirlo: entrenador original, sitio, nivel y fecha")
+	var copia := PartyPokemon.from_dict(p.to_dict())
+	check(copia.markings == p.markings and copia.ribbons == p.ribbons and copia.ot_name == "Nico" and copia.dynamax_level == 5, "los datos nuevos se guardan y se cargan (to_dict / from_dict)")
+
+	var llamadas: Array = []
+	var opciones := {"con_fundidos": false,
+		"acciones": {&"info_grito": func(_pg: SummaryPage, id: StringName, _d: Variant) -> bool:
+			llamadas.append(id)
+			return true},
+		"proveedor_datos": func(_p: PartyPokemon, clave: StringName) -> Variant:
+			return "Característica propia" if clave == &"caracteristica" else null}
+	p.shiny = true
+	var ficha := SummaryScreen.open_overlay(self, PlayerData.current.party, 0, opciones)
+	var cerrada := [false]
+	ficha.closed.connect(func() -> void: cerrada[0] = true)
+	await _frames(4)
+	check(ficha.paginas_vivas.size() == 4, "cuatro páginas")
+	check(ficha.get_node("%Pestanas").textos == PackedStringArray(["INFORMACIÓN", "ESTADÍSTICAS", "MOVIMIENTOS", "ORIGEN"]), "el lateral con sus nombres")
+
+	# 1. Información.
+	var info := ficha.pagina_actual()
+	check(info is SummaryPageInfo and info.visible, "empieza en Información")
+	check(info.get_node("%Especie").valor == "Serperior" and info.get_node("%Especie").nombre == "Nº 497", "especie y número")
+	check(info.get_node("%TiposCaja").get_child_count() == 1 and info.get_node("%TiposCaja").get_child(0).tipo == "grass", "su tipo (Planta) con la etiqueta de B2W2")
+	check(info.get_node("%Habilidad").valor == "Contrary" and info.get_node("%Naturaleza").valor == "Miedosa", "habilidad y naturaleza")
+	check(info.get_node("%Caracteristica").valor == "Característica propia", "el proveedor de datos cambia la característica")
+	check(info.get_node("%TeraTipo").tipo == "grass" and info.get_node("%Dinamax").valor == "5 / 10" and info.get_node("%BarraDinamax").llenos == 5 and info.get_node("%Gigamax").valor == "No", "teratipo, nivel Dinamax y factor Gigamax")
+	check(info.get_node("%Cabecera")._variocolor.visible, "variocolor: la estrella roja de B2W2 en la cabecera")
+	check(info.get_node("%Marcas").marcas == 0b000101 and info.get_node("%Marcas").escala == 1.0, "las marcas del Pokémon, pequeñas como en B2W2")
+	await _tap("nova_right")
+	check(ficha.pagina == 0, "izquierda / derecha no cambian de página (solo L / R)")
+	await _tap("nova_a")
+	check(ficha.interactuando and info.get_node("%Marcas").editando, "A entra en la página: editar las marcas")
+	await _tap("nova_right")
+	await _tap("nova_a")
+	check(p.markings == 0b000111, "derecha y A encienden el triángulo (%s)" % String.num_int64(p.markings, 2))
+	await _tap("nova_r")
+	check(ficha.pagina == 0, "dentro de la página, R no cambia de página")
+	await _tap("nova_b")
+	check(not ficha.interactuando and not info.get_node("%Marcas").editando and not cerrada[0], "B vuelve a la vista general sin cerrar la ficha")
+	await _tap("nova_select")
+	check(llamadas == [&"info_grito"], "Select llama al callback de la acción (info_grito)")
+
+	# 2. Estadísticas.
+	await _tap("nova_r")
+	var st := ficha.pagina_actual()
+	check(st is SummaryPageStats and ficha.pagina == 1, "R pasa a Estadísticas")
+	var stats := p.stats()
+	check(st.get_node("%Fila_spe").valor == str(stats["spe"]) and st.get_node("%Fila_atk").valor == str(stats["atk"]), "la lista de estadísticas")
+	check(st.get_node("%Hexagono").sube == 5 and st.get_node("%Hexagono").baja == 1, "Miedosa: Velocidad sube (rojo) y Ataque baja (azul) en el hexágono")
+	await _tap("nova_select")
+	check(st.vista == SummaryPageStats.Vista.IVS and st.get_node("%Fila_hp").valor == "31 Inmejorable" and st.get_node("%Fila_atk").valor == "0 Fatal" and st.get_node("%Vista").text == "IVs", "Select: IVs con la valoración del Juez")
+	await _tap("nova_select")
+	check(st.vista == SummaryPageStats.Vista.EVS and st.get_node("%Fila_spa").valor == "252", "Select: EVs")
+	await _tap("nova_select")
+	check(st.vista == SummaryPageStats.Vista.STATS, "Select: vuelta a las estadísticas")
+	await _tap("nova_a")
+	check(not ficha.interactuando, "en Estadísticas A no entra (no hay nada que elegir)")
+
+	# 3. Movimientos.
+	await _tap("nova_r")
+	var mv := ficha.pagina_actual()
+	check(mv is SummaryPageMoves, "R pasa a Movimientos")
+	check(mv.get_node("%NombreMov").text == "Leaf Storm" and mv.get_node("%Potencia").text == "130" and mv.get_node("%TextoCategoria").text == "ESPECIAL", "el primero: Leaf Storm, 130, especial")
+	check("leaves" in mv.get_node("%DescripcionMov").text, "con su descripción de B2W2")
+	check(not mv.get_node("%Mov0").seleccionada, "en la vista general no hay cursor en los movimientos")
+	check(mv.get_node_or_null("%Icono") is TextureRect and mv.get_node_or_null("%Arte") == null, "el icono del Pokémon en vez del sprite")
+	await _tap("nova_down")
+	check(ficha.indice == 1 and mv.get_node("%Cabecera")._nombre.text == "Charizard", "abajo en la vista general cambia de Pokémon, no de movimiento")
+	await _tap("nova_up")
+	check(ficha.indice == 0, "arriba vuelve al primero")
+	await _tap("nova_a")
+	check(ficha.interactuando and mv.get_node("%Mov0").seleccionada, "A entra en los movimientos")
+	await _tap("nova_down")
+	check(mv.get_node("%NombreMov").text == "Glare" and mv.get_node("%Mov1").seleccionada, "dentro, abajo elige Glare")
+	await _tap("nova_x")
+	await _tap("nova_down")
+	await _tap("nova_x")
+	check(p.moves[1] == "leechseed" and p.moves[2] == "glare", "X, abajo, X: cambia Glare y Leech Seed")
+	await _tap("nova_b")
+	check(not ficha.interactuando and not mv.get_node("%Mov2").seleccionada, "B vuelve a la vista general")
+
+	# 4. Origen.
+	await _tap("nova_r")
+	var og := ficha.pagina_actual()
+	check(og is SummaryPageOrigin, "R pasa a Origen")
+	check(og.get_node("%EntNombre").valor == "Nico" and og.get_node("%Lugar").valor == "Ruta 19" and og.get_node("%NivelEncuentro").valor == "50", "entrenador original y encuentro")
+	check(not og.get_node("%Huevo").visible, "sin Huevo, sin su apartado")
+	await _tap("nova_a")
+	await _tap("nova_down")
+	check(ficha.interactuando and og.apartado == 1, "A entra y abajo elige el apartado del encuentro")
+	await _tap("nova_b")
+	await _tap("nova_r")
+	check(ficha.pagina == 0, "R en la última vuelve a la primera")
+	await _tap("nova_b")
+	await _frames(2)
+	check(cerrada[0], "B en la vista general cierra la ficha")
+
+	# Desde DATOS de la lista del equipo.
+	var lista := PartyScreen.open_overlay(self)
+	await _frames(40)
+	lista.cursor = 1
+	lista._abrir_ficha()
+	await _frames(4)
+	check(lista.ficha != null and lista.ficha.indice == 1 and not lista.is_physics_processing(), "DATOS abre la ficha del Pokémon elegido sobre la lista")
+	# Mientras entra (su fundido) no se cierra; después, sí.
+	await _frames(30)
+	lista.ficha.con_fundidos = false
+	lista.ficha.cerrar()
+	await _frames(4)
+	check(lista.ficha == null and lista.is_physics_processing(), "al cerrarla, vuelve a la lista")
+	_fin()
+
+
+func _fin() -> void:
+	print("PROBE OK" if failures == 0 else "PROBE FALLA (%d)" % failures)
+	get_tree().quit(1 if failures > 0 else 0)

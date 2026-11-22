@@ -11,7 +11,7 @@ hijos** (redondeada); al cambiar un detalle, recalcula hacia arriba hasta la ra�
 Fuentes al crearlo (21/11/2026): `docs/MVP.md`, `docs/PENDIENTES.md`, `docs/EDITOR_MAPAS_DISENO.md` y
 los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 
-**Nova en total: 73 %**
+**Nova en total: 74 %**
 
 ---
 
@@ -125,21 +125,30 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Fundido y mensaje — 0 %
 - **Sprites de entrenador** (rival y jugador) — 90 % (la entrada al vencerle es aproximada)
 
-## 3. Pantallas y datos de la partida — 61 %
+## 3. Pantallas y datos de la partida — 68 %
 - **Título, menú de inicio, Opciones** — 100 % (`docs/START_MENU.md`)
 - **Guardar y continuar** — 100 %
 - **Menú del mapa** — 70 % (faltan POKéMON y la ficha de entrenador)
 - **Mochila** — 100 % (`docs/BAG.md`)
 - **PC (cajas)** — 100 % (`docs/STORAGE.md`)
 - **Pokédex** — 100 % (`docs/POKEDEX.md`)
-- **Lista del equipo en el mapa** — 83 % (`docs/EQUIPO.md`)
+- **Lista del equipo en el mapa** — 100 % (`docs/EQUIPO.md`)
   - Placas con sus estados (normal, seleccionado con brillo, marcado, debilitado, vacía) — 100 %
   - Cursor y menú (DATOS, CAMBIAR, OBJETO, SALIR, entradas propias) — 100 %
   - Cambiar de posición con el deslizamiento — 100 %
   - Dar y quitar objetos — 100 %
   - Modo elegir con filtro — 100 %
-  - Abrir la ficha (DATOS) — 0 %
-- **Ficha de un Pokémon** — 0 %
+  - Abrir la ficha (DATOS) — 100 %
+- **Ficha de un Pokémon** (Summary; `docs/FICHA_POKEMON.md`) — 89 %
+  - Gráficos de la ficha de B2W2 (tipos, categorías, Balls, marcas, estrella del variocolor, fondo) y textos — 100 %
+  - Componentes, cada uno su escena, personalizables — 100 %
+  - Vista general y dentro de la página (A / B), páginas con L / R — 100 %
+  - Página Información (teratipo, Dinamax, Gigamax, marcas editables, detalles, vista, grito) — 100 %
+  - Página Estadísticas (hexágono, naturaleza, experiencia, Select: estadísticas / IVs / EVs) — 100 %
+  - Página Movimientos (icono, detalle y descripción, reordenar) — 100 %
+  - Página Origen (entrenador original, encuentro, Huevo) — 100 %
+  - Callbacks (acciones, proveedor de datos, perfil de juego, páginas propias) — 100 %
+  - Aspecto revisado por el usuario — 0 %
 - **Ficha de entrenador y medallas** — 0 %
 - **Escribir un nombre** — 90 % (`docs/NAME_INPUT.md`; falta el mote al capturar)
 - **Nueva partida** — 75 % (`docs/NEW_GAME_INTRO.md`)

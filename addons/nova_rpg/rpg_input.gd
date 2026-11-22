@@ -3,7 +3,9 @@ extends RefCounted
 ## Botones del GBA como máscaras (include/gba/io_reg.h: A_BUTTON, B_BUTTON...), leídos de las
 ## acciones de entrada del proyecto. NovaProjectManager crea estas acciones en cada proyecto:
 ##   nova_a (Z / Espacio / mando A), nova_b (X / Escape / mando B), nova_start (Enter / C),
-##   nova_select (Shift / mando Back), nova_up/down/left/right (flechas, WASD, cruceta).
+##   nova_select (Shift / mando Back), nova_up/down/left/right (flechas, WASD, cruceta),
+##   nova_l / nova_r (Q / E, gatillos del mando) y nova_x / nova_y (F / G, mando X / Y: los botones X
+##   e Y de la DS, que usan pantallas como la ficha del Pokémon).
 
 const A := 1
 const B := 2
@@ -15,11 +17,15 @@ const UP := 64
 const DOWN := 128
 const R := 256
 const L := 512
+## X e Y de la DS (no están en el GBA).
+const X := 1024
+const Y := 2048
 const DPAD := UP | DOWN | LEFT | RIGHT
 
 const ACTIONS := {
 	&"nova_a": A, &"nova_b": B, &"nova_select": SELECT, &"nova_start": START,
 	&"nova_right": RIGHT, &"nova_left": LEFT, &"nova_up": UP, &"nova_down": DOWN,
+	&"nova_l": L, &"nova_r": R, &"nova_x": X, &"nova_y": Y,
 }
 
 
@@ -58,11 +64,17 @@ const DEFAULT_KEYS := {
 	&"nova_down": [KEY_DOWN, KEY_S],
 	&"nova_left": [KEY_LEFT, KEY_A],
 	&"nova_right": [KEY_RIGHT, KEY_D],
+	&"nova_l": [KEY_Q, KEY_PAGEUP],
+	&"nova_r": [KEY_E, KEY_PAGEDOWN],
+	&"nova_x": [KEY_F],
+	&"nova_y": [KEY_G],
 }
 const DEFAULT_JOY_BUTTONS := {
 	&"nova_a": [JOY_BUTTON_A], &"nova_b": [JOY_BUTTON_B], &"nova_start": [JOY_BUTTON_START],
 	&"nova_select": [JOY_BUTTON_BACK], &"nova_up": [JOY_BUTTON_DPAD_UP], &"nova_down": [JOY_BUTTON_DPAD_DOWN],
 	&"nova_left": [JOY_BUTTON_DPAD_LEFT], &"nova_right": [JOY_BUTTON_DPAD_RIGHT],
+	&"nova_l": [JOY_BUTTON_LEFT_SHOULDER], &"nova_r": [JOY_BUTTON_RIGHT_SHOULDER],
+	&"nova_x": [JOY_BUTTON_X], &"nova_y": [JOY_BUTTON_Y],
 }
 
 

@@ -117,7 +117,8 @@ Señales: `closed`, `pokemon_elegido(indice)`, `datos_pedidos(indice)`, `cambiad
 combate (`graphics/ui/battle/hud`); iconos de los Pokémon: `graphics/pokemon/icons` (`StorageSlot.icon_frames`).
 
 ## Qué falta
-- **DATOS** solo emite `datos_pedidos`: la ficha del Pokémon (ov207 `p_status.c`) aún no existe.
+- **DATOS** abre la ficha del Pokémon (`SummaryScreen`, `docs/FICHA_POKEMON.md`) y emite `datos_pedidos`
+  (`abrir_ficha = false` para abrir una propia).
 - Los modos de combate (`b_plist`), enseñar MT, los movimientos de campo (VUELO, SURF…) como entradas
   del menú, las cartas y la pantalla de arriba de la DS.
 

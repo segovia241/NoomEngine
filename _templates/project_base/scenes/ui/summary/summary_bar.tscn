@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/summary/summary_bar.gd" id="1_4v7ww"]
+
+[node name="SummaryBar" type="Control" unique_id=1713186539]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 80.0
+offset_bottom = 8.0
+mouse_filter = 2
+script = ExtResource("1_4v7ww")

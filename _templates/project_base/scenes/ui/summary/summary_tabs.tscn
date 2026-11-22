@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/summary/summary_tabs.gd" id="1_dwign"]
+
+[node name="SummaryTabs" type="Control" unique_id=65781729]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 266.0
+offset_bottom = 18.0
+mouse_filter = 2
+script = ExtResource("1_dwign")
+textos = PackedStringArray("STATS", "IVs", "EVs")
+apagadas = PackedInt32Array()

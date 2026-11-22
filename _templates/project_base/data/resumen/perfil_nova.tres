@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="SummaryProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/summary/summary_profile.gd" id="1_gr260"]
+
+[resource]
+script = ExtResource("1_gr260")

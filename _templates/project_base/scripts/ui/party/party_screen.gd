@@ -101,6 +101,13 @@ const ESCENA := "res://scenes/ui/party/party_screen.tscn"
 @export var texto_dado := "{nombre} lleva ahora {objeto}."
 @export var texto_no_puede := "No puedes elegir ese Pokémon."
 @export var menu_datos := "DATOS"
+## DATOS abre la ficha del Pokémon (SummaryScreen, scenes/ui/summary/summary_screen.tscn) encima de la
+## lista; con false solo emite `datos_pedidos` (para abrir una propia).
+@export var abrir_ficha := true
+## Opciones de la ficha (las de SummaryScreen.open_overlay: «acciones», «proveedor_datos», «perfil»).
+var opciones_ficha: Dictionary = {}
+## La ficha abierta desde DATOS (null si no hay).
+var ficha: SummaryScreen
 @export var menu_cambiar := "CAMBIAR"
 @export var menu_objeto := "OBJETO"
 @export var menu_salir := "SALIR"
@@ -476,6 +483,8 @@ func _on_menu_elegido(id: StringName) -> void:
 		&"datos":
 			_ir_a(Estado.ELEGIR)
 			datos_pedidos.emit(cursor)
+			if abrir_ficha:
+				_abrir_ficha()
 		&"cambiar":
 			marcado = cursor
 			_ir_a(Estado.ELEGIR_CAMBIO)
@@ -494,6 +503,27 @@ func _on_menu_elegido(id: StringName) -> void:
 					if accion.is_valid():
 						accion.call(cursor)
 					return
+
+
+## Abre la ficha del Pokémon del cursor sobre la lista (con los de la lista, para pasar de uno a otro);
+## al cerrarla vuelve a la lista en el último que se vio.
+func _abrir_ficha() -> void:
+	var todos: Array = []
+	var i := 0
+	while pokemon(i) != null:
+		todos.append(pokemon(i))
+		i += 1
+	if todos.is_empty():
+		return
+	set_physics_process(false)
+	ficha = SummaryScreen.open_overlay(self, todos, cursor, opciones_ficha)
+	ficha.closed.connect(func() -> void:
+		cursor = ficha.indice if ficha != null else cursor
+		ficha = null
+		# Lo que se mantiene al cerrar la ficha (la B) no cuenta como pulsado de nuevo en la lista.
+		_previas = RpgInput.read_held()
+		set_physics_process(true)
+		_pintar())
 
 
 func _on_menu_cancelado() -> void:
