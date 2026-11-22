@@ -21,7 +21,8 @@ const RECORTAR := 33071
 
 ## Resolución a la que se dibuja el 3D.
 enum Resolucion {
-	VENTANA, ## La de la ventana, con antialiasing de bordes (como la DS, pero nítido).
+	VENTANA, ## La de la ventana, con antialiasing de bordes (como la DS, pero nítido). Dentro de la
+			## pestaña Jugar de Nova, la del juego (la ventana real está escondida y mide 64×64).
 	JUEGO, ## La interna del juego (640×360), ampliada sin filtrar.
 	DS, ## La mitad (320×180), ampliada sin filtrar: el pixelado de las 192 líneas de la DS.
 }
@@ -340,7 +341,12 @@ func _hoja_por_aspecto() -> Texture2D:
 ## DS: a 320×180 en un SubViewport ampliado ×2; JUEGO: como está el proyecto.
 func _aplicar_resolucion() -> void:
 	var raiz := get_tree().root
-	match resolucion:
+	var modo := resolucion
+	# Dentro de Nova (pestaña Jugar, autoload NovaEmbed activo) la ventana real está escondida a 64×64
+	# y Nova recibe el viewport a la resolución del juego: se queda a esa resolución.
+	if modo == Resolucion.VENTANA and en_nova():
+		modo = Resolucion.JUEGO
+	match modo:
 		Resolucion.VENTANA:
 			_escala_antes = raiz.content_scale_mode
 			_msaa_antes = raiz.msaa_3d
@@ -348,6 +354,12 @@ func _aplicar_resolucion() -> void:
 			raiz.msaa_3d = Viewport.MSAA_4X
 		Resolucion.DS:
 			_a_resolucion_ds()
+
+
+## ¿Se está jugando dentro de la pestaña Jugar de Nova? (docs/JUGAR_EN_NOVA.md)
+func en_nova() -> bool:
+	var embed := get_tree().root.get_node_or_null("NovaEmbed")
+	return embed != null and bool(embed.get("active"))
 
 
 ## Mueve el mundo 3D a un SubViewport de la mitad de tamaño, ampliado ×2 sin filtrar.

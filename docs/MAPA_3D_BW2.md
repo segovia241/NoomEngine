@@ -110,7 +110,9 @@ campo vertical, así que se ve lo mismo de arriba abajo y algo más a los lados.
 ### Resolución (`Mapa3DBW2.resolucion`)
 - **VENTANA** (por defecto): el 3D a la resolución real de la ventana (la interfaz 2D sigue escalada
   como siempre) con antialiasing 4× en los bordes; las texturas siguen sin filtrar. Es como verlo en
-  la DS pero nítido. Al salir del mapa se deja el escalado como estaba.
+  la DS pero nítido. Al salir del mapa se deja el escalado como estaba. **Dentro de la pestaña Jugar
+  de Nova** se queda en JUEGO: allí la ventana real está escondida y mide 64×64 (Nova recibe el
+  viewport a la resolución del juego y lo escala por enteros), y con ella el zoom salía casi ×3.
 - **JUEGO**: a la resolución interna del proyecto (640×360), ampliada sin filtrar.
 - **DS**: a 320×180 ampliado ×2: el pixelado de las 192 líneas de la DS.
 - Fondo: el color `clear` del tramo de día de las luces del área (`res/lighting/field/<lights>.json`).

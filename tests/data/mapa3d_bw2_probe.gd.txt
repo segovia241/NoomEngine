@@ -120,6 +120,25 @@ func _ready() -> void:
 	check(Mapa3DBW2.escala_cercana(1.8) == 2 and Mapa3DBW2.escala_cercana(3.65) == 4 and Mapa3DBW2.escala_cercana(5.3) == 5 and Mapa3DBW2.escala_cercana(0.6) == 1, "escala más cercana: 1,8 -> 2; 3,65 -> 4; 5,3 -> 5")
 	var pie_px := 360.0 / (2.0 * (pie - mapa.camara.global_position).dot(-mapa.camara.global_basis.z) * tan(deg_to_rad(mapa.camara.fov) / 2.0))
 	check(absf(28.0 * pie_px - 64.0) < 0.05, "28 unidades (el jugador de B2W2) miden 64 px en el pie: proporción de B2W2")
+	# Dentro de la pestaña Jugar de Nova (NovaEmbed activo) el mapa no cambia a la resolución de la
+	# ventana real, que allí está escondida a 64×64 (con ella el zoom salía casi ×3).
+	check(not mapa.en_nova(), "fuera de Nova: en_nova() es false")
+	var embed := get_tree().root.get_node_or_null("NovaEmbed")
+	var falso := embed == null
+	if falso:
+		# Sin el autoload en este proyecto: uno falso con el mismo nombre y su `active`.
+		var gs := GDScript.new()
+		gs.source_code = "extends Node\nvar active := false\n"
+		gs.reload()
+		embed = Node.new()
+		embed.set_script(gs)
+		embed.name = "NovaEmbed"
+		get_tree().root.add_child(embed)
+	embed.set("active", true)
+	check(mapa.en_nova(), "con NovaEmbed activo: en_nova() es true")
+	embed.set("active", false)
+	if falso:
+		embed.queue_free()
 	# DEBUG > Mapas 3D.
 	var lista: PackedStringArray = load("res://scripts/ui/debug/debug_menu.gd").maps3d_list()
 	check("aspertia_city" in lista, "DEBUG > Mapas 3D lista Ciudad Hiún")

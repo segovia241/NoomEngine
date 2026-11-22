@@ -565,7 +565,7 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 
 > casi perfecto, ahora mismo el personaje esta demasiado escalado , fuera de eso parece todo bien, igualmente revisalo
 
-## 130 · 2026-11-21 22:32 · pendiente
+## 130 · 2026-11-21 22:32 · resuelto
 
 > hay momentos en los que algunos elementos planos se ven realmente planos, por ejemplo los arboles u los adornos en el edifcio gimnasio
 
@@ -588,3 +588,7 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 135 · 2026-11-21 22:58 · resuelto
 
 > okye, antes de continuar hice 2 pruebas, una dentro de nova y se veía como mencioné, y luego otra con la ventana aparte y se veia casi bien
+
+## 136 · 2026-11-21 23:05 · resuelto
+
+> omitimos los elementos planos, vamos a dejalros como funcionan actualmente, ahora corregir el zoom dentro de la visualización nova está con el zoom aumentado al parecer, pero viendolo en la ventana aparte si se ve perfecto
