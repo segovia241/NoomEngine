@@ -44,3 +44,6 @@ desktop.ini
 
 # --- Recursos extraídos de pokebw2 (tools/extract/extract_bw2.py; se regeneran) ---------------------
 /extraido/
+
+# Worktrees de agentes de Claude Code
+.claude/worktrees/
