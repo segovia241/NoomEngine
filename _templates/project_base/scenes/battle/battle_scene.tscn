@@ -1,48 +1,72 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://xaxbr2kn6ai7"]
 
-[ext_resource type="Script" path="res://scripts/battle/battle_scene.gd" id="1_script"]
-[ext_resource type="Script" path="res://addons/nova_battle/stage/battle_stage_view.gd" id="2_view"]
+[ext_resource type="Script" uid="uid://ro6e7l61b7ol" path="res://scripts/battle/battle_scene.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://oymv4o3hue4w" path="res://addons/nova_battle/stage/battle_stage_view.gd" id="2_view"]
 [ext_resource type="Resource" path="res://data/battle_stages/field.tres" id="3_stage"]
-[ext_resource type="PackedScene" path="res://scenes/battle/battle_hud_player.tscn" id="4_hud_player"]
 [ext_resource type="PackedScene" path="res://scenes/battle/battle_hud_foe.tscn" id="4_hud_foe"]
+[ext_resource type="PackedScene" path="res://scenes/battle/battle_hud_player.tscn" id="4_hud_player"]
 [ext_resource type="PackedScene" path="res://scenes/battle/battle_action_button.tscn" id="5_action"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/icon_mega.png" id="6_mega"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/icon_primal_groudon.png" id="7_groudon"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/icon_primal_kyogre.png" id="8_kyogre"]
 [ext_resource type="PackedScene" path="res://scenes/battle/battle_command_button.tscn" id="9_cmd"]
 [ext_resource type="Texture2D" path="res://graphics/ui/battle/icons/fight.png" id="10_fight"]
 [ext_resource type="Texture2D" path="res://graphics/ui/battle/icons/bag.png" id="11_bag"]
 [ext_resource type="Texture2D" path="res://graphics/ui/battle/icons/pokemon.png" id="12_pkmn"]
 [ext_resource type="Texture2D" path="res://graphics/ui/battle/icons/run.png" id="13_run"]
 [ext_resource type="Texture2D" path="res://graphics/ui/battle/types_ico.png" id="14_types"]
-[ext_resource type="Texture2D" path="res://graphics/ui/battle/icon_mega.png" id="6_mega"]
-[ext_resource type="Texture2D" path="res://graphics/ui/battle/icon_primal_groudon.png" id="7_groudon"]
-[ext_resource type="Texture2D" path="res://graphics/ui/battle/icon_primal_kyogre.png" id="8_kyogre"]
+[ext_resource type="Texture2D" path="res://graphics/battlebacks/field_bg.png" id="26_yekx8"]
+[ext_resource type="Texture2D" path="res://graphics/battlebacks/field_base0.png" id="27_hxyyw"]
+[ext_resource type="Texture2D" path="res://graphics/battlebacks/field_base1.png" id="28_upfwi"]
+[ext_resource type="PackedScene" path="res://scenes/battle/battle_ability_popup.tscn" id="ability_popup"]
+[ext_resource type="PackedScene" path="res://scenes/battle/battle_level_up_window.tscn" id="level_up_window"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/exp_gauge.ogg" id="s_exp"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/exp_full.ogg" id="s_exp_full"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/faint.ogg" id="s_faint"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/flee.ogg" id="s_flee"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/heal.ogg" id="s_heal"]
 [ext_resource type="AudioStream" path="res://audio/sfx/battle/hit_normal.ogg" id="s_hit_normal"]
 [ext_resource type="AudioStream" path="res://audio/sfx/battle/hit_super.ogg" id="s_hit_super"]
 [ext_resource type="AudioStream" path="res://audio/sfx/battle/hit_weak.ogg" id="s_hit_weak"]
-[ext_resource type="AudioStream" path="res://audio/sfx/battle/faint.ogg" id="s_faint"]
-[ext_resource type="AudioStream" path="res://audio/sfx/battle/recall.ogg" id="s_recall"]
-[ext_resource type="AudioStream" path="res://audio/sfx/battle/throw.ogg" id="s_throw"]
-[ext_resource type="AudioStream" path="res://audio/sfx/battle/flee.ogg" id="s_flee"]
-[ext_resource type="AudioStream" path="res://audio/sfx/battle/stat_up.ogg" id="s_stat_up"]
-[ext_resource type="AudioStream" path="res://audio/sfx/battle/stat_down.ogg" id="s_stat_down"]
-[ext_resource type="AudioStream" path="res://audio/sfx/battle/heal.ogg" id="s_heal"]
 [ext_resource type="AudioStream" path="res://audio/me/level_up.ogg" id="s_level_up"]
-[ext_resource type="AudioStream" path="res://audio/sfx/battle/exp_gauge.ogg" id="s_exp"]
-[ext_resource type="AudioStream" path="res://audio/sfx/battle/exp_full.ogg" id="s_exp_full"]
-[ext_resource type="PackedScene" path="res://scenes/battle/battle_level_up_window.tscn" id="level_up_window"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/recall.ogg" id="s_recall"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/stat_down.ogg" id="s_stat_down"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/stat_up.ogg" id="s_stat_up"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/throw.ogg" id="s_throw"]
 
-[ext_resource type="PackedScene" path="res://scenes/battle/battle_ability_popup.tscn" id="ability_popup"]
+[sub_resource type="Shader" id="flash_shader"]
+code = "shader_type canvas_item;
+// Destello en blanco de la ventana de habilidad (PaletteFade hacia 0x7FFF en B2W2).
+uniform float flash : hint_range(0.0, 1.0) = 0.0;
+
+void fragment() {
+	vec4 c = texture(TEXTURE, UV) * COLOR;
+	COLOR = vec4(mix(c.rgb, vec3(1.0), flash), c.a);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3yujt"]
+resource_local_to_scene = true
+shader = SubResource("flash_shader")
+shader_parameter/flash = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xgwun"]
+resource_local_to_scene = true
+shader = SubResource("flash_shader")
+shader_parameter/flash = 0.0
+
 [sub_resource type="StyleBoxFlat" id="StyleMessage"]
 content_margin_left = 18.0
 content_margin_top = 10.0
 content_margin_right = 18.0
 content_margin_bottom = 8.0
 bg_color = Color(0.035, 0.07, 0.13, 0.97)
+skew = Vector2(0.18, 0)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.16, 0.55, 0.96, 1)
-skew = Vector2(0.18, 0)
 
 [sub_resource type="StyleBoxEmpty" id="StyleCommands"]
 
@@ -62,7 +86,7 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="BattleScene" type="Control"]
+[node name="BattleScene" type="Control" unique_id=1124990010]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -70,14 +94,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
-command_button_scene = ExtResource("9_cmd")
-command_icons = {
-"HUIR": ExtResource("13_run"),
-"LUCHAR": ExtResource("10_fight"),
-"MOCHILA": ExtResource("11_bag"),
-"POKéMON": ExtResource("12_pkmn")
-}
-type_icons = ExtResource("14_types")
+sound_level_up = ExtResource("s_level_up")
+sound_exp = ExtResource("s_exp")
+sound_exp_full = ExtResource("s_exp_full")
 icon_mega = ExtResource("6_mega")
 icon_primal_groudon = ExtResource("7_groudon")
 icon_primal_kyogre = ExtResource("8_kyogre")
@@ -86,44 +105,56 @@ sound_hit_super = ExtResource("s_hit_super")
 sound_hit_weak = ExtResource("s_hit_weak")
 sound_faint = ExtResource("s_faint")
 sound_recall = ExtResource("s_recall")
-sound_throw = ExtResource("s_throw")
 sound_flee = ExtResource("s_flee")
 sound_stat_up = ExtResource("s_stat_up")
 sound_stat_down = ExtResource("s_stat_down")
 sound_heal = ExtResource("s_heal")
-sound_level_up = ExtResource("s_level_up")
-sound_exp = ExtResource("s_exp")
-sound_exp_full = ExtResource("s_exp_full")
+encounter = 1
+sound_throw = ExtResource("s_throw")
+command_button_scene = ExtResource("9_cmd")
+command_icons = {
+"HUIR": ExtResource("13_run"),
+"LUCHAR": ExtResource("10_fight"),
+"MOCHILA": ExtResource("11_bag"),
+"POKéMON": ExtResource("12_pkmn")
+}
+type_icons = ExtResource("14_types")
 
-[node name="Stage" type="Node2D" parent="."]
+[node name="Stage" type="Node2D" parent="." unique_id=172904465]
 script = ExtResource("2_view")
 stage = ExtResource("3_stage")
 visible_height = 258.0
 
-[node name="World" type="Node2D" parent="Stage"]
+[node name="World" type="Node2D" parent="Stage" unique_id=319351634]
+position = Vector2(64, -30)
 
-[node name="Background" type="Sprite2D" parent="Stage/World"]
+[node name="Background" type="Sprite2D" parent="Stage/World" unique_id=360950066]
+texture = ExtResource("26_yekx8")
 centered = false
 
-[node name="PlayerSpot" type="Marker2D" parent="Stage/World"]
+[node name="PlayerSpot" type="Marker2D" parent="Stage/World" unique_id=408537536]
 position = Vector2(128, 304)
 gizmo_extents = 24.0
 
-[node name="PlayerBase" type="Sprite2D" parent="Stage/World/PlayerSpot"]
+[node name="PlayerBase" type="Sprite2D" parent="Stage/World/PlayerSpot" unique_id=1035734755]
 z_index = 3
 z_as_relative = false
+position = Vector2(-256, -64)
+texture = ExtResource("27_hxyyw")
 centered = false
 
-[node name="FoeSpot" type="Marker2D" parent="Stage/World"]
+[node name="FoeSpot" type="Marker2D" parent="Stage/World" unique_id=317754817]
 position = Vector2(384, 176)
 gizmo_extents = 24.0
 
-[node name="EnemyBase" type="Sprite2D" parent="Stage/World/FoeSpot"]
+[node name="EnemyBase" type="Sprite2D" parent="Stage/World/FoeSpot" unique_id=222310925]
 z_index = 3
 z_as_relative = false
+position = Vector2(-128, -64)
+texture = ExtResource("28_upfwi")
 centered = false
 
-[node name="Hud" type="Control" parent="."]
+[node name="Hud" type="Control" parent="." unique_id=844894998]
 z_index = 100
 layout_mode = 1
 anchors_preset = 15
@@ -133,7 +164,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="FoeHud" parent="Hud" instance=ExtResource("4_hud_foe")]
+[node name="FoeHud" parent="Hud" unique_id=920966728 instance=ExtResource("4_hud_foe")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -141,8 +172,9 @@ offset_top = 6.0
 offset_right = 136.0
 offset_bottom = 38.0
 scale = Vector2(2, 2)
+type_order = PackedStringArray("Normal", "Fighting", "Flying", "Poison", "Ground", "Rock", "Bug", "Ghost", "Steel", "???", "Fire", "Water", "Grass", "Electric", "Psychic", "Ice", "Dragon", "Dark", "Fairy")
 
-[node name="PlayerHud" parent="Hud" instance=ExtResource("4_hud_player")]
+[node name="PlayerHud" parent="Hud" unique_id=1115729911 instance=ExtResource("4_hud_player")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 376.0
@@ -150,17 +182,19 @@ offset_top = 182.0
 offset_right = 504.0
 offset_bottom = 219.0
 scale = Vector2(2, 2)
+type_order = PackedStringArray("Normal", "Fighting", "Flying", "Poison", "Ground", "Rock", "Bug", "Ghost", "Steel", "???", "Fire", "Water", "Grass", "Electric", "Psychic", "Ice", "Dragon", "Dark", "Fairy")
 
-[node name="PlayerAbility" parent="Hud" instance=ExtResource("ability_popup")]
+[node name="PlayerAbility" parent="Hud" unique_id=259092433 instance=ExtResource("ability_popup")]
 unique_name_in_owner = true
+material = SubResource("ShaderMaterial_3yujt")
 layout_mode = 0
 offset_top = 152.0
-offset_right = 144.0
 offset_bottom = 184.0
 scale = Vector2(2, 2)
 
-[node name="FoeAbility" parent="Hud" instance=ExtResource("ability_popup")]
+[node name="FoeAbility" parent="Hud" unique_id=779534155 instance=ExtResource("ability_popup")]
 unique_name_in_owner = true
+material = SubResource("ShaderMaterial_xgwun")
 layout_mode = 0
 offset_left = 368.0
 offset_top = 72.0
@@ -169,7 +203,7 @@ offset_bottom = 104.0
 scale = Vector2(2, 2)
 side = 1
 
-[node name="LevelUpWindow" parent="Hud" instance=ExtResource("level_up_window")]
+[node name="LevelUpWindow" parent="Hud" unique_id=648743736 instance=ExtResource("level_up_window")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 464.0
@@ -178,7 +212,7 @@ offset_right = 544.0
 offset_bottom = 156.0
 scale = Vector2(2, 2)
 
-[node name="BottomBar" type="ColorRect" parent="Hud"]
+[node name="BottomBar" type="ColorRect" parent="Hud" unique_id=952837372]
 unique_name_in_owner = true
 layout_mode = 0
 offset_top = 258.0
@@ -186,7 +220,7 @@ offset_right = 640.0
 offset_bottom = 360.0
 color = Color(0.02, 0.05, 0.1, 1)
 
-[node name="BottomLine" type="ColorRect" parent="Hud"]
+[node name="BottomLine" type="ColorRect" parent="Hud" unique_id=346979366]
 layout_mode = 0
 offset_top = 256.0
 offset_right = 640.0
@@ -194,7 +228,7 @@ offset_bottom = 258.0
 mouse_filter = 2
 color = Color(0.16, 0.55, 0.96, 1)
 
-[node name="MessageBox" type="PanelContainer" parent="Hud"]
+[node name="MessageBox" type="PanelContainer" parent="Hud" unique_id=1871435839]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -203,7 +237,7 @@ offset_right = 330.0
 offset_bottom = 352.0
 theme_override_styles/panel = SubResource("StyleMessage")
 
-[node name="MessageLabel" type="Label" parent="Hud/MessageBox"]
+[node name="MessageLabel" type="Label" parent="Hud/MessageBox" unique_id=1456687790]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 1
@@ -212,7 +246,7 @@ theme_override_font_sizes/font_size = 16
 text = "¿Qué debería hacer Pokémon?"
 autowrap_mode = 3
 
-[node name="CommandPanel" type="PanelContainer" parent="Hud"]
+[node name="CommandPanel" type="PanelContainer" parent="Hud" unique_id=1540370816]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 342.0
@@ -221,34 +255,35 @@ offset_right = 626.0
 offset_bottom = 354.0
 theme_override_styles/panel = SubResource("StyleCommands")
 
-[node name="CommandItems" type="GridContainer" parent="Hud/CommandPanel"]
+[node name="CommandItems" type="GridContainer" parent="Hud/CommandPanel" unique_id=1281590176]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 6
 theme_override_constants/v_separation = 6
 columns = 2
 
-[node name="Fight" parent="Hud/CommandPanel/CommandItems" instance=ExtResource("9_cmd")]
+[node name="Fight" parent="Hud/CommandPanel/CommandItems" unique_id=2049776027 instance=ExtResource("9_cmd")]
 layout_mode = 2
 
-[node name="Bag" parent="Hud/CommandPanel/CommandItems" instance=ExtResource("9_cmd")]
+[node name="Bag" parent="Hud/CommandPanel/CommandItems" unique_id=1067098231 instance=ExtResource("9_cmd")]
 layout_mode = 2
 
-[node name="Pokemon" parent="Hud/CommandPanel/CommandItems" instance=ExtResource("9_cmd")]
+[node name="Pokemon" parent="Hud/CommandPanel/CommandItems" unique_id=459598664 instance=ExtResource("9_cmd")]
 layout_mode = 2
 
-[node name="Run" parent="Hud/CommandPanel/CommandItems" instance=ExtResource("9_cmd")]
+[node name="Run" parent="Hud/CommandPanel/CommandItems" unique_id=439586098 instance=ExtResource("9_cmd")]
 layout_mode = 2
 
-[node name="ActionButton" parent="Hud" instance=ExtResource("5_action")]
+[node name="ActionButton" parent="Hud" unique_id=276023621 instance=ExtResource("5_action")]
 unique_name_in_owner = true
 visible = false
+layout_mode = 0
 offset_left = 8.0
 offset_top = 198.0
 offset_right = 158.0
 offset_bottom = 256.0
 
-[node name="PartyPanel" type="PanelContainer" parent="Hud"]
+[node name="PartyPanel" type="PanelContainer" parent="Hud" unique_id=131284788]
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
@@ -258,15 +293,15 @@ offset_right = 490.0
 offset_bottom = 170.0
 theme_override_styles/panel = SubResource("StyleMenu")
 
-[node name="PartyItems" type="VBoxContainer" parent="Hud/PartyPanel"]
+[node name="PartyItems" type="VBoxContainer" parent="Hud/PartyPanel" unique_id=1040270031]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 1
 
-[node name="Sfx" type="AudioStreamPlayer" parent="."]
+[node name="Sfx" type="AudioStreamPlayer" parent="." unique_id=491809969]
+unique_name_in_owner = true
 bus = &"SFX"
-unique_name_in_owner = true
 
-[node name="Cry" type="AudioStreamPlayer" parent="."]
-bus = &"Cries"
+[node name="Cry" type="AudioStreamPlayer" parent="." unique_id=1901273713]
 unique_name_in_owner = true
+bus = &"Cries"

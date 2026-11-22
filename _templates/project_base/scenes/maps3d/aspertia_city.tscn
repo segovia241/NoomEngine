@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="Script" path="res://scripts/maps3d/mapa3d_bw2.gd" id="1"]
 [ext_resource type="PackedScene" path="res://graphics/bw2_campo/maps/models/overworld_2_map01_21/model.glb" id="2"]
@@ -26,6 +26,7 @@
 [ext_resource type="Resource" path="res://data/characters/bw2/lass.tres" id="g_chica"]
 [ext_resource type="Resource" path="res://data/characters/bw2/hiker.tres" id="g_montanero"]
 [ext_resource type="Resource" path="res://data/characters/bw2/rival.tres" id="g_rival"]
+[ext_resource type="PackedScene" path="res://graphics/bw2_campo/props/naturaleza/hierba_alta/model.glb" id="27_nova"]
 
 [node name="AspertiaCity3D" type="Node3D"]
 script = ExtResource("1")
@@ -127,6 +128,54 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 768, 16, 11984)
 
 [node name="c12_gym_01_26" parent="Props" instance=ExtResource("21")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 624, 16, 11792)
+
+[node name="hierba_alta_00" parent="Props" instance=ExtResource("27_nova")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 888, 16.00366, 11576)
+
+[node name="hierba_alta_01" parent="Props" instance=ExtResource("27_nova")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 888, 16.00366, 11560)
+
+[node name="hierba_alta_02" parent="Props" instance=ExtResource("27_nova")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 888, 16.00366, 11544)
+
+[node name="hierba_alta_03" parent="Props" instance=ExtResource("27_nova")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 888, 16.00366, 11528)
+
+[node name="hierba_alta_04" parent="Props" instance=ExtResource("27_nova")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 888, 16.00366, 11512)
+
+[node name="hierba_alta_05" parent="Props" instance=ExtResource("27_nova")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 872, 16.00366, 11512)
+
+[node name="hierba_alta_06" parent="Props" instance=ExtResource("27_nova")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 872, 16.00366, 11528)
+
+[node name="hierba_alta_07" parent="Props" instance=ExtResource("27_nova")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 872, 16.00366, 11544)
+
+[node name="hierba_alta_08" parent="Props" instance=ExtResource("27_nova")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 872, 16.00366, 11560)
+
+[node name="hierba_alta_09" parent="Props" instance=ExtResource("27_nova")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 872, 16.00366, 11576)
+
+[node name="hierba_alta_10" parent="Props" instance=ExtResource("27_nova")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 712, 16.00366, 12168)
+
+[node name="hierba_alta_11" parent="Props" instance=ExtResource("27_nova")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 712, 16.00366, 12152)
+
+[node name="hierba_alta_12" parent="Props" instance=ExtResource("27_nova")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 712, 16.00366, 12136)
+
+[node name="hierba_alta_13" parent="Props" instance=ExtResource("27_nova")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 696, 16.00366, 12136)
+
+[node name="hierba_alta_14" parent="Props" instance=ExtResource("27_nova")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 696, 16.00366, 12152)
+
+[node name="hierba_alta_15" parent="Props" instance=ExtResource("27_nova")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 696, 16.00366, 12168)
 
 [node name="Personajes" type="Node3D" parent="."]
 

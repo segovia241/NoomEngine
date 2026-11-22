@@ -604,3 +604,7 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 139 · 2026-11-22 00:00 · pendiente
 
 > añadir sombra a los ow en el 3d, verificar los logs que arrojan porque hay varios errores al parecer que godot está capturando
+
+## 140 · 2026-11-22 02:10 · pendiente
+
+> una vez termines, commita y pushea, tras ello vamos a extraer todos los recursos para mapas de pokebw2 y acomodarlos bien en el proyecto, actualmente los glb están entre parenteisis diciendo el nombre del mapa en el que están, ahora deberan decir el nombre de la carpeta en la que se encuentran, para un mejor orden lo manejaremos así, después de eso revisa lo que hace pokebw2 cada vez que caminamos sobre ciertos pisos como por ejemplo la hierba alta hace efecto de sonido y animaciones tenemos que replicarlo y que pueda ser customizable por si se quieren añadir nuevas hierbas altas etc, de paso agregas el encuentro salvaje a esta hierba alta que tendremos , y de paso extraer el msgbox de pokebw2 y replicalo como funciona ya que el que tenemos no se ve bien, poder customizar los msgbox como funciona en pokebw2
