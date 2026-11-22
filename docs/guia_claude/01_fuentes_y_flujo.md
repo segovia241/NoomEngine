@@ -7,7 +7,7 @@
 | `pokebw2/` | Descompilación de Pokémon Black 2 / White 2 (C + `res/` en JSON, PNG, WAV y texto) | **Lógica** (`src/ovNNN/*.c`), **datos** (`res/field/encounters/*.json`, …), **música y sonidos** (`res/sound/`), gráficos de UI, modelos y animaciones 3D |
 | `pokeemerald/` | Descompilación de Emerald | Movimiento del jugador, comportamientos de tile (`MB_*`), hojas de personaje (bici, surf, **pesca**), efectos de campo («!») |
 | `LA BASE DE SKY/` | Pokémon Essentials | **Gritos** (`Audio/SE/Cries`), sonidos de combate, PBS (Pokédex, objetos, experiencia) |
-| `PokemonGodotPersonal-main/` | Proyecto Godot anterior del usuario | **Sprites animados** de combate (`assets/graphics/animatedPokemonSprites`) y hojas de mapa |
+| `PokemonGodotPersonal-main/` | Proyecto Godot anterior del usuario | Hojas de mapa de los Pokémon (los sprites de combate ya salen de B2W2: `tools/rpg/build_bw2_pokemon_sprites.py`) |
 | `pokemon-showdown/` | Simulador | Lógica de combate (ya portada en `addons/`), ids de especie (`basculinbluestriped`) |
 | `PokeDestiny/` | Proyecto de Essentials | El `Outside` de pokeemerald (hierba alta) |
 | PNG sueltos (`Outside.png`, `pokecenter.png`, `doors_b.png`) | Los dejó el usuario | Tilesets del pueblo, Centro y puertas |
@@ -56,7 +56,7 @@ docs/                             documentación funcional en español
    - `nds_sequence.render(snd, nombre, salida.ogg)` → efecto de sonido;
    - `png_rgba.read_png_rgba / write_png_rgba` → PNG sin dependencias (ahora también paleta de 1/2/4 bits);
    - `nitro_screen.render`, `nitro_bca.read_bca`, `build_b2w2_hud.read_jasc / read_png_indexed`;
-   - `import_animated_sprites.py --species a,b`, `import_overworld_sprites.py` para especies.
+   - `build_bw2_pokemon_sprites.py` (sprites de combate e iconos de B2W2), `import_overworld_sprites.py` (hojas de mapa).
 3. **Código del motor** en `addons/nova_rpg/<sistema>/` (`class_name`, comentarios con la función
    de pokebw2 que porta, `.gd.uid` incluido).
 4. **Integración en la plantilla**: propiedades exportadas en `RpgMap`, señales que escucha

@@ -131,7 +131,7 @@ func _check_sheets() -> void:
 
 
 func _check_in_project() -> void:
-	var base := OS.get_temp_dir().path_join("nova_bw2_overworld_%d" % Time.get_ticks_usec())
+	var base := NovaTemp.dir().path_join("nova_bw2_overworld_%d" % Time.get_ticks_usec())
 	DirAccess.make_dir_recursive_absolute(base)
 	var manager := NovaProjectManager.new()
 	check(manager.create_project(base, "Bw2Overworld") == OK, "proyecto creado")

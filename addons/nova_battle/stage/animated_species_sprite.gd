@@ -9,6 +9,8 @@ extends Sprite2D
 @export var speed := 1.0
 
 var info: Dictionary = {}
+## Vueltas completas de la animación desde el último restart().
+var loops := 0
 var _t := 0.0
 
 
@@ -22,6 +24,8 @@ func setup(tex: Texture2D, extra_offset: Vector2 = Vector2.ZERO) -> void:
 	hframes = info["hframes"]
 	vframes = info["vframes"]
 	frame = 0
+	_t = 0.0
+	loops = 0
 	scale = Vector2.ONE * float(info["scale"])
 	var used: Rect2i = info["used"]
 	var fs: Vector2i = info["size"]
@@ -54,11 +58,19 @@ func visible_center() -> Vector2:
 func _process(delta: float) -> void:
 	if not playing or info.is_empty() or int(info["frames"]) <= 1:
 		return
+	# Tiempo desde que empezó: SpeciesSprites.frame_at sabe el ritmo (B2W2 o uno cada frame_time).
 	_t += delta * speed
-	var ft := SpeciesSprites.frame_time
-	while _t >= ft:
-		_t -= ft
-		frame = (frame + 1) % int(info["frames"])
+	var f := SpeciesSprites.frame_at(info, _t)
+	if f != frame:
+		frame = f
+	loops = int(_t / maxf(0.001, SpeciesSprites.cycle_time(info)))
+
+
+## Vuelve al primer fotograma y empieza la animación desde el principio.
+func restart() -> void:
+	_t = 0.0
+	loops = 0
+	frame = 0
 
 
 ## Para la animación y deja el fotograma actual como imagen única (para recortarlo al debilitarse).

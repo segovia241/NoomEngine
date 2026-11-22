@@ -27,7 +27,7 @@ func row_for(rows: Array, dest_end: String) -> Dictionary:
 func _ready() -> void:
 	var ess := ESS if DirAccess.dir_exists_absolute(ESS) else ProjectSettings.globalize_path("res://").path_join("../LA BASE DE SKY")
 	var pgp := PGP
-	var base := OS.get_temp_dir().path_join("nova_assets_%d" % Time.get_ticks_usec())
+	var base := NovaTemp.dir().path_join("nova_assets_%d" % Time.get_ticks_usec())
 	DirAccess.make_dir_recursive_absolute(base)
 	var manager := NovaProjectManager.new()
 	check(manager.create_project(base, "Recursos") == OK, "proyecto creado")

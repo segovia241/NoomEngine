@@ -4,7 +4,7 @@
 Copia a _templates/project_base:
   graphics/battlebacks/   fondos (<n>_bg.png) y suelos (<n>_base0.png jugador, <n>_base1.png rival)
   audio/bgm/              battle_wild.ogg y battle_trainer.ogg
-  graphics/pokemon/       sprites de muestra (front/ y back/, por id de Showdown) para la vista previa
+  (los sprites de las especies ya no salen de aquí: tools/rpg/build_bw2_pokemon_sprites.py, de B2W2)
   data/battle/pokemon_metrics.json   desplazamientos de los sprites (PBS/pokemon_metrics.txt)
 y escribe un BattleBackdrop (data/battle_backdrops/<id>.tres) y un BattleStage
 (data/battle_stages/<id>.tres) por escenario.
@@ -21,9 +21,6 @@ BASE = os.path.join(ROOT, "_templates", "project_base")
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(ROOT), "LA BASE DE SKY")
 BB = os.path.join(SRC, "Graphics", "Battlebacks")
 
-SAMPLE_SPECIES = ["PIKACHU", "CHARIZARD", "GARCHOMP", "GENGAR", "LUCARIO", "GYARADOS",
-                  # Familia de Eevee, para probar las evoluciones con piedras.
-                  "EEVEE", "VAPOREON", "JOLTEON", "FLAREON", "ESPEON", "UMBREON", "LEAFEON", "GLACEON", "SYLVEON"]
 
 NAMES = {
     "field": "Campo", "grass": "Hierba", "sand": "Arena", "ice": "Hielo", "snow": "Nieve",
@@ -156,11 +153,6 @@ def main():
     bgm = os.path.join(BASE, "audio", "bgm")
     for src, dst in (("Battle wild.ogg", "battle_wild.ogg"), ("Battle trainer.ogg", "battle_trainer.ogg")):
         shutil.copy(os.path.join(SRC, "Audio", "BGM", src), os.path.join(bgm, dst))
-    for side, sub in (("Front", "front"), ("Back", "back")):
-        d = os.path.join(BASE, "graphics", "pokemon", sub)
-        os.makedirs(d, exist_ok=True)
-        for sp in SAMPLE_SPECIES:
-            shutil.copy(os.path.join(SRC, "Graphics", "Pokemon", side, sp + ".png"), os.path.join(d, sp.lower() + ".png"))
     write(os.path.join(BASE, "data", "battle", "pokemon_metrics.json"),
           json.dumps(metrics(), separators=(",", ":"), sort_keys=True))
     print(f"{len(stages)} escenarios, {len(used)} imágenes de escenario")

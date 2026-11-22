@@ -152,7 +152,7 @@ func check(cond: bool, label: String) -> void:
 
 
 func _ready() -> void:
-	var base: String = OS.get_temp_dir().path_join("nova_template_test_%d" % Time.get_ticks_usec())
+	var base: String = NovaTemp.dir().path_join("nova_template_test_%d" % Time.get_ticks_usec())
 	DirAccess.make_dir_recursive_absolute(base)
 
 	var manager := NovaProjectManager.new()

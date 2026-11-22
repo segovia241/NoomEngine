@@ -21,7 +21,7 @@ func check(cond: bool, label: String) -> void:
 
 
 func _ready() -> void:
-	_base = OS.get_temp_dir().path_join("nova_editor_mapas_modelo_proyecto_%d" % Time.get_ticks_usec())
+	_base = NovaTemp.dir().path_join("nova_editor_mapas_modelo_proyecto_%d" % Time.get_ticks_usec())
 	DirAccess.make_dir_recursive_absolute(_base)
 	var manager := NovaProjectManager.new()
 	var ok := manager.create_project(_base, "ProyectoMapas") == OK
@@ -391,7 +391,7 @@ func _probar_herramientas(proj: String) -> void:
 # --- Limpieza -------------------------------------------------------------------------------
 
 func _borrar_carpeta(ruta: String) -> void:
-	if not ruta.begins_with(OS.get_temp_dir()):
+	if not ruta.begins_with(NovaTemp.dir()):
 		push_error("Solo se borran carpetas temporales: " + ruta)
 		return
 	var d := DirAccess.open(ruta)

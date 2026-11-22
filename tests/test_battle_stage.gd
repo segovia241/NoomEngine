@@ -50,7 +50,18 @@ func _ready() -> void:
 	check(spr.texture != null and (spr.texture.resource_path.ends_with("back/pikachu.png") or spr.texture.resource_path.ends_with("animated/pikachu/back.png")), "sprite de espalda de Pikachu (%s)" % spr.texture.resource_path)
 	var f0: int = spr.frame
 	await wait(0.4)
-	check(spr is AnimatedSpeciesSprite and (spr as AnimatedSpeciesSprite).is_animated() and spr.hframes > 1 and spr.frame != f0, "animado: %d fotogramas de 160×160 (fotograma %d -> %d)" % [spr.hframes * spr.vframes, f0, spr.frame])
+	check(spr is AnimatedSpeciesSprite and (spr as AnimatedSpeciesSprite).is_animated() and spr.hframes > 1 and spr.frame != f0, "animado: %d fotogramas (fotograma %d -> %d)" % [spr.hframes * spr.vframes, f0, spr.frame])
+	var pinfo: Dictionary = (spr as AnimatedSpeciesSprite).info
+	check(not (pinfo.get("timeline", []) as Array).is_empty() and pinfo["size"] != Vector2i(160, 160), "hoja de B2W2: celdas de su tamaño y línea de tiempo del .json (%s)" % [pinfo["size"]])
+	var pt := 0.0
+	var pseq := []
+	for f in pinfo["timeline"]:
+		pseq.append(SpeciesSprites.frame_at(pinfo, pt))
+		pt += float(f[1]) / 60.0
+	var pexp := []
+	for f in pinfo["timeline"]:
+		pexp.append(int(f[0]))
+	check(pseq == pexp and SpeciesSprites.frame_at(pinfo, SpeciesSprites.cycle_time(pinfo) + 0.001) == pexp[int(pinfo["loop_start"])], "frame_at sigue la línea de tiempo y vuelve al bucle")
 	view.set_battler(1, "missingno", "MissingNo")
 	check(view.get_battler(1).get_node("Sprite").texture == null and view.get_battler(1).get_child_count() > 1, "sin sprite: silueta con nombre")
 	view.player_side_size = 2
@@ -158,7 +169,7 @@ func check(cond: bool, label: String) -> void:
 
 
 func _ready() -> void:
-	var base := OS.get_temp_dir().path_join("nova_stage_%d" % Time.get_ticks_usec())
+	var base := NovaTemp.dir().path_join("nova_stage_%d" % Time.get_ticks_usec())
 	DirAccess.make_dir_recursive_absolute(base)
 	var manager := NovaProjectManager.new()
 	check(manager.create_project(base, "Escenario") == OK, "proyecto creado")

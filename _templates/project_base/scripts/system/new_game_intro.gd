@@ -116,7 +116,6 @@ var _touch_held := false
 var _talking := false
 var _talk_counter := 0
 var _idle_timer := 0
-var _idle_last_frame := 0
 var _done := false
 var _speed_acc := 0.0
 var _rng := RandomNumberGenerator.new()
@@ -581,13 +580,12 @@ func _update_pokemon_idle() -> void:
 	if pokemon == null or not pokemon_idle or not pokemon.is_animated():
 		return
 	if pokemon.playing:
-		if pokemon.frame < _idle_last_frame:
+		if pokemon.loops > 0:
 			pokemon.playing = false
-			pokemon.frame = 0
+			pokemon.restart()
 			_idle_timer = _rng.randi_range(0, 4) * 20 + 200
-		_idle_last_frame = pokemon.frame
 	else:
 		_idle_timer -= 1
 		if _idle_timer <= 0:
-			_idle_last_frame = 0
+			pokemon.restart()
 			pokemon.playing = true

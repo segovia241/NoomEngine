@@ -176,6 +176,11 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 - **Extractor de B2W2** — 75 % (`docs/EXTRACTOR_BW2.md`)
   - Sprites de entrenador y su música — 100 %
   - Sprites del mapa (overworld) — 100 %
+  - Sprites de combate e iconos de las especies (`tools/extract/bw2_pokemon.py`, `docs/guia_claude/15_sprites_especies.md`) — 75 %
+    - Horneado MCSS a hojas + `.json` con la línea de tiempo (732 especies y formas, variocolor, hembra) — 100 %
+    - Iconos a ×2 — 100 %
+    - Plantilla solo con B2W2 (`tools/rpg/build_bw2_pokemon_sprites.py`) y `SpeciesSprites.frame_at` — 100 %
+    - Nodos «idle» y secuencias 1-2 — 0 %
   - Mapas 3D (terreno, props, texturas; `tools/rpg/build_bw2_mapa3d.py`) — 60 % (probado en Ciudad Hiún)
   - Resto de gráficos, audio y animaciones — 40 %
 - **Convertidor de pokeemerald** — 100 % (`docs/CONVERTIR_EMERALD.md`)

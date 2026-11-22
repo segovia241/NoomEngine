@@ -133,7 +133,7 @@ main/Tool/editor_mapas/
     y `get_tree().quit(1 if failures > 0 else 0)`;
   - una prueba que no puede correr (por ejemplo, sin `../pokeemerald`) imprime
     `"  SALTADA <motivo>"` y no cuenta como fallo.
-- **Proyecto temporal:** `OS.get_temp_dir().path_join("nova_editor_mapas_<parte>_%d" % Time.get_ticks_usec())`
+- **Proyecto temporal:** `NovaTemp.dir().path_join("nova_editor_mapas_<parte>_%d" % Time.get_ticks_usec())`
   y `NovaProjectManager.new().create_project(base, "<Nombre>")`. Las escenas de partida se
   copian de `_templates/project_base/` (ya vienen en el proyecto nuevo) o de
   `tests/fixtures/editor_mapas/<paquete>/` (carpeta de cada paquete). Nunca se escribe en
@@ -145,7 +145,7 @@ main/Tool/editor_mapas/
 
   ```gdscript
   func _borrar_carpeta(ruta: String) -> void:
-  	if not ruta.begins_with(OS.get_temp_dir()):
+  	if not ruta.begins_with(NovaTemp.dir()):
   		push_error("Solo se borran carpetas temporales: " + ruta)
   		return
   	var d := DirAccess.open(ruta)

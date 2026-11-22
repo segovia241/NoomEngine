@@ -72,7 +72,7 @@ func run(intro: NewGameIntro) -> void:
 	mon.visible = false
 	mon.flip_h = flip
 	mon.playing = false
-	mon.frame = 0
+	mon.restart()
 	mon.position = home
 	var prof := intro.professor
 	var prof_frame := prof.frame

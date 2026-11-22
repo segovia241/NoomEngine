@@ -88,39 +88,42 @@ Basta con que una de estas tres opciones esté apagada:
 Con la cámara apagada, el encuadre se queda siempre en el normal.
 
 ## Sprites animados de las especies
-Las especies se ven animadas (combate, vista previa de escenarios, evolución y Pokédex) si
+Las especies se ven animadas (combate, vista previa de escenarios, evolución, Pokédex, ficha) si
 tienen hoja en `graphics/pokemon/animated/<id>/`: `front.png`, `back.png`, `front_shiny.png`,
-`back_shiny.png` y las de hembra. Si no, se usa el sprite estático de Essentials
-(`graphics/pokemon/front|back/<id>.png`).
-- **Origen:** la carpeta `animatedPokemonSprites` de PokemonGodotPersonal, con
-  `tools/rpg/import_animated_sprites.py`. La plantilla trae Charizard (con Mega X, Mega Y y
-  Gigamax), Pikachu, Garchomp, Gengar, Lucario, Gyarados y la familia de Eevee.
-- **Todas las especies en un proyecto:**
-  `python3 tools/rpg/import_animated_sprites.py --all --dest RUTA_DEL_PROYECTO` (~200 MB).
-- **Las formas** van en carpetas con su id: `charizard/mega_x` pasa a `charizardmegax` y
-  `gigantamax` a `…gmax`.
+`back_shiny.png` y las de hembra (`front_female.png`, `front_female_shiny.png`…). Si no, se usa el
+sprite estático `graphics/pokemon/front|back/<id>.png` (la plantilla ya no trae ninguno).
+- **Origen: B2W2.** Las animaciones de pokebw2 (marionetas MCSS) horneadas a hojas por
+  `tools/extract/bw2_pokemon.py` (proceso: `docs/guia_claude/15_sprites_especies.md`).
+  - La plantilla trae las que usa (`SPECIES` de `tools/rpg/build_bw2_pokemon_sprites.py`:
+    encuentros y Pokémon del mapa, presentación, vista previa, familia de Eevee, iniciales de Teselia…).
+  - **Otras en un proyecto:** `python3 tools/extract/extract_bw2.py pokemon --sprites rotomwash,snivy
+    --destino RUTA_DEL_PROYECTO`; sin `--sprites`, las 732 especies y formas (~63 MB).
+  - **Las formas** llevan su id de Showdown: `rotomwash`, `deoxysattack`, `unownb`, `kyuremblack`…
+  - Solo hay lo que existe en B2W2 (hasta la 5.ª generación; sin Mega, Gigamax ni formas regionales).
+- **Iconos:** `graphics/pokemon/icons/<id>.png`, el icono de B2W2 a ×2 (dos fotogramas de 64×64).
 
-**Cómo se animan** (como `sprite_animator.gd` de PokemonGodotPersonal):
-- La hoja son fotogramas de **160×160** leídos de izquierda a derecha y de arriba abajo:
-  `hframes = ancho / 160` y `vframes = alto / 160`.
-  - **Varias filas:** una textura de Godot no puede pasar de 16384 px, así que las animaciones
-    largas van en varias filas. El importador de Nova reparte solo las tiras más largas.
-  - **El tamaño se puede cambiar:** el 160 es la propiedad del proyecto
-    `nova_battle/sprites/animated_frame_size` (`SpeciesSprites.frame_size()`).
-  - **Si no se puede dividir así** (por ejemplo, 64×64): un solo fotograma.
-- Cada fotograma dura **0,12 s** (`SpeciesSprites.frame_time`) y la animación va en bucle.
+**Cómo se animan:**
+- **Hojas de B2W2** (con `front.json` / `back.json` al lado, comunes a todas sus variantes):
+  - celdas iguales de `frame_size` (cada especie la suya, no cuadradas), `columns` por fila, y
+    el Pokémon en el mismo sitio en todas (no salta);
+  - la **línea de tiempo de B2W2**: `sequences[0].frames` = `[fotograma, ticks]` a 60 por segundo,
+    en bucle desde `loop_start`. `SpeciesSprites.frame_at(info, segundos)` dice qué fotograma toca
+    y `cycle_time(info)` cuánto dura una vuelta.
+- **Hojas sin .json** (las de PokemonGodotPersonal que importe el usuario): fotogramas de
+  **160×160** (propiedad del proyecto `nova_battle/sprites/animated_frame_size`) de izquierda a
+  derecha y de arriba abajo, uno cada **0,12 s** (`SpeciesSprites.frame_time`).
 - **Además, en Nova**, `SpeciesSprites.sheet_info` mira la imagen una vez por hoja:
-  - qué fotogramas tienen algo, porque la última fila de una cuadrícula puede venir a medias
-    (Mega-Charizard X: 37×3);
+  - qué fotogramas tienen algo (la última fila puede venir a medias);
   - dónde está el Pokémon dentro del fotograma (la unión de los píxeles usados).
 
   Con eso los pies se ponen en el suelo y, en la interfaz, se recorta el hueco del fotograma.
-- **Escala:** los animados son de píxel ×1 (estilo DS) y se muestran a ×2
-  (`SpeciesSprites.animated_scale`), para medir lo mismo que los de Essentials.
+- **Escala:** los animados son de píxel ×1 (de la DS) y se muestran a ×2
+  (`SpeciesSprites.animated_scale`).
 
 **Clases:**
 - `AnimatedSpeciesSprite` (`Sprite2D`): para el combate. Pone los pies en el origen. Al
-  debilitarse se congela en su fotograma para recortarlo.
+  debilitarse se congela en su fotograma para recortarlo. `loops` cuenta las vueltas y
+  `restart()` vuelve a empezar (la presentación lo usa para esperar entre animaciones).
 - `AnimatedSpeciesRect` (`TextureRect` con `AtlasTexture`): para la evolución y la Pokédex.
 - `SpeciesSprites.texture(especie, espalda, variocolor)`: la hoja o el estático.
 - **Variocolor:** el Pokémon variocolor usa su hoja `_shiny` (`BattleStageView.shiny_slots`).

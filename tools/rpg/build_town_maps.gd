@@ -15,7 +15,7 @@ const OUTPUTS := {"data/tilesets": ["unova_outside.tres", "unova_pokecenter.tres
 
 
 func _initialize() -> void:
-	var base := OS.get_temp_dir().path_join("nova_rpg_build_%d" % Time.get_ticks_usec())
+	var base := NovaTemp.dir().path_join("nova_rpg_build_%d" % Time.get_ticks_usec())
 	DirAccess.make_dir_recursive_absolute(base)
 	_build_template()
 	var manager := NovaProjectManager.new()

@@ -6,7 +6,7 @@ extends SceneTree
 ##   godot --headless --path . --script res://tools/ui/build_summary_scenes_runner.gd
 
 func _init() -> void:
-	var base := OS.get_temp_dir().path_join("nova_ficha_%d" % Time.get_ticks_usec())
+	var base := NovaTemp.dir().path_join("nova_ficha_%d" % Time.get_ticks_usec())
 	DirAccess.make_dir_recursive_absolute(base)
 	var manager := NovaProjectManager.new()
 	if manager.create_project(base, "Ficha") != OK:

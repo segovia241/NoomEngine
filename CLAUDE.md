@@ -19,6 +19,9 @@ Extractor general de recursos de B2W2 a `extraido/bw2/` (PNG, OGG, JSON; no se v
 `tools/extract/extract_bw2.py` (`docs/EXTRACTOR_BW2.md`). De momento: sprites de entrenador animados y
 su música, y los sprites del mapa (overworld) en el orden de Nova (`docs/guia_claude/13_sprites_overworld.md`;
 los de la plantilla, en `graphics/characters/bw2/` y `data/characters/bw2/`).
+Sprites de combate animados e iconos de las especies (y formas) de B2W2: categoría `pokemon` del
+extractor (`tools/extract/bw2_pokemon.py`: MCSS horneado a hojas + `.json` con la línea de tiempo); los de la
+plantilla, `tools/rpg/build_bw2_pokemon_sprites.py` (`docs/guia_claude/15_sprites_especies.md`).
 
 Mapas 3D de B2W2 recreados con sus recursos (modelos, texturas, props, terreno y cámara del campo;
 Ciudad Hiún, su acceso a la Ruta 19 y la Ruta 19, DEBUG > Mapas 3D): `tools/rpg/build_bw2_mapa3d.py`,
@@ -75,4 +78,9 @@ Reglas básicas:
 - Tras tocar `addons/` o `_templates/project_base/`, regenera la plantilla:
   `godot --headless --editor --path . --script res://tools/battle/build_template.gd`.
 - Cada sistema tiene su prueba en `tests/` (y en `tests/run_all.sh`).
+- Los proyectos de usar y tirar de las pruebas y herramientas van en `NovaTemp.dir()`
+  (`scripts/nova_temp.gd`): `~/.cache/nova_pruebas`, en disco, u otra con `NOVA_TEMP_DIR`. **Nunca en
+  `/tmp` ni con `OS.get_temp_dir()`**: aquí `/tmp` es un tmpfs (RAM) y los proyectos que dejan las pruebas
+  (40-50 MB cada uno) llenaban la memoria y el swap. `~/.cache/nova_pruebas` se puede vaciar cuando no
+  corra ninguna prueba.
 - Código, comentarios, docs y commits en español. `../pokebw2` es de solo lectura.

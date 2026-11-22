@@ -59,23 +59,13 @@ func dump(map: RpgMap) -> String:
 
 func _ready() -> void:
 	RpgInput.ensure_actions()
-	# 1. Hojas de mapa: las mismas variantes que los sprites de combate
-	var mismatch := []
-	for id in DirAccess.get_directories_at("res://graphics/pokemon/animated"):
-		var battle := []
-		for f in DirAccess.get_files_at("res://graphics/pokemon/animated/" + id):
-			if f.begins_with("front") and f.ends_with(".png"):
-				battle.append(f.replace("front", "ow"))
-		var ow := []
-		if DirAccess.dir_exists_absolute("res://graphics/pokemon/overworld/" + id):
-			for f in DirAccess.get_files_at("res://graphics/pokemon/overworld/" + id):
-				if f.ends_with(".png"):
-					ow.append(f)
-		battle.sort(); ow.sort()
-		var battle_only := id.ends_with("mega") or id.ends_with("megax") or id.ends_with("megay") or id.ends_with("gmax")
-		if battle != ow and not (battle_only and ow.is_empty()):
-			mismatch.append("%s %s/%s" % [id, battle, ow])
-	check(mismatch.is_empty(), "hojas de mapa = variantes de combate (salvo Mega/Gigamax) %s" % [mismatch])
+	# 1. Hojas de mapa: cada Pokémon del mapa tiene su hoja normal. (Ya no se comparan con las
+	# variantes de combate: esas salen de B2W2, tools/rpg/build_bw2_pokemon_sprites.py.)
+	var sin_hoja := []
+	for id in DirAccess.get_directories_at("res://graphics/pokemon/overworld"):
+		if not ResourceLoader.exists("res://graphics/pokemon/overworld/%s/ow.png" % id):
+			sin_hoja.append(id)
+	check(sin_hoja.is_empty(), "cada Pokémon del mapa tiene ow.png %s" % [sin_hoja])
 	check(OverworldSprites.path("Pikachu", true, true).ends_with("pikachu/ow_female_shiny.png"), "Pikachu hembra variocolor")
 	check(OverworldSprites.path("Pikachu", false, true).ends_with("pikachu/ow_female.png"), "Pikachu hembra")
 	check(OverworldSprites.path("Eevee", true, true).ends_with("eevee/ow_shiny.png"), "Eevee hembra variocolor (sin hoja de hembra: la variocolor)")

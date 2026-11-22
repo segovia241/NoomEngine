@@ -14,7 +14,7 @@ func _ready() -> void:
 		if a.begins_with("--out="):
 			out_dir = a.trim_prefix("--out=")
 	if out_dir.is_empty():
-		out_dir = OS.get_temp_dir().path_join("nova_estilo_capturas")
+		out_dir = NovaTemp.dir().path_join("nova_estilo_capturas")
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	get_window().size = Vector2i(1600, 900)
 	await _frames(4)
@@ -35,7 +35,7 @@ func _ready() -> void:
 	var tool: Control = load("res://main/Tool/Tool.tscn").instantiate()
 	add_child(tool)
 	await _frames(2)
-	_base = OS.get_temp_dir().path_join("nova_estilo_cap_%d" % Time.get_ticks_usec())
+	_base = NovaTemp.dir().path_join("nova_estilo_cap_%d" % Time.get_ticks_usec())
 	DirAccess.make_dir_recursive_absolute(_base)
 	var manager := NovaProjectManager.new()
 	if manager.create_project(_base, "Estilo") == OK:

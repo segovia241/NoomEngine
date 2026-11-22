@@ -752,3 +752,19 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 173 · 2026-11-22 17:45 · resuelto
 
 > has commit y push si todo está bien
+
+## 174 · 2026-11-22 17:41 · resuelto
+
+> revisa lo ultimo que se modifico, solo dime si sabes que es, en noomengine
+
+## 175 · 2026-11-22 17:41 · resuelto
+
+> okey, vamos a eliminar todos los icons sprites y sprites animados etc todo lo que sea sprites de species y vas a hacer una tool para convertir las animaciones de las especies de pokebw2 en spritesheets aceptables para el proyecto harás la tool y eso extraerá todo de las species que necesitamos, los sprites de ow si puedes dejarlos
+
+## 176 · 2026-11-22 18:20 · resuelto
+
+> he cerrado las pruebas, estamos consumiendo mucha memoria y mucho swap, puedes confirmarme por que?
+
+## 177 · 2026-11-22 18:26 · resuelto
+
+> borremos lo de temp y busquemos otra ubicacion fuera de temp y esblecela en el md

@@ -99,7 +99,8 @@ variocolor si la hay; si no, la más cercana. Una forma sin hoja usa la de su es
 python3 tools/rpg/import_overworld_sprites.py                          # especies de la plantilla
 python3 tools/rpg/import_overworld_sprites.py --dest RUTA_DEL_PROYECTO  # las que tengan sprite de combate
 ```
-Importa antes los sprites de combate (`import_animated_sprites.py`). Los ids de las formas son
+Los sprites de combate ya no salen de PokemonGodotPersonal sino de B2W2
+(`tools/rpg/build_bw2_pokemon_sprites.py`); las hojas de mapa de la plantilla se quedan como estaban. Los ids de las formas son
 los de Showdown: `linoone/galarian` pasa a `linoonegalar` y `pikachu/world_cap` a
 `pikachuworld`.
 

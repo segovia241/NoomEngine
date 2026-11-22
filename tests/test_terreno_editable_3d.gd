@@ -33,7 +33,7 @@ func check(cond: bool, label: String) -> void:
 
 
 func _ready() -> void:
-	_base = OS.get_temp_dir().path_join("nova_terreno_3d_%d" % Time.get_ticks_usec())
+	_base = NovaTemp.dir().path_join("nova_terreno_3d_%d" % Time.get_ticks_usec())
 	DirAccess.make_dir_recursive_absolute(_base)
 	var manager := NovaProjectManager.new()
 	var ok := manager.create_project(_base, "Terreno3D") == OK

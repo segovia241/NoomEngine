@@ -84,7 +84,7 @@ func _ready() -> void:
 	var had_sandbox := SceneRunnerTool.sandbox_enabled()
 	SceneRunnerTool.set_sandbox_enabled(false)
 	var prev_project := NovaProject.path_project
-	var base := OS.get_temp_dir().path_join("nova_probar_mapa_%d" % Time.get_ticks_usec())
+	var base := NovaTemp.dir().path_join("nova_probar_mapa_%d" % Time.get_ticks_usec())
 	await _run(base)
 	SceneRunnerTool.set_sandbox_enabled(had_sandbox)
 	NovaProject.path_project = prev_project

@@ -16,7 +16,7 @@ func check(cond: bool, label: String) -> void:
 
 
 func _ready() -> void:
-	var base := OS.get_temp_dir().path_join("nova_bw2_effects_%d" % Time.get_ticks_usec())
+	var base := NovaTemp.dir().path_join("nova_bw2_effects_%d" % Time.get_ticks_usec())
 	DirAccess.make_dir_recursive_absolute(base)
 	var manager := NovaProjectManager.new()
 	check(manager.create_project(base, "EfectosB2W2") == OK, "proyecto creado")

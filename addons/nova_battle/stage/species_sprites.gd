@@ -13,6 +13,12 @@ extends RefCounted
 ## fila de una cuadrícula puede venir a medias) y dónde está el Pokémon dentro del fotograma
 ## (unión de los píxeles usados de todos): sus pies van al suelo y se puede recortar el hueco.
 ## Los animados son de píxel ×1 (estilo DS) y los de Essentials ×2: `animated_scale` los iguala.
+##
+## Las hojas de B2W2 (tools/extract/bw2_pokemon.py: `python3 tools/extract/extract_bw2.py pokemon`) llevan
+## al lado un `front.json` / `back.json` (común a front_shiny, front_female...): celdas de
+## `frame_size` (no cuadradas), `columns` por fila, `frame_count` fotogramas únicos y la línea de
+## tiempo de B2W2 (`sequences[0].frames`: [fotograma, ticks a 60 por segundo], en bucle). Con él, la
+## hoja se anima con su ritmo original (`frame_at`); sin él, como las de PokemonGodotPersonal.
 
 const ANIMATED_DIR := "res://graphics/pokemon/animated"
 ## Lado de cada fotograma de las hojas animadas si el proyecto no dice otro.
@@ -115,9 +121,23 @@ static func sheet_info(tex: Texture2D) -> Dictionary:
 			fs = mini(w, h)
 			hf = 1
 			vf = 1
+		var fsz := Vector2i(fs, fs)
+		var meta := sheet_meta(tex.resource_path)
+		if not meta.is_empty():
+			var mfs: Array = meta.get("frame_size", [fs, fs])
+			fsz = Vector2i(int(mfs[0]), int(mfs[1]))
+			hf = maxi(1, int(meta.get("columns", 1)))
+			vf = maxi(1, ceili(float(meta.get("frame_count", 1)) / hf))
+			var seqs: Array = meta.get("sequences", [])
+			if not seqs.is_empty():
+				var seq: Dictionary = seqs[0]
+				info["timeline"] = seq.get("frames", [])
+				info["loop"] = bool(seq.get("loop", true))
+				info["loop_start"] = int(seq.get("loop_start", 0))
+				info["fps"] = float(meta.get("fps", 60))
 		info["hframes"] = hf
 		info["vframes"] = vf
-		info["size"] = Vector2i(fs, fs)
+		info["size"] = fsz
 		info["scale"] = animated_scale
 		info["animated"] = true
 		var img := tex.get_image()
@@ -127,7 +147,7 @@ static func sheet_info(tex: Texture2D) -> Dictionary:
 			var used := Rect2i()
 			var last := 0
 			for i in hf * vf:
-				var r := Rect2i((i % hf) * fs, (i / hf) * fs, fs, fs)
+				var r := Rect2i((i % hf) * fsz.x, (i / hf) * fsz.y, fsz.x, fsz.y)
 				var u := img.get_region(r).get_used_rect()
 				if u.size.x > 0:
 					last = i
@@ -137,6 +157,59 @@ static func sheet_info(tex: Texture2D) -> Dictionary:
 				info["used"] = used
 	_info[key] = info
 	return info
+
+
+## El .json de una hoja de B2W2 (front.json para front.png, front_shiny.png, front_female.png...), o {}.
+static func sheet_meta(sheet_path: String) -> Dictionary:
+	if sheet_path.is_empty() or not sheet_path.begins_with(ANIMATED_DIR):
+		return {}
+	var side := sheet_path.get_file().get_basename().get_slice("_", 0)
+	var p := sheet_path.get_base_dir().path_join(side + ".json")
+	if not FileAccess.file_exists(p):
+		return {}
+	var data = JSON.parse_string(FileAccess.get_file_as_string(p))
+	return data if data is Dictionary else {}
+
+
+## El fotograma que se ve a los `t` segundos de empezar: con la línea de tiempo de B2W2 (en bucle
+## desde `loop_start`), o uno cada `frame_time` si la hoja no la trae.
+static func frame_at(info: Dictionary, t: float) -> int:
+	var n := int(info.get("frames", 1))
+	if n <= 1:
+		return 0
+	var tl: Array = info.get("timeline", [])
+	if tl.is_empty():
+		return int(t / maxf(0.001, frame_time)) % n
+	var tick := int(t * float(info.get("fps", 60.0)) + 0.0001)   # sin que 0.1 × 60 = 5.9999 se quede atrás
+	var total := 0
+	for f in tl:
+		total += int(f[1])
+	if total <= 0:
+		return int(tl[0][0])
+	if tick >= total:
+		if not info.get("loop", true):
+			return int(tl[-1][0])
+		var start := 0
+		for i in int(info.get("loop_start", 0)):
+			start += int(tl[i][1])
+		var span := total - start
+		tick = start + (tick - start) % span if span > 0 else total - 1
+	for f in tl:
+		tick -= int(f[1])
+		if tick < 0:
+			return int(f[0])
+	return int(tl[-1][0])
+
+
+## Segundos de una vuelta de la animación (la línea de tiempo entera, o frames × frame_time).
+static func cycle_time(info: Dictionary) -> float:
+	var tl: Array = info.get("timeline", [])
+	if tl.is_empty():
+		return int(info.get("frames", 1)) * frame_time
+	var total := 0
+	for f in tl:
+		total += int(f[1])
+	return total / float(info.get("fps", 60.0))
 
 
 ## Rect del fotograma `i` en la hoja (en píxeles de la textura).

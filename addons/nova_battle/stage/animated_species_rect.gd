@@ -59,11 +59,7 @@ func _process(delta: float) -> void:
 	if not playing or info.is_empty() or not info["animated"] or int(info["frames"]) <= 1:
 		return
 	_t += delta * speed
-	var ft := SpeciesSprites.frame_time
-	var moved := false
-	while _t >= ft:
-		_t -= ft
-		_frame = (_frame + 1) % int(info["frames"])
-		moved = true
-	if moved:
+	var f := SpeciesSprites.frame_at(info, _t)
+	if f != _frame:
+		_frame = f
 		_show_frame()

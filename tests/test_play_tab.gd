@@ -116,7 +116,7 @@ func _run() -> void:
 		return
 
 	# Proyecto nuevo desde la plantilla, con la sonda.
-	var base := OS.get_temp_dir().path_join("nova_play_%d" % Time.get_ticks_usec())
+	var base := NovaTemp.dir().path_join("nova_play_%d" % Time.get_ticks_usec())
 	DirAccess.make_dir_recursive_absolute(base)
 	var manager := NovaProjectManager.new()
 	var proj := manager.project_path if manager.create_project(base, "Jugar") == OK else ""

@@ -27,10 +27,13 @@ Ficha del Pokémon (`docs/FICHA_POKEMON.md`):
 - Solo pruebas del sistema tocado (no `tests/run_all.sh` entero).
 
 ## Pendiente / avisos
+- Sprites de especie (prompt 175, sin commitear): los de la plantilla salen de B2W2
+  (`tools/rpg/build_bw2_pokemon_sprites.py`, `docs/guia_claude/15_sprites_especies.md`). Pasan
+  battle_stage, evolution, summary_screen, party_screen y new_game_intro.
+- `tests/test_followers.gd` falla en 2 comprobaciones que no dependen de los sprites: límites de la cámara
+  del mapa y `ActorPairSetMoveEnable(1)`. Sin confirmar si ya fallaban antes.
 - Que el usuario revise el aspecto de la ficha (en INTEGRACIONES «Aspecto revisado por el usuario» — 0 %).
 - Los iconos de especie son de 64 px y la columna de 56: se recortan (Charizard pierde puntas de alas).
-- `/tmp` tiene cuota de usuario: las pruebas y el runner dejan proyectos `/tmp/nova_*` (~5 GB viejos).
-  Si una prueba falla con «Parse Error» en archivos vacíos, es la cuota. Pide permiso antes de borrar
-  los que no sean de tu sesión.
-- La plantilla solo trae ~17 iconos/sprites de especie (bulbasaur, charizard, pikachu, lucario,
-  gengar…); con otras especies el sprite sale como rayas.
+- Las pruebas ya no usan `/tmp` (tmpfs en RAM): sus proyectos van a `~/.cache/nova_pruebas` (`NovaTemp.dir()`,
+  ver CLAUDE.md). Esa carpeta se puede vaciar cuando no corra ninguna prueba.
+- La plantilla trae 38 especies de B2W2 (`SPECIES`); otras: `extract_bw2.py pokemon --destino`.

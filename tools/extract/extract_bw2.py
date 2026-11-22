@@ -27,11 +27,20 @@ Categorías:
                    extraido/bw2/overworld/overworld.json        el índice (hojas, celdas, jugador)
                    extraido/bw2/overworld/animaciones_bw2.json  los juegos de animaciones de B2W2
 
+  pokemon        Los sprites de combate de las especies (y sus formas), con su animación de B2W2
+                 horneada a hojas de fotogramas iguales, y sus iconos (tools/extract/bw2_pokemon.py),
+                 con la forma de res://graphics/pokemon/ de un proyecto:
+                   extraido/bw2/pokemon/animated/<id>/front.png, front_shiny.png, front_female*.png,
+                     back*.png y front.json / back.json (geometría y línea de tiempo)
+                   extraido/bw2/pokemon/icons/<id>.png
+                 Con --destino RUTA_DEL_PROYECTO se escriben directamente en su graphics/pokemon/.
+
 Uso:
   python3 tools/extract/extract_bw2.py entrenadores [--solo-graficos | --solo-musica] [-j N]
   python3 tools/extract/extract_bw2.py entrenadores --sprites front/hiker,back/pkmn_trainer_nate
   python3 tools/extract/extract_bw2.py entrenadores --solo-musica --pistas eye_01,vs_rival
   python3 tools/extract/extract_bw2.py overworld [--sprites hero,youngster,pokemon/axew]
+  python3 tools/extract/extract_bw2.py pokemon [--sprites pikachu,rotomwash,unownb] [--destino PROYECTO]
   (pokebw2 se busca al lado de NoomEngine; otra ruta con --pokebw2 RUTA. La música necesita ffmpeg.)
 """
 import argparse
@@ -120,13 +129,28 @@ def extract_overworld(pokebw2, sprites=None):
     print(f"  {len(done)} sprites")
 
 
+def extract_pokemon(pokebw2, ids=None, jobs=4, dest=None):
+    import bw2_pokemon
+    if dest:
+        out = os.path.join(dest, "graphics", "pokemon")
+    else:
+        out = os.path.join(OUT, "pokemon")
+        os.makedirs(OUT, exist_ok=True)
+        open(os.path.join(ROOT, "extraido", ".gdignore"), "w").close()
+    print(f"Sprites de las especies -> {out}:")
+    done = bw2_pokemon.extract(pokebw2, out, ids, jobs)
+    print(f"  {len(done)} especies y formas")
+    return done
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("categoria", choices=["entrenadores", "overworld"])
+    ap.add_argument("categoria", choices=["entrenadores", "overworld", "pokemon"])
     ap.add_argument("--pokebw2", default=default_pokebw2())
     ap.add_argument("--solo-graficos", action="store_true")
     ap.add_argument("--solo-musica", action="store_true")
-    ap.add_argument("--sprites", help="solo estos sprites: front/hiker,back/pkmn_trainer_nate (overworld: hero,pokemon/axew)")
+    ap.add_argument("--sprites", help="solo estos sprites: front/hiker,back/pkmn_trainer_nate (overworld: hero,pokemon/axew; pokemon: pikachu,rotomwash)")
+    ap.add_argument("--destino", help="pokemon: proyecto de Nova donde escribirlos (su graphics/pokemon/)")
     ap.add_argument("--pistas", help="solo estas pistas de música: eye_01,vs_rival")
     ap.add_argument("-j", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     a = ap.parse_args()
@@ -136,6 +160,8 @@ def main():
                          tracks=set(a.pistas.split(",")) if a.pistas else None)
     elif a.categoria == "overworld":
         extract_overworld(a.pokebw2, set(a.sprites.split(",")) if a.sprites else None)
+    elif a.categoria == "pokemon":
+        extract_pokemon(a.pokebw2, set(a.sprites.split(",")) if a.sprites else None, a.j, a.destino)
 
 
 if __name__ == "__main__":

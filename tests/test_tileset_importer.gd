@@ -24,7 +24,7 @@ func md5(path: String) -> String:
 
 func _ready() -> void:
 	var nova: Node = get_node("/root/NovaProject")
-	var base: String = OS.get_temp_dir().path_join("nova_importer_test_%d" % Time.get_ticks_usec())
+	var base: String = NovaTemp.dir().path_join("nova_importer_test_%d" % Time.get_ticks_usec())
 	var proj: String = base.path_join("proj")
 	var ext: String = base.path_join("ext")
 	DirAccess.make_dir_recursive_absolute(proj)
