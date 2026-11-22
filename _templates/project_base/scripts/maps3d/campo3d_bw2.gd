@@ -226,9 +226,10 @@ func _soltar() -> void:
 
 # --- Mensajes ----------------------------------------------------------------------
 
-## Muestra un mensaje y espera a que se cierre (A o B). Corrutina.
-func mensaje(texto: String) -> void:
-	caja.show_message(texto)
+## Muestra un mensaje y espera a que se cierre (A o B). Corrutina. `quien`: quién habla (la cola de
+## la caja apunta a él); `estilo`: el de data/mensajes ("" = el diálogo de B2W2).
+func mensaje(texto: String, quien: Variant = null, estilo := "") -> void:
+	caja.show_message(texto, false, estilo, quien)
 	while caja.is_open():
 		await fotograma
 
@@ -259,7 +260,7 @@ func hablar(p: Personaje3DBW2) -> void:
 		await fotograma
 	p.mirar_a(_opuesta(jugador.direccion))
 	var texto := p.mensaje if not p.mensaje.is_empty() else "…"
-	await mensaje(texto.replace("{nombre}", _nombre_jugador()))
+	await mensaje(texto.replace("{nombre}", _nombre_jugador()), p, p.estilo_mensaje)
 	_soltar()
 
 

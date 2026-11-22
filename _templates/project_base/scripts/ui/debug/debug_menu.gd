@@ -74,6 +74,7 @@ func _ready() -> void:
 	tabs.add_child(_build_weather_tab())
 	tabs.add_child(_build_season_tab())
 	tabs.add_child(_build_maps3d_tab())
+	tabs.add_child(_build_mensajes_tab())
 	_status = Label.new()
 	_status.theme_type_variation = GameTheme.ESTADO
 	root.add_child(_status)
@@ -967,6 +968,142 @@ func _fill_flag_list(box: VBoxContainer, include: Callable) -> void:
 			_refresh_map_shaders()
 			_say("%s: %s" % [GameFlags.label(n), "sí" if on else "no"]))
 		box.add_child(cb)
+
+
+# --- Mensajes ------------------------------------------------------------------
+
+var _msg_estilo: OptionButton
+var _msg_campos: Dictionary = {}
+var _msg_prueba: RpgMessageBox
+
+## El diseño de la caja de mensajes (EstiloMensajeBW2, docs/MENSAJES.md): elegir un estilo de
+## data/mensajes, cambiar su marco, colores, líneas, sitio y animaciones, probarlo encima del menú,
+## usarlo por defecto en todo el juego y guardarlo en su .tres.
+func _build_mensajes_tab() -> Control:
+	var tab := VBoxContainer.new()
+	tab.name = "Mensajes"
+	var info := Label.new()
+	info.text = "El diseño de la caja de mensajes (como B2W2). Los cambios valen ya en todo el juego; «Guardar» los deja en el .tres del estilo."
+	info.theme_type_variation = GameTheme.TENUE
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tab.add_child(info)
+	var fila := HBoxContainer.new()
+	tab.add_child(fila)
+	var l := Label.new()
+	l.text = "Estilo"
+	fila.add_child(l)
+	_msg_estilo = OptionButton.new()
+	_msg_estilo.name = "EstiloMensaje"
+	for n in RpgMessageBox.estilos_disponibles():
+		_msg_estilo.add_item(n)
+		if n == RpgMessageBox.estilo_defecto:
+			_msg_estilo.select(_msg_estilo.item_count - 1)
+	_msg_estilo.item_selected.connect(func(_i: int) -> void: _llenar_mensajes())
+	fila.add_child(_msg_estilo)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	tab.add_child(grid)
+	var marco := OptionButton.new()
+	for t in ["Diálogo normal", "Diálogo de pinchos (grito)", "Diálogo ondulado (pensamiento)", "Cartel", "Sistema (3×3)"]:
+		marco.add_item(t)
+	marco.item_selected.connect(func(i: int) -> void: _msg_poner("marco", i))
+	_msg_fila(grid, "Marco", marco, "marco")
+	var posicion := OptionButton.new()
+	for t in ["Abajo", "Arriba", "Automática (según quién habla)"]:
+		posicion.add_item(t)
+	posicion.item_selected.connect(func(i: int) -> void: _msg_poner("posicion", i))
+	_msg_fila(grid, "Sitio", posicion, "posicion")
+	for c in [["color_fondo", "Fondo"], ["color_letra", "Letra"], ["color_sombra", "Sombra"], ["color_borde_cola", "Borde de la cola"]]:
+		var cp := ColorPickerButton.new()
+		cp.custom_minimum_size = Vector2(60, 0)
+		var clave: String = c[0]
+		cp.color_changed.connect(func(col: Color) -> void: _msg_poner(clave, col))
+		_msg_fila(grid, c[1], cp, clave)
+	var lineas := SpinBox.new()
+	lineas.min_value = 1
+	lineas.max_value = 6
+	lineas.value_changed.connect(func(v: float) -> void: _msg_poner("lineas", int(v)))
+	_msg_fila(grid, "Líneas", lineas, "lineas")
+	var ancho := SpinBox.new()
+	ancho.min_value = 0
+	ancho.max_value = 40
+	ancho.value_changed.connect(func(v: float) -> void: _msg_poner("ancho_piezas", int(v)))
+	_msg_fila(grid, "Ancho (piezas, 0 = todo)", ancho, "ancho_piezas")
+	for c in [["con_cola", "Cola hacia quien habla"], ["abrir_creciendo", "Abrir creciendo desde la cola"], ["deslizar", "Entrar deslizándose"]]:
+		var cb := CheckBox.new()
+		cb.text = c[1]
+		var clave: String = c[0]
+		cb.toggled.connect(func(v: bool) -> void: _msg_poner(clave, v))
+		_msg_fila(grid, "", cb, clave)
+	var botones := HBoxContainer.new()
+	tab.add_child(botones)
+	_button(botones, "Probar", func() -> void: probar_mensaje())
+	_button(botones, "Usar por defecto", func() -> void:
+		RpgMessageBox.estilo_defecto = _msg_nombre()
+		_say("Estilo de mensajes por defecto: %s" % _msg_nombre()))
+	_button(botones, "Guardar", func() -> void:
+		var ruta := RpgMessageBox.ESTILOS.path_join(_msg_nombre() + ".tres")
+		var err := ResourceSaver.save(_msg_actual(), ruta)
+		_say("Guardado %s." % ruta if err == OK else "No se pudo guardar %s (%s)." % [ruta, error_string(err)]))
+	_llenar_mensajes()
+	return tab
+
+
+func _msg_fila(grid: GridContainer, texto: String, control: Control, clave: String) -> void:
+	var l := Label.new()
+	l.text = texto
+	grid.add_child(l)
+	control.name = "Msg_" + clave
+	grid.add_child(control)
+	_msg_campos[clave] = control
+
+
+func _msg_nombre() -> String:
+	return _msg_estilo.get_item_text(_msg_estilo.selected) if _msg_estilo.selected >= 0 else RpgMessageBox.ESTILO_DEFECTO
+
+
+func _msg_actual() -> EstiloMensajeBW2:
+	return RpgMessageBox.estilo_por_nombre(_msg_nombre())
+
+
+func _llenar_mensajes() -> void:
+	var e := _msg_actual()
+	for clave: String in _msg_campos:
+		var c: Control = _msg_campos[clave]
+		var v: Variant = e.get(clave)
+		if c is OptionButton:
+			(c as OptionButton).select(int(v))
+		elif c is ColorPickerButton:
+			(c as ColorPickerButton).color = v
+		elif c is SpinBox:
+			(c as SpinBox).set_value_no_signal(float(v))
+		elif c is CheckBox:
+			(c as CheckBox).set_pressed_no_signal(bool(v))
+
+
+## Cambia una propiedad del estilo elegido (vale ya: las cajas usan el mismo recurso).
+func _msg_poner(clave: String, valor: Variant) -> void:
+	_msg_actual().set(clave, valor)
+	if _msg_prueba != null and _msg_prueba.is_open():
+		probar_mensaje()
+
+
+## Enseña un mensaje de ejemplo con el estilo elegido, encima del menú.
+func probar_mensaje() -> void:
+	if _msg_prueba == null:
+		_msg_prueba = RpgMessageBox.new()
+		_msg_prueba.name = "PruebaMensaje"
+		add_child(_msg_prueba)
+		_msg_prueba.layer = 128
+	var punto := get_viewport().get_visible_rect().size * Vector2(0.5, 0.25)
+	_msg_prueba.show_message("¡Hola! Así se ve la caja de mensajes con el estilo «%s».\nPulsa A para seguir." % _msg_nombre(),
+		false, _msg_nombre(), func() -> Vector2: return punto)
+
+
+func _process(_delta: float) -> void:
+	if _msg_prueba != null and _msg_prueba.is_open():
+		var a := RpgInput.A if Input.is_action_just_pressed(&"nova_a") else 0
+		_msg_prueba.update(a)
 
 
 # --- Mapas 3D -----------------------------------------------------------------

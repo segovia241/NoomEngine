@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=30 format=3]
 
 [ext_resource type="Script" path="res://scripts/maps3d/mapa3d_bw2.gd" id="1"]
 [ext_resource type="PackedScene" path="res://graphics/bw2_campo/mapas/aspertia_city/overworld_2_map01_21/model.glb" id="2"]
@@ -28,6 +28,7 @@
 [ext_resource type="Resource" path="res://data/characters/bw2/rival.tres" id="g_rival"]
 [ext_resource type="PackedScene" path="res://graphics/bw2_campo/props/naturaleza/hierba_alta/model.glb" id="27_nova"]
 [ext_resource type="Resource" path="res://data/encounters/pueblo_prueba.tres" id="encuentros"]
+[ext_resource type="Script" path="res://scripts/maps3d/terreno_editable_bw2.gd" id="29_nova"]
 
 [node name="AspertiaCity3D" type="Node3D"]
 script = ExtResource("1")
@@ -212,3 +213,8 @@ graficos = ExtResource("g_rival")
 en_casilla = Vector2i(43, 763)
 mirando = 3
 mensaje = "Esta mañana has dormido mucho, {nombre}. ¡Tu madre ya ha salido a buscarte!"
+
+[node name="TerrenoEditable" type="Node3D" parent="."]
+script = ExtResource("29_nova")
+casillas = PackedInt32Array(42, 740, 48, 2, 8388608, 43, 740, 48, 2, 8388608, 44, 740, 48, 2, 8388608, 45, 740, 16, 2, 8388608, 46, 740, 16, 4, 8388608, 47, 740, 16, 4, 8388608, 48, 740, 16, 4, 8388608, 49, 740, 16, 4, 8388608, 50, 740, 16, 4, 8388608, 38, 741, 48, 1026, 8388608, 39, 741, 32, 1026, 8388608, 40, 741, 16, 1026, 8388608, 42, 741, 32, 2306, 8388608, 43, 741, 32, 2306, 8388608, 44, 741, 32, 2, 8388608, 45, 741, 16, 4, 8388608, 46, 741, 16, 4, 8388608, 47, 741, 16, 4, 8388608, 48, 741, 16, 2, 8388608, 49, 741, 16, 2, 8388608, 50, 741, 16, 4, 8388608, 42, 742, 16, 2306, 8388608, 43, 742, 16, 2306, 8388608, 45, 742, 16, 4, 8388608, 46, 742, 16, 4, 8388608, 47, 742, 16, 4, 8388608, 48, 742, 16, 4, 8388608, 49, 742, 16, 4, 8388608, 50, 742, 16, 4, 8388608, 44, 760, 16, 2, 8388608)
+texturas = "res://graphics/bw2_campo/mapas/texturas/aspertia_city"

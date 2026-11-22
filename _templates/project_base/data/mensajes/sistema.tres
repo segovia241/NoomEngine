@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EstiloMensajeBW2" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/mensajes/estilo_mensaje_bw2.gd" id="s"]
+[ext_resource type="FontFile" path="res://graphics/ui/mensajes/fuente_bw2.fnt" id="fuente"]
+[ext_resource type="Texture2D" path="res://graphics/ui/mensajes/flecha.png" id="flecha"]
+[ext_resource type="Texture2D" path="res://graphics/ui/mensajes/sistema_1.png" id="textura_marco"]
+
+[resource]
+script = ExtResource("s")
+fuente = ExtResource("fuente")
+flecha = ExtResource("flecha")
+textura_marco = ExtResource("textura_marco")
+marco = 4
+con_cola = false
+posicion = 0
+abrir_creciendo = false
+color_fondo = Color(1.0000, 1.0000, 1.0000, 1)

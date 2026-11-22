@@ -608,3 +608,23 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 140 · 2026-11-22 02:10 · pendiente
 
 > una vez termines, commita y pushea, tras ello vamos a extraer todos los recursos para mapas de pokebw2 y acomodarlos bien en el proyecto, actualmente los glb están entre parenteisis diciendo el nombre del mapa en el que están, ahora deberan decir el nombre de la carpeta en la que se encuentran, para un mejor orden lo manejaremos así, después de eso revisa lo que hace pokebw2 cada vez que caminamos sobre ciertos pisos como por ejemplo la hierba alta hace efecto de sonido y animaciones tenemos que replicarlo y que pueda ser customizable por si se quieren añadir nuevas hierbas altas etc, de paso agregas el encuentro salvaje a esta hierba alta que tendremos , y de paso extraer el msgbox de pokebw2 y replicalo como funciona ya que el que tenemos no se ve bien, poder customizar los msgbox como funciona en pokebw2
+
+## 141 · 2026-11-22 02:42 · pendiente
+
+> empieza y termina con el message box
+
+## 142 · 2026-11-22 07:15 · pendiente
+
+> en el debug que se permita modificar el diseño de la msgbox, ahora vamos a corregir la msgbox, hay huecos transparantes en la msgbox y esquinas que aparecen mal
+
+## 143 · 2026-11-22 07:34 · resuelto
+
+> vamos a corregir, estamos trabajando en el proyecto noomengine, lo que vamos a corregir es un pequeño de detalle de la msgbox que se replicó de pokebw2, actualmente se muestra una especie de indicador que señala quien está hablando, pero entre eso y la msgbox hay una separación , no deberia ser asi
+
+## 144 · 2026-11-22 07:40 · pendiente
+
+> has commit y push y despues vamos a crear otra rama y corregir lo siguiente
+>
+> al salir de un combate estando en el mapa 3d queda la pantalla oscura y no continua
+>
+> puntos a corregir > 1. combates dobles cotra entrenador > se lanz[o un charizardgmax, charizardY, en mi equipo > charizard, charizardgmax, luego al intentar teracrystalizar mi charizard se rompi[o en senido de que pedia seleccionar un ataque pero en la interfaz no habia para seleccionar, el segundo punto es la demora al cargar la primera vez el mapa, despues de la escena del profesor al mapa demora demasiado una primera vez en un juego nuevo creado por nova, lo mismo sucede en el primer combate, revisa que solucion se di[o para evitar la demora , igual sucede la primeravez que se combate

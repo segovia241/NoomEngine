@@ -677,7 +677,7 @@ class InteractionScript:
 					if obj.message.is_empty():
 						_release()
 					else:
-						map.message_box.show_message(obj.message)
+						map.message_box.show_message(obj.message, false, "", obj)
 						state = 1
 			1:
 				if not map.message_box.is_open():

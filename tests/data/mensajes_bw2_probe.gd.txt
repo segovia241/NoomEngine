@@ -1,0 +1,143 @@
+extends Node
+## Sonda de test_mensajes_bw2 (dentro de un proyecto nuevo): la caja de mensajes de B2W2
+## (RpgMessageBox, EstiloMensajeBW2, data/mensajes/).
+
+var failures := 0
+var cerrada := 0
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func _pasos(caja: RpgMessageBox, n: int, teclas := 0) -> void:
+	for i in n:
+		caja.update(teclas)
+
+
+## Avanza hasta que la caja llegue a `estado` (o se pase de `max`). Devuelve los fotogramas.
+func _hasta(caja: RpgMessageBox, estado: String, max := 2000) -> int:
+	var n := 0
+	while caja.estado() != estado and n < max:
+		caja.update(0)
+		n += 1
+	return n
+
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	# Los estilos de B2W2.
+	for nombre in ["dialogo", "grito", "pensamiento", "cartel_0", "cartel_1", "cartel_2", "cartel_3", "sistema"]:
+		var e := RpgMessageBox.estilo_por_nombre(nombre)
+		check(e != null and e.textura_marco != null and e.fuente is FontFile and e.flecha != null, "estilo «%s» con su marco, la fuente de B2W2 y la flecha" % nombre)
+	var d := RpgMessageBox.estilo_por_nombre("dialogo")
+	check(d.marco == EstiloMensajeBW2.Marco.DIALOGO_NORMAL and d.con_cola and d.posicion == EstiloMensajeBW2.Posicion.AUTO and d.lineas == 2 and d.alto_linea == 16, "diálogo: marco normal, cola, sitio automático, 2 líneas de 16")
+	check(RpgMessageBox.estilo_por_nombre("cartel_0").deslizar and not RpgMessageBox.estilo_por_nombre("cartel_0").con_cola, "cartel: se desliza, sin cola")
+	var f := d.fuente as FontFile
+	check(f.has_char("ñ".unicode_at(0)) and f.has_char("¿".unicode_at(0)) and f.has_char("é".unicode_at(0)), "la fuente tiene ñ, ¿ y é")
+
+	var caja := RpgMessageBox.new()
+	add_child(caja)
+	caja.closed.connect(func() -> void: cerrada += 1)
+	await get_tree().process_frame
+	# Velocidad media (Opciones = 1): una letra cada 2 fotogramas (1 de la DS).
+	GameSettings.set_value("text_speed", 1)
+	caja.show_message("Hola")
+	check(caja.is_open() and caja.estado() == "escribiendo", "se abre escribiendo (sin cola no hay animación)")
+	_pasos(caja, 3)
+	check(caja.lineas_visibles() == PackedStringArray(["Ho"]), "media: 2 letras en 3 fotogramas (%s)" % str(caja.lineas_visibles()))
+	var n := _hasta(caja, "espera_fin")
+	check(caja.is_printed() and not caja.is_holding(), "escrito: espera a A con la flecha")
+	check(caja._label.text == "Hola", "_label con lo escrito (como la caja anterior)")
+	caja.update(RpgInput.A)
+	check(not caja.is_open() and cerrada == 1, "A lo cierra (closed)")
+	# Lenta: una letra cada 6 fotogramas; rápida: dos por fotograma.
+	GameSettings.set_value("text_speed", 0)
+	caja.show_message("abcdef")
+	_pasos(caja, 12)
+	check(caja.lineas_visibles()[0].length() == 2, "lenta: 2 letras en 12 fotogramas (%s)" % caja.lineas_visibles()[0])
+	caja.close()
+	GameSettings.set_value("text_speed", 2)
+	caja.show_message("abcdef")
+	_pasos(caja, 2)
+	check(caja.lineas_visibles()[0].length() == 4, "rápida: 4 letras en 2 fotogramas (%s)" % caja.lineas_visibles()[0])
+	caja.close()
+	GameSettings.set_value("text_speed", 1)
+	# A mientras escribe: más deprisa.
+	caja.show_message("una frase bastante larga para la caja")
+	_pasos(caja, 1, RpgInput.A)
+	_pasos(caja, 2)
+	check(caja.lineas_visibles()[0].length() >= 8, "A acelera el texto (%d letras en 3 fotogramas)" % caja.lineas_visibles()[0].length())
+	caja.close()
+	# Líneas: con 2 llenas espera a A; A sube una línea (8 fotogramas, 2 píxeles cada uno).
+	var largo := "Esta es la primera línea del mensaje de prueba y sigue con una segunda línea que también es larga y una tercera."
+	caja.show_message(largo)
+	_hasta(caja, "espera_linea")
+	var visibles := caja.lineas_visibles()
+	check(caja.estado() == "espera_linea" and visibles.size() >= 2 and visibles[0].length() > 10, "dos líneas llenas: espera a A (%s)" % str(visibles))
+	_pasos(caja, 30)
+	check(caja.estado() == "espera_linea", "sin A no sigue")
+	caja.update(RpgInput.A)
+	check(caja.estado() == "subiendo", "A: sube una línea")
+	_pasos(caja, 8)
+	check(caja.estado() == "escribiendo" and caja.lineas_visibles()[0] == visibles[1], "subida en 8 fotogramas: la segunda línea pasa arriba")
+	_hasta(caja, "espera_fin")
+	caja.update(RpgInput.A)
+	# Páginas: un párrafo en blanco limpia la caja.
+	caja.show_message("Página uno.\n\nPágina dos.")
+	_hasta(caja, "espera_pagina")
+	check(caja.lineas_visibles() == PackedStringArray(["Página uno."]), "primera página")
+	caja.update(RpgInput.A)
+	_hasta(caja, "espera_fin")
+	check(caja.lineas_visibles() == PackedStringArray(["Página dos."]), "A: la caja se limpia y sale la segunda")
+	caja.update(RpgInput.A)
+	# hold: se queda escrita hasta close().
+	caja.show_message("¿Quieres guardar?", true)
+	_hasta(caja, "retenida")
+	caja.update(RpgInput.A)
+	check(caja.is_open() and caja.is_holding() and caja.is_printed(), "hold: A no la cierra")
+	caja.close()
+	check(not caja.is_open(), "close() la cierra")
+	# Sitio: quien habla en la mitad de arriba -> abajo; en la de abajo -> arriba (como B2W2).
+	caja.show_message("Hola", false, "", func() -> Vector2: return Vector2(320, 60))
+	check(caja.va_abajo() and caja.caja().position.y > 90, "quien habla arriba: la caja abajo (%s)" % caja.caja())
+	check(caja.estado() == "abriendo", "con cola se abre creciendo desde su punta")
+	_pasos(caja, 16)
+	check(caja.estado() == "escribiendo", "en 16 fotogramas (8 de la DS)")
+	# La cola sale pegada a la caja: la base del triángulo empieza donde la pieza de la cola ya es
+	# opaca, no en su filo transparente (sin hueco entre la cola y la caja).
+	var tex_marco: Texture2D = caja.estilo.textura_marco
+	var filas_cola: int = caja._filas_transparentes_cola(tex_marco, 2)
+	check(filas_cola == 3, "la pieza de la cola del marco normal: 3 filas transparentes por fuera (%d)" % filas_cola)
+	check(caja._filas_transparentes_cola(tex_marco, 8) == 3 and caja._filas_transparentes_cola(tex_marco, 0xd) == 7, "pinchos y ondulado: 3 y 7 filas")
+	caja.close()
+	# Al cerrarse, desaparece sola aunque nadie llame a update() (quien la maneja deja de hacerlo).
+	var escenario: Control = caja.get_node("Escenario")
+	for i in 20:
+		await get_tree().physics_frame
+	check(not escenario.visible, "cerrada, la caja desaparece sola")
+	caja.show_message("Hola", false, "", func() -> Vector2: return Vector2(320, 300))
+	check(not caja.va_abajo() and caja.caja().position.y < 20, "quien habla abajo: la caja arriba")
+	caja.close()
+	check(caja.caja().size == Vector2(304, 32), "la caja: 38 × 4 piezas (304 × 32)")
+	# Cartel: entra deslizándose (12 píxeles por fotograma de la DS: 8 fotogramas para 48).
+	caja.show_message("CIUDAD HIÚN", false, "cartel_0")
+	check(caja.estado() == "abriendo" and caja.va_abajo(), "el cartel entra desde abajo")
+	_pasos(caja, 8)
+	check(caja.estado() == "escribiendo", "en 8 fotogramas")
+	caja.close()
+	# Un estilo propio.
+	var propio := EstiloMensajeBW2.new()
+	propio.textura_marco = d.textura_marco
+	propio.fuente = d.fuente
+	propio.lineas = 3
+	propio.posicion = EstiloMensajeBW2.Posicion.ARRIBA
+	propio.color_letra = Color.RED
+	RpgMessageBox._estilos["rojo"] = propio
+	caja.show_message("Un estilo propio", false, "rojo")
+	check(caja.estilo == propio and not caja.va_abajo() and caja.caja().size.y == 48, "un estilo propio: 3 líneas, arriba")
+	caja.close()
+	print("PROBE OK" if failures == 0 else "PROBE FALLA (%d)" % failures)
+	get_tree().quit(1 if failures > 0 else 0)

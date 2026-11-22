@@ -118,6 +118,12 @@ static func register_all() -> void:
 
 	# --- Mensajes
 	c["msgbox"] = Callable(PksCommands, "_msgbox")
+	# msgstyle NOMBRE: el estilo de caja (data/mensajes/<nombre>.tres: dialogo, grito, pensamiento,
+	# cartel_0…3, sistema o uno propio) de los siguientes mensajes del script; msgstyle "" vuelve al de
+	# cada tipo de mensaje.
+	c["msgstyle"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		ctx.data["estilo_msg"] = PksProgram.unquote(_arg(a, 0, ""))
+		return null
 	c["message"] = func(ctx: PksScriptContext, a: Array) -> Variant:
 		_show(ctx, _text(ctx, _arg(a, 0)), true)
 		return null
@@ -776,10 +782,18 @@ static func _options(ctx: PksScriptContext, arg: String) -> PackedStringArray:
 	return out
 
 
-static func _show(ctx: PksScriptContext, text: String, hold: bool) -> void:
+## Muestra el texto en la caja del mapa: el estilo de `msgstyle` o el del tipo (los carteles, el de
+## cartel; el resto, el diálogo de B2W2 con la cola hacia el objeto del script si no es el jugador).
+static func _show(ctx: PksScriptContext, text: String, hold: bool, tipo := MSGBOX_DEFAULT) -> void:
 	if ctx.map != null and ctx.map.message_box != null and not ctx.immediate:
 		ctx.map.player_controls_locked = true
-		ctx.map.message_box.show_message(NovaScript.format_text(text), hold)
+		var estilo := String(ctx.data.get("estilo_msg", ""))
+		var quien: Variant = null
+		if estilo.is_empty() and tipo == MSGBOX_SIGN:
+			estilo = "cartel_0"
+		elif tipo != MSGBOX_SIGN and ctx.object != null and ctx.object != ctx.map.player:
+			quien = ctx.object
+		ctx.map.message_box.show_message(NovaScript.format_text(text), hold, estilo, quien)
 
 
 static func _wait_closed(ctx: PksScriptContext) -> Callable:
@@ -811,7 +825,7 @@ static func _msgbox(ctx: PksScriptContext, a: Array) -> Variant:
 				return true
 		MSGBOX_SIGN:
 			_lock(ctx, true)
-			_show(ctx, text, false)
+			_show(ctx, text, false, MSGBOX_SIGN)
 			return func() -> bool:
 				if ctx.map.message_box.is_open():
 					return false

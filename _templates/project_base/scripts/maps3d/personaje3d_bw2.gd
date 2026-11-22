@@ -26,6 +26,8 @@ const ESPERAS := [32, 64, 96, 128]
 @export_range(0, 8) var radio := 2
 ## Lo que dice al hablarle (un párrafo en blanco separa páginas).
 @export_multiline var mensaje := ""
+## Estilo de su caja de mensajes (data/mensajes: dialogo, grito, pensamiento…; "" = diálogo).
+@export var estilo_mensaje := ""
 ## Semilla de sus decisiones al azar (0 = una distinta cada vez).
 @export var semilla := 0
 

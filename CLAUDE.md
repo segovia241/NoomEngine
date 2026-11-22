@@ -29,6 +29,10 @@ deshacer, probar; vegetación de B2W2 sacada de los trozos con `tools/rpg/build_
 acantilados, tipo de suelo). Pruebas: `tests/test_editor_mapas_3d.gd`, `tests/test_terreno_editable_3d.gd`. Biblioteca de todos
 los recursos de mapas de B2W2 por carpetas: `tools/rpg/extraer_bw2_mapas.py` (+ `bw2_biblioteca.py`).
 
+Caja de mensajes de B2W2 (marcos, cola hacia quien habla, fuente, flecha, carteles; estilos
+personalizables en `data/mensajes/`, `msgstyle` en los scripts): `docs/MENSAJES.md`,
+`tools/rpg/build_bw2_mensajes.py`. Prueba: `tests/test_mensajes_bw2.gd`.
+
 Tilesets y mapas de Pokémon Esmeralda (pokeemerald) a mapas de Nova: `tools/emerald/convert_emerald_tileset.py`
 (`docs/CONVERTIR_EMERALD.md`; proceso, formato y trampas en `docs/guia_claude/10_tilesets_emerald.md`).
 
