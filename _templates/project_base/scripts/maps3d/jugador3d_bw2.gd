@@ -8,9 +8,9 @@ extends Node3D
 ## - Tamaño: el de B2W2, que dibuja el cuadro de un actor de 32×32 de ±1 con escala 2
 ##   (BILLBOARD_SCALES[0], field_actor_drawdata.c) en una escena de escala 7: 28 unidades, 0,875 por
 ##   píxel. Para que se vea como en su hoja (cada píxel de la hoja, un cuadrado de píxeles de pantalla
-##   del mismo tamaño), se dibuja a un número entero de píxeles de pantalla por píxel de la hoja,
-##   redondeando hacia abajo (nunca más grande que en B2W2; 3 a 1280×720, donde B2W2 daría 3,65), con
-##   el texel exacto (sin filtrar) y alineado a la rejilla de la pantalla. `escala_fija` la fuerza.
+##   del mismo tamaño) va a un número entero de píxeles de pantalla por píxel de la hoja, con el texel
+##   exacto (sin filtrar) y alineado a la rejilla de la pantalla. Mapa3DBW2 ajusta el campo de visión
+##   para que ese entero sea justo el tamaño de B2W2 (`_ajustar_campo_de_vision`).
 ## - Profundidad: B2W2 dibuja los actores con la proyección movida hacia la cámara
 ##   (objectProjectionMatrixOffset, FieldRenderPhase2_Fieldmap en src/ov036/fieldmap.c) para que el
 ##   billboard, que se inclina hacia atrás, no se meta en el edificio que tiene detrás. Aquí el
@@ -37,8 +37,6 @@ var moviendo := false
 var corriendo := false
 ## Píxeles de pantalla por píxel de la hoja (lo calcula ajustar_a_pantalla).
 var escala_pantalla := 1
-## Escala entera fija (píxeles de pantalla por píxel de la hoja); 0 = automática.
-var escala_fija := 0
 ## Lado del cuadro del sprite en unidades (32 × 0,875, encogido por el adelanto).
 var lado := MARCO * PIXEL_BW2
 var _material: ShaderMaterial
@@ -180,7 +178,8 @@ func ajustar_a_pantalla(cam: Camera3D, alto: float) -> void:
 	# Píxeles de pantalla por unidad a la profundidad del pie y del sprite.
 	var ppu_pie := alto / (2.0 * prof_pie * tan_mitad)
 	var ppu := alto / (2.0 * prof * tan_mitad)
-	escala_pantalla = escala_fija if escala_fija > 0 else escala_entera(PIXEL_BW2 * ppu_pie)
+	# Con el campo de visión que ajusta Mapa3DBW2 sale entero (salvo redondeo de coma flotante).
+	escala_pantalla = maxi(1, roundi(PIXEL_BW2 * ppu_pie))
 	lado = MARCO * escala_pantalla / ppu
 	var b := cam.global_basis.orthonormalized()
 	# Alinear el pie (centro del borde de abajo; el ancho, 32 × escala, es par) a un borde de píxel.
@@ -189,14 +188,6 @@ func ajustar_a_pantalla(cam: Camera3D, alto: float) -> void:
 	var px := cam.unproject_position(pos) * factor
 	pos += b.x * ((roundf(px.x) - px.x) / ppu) - b.y * ((roundf(px.y) - px.y) / ppu)
 	sprite.global_transform = Transform3D(b.scaled_local(Vector3(lado, lado, lado)), pos)
-
-
-## Escala entera para `exacta` píxeles de pantalla por píxel de la hoja: hacia abajo (nunca más
-## grande que en B2W2), salvo por debajo de 2, donde se redondea (a 640×360, 1,8 -> 2 y no 1).
-static func escala_entera(exacta: float) -> int:
-	if exacta < 2.0:
-		return maxi(1, roundi(exacta))
-	return floori(exacta + 0.001)
 
 
 func _cuadro(columna: int) -> void:

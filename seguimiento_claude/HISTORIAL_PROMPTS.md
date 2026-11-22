@@ -580,3 +580,11 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 133 · 2026-11-21 22:48 · resuelto
 
 > tras eso verifica el sprite del persona en el mapa 3d, si bien ya no se le aplica filtro , no se aprecia la textura original se ve como que redimensionada u algo asi
+
+## 134 · 2026-11-21 22:54 · resuelto
+
+> ahora el sprite del personaje vuelve a ser demasiado grande, antes de seguir editando explicame por que sucede eso y que soluciones tenemos
+
+## 135 · 2026-11-21 22:58 · resuelto
+
+> okye, antes de continuar hice 2 pruebas, una dentro de nova y se veía como mencioné, y luego otra con la ventana aparte y se veia casi bien

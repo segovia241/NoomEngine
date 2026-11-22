@@ -77,7 +77,10 @@ func _ready() -> void:
 	check(absf(d.length() - 237.0) < 0.01, "cámara a 237 del objetivo (%.2f)" % d.length())
 	check(absf(rad_to_deg(asin(d.y / d.length())) - 53.2178) < 0.01, "inclinación 53,2° (%.3f)" % rad_to_deg(asin(d.y / d.length())))
 	check(absf(d.x) < 0.001 and d.z > 0, "yaw 0: mira al norte")
-	check(absf(mapa.camara.fov - 39.99) < 0.02, "campo de visión vertical 40° (%.2f)" % mapa.camara.fov)
+	check(absf(mapa.fov_bw2 - 39.99) < 0.02, "campo de visión de B2W2: 40° (%.2f)" % mapa.fov_bw2)
+	# A 360 líneas B2W2 da 1,8 px de pantalla por píxel de la hoja: escala 2 y el campo de visión se
+	# estrecha hasta que 28 unidades en el pie midan justo 64 px (la proporción de B2W2, a escala entera).
+	check(mapa.escala == 2 and mapa.camara.fov < mapa.fov_bw2 and mapa.camara.fov > 34.0, "escala 2 con el campo de visión ajustado (%.2f°)" % mapa.camara.fov)
 	# Andar: arriba bloquea (solo gira); abajo anda una casilla en 16 fotogramas.
 	_press("nova_up", true)
 	await _frames(20)
@@ -114,7 +117,9 @@ func _ready() -> void:
 	check(absf(abajo.y - arriba.y - 64.0) < 0.05, "mide 64 px de pantalla (%.2f)" % (abajo.y - arriba.y))
 	check(absf(abajo.y - roundf(abajo.y)) < 0.05 and absf(izq.x - roundf(izq.x)) < 0.05, "bordes en la rejilla de la pantalla (%.3f, %.3f)" % [abajo.y, izq.x])
 	check(absf(abajo.y - mapa.camara.unproject_position(pie).y) < 0.6, "el pie se ve donde está (a menos de medio píxel)")
-	check(Jugador3DBW2.escala_entera(3.65) == 3 and Jugador3DBW2.escala_entera(5.48) == 5 and Jugador3DBW2.escala_entera(1.8) == 2, "escala hacia abajo: 3,65 -> 3, 5,48 -> 5; 1,8 -> 2")
+	check(Mapa3DBW2.escala_cercana(1.8) == 2 and Mapa3DBW2.escala_cercana(3.65) == 4 and Mapa3DBW2.escala_cercana(5.3) == 5 and Mapa3DBW2.escala_cercana(0.6) == 1, "escala más cercana: 1,8 -> 2; 3,65 -> 4; 5,3 -> 5")
+	var pie_px := 360.0 / (2.0 * (pie - mapa.camara.global_position).dot(-mapa.camara.global_basis.z) * tan(deg_to_rad(mapa.camara.fov) / 2.0))
+	check(absf(28.0 * pie_px - 64.0) < 0.05, "28 unidades (el jugador de B2W2) miden 64 px en el pie: proporción de B2W2")
 	# DEBUG > Mapas 3D.
 	var lista: PackedStringArray = load("res://scripts/ui/debug/debug_menu.gd").maps3d_list()
 	check("aspertia_city" in lista, "DEBUG > Mapas 3D lista Ciudad Hiún")

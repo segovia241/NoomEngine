@@ -76,7 +76,7 @@ está probada Ciudad Hiún; otras zonas pueden necesitar lo de «Lo que falta» 
 |---|---|---|
 | Distancia | 237 | 237 (mismas unidades) |
 | Inclinación (`pitch`) | 9688 / 65536 | 53,2° sobre la horizontal |
-| Medio campo de visión (`fov`) | 3640 / 65536 | 20°, `Camera3D.fov` = 40° vertical |
+| Medio campo de visión (`fov`) | 3640 / 65536 | 20°: 40° vertical, ajustado para la escala del jugador (ver Jugador) |
 | Objetivo | el jugador + (0, 4, 0) | igual |
 | Cerca / lejos | 1 / 1024 | igual |
 
@@ -88,12 +88,16 @@ campo vertical, así que se ve lo mismo de arriba abajo y algo más a los lados.
 - Billboard como los actores de B2W2 (`BillboardActorScene_Draw`, `src/gfl/billboard.c`): mira
   siempre a la cámara (es el hijo `sprite` de `Jugador3DBW2`; el nodo es el pie del jugador).
 - **Tamaño:** B2W2 usa un cuadro de ±1 con escala 2 (`BILLBOARD_SCALES[0]`) en una escena de escala
-  7: 28 unidades para un sprite de 32 px (0,875 por píxel), que a 1280×720 serían 3,65 píxeles de
-  pantalla por píxel de la hoja. Para que se vea como en su hoja, cada píxel de la hoja tiene que
-  ser un cuadrado de píxeles de pantalla del mismo tamaño: la escala se redondea a un entero hacia
-  abajo (nunca más grande que en B2W2: 3 a 1280×720, 5 a 1920×1080; por debajo de 2 se redondea,
-  2 a 640×360), se dibuja el texel exacto (sin filtrar) y el pie se alinea a la rejilla de la
-  pantalla. `Jugador3DBW2.escala_fija` fuerza otra escala.
+  7: 28 unidades para un sprite de 32 px (0,875 por píxel). En la DS eso es casi 1 píxel de
+  pantalla por píxel del sprite; aquí casi nunca sale entero (1,8 a 360 líneas, como en la pestaña
+  Jugar de Nova; 3,65 a 720), y sin entero el pixel art se ve o redimensionado (píxeles de distinto
+  tamaño) o desproporcionado (si se redondea solo el sprite). Por eso **se ajusta el campo de
+  visión** (`Mapa3DBW2._ajustar_campo_de_vision`): sin mover la cámara (misma posición, inclinación
+  y perspectiva que B2W2, solo otro encuadre) se amplía o reduce la imagen hasta que el tamaño de
+  B2W2 dé el entero más cercano (2 a 360 líneas, con un encuadre un 10 % más cerrado; 4 a 720).
+  El jugador queda en la proporción exacta de B2W2 respecto al mapa, con el texel exacto (sin
+  filtrar) y el pie alineado a la rejilla de la pantalla: cada píxel de la hoja es un cuadrado
+  igual. `Mapa3DBW2.escala_sprite` fuerza otra escala (y el encuadre que le toca).
 - **Profundidad:** el billboard se inclina hacia atrás con la cámara y su cabeza se metía en el
   edificio de detrás. B2W2 dibuja los actores con la proyección movida hacia la cámara
   (`objectProjectionMatrixOffset`, `FieldRenderPhase2_Fieldmap` en `src/ov036/fieldmap.c`); aquí el

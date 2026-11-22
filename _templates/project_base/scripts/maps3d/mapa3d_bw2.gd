@@ -29,6 +29,9 @@ enum Resolucion {
 ## JSON del mapa (data/mapas3d/<zona>.json).
 @export_file("*.json") var datos: String = ""
 @export var resolucion: Resolucion = Resolucion.VENTANA
+## Píxeles de pantalla por píxel de la hoja del jugador; 0 = el entero más cercano al de B2W2.
+## El campo de visión se ajusta para que con esa escala el jugador quede en la proporción de B2W2.
+@export_range(0, 12) var escala_sprite := 0
 ## Gráfico del jugador (hoja 3×8 de B2W2: andar arriba, abajo, izquierda, derecha y correr). Vacío =
 ## según PlayerData.appearance (Nate o Rosa).
 @export var hoja_jugador: Texture2D
@@ -44,6 +47,9 @@ var trozos: Dictionary = {}
 var camara: Camera3D
 var jugador: Jugador3DBW2
 var _cam: Dictionary = {}
+## Campo de visión vertical de B2W2 (40°) y escala del sprite elegida en el último ajuste.
+var fov_bw2 := 40.0
+var escala := 1
 var _vista: Viewport
 var _escala_antes := -1
 var _msaa_antes := -1
@@ -56,7 +62,8 @@ func _ready() -> void:
 	camara.name = "CamaraBW2"
 	var c: Dictionary = info.get("camara", {})
 	# fov es medio campo de visión vertical en índices de ángulo de la DS (65536 = vuelta).
-	camara.fov = rad_to_deg(_idx(int(c.get("fov", 3640)))) * 2.0
+	fov_bw2 = rad_to_deg(_idx(int(c.get("fov", 3640)))) * 2.0
+	camara.fov = fov_bw2
 	camara.near = float(c.get("cerca", 1.0))
 	camara.far = float(c.get("lejos", 1024.0))
 	var entorno := Environment.new()
@@ -195,7 +202,29 @@ func actualizar_camara() -> void:
 	var dir := Vector3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch)).normalized()
 	camara.position = objetivo + dir * float(_cam.get("distancia", 237))
 	camara.look_at(objetivo, Vector3.UP)
+	_ajustar_campo_de_vision(alto_en_pixeles())
 	jugador.ajustar_a_pantalla(camara, alto_en_pixeles())
+
+
+## El sprite del jugador solo se ve como en su hoja a un número entero de píxeles de pantalla por
+## píxel de la hoja, y el tamaño de B2W2 casi nunca lo es (1,8 a 360 líneas, 3,65 a 720). En vez de
+## cambiar el tamaño del jugador, se cambia el campo de visión (sin mover la cámara: misma posición,
+## inclinación y perspectiva que B2W2, solo otro encuadre) hasta que el tamaño de B2W2 dé el entero
+## más cercano. Así el jugador queda en la proporción de B2W2 respecto al mapa y a escala entera.
+func _ajustar_campo_de_vision(alto: float) -> void:
+	var prof_pie := (jugador.global_position - camara.global_position).dot(-camara.global_basis.z)
+	var tan_bw2 := tan(deg_to_rad(fov_bw2) / 2.0)
+	# Píxeles de pantalla por píxel de la hoja con el campo de visión de B2W2.
+	var exacta := Jugador3DBW2.PIXEL_BW2 * alto / (2.0 * prof_pie * tan_bw2)
+	escala = escala_sprite if escala_sprite > 0 else escala_cercana(exacta)
+	camara.fov = rad_to_deg(2.0 * atan(Jugador3DBW2.PIXEL_BW2 * alto / (2.0 * prof_pie * escala)))
+
+
+## El entero más cercano en proporción (lo que menos cambia el encuadre): 1,8 -> 2; 3,65 -> 4; 5,3 -> 5.
+static func escala_cercana(exacta: float) -> int:
+	var abajo := maxi(1, floori(exacta))
+	var arriba := abajo + 1
+	return abajo if absf(log(exacta / abajo)) <= absf(log(arriba / exacta)) else arriba
 
 
 ## Alto real en píxeles de la imagen 3D (la ventana, el juego o el SubViewport de la DS).
