@@ -597,6 +597,10 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 
 > me gusta, vamos a commitear y hacer una rama, seguiremos trabajando en el mapa 3d, en el tab de edicion de mapa vamos a activar una flag que nos permite intercambiar entre vista 3d o 2d, ahi colocaremos el mapa de la ultima ciudad que hicimos para el test, ahora, debemos hacer bien la facil la edicion de mapas 3d, no debe ser complicado poder añadir nuevos recursos o modificar los actuales, debe ser casi igual de facil que la edicion de mapas 2d, deja algo escalable que pueda ir probando
 
-## 138 · 2026-11-22 00:00 · pendiente
+## 138 · 2026-11-22 00:00 · resuelto
 
 > me gusta mucho la verdad, vas a modificar la escena después de que elegimos al personaje, empezaremos en el mapa 3d, necesito modifiques un poco en el editor, actualmente es un poco confuso saber en que momento los objetos tocan el suelo si se modifica su altura del elemento, tambien se ve complicado el dibujar más arboles, hierbas, el surf no está aplicado al parecer, tambien se ve complicado el hacer montañas, elevaciones, etc, debemos hacerlo fácil, colocaras ow de prueba tambien, dividete en agentes para que avances más rapido, commitea antes de proceder
+
+## 139 · 2026-11-22 00:00 · pendiente
+
+> añadir sombra a los ow en el 3d, verificar los logs que arrojan porque hay varios errores al parecer que godot está capturando
