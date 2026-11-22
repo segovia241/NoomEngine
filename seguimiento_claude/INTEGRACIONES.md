@@ -11,7 +11,7 @@ hijos** (redondeada); al cambiar un detalle, recalcula hacia arriba hasta la ra�
 Fuentes al crearlo (21/11/2026): `docs/MVP.md`, `docs/PENDIENTES.md`, `docs/EDITOR_MAPAS_DISENO.md` y
 los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 
-**Nova en total: 70 %**
+**Nova en total: 71 %**
 
 ---
 
@@ -135,7 +135,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 - **Final del juego (créditos)** — 0 %
 - **Datos de la partida** (dinero, tiempo, flags, vars, Dex) — 100 %
 
-## 4. Herramientas de Nova — 79 %
+## 4. Herramientas de Nova — 80 %
 - **Crear proyectos, plantilla `.novatpl` y sandbox** — 100 % (`docs/SANDBOX.md`)
 - **Jugar dentro de Nova (pestaña Jugar)** — 100 % (`docs/JUGAR_EN_NOVA.md`)
 - **Estilo de la app y tema del juego** — 100 % (`docs/ESTILO_NOVA.md`, `docs/TEMA_JUEGO.md`)
@@ -162,7 +162,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Fase 6: editor de tilesets — 0 %
   - Fase 7: mapa de región — 0 %
   - Fase 8: extras — 0 %
-- **Editor de mapas 3D** (pestaña Mapas > Vista 3D; `docs/EDITOR_MAPAS_3D.md`) — 64 %
+- **Editor de mapas 3D** (pestaña Mapas > Vista 3D; `docs/EDITOR_MAPAS_3D.md`) — 72 %
   - Vista con el material de la DS y cámara (orbital y la de B2W2) — 100 %
   - Elegir, mover con rejilla, girar, subir, duplicar y borrar props — 100 %
   - Deshacer y rehacer (byte a byte) y guardar — 100 %
@@ -170,7 +170,15 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Inspector del prop — 100 %
   - Ver colisiones — 100 %
   - Probar aquí (pestaña Jugar o ventana) — 100 %
-  - Pintar colisiones y alturas del terreno — 0 %
+  - Terreno editable (capa por casillas en la escena; pinceles en la fila «Terreno») — 88 %
+    - Subir, bajar y aplanar con pincel 1, 3 o 5 y un paso de deshacer por trazo — 100 %
+    - Acantilados con las texturas de B2W2 (pared y borde de hierba) — 100 %
+    - Rampas y escaleras — 100 %
+    - Tipo de suelo (hierba, hierba alta, camino, arena, baldosa, agua, roca) con su tipo de B2W2 — 100 %
+    - En el juego: alturas, desniveles que no se cruzan y tipo (surf, encuentros) — 100 %
+    - Ampliar el mapa en celdas vacías de la matriz — 100 %
+    - Ver la capa y sus bordes en «Colisiones» — 100 %
+    - Transiciones entre materiales, orillas y saltos de salientes — 0 %
   - Eventos sobre el mapa 3D (NPC, warps, carteles) — 0 %
   - Miniaturas en la paleta — 0 %
   - Crear mapas 3D nuevos y cambiar trozos desde el editor — 0 %

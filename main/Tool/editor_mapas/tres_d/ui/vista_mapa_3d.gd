@@ -10,12 +10,14 @@ extends SubViewportContainer
 ## con «colocar», clic pone `modelo_colocar` en el cursor. La vista no cambia el mapa: pide los
 ## cambios con señales y el panel los convierte en comandos (con deshacer).
 
-enum Herramienta { SELECCIONAR, COLOCAR }
+enum Herramienta { SELECCIONAR, COLOCAR, TERRENO }
 
 signal seleccion_cambiada(nombres: PackedStringArray)
 signal cursor_cambiado(casilla: Vector2i, punto: Vector3, bloquea: bool)
 signal pedir_colocar(modelo: String, t: Transform3D)
 signal pedir_mover(cambios: Dictionary)
+## Pincel de terreno (HerrTerreno3D): fase 0 = empieza el trazo, 1 = sigue por otra casilla, 2 = suelta.
+signal trazo_terreno(fase: int, casilla: Vector2i)
 
 const PITCH_BW2 := 53.2178
 const DIST_BW2 := 237.0
@@ -55,6 +57,7 @@ var _arrastre := false
 var _arrastre_inicio := Vector3.ZERO
 var _arrastre_orig: Dictionary = {}
 var _arrastre_movido := false
+var _trazo := false
 
 
 func _ready() -> void:
@@ -250,6 +253,8 @@ func _gui_input(event: InputEvent) -> void:
 			pivote += (-derecha * m.relative.x + adelante * m.relative.y) * escala
 			aplicar_camara()
 		_mover_cursor(m.position)
+		if _trazo and hay_cursor:
+			trazo_terreno.emit(1, cursor)
 		if _arrastre:
 			_arrastrar()
 
@@ -315,6 +320,11 @@ func _clic(pos: Vector2, sumar: bool) -> void:
 			a.y = doc.terreno.altura_en(a)
 			pedir_colocar.emit(modelo_colocar, Transform3D(Basis.IDENTITY, a))
 		return
+	if herramienta == Herramienta.TERRENO:
+		if hay_cursor:
+			_trazo = true
+			trazo_terreno.emit(0, cursor)
+		return
 	var p := prop_en(pos)
 	if p.is_empty():
 		if not sumar:
@@ -360,6 +370,10 @@ func _arrastrar() -> void:
 
 
 func _soltar() -> void:
+	if _trazo:
+		_trazo = false
+		trazo_terreno.emit(2, cursor)
+		return
 	if not _arrastre:
 		return
 	_arrastre = false

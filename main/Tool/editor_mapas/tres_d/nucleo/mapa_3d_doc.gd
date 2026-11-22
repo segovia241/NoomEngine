@@ -43,6 +43,7 @@ static func abrir(raiz: String, nombre_zona: String) -> Mapa3DDoc:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(d.ruta_datos_abs()))
 	d.info = parsed if parsed is Dictionary else {}
 	d.terreno = Terreno3D.desde(d.info)
+	d.terreno.poner_capa(CapaTerreno3D.leer(d))
 	if d.tscn.nodo(PROPS) == null:
 		d.tscn.anadir_nodo(PROPS, "Node3D", ".", [])
 	return d
@@ -152,6 +153,7 @@ func poner_texto(texto: String) -> void:
 	tscn = TscnDocumento.desde_texto(texto)
 	tscn.ruta_abs = ruta
 	tscn.fecha_mod = fecha
+	terreno.poner_capa(CapaTerreno3D.leer(self))
 	cambiado.emit()
 
 

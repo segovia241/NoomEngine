@@ -29,6 +29,8 @@ var boton_deshacer: Button
 var boton_rehacer: Button
 var boton_seleccionar: Button
 var boton_colocar: Button
+## Pinceles de terreno (segunda fila de la barra).
+var herr_terreno: HerrTerreno3D
 var rejilla: OptionButton
 var check_colisiones: CheckBox
 var check_3d: CheckBox
@@ -89,6 +91,8 @@ func _ready() -> void:
 	_boton("Vista B2W2", "La cámara del juego (B)", func() -> void: vista.vista_bw2())
 	_boton("Centrar", "Centrar la cámara en la selección o el cursor (F)", func() -> void: vista.centrar())
 	_boton("Probar aquí", "Guardar y jugar el mapa desde la casilla del cursor (Ctrl+F5)", func() -> void: probar_aqui())
+	herr_terreno = HerrTerreno3D.new()
+	add_child(herr_terreno)
 	var division := HSplitContainer.new()
 	division.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(division)
@@ -101,6 +105,7 @@ func _ready() -> void:
 	vista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vista.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	centro.add_child(vista)
+	herr_terreno.conectar(self)
 	_sin_mapa = Label.new()
 	_sin_mapa.text = "Este proyecto no tiene mapas 3D (tools/rpg/build_bw2_mapa3d.py)."
 	_sin_mapa.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -170,6 +175,7 @@ func abrir(zona: String) -> Error:
 	historial = Historial3D.new(doc)
 	historial.cambiado.connect(_al_cambiar)
 	vista.cargar(doc)
+	herr_terreno.refrescar()
 	for i in zonas.item_count:
 		if zonas.get_item_text(i) == zona:
 			zonas.select(i)
@@ -367,6 +373,7 @@ func atajo(k: InputEventKey) -> bool:
 
 func _al_cambiar() -> void:
 	vista.refrescar_props()
+	herr_terreno.refrescar()
 	_llenar_inspector()
 	_actualizar()
 
