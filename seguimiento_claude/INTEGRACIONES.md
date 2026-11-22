@@ -11,11 +11,11 @@ hijos** (redondeada); al cambiar un detalle, recalcula hacia arriba hasta la ra�
 Fuentes al crearlo (21/11/2026): `docs/MVP.md`, `docs/PENDIENTES.md`, `docs/EDITOR_MAPAS_DISENO.md` y
 los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 
-**Nova en total: 72 %**
+**Nova en total: 73 %**
 
 ---
 
-## 1. Mundo (mapa) — 71 %
+## 1. Mundo (mapa) — 72 %
 - **Movimiento y colisiones por casillas, elevación, salientes** — 100 % (`docs/RPG_BASE.md`)
 - **NPC con tipos de movimiento** (deambular, girar, rutas, copiar) — 100 %
 - **Bicis y correr** — 100 %
@@ -59,7 +59,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - NPC en `pokecenter.tscn` — 0 %
   - PC del Centro — 0 %
 - **Mapas de ejemplo** — 60 % (Pueblo de prueba, Ruta 1, Centro Pokémon, Pueblo Esmeralda; falta un gimnasio)
-- **Mapa 3D de B2W2** (Ciudad Hiún, recreado con sus recursos; `docs/MAPA_3D_BW2.md`) — 71 %
+- **Mapa 3D de B2W2** (Ciudad Hiún, recreado con sus recursos; `docs/MAPA_3D_BW2.md`) — 82 %
   - Modelos y texturas de los trozos (repetición, espejo y recorte por eje) — 100 %
   - Edificios y objetos del mapa (props) — 100 %
   - Terreno: alturas y colisiones — 90 % (falta la capa 2 de los trozos con puentes)
@@ -73,11 +73,16 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - NPC de prueba (quieto, mirar alrededor, deambular) que ocupan su casilla y hablan — 100 %
   - Sombras de los actores (kage de fldeff_shadow.c) — 100 %
   - Agua y Surf (flag de agua, orillas, Sí / No, saltos de entrada y salida) — 100 %
-  - Encuentros salvajes en la hierba alta del 3D — 0 %
   - Luces de los actores y bordes — 0 %
   - Animaciones de texturas (agua, flores) — 0 %
-  - Música de la zona — 0 %
-  - Warps, carteles y scripts — 0 %
+  - Música, clima y cartel del lugar (como los mapas 2D) — 100 %
+  - Encuentros salvajes en la hierba alta del 3D — 100 %
+  - Warps: entrar y salir de interiores y accesos (como B2W2) — 75 %
+    - Warps de los eventos de B2W2 en el JSON, cuándo se cogen (pared, felpudo, pisar) — 100 %
+    - Transiciones (cortinillas, fundidos, tablas por tipo de zona), música y cartel al llegar — 100 %
+    - Acceso a la Ruta 19 (interior) y Ruta 19 generados — 100 %
+    - Animación de las puertas y cámara de entrada — 0 %
+  - Carteles y scripts — 0 %
 
 ## 2. Combate — 78 %
 - **Reglas (simulador de Showdown portado)** — 100 % (`docs/BATTLE_SIMULATOR.md`)

@@ -153,6 +153,9 @@ func _ready() -> void:
 	_tipos_de_props()
 	if efectos_suelo == null and ResourceLoader.exists(EFECTOS_POR_DEFECTO):
 		efectos_suelo = load(EFECTOS_POR_DEFECTO)
+	# Los interiores (área sin «exterior»): la transición de los combates de entrenador de interior.
+	if not bool(info.get("exterior", true)) and entorno == "ground":
+		entorno = "indoor"
 	capa = get_node_or_null("TerrenoEditable") as TerrenoEditableBW2
 	if capa != null:
 		capa.construir(_altura_base)
@@ -205,7 +208,9 @@ func _al_llegar(de_combate: bool, continuando: bool) -> void:
 	var pista := musica_del_mapa()
 	if pista != null:
 		RpgMusic.play(pista, get_tree())
-	if not de_combate:
+	# Llegando por un warp, el cartel sale al acabar la entrada (Warps3DBW2).
+	var por_warp := campo != null and campo.warps != null and campo.warps.pasando
+	if not de_combate and not por_warp:
 		mostrar_lugar(continuando)
 
 
@@ -285,13 +290,27 @@ func _asegurar_cartel() -> bool:
 	return true
 
 
-## Música del mapa: `musica`, «pista_musica» del JSON o la de MUSICA_BW2 para su «musica» (null si no hay).
+## Música del mapa: `musica` o la del JSON (musica_de_info, con la estación del calendario, como
+## FieldSnd_SetZoneBGM con la de B2W2). null si no hay.
 func musica_del_mapa() -> RpgMusicTrack:
 	if musica != null:
 		return musica
-	var ruta := String(info.get("pista_musica", ""))
+	return musica_de_info(info, RpgSeason.current())
+
+
+## La música de un JSON de mapa 3D: de «pistas_musica» la de la estación `estacion_actual` (las zonas
+## con música por estación, como la Ruta 19), si no «pista_musica», y si no la de MUSICA_BW2 para su
+## «musica». null si no hay ninguna. La usa también la salida por un warp (Warps3DBW2), que pone la
+## música del destino antes de cambiar de mapa.
+static func musica_de_info(datos: Dictionary, estacion_actual: int) -> RpgMusicTrack:
+	var ruta := ""
+	var pistas: Array = datos.get("pistas_musica", [])
+	if not pistas.is_empty():
+		ruta = String(pistas[clampi(estacion_actual, 0, pistas.size() - 1)])
 	if ruta.is_empty():
-		ruta = String(MUSICA_BW2.get(String(info.get("musica", "")), ""))
+		ruta = String(datos.get("pista_musica", ""))
+	if ruta.is_empty():
+		ruta = String(MUSICA_BW2.get(String(datos.get("musica", "")), ""))
 	return load(ruta) as RpgMusicTrack if not ruta.is_empty() and ResourceLoader.exists(ruta) else null
 
 

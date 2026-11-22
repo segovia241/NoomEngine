@@ -38,6 +38,9 @@ edificios y objetos (props), el terreno (alturas y colisiones) y la cámara del 
 | `scripts/maps3d/sombra3d_bw2.gd` | `Sombra3DBW2`: la sombra de los actores |
 | `scripts/maps3d/surf3d_bw2.gd` | `Surf3DBW2`: agua, orillas y Surf |
 | `graphics/bw2_campo/effects/kage.png` | La textura de la sombra de B2W2 |
+| `scripts/maps3d/warps3d_bw2.gd`, `scripts/maps3d/transicion_bw2.gd` | `Warps3DBW2` y `TransicionBW2`: entrar y salir por los warps (ver «Warps») |
+| `data/mapas3d/aspertia_gate.json`, `data/mapas3d/route_19.json` (y sus escenas) | El acceso a la Ruta 19 (interior) y la Ruta 19 |
+| `audio/sfx/field/warp_salida.ogg`, `warp_acceso.ogg` | `SEQ_SE_KAIDAN` y `SEQ_SE_FLD_102` |
 | `scripts/maps3d/terreno_editable_bw2.gd` | `TerrenoEditableBW2`: la capa de terreno editable (el nodo `TerrenoEditable` de la escena, ver abajo) |
 
 Todo lo genera `tools/rpg/build_bw2_mapa3d.py` desde `../pokebw2/res/field` (no se edita a mano;
@@ -45,11 +48,24 @@ si hace falta cambiar algo, se cambia el script y se vuelve a generar):
 
 ```
 python3 tools/rpg/build_bw2_mapa3d.py                          # Ciudad Hiún
+python3 tools/rpg/build_bw2_mapa3d.py --zona aspertia_gate     # el acceso a la Ruta 19 (interior)
+python3 tools/rpg/build_bw2_mapa3d.py --zona route_19          # la Ruta 19
 godot --headless --editor --path . --script res://tools/battle/build_template.gd
 ```
 
 Con `--solo-lugar` solo toca la música de la zona y añade al JSON que ya hay el lugar (música,
-cartel, clima; ver «Lugar, música y clima»), sin regenerar lo demás ni perder lo editado en Nova.
+cartel, clima; ver «Lugar, música y clima») y los warps (ver «Warps»), sin regenerar lo demás ni
+perder lo editado en Nova.
+
+Interiores y accesos: su matriz es de un solo mapa y no trae `zones` (todo es de la zona) y sus props
+son de `props/interior/` (el lote del área es `FIELD_PROPS_INTERIOR_...`). Como hay lotes con el
+mismo nombre fuera y dentro, el índice de props va por `exterior/<lote>` e `interior/<lote>`.
+
+Un trozo cargado desde otra zona se dibuja con el juego de texturas del área del jugador (como en
+B2W2): si es distinto del suyo, su copia va en `mapas/<juego>/<trozo>/`, para no cambiarle el aspecto
+al mapa que lo tiene como propio (p. ej. los trozos de la Ruta 19 vistos desde Ciudad Hiún y al
+revés). Un prop que comparten varios lotes y ya está copiado no se vuelve a copiar (se quedaría con
+las texturas del otro lote).
 Si `pokebw2` no está al lado del repositorio (un worktree), se le dice dónde con `POKEBW2=<ruta>`.
 
 `--zona` es el nombre de `res/field/zones/<zona>.json`; `--vecinos N` carga también los trozos de
@@ -285,6 +301,44 @@ Ruta 1) desde las secuencias de `res/sound`: introducción + una vuelta del bucl
 Para otras zonas el generador hace lo mismo con su `bgm`; un JSON sin `pista_musica` busca la pista en
 `MUSICA_BW2` (nombre de B2W2 -> `.tres`) y, si no la hay, sigue la música que suene.
 
+## Warps: interiores, accesos y rutas
+`Warps3DBW2` (`scripts/maps3d/warps3d_bw2.gd`, lo crea `Campo3DBW2`) entra y sale de los mapas como
+B2W2. Los warps salen de `res/field/events/<zona>.json` (`ZoneWarp`, `include/field/zone.h`) al
+`warps` del JSON: casilla, ancho y alto, zona y warp de destino, dirección y tipo:
+
+| `tipo` | B2W2 (`WARP_TRANSITION_*`) | Se coge | Al salir | Al llegar |
+|---|---|---|---|---|
+| `felpudo` | `MAT` (1) | sobre él, empujando contra la pared al revés de su dirección | música, `SEQ_SE_KAIDAN`, transición | transición; se queda sobre el felpudo |
+| `entrar` | `WALK_IN` (4, y 2) | empujando contra él desde delante | música, un paso dentro, `SEQ_SE_KAIDAN`, transición | transición y un paso hacia delante |
+| `puerta` | `DOOR` (3) | igual | un paso dentro, música, transición (sin la animación de la puerta aún) | transición y un paso |
+| `acceso` | `GATE` (6) | pisándolo | música, `SEQ_SE_FLD_102`, transición del edificio | transición del edificio |
+| `ninguno`, `baldosa` | `NONE` (0), `WARP_PAD` (5) | pisándolo | como el felpudo | como el felpudo |
+
+Cuándo (`src/ov036/fieldmap_event.c`): empujando contra una casilla que no deja pasar
+(`CheckWallWarpEvent`; el jugador lo avisa con su señal `choque`), el felpudo bajo los pies o el warp
+de delante, si se empuja al revés de la dirección del warp (`CheckWarpDirectionMatch`); los de pisar,
+al acabar el paso. Un warp de varias casillas lleva a la misma columna del de llegada
+(`ZoneWarp_CalcPosWeightBitsGrid`). La salida pone ya la música del destino (`FieldSnd_SetZoneBGM`)
+y la llegada enseña el cartel del lugar al acabar (`EventWarpSequenceIn_ShowPlaceName`). Un warp a un
+mapa que aún no se ha generado no hace nada (como uno sin destino en B2W2).
+
+La transición (`TransicionBW2`, `scripts/maps3d/transicion_bw2.gd`) la eligen las tablas de
+`EventGameTransition_LookupExitEffect` / `LookupEntranceEffect` (`src/ov036/field_transition.c`) con
+el tipo de efecto de las dos zonas (`efecto_transicion` del JSON, el `transition` de la zona): de una
+ciudad o ruta (0) a un acceso (2), la **cortinilla** hacia donde mira el jugador al salir y el
+**fundido a negro** al entrar; del acceso a la ruta, al revés. Las cortinillas son las de
+`src/system/wipe_sub.c` (líneas que tapan desde arriba o abajo, un rectángulo que crece o encoge de
+lado) en 6 pasos de un fotograma; los fundidos, 8 fotogramas.
+
+Ejemplo, de Ciudad Hiún a la Ruta 19 por su acceso (`tests/test_warps3d_bw2.gd`):
+1. En Ciudad Hiún, empujando hacia arriba contra la entrada (52-54, 710): música del acceso, un paso
+   dentro, sonido y cortinilla hacia arriba.
+2. En el acceso, sobre el felpudo de la misma columna (5, 14) mirando al norte, fundido desde negro y
+   sin cartel (`place_display` 0).
+3. Arriba hasta el felpudo del norte (4-6, 1) y contra la pared: música de la Ruta 19 (la de la
+   estación), sonido y fundido a negro.
+4. En la Ruta 19, cortinilla hacia arriba, un paso al norte de la puerta (53, 702) y el cartel.
+
 ## Piezas planas
 Árboles, estatuas, banderas y otros adornos son en B2W2 tarjetas planas fijas dentro del modelo
 (planos verticales cruzados y capas horizontales); ningún modelo de mapa o prop tiene nodos que
@@ -292,10 +346,13 @@ miren a la cámara. Se ven igual que en la DS, pero hacia los lados de la pantal
 los enseña de canto, y a 16:9 se ve más de los lados que en la 4:3 de la DS.
 
 ## Lo que falta
-- Música por estación u hora (B2W2 tiene variantes de algunas zonas) y la de la bici / Surf
-  (`cycle_surf_bgm`): suena siempre la `bgm` de la zona.
-- Warps, carteles y scripts sobre el mapa 3D (los de los mapas 2D de Nova aún no se usan aquí); los
-  NPC de prueba solo dicen un mensaje (sin scripts `.pks`).
+- Música por hora y la de la bici / Surf (`cycle_surf_bgm`); la de la estación sí (`pistas_musica`,
+  la del calendario).
+- Warps: la animación de las puertas (`EntranceEffect`, el prop de la puerta), la cámara de entrada
+  (`WARP_TRANSITION_CAMERA`, los 57 y siguientes), las baldosas que giran y los interiores de las casas
+  de Ciudad Hiún (sin generar: sus puertas aún no llevan a ningún sitio).
+- Carteles y scripts sobre el mapa 3D (los de los mapas 2D de Nova aún no se usan aquí); los NPC de
+  prueba solo dicen un mensaje (sin scripts `.pks`) y los de los JSON de eventos no se colocan.
 - Animación del agua.
 - El Pokémon de Surf es el de Nova (2D); en B2W2 es un modelo propio (`FldeffSurfPokemon`).
 - Animaciones de texturas (agua, flores: `maps/pattern_animations`, `srt_animation` del área).

@@ -27,6 +27,7 @@ EDITOR_MAPAS=(
 	test_mapa3d_bw2
 	test_editor_mapas_3d
 	test_suelo3d_bw2
+	test_warps3d_bw2
 	test_mensajes_bw2
 	test_terreno_editable_3d
 )

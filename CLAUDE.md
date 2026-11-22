@@ -21,8 +21,9 @@ su música, y los sprites del mapa (overworld) en el orden de Nova (`docs/guia_c
 los de la plantilla, en `graphics/characters/bw2/` y `data/characters/bw2/`).
 
 Mapas 3D de B2W2 recreados con sus recursos (modelos, texturas, props, terreno y cámara del campo;
-Ciudad Hiún, DEBUG > Mapas 3D): `tools/rpg/build_bw2_mapa3d.py`, `docs/MAPA_3D_BW2.md`. Prueba:
-`tests/test_mapa3d_bw2.gd`. Se editan en Nova (pestaña Mapas > casilla «Vista 3D»: colocar,
+Ciudad Hiún, su acceso a la Ruta 19 y la Ruta 19, DEBUG > Mapas 3D): `tools/rpg/build_bw2_mapa3d.py`,
+`docs/MAPA_3D_BW2.md`. Prueba: `tests/test_mapa3d_bw2.gd`. Entrar y salir de interiores y accesos por
+los warps de B2W2 (`Warps3DBW2`, transiciones `TransicionBW2`): prueba `tests/test_warps3d_bw2.gd`. Se editan en Nova (pestaña Mapas > casilla «Vista 3D»: colocar,
 mover, girar y borrar props, pincel y goma para árboles y hierba, contacto con el suelo, importar .glb,
 deshacer, probar; vegetación de B2W2 sacada de los trozos con `tools/rpg/build_bw2_naturaleza.py`): `docs/EDITOR_MAPAS_3D.md`
 (`main/Tool/editor_mapas/tres_d/`): pincel de árboles y hierba, terreno editable (elevaciones,

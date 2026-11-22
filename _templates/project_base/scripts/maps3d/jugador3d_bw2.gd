@@ -36,6 +36,9 @@ signal paso_empezado(desde: Vector2i, hacia: Vector2i, dir: int)
 signal paso_terminado(casilla: Vector2i, dir: int)
 ## Se pone en una casilla sin andar (al cargar el mapa, al volver de un combate…).
 signal colocado(casilla: Vector2i)
+## Ha intentado andar hacia `dir` y la casilla no deja pasar (lo mira Warps3DBW2: los warps de pared,
+## como CheckWallWarpEvent de B2W2, se cogen empujando contra ellos).
+signal choque(dir: int)
 
 var mapa: Mapa3DBW2
 var hoja: Texture2D
@@ -178,11 +181,13 @@ func _physics_process(_delta: float) -> void:
 
 
 ## Da un paso hacia `dir` si la casilla de destino no bloquea. Devuelve si ha empezado a moverse.
-func intentar_paso(dir: int) -> bool:
+## `forzar`: sin mirar si se puede pasar (entrar por un warp de pared, salir de él al llegar).
+func intentar_paso(dir: int, forzar := false) -> bool:
 	direccion = dir
 	var destino := casilla + _vector(dir)
-	if not mapa.puede_pasar(casilla, destino):
+	if not forzar and not mapa.puede_pasar(casilla, destino):
 		_cuadro(0)
+		choque.emit(dir)
 		return false
 	_desde = position
 	_hasta = Mapa3DBW2.centro_casilla(destino)

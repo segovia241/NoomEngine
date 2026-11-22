@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps3d/mapa3d_bw2.gd" id="1"]
+[ext_resource type="PackedScene" path="res://graphics/bw2_campo/mapas/shared_chip_counter_16/route_gate_m_gate01_00_00/model.glb" id="2"]
+[ext_resource type="PackedScene" path="res://graphics/bw2_campo/props/interior/mobiliario/chair01/model.glb" id="3"]
+[ext_resource type="PackedScene" path="res://graphics/bw2_campo/props/interior/comunes/dust01/model.glb" id="4"]
+
+[node name="AspertiaGate3D" type="Node3D"]
+script = ExtResource("1")
+datos = "res://data/mapas3d/aspertia_gate.json"
+
+[node name="Trozos" type="Node3D" parent="."]
+
+[node name="route_gate_m_gate01_00_00" parent="Trozos" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256, 0, 256)
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="chair01_00" parent="Props" instance=ExtResource("3")]
+transform = Transform3D(-2.22045e-16, 0, -1, 0, 1, 0, 1, 0, -2.22045e-16, 152, 0, 72)
+
+[node name="chair01_01" parent="Props" instance=ExtResource("3")]
+transform = Transform3D(-2.22045e-16, 0, -1, 0, 1, 0, 1, 0, -2.22045e-16, 152, 0, 56)
+
+[node name="dust01_02" parent="Props" instance=ExtResource("4")]
+transform = Transform3D(-2.22045e-16, 0, -1, 0, 1, 0, 1, 0, -2.22045e-16, 152, 0, 40)

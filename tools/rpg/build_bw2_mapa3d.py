@@ -30,8 +30,13 @@ Lugar (lo que en el 2D son las propiedades del grupo «Lugar» de RpgMap), de la
     `icono_nombre` (el escudo: archivo name_icon + 2 de res/graphics/field_place_name, como
     place_name_letter.c).
   - clima: `weather` (include/system/zone_weather.h) -> `clima`, el nombre de RpgWeather.Kind.
-`--solo-lugar` hace solo eso y lo añade al JSON que ya hay sin regenerar lo demás (conserva lo
-editado en Nova).
+Warps (Warps3DBW2, docs/MAPA_3D_BW2.md «Warps»), de res/field/events/<zona>.json: `warps` (casilla,
+ancho, alto, zona y warp de destino, dirección, tipo) y `efecto_transicion` (el `transition` de la
+zona); y los sonidos de los warps (SEQ_SE_KAIDAN, SEQ_SE_FLD_102) en audio/sfx/field/.
+`--solo-lugar` hace solo eso (lugar y warps) y lo añade al JSON que ya hay sin regenerar lo demás
+(conserva lo editado en Nova).
+
+Interiores y accesos (aspertia_gate...): matriz de un mapa sin `zones` y props de props/interior.
 
 La escena se edita después con el editor de mapas 3D de Nova (pestaña Mapas > Vista 3D,
 docs/EDITOR_MAPAS_3D.md): si ya existe, este script no la toca (--sobrescribir la vuelve a generar
@@ -51,6 +56,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bw2_biblioteca as bib  # noqa: E402
 from nds_sseq import render as tocar_musica  # noqa: E402
+from nds_sequence import render as tocar_efecto  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[2]
 # pokebw2 al lado del repositorio (o donde diga POKEBW2, p. ej. desde un worktree).
@@ -61,7 +67,9 @@ GRAFICOS = "graphics/bw2_campo"  # dentro de la plantilla
 TROZO = 512  # 32 casillas × 16 unidades
 PROP = re.compile(r"bw2_prop_(\d+)_id_(\d+)(?:\.\d+)?$")
 # Llegada de cada zona (casilla de la matriz): la de Vuelo de su zona, mirando al sur.
-NOMBRES = {"aspertia_city": "Ciudad Hiún"}
+NOMBRES = {"aspertia_city": "Ciudad Hiún", "aspertia_gate": "Acceso a la Ruta 19", "route_19": "Ruta 19"}
+# Estaciones de los «bgm» por estación de las zonas (spring, summer...) en el orden de RpgSeason.
+ESTACIONES = ["spring", "summer", "autumn", "winter"]
 # Clima de las zonas de B2W2 (WEATHER_*, include/system/zone_weather.h) -> RpgWeather.Kind de Nova.
 # Del 9 al 14 son los de tinte (niebla de colores): todos FOG.
 CLIMAS = {0: "CLEAR", 1: "SNOW", 2: "RAIN", 3: "SANDSTORM", 4: "BLIZZARD", 5: "FLUTTER",
@@ -71,27 +79,106 @@ CLIMAS = {0: "CLEAR", 1: "SNOW", 2: "RAIN", 3: "SANDSTORM", 4: "BLIZZARD", 5: "F
 def lugar(zona: str, info_zona: dict) -> dict:
     """Música (la toca y escribe su RpgMusicTrack), cartel y clima de la zona, para el JSON del mapa."""
     bgm = info_zona.get("bgm", "")
+    if isinstance(bgm, dict):
+        # Música por estación (Ruta 19...): una pista por estación, en `pistas_musica` (el orden de
+        # RpgSeason); `pista_musica` es la de primavera.
+        pistas = [tocar_pista(f"{zona}_{e}", bgm[e], zona) for e in ESTACIONES]
+        return {
+            "musica": bgm[ESTACIONES[0]],
+            "pista_musica": pistas[0],
+            "pistas_musica": pistas,
+            **cartel_y_clima(info_zona),
+        }
     salida = {
         "musica": bgm,
         "pista_musica": "",
+        **cartel_y_clima(info_zona),
+    }
+    if bgm.startswith("SEQ_BGM_"):
+        salida["pista_musica"] = tocar_pista(zona, bgm, zona)
+    return salida
+
+
+def cartel_y_clima(info_zona: dict) -> dict:
+    return {
         "cartel": int(info_zona.get("place_display", 1)),
         "icono_nombre": int(info_zona.get("name_icon", 15)),
         "clima": CLIMAS.get(int(info_zona.get("weather", 0)), "FOG"),
     }
-    if bgm.startswith("SEQ_BGM_"):
-        ogg = PLANTILLA / "audio" / "bgm" / "field" / f"{zona}.ogg"
-        ogg.parent.mkdir(parents=True, exist_ok=True)
-        bucle = tocar_musica(str(BW2 / "res" / "sound"), bgm[len("SEQ_BGM_"):].lower(), str(ogg))
-        pista = PLANTILLA / "data" / "music" / f"{zona}.tres"
-        pista.write_text(
-            '[gd_resource type="Resource" script_class="RpgMusicTrack" format=3]\n\n'
-            '[ext_resource type="Script" path="res://addons/nova_rpg/rpg_music_track.gd" id="1"]\n'
-            f'[ext_resource type="AudioStream" path="res://audio/bgm/field/{zona}.ogg" id="2"]\n\n'
-            f'[resource]\nscript = ExtResource("1")\nstream = ExtResource("2")\nloop_offset = {bucle:.4f}\n'
-            f'title = "{NOMBRES.get(zona, zona)} (pokebw2 {bgm})"\n', encoding="utf-8")
-        salida["pista_musica"] = f"res://data/music/{zona}.tres"
-        print(f"  música {bgm} -> {ogg.relative_to(RAIZ)} (bucle en {bucle:.2f} s)")
-    return salida
+
+
+# Pistas ya tocadas en esta ejecución (SEQ_BGM_... -> res://): la del acceso (SEQ_BGM_GATE) la
+# comparten todas las puertas.
+_PISTAS: dict[str, str] = {}
+
+
+def tocar_pista(nombre: str, bgm: str, zona: str) -> str:
+    """Toca la secuencia `bgm` (SEQ_BGM_...) a audio/bgm/field/<nombre>.ogg y escribe su
+    RpgMusicTrack (data/music/<nombre>.tres, con el punto de bucle). Devuelve su res://."""
+    if bgm in _PISTAS:
+        return _PISTAS[bgm]
+    ogg = PLANTILLA / "audio" / "bgm" / "field" / f"{nombre}.ogg"
+    ogg.parent.mkdir(parents=True, exist_ok=True)
+    bucle = tocar_musica(str(BW2 / "res" / "sound"), bgm[len("SEQ_BGM_"):].lower(), str(ogg))
+    pista = PLANTILLA / "data" / "music" / f"{nombre}.tres"
+    pista.write_text(
+        '[gd_resource type="Resource" script_class="RpgMusicTrack" format=3]\n\n'
+        '[ext_resource type="Script" path="res://addons/nova_rpg/rpg_music_track.gd" id="1"]\n'
+        f'[ext_resource type="AudioStream" path="res://audio/bgm/field/{nombre}.ogg" id="2"]\n\n'
+        f'[resource]\nscript = ExtResource("1")\nstream = ExtResource("2")\nloop_offset = {bucle:.4f}\n'
+        f'title = "{NOMBRES.get(zona, zona)} (pokebw2 {bgm})"\n', encoding="utf-8")
+    print(f"  música {bgm} -> {ogg.relative_to(RAIZ)} (bucle en {bucle:.2f} s)")
+    _PISTAS[bgm] = f"res://data/music/{nombre}.tres"
+    return _PISTAS[bgm]
+
+
+# Sonidos de los warps (src/ov036/entrance_camera.c y event_entrance_effect.c): SEQ_SE_KAIDAN al
+# salir por un warp sin puerta (salvo con la transición del edificio) y SEQ_SE_FLD_102 en los accesos
+# (WARP_TRANSITION_GATE).
+SONIDOS_WARP = {"kaidan": "warp_salida", "fld_102": "warp_acceso"}
+
+
+def sonidos_warp() -> None:
+    destino = PLANTILLA / "audio" / "sfx" / "field"
+    destino.mkdir(parents=True, exist_ok=True)
+    for seq, nombre in SONIDOS_WARP.items():
+        ogg = destino / f"{nombre}.ogg"
+        try:
+            tocar_efecto(str(BW2 / "res" / "sound"), seq, str(ogg))
+        except KeyError:
+            tocar_musica(str(BW2 / "res" / "sound"), seq, str(ogg), group="se", one_shot=True)
+        print(f"  sonido SEQ_SE_{seq.upper()} -> {ogg.relative_to(RAIZ)}")
+
+
+# Tipo de transición de los warps de B2W2 (WARP_TRANSITION_*, include/field/zone.h) -> nombre del JSON.
+TIPOS_WARP = {0: "ninguno", 1: "felpudo", 2: "entrar", 3: "puerta", 4: "entrar", 5: "baldosa",
+              6: "acceso"}
+
+
+def warps(zona: str, info_zona: dict) -> dict:
+    """Los warps de la zona (res/field/events/<zona>.json, ZoneWarp de include/field/zone.h) y el
+    tipo de efecto de transición de la zona (`transition`: GetMapTransitionEffectType, que eligen
+    las tablas de EventGameTransition_LookupExitEffect / LookupEntranceEffect)."""
+    lista = []
+    eventos = CAMPO / "events" / f"{zona}.json"
+    if eventos.exists():
+        for w in json.loads(eventos.read_text()).get("warps", []):
+            g = w["grid"]
+            tipo = int(w["transition"])
+            lista.append({
+                # Casilla de la primera casilla del warp (grid.x / grid.z son el centro de esa casilla).
+                "casilla": [int(g["x"]) // 16, int(g["z"]) // 16],
+                "ancho": int(g.get("width", 1)),
+                "alto": int(g.get("height", 1)),
+                "zona": constante(w["zone"], "ZONE_"),
+                "warp": int(w["warp"]),
+                # Dirección al llegar a este warp: la de B2W2 + 1 (1 arriba, 2 abajo, 3 izquierda,
+                # 4 derecha; 0 ninguna). Para entrar se camina al revés.
+                "direccion": int(w.get("unk4", 0)),
+                "tipo_bw2": tipo,
+                "tipo": TIPOS_WARP.get(tipo, "camara"),
+            })
+    return {"warps": lista, "efecto_transicion": int(info_zona.get("transition", 0))}
 
 
 def leer_glb(ruta: Path) -> dict:
@@ -208,20 +295,31 @@ def copiar_modelo(glb: Path, juego_texturas: str = "") -> str:
     partes = glb.relative_to(CAMPO).parts
     if partes[0] == "maps":
         rel = _INDICE.trozos[glb.parent.name]
+        # El mismo trozo se ve distinto según el área desde la que se carga (sus texturas son las del
+        # área del jugador): con otro juego de texturas que el suyo, va en mapas/<juego>/<trozo>/,
+        # para no cambiarle el aspecto al mapa de la zona que lo tiene como propio.
+        if juego_texturas and rel.split("/")[1] != juego_texturas:
+            rel = f"mapas/{juego_texturas}/{glb.parent.name}/model.glb"
     else:
         rel = _INDICE.props[(partes[1], glb.parent.parent.name, glb.parent.name)]
-    bib.copiar_modelo(glb, rel, PLANTILLA / GRAFICOS, juego_texturas)
+    destino = PLANTILLA / GRAFICOS / rel
+    if partes[0] == "maps" or not destino.exists():
+        # Un prop compartido por varios lotes ya copiado se deja como está (con las texturas del
+        # primer lote): copiarlo desde otro lo apuntaría a las texturas de ese y cambiaría el mapa
+        # que ya lo usa.
+        bib.copiar_modelo(glb, rel, PLANTILLA / GRAFICOS, juego_texturas)
     ruta = f"res://{GRAFICOS}/{rel}"
     REPETICION[ruta] = repeticion(leer_glb(glb))
     return ruta
 
 
 def indice_props() -> dict[str, dict[int, Path]]:
-    """Lote de props (carpeta) -> res_id -> carpeta del modelo."""
+    """Lote de props («exterior/<carpeta>» o «interior/<carpeta>») -> res_id -> carpeta del modelo."""
     lotes: dict[str, dict[int, Path]] = {}
-    for dato in (CAMPO / "props" / "exterior" / "models").glob("*/*/data.json"):
-        lote = dato.parent.parent.name
-        lotes.setdefault(lote, {})[json.loads(dato.read_text())["res_id"]] = dato.parent
+    for tipo in ("exterior", "interior"):
+        for dato in (CAMPO / "props" / tipo / "models").glob("*/*/data.json"):
+            lote = f"{tipo}/{dato.parent.parent.name}"
+            lotes.setdefault(lote, {})[json.loads(dato.read_text())["res_id"]] = dato.parent
     return lotes
 
 
@@ -249,7 +347,7 @@ def main() -> int:
     ap.add_argument("--sobrescribir", action="store_true",
                     help="volver a generar la escena aunque exista (se pierde lo editado en Nova)")
     ap.add_argument("--solo-lugar", action="store_true",
-                    help="solo la música, el cartel y el clima, añadidos al JSON que ya hay")
+                    help="solo la música, el cartel, el clima y los warps, añadidos al JSON que ya hay")
     args = ap.parse_args()
     zona = args.zona
     if not CAMPO.is_dir():
@@ -261,8 +359,11 @@ def main() -> int:
             raise SystemExit(f"no hay {datos.relative_to(RAIZ)}: genera antes el mapa entero")
         previo = json.loads(datos.read_text())
         previo.update(lugar(zona, info_zona))
+        previo.update(warps(zona, info_zona))
+        sonidos_warp()
+        previo["nombre"] = NOMBRES.get(zona, previo.get("nombre", zona))
         datos.write_text(json.dumps(previo, ensure_ascii=False, separators=(",", ":")))
-        print(f"{zona}: lugar añadido a {datos.relative_to(RAIZ)}")
+        print(f"{zona}: lugar y warps añadidos a {datos.relative_to(RAIZ)}")
         return 0
     matriz = json.loads((CAMPO / "matrices" / f"{constante(info_zona['matrix'], 'MAP_MATRIX_')}.json").read_text())
     fuente_c = (BW2 / "src" / "ov036" / "field_map_chunk_height.c").read_text()
@@ -274,11 +375,16 @@ def main() -> int:
     # Sombra de los actores (FldeffShadow_CreateSlot: recurso 47 del archivo de efectos del campo).
     copiar(CAMPO / "effects" / "field_effect" / "047" / "kage.png", PLANTILLA / GRAFICOS / "effects" / "kage.png")
     # Como B2W2: todos los trozos cargados usan los props y las texturas del área de la zona.
-    lote = constante(area["prop_bundle"], "FIELD_PROPS_EXTERIOR_")
+    # «exterior/<lote>» o «interior/<lote>» (hay lotes con el mismo nombre en los dos).
+    paquete = area["prop_bundle"]
+    tipo_lote = "interior" if paquete.startswith("FIELD_PROPS_INTERIOR_") else "exterior"
+    lote = f"{tipo_lote}/" + paquete.removeprefix("FIELD_PROPS_EXTERIOR_").removeprefix("FIELD_PROPS_INTERIOR_").lower()
     juego = constante(area["texture_set"], "MAP_TEXTURE_SET_")
 
     zona_const = "ZONE_" + zona.upper()
-    celdas = [(y, x) for y, fila in enumerate(matriz["zones"]) for x, z in enumerate(fila) if z == zona_const]
+    # Las matrices de un solo mapa (interiores, accesos) no traen «zones»: todo es de la zona.
+    zonas = matriz.get("zones") or [[zona_const if m else "" for m in fila] for fila in matriz["maps"]]
+    celdas = [(y, x) for y, fila in enumerate(zonas) for x, z in enumerate(fila) if z == zona_const]
     if not celdas:
         raise SystemExit(f"{zona_const} no está en la matriz")
     ys = [c[0] for c in celdas]
@@ -292,7 +398,7 @@ def main() -> int:
             if not modelo:
                 continue
             dir_trozo = CAMPO / "maps" / "models" / constante(modelo, "MAP_MODEL_")
-            zona_trozo = matriz["zones"][y][x]
+            zona_trozo = zonas[y][x]
             centro = [(x + 0.5) * TROZO, 0.0, (y + 0.5) * TROZO]
             trozo = {
                 "nombre": dir_trozo.name,
@@ -357,12 +463,15 @@ def main() -> int:
         "fondo": fondo,
         "luz_efectos": luz_efectos,
         **lugar(zona, info_zona),
+        **warps(zona, info_zona),
+        "exterior": bool(area.get("exterior", True)),
         "llegada": llegada,
         "planos": planos.lista,
         "trozos": trozos,
         "props": props,
         "repeticion": REPETICION,
     }
+    sonidos_warp()
     datos.parent.mkdir(parents=True, exist_ok=True)
     if datos.exists():
         # Los modos de repetición que apuntó el editor de Nova (modelos importados) se conservan.

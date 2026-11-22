@@ -37,6 +37,8 @@ var mapa: Mapa3DBW2
 var jugador: Jugador3DBW2
 var personajes: Array[Personaje3DBW2] = []
 var surf: Surf3DBW2
+## Los warps del mapa: entrar y salir de interiores, accesos y rutas (Warps3DBW2).
+var warps: Warps3DBW2
 ## Pokémon del equipo que siguen al jugador, en orden (Seguidor3DBW2; cuántos: GameFlags «followers»).
 var seguidores: Array[Seguidor3DBW2] = []
 ## Ya se ha pedido un combate: el campo no se suelta hasta cambiar de escena.
@@ -92,7 +94,14 @@ func iniciar(m: Mapa3DBW2) -> void:
 	jugador.paso_empezado.connect(func(desde: Vector2i, _hacia: Vector2i, _dir: int) -> void: _mover_seguidor(0, desde))
 	jugador.colocado.connect(func(_c: Vector2i) -> void: colocar_seguidores())
 	refrescar_seguidores()
-	_aclarar_al_llegar()
+	warps = Warps3DBW2.new()
+	add_child(warps)
+	warps.iniciar(self)
+	# Llegando por un warp, la entrada (Warps3DBW2) descubre la pantalla; si no, el fundido de llegada.
+	if warps.llegar():
+		NovaScript.returning_from_battle = false
+	else:
+		_aclarar_al_llegar()
 
 
 ## Al volver del combate (o al cargar partida) la pantalla llega en negro: el combate funde a negro

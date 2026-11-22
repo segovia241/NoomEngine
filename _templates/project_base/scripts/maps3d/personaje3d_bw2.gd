@@ -92,11 +92,11 @@ func _nueva_espera() -> int:
 
 
 ## Un paso hacia `dir` si no sale de su radio y Mapa3DBW2.puede_pasar le deja; si no, se gira.
-func intentar_paso(dir: int) -> bool:
+func intentar_paso(dir: int, forzar := false) -> bool:
 	direccion = dir
 	var destino := casilla + _vector(dir)
 	var lejos := absi(destino.x - en_casilla.x) > radio or absi(destino.y - en_casilla.y) > radio
-	if lejos or not mapa.puede_pasar(casilla, destino):
+	if not forzar and (lejos or not mapa.puede_pasar(casilla, destino)):
 		_cuadro(0)
 		return false
 	origen = casilla

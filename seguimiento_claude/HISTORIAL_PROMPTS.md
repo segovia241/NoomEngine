@@ -685,7 +685,7 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 
 > hay algo que corregir, si dejamos mucho tiempo la vista del party menu el paralax se aprecia de que desaparece por un momento y se termina viendo el fondo de la escena que está detrás
 
-## 159 · 2026-11-22 13:04 · pendiente
+## 159 · 2026-11-22 13:04 · resuelto
 
 > okey, commiteamos y pusheamos
 >
@@ -693,3 +693,19 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 > modificar la animacion al pisar hierba alta: el color no coincide con el que aparece en pokebw2, ademas al caminar sobre ellas parece que saltan algunas particulasde hierba por encima pequeñas que si nos quedamos quietos desaparecen.
 >
 > modificar los letreros al estar en un mapa, al mapa 3d le faltan las propiedades que tienen los mapas 2d, musica por ejemplo, clima etc, al entrar al mapa 3d debe verse el mismo letrero que aparece en bw2, con su mismo esitlo grafico : en pokebw2 aparece un letrero superior y otro inferior, revisalos bien debemos re implementarlos fielmente en el port, despues de hacer todo eso hacer un push con esos cambios
+
+## 160 · 2026-11-22 13:55 · resuelto
+
+> estamos trabjando en noomegine, revisa cual fue la ultima peticion y como fue el avanze
+
+## 161 · 2026-11-22 14:00 · resuelto
+
+> que sea fiel al pokebw2
+
+## 162 · 2026-11-22 14:02 · resuelto
+
+> okey, cuando pasen commitea y pushea
+
+## 163 · 2026-11-22 14:08 · resuelto
+
+> vas a tener que continuar con lo siguiente : revisa pokebw2 como pasa del primer pueblo a la ruta 1, tiene que pasar primero por un interior , vas a hacerlo y eempezar a implementar el entrar a interiores y salir de ellos replicando como funciona en pokebw2, tendras que hacer ese primer interior y la ruta 1 para empezar con las pruebas
