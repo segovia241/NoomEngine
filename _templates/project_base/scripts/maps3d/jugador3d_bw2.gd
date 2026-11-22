@@ -1,0 +1,135 @@
+class_name Jugador3DBW2
+extends Sprite3D
+## El jugador en un mapa 3D de B2W2 (Mapa3DBW2): un billboard como los actores de B2W2
+## (BillboardActorScene_Draw, src/gfl/billboard.c), que anda por casillas sobre el terreno del mapa.
+##
+## Tamaño: B2W2 dibuja el cuadro de un actor de 32×32 de ±1 con escala 2 (BILLBOARD_SCALES[0],
+## field_actor_drawdata.c) en una escena de escala 7 (BILLBOARD_ACTOR_SCENE_SCALE): 28 unidades,
+## 0,875 por píxel. La hoja es la de B2W2 en el orden de Nova: 3 columnas (quieto, paso 1, paso 2) y
+## 8 filas (andar arriba, abajo, izquierda, derecha; luego correr en el mismo orden).
+## Andar: 16 fotogramas por casilla a 60 por segundo (8 a 30, como B2W2); correr (B): la mitad.
+
+const PIXEL := 0.875
+const MARCO := 32
+const FOTOGRAMAS_ANDAR := 16
+const FOTOGRAMAS_CORRER := 8
+## Fotogramas que tarda en girarse sin moverse cuando se pulsa otra dirección (toque corto = girar).
+const FOTOGRAMAS_GIRO := 6
+
+var mapa: Mapa3DBW2
+var hoja: Texture2D
+var casilla := Vector2i.ZERO
+var direccion := RpgConst.DIR_SOUTH
+var moviendo := false
+var corriendo := false
+
+var _desde := Vector3.ZERO
+var _hasta := Vector3.ZERO
+var _paso := 0
+var _duracion := FOTOGRAMAS_ANDAR
+var _pie := 0
+var _giro := 0
+
+
+func _ready() -> void:
+	texture = hoja
+	pixel_size = PIXEL
+	billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	shaded = false
+	double_sided = true
+	# El pie del sprite (la fila de abajo) sobre el suelo, centrado en la casilla.
+	centered = true
+	offset = Vector2(0.0, MARCO / 2.0)
+	region_enabled = true
+	_cuadro(0)
+
+
+## Pone al jugador en una casilla del mundo, mirando a `dir`.
+func colocar(c: Vector2i, dir: int) -> void:
+	casilla = c
+	direccion = dir
+	moviendo = false
+	position = _suelo(Mapa3DBW2.centro_casilla(c))
+	_cuadro(0)
+
+
+func _suelo(p: Vector3) -> Vector3:
+	return Vector3(p.x, mapa.altura_en(p) if mapa != null else 0.0, p.z)
+
+
+func _physics_process(_delta: float) -> void:
+	if mapa == null:
+		return
+	if moviendo:
+		_avanzar()
+		return
+	var held := RpgInput.read_held()
+	var dir := RpgInput.dpad_to_direction(held)
+	corriendo = (held & RpgInput.B) != 0
+	if dir == RpgConst.DIR_NONE:
+		_giro = 0
+		_cuadro(0)
+		return
+	if dir != direccion:
+		direccion = dir
+		_giro = FOTOGRAMAS_GIRO
+		_cuadro(0)
+		return
+	if _giro > 0:
+		_giro -= 1
+		return
+	intentar_paso(dir)
+
+
+## Da un paso hacia `dir` si la casilla de destino no bloquea. Devuelve si ha empezado a moverse.
+func intentar_paso(dir: int) -> bool:
+	direccion = dir
+	var destino := casilla + _vector(dir)
+	if mapa.bloquea(destino):
+		_cuadro(0)
+		return false
+	_desde = position
+	_hasta = Mapa3DBW2.centro_casilla(destino)
+	casilla = destino
+	_paso = 0
+	_duracion = FOTOGRAMAS_CORRER if corriendo else FOTOGRAMAS_ANDAR
+	_pie = 1 - _pie
+	moviendo = true
+	return true
+
+
+func _avanzar() -> void:
+	_paso += 1
+	var t := float(_paso) / _duracion
+	position = _suelo(_desde.lerp(_hasta, t))
+	# Primera mitad del paso: el pie (alternando 1 y 2); segunda mitad: quieto.
+	_cuadro(1 + _pie if _paso <= _duracion / 2 else 0)
+	if _paso >= _duracion:
+		moviendo = false
+		position = _suelo(_hasta)
+
+
+func _cuadro(columna: int) -> void:
+	if hoja == null:
+		return
+	var fila := 0
+	match direccion:
+		RpgConst.DIR_NORTH: fila = 0
+		RpgConst.DIR_SOUTH: fila = 1
+		RpgConst.DIR_WEST: fila = 2
+		RpgConst.DIR_EAST: fila = 3
+	var filas := int(hoja.get_height()) / MARCO
+	if corriendo and moviendo and filas >= 8:
+		fila += 4
+	region_rect = Rect2(columna * MARCO, fila * MARCO, MARCO, MARCO)
+
+
+static func _vector(dir: int) -> Vector2i:
+	match dir:
+		RpgConst.DIR_NORTH: return Vector2i(0, -1)
+		RpgConst.DIR_SOUTH: return Vector2i(0, 1)
+		RpgConst.DIR_WEST: return Vector2i(-1, 0)
+		RpgConst.DIR_EAST: return Vector2i(1, 0)
+	return Vector2i.ZERO

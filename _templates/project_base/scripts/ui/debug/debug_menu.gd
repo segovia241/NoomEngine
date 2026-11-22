@@ -73,6 +73,7 @@ func _ready() -> void:
 	tabs.add_child(_build_shaders_tab())
 	tabs.add_child(_build_weather_tab())
 	tabs.add_child(_build_season_tab())
+	tabs.add_child(_build_maps3d_tab())
 	_status = Label.new()
 	_status.theme_type_variation = GameTheme.ESTADO
 	root.add_child(_status)
@@ -966,6 +967,66 @@ func _fill_flag_list(box: VBoxContainer, include: Callable) -> void:
 			_refresh_map_shaders()
 			_say("%s: %s" % [GameFlags.label(n), "sí" if on else "no"]))
 		box.add_child(cb)
+
+
+# --- Mapas 3D -----------------------------------------------------------------
+
+const MAPS3D_DATA := "res://data/mapas3d"
+const MAPS3D_SCENES := "res://scenes/maps3d"
+
+## Mapas 3D de B2W2 recreados con sus recursos (Mapa3DBW2, docs/MAPA_3D_BW2.md): un botón por
+## cada data/mapas3d/<zona>.json que tenga su escena. Esc en el mapa vuelve a la escena de antes.
+func _build_maps3d_tab() -> Control:
+	var tab := VBoxContainer.new()
+	tab.name = "Mapas 3D"
+	var info := Label.new()
+	info.text = "Mapas de Black 2 / White 2 en 3D, con sus modelos, texturas y cámara. " \
+		+ "Cruceta para andar, B para correr, Esc para volver."
+	info.theme_type_variation = GameTheme.TENUE
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tab.add_child(info)
+	var list := VBoxContainer.new()
+	list.name = "Maps3D"
+	tab.add_child(list)
+	for zona in maps3d_list():
+		var nombre := zona
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(MAPS3D_DATA.path_join(zona + ".json")))
+		if parsed is Dictionary:
+			nombre = str((parsed as Dictionary).get("nombre", zona))
+		var b := _button(list, "%s (%s)" % [nombre, zona], func() -> void: open_map3d(zona))
+		b.name = "Map3D_" + zona
+	if list.get_child_count() == 0:
+		var none := Label.new()
+		none.text = "No hay mapas 3D (tools/rpg/build_bw2_mapa3d.py)."
+		list.add_child(none)
+	return tab
+
+
+## Zonas con mapa 3D: las de data/mapas3d/*.json con su escena en scenes/maps3d/.
+static func maps3d_list() -> PackedStringArray:
+	var out := PackedStringArray()
+	for f in DirAccess.get_files_at(MAPS3D_DATA):
+		if f.ends_with(".json"):
+			var zona := f.get_basename()
+			if ResourceLoader.exists(MAPS3D_SCENES.path_join(zona + ".tscn")):
+				out.append(zona)
+	out.sort()
+	return out
+
+
+## Cierra el menú y abre el mapa 3D de `zona`; Esc en él vuelve a la escena actual.
+func open_map3d(zona: String) -> void:
+	var tree := get_tree()
+	var actual := tree.current_scene
+	# Abierto solo (F6, pestaña Escenas), el menú es la escena actual: close() cerraría el juego.
+	var suelto := get_parent() == tree.root
+	Mapa3DBW2.volver_a = actual.scene_file_path if actual != null and actual != self else ""
+	if suelto:
+		Mapa3DBW2.volver_a = SCENE
+	else:
+		closed.emit()
+		queue_free()
+	tree.change_scene_to_file(MAPS3D_SCENES.path_join(zona + ".tscn"))
 
 
 func _button(parent: Control, text: String, action: Callable) -> Button:

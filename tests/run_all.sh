@@ -24,6 +24,7 @@ EDITOR_MAPAS=(
 	test_editor_mapas_pks
 	test_editor_mapas_jugar
 	test_editor_mapas_fase2
+	test_mapa3d_bw2
 )
 for t in "${EDITOR_MAPAS[@]}"; do
 	echo "=== $t"

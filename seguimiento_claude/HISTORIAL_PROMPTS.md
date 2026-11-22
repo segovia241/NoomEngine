@@ -549,6 +549,6 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 
 > fusiona, verifica errores, y ya ve cerrando esa primera parte neceisto la rama limpia y pusheada final para seguir trabajando sobre lo ultimo
 
-## 126 · 2026-11-21 21:56 · pendiente
+## 126 · 2026-11-21 21:56 · resuelto
 
 > okey, vas a crear una carpeta más que serán para los proximos claude code , esa carpeta tendrá lo siguiente : en un archivo tendremos un historial de prompts : el prompt y la fecha y hora en la que te escribi, no guardes respuesta solo guarda un estado ahi de "pendiente" "resulto" "fallido" despues de que termines lo que pida el prompt, en esa carpeta tambien tendremos un archivo que tenga lista de todo lo integrado y un porcentaje de que tan integrado y sera una especie de rama porque cada integracion tiene detalles cada detallle un porcentaje de avanze, despues de eso,crearemos otra rama git, esto lo que haremos será nuevo : revisa pokebw2 y extraeremos/recrear un mapa en godot, el mismo estilo 3d que tiene identico replicandolo extrayendo sus recursos, dejas algun acceso o para probar ese mapa desde el debug, agarras la camara que maneja bw2 pero necesitamos que se vea igual

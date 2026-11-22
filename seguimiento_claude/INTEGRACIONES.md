@@ -11,11 +11,11 @@ hijos** (redondeada); al cambiar un detalle, recalcula hacia arriba hasta la ra�
 Fuentes al crearlo (21/11/2026): `docs/MVP.md`, `docs/PENDIENTES.md`, `docs/EDITOR_MAPAS_DISENO.md` y
 los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 
-**Nova en total: 70 %**
+**Nova en total: 71 %**
 
 ---
 
-## 1. Mundo (mapa) — 67 %
+## 1. Mundo (mapa) — 71 %
 - **Movimiento y colisiones por casillas, elevación, salientes** — 100 % (`docs/RPG_BASE.md`)
 - **NPC con tipos de movimiento** (deambular, girar, rutas, copiar) — 100 %
 - **Bicis y correr** — 100 %
@@ -59,13 +59,18 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - NPC en `pokecenter.tscn` — 0 %
   - PC del Centro — 0 %
 - **Mapas de ejemplo** — 60 % (Pueblo de prueba, Ruta 1, Centro Pokémon, Pueblo Esmeralda; falta un gimnasio)
-- **Mapa 3D de B2W2** (Ciudad Hiún, recreado con sus recursos) — 0 %
-  - Extraer el terreno y las texturas — 0 %
-  - Edificios y objetos del mapa (props) — 0 %
-  - Luces y bordes de B2W2 — 0 %
-  - Cámara 3D de B2W2 — 0 %
-  - Jugador y colisiones sobre el mapa 3D — 0 %
-  - Acceso desde DEBUG — 0 %
+- **Mapa 3D de B2W2** (Ciudad Hiún, recreado con sus recursos; `docs/MAPA_3D_BW2.md`) — 62 %
+  - Modelos y texturas de los trozos — 100 %
+  - Edificios y objetos del mapa (props) — 100 %
+  - Terreno: alturas y colisiones — 90 % (falta la capa 2 de los trozos con puentes)
+  - Cámara del campo de B2W2 — 100 %
+  - Jugador (billboard) andando y corriendo — 90 % (sin saltos de salientes)
+  - Aspecto de la DS (resolución, fondo) — 100 %
+  - Acceso desde DEBUG — 100 %
+  - Luces de los actores y bordes — 0 %
+  - Animaciones de texturas (agua, flores) — 0 %
+  - Música de la zona — 0 %
+  - NPC, warps, carteles y scripts — 0 %
 
 ## 2. Combate — 77 %
 - **Reglas (simulador de Showdown portado)** — 100 % (`docs/BATTLE_SIMULATOR.md`)
@@ -125,7 +130,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 - **Final del juego (créditos)** — 0 %
 - **Datos de la partida** (dinero, tiempo, flags, vars, Dex) — 100 %
 
-## 4. Herramientas de Nova — 80 %
+## 4. Herramientas de Nova — 81 %
 - **Crear proyectos, plantilla `.novatpl` y sandbox** — 100 % (`docs/SANDBOX.md`)
 - **Jugar dentro de Nova (pestaña Jugar)** — 100 % (`docs/JUGAR_EN_NOVA.md`)
 - **Estilo de la app y tema del juego** — 100 % (`docs/ESTILO_NOVA.md`, `docs/TEMA_JUEGO.md`)
@@ -136,10 +141,10 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Coloreado en VS Code — 100 %
   - Comandos — 90 % (faltan `trainerbattle_double`, `setmetatile`, `giveegg`)
   - Compilar al importar (`EditorImportPlugin`) — 0 %
-- **Extractor de B2W2** — 60 % (`docs/EXTRACTOR_BW2.md`)
+- **Extractor de B2W2** — 75 % (`docs/EXTRACTOR_BW2.md`)
   - Sprites de entrenador y su música — 100 %
   - Sprites del mapa (overworld) — 100 %
-  - Mapas 3D (terreno, props, texturas) — 0 %
+  - Mapas 3D (terreno, props, texturas; `tools/rpg/build_bw2_mapa3d.py`) — 60 % (probado en Ciudad Hiún)
   - Resto de gráficos, audio y animaciones — 40 %
 - **Convertidor de pokeemerald** — 100 % (`docs/CONVERTIR_EMERALD.md`)
 - **Editor de mapas (como Porymap)** — 33 % (`docs/EDITOR_MAPAS_DISENO.md`)

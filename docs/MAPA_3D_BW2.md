@@ -1,0 +1,101 @@
+# Mapas 3D de Black 2 / White 2
+
+Un mapa de B2W2 recreado en Godot con sus propios recursos: los modelos del mapa, sus texturas, los
+edificios y objetos (props), el terreno (alturas y colisiones) y la cámara del campo. El primero es
+**Ciudad Hiún** (Aspertia City, `aspertia_city`).
+
+![Ciudad Hiún](screenshots/mapa3d_ciudad_hiun.png)
+
+## Probarlo
+- En el juego: **F6 (DEBUG) > Mapas 3D > Ciudad Hiún**. Cruceta para andar, B para correr y Esc para
+  volver a la escena de antes.
+- Desde Nova: pestaña Jugar (o Escenas > el menú DEBUG suelto) y lo mismo.
+- Prueba: `tests/test_mapa3d_bw2.gd` (`godot --headless --path . res://tests/test_mapa3d_bw2.tscn`).
+
+## Qué hay en la plantilla
+| Archivo | Qué es |
+|---|---|
+| `graphics/bw2_campo/maps/models/<trozo>/model.glb` | Modelo de cada trozo de la matriz (32×32 casillas) |
+| `graphics/bw2_campo/maps/textures/<juego>/*.png` | Texturas del mapa que usan esos modelos |
+| `graphics/bw2_campo/props/exterior/models/<lote>/<prop>/model.glb` | Edificios y objetos (casas, carteles, cielo, nubes...) y sus texturas en `props/exterior/textures/` |
+| `data/mapas3d/<zona>.json` | Terreno de cada trozo, cámara, color de fondo, casilla de llegada |
+| `scenes/maps3d/<zona>.tscn` | El mapa: los trozos (`Trozos`) y los props colocados (`Props`); se puede abrir y editar en Godot |
+| `scripts/maps3d/mapa3d_bw2.gd` | `Mapa3DBW2`: terreno, cámara, jugador, aspecto de la DS |
+| `scripts/maps3d/jugador3d_bw2.gd` | `Jugador3DBW2`: el jugador (billboard) andando por casillas |
+
+Todo lo genera `tools/rpg/build_bw2_mapa3d.py` desde `../pokebw2/res/field` (no se edita a mano;
+si hace falta cambiar algo, se cambia el script y se vuelve a generar):
+
+```
+python3 tools/rpg/build_bw2_mapa3d.py                          # Ciudad Hiún
+godot --headless --editor --path . --script res://tools/battle/build_template.gd
+```
+
+`--zona` es el nombre de `res/field/zones/<zona>.json`; `--vecinos N` carga también los trozos de
+alrededor (1 por defecto). Cada zona que se genere sale sola en DEBUG > Mapas 3D. De momento solo
+está probada Ciudad Hiún; otras zonas pueden necesitar lo de «Lo que falta» (capa 2, animaciones).
+
+## Cómo lo hace B2W2 y cómo se replica
+### Modelos y texturas
+- pokebw2 ya trae cada trozo del archivo `a/0/0/8` como `.glb` (`res/field/maps/models/`) con
+  rutas relativas a sus PNG; el script los copia con la misma estructura de carpetas.
+- Los materiales son **sin iluminación** (`KHR_materials_unlit`) con **color por vértice**, que es la
+  luz que la DS lleva horneada, y las texturas usan muestreo **NEAREST**. `Mapa3DBW2` lo fuerza en
+  todas las mallas al cargar.
+- Todos los trozos cargados se dibujan con el **juego de texturas del área del jugador**
+  (`areas/<área>.json`, `texture_set`): el de la Ruta 19 sale con las texturas de Ciudad Hiún, como
+  en el juego.
+
+### Props
+- El GLB de cada trozo coloca sus props como nodos vacíos `bw2_prop_NNNN_id_XXXXX`; el número final
+  es el `res_id` del modelo, que se busca en el **lote de props del área**
+  (`prop_bundle`, `res/field/props/exterior/models/<lote>/*/data.json`).
+- Se colocan en la escena con su posición (centro del trozo + traslación del nodo) y su giro en Y.
+
+### Terreno
+- `terrain_0.csv` tiene, por casilla, una forma (plano o dos triángulos), el índice de pendiente y el
+  de altura, y el tipo de casilla. El script lo convierte a planos `[nx, ny, nz, desplazamiento]` con
+  las tablas `MAP_HEIGHT_SLOPE_TABLE` y `MAP_HEIGHT_OFFSET_TABLE` de
+  `src/ov036/field_map_chunk_height.c`.
+- `Mapa3DBW2.terreno_en(pos)` es `FieldChunkAccessor_GetTerrainCore`: elige el plano (o la mitad del
+  corte según la diagonal) y calcula `altura = -(desplazamiento + nx·x + nz·z) / ny`, con x y z
+  relativos al centro del trozo. Escaleras y rampas salen con su altura exacta.
+- **Colisión** (`MapTile_BlocksCollision`, `src/ov036/map_attr.c`): bloquea si el tipo es
+  `0xffffffff`, si su clase (16 bits de abajo) es `0xff` o si tiene el flag de colisión
+  (`TILE_FLAG_COLLISION`, bit 0 de los 16 de arriba). Fuera de los trozos cargados también bloquea.
+
+### Cámara
+`res/field/cameras/setups/<camera de la zona>.json` (la 0 en Ciudad Hiún):
+
+| Valor | B2W2 | En Godot |
+|---|---|---|
+| Distancia | 237 | 237 (mismas unidades) |
+| Inclinación (`pitch`) | 9688 / 65536 | 53,2° sobre la horizontal |
+| Medio campo de visión (`fov`) | 3640 / 65536 | 20°, `Camera3D.fov` = 40° vertical |
+| Objetivo | el jugador + (0, 4, 0) | igual |
+| Cerca / lejos | 1 / 1024 | igual |
+
+El ojo es `objetivo + distancia · (sin yaw · cos pitch, sin pitch, cos yaw · cos pitch)`
+(`FieldCameraApply_TransRot`, `src/ov036/field_camera.c`). La DS es 4:3 y Nova 16:9: se conserva el
+campo vertical, así que se ve lo mismo de arriba abajo y algo más a los lados.
+
+### Jugador
+- Billboard como los actores de B2W2 (`BillboardActorScene_Draw`, `src/gfl/billboard.c`): mira
+  siempre a la cámara. Cuadro de ±1 con escala 2 (`BILLBOARD_SCALES[0]`) en una escena de escala 7:
+  28 unidades para un sprite de 32 px (0,875 por píxel), con el pie sobre el suelo.
+- La hoja es la de Nate o Rosa (`graphics/characters/bw2/`, según `PlayerData.appearance`), 3×8.
+- Anda por casillas: 16 fotogramas por casilla (B2W2 hace 8 a 30 por segundo), 8 corriendo con B;
+  al pulsar otra dirección primero se gira. La altura sigue al terreno en cada fotograma.
+
+### Aspecto de la DS
+- Con `resolucion_ds` (activado), el 3D se dibuja a 320×180 y se amplía ×2 sin filtrar: el pixelado
+  de las 192 líneas de la DS. Apagado, se dibuja a 640×360.
+- Fondo: el color `clear` del tramo de día de las luces del área (`res/lighting/field/<lights>.json`).
+
+## Lo que falta
+- Música de la zona (`SEQ_BGM_SW_C_12`): la plantilla no trae la música de las ciudades.
+- NPC, warps, carteles y scripts sobre el mapa 3D (los de los mapas 2D de Nova aún no se usan aquí).
+- Animaciones de texturas (agua, flores: `maps/pattern_animations`, `srt_animation` del área).
+- Luces de los actores por hora del día y bordes (`edge_colors`): el jugador va sin sombrear.
+- Capa 2 del terreno (`terrain_1.csv`, los 60 trozos `GC` con puentes) y saltos de salientes.
+- Límites de la cámara (`cam_bound` de la zona; Ciudad Hiún no tiene).

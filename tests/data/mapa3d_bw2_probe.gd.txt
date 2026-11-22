@@ -1,0 +1,109 @@
+extends Node
+## Sonda de test_mapa3d_bw2 (dentro de un proyecto nuevo): Ciudad Hiún en 3D (Mapa3DBW2).
+## Valores esperados calculados aparte con los CSV de pokebw2 y las tablas de field_map_chunk_height.c.
+
+var failures := 0
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func _press(action: String, on: bool) -> void:
+	var e := InputEventAction.new()
+	e.action = action
+	e.pressed = on
+	Input.parse_input_event(e)
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	var escena := load("res://scenes/maps3d/aspertia_city.tscn") as PackedScene
+	check(escena != null, "la escena de Ciudad Hiún carga")
+	if escena == null:
+		_fin()
+		return
+	var mapa := escena.instantiate() as Mapa3DBW2
+	add_child(mapa)
+	await _frames(2)
+	# Trozos y props como en la matriz de B2W2.
+	check(mapa.trozos.size() == 4, "4 trozos de la matriz (%d)" % mapa.trozos.size())
+	check(mapa.has_node("Trozos/overworld_2_map01_22") and mapa.has_node("Trozos/overworld_2_map01_23"), "los dos trozos de la ciudad")
+	var props := mapa.get_node("Props").get_child_count()
+	check(props == 27, "27 props colocados (%d)" % props)
+	# La casa c12_house_01 (res_id 305) de MAP01_22, en (176, 16, 32) del trozo (centro 768, 0, 11520).
+	var casa_en_su_sitio := false
+	for p in mapa.get_node("Props").get_children():
+		if p.name.begins_with("c12_house_01") and p.position.is_equal_approx(Vector3(944.0, 16.0, 11552.0)):
+			casa_en_su_sitio = true
+	check(casa_en_su_sitio, "casa c12_house_01 de MAP01_22 en su sitio")
+	var mallas := mapa.find_children("*", "MeshInstance3D", true, false)
+	check(mallas.size() >= 20, "modelos importados (%d mallas)" % mallas.size())
+	var nearest := true
+	for mi: MeshInstance3D in mallas:
+		for s in mi.mesh.get_surface_count():
+			var m := mi.mesh.surface_get_material(s) as BaseMaterial3D
+			if m != null and (m.texture_filter != BaseMaterial3D.TEXTURE_FILTER_NEAREST or not m.vertex_color_use_as_albedo):
+				nearest = false
+	check(nearest, "texturas sin filtrar y con el color de vértice de la DS")
+	# Terreno (FieldChunkAccessor_GetTerrainCore).
+	var llegada := Vector2i(47, 762)
+	check(mapa.jugador.casilla == llegada, "el jugador llega a la casilla de Vuelo (%s)" % mapa.jugador.casilla)
+	check(absf(mapa.jugador.position.y - 16.004) < 0.01, "a la altura del suelo (%.3f)" % mapa.jugador.position.y)
+	check(absf(mapa.altura_en(Mapa3DBW2.centro_casilla(Vector2i(36, 717))) - 136.02) < 0.01, "escalera: altura 136,02")
+	check(absf(mapa.altura_en(Mapa3DBW2.centro_casilla(Vector2i(44, 725))) - 39.997) < 0.01, "rampa: altura 39,997")
+	check(not mapa.bloquea(llegada), "la llegada no bloquea")
+	check(mapa.bloquea(llegada + Vector2i(0, -1)), "la casilla de arriba bloquea (flag de colisión)")
+	check(mapa.bloquea(Vector2i(32 + 27, 22 * 32 + 18)), "debajo de la casa bloquea")
+	check(mapa.bloquea(Vector2i(-5, -5)), "fuera del mapa bloquea")
+	# Cámara de B2W2: 237 del objetivo (jugador + 4 en Y), 53,2° de inclinación, 40° de campo vertical.
+	var obj := mapa.jugador.position + Vector3(0, 4, 0)
+	var d := mapa.camara.position - obj
+	check(absf(d.length() - 237.0) < 0.01, "cámara a 237 del objetivo (%.2f)" % d.length())
+	check(absf(rad_to_deg(asin(d.y / d.length())) - 53.2178) < 0.01, "inclinación 53,2° (%.3f)" % rad_to_deg(asin(d.y / d.length())))
+	check(absf(d.x) < 0.001 and d.z > 0, "yaw 0: mira al norte")
+	check(absf(mapa.camara.fov - 39.99) < 0.02, "campo de visión vertical 40° (%.2f)" % mapa.camara.fov)
+	# Andar: arriba bloquea (solo gira); abajo anda una casilla en 16 fotogramas.
+	_press("nova_up", true)
+	await _frames(20)
+	_press("nova_up", false)
+	await _frames(2)
+	check(mapa.jugador.casilla == llegada and mapa.jugador.direccion == RpgConst.DIR_NORTH, "contra la pared: se gira y no se mueve")
+	_press("nova_down", true)
+	var a_medias := false
+	for i in 28:
+		await _frames(1)
+		a_medias = a_medias or mapa.jugador.moviendo
+	_press("nova_down", false)
+	await _frames(20)
+	check(a_medias, "anda (a medias del paso)")
+	check(mapa.jugador.casilla.y > llegada.y, "ha bajado al menos una casilla (%s)" % mapa.jugador.casilla)
+	check(mapa.jugador.position.is_equal_approx(Vector3((mapa.jugador.casilla.x + 0.5) * 16, mapa.jugador.position.y, (mapa.jugador.casilla.y + 0.5) * 16)), "acaba centrado en su casilla")
+	var cam_d := mapa.camara.position - (mapa.jugador.position + Vector3(0, 4, 0))
+	check(absf(cam_d.length() - 237.0) < 0.01, "la cámara le sigue")
+	# Sprite del jugador: billboard de 0,875 por píxel (28 unidades para 32 px).
+	check(mapa.jugador.billboard == BaseMaterial3D.BILLBOARD_ENABLED and is_equal_approx(mapa.jugador.pixel_size, 0.875), "billboard de B2W2 (0,875 por píxel)")
+	check(mapa.jugador.texture != null, "con la hoja de Nate/Rosa")
+	# DEBUG > Mapas 3D.
+	var lista: PackedStringArray = load("res://scripts/ui/debug/debug_menu.gd").maps3d_list()
+	check("aspertia_city" in lista, "DEBUG > Mapas 3D lista Ciudad Hiún")
+	mapa.queue_free()
+	await _frames(1)
+	var menu := (load("res://scenes/ui/debug/debug_menu.tscn") as PackedScene).instantiate()
+	add_child(menu)
+	await _frames(2)
+	check(menu.find_child("Map3D_aspertia_city", true, false) is Button, "botón de Ciudad Hiún en la pestaña")
+	menu.queue_free()
+	_fin()
+
+
+func _fin() -> void:
+	print("PROBE OK" if failures == 0 else "PROBE FALLA (%d)" % failures)
+	get_tree().quit(1 if failures > 0 else 0)

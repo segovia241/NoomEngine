@@ -99,7 +99,7 @@ func _debug_menu() -> void:
 	check(menu.theme == t, "el menú de depuración tiene el tema del juego")
 	check(menu.theme_type_variation == GameTheme.PANEL_HERRAMIENTA, "y su panel es PanelHerramienta")
 	var tabs := menu.find_children("*", "TabContainer", true, false)
-	check(tabs.size() == 1 and (tabs[0] as TabContainer).get_tab_count() == 8, "8 pestañas")
+	check(tabs.size() == 1 and (tabs[0] as TabContainer).get_tab_count() == 9, "9 pestañas (con Mapas 3D)")
 	# Abre los desplegables (sus PopupMenu) y recorre cada pestaña para que todo exista.
 	for ob in menu.find_children("*", "OptionButton", true, false):
 		(ob as OptionButton).show_popup()
