@@ -175,7 +175,19 @@ func guardar() -> Error:
 		if not rep.has(m):
 			rep[m] = ModeloGlb.repeticion(ModeloGlb.leer_json(a_abs(m)))
 			cambio = true
+	# Los modelos con `tipo_casilla` en su data.json (la hierba alta…) ponen ese tipo en su casilla
+	# en el juego (Mapa3DBW2.tipos_de_props).
+	var tipos: Dictionary = info.get("tipo_casilla_modelos", {})
+	for p in props():
+		var m: String = p["modelo"]
+		var dj := a_abs(m).get_base_dir().path_join("data.json")
+		if not tipos.has(m) and FileAccess.file_exists(dj):
+			var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(dj))
+			if d is Dictionary and (d as Dictionary).has("tipo_casilla"):
+				tipos[m] = int(d["tipo_casilla"])
+				cambio = true
 	if cambio:
+		info["tipo_casilla_modelos"] = tipos
 		info["repeticion"] = rep
 		var f := FileAccess.open(ruta_datos_abs(), FileAccess.WRITE)
 		if f == null:

@@ -1,0 +1,123 @@
+extends Node
+## Sonda de test_suelo3d_bw2 (dentro de un proyecto nuevo): la hierba alta del mapa 3D (Suelo3DBW2,
+## EfectoSueloBW2) y sus encuentros salvajes.
+
+var failures := 0
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	if PlayerData.current == null:
+		PlayerData.current = PlayerData.new_game()
+	var mapa := (load("res://scenes/maps3d/aspertia_city.tscn") as PackedScene).instantiate() as Mapa3DBW2
+	add_child(mapa)
+	await _frames(2)
+	var suelo := mapa.campo.suelo
+	check(suelo != null and suelo.efectos != null and suelo.efectos.efectos.size() == 8, "el suelo con los 8 efectos de hierba de B2W2")
+	check(mapa.tabla_encuentros != null and suelo.encuentros.table() == mapa.tabla_encuentros, "con la tabla de encuentros del mapa")
+	# La lista: cada clase de hierba de B2W2 con su efecto y su encuentro.
+	var e := suelo.efectos.buscar(0x240004)
+	check(e != null and e.nombre == "hierba" and e.encuentro == "grass", "hierba (0x240004): «hierba», encuentro grass")
+	check(suelo.efectos.buscar(0x240006).encuentro == "dark_grass", "hierba de dobles: dark_grass")
+	check(suelo.efectos.buscar(0x240008).cuadro_reposo == 5 and suelo.efectos.buscar(0x240008).animacion.get_frame_count(&"primavera") == 6, "muy alta: 6 pasos, reposo 5")
+	check(suelo.efectos.buscar(0x800000) == null and suelo.efectos.buscar(0x040004) == null, "sin el flag 0x20, nada")
+	check(e.animacion.get_frame_count(&"invierno") == 4 and is_equal_approx(e.animacion.get_animation_speed(&"primavera"), 30.0), "4 cuadros por estación, a 30")
+	# La hierba alta colocada desde el editor pone su tipo de casilla.
+	var hierba: Node3D = null
+	for p in mapa.get_node("Props").get_children():
+		if p.scene_file_path.ends_with("naturaleza/hierba_alta/model.glb"):
+			hierba = p
+			break
+	check(hierba != null, "hay hierba alta en el mapa")
+	if hierba == null:
+		_fin()
+		return
+	var c := Mapa3DBW2.casilla_de(hierba.position)
+	check(int(mapa.terreno_en(Mapa3DBW2.centro_casilla(c))["tipo"]) == 0x240004 and suelo.efecto_en(c) == e, "su casilla es hierba (%d,%d)" % [c.x, c.y])
+	# Desde una vecina que no es hierba, pisarla.
+	var desde := Vector2i(-1, -1)
+	var dir := 0
+	for d in [RpgConst.DIR_SOUTH, RpgConst.DIR_EAST, RpgConst.DIR_WEST, RpgConst.DIR_NORTH]:
+		var v := c - Jugador3DBW2._vector(d)
+		if suelo.efecto_en(v) == null and mapa.puede_pasar(v, c) and not mapa.bloquea(v):
+			desde = v
+			dir = d
+			break
+	check(desde.x >= 0, "una casilla vecina desde la que entrar")
+	mapa.encuentros_activos = false
+	var j := mapa.jugador
+	j.colocar(desde, dir)
+	await _frames(2)
+	var antes := suelo.activos()
+	check(j.intentar_paso(dir), "el jugador entra en la hierba")
+	if dir != RpgConst.DIR_NORTH:
+		check(suelo.activos() == antes + 1 and suelo.registro[-1] == "hierba %d,%d" % [c.x, c.y], "al empezar el paso se sacude la hierba")
+	await _frames(80)
+	check(not j.moviendo and j.casilla == c, "llega")
+	check(suelo.activos() >= 1, "la hierba se queda mientras está en la casilla")
+	var a: Dictionary = suelo._activos[-1]
+	check(not a["animar"] and a["cuadro"] == 3, "acabada la sacudida, en su cuadro de reposo (3)")
+	var b: Billboard3DBW2 = a["nodo"]
+	check(b.hoja == e.animacion.get_frame_texture(a["anim"], 3) and b.is_inside_tree(), "el billboard con la textura de B2W2")
+	# Salir: se va.
+	var vuelta: int = {RpgConst.DIR_SOUTH: RpgConst.DIR_NORTH, RpgConst.DIR_NORTH: RpgConst.DIR_SOUTH,
+		RpgConst.DIR_EAST: RpgConst.DIR_WEST, RpgConst.DIR_WEST: RpgConst.DIR_EAST}[dir]
+	j.direccion = vuelta
+	j.intentar_paso(vuelta)
+	await _frames(40)
+	check(suelo.activos() == antes, "al salir de la casilla, la hierba se va")
+	# Encuentro: con la probabilidad al máximo, el paso a la hierba da un combate de su tabla.
+	mapa.encuentros_activos = true
+	var info := [{}]
+	suelo.encuentro.connect(func(i: Dictionary) -> void: info[0] = i)
+	mapa.campo.suelo.encuentro.disconnect(mapa.campo.combate_salvaje)
+	# La tasa de esta tabla llega como mucho al 13 % (RATE_CONFIGS, como B2W2): una semilla con la que
+	# la primera tirada cae dentro.
+	var semilla := 0
+	var prueba := RandomNumberGenerator.new()
+	for s in 1000:
+		prueba.seed = s
+		if prueba.randi() % 100 <= 13:
+			semilla = s
+			break
+	suelo.encuentros.rng.seed = semilla
+	RpgEncounters.terrain = "grass"
+	RpgEncounters.step_counter = 99
+	RpgEncounters.encounter_rate = 100
+	j.direccion = dir
+	j.intentar_paso(dir)
+	await _frames(40)
+	check(not (info[0] as Dictionary).is_empty() and info[0]["kind"] == "grass" and info[0]["zone"] == "grass", "encuentro salvaje en la hierba (%s)" % str(info[0]))
+	var especie: String = info[0]["pokemon"][0]["species"] if not (info[0] as Dictionary).is_empty() else ""
+	var de_tabla := false
+	for h: Dictionary in mapa.tabla_encuentros.slots("grass"):
+		de_tabla = de_tabla or String(h["species"]) == especie
+	check(de_tabla, "un Pokémon de la hierba de la tabla (%s)" % especie)
+	# Un efecto propio: otra clase, con sonido.
+	var propio := EfectoSueloBW2.new()
+	propio.nombre = "flores"
+	propio.clases = PackedInt32Array([0x30])
+	propio.animacion = e.animacion
+	propio.sonido = AudioStreamWAV.new()
+	propio.encuentro = ""
+	suelo.efectos.efectos.append(propio)
+	check(suelo.efectos.buscar(0x200030) == propio and suelo.efectos.buscar(0x200030).encuentro == "", "un efecto propio en la lista (otra clase, sin encuentros)")
+	suelo.lanzar(j, j.casilla, propio, true)
+	check(suelo._sonido.stream == propio.sonido, "su sonido suena al pisarlo")
+	_fin()
+
+
+func _fin() -> void:
+	print("PROBE OK" if failures == 0 else "PROBE FALLA (%d)" % failures)
+	get_tree().quit(1 if failures > 0 else 0)

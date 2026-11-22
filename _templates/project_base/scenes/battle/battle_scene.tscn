@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://xaxbr2kn6ai7"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://ro6e7l61b7ol" path="res://scripts/battle/battle_scene.gd" id="1_script"]
-[ext_resource type="Script" uid="uid://oymv4o3hue4w" path="res://addons/nova_battle/stage/battle_stage_view.gd" id="2_view"]
+[ext_resource type="Script" path="res://scripts/battle/battle_scene.gd" id="1_script"]
+[ext_resource type="Script" path="res://addons/nova_battle/stage/battle_stage_view.gd" id="2_view"]
 [ext_resource type="Resource" path="res://data/battle_stages/field.tres" id="3_stage"]
 [ext_resource type="PackedScene" path="res://scenes/battle/battle_hud_foe.tscn" id="4_hud_foe"]
 [ext_resource type="PackedScene" path="res://scenes/battle/battle_hud_player.tscn" id="4_hud_player"]

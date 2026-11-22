@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EfectosSueloBW2" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps3d/efectos_suelo_bw2.gd" id="s"]
+[ext_resource type="Resource" path="res://data/efectos_suelo/hierba.tres" id="e0"]
+[ext_resource type="Resource" path="res://data/efectos_suelo/hierba_b.tres" id="e1"]
+[ext_resource type="Resource" path="res://data/efectos_suelo/hierba_doble.tres" id="e2"]
+[ext_resource type="Resource" path="res://data/efectos_suelo/hierba_doble_b.tres" id="e3"]
+[ext_resource type="Resource" path="res://data/efectos_suelo/hierba_muy_alta.tres" id="e4"]
+[ext_resource type="Resource" path="res://data/efectos_suelo/hierba_muy_alta_doble.tres" id="e5"]
+[ext_resource type="Resource" path="res://data/efectos_suelo/hierba_c.tres" id="e6"]
+[ext_resource type="Resource" path="res://data/efectos_suelo/hierba_doble_c.tres" id="e7"]
+
+[resource]
+script = ExtResource("s")
+efectos = Array[Resource]([ExtResource("e0"), ExtResource("e1"), ExtResource("e2"), ExtResource("e3"), ExtResource("e4"), ExtResource("e5"), ExtResource("e6"), ExtResource("e7")])

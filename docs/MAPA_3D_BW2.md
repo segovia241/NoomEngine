@@ -246,3 +246,26 @@ los enseña de canto, y a 16:9 se ve más de los lados que en la 4:3 de la DS.
 - Luces de los actores por hora del día y bordes (`edge_colors`): los actores van sin sombrear.
 - Capa 2 del terreno (`terrain_1.csv`, los 60 trozos `GC` con puentes) y saltos de salientes.
 - Límites de la cámara (`cam_bound` de la zona; Ciudad Hiún no tiene).
+
+## Suelo: hierba alta, sonido y encuentros
+Como B2W2 (`fldeff_grass.c`, `ActorTerrainEffect_TallGrass` en `src/ov012/field_actor_tool.c`): al
+pisar una casilla de hierba (flag `0x20` del tipo de casilla) sale un billboard de 32×32 que hace su
+animación (4 cuadros de 3, 3, 3 y 4 fotogramas a 30; la hierba muy alta, 2 cuadros alternos) y se
+queda en su cuadro de reposo hasta que el actor sale de la casilla. Al ir hacia el norte se lanza al
+terminar el paso. Lo hacen el jugador y los NPC. B2W2 no pone sonido a la hierba.
+
+- **Personalizable**: cada tipo de suelo es un `EfectoSueloBW2` (`scripts/maps3d/efecto_suelo_bw2.gd`):
+  clases de casilla y flags a los que se aplica, su animación (un `SpriteFrames` con una animación por
+  estación —primavera, verano, otono, invierno— y la duración de cada cuadro), cuadro de reposo,
+  posición, escala, **sonido** opcional y tipo de **encuentro** (`grass`, `dark_grass` para dobles, o
+  nada). La lista del mapa es un `EfectosSueloBW2` (`Mapa3DBW2.efectos_suelo`; por defecto
+  `data/efectos_suelo/bw2.tres` con los 8 tipos de hierba de B2W2, que genera
+  `tools/rpg/build_bw2_efectos_suelo.py`). Para una hierba nueva: un `.tres` más en la lista.
+- **Hierba colocada en el editor**: un modelo con `tipo_casilla` en su `data.json` (la hierba alta de la
+  paleta lleva `0x240004`: hierba con encuentros) pone ese tipo en su casilla; el editor lo apunta al
+  guardar en el JSON del mapa (`tipo_casilla_modelos`) y `Mapa3DBW2.tipos_de_props` lo aplica.
+- **Encuentros salvajes**: `Suelo3DBW2` usa `RpgEncounters` (las tasas y la tabla de B2W2 del 2D) con la
+  tabla del mapa (`Mapa3DBW2.tabla_encuentros`; Ciudad Hiún lleva `data/encounters/pueblo_prueba.tres`,
+  la hierba de la Ruta 19) y también al surfear. `Campo3DBW2.combate_salvaje` lanza el combate con la
+  música y la transición de B2W2 y, al acabar, se vuelve al mapa 3D en la misma casilla.
+- Prueba: `tests/test_suelo3d_bw2.gd`.

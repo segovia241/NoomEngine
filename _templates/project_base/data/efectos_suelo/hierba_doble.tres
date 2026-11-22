@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EfectoSueloBW2" load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps3d/efecto_suelo_bw2.gd" id="s"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/006/kusaeff.1.png" id="t1"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/006/kusaeff.2.png" id="t2"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/006/kusaeff.3.png" id="t3"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/006/kusaeff.4.png" id="t4"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/007/kusaeff.1.png" id="t5"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/007/kusaeff.2.png" id="t6"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/007/kusaeff.3.png" id="t7"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/007/kusaeff.4.png" id="t8"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/008/kusaeff.1.png" id="t9"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/008/kusaeff.2.png" id="t10"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/008/kusaeff.3.png" id="t11"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/008/kusaeff.4.png" id="t12"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/009/kusaeff.1.png" id="t13"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/009/kusaeff.2.png" id="t14"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/009/kusaeff.3.png" id="t15"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/009/kusaeff.4.png" id="t16"]
+
+[sub_resource type="SpriteFrames" id="animacion"]
+animations = [{"frames": [{"duration": 3.0, "texture": ExtResource("t1")}, {"duration": 3.0, "texture": ExtResource("t2")}, {"duration": 3.0, "texture": ExtResource("t3")}, {"duration": 4.0, "texture": ExtResource("t4")}], "loop": false, "name": &"primavera", "speed": 30.0}, {"frames": [{"duration": 3.0, "texture": ExtResource("t5")}, {"duration": 3.0, "texture": ExtResource("t6")}, {"duration": 3.0, "texture": ExtResource("t7")}, {"duration": 4.0, "texture": ExtResource("t8")}], "loop": false, "name": &"verano", "speed": 30.0}, {"frames": [{"duration": 3.0, "texture": ExtResource("t9")}, {"duration": 3.0, "texture": ExtResource("t10")}, {"duration": 3.0, "texture": ExtResource("t11")}, {"duration": 4.0, "texture": ExtResource("t12")}], "loop": false, "name": &"otono", "speed": 30.0}, {"frames": [{"duration": 3.0, "texture": ExtResource("t13")}, {"duration": 3.0, "texture": ExtResource("t14")}, {"duration": 3.0, "texture": ExtResource("t15")}, {"duration": 4.0, "texture": ExtResource("t16")}], "loop": false, "name": &"invierno", "speed": 30.0}]
+
+[resource]
+script = ExtResource("s")
+nombre = "hierba_doble"
+clases = PackedInt32Array(6)
+flags = 32
+animacion = SubResource("animacion")
+cuadro_reposo = 3
+encuentro = "dark_grass"

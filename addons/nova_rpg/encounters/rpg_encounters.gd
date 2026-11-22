@@ -46,6 +46,10 @@ var spot: Dictionary = {}
 ## Si es false no aparecen fenómenos.
 var phenomena := true
 var _spot_node: Node2D
+## Sin RpgMap (los mapas 3D, Suelo3DBW2): la tabla del mapa y el tipo de encuentro de cada casilla
+## (Callable(Vector2i) -> String: "grass", "dark_grass", "surf" o "").
+var tabla_propia: EncounterTable
+var tipo_de_casilla: Callable
 
 
 func _init(m: RpgMap = null) -> void:
@@ -57,11 +61,15 @@ func _init(m: RpgMap = null) -> void:
 
 
 func table() -> EncounterTable:
+	if tabla_propia != null:
+		return tabla_propia
 	return map.current_encounter_table() if map != null else null
 
 
 ## El tipo de encuentro de una casilla ("" si no hay).
 func kind_at(t: Vector2i) -> String:
+	if tipo_de_casilla.is_valid():
+		return String(tipo_de_casilla.call(t))
 	var mb := map.get_metatile_behavior_at(t.x, t.y)
 	var MB := RpgMetatileBehavior
 	if map.player != null and map.player.test_flags(RpgConst.PLAYER_AVATAR_FLAG_SURFING) \
@@ -195,7 +203,7 @@ func _encounter(kind: String) -> Dictionary:
 
 func _update_phenomenon(player_tile: Vector2i) -> void:
 	var tb := table()
-	if not phenomena or tb == null or not spot.is_empty():
+	if map == null or not phenomena or tb == null or not spot.is_empty():
 		return
 	var land := tb.has("shaking_grass")
 	var water := tb.has("rippling_surf") or tb.has("rippling_fishing")

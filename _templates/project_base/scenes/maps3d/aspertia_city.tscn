@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene load_steps=29 format=3]
 
 [ext_resource type="Script" path="res://scripts/maps3d/mapa3d_bw2.gd" id="1"]
 [ext_resource type="PackedScene" path="res://graphics/bw2_campo/mapas/aspertia_city/overworld_2_map01_21/model.glb" id="2"]
@@ -27,10 +27,12 @@
 [ext_resource type="Resource" path="res://data/characters/bw2/hiker.tres" id="g_montanero"]
 [ext_resource type="Resource" path="res://data/characters/bw2/rival.tres" id="g_rival"]
 [ext_resource type="PackedScene" path="res://graphics/bw2_campo/props/naturaleza/hierba_alta/model.glb" id="27_nova"]
+[ext_resource type="Resource" path="res://data/encounters/pueblo_prueba.tres" id="encuentros"]
 
 [node name="AspertiaCity3D" type="Node3D"]
 script = ExtResource("1")
 datos = "res://data/mapas3d/aspertia_city.json"
+tabla_encuentros = ExtResource("encuentros")
 
 [node name="Trozos" type="Node3D" parent="."]
 

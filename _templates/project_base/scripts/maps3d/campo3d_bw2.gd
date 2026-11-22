@@ -32,6 +32,8 @@ var mapa: Mapa3DBW2
 var jugador: Jugador3DBW2
 var personajes: Array[Personaje3DBW2] = []
 var surf: Surf3DBW2
+## El suelo: hierba que se sacude, su sonido y los encuentros salvajes (Suelo3DBW2).
+var suelo: Suelo3DBW2
 var caja: RpgMessageBox
 var menu: RpgStartMenu
 ## Botones pulsados en este fotograma y mantenidos (máscaras de RpgInput).
@@ -70,7 +72,45 @@ func iniciar(m: Mapa3DBW2) -> void:
 			if p is Personaje3DBW2:
 				personajes.append(p)
 				p.iniciar(m)
+	suelo = Suelo3DBW2.new()
+	add_child(suelo)
+	suelo.iniciar(m)
+	suelo.seguir(jugador, true)
+	for p in personajes:
+		suelo.seguir(p, false)
+	suelo.encuentro.connect(combate_salvaje)
 	_volver_al_sitio_guardado()
+
+
+## Combate salvaje (como map_test._start_wild_battle): apunta el sitio para volver aquí (GameState),
+## la música de combate salvaje de B2W2 desde el encuentro y la transición de B2W2 de esa zona.
+func combate_salvaje(info: Dictionary) -> void:
+	if ocupado:
+		return
+	registro.append("combate %s" % info.get("kind", ""))
+	_parar()
+	GameState.return_scene = mapa.scene_file_path
+	GameState.return_coords = jugador.casilla
+	GameState.return_facing = jugador.direccion
+	apuntar_sitio()
+	GameState.battle_stage_id = String(info.get("stage", ""))
+	const MUSICA := "res://data/music/battle_wild.tres"
+	if ResourceLoader.exists(MUSICA):
+		RpgMusic.play(load(MUSICA), get_tree(), 0.0)
+	var combate := (load("res://scenes/battle/battle_scene.tscn") as PackedScene).instantiate()
+	combate.encounter = combate.Encounter.WILD
+	var sets := PackedStringArray()
+	for p in info.get("pokemon", []):
+		var pk := PartyPokemon.create(String(p["species"]), int(p["level"]))
+		if pk != null:
+			sets.append(pk.to_showdown_set())
+	combate.wild_team = "\n\n".join(sets)
+	if info.get("double", false):
+		combate.battle_format = "gen9randomdoublesbattle"
+	combate.use_encounter_music()
+	combate.begin_loading()
+	var fx := EncounterEffects.load_default().for_zone(String(info.get("zone", "grass")))
+	EncounterTransition.play_into_scene(mapa, fx, combate)
 
 
 ## Continuar (o volver de otra escena): GameState.resume_location apunta este mapa, la casilla y la

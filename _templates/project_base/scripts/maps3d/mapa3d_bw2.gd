@@ -40,6 +40,15 @@ enum Resolucion {
 ## según PlayerData.appearance (Nate o Rosa).
 @export var hoja_jugador: Texture2D
 
+@export_group("Suelo y encuentros")
+## Qué hace cada tipo de suelo al pisarlo (animación, sonido, encuentro): EfectosSueloBW2. Vacío =
+## la de la plantilla, data/efectos_suelo/bw2.tres (la hierba de B2W2).
+@export var efectos_suelo: EfectosSueloBW2
+## Tabla de encuentros salvajes del mapa (EncounterTable, como RpgMap.encounter_table).
+@export var tabla_encuentros: EncounterTable
+## Encuentros salvajes al andar por la hierba (y al surfear).
+@export var encuentros_activos := true
+
 ## Escena a la que vuelve Esc (la pone quien abre el mapa, DEBUG; el mapa la recoge al empezar).
 static var volver_a: String = ""
 static var _shaders: Dictionary = {}
@@ -63,11 +72,18 @@ var _msaa_antes := -1
 var campo: Campo3DBW2
 ## A dónde vuelve Esc ("" = en partida normal no se sale; ver `puede_salir`).
 var _volver := ""
+## Tipo de casilla que ponen los props (la hierba alta de la paleta pone hierba con encuentros):
+## Vector2i(casilla) -> tipo de B2W2. Del JSON del mapa, `tipo_casilla_modelos` {modelo: tipo}.
+var tipos_de_props: Dictionary = {}
+const EFECTOS_POR_DEFECTO := "res://data/efectos_suelo/bw2.tres"
 
 
 func _ready() -> void:
 	cargar(datos)
 	preparar_materiales()
+	_tipos_de_props()
+	if efectos_suelo == null and ResourceLoader.exists(EFECTOS_POR_DEFECTO):
+		efectos_suelo = load(EFECTOS_POR_DEFECTO)
 	capa = get_node_or_null("TerrenoEditable") as TerrenoEditableBW2
 	if capa != null:
 		capa.construir(_altura_base)
@@ -187,11 +203,30 @@ static func centro_casilla(c: Vector2i) -> Vector3:
 ## El terreno bajo la posición: {"altura", "tipo", "normal"}; vacío fuera del mapa. La capa de terreno
 ## editable manda en sus casillas; en las demás, el de los trozos (terreno_base_en).
 func terreno_en(pos: Vector3) -> Dictionary:
+	var t: Dictionary = {}
 	if capa != null:
-		var t := capa.terreno_en(pos)
-		if not t.is_empty():
-			return t
-	return terreno_base_en(pos)
+		t = capa.terreno_en(pos)
+	if t.is_empty():
+		t = terreno_base_en(pos)
+	# Los props que ponen su tipo de casilla (hierba alta…), donde el suelo no bloquea.
+	if not t.is_empty() and not tipos_de_props.is_empty():
+		var c := casilla_de(pos)
+		if tipos_de_props.has(c) and ((int(t["tipo"]) >> 16) & FLAG_COLISION) == 0:
+			t = t.duplicate()
+			t["tipo"] = tipos_de_props[c]
+	return t
+
+
+## Las casillas que pisan los props con `tipo_casilla_modelos` en el JSON (la hierba alta…).
+func _tipos_de_props() -> void:
+	tipos_de_props.clear()
+	var por_modelo: Dictionary = info.get("tipo_casilla_modelos", {})
+	var props := get_node_or_null("Props")
+	if por_modelo.is_empty() or props == null:
+		return
+	for p in props.get_children():
+		if p is Node3D and por_modelo.has(p.scene_file_path):
+			tipos_de_props[casilla_de((p as Node3D).position)] = int(por_modelo[p.scene_file_path])
 
 
 ## El plano de los trozos de B2W2 bajo la posición y su tipo de casilla (sin la capa editable).

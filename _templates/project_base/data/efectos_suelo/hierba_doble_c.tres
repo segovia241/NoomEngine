@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EfectoSueloBW2" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps3d/efecto_suelo_bw2.gd" id="s"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/006/kusaeff.1.png" id="t1"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/006/kusaeff.2.png" id="t2"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/006/kusaeff.3.png" id="t3"]
+[ext_resource type="Texture2D" path="res://graphics/bw2_campo/effects/hierba/006/kusaeff.4.png" id="t4"]
+
+[sub_resource type="SpriteFrames" id="animacion"]
+animations = [{"frames": [{"duration": 3.0, "texture": ExtResource("t1")}, {"duration": 3.0, "texture": ExtResource("t2")}, {"duration": 3.0, "texture": ExtResource("t3")}, {"duration": 4.0, "texture": ExtResource("t4")}], "loop": false, "name": &"primavera", "speed": 30.0}, {"frames": [{"duration": 3.0, "texture": ExtResource("t1")}, {"duration": 3.0, "texture": ExtResource("t2")}, {"duration": 3.0, "texture": ExtResource("t3")}, {"duration": 4.0, "texture": ExtResource("t4")}], "loop": false, "name": &"verano", "speed": 30.0}, {"frames": [{"duration": 3.0, "texture": ExtResource("t1")}, {"duration": 3.0, "texture": ExtResource("t2")}, {"duration": 3.0, "texture": ExtResource("t3")}, {"duration": 4.0, "texture": ExtResource("t4")}], "loop": false, "name": &"otono", "speed": 30.0}, {"frames": [{"duration": 3.0, "texture": ExtResource("t1")}, {"duration": 3.0, "texture": ExtResource("t2")}, {"duration": 3.0, "texture": ExtResource("t3")}, {"duration": 4.0, "texture": ExtResource("t4")}], "loop": false, "name": &"invierno", "speed": 30.0}]
+
+[resource]
+script = ExtResource("s")
+nombre = "hierba_doble_c"
+clases = PackedInt32Array(34)
+flags = 32
+animacion = SubResource("animacion")
+cuadro_reposo = 3
+encuentro = "dark_grass"

@@ -30,6 +30,13 @@ const FOTOGRAMAS_CORRER := 8
 ## Fotogramas que tarda en girarse sin moverse cuando se pulsa otra dirección (toque corto = girar).
 const FOTOGRAMAS_GIRO := 6
 
+## Empieza un paso de `desde` a `hacia` en la dirección `dir` (los efectos de suelo, Suelo3DBW2).
+signal paso_empezado(desde: Vector2i, hacia: Vector2i, dir: int)
+## Termina un paso en `casilla` (los efectos de suelo y los encuentros).
+signal paso_terminado(casilla: Vector2i, dir: int)
+## Se pone en una casilla sin andar (al cargar el mapa, al volver de un combate…).
+signal colocado(casilla: Vector2i)
+
 var mapa: Mapa3DBW2
 var hoja: Texture2D
 var sprite: MeshInstance3D
@@ -121,6 +128,7 @@ func colocar(c: Vector2i, dir: int) -> void:
 	moviendo = false
 	position = _suelo(Mapa3DBW2.centro_casilla(c))
 	_cuadro(0)
+	colocado.emit(c)
 
 
 func _suelo(p: Vector3) -> Vector3:
@@ -167,6 +175,7 @@ func intentar_paso(dir: int) -> bool:
 	_duracion = FOTOGRAMAS_CORRER if corriendo else FOTOGRAMAS_ANDAR
 	_pie = 1 - _pie
 	moviendo = true
+	paso_empezado.emit(casilla - _vector(dir), casilla, dir)
 	return true
 
 
@@ -179,6 +188,7 @@ func _avanzar() -> void:
 	if _paso >= _duracion:
 		moviendo = false
 		position = _suelo(_hasta)
+		paso_terminado.emit(casilla, direccion)
 
 
 ## Coloca el sprite para la cámara: mirando a ella (billboard), adelantado `ADELANTO` por la línea de
