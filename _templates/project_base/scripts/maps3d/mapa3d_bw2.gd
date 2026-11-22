@@ -50,6 +50,8 @@ var planos: Array = []
 var trozos: Dictionary = {}
 var camara: Camera3D
 var jugador: Jugador3DBW2
+## Capa de terreno editable (el hijo «TerrenoEditable», TerrenoEditableBW2) o null.
+var capa: TerrenoEditableBW2
 var _cam: Dictionary = {}
 ## Campo de visión vertical de B2W2 (40°) y escala del sprite elegida en el último ajuste.
 var fov_bw2 := 40.0
@@ -66,6 +68,9 @@ var _volver := ""
 func _ready() -> void:
 	cargar(datos)
 	preparar_materiales()
+	capa = get_node_or_null("TerrenoEditable") as TerrenoEditableBW2
+	if capa != null:
+		capa.construir(_altura_base)
 	camara = Camera3D.new()
 	camara.name = "CamaraBW2"
 	var c: Dictionary = info.get("camara", {})
@@ -179,8 +184,18 @@ static func centro_casilla(c: Vector2i) -> Vector3:
 	return Vector3((c.x + 0.5) * TILE, 0.0, (c.y + 0.5) * TILE)
 
 
-## El plano bajo la posición y su tipo de casilla: {"altura", "tipo", "normal"}; vacío fuera del mapa.
+## El terreno bajo la posición: {"altura", "tipo", "normal"}; vacío fuera del mapa. La capa de terreno
+## editable manda en sus casillas; en las demás, el de los trozos (terreno_base_en).
 func terreno_en(pos: Vector3) -> Dictionary:
+	if capa != null:
+		var t := capa.terreno_en(pos)
+		if not t.is_empty():
+			return t
+	return terreno_base_en(pos)
+
+
+## El plano de los trozos de B2W2 bajo la posición y su tipo de casilla (sin la capa editable).
+func terreno_base_en(pos: Vector3) -> Dictionary:
 	var clave := Vector2i(floori(pos.x / TROZO), floori(pos.z / TROZO))
 	if not trozos.has(clave):
 		return {}
@@ -213,6 +228,12 @@ func terreno_en(pos: Vector3) -> Dictionary:
 	return {"altura": altura, "tipo": int(ter["tipo"][i]), "normal": normal}
 
 
+## Altura de los trozos bajo el punto, o null fuera de ellos (para la capa editable).
+func _altura_base(pos: Vector3) -> Variant:
+	var t := terreno_base_en(pos)
+	return null if t.is_empty() else t["altura"]
+
+
 func altura_en(pos: Vector3) -> float:
 	var t := terreno_en(pos)
 	return float(t.get("altura", 0.0))
@@ -232,6 +253,10 @@ func bloquea(c: Vector2i) -> bool:
 ## (colisión del terreno, desniveles, agua y surf, NPC que ocupan casilla…). También lo usan los NPC
 ## (Personaje3DBW2): quien se mueve es quien está en `desde`.
 func puede_pasar(desde: Vector2i, hacia: Vector2i) -> bool:
+	# Capa editable: no se cruza un desnivel de más de 8 (salvo por los extremos de rampas y escaleras).
+	if capa != null and not capa.permite_paso(desde, hacia):
+		return false
+	# Colisión del terreno; NPC que ocupan casilla, agua y Surf (Campo3DBW2).
 	return not bloquea(hacia) and (campo == null or campo.permite_paso(desde, hacia))
 
 

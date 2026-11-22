@@ -1,0 +1,87 @@
+extends Node
+## Sonda de test_terreno_editable_3d (dentro del proyecto): Ciudad Hiún con la capa de terreno
+## editable que pintó el editor. Comprueba la capa en el juego (alturas, tipo, colisión del
+## acantilado, rampa, malla con el material de la DS) y que da lo mismo que el editor
+## (terreno_esperado.json: alturas y tipos, paso entre casillas y triángulos de cada textura).
+
+var failures := 0
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func _ready() -> void:
+	var esperado: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://terreno_esperado.json"))
+	var mapa := (load("res://scenes/maps3d/aspertia_city.tscn") as PackedScene).instantiate() as Mapa3DBW2
+	add_child(mapa)
+	await get_tree().physics_frame
+	var capa := mapa.capa
+	check(capa != null and capa.celdas().size() > 9, "el mapa tiene la capa de terreno (%d casillas)" % (capa.celdas().size() if capa != null else 0))
+	if capa == null:
+		_fin()
+		return
+	# Malla: superficies con el material de la DS y las texturas del área.
+	var m := capa.malla.mesh
+	var ds := m != null and m.get_surface_count() >= 5
+	var con_textura := true
+	for s in (m.get_surface_count() if m != null else 0):
+		var mat := m.surface_get_material(s) as ShaderMaterial
+		ds = ds and mat != null and "texelFetch" in mat.shader.code
+		con_textura = con_textura and mat != null and mat.get_shader_parameter("textura") != null
+	check(ds, "malla con el material de la DS (%d superficies)" % (m.get_surface_count() if m != null else 0))
+	check(con_textura, "todas con su textura del juego de texturas del área")
+	# Editor y juego: lo mismo.
+	var mal_altura := 0
+	for p: Array in esperado["puntos"]:
+		var t := mapa.terreno_en(Vector3(p[0], 0, p[1]))
+		if p[2] == null:
+			mal_altura += 0 if t.is_empty() else 1
+		elif t.is_empty() or absf(float(t["altura"]) - float(p[2])) > 0.001 or int(t["tipo"]) != int(p[3]):
+			mal_altura += 1
+	check(mal_altura == 0, "alturas y tipos iguales que en el editor (%d puntos, %d distintos)" % [esperado["puntos"].size(), mal_altura])
+	var mal_paso := 0
+	for q: Array in esperado["pares"]:
+		if capa.permite_paso(Vector2i(q[0], q[1]), Vector2i(q[2], q[3])) != bool(q[4]):
+			mal_paso += 1
+	check(mal_paso == 0, "el mismo paso entre casillas (%d pares, %d distintos)" % [esperado["pares"].size(), mal_paso])
+	var g := TerrenoEditableBW2.geometria(capa.celdas(), capa.altura_base)
+	var tris := {}
+	for tex: String in g:
+		tris[tex] = (g[tex][0] as PackedVector3Array).size() / 3
+	var tris_esp := {}
+	for tex: String in esperado["triangulos"]:
+		tris_esp[tex] = int(esperado["triangulos"][tex])
+	check(tris == tris_esp, "los mismos triángulos por textura (%d)" % TerrenoEditableBW2.triangulos(g))
+	var en_malla := 0
+	for s in m.get_surface_count():
+		en_malla += m.surface_get_array_len(s) / 3
+	check(en_malla == TerrenoEditableBW2.triangulos(g), "la malla tiene esos triángulos")
+	# Lo que importa al jugar.
+	var meseta := Vector2i(esperado["meseta"][0], esperado["meseta"][1])
+	var rampa := Vector2i(esperado["rampa"][0], esperado["rampa"][1])
+	var vacia := Vector2i(esperado["vacia"][0], esperado["vacia"][1])
+	var hm := mapa.altura_en(Mapa3DBW2.centro_casilla(meseta))
+	var hb := mapa.terreno_base_en(Mapa3DBW2.centro_casilla(meseta + Vector2i(1, 2)))
+	check(not hb.is_empty() and hm - float(hb["altura"]) > 12.0, "la meseta está más alta que el suelo de B2W2 (%.1f)" % hm)
+	var fuera := meseta + Vector2i(1, 2)
+	check(not mapa.puede_pasar(fuera, fuera + Vector2i(0, -1)), "acantilado: no se sube andando")
+	check(mapa.puede_pasar(rampa + Vector2i(0, 1), rampa) and mapa.puede_pasar(rampa, rampa + Vector2i(0, -1)), "por la rampa sí")
+	check(not mapa.puede_pasar(rampa + Vector2i(1, 0), rampa), "por el lado de la rampa no")
+	var tipo_alta := int(mapa.terreno_en(Mapa3DBW2.centro_casilla(meseta + Vector2i(-1, -1)))["tipo"])
+	var tipo_agua := int(mapa.terreno_en(Mapa3DBW2.centro_casilla(meseta + Vector2i(1, -1)))["tipo"])
+	check((tipo_alta >> 16) & 0x4 != 0 and (tipo_agua >> 16) & 0x2 != 0, "hierba alta con encuentros y agua con el flag de agua")
+	check(mapa.bloquea(meseta + Vector2i(1, 1)), "la roca bloquea")
+	check(not mapa.bloquea(vacia) and absf(mapa.altura_en(Mapa3DBW2.centro_casilla(vacia)) - 16.0) < 0.001, "la ampliación en una celda vacía tiene suelo")
+	# El jugador anda por la capa: colocado en la meseta, a su altura.
+	mapa.jugador.colocar(meseta, RpgConst.DIR_SOUTH)
+	await get_tree().physics_frame
+	check(absf(mapa.jugador.position.y - hm) < 0.01, "el jugador, encima de la meseta (%.1f)" % mapa.jugador.position.y)
+	_fin()
+
+
+func _fin() -> void:
+	print("PROBE OK" if failures == 0 else "PROBE FALLA (%d)" % failures)
+	get_tree().quit(1 if failures > 0 else 0)

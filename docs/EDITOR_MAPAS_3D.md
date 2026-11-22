@@ -21,7 +21,8 @@ guardar. Quitar la casilla vuelve al editor 2D.
 | Borrar a brochazos | **Goma** (4): arrastrar quita los props bajo el pincel (con «solo ese modelo», solo los del modelo de la paleta) |
 | Duplicar / borrar | Ctrl+D (al lado, un paso de rejilla) · Supr |
 | Deshacer / rehacer | Ctrl+Z · Ctrl+Y o Ctrl+Mayús+Z (todo se puede deshacer) |
-| Ver colisiones | Casilla **Colisiones**: en rojo las casillas que bloquean |
+| Ver colisiones | Casilla **Colisiones**: en rojo las casillas que bloquean y los bordes de la capa de terreno que no se cruzan andando |
+| Montañas, desniveles, suelo | La fila **Terreno** (ver abajo) |
 | Guardar | Ctrl+S (**Guardar*** si hay cambios) |
 | Probar | **Probar aquí** (Ctrl+F5): guarda y lo juega en la pestaña Jugar desde la casilla del cursor; Mayús+Ctrl+F5 en ventana aparte |
 
@@ -80,6 +81,66 @@ y botones para girar, poner en el suelo, duplicar y borrar. Sin nada elegido se 
   juego lo necesita.
 - Se recomienda la escala de B2W2: una casilla mide 16 unidades.
 
+## Terreno: elevaciones, acantilados, rampas y tipo de suelo
+Los trozos de B2W2 son una malla fija y no se pueden recortar, así que el terreno editable es una
+**capa propia por casillas** encima de ellos: cada casilla pintada tiene su altura, su material y su
+tipo de casilla de B2W2. Sirve para levantar sobre el suelo de la ciudad y para construir zonas
+nuevas en las celdas vacías de la matriz alrededor (ampliar el mapa: el ratón también apunta al
+vacío junto a los trozos, a altura 0).
+
+![Pinceles de terreno](screenshots/editor_mapas_3d_terreno.png)
+
+Se pinta como los tiles del 2D, con la segunda fila de la barra:
+
+| Pincel | Qué hace |
+|---|---|
+| **Subir** / **Bajar** | Sube o baja las casillas del pincel un **paso** (16 = una casilla: acantilado; 8 = escalón que se anda) |
+| **Aplanar** | Deja las casillas a la altura de la casilla donde empieza el trazo (y quita rampas) |
+| **Pintar** | Pone el **material** y su tipo de casilla |
+| **Rampa** / **Escalera** | La casilla sube hacia su vecina más alta de la capa (se elige sola); se anda por sus extremos, no por los lados |
+| **Quitar** | Saca las casillas de la capa (vuelve el suelo de B2W2) |
+
+- **Material**: Hierba, Hierba alta (encuentros), Camino, Arena, Baldosa, Agua (surf), Roca (bloquea).
+  Es también el de las casillas nuevas al subir o bajar.
+- **Pincel** 1×1, 3×3 o 5×5, con su contorno sobre el terreno bajo el ratón.
+- Clic y arrastrar: cada casilla cambia **una vez por trazo** (arrastrar Subir no la sigue subiendo) y
+  el trazo entero es **un paso de deshacer**. Mientras se arrastra solo cambia la vista.
+- Se ve como en el juego: las tapas con las texturas del juego de texturas del área (hierba
+  `grass01ax`, camino `michi01b`, arena `out65_zimen1`, baldosa `C12_tile`, agua `ike01`, roca `gake01a`,
+  escalones `kaidan01a`, hierba alta con las capas `kusa_ec2` y `kusa_ec1`) y, donde la vecina queda
+  más baja, una pared de acantilado `yamagake01` con el borde de hierba `gake1_1`; texel exacto y
+  sin luz, como los trozos (1 texel = 1 unidad, como en B2W2).
+- Al juego le llega en la misma escena: alturas, colisión (no se cruza un desnivel de más de 8) y el
+  tipo de casilla (agua para el surf, hierba alta para los encuentros). `docs/MAPA_3D_BW2.md`.
+- Bajar por debajo del suelo de un trozo no se ve (la malla del trozo queda encima): para un estanque
+  o un foso, primero se sube alrededor (o se hace en una zona nueva).
+
+### Formato en la escena
+Un nodo `TerrenoEditable` (Node3D) hijo de la raíz de `scenes/maps3d/<zona>.tscn`, con el script de
+la plantilla `res://scripts/maps3d/terreno_editable_bw2.gd` (`TerrenoEditableBW2`):
+
+```
+[node name="TerrenoEditable" type="Node3D" parent="."]
+script = ExtResource("22_nova")
+casillas = PackedInt32Array(46, 768, 16, 0, 8388608, 47, 768, 16, 1, 2359300, ...)
+texturas = "res://graphics/bw2_campo/maps/textures/aspertia_city"
+```
+
+`casillas`: 5 enteros por casilla, ordenadas por fila (z) y columna (x):
+
+| Campo | Qué es |
+|---|---|
+| `x`, `z` | Casilla del mundo (`Mapa3DBW2.casilla_de`) |
+| `altura` | Altura de la tapa en unidades de la DS (múltiplo de 8; una casilla mide 16) |
+| `forma` | bits 0-7 material (`TerrenoEditableBW2.MATERIALES`), bits 8-10 rampa hacia (0 ninguna, 1 norte −z, 2 este +x, 3 sur +z, 4 oeste −x), bit 11 escalera |
+| `tipo` | Tipo de casilla de B2W2 (32 bits con signo): clase en los 16 bits bajos y flags en los altos (colisión 0x1, agua 0x2, encuentro 0x4; `include/field/field_map.h`) |
+
+Los tipos de los materiales son los de Ciudad Hiún: suelo `0x800000`, hierba alta `0x240004`
+(`TILE_CLASS_GRASS` + encuentro), arena `0x80000b`, agua `0x56003d` (`TILE_CLASS_WATER_3D` + agua y
+encuentro), roca `0x810001` (colisión). La rampa sube hasta la altura de la vecina hacia la que mira
+(si no es de la capa o no está más alta, queda llana). Sin casillas, el nodo se quita. Como va en la
+escena, el deshacer (texto de la escena) lo cubre y el juego lo carga directo.
+
 ## Cómo está hecho (para ampliarlo)
 Todo en `main/Tool/editor_mapas/tres_d/`:
 
@@ -88,7 +149,10 @@ Todo en `main/Tool/editor_mapas/tres_d/`:
 | `nucleo/mapa_3d_doc.gd` (`Mapa3DDoc`) | La escena con `TscnDocumento` (lo que no se toca queda byte a byte) y su JSON. Props: las instancias hijas de `Props` (`props()`, `anadir`, `poner_transform`, `quitar`) |
 | `nucleo/comando_3d.gd` (`Comando3D`) | Los cambios: `Crear`, `Borrar`, `Transformar`, `Duplicar` |
 | `nucleo/historial_3d.gd` (`Historial3D`) | Deshacer y rehacer: guarda el texto de la escena antes y después de cada comando |
-| `nucleo/terreno_3d.gd` (`Terreno3D`) | Altura y colisión (el mismo cálculo que `Mapa3DBW2` en el juego) y el rayo del ratón sobre el terreno |
+| `nucleo/terreno_3d.gd` (`Terreno3D`) | Altura y colisión (el mismo cálculo que `Mapa3DBW2` en el juego, con la capa editable delante) y el rayo del ratón sobre el terreno |
+| `nucleo/capa_terreno_3d.gd` (`CapaTerreno3D`) | La capa de terreno editable: leerla y escribirla en la escena, los cambios de los pinceles y una **copia** del cálculo del juego (`TerrenoEditableBW2`: altura, paso, malla) |
+| `nucleo/comando_terreno_3d.gd` (`ComandoTerreno3D`) | Un trazo de pincel de terreno (un paso de deshacer) |
+| `ui/herr_terreno.gd` (`HerrTerreno3D`) | La fila de pinceles de terreno, el trazo, la malla de la capa en la vista, el contorno del pincel y los bordes en «Colisiones» |
 | `nucleo/modelo_glb.gd` (`ModeloGlb`) | Carga los .glb del proyecto (sin importarlos en Nova), el material de la DS y el modo de repetición de cada material |
 | `nucleo/catalogo_modelos_3d.gd` (`CatalogoModelos3D`) | Los modelos que se pueden poner y `importar` |
 | `nucleo/apoyo_3d.gd` (`Apoyo3D`) | Si un prop toca el suelo (punto de apoyo, estado, texto) y «Al suelo» |
@@ -102,6 +166,8 @@ Todo en `main/Tool/editor_mapas/tres_d/`:
   `Mapa3DDoc`) y `nombre()`, y un botón o atajo en `EditorMapas3D` que la pase a `ejecutar()`. El
   deshacer sale solo.
 - **Más carpetas de modelos**: `CatalogoModelos3D.CARPETAS`.
+- **Un material de terreno nuevo**: una fila más en `MATERIALES` de `TerrenoEditableBW2` (plantilla)
+  y la misma en `CapaTerreno3D` (la prueba compara los dos).
 - **Una herramienta nueva de la vista**: un valor más en `VistaMapa3D.Herramienta` y su caso en
   `_clic`, que pide el cambio con una señal (la vista no cambia el mapa).
 - El juego (plantilla, `scripts/maps3d/`) no depende del editor: la escena que guarda es la misma
@@ -110,10 +176,13 @@ Todo en `main/Tool/editor_mapas/tres_d/`:
 - `tools/rpg/build_bw2_mapa3d.py` no vuelve a escribir una escena que ya existe (lo editado no se
   pierde) salvo con `--sobrescribir`, y en el JSON conserva los `repeticion` del editor.
 
-Prueba: `tests/test_editor_mapas_3d.gd`.
+Pruebas: `tests/test_editor_mapas_3d.gd` y, del terreno, `tests/test_terreno_editable_3d.gd` (pinceles,
+deshacer de un trazo byte a byte, guardar, y en un proyecto nuevo que el juego da lo mismo que el editor).
 
 ## Lo que falta (siguientes pasos)
-- **Terreno**: pintar colisiones y alturas por casilla (hoy solo se ven, con **Colisiones**).
+- **Terreno**: transiciones entre materiales (bordes de camino, orilla del agua `shore01`), saltos de
+  salientes (`TILE_CLASS_LEDGE_*`), pintar solo la colisión de una casilla de un trozo sin taparla, y
+  verla en el editor de Godot (el script de la capa no es `@tool`).
 - **Eventos** sobre el mapa 3D: NPC, warps, carteles y disparadores, como en la pestaña Eventos 2D.
 - **Miniaturas** de los modelos en la paleta.
 - Más modelos de Naturaleza (setos, vallas, árboles de otras zonas con su juego de texturas).

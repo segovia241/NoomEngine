@@ -37,6 +37,7 @@ edificios y objetos (props), el terreno (alturas y colisiones) y la cámara del 
 | `scripts/maps3d/sombra3d_bw2.gd` | `Sombra3DBW2`: la sombra de los actores |
 | `scripts/maps3d/surf3d_bw2.gd` | `Surf3DBW2`: agua, orillas y Surf |
 | `graphics/bw2_campo/effects/kage.png` | La textura de la sombra de B2W2 |
+| `scripts/maps3d/terreno_editable_bw2.gd` | `TerrenoEditableBW2`: la capa de terreno editable (el nodo `TerrenoEditable` de la escena, ver abajo) |
 
 Todo lo genera `tools/rpg/build_bw2_mapa3d.py` desde `../pokebw2/res/field` (no se edita a mano;
 si hace falta cambiar algo, se cambia el script y se vuelve a generar):
@@ -83,6 +84,31 @@ está probada Ciudad Hiún; otras zonas pueden necesitar lo de «Lo que falta» 
 - **Colisión** (`MapTile_BlocksCollision`, `src/ov036/map_attr.c`): bloquea si el tipo es
   `0xffffffff`, si su clase (16 bits de abajo) es `0xff` o si tiene el flag de colisión
   (`TILE_FLAG_COLLISION`, bit 0 de los 16 de arriba). Fuera de los trozos cargados también bloquea.
+
+### Capa de terreno editable
+Los trozos son una malla fija; para levantar montañas, acantilados, rampas o escaleras, pintar el
+tipo de suelo o ampliar el mapa en celdas vacías de la matriz, el editor de mapas 3D de Nova pinta una
+**capa por casillas** que va en la propia escena: el nodo `TerrenoEditable` (`TerrenoEditableBW2`),
+con `casillas` (5 enteros por casilla: x, z, altura, forma y tipo de B2W2) y `texturas` (el juego de
+texturas del área). Formato y pinceles: `docs/EDITOR_MAPAS_3D.md`, «Terreno».
+
+![Terreno editable en el juego](screenshots/mapa3d_terreno_editable.png)
+
+- **Malla**: al cargar, `Mapa3DBW2._ready` llama a `TerrenoEditableBW2.construir` con la altura de los
+  trozos. Tapas con la textura del material (o `kaidan01a` en las escaleras, y las capas `kusa_ec2` y
+  `kusa_ec1` encima de la hierba alta), y paredes donde la vecina queda más baja: `yamagake01` con el
+  borde de hierba `gake1_1` arriba (como los acantilados de los trozos); junto a una celda vacía la
+  pared baja 16. 1 texel = 1 unidad, como en B2W2, y el material de la DS (`Mapa3DBW2.material_ds`).
+- **Altura y tipo**: `Mapa3DBW2.terreno_en` mira primero la capa; si la casilla no es suya, los
+  trozos (`terreno_base_en`, el cálculo de antes). Las rampas y escaleras suben en línea hasta la
+  altura de la vecina hacia la que miran. `bloquea` no cambia: usa el tipo que da `terreno_en`
+  (roca = flag de colisión; agua con el flag de agua para el surf; hierba alta con el de encuentro).
+- **Paso** (`Mapa3DBW2.puede_pasar`): si alguna de las dos casillas es de la capa, no se cruza un
+  desnivel de más de 8 en ninguna de las dos esquinas del borde común (`TerrenoEditableBW2.permite_paso`):
+  un acantilado de 16 no se sube ni se baja, un escalón de 8 sí, y una rampa o escalera solo por sus
+  extremos. Entre casillas de los trozos no cambia nada.
+- El editor tiene una copia de este cálculo (`CapaTerreno3D`); `tests/test_terreno_editable_3d.gd`
+  comprueba que el editor y el juego dan las mismas alturas, tipos, paso y triángulos.
 
 ### Cámara
 `res/field/cameras/setups/<camera de la zona>.json` (la 0 en Ciudad Hiún):
