@@ -251,10 +251,14 @@ func registrar_herramienta(h: Herramienta) -> void:
 	h.sesion = self
 
 
-## Público nuevo de 1C (no en el contrato): registra las 7 de la fase 1 y deja el lápiz.
+## Público nuevo de 1C (no en el contrato): registra las 7 de la fase 1 y deja el lápiz. Desde la
+## fase 2 (INT), el puntero es HerrEventoPuntero (mismo id; en Mapa y Colisión hace lo de HerrPuntero)
+## y se añade el lápiz de eventos (N en modo Eventos).
 func registrar_herramientas_base() -> void:
-	for h: Herramienta in [HerrLapiz.new(), HerrPuntero.new(), HerrCubo.new(), HerrCuentagotas.new(),
-			HerrMover.new(), HerrRectangulo.new(), HerrBorrador.new()]:
+	var puntero := HerrEventoPuntero.new()
+	puntero.fabrica_mover = CmdEventoMover.fabrica(self)
+	for h: Herramienta in [HerrLapiz.new(), puntero, HerrCubo.new(), HerrCuentagotas.new(),
+			HerrMover.new(), HerrRectangulo.new(), HerrBorrador.new(), HerrEventoLapiz.new()]:
 		registrar_herramienta(h)
 	if herramienta == null:
 		poner_herramienta(&"lapiz")
@@ -287,12 +291,17 @@ func poner_herramienta(id: StringName) -> void:
 
 
 ## Público nuevo de 1C (no en el contrato): la herramienta de un atajo (N, P, B, E, M, S, R, D;
-## decisión 4), o null.
+## decisión 4), o null. Si varias usan la misma tecla (N: lápiz y lápiz de eventos), la que vale en
+## el modo actual; si ninguna vale, la primera registrada.
 func herramienta_por_atajo(tecla: Key) -> Herramienta:
+	var primera: Herramienta = null
 	for h in _herramientas:
 		if h.atajo() == tecla:
-			return h
-	return null
+			if h.vale_en(modo):
+				return h
+			if primera == null:
+				primera = h
+	return primera
 
 
 ## Público nuevo de 1C (no en el contrato): atajo de teclado de una herramienta. Sin modificadores
@@ -369,6 +378,8 @@ func liberar() -> void:
 	_cancelar_herramienta()
 	for h in _herramientas:
 		h.sesion = null
+		if h is HerrPuntero:
+			(h as HerrPuntero).fabrica_mover = Callable()   # la fábrica guarda la sesión
 	_herramientas.clear()
 	herramienta = null
 

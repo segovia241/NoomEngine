@@ -293,7 +293,7 @@ func _eventos(proyecto: ProyectoMapas) -> void:
 	check(m.guardar() == OK and FileAccess.get_file_as_string(ruta_abs) == antes, "volver a (10, 11): el archivo original")
 	vecina.poner_casilla(Vector2i.ZERO)
 	check(not vecina.seccion.tiene("position"), "en (0, 0) la línea position se quita, como Godot")
-	check(vecina.campos().is_empty() and vecina.tamano() == Vector2i.ONE, "base: sin campos, 1×1")
+	check(vecina is ObjetoDoc and not vecina.campos().is_empty() and vecina.tamano() == Vector2i.ONE, "ObjetoDoc (2A): con campos, 1×1")
 
 
 # --- map_test: capa extra Buildings, unique_id, script propio en la raíz ----------------------------

@@ -65,6 +65,10 @@ var info := {}
 ## Proyecto y escena con los que se lanzó.
 var launched_project := ""
 var launched_scene := ""
+## Opciones de «probar desde aquí» con las que se lanzó (vacío = arranque normal).
+var launched_inicio := PackedStringArray()
+var _pendiente_escena := ""
+var _pendiente_inicio := PackedStringArray()
 var _launched_nova_project := ""
 
 var _reader: Protocol.Reader
@@ -214,7 +218,7 @@ func _build_ui() -> void:
 		if err != OK:
 			_set_status("No se pudo instalar el addon (%s)." % error_string(err))
 			return
-		run())
+		_lanzar(_pendiente_escena, _pendiente_inicio))
 	add_child(install_dialog)
 
 
@@ -319,6 +323,11 @@ func is_active() -> bool:
 
 ## Lanza el juego (la escena elegida) dentro de la pestaña.
 func run() -> void:
+	_lanzar(selected_scene(), PackedStringArray())
+
+
+## Lanza `scene` ("" = la principal) con `inicio` (opciones del juego de «probar desde aquí»).
+func _lanzar(scene: String, inicio: PackedStringArray) -> void:
 	if is_active():
 		stop()
 	var sandbox := SceneRunnerTool.sandbox_enabled()
@@ -328,6 +337,8 @@ func run() -> void:
 		return
 	# El sandbox se pone al día al lanzar (lleva el addon); un proyecto antiguo puede no tenerlo.
 	if not sandbox and not has_addon(project):
+		_pendiente_escena = scene
+		_pendiente_inicio = inicio
 		install_dialog.dialog_text = ("Este proyecto no tiene el addon «Jugar en Nova» (addons/nova_embed y el "
 			+ "autoload NovaEmbed): se creó antes de que existiera.\n\n¿Instalarlo? Sin --nova-embed no hace nada, "
 			+ "así que el juego sigue igual al jugarlo fuera de Nova.")
@@ -336,18 +347,132 @@ func run() -> void:
 	if not _listen():
 		return
 	launched_project = project
-	launched_scene = selected_scene()
+	launched_scene = scene
+	launched_inicio = inicio
 	_launched_nova_project = NovaProject.path_project
 	var args := PackedStringArray(extra_engine_args)
 	args.append_array(window_args())
 	args.append("--")
 	args.append("%s%d:%s" % [Protocol.ARG, port, token])
 	args.append_array(extra_embed_args)
+	args.append_array(inicio)
 	runner.extra_args = args
 	_set_state(State.STARTING)
 	_set_status("Importando y lanzando %s…" % (launched_scene if not launched_scene.is_empty() else "la escena principal"))
-	_log("\n[Nova] ---- %s %s ----\n" % [project, launched_scene], false)
+	_log("\n[Nova] ---- %s %s %s ----\n" % [project, launched_scene, " ".join(inicio)], false)
 	runner.run_in(project, launched_scene)
+
+
+# ---------------------------------------------------------------------------
+# Probar desde aquí (editor de mapas, Ctrl+F5)
+# ---------------------------------------------------------------------------
+
+## «Probar desde aquí»: lanza el juego directamente en el mapa `ruta_res` (escena res:// del
+## proyecto con el que se juega: el sandbox si está activado), con el jugador en `casilla` mirando
+## a `direccion` (RpgConst: 1 sur, 2 norte, 3 oeste, 4 este). Sin título ni presentación, y con una
+## partida de depuración (la guardada o un equipo de prueba): lo hace RpgInicioDepuracion en el
+## juego, que lee el argumento `--nova-inicio=<ruta_res>@<x>,<y>,<dir>`. Dentro de la pestaña (y la
+## enseña) o, con `ventana_aparte`, en su ventana con el Run de la barra superior. Si el juego ya
+## estaba en marcha, se relanza.
+func jugar_mapa(ruta_res: String, casilla: Vector2i, direccion: int = RpgConst.DIR_SOUTH, ventana_aparte := false) -> Error:
+	if not ruta_res.begins_with("res://"):
+		ruta_res = "res://" + ruta_res.trim_prefix("/")
+	var project := project_root()
+	if project.is_empty():
+		_set_status("No hay un proyecto abierto.")
+		return ERR_UNCONFIGURED
+	if not FileAccess.file_exists(project.path_join(ruta_res.trim_prefix("res://"))):
+		_set_status("No existe el mapa %s en %s." % [ruta_res, project])
+		return ERR_FILE_NOT_FOUND
+	var inicio := PackedStringArray([RpgInicioDepuracion.argumento(ruta_res, casilla, direccion)])
+	if ventana_aparte:
+		return _jugar_en_ventana(project, ruta_res, inicio)
+	abrir_pestana(self)
+	refresh_scenes()
+	select_scene(ruta_res)
+	_lanzar(ruta_res, inicio)
+	_set_status("Probando %s desde (%d, %d)…" % [ruta_res, casilla.x, casilla.y])
+	return OK
+
+
+## En su ventana, con el Run de la barra superior: sus extra_args llevan la petición solo en este
+## lanzamiento (se devuelven a como estaban al arrancar el juego o si se para antes).
+func _jugar_en_ventana(project: String, scene: String, inicio: PackedStringArray) -> Error:
+	var r := ProjectRunner.find(get_tree())
+	if r == null:
+		_set_status("No se encontró el botón Run de Nova.")
+		return ERR_UNAVAILABLE
+	var previos := PackedStringArray(r.extra_args)
+	var args := PackedStringArray(previos)
+	if not args.has("--"):
+		args.append("--")
+	args.append_array(inicio)
+	r.extra_args = args
+	var restaurar := func() -> void:
+		if r.extra_args == args:
+			r.extra_args = previos
+	r.launched.connect(func(_pid: int) -> void: restaurar.call(), CONNECT_ONE_SHOT)
+	var al_parar: Array[Callable] = []
+	al_parar.append(func(running: bool) -> void:
+		if not running:
+			restaurar.call()
+			if r.state_changed.is_connected(al_parar[0]):
+				r.state_changed.disconnect(al_parar[0]))
+	r.state_changed.connect(al_parar[0])
+	r.run_in(project, scene)
+	return OK
+
+
+## Atajo para el editor de mapas: abre la pestaña «Jugar» (desde cualquier nodo de las herramientas
+## de Nova) y llama a su jugar_mapa.
+static func probar_mapa(desde: Node, ruta_res: String, casilla: Vector2i, direccion: int = RpgConst.DIR_SOUTH, ventana_aparte := false) -> Error:
+	var play := abrir_pestana(desde)
+	if play == null:
+		push_warning("PlayTool.probar_mapa: no se encontró la pestaña Jugar")
+		return ERR_UNAVAILABLE
+	return play.jugar_mapa(ruta_res, casilla, direccion, ventana_aparte)
+
+
+## Enseña la pestaña «Jugar» de las herramientas (la crea si hacía falta) y devuelve su PlayTool
+## (o null si `desde` no está bajo las herramientas de Nova).
+static func abrir_pestana(desde: Node) -> PlayTool:
+	if desde == null or not desde.is_inside_tree():
+		return null
+	var tm := _tool_manager(desde)
+	if tm == null:
+		return desde as PlayTool
+	for i in tm.tools.size():
+		var data := tm.tools[i]
+		if data == null or data.scene == null:
+			continue
+		if not (tm.tool_instances[i] is PlayTool or data.scene.resource_path.ends_with("play/PlayTool.tscn") or data.title == "Jugar"):
+			continue
+		var tab := tm.tab_tool_indices.find(i)
+		if tab >= 0 and tm.tab_bar_manager_tool.current_tab != tab:
+			tm.tab_bar_manager_tool.current_tab = tab
+		elif tm.current_tool_index != i:
+			tm.open_tool(i)
+		return tm.tool_instances[i] as PlayTool
+	return desde as PlayTool
+
+
+static func _tool_manager(desde: Node) -> ToolManager:
+	var n := desde
+	while n != null:
+		if n is ToolManager:
+			return n
+		n = n.get_parent()
+	return _buscar_tool_manager(desde.get_tree().root)
+
+
+static func _buscar_tool_manager(n: Node) -> ToolManager:
+	if n is ToolManager:
+		return n
+	for c in n.get_children():
+		var t := _buscar_tool_manager(c)
+		if t != null:
+			return t
+	return null
 
 
 ## Argumentos de motor para que la ventana real del juego no estorbe (además, el juego la esconde).
@@ -391,10 +516,14 @@ func stop() -> void:
 
 
 func restart() -> void:
-	var was := launched_scene if is_active() else selected_scene()
+	if not is_active():
+		run()
+		return
+	var was := launched_scene
+	var inicio := launched_inicio
 	stop()
 	select_scene(was)
-	run()
+	_lanzar(was, inicio)
 
 
 ## Jugar en ventana aparte con el Run de siempre (el de la barra superior).

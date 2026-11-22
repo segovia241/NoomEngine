@@ -1,10 +1,11 @@
 class_name EditorMapas
 extends Control
-## La pestaña «Mapas» (paquete 1D; docs/EDITOR_MAPAS_DISENO.md 4.1 y fase 1): lista de mapas a la
-## izquierda (ui/lista/lista_mapas.gd), pestañas internas en el centro (Mapa; Eventos, Cabecera,
-## Conexiones, Encuentros, Tileset y Región son huecos de fases futuras), barra de herramientas,
-## lienzo (1A), paleta a la derecha (1B) y barra de estado (casilla, metatile, comportamiento,
-## colisión, zoom y avisos de la sesión).
+## La pestaña «Mapas» (paquete 1D; docs/EDITOR_MAPAS_DISENO.md 4.1 y fases 1 y 2): lista de mapas
+## a la izquierda (ui/lista/lista_mapas.gd), pestañas internas en el centro (Mapa y Eventos;
+## Cabecera, de momento solo con los scripts del mapa; Conexiones, Encuentros, Tileset y Región son
+## huecos de fases futuras), barra de herramientas, lienzo (1A) con la capa de eventos (2B), a la
+## derecha la paleta (1B) o, en Eventos, el inspector (2B), y barra de estado (casilla, metatile,
+## comportamiento, colisión, zoom y avisos de la sesión).
 ##
 ## Crea la SesionEditor (1C), registra las herramientas y conecta la interfaz. Guarda (Ctrl+S) y
 ## guarda todo (Ctrl+Shift+S), pregunta al cambiar de mapa o cerrar Nova con cambios sin guardar
@@ -20,13 +21,20 @@ extends Control
 ## atajos_propios = false (los atajos los reparte atajo(): primero los de la pestaña, luego los de
 ## vista del lienzo y por último los de las herramientas); la PaletaMetatiles (ui/paleta/), en
 ## %ColumnaDerecha. Los dos se enganchan a la sesión con conectar_sesion / conectar.
-
+##
+## Fase 2 (INT): la CapaEventos va dentro del lienzo y el InspectorEventos en %ColumnaDerecha (se ve
+## en la pestaña Eventos, que enseña el mismo lienzo); sus fábricas son los comandos de 2A y el
+## selector de scripts de 2C (SelectorScriptPks). En Eventos: Supr, Ctrl+D, Ctrl+C y Ctrl+V borran,
+## duplican, copian y pegan los eventos elegidos. Ctrl+F5 (y el botón «Probar aquí») guarda el mapa
+## y lo lanza en la pestaña Jugar con el jugador en la casilla del cursor (PlayTool.probar_mapa, 2D);
+## Mayús+Ctrl+F5, en ventana aparte.
 const OperacionesMapas := preload("res://main/Tool/editor_mapas/ui/lista/operaciones_mapas.gd")
 const ListaMapas := preload("res://main/Tool/editor_mapas/ui/lista/lista_mapas.gd")
 
-## Ids de las herramientas de la fase 1 (CONTRATOS.md 6.1), en el orden de la barra.
-const HERRAMIENTAS: Array[StringName] = [&"puntero", &"lapiz", &"cubo", &"rectangulo", &"borrador",
-	&"cuentagotas", &"mover"]
+## Ids de las herramientas (CONTRATOS.md 6.1 y 8.1), en el orden de la barra. Las que no valen en
+## el modo se ven desactivadas.
+const HERRAMIENTAS: Array[StringName] = [&"puntero", &"lapiz", &"evento_lapiz", &"cubo", &"rectangulo",
+	&"borrador", &"cuentagotas", &"mover"]
 
 ## Pestañas internas: título, modo de SesionEditor.Modo y fase en la que llegan (0 = ya está).
 const PESTANAS: Array[Dictionary] = [
@@ -40,7 +48,11 @@ const PESTANAS: Array[Dictionary] = [
 ]
 const MODO_MAPA := SesionEditor.Modo.MAPA
 const MODO_COLISION := SesionEditor.Modo.COLISION
-## TipoEstado de la sesión → variante de la etiqueta.
+const MODO_EVENTOS := SesionEditor.Modo.EVENTOS
+## Pestañas internas que enseñan el lienzo (Mapa y Eventos).
+const PESTANA_MAPA := 0
+const PESTANA_EVENTOS := 1
+const PESTANA_CABECERA := 2## TipoEstado de la sesión → variante de la etiqueta.
 const VARIANTES_ESTADO: Array[StringName] = [NovaEstilo.TEXTO_ESTADO, NovaEstilo.TEXTO_EXITO,
 	NovaEstilo.TEXTO_AVISO, NovaEstilo.TEXTO_ERROR]
 const AVISO := SesionEditor.TipoEstado.AVISO
@@ -76,7 +88,14 @@ var check_colision: CheckBox
 var botones_herramientas: Dictionary = {}   # {id: Button}
 var lienzo: LienzoMapa
 var paleta: PaletaMetatiles
-var paginas_hueco: Array[Control] = []      # una por pestaña (la 0 es zona_lienzo)
+var capa_eventos: CapaEventos
+var inspector: InspectorEventos
+## Cabecera (hasta la fase 3, solo los scripts del mapa: script_file + map_scripts_label).
+var selector_mapscripts: SelectorScriptPks
+var boton_probar: Button
+var paginas_hueco: Array[Control] = []      # una por pestaña (la 0 y la 1 son zona_lienzo)
+## Lo copiado con Ctrl+C en Eventos (EventosMapa.copiar; vale para pegar en otro mapa).
+var portapapeles_eventos: Dictionary = {}
 
 var dialogo_cambio: ConfirmationDialog      # cambiar de mapa con cambios
 var dialogo_cierre: ConfirmationDialog      # cerrar Nova con cambios
@@ -93,13 +112,18 @@ var _ignorar_disco: Dictionary = {}         # {ruta: fecha del archivo que el us
 var _reloj_disco: float = 0.0
 var _zoom: float = -1.0
 var _nombres_mb: Dictionary = {}            # {valor: «MB_…»}
+var _pendiente_warp: StringName = &""       # warp a elegir al abrir el destino (abrir_destino)
+var _pagina_cabecera: VBoxContainer
 
 
 func _ready() -> void:
 	pestanas.tab_changed.connect(poner_pestana)
 	for i in PESTANAS.size():
-		if i == 0:
+		if i == PESTANA_MAPA or i == PESTANA_EVENTOS:
 			paginas_hueco.append(zona_lienzo)
+			continue
+		if i == PESTANA_CABECERA:
+			paginas_hueco.append(_crear_pagina_cabecera())
 			continue
 		var p := PanelContainer.new()
 		p.theme_type_variation = NovaEstilo.PANEL_TARJETA
@@ -216,13 +240,39 @@ func _montar() -> void:
 	paleta.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	columna_derecha.add_child(paleta)
 	paleta.conectar(sesion)
+	capa_eventos = CapaEventos.new()
+	capa_eventos.conectar(lienzo)
+	capa_eventos.abrir_destino.connect(abrir_destino)
+	inspector = InspectorEventos.new()
+	inspector.name = "Inspector"
+	inspector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	inspector.visible = false
+	columna_derecha.add_child(inspector)
+	_enganchar_inspector(inspector)
+	inspector.conectar(sesion, lienzo)
+	inspector.abrir_destino.connect(abrir_destino)
+	inspector.crear_pedido.connect(crear_pedido)
+	sesion.mapa_activado.connect(_al_activar_mapa_cabecera)
+	_al_activar_mapa_cabecera("")
 	hueco_paleta.visible = false
 	_zoom = -1.0
 	_actualizar_zoom()
+	poner_pestana(pestanas.current_tab)
 
 
 ## Suelta el lienzo, la paleta y la sesión anterior (al abrir otro proyecto).
 func _desmontar() -> void:
+	if capa_eventos != null and is_instance_valid(capa_eventos):
+		capa_eventos.desconectar()
+		capa_eventos.queue_free()
+	if inspector != null and is_instance_valid(inspector):
+		inspector.conectar(null)
+		inspector.queue_free()
+	capa_eventos = null
+	inspector = null
+	if selector_mapscripts != null and is_instance_valid(selector_mapscripts):
+		selector_mapscripts.queue_free()
+	selector_mapscripts = null
 	if lienzo != null and is_instance_valid(lienzo):
 		lienzo.conectar_sesion(null)
 		lienzo.mostrar_mapa(null)
@@ -289,8 +339,12 @@ func _construir_barra() -> void:
 	barra.fila.add_child(check_colision)
 	barra.separador()
 	barra.boton("Copiar tiles de…", "Copiar en este mapa los tiles de otro (se puede deshacer)", func() -> void: pedir_copiar_tiles())
+	barra.separador()
+	boton_probar = barra.boton("Probar aquí", "Guardar y jugar el mapa con el jugador en la casilla del cursor (Ctrl+F5; Mayús+Ctrl+F5 en ventana aparte)",
+		func() -> void: probar_aqui())
 	zona_barra.add_child(barra)
 	_actualizar_botones()
+	_actualizar_herramientas()
 
 
 func _actualizar_botones() -> void:
@@ -302,6 +356,8 @@ func _actualizar_botones() -> void:
 	boton_guardar_todo.disabled = sesion == null or sesion.sucios().is_empty()
 	boton_deshacer.disabled = h == null or not h.puede_deshacer()
 	boton_rehacer.disabled = h == null or not h.puede_rehacer()
+	if boton_probar != null:
+		boton_probar.disabled = m == null
 	if h != null and h.puede_deshacer():
 		boton_deshacer.tooltip_text = "Deshacer «%s» (Ctrl+Z)" % h.entradas()[h.indice() - 1]
 	if h != null and h.puede_rehacer():
@@ -330,18 +386,25 @@ func poner_pestana(i: int) -> void:
 		pestanas.current_tab = i   # vuelve a entrar por tab_changed
 		return
 	for j in paginas_hueco.size():
-		paginas_hueco[j].visible = j == i
-	columna_derecha.visible = i == 0
+		if paginas_hueco[j] != paginas_hueco[i]:
+			paginas_hueco[j].visible = false
+	paginas_hueco[i].visible = true
+	columna_derecha.visible = i == PESTANA_MAPA or i == PESTANA_EVENTOS
+	if paleta != null:
+		paleta.visible = i == PESTANA_MAPA
+	if inspector != null:
+		inspector.visible = i == PESTANA_EVENTOS
 	if check_colision != null:
-		check_colision.disabled = i != 0
+		check_colision.disabled = i != PESTANA_MAPA
 	if sesion != null:
 		var modo: int = PESTANAS[i]["modo"]
-		if i == 0 and check_colision != null and check_colision.button_pressed:
+		if i == PESTANA_MAPA and check_colision != null and check_colision.button_pressed:
 			modo = MODO_COLISION
 		sesion.poner_modo(modo)
 
 
 func _al_modo(modo: int) -> void:
+	_actualizar_herramientas()
 	if modo == MODO_MAPA or modo == MODO_COLISION:
 		if check_colision != null:
 			check_colision.set_pressed_no_signal(modo == MODO_COLISION)
@@ -356,6 +419,224 @@ func _al_modo(modo: int) -> void:
 func _al_herramienta(id: StringName) -> void:
 	if botones_herramientas.has(id):
 		(botones_herramientas[id] as Button).set_pressed_no_signal(true)
+
+
+## Desactiva los botones de las herramientas que no valen en el modo.
+func _actualizar_herramientas() -> void:
+	if sesion == null:
+		return
+	for id: StringName in botones_herramientas:
+		var h := sesion.herramienta_por_id(id)
+		(botones_herramientas[id] as Button).disabled = h == null or not h.vale_en(sesion.modo)
+
+
+# --- Eventos (fase 2) -------------------------------------------------------------------------
+
+## Fábricas del inspector: los comandos de 2A y el selector de scripts de 2C.
+func _enganchar_inspector(insp: InspectorEventos) -> void:
+	insp.fabrica_crear = func(m: MapaDoc, tipo: StringName, c: Vector2i) -> Comando:
+		return CmdEventoCrear.de(m, tipo, c, _lapiz_eventos().props if _lapiz_eventos() != null else {})
+	insp.fabrica_duplicar = func(m: MapaDoc, evs: Array[EventoDoc]) -> Comando:
+		return CmdEventoDuplicar.de_eventos(m, evs)
+	insp.fabrica_borrar = func(m: MapaDoc, evs: Array[EventoDoc]) -> Comando:
+		return CmdEventoBorrar.de(m, evs)
+	insp.fabrica_renombrar = func(e: EventoDoc, nombre: String) -> Comando:
+		var cmd := CmdEventoRenombrar.de(e.mapa, e, nombre)
+		if cmd == null and sesion != null:
+			sesion.avisar("No se puede llamar «%s» a %s (vacío, no válido o ya lo tiene otro)." % [nombre, e.nombre], AVISO)
+		return cmd
+	insp.fabrica_selector_script = func(_i: InspectorEventos, e: EventoDoc, campo: CampoEvento, _al_cambiar: Callable) -> Control:
+		var sel := SelectorScriptPks.new()
+		_enganchar_selector(sel)
+		sel.configurar_evento(proyecto, e, campo.prop)
+		return sel
+
+
+## aplicar / aplicar_grupo de un SelectorScriptPks: con CmdPropiedad en el historial («Nuevo…» en
+## un mapa sin .pks pone script_file y la etiqueta en una sola entrada, un CmdGrupo).
+func _enganchar_selector(sel: SelectorScriptPks) -> void:
+	sel.aplicar = func(obj: Object, p: StringName, v: Variant) -> void:
+		var cmd := CmdPropiedad.de(obj, p, v)
+		if cmd != null and sesion != null:
+			sesion.ejecutar(cmd)
+	sel.aplicar_grupo = func(cambios: Array) -> void:
+		var lista: Array[Comando] = []
+		for c: Array in cambios:
+			var cmd := CmdPropiedad.de(c[0], c[1], c[2])
+			if cmd != null:
+				lista.append(cmd)
+		if not lista.is_empty() and sesion != null:
+			sesion.ejecutar(CmdGrupo.de(lista, "Nuevo script") if lista.size() > 1 else lista[0])
+
+
+func _lapiz_eventos() -> HerrEventoLapiz:
+	return sesion.herramienta_por_id(&"evento_lapiz") as HerrEventoLapiz if sesion != null else null
+
+
+## Doble clic en un warp (lienzo) o «Abrir el mapa destino» (inspector): abre el mapa y elige el warp
+## con ese id. Si el activo tiene cambios, primero pregunta (el warp se elige al resolverlo).
+func abrir_destino(ruta: String, warp: StringName) -> void:
+	if sesion == null or ruta.is_empty():
+		return
+	if not proyecto.existe(ruta):
+		sesion.avisar("El mapa destino %s no existe." % ruta, AVISO)
+		return
+	if sesion.mapa != null and sesion.mapa.ruta_res == ruta:
+		elegir_warp(warp)
+		return
+	_pendiente_warp = warp
+	if abrir_mapa(ruta) != ERR_BUSY:
+		_pendiente_warp = &""
+
+
+## Elige en el mapa activo el RpgWarp con ese id (y lo centra). false si no hay.
+func elegir_warp(warp: StringName) -> bool:
+	var m: MapaDoc = sesion.mapa if sesion != null else null
+	if m == null or warp == &"":
+		return false
+	for e: EventoDoc in m.eventos:
+		if e.clase == &"RpgWarp" and StringName(str(e.valor(&"id"))) == warp:
+			var lista: Array[EventoDoc] = [e]
+			sesion.elegir_eventos(lista)
+			if lienzo != null:
+				lienzo.centrar_en(e.casilla())
+			return true
+	sesion.avisar("%s no tiene un warp «%s»." % [m.ruta_res.get_file(), warp], AVISO)
+	return false
+
+
+## Botón + del inspector (o cambio de tipo): el lápiz de eventos pasa a crear ese tipo y se pone.
+func crear_pedido(tipo: StringName) -> void:
+	var lapiz := _lapiz_eventos()
+	if lapiz == null or not EventosMapa.TIPOS.has(tipo):
+		return
+	lapiz.tipo = tipo
+	if inspector != null:
+		inspector.poner_tipo(tipo)
+	if sesion.modo != MODO_EVENTOS:
+		poner_pestana(PESTANA_EVENTOS)
+	sesion.poner_herramienta(&"evento_lapiz")
+	sesion.avisar("Lápiz de eventos: pulsa en el mapa para crear un %s." % str(EventosMapa.TIPOS[tipo]["nombre"]).to_lower(), INFO)
+
+
+## Supr: borra los eventos elegidos (el jugador no).
+func borrar_eventos() -> bool:
+	var m: MapaDoc = sesion.mapa
+	if m == null or sesion.eventos_elegidos.is_empty():
+		return false
+	var cmd := CmdEventoBorrar.de(m, sesion.eventos_elegidos)
+	if cmd == null:
+		sesion.avisar("El jugador no se borra.", AVISO)
+		return false
+	var ids := cmd.local_ids(m)
+	sesion.ejecutar(cmd)
+	var ninguno: Array[EventoDoc] = []
+	sesion.elegir_eventos(ninguno)
+	if not ids.is_empty():
+		sesion.avisar("Borrado. Ojo: los scripts pueden nombrar el local_id %s." % ", ".join(Array(ids).map(func(i: int) -> String: return str(i))), AVISO)
+	return true
+
+
+## Ctrl+D: duplica los elegidos (al lado) y elige las copias.
+func duplicar_eventos() -> bool:
+	var m: MapaDoc = sesion.mapa
+	if m == null or sesion.eventos_elegidos.is_empty():
+		return false
+	var cmd := CmdEventoDuplicar.de_eventos(m, sesion.eventos_elegidos)
+	if cmd == null:
+		return false
+	sesion.ejecutar(cmd)
+	sesion.elegir_eventos(cmd.creados(m))
+	return true
+
+
+## Ctrl+C: copia los elegidos (el jugador no) al portapapeles de la pestaña.
+func copiar_eventos() -> bool:
+	var m: MapaDoc = sesion.mapa
+	if m == null or sesion.eventos_elegidos.is_empty():
+		return false
+	var datos := EventosMapa.copiar(m, sesion.eventos_elegidos)
+	if (datos.get("eventos", []) as Array).is_empty():
+		return false
+	portapapeles_eventos = datos
+	sesion.avisar("Copiados %d eventos." % (datos["eventos"] as Array).size(), INFO)
+	return true
+
+
+## Ctrl+V: pega lo copiado (también de otro mapa) en la casilla del cursor (o en su sitio) y lo elige.
+func pegar_eventos() -> bool:
+	var m: MapaDoc = sesion.mapa
+	if m == null or portapapeles_eventos.is_empty():
+		return false
+	var destino := sesion.cursor if sesion.cursor_valido else Vector2i(-1, -1)
+	var cmd := CmdEventoPegar.de(m, portapapeles_eventos, destino)
+	if cmd == null:
+		return false
+	sesion.ejecutar(cmd)
+	sesion.elegir_eventos(cmd.creados(m))
+	return true
+
+
+# --- Cabecera (hasta la fase 3: los scripts del mapa) -----------------------------------------
+
+func _crear_pagina_cabecera() -> Control:
+	var p := PanelContainer.new()
+	p.theme_type_variation = NovaEstilo.PANEL_TARJETA
+	p.visible = false
+	_pagina_cabecera = VBoxContainer.new()
+	_pagina_cabecera.add_theme_constant_override("separation", 8)
+	p.add_child(_pagina_cabecera)
+	_pagina_cabecera.add_child(NovaEstilo.etiqueta("Scripts del mapa", NovaEstilo.SUBTITULO))
+	var ayuda := NovaEstilo.etiqueta("El .pks del mapa (script_file) y sus mapscripts (map_scripts_label). El resto de la cabecera llega en la fase 3 del editor de mapas.",
+		NovaEstilo.TEXTO_SECUNDARIO)
+	ayuda.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_pagina_cabecera.add_child(ayuda)
+	paginas.add_child(p)
+	return p
+
+
+func _al_activar_mapa_cabecera(_r: String) -> void:
+	if selector_mapscripts != null and is_instance_valid(selector_mapscripts):
+		selector_mapscripts.queue_free()
+		selector_mapscripts = null
+	if sesion == null or sesion.mapa == null or _pagina_cabecera == null:
+		return
+	selector_mapscripts = SelectorScriptPks.new()
+	_enganchar_selector(selector_mapscripts)
+	_pagina_cabecera.add_child(selector_mapscripts)
+	selector_mapscripts.configurar_mapa(proyecto, sesion.mapa)
+
+
+# --- Probar desde aquí (2D) -------------------------------------------------------------------
+
+## La casilla en la que empieza el jugador al probar: la del cursor si está en el mapa; si no, la
+## del jugador del mapa; si no, el centro.
+func casilla_para_probar() -> Vector2i:
+	var m: MapaDoc = sesion.mapa
+	if sesion.cursor_valido and m.dentro(sesion.cursor):
+		return sesion.cursor
+	if m.jugador != null and m.dentro(m.jugador.casilla()):
+		return m.jugador.casilla()
+	return m.tamano / 2
+
+
+## Ctrl+F5 / «Probar aquí»: guarda el mapa si tiene cambios y lo lanza en la pestaña Jugar (o, con
+## ventana_aparte, con el Run global) con el jugador en `casilla` (por defecto la del cursor)
+## mirando a `direccion` (RpgConst.DIR_*).
+func probar_aqui(ventana_aparte: bool = false, casilla: Vector2i = Vector2i(-1, -1), direccion: int = RpgConst.DIR_SOUTH) -> Error:
+	if sesion == null or sesion.mapa == null:
+		if sesion != null:
+			sesion.avisar("Abre antes un mapa para probarlo.", AVISO)
+		return ERR_DOES_NOT_EXIST
+	var m: MapaDoc = sesion.mapa
+	if m.sucio():
+		var err := guardar()
+		if err != OK:
+			sesion.avisar("Guarda el mapa antes de probarlo (%s)." % error_string(err), AVISO)
+			return err
+	var c := casilla if casilla.x >= 0 else casilla_para_probar()
+	sesion.avisar("Probando %s desde (%d, %d)…" % [m.ruta_res.get_file(), c.x, c.y], INFO)
+	return PlayTool.probar_mapa(self, m.ruta_res, c, direccion, ventana_aparte)
 
 
 # --- Abrir, guardar, cambios en disco ---------------------------------------------------------
@@ -400,6 +681,9 @@ func resolver_cambio_mapa(accion: StringName) -> void:
 func _abrir(ruta: String) -> Error:
 	var err: Error = sesion.abrir_mapa(ruta)
 	_actualizar_todo()
+	if err == OK and _pendiente_warp != &"":
+		elegir_warp(_pendiente_warp)
+	_pendiente_warp = &""
 	return err
 
 
@@ -882,6 +1166,17 @@ func atajo(k: InputEventKey) -> bool:
 			KEY_M:
 				poner_pestana(6)
 				return true
+			KEY_F5:
+				probar_aqui(k.shift_pressed)
+				return true
+		if sesion.modo == MODO_EVENTOS and not k.shift_pressed:
+			match k.keycode:
+				KEY_D:
+					return duplicar_eventos()
+				KEY_C:
+					return copiar_eventos()
+				KEY_V:
+					return pegar_eventos()
 		if k.keycode >= KEY_1 and k.keycode < KEY_1 + PESTANAS.size():
 			poner_pestana(k.keycode - KEY_1)
 			return true
@@ -891,6 +1186,8 @@ func atajo(k: InputEventKey) -> bool:
 		return true
 	if k.shift_pressed or k.alt_pressed or k.meta_pressed:
 		return false
+	if (k.keycode == KEY_DELETE or k.keycode == KEY_BACKSPACE) and sesion.modo == MODO_EVENTOS:
+		return borrar_eventos()
 	return sesion.pulsar_atajo(k.keycode, k.get_modifiers_mask())
 
 

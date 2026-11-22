@@ -57,8 +57,9 @@ func _probar() -> void:
 	editor.abrir_proyecto(_proj)
 	editor.ops.usar_papelera = false
 	var sesion: SesionEditor = editor.sesion
-	check(sesion != null and sesion.herramientas().size() == 7 and sesion.herramienta.id() == &"lapiz",
-		"la pestaña crea la sesión con las 7 herramientas y el lápiz")
+	check(sesion != null and sesion.herramientas().size() == 8 and sesion.herramienta.id() == &"lapiz"
+		and sesion.herramienta_por_id(&"puntero") is HerrEventoPuntero and sesion.herramienta_por_id(&"evento_lapiz") != null,
+		"la pestaña crea la sesión con las 7 herramientas de pintar, el lápiz de eventos y el lápiz puesto")
 	check(editor.lienzo != null and editor.lienzo.get_parent() == editor.zona_lienzo and not editor.lienzo.atajos_propios
 		and editor.lienzo.sesion == sesion, "lienzo montado en la zona central (PanelHundido), con la sesión y sin atajos propios")
 	check(editor.paleta != null and editor.paleta.get_parent() == editor.columna_derecha and editor.paleta.sesion == sesion,
@@ -226,8 +227,8 @@ func _probar() -> void:
 		"barra de estado en emerald_town: metatile y comportamiento («%s»)" % editor.estado_casilla.text)
 	check(editor.pestanas.tab_count == 7, "7 pestañas internas")
 	editor.atajo(_tecla(KEY_2, true))
-	check(editor.pestanas.current_tab == 1 and sesion.modo == 2 and editor.paginas_hueco[1].visible
-		and not editor.zona_lienzo.visible, "Ctrl+2: pestaña Eventos (hueco) y modo EVENTOS")
+	check(editor.pestanas.current_tab == 1 and sesion.modo == 2 and editor.zona_lienzo.visible
+		and editor.inspector.visible and not editor.paleta.visible, "Ctrl+2: pestaña Eventos (lienzo e inspector) y modo EVENTOS")
 	editor.poner_pestana(0)
 	check(sesion.modo == 0 and editor.zona_lienzo.visible, "vuelta a Mapa")
 	check(editor.estado_mensaje.text != "", "barra de estado: mensaje de la sesión («%s»)" % editor.estado_mensaje.text)

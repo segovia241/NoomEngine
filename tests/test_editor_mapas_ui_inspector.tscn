@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/test_editor_mapas_ui_inspector.gd" id="1"]
+
+[node name="TestEditorMapasUiInspector" type="Node"]
+script = ExtResource("1")

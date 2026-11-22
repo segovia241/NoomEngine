@@ -93,6 +93,7 @@ func recargar() -> Error:
 	_cargar()
 	if not error.is_empty():
 		return ERR_PARSE_ERROR if FileAccess.file_exists(proyecto.a_abs(ruta_res)) else ERR_FILE_NOT_FOUND
+	EventosMapa.sincronizar(self)
 	for c: CapaDoc in _todas_las_capas():
 		celdas_cambiadas.emit(c.ruta, c.rect_usado())
 	eventos_cambiados.emit()
@@ -249,6 +250,26 @@ func casilla_libre(c: Vector2i) -> bool:
 		if (e.clase == &"ObjectEvent" or e.clase == &"PlayerAvatar") and e.casilla() == c:
 			return false
 	return true
+
+
+# --- Altas y bajas de eventos (CONTRATOS.md 8.1; las hace EventosMapa de 2A, sin historial) ------
+
+## padre «Objects», «Warps» o «Eventos» (lo crea si falta). props: [[prop, valor de EventoDoc.poner], ...].
+func anadir_evento(clase: StringName, nombre: String, padre: String, c: Vector2i, props: Array = []) -> EventoDoc:
+	return EventosMapa.anadir_evento(self, clase, nombre, padre, c, props)
+
+
+## Devuelve el bloque_nodo para deshacer.
+func quitar_evento(e: EventoDoc) -> String:
+	return EventosMapa.quitar_evento(self, e)
+
+
+func reinsertar_evento(bloque: String, padre: String, antes_de: String = "") -> EventoDoc:
+	return EventosMapa.reinsertar_evento(self, bloque, padre, antes_de)
+
+
+func nombre_libre(base: String, padre: String) -> String:
+	return EventosMapa.nombre_libre(self, base, padre)
 
 
 # --- Utilidades públicas del modelo ---------------------------------------------------------------

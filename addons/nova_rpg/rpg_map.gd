@@ -187,6 +187,7 @@ func _ready() -> void:
 	_collect_layers()
 	if Engine.is_editor_hint():
 		return
+	RpgInicioDepuracion.preparar_partida(self)   # «probar desde aquí»: partida de depuración
 	apply_season(RpgSeason.current())
 	RpgSeason.events().changed.connect(_on_season_changed)
 	RpgInput.ensure_actions()
@@ -310,6 +311,7 @@ func _finish_setup(carried_followers: RpgFollowers) -> void:
 		encounters = RpgEncounters.new(self)
 		add_child(encounters)
 	_prepare_connected.call_deferred()
+	RpgInicioDepuracion.aplicar(self)   # «probar desde aquí»: el jugador en la casilla pedida
 	_on_map_ready()
 	# El script que esperaba un combate sigue (ya con el jugador en su sitio).
 	NovaScript.resume_pending(self)
