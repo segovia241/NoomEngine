@@ -137,6 +137,11 @@ func _ready() -> void:
 	_actualizar()
 
 
+func _exit_tree() -> void:
+	# Las mallas cacheadas de los modelos no deben quedar vivas hasta que se cierre Nova.
+	ModeloGlb.vaciar_cache()
+
+
 ## Abre el proyecto (la carpeta de project.godot): busca sus mapas 3D y abre el primero.
 func abrir_proyecto(raiz: String) -> void:
 	raiz_abs = raiz

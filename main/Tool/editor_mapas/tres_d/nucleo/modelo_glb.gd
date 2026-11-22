@@ -81,7 +81,11 @@ static func instanciar(ruta_abs: String) -> Node3D:
 	if cache == null or int(cache[0]) != fecha:
 		var doc := GLTFDocument.new()
 		var estado := GLTFState.new()
-		if doc.append_from_file(ruta_abs, estado, 0, ruta_abs.get_base_dir()) != OK:
+		# Las texturas van dentro del GLB (data:) y se carga de un búfer: con append_from_file,
+		# GLTFDocument abre cada PNG con ResourceLoader, que por su .import la busca en la caché de
+		# importación de Nova (res://.godot/imported/…), no la encuentra y llena el registro de errores.
+		var buf := con_texturas_dentro(ruta_abs)
+		if buf.is_empty() or doc.append_from_buffer(buf, "", estado) != OK:
 			return null
 		var raiz := doc.generate_scene(estado) as Node3D
 		if raiz == null:
@@ -90,6 +94,40 @@ static func instanciar(ruta_abs: String) -> Node3D:
 		cache = [fecha, raiz]
 		_escenas[ruta_abs] = cache
 	return (cache[1] as Node3D).duplicate() as Node3D
+
+
+## El .glb con sus imágenes externas metidas como data: (base64) en la parte JSON.
+static func con_texturas_dentro(ruta_abs: String) -> PackedByteArray:
+	var datos := FileAccess.get_file_as_bytes(ruta_abs)
+	var gltf := leer_json(ruta_abs)
+	if datos.size() < 20 or gltf.is_empty():
+		return PackedByteArray()
+	var base := ruta_abs.get_base_dir()
+	for img: Dictionary in gltf.get("images", []):
+		var uri := str(img.get("uri", ""))
+		if uri.is_empty() or uri.begins_with("data:"):
+			continue
+		var png := base.path_join(uri.uri_decode()).simplify_path()
+		var bytes := FileAccess.get_file_as_bytes(png)
+		if bytes.is_empty():
+			continue
+		var tipo := "image/jpeg" if png.get_extension().to_lower() in ["jpg", "jpeg"] else "image/png"
+		img["uri"] = "data:%s;base64,%s" % [tipo, Marshalls.raw_to_base64(bytes)]
+	var largo := datos.decode_u32(12)
+	var resto := datos.slice(20 + largo)
+	var js := JSON.stringify(gltf).to_utf8_buffer()
+	while js.size() % 4 != 0:
+		js.append(0x20)
+	var out := PackedByteArray()
+	out.resize(20)
+	out.encode_u32(0, 0x46546C67)
+	out.encode_u32(4, 2)
+	out.encode_u32(8, 20 + js.size() + resto.size())
+	out.encode_u32(12, js.size())
+	out.encode_u32(16, 0x4E4F534A)
+	out.append_array(js)
+	out.append_array(resto)
+	return out
 
 
 static func vaciar_cache() -> void:
