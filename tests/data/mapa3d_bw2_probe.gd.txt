@@ -139,6 +139,7 @@ func _ready() -> void:
 	embed.set("active", false)
 	if falso:
 		embed.queue_free()
+	await _lugar_y_clima(mapa)
 	await _juego(mapa)
 	# DEBUG > Mapas 3D.
 	var lista: PackedStringArray = load("res://scripts/ui/debug/debug_menu.gd").maps3d_list()
@@ -152,6 +153,43 @@ func _ready() -> void:
 	menu.queue_free()
 	await _inicio_y_continuar()
 	_fin()
+
+
+## Lo del grupo «Lugar» (como RpgMap): música, cartel del lugar y clima.
+func _lugar_y_clima(mapa: Mapa3DBW2) -> void:
+	# Música de la zona de B2W2 (SEQ_BGM_SW_C_12), tocada a data/music/aspertia_city.tres.
+	var pista := mapa.musica_del_mapa()
+	check(pista != null and pista.resource_path == "res://data/music/aspertia_city.tres" and pista.stream != null and pista.loop_offset > 0.0, "música del mapa: la de B2W2 (SEQ_BGM_SW_C_12) con su bucle")
+	check(RpgMusic.current() == pista, "al entrar suena la música del mapa")
+	# Cartel: una vez al entrar (el nombre cambia), con el nombre y el escudo de ciudad (name_icon 11).
+	check(mapa.carteles_mostrados == 1 and mapa.cartel_lugar != null and mapa.cartel_lugar.is_inside_tree(), "al entrar sale el cartel del lugar una vez (%d)" % mapa.carteles_mostrados)
+	var nombre := mapa.cartel_lugar.get_node_or_null("%Name") as Label
+	check(nombre != null and nombre.text == "Ciudad Hiún" and RpgMapTravel.last_place_name == "Ciudad Hiún", "con el nombre de Ciudad Hiún")
+	var icono := mapa.cartel_lugar.get_node_or_null("%Icon") as TextureRect
+	check(mapa.icono_del_lugar() != null and mapa.icono_del_lugar().resource_path.ends_with("emblema_011.png") and icono != null and icono.texture == mapa.icono_del_lugar(), "y el escudo de ciudad (name_icon 11 -> archivo 13)")
+	check(not mapa.mostrar_lugar() and mapa.carteles_mostrados == 1, "el mismo nombre no vuelve a sacarlo")
+	check(mapa.regla_cartel() == 1 and Mapa3DBW2.cartel_permitido(1, false) and not Mapa3DBW2.cartel_permitido(0, true) and Mapa3DBW2.cartel_permitido(2, true) and not Mapa3DBW2.cartel_permitido(2, false) and not Mapa3DBW2.cartel_permitido(3, true) and Mapa3DBW2.cartel_permitido(3, false), "place_display de B2W2: 0 nunca, 1 siempre, 2 solo al continuar, 3 nunca al continuar")
+	# Clima: el de la zona (despejado), en modo pantalla (sin Camera2D).
+	var w := mapa.weather_node
+	check(w != null and w.kind == RpgWeather.Kind.CLEAR and w.screen_mode() and mapa.current_weather() == RpgWeather.Kind.CLEAR, "clima del mapa: despejado (weather 0 de la zona), en modo pantalla")
+	NovaScript.set_map_weather(mapa, RpgWeather.Kind.RAIN)
+	mapa.refresh_weather()
+	await _frames(3)
+	var gotas := w.particle_parent().get_children().filter(func(c): return c is CPUParticles2D and c.has_meta("weather") and not c.is_queued_for_deletion())
+	check(NovaScript.map_weather(mapa) == RpgWeather.Kind.RAIN and w.kind == RpgWeather.Kind.RAIN and gotas.size() >= 1, "setweather (NovaScript.map_weather) pone lluvia en el mapa 3D (%d partículas)" % gotas.size())
+	var capa_mundo := w.particle_parent() as CanvasLayer
+	var vs := w.get_viewport().get_visible_rect().size
+	var c := mapa.centro_clima()
+	check(capa_mundo != null and capa_mundo != w and absf(capa_mundo.transform.get_scale().x - mapa.zoom_clima()) < 0.01 and (capa_mundo.transform * c).is_equal_approx(vs / 2.0), "las gotas en su capa, centradas en el jugador (zoom %.2f)" % mapa.zoom_clima())
+	check(float((w._overlay.material as ShaderMaterial).get_shader_parameter("darken")) > 0.0, "la lluvia oscurece la pantalla")
+	GameFlags.set_value("weather_override", RpgWeather.Kind.SNOW)
+	mapa.refresh_weather()
+	check(w.kind == RpgWeather.Kind.SNOW, "DEBUG > Clima (weather_override) manda")
+	GameFlags.set_value("weather_override", -1)
+	NovaScript.set_map_weather(mapa, -1)
+	mapa.refresh_weather()
+	await _frames(2)
+	check(w.kind == RpgWeather.Kind.CLEAR, "sin forzar vuelve el del mapa")
 
 
 func _tap(action: String) -> void:
@@ -353,6 +391,7 @@ func _inicio_y_continuar() -> void:
 	check(llega and mapa != null and mapa.jugador.casilla == Vector2i(47, 762) and mapa.jugador.direccion == RpgConst.DIR_SOUTH, "tras la presentación: Ciudad Hiún 3D, delante de la casa (47,762) mirando al sur")
 	if mapa == null:
 		return
+	check(mapa.carteles_mostrados == 0, "entrando otra vez al mismo lugar no sale el cartel")
 	# Continuar: GameState.resume_location con lo guardado en el mapa 3D.
 	var pd := PlayerData.current
 	pd.location_scene = "res://scenes/maps3d/aspertia_city.tscn"
@@ -366,8 +405,20 @@ func _inicio_y_continuar() -> void:
 	var m2 := get_tree().current_scene as Mapa3DBW2
 	check(otro and m2.jugador.casilla == Vector2i(45, 763) and m2.jugador.direccion == RpgConst.DIR_NORTH, "Continuar: el jugador donde guardó")
 	check(m2.puede_salir() and Mapa3DBW2.volver_a == "", "abierto desde DEBUG: Esc sí vuelve (y volver_a se recoge)")
+	check(m2.carteles_mostrados == 1, "al continuar sale el cartel aunque el lugar sea el mismo (BeginContinuePlaceNameDisp)")
+	# Vuelta de un combate: la música del mapa otra vez, sin cartel.
+	RpgMusic.play(load("res://data/music/battle_wild.tres"), get_tree(), 0.0)
+	NovaScript.returning_from_battle = true
+	GameState.return_scene = pd.location_scene
+	GameState.return_coords = Vector2i(45, 763)
+	GameState.return_facing = RpgConst.DIR_NORTH
+	get_tree().change_scene_to_file(pd.location_scene)
+	var id2 := m2.get_instance_id()
+	var tercero := await _hasta(func() -> bool: return get_tree().current_scene is Mapa3DBW2 and get_tree().current_scene.get_instance_id() != id2, 120)
+	var m3 := get_tree().current_scene as Mapa3DBW2
+	check(tercero and m3.carteles_mostrados == 0 and RpgMusic.current() == m3.musica_del_mapa() and not NovaScript.returning_from_battle, "al volver de un combate: vuelve la música del mapa y no sale el cartel")
 	get_tree().current_scene = null
-	m2.queue_free()
+	m3.queue_free()
 	await _frames(2)
 
 

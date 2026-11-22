@@ -69,6 +69,38 @@ func estacion() -> int:
 ## manda si está); por defecto, la de día de Ciudad Hiún.
 @export var luz_efectos := Color(0.732, 0.732, 0.854)
 
+## Lo que en el 2D es el grupo «Lugar» de RpgMap (map_name, name_icon, show_map_name,
+## name_popup_scene, music), con el clima (weather, weather_fade_time) y el entorno (environment).
+## Lo vacío (o «Del JSON») sale del JSON del mapa, que lo copia de la zona de B2W2
+## (tools/rpg/build_bw2_mapa3d.py: «nombre», «icono_nombre», «cartel», «pista_musica», «clima»).
+@export_group("Lugar")
+## Nombre del lugar del cartel al entrar (el «place» de la zona de B2W2). Vacío = «nombre» del JSON.
+@export var nombre_lugar := ""
+## Escudo del cartel (graphics/ui/place_name/). Vacío = el de «icono_nombre» del JSON (el name_icon de
+## la zona de B2W2; ver icono_de_b2w2).
+@export var icono_lugar: Texture2D
+## Enseñar el cartel al entrar (como RpgMap.show_map_name). Con false no sale nunca.
+@export var mostrar_nombre := true
+## Cuándo sale el cartel: el place_display de las zonas de B2W2 (CheckPopupPlaceNameDispAuto,
+## src/ov036/field_place_name.c). Al entrar desde otro sitio sale solo si el nombre cambia (como
+## RpgMap.show_place_name: RpgMapTravel.last_place_name); al continuar la partida sale aunque no cambie.
+@export_enum("Del JSON:-1", "Nunca:0", "Siempre:1", "Solo al continuar:2", "Nunca al continuar:3") var cartel := -1
+## Escena del cartel (RpgMapNamePopup). Vacío = res://scenes/ui/map_name_popup.tscn si existe.
+@export var escena_cartel: PackedScene
+## Música del mapa (RpgMusicTrack), como RpgMap.music. Vacío = «pista_musica» del JSON; si tampoco,
+## la de MUSICA_BW2 para su «musica» (SEQ_BGM_...); si no hay ninguna, sigue la que suene.
+@export var musica: RpgMusicTrack
+## Clima del mapa (RpgWeather.Kind; se puede forzar en DEBUG > Clima y en los scripts con setweather).
+## «Del JSON» = «clima» del JSON (el weather de la zona de B2W2), o despejado.
+@export_enum("Del JSON:-1", "Despejado:0", "Lluvia:1", "Tormenta eléctrica:2", "Lluvia con ráfagas:3",
+	"Nieve:4", "Copos revoloteantes:5", "Ventisca:6", "Polvo de diamante:7", "Tormenta de arena:8",
+	"Niebla:9", "Sol intenso:10") var clima := -1
+## Segundos del fundido al cambiar de clima con refresh_weather_with_fade (RpgMap.weather_fade_time).
+@export var fundido_clima := 1.5
+## Entorno del mapa para la transición de los combates de entrenador cuando no se surfea
+## (EncounterEffects: «trainer_indoor» en cueva o interior), como RpgMap.environment.
+@export_enum("ground", "cave", "indoor") var entorno: String = "ground"
+
 ## Escena a la que vuelve Esc (la pone quien abre el mapa, DEBUG; el mapa la recoge al empezar).
 static var volver_a: String = ""
 static var _shaders: Dictionary = {}
@@ -96,6 +128,23 @@ var _volver := ""
 ## Vector2i(casilla) -> tipo de B2W2. Del JSON del mapa, `tipo_casilla_modelos` {modelo: tipo}.
 var tipos_de_props: Dictionary = {}
 const EFECTOS_POR_DEFECTO := "res://data/efectos_suelo/bw2.tres"
+const CARTEL_POR_DEFECTO := "res://scenes/ui/map_name_popup.tscn"
+## Música de B2W2 (el «bgm» de la zona) -> RpgMusicTrack de la plantilla, para los JSON sin
+## «pista_musica». tools/rpg/build_bw2_mapa3d.py toca la de cada mapa a data/music/<zona>.tres.
+const MUSICA_BW2 := {
+	"SEQ_BGM_SW_C_12": "res://data/music/aspertia_city.tres",
+	"SEQ_BGM_T_01": "res://data/music/nuvema_town.tres",
+	"SEQ_BGM_R_A": "res://data/music/route_1.tres",
+	"SEQ_BGM_POKECEN": "res://data/music/pokemon_center.tres",
+}
+const DIR_CARTEL := "res://graphics/ui/place_name/"
+
+## El clima del mapa (RpgWeather, en modo pantalla: no hay Camera2D; ver centro_clima).
+var weather_node: RpgWeather
+## El cartel del lugar (RpgMapNamePopup) y cuántas veces se ha enseñado (lo miran las pruebas).
+var cartel_lugar: RpgMapNamePopup
+var carteles_mostrados := 0
+var _fundido_clima := 0.0
 
 
 func _ready() -> void:
@@ -137,7 +186,170 @@ func _ready() -> void:
 	if DisplayServer.get_name() != "headless" and not Engine.is_editor_hint():
 		_aplicar_resolucion()
 	actualizar_camara()
+	# Cómo se llega (antes de que el campo lo recoja): de un combate o continuando la partida.
+	var de_combate := NovaScript.returning_from_battle
+	# CONTINUAR lo avisa con RpgMapTravel.continuing (GameState.resume_location), como al RpgMap.
+	var continuando := not de_combate and RpgMapTravel.continuing
+	RpgMapTravel.continuing = false
 	_iniciar_campo()
+	_al_llegar(de_combate, continuando)
+
+
+## Al llegar, como RpgMap._ready: los temporales y el clima de script se borran (no al volver de un
+## combate: el mapa sigue como estaba), el clima, la música y el cartel del lugar.
+func _al_llegar(de_combate: bool, continuando: bool) -> void:
+	if not de_combate:
+		NovaScript.clear_temp()
+		NovaScript.set_map_weather(self, -1)
+	refresh_weather()
+	var pista := musica_del_mapa()
+	if pista != null:
+		RpgMusic.play(pista, get_tree())
+	if not de_combate:
+		mostrar_lugar(continuando)
+
+
+# --- Lugar: nombre, cartel y música ------------------------------------------
+
+## Nombre del lugar: `nombre_lugar` o el «nombre» del JSON.
+func nombre_del_lugar() -> String:
+	return nombre_lugar if not nombre_lugar.is_empty() else String(info.get("nombre", ""))
+
+
+## Escudo del cartel: `icono_lugar` o el de «icono_nombre» del JSON.
+func icono_del_lugar() -> Texture2D:
+	if icono_lugar != null:
+		return icono_lugar
+	return icono_de_b2w2(int(info.get("icono_nombre", -1)))
+
+
+## El escudo de un name_icon de las zonas de B2W2 (place_name_letter.c: el archivo name_icon + 2 de
+## res/graphics/field_place_name), que tools/rpg/build_place_name.py deja en
+## graphics/ui/place_name/emblema_NNN.png (11 ciudad, 15 vacío, 19 puente, 107 pueblo...). null si no lo hay.
+static func icono_de_b2w2(n: int) -> Texture2D:
+	if n < 0:
+		return null
+	var ruta := DIR_CARTEL + "emblema_%03d.png" % n
+	return load(ruta) as Texture2D if ResourceLoader.exists(ruta) else null
+
+
+## La regla del cartel (0 nunca, 1 siempre, 2 solo al continuar, 3 nunca al continuar): `cartel` o
+## «cartel» del JSON (place_display; 1 si no lo trae, el de casi todas las zonas de B2W2).
+func regla_cartel() -> int:
+	return cartel if cartel >= 0 else int(info.get("cartel", 1))
+
+
+## CheckPopupPlaceNameDispAuto: ¿sale el cartel solo, según la regla, al entrar o al continuar?
+static func cartel_permitido(regla: int, continuando: bool) -> bool:
+	match regla:
+		1: return true
+		2: return continuando
+		3: return not continuando
+	return false
+
+
+## Enseña el cartel del lugar al llegar. Como B2W2: al entrar desde otro sitio (PlaceName_OnZoneChange)
+## solo si el nombre cambia (IsLocNameIdxChanged; RpgMapTravel.last_place_name, el del 2D); al
+## continuar (BeginContinuePlaceNameDisp) aunque no cambie; `forzar` (BeginForcePlaceNameDisp) sin
+## mirar la regla. Devuelve si lo ha enseñado.
+func mostrar_lugar(continuando := false, forzar := false) -> bool:
+	var nombre := nombre_del_lugar()
+	if nombre.is_empty() or not mostrar_nombre:
+		return false
+	var cambia := nombre != RpgMapTravel.last_place_name
+	# SetPlaceNameDispZone: la zona en la que se está cambia aunque la regla no enseñe el cartel.
+	RpgMapTravel.last_place_name = nombre
+	if not forzar and (not cartel_permitido(regla_cartel(), continuando) or (not continuando and not cambia)):
+		return false
+	if not _asegurar_cartel():
+		return false
+	cartel_lugar.show_name(tr(nombre), icono_del_lugar())
+	carteles_mostrados += 1
+	return true
+
+
+## Crea el cartel (oculto) si falta, como RpgMap._ensure_name_popup. Devuelve si lo hay.
+func _asegurar_cartel() -> bool:
+	if cartel_lugar != null and is_instance_valid(cartel_lugar):
+		return true
+	var escena := escena_cartel
+	if escena == null and ResourceLoader.exists(CARTEL_POR_DEFECTO):
+		escena = load(CARTEL_POR_DEFECTO)
+	if escena == null:
+		return false
+	cartel_lugar = escena.instantiate() as RpgMapNamePopup
+	if cartel_lugar == null:
+		return false
+	cartel_lugar.name = "CartelLugar"
+	add_child(cartel_lugar)
+	return true
+
+
+## Música del mapa: `musica`, «pista_musica» del JSON o la de MUSICA_BW2 para su «musica» (null si no hay).
+func musica_del_mapa() -> RpgMusicTrack:
+	if musica != null:
+		return musica
+	var ruta := String(info.get("pista_musica", ""))
+	if ruta.is_empty():
+		ruta = String(MUSICA_BW2.get(String(info.get("musica", "")), ""))
+	return load(ruta) as RpgMusicTrack if not ruta.is_empty() and ResourceLoader.exists(ruta) else null
+
+
+# --- Clima (RpgWeather) ------------------------------------------------------
+
+## El clima propio del mapa: `clima` o «clima» del JSON (nombre de RpgWeather.Kind; despejado si no).
+func clima_del_mapa() -> RpgWeather.Kind:
+	if clima >= 0:
+		return clima as RpgWeather.Kind
+	return RpgWeather.Kind.get(String(info.get("clima", "CLEAR")), RpgWeather.Kind.CLEAR) as RpgWeather.Kind
+
+
+## Clima que toca, como RpgMap.current_weather: el forzado en DEBUG (flag weather_override), el de
+## script (NovaScript.map_weather, setweather) o el del mapa.
+func current_weather() -> RpgWeather.Kind:
+	var forzado := GameFlags.value("weather_override")
+	if forzado >= 0:
+		return forzado as RpgWeather.Kind
+	var de_script := NovaScript.map_weather(self)
+	return de_script as RpgWeather.Kind if de_script >= 0 else clima_del_mapa()
+
+
+## doweather: pone el clima que toca con su fundido (`fundido_clima`).
+func refresh_weather_with_fade() -> void:
+	_fundido_clima = fundido_clima
+	refresh_weather()
+
+
+## Pone el clima que toca (y su intensidad, flag weather_intensity), como RpgMap.refresh_weather. Lo
+## llaman el menú DEBUG > Clima y los scripts.
+func refresh_weather() -> void:
+	if Engine.is_editor_hint() or jugador == null:
+		return
+	if weather_node == null:
+		weather_node = RpgWeather.new(self)
+		add_child(weather_node)
+	var fundido := _fundido_clima
+	_fundido_clima = 0.0
+	weather_node.set_weather(current_weather(), GameFlags.value("weather_intensity") / 100.0, fundido)
+
+
+## Para RpgWeather en modo pantalla: el punto del mundo en el centro de la pantalla, en píxeles de
+## un plano X-Z (el jugador; 1 unidad de la DS = 1), para que la lluvia y la niebla se queden en su
+## sitio al andar.
+func centro_clima() -> Vector2:
+	return Vector2(jugador.global_position.x, jugador.global_position.z) if jugador != null else Vector2.ZERO
+
+
+## Para RpgWeather: píxeles de pantalla por unidad del mundo a la distancia de los pies del jugador
+## (~2,3 a 360 líneas, cerca del zoom ×2 de los mapas 2D).
+func zoom_clima() -> float:
+	var alto := get_viewport().get_visible_rect().size.y if is_inside_tree() else 360.0
+	if camara == null or jugador == null:
+		return alto / 180.0
+	var d := (jugador.global_position - camara.global_position).dot(-camara.global_basis.z)
+	if d <= 0.0:
+		return alto / 180.0
+	return alto / (2.0 * d * tan(deg_to_rad(camara.fov) / 2.0))
 
 
 ## Recoge a dónde vuelve Esc y pone el juego encima del mapa (Campo3DBW2).

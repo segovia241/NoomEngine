@@ -21,6 +21,10 @@ extends Node
 ## tormenta (SEQ_SE_FLD_32), truenos con cada relámpago (SEQ_SE_FLD_33) y la ráfaga de viento
 ## (SEQ_SE_FLD_99). Nieve, arena y niebla no suenan, como en B2W2 (y en pokeemerald). Se cambian
 ## en `sounds` (Kind -> AudioStream en bucle), `thunder_sounds` y `gust_sound`.
+##
+## Modo pantalla: en un mapa sin Camera2D (el 3D, Mapa3DBW2) las partículas van en su propia capa
+## (CanvasLayer con la transformación que haría la cámara) y el centro y el zoom los da el mapa con
+## `centro_clima()` (el punto del mundo en el centro de la pantalla, en píxeles) y `zoom_clima()`.
 
 signal weather_changed(kind: Kind)
 signal lightning
@@ -53,12 +57,15 @@ var thunder_sounds: Array = []
 var gust_sound: AudioStream
 var _gusting := false
 
-var map: RpgMap
+## El mapa: un RpgMap (sigue su Camera2D) o uno que tenga centro_clima() y zoom_clima() (modo pantalla).
+var map: Node
 var kind: Kind = Kind.CLEAR
 ## 0..1
 var intensity := 1.0
 
 var _layer: CanvasLayer
+## Modo pantalla: la capa de las partículas (hace de cámara).
+var _world_layer: CanvasLayer
 var _overlay: ColorRect
 var _mat: ShaderMaterial
 var _main: CPUParticles2D
@@ -75,7 +82,7 @@ var _ambience_tween: Tween
 var _sun_level := 0.0
 
 
-func _init(m: RpgMap = null) -> void:
+func _init(m: Node = null) -> void:
 	map = m
 	name = "Weather"
 
@@ -100,6 +107,11 @@ func _ready() -> void:
 	_mat.shader = load(OVERLAY_SHADER)
 	_overlay.material = _mat
 	_layer.add_child(_overlay)
+	if screen_mode():
+		_world_layer = CanvasLayer.new()
+		_world_layer.name = "WeatherWorld"
+		_world_layer.layer = 6   # bajo la capa de pantalla, como las partículas del 2D bajo ella
+		add_child(_world_layer)
 	# Su propio bus (volumen «CLIMA» de las Opciones, aparte de los efectos); se crea si falta.
 	GameSettings.bus_index(WEATHER_BUS)
 	_ambience = AudioStreamPlayer.new()
@@ -111,6 +123,18 @@ func _ready() -> void:
 	_gust = AudioStreamPlayer.new()
 	_gust.bus = WEATHER_BUS
 	add_child(_gust)
+
+
+## ¿Modo pantalla? (el mapa no tiene Camera2D y da centro_clima / zoom_clima: el 3D).
+func screen_mode() -> bool:
+	return map != null and is_instance_valid(map) and not (map.get("camera") is Camera2D) \
+		and map.has_method("centro_clima") and map.has_method("zoom_clima")
+
+
+## Dónde van las partículas: en el 2D, aquí (en el lienzo del mapa, con su cámara); en modo
+## pantalla, en su capa.
+func particle_parent() -> Node:
+	return _world_layer if _world_layer != null else self
 
 
 static func _sound(name: String) -> AudioStream:
@@ -135,7 +159,7 @@ func set_weather(k: Kind, amount: float = 1.0, fade: float = 0.0) -> void:
 		_retire(p, fade)
 	for p in [_main, _extra]:
 		if p != null:
-			add_child(p)
+			particle_parent().add_child(p)
 			if fade > 0.0:
 				p.modulate.a = 0.0
 				create_tween().tween_property(p, "modulate:a", 1.0, fade)
@@ -323,12 +347,22 @@ func blocks_sun() -> bool:
 
 
 func _process(delta: float) -> void:
-	if map == null or not is_instance_valid(map) or map.camera == null:
+	if map == null or not is_instance_valid(map):
+		return
+	var vs := get_viewport().get_visible_rect().size
+	var center: Vector2
+	var zoom: float
+	var cam := map.get("camera") as Camera2D
+	if cam != null:
+		center = cam.get_screen_center_position()
+		zoom = cam.zoom.x
+	elif _world_layer != null:
+		center = map.call("centro_clima")
+		zoom = maxf(0.01, float(map.call("zoom_clima")))
+		_world_layer.transform = Transform2D(0.0, Vector2(zoom, zoom), 0.0, vs / 2.0 - center * zoom)
+	else:
 		return
 	_t += delta
-	var center := map.camera.get_screen_center_position()
-	var zoom := map.camera.zoom.x
-	var vs := get_viewport().get_visible_rect().size
 	_mat.set_shader_parameter("world_center", center)
 	_mat.set_shader_parameter("world_zoom", zoom)
 	_mat.set_shader_parameter("screen_size", vs)

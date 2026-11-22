@@ -494,12 +494,13 @@ static func trainer_data(trainer: String) -> TrainerData:
 	return load(path) as TrainerData if ResourceLoader.exists(path) else null
 
 
-## Clima de script de un mapa (-1 = el del mapa).
-static func map_weather(map: RpgMap) -> int:
+## Clima de script de un mapa (-1 = el del mapa). `map`: un RpgMap o un mapa 3D (Mapa3DBW2); se
+## guarda por su escena.
+static func map_weather(map: Node) -> int:
 	return int(_map_weather.get(map.scene_file_path, -1)) if map != null else -1
 
 
-static func set_map_weather(map: RpgMap, kind: int) -> void:
+static func set_map_weather(map: Node, kind: int) -> void:
 	if map == null:
 		return
 	if kind < 0:
