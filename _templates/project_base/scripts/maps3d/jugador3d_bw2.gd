@@ -134,7 +134,7 @@ func _physics_process(_delta: float) -> void:
 func intentar_paso(dir: int) -> bool:
 	direccion = dir
 	var destino := casilla + _vector(dir)
-	if mapa.bloquea(destino):
+	if not mapa.puede_pasar(casilla, destino):
 		_cuadro(0)
 		return false
 	_desde = position

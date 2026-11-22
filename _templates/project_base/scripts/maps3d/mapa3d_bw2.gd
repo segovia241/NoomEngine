@@ -203,6 +203,13 @@ func bloquea(c: Vector2i) -> bool:
 	return tipo == SIN_TIPO or (tipo & 0xffff) == CLASE_NINGUNA or ((tipo >> 16) & FLAG_COLISION) != 0
 
 
+## ¿Se puede pasar de la casilla `desde` a la casilla `hacia` (vecinas)? Es el único sitio que
+## decide el paso del jugador (Jugador3DBW2.intentar_paso): cada sistema añade aquí su regla
+## (colisión del terreno, desniveles, agua y surf, NPC que ocupan casilla…).
+func puede_pasar(desde: Vector2i, hacia: Vector2i) -> bool:
+	return not bloquea(hacia)
+
+
 # --- Cámara ------------------------------------------------------------------
 
 static func _idx(angulo: int) -> float:
