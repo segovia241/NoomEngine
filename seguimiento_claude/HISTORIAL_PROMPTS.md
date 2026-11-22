@@ -576,3 +576,7 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 132 · 2026-11-21 22:45 · resuelto
 
 > verifica que no se pueda escapar de batalla de entrenadores, parece que si se está pudiendo
+
+## 133 · 2026-11-21 22:48 · resuelto
+
+> tras eso verifica el sprite del persona en el mapa 3d, si bien ya no se le aplica filtro , no se aprecia la textura original se ve como que redimensionada u algo asi

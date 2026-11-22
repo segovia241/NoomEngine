@@ -104,13 +104,17 @@ func _ready() -> void:
 	check(spr.global_basis.orthonormalized().z.is_equal_approx(mapa.camara.global_basis.z), "mira a la cámara")
 	var pie := mapa.jugador.global_position
 	var hacia := (mapa.camara.global_position - pie).normalized()
-	check(absf((spr.global_position - pie).length() - Jugador3DBW2.ADELANTO) < 0.01 and (spr.global_position - pie).normalized().is_equal_approx(hacia), "sprite adelantado 28 hacia la cámara")
+	# Adelantado 28 hacia la cámara (más el ajuste a la rejilla, menos de medio píxel).
+	check(absf((spr.global_position - pie).length() - Jugador3DBW2.ADELANTO) < 0.6 and (spr.global_position - pie).normalized().dot(hacia) > 0.999, "sprite adelantado 28 hacia la cámara")
+	# A 360 px de alto B2W2 daría 1,80 px de pantalla por píxel de la hoja: escala 2, 64 px.
+	check(mapa.jugador.escala_pantalla == 2, "2 píxeles de pantalla por píxel de la hoja (%d)" % mapa.jugador.escala_pantalla)
 	var arriba := mapa.camara.unproject_position(spr.global_position + mapa.camara.global_basis.y * mapa.jugador.lado)
 	var abajo := mapa.camara.unproject_position(spr.global_position)
-	var esperado := 360.0 / (2.0 * (pie - mapa.camara.global_position).dot(-mapa.camara.global_basis.z) * tan(deg_to_rad(mapa.camara.fov) / 2.0)) * 28.0
-	check(absf((abajo.y - arriba.y) - esperado) < 0.05, "mide en pantalla lo que en B2W2: %.2f px (%.2f)" % [abajo.y - arriba.y, esperado])
-	check(absf(abajo.y - mapa.camara.unproject_position(pie).y) < 0.05, "el pie se ve donde está")
-	check(absf(mapa.jugador.escala_pantalla - 1.80) < 0.01, "a 360 px: 1,80 px de pantalla por píxel de la hoja (%.3f)" % mapa.jugador.escala_pantalla)
+	var izq := mapa.camara.unproject_position(spr.global_position - mapa.camara.global_basis.x * mapa.jugador.lado / 2.0)
+	check(absf(abajo.y - arriba.y - 64.0) < 0.05, "mide 64 px de pantalla (%.2f)" % (abajo.y - arriba.y))
+	check(absf(abajo.y - roundf(abajo.y)) < 0.05 and absf(izq.x - roundf(izq.x)) < 0.05, "bordes en la rejilla de la pantalla (%.3f, %.3f)" % [abajo.y, izq.x])
+	check(absf(abajo.y - mapa.camara.unproject_position(pie).y) < 0.6, "el pie se ve donde está (a menos de medio píxel)")
+	check(Jugador3DBW2.escala_entera(3.65) == 3 and Jugador3DBW2.escala_entera(5.48) == 5 and Jugador3DBW2.escala_entera(1.8) == 2, "escala hacia abajo: 3,65 -> 3, 5,48 -> 5; 1,8 -> 2")
 	# DEBUG > Mapas 3D.
 	var lista: PackedStringArray = load("res://scripts/ui/debug/debug_menu.gd").maps3d_list()
 	check("aspertia_city" in lista, "DEBUG > Mapas 3D lista Ciudad Hiún")

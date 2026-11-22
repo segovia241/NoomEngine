@@ -87,10 +87,13 @@ campo vertical, así que se ve lo mismo de arriba abajo y algo más a los lados.
 ### Jugador
 - Billboard como los actores de B2W2 (`BillboardActorScene_Draw`, `src/gfl/billboard.c`): mira
   siempre a la cámara (es el hijo `sprite` de `Jugador3DBW2`; el nodo es el pie del jugador).
-- **Tamaño:** el de B2W2, un cuadro de ±1 con escala 2 (`BILLBOARD_SCALES[0]`) en una escena de
-  escala 7: 28 unidades para un sprite de 32 px (0,875 por píxel; unos 1,8 píxeles de pantalla por
-  píxel de la hoja a 640×360 y 3,6 a 1280×720). Se dibuja con el texel exacto de la hoja (nearest,
-  sin filtrar), como las texturas del mapa.
+- **Tamaño:** B2W2 usa un cuadro de ±1 con escala 2 (`BILLBOARD_SCALES[0]`) en una escena de escala
+  7: 28 unidades para un sprite de 32 px (0,875 por píxel), que a 1280×720 serían 3,65 píxeles de
+  pantalla por píxel de la hoja. Para que se vea como en su hoja, cada píxel de la hoja tiene que
+  ser un cuadrado de píxeles de pantalla del mismo tamaño: la escala se redondea a un entero hacia
+  abajo (nunca más grande que en B2W2: 3 a 1280×720, 5 a 1920×1080; por debajo de 2 se redondea,
+  2 a 640×360), se dibuja el texel exacto (sin filtrar) y el pie se alinea a la rejilla de la
+  pantalla. `Jugador3DBW2.escala_fija` fuerza otra escala.
 - **Profundidad:** el billboard se inclina hacia atrás con la cámara y su cabeza se metía en el
   edificio de detrás. B2W2 dibuja los actores con la proyección movida hacia la cámara
   (`objectProjectionMatrixOffset`, `FieldRenderPhase2_Fieldmap` en `src/ov036/fieldmap.c`); aquí el
