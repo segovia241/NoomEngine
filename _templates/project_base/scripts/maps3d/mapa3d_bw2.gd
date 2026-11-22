@@ -51,6 +51,17 @@ enum Resolucion {
 ## Pokémon del equipo que siguen al jugador (Seguidor3DBW2; cuántos: GameFlags «followers»). Como
 ## RpgMap.party_followers: se quitan en un mapa poniéndolo a false.
 @export var pokemon_seguidores := true
+## Estación de los efectos del suelo (la hierba que se sacude: B2W2 tiene una textura por estación,
+## GRASS_TEXTURES). Los modelos del mapa 3D son los de primavera y no cambian, así que por defecto los
+## efectos también (0 primavera, 1 verano, 2 otoño, 3 invierno); -1 = la del calendario (RpgSeason),
+## para un mapa con sus modelos de cada estación. Si no coinciden, la hierba que se sacude sale de otro
+## color que la del mapa (en otoño, amarillenta).
+@export_range(-1, 3) var estacion_efectos := 0
+
+
+## La estación con la que se dibujan los efectos del suelo (RpgSeason.Season).
+func estacion() -> int:
+	return estacion_efectos if estacion_efectos >= 0 else RpgSeason.current()
 ## La luz del campo sobre los efectos que la llevan (la hierba que se sacude): B2W2 los dibuja con la
 ## luz 0 del área (fldeff_grass.c: `lights = 1`; material de BILLBOARD_ACTOR_DEFAULT_CONFIG, difuso
 ## 31 y ambiente 16, normal hacia la cámara), así que salen más oscuros que el jugador, que va sin

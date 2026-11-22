@@ -58,6 +58,11 @@ var surfeando := false
 ## Altura del sprite sobre los pies, en unidades (saltos y el vaivén de Surf); la sombra no sube.
 var elevacion := 0.0
 var sombra: Sombra3DBW2
+## La casilla no lleva sombra (ActorTerrainEffect_UpdateShadowVisible de B2W2: solo las casillas con el
+## flag 0x80 la tienen; la hierba alta y el agua, no). Se mira al colocarse y al acabar cada paso.
+var sin_sombra := false
+## Flag de casilla «con sombra» (16 bits de arriba del tipo de casilla de B2W2).
+const FLAG_SOMBRA := 0x80
 
 var _desde := Vector3.ZERO
 var _hasta := Vector3.ZERO
@@ -130,7 +135,16 @@ func colocar(c: Vector2i, dir: int) -> void:
 	moviendo = false
 	position = _suelo(Mapa3DBW2.centro_casilla(c))
 	_cuadro(0)
+	_sombra_de_casilla()
 	colocado.emit(c)
+
+
+## ¿Lleva sombra la casilla en la que está? (ActorTerrainEffect_IsShadowTile: el flag 0x80).
+func _sombra_de_casilla() -> void:
+	if mapa == null:
+		return
+	var t := mapa.terreno_en(Mapa3DBW2.centro_casilla(casilla))
+	sin_sombra = not t.is_empty() and ((int(t["tipo"]) >> 16) & FLAG_SOMBRA) == 0
 
 
 func _suelo(p: Vector3) -> Vector3:
@@ -190,6 +204,7 @@ func _avanzar() -> void:
 	if _paso >= _duracion:
 		moviendo = false
 		position = _suelo(_hasta)
+		_sombra_de_casilla()
 		paso_terminado.emit(casilla, direccion)
 
 
@@ -225,7 +240,7 @@ func ajustar_a_pantalla(cam: Camera3D, alto: float, escala_fija := 0) -> void:
 	pos += b.x * ((roundf(px.x) - px.x) / ppu) - b.y * ((roundf(px.y) - px.y) / ppu)
 	sprite.global_transform = Transform3D(b.scaled_local(Vector3(lado, lado, lado)), pos)
 	if sombra != null:
-		sombra.visible = sprite.visible and not surfeando
+		sombra.visible = sprite.visible and not surfeando and not sin_sombra
 		sombra.seguir(cam, alto, global_position, escala_pantalla)
 
 

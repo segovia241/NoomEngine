@@ -98,7 +98,7 @@ func lanzar(actor: Jugador3DBW2, c: Vector2i, e: EfectoSueloBW2, animar: bool) -
 	for a in _activos.duplicate():
 		if a["actor"] == actor and a["casilla"] == c:
 			_quitar(a)
-	var anim := e.animacion_de(RpgSeason.current())
+	var anim := e.animacion_de(mapa.estacion())
 	if anim == &"":
 		return
 	var b := Billboard3DBW2.new()

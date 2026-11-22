@@ -80,6 +80,7 @@ func seguir_a(destino: Vector2i, rapido: bool) -> void:
 func _acabar_paso() -> void:
 	moviendo = false
 	position = _suelo(_hasta)
+	_sombra_de_casilla()
 	paso_terminado.emit(casilla, direccion)
 
 

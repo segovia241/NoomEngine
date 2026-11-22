@@ -115,6 +115,24 @@ func _ready() -> void:
 	check(suelo.efectos.buscar(0x200030) == propio and suelo.efectos.buscar(0x200030).encuentro == "", "un efecto propio en la lista (otra clase, sin encuentros)")
 	suelo.lanzar(j, j.casilla, propio, true)
 	check(suelo._sonido.stream == propio.sonido, "su sonido suena al pisarlo")
+	# La estación de la hierba es la del mapa (sus modelos son de primavera), no la del calendario: si
+	# no, en otoño la hierba que se sacude sale amarillenta sobre la hierba verde del mapa.
+	check(mapa.estacion() == 0 and e.animacion_de(mapa.estacion()) == &"primavera", "la hierba con la estación del mapa (primavera)")
+	# En la hierba alta no hay sombra (ActorTerrainEffect_IsShadowTile: sin el flag 0x80).
+	j.colocar(j.casilla, j.direccion)
+	check(j.sin_sombra, "en la hierba alta, sin sombra")
+	var suelo_normal := Vector2i(-1, -1)
+	for dx in range(-6, 7):
+		for dy in range(-6, 7):
+			var cs := j.casilla + Vector2i(dx, dy)
+			var ts := mapa.terreno_en(Mapa3DBW2.centro_casilla(cs))
+			if not ts.is_empty() and ((int(ts["tipo"]) >> 16) & 0x80) != 0:
+				suelo_normal = cs
+	if suelo_normal.x >= 0:
+		var antes_c := j.casilla
+		j.colocar(suelo_normal, j.direccion)
+		check(not j.sin_sombra, "en el suelo normal, con sombra")
+		j.colocar(antes_c, j.direccion)
 	# Como B2W2: la hierba con la luz del campo (lights = 1), y al salir hacia el norte se queda hasta
 	# acabar el paso, salvo la muy alta (GRASS_ENDS_ON_LEAVE).
 	suelo.lanzar(j, j.casilla, e, false)
