@@ -20,9 +20,9 @@ func _ready() -> void:
 	check(manager.create_project(base, "Mapa3D") == OK, "proyecto creado")
 	var proj := manager.project_path
 	for f in ["scripts/maps3d/mapa3d_bw2.gd", "scripts/maps3d/jugador3d_bw2.gd", "data/mapas3d/aspertia_city.json",
-			"scenes/maps3d/aspertia_city.tscn", "graphics/bw2_campo/maps/models/overworld_2_map01_22/model.glb",
-			"graphics/bw2_campo/maps/textures/aspertia_city/C12_tile.png",
-			"graphics/bw2_campo/props/exterior/models/aspertia_city/c12_house_01/model.glb"]:
+			"scenes/maps3d/aspertia_city.tscn", "graphics/bw2_campo/mapas/aspertia_city/overworld_2_map01_22/model.glb",
+			"graphics/bw2_campo/mapas/texturas/aspertia_city/C12_tile.png",
+			"graphics/bw2_campo/props/exterior/aspertia_city/c12_house_01/model.glb"]:
 		check(FileAccess.file_exists(proj.path_join(f)), "en el proyecto: " + f)
 	var fl := FileAccess.open(proj.path_join("probe.gd"), FileAccess.WRITE)
 	fl.store_string(FileAccess.get_file_as_string("res://tests/data/mapa3d_bw2_probe.gd.txt"))

@@ -85,8 +85,11 @@ func llenar() -> void:
 	var cat := "" if categoria.selected <= 0 else categoria.get_item_text(categoria.selected)
 	_vistos = catalogo.filtrar(cat, buscador.text)
 	for m in _vistos:
-		var i := lista.add_item(m["nombre"] if not cat.is_empty() else "%s  (%s)" % [m["nombre"], m["categoria"]])
-		lista.set_item_tooltip(i, m["ruta"])
+		# Siempre con su carpeta entre paréntesis (la de graphics/bw2_campo/props/ o graphics/modelos3d).
+		var i := lista.add_item("%s  (%s)" % [m["nombre"], m["categoria"]])
+		lista.set_item_tooltip(i, m["ruta"] + ("\nDe la biblioteca de Nova: se copia al proyecto al usarlo." if m.get("biblioteca", false) else ""))
+		if m.get("biblioteca", false):
+			lista.set_item_custom_fg_color(i, Color(1, 1, 1, 0.6))
 
 
 ## Elige en la lista el modelo `ruta_res` (si está entre los que se ven).

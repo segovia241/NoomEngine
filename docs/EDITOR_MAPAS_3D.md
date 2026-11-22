@@ -55,6 +55,21 @@ y botones para girar, poner en el suelo, duplicar y borrar. Sin nada elegido se 
 - La hierba alta pintada es solo lo que se ve: los encuentros salen del **tipo de casilla** del
   terreno, que se pinta aparte.
 
+## Biblioteca de B2W2 y carpetas
+- **Todos los recursos de mapas de B2W2** están en la biblioteca de Nova, `extraido/bw2/mapas3d/`
+  (no se versiona; se crea con `python3 tools/rpg/extraer_bw2_mapas.py`, ~130 MB): 671 props
+  únicos (de las 6.331 copias de pokebw2, quitando repetidos) y los 1.065 trozos de mapa.
+- **Ordenados por carpetas** (`tools/rpg/bw2_biblioteca.py`): `props/exterior/<carpeta>/<nombre>/` y
+  `props/interior/<carpeta>/<nombre>/`, donde la carpeta es un tipo cuando el nombre lo dice
+  (`puertas`, `carteles`, `rocas`, `arboles`, `warps`, `cielo`, `mobiliario`, `vallas`), `comunes` si el
+  mismo modelo está en varios lugares, `compartidos` si es de un lote compartido de pokebw2, o el
+  lugar (`aspertia_city`…); los trozos, en `mapas/<juego de texturas>/<trozo>/`.
+- **La paleta** enseña cada modelo con **su carpeta entre paréntesis** («c12_house_01
+  (aspertia_city)», «door01 (puertas)», «arbol (naturaleza)», «mi_fuente (modelos3d)»). Los de la
+  biblioteca salen más tenues: al elegirlos se **copian al proyecto** (con sus texturas, a la misma
+  ruta en `graphics/bw2_campo/`), así cada juego solo lleva lo que usa.
+- La plantilla usa la misma organización (`build_bw2_mapa3d.py` usa `bw2_biblioteca.py`).
+
 ## Añadir modelos
 - **Naturaleza** (árboles, hierba alta, flores, jardinera): en B2W2 la vegetación no son props, va
   dentro del modelo de cada trozo (un árbol de Ciudad Hiún son tres capas horizontales de 32 × 32 y

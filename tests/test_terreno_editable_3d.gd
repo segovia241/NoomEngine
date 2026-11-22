@@ -66,7 +66,7 @@ func _nucleo() -> void:
 	var original := doc.texto()
 	var capa := doc.terreno.capa
 	check(capa.celdas.is_empty() and doc.tscn.nodo("TerrenoEditable") == null, "sin capa de terreno al empezar")
-	check(capa.texturas == "res://graphics/bw2_campo/maps/textures/aspertia_city", "juego de texturas del área (%s)" % capa.texturas)
+	check(capa.texturas == "res://graphics/bw2_campo/mapas/texturas/aspertia_city", "juego de texturas del área (%s)" % capa.texturas)
 	var llegada := Vector2i(int(doc.info["llegada"][0]), int(doc.info["llegada"][1]))
 	meseta = _zona_llana(doc.terreno, llegada)
 	check(meseta != Vector2i(-1, -1), "hay una zona llana (±1) de 4×6 cerca de la llegada (%s)" % meseta)

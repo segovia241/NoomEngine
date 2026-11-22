@@ -27,7 +27,7 @@ func _ready() -> void:
 			for s in mi.mesh.get_surface_count():
 				mat_ok = mat_ok and mi.get_surface_override_material(s) is ShaderMaterial
 	check(mat_ok, "con el material de la DS")
-	check(mapa.get_node("Props").get_child_count() == 28, "27 props de B2W2 y la fuente")
+	check(mapa.get_node("Props").get_child_count() >= 28, "los props de B2W2 y la fuente (%d)" % mapa.get_node("Props").get_child_count())
 	check(mapa.jugador.casilla == Vector2i(40, 745) and mapa.jugador.direccion == RpgConst.DIR_NORTH, "empieza en la casilla de --nova-mapa3d (%s)" % mapa.jugador.casilla)
 	print("PROBE OK" if failures == 0 else "PROBE FALLA (%d)" % failures)
 	get_tree().quit(1 if failures > 0 else 0)

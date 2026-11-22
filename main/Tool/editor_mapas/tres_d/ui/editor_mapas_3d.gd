@@ -127,6 +127,10 @@ func _ready() -> void:
 	paleta = Paleta.new()
 	paleta.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	paleta.modelo_elegido.connect(func(r: String) -> void:
+		# Los de la biblioteca de Nova se copian al proyecto al elegirlos (con sus texturas).
+		if catalogo != null and catalogo.traer(r) != OK:
+			avisar(catalogo.error, true)
+			return
 		if vista.herramienta == VistaMapa3D.Herramienta.PINCEL or vista.herramienta == VistaMapa3D.Herramienta.GOMA:
 			vista.poner_herramienta(vista.herramienta, r)
 			barra_pincel.actualizar()

@@ -33,6 +33,9 @@ import struct
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bw2_biblioteca as bib  # noqa: E402
+
 RAIZ = Path(__file__).resolve().parents[2]
 BW2 = RAIZ.parent / "pokebw2"
 CAMPO = BW2 / "res" / "field"
@@ -142,30 +145,27 @@ def repeticion(gltf: dict) -> dict[str, list[int]]:
     return out
 
 
+_INDICE = None
+
+
 def copiar_modelo(glb: Path, juego_texturas: str = "") -> str:
-    """Copia el GLB y sus texturas a la plantilla con la misma ruta relativa a res/field. Devuelve res://.
+    """Copia el GLB y sus texturas a la plantilla con la organización de la biblioteca
+    (tools/rpg/bw2_biblioteca.py: props por carpeta de tipo, comunes o lugar; trozos por juego de
+    texturas). Devuelve su res://.
 
     Con `juego_texturas` (carpeta de maps/textures), cada imagen que también esté en ese juego se toma
     de él: B2W2 dibuja todos los trozos cargados con el juego de texturas del área del jugador."""
-    rel = glb.relative_to(CAMPO)
-    gltf = leer_glb(glb)
-    for img in gltf.get("images", []):
-        uri = img.get("uri")
-        if not uri:
-            continue
-        png = (glb.parent / uri).resolve()
-        if juego_texturas:
-            otro = CAMPO / "maps" / "textures" / juego_texturas / png.name
-            if otro.exists() and otro != png:
-                png = otro
-                img["uri"] = Path("../../textures", juego_texturas, png.name).as_posix()
-        if png.exists():
-            copiar(png, PLANTILLA / GRAFICOS / png.relative_to(CAMPO))
-        else:
-            print(f"  aviso: {glb.parent.name} usa {uri}, que no existe", file=sys.stderr)
-    escribir_glb(PLANTILLA / GRAFICOS / rel, glb, gltf)
-    ruta = f"res://{GRAFICOS}/{rel.as_posix()}"
-    REPETICION[ruta] = repeticion(gltf)
+    global _INDICE
+    if _INDICE is None:
+        _INDICE = bib.Indice()
+    partes = glb.relative_to(CAMPO).parts
+    if partes[0] == "maps":
+        rel = _INDICE.trozos[glb.parent.name]
+    else:
+        rel = _INDICE.props[(partes[1], glb.parent.parent.name, glb.parent.name)]
+    bib.copiar_modelo(glb, rel, PLANTILLA / GRAFICOS, juego_texturas)
+    ruta = f"res://{GRAFICOS}/{rel}"
+    REPETICION[ruta] = repeticion(leer_glb(glb))
     return ruta
 
 
@@ -251,6 +251,10 @@ def main() -> int:
     # Nova los ofrece para poner más.
     for carpeta in sorted(lotes.get(lote, {}).values()):
         copiar_modelo(carpeta / "model.glb")
+
+    # El juego de texturas del área entero (los pinceles del terreno editable pueden usar cualquiera).
+    for png in sorted((CAMPO / "maps" / "textures" / juego).glob("*.png")):
+        copiar(png, PLANTILLA / GRAFICOS / "mapas" / "texturas" / juego / png.name)
 
     # Llegada: la casilla de Vuelo de la zona (fly.x / fly.z en casillas del mundo).
     fly = info_zona.get("fly", {})

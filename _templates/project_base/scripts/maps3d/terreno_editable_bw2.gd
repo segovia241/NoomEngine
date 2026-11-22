@@ -58,8 +58,8 @@ const TAMANO_DEFECTO := Vector2(16, 16)
 
 ## Las casillas de la capa (ver arriba).
 @export var casillas := PackedInt32Array()
-## Juego de texturas del área (la carpeta de graphics/bw2_campo/maps/textures/<juego>).
-@export_dir var texturas := "res://graphics/bw2_campo/maps/textures/aspertia_city"
+## Juego de texturas del área (la carpeta de graphics/bw2_campo/mapas/texturas/<juego>).
+@export_dir var texturas := "res://graphics/bw2_campo/mapas/texturas/aspertia_city"
 
 ## Vector2i -> [altura, forma, tipo].
 var _celdas: Dictionary = {}

@@ -10,7 +10,7 @@ extends RefCounted
 
 const NODO := "TerrenoEditable"
 const SCRIPT := "res://scripts/maps3d/terreno_editable_bw2.gd"
-const TEXTURAS_DEFECTO := "res://graphics/bw2_campo/maps/textures/aspertia_city"
+const TEXTURAS_DEFECTO := "res://graphics/bw2_campo/mapas/texturas/aspertia_city"
 
 const TILE := 16.0
 ## Unidades por nivel del pincel (Subir / Bajar suben de 8 o de 16).

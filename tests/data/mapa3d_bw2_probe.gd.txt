@@ -37,7 +37,7 @@ func _ready() -> void:
 	check(mapa.trozos.size() == 4, "4 trozos de la matriz (%d)" % mapa.trozos.size())
 	check(mapa.has_node("Trozos/overworld_2_map01_22") and mapa.has_node("Trozos/overworld_2_map01_23"), "los dos trozos de la ciudad")
 	var props := mapa.get_node("Props").get_child_count()
-	check(props == 27, "27 props colocados (%d)" % props)
+	check(props >= 27, "los 27 props de B2W2 colocados, y los que se pongan desde Nova (%d)" % props)
 	# La casa c12_house_01 (res_id 305) de MAP01_22, en (176, 16, 32) del trozo (centro 768, 0, 11520).
 	var casa_en_su_sitio := false
 	for p in mapa.get_node("Props").get_children():
