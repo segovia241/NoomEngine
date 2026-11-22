@@ -9,6 +9,8 @@ Por cada trozo de la matriz (32×32 casillas de 16 unidades) que toca la zona y 
     sus modelos y texturas;
   - convierte el terreno (`terrain_0.csv` + `terrain_0_splits.csv`) a planos con las tablas de
     `src/ov036/field_map_chunk_height.c`, como FieldChunkAccessor_GetTerrainCore.
+  - copia la sombra de los actores (`effects/field_effect/047/kage.png`, la textura que carga
+    FldeffShadow_CreateSlot de `src/ov036/fldeff_shadow.c`) a `graphics/bw2_campo/effects/kage.png`.
 Escribe `data/mapas3d/<zona>.json` (terreno, trozos, cámara, color de fondo, llegada) y la escena
 `scenes/maps3d/<zona>.tscn` con los trozos y los props ya colocados (script Mapa3DBW2).
 
@@ -194,6 +196,8 @@ def main() -> int:
     area = json.loads((CAMPO / "areas" / f"{constante(info_zona['area'], 'AREA_')}.json").read_text())
     luces = json.loads((BW2 / "res" / "lighting" / "field" / f"{area['lights']:03d}.json").read_text())
     lotes = indice_props()
+    # Sombra de los actores (FldeffShadow_CreateSlot: recurso 47 del archivo de efectos del campo).
+    copiar(CAMPO / "effects" / "field_effect" / "047" / "kage.png", PLANTILLA / GRAFICOS / "effects" / "kage.png")
     # Como B2W2: todos los trozos cargados usan los props y las texturas del área de la zona.
     lote = constante(area["prop_bundle"], "FIELD_PROPS_EXTERIOR_")
     juego = constante(area["texture_set"], "MAP_TEXTURE_SET_")

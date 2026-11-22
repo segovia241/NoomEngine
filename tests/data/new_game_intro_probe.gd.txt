@@ -72,6 +72,7 @@ func _assets() -> void:
 		kinds.append(s.describe())
 	print("    pasos: ", kinds)
 	check(intro.steps.size() >= 15, "la secuencia por defecto tiene sus pasos (%d)" % intro.steps.size())
+	check(intro.next_scene == "res://scenes/maps3d/aspertia_city.tscn", "el mapa de inicio es Ciudad Hiún en 3D (%s)" % intro.next_scene)
 	check(intro.steps.any(func(s): return s is IntroStepPokemon) and intro.steps.any(func(s): return s is IntroStepGender)
 		and intro.steps.any(func(s): return s is IntroStepName) and intro.steps[-1] is IntroStepFinish,
 		"con Pokémon, aspecto, nombre y fin")
