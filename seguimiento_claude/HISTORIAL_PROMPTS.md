@@ -592,3 +592,7 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 136 · 2026-11-21 23:05 · resuelto
 
 > omitimos los elementos planos, vamos a dejalros como funcionan actualmente, ahora corregir el zoom dentro de la visualización nova está con el zoom aumentado al parecer, pero viendolo en la ventana aparte si se ve perfecto
+
+## 137 · 2026-11-21 23:15 · resuelto
+
+> me gusta, vamos a commitear y hacer una rama, seguiremos trabajando en el mapa 3d, en el tab de edicion de mapa vamos a activar una flag que nos permite intercambiar entre vista 3d o 2d, ahi colocaremos el mapa de la ultima ciudad que hicimos para el test, ahora, debemos hacer bien la facil la edicion de mapas 3d, no debe ser complicado poder añadir nuevos recursos o modificar los actuales, debe ser casi igual de facil que la edicion de mapas 2d, deja algo escalable que pueda ir probando

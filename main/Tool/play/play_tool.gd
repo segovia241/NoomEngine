@@ -433,6 +433,38 @@ static func probar_mapa(desde: Node, ruta_res: String, casilla: Vector2i, direcc
 	return play.jugar_mapa(ruta_res, casilla, direccion, ventana_aparte)
 
 
+## «Probar aquí» del editor de mapas 3D: lanza directamente la escena del mapa 3D `ruta_res`
+## (scenes/maps3d/…, Mapa3DBW2) con el jugador en `casilla` (-1, -1 = la llegada del mapa) mirando a
+## `direccion`; el juego lo lee del argumento `--nova-mapa3d=<x>,<z>,<dir>` (Mapa3DBW2.inicio_pedido).
+func jugar_mapa_3d(ruta_res: String, casilla: Vector2i, direccion: int = RpgConst.DIR_SOUTH, ventana_aparte := false) -> Error:
+	var project := project_root()
+	if project.is_empty():
+		_set_status("No hay un proyecto abierto.")
+		return ERR_UNCONFIGURED
+	if not FileAccess.file_exists(project.path_join(ruta_res.trim_prefix("res://"))):
+		_set_status("No existe el mapa %s en %s." % [ruta_res, project])
+		return ERR_FILE_NOT_FOUND
+	var inicio := PackedStringArray()
+	if casilla.x >= 0:
+		inicio.append("--nova-mapa3d=%d,%d,%d" % [casilla.x, casilla.y, direccion])
+	if ventana_aparte:
+		return _jugar_en_ventana(project, ruta_res, inicio)
+	abrir_pestana(self)
+	refresh_scenes()
+	select_scene(ruta_res)
+	_lanzar(ruta_res, inicio)
+	_set_status("Probando %s…" % ruta_res)
+	return OK
+
+
+static func probar_mapa_3d(desde: Node, ruta_res: String, casilla: Vector2i, direccion: int = RpgConst.DIR_SOUTH, ventana_aparte := false) -> Error:
+	var play := abrir_pestana(desde)
+	if play == null:
+		push_warning("PlayTool.probar_mapa_3d: no se encontró la pestaña Jugar")
+		return ERR_UNAVAILABLE
+	return play.jugar_mapa_3d(ruta_res, casilla, direccion, ventana_aparte)
+
+
 ## Enseña la pestaña «Jugar» de las herramientas (la crea si hacía falta) y devuelve su PlayTool
 ## (o null si `desde` no está bajo las herramientas de Nova).
 static func abrir_pestana(desde: Node) -> PlayTool:

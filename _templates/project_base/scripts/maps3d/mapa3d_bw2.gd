@@ -79,7 +79,11 @@ func _ready() -> void:
 	jugador.hoja = hoja_jugador if hoja_jugador != null else _hoja_por_aspecto()
 	add_child(jugador)
 	var llegada: Array = info.get("llegada", [0, 0])
-	jugador.colocar(Vector2i(int(llegada[0]), int(llegada[1])), RpgConst.DIR_SOUTH)
+	var pedido := inicio_pedido()
+	if pedido.is_empty():
+		jugador.colocar(Vector2i(int(llegada[0]), int(llegada[1])), RpgConst.DIR_SOUTH)
+	else:
+		jugador.colocar(pedido["casilla"], pedido["direccion"])
 	camara.current = true
 	_vista = get_viewport()
 	if DisplayServer.get_name() != "headless" and not Engine.is_editor_hint():
@@ -98,6 +102,20 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		salir()
+
+
+## La casilla de inicio que pide «Probar aquí» del editor de mapas 3D de Nova: el argumento
+## `--nova-mapa3d=<x>,<z>,<dir>` (vacío si no está). {"casilla": Vector2i, "direccion": int}.
+static func inicio_pedido() -> Dictionary:
+	var args := OS.get_cmdline_user_args()
+	args.append_array(OS.get_cmdline_args())
+	for a in args:
+		if a.begins_with("--nova-mapa3d="):
+			var p := a.trim_prefix("--nova-mapa3d=").split(",")
+			if p.size() >= 2:
+				return {"casilla": Vector2i(int(p[0]), int(p[1])),
+					"direccion": int(p[2]) if p.size() >= 3 else RpgConst.DIR_SOUTH}
+	return {}
 
 
 func salir() -> void:

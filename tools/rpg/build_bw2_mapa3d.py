@@ -16,6 +16,11 @@ Unidades: las de B2W2 (una casilla = 16; 1 unidad de Godot = 1 unidad de la DS).
 
   python3 tools/rpg/build_bw2_mapa3d.py                 # Ciudad Hiún (aspertia_city)
   python3 tools/rpg/build_bw2_mapa3d.py --zona aspertia_city --vecinos 1
+
+La escena se edita después con el editor de mapas 3D de Nova (pestaña Mapas > Vista 3D,
+docs/EDITOR_MAPAS_3D.md): si ya existe, este script no la toca (--sobrescribir la vuelve a generar
+desde pokebw2 y pierde lo editado), y en el JSON conserva los modos de repetición que haya
+apuntado el editor para los modelos importados.
 """
 import argparse
 import csv
@@ -175,6 +180,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--zona", default="aspertia_city")
     ap.add_argument("--vecinos", type=int, default=1, help="trozos vecinos que también se cargan")
+    ap.add_argument("--sobrescribir", action="store_true",
+                    help="volver a generar la escena aunque exista (se pierde lo editado en Nova)")
     args = ap.parse_args()
     zona = args.zona
     if not CAMPO.is_dir():
@@ -236,6 +243,11 @@ def main() -> int:
                     "rotacion": nodo.get("rotation", [0, 0, 0, 1]),
                 })
 
+    # El lote de props del área entero (no solo los colocados): la paleta del editor de mapas 3D de
+    # Nova los ofrece para poner más.
+    for carpeta in sorted(lotes.get(lote, {}).values()):
+        copiar_modelo(carpeta / "model.glb")
+
     # Llegada: la casilla de Vuelo de la zona (fly.x / fly.z en casillas del mundo).
     fly = info_zona.get("fly", {})
     llegada = [int(fly.get("x", xs[0] * 32 + 16)), int(fly.get("z", ys[0] * 32 + 16))]
@@ -268,8 +280,16 @@ def main() -> int:
     }
     datos = PLANTILLA / "data" / "mapas3d" / f"{zona}.json"
     datos.parent.mkdir(parents=True, exist_ok=True)
+    if datos.exists():
+        # Los modos de repetición que apuntó el editor de Nova (modelos importados) se conservan.
+        previos = json.loads(datos.read_text()).get("repeticion", {})
+        salida["repeticion"] = {**previos, **REPETICION}
     datos.write_text(json.dumps(salida, ensure_ascii=False, separators=(",", ":")))
-    escribir_escena(zona, salida)
+    escena = PLANTILLA / "scenes" / "maps3d" / f"{zona}.tscn"
+    if escena.exists() and not args.sobrescribir:
+        print(f"  {escena.relative_to(RAIZ)} ya existe: no se toca (--sobrescribir para generarla otra vez)")
+    else:
+        escribir_escena(zona, salida)
     print(f"{zona}: {len(trozos)} trozos, {len(props)} props, {len(planos.lista)} planos -> {datos.relative_to(RAIZ)}")
     return 0
 

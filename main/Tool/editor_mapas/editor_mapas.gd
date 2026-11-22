@@ -114,6 +114,10 @@ var _zoom: float = -1.0
 var _nombres_mb: Dictionary = {}            # {valor: «MB_…»}
 var _pendiente_warp: StringName = &""       # warp a elegir al abrir el destino (abrir_destino)
 var _pagina_cabecera: VBoxContainer
+## La vista 3D (tres_d/ui/editor_mapas_3d.gd): la casilla «Vista 3D» de la barra la enseña en vez
+## del editor 2D (docs/EDITOR_MAPAS_3D.md).
+var editor_3d: EditorMapas3D
+var check_3d: CheckBox
 
 
 func _ready() -> void:
@@ -210,6 +214,9 @@ func abrir_proyecto(raiz_abs: String) -> void:
 	_montar()
 	_construir_barra()
 	_actualizar_todo()
+	if editor_3d != null:
+		editor_3d.abrir_proyecto(raiz_abs)
+		check_3d.set_pressed_no_signal(editor_3d.visible)
 	if not proyecto.error.is_empty():
 		sesion.avisar(proyecto.error, ERROR_ESTADO)
 	else:
@@ -340,11 +347,39 @@ func _construir_barra() -> void:
 	barra.separador()
 	barra.boton("Copiar tiles de…", "Copiar en este mapa los tiles de otro (se puede deshacer)", func() -> void: pedir_copiar_tiles())
 	barra.separador()
+	check_3d = CheckBox.new()
+	check_3d.text = "Vista 3D"
+	check_3d.tooltip_text = "Editar los mapas 3D de B2W2 del proyecto (scenes/maps3d)"
+	check_3d.focus_mode = Control.FOCUS_NONE
+	check_3d.toggled.connect(func(v: bool) -> void: poner_vista_3d(v))
+	barra.fila.add_child(check_3d)
+	barra.separador()
 	boton_probar = barra.boton("Probar aquí", "Guardar y jugar el mapa con el jugador en la casilla del cursor (Ctrl+F5; Mayús+Ctrl+F5 en ventana aparte)",
 		func() -> void: probar_aqui())
 	zona_barra.add_child(barra)
 	_actualizar_botones()
 	_actualizar_herramientas()
+
+
+## Enseña la vista 3D (en lugar de todo el editor 2D) o vuelve al 2D. La crea la primera vez.
+func poner_vista_3d(si: bool) -> void:
+	if si and editor_3d == null:
+		editor_3d = EditorMapas3D.new()
+		editor_3d.name = "Editor3D"
+		editor_3d.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		add_child(editor_3d)
+		editor_3d.vista_2d_pedida.connect(func() -> void: poner_vista_3d(false))
+		if proyecto != null:
+			editor_3d.abrir_proyecto(proyecto.raiz_abs)
+	if editor_3d != null:
+		editor_3d.visible = si
+	$Division.visible = not si
+	if check_3d != null:
+		check_3d.set_pressed_no_signal(si)
+
+
+func vista_3d() -> bool:
+	return editor_3d != null and editor_3d.visible
 
 
 func _actualizar_botones() -> void:
@@ -1125,6 +1160,9 @@ func nombre_comportamiento(valor: int) -> String:
 func _unhandled_key_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k == null or not k.pressed or not is_visible_in_tree() or sesion == null:
+		return
+	# Con la vista 3D, los atajos son los suyos (EditorMapas3D.atajo).
+	if vista_3d():
 		return
 	var foco := get_viewport().gui_get_focus_owner()
 	if foco is LineEdit or foco is TextEdit:

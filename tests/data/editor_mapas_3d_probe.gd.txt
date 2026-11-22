@@ -1,0 +1,33 @@
+extends Node
+## Sonda de test_editor_mapas_3d (dentro del proyecto, lanzada con -- --nova-mapa3d=40,745,2): el
+## mapa editado en Nova carga con la fuente importada y su material, y el jugador empieza en la
+## casilla que pide «Probar aquí».
+
+var failures := 0
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func _ready() -> void:
+	var mapa := (load("res://scenes/maps3d/aspertia_city.tscn") as PackedScene).instantiate() as Mapa3DBW2
+	add_child(mapa)
+	await get_tree().physics_frame
+	var fuente: Node3D = null
+	for p in mapa.get_node("Props").get_children():
+		if p.scene_file_path == "res://graphics/modelos3d/Mi_fuente/Mi_fuente.glb":
+			fuente = p
+	check(fuente != null, "la fuente importada está en el mapa")
+	var mat_ok := fuente != null
+	if fuente != null:
+		for mi: MeshInstance3D in fuente.find_children("*", "MeshInstance3D", true, false):
+			for s in mi.mesh.get_surface_count():
+				mat_ok = mat_ok and mi.get_surface_override_material(s) is ShaderMaterial
+	check(mat_ok, "con el material de la DS")
+	check(mapa.get_node("Props").get_child_count() == 28, "27 props de B2W2 y la fuente")
+	check(mapa.jugador.casilla == Vector2i(40, 745) and mapa.jugador.direccion == RpgConst.DIR_NORTH, "empieza en la casilla de --nova-mapa3d (%s)" % mapa.jugador.casilla)
+	print("PROBE OK" if failures == 0 else "PROBE FALLA (%d)" % failures)
+	get_tree().quit(1 if failures > 0 else 0)

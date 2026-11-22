@@ -1,0 +1,465 @@
+class_name EditorMapas3D
+extends VBoxContainer
+## La vista 3D de la pestaña «Mapas» (la casilla «Vista 3D» de la barra la enseña en lugar del
+## editor 2D): edita los mapas 3D de B2W2 del proyecto (scenes/maps3d/<zona>.tscn, ver
+## docs/EDITOR_MAPAS_3D.md) casi como el 2D:
+##   - barra: mapa, Guardar (Ctrl+S), Deshacer / Rehacer (Ctrl+Z / Ctrl+Y), Seleccionar (1) y Colocar
+##     (2), rejilla (media casilla, casilla o libre), Colisiones, Vista B2W2 (B), Centrar (F),
+##     Probar aquí (Ctrl+F5) y la casilla Vista 3D (quitarla vuelve al 2D);
+##   - en el centro la VistaMapa3D, a la derecha la paleta de modelos (con «Importar .glb…») y el
+##     inspector del prop elegido (posición, giro y acciones);
+##   - teclado con la vista enfocada: Supr borra, Ctrl+D duplica, R / Mayús+R gira 90°, flechas
+##     mueven un paso de rejilla, RePág / AvPág suben y bajan, G pone en el suelo, Esc suelta.
+## Todo cambio es un Comando3D del Historial3D del mapa.
+
+const Paleta := preload("res://main/Tool/editor_mapas/tres_d/ui/paleta_modelos_3d.gd")
+
+## Quitar la casilla «Vista 3D» (la pestaña vuelve al editor 2D).
+signal vista_2d_pedida
+
+var raiz_abs: String = ""
+var doc: Mapa3DDoc
+var historial: Historial3D
+var catalogo: CatalogoModelos3D
+
+var barra: HBoxContainer
+var zonas: OptionButton
+var boton_guardar: Button
+var boton_deshacer: Button
+var boton_rehacer: Button
+var boton_seleccionar: Button
+var boton_colocar: Button
+var rejilla: OptionButton
+var check_colisiones: CheckBox
+var check_3d: CheckBox
+var vista: VistaMapa3D
+var paleta: PaletaModelos3D
+var inspector: VBoxContainer
+var estado: Label
+var _campos: Dictionary = {}   # x, y, z, giro: SpinBox
+var _sin_mapa: Label
+var _llenando := false
+
+const REJILLAS := [[8.0, "Media casilla (8)"], [16.0, "Casilla (16)"], [0.0, "Libre"]]
+
+
+func _ready() -> void:
+	size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	size_flags_vertical = Control.SIZE_EXPAND_FILL
+	barra = HBoxContainer.new()
+	add_child(barra)
+	check_3d = CheckBox.new()
+	check_3d.text = "Vista 3D"
+	check_3d.tooltip_text = "Quitarla vuelve al editor 2D"
+	check_3d.button_pressed = true
+	check_3d.focus_mode = Control.FOCUS_NONE
+	check_3d.toggled.connect(func(v: bool) -> void:
+		if not v:
+			check_3d.set_pressed_no_signal(true)
+			vista_2d_pedida.emit())
+	barra.add_child(check_3d)
+	zonas = OptionButton.new()
+	zonas.tooltip_text = "Mapa 3D (data/mapas3d del proyecto)"
+	zonas.item_selected.connect(func(i: int) -> void: abrir(zonas.get_item_text(i)))
+	barra.add_child(zonas)
+	boton_guardar = _boton("Guardar", "Guardar el mapa 3D (Ctrl+S)", func() -> void: guardar())
+	boton_deshacer = _boton("Deshacer", "Deshacer (Ctrl+Z)", func() -> void: deshacer())
+	boton_rehacer = _boton("Rehacer", "Rehacer (Ctrl+Y, Ctrl+Mayús+Z)", func() -> void: rehacer())
+	barra.add_child(VSeparator.new())
+	var grupo := ButtonGroup.new()
+	boton_seleccionar = _boton("Seleccionar", "Elegir y arrastrar props (1)", func() -> void: herramienta(VistaMapa3D.Herramienta.SELECCIONAR))
+	boton_colocar = _boton("Colocar", "Poner el modelo de la paleta con un clic (2)", func() -> void: herramienta(VistaMapa3D.Herramienta.COLOCAR))
+	for b in [boton_seleccionar, boton_colocar]:
+		b.toggle_mode = true
+		b.button_group = grupo
+	boton_seleccionar.button_pressed = true
+	rejilla = OptionButton.new()
+	rejilla.tooltip_text = "Paso al mover y colocar"
+	for r in REJILLAS:
+		rejilla.add_item(r[1])
+	rejilla.item_selected.connect(func(i: int) -> void: vista.rejilla = REJILLAS[i][0])
+	barra.add_child(rejilla)
+	check_colisiones = CheckBox.new()
+	check_colisiones.text = "Colisiones"
+	check_colisiones.tooltip_text = "Ver en rojo las casillas que bloquean el paso"
+	check_colisiones.focus_mode = Control.FOCUS_NONE
+	check_colisiones.toggled.connect(func(v: bool) -> void: vista.ver_colisiones(v))
+	barra.add_child(check_colisiones)
+	barra.add_child(VSeparator.new())
+	_boton("Vista B2W2", "La cámara del juego (B)", func() -> void: vista.vista_bw2())
+	_boton("Centrar", "Centrar la cámara en la selección o el cursor (F)", func() -> void: vista.centrar())
+	_boton("Probar aquí", "Guardar y jugar el mapa desde la casilla del cursor (Ctrl+F5)", func() -> void: probar_aqui())
+	var division := HSplitContainer.new()
+	division.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	add_child(division)
+	var centro := PanelContainer.new()
+	centro.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	centro.theme_type_variation = NovaEstilo.PANEL_HUNDIDO
+	division.add_child(centro)
+	vista = VistaMapa3D.new()
+	vista.name = "Vista3D"
+	vista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vista.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	centro.add_child(vista)
+	_sin_mapa = Label.new()
+	_sin_mapa.text = "Este proyecto no tiene mapas 3D (tools/rpg/build_bw2_mapa3d.py)."
+	_sin_mapa.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_sin_mapa.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	centro.add_child(_sin_mapa)
+	var derecha := VBoxContainer.new()
+	derecha.custom_minimum_size = Vector2(260, 0)
+	division.add_child(derecha)
+	paleta = Paleta.new()
+	paleta.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	paleta.modelo_elegido.connect(func(r: String) -> void:
+		vista.poner_herramienta(VistaMapa3D.Herramienta.COLOCAR, r)
+		boton_colocar.button_pressed = true
+		avisar("Colocar %s: clic en el mapa." % r.get_base_dir().get_file()))
+	paleta.aviso.connect(avisar)
+	derecha.add_child(paleta)
+	derecha.add_child(HSeparator.new())
+	inspector = _crear_inspector()
+	derecha.add_child(inspector)
+	estado = Label.new()
+	estado.text = ""
+	estado.clip_text = true
+	add_child(estado)
+	vista.seleccion_cambiada.connect(func(_s: PackedStringArray) -> void: _llenar_inspector())
+	vista.cursor_cambiado.connect(func(c: Vector2i, p: Vector3, bloq: bool) -> void:
+		estado.text = "Casilla (%d, %d)  altura %.1f  %s%s" % [c.x, c.y, p.y, "bloquea" if bloq else "libre",
+			"  ·  sin guardar" if historial != null and historial.sucio() else ""])
+	vista.pedir_colocar.connect(func(modelo: String, t: Transform3D) -> void:
+		var c := Comando3D.Crear.new(modelo, t)
+		if ejecutar(c):
+			vista.elegir(PackedStringArray([c.creado])))
+	vista.pedir_mover.connect(func(cambios: Dictionary) -> void:
+		ejecutar(Comando3D.Transformar.new(cambios, "Mover")))
+	_actualizar()
+
+
+## Abre el proyecto (la carpeta de project.godot): busca sus mapas 3D y abre el primero.
+func abrir_proyecto(raiz: String) -> void:
+	raiz_abs = raiz
+	catalogo = CatalogoModelos3D.de(raiz)
+	paleta.poner_catalogo(catalogo)
+	zonas.clear()
+	for z in Mapa3DDoc.zonas(raiz):
+		zonas.add_item(z)
+	if zonas.item_count > 0:
+		zonas.select(0)
+		abrir(zonas.get_item_text(0))
+	else:
+		doc = null
+		historial = null
+		_actualizar()
+
+
+func abrir(zona: String) -> Error:
+	if historial != null and historial.sucio():
+		guardar()
+	var d := Mapa3DDoc.abrir(raiz_abs, zona)
+	if not d.error.is_empty():
+		avisar(d.error, true)
+		return ERR_CANT_OPEN
+	doc = d
+	historial = Historial3D.new(doc)
+	historial.cambiado.connect(_al_cambiar)
+	vista.cargar(doc)
+	for i in zonas.item_count:
+		if zonas.get_item_text(i) == zona:
+			zonas.select(i)
+	avisar("%s: %d trozos, %d props." % [zona, doc.trozos().size(), doc.props().size()])
+	_actualizar()
+	return OK
+
+
+# --- Acciones ---------------------------------------------------------------------------------------
+
+func ejecutar(c: Comando3D) -> bool:
+	if historial == null:
+		return false
+	var hecho := historial.ejecutar(c)
+	if hecho:
+		avisar(c.nombre())
+	return hecho
+
+
+func guardar() -> Error:
+	if doc == null:
+		return ERR_UNCONFIGURED
+	var err := doc.guardar()
+	if err == OK:
+		historial.marcar_guardado()
+		avisar("Guardado %s." % doc.ruta_escena_res())
+	else:
+		avisar(doc.error, true)
+	return err
+
+
+func deshacer() -> void:
+	if historial != null and historial.deshacer():
+		avisar("Deshecho.")
+
+
+func rehacer() -> void:
+	if historial != null and historial.rehacer():
+		avisar("Rehecho.")
+
+
+func herramienta(h: int) -> void:
+	vista.poner_herramienta(h)
+	(boton_colocar if h == VistaMapa3D.Herramienta.COLOCAR else boton_seleccionar).button_pressed = true
+
+
+func borrar() -> bool:
+	if vista.seleccion.is_empty():
+		return false
+	return ejecutar(Comando3D.Borrar.new(vista.seleccion))
+
+
+func duplicar() -> bool:
+	if vista.seleccion.is_empty():
+		return false
+	var paso := vista.rejilla if vista.rejilla > 0.0 else 16.0
+	var c := Comando3D.Duplicar.new(vista.seleccion, Vector3(paso, 0, 0))
+	if ejecutar(c):
+		vista.elegir(c.creados)
+		return true
+	return false
+
+
+## Gira la selección `grados` alrededor de Y (cada prop sobre sí mismo).
+func girar(grados: float) -> bool:
+	return _transformar(func(t: Transform3D) -> Transform3D:
+		return Transform3D(t.basis.rotated(Vector3.UP, deg_to_rad(grados)), t.origin), "Girar")
+
+
+func mover(d: Vector3) -> bool:
+	return _transformar(func(t: Transform3D) -> Transform3D:
+		return Transform3D(t.basis, t.origin + d), "Mover")
+
+
+## Pone la selección a la altura del terreno bajo cada prop.
+func al_suelo() -> bool:
+	return _transformar(func(t: Transform3D) -> Transform3D:
+		var o := t.origin
+		if doc.terreno.dentro(o):
+			o.y = doc.terreno.altura_en(o)
+		return Transform3D(t.basis, o), "Al suelo")
+
+
+func _transformar(f: Callable, nombre: String) -> bool:
+	if vista.seleccion.is_empty():
+		return false
+	var cambios := {}
+	for s in vista.seleccion:
+		var p := doc.prop(s)
+		if not p.is_empty():
+			cambios[s] = f.call(p["transform"])
+	return ejecutar(Comando3D.Transformar.new(cambios, nombre))
+
+
+## Guarda y lanza el mapa en la pestaña Jugar con el jugador en la casilla del cursor.
+func probar_aqui(ventana_aparte := false) -> Error:
+	if doc == null:
+		return ERR_UNCONFIGURED
+	if guardar() != OK:
+		return FAILED
+	var c := vista.cursor if vista.hay_cursor else Vector2i(-1, -1)
+	if c.x >= 0 and doc.terreno.bloquea(c):
+		avisar("La casilla (%d, %d) bloquea el paso: se empieza en la llegada del mapa." % [c.x, c.y], true)
+		c = Vector2i(-1, -1)
+	return PlayTool.probar_mapa_3d(self, doc.ruta_escena_res(), c, RpgConst.DIR_SOUTH, ventana_aparte)
+
+
+func avisar(texto: String, es_error: bool = false) -> void:
+	if estado == null:
+		return
+	estado.text = texto
+	estado.theme_type_variation = NovaEstilo.TEXTO_ERROR if es_error else NovaEstilo.TEXTO_ESTADO
+
+
+# --- Teclado ----------------------------------------------------------------------------------------
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not is_visible_in_tree() or doc == null:
+		return
+	var k := event as InputEventKey
+	if k == null or not k.pressed:
+		return
+	if atajo(k):
+		get_viewport().set_input_as_handled()
+
+
+## Aplica el atajo de la tecla (true si era uno). Los de edición, solo con la vista enfocada.
+func atajo(k: InputEventKey) -> bool:
+	var ctrl := k.ctrl_pressed or k.meta_pressed
+	match k.keycode:
+		KEY_S:
+			if ctrl:
+				guardar()
+				return true
+		KEY_Z:
+			if ctrl:
+				if k.shift_pressed:
+					rehacer()
+				else:
+					deshacer()
+				return true
+		KEY_Y:
+			if ctrl:
+				rehacer()
+				return true
+		KEY_F5:
+			if ctrl:
+				probar_aqui(k.shift_pressed)
+				return true
+	if not vista.has_focus():
+		return false
+	var paso := vista.rejilla if vista.rejilla > 0.0 else 1.0
+	match k.keycode:
+		KEY_DELETE, KEY_BACKSPACE:
+			return borrar()
+		KEY_D:
+			if ctrl:
+				return duplicar()
+		KEY_R:
+			return girar(-90.0 if k.shift_pressed else 90.0)
+		KEY_LEFT:
+			return mover(Vector3(-paso, 0, 0))
+		KEY_RIGHT:
+			return mover(Vector3(paso, 0, 0))
+		KEY_UP:
+			return mover(Vector3(0, 0, -paso))
+		KEY_DOWN:
+			return mover(Vector3(0, 0, paso))
+		KEY_PAGEUP:
+			return mover(Vector3(0, paso, 0))
+		KEY_PAGEDOWN:
+			return mover(Vector3(0, -paso, 0))
+		KEY_G:
+			return al_suelo()
+		KEY_B:
+			vista.vista_bw2()
+			return true
+		KEY_F:
+			vista.centrar()
+			return true
+		KEY_1:
+			herramienta(VistaMapa3D.Herramienta.SELECCIONAR)
+			return true
+		KEY_2:
+			herramienta(VistaMapa3D.Herramienta.COLOCAR)
+			return true
+		KEY_ESCAPE:
+			herramienta(VistaMapa3D.Herramienta.SELECCIONAR)
+			vista.elegir(PackedStringArray())
+			return true
+	return false
+
+
+# --- Interfaz -----------------------------------------------------------------------------------------
+
+func _al_cambiar() -> void:
+	vista.refrescar_props()
+	_llenar_inspector()
+	_actualizar()
+
+
+func _actualizar() -> void:
+	var hay := doc != null
+	vista.visible = hay
+	_sin_mapa.visible = not hay
+	boton_guardar.disabled = not hay
+	boton_deshacer.disabled = historial == null or not historial.puede_deshacer()
+	boton_rehacer.disabled = historial == null or not historial.puede_rehacer()
+	boton_guardar.text = "Guardar*" if historial != null and historial.sucio() else "Guardar"
+
+
+func _boton(texto: String, tip: String, f: Callable) -> Button:
+	var b := Button.new()
+	b.text = texto
+	b.tooltip_text = tip
+	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(f)
+	barra.add_child(b)
+	return b
+
+
+func _crear_inspector() -> VBoxContainer:
+	var box := VBoxContainer.new()
+	box.name = "Inspector3D"
+	var titulo := Label.new()
+	titulo.name = "Titulo"
+	titulo.text = "Nada elegido"
+	box.add_child(titulo)
+	var modelo := Label.new()
+	modelo.name = "Modelo"
+	modelo.clip_text = true
+	box.add_child(modelo)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	box.add_child(grid)
+	for d in [["x", "X"], ["y", "Altura (Y)"], ["z", "Z"], ["giro", "Giro (°)"]]:
+		var l := Label.new()
+		l.text = d[1]
+		grid.add_child(l)
+		var s := SpinBox.new()
+		s.min_value = -100000
+		s.max_value = 100000
+		s.step = 1.0
+		s.allow_greater = true
+		s.allow_lesser = true
+		s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		s.value_changed.connect(func(_v: float) -> void: _al_editar_campo())
+		grid.add_child(s)
+		_campos[d[0]] = s
+	var fila := HBoxContainer.new()
+	box.add_child(fila)
+	for d in [["Girar 90°", func() -> void: girar(90.0)], ["Al suelo", func() -> void: al_suelo()],
+			["Duplicar", func() -> void: duplicar()], ["Borrar", func() -> void: borrar()]]:
+		var b := Button.new()
+		b.text = d[0]
+		b.focus_mode = Control.FOCUS_NONE
+		b.pressed.connect(d[1])
+		fila.add_child(b)
+	return box
+
+
+func _llenar_inspector() -> void:
+	var titulo := inspector.get_node("Titulo") as Label
+	var modelo := inspector.get_node("Modelo") as Label
+	var sel := vista.seleccion
+	var uno := sel.size() == 1 and doc != null and doc.tiene(sel[0])
+	for s: SpinBox in _campos.values():
+		s.editable = uno
+	if sel.is_empty() or doc == null:
+		titulo.text = "Nada elegido"
+		modelo.text = ""
+		return
+	if not uno:
+		titulo.text = "%d props elegidos" % sel.size()
+		modelo.text = ""
+		return
+	var p := doc.prop(sel[0])
+	var t: Transform3D = p["transform"]
+	titulo.text = sel[0]
+	modelo.text = p["modelo"]
+	modelo.tooltip_text = p["modelo"]
+	_llenando = true
+	_campos["x"].value = t.origin.x
+	_campos["y"].value = t.origin.y
+	_campos["z"].value = t.origin.z
+	var f := t.basis.z
+	_campos["giro"].value = roundf(rad_to_deg(atan2(f.x, f.z)) * 100.0) / 100.0
+	_llenando = false
+	paleta.marcar(p["modelo"])
+
+
+func _al_editar_campo() -> void:
+	if _llenando or vista.seleccion.size() != 1 or doc == null:
+		return
+	var nombre := vista.seleccion[0]
+	var giro := deg_to_rad(float(_campos["giro"].value))
+	var t := Transform3D(Basis(Vector3.UP, giro), Vector3(_campos["x"].value, _campos["y"].value, _campos["z"].value))
+	ejecutar(Comando3D.Transformar.new({nombre: t}, "Editar %s" % nombre))

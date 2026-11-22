@@ -22,7 +22,9 @@ los de la plantilla, en `graphics/characters/bw2/` y `data/characters/bw2/`).
 
 Mapas 3D de B2W2 recreados con sus recursos (modelos, texturas, props, terreno y cámara del campo;
 Ciudad Hiún, DEBUG > Mapas 3D): `tools/rpg/build_bw2_mapa3d.py`, `docs/MAPA_3D_BW2.md`. Prueba:
-`tests/test_mapa3d_bw2.gd`.
+`tests/test_mapa3d_bw2.gd`. Se editan en Nova (pestaña Mapas > casilla «Vista 3D»: colocar,
+mover, girar y borrar props, importar .glb, deshacer, probar): `docs/EDITOR_MAPAS_3D.md`
+(`main/Tool/editor_mapas/tres_d/`). Prueba: `tests/test_editor_mapas_3d.gd`.
 
 Tilesets y mapas de Pokémon Esmeralda (pokeemerald) a mapas de Nova: `tools/emerald/convert_emerald_tileset.py`
 (`docs/CONVERTIR_EMERALD.md`; proceso, formato y trampas en `docs/guia_claude/10_tilesets_emerald.md`).
