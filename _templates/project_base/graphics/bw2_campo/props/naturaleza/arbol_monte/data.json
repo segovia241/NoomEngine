@@ -1,0 +1,23 @@
+{
+ "nombre": "arbol_monte",
+ "descripcion": "Árbol pequeño de los montes de la Ruta 19",
+ "celda": 32,
+ "fuente": "pokebw2 res/field/maps/models/overworld_2_map01_21/model.glb",
+ "materiales": [
+  "C12_ki01",
+  "C12_ki02"
+ ],
+ "caja": [
+  -570,
+  -530,
+  -12,
+  30,
+  110,
+  170
+ ],
+ "origen": [
+  -548.5781,
+  114.1562,
+  6.7812
+ ]
+}

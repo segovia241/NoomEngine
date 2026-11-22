@@ -7,6 +7,9 @@ extends Node
 ##   - al guardar, el JSON apunta el modo de repetición del modelo importado;
 ##   - la interfaz: la casilla «Vista 3D», la vista con el mapa, elegir, girar, deshacer, el inspector
 ##     y el punto del terreno bajo el ratón;
+##   - modelos de Naturaleza (árboles, hierba, flores sacados de los trozos), contacto con el suelo
+##     (Apoyo3D, «Al suelo»), pincel y goma (un trazo = un paso de deshacer) y el inspector sin nada
+##     elegido;
 ##   - en el juego (tests/data/editor_mapas_3d_probe.gd.txt): el mapa editado carga con el prop
 ##     importado y su material de la DS, y --nova-mapa3d pone al jugador en la casilla pedida.
 ##   timeout 900 godot --headless --path . res://tests/test_editor_mapas_3d.tscn
@@ -14,6 +17,9 @@ extends Node
 const ESCENA := "res://main/Tool/editor_mapas/editor_mapas.tscn"
 const ZONA := "aspertia_city"
 const CASA := "res://graphics/bw2_campo/props/exterior/models/aspertia_city/c12_house_01/model.glb"
+const NATURALEZA := ["arbol", "arbol_monte", "hierba_alta", "flores", "flores_ruta", "jardinera"]
+const HIERBA := "res://graphics/bw2_campo/props/naturaleza/hierba_alta/model.glb"
+const ARBOL := "res://graphics/bw2_campo/props/naturaleza/arbol/model.glb"
 const FUENTE := "graphics/bw2_campo/props/exterior/models/aspertia_city/fountain_01/model.glb"
 
 var failures := 0
@@ -77,6 +83,7 @@ func _nucleo() -> void:
 	h.deshacer()
 	check(doc.texto() == original and doc.props().size() == 27, "deshacer añadir: la escena byte a byte")
 	check(not h.ejecutar(Comando3D.Crear.new("res://no/existe.glb", Transform3D.IDENTITY)) and doc.texto() == original, "un modelo que no existe no se añade")
+	_naturaleza_y_pincel(doc, h, original)
 	# Borrar y duplicar.
 	check(h.ejecutar(Comando3D.Borrar.new(PackedStringArray([casa]))) and not doc.tiene(casa), "borrar la casa")
 	h.deshacer()
@@ -118,6 +125,74 @@ func _nucleo() -> void:
 	var info: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(doc.ruta_datos_abs()))
 	check(info.get("repeticion", {}).has(ruta), "el JSON tiene el modo de repetición del modelo importado")
 	check(info.get("trozos", []).size() == 4, "y el resto del JSON sigue igual")
+
+
+func _naturaleza_y_pincel(doc: Mapa3DDoc, h: Historial3D, original: String) -> void:
+	print("  -- naturaleza, suelo y pincel")
+	var cat := CatalogoModelos3D.de(_proj)
+	var nat := cat.filtrar("Naturaleza", "")
+	check(nat.size() == NATURALEZA.size(), "el catálogo tiene %d modelos en «Naturaleza» (%d)" % [NATURALEZA.size(), nat.size()])
+	for n: String in NATURALEZA:
+		var ruta := "res://graphics/bw2_campo/props/naturaleza/%s/model.glb" % n
+		var inst := ModeloGlb.instanciar(_proj.path_join(ruta.trim_prefix("res://")))
+		var ok: bool = inst != null and cat.por_ruta(ruta).get("categoria", "") == "Naturaleza"
+		var caja := ModeloGlb.caja(inst) if inst != null else AABB()
+		var ds := inst != null
+		if inst != null:
+			for mi: MeshInstance3D in inst.find_children("*", "MeshInstance3D", true, false):
+				for s in mi.mesh.get_surface_count():
+					ds = ds and mi.mesh.surface_get_material(s) is ShaderMaterial
+			inst.free()
+		# El origen en el suelo y en el centro de la huella.
+		check(ok and ds and caja.position.y > -0.01 and caja.position.y < 4.0 and absf(caja.get_center().x) < 4.0,
+			"%s: carga con ModeloGlb, material de la DS, origen en el suelo (caja %s)" % [n, caja])
+	check(not ModeloGlb.repeticion(ModeloGlb.leer_json(_proj.path_join(ARBOL.trim_prefix("res://")))).is_empty(), "el árbol conserva sus samplers (modo de repetición)")
+	# Contacto con el suelo: la casa de B2W2 está apoyada (el origen en el suelo, la malla 3 más arriba).
+	var casa_p: Dictionary = doc.props().filter(func(p: Dictionary) -> bool: return p["modelo"] == CASA)[0]
+	var casa := ModeloGlb.instanciar(_proj.path_join(CASA.trim_prefix("res://")))
+	var caja_casa := ModeloGlb.caja(casa)
+	casa.free()
+	var t: Transform3D = casa_p["transform"]
+	check(int(Apoyo3D.medir(doc.terreno, t, caja_casa)["estado"]) == Apoyo3D.Estado.APOYADO, "la casa en su sitio: apoyada")
+	var arriba := Transform3D(t.basis, t.origin + Vector3(0, 6, 0))
+	var m := Apoyo3D.medir(doc.terreno, arriba, caja_casa)
+	check(int(m["estado"]) == Apoyo3D.Estado.FLOTANDO and Apoyo3D.texto(m) == "flotando +6", "subida 6: %s" % Apoyo3D.texto(m))
+	m = Apoyo3D.medir(doc.terreno, Transform3D(t.basis, t.origin - Vector3(0, 2.5, 0)), caja_casa)
+	check(int(m["estado"]) == Apoyo3D.Estado.ENTERRADO and Apoyo3D.texto(m) == "enterrado −2,5", "bajada 2,5: %s" % Apoyo3D.texto(m))
+	check(is_equal_approx(Apoyo3D.al_suelo(doc.terreno, arriba, caja_casa).origin.y, doc.terreno.altura_en(t.origin)), "«Al suelo» pone su origen en el terreno")
+	# Un modelo con el origen en el centro (caja de −5 a 5): apoya la base.
+	var centrada := AABB(Vector3(-5, -5, -5), Vector3(10, 10, 10))
+	var tc := Apoyo3D.al_suelo(doc.terreno, Transform3D(Basis.IDENTITY, t.origin + Vector3(0, 20, 0)), centrada)
+	check(is_equal_approx(tc.origin.y, doc.terreno.altura_en(t.origin) + 5.0), "con el origen en el centro, «Al suelo» apoya la base de la caja")
+	# Pincel: 3 × 3 celdas de hierba (16) = 9 instancias en un solo paso de deshacer.
+	var pincel := Pincel3D.new()
+	pincel.tam = 3
+	var caja_h := AABB(Vector3(-8, 2, -6), Vector3(16, 6, 16))
+	var lado := Pincel3D.celda_del_modelo(doc, HIERBA, caja_h)
+	check(lado == 16.0 and Pincel3D.celda_del_modelo(doc, ARBOL, AABB()) == 32.0, "celda del modelo: 16 la hierba, 32 el árbol")
+	var punto := Vector3(900, 16, 11060)
+	var c := ComandoPincel3D.new()
+	var ocupadas := Pincel3D.ocupadas(doc, HIERBA, lado)
+	for cel in pincel.celdas_bajo(punto, lado):
+		if not ocupadas.has(cel):
+			c.nuevos.append([HIERBA, pincel.transform_en(doc, cel, lado, caja_h)])
+	check(h.ejecutar(c) and c.creados.size() == 9 and doc.props().size() == 36, "pintar 3 × 3 de hierba: 9 instancias (%s…)" % c.creados[0])
+	h.deshacer()
+	check(doc.texto() == original, "un trazo es un solo paso de deshacer")
+	h.rehacer()
+	var p0: Transform3D = doc.prop(c.creados[0])["transform"]
+	check(is_equal_approx(p0.origin.y, doc.terreno.altura_en(p0.origin)) and is_equal_approx(fposmod(p0.origin.x, 16.0), 8.0), "en el centro de la celda, sobre el terreno")
+	check(Pincel3D.ocupadas(doc, HIERBA, lado).size() == 9, "las celdas pintadas cuentan como ocupadas (el siguiente trazo las salta)")
+	# Goma: borra las 9 (solo ese modelo) en un paso.
+	pincel.solo_modelo = true
+	var borrar := pincel.a_borrar(doc, pincel.celdas_bajo(punto, lado), lado, HIERBA)
+	var g := ComandoPincel3D.new()
+	g.borrar = borrar
+	check(borrar.size() == 9 and h.ejecutar(g) and doc.props().size() == 27, "la goma quita las 9")
+	h.deshacer()
+	check(doc.props().size() == 36, "deshacer la goma")
+	h.deshacer()
+	check(doc.texto() == original, "deshacer el trazo: la escena byte a byte")
 
 
 func _interfaz() -> void:
@@ -169,6 +244,42 @@ func _interfaz() -> void:
 	var n3: Node3D = e3.vista.nodos[nombre]
 	var centro_prop := (n3.global_transform * ModeloGlb.caja(n3)).get_center()
 	check(e3.vista.prop_en(e3.vista.camara.unproject_position(centro_prop) * escala) != "", "elegir un prop con el ratón")
+	# Inspector sin nada elegido: sin los valores del último prop.
+	e3.vista.elegir(PackedStringArray([nombre]))
+	check((e3.inspector.get_node("Suelo") as Label).text.begins_with("Sobre el suelo: "), "el inspector dice si toca el suelo (%s)" % (e3.inspector.get_node("Suelo") as Label).text)
+	e3.vista.elegir(PackedStringArray())
+	check((e3.inspector.get_node("Titulo") as Label).text == "Nada elegido" and not e3.inspector.get_node("Campos").visible \
+		and (e3.inspector.get_node("Suelo") as Label).text.is_empty() and (e3.inspector.get_node("Modelo") as Label).text.is_empty(), "sin nada elegido, el inspector se vacía")
+	# Pincel en la vista: un trazo arrastrando = un comando; la paleta cambia el modelo sin salir del pincel.
+	e3.herramienta(VistaMapa3D.Herramienta.PINCEL)
+	check(e3.boton_pincel.button_pressed and e3.barra_pincel.visible, "Pincel: botón y opciones")
+	e3.paleta.modelo_elegido.emit(HIERBA)
+	check(e3.vista.herramienta == VistaMapa3D.Herramienta.PINCEL and e3.vista.pincel.modelo == HIERBA, "elegir un modelo con el pincel puesto: sigue en el pincel")
+	var n_props := e3.doc.props().size()
+	var antes_trazo := e3.doc.texto()
+	var v := e3.vista
+	check(v.pincel.empezar(true, Vector3(900, 16, 11060)), "empieza el trazo")
+	for k in 4:
+		v.pincel.mover(true, Vector3(900, 16, 11060 + 16 * k))
+	check(v.pincel._previas.get_child_count() == 4 and e3.doc.props().size() == n_props, "mientras se pinta solo hay vista previa (4)")
+	v.pincel.terminar()
+	var tras_trazo := e3.doc.texto()
+	e3.deshacer()
+	var un_paso := e3.doc.texto() == antes_trazo
+	e3.rehacer()
+	check(e3.doc.props().size() == n_props + 4 and un_paso, "al soltar: 4 instancias en un paso de deshacer")
+	v.pincel.empezar(true, Vector3(900, 16, 11060))
+	v.pincel.mover(true, Vector3(900, 16, 11108))
+	check(v.pincel.terminar() == null and e3.doc.texto() == tras_trazo, "repasar no pone otra encima (celdas ocupadas)")
+	e3.herramienta(VistaMapa3D.Herramienta.GOMA)
+	v.pincel.empezar(true, Vector3(900, 16, 11076))
+	v.pincel.terminar()
+	check(e3.doc.props().size() == n_props + 3, "la goma quita una")
+	e3.deshacer()
+	e3.deshacer()
+	check(e3.doc.props().size() == n_props, "deshacer goma y trazo")
+	e3.herramienta(VistaMapa3D.Herramienta.SELECCIONAR)
+	check(not e3.barra_pincel.visible, "sin pincel, sin sus opciones")
 	editor.check_3d.button_pressed = false
 	check(not editor.vista_3d() and editor.get_node("Division").visible, "quitar la casilla vuelve al 2D")
 

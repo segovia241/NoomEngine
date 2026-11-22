@@ -1,0 +1,22 @@
+{
+ "nombre": "flores",
+ "descripcion": "Flores de temporada de Ciudad Hiún (una casilla)",
+ "celda": 16,
+ "fuente": "pokebw2 res/field/maps/models/overworld_2_map01_22/model.glb",
+ "materiales": [
+  "kisetu_hana"
+ ],
+ "caja": [
+  0,
+  16,
+  144,
+  160,
+  16.5,
+  30
+ ],
+ "origen": [
+  8,
+  16,
+  152
+ ]
+}

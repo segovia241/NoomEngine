@@ -18,6 +18,7 @@ edificios y objetos (props), el terreno (alturas y colisiones) y la cámara del 
 | `graphics/bw2_campo/maps/models/<trozo>/model.glb` | Modelo de cada trozo de la matriz (32×32 casillas) |
 | `graphics/bw2_campo/maps/textures/<juego>/*.png` | Texturas del mapa que usan esos modelos |
 | `graphics/bw2_campo/props/exterior/models/<lote>/<prop>/model.glb` | Edificios y objetos (casas, carteles, cielo, nubes...) y sus texturas en `props/exterior/textures/` |
+| `graphics/bw2_campo/props/naturaleza/<nombre>/model.glb` | Árboles, hierba alta, flores y jardinera recortados de los trozos para pintarlos con el editor (`tools/rpg/build_bw2_naturaleza.py`, ver `docs/EDITOR_MAPAS_3D.md`) |
 | `data/mapas3d/<zona>.json` | Terreno de cada trozo, cámara, color de fondo, casilla de llegada |
 | `scenes/maps3d/<zona>.tscn` | El mapa: los trozos (`Trozos`) y los props colocados (`Props`); se puede abrir y editar en Godot |
 | `scripts/maps3d/mapa3d_bw2.gd` | `Mapa3DBW2`: terreno, cámara, jugador, aspecto de la DS |

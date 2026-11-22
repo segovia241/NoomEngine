@@ -3,6 +3,7 @@ extends RefCounted
 ## Los modelos 3D (.glb) que se pueden colocar en un mapa 3D, por categorías:
 ##   - los props de B2W2 de la plantilla (graphics/bw2_campo/props/exterior/models/<lote>/<prop>/), un
 ##     grupo por lote (aspertia_city…);
+##   - la vegetación de B2W2 (graphics/bw2_campo/props/naturaleza/<nombre>/model.glb), en «Naturaleza»;
 ##   - los importados por el usuario (graphics/modelos3d/<nombre>/<nombre>.glb), en «Importados».
 ## Añadir uno es copiar su .glb (y sus texturas) a graphics/modelos3d/: `importar` lo hace desde
 ## cualquier carpeta. Para que salgan más carpetas, se añaden a CARPETAS.
@@ -11,6 +12,8 @@ const IMPORTADOS := "graphics/modelos3d"
 ## [carpeta del proyecto, categoría] ("" = la carpeta del modelo dentro de la carpeta).
 const CARPETAS := [
 	["graphics/bw2_campo/props/exterior/models", ""],
+	# Árboles, hierba alta, flores y jardineras sacados de los trozos (tools/rpg/build_bw2_naturaleza.py).
+	["graphics/bw2_campo/props/naturaleza", "Naturaleza"],
 	[IMPORTADOS, "Importados"],
 ]
 

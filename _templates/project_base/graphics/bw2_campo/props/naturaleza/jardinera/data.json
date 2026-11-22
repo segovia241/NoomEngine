@@ -1,0 +1,23 @@
+{
+ "nombre": "jardinera",
+ "descripcion": "Jardinera con flores de Ciudad Hiún",
+ "celda": 16,
+ "fuente": "pokebw2 res/field/maps/models/overworld_2_map01_22/model.glb",
+ "materiales": [
+  "C12_kadan01",
+  "C12_kadan02"
+ ],
+ "caja": [
+  16,
+  32,
+  150,
+  184,
+  16.5,
+  40
+ ],
+ "origen": [
+  24,
+  16,
+  167
+ ]
+}

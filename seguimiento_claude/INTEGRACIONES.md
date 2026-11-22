@@ -11,7 +11,7 @@ hijos** (redondeada); al cambiar un detalle, recalcula hacia arriba hasta la ra�
 Fuentes al crearlo (21/11/2026): `docs/MVP.md`, `docs/PENDIENTES.md`, `docs/EDITOR_MAPAS_DISENO.md` y
 los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 
-**Nova en total: 70 %**
+**Nova en total: 71 %**
 
 ---
 
@@ -135,7 +135,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 - **Final del juego (créditos)** — 0 %
 - **Datos de la partida** (dinero, tiempo, flags, vars, Dex) — 100 %
 
-## 4. Herramientas de Nova — 79 %
+## 4. Herramientas de Nova — 80 %
 - **Crear proyectos, plantilla `.novatpl` y sandbox** — 100 % (`docs/SANDBOX.md`)
 - **Jugar dentro de Nova (pestaña Jugar)** — 100 % (`docs/JUGAR_EN_NOVA.md`)
 - **Estilo de la app y tema del juego** — 100 % (`docs/ESTILO_NOVA.md`, `docs/TEMA_JUEGO.md`)
@@ -162,13 +162,17 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Fase 6: editor de tilesets — 0 %
   - Fase 7: mapa de región — 0 %
   - Fase 8: extras — 0 %
-- **Editor de mapas 3D** (pestaña Mapas > Vista 3D; `docs/EDITOR_MAPAS_3D.md`) — 64 %
+- **Editor de mapas 3D** (pestaña Mapas > Vista 3D; `docs/EDITOR_MAPAS_3D.md`) — 67 %
   - Vista con el material de la DS y cámara (orbital y la de B2W2) — 100 %
   - Elegir, mover con rejilla, girar, subir, duplicar y borrar props — 100 %
   - Deshacer y rehacer (byte a byte) y guardar — 100 %
   - Paleta de modelos e importar .glb con sus texturas — 100 %
   - Inspector del prop — 100 %
   - Ver colisiones — 100 %
+  - Contacto con el suelo (huella y línea de color, «Sobre el suelo» en el inspector, «Al suelo» con el punto de apoyo) — 100 %
+  - Pincel y goma (por celdas, saltando las ocupadas, un trazo = un paso de deshacer) — 100 %
+  - Modelos de Naturaleza sacados de los trozos (árbol, árbol de monte, hierba alta, flores, jardinera; `tools/rpg/build_bw2_naturaleza.py`) — 100 %
+  - Más vegetación (setos, vallas, otras zonas y juegos de texturas) — 0 %
   - Probar aquí (pestaña Jugar o ventana) — 100 %
   - Pintar colisiones y alturas del terreno — 0 %
   - Eventos sobre el mapa 3D (NPC, warps, carteles) — 0 %

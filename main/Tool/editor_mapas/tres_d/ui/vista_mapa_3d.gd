@@ -10,7 +10,7 @@ extends SubViewportContainer
 ## con «colocar», clic pone `modelo_colocar` en el cursor. La vista no cambia el mapa: pide los
 ## cambios con señales y el panel los convierte en comandos (con deshacer).
 
-enum Herramienta { SELECCIONAR, COLOCAR }
+enum Herramienta { SELECCIONAR, COLOCAR, PINCEL, GOMA }
 
 signal seleccion_cambiada(nombres: PackedStringArray)
 signal cursor_cambiado(casilla: Vector2i, punto: Vector3, bloquea: bool)
@@ -43,6 +43,9 @@ var _cajas: MeshInstance3D
 var _colisiones: MeshInstance3D
 var _fantasma: Node3D
 var _fantasma_modelo := ""
+## Pincel y goma (ui/herr_pincel_3d.gd) y la ayuda de contacto con el suelo (ui/ayuda_suelo_3d.gd).
+var pincel: HerrPincel3D
+var _ayuda: AyudaSuelo3D
 
 var pivote := Vector3.ZERO
 var yaw := 0.0
@@ -95,6 +98,11 @@ func _ready() -> void:
 	_colisiones = MeshInstance3D.new()
 	_colisiones.visible = false
 	vp.add_child(_colisiones)
+	_ayuda = AyudaSuelo3D.new()
+	vp.add_child(_ayuda)
+	pincel = HerrPincel3D.new()
+	pincel.vista = self
+	vp.add_child(pincel)
 	aplicar_camara()
 
 
@@ -172,7 +180,10 @@ func poner_herramienta(h: int, modelo: String = "") -> void:
 	herramienta = h
 	if h == Herramienta.COLOCAR and not modelo.is_empty():
 		modelo_colocar = modelo
+	pincel.poner(h == Herramienta.PINCEL or h == Herramienta.GOMA, h == Herramienta.GOMA, modelo)
 	_actualizar_fantasma()
+	if doc != null:
+		_dibujar_ayuda()
 
 
 # --- Cámara ---------------------------------------------------------------------------------------
@@ -294,6 +305,8 @@ func _mover_cursor(pos: Vector2) -> void:
 	if not hay_cursor:
 		if _fantasma != null:
 			_fantasma.visible = false
+		_dibujar_ayuda()
+		pincel.mover(false, Vector3.ZERO)
 		return
 	punto_cursor = hit
 	cursor = Terreno3D.casilla_de(punto_cursor)
@@ -303,7 +316,10 @@ func _mover_cursor(pos: Vector2) -> void:
 		var a := ajustar(punto_cursor)
 		a.y = doc.terreno.altura_en(a)
 		_fantasma.position = a
+		_fantasma.position.y -= Apoyo3D.desfase(_fantasma.transform, ModeloGlb.caja(_fantasma))
 		_fantasma.visible = true
+	_dibujar_ayuda()
+	pincel.mover(hay_cursor, punto_cursor)
 	cursor_cambiado.emit(cursor, punto_cursor, doc.terreno.bloquea(cursor))
 
 
@@ -313,7 +329,12 @@ func _clic(pos: Vector2, sumar: bool) -> void:
 		if hay_cursor and not modelo_colocar.is_empty():
 			var a := ajustar(punto_cursor)
 			a.y = doc.terreno.altura_en(a)
+			if _fantasma != null:
+				a.y = _fantasma.position.y   # con el punto de apoyo en el suelo (Apoyo3D)
 			pedir_colocar.emit(modelo_colocar, Transform3D(Basis.IDENTITY, a))
+		return
+	if herramienta == Herramienta.PINCEL or herramienta == Herramienta.GOMA:
+		pincel.empezar(hay_cursor, punto_cursor)
 		return
 	var p := prop_en(pos)
 	if p.is_empty():
@@ -360,6 +381,7 @@ func _arrastrar() -> void:
 
 
 func _soltar() -> void:
+	pincel.terminar()
 	if not _arrastre:
 		return
 	_arrastre = false
@@ -377,6 +399,7 @@ func _dibujar_cajas() -> void:
 	var m := _cajas.mesh as ImmediateMesh
 	m.clear_surfaces()
 	if seleccion.is_empty():
+		_dibujar_ayuda()
 		return
 	m.surface_begin(Mesh.PRIMITIVE_LINES)
 	for s in seleccion:
@@ -387,6 +410,19 @@ func _dibujar_cajas() -> void:
 		for e in _aristas(c):
 			m.surface_add_vertex(e)
 	m.surface_end()
+	_dibujar_ayuda()
+
+
+## La ayuda de contacto con el suelo de la selección y del modelo de «Colocar».
+func _dibujar_ayuda() -> void:
+	var items := []
+	for s in seleccion:
+		var n: Node3D = nodos.get(s)
+		if n != null:
+			items.append([n.transform, ModeloGlb.caja(n)])
+	if _fantasma != null and _fantasma.visible:
+		items.append([_fantasma.transform, ModeloGlb.caja(_fantasma)])
+	_ayuda.dibujar(doc.terreno if doc != null else null, items)
 
 
 static func _aristas(c: AABB) -> PackedVector3Array:

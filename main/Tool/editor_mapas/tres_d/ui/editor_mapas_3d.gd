@@ -3,8 +3,8 @@ extends VBoxContainer
 ## La vista 3D de la pestaña «Mapas» (la casilla «Vista 3D» de la barra la enseña en lugar del
 ## editor 2D): edita los mapas 3D de B2W2 del proyecto (scenes/maps3d/<zona>.tscn, ver
 ## docs/EDITOR_MAPAS_3D.md) casi como el 2D:
-##   - barra: mapa, Guardar (Ctrl+S), Deshacer / Rehacer (Ctrl+Z / Ctrl+Y), Seleccionar (1) y Colocar
-##     (2), rejilla (media casilla, casilla o libre), Colisiones, Vista B2W2 (B), Centrar (F),
+##   - barra: mapa, Guardar (Ctrl+S), Deshacer / Rehacer (Ctrl+Z / Ctrl+Y), Seleccionar (1), Colocar
+##     (2), Pincel (3) y Goma (4) (con sus opciones debajo, BarraPincel3D), rejilla (media casilla, casilla o libre), Colisiones, Vista B2W2 (B), Centrar (F),
 ##     Probar aquí (Ctrl+F5) y la casilla Vista 3D (quitarla vuelve al 2D);
 ##   - en el centro la VistaMapa3D, a la derecha la paleta de modelos (con «Importar .glb…») y el
 ##     inspector del prop elegido (posición, giro y acciones);
@@ -29,6 +29,9 @@ var boton_deshacer: Button
 var boton_rehacer: Button
 var boton_seleccionar: Button
 var boton_colocar: Button
+var boton_pincel: Button
+var boton_goma: Button
+var barra_pincel: BarraPincel3D
 var rejilla: OptionButton
 var check_colisiones: CheckBox
 var check_3d: CheckBox
@@ -69,7 +72,9 @@ func _ready() -> void:
 	var grupo := ButtonGroup.new()
 	boton_seleccionar = _boton("Seleccionar", "Elegir y arrastrar props (1)", func() -> void: herramienta(VistaMapa3D.Herramienta.SELECCIONAR))
 	boton_colocar = _boton("Colocar", "Poner el modelo de la paleta con un clic (2)", func() -> void: herramienta(VistaMapa3D.Herramienta.COLOCAR))
-	for b in [boton_seleccionar, boton_colocar]:
+	boton_pincel = _boton("Pincel", "Pintar el modelo de la paleta arrastrando, uno por celda: árboles, hierba, flores (3)", func() -> void: herramienta(VistaMapa3D.Herramienta.PINCEL))
+	boton_goma = _boton("Goma", "Borrar arrastrando los props bajo el pincel (4)", func() -> void: herramienta(VistaMapa3D.Herramienta.GOMA))
+	for b in [boton_seleccionar, boton_colocar, boton_pincel, boton_goma]:
 		b.toggle_mode = true
 		b.button_group = grupo
 	boton_seleccionar.button_pressed = true
@@ -101,6 +106,11 @@ func _ready() -> void:
 	vista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vista.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	centro.add_child(vista)
+	# Las opciones del pincel, bajo la barra (el pincel lo crea la vista al entrar en el árbol).
+	barra_pincel = BarraPincel3D.new(vista.pincel)
+	barra_pincel.visible = false
+	add_child(barra_pincel)
+	move_child(barra_pincel, barra.get_index() + 1)
 	_sin_mapa = Label.new()
 	_sin_mapa.text = "Este proyecto no tiene mapas 3D (tools/rpg/build_bw2_mapa3d.py)."
 	_sin_mapa.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -112,8 +122,13 @@ func _ready() -> void:
 	paleta = Paleta.new()
 	paleta.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	paleta.modelo_elegido.connect(func(r: String) -> void:
+		if vista.herramienta == VistaMapa3D.Herramienta.PINCEL or vista.herramienta == VistaMapa3D.Herramienta.GOMA:
+			vista.poner_herramienta(vista.herramienta, r)
+			barra_pincel.actualizar()
+			return
 		vista.poner_herramienta(VistaMapa3D.Herramienta.COLOCAR, r)
 		boton_colocar.button_pressed = true
+		_actualizar_barra_pincel()
 		avisar("Colocar %s: clic en el mapa." % r.get_base_dir().get_file()))
 	paleta.aviso.connect(avisar)
 	derecha.add_child(paleta)
@@ -134,6 +149,7 @@ func _ready() -> void:
 			vista.elegir(PackedStringArray([c.creado])))
 	vista.pedir_mover.connect(func(cambios: Dictionary) -> void:
 		ejecutar(Comando3D.Transformar.new(cambios, "Mover")))
+	vista.pincel.trazo.connect(func(c: ComandoPincel3D) -> void: ejecutar(c))
 	_actualizar()
 
 
@@ -213,7 +229,16 @@ func rehacer() -> void:
 
 func herramienta(h: int) -> void:
 	vista.poner_herramienta(h)
-	(boton_colocar if h == VistaMapa3D.Herramienta.COLOCAR else boton_seleccionar).button_pressed = true
+	var botones := {VistaMapa3D.Herramienta.COLOCAR: boton_colocar, VistaMapa3D.Herramienta.PINCEL: boton_pincel,
+			VistaMapa3D.Herramienta.GOMA: boton_goma}
+	(botones.get(h, boton_seleccionar) as Button).button_pressed = true
+	_actualizar_barra_pincel()
+
+
+func _actualizar_barra_pincel() -> void:
+	var h := vista.herramienta
+	barra_pincel.visible = h == VistaMapa3D.Herramienta.PINCEL or h == VistaMapa3D.Herramienta.GOMA
+	barra_pincel.actualizar()
 
 
 func borrar() -> bool:
@@ -244,13 +269,18 @@ func mover(d: Vector3) -> bool:
 		return Transform3D(t.basis, t.origin + d), "Mover")
 
 
-## Pone la selección a la altura del terreno bajo cada prop.
+## Pone el punto de apoyo de cada prop elegido (Apoyo3D: el origen, o la base de su caja si baja
+## del origen) a la altura del terreno bajo él.
 func al_suelo() -> bool:
-	return _transformar(func(t: Transform3D) -> Transform3D:
-		var o := t.origin
-		if doc.terreno.dentro(o):
-			o.y = doc.terreno.altura_en(o)
-		return Transform3D(t.basis, o), "Al suelo")
+	var cajas := {}
+	for s in vista.seleccion:
+		cajas[s] = ModeloGlb.caja(vista.nodos[s]) if vista.nodos.has(s) else AABB()
+	var cambios := {}
+	for s in vista.seleccion:
+		var p := doc.prop(s)
+		if not p.is_empty():
+			cambios[s] = Apoyo3D.al_suelo(doc.terreno, p["transform"], cajas[s])
+	return ejecutar(Comando3D.Transformar.new(cambios, "Al suelo")) if not cambios.is_empty() else false
 
 
 func _transformar(f: Callable, nombre: String) -> bool:
@@ -356,6 +386,12 @@ func atajo(k: InputEventKey) -> bool:
 		KEY_2:
 			herramienta(VistaMapa3D.Herramienta.COLOCAR)
 			return true
+		KEY_3:
+			herramienta(VistaMapa3D.Herramienta.PINCEL)
+			return true
+		KEY_4:
+			herramienta(VistaMapa3D.Herramienta.GOMA)
+			return true
 		KEY_ESCAPE:
 			herramienta(VistaMapa3D.Herramienta.SELECCIONAR)
 			vista.elegir(PackedStringArray())
@@ -402,7 +438,12 @@ func _crear_inspector() -> VBoxContainer:
 	modelo.name = "Modelo"
 	modelo.clip_text = true
 	box.add_child(modelo)
+	var suelo := Label.new()
+	suelo.name = "Suelo"
+	suelo.tooltip_text = "Si la base del prop toca el terreno (verde en la vista); G lo pone en el suelo"
+	box.add_child(suelo)
 	var grid := GridContainer.new()
+	grid.name = "Campos"
 	grid.columns = 2
 	box.add_child(grid)
 	for d in [["x", "X"], ["y", "Altura (Y)"], ["z", "Z"], ["giro", "Giro (°)"]]:
@@ -420,6 +461,7 @@ func _crear_inspector() -> VBoxContainer:
 		grid.add_child(s)
 		_campos[d[0]] = s
 	var fila := HBoxContainer.new()
+	fila.name = "Acciones"
 	box.add_child(fila)
 	for d in [["Girar 90°", func() -> void: girar(90.0)], ["Al suelo", func() -> void: al_suelo()],
 			["Duplicar", func() -> void: duplicar()], ["Borrar", func() -> void: borrar()]]:
@@ -436,15 +478,22 @@ func _llenar_inspector() -> void:
 	var modelo := inspector.get_node("Modelo") as Label
 	var sel := vista.seleccion
 	var uno := sel.size() == 1 and doc != null and doc.tiene(sel[0])
+	var suelo := inspector.get_node("Suelo") as Label
 	for s: SpinBox in _campos.values():
 		s.editable = uno
-	if sel.is_empty() or doc == null:
-		titulo.text = "Nada elegido"
-		modelo.text = ""
-		return
+	# Sin un prop elegido no se enseñan los valores del último (los campos se vacían y se esconden).
+	inspector.get_node("Campos").visible = uno
+	for b: Button in inspector.get_node("Acciones").get_children():
+		b.disabled = sel.is_empty() or doc == null
 	if not uno:
-		titulo.text = "%d props elegidos" % sel.size()
+		_llenando = true
+		for s: SpinBox in _campos.values():
+			s.value = 0.0
+		_llenando = false
 		modelo.text = ""
+		modelo.tooltip_text = ""
+		suelo.text = ""
+		titulo.text = "Nada elegido" if sel.is_empty() or doc == null else "%d props elegidos" % sel.size()
 		return
 	var p := doc.prop(sel[0])
 	var t: Transform3D = p["transform"]
@@ -458,7 +507,19 @@ func _llenar_inspector() -> void:
 	var f := t.basis.z
 	_campos["giro"].value = roundf(rad_to_deg(atan2(f.x, f.z)) * 100.0) / 100.0
 	_llenando = false
+	suelo.text = "Sobre el suelo: " + texto_suelo(sel[0])
+	suelo.theme_type_variation = NovaEstilo.TEXTO_EXITO if suelo.text.ends_with("apoyado") \
+			else NovaEstilo.TEXTO_ERROR if suelo.text.contains("enterrado") else NovaEstilo.TEXTO_AVISO
 	paleta.marcar(p["modelo"])
+
+
+## «apoyado», «flotando +N» o «enterrado −N» del prop `nombre` (Apoyo3D).
+func texto_suelo(nombre: String) -> String:
+	var p := doc.prop(nombre)
+	if p.is_empty():
+		return ""
+	var caja := ModeloGlb.caja(vista.nodos[nombre]) if vista.nodos.has(nombre) else AABB()
+	return Apoyo3D.texto(Apoyo3D.medir(doc.terreno, p["transform"], caja))
 
 
 func _al_editar_campo() -> void:

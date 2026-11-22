@@ -1,0 +1,25 @@
+{
+ "nombre": "arbol",
+ "descripcion": "Árbol de Ciudad Hiún (un árbol de un bosquecillo)",
+ "celda": 32,
+ "fuente": "pokebw2 res/field/maps/models/overworld_2_map01_22/model.glb",
+ "materiales": [
+  "ki02c",
+  "ki03ax",
+  "ki03bx",
+  "ki03dx"
+ ],
+ "caja": [
+  -364,
+  -332,
+  -176,
+  -144,
+  140,
+  220
+ ],
+ "origen": [
+  -348,
+  144,
+  -160
+ ]
+}

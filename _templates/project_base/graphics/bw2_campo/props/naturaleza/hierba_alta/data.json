@@ -1,0 +1,24 @@
+{
+ "nombre": "hierba_alta",
+ "descripcion": "Hierba alta de la Ruta 19 (una casilla; los encuentros los da el tipo de casilla)",
+ "celda": 16,
+ "fuente": "pokebw2 res/field/maps/models/overworld_2_map01_21/model.glb",
+ "materiales": [
+  "kusa_ec1",
+  "kusa_ec2",
+  "kusa_ec3"
+ ],
+ "caja": [
+  192,
+  208,
+  34,
+  50,
+  16.5,
+  40
+ ],
+ "origen": [
+  200,
+  16,
+  40
+ ]
+}

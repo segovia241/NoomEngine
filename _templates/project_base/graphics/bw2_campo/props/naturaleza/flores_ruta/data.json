@@ -1,0 +1,22 @@
+{
+ "nombre": "flores_ruta",
+ "descripcion": "Flores de la Ruta 19 (una casilla)",
+ "celda": 16,
+ "fuente": "pokebw2 res/field/maps/models/overworld_2_map01_21/model.glb",
+ "materiales": [
+  "hana01_1"
+ ],
+ "caja": [
+  160,
+  176,
+  192,
+  208,
+  16.5,
+  30
+ ],
+ "origen": [
+  168,
+  16,
+  200
+ ]
+}
