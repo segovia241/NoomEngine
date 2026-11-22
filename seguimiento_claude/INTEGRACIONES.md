@@ -73,7 +73,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Música de la zona — 0 %
   - NPC, warps, carteles y scripts — 0 %
 
-## 2. Combate — 77 %
+## 2. Combate — 76 %
 - **Reglas (simulador de Showdown portado)** — 100 % (`docs/BATTLE_SIMULATOR.md`)
 - **IA de los rivales** — 100 %
 - **Escena individual** (presentación, cámara, animaciones, PS, mensajes) — 100 % (`docs/BATTLE_STAGE.md`)
@@ -96,7 +96,11 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Métodos de contador y evento — 0 %
   - Movimientos de evolución — 0 %
 - **Mochila en combate** — 100 %
-- **Cambiar de Pokémon y huir** — 100 %
+- **Cambiar de Pokémon y huir** — 75 %
+  - Cambiar de Pokémon — 100 %
+  - Contra entrenadores no se puede huir (aviso de B2W2, otra vez el menú) — 100 %
+  - Objetos de huida bloqueados contra entrenadores — 100 %
+  - Huida de salvajes con la fórmula de velocidad, Humo/Fuga y atrapamiento (Sombra Trampa, Trampa Arena) — 0 % (siempre escapa)
 - **Captura** — 0 %
   - Fórmula — 0 %
   - Sacudidas y animación — 0 %

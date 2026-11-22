@@ -156,6 +156,8 @@ const LOST_MONEY_MULTIPLIERS := [2, 4, 6, 9, 12, 16, 20, 25, 30]
 
 @export_group("Presentación")
 enum Encounter { TRAINER, WILD }
+## «No! There's no running from a Trainer battle!» (pokebw2 res/text/system/0019.txt, 76).
+const NO_RUNNING_TEXT := "¡No! ¡No puedes huir de un combate contra un Entrenador!"
 ## Salvaje: un solo Pokémon rival que aparece en silueta («¡Un X salvaje apareció!»). Entrenador:
 ## «quiere luchar» y saca a su Pokémon con la Poké Ball.
 @export var encounter: Encounter = Encounter.TRAINER
@@ -1975,7 +1977,7 @@ func _update_menu(keys: int) -> void:
 						cursor = 0
 						_open_party()
 					3:
-						_flee()
+						_select_run()
 			Mode.MOVES:
 				_move_cursor[active["p1"].get("name", "")] = cursor
 				var kind := current_mechanic()
@@ -2014,6 +2016,21 @@ func _choose(choice: String) -> void:
 	mode = Mode.MESSAGES
 	_refresh_action_button()
 	runner.choose("p1", choice)
+
+
+## HUIR en el menú (BattleClient_ActionSelectEscape, pokebw2 src/ov167/btl_client.c): contra un
+## entrenador (BTL_RUN_MODE_NO_RUNNING) no se puede: el mensaje 0x4c y otra vez el menú, sin gastar
+## el turno. Contra salvajes, se huye.
+func _select_run() -> void:
+	if encounter != Encounter.WILD:
+		_menu_panel.visible = false
+		mode = Mode.MESSAGES
+		_refresh_action_button()
+		await _show(NO_RUNNING_TEXT)
+		cursor = 3
+		_open_main()
+		return
+	_flee()
 
 
 func _flee() -> void:

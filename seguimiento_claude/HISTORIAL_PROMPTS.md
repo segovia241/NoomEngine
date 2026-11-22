@@ -572,3 +572,7 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 131 · 2026-11-21 22:39 · resuelto
 
 > al sprite del personaje se le está aplicando un filtro de textura, no deberia
+
+## 132 · 2026-11-21 22:45 · resuelto
+
+> verifica que no se pueda escapar de batalla de entrenadores, parece que si se está pudiendo
