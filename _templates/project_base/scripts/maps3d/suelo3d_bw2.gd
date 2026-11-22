@@ -14,8 +14,12 @@ extends Node
 ## Un encuentro salvaje del jugador ({"kind", "pokemon", "double", "zone", "stage"}, como RpgMap.wild_encounter).
 signal encuentro(info: Dictionary)
 
-## Adelanto hacia la cámara: un poco más que el del jugador (28), para taparle las piernas.
-const ADELANTO := 32.0
+## Adelanto hacia la cámara: el mismo que los personajes (Jugador3DBW2.ADELANTO), como B2W2, que
+## dibuja la hierba con el mismo objectProjectionMatrixOffset que los actores. Le tapa las piernas a
+## quien está en su casilla porque está 9 más arriba y 2 más al fondo (fldeff_grass.c): su plano
+## queda 6 unidades por delante del suyo; la de la casilla de detrás queda 3,6 por detrás. Con más
+## adelanto, la hierba de la casilla de detrás (la del seguidor) le tapaba la cabeza.
+const ADELANTO := Jugador3DBW2.ADELANTO
 
 var mapa: Mapa3DBW2
 var efectos: EfectosSueloBW2

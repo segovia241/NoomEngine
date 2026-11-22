@@ -203,10 +203,15 @@ y dice su mensaje. Ciudad Hiún trae cuatro de prueba: el Vecino (quieto, 43,763
 Como `fldeff_shadow.c`: B2W2 pone a cada actor un billboard con la textura `kage` (recurso 47 del
 archivo de efectos del campo, `res/field/effects/field_effect/047/kage.png`: 16×16, una elipse de
 14×9 gris (66, 66, 66)) a opacidad 19/31, en la posición del actor + 1 en Y, y lo esconde mientras
-el actor no puede tenerla. Aquí es `Sombra3DBW2` (hijo `Sombra` del actor), colocada con la misma
-técnica que el sprite (`Billboard3DBW2`) a la escala del actor y adelantada 24 unidades hacia la
-cámara (el sprite va a 28, así que lo tapa donde se cruzan y asoma por debajo de los pies). Sigue la
-altura del terreno (la del pie) y no sube con los saltos; surfeando se esconde.
+el actor no puede tenerla. Ese billboard es del tipo `BILLBOARD_ACTOR_TYPE_FACE_CAMERA_Y_FLAT`
+(`FldeffShadow_Init`): **tumbado en el suelo**, solo girado en horizontal hacia la cámara, de 16 × 16
+unidades (escala 1 en la escena de efectos, `FIELD_EFFECT_SCALE` 8, con el cuadro de ±1), y se dibuja
+con la mitad del adelanto de los actores (`objectProjectionMatrixOffset / 2`). Aquí es
+`Sombra3DBW2` (hijo `Sombra` del actor): un cuadro tumbado de una casilla bajo los pies, acercado a la
+cámara la mitad que el sprite (14 unidades) y encogido en la misma proporción, así que se ve en el
+mismo sitio y tamaño, por delante del suelo y detrás del personaje. (Antes iba de pie mirando a la
+cámara, como un sprite: la elipse subía por detrás de las piernas y los personajes parecían
+flotar.) Sigue la altura del terreno (la del pie) y no sube con los saltos; surfeando se esconde.
 
 ### Agua y Surf
 

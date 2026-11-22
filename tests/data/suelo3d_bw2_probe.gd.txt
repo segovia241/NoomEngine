@@ -207,6 +207,61 @@ func _seguidores(m: Mapa3DBW2) -> void:
 	check(sg.moviendo and sg.casilla == antes, "el seguidor va a la casilla que deja el jugador")
 	await _frames(30)
 	check(not sg.moviendo and sg.casilla == antes, "y llega")
+	# Un paseo andando y corriendo: el seguidor no salta (en cada fotograma avanza como mucho lo de
+	# un paso corriendo) y va siempre en la casilla de detrás o llegando a ella.
+	var max_mov := 0.0
+	var lejos := 0
+	var pasos := 0
+	var dir_paseo := paso
+	var antes_pos := sg.position
+	var desfase := 0.0
+	var en_linea := 0
+	# Con los botones (como en el juego: el jugador lee la cruceta en su _physics_process).
+	const BOTON := {RpgConst.DIR_NORTH: &"nova_up", RpgConst.DIR_SOUTH: &"nova_down", RpgConst.DIR_WEST: &"nova_left", RpgConst.DIR_EAST: &"nova_right"}
+	var pulsado := &""
+	var pasos_vistos := [0]   # (las lambdas copian los locales: un array se comparte)
+	j.paso_empezado.connect(func(_a, _b, _c): pasos_vistos[0] += 1)
+	for f in 16 * 24:
+		if not j.moviendo and pasos < 16:
+			pasos = pasos_vistos[0]
+			if not m.puede_pasar(j.casilla, j.casilla + Jugador3DBW2._vector(dir_paseo)):
+				for dd in [RpgConst.DIR_NORTH, RpgConst.DIR_EAST, RpgConst.DIR_SOUTH, RpgConst.DIR_WEST]:
+					if m.puede_pasar(j.casilla, j.casilla + Jugador3DBW2._vector(dd)):
+						dir_paseo = dd
+						break
+			if pulsado != BOTON[dir_paseo]:
+				if pulsado != &"":
+					Input.action_release(pulsado)
+				pulsado = BOTON[dir_paseo]
+				Input.action_press(pulsado)
+			if (pasos / 3) % 2 == 1:
+				Input.action_press(&"nova_b")
+			else:
+				Input.action_release(&"nova_b")
+		elif pasos >= 16 and pulsado != &"":
+			Input.action_release(pulsado)
+			Input.action_release(&"nova_b")
+			pulsado = &""
+		pasos = pasos_vistos[0]
+		await _frames(1)
+		max_mov = maxf(max_mov, sg.position.distance_to(antes_pos))
+		antes_pos = sg.position
+		var dc := sg.casilla - j.casilla
+		if absi(dc.x) + absi(dc.y) > 1:
+			lejos += 1
+		# En línea recta, los dos andando: siempre a una casilla justa (sin ir un fotograma por delante).
+		if j.moviendo and sg.moviendo and sg.direccion == j.direccion and sg.casilla + Jugador3DBW2._vector(j.direccion) == j.casilla:
+			var plano := Vector2(sg.position.x - j.position.x, sg.position.z - j.position.z)
+			desfase = maxf(desfase, absf(plano.length() - 16.0))
+			en_linea += 1
+	if pulsado != &"":
+		Input.action_release(pulsado)
+	Input.action_release(&"nova_b")
+	await _frames(20)
+	check(pasos >= 10, "paseo de %d pasos andando y corriendo" % pasos)
+	check(max_mov <= 16.0 / Jugador3DBW2.FOTOGRAMAS_CORRER + 0.5, "el seguidor no salta (máximo %.2f por fotograma)" % max_mov)
+	check(lejos == 0, "va siempre pegado detrás (%d fotogramas lejos)" % lejos)
+	check(en_linea > 20 and desfase < 0.01, "andando a la par: siempre a una casilla justa (desfase %.2f en %d fotogramas)" % [desfase, en_linea])
 	# Media vuelta: el jugador le pasa por encima; un NPC no.
 	check(m.puede_pasar(j.casilla, sg.casilla), "el jugador puede pisar al seguidor")
 	check(not campo.permite_paso(sg.casilla + Vector2i(40, 40), sg.casilla), "un NPC no")

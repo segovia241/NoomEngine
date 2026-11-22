@@ -236,7 +236,13 @@ func _juego(mapa: Mapa3DBW2) -> void:
 	check(c_sombra.distance_to(c_pie) < 2.5, "la sombra se ve bajo los pies (%.2f px)" % c_sombra.distance_to(c_pie))
 	var medio := sombra.global_basis.x / 2.0
 	var ancho := mapa.camara.unproject_position(sombra.global_position + medio).x - mapa.camara.unproject_position(sombra.global_position - medio).x
-	check(absf(ancho - 16.0 * j.escala_pantalla) < 0.05, "mide 16 × escala píxeles (%.2f)" % ancho)
+	# Como B2W2 (FACE_CAMERA_Y_FLAT): tumbada en el suelo (su cara mira hacia arriba) y, vista desde la
+	# cámara, del mismo tamaño que un cuadrado de una casilla (16 unidades) en el suelo bajo los pies.
+	var arriba := sombra.global_basis.z.normalized()
+	check(arriba.dot(Vector3.UP) > 0.99, "la sombra va tumbada en el suelo, no de pie (cara hacia %s)" % arriba)
+	var pie := j.global_position + Vector3.UP
+	var ancho_suelo := mapa.camara.unproject_position(pie + Vector3(8, 0, 0)).x - mapa.camara.unproject_position(pie - Vector3(8, 0, 0)).x
+	check(absf(ancho - ancho_suelo) < 1.0, "mide una casilla del suelo (%.2f px, la casilla %.2f)" % [ancho, ancho_suelo])
 	var d_cam := mapa.camara.global_position
 	check(sombra.global_position.distance_to(d_cam) > j.sprite.global_position.distance_to(d_cam), "la sombra va detrás del sprite")
 	# Hablar: A mirando al vecino -> se gira hacia el jugador y habla; el jugador se para.

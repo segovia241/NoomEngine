@@ -644,3 +644,15 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 148 · 2026-11-22 09:38 · resuelto
 
 > después de corregir lo anterior, proseguiras a corregir los efectos graficos al pisar la hierba alta,revisa como funciona pokebw2, actualmente no es fiel a como funciona
+
+## 149 · 2026-11-22 10:10 · resuelto
+
+> vamos a corregir, ahora mismo revisa la imagen, ves como la hierba alta se ve por encima de la cabeza del sprite, tambien otro problema el pokemon follow no está siguiendo al player de manera correcta, da saltones por momentos que se ven mal a la vista
+
+## 150 · 2026-11-22 10:20 · resuelto
+
+> el player al moverse : el follow da un paso hacia adelante y al detenerse el player el follow se detiene pero retrocede un poco(lo que avanzó al iniciar)
+
+## 151 · 2026-11-22 10:27 · resuelto
+
+> casi listo, revisa como funciona las sombras de low OW en pokebw2, actualmente está ubicado de manera de que pareciera que los OW flotaran, modifica verifica y pushea
