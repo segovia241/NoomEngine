@@ -233,7 +233,20 @@ func _juego(mapa: Mapa3DBW2) -> void:
 	check(vecino.sombra != null and vecino.sombra.visible, "los NPC también llevan sombra")
 	var c_sombra := mapa.camara.unproject_position(sombra.global_position)
 	var c_pie := mapa.camara.unproject_position(j.global_position)
-	check(c_sombra.distance_to(c_pie) < 2.5, "la sombra se ve bajo los pies (%.2f px)" % c_sombra.distance_to(c_pie))
+	# Hacia atrás (alejándose de la cámara): el centro, más arriba en la pantalla que los pies y en su
+	# misma columna; el borde de delante de la elipse (4,5 de su centro), 2 unidades por delante de
+	# los pies (atras = 2,5).
+	check(absf(sombra.atras - 2.5) < 0.001, "la sombra, 2,5 hacia atrás (%.2f)" % sombra.atras)
+	var hacia_cam := mapa.camara.global_basis.z
+	hacia_cam.y = 0.0
+	hacia_cam = hacia_cam.normalized()
+	var borde := mapa.camara.unproject_position(j.global_position + Vector3.UP + hacia_cam * (4.5 - sombra.atras))
+	check(c_sombra.y < c_pie.y and borde.y > c_pie.y, "con el borde de delante un poco por delante de los pies (borde %.1f, pies %.1f)" % [borde.y, c_pie.y])
+	# Todas las sombras giradas igual (FACE_CAMERA_Y_FLAT usa la dirección de la cámara, no la de cada
+	# actor): la de un NPC a un lado de la pantalla no sale torcida.
+	var eje_j := j.sombra.global_basis.y.normalized()
+	var eje_v := vecino.sombra.global_basis.y.normalized()
+	check(eje_j.dot(eje_v) > 0.9999, "la sombra de un NPC, girada igual que la del jugador (%s y %s)" % [eje_j, eje_v])
 	var medio := sombra.global_basis.x / 2.0
 	var ancho := mapa.camara.unproject_position(sombra.global_position + medio).x - mapa.camara.unproject_position(sombra.global_position - medio).x
 	# Como B2W2 (FACE_CAMERA_Y_FLAT): tumbada en el suelo (su cara mira hacia arriba) y, vista desde la

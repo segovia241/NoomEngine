@@ -26,6 +26,10 @@ const ADELANTO := Jugador3DBW2.ADELANTO / 2.0
 const LADO := 16.0
 ## FldeffShadow_Draw: pos.y += FX32_ONE.
 const ALTURA := 1.0
+## Cuánto se lleva hacia atrás (alejándose de la cámara, en horizontal), en unidades. B2W2 la centra
+## en los pies y la elipse (9 de fondo) asoma por delante de ellos; en Nova se prefiere detrás: con
+## 2,5 el borde de delante de la elipse queda 2 píxeles por delante de los pies. 0 = como B2W2.
+@export var atras := 2.5
 
 static var _textura: Texture2D
 
@@ -48,7 +52,15 @@ static func textura() -> Texture2D:
 func seguir(cam: Camera3D, _alto: float, pie: Vector3, _escala: int) -> void:
 	if cam == null or not is_inside_tree():
 		return
-	var punto := pie + Vector3.UP * ALTURA
+	# La dirección de la cámara en horizontal, la misma para todas las sombras (BillboardActorScene_Draw
+	# gira FACE_CAMERA_Y_FLAT con camPos − target, no hacia cada actor): si se girara hacia la cámara
+	# desde cada actor, las de los NPC a un lado de la pantalla saldrían torcidas.
+	var horizontal := cam.global_basis.z
+	horizontal.y = 0.0
+	if horizontal.length() < 0.001:
+		horizontal = Vector3.BACK
+	horizontal = horizontal.normalized()
+	var punto := pie + Vector3.UP * ALTURA - horizontal * atras
 	var hacia_cam := cam.global_position - punto
 	var dist := hacia_cam.length()
 	if dist < 1.0:
@@ -58,6 +70,6 @@ func seguir(cam: Camera3D, _alto: float, pie: Vector3, _escala: int) -> void:
 	var centro := cam.global_position - hacia_cam * k
 	# FACE_CAMERA_Y_FLAT: girada solo en horizontal hacia la cámara y tumbada (el cuadro, en XY,
 	# pasa a XZ con la cara hacia arriba).
-	var yaw := atan2(hacia_cam.x, hacia_cam.z)
+	var yaw := atan2(horizontal.x, horizontal.z)
 	var b := Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, -PI / 2.0)
 	global_transform = Transform3D(b.scaled_local(Vector3(LADO * k, LADO * k, 1.0)), centro)

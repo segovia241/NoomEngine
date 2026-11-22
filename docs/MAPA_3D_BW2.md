@@ -211,7 +211,12 @@ con la mitad del adelanto de los actores (`objectProjectionMatrixOffset / 2`). A
 cámara la mitad que el sprite (14 unidades) y encogido en la misma proporción, así que se ve en el
 mismo sitio y tamaño, por delante del suelo y detrás del personaje. (Antes iba de pie mirando a la
 cámara, como un sprite: la elipse subía por detrás de las piernas y los personajes parecían
-flotar.) Sigue la altura del terreno (la del pie) y no sube con los saltos; surfeando se esconde.
+flotar.) A diferencia de B2W2, que la centra en los pies (la elipse asoma por delante), Nova la
+lleva 2,5 unidades hacia atrás, alejándose de la cámara (`Sombra3DBW2.atras`; 0 = como B2W2): el borde
+de delante de la elipse queda 2 píxeles por delante de los pies. Como en B2W2, todas las sombras se
+giran con la misma dirección (la de la cámara hacia su objetivo), no hacia la cámara desde cada
+actor: si no, las de los NPC a los lados de la pantalla salían torcidas. Sigue la altura del terreno (la del pie) y no sube
+con los saltos; surfeando se esconde.
 
 ### Agua y Surf
 

@@ -656,3 +656,11 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 151 · 2026-11-22 10:27 · resuelto
 
 > casi listo, revisa como funciona las sombras de low OW en pokebw2, actualmente está ubicado de manera de que pareciera que los OW flotaran, modifica verifica y pushea
+
+## 152 · 2026-11-22 10:38 · resuelto
+
+> vmos a modificar, la sombra, esta apareciendo por delante de los pies, vamos a hacer que sea hacia atra atrás, no hacia adelante
+
+## 153 · 2026-11-22 10:45 · pendiente
+
+> casi perfecto, lo adeltamos un par de px, unos 2 hacia la direccion de los pies, después de eso corregir la sombra de los npc, la sombra de los npc se ven mal se ven como que giradas, despues de modificar eso commitea y pushea y crearas despues una nueva rama git, que será el party menu replicado del pokebw2, pero adaptado a nuestra vista actual, agarras los recursos graficos del pokebw2 para hacer el party screen, generarás escenas customizables con los callbacks necesarios, las escenas que debes contemplar son la principal, la escena de la box de la especie, debe tener su estado de cual estamos seleccionando para pintarlo de color diferente según trabaja pokebw2, tambien el estado cuando vamos a hacer switch de posición con otro, etc
