@@ -44,7 +44,8 @@ func _ready() -> void:
 		if p.name.begins_with("c12_house_01") and p.position.is_equal_approx(Vector3(944.0, 16.0, 11552.0)):
 			casa_en_su_sitio = true
 	check(casa_en_su_sitio, "casa c12_house_01 de MAP01_22 en su sitio")
-	var mallas := mapa.find_children("*", "MeshInstance3D", true, false)
+	var mallas: Array[Node] = mapa.get_node("Trozos").find_children("*", "MeshInstance3D", true, false)
+	mallas.append_array(mapa.get_node("Props").find_children("*", "MeshInstance3D", true, false))
 	check(mallas.size() >= 20, "modelos importados (%d mallas)" % mallas.size())
 	# Materiales de la DS: todos cambiados, y el modo espejo donde B2W2 lo usa (tejado del edificio).
 	var todos_ds := true
@@ -95,20 +96,21 @@ func _ready() -> void:
 	check(mapa.jugador.position.is_equal_approx(Vector3((mapa.jugador.casilla.x + 0.5) * 16, mapa.jugador.position.y, (mapa.jugador.casilla.y + 0.5) * 16)), "acaba centrado en su casilla")
 	var cam_d := mapa.camara.position - (mapa.jugador.position + Vector3(0, 4, 0))
 	check(absf(cam_d.length() - 237.0) < 0.01, "la cámara le sigue")
-	# Sprite del jugador: billboard, píxeles enteros de pantalla, adelantado hacia la cámara.
+	# Sprite del jugador: billboard del tamaño de B2W2 (28 unidades a la distancia del pie),
+	# adelantado hacia la cámara.
 	var spr := mapa.jugador.sprite
 	mapa.actualizar_camara()
-	check(spr.billboard == BaseMaterial3D.BILLBOARD_ENABLED and spr.texture != null, "billboard con la hoja de Nate/Rosa")
+	check(spr.material_override is ShaderMaterial and spr.material_override.get_shader_parameter("hoja") != null, "sprite con la hoja de Nate/Rosa")
+	check(spr.global_basis.orthonormalized().z.is_equal_approx(mapa.camara.global_basis.z), "mira a la cámara")
 	var pie := mapa.jugador.global_position
 	var hacia := (mapa.camara.global_position - pie).normalized()
 	check(absf((spr.global_position - pie).length() - Jugador3DBW2.ADELANTO) < 0.01 and (spr.global_position - pie).normalized().is_equal_approx(hacia), "sprite adelantado 28 hacia la cámara")
-	# A 360 px de alto: 2,09 px por unidad en el pie -> 0,875 × 2,09 = 1,83 -> 2 px por píxel de la hoja.
-	check(mapa.jugador.escala_pantalla == 2, "2 píxeles de pantalla por píxel de la hoja (%d)" % mapa.jugador.escala_pantalla)
-	var arriba := mapa.camara.unproject_position(spr.global_position + mapa.camara.global_basis.y * (32.0 * spr.pixel_size))
+	var arriba := mapa.camara.unproject_position(spr.global_position + mapa.camara.global_basis.y * mapa.jugador.lado)
 	var abajo := mapa.camara.unproject_position(spr.global_position)
-	check(absf(abajo.y - arriba.y - 64.0) < 0.05, "el sprite mide 64 px de pantalla (%.2f)" % (abajo.y - arriba.y))
-	var pie_px := abajo.y - (spr.offset.y - 16.0) * 2.0
-	check(absf(pie_px - roundf(pie_px)) < 0.05, "el pie cae en un borde de píxel (%.3f)" % pie_px)
+	var esperado := 360.0 / (2.0 * (pie - mapa.camara.global_position).dot(-mapa.camara.global_basis.z) * tan(deg_to_rad(mapa.camara.fov) / 2.0)) * 28.0
+	check(absf((abajo.y - arriba.y) - esperado) < 0.05, "mide en pantalla lo que en B2W2: %.2f px (%.2f)" % [abajo.y - arriba.y, esperado])
+	check(absf(abajo.y - mapa.camara.unproject_position(pie).y) < 0.05, "el pie se ve donde está")
+	check(absf(mapa.jugador.escala_pantalla - 1.80) < 0.01, "a 360 px: 1,80 px de pantalla por píxel de la hoja (%.3f)" % mapa.jugador.escala_pantalla)
 	# DEBUG > Mapas 3D.
 	var lista: PackedStringArray = load("res://scripts/ui/debug/debug_menu.gd").maps3d_list()
 	check("aspertia_city" in lista, "DEBUG > Mapas 3D lista Ciudad Hiún")

@@ -5,11 +5,12 @@ extends Node3D
 ## src/gfl/billboard.c), en el hijo `sprite`.
 ##
 ## `position` es el pie del jugador (centro de la casilla, a la altura del suelo). El sprite:
-## - Tamaño: B2W2 dibuja el cuadro de un actor de 32×32 de ±1 con escala 2 (BILLBOARD_SCALES[0],
-##   field_actor_drawdata.c) en una escena de escala 7: 28 unidades, 0,875 por píxel, que en la DS
-##   es casi un píxel de pantalla por píxel del sprite. Aquí se redondea a un número entero de
-##   píxeles de pantalla por píxel de la hoja y se alinea a la rejilla de la pantalla, para que se vea
-##   igual que en su hoja, sin píxeles de distinto tamaño.
+## - Tamaño: el de B2W2, que dibuja el cuadro de un actor de 32×32 de ±1 con escala 2
+##   (BILLBOARD_SCALES[0], field_actor_drawdata.c) en una escena de escala 7: 28 unidades, 0,875 por
+##   píxel. Ese tamaño casi nunca es un número entero de píxeles de pantalla por píxel de la hoja, así
+##   que el sprite se dibuja con «sharp bilinear»: cada píxel de la hoja es un bloque nítido del mismo
+##   tamaño y solo el borde de un píxel entre bloques se suaviza (sin píxeles de distinto tamaño ni
+##   borrosidad), como se ve en su hoja.
 ## - Profundidad: B2W2 dibuja los actores con la proyección movida hacia la cámara
 ##   (objectProjectionMatrixOffset, FieldRenderPhase2_Fieldmap en src/ov036/fieldmap.c) para que el
 ##   billboard, que se inclina hacia atrás, no se meta en el edificio que tiene detrás. Aquí el
@@ -29,13 +30,16 @@ const FOTOGRAMAS_GIRO := 6
 
 var mapa: Mapa3DBW2
 var hoja: Texture2D
-var sprite: Sprite3D
+var sprite: MeshInstance3D
 var casilla := Vector2i.ZERO
 var direccion := RpgConst.DIR_SOUTH
 var moviendo := false
 var corriendo := false
 ## Píxeles de pantalla por píxel de la hoja (lo calcula ajustar_a_pantalla).
-var escala_pantalla := 1
+var escala_pantalla := 1.0
+## Lado del cuadro del sprite en unidades (32 × 0,875, encogido por el adelanto).
+var lado := MARCO * PIXEL_BW2
+var _material: ShaderMaterial
 
 var _desde := Vector3.ZERO
 var _hasta := Vector3.ZERO
@@ -46,23 +50,52 @@ var _giro := 0
 
 
 func _ready() -> void:
-	sprite = Sprite3D.new()
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE
+	# El pie (centro del borde de abajo) en el origen.
+	quad.center_offset = Vector3(0.0, 0.5, 0.0)
+	_material = ShaderMaterial.new()
+	_material.shader = _shader_sprite()
+	_material.set_shader_parameter("hoja", hoja)
+	if hoja != null:
+		_material.set_shader_parameter("tam", Vector2(hoja.get_size()))
+	sprite = MeshInstance3D.new()
 	sprite.name = "Sprite"
-	sprite.texture = hoja
-	sprite.pixel_size = PIXEL_BW2
-	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-	sprite.shaded = false
-	sprite.double_sided = true
-	sprite.centered = true
-	# El pie del sprite (la fila de abajo) en el origen del sprite.
-	sprite.offset = Vector2(0.0, MARCO / 2.0)
-	sprite.region_enabled = true
+	sprite.mesh = quad
+	sprite.material_override = _material
+	sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	sprite.top_level = true
 	add_child(sprite)
 	sprite.global_position = global_position
 	_cuadro(0)
+
+
+static var _shader: Shader
+
+## Billboard (lo orienta ajustar_a_pantalla) con muestreo «sharp bilinear» del cuadro `region` de la hoja.
+static func _shader_sprite() -> Shader:
+	if _shader == null:
+		_shader = Shader.new()
+		_shader.code = """shader_type spatial;
+render_mode unshaded, cull_disabled, depth_draw_opaque;
+uniform sampler2D hoja : source_color, filter_linear, repeat_disable;
+uniform vec2 tam = vec2(96.0, 256.0);
+uniform vec4 region = vec4(0.0, 32.0, 32.0, 32.0);
+
+void fragment() {
+	vec2 p = region.xy + UV * region.zw;
+	// Sharp bilinear: dentro de cada píxel de la hoja, el color del píxel; solo en la franja de un
+	// píxel de pantalla junto al borde se mezcla con el vecino.
+	vec2 junta = floor(p + 0.5);
+	vec2 ancho = max(fwidth(p), vec2(1e-4));
+	p = junta + clamp((p - junta) / ancho, -0.5, 0.5);
+	p = clamp(p, region.xy + 0.5, region.xy + region.zw - 0.5);
+	vec4 c = texture(hoja, p / tam);
+	if (c.a < 0.5) discard;
+	ALBEDO = c.rgb;
+}
+"""
+	return _shader
 
 
 ## Pone al jugador en una casilla del mundo, mirando a `dir`.
@@ -130,9 +163,9 @@ func _avanzar() -> void:
 		position = _suelo(_hasta)
 
 
-## Coloca el sprite para la cámara: adelantado hacia ella, a un número entero de píxeles de pantalla
-## por píxel de la hoja y con sus bordes en la rejilla de la pantalla. `alto` es el alto real en
-## píxeles de la imagen 3D.
+## Coloca el sprite para la cámara: mirando a ella (billboard), adelantado `ADELANTO` por la línea de
+## visión y encogido en la misma proporción, para que se vea en el sitio y del tamaño de B2W2. `alto`
+## es el alto real en píxeles de la imagen 3D (solo para `escala_pantalla`).
 func ajustar_a_pantalla(cam: Camera3D, alto: float) -> void:
 	if sprite == null or cam == null:
 		return
@@ -141,28 +174,18 @@ func ajustar_a_pantalla(cam: Camera3D, alto: float) -> void:
 	var dist := hacia_cam.length()
 	if dist < 1.0:
 		return
-	var adelanto := minf(ADELANTO, dist * 0.5)
-	sprite.global_position = pie + hacia_cam / dist * adelanto
-	# Píxeles de pantalla por unidad a la profundidad del pie y del sprite.
 	var adelante := -cam.global_basis.z
-	var tan_mitad := tan(deg_to_rad(cam.fov) / 2.0)
-	var ppu_pie := alto / (2.0 * (pie - cam.global_position).dot(adelante) * tan_mitad)
-	var ppu_sprite := alto / (2.0 * (sprite.global_position - cam.global_position).dot(adelante) * tan_mitad)
-	escala_pantalla = maxi(1, roundi(PIXEL_BW2 * ppu_pie))
-	sprite.pixel_size = escala_pantalla / ppu_sprite
-	# Alinear: el pie (borde de abajo, centro) en un borde de píxel de la pantalla.
-	var en_pantalla := cam.unproject_position(sprite.global_position)
-	var vista := cam.get_viewport().get_visible_rect().size
-	var factor := alto / vista.y if vista.y > 0 else 1.0
-	var px := en_pantalla * factor
-	var fx := roundf(px.x) - px.x
-	var fy := roundf(px.y) - px.y
-	# offset en píxeles de la hoja (y hacia arriba); cada uno ocupa escala_pantalla píxeles de pantalla.
-	sprite.offset = Vector2(fx / escala_pantalla, MARCO / 2.0 - fy / escala_pantalla)
+	var prof_pie := (pie - cam.global_position).dot(adelante)
+	var pos := pie + hacia_cam / dist * minf(ADELANTO, dist * 0.5)
+	var prof := (pos - cam.global_position).dot(adelante)
+	lado = MARCO * PIXEL_BW2 * prof / prof_pie
+	var b := cam.global_basis.orthonormalized()
+	sprite.global_transform = Transform3D(b.scaled_local(Vector3(lado, lado, lado)), pos)
+	escala_pantalla = PIXEL_BW2 * alto / (2.0 * prof_pie * tan(deg_to_rad(cam.fov) / 2.0))
 
 
 func _cuadro(columna: int) -> void:
-	if hoja == null or sprite == null:
+	if hoja == null or _material == null:
 		return
 	var fila := 0
 	match direccion:
@@ -173,7 +196,7 @@ func _cuadro(columna: int) -> void:
 	var filas := int(hoja.get_height()) / MARCO
 	if corriendo and moviendo and filas >= 8:
 		fila += 4
-	sprite.region_rect = Rect2(columna * MARCO, fila * MARCO, MARCO, MARCO)
+	_material.set_shader_parameter("region", Vector4(columna * MARCO, fila * MARCO, MARCO, MARCO))
 
 
 static func _vector(dir: int) -> Vector2i:

@@ -87,10 +87,12 @@ campo vertical, así que se ve lo mismo de arriba abajo y algo más a los lados.
 ### Jugador
 - Billboard como los actores de B2W2 (`BillboardActorScene_Draw`, `src/gfl/billboard.c`): mira
   siempre a la cámara (es el hijo `sprite` de `Jugador3DBW2`; el nodo es el pie del jugador).
-- **Tamaño:** B2W2 usa un cuadro de ±1 con escala 2 (`BILLBOARD_SCALES[0]`) en una escena de escala 7:
-  28 unidades para un sprite de 32 px, que en la DS es casi un píxel de pantalla por píxel del
-  sprite. Aquí se redondea a un **número entero de píxeles de pantalla por píxel de la hoja** (2 a
-  640×360, 4 a 1280×720) y el pie se alinea a la rejilla de la pantalla: se ve igual que en su hoja.
+- **Tamaño:** el de B2W2, un cuadro de ±1 con escala 2 (`BILLBOARD_SCALES[0]`) en una escena de
+  escala 7: 28 unidades para un sprite de 32 px (0,875 por píxel; unos 1,8 píxeles de pantalla por
+  píxel de la hoja a 640×360 y 3,6 a 1280×720). Como casi nunca es un número entero, el sprite se
+  dibuja con un shader «sharp bilinear»: cada píxel de la hoja es un bloque nítido del mismo tamaño
+  y solo se suaviza el borde de un píxel de pantalla entre bloques, así que se ve como en su hoja,
+  sin píxeles de distinto tamaño ni borrosidad.
 - **Profundidad:** el billboard se inclina hacia atrás con la cámara y su cabeza se metía en el
   edificio de detrás. B2W2 dibuja los actores con la proyección movida hacia la cámara
   (`objectProjectionMatrixOffset`, `FieldRenderPhase2_Fieldmap` en `src/ov036/fieldmap.c`); aquí el
@@ -107,6 +109,12 @@ campo vertical, así que se ve lo mismo de arriba abajo y algo más a los lados.
 - **JUEGO**: a la resolución interna del proyecto (640×360), ampliada sin filtrar.
 - **DS**: a 320×180 ampliado ×2: el pixelado de las 192 líneas de la DS.
 - Fondo: el color `clear` del tramo de día de las luces del área (`res/lighting/field/<lights>.json`).
+
+## Piezas planas
+Árboles, estatuas, banderas y otros adornos son en B2W2 tarjetas planas fijas dentro del modelo
+(planos verticales cruzados y capas horizontales); ningún modelo de mapa o prop tiene nodos que
+miren a la cámara. Se ven igual que en la DS, pero hacia los lados de la pantalla la perspectiva
+los enseña de canto, y a 16:9 se ve más de los lados que en la 4:3 de la DS.
 
 ## Lo que falta
 - Música de la zona (`SEQ_BGM_SW_C_12`): la plantilla no trae la música de las ciudades.
