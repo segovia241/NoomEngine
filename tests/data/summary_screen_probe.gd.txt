@@ -70,7 +70,12 @@ func _ready() -> void:
 	ficha.closed.connect(func() -> void: cerrada[0] = true)
 	await _frames(4)
 	check(ficha.paginas_vivas.size() == 4, "cuatro páginas")
-	check(ficha.get_node("%Pestanas").textos == PackedStringArray(["INFORMACIÓN", "ESTADÍSTICAS", "MOVIMIENTOS", "ORIGEN"]), "el lateral con sus nombres")
+	check(ficha.get_node_or_null("%Pestanas") == null and ficha.get_node_or_null("%TituloVertical") == null, "sin pestañas ni título en el lateral")
+	var paginador: SummaryPageDots = ficha.get_node("%Paginador")
+	check(paginador.paginas == 4 and paginador.actual == 0, "el paginador: un cuadrito por página, la primera")
+	var equipo: SummaryPartyColumn = ficha.get_node("%Equipo")
+	check(equipo.huecos == 6 and equipo.lista.size() == 2 and equipo.actual == 0, "la columna del equipo: seis casillas, el que se ve resaltado")
+	check(equipo._iconos.size() == 6, "cada casilla con su icono")
 
 	# 1. Información.
 	var info := ficha.pagina_actual()
@@ -128,12 +133,34 @@ func _ready() -> void:
 	check(ficha.interactuando and mv.get_node("%Mov0").seleccionada, "A entra en los movimientos")
 	await _tap("nova_down")
 	check(mv.get_node("%NombreMov").text == "Glare" and mv.get_node("%Mov1").seleccionada, "dentro, abajo elige Glare")
+	await _tap("nova_right")
+	check(mv.cursor == 3 and mv.get_node("%Mov3").seleccionada, "derecha pasa a la otra columna (el cuarto)")
+	await _tap("nova_left")
+	check(mv.cursor == 1, "izquierda vuelve")
 	await _tap("nova_x")
 	await _tap("nova_down")
 	await _tap("nova_x")
 	check(p.moves[1] == "leechseed" and p.moves[2] == "glare", "X, abajo, X: cambia Glare y Leech Seed")
 	await _tap("nova_b")
 	check(not ficha.interactuando and not mv.get_node("%Mov2").seleccionada, "B vuelve a la vista general")
+
+	check(paginador.actual == 2, "el paginador marca la tercera página")
+	# Clic en la columna del equipo: enseña ese Pokémon.
+	var clic := InputEventMouseButton.new()
+	clic.button_index = MOUSE_BUTTON_LEFT
+	clic.pressed = true
+	clic.position = equipo.rect_de(1).get_center()
+	equipo._gui_input(clic)
+	await _frames(2)
+	check(ficha.indice == 1 and equipo.actual == 1 and mv.get_node("%Cabecera")._nombre.text == "Charizard", "clic en la columna: enseña a Charizard")
+	clic.position = equipo.rect_de(4).get_center()
+	equipo._gui_input(clic)
+	await _frames(2)
+	check(ficha.indice == 1, "clic en una casilla vacía: nada")
+	clic.position = equipo.rect_de(0).get_center()
+	equipo._gui_input(clic)
+	await _frames(2)
+	check(ficha.indice == 0, "clic en el primero: vuelve")
 
 	# 4. Origen.
 	await _tap("nova_r")

@@ -18,7 +18,7 @@ extends Control
 
 signal accion(id: StringName, datos: Variant)
 
-## Nombre de la página en el lateral.
+## Nombre de la página (para quien lo quiera enseñar: la ficha de Nova solo pone un cuadrito por página).
 @export var titulo := "PÁGINA"
 @export var icono: Texture2D
 ## Ayudas de los botones propios en la vista general ([botón, texto]); la pantalla añade L / R, A

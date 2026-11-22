@@ -21,7 +21,6 @@ func _ready() -> void:
 
 
 func _mostrar(p: PartyPokemon) -> void:
-	%Paginador.actual = pantalla.pagina if pantalla != null else 1
 	%Cabecera.mostrar(p)
 	%Vista.text = textos_vistas[vista] if vista < textos_vistas.size() else ""
 	var st := p.stats()

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/summary/summary_type_badge.gd" id="1_bbg80"]
 
-[node name="SummaryTypeBadge" type="Control" unique_id=166840317]
+[node name="SummaryTypeBadge" type="Control" unique_id=1928663610]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 32.0

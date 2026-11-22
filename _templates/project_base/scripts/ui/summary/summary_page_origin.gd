@@ -18,7 +18,6 @@ var apartado := -1
 
 
 func _mostrar(p: PartyPokemon) -> void:
-	%Paginador.actual = pantalla.pagina if pantalla != null else 3
 	%Cabecera.mostrar(p)
 	%Arte.mostrar(p)
 	var perf := perfil()

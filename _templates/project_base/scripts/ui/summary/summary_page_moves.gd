@@ -1,11 +1,13 @@
 class_name SummaryPageMoves
 extends SummaryPage
-## Página 3 de la ficha: movimientos (como p_sta_skill.c de B2W2): las cuatro casillas a la izquierda
-## y, del elegido, su tipo, categoría, potencia, precisión, PP y su descripción; el icono del Pokémon
-## arriba a la derecha. Escena: scenes/ui/summary/summary_page_moves.tscn.
+## Página 3 de la ficha: movimientos (como p_sta_skill.c de B2W2): las cuatro casillas arriba, en dos
+## columnas (1 y 2 a la izquierda, 3 y 4 a la derecha), y debajo, a lo ancho, el detalle del elegido:
+## el icono del Pokémon, su tipo, categoría, potencia, precisión y PP a la izquierda y su descripción a
+## la derecha. Escena: scenes/ui/summary/summary_page_moves.tscn.
 ##
 ## Vista general: se ve el primero (o el último elegido); arriba / abajo cambian de Pokémon. A entra
-## en la página: arriba / abajo eligen movimiento, X reordena (marca uno, elige otro y X o A los
+## en la página: arriba / abajo eligen movimiento en orden (1, 2, 3, 4), izquierda / derecha pasan de
+## columna, X reordena (marca uno, elige otro y X o A los
 ## cambia), A es la acción del movimiento (&"mov_elegido": por defecto, nada; p. ej. un recordador de
 ## movimientos), B vuelve. Acciones: &"mov_elegido", &"mov_reordenar", &"mov_cambiados".
 
@@ -27,7 +29,6 @@ func _slots() -> Array:
 
 
 func _mostrar(p: PartyPokemon) -> void:
-	%Paginador.actual = pantalla.pagina if pantalla != null else 2
 	%Cabecera.mostrar(p)
 	cursor = clampi(cursor, 0, maxi(p.moves.size() - 1, 0))
 	var s := _slots()
@@ -99,6 +100,13 @@ func entrada(nuevas: int) -> bool:
 	var n := pokemon.moves.size()
 	if nuevas & (RpgInput.UP | RpgInput.DOWN) and n > 0:
 		cursor = wrapi(cursor + (1 if nuevas & RpgInput.DOWN else -1), 0, n)
+		sonido(&"cursor")
+		_mostrar(pokemon)
+		return true
+	if nuevas & (RpgInput.LEFT | RpgInput.RIGHT) and n > 2:
+		# La otra columna, en la misma fila (si allí no hay movimiento, el último).
+		var otro := cursor + 2 if cursor < 2 else cursor - 2
+		cursor = mini(otro, n - 1)
 		sonido(&"cursor")
 		_mostrar(pokemon)
 		return true

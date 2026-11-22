@@ -6,6 +6,15 @@ los iconos comunes de `res/graphics/app_menu_common`) con una disposición propi
 640 × 360 (un píxel de la imagen por píxel del juego). Se abre con **DATOS** en la lista del equipo
 (`PartyScreen`) o desde código.
 
+## Disposición
+- **Izquierda: la columna del equipo** (`SummaryPartyColumn`): seis casillas en vertical con el icono
+  de cada especie (a 1:1, recortado a la casilla); la del Pokémon que se ve, en cian y con el icono
+  moviéndose; las vacías, apagadas; los debilitados, oscurecidos. **Con el ratón, un clic** en una
+  casilla enseña ese Pokémon (`SummaryScreen.ir_a_pokemon`; los Huevos no).
+- **Arriba: el paginador** (`SummaryPageDots`): un cuadrito 1:1 por página en su orden; el de la
+  actual, relleno en cian. No hay pestañas con nombre ni título en el lateral.
+- **El marco blanco** a la derecha (572 × 320 por página) con la cabecera y la página.
+
 ## Dos estados
 - **Vista general**: L / R cambian de página (solo L / R), arriba / abajo de Pokémon (saltándose los
   Huevos), B cierra. A **entra en la página** si tiene algo con lo que interactuar. X, Y y Select son
@@ -19,7 +28,7 @@ Las ayudas de abajo cambian con el estado (L / R, A si se puede entrar, los de l
 |---|---|---|---|
 | 1 Información | especie y número, tipos, PS con su barra, habilidad, objeto (con icono), naturaleza, característica, teratipo, nivel Dinamax, factor Gigamax; las seis marcas (pequeñas, como en B2W2); el Pokémon | X detalles de habilidad y objeto, Y vista (volteado, ampliado), Select grito | editar las marcas: izquierda / derecha, A cambia |
 | 2 Estadísticas | hexágono y lista (la que sube la naturaleza en rojo, la que baja en azul), naturaleza, característica, experiencia con su barra | Select: estadísticas / IVs (Juez) / EVs | — |
-| 3 Movimientos | las cuatro casillas (tipo, nombre, PP); del elegido tipo, categoría, potencia, precisión, PP y su descripción; el icono del Pokémon | — | arriba / abajo eligen, X reordena, A acción propia |
+| 3 Movimientos | las cuatro casillas arriba en dos columnas (1 y 2, 3 y 4: tipo, nombre, PP); debajo, a lo ancho, el detalle del elegido: icono del Pokémon, tipo, categoría, potencia, precisión y PP a la izquierda, su descripción a la derecha | — | arriba / abajo eligen en orden, izquierda / derecha cambian de columna, X reordena, A acción propia |
 | 4 Origen | entrenador original (nombre, ID, idioma, sprite), encuentro (lugar, fecha, nivel, Ball, juego, región) y Huevo | — | arriba / abajo eligen apartado, A acción propia |
 
 En todas, la cabecera (Ball, nombre, sexo, nivel, número) lleva la **estrella roja de B2W2** si el
@@ -33,7 +42,7 @@ Cada componente es su escena en `scenes/ui/summary/`, con sus colores, textos y 
 
 | Escena | Script | Qué es |
 |---|---|---|
-| `summary_screen.tscn` | `SummaryScreen` | La pantalla: fondo con paralaje (la cuadrícula de p_status 072), lateral con las páginas, marco, página y ayudas de los botones |
+| `summary_screen.tscn` | `SummaryScreen` | La pantalla: fondo con paralaje (la cuadrícula de p_status 072), columna del equipo, paginador, marco, página y ayudas de los botones |
 | `summary_page_info/stats/moves/origin.tscn` | `SummaryPage*` | Las páginas, con sus componentes colocados (nombres únicos `%...`) |
 | `summary_panel.tscn` | `SummaryPanel` | Panel de esquinas cortadas en diagonal, con cabecera oscura opcional |
 | `summary_row.tscn` | `SummaryRow` | Fila nombre / valor con línea (o con el nombre en franja oscura) |
@@ -44,8 +53,10 @@ Cada componente es su escena en `scenes/ui/summary/`, con sus colores, textos y 
 | `summary_hexagon.tscn` | `SummaryHexagon` | Gráfico de N lados (estadísticas, IVs, EVs) |
 | `summary_markings.tscn` | `SummaryMarkings` | Las seis marcas, editables |
 | `summary_move_slot.tscn` | `SummaryMoveSlot` | Casilla de un movimiento (borde que late, flechas, marcada al reordenar) |
-| `summary_tabs.tscn` | `SummaryTabs` | Pestañas (el lateral) |
-| `summary_page_dots.tscn`, `summary_button_hints.tscn` | | Puntos de página y ayudas de los botones |
+| `summary_party_column.tscn` | `SummaryPartyColumn` | La columna del equipo (iconos, el actual resaltado, clic: señal `elegido`) |
+| `summary_page_dots.tscn` | `SummaryPageDots` | El paginador: cuadritos 1:1, el de la página actual relleno |
+| `summary_tabs.tscn` | `SummaryTabs` | Pestañas (para páginas propias; la ficha de Nova no las usa) |
+| `summary_button_hints.tscn` | `SummaryButtonHints` | Ayudas de los botones |
 
 `SummaryStyle` tiene la paleta y crea las etiquetas con la fuente de B2W2 (`fuente_bw2`) y su material
 (`texto_bw2.gdshader`). `SummaryData`: naturalezas en español y sus efectos, característica, Juez,

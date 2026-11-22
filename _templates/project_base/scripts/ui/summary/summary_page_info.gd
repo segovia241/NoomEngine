@@ -29,7 +29,6 @@ func _ready() -> void:
 
 func _mostrar(p: PartyPokemon) -> void:
 	var sp := p.get_species()
-	%Paginador.actual = pantalla.pagina if pantalla != null else 0
 	%Cabecera.mostrar(p)
 	%Especie.nombre = texto_numero % (sp.num if sp != null else 0)
 	%Especie.valor = sp.name if sp != null else p.species

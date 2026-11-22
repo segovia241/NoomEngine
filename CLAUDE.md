@@ -1,6 +1,6 @@
 # NoomEngine (Nova)
 
-**Al empezar cada sesión** lee `seguimiento_claude/README.md` y sigue sus reglas: apunta cada prompt
+**Al empezar cada sesión** lee `seguimiento_claude/README.md` (y `seguimiento_claude/RELEVO.md` si existe) y sigue sus reglas: apunta cada prompt
 en `seguimiento_claude/HISTORIAL_PROMPTS.md` (fecha, hora y estado `pendiente` / `resuelto` /
 `fallido`) y mantén al día el árbol de avance de `seguimiento_claude/INTEGRACIONES.md`.
 

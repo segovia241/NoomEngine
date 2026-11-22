@@ -741,6 +741,14 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 > la sección de marcas las hacemos más pequeñas, igual que en pokebw2
 > de la primera pestaña quita lo que dice "page 1 / 5"
 
-## 171 · 2026-11-22 16:55 · pendiente
+## 171 · 2026-11-22 16:55 · resuelto
 
 > revisa lo ultimo que se hizo en noom engine, has commit y push, luego de eso vamos a modificar el summary screen, quitaremos del lado izquierdo el label de "pokemon summary" y las etiquetas de "informacion", "estadisticas", "movimientos", "oriigen", y vamos a reemplazar las pestañas por un icono minimalista : cuadritos 1:1 para identificar el orden de pagina y en cual estmaos, en el lado izquierdo de maner avertical colocaremos 6 espacios que tendran los icon de las especies para saber cual estamos revisando en ese momento , que se puedan clickear para ir a ver su información eso será una escena y la colocaremos ahi, despues de hacer esos cambios vamos a redistribuir las cosas para que queden mejor puestas, en la sección de movimientos no pareciera que está todo bien distribuido parece que desperdiciamos espacios
+
+## 172 · 2026-11-22 17:40 · resuelto
+
+> deja un resume de todo lo que se hizo y lo que queda pendiente, nos queda 2% de uso de claude code, tenerlo en cuenta ,y vamos a darle paso a otro claude code para que lea lo que pondrás y continue con lo que le pida
+
+## 173 · 2026-11-22 17:45 · resuelto
+
+> has commit y push si todo está bien

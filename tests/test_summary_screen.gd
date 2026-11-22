@@ -1,6 +1,6 @@
 extends Node
 ## La ficha del Pokémon (SummaryScreen, scripts/ui/summary/) en un proyecto nuevo
-## (tests/data/summary_screen_probe.gd.txt): las cinco páginas con sus datos, los botones de cada página,
+## (tests/data/summary_screen_probe.gd.txt): las cuatro páginas, la columna del equipo, el paginador con sus datos, los botones de cada página,
 ## los callbacks (acciones, proveedor de datos), cambiar de Pokémon y abrirla desde DATOS de la lista.
 ##   godot --headless --path . res://tests/test_summary_screen.tscn
 

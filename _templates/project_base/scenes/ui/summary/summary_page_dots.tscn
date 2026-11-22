@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/summary/summary_page_dots.gd" id="1_wtmwg"]
 
-[node name="SummaryPageDots" type="Control" unique_id=1093619823]
+[node name="SummaryPageDots" type="Control" unique_id=1751471686]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 104.0

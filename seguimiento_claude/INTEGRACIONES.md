@@ -139,13 +139,14 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Dar y quitar objetos — 100 %
   - Modo elegir con filtro — 100 %
   - Abrir la ficha (DATOS) — 100 %
-- **Ficha de un Pokémon** (Summary; `docs/FICHA_POKEMON.md`) — 89 %
+- **Ficha de un Pokémon** (Summary; `docs/FICHA_POKEMON.md`) — 90 %
   - Gráficos de la ficha de B2W2 (tipos, categorías, Balls, marcas, estrella del variocolor, fondo) y textos — 100 %
   - Componentes, cada uno su escena, personalizables — 100 %
   - Vista general y dentro de la página (A / B), páginas con L / R — 100 %
   - Página Información (teratipo, Dinamax, Gigamax, marcas editables, detalles, vista, grito) — 100 %
   - Página Estadísticas (hexágono, naturaleza, experiencia, Select: estadísticas / IVs / EVs) — 100 %
-  - Página Movimientos (icono, detalle y descripción, reordenar) — 100 %
+  - Columna del equipo (iconos, el actual resaltado, clic para verlo) y paginador de cuadritos — 100 %
+  - Página Movimientos (icono, detalle y descripción, reordenar; cuadrícula 2 × 2 y detalle a lo ancho) — 100 %
   - Página Origen (entrenador original, encuentro, Huevo) — 100 %
   - Callbacks (acciones, proveedor de datos, perfil de juego, páginas propias) — 100 %
   - Aspecto revisado por el usuario — 0 %

@@ -1,8 +1,8 @@
 @tool
 class_name SummaryPageDots
 extends Control
-## Los puntos de las páginas de la ficha (la actual, cian) y, si `con_texto`, «PAGE 1 / 5» y las
-## teclas L / R a los lados. Escena: scenes/ui/summary/summary_page_dots.tscn.
+## Las páginas de la ficha como cuadritos 1:1 en fila (el orden de las páginas; la actual, rellena en
+## cian, las demás solo con el borde) y, si `con_texto`, «PAGE 1 / 5» y las teclas L / R a los lados. Escena: scenes/ui/summary/summary_page_dots.tscn.
 
 @export var paginas := 5:
 	set(v): paginas = maxi(v, 1); _actualizar()
@@ -13,8 +13,11 @@ extends Control
 @export var formato := "PAGE %d / %d"
 @export var color_punto := Color("5d6b82")
 @export var color_actual := SummaryStyle.AZUL
-@export var separacion := 14.0:
+@export var separacion := 12.0:
 	set(v): separacion = v; queue_redraw()
+## Lado de cada cuadrito.
+@export var lado := 7.0:
+	set(v): lado = v; queue_redraw()
 
 var _texto: Label
 var _l: Label
@@ -56,4 +59,9 @@ func _draw() -> void:
 	var ancho := separacion * (paginas - 1)
 	for i in paginas:
 		var c := Vector2(size.x / 2.0 - ancho / 2.0 + i * separacion, y)
-		draw_rect(Rect2(c - Vector2(4, 2.5), Vector2(8, 5)), color_actual if i == actual else color_punto)
+		var r := Rect2((c - Vector2(lado, lado) / 2.0).round(), Vector2(lado, lado))
+		if i == actual:
+			draw_rect(r, color_actual)
+			draw_rect(r.grow(1.0), color_actual.lightened(0.4), false, 1.0)
+		else:
+			draw_rect(r.grow(-0.5), color_punto, false, 1.0)

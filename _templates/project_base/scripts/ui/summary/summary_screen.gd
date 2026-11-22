@@ -2,9 +2,12 @@ class_name SummaryScreen
 extends Control
 ## La ficha del Pokémon (Summary), con los gráficos de la de B2W2 (overlay 207, p_status) adaptados a
 ## una pantalla de 640 × 360 con cuatro páginas: Información, Estadísticas, Movimientos y Origen.
-## Escena: scenes/ui/summary/summary_screen.tscn. Cada componente (lateral,
-## cabecera, paneles, barras, hexágono, marcas, casillas de movimientos, pestañas, ayudas...) es su
-## propia escena en scenes/ui/summary/, y cada página también (summary_page_*.tscn).
+## Escena: scenes/ui/summary/summary_screen.tscn. A la izquierda, la columna del equipo
+## (SummaryPartyColumn: los iconos de los seis, el que se ve resaltado; un clic en otro lo enseña);
+## arriba, el paginador (SummaryPageDots: un cuadrito por página, el de la actual relleno). Cada
+## componente (columna del equipo, paginador, cabecera, paneles, barras, hexágono, marcas, casillas de
+## movimientos, ayudas...) es su propia escena en scenes/ui/summary/, y cada página también
+## (summary_page_*.tscn).
 ##
 ## Dos estados:
 ##   - vista general: L / R cambian de página, arriba / abajo de Pokémon (saltándose los Huevos), B
@@ -38,11 +41,6 @@ const ESCENA := "res://scenes/ui/summary/summary_screen.tscn"
 
 @export var paginas: Array[PackedScene] = []
 @export var perfil: SummaryProfile
-@export var titulo_vertical := "POKéMON SUMMARY":
-	set(v):
-		titulo_vertical = v
-		if is_node_ready():
-			%TituloVertical.text = v
 @export_group("Fondo")
 @export var paralaje := true
 @export var autoscroll_fondo := Vector2(-12, 12)
@@ -101,7 +99,6 @@ func _ready() -> void:
 	RpgInput.ensure_actions()
 	if perfil == null:
 		perfil = SummaryProfile.new()
-	%TituloVertical.text = titulo_vertical
 	%Fondo.autoscroll = autoscroll_fondo if paralaje else Vector2.ZERO
 	_audio = AudioStreamPlayer.new()
 	_audio.bus = &"SFX"
@@ -117,13 +114,8 @@ func _ready() -> void:
 		%Contenido.add_child(pg)
 		pg.accion.connect(func(id: StringName, datos: Variant) -> void: accion.emit(pg, id, datos))
 		paginas_vivas.append(pg)
-	var titulos := PackedStringArray()
-	var iconos: Array[Texture2D] = []
-	for pg in paginas_vivas:
-		titulos.append(pg.titulo)
-		iconos.append(pg.icono)
-	%Pestanas.textos = titulos
-	%Pestanas.iconos = iconos
+	%Paginador.paginas = maxi(paginas_vivas.size(), 1)
+	%Equipo.elegido.connect(ir_a_pokemon)
 
 
 ## Abre la ficha con los Pokémon de `pokemon` empezando por `inicio`, en la página `en_pagina`.
@@ -232,6 +224,21 @@ func cambiar_pagina(n: int) -> void:
 	pagina_cambiada.emit(pagina)
 
 
+## Enseña el Pokémon `n` de la lista (el clic en la columna del equipo). Los Huevos no se enseñan.
+func ir_a_pokemon(n: int) -> void:
+	if _ocupada or n == indice or n < 0 or n >= lista.size():
+		return
+	var p: PartyPokemon = lista[n]
+	if p == null or p.is_egg():
+		return
+	if interactuando:
+		salir_de_pagina()
+	indice = n
+	sonido(&"cursor")
+	_poner_pokemon()
+	pokemon_cambiado.emit(indice)
+
+
 ## El siguiente (paso 1) o el anterior (-1) Pokémon que no sea un Huevo.
 func cambiar_pokemon(paso: int) -> void:
 	if lista.size() < 2:
@@ -255,7 +262,7 @@ func cambiar_pokemon(paso: int) -> void:
 func _poner_pagina() -> void:
 	for i in paginas_vivas.size():
 		paginas_vivas[i].visible = i == pagina
-	%Pestanas.actual = pagina
+	%Paginador.actual = pagina
 	var pg := pagina_actual()
 	if pg != null:
 		pg.al_entrar()
@@ -266,6 +273,7 @@ func _poner_pokemon() -> void:
 	var pg := pagina_actual()
 	if pg != null:
 		pg.mostrar(actual())
+	%Equipo.mostrar(lista, indice)
 	actualizar_botones()
 
 

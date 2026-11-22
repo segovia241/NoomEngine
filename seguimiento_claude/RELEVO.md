@@ -1,0 +1,36 @@
+# Relevo entre sesiones de Claude Code (22/11/2026)
+
+Léelo junto con `seguimiento_claude/README.md` al empezar.
+
+## Estado de git
+- Rama: `claude-summary-bw2` (subida a origin). El último commit tiene la ficha del Pokémon de 4 páginas.
+- El rediseño de la ficha (prompt 171) ya está commiteado y subido.
+
+## Lo hecho en la última sesión (prompt 171, ya verificado)
+Ficha del Pokémon (`docs/FICHA_POKEMON.md`):
+- Lateral sin «POKéMON SUMMARY» ni pestañas con nombre.
+- Paginador = cuadritos 1:1 (`summary_page_dots.gd`, uno solo en la pantalla, `%Paginador`).
+- Columna del equipo a la izquierda: componente nuevo `scripts/ui/summary/summary_party_column.gd`
+  + `scenes/ui/summary/summary_party_column.tscn` (6 casillas, icono de la especie recortado a la
+  casilla, actual en cian, clic → `SummaryScreen.ir_a_pokemon`).
+- Páginas re-repartidas a 572 × 320. Movimientos: casillas 2 × 2 arriba, detalle a lo ancho debajo
+  (izquierda/derecha cambian de columna dentro de la página).
+- Prueba actualizada: `tests/test_summary_screen.gd` + `tests/data/summary_screen_probe.gd.txt`. PASA.
+  `tests/test_party_screen.gd` PASA.
+
+## Cómo se trabaja la ficha
+- Las escenas de `_templates/project_base/scenes/ui/summary/` las genera
+  `tools/ui/build_summary_scenes.gd`: cambia la disposición ahí, no en los .tscn.
+- Orden: `godot --headless --editor --path . --script res://tools/battle/build_template.gd` →
+  `godot --headless --path . --script res://tools/ui/build_summary_scenes_runner.gd` → otra vez
+  build_template → `godot --headless --path . res://tests/test_summary_screen.tscn`.
+- Solo pruebas del sistema tocado (no `tests/run_all.sh` entero).
+
+## Pendiente / avisos
+- Que el usuario revise el aspecto de la ficha (en INTEGRACIONES «Aspecto revisado por el usuario» — 0 %).
+- Los iconos de especie son de 64 px y la columna de 56: se recortan (Charizard pierde puntas de alas).
+- `/tmp` tiene cuota de usuario: las pruebas y el runner dejan proyectos `/tmp/nova_*` (~5 GB viejos).
+  Si una prueba falla con «Parse Error» en archivos vacíos, es la cuota. Pide permiso antes de borrar
+  los que no sean de tu sesión.
+- La plantilla solo trae ~17 iconos/sprites de especie (bulbasaur, charizard, pikachu, lucario,
+  gengar…); con otras especies el sprite sale como rayas.
