@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scripts/maps3d/mapa3d_bw2.gd" id="1"]
 [ext_resource type="PackedScene" path="res://graphics/bw2_campo/maps/models/overworld_2_map01_21/model.glb" id="2"]
@@ -21,6 +21,11 @@
 [ext_resource type="PackedScene" path="res://graphics/bw2_campo/props/exterior/models/aspertia_city/sign02/model.glb" id="19"]
 [ext_resource type="PackedScene" path="res://graphics/bw2_campo/props/exterior/models/aspertia_city/c12_build_01/model.glb" id="20"]
 [ext_resource type="PackedScene" path="res://graphics/bw2_campo/props/exterior/models/aspertia_city/c12_gym_01/model.glb" id="21"]
+[ext_resource type="Script" path="res://scripts/maps3d/personaje3d_bw2.gd" id="personaje"]
+[ext_resource type="Resource" path="res://data/characters/bw2/youngster.tres" id="g_joven"]
+[ext_resource type="Resource" path="res://data/characters/bw2/lass.tres" id="g_chica"]
+[ext_resource type="Resource" path="res://data/characters/bw2/hiker.tres" id="g_montanero"]
+[ext_resource type="Resource" path="res://data/characters/bw2/rival.tres" id="g_rival"]
 
 [node name="AspertiaCity3D" type="Node3D"]
 script = ExtResource("1")
@@ -122,3 +127,37 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 768, 16, 11984)
 
 [node name="c12_gym_01_26" parent="Props" instance=ExtResource("21")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 624, 16, 11792)
+
+[node name="Personajes" type="Node3D" parent="."]
+
+[node name="Joven" type="Node3D" parent="Personajes"]
+script = ExtResource("personaje")
+graficos = ExtResource("g_joven")
+en_casilla = Vector2i(39, 764)
+mensaje = "¡Hola, {nombre}! Dicen que en la Ruta 19 hay POKéMON salvajes escondidos en la hierba alta."
+
+[node name="Chica" type="Node3D" parent="Personajes"]
+script = ExtResource("personaje")
+graficos = ExtResource("g_chica")
+en_casilla = Vector2i(45, 752)
+comportamiento = 2
+mensaje = "¿Has visto el estanque de la entrada? Con un POKéMON que sepa SURF podrías cruzarlo."
+semilla = 7
+
+[node name="Montanero" type="Node3D" parent="Personajes"]
+script = ExtResource("personaje")
+graficos = ExtResource("g_montanero")
+en_casilla = Vector2i(50, 765)
+mirando = 3
+comportamiento = 1
+mensaje = "Desde Ciudad Hiún se ve todo Teselia.
+
+¡Qué aire tan limpio hay aquí arriba!"
+semilla = 3
+
+[node name="Vecino" type="Node3D" parent="Personajes"]
+script = ExtResource("personaje")
+graficos = ExtResource("g_rival")
+en_casilla = Vector2i(43, 763)
+mirando = 3
+mensaje = "Esta mañana has dormido mucho, {nombre}. ¡Tu madre ya ha salido a buscarte!"

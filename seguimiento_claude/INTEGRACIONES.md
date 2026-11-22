@@ -59,7 +59,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - NPC en `pokecenter.tscn` — 0 %
   - PC del Centro — 0 %
 - **Mapas de ejemplo** — 60 % (Pueblo de prueba, Ruta 1, Centro Pokémon, Pueblo Esmeralda; falta un gimnasio)
-- **Mapa 3D de B2W2** (Ciudad Hiún, recreado con sus recursos; `docs/MAPA_3D_BW2.md`) — 65 %
+- **Mapa 3D de B2W2** (Ciudad Hiún, recreado con sus recursos; `docs/MAPA_3D_BW2.md`) — 71 %
   - Modelos y texturas de los trozos (repetición, espejo y recorte por eje) — 100 %
   - Edificios y objetos del mapa (props) — 100 %
   - Terreno: alturas y colisiones — 90 % (falta la capa 2 de los trozos con puentes)
@@ -68,10 +68,16 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Sprite del jugador a píxeles enteros y por delante de lo que tiene detrás — 100 %
   - Resolución (ventana con antialiasing, juego o DS) y fondo — 100 %
   - Acceso desde DEBUG — 100 %
+  - Empezar la partida nueva en el mapa 3D (delante de la casa), Esc solo desde DEBUG — 100 %
+  - Menú de Start, guardar y continuar en el mapa 3D — 100 %
+  - NPC de prueba (quieto, mirar alrededor, deambular) que ocupan su casilla y hablan — 100 %
+  - Sombras de los actores (kage de fldeff_shadow.c) — 100 %
+  - Agua y Surf (flag de agua, orillas, Sí / No, saltos de entrada y salida) — 100 %
+  - Encuentros salvajes en la hierba alta del 3D — 0 %
   - Luces de los actores y bordes — 0 %
   - Animaciones de texturas (agua, flores) — 0 %
   - Música de la zona — 0 %
-  - NPC, warps, carteles y scripts — 0 %
+  - Warps, carteles y scripts — 0 %
 
 ## 2. Combate — 76 %
 - **Reglas (simulador de Showdown portado)** — 100 % (`docs/BATTLE_SIMULATOR.md`)

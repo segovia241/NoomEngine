@@ -139,6 +139,7 @@ func _ready() -> void:
 	embed.set("active", false)
 	if falso:
 		embed.queue_free()
+	await _juego(mapa)
 	# DEBUG > Mapas 3D.
 	var lista: PackedStringArray = load("res://scripts/ui/debug/debug_menu.gd").maps3d_list()
 	check("aspertia_city" in lista, "DEBUG > Mapas 3D lista Ciudad Hiún")
@@ -149,7 +150,206 @@ func _ready() -> void:
 	await _frames(2)
 	check(menu.find_child("Map3D_aspertia_city", true, false) is Button, "botón de Ciudad Hiún en la pestaña")
 	menu.queue_free()
+	await _inicio_y_continuar()
 	_fin()
+
+
+func _tap(action: String) -> void:
+	_press(action, true)
+	await _frames(3)
+	_press(action, false)
+	await _frames(3)
+
+
+## Pasa los mensajes que haya (A).
+func _cerrar_mensajes(campo: Campo3DBW2) -> void:
+	for i in 80:
+		if not campo.caja.is_open():
+			return
+		await _tap("nova_a")
+
+
+## Espera hasta que `cond` sea verdad (o `n` fotogramas).
+func _hasta(cond: Callable, n: int) -> bool:
+	for i in n:
+		if cond.call():
+			return true
+		await _frames(1)
+	return cond.call()
+
+
+## Espera a la caja de Sí / No (pasando el texto con A).
+func _hasta_eleccion(campo: Campo3DBW2) -> bool:
+	for i in 60:
+		if campo._eleccion != null:
+			return true
+		await _tap("nova_a")
+	return campo._eleccion != null
+
+
+## El juego encima del mapa (Campo3DBW2): NPC, sombras, hablar, agua y Surf, menú, guardar.
+func _juego(mapa: Mapa3DBW2) -> void:
+	PlayerData.new_game()
+	PlayerData.current.player_name = "Nico"
+	var campo := mapa.campo
+	var j := mapa.jugador
+	check(campo != null and campo.get_parent() == mapa, "el mapa pone el juego encima (Campo3DBW2)")
+	check(not mapa.puede_salir(), "en partida normal Esc no saca del mapa")
+	# NPC: 4 bajo Personajes, en su casilla, con su gráfico y la escala del jugador.
+	check(mapa.has_node("Personajes") and campo.personajes.size() == 4, "4 personajes bajo el nodo Personajes (%d)" % campo.personajes.size())
+	var vecino := mapa.get_node("Personajes/Vecino") as Personaje3DBW2
+	var chica := mapa.get_node("Personajes/Chica") as Personaje3DBW2
+	var montanero := mapa.get_node("Personajes/Montanero") as Personaje3DBW2
+	check(vecino.casilla == Vector2i(43, 763) and absf(vecino.position.y - mapa.altura_en(Mapa3DBW2.centro_casilla(Vector2i(43, 763)))) < 0.01, "el vecino en su casilla, en el suelo")
+	var rival := load("res://data/characters/bw2/rival.tres") as RpgObjectGraphics
+	check(vecino.sprite.material_override.get_shader_parameter("hoja") == rival.texture, "con el gráfico de data/characters/bw2/rival.tres")
+	check(chica.comportamiento == Personaje3DBW2.Comportamiento.DEAMBULAR and montanero.comportamiento == Personaje3DBW2.Comportamiento.MIRAR and vecino.comportamiento == Personaje3DBW2.Comportamiento.QUIETO, "quieto, mirar alrededor y deambular")
+	j.colocar(Vector2i(44, 763), RpgConst.DIR_WEST)
+	check(not mapa.puede_pasar(Vector2i(44, 763), Vector2i(43, 763)), "no se atraviesa a un NPC")
+	check(not mapa.puede_pasar(Vector2i(43, 763), Vector2i(44, 763)), "un NPC no pisa al jugador")
+	mapa.actualizar_camara()
+	campo._process(0.0)
+	check(vecino.escala_pantalla == j.escala_pantalla, "los NPC a la escala del jugador (%d)" % vecino.escala_pantalla)
+	check(vecino.sprite.global_basis.orthonormalized().z.is_equal_approx(mapa.camara.global_basis.z), "el NPC mira a la cámara (billboard)")
+	var pie_npc := mapa.camara.unproject_position(vecino.sprite.global_position)
+	check(absf(pie_npc.y - roundf(pie_npc.y)) < 0.05, "el pie del NPC en la rejilla de la pantalla (%.3f)" % pie_npc.y)
+	# Deambular: en 600 fotogramas da algún paso sin salir de su radio; mirar: se gira.
+	var se_mueve := false
+	var dentro := true
+	var giros := {}
+	for i in 300:
+		await _frames(2)
+		se_mueve = se_mueve or chica.casilla != Vector2i(45, 752)
+		dentro = dentro and absi(chica.casilla.x - 45) <= chica.radio and absi(chica.casilla.y - 752) <= chica.radio
+		giros[montanero.direccion] = true
+	check(se_mueve and dentro, "la chica deambula sin salir de su radio (%s)" % chica.casilla)
+	check(giros.size() >= 2 and montanero.casilla == Vector2i(50, 765), "el montañero mira alrededor sin moverse (%d direcciones)" % giros.size())
+	# Sombra (fldeff_shadow.c): kage 16×16 a 19/31, bajo los pies, detrás del sprite.
+	mapa.actualizar_camara()
+	campo._process(0.0)
+	var sombra := j.sombra
+	check(sombra != null and sombra.hoja != null and sombra.hoja.get_size() == Vector2(16, 16), "sombra del jugador con la textura kage de B2W2 (16×16)")
+	check(absf(sombra.alfa - 19.0 / 31.0) < 0.001 and "blend_mix" in sombra.material_override.shader.code and "texelFetch" in sombra.material_override.shader.code, "a opacidad 19/31, sin filtrar")
+	check(vecino.sombra != null and vecino.sombra.visible, "los NPC también llevan sombra")
+	var c_sombra := mapa.camara.unproject_position(sombra.global_position)
+	var c_pie := mapa.camara.unproject_position(j.global_position)
+	check(c_sombra.distance_to(c_pie) < 2.5, "la sombra se ve bajo los pies (%.2f px)" % c_sombra.distance_to(c_pie))
+	var medio := sombra.global_basis.x / 2.0
+	var ancho := mapa.camara.unproject_position(sombra.global_position + medio).x - mapa.camara.unproject_position(sombra.global_position - medio).x
+	check(absf(ancho - 16.0 * j.escala_pantalla) < 0.05, "mide 16 × escala píxeles (%.2f)" % ancho)
+	var d_cam := mapa.camara.global_position
+	check(sombra.global_position.distance_to(d_cam) > j.sprite.global_position.distance_to(d_cam), "la sombra va detrás del sprite")
+	# Hablar: A mirando al vecino -> se gira hacia el jugador y habla; el jugador se para.
+	await _tap("nova_a")
+	await _frames(2)
+	check(campo.caja.is_open() and vecino.direccion == RpgConst.DIR_EAST and j.bloqueado, "A: el vecino se gira hacia el jugador y habla")
+	check("hablar Vecino" in campo.registro, "registro: hablar Vecino")
+	await _cerrar_mensajes(campo)
+	await _frames(2)
+	check(not campo.caja.is_open() and not campo.ocupado and not j.bloqueado, "al cerrar el mensaje se suelta al jugador")
+	# Agua (TILE_FLAG_WATER) y orilla (TILE_CLASS_SURF_EDGE) del estanque.
+	check(Surf3DBW2.es_agua(mapa, Vector2i(52, 763)) and Surf3DBW2.es_agua(mapa, Vector2i(55, 765)), "el estanque es agua (0x56003d)")
+	check(Surf3DBW2.es_orilla(mapa, Vector2i(51, 763)) and not Surf3DBW2.es_agua(mapa, Vector2i(51, 763)) and mapa.bloquea(Vector2i(51, 763)), "la orilla (0xc30041) bloquea y no es agua")
+	check(not Surf3DBW2.permite_paso(mapa, false, Vector2i(52, 763)) and Surf3DBW2.permite_paso(mapa, true, Vector2i(52, 763)) and not Surf3DBW2.permite_paso(mapa, true, Vector2i(50, 763)), "a pie no se entra al agua; surfeando solo por el agua")
+	# Sin Pokémon con Surf (ni el flag): solo el aviso.
+	GameFlags.set_flag("surf_sin_pokemon", false)
+	j.colocar(Vector2i(50, 763), RpgConst.DIR_EAST)
+	check(campo.surf.destino_entrada(RpgConst.DIR_EAST) == Vector2i(52, 763), "mirando a la orilla se salta al agua de detrás (52,763)")
+	await _frames(2)
+	await _tap("nova_a")
+	check("agua sin surf" in campo.registro and campo.caja.is_open(), "sin Pokémon con Surf: solo el aviso")
+	await _cerrar_mensajes(campo)
+	await _frames(2)
+	# Con un Pokémon que sabe Surf: «¿Quieres usar Surf?» -> No.
+	var mon := PartyPokemon.create("lapras", 30)
+	if mon != null and not mon.knows_move("surf"):
+		mon.moves = PackedStringArray(["surf"])
+	if mon != null:
+		PlayerData.current.party.append(mon)
+	check(Surf3DBW2.pokemon_con_surf() != "", "el equipo tiene un Pokémon con Surf (%s)" % Surf3DBW2.pokemon_con_surf())
+	await _tap("nova_a")
+	var hay := await _hasta_eleccion(campo)
+	check(hay and campo.caja.is_open(), "A al agua: «¿Quieres usar Surf?» con Sí / No")
+	await _tap("nova_down")
+	await _tap("nova_a")
+	await _frames(2)
+	check("surf no" in campo.registro and not j.surfeando and not campo.ocupado, "No: se queda en tierra")
+	# Sí: salta por encima de la orilla y surfea.
+	await _tap("nova_a")
+	await _hasta_eleccion(campo)
+	await _tap("nova_a")
+	await _cerrar_mensajes(campo)
+	var surfea := await _hasta(func() -> bool: return j.surfeando and not campo.surf.saltando and not campo.ocupado, 200)
+	check(surfea and j.casilla == Vector2i(52, 763), "Sí: salta al agua y surfea (%s)" % j.casilla)
+	check(j.hoja != null and j.hoja.resource_path.ends_with("nate/surf.png"), "con la hoja de Surf de Nate")
+	check(campo.surf.pokemon != null and campo.surf.pokemon.hoja != null, "el Pokémon de Surf bajo el jugador")
+	mapa.actualizar_camara()
+	campo._process(0.0)
+	check(not j.sombra.visible, "surfeando no hay sombra")
+	_press("nova_right", true)
+	await _hasta(func() -> bool: return j.casilla.x >= 53, 60)
+	_press("nova_right", false)
+	await _hasta(func() -> bool: return not j.moviendo, 30)
+	check(j.casilla == Vector2i(53, 763) and j.surfeando, "surfeando anda por el agua (%s)" % j.casilla)
+	check(not mapa.puede_pasar(Vector2i(53, 763), Vector2i(53, 762)), "surfeando no se pasa a la orilla")
+	# Hacia tierra: baja de un salto por encima de la orilla.
+	_press("nova_left", true)
+	var bajado := await _hasta(func() -> bool: return not j.surfeando and not campo.ocupado and j.casilla.x <= 50, 200)
+	_press("nova_left", false)
+	await _hasta(func() -> bool: return not j.moviendo, 30)
+	await _frames(2)
+	mapa.actualizar_camara()
+	campo._process(0.0)
+	check(bajado and "bajar" in campo.registro, "hacia tierra baja del agua (%s)" % j.casilla)
+	check(j.hoja.resource_path.ends_with("nate/andar_correr.png") and campo.surf.pokemon == null and j.sombra.visible, "vuelve a la hoja de andar, sin Pokémon y con sombra")
+	# Start: el menú de Start del juego; B lo cierra.
+	await _frames(4)
+	await _tap("nova_start")
+	check(campo.menu.is_open() and j.bloqueado, "Start abre el menú")
+	await _tap("nova_b")
+	await _frames(2)
+	check(not campo.menu.is_open() and not j.bloqueado, "B lo cierra")
+	# Guardar apunta el mapa 3D.
+	j.colocar(Vector2i(45, 763), RpgConst.DIR_NORTH)
+	campo.apuntar_sitio()
+	var pd := PlayerData.current
+	check(pd.location_scene == "res://scenes/maps3d/aspertia_city.tscn" and pd.location_coords == Vector2i(45, 763) and pd.location_facing == RpgConst.DIR_NORTH, "guardar apunta el mapa 3D, la casilla y la dirección")
+
+
+## La partida nueva empieza en el mapa 3D; Continuar vuelve al sitio guardado; Esc solo desde DEBUG.
+func _inicio_y_continuar() -> void:
+	var intro := (load("res://scenes/system/new_game_intro.tscn") as PackedScene).instantiate() as NewGameIntro
+	check(intro.next_scene == "res://scenes/maps3d/aspertia_city.tscn", "la presentación lleva a Ciudad Hiún en 3D (%s)" % intro.next_scene)
+	# Al acabar la presentación (aquí sin pasos), a la llegada del mapa 3D mirando al sur.
+	intro.steps = []
+	PlayerData.new_game()
+	GameState.return_scene = ""
+	# La sonda deja de ser la escena actual (los cambios de escena quitan la actual del árbol).
+	var hueco := Node.new()
+	get_tree().root.add_child(hueco)
+	get_tree().current_scene = hueco
+	get_tree().root.add_child(intro)
+	var llega := await _hasta(func() -> bool: return get_tree().current_scene is Mapa3DBW2, 120)
+	var mapa := get_tree().current_scene as Mapa3DBW2
+	check(llega and mapa != null and mapa.jugador.casilla == Vector2i(47, 762) and mapa.jugador.direccion == RpgConst.DIR_SOUTH, "tras la presentación: Ciudad Hiún 3D, delante de la casa (47,762) mirando al sur")
+	if mapa == null:
+		return
+	# Continuar: GameState.resume_location con lo guardado en el mapa 3D.
+	var pd := PlayerData.current
+	pd.location_scene = "res://scenes/maps3d/aspertia_city.tscn"
+	pd.location_coords = Vector2i(45, 763)
+	pd.location_facing = RpgConst.DIR_NORTH
+	check(GameState.resume_location() == pd.location_scene, "Continuar va al mapa 3D guardado")
+	Mapa3DBW2.volver_a = "res://scenes/maps/map_test.tscn"
+	get_tree().change_scene_to_file(pd.location_scene)
+	var id_antes := mapa.get_instance_id()
+	var otro := await _hasta(func() -> bool: return get_tree().current_scene is Mapa3DBW2 and get_tree().current_scene.get_instance_id() != id_antes, 120)
+	var m2 := get_tree().current_scene as Mapa3DBW2
+	check(otro and m2.jugador.casilla == Vector2i(45, 763) and m2.jugador.direccion == RpgConst.DIR_NORTH, "Continuar: el jugador donde guardó")
+	check(m2.puede_salir() and Mapa3DBW2.volver_a == "", "abierto desde DEBUG: Esc sí vuelve (y volver_a se recoge)")
+	get_tree().current_scene = null
+	m2.queue_free()
+	await _frames(2)
 
 
 func _fin() -> void:

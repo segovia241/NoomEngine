@@ -19,6 +19,8 @@ extends Node3D
 ## La hoja es la de B2W2 en el orden de Nova: 3 columnas (quieto, paso 1, paso 2) y 8 filas (andar
 ## arriba, abajo, izquierda, derecha; luego correr en el mismo orden).
 ## Andar: 16 fotogramas por casilla a 60 por segundo (8 a 30, como B2W2); correr (B): la mitad.
+## Lleva su sombra (Sombra3DBW2, fldeff_shadow.c). Lo que hace el juego encima del mapa (hablar,
+## Surf, el menú) está en Campo3DBW2, que lo para con `bloqueado`.
 
 const PIXEL_BW2 := 0.875
 const MARCO := 32
@@ -40,6 +42,13 @@ var escala_pantalla := 1
 ## Lado del cuadro del sprite en unidades (32 × 0,875, encogido por el adelanto).
 var lado := MARCO * PIXEL_BW2
 var _material: ShaderMaterial
+## Parado por el juego (mensaje, menú, Surf): no lee la cruceta (acaba el paso que lleve).
+var bloqueado := false
+## Surfeando (Surf3DBW2): Mapa3DBW2.puede_pasar le deja ir solo por el agua.
+var surfeando := false
+## Altura del sprite sobre los pies, en unidades (saltos y el vaivén de Surf); la sombra no sube.
+var elevacion := 0.0
+var sombra: Sombra3DBW2
 
 var _desde := Vector3.ZERO
 var _hasta := Vector3.ZERO
@@ -67,10 +76,22 @@ func _ready() -> void:
 	sprite.top_level = true
 	add_child(sprite)
 	sprite.global_position = global_position
+	sombra = Sombra3DBW2.new()
+	add_child(sombra)
 	_cuadro(0)
 
 
 static var _shader: Shader
+
+
+## Cambia la hoja del sprite (la de andar o la de Surf).
+func cambiar_hoja(t: Texture2D) -> void:
+	hoja = t
+	if _material != null:
+		_material.set_shader_parameter("hoja", hoja)
+		if hoja != null:
+			_material.set_shader_parameter("tam", Vector2(hoja.get_size()))
+	_cuadro(0)
 
 ## Billboard (lo orienta ajustar_a_pantalla) con el texel exacto del cuadro `region` de la hoja.
 static func _shader_sprite() -> Shader:
@@ -111,6 +132,8 @@ func _physics_process(_delta: float) -> void:
 		return
 	if moviendo:
 		_avanzar()
+		return
+	if bloqueado:
 		return
 	var held := RpgInput.read_held()
 	var dir := RpgInput.dpad_to_direction(held)
@@ -161,11 +184,12 @@ func _avanzar() -> void:
 ## Coloca el sprite para la cámara: mirando a ella (billboard), adelantado `ADELANTO` por la línea de
 ## visión, a `escala_pantalla` píxeles de pantalla por píxel de la hoja y con el pie en un borde de
 ## píxel (así cada píxel de la hoja ocupa exactamente escala × escala píxeles). `alto` es el alto real
-## en píxeles de la imagen 3D.
-func ajustar_a_pantalla(cam: Camera3D, alto: float) -> void:
+## en píxeles de la imagen 3D. `escala_fija` > 0 usa esa escala (los NPC, la del jugador). La sombra
+## se queda en el suelo; el sprite sube `elevacion`.
+func ajustar_a_pantalla(cam: Camera3D, alto: float, escala_fija := 0) -> void:
 	if sprite == null or cam == null:
 		return
-	var pie := global_position
+	var pie := global_position + Vector3.UP * elevacion
 	var hacia_cam := cam.global_position - pie
 	var dist := hacia_cam.length()
 	if dist < 1.0:
@@ -179,7 +203,7 @@ func ajustar_a_pantalla(cam: Camera3D, alto: float) -> void:
 	var ppu_pie := alto / (2.0 * prof_pie * tan_mitad)
 	var ppu := alto / (2.0 * prof * tan_mitad)
 	# Con el campo de visión que ajusta Mapa3DBW2 sale entero (salvo redondeo de coma flotante).
-	escala_pantalla = maxi(1, roundi(PIXEL_BW2 * ppu_pie))
+	escala_pantalla = escala_fija if escala_fija > 0 else maxi(1, roundi(PIXEL_BW2 * ppu_pie))
 	lado = MARCO * escala_pantalla / ppu
 	var b := cam.global_basis.orthonormalized()
 	# Alinear el pie (centro del borde de abajo; el ancho, 32 × escala, es par) a un borde de píxel.
@@ -188,6 +212,9 @@ func ajustar_a_pantalla(cam: Camera3D, alto: float) -> void:
 	var px := cam.unproject_position(pos) * factor
 	pos += b.x * ((roundf(px.x) - px.x) / ppu) - b.y * ((roundf(px.y) - px.y) / ppu)
 	sprite.global_transform = Transform3D(b.scaled_local(Vector3(lado, lado, lado)), pos)
+	if sombra != null:
+		sombra.visible = sprite.visible and not surfeando
+		sombra.seguir(cam, alto, global_position, escala_pantalla)
 
 
 func _cuadro(columna: int) -> void:
@@ -200,6 +227,8 @@ func _cuadro(columna: int) -> void:
 		RpgConst.DIR_WEST: fila = 2
 		RpgConst.DIR_EAST: fila = 3
 	var filas := int(hoja.get_height()) / MARCO
+	# Hojas de una columna (la de Surf de B2W2): siempre la misma imagen por dirección.
+	columna = mini(columna, maxi(1, int(hoja.get_width()) / MARCO) - 1)
 	if corriendo and moviendo and filas >= 8:
 		fila += 4
 	_material.set_shader_parameter("region", Vector4(columna * MARCO, fila * MARCO, MARCO, MARCO))

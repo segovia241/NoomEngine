@@ -6,7 +6,10 @@ extends Node3D
 ## la cámara del campo de B2W2 (FieldCameraApply_TransRot, src/ov036/field_camera.c), el jugador, el
 ## color de fondo de la luz del área y los materiales de la DS. Unidades de la DS: una casilla mide 16.
 ##
-## Se abre desde DEBUG > Mapas 3D. Esc vuelve a la escena desde la que se abrió (`volver_a`).
+## Es donde empieza la partida nueva (NewGameIntro.next_scene) y se abre desde DEBUG > Mapas 3D. El
+## juego encima (NPC, hablar, Surf, menú de Start, guardar) lo lleva Campo3DBW2. Esc vuelve a la
+## escena desde la que se abrió (`volver_a`) solo si se abrió desde DEBUG o «Probar aquí» de Nova;
+## en una partida normal no saca del mapa (Start abre el menú).
 ## Guía: docs/MAPA_3D_BW2.md.
 
 const TILE := 16.0
@@ -37,7 +40,7 @@ enum Resolucion {
 ## según PlayerData.appearance (Nate o Rosa).
 @export var hoja_jugador: Texture2D
 
-## Escena a la que vuelve Esc (la pone quien abre el mapa).
+## Escena a la que vuelve Esc (la pone quien abre el mapa, DEBUG; el mapa la recoge al empezar).
 static var volver_a: String = ""
 static var _shaders: Dictionary = {}
 
@@ -54,6 +57,10 @@ var escala := 1
 var _vista: Viewport
 var _escala_antes := -1
 var _msaa_antes := -1
+## El juego encima del mapa (Campo3DBW2): NPC, hablar, Surf, menú.
+var campo: Campo3DBW2
+## A dónde vuelve Esc ("" = en partida normal no se sale; ver `puede_salir`).
+var _volver := ""
 
 
 func _ready() -> void:
@@ -89,6 +96,23 @@ func _ready() -> void:
 	if DisplayServer.get_name() != "headless" and not Engine.is_editor_hint():
 		_aplicar_resolucion()
 	actualizar_camara()
+	_iniciar_campo()
+
+
+## Recoge a dónde vuelve Esc y pone el juego encima del mapa (Campo3DBW2).
+func _iniciar_campo() -> void:
+	_volver = volver_a
+	volver_a = ""
+	if _volver.is_empty() and not inicio_pedido().is_empty():
+		_volver = "res://scenes/maps/map_test.tscn"
+	campo = Campo3DBW2.new()
+	add_child(campo)
+	campo.iniciar(self)
+
+
+## ¿Saca Esc del mapa? Solo si se abrió desde DEBUG o desde «Probar aquí» del editor de Nova.
+func puede_salir() -> bool:
+	return not _volver.is_empty()
 
 
 func _exit_tree() -> void:
@@ -99,7 +123,7 @@ func _exit_tree() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("ui_cancel") and puede_salir() and (campo == null or not campo.ocupado):
 		get_viewport().set_input_as_handled()
 		salir()
 
@@ -119,7 +143,7 @@ static func inicio_pedido() -> Dictionary:
 
 
 func salir() -> void:
-	var destino := volver_a if volver_a != "" else "res://scenes/maps/map_test.tscn"
+	var destino := _volver if _volver != "" else "res://scenes/maps/map_test.tscn"
 	get_tree().change_scene_to_file(destino)
 
 
@@ -205,9 +229,10 @@ func bloquea(c: Vector2i) -> bool:
 
 ## ¿Se puede pasar de la casilla `desde` a la casilla `hacia` (vecinas)? Es el único sitio que
 ## decide el paso del jugador (Jugador3DBW2.intentar_paso): cada sistema añade aquí su regla
-## (colisión del terreno, desniveles, agua y surf, NPC que ocupan casilla…).
+## (colisión del terreno, desniveles, agua y surf, NPC que ocupan casilla…). También lo usan los NPC
+## (Personaje3DBW2): quien se mueve es quien está en `desde`.
 func puede_pasar(desde: Vector2i, hacia: Vector2i) -> bool:
-	return not bloquea(hacia)
+	return not bloquea(hacia) and (campo == null or campo.permite_paso(desde, hacia))
 
 
 # --- Cámara ------------------------------------------------------------------

@@ -6,6 +6,12 @@ la Poké Ball, pregunta si eres chico o chica (`GenderSelect`), tu nombre (`Name
 despide y entra al mapa de inicio. Escribe `PlayerData.current.appearance` (0 chico, 1 chica) y
 `PlayerData.current.player_name`.
 
+El mapa de inicio es `next_scene` de la presentación (en el inspector de `new_game_intro.tscn`; el
+paso `IntroStepFinish` puede llevar el suyo). Por defecto es **Ciudad Hiún en 3D**
+(`res://scenes/maps3d/aspertia_city.tscn`, `docs/MAPA_3D_BW2.md`): el jugador aparece delante de la
+puerta de su casa (casilla 47,762) mirando al sur, con el aspecto (Nate o Rosa) elegido. Para
+empezar en un mapa 2D, pon ahí su escena (p. ej. `res://scenes/maps/map_test.tscn`).
+
 La presentación tiene los mismos efectos, sonidos y ritmo que la de Black 2 / White 2 (cómo es allí:
 [`guia_claude/12_presentacion_profesor.md`](guia_claude/12_presentacion_profesor.md)), pero el
 contenido es de la plantilla y se cambia entero: no hay nada del profesor de B2W2 (ni su arte, ni

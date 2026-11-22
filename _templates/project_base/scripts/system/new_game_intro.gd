@@ -31,8 +31,10 @@ signal event_logged(text: String)
 
 ## La secuencia. Vacía = solo escribe el nombre por defecto y sigue a `next_scene`.
 @export var steps: Array[NewGameIntroStep] = []
-## Escena a la que va al acabar (el mapa de inicio).
-@export_file("*.tscn") var next_scene := "res://scenes/maps/map_test.tscn"
+## Escena a la que va al acabar (el mapa de inicio): Ciudad Hiún en 3D (Mapa3DBW2), delante de la
+## casa del jugador (la casilla de llegada de data/mapas3d/aspertia_city.json). Para empezar en un
+## mapa 2D, p. ej. res://scenes/maps/map_test.tscn.
+@export_file("*.tscn") var next_scene := "res://scenes/maps3d/aspertia_city.tscn"
 @export var default_name := "Jugador"
 ## Si es false no cambia de escena al acabar (pruebas).
 @export var change_scene := true
@@ -129,9 +131,9 @@ func _ready() -> void:
 
 
 func _build_ui() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
-	if not (get_parent() is Control):
-		size = get_viewport_rect().size
+	# A toda la pantalla (bajo la ventana, las anclas son las del viewport). Sin poner `size` a mano:
+	# con anclas distintas, Godot avisa y lo pisa después de _ready.
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	clip_contents = true
 	var bg := ColorRect.new()
 	bg.name = "BackgroundColor"

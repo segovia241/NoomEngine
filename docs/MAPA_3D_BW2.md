@@ -7,10 +7,18 @@ edificios y objetos (props), el terreno (alturas y colisiones) y la cámara del 
 ![Ciudad Hiún](screenshots/mapa3d_ciudad_hiun.png)
 
 ## Probarlo
-- En el juego: **F6 (DEBUG) > Mapas 3D > Ciudad Hiún**. Cruceta para andar, B para correr y Esc para
-  volver a la escena de antes.
+- **Partida nueva:** tras la presentación (elegir chico o chica y nombre) la partida empieza en
+  Ciudad Hiún 3D, delante de la puerta de la casa del jugador (casilla 47,762 mirando al sur: la de
+  Vuelo de la zona, justo debajo del warp de `ZONE_ASPERTIA_CITY_2`, la casa). El mapa de inicio es
+  `next_scene` de `NewGameIntro` (`scenes/system/new_game_intro.tscn`, o el `next_scene` del paso
+  `IntroStepFinish`); para empezar en un mapa 2D se cambia ahí.
+- En el juego: **F6 (DEBUG) > Mapas 3D > Ciudad Hiún**. Cruceta para andar, B para correr, A para
+  hablar / Surf, Start para el menú. Esc vuelve a la escena de antes **solo si se abrió desde DEBUG**
+  (o desde «Probar aquí» del editor de Nova); en una partida normal no saca del mapa.
 - Desde Nova: pestaña Jugar (o Escenas > el menú DEBUG suelto) y lo mismo.
-- Prueba: `tests/test_mapa3d_bw2.gd` (`godot --headless --path . res://tests/test_mapa3d_bw2.tscn`).
+- Prueba: `tests/test_mapa3d_bw2.gd` (`godot --headless --path . res://tests/test_mapa3d_bw2.tscn`):
+  además del mapa, los NPC, las sombras, hablar, el agua y Surf, el menú, guardar / continuar y que la
+  presentación acaba en el mapa 3D.
 
 ## Qué hay en la plantilla
 | Archivo | Qué es |
@@ -23,6 +31,12 @@ edificios y objetos (props), el terreno (alturas y colisiones) y la cámara del 
 | `scenes/maps3d/<zona>.tscn` | El mapa: los trozos (`Trozos`) y los props colocados (`Props`); se puede abrir y editar en Godot |
 | `scripts/maps3d/mapa3d_bw2.gd` | `Mapa3DBW2`: terreno, cámara, jugador, aspecto de la DS |
 | `scripts/maps3d/jugador3d_bw2.gd` | `Jugador3DBW2`: el jugador (billboard) andando por casillas |
+| `scripts/maps3d/campo3d_bw2.gd` | `Campo3DBW2`: el juego encima del mapa (NPC, hablar, Surf, menú de Start, guardar / continuar) |
+| `scripts/maps3d/personaje3d_bw2.gd` | `Personaje3DBW2`: un NPC (quieto, mirar alrededor, deambular) |
+| `scripts/maps3d/billboard3d_bw2.gd` | `Billboard3DBW2`: un cuadro de píxeles que mira a la cámara (sombra, Pokémon de Surf) |
+| `scripts/maps3d/sombra3d_bw2.gd` | `Sombra3DBW2`: la sombra de los actores |
+| `scripts/maps3d/surf3d_bw2.gd` | `Surf3DBW2`: agua, orillas y Surf |
+| `graphics/bw2_campo/effects/kage.png` | La textura de la sombra de B2W2 |
 
 Todo lo genera `tools/rpg/build_bw2_mapa3d.py` desde `../pokebw2/res/field` (no se edita a mano;
 si hace falta cambiar algo, se cambia el script y se vuelve a generar):
@@ -118,6 +132,78 @@ campo vertical, así que se ve lo mismo de arriba abajo y algo más a los lados.
 - **DS**: a 320×180 ampliado ×2: el pixelado de las 192 líneas de la DS.
 - Fondo: el color `clear` del tramo de día de las luces del área (`res/lighting/field/<lights>.json`).
 
+## El juego sobre el mapa (Campo3DBW2)
+
+![NPC y sombras](screenshots/mapa3d_npc_sombras.png)
+
+`Mapa3DBW2` crea al final de su `_ready` un `Campo3DBW2` (hijo `Campo`). Reutiliza las piezas del
+overworld 2D que no dependen de `RpgMap`: la caja de mensajes (`RpgMessageBox`), la de Sí / No de los
+scripts (`PksChoiceBox`), el menú de Start (`RpgStartMenu`) y las pantallas (mochila, Pokédex, PC,
+guardar, opciones, DEBUG). Mientras hay un mensaje, el menú o una pantalla, el jugador
+(`Jugador3DBW2.bloqueado`) y los NPC se paran.
+
+- **Paso:** `Mapa3DBW2.puede_pasar(desde, hacia)` sigue siendo el único sitio que decide; ahora es
+  `not bloquea(hacia) and campo.permite_paso(desde, hacia)`. Quien se mueve es quien está en
+  `desde`: el jugador entra al agua solo surfeando y a tierra solo a pie; los NPC nunca al agua;
+  nadie a una casilla ocupada (la del jugador, la de un NPC o la que este deja mientras anda).
+- **Menú de Start:** POKéDEX, MOCHILA, PC, GUARDAR, OPCIONES, DEBUG y SALIR.
+- **Guardar / Continuar:** GUARDAR apunta en la partida este mapa, la casilla, la dirección y si se
+  surfea (`PlayerData.location_*` y el flag `mapa3d_surfeando`; `GameState.save_game` solo lo hace
+  con un `RpgMap`). Continuar (`GameState.resume_location`) vuelve al mapa 3D y el campo pone al
+  jugador donde guardó (y surfeando si lo estaba). Guardar desde DEBUG > Partida no apunta el sitio
+  en el mapa 3D.
+
+### Personajes (NPC)
+Van en la escena bajo el nodo **`Personajes`** (no en `Props`, que es lo que edita el editor 3D de
+Nova), cada uno un `Node3D` con el script `Personaje3DBW2`:
+
+| Propiedad | Qué es |
+|---|---|
+| `graficos` | Un `RpgObjectGraphics` de `data/characters/bw2/` (hoja 3×4 de B2W2 en el orden de Nova) |
+| `en_casilla`, `mirando` | Casilla del mundo donde empieza y hacia dónde mira |
+| `comportamiento` | QUIETO (`MOVE_CODE_NONE`), MIRAR (se gira al azar), DEAMBULAR (`MOVE_CODE_WALK_RANDOM`: pasos al azar sin salir de `radio` casillas) |
+| `mensaje` | Lo que dice (`{nombre}` = el del jugador; un párrafo en blanco separa páginas) |
+| `semilla` | Semilla de sus decisiones al azar (0 = distinta cada vez) |
+
+Es un `Jugador3DBW2` con otro `_physics_process`: el mismo billboard (texel exacto, escala entera,
+pie en la rejilla, adelanto hacia la cámara), la misma sombra y los mismos pasos (16 fotogramas por
+casilla). Todos van a la escala del jugador (`ajustar_a_pantalla(cam, alto, escala_fija)`), así que
+todos los personajes tienen el mismo tamaño de píxel. Esperas entre movimientos: 32, 64, 96 o 128
+fotogramas. Hablar: A mirando a un NPC → si estaba andando acaba el paso, se gira hacia el jugador
+y dice su mensaje. Ciudad Hiún trae cuatro de prueba: el Vecino (quieto, 43,763), el Joven (quieto,
+39,764), la Chica (deambula, 45,752) y el Montañero (mira alrededor junto al estanque, 50,765).
+
+### Sombras
+Como `fldeff_shadow.c`: B2W2 pone a cada actor un billboard con la textura `kage` (recurso 47 del
+archivo de efectos del campo, `res/field/effects/field_effect/047/kage.png`: 16×16, una elipse de
+14×9 gris (66, 66, 66)) a opacidad 19/31, en la posición del actor + 1 en Y, y lo esconde mientras
+el actor no puede tenerla. Aquí es `Sombra3DBW2` (hijo `Sombra` del actor), colocada con la misma
+técnica que el sprite (`Billboard3DBW2`) a la escala del actor y adelantada 24 unidades hacia la
+cámara (el sprite va a 28, así que lo tapa donde se cruzan y asoma por debajo de los pies). Sigue la
+altura del terreno (la del pie) y no sube con los saltos; surfeando se esconde.
+
+### Agua y Surf
+
+![Surf en el estanque](screenshots/mapa3d_surf.png)
+
+En B2W2 el agua lleva `TILE_FLAG_WATER` (0x2 en los 16 bits de arriba del tipo de casilla). En el
+estanque de Ciudad Hiún hay dos tipos: el agua (`0x56003d`: flags agua + encuentros + reflejo, clase
+0x3d, la de estanques; **no** bloquea) y la orilla (`0xc30041`: con colisión, clase
+`TILE_CLASS_SURF_EDGE`), una franja de una casilla entre la tierra y el agua. `Surf3DBW2`:
+
+- `es_agua` = flag de agua y no bloquea; `es_orilla` = clase 0x41 / 0x44; a pie no se entra al agua.
+- **Empezar** (`CheckSurfHeightAllow` + `CheckSurfBeginTiles`): A mirando al agua o a una orilla,
+  sin surfear, desde una casilla que no bloquea y con el agua a la misma altura o menos de 20 por
+  debajo. Si el equipo tiene un Pokémon que sabe Surf (o el flag de DEBUG **«surf_sin_pokemon»**):
+  «El agua es de un azul intenso. ¿Quieres usar Surf?» (Sí / No); si no, solo la primera frase.
+  Con Sí: «¡X ha usado Surf!», el Pokémon aparece en el agua, 15 fotogramas y el jugador salta
+  (`FieldSurfTCB_Callback`): una casilla, o dos por encima de la orilla.
+- **Surfeando** solo se anda por el agua, con la hoja `graphics/characters/bw2/<nate|rosa>/surf.png`
+  sobre el Pokémon (`graphics/field_effects/surf_blob.png`, el del Surf 2D de Nova), que se mece
+  como allí (`UpdateBobbingEffect`: un píxel cada 4 fotogramas, cambia de sentido cada 16).
+- **Bajar** (`EventSurfExit`): al empujar hacia tierra (ni colisión ni agua; por encima de la
+  orilla si la hay) se baja de un salto.
+
 ## Piezas planas
 Árboles, estatuas, banderas y otros adornos son en B2W2 tarjetas planas fijas dentro del modelo
 (planos verticales cruzados y capas horizontales); ningún modelo de mapa o prop tiene nodos que
@@ -126,8 +212,11 @@ los enseña de canto, y a 16:9 se ve más de los lados que en la 4:3 de la DS.
 
 ## Lo que falta
 - Música de la zona (`SEQ_BGM_SW_C_12`): la plantilla no trae la música de las ciudades.
-- NPC, warps, carteles y scripts sobre el mapa 3D (los de los mapas 2D de Nova aún no se usan aquí).
+- Warps, carteles y scripts sobre el mapa 3D (los de los mapas 2D de Nova aún no se usan aquí); los
+  NPC de prueba solo dicen un mensaje (sin scripts `.pks`).
+- Encuentros salvajes en la hierba alta del 3D, música de la zona, animación del agua.
+- El Pokémon de Surf es el de Nova (2D); en B2W2 es un modelo propio (`FldeffSurfPokemon`).
 - Animaciones de texturas (agua, flores: `maps/pattern_animations`, `srt_animation` del área).
-- Luces de los actores por hora del día y bordes (`edge_colors`): el jugador va sin sombrear.
+- Luces de los actores por hora del día y bordes (`edge_colors`): los actores van sin sombrear.
 - Capa 2 del terreno (`terrain_1.csv`, los 60 trozos `GC` con puentes) y saltos de salientes.
 - Límites de la cámara (`cam_bound` de la zona; Ciudad Hiún no tiene).
