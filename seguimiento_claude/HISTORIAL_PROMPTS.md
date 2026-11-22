@@ -1,0 +1,554 @@
+# Historial de prompts
+
+Cada prompt que el usuario escribe a Claude Code en NoomEngine, con su fecha y hora (Lima, UTC−5)
+y su estado. No se guardan respuestas. Estados: `pendiente`, `resuelto`, `fallido`.
+
+Cómo se usa: `seguimiento_claude/README.md`. Las entradas hasta el 2026-11-21 21:50 se
+reconstruyeron de los registros de sesiones anteriores; su estado es el que se dedujo de lo que vino después.
+
+Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citado debajo.
+
+## 1 · 2026-11-13 02:12 · resuelto
+
+> revisa como se realizaron las cosas, revisa el proyecto,  termina layout map y maps
+
+## 2 · 2026-11-13 02:18 · fallido
+
+> la herramienta de layout map debe permitir seleccionar un tileset : un atlas png, luego generarse como tileset en godot y poder usarse para pintar el mapa
+
+## 3 · 2026-11-13 02:30 · resuelto
+
+> revisalo, está bien en el momento de crear, pero cuando cierro y vuelvo a cargar no se visualizan mis cambios hehcos en el mapa, no se generaron los tilemaplayers en la escena layout
+
+## 4 · 2026-11-13 02:36 · resuelto
+
+> correcto, ya funciona, ahora te dejo encargado pulas el "modulo" de layout map, con todo lo que pueda hacer falta, para agilizar el proceso de creacion de mapas, y re organices la posicion de botones, un solo boton para guardar todos los cambios realizados en el layout en una posicion mejor, añade herramientas que pienses puedan hacer falta, poder visualizar una preview de donde se va a colocar lo que estamos queriendo pintar
+
+## 5 · 2026-11-13 02:55 · resuelto
+
+> corrige lo siguiente: al presionar un layer de la lista no se setea para utilizar, entiendo que es por la propagacion del label que no deja interactuar, las acciones de añair layer la colocaremos como un "+" arriba al a derecha de la card de layers en lugar de texto abajo, el delete será un icono de accio a la izquierda del nombre, el rename tampoco quiero que sea un boton donde está aora mismo, vamos a quitar el card de tileset, moveremos su acciones hacia el card inferior donde está la preview del tileset, al cambiar de layer activo actualizaremos el tileset que lleve, y tendremos un select combobox para tilesets disponibles y si lo cambiamos entonces actualizará el tileset del tilemaplayer
+
+## 6 · 2026-11-13 03:10 · resuelto
+
+> necesito añadas un boton de run en el mejor sitio posible para poder correr el proyecto que se esté editando
+
+## 7 · 2026-11-13 03:32 · resuelto
+
+> hay un problema potencial, estuve editando un proyecto desde Nova, pero cuando intenté abrir el proyecto desde godot se queda congelaod en 40% y ya no abre
+
+## 8 · 2026-11-13 03:40 · resuelto
+
+> modifica para evitar este tipo de problemas a futuro, no sobreescribir archivos existentes, para eso debe entrar al mismo godot, nova no puede sobreescribir en esos casos, una vez hecho eso ya puedes hacer el comit en una nueva rama la cual colocarás como claude asistencia
+
+## 9 · 2026-11-13 03:45 · resuelto
+
+> vas a crear una nueva rama para hacer unas pruebas mas fuertes, con eso terminamos
+
+## 10 · 2026-11-13 03:49 · resuelto
+
+> en que carpeta nos encontramos?
+
+## 11 · 2026-11-13 03:49 · resuelto
+
+> puedes retroceder una?
+
+## 12 · 2026-11-13 03:49 · resuelto
+
+> 2
+
+## 13 · 2026-11-13 03:50 · resuelto
+
+> perfecto, crea una nueva ram que será implementación de sistema de batalla, y vas a portear el codigo de shodown a godot para poder replicar los combates, su logica completa pero en godot nativo, usando callbacks en casos necesarios, etc
+
+## 14 · 2026-11-13 03:57 · resuelto
+
+> listo, ya está instalado node y npm, usarás gen 9 , necesito dejes estructurado el sistema de batalla de tal manera que al crear nuevos proyectos este sistema se envie a esos proyectos tambien y se puedan utilizar, vas a crear clases para tipos, naturalezas etc que necesites para el sistema de batalla
+
+## 15 · 2026-11-13 07:04 · resuelto
+
+> crea una escena que permita probar el sistema en nova unicamente
+
+## 16 · 2026-11-13 21:33 · resuelto
+
+> revisa el proyecto de showdown, ahora, necesito una escena para simular combates en el proyecto godot
+
+## 17 · 2026-11-13 21:36 · resuelto
+
+> ahora necesito poder controlarlo yo
+
+## 18 · 2026-11-13 21:45 · resuelto
+
+> revisa y confirmame si se está teniendo en cuenta : mega evolucion, movientos z, gigamax, teracrystalizacion
+
+## 19 · 2026-11-13 21:46 · resuelto
+
+> okey, necesito que completes al 100% los combates individuales y dobles y todas las mecanicas mencionadas, las 5 mecanicas al 100%
+
+## 20 · 2026-11-13 22:00 · resuelto
+
+> estamos trabajando en el proyecto godot, que se encarga de crear y modificar proyectos godot desde su propia interfaz, los proyectos que se creen deben tener las dimensiones: 640 × 360, y con configuracion de texturas para pixel art, y crearse con una escena principal, vas a crear una escena principal por defecto, puedes usar los recursos de la base de sky para poder generar un title screen, de momento eso, luego te daré más indicaciones
+
+## 21 · 2026-11-13 22:07 · resuelto
+
+> perfecto, el title screen debe ser la main escene al generar el proyecto , vamos a pasar todo a una nueva rama git y hacer commit
+
+## 22 · 2026-11-13 22:10 · resuelto
+
+> revisa showdown y luego revisa la integracion de combates individuales y dobles y las 5 mecanicas, que estén bien implementadas y si hay que corregir hazlo, posterior a ello realiza la el commit
+
+## 23 · 2026-11-13 22:26 · resuelto
+
+> ahora vamos a hacer un cambio grande, pasar a resources : movimientos, tipos, habilidades, species, pokemon, y revisar que más podemos pasarlo a resources para que sea más nativo a godot, pero asegurarte de que todo este funcionamiento sea llevado a los proyectos generados, que en los proyectos generados se puedan crear más resources u editarlos con normalidad, se sobre entiende de que los .gd de los resources del proyecto principal y los generados siempre serán iguales, dejo a tu criterio el comó vas a manejar los efectos : como efectos secundarios tras un movimiento u efectos de habilidades, etc, para que funcionen bien en los resources u necesites otra manera de poder sobre llevarlo, que pueda ser fácil y cómodo crear nuevos efectos para habilidades u movimientos
+
+## 24 · 2026-11-13 22:58 · resuelto
+
+> continua con el port, debe estar completo al 100%
+
+## 25 · 2026-11-15 08:49 · resuelto
+
+> revisa en que porcentaje se implementó : combates individuales, combates dobles, mecanicas
+
+## 26 · 2026-11-15 08:52 · resuelto
+
+> has una escena aparte para pruebas de combates individuales y dobles, que se pueda crear equipo o random tanto para usuario como para el equipo de IA
+
+## 27 · 2026-11-15 09:03 · resuelto
+
+> no puedo abrir el proyecto nova con godot, corrige
+
+## 28 · 2026-11-15 09:15 · resuelto
+
+> generame un archivo de documentacion .md que explique como está implementado el battle simulator en godot,para poder entenderlo completamente, ubicacion de archivos y como estan compuestos de manera gneerica y si se quisiera añadir un nuevo movimiento, tambien explicar como estan implementadas las mecanicas
+
+## 29 · 2026-11-15 09:26 · resuelto
+
+> revisa, todas las especies que tiene showdown , movimientos, habilidades, mecanicas , revisa si está todo implementado, revisar que todas las especies y formas estén implementadas aunque no pertenezcan a gen 9
+
+## 30 · 2026-11-15 12:34 · resuelto
+
+> Confirmame el funcionamiento, actualmente podemos borrar nodejs y los archivos js? o los necesitamos?
+
+## 31 · 2026-11-15 12:54 · resuelto
+
+> examina los tiempos de carga: cuando se crea un proyecto nuevo con nova, el tiempo que demora en abrir un proyecto, el tiempo que demorar abrir el tab de battle lab
+
+## 32 · 2026-11-15 13:20 · resuelto
+
+> pudes verificar por qué razón estamos usando archivos .zip?
+
+## 33 · 2026-11-15 13:23 · resuelto
+
+> puedes bucasr alternativas para reemplazar los zip? por algo mejor que cumpla el mismo objetivo
+
+## 34 · 2026-11-15 13:27 · resuelto
+
+> realiza los cambios, en una nueva rama git, y verifica si ahora los tiempos mejoran tras el cambio, recuerda: al crear nuevos proyectos con Nova deben mantener las clases identicas para que se puedan editar con Nova
+
+## 35 · 2026-11-15 14:34 · resuelto
+
+> vas a revisar PokeDestiny, en especifico la escena map_test y lo que trae : los objectevent, player, npc, en especifico las colisiones, lo que harás será extraer esas mecanicas e implementarlas en Nova , que se envién como templates también una escena base que muestre todo el sistema de rpg base, Nova se encarga de generar un rpg base, vas a extraer los recursos gráficos usados en PokeDestiny, y al momento de re implementar la escena MapTest en Nova vas a refactorizar el codigo de la mecanica de colision y movimiento de personajes y npcs basandote en el movimiento y colisiones exactos que tiene pokeemerald
+
+## 36 · 2026-11-15 15:39 · resuelto
+
+> casi perfecto, modificaremos: actualmente el orden de un sprite sheet normla de brendan se basa en : un spritesheet : 288x32 px,pero los psrite sheets que usaremos serán : 96x128, en lugar del sprite brendan/normal, usaremos el de pokedestiny/test_player_ow: 
+>
+> <pasted_content id="cf3c">
+> Estos serían los nombres recomendados para cada frame, siguiendo el orden de izquierda a derecha y de arriba hacia abajo:
+> Frame    Nombre
+> 0    walk_up_0
+> 1    walk_up_1
+> 2    walk_up_2
+> 3    walk_down_0
+> 4    walk_down_1
+> 5    walk_down_2
+> 6    walk_left_0
+> 7    walk_left_1
+> 8    walk_left_2
+> 9    walk_right_0
+> 10    walk_right_1
+> 11    walk_right_2
+> </pasted_content id="cf3c">
+
+## 37 · 2026-11-15 16:03 · resuelto
+
+> en una nueva rama git, añade un menu con el boton start para ingresar a una simulacion de batalla
+
+## 38 · 2026-11-15 16:56 · resuelto
+
+> revisa, aparece "api error: connectio lost mid-response" verifica se haya realizado bien la peticion
+
+## 39 · 2026-11-15 17:24 · resuelto
+
+> está perfecto, el problema ahora es lo mucho que demora en cargar : del menu al combate, luego cargar el combate, demora mucho, luego el combate ya va fluido, entiendo que es porque carga todo, debemos de cargar unicamente lo que se va a utilizar
+
+## 40 · 2026-11-15 19:21 · resuelto
+
+> está perfecto por el momento, vamos a crear una nueva rama git, esta nueva rama colocaremos el escenario de batalla, el objetivo de esta nueva escena es que sea el template para todos los combates, tanto combates individuales, como combates dobles, deberá trabajarse como clase para poder controlar la musica de batalla, el background de escenario(recomiendo hacer una clase que contenga : background image de escenario y otra propiedad que sea los sprites de los pisos donde estarán puestas las especies), que se pueda correr esa escena sin ningun combate para poder visualizar como va quedando y así poder modificarlo más si es necesario, que esto tambien se exporte a los proyectos generados, en los proyectos generados tambien poder modificar los escenarios de combates y poder crear nuevos y poder utilizarlos sin problemas considerar eso como importante, , investiga el funcionamiento , tanto el background como los 2 sprites de pisos (suelo del player y suelo del enemigo) , en total 3 sprites ahi, cada uno poder setearlo y eso es una clase y esa clase sea una propiedad del escenario , ahora importante, el movimiento de camara en los comabtes(por defeecto estará activo , debe haber manera de desactivar el movimiento de camara por si no termina de agradar): 
+>
+> <pasted_content id="cf3c">
+> En Pokémon Black 2 y White 2, el movimiento de cámara durante las batallas funciona mediante un sistema dinámico que combina desplazamientos horizontales y verticales, acercamientos, alejamientos y cambios de encuadre según lo que esté ocurriendo en el combate. La cámara no permanece completamente fija durante todas las acciones, sino que modifica su posición y escala para destacar a los Pokémon y sus movimientos. Sin embargo, tampoco se comporta como una cámara libre que sigue constantemente a un personaje, sino como un sistema de encuadres y transiciones controlados por las distintas fases de la batalla.
+>
+> Al comenzar un encuentro con un Pokémon salvaje en la hierba, primero se ejecuta la transición desde el escenario de exploración hacia la pantalla de combate. Después aparece el Pokémon enemigo y se realiza la presentación del Pokémon del jugador. Durante esta secuencia, la composición de la pantalla cambia hasta establecer la perspectiva característica de los combates de quinta generación, donde el Pokémon del jugador se encuentra en primer plano, generalmente en la parte inferior izquierda, y el Pokémon enemigo aparece más alejado, hacia la parte superior derecha. Esta diferencia de tamaño y posición genera una sensación de profundidad. Una vez terminada la presentación, la cámara adopta el encuadre de combate y comienza la fase de espera, en la que el jugador puede seleccionar sus acciones.
+>
+> Cuando el encuentro es contra un entrenador, el funcionamiento general de la cámara durante el combate es esencialmente el mismo, pero cambia la secuencia de presentación. En lugar de mostrar directamente a un Pokémon salvaje, primero aparece el entrenador rival y se reproduce su animación de introducción. En Black 2 y White 2 todos los entrenadores cuentan con sprites animados de presentación, incluidos los entrenadores normales. Después, el entrenador envía su Pokémon al campo, el jugador envía el suyo y se establece el encuadre habitual. En combates importantes, como los enfrentamientos contra líderes de gimnasio, miembros del Alto Mando o la Campeona, pueden existir presentaciones visuales y efectos particulares, pero esto no implica que se utilice un sistema de seguimiento de cámara completamente diferente durante el resto del combate.
+>
+> Una vez que ambos Pokémon están en pantalla y aparece el menú para elegir una acción, el combate entra en su estado de espera. En esta fase los sprites de los Pokémon continúan reproduciendo sus animaciones de manera constante, incluso cuando el jugador no pulsa ningún botón. Esto produce la sensación de que toda la escena está viva. Es importante distinguir estas animaciones del movimiento de cámara, porque el balanceo, los cambios de postura y los pequeños desplazamientos que se ven en los Pokémon no necesariamente indican que la cámara se esté moviendo. Durante la selección de acciones, el encuadre general se conserva y no se ejecutan las transiciones cinematográficas propias de los ataques. No obstante, no se ha podido confirmar mediante una medición fotograma a fotograma si existe un desplazamiento ambiental muy lento de la cámara durante toda esta fase.
+>
+> Cuando el jugador selecciona un ataque y comienza su ejecución, la cámara puede abandonar temporalmente el encuadre habitual. Dependiendo del movimiento utilizado, puede acercarse a uno de los Pokémon, alejarse para mostrar una porción mayor del campo de batalla o desplazar el foco hacia la zona donde se desarrolla la acción. Por ejemplo, ciertos movimientos provocan que la cámara se aleje y permita observar el cuerpo completo del Pokémon atacante, mientras que otros hacen que la atención se concentre en el Pokémon que recibe el ataque. Estos cambios se coordinan con las animaciones de los sprites y los efectos visuales de los movimientos, de modo que el desplazamiento de cámara forma parte de la presentación del ataque y no constituye una animación independiente que se repita siempre de la misma manera.
+>
+> Durante estas acciones, la cámara puede realizar una transición hacia un encuadre determinado, mantenerlo durante una parte de la animación y posteriormente desplazarse hacia otro. Cuando termina el efecto del movimiento, el sistema recupera la composición necesaria para continuar la batalla. Si todavía quedan acciones por ejecutar en el turno, pueden producirse nuevas transiciones de cámara asociadas a los siguientes movimientos. Cuando todas las acciones concluyen, vuelve a mostrarse el estado normal de combate, preparado para que el jugador elija su siguiente acción. Esto significa que los momentos de movimiento y detención de la cámara están relacionados principalmente con los eventos de batalla y las animaciones que se están reproduciendo.
+>
+> Si uno de los Pokémon recibe suficiente daño como para debilitarse, se reproduce su animación de derrota y desaparece del campo. Si el entrenador rival dispone de más Pokémon, se inicia la secuencia de sustitución correspondiente, con la aparición del nuevo Pokémon y su animación de entrada. Cuando el jugador cambia voluntariamente de Pokémon, también se ejecutan las animaciones de retirada y envío. Estas secuencias mantienen la lógica general de presentación del campo de batalla, aunque los cambios concretos de encuadre dependen de la animación reproducida. En los combates dobles y triples, el comportamiento de la cámara presenta una diferencia adicional: puede alejarse o desplazar el encuadre para mostrar a varios Pokémon y permitir que los efectos de determinados ataques se vean correctamente.
+>
+> En los encuentros con Pokémon legendarios, la diferencia más importante suele encontrarse en la presentación del encuentro y en los eventos especiales que lo rodean. Algunos legendarios, como Kyurem y sus formas especiales, participan en secuencias de la historia que incluyen efectos y animaciones particulares antes de comenzar el combate. Estas secuencias pueden crear una presentación más espectacular que la de un encuentro común en la hierba. Sin embargo, una vez establecido el combate, los Pokémon legendarios utilizan el sistema general de cámara dinámica de batalla de la quinta generación. No hay evidencia suficiente para afirmar que todos los encuentros legendarios utilicen un patrón propio de zoom, desplazamiento o movimiento continuo distinto del empleado contra Pokémon salvajes normales. Las diferencias visuales dependen del encuentro específico y de las animaciones de los movimientos utilizados.
+>
+> En cuanto a la forma en la que se realizan los desplazamientos, el sistema puede describirse visualmente como una combinación de movimientos de encuadre y cambios de escala. Un acercamiento permite destacar al Pokémon que está realizando o recibiendo una acción, mientras que un alejamiento permite mostrar una zona mayor del escenario. Los desplazamientos laterales o verticales modifican el centro de atención sin necesidad de cambiar completamente la composición del combate. Estas transiciones se integran con los efectos visuales para que la escena no parezca una sucesión de imágenes estáticas. Sin embargo, no se dispone de mediciones verificadas que permitan determinar la curva matemática exacta de interpolación, la velocidad, la aceleración o el número de fotogramas empleados por cada movimiento de cámara. Por ello, no sería preciso afirmar que todas las transiciones utilizan una interpolación lineal, una aceleración progresiva o un frenado suave específico.
+>
+> Al finalizar una batalla contra un Pokémon salvaje, ya sea porque el jugador lo derrota, lo captura o consigue escapar, se ejecutan las animaciones y mensajes correspondientes antes de abandonar la pantalla de combate. En el caso de una batalla contra un entrenador, después de derrotar a su último Pokémon aparece la secuencia de victoria y la reacción del entrenador rival. La cámara deja de utilizar el sistema de encuadres de ataque porque ya no quedan acciones de combate por representar, y finalmente se produce la transición de regreso al escenario de exploración o a la siguiente escena de la historia. En determinados encuentros legendarios, el final puede conducir a una escena especial en lugar de regresar inmediatamente al control normal del jugador.
+>
+> En conclusión, el movimiento de cámara de Pokémon Black 2 y White 2 durante las batallas se basa principalmente en un encuadre de referencia que puede modificarse temporalmente mediante zooms y desplazamientos asociados a eventos. El inicio del combate introduce a los participantes y establece la composición inicial; la fase de selección conserva el encuadre general mientras los Pokémon continúan animándose; los ataques activan movimientos de cámara específicos; y, al terminar las acciones, el sistema recupera la perspectiva necesaria para continuar. Los encuentros salvajes, los combates contra entrenadores y los enfrentamientos legendarios comparten esta estructura general, aunque presentan diferencias en sus introducciones, efectos especiales y secuencias finales. La característica fundamental del sistema es que la cámara se adapta a la acción para generar profundidad y dinamismo, sin abandonar la estructura visual de los combates por turnos.
+> </pasted_content id="cf3c">
+
+## 41 · 2026-11-15 19:27 · resuelto
+
+> examina, cual fue la ultima peticion/ tarea
+
+## 42 · 2026-11-15 19:28 · resuelto
+
+> sí, continúa con eso
+
+## 43 · 2026-11-15 19:43 · resuelto
+
+> enlistame en mensaje breve todo lo que tenemos hasta ahora en nova
+
+## 44 · 2026-11-15 20:20 · resuelto
+
+> en el menu ahora mismo está la simulación de batalla, necesito que hagas la interfaz de mochila: de momento verifica la existencia de los resources de objetos, si no hay crealos, de momento no establezcas los sprites pngs en los objetos, eso se hará luego, de momento haz la mochila, : el como debe funcionar la mochila usa de guia pokemerald y la base de sky, investiga el funcionamiento de las mochilas en las ultimas generacion (vamos a tener TM y HM) en especifico un bolsillo para ello, revisa la  imagen trataremos de hacerlo así, pero que se pueda reemplazar los recursos en una escena template de godot, la escena debe tener por ejemplo para poder modificar con un export el background de la mochila, etc para hacerla customizable, callbacks, etc [Image #1], dejala completa : poder equipar objetos, usar objetos, para ello revisa la funcionalidades utiliza web si lo necesitas y la base de sky y pokemerald, revisa todas las acciones disponibles en mochila para implementar, tener en cuenta que tiene más de un estado la mochila : uso en OW y uso en combate, por ejemplo cuerda huida no puede ser usada en combate, o el repelente, que quede bien completa, utiliza los nodos controles de godot, recuerda las dimensiones de proyecto con las que trabajamos : en nova se manejan unas dimensiones pero para las exportaciones de proyectos otras, para funcionar : debes agregar al menú una opcion más de debugger : para agregar items al inventario del player, y agregar pokemon al equipo del player, por lo que debemos ir teniendo una clase que almacene estos datos de juego, toma tu tiempo, toma las decisiones, me encontraré fuera
+
+## 45 · 2026-11-15 22:20 · resuelto
+
+> si quisiera probar la escena desde nova, como lo hago?
+
+## 46 · 2026-11-15 22:31 · resuelto
+
+> aplica las siguientes modificaciones: la mochila debe tener 2 estados, la selección de bolsillo: teclas de arriba y abajo, al presionar el boton de aceptar debe pasar al siguiente estado que es la seleccion de objetos, que ahi nos podemos mover con las 4 flechas en ese bolsillo, retrocedemos para volver al anterior estado, modificaremos en nova : quitar los tabs relacionados a las batallas de la tool : pero no quitar su funcionalidad, solamente no mostrarlas, al darle play a un proyecto no se está ejecutando la escena main de ese proyecto(que deberia ser el title screen que se genera), en nova un tab que podamos correr la escena template
+
+## 47 · 2026-11-15 23:02 · resuelto
+
+> actualmente la escena de batalla son nodos con scripts que crean todo el momento y se visualiza porque son @tool ,pero necesito poder mover de posición ciertos elementos de manera manual con el editor de nodos de godot, así como está la mochila
+
+## 48 · 2026-11-15 23:42 · resuelto
+
+> haz el commit en claude-bag, luego revisa el sistema de batalla de la base de sky y tambien el sistema de batalla de pokemerald, para poder pulir el sistema de batallas actual, ya que al atacar termina debilitandose y no se aplica la secuencia correcta de : ataque, movimiento de camara, aplicar efecto de hit, disminuir barra de vida, aplicar animacion de debilitado, he colocado el repositorio pokebw2, nose que tan confiable sea como lo es pokemerald pero puedes revisarlo, enfocandonos ahora mismo en conectar bien las cosas en la pantalla de batalla, puedes sacar las pistas de audio para los efectos genericos
+
+## 49 · 2026-11-16 00:20 · resuelto
+
+> realiza el commit, busca en el essentials animaciones de subida y bajada de estadisticas, tambien la los efectos de estado como paralizado, envenenado, etc, animaciones genericas y portealas a nuestro sistema de combate, tras eso vas a ver la implementación de movimiento de camará en el pokémon bw2 estudialo y actualiza el actual, posterior a ello revisa las mecanicas y en que momento están disponibles : mega evolucion, movimientos z, mega rayquaza, formas primigenias, gigamax, dynamax, etc, y vas a aplicar un boton de accion con callbacks necesarios en la escena de batalla, revisas si el essentials tiene sprites de las mecanicas que puedas usar
+
+## 50 · 2026-11-16 01:25 · resuelto
+
+> corrige: cuando se debilita una especie, luego tengo que sacar otra, vuelve a aparecer la especie del que fue derrotado preivamente, antes de hacer ese cambio vas a hacer lo siguiente has un commit , luego corriges, tras eso vas a buscar los recursos graficos del hud de vida del player y de enemigo, vas a hacer una escena hud y la colocaras en la escena de batalla y conectarás, para el hud usarás los gráficos que encuentres en la carpeta de pokebw2
+
+## 51 · 2026-11-16 01:45 · resuelto
+
+> [Image #2] esta es la interfaz base objetiva
+
+## 52 · 2026-11-16 02:13 · resuelto
+
+> haz el commit, vamos a tener una flag para la experiencia obtenedia al derrotar a una especie y tambien tener en cuenta quienes combatieron para la repartición de experiencia, si tienes acceso a web revisa como funciona la repartición de experiencia en las ultimas generaciones, la flag mencionada es para activar o desactivar la obtencion de expernecia, por edefecto activada
+
+## 53 · 2026-11-16 02:40 · resuelto
+
+> haz el commit, tras eso vamos con lo siguiente : modificar el debug menú, para poder manejar las flgs más rapido, como la flag de experiencia, tambien añadiremos una flag de evolución en combate por nivel, después de eso haremos la escena de evolción, obten los recursos de pokebw2 y generas una escena siguiendo el princiio de que la escena sea customizable y tenga los callbacks para poder modificar, si la flag de evolcion por nivel en combate esta funcionando entonces van a poder evolucionar en combate al subir al nivel correspondiente, y probaremos las evoluciones con las piedras evolutivas para eevee, necesito que se pueda modificar facilemnte con resources los arboles de evolución, igualmente invstiga en web cuales son los metodos evolutivos existentes, en el arbol de evolución mencionar las mega evoluciones
+
+## 54 · 2026-11-16 06:36 · resuelto
+
+> crea un archivo de pendientes por revisar y añade  :  "Movimientos de evolución exclusivos: no se enseñan; solo los de su nivel.", "Métodos de contador y evento: el juego tiene que darles valor; hasta entonces no se cumplen.", haz el commit despues de eso, ahora haremos la pokedex, igualmente necesitamos una escena modificable para poder customizar la pokedex, utilza y replica la pokedes de pokebw2 utilizando sus recursos gráficos, en lo que es funcionalidad investiga las ultimas generaciones que herramientas ofrecen, para que funcione la pokedex necesitamos tener estados en la partida del usuario para saber cuales especies a visto y capturado, replicas el estilo grafico que tiene el pokebw2
+
+## 55 · 2026-11-16 07:13 · resuelto
+
+> he colocado PokemonGodotPersonal-main, vamos a buscar los sprites de charizard, back ,front : animados, encontrados en la carpeta : animatedPokemonSprites, y vas a revisar el codigo como maneja las animaciones el proyecto PokemonGodotPersonal : calculando el alto y ancho del spritesheet para saber como animarlos , eso mismo vas a implementar en Nova para visualizar a las especies, tambien verlas animadas en la evolucion y el sistema de combate, actualiza nova con estas ultimas indicaciones, revisando ese otro proyecto mencionado
+
+## 56 · 2026-11-16 20:56 · resuelto
+
+> Okey, ahora revisa el pokebw2, revisa si hay una mecanica de que los pokemon te sigan en el overworld
+
+## 57 · 2026-11-16 21:04 · resuelto
+
+> okey, actualmente contamos con datos de equipo del personaje, vamos a colocar en el debugger un valor int que defina cuantos pokemon pueden seguirte en el ow, obviamente máximo 6,si la especie no tiene puntos de vida no puede salir al ow, los spritesheet de ow seran igual cantidad y relacionado a los sprites de batalla, me refiero, a que si la especie tiene un sprite female / male entonces en el ow deberia tener esos 2 spritesheet e igualmente su variación shiny, tambien vas a implementar el follower pero de npcs , revisa pokebw2 para que tengas idea
+
+## 58 · 2026-11-16 21:45 · resuelto
+
+> vamos a extraer los recursos gráficos de pokebw2 y hacer la escena de entrada de pokémon salvaje encontrados en las diferentes tipos de zona: hierba, agua, cueva, etc, lo que encuentres, que sea facil de modificar, tambien en el combate, despues de haber seleccionado los taques debemos ocultar la UI que está en la parte inferior, se convierte solo en un textbox de mensajes de la batalla, revisa como hace pokebw2 y pokemerald, tambien añadiras sombras de los pokemon en combate : se hace asi copiando el sprite actual de la especie y posicionandola y rotandola de manera de que parezca sombra, puedes intentarlo como mejor creas
+
+## 59 · 2026-11-16 22:14 · resuelto
+
+> realiza un commit, luego en una nueva rama vamos a intentar replicar la camara y vista de pokebw2, actualmente se ve muy lejos, obviamnete manteniendo la relacion de aspecto actual
+
+## 60 · 2026-11-16 22:31 · resuelto
+
+> vamos a corregir : actualmente no se está viendo pixel art bien, se ve borroso, corregir ello, tambien, actualmente se usa tiles 2d, los cuales no están encajando bien con el POV actual, si o si se va a trabajar con tilemapslayers y tiles 2d, tenerlo en cuenta y corregir porque se ve feo actualmente
+
+## 61 · 2026-11-16 23:05 · resuelto
+
+> actualmente se hace tedioso el tener que crear un proyecto nuevo de nova para poder probar todo lo que estmos integrando añade una manera para poder testear sin crear otro proyecto
+
+## 62 · 2026-11-16 23:13 · resuelto
+
+> añade un boton de accion en la pantalla principal para poder testear
+
+## 63 · 2026-11-16 23:35 · resuelto
+
+> cada vez que entramos a un combate aparece "cargando...", luego de que termina el "cargando..." cambia la posicion de la camara al inicio de combate, pero esto rompe la fluidez, hay que corregir eso, cargando lo necesario en otro lado o tenerlo previo cargado o en un mejor lugar, revisalo
+
+## 64 · 2026-11-17 00:09 · resuelto
+
+> al entrar een una batalla todo está ocurriendo muy rapido, revisa pokebw2, como es la transicion completa desde encuentro salvaje hasta inicio de seleccion de acción, revisa y modifica
+
+## 65 · 2026-11-17 00:19 · resuelto
+
+> corrige el z index del suelo del rival, ya que se sobre pone encima de uno de los sprites
+
+## 66 · 2026-11-17 00:55 · resuelto
+
+> revisa, actualmente, después de generar un proyecto, si se quiere colocar sprites de items, species, ow, etc, como se hace?
+
+## 67 · 2026-11-17 00:58 · resuelto
+
+> realiza una manera comoda, de poder importar gran cantidad de sprites por lotes, o individualmente, a especies en especifico o a varias a la vez con condiciones que veas necesarias, puedes ser sprites animados o no, deja en claro los requisitos de las imagenes , tener en cuenta : cries, sprites ow, items, etc
+
+## 68 · 2026-11-17 01:38 · resuelto
+
+> después de tu acción pendiente, en una nueva rama git, crearás una escena que será el sistema de almacenamiento, desde ya vamos a manejar un csv de lenguaje, para traducciones, de momento solo español e ingles, grid container control, labels para la informacion de la especie seleccionada, estado de las casillas para identificar cuales estan seleccionadas y cuales no, que las casillas sean una escena, todo con callbacks para poder customizar luego si se quiere, no incluir "sort", crear escenas re utilizables para botones que usaran el sistema de traduccion csv. el sistema tiene el estao que es para elegir la opcion a hacer y el otro estado para moverse en la grilla, tratar de separar la mayoria en escenas para mejor customizacion, tras haber realizado todo esto en una carpeta poder sacar capturas de : following pokémon, npc, escena de combate, pc storage, mochila
+
+## 69 · 2026-11-17 22:02 · resuelto
+
+> verificame esto, ahora mismo estamos teniendo unas dimensiones de tamaño fija por fotograma en las animaciones de front y backsprite?
+
+## 70 · 2026-11-17 22:06 · resuelto
+
+> la razón por la que tenemos algunas dimensiones variadas es debido a que GODOT cuenta con limites en px de alto y ancho, por lo que para animaciones que tienen muchos frames debemos ordenarlas así, siempre se la a leer de izquierda a derecha hacia abajo dividendo cad frame en 160px, pero deja estos 160px en aluguna constante por si queremos luego definir otra dimensión para animaciones
+
+## 71 · 2026-11-17 22:20 · fallido
+
+> okey, haremos otra rama y vamos a tener flags de shaders que lo visualizaremos en el menu debug, empezaremos con un shader para hacer más bonito la vista en el oveworld, como un juego moderno, algo como para renovar el estilo gráfico sin que pierda su escencia, lo dejo a tu criterio
+
+## 72 · 2026-11-17 22:40 · resuelto
+
+> no me termina de convencer esos shaders, parece que solo cambiaste tonalidad de colores, quiero algo mejor
+
+## 73 · 2026-11-17 22:57 · resuelto
+
+> me encantó, puedes mejorarlo aún más, lo que hay que añadir es una flag más que permita desactivar/activar iluminación alrededor del player cuando es de noche, necesito añadas una pestaña más en el debug para controlar climas : nieve, lluvia, etc, revisa pokebw2 para ver que climas se manejan, primero terminas la primera tarea luego lo llevamos a otra rama y aplicamos los climas en el ow
+
+## 74 · 2026-11-17 23:42 · resuelto
+
+> revisa la ultima petición y verificala si se completó o quedó a la mitad
+
+## 75 · 2026-11-18 00:58 · resuelto
+
+> vas a crear una escena y colocarla en la escena de batalla, esta escena es la que mostrará la habilidad activada, al igual que todo lo demás deberá ser customizable, de momento agarras los recursos gráficos de pokebw2 , tambien hay un sonido cuando se activa una habilidad, vas a hacer las pruebas con groudon que tiene sequia y gyarados con intimidación para ver que se muestre bien el uso de las habilidades
+
+## 76 · 2026-11-18 01:32 · resuelto
+
+> en la carpeta raíz dejé doors_b.png, vamos a crear un sistema de puertas, revisa como lo hace pokemerald y pokebw2, dejé tambien en la carpeta raíz el archivo pokecenter.png, harás otro mapa que será a donde nos llevará al cruzar la puerta, debemos establecer alguna especie de configuración, propiedades u algo para saber a donde nos llevará una puerta, vamos a extraer musica de pueblo de pokebw2 y aplicarla al mapa de inicio que tenemos, tambien extraeras los popup que muestran nombre del mapa sacaras los graficos de pokebw2, asi cuando entremos al mapa veremos el nombre, vas a crear conexiones también, harás ruta 1, dejé Outside.png para que hagas la ruta 1 a modo de prueba también, todo esto en una nueva rama
+
+## 77 · 2026-11-18 05:22 · resuelto
+
+> vamos a modfiicar la trasnsicion dee conexiones, al pasar del pueblo a ruta 1 no deberia haber cargas bruscas ni posicionarme en otro tile como si me teletrasnportara que es como hace ahora
+
+## 78 · 2026-11-18 06:39 · resuelto
+
+> la transicion de musica de mapa debe ser fade in fade out, además de eso al cambiar de mapa se siente un poquito colgado, deberia pre renderizar la conexión por proximidad
+
+## 79 · 2026-11-18 23:34 · resuelto
+
+> si puedes revisa la ultima peticion que se realizó, los ultimos cambios en NoomEngine, que fueron la integracion de wild encounters imitando el pokebw2, genera una carpeta y documenta un poco como fue el proceso desde la extracción que se hizo de pokebw2 de las musicas y otros recursos para que la proxima vez que se use claude code lo use de guia para hacer modificaciones
+
+## 80 · 2026-11-18 23:38 · resuelto
+
+> realiza el commit
+
+## 81 · 2026-11-18 23:38 · resuelto
+
+> cuanto es 1+1
+
+## 82 · 2026-11-18 23:40 · resuelto
+
+> estamos trabajando en el proyecto nova, carpeta NoomEngine, creo hay un md, revisalo para algo de contexto
+
+## 83 · 2026-11-18 23:45 · resuelto
+
+> ahora mismo hay un commit pendiente creo, si hay commitea sino continuemos, necesito coloques los efectos de las pokeball al lanzar al pokemon a combatir, sacalo de la base de sky por ahora, y colocalo, tambien, modifica lo siguiente, al derrotar a un pokemon dice "pulsa A para volver" , eso no sucede en pokebw2, revisa como lo resuelve pokebw2, con combates con pokemon salvaje, entrenadores, etc, ahora mismo creo que se ejecutan X cantidad de pruebas, desde ahora solo se probarán las cosas que se integren no todo , a menos que se toquen otras cosas, tambien modificaras al salir de la escena de batalla de regreso a la siguiente vista sucede en un instante, revisa como lo resuelve pokebw2
+
+## 84 · 2026-11-19 00:16 · resuelto
+
+> listo, vamos a modificar esto, el sonido del clima lo pondremos como punto aparte de los sound effects de las opciones, y por defecto que esté a la mitad de volumen ya que se escucha muy fuerte, también vamos a modificar lo siguiente actualmente en los wild encounter estoy intentando usar las poke ball pero me aparece la alerta de que estoy luchando contra un entrenado cuando no es así, vamos a colocar 2 npc en el mapa, uno de un pokemon y otro de un npc, el npc será entrenado y el pokemon genera un combate salvaje contra ese
+
+## 85 · 2026-11-19 00:43 · resuelto
+
+> has el commit y pasaremos a una tarea mas grande, primero has el commit y luego te cuento
+
+## 86 · 2026-11-19 00:45 · resuelto
+
+> deja pulido el git ignore segun como ves el proecto y comitea
+
+## 87 · 2026-11-19 00:49 · resuelto
+
+> he bajado el proyecto poryscript, revisalo y estudia, vamos a generar el scripting para nuestro proyecto, dejalo de manera que podamos ir escalandolo y documentado para que el proximo claude code sepa como proseguir, debe ser compatible con los proyectos generados por nova, has pruebas de implementación con los npc, para lanzar batallas, entregar pokemon de regalo, setear clima, manejo de flgs y variables,etc para poder comunicarse bien con el juego
+
+## 88 · 2026-11-19 00:52 · resuelto
+
+> la extensión de los scripts será .pks, que sea facil de implementar, y dejarás el coloreado para poder programar con colores adecuados en visual studio code
+
+## 89 · 2026-11-19 02:04 · resuelto
+
+> como veo con vscode los colores al codear en pks?
+
+## 90 · 2026-11-19 02:20 · resuelto
+
+> antes de hacer el commit deja una documentacion de las funciones si es que no la has hecho de las funciones que trae y como funciona, como sabe las flags como se genran, como sabe los items, las species, etc documenta si no lo has hecho, los var , etc
+
+## 91 · 2026-11-19 02:49 · resuelto
+
+> has el commit
+
+## 92 · 2026-11-19 03:05 · resuelto
+
+> revisa que no haya cambios pendientes, luego revisa pokebw2, y genera en otro archivo .md lo que nos falta implementar para un mvp bastante jugable, seguir teniendo en cuenta que nova genera las bases de proyectos, enlista lo que tenemos completamente implementado y comparalo
+
+## 93 · 2026-11-19 03:15 · resuelto
+
+> primero corregimos cosas : al terminar un combate donde se debe recibir experiencia no se termina de completar la subida de experiencia, has pruebas y corrige y verifica que al subir a nivel 16 un charmander entre a la evolución tras finalizar el combate y otra prueba con la flag de evolucion durante el combate, revisa como pokebw2 si deja que suba de experiencia y si presiona el boton de aceptar entonces actualiza el valor de la experiencia y muestra los stats que subió durante la subida de nivel, realiza esas pruebas y para mostrar los stats subidos vas a hacer una escena customizable para esa especie de popup para poder darle un diseño cuando se requiera, como digo guiate de pokebw2 , tambien tienen un sonido que se hace play en las subidas de nivel, verificalo bien y has las pruebas de lo mencionado , pero antes has el commit y comienza en una nueva rama git
+
+## 94 · 2026-11-19 04:58 · resuelto
+
+> usa pks y que un npc nos de un charmander que le falte 1punto de exp para subir a nivel 35, pon al npc en el mapa de pruebas
+
+## 95 · 2026-11-19 05:14 · resuelto
+
+> commitea, vas a hacer lo siguiente, en el menu debug poder establecer una batalla establecer mi euqipo y el equipo contrario y luego con el boton de comenzar agarra ambos equpos y empieza la batalla, junto a eso vas a extraer la animacion de los gráficos de pokebw2 de los climas en batalla y reemplazar por el que existe actualmente, luego pruebas de que quedaorn bien, tambien la animacion de aumento y disminucion de estadisticas, sacas los graficos de pokebw2 y reemplazamos como está ahora, quiero que sea misma animacion y grafico que pokebw2 , lo ultima, ahora mismo no puedo modificar en godot nova las escenas de mochila, pokedex, etc, porque estan en _template, necesito poder modificarlas e igualmete sean exportadas a los proyectos como está funcionando ahora
+
+## 96 · 2026-11-19 06:02 · resuelto
+
+> ENTONCES EDITO EL SANDBOX Y AUTOMATICAMENTE SE SINCRONIZA? o como?
+
+## 97 · 2026-11-19 06:06 · resuelto
+
+> pero al sincronizar, como sabe que mantener de nova y que mantener del sandbox?
+
+## 98 · 2026-11-19 06:08 · resuelto
+
+> okey, guarda cambios y pushea, luego revisa el md donde se registró lo pendiendte para un mvp y me das la lista de que tareas serian mejor para el modelo sonnet y cuales para opus
+
+## 99 · 2026-11-19 06:22 · resuelto
+
+> revisa el m, que cosas quedan pednientes por hacer en noom engine
+
+## 100 · 2026-11-19 06:23 · resuelto
+
+> dividelo, que tareas e smejor darle a sonnet  y que tareas mejor dejarle a opus
+
+## 101 · 2026-11-19 06:23 · resuelto
+
+> okey, has commit y en una nueva rama realiza el punto 5, 10, 11, 15
+
+## 102 · 2026-11-19 07:06 · resuelto
+
+> QUE QUEDA PENDIENTE QUE PUEDA HACER SONNET
+
+## 103 · 2026-11-19 07:08 · resuelto
+
+> deja el punto 12 completamente pulido, sin romper el funcioamiento
+
+## 104 · 2026-11-20 00:40 · resuelto
+
+> dime todos los ultimos cambios que has hech como sonne
+
+## 105 · 2026-11-20 00:47 · resuelto
+
+> ahora como opus, que puedes avanzar?
+
+## 106 · 2026-11-20 00:51 · pendiente
+
+> vas a hacer un extractor : que extraiga todo el material grafico de pokebw2 y los coloque en una carpeta en noomengine, los graficos, audios, animaciones, 2d, en tipos de archivos facil de digerir y usar para godot, de momento encargate unicamente de los graficos y musica de entrenadores, animacion de entrenadores y de protagonista al lanzar pokeball al iniciar combates, replica ello y portealo, los entrenaores rivales tienen algunos animaciones conviertelo a algo sencillo pra godot de leer
+
+## 107 · 2026-11-20 06:41 · resuelto
+
+> hay 4 puntos que mencionas que faltan, hazlos
+
+## 108 · 2026-11-20 07:09 · resuelto
+
+> al derrotar al entrenador falta los mensjes de dinero, el mensaje del entrenador al ser derrotado, etc, revisa como funiona en pokebw2 tiene que ser tal cual, una vez replicado a la perfección lo que se va a hacer es commit y una nueva rama, tras eso vas a trabajar más en la nueva rama aplicando multiples agentes para el desarrollo : el siguiente proceso consistirá en crear una replica identica pero porteada a godot de pokebw2 (al primera parte) : desde el title screen, hasta el primer pueblo, la diferencia será que en el primer pueblo usarás tiles2d como se trabaja actualmente los cuales intentarás sacar de pokemerald, pokemerald guarda los tilesets de una manera(con archivos .pal nosotros no hacemos eso), deberas convertirlos a la manera que trabajamos, el primer pueblo deberá ser una manera de probar todo lo integrado, como dije vas a sacar toda la primera parte de pokebw2 y la portearás a godot replicando sus graficos y audios, todo en una nueva rama y que sea altamente customizable a su par con ayuda de agentes deberás poder añadir herramientas necesarias en nova para la modificación de proyectos y sea más comodo y fácil hacer diferentes fangames
+
+## 109 · 2026-11-20 07:37 · resuelto
+
+> si no peudes replicar tal cual el inciio de pokebw2 entonces necesito lo hagas en su misma secuencia con sus recursos gráficos extraidos, pero misma secuencia que se pueda customizar y reemplazar y para el mapa tienes que hacer el convertidor de los tielsets de pokemerald
+
+## 110 · 2026-11-20 12:19 · resuelto
+
+> has un push, después en una nueva rama vas a realzar lo siguiente, poder correr todo el juego dentro de la ventana de nova, dividete en agentes de ser necesario, en un nuevo tab en nova
+
+## 111 · 2026-11-20 13:43 · resuelto
+
+> la interfaz para poder escribir nombres, declara propiedades que requieran el uso, como poder colocar caracteres ilimitados, o definir un limite de caracteres a esa escena de nombres : que nos servira para nombres de las cajas de la pC o nombres de moto de especies en el equipo u otros casos, realiza preubas en ello y verifica la escena sea customizable, ahora necesito revises como está la escena del profesor en pokebw2, necesito que hagas una similar en el sentido de lo que es efectos musica etc con los recursos que veas que puedes usar, tras eso, necesito hagas eventos de scripts, busca los eventos comunes en pokebw2, con eventos me refiero a cinematicas o momentos en los que estamos en el ow y ocurre algo que nos bloquea la camara y la mueve hacia otro npc para enfocarlo y dispara dialogos, etc, revisa eso en pokebw2 como funciona y replica, revisa el orden del player y como estan ordenados los frames y genera una carpeta con los Overworld de pokebw2 y colocalos ahi en el mismo orden que el npc saca los overworld que necesites para las pruebas, dividete en agentes que creas necesario
+
+## 112 · 2026-11-20 13:43 · resuelto
+
+> has el push antes de comenzar lo ultimo
+
+## 113 · 2026-11-20 17:35 · resuelto
+
+> cuando termines eso harás lo siguiente : acualmente la aplicación nova tiene diferentes tabs, que nos permiten modificar diferentes cosas de cada fangame que se cree de ahí, pero el estilo no está correcto, lo que harás será crear "componentes" reutilizable con estilo, mejor dicho temas para godot , y asegurate que todos los botones select opciones etc tengan estilo adecuado a la aplicación para que no quede feo, por ejemplo por apresurado se agregaron cosas sin estilo, al igual que el menu debug del juego está sin estilo hay cosas en la app que no tienen estilo definido corrigelos, antes de empezar esto comiteas y haces una nueva rama git
+
+## 114 · 2026-11-20 20:35 · resuelto
+
+> puedes revisar los procesos actuales por que estan tardado tanto y cuanto tiempo van?
+
+## 115 · 2026-11-20 23:31 · resuelto
+
+> qque esta ejecutando el shell
+
+## 116 · 2026-11-20 23:32 · resuelto
+
+> haskill a los procesos del shell
+
+## 117 · 2026-11-20 23:34 · resuelto
+
+> has pruebaas rapidas y si toodi va bien has push
+
+## 118 · 2026-11-21 00:30 · resuelto
+
+> has un push
+
+## 119 · 2026-11-21 00:32 · resuelto
+
+> REVISA EL REPO DE PORYMAP, VAMOS A HACER UN BUEN DISEÑO Y ESTRCTURA DE LA EDICION DE MAPAS QUE IMPLEMENTE TODO LO DE PORYMAP EN NOVA
+
+## 120 · 2026-11-21 00:52 · pendiente
+
+> divide las tareas en agentes, y termina todas las fases necesarias, cada fase un commit
+
+## 121 · 2026-11-21 10:43 · resuelto
+
+> continua como mejor creas
+
+## 122 · 2026-11-21 11:02 · resuelto
+
+> verifica lo siguiente, actualmene en la escena intro del profesor, no esta reconociendo las teclas para pasar los dialogos de texto y poder elegir el personaje, solamene esta reaccionando al hacer clicks , verifica
+
+## 123 · 2026-11-21 20:44 · resuelto
+
+> revisa lo ultimo que se solicito
+
+## 124 · 2026-11-21 20:59 · resuelto
+
+> verifica errores corrigelos cierra fase 2 y pushea
+
+## 125 · 2026-11-21 21:48 · resuelto
+
+> fusiona, verifica errores, y ya ve cerrando esa primera parte neceisto la rama limpia y pusheada final para seguir trabajando sobre lo ultimo
+
+## 126 · 2026-11-21 21:56 · pendiente
+
+> okey, vas a crear una carpeta más que serán para los proximos claude code , esa carpeta tendrá lo siguiente : en un archivo tendremos un historial de prompts : el prompt y la fecha y hora en la que te escribi, no guardes respuesta solo guarda un estado ahi de "pendiente" "resulto" "fallido" despues de que termines lo que pida el prompt, en esa carpeta tambien tendremos un archivo que tenga lista de todo lo integrado y un porcentaje de que tan integrado y sera una especie de rama porque cada integracion tiene detalles cada detallle un porcentaje de avanze, despues de eso,crearemos otra rama git, esto lo que haremos será nuevo : revisa pokebw2 y extraeremos/recrear un mapa en godot, el mismo estilo 3d que tiene identico replicandolo extrayendo sus recursos, dejas algun acceso o para probar ese mapa desde el debug, agarras la camara que maneja bw2 pero necesitamos que se vea igual

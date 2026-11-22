@@ -1,5 +1,9 @@
 # NoomEngine (Nova)
 
+**Al empezar cada sesión** lee `seguimiento_claude/README.md` y sigue sus reglas: apunta cada prompt
+en `seguimiento_claude/HISTORIAL_PROMPTS.md` (fecha, hora y estado `pendiente` / `resuelto` /
+`fallido`) y mantén al día el árbol de avance de `seguimiento_claude/INTEGRACIONES.md`.
+
 Antes de portar o modificar sistemas o recursos de Black 2 / White 2 (encuentros, música, sonidos,
 gráficos, mapas), lee `docs/guia_claude/README.md`: explica de dónde sale cada recurso
 (`../pokebw2`, `../pokeemerald`, `../LA BASE DE SKY`, `../PokemonGodotPersonal-main`), qué scripts
