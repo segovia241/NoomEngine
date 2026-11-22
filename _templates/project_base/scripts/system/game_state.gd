@@ -56,6 +56,7 @@ static func resume_location() -> String:
 	return_coords = pd.location_coords
 	return_facing = pd.location_facing
 	return_flags = 0
+	RpgMapTravel.continuing = true   # el cartel del lugar sigue el place_display del mapa
 	return pd.location_scene
 
 

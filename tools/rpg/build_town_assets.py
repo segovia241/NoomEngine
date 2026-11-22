@@ -9,10 +9,7 @@ Tilesets (de la carpeta de arriba del repositorio, donde los dejó el usuario):
   Outside.png, de 16 px en pokecenter.png). El magenta ya es transparente.
 
 De pokebw2:
-  Cartel del lugar (res/graphics/field_place_name, field_place_name.c) -> graphics/ui/place_name/
-    plate.png         textura de puntos oscura de la placa (pantalla 2, hoja 0, paleta 1)
-    icon_city.png, icon_bridge.png, icon_forest.png, icon_none.png, icon_route_N.png
-                      escudos del tipo de lugar (archivos 13, 21, 109, 17 y 25-105, con su paleta)
+  (El cartel del lugar, graphics/ui/place_name/, lo saca tools/rpg/build_place_name.py.)
   Música (tools/rpg/nds_sseq.py) -> audio/bgm/field/ y su RpgMusicTrack en data/music/
     nuvema_town  SEQ_BGM_T_01 (Pueblo Arcilla), route_1  SEQ_BGM_R_A (Ruta 1),
     pokemon_center  SEQ_BGM_POKECEN
@@ -28,8 +25,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "battle"))
 from png_rgba import read_png_rgba, write_png_rgba  # noqa: E402
-from nitro_screen import render as render_screen  # noqa: E402
-from build_b2w2_hud import read_jasc, read_png_indexed  # noqa: E402
 from nds_sequence import render as render_se  # noqa: E402
 from nds_sseq import render as render_bgm  # noqa: E402
 
@@ -38,11 +33,8 @@ BW2 = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(ROOT), 
 PNGS = sys.argv[2] if len(sys.argv) > 2 else os.path.dirname(ROOT)
 BASE = os.path.join(ROOT, "_templates", "project_base")
 SND = os.path.join(BW2, "res", "sound")
-PLACE = os.path.join(BW2, "res", "graphics", "field_place_name")
 
 RED, WHITE = (255, 0, 0), (255, 255, 255)
-# Escudos del cartel: archivo de pokebw2 -> nombre (las rutas, en el orden de sus números)
-ROUTE_ICONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 22, 23]
 MUSIC = [("t_01", "nuvema_town", "Pueblo Arcilla"), ("r_a", "route_1", "Ruta 1"),
          ("pokecen", "pokemon_center", "Centro Pokémon")]
 SOUNDS = [("fld_20", "door_open"), ("fld_21", "door_close"), ("fld_22", "door_auto")]
@@ -83,24 +75,6 @@ def tilesets():
     print("doors_b.png     %dx%d" % (w, h))
 
 
-def place_name():
-    out = os.path.join(BASE, "graphics", "ui", "place_name")
-    os.makedirs(out, exist_ok=True)
-    _, _, bg = render_screen(os.path.join(PLACE, "002.nscr"), os.path.join(PLACE, "000.png"),
-                             os.path.join(PLACE, "001.pal"))
-    plate = [row[0:16] for row in bg[8:24]]
-    write_png_rgba(os.path.join(out, "plate.png"), 16, 16, plate)
-    icons = {13: "icon_city", 17: "icon_none", 21: "icon_bridge", 109: "icon_forest"}
-    for i, num in enumerate(ROUTE_ICONS):
-        icons[25 + 4 * i] = "icon_route_%d" % num
-    for n, name in icons.items():
-        w, h, rows = read_png_indexed(os.path.join(PLACE, "%03d.png" % n))
-        pal = read_jasc(os.path.join(PLACE, "%03d.pal" % (n + 1)))
-        img = [[(0, 0, 0, 0) if px % 16 == 0 else tuple(pal[px % len(pal)]) + (255,) for px in r] for r in rows]
-        write_png_rgba(os.path.join(out, name + ".png"), w, h, img)
-    print("Cartel:", len(icons), "escudos y la placa")
-
-
 def music():
     out = os.path.join(BASE, "audio", "bgm", "field")
     data = os.path.join(BASE, "data", "music")
@@ -124,6 +98,5 @@ def sounds():
 
 if __name__ == "__main__":
     tilesets()
-    place_name()
     sounds()
     music()

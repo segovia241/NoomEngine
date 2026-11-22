@@ -7,7 +7,7 @@ extends RefCounted
 
 ## Propiedades de RpgMap que edita la cabecera (nombres exactos de addons/nova_rpg/rpg_map.gd).
 const PROPIEDADES: Array[StringName] = [
-	&"map_name", &"name_icon", &"show_map_name", &"name_popup_scene",          # Lugar
+	&"map_name", &"name_icon", &"show_map_name", &"place_display", &"name_popup_scene",   # Lugar
 	&"music", &"weather", &"weather_fade_time", &"environment",                  # Ambiente
 	&"b2w2_camera", &"camera_settings", &"post_fx", &"post_fx_material",
 	&"seasonal", &"season_textures", &"season_encounter_tables",
@@ -24,7 +24,7 @@ const RECURSOS: Array[StringName] = [&"name_icon", &"name_popup_scene", &"music"
 ## Las listas van como Array (una constante no admite Packed*Array(...)); valor() las devuelve con
 ## su tipo: season_encounter_tables y start_menu_items PackedStringArray, layer_priorities PackedInt32Array.
 const DEFECTOS: Dictionary = {
-	&"map_name": "", &"name_icon": "", &"show_map_name": true, &"name_popup_scene": "",
+	&"map_name": "", &"name_icon": "", &"show_map_name": true, &"place_display": 1, &"name_popup_scene": "",
 	&"music": "", &"weather": 0, &"weather_fade_time": 1.5, &"environment": "ground",
 	&"b2w2_camera": true, &"camera_settings": "", &"post_fx": true, &"post_fx_material": "",
 	&"seasonal": true, &"season_textures": {}, &"season_encounter_tables": [],

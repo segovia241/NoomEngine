@@ -81,15 +81,16 @@ func _ready() -> void:
 	const ROUTE := "res://scenes/maps/route_1.tscn"
 	check(town.map_name == "Pueblo de Prueba" and town.music != null and RpgMusic.current() == town.music,
 		"pueblo: nombre y su música (%s)" % (town.music.title if town.music else "-"))
-	check(town.name_popup != null and town.name_popup.is_showing() and town.name_popup.get_node("%Name").text == "Pueblo de Prueba",
+	check(town.name_popup != null and town.name_popup.is_showing() and town.name_popup.ultimo_nombre == "Pueblo de Prueba",
 		"cartel con el nombre del pueblo al empezar")
 	if town.name_popup != null:
-		# B2W2 (mapa a 30 fps): 11 + 31 + 1 fotogramas quieto y 13 + 6 para irse: ~2,1 s en total.
+		# B2W2 (mapa a 30 fps): 1 + 14 preparando, 12 entrando, 35 quieto, 14 saliendo y 8 oculto:
+		# 85 fotogramas, ~2,8 s (tests/test_nombre_lugar.gd).
 		var t0 := Time.get_ticks_msec()
 		while town.name_popup.is_showing() and Time.get_ticks_msec() - t0 < 4000:
 			await get_tree().process_frame
 		var shown := (Time.get_ticks_msec() - t0) / 1000.0
-		check(shown > 1.7 and shown < 2.6, "el cartel dura lo de B2W2, ~2 s (%.2f s)" % shown)
+		check(shown > 2.4 and shown < 3.3, "el cartel dura lo de B2W2, ~2,8 s (%.2f s)" % shown)
 	# Dos conexiones: la Ruta 1 al norte y el Pueblo Esmeralda al sur (tools/emerald).
 	check(town.connected.size() == 2 and not town.is_border_invalid(33, -1) and town.get_collision_at(33, -1) == 0
 		and town.get_collision_at(10, -1) == 1, "la Ruta 1 está conectada al norte (se ve y se puede pisar)")
@@ -217,7 +218,7 @@ func _ready() -> void:
 	check(route.weather_node.kind == RpgWeather.Kind.SUNNY, "en la ruta, sol intenso (su clima)")
 	check(rain_before.size() == 2 and retiring_at_cross == 2, "al cruzar, la lluvia deja de caer y se va desvaneciendo (%d de %d)" % [retiring_at_cross, rain_before.size()])
 	check(route.player.current_coords.x == 9, "en la columna de la ruta que toca (%d)" % route.player.current_coords.x)
-	check(route.name_popup != null and route.name_popup.get_node("%Name").text == "Ruta 1", "cartel: Ruta 1")
+	check(route.name_popup != null and route.name_popup.ultimo_nombre == "Ruta 1", "cartel: Ruta 1")
 	check(RpgMusic.current() == route.music and route.music != null, "música de la Ruta 1")
 	print("    música tras el cruce: ", mus)
 	check(mus.has(2) and mus[2][0] and mus[2][2] < -20.0, "la música del pueblo sigue sonando y la de la ruta entra desde el silencio")

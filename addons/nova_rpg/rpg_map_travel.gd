@@ -19,6 +19,9 @@ extends RefCounted
 static var pending: Dictionary = {}
 ## Nombre del último lugar cuyo cartel se enseñó (para no repetirlo al volver al mismo lugar).
 static var last_place_name := ""
+## Se viene de CONTINUAR una partida (lo pone GameState.resume_location; el primer mapa que enseña
+## su cartel lo gasta): el `place_display` del mapa decide si sale (BeginContinuePlaceNameDisp).
+static var continuing := false
 ## El mapa que se está precargando dormido (lo mira su _ready).
 static var warming: RpgMap
 ## Lo que tardó el último cruce de conexión (ms), para medir.

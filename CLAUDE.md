@@ -37,6 +37,10 @@ Lista del equipo de B2W2 (POKéMON en el menú del mapa: placas con sus estados,
 posición, objetos; escenas personalizables con callbacks): `docs/EQUIPO.md`,
 `tools/rpg/build_bw2_equipo.py`. Prueba: `tests/test_party_screen.gd`.
 
+Cartel del nombre del lugar de B2W2 (dos bandas: escudo y nombre arriba, estación abajo; animación
+fotograma a fotograma, interrupción, `place_display`): `docs/NOMBRE_LUGAR.md`, `tools/rpg/build_place_name.py`.
+Prueba: `tests/test_nombre_lugar.gd`.
+
 Tilesets y mapas de Pokémon Esmeralda (pokeemerald) a mapas de Nova: `tools/emerald/convert_emerald_tileset.py`
 (`docs/CONVERTIR_EMERALD.md`; proceso, formato y trampas en `docs/guia_claude/10_tilesets_emerald.md`).
 

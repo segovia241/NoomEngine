@@ -128,26 +128,15 @@ Otra canción: `python3 tools/rpg/nds_sseq.py ../pokebw2 <secuencia> salida.ogg`
 
 ## Cartel del lugar
 
-Al entrar en un mapa cuyo `map_name` es distinto del último que se enseñó, sale el cartel de
-B2W2 (`field_place_name.c`, `place_name_letter.c`): una placa oscura de puntos con el escudo del
-tipo de lugar y el nombre.
-- **Tiempos (de B2W2):** baja desde arriba en 10 fotogramas (el 60 % se desplaza y el 40 % se
-  balancea), se queda hasta el fotograma 30, sube en 12 y se oculta a los 5.
-- **Al llegar por una puerta:** sale al acabar la llegada.
+Al entrar en un mapa cuyo `map_name` es distinto del último que se enseñó, sale el cartel de B2W2 de
+dos bandas (arriba el escudo y el nombre, abajo la estación). Al llegar por una puerta, sale al acabar
+la llegada. Cómo es, los tiempos, la adaptación a 320×180 y lo que se puede cambiar: `NOMBRE_LUGAR.md`.
 
-**En el mapa (`RpgMap`):**
-- `map_name` (puede ser una clave de traducción);
-- `name_icon`: los escudos de `graphics/ui/place_name/`: `icon_city`, `icon_route_N`,
-  `icon_bridge`, `icon_forest` e `icon_none`;
-- `show_map_name`: apaga el cartel en ese mapa. El Centro Pokémon lo tiene apagado, como los
-  interiores de B2W2. Como su nombre no cuenta como enseñado, al volver al pueblo tampoco se
-  repite el del pueblo;
-- `name_popup_scene`: otra escena de cartel. Por defecto, `res://scenes/ui/map_name_popup.tscn`.
-
-**En la escena del cartel (`RpgMapNamePopup`):** tiempos y distancias, y sus nodos `%Sign`, `%Plate`
-(`RpgNamePlate`), `%Icon` y `%Name`.
-
-En B2W2 la placa de abajo enseña la estación. Aquí no, porque el motor no tiene estaciones.
+**En el mapa (`RpgMap`):** `map_name` (puede ser una clave de traducción), `name_icon` (escudos de
+`graphics/ui/place_name/`: `icon_city`, `icon_town`, `icon_route_N`, `icon_bridge`, `icon_none`),
+`show_map_name` (el Centro Pokémon lo tiene apagado, como los interiores de B2W2; como su nombre no
+cuenta como enseñado, al volver al pueblo tampoco se repite el del pueblo), `place_display` y
+`name_popup_scene` (por defecto, `res://scenes/ui/map_name_popup.tscn`).
 
 ## Tilesets de 8 px
 
