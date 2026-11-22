@@ -1,0 +1,172 @@
+extends Node
+## Sonda de test_nombre_lugar (dentro de un proyecto nuevo): el cartel del nombre del lugar de B2W2
+## (RpgMapNamePopup, scenes/ui/map_name_popup.tscn): las dos bandas, sus posiciones fotograma a
+## fotograma (las de field_place_name.c / place_name_letter.c), la estación, la versión W2, la
+## interrupción y el tiempo real.
+
+var failures := 0
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func nuevo() -> RpgMapNamePopup:
+	var c: RpgMapNamePopup = load("res://scenes/ui/map_name_popup.tscn").instantiate()
+	add_child(c)
+	c.avanzar_solo = false
+	return c
+
+
+## Da pasos hasta que la banda de arriba se ve; devuelve cuántos (-1 si no llega).
+func pasos_hasta_visible(c: RpgMapNamePopup, maximo := 60) -> int:
+	for i in maximo:
+		c.paso()
+		if c.superior.visible:
+			return i + 1
+	return -1
+
+
+func _ready() -> void:
+	await get_tree().process_frame
+	var c := nuevo()
+	var escudo: Texture2D = load("res://graphics/ui/place_name/icon_city.png")
+	check(not c.is_showing() and not c.get_node("%Escenario").visible, "en reposo no se ve nada")
+
+	# --- Entrada: 1 paso para salir del reposo, 14 preparando y en el 16 se ve (PlaceName_Main).
+	c.show_name("Ciudad Hiún", escudo, 2)
+	check(c.is_showing(), "pedido: ya cuenta como que se ve")
+	var n := pasos_hasta_visible(c)
+	check(n == 16, "empieza a verse en el paso 16 (1 + 14 preparando + 1; %d)" % n)
+	check(c.get_node("%Name").text == "Ciudad Hiún" and c.get_node("%Icon").texture == escudo, "el nombre y el escudo")
+	check(c.get_node("%Estacion").texture.resource_path.ends_with("estacion_otono.png"), "el icono de la estación pedida (otoño)")
+	check(c.get_node("%Estacion").position == Vector2(250, 172), "en su sitio: ancla (290, 188) + origen (-40, -16) (%s)" % c.get_node("%Estacion").position)
+	var arriba := [c.superior.y]
+	var abajo := [c.inferior.y]
+	var placa_arriba := [c.get_node("%PlacaSuperior").global_position]
+	var placa_abajo := [c.get_node("%PlacaInferior").global_position]
+	var sup_pos := [c.get_node("%Superior").position.y]
+	for i in 12:
+		c.paso()
+		arriba.append(c.superior.y)
+		abajo.append(c.inferior.y)
+		placa_arriba.append(c.get_node("%PlacaSuperior").global_position)
+		placa_abajo.append(c.get_node("%PlacaInferior").global_position)
+		sup_pos.append(c.get_node("%Superior").position.y)
+	# Lineal 6 fotogramas (desde el cuadro 1: se salta el primer paso), luego medio seno de 4 con
+	# amplitud ∓3 (redondeando hacia abajo, >> 12) y se queda en el último valor de FX_SinIdx(0x7fff).
+	check(arriba == [-32, -22, -16, -11, -6, 0, 0, -3, -3, -3, -1, -1, -1], "banda de arriba: baja y se balancea como B2W2 %s" % [arriba])
+	check(abajo == [32, 22, 16, 11, 6, 0, 0, 2, 3, 2, 0, 0, 0], "banda de abajo: sube y se balancea %s" % [abajo])
+	check(sup_pos == arriba.map(func(v): return float(v)), "el nodo de arriba sigue a la banda")
+	var quieta := true
+	for i in placa_arriba.size():
+		quieta = quieta and placa_arriba[i].is_equal_approx(placa_arriba[0]) and placa_abajo[i].is_equal_approx(placa_abajo[0])
+	check(quieta, "las placas no se mueven (solo su forma, como la ventana de OBJ)")
+	check(is_equal_approx(c.get_node("%VentanaInferior").global_position.y, 2.0 * (148 + c.inferior.y)), "la de abajo acaba pegada al borde de abajo (y 148 en 320×180)")
+	# Quieto: hasta que el contador pasa de 30, LANZAR (2) y empieza a salir.
+	var quieto := 0
+	while c.modo != RpgMapNamePopup.Modo.ATERRIZAR and quieto < 100:
+		c.paso()
+		quieto += 1
+	check(c.modo == RpgMapNamePopup.Modo.ATERRIZAR and quieto == 35, "quieto 35 pasos más (fin de la entrada 2 + espera 31 + lanzar 2; %d)" % quieto)
+	check(c.superior.y == -1 and c.inferior.y == 0, "salen desde donde se quedaron")
+	var salida := []
+	var salida_abajo := []
+	for i in 14:
+		c.paso()
+		salida.append(c.superior.y)
+		salida_abajo.append(c.inferior.y)
+	check(salida.slice(0, 4) == [-1, -6, -11, -16] and salida[12] == -64, "sube en línea recta hasta -64 en 12 %s" % [salida])
+	check(salida_abajo.slice(0, 3) == [0, 2, 5] and salida_abajo[12] == 32, "la de abajo baja hasta +32 %s" % [salida_abajo])
+	check(not c.superior.visible and not c.inferior.visible, "al acabar de salir se esconden")
+	var fin := [false]
+	c.finished.connect(func() -> void: fin[0] = true)
+	var resto := 0
+	while not fin[0] and resto < 30:
+		c.paso()
+		resto += 1
+	check(fin[0] and resto == 8 and not c.is_showing(), "y a los 8 pasos vuelve al reposo (finished; %d)" % resto)
+
+	# --- Sin escudo: el genérico de B2W2 está vacío; la estación, la del mundo.
+	RpgSeason.force(1)
+	c.show_name("Cueva")
+	pasos_hasta_visible(c)
+	check(c.get_node("%Icon").texture == null, "sin escudo (name_icon 15 está vacío)")
+	check(c.estacion == RpgSeason.current() and c.get_node("%Estacion").texture.resource_path.ends_with("estacion_verano.png"),
+		"sin estación: la del mundo (%d)" % c.estacion)
+	RpgSeason.force(-1)
+
+	# --- Interrupción a media espera: sale ya y después entra el nuevo.
+	for i in 25:
+		c.paso()
+	check(c.modo == RpgMapNamePopup.Modo.ESPERAR, "esperando")
+	c.show_name("Ruta 19", escudo, 0)
+	check(c.modo == RpgMapNamePopup.Modo.ATERRIZAR and c.contador == 0, "otro nombre: el que hay sale enseguida (PlaceName_Interrupt)")
+	check(c.get_node("%Name").text == "Cueva", "mientras sale, sigue el nombre viejo")
+	n = 0
+	var visto_oculto := false
+	while n < 60:
+		c.paso()
+		n += 1
+		visto_oculto = visto_oculto or not c.superior.visible
+		if visto_oculto and c.superior.visible:
+			break
+	check(visto_oculto and c.get_node("%Name").text == "Ruta 19" and c.superior.y == -32, "y luego entra el nuevo desde arriba (%d pasos)" % n)
+	# Interrupción mientras entra: sale desde donde está con el contador adelantado.
+	c.paso()
+	c.paso()
+	var y_antes: int = c.superior.y
+	var cont: int = c.contador
+	c.show_name("Ruta 20")
+	check(c.modo == RpgMapNamePopup.Modo.ATERRIZAR and c.contador == int(12.0 * (1.0 - cont / 10.0)), "entrando: sale con el contador a 12·(1 - t/10) (%d)" % c.contador)
+	c.paso()
+	c.paso()
+	check(c.superior.y < y_antes, "y sube desde donde estaba (%d -> %d)" % [y_antes, c.superior.y])
+	# Interrupción preparando: se descarta y empieza el nuevo.
+	c.ocultar()
+	c.show_name("Uno")
+	c.paso()
+	c.paso()
+	check(c.modo == RpgMapNamePopup.Modo.PREPARAR, "preparando")
+	c.show_name("Dos")
+	check(c.modo == RpgMapNamePopup.Modo.REPOSO, "otro nombre preparando: vuelve al reposo")
+	pasos_hasta_visible(c)
+	check(c.get_node("%Name").text == "Dos", "y enseña el nuevo")
+	c.ocultar()
+	check(not c.is_showing() and not c.get_node("%Escenario").visible, "ocultar() lo quita")
+	# Sin nombre no hay cartel (PLACE_NONE).
+	c.show_name("")
+	check(pasos_hasta_visible(c, 40) == -1 and not c.is_showing(), "sin nombre no sale")
+
+	# --- White 2: la placa clara y el nombre en negro.
+	c.version = RpgMapNamePopup.Version.W2
+	var mat: ShaderMaterial = c.get_node("%Name").material
+	check(c.get_node("%PlacaSuperior").texture.resource_path.ends_with("placa_superior_w2.png")
+		and c.get_node("%PlacaInferior").texture.resource_path.ends_with("placa_inferior_w2.png"), "W2: sus placas")
+	check(mat.get_shader_parameter("letra") == Color8(0, 0, 0), "W2: letra negra (0x3c40)")
+	c.version = RpgMapNamePopup.Version.B2
+	check(mat.get_shader_parameter("letra") == Color8(255, 255, 255), "B2: letra blanca (0x440)")
+	c.queue_free()
+
+	# --- place_display (CheckPopupPlaceNameDispAuto).
+	var tabla := []
+	for d in 4:
+		tabla.append([RpgMap.place_display_allows(d, false), RpgMap.place_display_allows(d, true)])
+	check(tabla == [[false, false], [true, true], [false, true], [true, false]], "place_display: nunca, siempre, solo al continuar, nunca al continuar")
+
+	# --- En tiempo real (a 30 fotogramas por segundo): ~2,83 s desde que se pide.
+	var r := nuevo()
+	r.avanzar_solo = true
+	var hecho := [false]
+	r.finished.connect(func() -> void: hecho[0] = true)
+	var t0 := Time.get_ticks_msec()
+	r.show_name("Pueblo Arcilla", escudo, 0)
+	while not hecho[0] and Time.get_ticks_msec() - t0 < 6000:
+		await get_tree().process_frame
+	var s := (Time.get_ticks_msec() - t0) / 1000.0
+	check(hecho[0] and s > 2.6 and s < 3.2, "en tiempo real dura lo de B2W2 (%.2f s)" % s)
+
+	print("PROBE OK" if failures == 0 else "PROBE FAIL (%d)" % failures)
+	get_tree().quit(1 if failures > 0 else 0)

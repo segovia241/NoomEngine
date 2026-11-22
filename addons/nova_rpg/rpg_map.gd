@@ -84,8 +84,12 @@ const DEFAULT_LAYER_PRIORITIES: PackedInt32Array = [3, 2, 1]
 @export var map_name := ""
 ## Escudo del cartel (ciudad, ruta N...: graphics/ui/place_name/).
 @export var name_icon: Texture2D
-## Enseñar el cartel al entrar si el nombre cambia (place_display de B2W2).
+## Enseñar el cartel al entrar si el nombre cambia (false = nunca, como place_display 0).
 @export var show_map_name := true
+## Cuándo sale el cartel (place_display de las zonas de B2W2, CheckPopupPlaceNameDispAuto): 0 nunca,
+## 1 siempre que cambie el nombre, 2 solo al continuar la partida, 3 siempre menos al continuar.
+## Al continuar sale aunque el nombre sea el mismo (BeginContinuePlaceNameDisp).
+@export_enum("Nunca", "Siempre", "Solo al continuar", "Nunca al continuar") var place_display := 1
 ## Escena del cartel (vacío = res://scenes/ui/map_name_popup.tscn si existe).
 @export var name_popup_scene: PackedScene
 ## Música del mapa (RpgMusicTrack). Vacío = sigue la que suene.
@@ -1094,14 +1098,32 @@ func _fade_in_after_load(seconds: float) -> void:
 
 
 ## Enseña el cartel del lugar si el nombre es distinto del último enseñado (IsLocNameIdxChanged).
+## Al venir de CONTINUAR (RpgMapTravel.continuing) decide `place_display` y no hace falta que cambie.
+## El cartel lleva la estación del mundo (RpgSeason.current()).
 func show_place_name(force: bool = false) -> void:
+	var continuing := RpgMapTravel.continuing
+	RpgMapTravel.continuing = false
 	if map_name.is_empty() or not show_map_name:
 		return
-	if not force and map_name == RpgMapTravel.last_place_name:
+	if not place_display_allows(place_display, continuing):
+		return
+	if not force and not continuing and map_name == RpgMapTravel.last_place_name:
 		return
 	RpgMapTravel.last_place_name = map_name
 	if _ensure_name_popup():
 		name_popup.show_name(tr(map_name), name_icon)
+
+
+## CheckPopupPlaceNameDispAuto de B2W2: ¿sale el cartel con este place_display?
+static func place_display_allows(display: int, continuing: bool) -> bool:
+	match display:
+		1:
+			return true
+		2:
+			return continuing
+		3:
+			return not continuing
+	return false
 
 
 ## Crea el cartel del lugar (oculto) si falta. Devuelve si lo hay.

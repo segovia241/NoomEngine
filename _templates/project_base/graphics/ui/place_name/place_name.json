@@ -1,0 +1,132 @@
+{
+ "fuente": "pokebw2 src/ov036/field_place_name.c, place_name_letter.c (tools/rpg/build_place_name.py)",
+ "posiciones": {
+  "emblema": [
+   16,
+   8
+  ],
+  "ventana_superior": [
+   128,
+   96
+  ],
+  "nombre": [
+   30,
+   3
+  ],
+  "estacion": [
+   226,
+   188
+  ],
+  "ventana_inferior": [
+   128,
+   96
+  ]
+ },
+ "nombre_tamano": [
+  200,
+  16
+ ],
+ "origenes": {
+  "ventana_superior": [
+   -128,
+   -96
+  ],
+  "ventana_inferior": [
+   -128,
+   64
+  ],
+  "estacion_primavera": [
+   -32,
+   -16
+  ],
+  "estacion_verano": [
+   -40,
+   -16
+  ],
+  "estacion_otono": [
+   -40,
+   -16
+  ],
+  "estacion_invierno": [
+   -32,
+   -16
+  ],
+  "emblema": [
+   -16,
+   -8
+  ]
+ },
+ "texto": {
+  "b2": {
+   "color": "0x440",
+   "letra": [
+    255,
+    255,
+    255
+   ],
+   "sombra": [
+    115,
+    115,
+    115
+   ]
+  },
+  "w2": {
+   "color": "0x3c40",
+   "letra": [
+    0,
+    0,
+    0
+   ],
+   "sombra": [
+    115,
+    115,
+    115
+   ]
+  }
+ },
+ "animacion": {
+  "entrada": 10,
+  "espera": 30,
+  "salida": 12,
+  "oculto": 5,
+  "superior": {
+   "desde": -32,
+   "balanceo": -3,
+   "hasta": -64
+  },
+  "inferior": {
+   "desde": 32,
+   "balanceo": 3,
+   "hasta": 32
+  }
+ },
+ "emblemas": {
+  "11": "icon_city",
+  "15": "icon_none",
+  "19": "icon_bridge",
+  "23": "icon_route_1",
+  "27": "icon_route_2",
+  "31": "icon_route_3",
+  "35": "icon_route_4",
+  "39": "icon_route_5",
+  "43": "icon_route_6",
+  "47": "icon_route_7",
+  "51": "icon_route_8",
+  "55": "icon_route_9",
+  "59": "icon_route_10",
+  "63": "icon_route_11",
+  "67": "icon_route_12",
+  "71": "icon_route_13",
+  "75": "icon_route_14",
+  "79": "icon_route_15",
+  "83": "icon_route_16",
+  "87": "icon_route_18",
+  "91": "icon_route_19",
+  "95": "icon_route_20",
+  "99": "icon_route_22",
+  "103": "icon_route_23",
+  "107": "icon_town",
+  "113": "icon_route_17",
+  "117": "icon_route_21"
+ }
+}
