@@ -46,13 +46,20 @@ func _ready() -> void:
 	check(casa_en_su_sitio, "casa c12_house_01 de MAP01_22 en su sitio")
 	var mallas := mapa.find_children("*", "MeshInstance3D", true, false)
 	check(mallas.size() >= 20, "modelos importados (%d mallas)" % mallas.size())
-	var nearest := true
+	# Materiales de la DS: todos cambiados, y el modo espejo donde B2W2 lo usa (tejado del edificio).
+	var todos_ds := true
+	var espejo := false
 	for mi: MeshInstance3D in mallas:
 		for s in mi.mesh.get_surface_count():
-			var m := mi.mesh.surface_get_material(s) as BaseMaterial3D
-			if m != null and (m.texture_filter != BaseMaterial3D.TEXTURE_FILTER_NEAREST or not m.vertex_color_use_as_albedo):
-				nearest = false
-	check(nearest, "texturas sin filtrar y con el color de vértice de la DS")
+			var m := mi.get_surface_override_material(s) as ShaderMaterial
+			if m == null or not "texelFetch" in m.shader.code:
+				todos_ds = false
+			elif m.resource_name == "c12_b_01_yane" and m.get_shader_parameter("repeticion") == Vector2i(1, 2):
+				espejo = true
+	check(todos_ds, "todas las superficies con el material de la DS")
+	check(espejo, "el tejado c12_b_01_yane repite en S y refleja en T, como en el GLB")
+	var hoja := mapa.material_ds(StandardMaterial3D.new(), 33071, 33648)
+	check(hoja.get_shader_parameter("repeticion") == Vector2i(0, 2), "recortar y espejo por eje")
 	# Terreno (FieldChunkAccessor_GetTerrainCore).
 	var llegada := Vector2i(47, 762)
 	check(mapa.jugador.casilla == llegada, "el jugador llega a la casilla de Vuelo (%s)" % mapa.jugador.casilla)
@@ -88,9 +95,20 @@ func _ready() -> void:
 	check(mapa.jugador.position.is_equal_approx(Vector3((mapa.jugador.casilla.x + 0.5) * 16, mapa.jugador.position.y, (mapa.jugador.casilla.y + 0.5) * 16)), "acaba centrado en su casilla")
 	var cam_d := mapa.camara.position - (mapa.jugador.position + Vector3(0, 4, 0))
 	check(absf(cam_d.length() - 237.0) < 0.01, "la cámara le sigue")
-	# Sprite del jugador: billboard de 0,875 por píxel (28 unidades para 32 px).
-	check(mapa.jugador.billboard == BaseMaterial3D.BILLBOARD_ENABLED and is_equal_approx(mapa.jugador.pixel_size, 0.875), "billboard de B2W2 (0,875 por píxel)")
-	check(mapa.jugador.texture != null, "con la hoja de Nate/Rosa")
+	# Sprite del jugador: billboard, píxeles enteros de pantalla, adelantado hacia la cámara.
+	var spr := mapa.jugador.sprite
+	mapa.actualizar_camara()
+	check(spr.billboard == BaseMaterial3D.BILLBOARD_ENABLED and spr.texture != null, "billboard con la hoja de Nate/Rosa")
+	var pie := mapa.jugador.global_position
+	var hacia := (mapa.camara.global_position - pie).normalized()
+	check(absf((spr.global_position - pie).length() - Jugador3DBW2.ADELANTO) < 0.01 and (spr.global_position - pie).normalized().is_equal_approx(hacia), "sprite adelantado 28 hacia la cámara")
+	# A 360 px de alto: 2,09 px por unidad en el pie -> 0,875 × 2,09 = 1,83 -> 2 px por píxel de la hoja.
+	check(mapa.jugador.escala_pantalla == 2, "2 píxeles de pantalla por píxel de la hoja (%d)" % mapa.jugador.escala_pantalla)
+	var arriba := mapa.camara.unproject_position(spr.global_position + mapa.camara.global_basis.y * (32.0 * spr.pixel_size))
+	var abajo := mapa.camara.unproject_position(spr.global_position)
+	check(absf(abajo.y - arriba.y - 64.0) < 0.05, "el sprite mide 64 px de pantalla (%.2f)" % (abajo.y - arriba.y))
+	var pie_px := abajo.y - (spr.offset.y - 16.0) * 2.0
+	check(absf(pie_px - roundf(pie_px)) < 0.05, "el pie cae en un borde de píxel (%.3f)" % pie_px)
 	# DEBUG > Mapas 3D.
 	var lista: PackedStringArray = load("res://scripts/ui/debug/debug_menu.gd").maps3d_list()
 	check("aspertia_city" in lista, "DEBUG > Mapas 3D lista Ciudad Hiún")

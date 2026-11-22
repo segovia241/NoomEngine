@@ -40,8 +40,13 @@ está probada Ciudad Hiún; otras zonas pueden necesitar lo de «Lo que falta» 
 - pokebw2 ya trae cada trozo del archivo `a/0/0/8` como `.glb` (`res/field/maps/models/`) con
   rutas relativas a sus PNG; el script los copia con la misma estructura de carpetas.
 - Los materiales son **sin iluminación** (`KHR_materials_unlit`) con **color por vértice**, que es la
-  luz que la DS lleva horneada, y las texturas usan muestreo **NEAREST**. `Mapa3DBW2` lo fuerza en
-  todas las mallas al cargar.
+  luz que la DS lleva horneada, y las texturas usan muestreo **NEAREST**.
+- **Repetición por eje: repetir, espejo o recortar.** La DS refleja mucho las texturas (tejados,
+  fachadas, el gimnasio: una textura pequeña reflejada cubre el doble) y mezcla modos por eje. Godot
+  no tiene el espejo y solo un modo para los dos ejes, así que se veían mal. El generador guarda el
+  modo de cada material (`repeticion` del JSON) y `Mapa3DBW2.material_ds` cambia cada material por
+  un shader que lee el texel exacto (`texelFetch`) con el modo de cada eje, por el color de vértice;
+  los texels transparentes no se dibujan y los translúcidos se mezclan.
 - Todos los trozos cargados se dibujan con el **juego de texturas del área del jugador**
   (`areas/<área>.json`, `texture_set`): el de la Ruta 19 sale con las texturas de Ciudad Hiún, como
   en el juego.
@@ -81,15 +86,26 @@ campo vertical, así que se ve lo mismo de arriba abajo y algo más a los lados.
 
 ### Jugador
 - Billboard como los actores de B2W2 (`BillboardActorScene_Draw`, `src/gfl/billboard.c`): mira
-  siempre a la cámara. Cuadro de ±1 con escala 2 (`BILLBOARD_SCALES[0]`) en una escena de escala 7:
-  28 unidades para un sprite de 32 px (0,875 por píxel), con el pie sobre el suelo.
+  siempre a la cámara (es el hijo `sprite` de `Jugador3DBW2`; el nodo es el pie del jugador).
+- **Tamaño:** B2W2 usa un cuadro de ±1 con escala 2 (`BILLBOARD_SCALES[0]`) en una escena de escala 7:
+  28 unidades para un sprite de 32 px, que en la DS es casi un píxel de pantalla por píxel del
+  sprite. Aquí se redondea a un **número entero de píxeles de pantalla por píxel de la hoja** (2 a
+  640×360, 4 a 1280×720) y el pie se alinea a la rejilla de la pantalla: se ve igual que en su hoja.
+- **Profundidad:** el billboard se inclina hacia atrás con la cámara y su cabeza se metía en el
+  edificio de detrás. B2W2 dibuja los actores con la proyección movida hacia la cámara
+  (`objectProjectionMatrixOffset`, `FieldRenderPhase2_Fieldmap` en `src/ov036/fieldmap.c`); aquí el
+  sprite se acerca 28 unidades a la cámara por la línea de visión y se encoge en la misma
+  proporción, así que se ve en el mismo sitio y del mismo tamaño, pero por delante de la pared.
 - La hoja es la de Nate o Rosa (`graphics/characters/bw2/`, según `PlayerData.appearance`), 3×8.
 - Anda por casillas: 16 fotogramas por casilla (B2W2 hace 8 a 30 por segundo), 8 corriendo con B;
   al pulsar otra dirección primero se gira. La altura sigue al terreno en cada fotograma.
 
-### Aspecto de la DS
-- Con `resolucion_ds` (activado), el 3D se dibuja a 320×180 y se amplía ×2 sin filtrar: el pixelado
-  de las 192 líneas de la DS. Apagado, se dibuja a 640×360.
+### Resolución (`Mapa3DBW2.resolucion`)
+- **VENTANA** (por defecto): el 3D a la resolución real de la ventana (la interfaz 2D sigue escalada
+  como siempre) con antialiasing 4× en los bordes; las texturas siguen sin filtrar. Es como verlo en
+  la DS pero nítido. Al salir del mapa se deja el escalado como estaba.
+- **JUEGO**: a la resolución interna del proyecto (640×360), ampliada sin filtrar.
+- **DS**: a 320×180 ampliado ×2: el pixelado de las 192 líneas de la DS.
 - Fondo: el color `clear` del tramo de día de las luces del área (`res/lighting/field/<lights>.json`).
 
 ## Lo que falta

@@ -1,16 +1,27 @@
 class_name Jugador3DBW2
-extends Sprite3D
-## El jugador en un mapa 3D de B2W2 (Mapa3DBW2): un billboard como los actores de B2W2
-## (BillboardActorScene_Draw, src/gfl/billboard.c), que anda por casillas sobre el terreno del mapa.
+extends Node3D
+## El jugador en un mapa 3D de B2W2 (Mapa3DBW2): anda por casillas sobre el terreno del mapa y se
+## dibuja como los actores de B2W2, un billboard que mira a la cámara (BillboardActorScene_Draw,
+## src/gfl/billboard.c), en el hijo `sprite`.
 ##
-## Tamaño: B2W2 dibuja el cuadro de un actor de 32×32 de ±1 con escala 2 (BILLBOARD_SCALES[0],
-## field_actor_drawdata.c) en una escena de escala 7 (BILLBOARD_ACTOR_SCENE_SCALE): 28 unidades,
-## 0,875 por píxel. La hoja es la de B2W2 en el orden de Nova: 3 columnas (quieto, paso 1, paso 2) y
-## 8 filas (andar arriba, abajo, izquierda, derecha; luego correr en el mismo orden).
+## `position` es el pie del jugador (centro de la casilla, a la altura del suelo). El sprite:
+## - Tamaño: B2W2 dibuja el cuadro de un actor de 32×32 de ±1 con escala 2 (BILLBOARD_SCALES[0],
+##   field_actor_drawdata.c) en una escena de escala 7: 28 unidades, 0,875 por píxel, que en la DS
+##   es casi un píxel de pantalla por píxel del sprite. Aquí se redondea a un número entero de
+##   píxeles de pantalla por píxel de la hoja y se alinea a la rejilla de la pantalla, para que se vea
+##   igual que en su hoja, sin píxeles de distinto tamaño.
+## - Profundidad: B2W2 dibuja los actores con la proyección movida hacia la cámara
+##   (objectProjectionMatrixOffset, FieldRenderPhase2_Fieldmap en src/ov036/fieldmap.c) para que el
+##   billboard, que se inclina hacia atrás, no se meta en el edificio que tiene detrás. Aquí el
+##   sprite se acerca a la cámara `ADELANTO` unidades por la línea de visión y se encoge en la misma
+##   proporción: se ve en el mismo sitio y del mismo tamaño, pero por delante de lo que tiene detrás.
+## La hoja es la de B2W2 en el orden de Nova: 3 columnas (quieto, paso 1, paso 2) y 8 filas (andar
+## arriba, abajo, izquierda, derecha; luego correr en el mismo orden).
 ## Andar: 16 fotogramas por casilla a 60 por segundo (8 a 30, como B2W2); correr (B): la mitad.
 
-const PIXEL := 0.875
+const PIXEL_BW2 := 0.875
 const MARCO := 32
+const ADELANTO := 28.0
 const FOTOGRAMAS_ANDAR := 16
 const FOTOGRAMAS_CORRER := 8
 ## Fotogramas que tarda en girarse sin moverse cuando se pulsa otra dirección (toque corto = girar).
@@ -18,10 +29,13 @@ const FOTOGRAMAS_GIRO := 6
 
 var mapa: Mapa3DBW2
 var hoja: Texture2D
+var sprite: Sprite3D
 var casilla := Vector2i.ZERO
 var direccion := RpgConst.DIR_SOUTH
 var moviendo := false
 var corriendo := false
+## Píxeles de pantalla por píxel de la hoja (lo calcula ajustar_a_pantalla).
+var escala_pantalla := 1
 
 var _desde := Vector3.ZERO
 var _hasta := Vector3.ZERO
@@ -32,17 +46,22 @@ var _giro := 0
 
 
 func _ready() -> void:
-	texture = hoja
-	pixel_size = PIXEL
-	billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-	shaded = false
-	double_sided = true
-	# El pie del sprite (la fila de abajo) sobre el suelo, centrado en la casilla.
-	centered = true
-	offset = Vector2(0.0, MARCO / 2.0)
-	region_enabled = true
+	sprite = Sprite3D.new()
+	sprite.name = "Sprite"
+	sprite.texture = hoja
+	sprite.pixel_size = PIXEL_BW2
+	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	sprite.shaded = false
+	sprite.double_sided = true
+	sprite.centered = true
+	# El pie del sprite (la fila de abajo) en el origen del sprite.
+	sprite.offset = Vector2(0.0, MARCO / 2.0)
+	sprite.region_enabled = true
+	sprite.top_level = true
+	add_child(sprite)
+	sprite.global_position = global_position
 	_cuadro(0)
 
 
@@ -111,8 +130,39 @@ func _avanzar() -> void:
 		position = _suelo(_hasta)
 
 
+## Coloca el sprite para la cámara: adelantado hacia ella, a un número entero de píxeles de pantalla
+## por píxel de la hoja y con sus bordes en la rejilla de la pantalla. `alto` es el alto real en
+## píxeles de la imagen 3D.
+func ajustar_a_pantalla(cam: Camera3D, alto: float) -> void:
+	if sprite == null or cam == null:
+		return
+	var pie := global_position
+	var hacia_cam := cam.global_position - pie
+	var dist := hacia_cam.length()
+	if dist < 1.0:
+		return
+	var adelanto := minf(ADELANTO, dist * 0.5)
+	sprite.global_position = pie + hacia_cam / dist * adelanto
+	# Píxeles de pantalla por unidad a la profundidad del pie y del sprite.
+	var adelante := -cam.global_basis.z
+	var tan_mitad := tan(deg_to_rad(cam.fov) / 2.0)
+	var ppu_pie := alto / (2.0 * (pie - cam.global_position).dot(adelante) * tan_mitad)
+	var ppu_sprite := alto / (2.0 * (sprite.global_position - cam.global_position).dot(adelante) * tan_mitad)
+	escala_pantalla = maxi(1, roundi(PIXEL_BW2 * ppu_pie))
+	sprite.pixel_size = escala_pantalla / ppu_sprite
+	# Alinear: el pie (borde de abajo, centro) en un borde de píxel de la pantalla.
+	var en_pantalla := cam.unproject_position(sprite.global_position)
+	var vista := cam.get_viewport().get_visible_rect().size
+	var factor := alto / vista.y if vista.y > 0 else 1.0
+	var px := en_pantalla * factor
+	var fx := roundf(px.x) - px.x
+	var fy := roundf(px.y) - px.y
+	# offset en píxeles de la hoja (y hacia arriba); cada uno ocupa escala_pantalla píxeles de pantalla.
+	sprite.offset = Vector2(fx / escala_pantalla, MARCO / 2.0 - fy / escala_pantalla)
+
+
 func _cuadro(columna: int) -> void:
-	if hoja == null:
+	if hoja == null or sprite == null:
 		return
 	var fila := 0
 	match direccion:
@@ -123,7 +173,7 @@ func _cuadro(columna: int) -> void:
 	var filas := int(hoja.get_height()) / MARCO
 	if corriendo and moviendo and filas >= 8:
 		fila += 4
-	region_rect = Rect2(columna * MARCO, fila * MARCO, MARCO, MARCO)
+	sprite.region_rect = Rect2(columna * MARCO, fila * MARCO, MARCO, MARCO)
 
 
 static func _vector(dir: int) -> Vector2i:

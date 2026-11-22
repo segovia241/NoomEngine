@@ -3,8 +3,8 @@ extends Node3D
 ## Mapa 3D de Black 2 / White 2 recreado con sus propios recursos (tools/rpg/build_bw2_mapa3d.py):
 ## los trozos de la matriz y sus props están en la escena (Trozos, Props); este script pone el
 ## terreno (alturas y colisiones de FieldChunkAccessor_GetTerrainCore, src/ov036/field_map_chunk_height.c),
-## la cámara del campo de B2W2 (FieldCameraApply_TransRot, src/ov036/field_camera.c), el jugador y el
-## color de fondo de la luz del área. Unidades de la DS: una casilla mide 16.
+## la cámara del campo de B2W2 (FieldCameraApply_TransRot, src/ov036/field_camera.c), el jugador, el
+## color de fondo de la luz del área y los materiales de la DS. Unidades de la DS: una casilla mide 16.
 ##
 ## Se abre desde DEBUG > Mapas 3D. Esc vuelve a la escena desde la que se abrió (`volver_a`).
 ## Guía: docs/MAPA_3D_BW2.md.
@@ -14,17 +14,28 @@ const TROZO := 512.0
 const SIN_TIPO := 0xffffffff
 const CLASE_NINGUNA := 0xff
 const FLAG_COLISION := 0x1
+## Modos de repetición de glTF (los guarda el generador por material).
+const REPETIR := 10497
+const ESPEJO := 33648
+const RECORTAR := 33071
+
+## Resolución a la que se dibuja el 3D.
+enum Resolucion {
+	VENTANA, ## La de la ventana, con antialiasing de bordes (como la DS, pero nítido).
+	JUEGO, ## La interna del juego (640×360), ampliada sin filtrar.
+	DS, ## La mitad (320×180), ampliada sin filtrar: el pixelado de las 192 líneas de la DS.
+}
 
 ## JSON del mapa (data/mapas3d/<zona>.json).
 @export_file("*.json") var datos: String = ""
-## Dibujar el 3D a la mitad de resolución (320×180, ×2 sin filtrar): el aspecto de las 192 líneas de la DS.
-@export var resolucion_ds := true
+@export var resolucion: Resolucion = Resolucion.VENTANA
 ## Gráfico del jugador (hoja 3×8 de B2W2: andar arriba, abajo, izquierda, derecha y correr). Vacío =
 ## según PlayerData.appearance (Nate o Rosa).
 @export var hoja_jugador: Texture2D
 
 ## Escena a la que vuelve Esc (la pone quien abre el mapa).
 static var volver_a: String = ""
+static var _shaders: Dictionary = {}
 
 var info: Dictionary = {}
 var planos: Array = []
@@ -33,11 +44,14 @@ var trozos: Dictionary = {}
 var camara: Camera3D
 var jugador: Jugador3DBW2
 var _cam: Dictionary = {}
+var _vista: Viewport
+var _escala_antes := -1
+var _msaa_antes := -1
 
 
 func _ready() -> void:
 	cargar(datos)
-	_preparar_materiales(self)
+	preparar_materiales()
 	camara = Camera3D.new()
 	camara.name = "CamaraBW2"
 	var c: Dictionary = info.get("camara", {})
@@ -59,9 +73,17 @@ func _ready() -> void:
 	var llegada: Array = info.get("llegada", [0, 0])
 	jugador.colocar(Vector2i(int(llegada[0]), int(llegada[1])), RpgConst.DIR_SOUTH)
 	camara.current = true
+	_vista = get_viewport()
+	if DisplayServer.get_name() != "headless" and not Engine.is_editor_hint():
+		_aplicar_resolucion()
 	actualizar_camara()
-	if resolucion_ds and not Engine.is_editor_hint() and DisplayServer.get_name() != "headless":
-		_a_resolucion_ds()
+
+
+func _exit_tree() -> void:
+	var raiz := get_tree().root if is_inside_tree() else null
+	if raiz != null and _escala_antes >= 0:
+		raiz.content_scale_mode = _escala_antes as Window.ContentScaleMode
+		raiz.msaa_3d = _msaa_antes as Viewport.MSAA
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -75,7 +97,8 @@ func salir() -> void:
 	get_tree().change_scene_to_file(destino)
 
 
-func _physics_process(_delta: float) -> void:
+## La cámara y el sprite del jugador se colocan al dibujar, después de que el jugador se mueva.
+func _process(_delta: float) -> void:
 	actualizar_camara()
 
 
@@ -161,7 +184,7 @@ static func _idx(angulo: int) -> float:
 
 
 ## FieldCameraApply_TransRot: el ojo a `distancia` del objetivo (el jugador + target), en la dirección
-## (sin yaw · cos pitch, sin pitch, cos yaw · cos pitch).
+## (sin yaw · cos pitch, sin pitch, cos yaw · cos pitch). Después coloca el sprite del jugador.
 func actualizar_camara() -> void:
 	if camara == null or jugador == null:
 		return
@@ -172,31 +195,130 @@ func actualizar_camara() -> void:
 	var dir := Vector3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch)).normalized()
 	camara.position = objetivo + dir * float(_cam.get("distancia", 237))
 	camara.look_at(objetivo, Vector3.UP)
+	jugador.ajustar_a_pantalla(camara, alto_en_pixeles())
+
+
+## Alto real en píxeles de la imagen 3D (la ventana, el juego o el SubViewport de la DS).
+func alto_en_pixeles() -> float:
+	var vp := camara.get_viewport() if camara != null and camara.is_inside_tree() else get_viewport()
+	if vp is Window:
+		var w := vp as Window
+		if w.content_scale_mode == Window.CONTENT_SCALE_MODE_VIEWPORT and w.content_scale_size.y > 0:
+			return float(w.content_scale_size.y)
+		return float(w.size.y)
+	if vp is SubViewport:
+		return float((vp as SubViewport).size.y)
+	return 360.0
 
 
 # --- Aspecto -----------------------------------------------------------------
 
-## Texturas sin filtrar (los samplers de los GLB de B2W2 son NEAREST) y el color de vértice, que es
-## la luz que la DS lleva horneada en los modelos del mapa.
-func _preparar_materiales(nodo: Node) -> void:
-	if nodo is MeshInstance3D:
-		var mi := nodo as MeshInstance3D
-		if mi.mesh != null:
-			for s in mi.mesh.get_surface_count():
-				var mat := mi.mesh.surface_get_material(s)
-				if mat is BaseMaterial3D:
-					var bm := mat as BaseMaterial3D
-					bm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-					bm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-					bm.vertex_color_use_as_albedo = true
-	for h in nodo.get_children():
-		_preparar_materiales(h)
+## Cambia cada material de los modelos por el de la DS (ver `material_ds`).
+func preparar_materiales() -> void:
+	var repeticion: Dictionary = info.get("repeticion", {})
+	var hechos: Dictionary = {}
+	for grupo in ["Trozos", "Props"]:
+		var nodo := get_node_or_null(grupo)
+		if nodo == null:
+			continue
+		for inst in nodo.get_children():
+			var modos: Dictionary = repeticion.get(inst.scene_file_path, {})
+			for mi: MeshInstance3D in inst.find_children("*", "MeshInstance3D", true, false):
+				if mi.mesh == null:
+					continue
+				for s in mi.mesh.get_surface_count():
+					var m := mi.mesh.surface_get_material(s) as BaseMaterial3D
+					if m == null:
+						continue
+					if not hechos.has(m):
+						var w: Array = modos.get(m.resource_name, [REPETIR, REPETIR])
+						hechos[m] = material_ds(m, int(w[0]), int(w[1]))
+					mi.set_surface_override_material(s, hechos[m])
+
+
+## Material como lo dibuja la DS: el texel exacto (sin filtrar) con el modo de repetición de cada eje
+## (repetir, espejo o recortar; Godot no tiene el espejo y solo un modo para los dos ejes), por el
+## color de vértice (la luz horneada del mapa), sin sombrear; los texels transparentes no se dibujan.
+static func material_ds(base: BaseMaterial3D, wrap_s: int, wrap_t: int) -> ShaderMaterial:
+	var mezcla := base.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA \
+			or base.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
+	var dos_caras := base.cull_mode == BaseMaterial3D.CULL_DISABLED
+	var mat := ShaderMaterial.new()
+	mat.resource_name = base.resource_name
+	mat.shader = _shader_ds(mezcla, dos_caras)
+	mat.set_shader_parameter("textura", base.albedo_texture)
+	mat.set_shader_parameter("con_textura", base.albedo_texture != null)
+	mat.set_shader_parameter("color", base.albedo_color)
+	mat.set_shader_parameter("repeticion", Vector2i(_modo(wrap_s), _modo(wrap_t)))
+	mat.set_shader_parameter("corte", 0.5 if base.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR else 0.02)
+	return mat
+
+
+static func _modo(gl: int) -> int:
+	match gl:
+		RECORTAR: return 0
+		ESPEJO: return 2
+	return 1
+
+
+static func _shader_ds(mezcla: bool, dos_caras: bool) -> Shader:
+	var clave := "%s_%s" % [mezcla, dos_caras]
+	if _shaders.has(clave):
+		return _shaders[clave]
+	var modos := "unshaded, %s, %s" % ["cull_disabled" if dos_caras else "cull_back",
+			"blend_mix, depth_draw_opaque" if mezcla else "depth_draw_opaque"]
+	var codigo := """shader_type spatial;
+render_mode %s;
+// Material de la DS (Mapa3DBW2.material_ds).
+uniform sampler2D textura : source_color, filter_nearest;
+uniform bool con_textura = true;
+uniform vec4 color : source_color = vec4(1.0);
+uniform ivec2 repeticion = ivec2(1, 1); // 0 recortar, 1 repetir, 2 espejo
+uniform float corte = 0.5;
+
+int envolver(int i, int n, int modo) {
+	if (modo == 0) return clamp(i, 0, n - 1);
+	if (modo == 1) return ((i %% n) + n) %% n;
+	int m = ((i %% (2 * n)) + 2 * n) %% (2 * n);
+	return m < n ? m : 2 * n - 1 - m;
+}
+
+void fragment() {
+	vec4 c = color * COLOR;
+	if (con_textura) {
+		ivec2 tam = textureSize(textura, 0);
+		ivec2 t = ivec2(floor(UV * vec2(tam)));
+		c *= texelFetch(textura, ivec2(envolver(t.x, tam.x, repeticion.x), envolver(t.y, tam.y, repeticion.y)), 0);
+	}
+	if (c.a < corte) discard;
+	ALBEDO = c.rgb;
+	%s
+}
+""" % [modos, "ALPHA = c.a;" if mezcla else ""]
+	var sh := Shader.new()
+	sh.code = codigo
+	_shaders[clave] = sh
+	return sh
 
 
 func _hoja_por_aspecto() -> Texture2D:
 	var chica := PlayerData.current != null and PlayerData.current.appearance == 1
 	var ruta := "res://graphics/characters/bw2/%s/andar_correr.png" % ("rosa" if chica else "nate")
 	return load(ruta) as Texture2D if ResourceLoader.exists(ruta) else null
+
+
+## VENTANA: el 3D a la resolución de la ventana (la interfaz 2D sigue escalada) con antialiasing;
+## DS: a 320×180 en un SubViewport ampliado ×2; JUEGO: como está el proyecto.
+func _aplicar_resolucion() -> void:
+	var raiz := get_tree().root
+	match resolucion:
+		Resolucion.VENTANA:
+			_escala_antes = raiz.content_scale_mode
+			_msaa_antes = raiz.msaa_3d
+			raiz.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+			raiz.msaa_3d = Viewport.MSAA_4X
+		Resolucion.DS:
+			_a_resolucion_ds()
 
 
 ## Mueve el mundo 3D a un SubViewport de la mitad de tamaño, ampliado ×2 sin filtrar.

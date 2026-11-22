@@ -116,6 +116,25 @@ def escribir_glb(destino: Path, origen: Path, gltf: dict) -> None:
         destino.write_bytes(nuevo)
 
 
+# Modo de repetición de cada material de cada modelo copiado: res:// -> {material: [wrapS, wrapT]}
+# (los códigos de glTF: 10497 repetir, 33648 espejo, 33071 recortar). Godot no tiene el modo espejo,
+# que la DS usa mucho (una copa de árbol es un cuarto de círculo reflejado), así que Mapa3DBW2 lo
+# aplica con su propio material.
+REPETICION: dict[str, dict[str, list[int]]] = {}
+
+
+def repeticion(gltf: dict) -> dict[str, list[int]]:
+    out = {}
+    for m in gltf.get("materials", []):
+        tex = m.get("pbrMetallicRoughness", {}).get("baseColorTexture")
+        if tex is None:
+            continue
+        sampler = gltf["textures"][tex["index"]].get("sampler")
+        sm = gltf.get("samplers", [])[sampler] if sampler is not None else {}
+        out[m.get("name", "")] = [sm.get("wrapS", 10497), sm.get("wrapT", 10497)]
+    return out
+
+
 def copiar_modelo(glb: Path, juego_texturas: str = "") -> str:
     """Copia el GLB y sus texturas a la plantilla con la misma ruta relativa a res/field. Devuelve res://.
 
@@ -138,7 +157,9 @@ def copiar_modelo(glb: Path, juego_texturas: str = "") -> str:
         else:
             print(f"  aviso: {glb.parent.name} usa {uri}, que no existe", file=sys.stderr)
     escribir_glb(PLANTILLA / GRAFICOS / rel, glb, gltf)
-    return f"res://{GRAFICOS}/{rel.as_posix()}"
+    ruta = f"res://{GRAFICOS}/{rel.as_posix()}"
+    REPETICION[ruta] = repeticion(gltf)
+    return ruta
 
 
 def indice_props() -> dict[str, dict[int, Path]]:
@@ -243,6 +264,7 @@ def main() -> int:
         "planos": planos.lista,
         "trozos": trozos,
         "props": props,
+        "repeticion": REPETICION,
     }
     datos = PLANTILLA / "data" / "mapas3d" / f"{zona}.json"
     datos.parent.mkdir(parents=True, exist_ok=True)
