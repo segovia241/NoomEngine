@@ -115,7 +115,138 @@ func _ready() -> void:
 	check(suelo.efectos.buscar(0x200030) == propio and suelo.efectos.buscar(0x200030).encuentro == "", "un efecto propio en la lista (otra clase, sin encuentros)")
 	suelo.lanzar(j, j.casilla, propio, true)
 	check(suelo._sonido.stream == propio.sonido, "su sonido suena al pisarlo")
+	# Como B2W2: la hierba con la luz del campo (lights = 1), y al salir hacia el norte se queda hasta
+	# acabar el paso, salvo la muy alta (GRASS_ENDS_ON_LEAVE).
+	suelo.lanzar(j, j.casilla, e, false)
+	var ultimo: Billboard3DBW2 = suelo.get_children().filter(func(n): return n is Billboard3DBW2)[-1]
+	check(e.con_luz and ultimo.tinte == mapa.luz_efectos and mapa.luz_efectos.r < 0.9, "la hierba lleva la luz del campo (%s)" % mapa.luz_efectos)
+	var muy_alta := suelo.efectos.buscar(0x240008)
+	check(muy_alta.acaba_al_salir and not e.acaba_al_salir, "la muy alta se va al salir; la normal no")
+	var falso := Jugador3DBW2.new()
+	var c0 := Vector2i(10, 10)
+	falso._desde = Mapa3DBW2.centro_casilla(c0)
+	falso.casilla = c0 + Vector2i(0, -1)
+	falso.moviendo = true
+	falso.direccion = RpgConst.DIR_NORTH
+	check(Suelo3DBW2.sigue_en(falso, c0, e), "saliendo hacia el norte, la hierba se queda hasta acabar el paso")
+	check(not Suelo3DBW2.sigue_en(falso, c0, muy_alta), "la muy alta, no")
+	falso.direccion = RpgConst.DIR_SOUTH
+	falso.casilla = c0 + Vector2i(0, 1)
+	check(not Suelo3DBW2.sigue_en(falso, c0, e), "hacia otro lado se va al empezar el paso")
+	falso.moviendo = false
+	falso.casilla = c0 + Vector2i(0, -1)
+	falso.direccion = RpgConst.DIR_NORTH
+	check(not Suelo3DBW2.sigue_en(falso, c0, e), "y al acabar el paso hacia el norte, también")
+	falso.free()
+	# Vuelta del combate: llega en negro (battle_scene._leave) y el mapa 3D aclara la pantalla.
+	mapa.queue_free()
+	await _frames(2)
+	RpgMapTravel.set_black(true)
+	RpgMapTravel.next_arrival_fade = 8.0 / 60.0
+	NovaScript.returning_from_battle = true
+	await _frames(2)
+	check(RpgMapTravel.is_black(), "la pantalla llega en negro del combate")
+	var mapa_vuelta := (load("res://scenes/maps3d/aspertia_city.tscn") as PackedScene).instantiate() as Mapa3DBW2
+	add_child(mapa_vuelta)
+	await _frames(30)
+	check(not RpgMapTravel.is_black() and RpgMapTravel._fade_rect.color.a < 0.01, "al volver del combate, el mapa 3D se aclara (no se queda en negro)")
+	check(RpgMapTravel.next_arrival_fade < 0.0 and not NovaScript.returning_from_battle, "consume el fundido de llegada y la vuelta del combate")
+	await _seguidores(mapa_vuelta)
+	# El combate del DEBUG en el mapa 3D vuelve a este mapa (antes iba al 2D de reserva).
+	var campo := mapa_vuelta.campo
+	# Como en el juego, el mapa es la escena actual: el combate la sustituye (y no a esta sonda).
+	mapa_vuelta.reparent(get_tree().root)
+	get_tree().current_scene = mapa_vuelta
+	GameState.return_scene = ""
+	var info_debug := {"kind": "trainer", "name": "Rival de prueba", "team": PartyPokemon.create("pikachu", 5).to_showdown_set(), "format": "gen9randombattle"}
+	check(campo.pedir_combate(info_debug), "DEBUG > Combate en el mapa 3D: lo atiende el campo")
+	check(GameState.return_scene == mapa_vuelta.scene_file_path and GameState.return_coords == mapa_vuelta.jugador.casilla, "y apunta volver a este mapa 3D (%s)" % GameState.return_scene)
+	campo._soltar()
+	check(campo.ocupado and mapa_vuelta.jugador.bloqueado, "el campo sigue parado aunque se cierre el menú en diferido")
+	# Que entre el combate (carga en otro hilo) antes de salir: si no, se sale con el hilo a medias.
+	var espera := 0
+	while not (get_tree().current_scene != null and get_tree().current_scene.has_method("begin_loading")) and espera < 60 * 30:
+		await _frames(1)
+		espera += 1
+	check(get_tree().current_scene != null and get_tree().current_scene.has_method("begin_loading"), "empieza el combate")
+	var combate := get_tree().current_scene
+	espera = 0
+	while combate != null and int(combate.get("mode")) == 0 and espera < 60 * 30:
+		await _frames(1)
+		espera += 1
 	_fin()
+
+
+## Pokémon seguidores en el mapa 3D (Seguidor3DBW2): detrás del jugador, le siguen paso a paso, el
+## jugador les pasa por encima y los NPC no, se les habla, se ocultan con Surf, varios en fila.
+func _seguidores(m: Mapa3DBW2) -> void:
+	var campo := m.campo
+	var j := m.jugador
+	PlayerData.current.party.clear()
+	PlayerData.current.add_to_party(PartyPokemon.create("pikachu", 10))
+	PlayerData.current.add_to_party(PartyPokemon.create("garchomp", 50))
+	GameFlags.set_value("followers", 1)
+	campo.refrescar_seguidores()
+	await _frames(2)
+	check(campo.seguidores.size() == 1 and campo.seguidores[0].pokemon.species == "Pikachu", "un Pokémon seguidor: el primero del equipo")
+	var sg: Seguidor3DBW2 = campo.seguidores[0]
+	check(sg.hoja != null and sg.marco == 32 and sg.sprite.visible, "con su hoja de mapa (32 px)")
+	var d := sg.casilla - j.casilla
+	check(absi(d.x) + absi(d.y) == 1, "detrás del jugador (%s y %s)" % [sg.casilla, j.casilla])
+	# Un paso del jugador: el seguidor pisa la casilla que deja.
+	var paso := -1
+	for dd in [RpgConst.DIR_NORTH, RpgConst.DIR_SOUTH, RpgConst.DIR_WEST, RpgConst.DIR_EAST]:
+		var c := j.casilla + Jugador3DBW2._vector(dd)
+		if c != sg.casilla and m.puede_pasar(j.casilla, c):
+			paso = dd
+			break
+	var antes := j.casilla
+	j.direccion = paso
+	check(paso >= 0 and j.intentar_paso(paso), "el jugador da un paso")
+	await _frames(1)
+	check(sg.moviendo and sg.casilla == antes, "el seguidor va a la casilla que deja el jugador")
+	await _frames(30)
+	check(not sg.moviendo and sg.casilla == antes, "y llega")
+	# Media vuelta: el jugador le pasa por encima; un NPC no.
+	check(m.puede_pasar(j.casilla, sg.casilla), "el jugador puede pisar al seguidor")
+	check(not campo.permite_paso(sg.casilla + Vector2i(40, 40), sg.casilla), "un NPC no")
+	# Hablarle.
+	j.direccion = _hacia(j.casilla, sg.casilla)
+	campo.hablar_seguidor(sg)
+	await _frames(2)
+	check(campo.caja.is_open() and "parece contento de ir contigo" in " ".join(campo.caja._lineas), "al hablarle: «Pikachu parece contento de ir contigo.»")
+	campo.caja.close()
+	await _frames(10)
+	# Surf: se oculta.
+	j.surfeando = true
+	await _frames(2)
+	check(not sg.visible, "con Surf se oculta")
+	j.surfeando = false
+	campo.colocar_seguidores()
+	check(sg.visible, "en tierra vuelve a salir")
+	# Dos en fila.
+	GameFlags.set_value("followers", 2)
+	campo.refrescar_seguidores()
+	await _frames(2)
+	check(campo.seguidores.size() == 2 and campo.seguidores[1].marco == campo.seguidores[1].hoja.get_height(), "dos seguidores (Garchomp, el cuadro del alto de su hoja)")
+	var c0: Vector2i = campo.seguidores[0].casilla
+	var c1: Vector2i = campo.seguidores[1].casilla
+	check(c0 != c1 and c0 != j.casilla and c1 != j.casilla, "en fila, cada uno en su casilla (%s %s %s)" % [j.casilla, c0, c1])
+	# Sin seguidores en este mapa.
+	m.pokemon_seguidores = false
+	campo.refrescar_seguidores()
+	check(campo.seguidores.is_empty(), "pokemon_seguidores = false los quita")
+	m.pokemon_seguidores = true
+	GameFlags.set_value("followers", 1)
+	campo.refrescar_seguidores()
+
+
+func _hacia(desde: Vector2i, hacia: Vector2i) -> int:
+	var d := hacia - desde
+	if d.y < 0: return RpgConst.DIR_NORTH
+	if d.y > 0: return RpgConst.DIR_SOUTH
+	if d.x < 0: return RpgConst.DIR_WEST
+	return RpgConst.DIR_EAST
 
 
 func _fin() -> void:

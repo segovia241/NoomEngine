@@ -178,6 +178,23 @@ def indice_props() -> dict[str, dict[int, Path]]:
     return lotes
 
 
+def luz_de_efectos(periodo: dict, camara: dict) -> list:
+    """La luz con la que B2W2 dibuja los efectos del campo que la llevan (la hierba: fldeff_grass.c
+    `lights = 1`, la luz 0): material de BILLBOARD_ACTOR_DEFAULT_CONFIG (difuso 31, ambiente 16) y la
+    normal hacia la cámara (BillboardActorScene_Draw). Por canal: color de la luz × (difuso ×
+    max(0, −L·N) + ambiente), hasta 1. Sin el término especular."""
+    import math
+    l0 = periodo["lights"][0]
+    if not l0.get("enabled", True):
+        return [0.0, 0.0, 0.0]
+    p = camara["pitch"] / 65536 * 2 * math.pi
+    y = camara["yaw"] / 65536 * 2 * math.pi
+    n = (math.sin(y) * math.cos(p), math.sin(p), math.cos(y) * math.cos(p))
+    d = [l0["direction"][k] / 4096 for k in ("x", "y", "z")]
+    difuso = max(0.0, -(d[0] * n[0] + d[1] * n[1] + d[2] * n[2]))
+    return [round(min(1.0, l0["color"][c] / 31 * (difuso + 16 / 31)), 4) for c in ("red", "green", "blue")]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--zona", default="aspertia_city")
@@ -263,6 +280,7 @@ def main() -> int:
     # (`end.hour` es el tramo de field_light.c: 0 mañana, 1 día, 2 tarde, 3 noche, 4 madrugada).
     dia = next(p for p in luces["periods"] if p["end"]["hour"] == 1)
     fondo = [round(dia["clear"][c] / 31, 4) for c in ("red", "green", "blue")]
+    luz_efectos = luz_de_efectos(dia, camara)
     salida = {
         "zona": zona,
         "nombre": NOMBRES.get(zona, zona),
@@ -279,6 +297,7 @@ def main() -> int:
             "objetivo": [camara["target"][k] / 4096 for k in ("x", "y", "z")],
         },
         "fondo": fondo,
+        "luz_efectos": luz_efectos,
         "musica": info_zona.get("bgm", ""),
         "llegada": llegada,
         "planos": planos.lista,

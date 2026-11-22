@@ -79,14 +79,14 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Música de la zona — 0 %
   - Warps, carteles y scripts — 0 %
 
-## 2. Combate — 76 %
+## 2. Combate — 78 %
 - **Reglas (simulador de Showdown portado)** — 100 % (`docs/BATTLE_SIMULATOR.md`)
 - **IA de los rivales** — 100 %
 - **Escena individual** (presentación, cámara, animaciones, PS, mensajes) — 100 % (`docs/BATTLE_STAGE.md`)
-- **Combate doble** — 20 %
+- **Combate doble** — 60 %
   - Presentación de dobles — 100 %
-  - Elegir por cada Pokémon — 0 %
-  - Objetivos de los movimientos — 0 %
+  - Elegir por cada Pokémon (una mecánica por turno, mochila, atrapados) — 100 %
+  - Objetivos de los movimientos — 100 %
   - Cuadro de PS por puesto — 0 %
   - Compañero del jugador (multi) — 0 %
 - **Ventana de habilidad** — 100 % (`docs/ABILITY_POPUP.md`)

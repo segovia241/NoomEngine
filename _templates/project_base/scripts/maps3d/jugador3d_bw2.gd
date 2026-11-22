@@ -46,6 +46,8 @@ var moviendo := false
 var corriendo := false
 ## Píxeles de pantalla por píxel de la hoja (lo calcula ajustar_a_pantalla).
 var escala_pantalla := 1
+## Píxeles del cuadro de la hoja (32 los personajes; un Pokémon seguidor grande, 64).
+var marco := MARCO
 ## Lado del cuadro del sprite en unidades (32 × 0,875, encogido por el adelanto).
 var lado := MARCO * PIXEL_BW2
 var _material: ShaderMaterial
@@ -214,7 +216,7 @@ func ajustar_a_pantalla(cam: Camera3D, alto: float, escala_fija := 0) -> void:
 	var ppu := alto / (2.0 * prof * tan_mitad)
 	# Con el campo de visión que ajusta Mapa3DBW2 sale entero (salvo redondeo de coma flotante).
 	escala_pantalla = escala_fija if escala_fija > 0 else maxi(1, roundi(PIXEL_BW2 * ppu_pie))
-	lado = MARCO * escala_pantalla / ppu
+	lado = marco * escala_pantalla / ppu
 	var b := cam.global_basis.orthonormalized()
 	# Alinear el pie (centro del borde de abajo; el ancho, 32 × escala, es par) a un borde de píxel.
 	var vista := cam.get_viewport().get_visible_rect().size

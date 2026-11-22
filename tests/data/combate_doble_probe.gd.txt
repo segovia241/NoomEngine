@@ -1,0 +1,218 @@
+extends Node
+## Sonda de test_combate_doble (dentro de un proyecto nuevo): un combate doble contra entrenador de
+## principio a fin, pulsando los botones de RpgInput como un jugador (no llamando a funciones de la
+## escena), para encontrar dónde se queda parado.
+
+var failures := 0
+var rng := RandomNumberGenerator.new()
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	# Más deprisa: los mensajes y animaciones cuentan fotogramas de física.
+	Engine.physics_ticks_per_second = 240
+	Engine.max_physics_steps_per_frame = 16
+	Engine.time_scale = 4.0
+	# Que el motor termine de poner esta escena como la principal antes de cambiar current_scene.
+	await get_tree().process_frame
+	for seed in ["1,2,3,4", "9,8,7,6", "5,5,5,5"]:
+		await combate(seed, 50)
+	# Y uno que se gana (mi equipo mucho más fuerte): el final de victoria contra entrenador en dobles.
+	await combate("2,4,6,8", 100, 20)
+	print("PROBE OK" if failures == 0 else "PROBE FALLA (%d)" % failures)
+	get_tree().quit(1 if failures > 0 else 0)
+
+
+func _equipo(especies: Array, nivel := 50) -> Array[PartyPokemon]:
+	var out: Array[PartyPokemon] = []
+	for sp in especies:
+		var pk := PartyPokemon.create(String(sp), nivel)
+		if pk != null:
+			pk.tera_type = "Fire"
+			out.append(pk)
+	return out
+
+
+func _team_text(mons: Array[PartyPokemon]) -> String:
+	var sets := PackedStringArray()
+	for pk in mons:
+		sets.append(pk.to_showdown_set())
+	return "\n\n".join(sets)
+
+
+## Pulsa un botón durante dos fotogramas de física (como un toque).
+func pulsar(boton: StringName) -> void:
+	Input.action_press(boton)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	Input.action_release(boton)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+
+
+func combate(seed: String, nivel_mio := 50, nivel_rival := 50) -> void:
+	print("PROBE -- combate doble, semilla ", seed)
+	PlayerData.current = PlayerData.new_game()
+	for pk in _equipo(["charizard", "charizardgmax", "pikachu", "garchomp"], nivel_mio):
+		PlayerData.current.add_to_party(pk)
+	check(PlayerData.current.party.size() == 4, "[%s] mi equipo: %s" % [seed, PlayerData.current.party.map(func(p): return p.species)])
+	var rival := _equipo(["charizardgmax", "charizardmegay", "snorlax", "gengar"], nivel_rival)
+	var battle: Node = (load("res://scenes/battle/battle_scene.tscn") as PackedScene).instantiate()
+	battle.encounter = battle.Encounter.TRAINER
+	battle.trainer_name = "Rival de prueba"
+	battle.trainer_team = _team_text(rival)
+	battle.battle_format = "gen9randomdoublesbattle"
+	battle.battle_seed = seed
+	# Sin mapa al que volver: se para al salir (_leaving).
+	battle.fallback_scene = "res://probe_fin.tscn"
+	battle.begin_loading()   # como el mapa: crea el simulador ya
+	get_tree().root.add_child(battle)
+	get_tree().current_scene = battle
+	var rechazos := []
+	battle.runner.choice_error.connect(func(side: String, msg: String) -> void: rechazos.append(msg))
+	rng.seed = hash(seed)
+	var turnos := 0
+	var elecciones := 0
+	var teras := 0
+	var objetivos := 0
+	var cambios := 0
+	var forzados := 0
+	var objetos := 0
+	var ultimo := ""
+	var parado := 0
+	var t0 := Time.get_ticks_msec()
+	var acabado := false
+	while Time.get_ticks_msec() - t0 < 300000:
+		if not is_instance_valid(battle) or not battle.is_inside_tree():
+			print("PROBE   la escena de combate salió del árbol (modo %s, ganador «%s»)" % [battle.mode if is_instance_valid(battle) else -1, battle.winner if is_instance_valid(battle) else "?"])
+			acabado = is_instance_valid(battle) and not battle.winner.is_empty()
+			break
+		await get_tree().physics_frame
+		var modo: int = battle.mode
+		var texto: String = battle.get_node("%MessageLabel").text
+		var firma := "%d|%s|%d|%d|%s" % [modo, texto, battle.cursor, battle.choice_slot, battle.events.size()]
+		if firma == ultimo:
+			parado += 1
+		else:
+			parado = 0
+			ultimo = firma
+		if modo == battle.Mode.END:
+			# Al salir (_leave) vuelve al mapa: ya ha terminado.
+			if battle._leaving:
+				acabado = not battle.winner.is_empty()
+				break
+			if parado > 2400:
+				break
+			continue
+		# Mensajes: A de vez en cuando (y para no esperar).
+		if modo == battle.Mode.MESSAGES or modo == battle.Mode.LOADING:
+			if parado > 0 and parado % 30 == 0:
+				await pulsar(&"nova_a")
+			if parado > 2400:
+				break
+			continue
+		# Menús: se decide y se pulsa.
+		match modo:
+			battle.Mode.MAIN:
+				if battle.choice_slot == 0:
+					turnos += 1
+				# Turno 2 de esta semilla: el primero usa un objeto de la mochila (lo que hace la
+				# mochila al usarlo: gasta su acción) y el segundo elige como siempre.
+				if seed == "9,8,7,6" and turnos == 2 and battle.choice_slot == 0 and objetos == 0:
+					objetos += 1
+					battle.mode = battle.Mode.MESSAGES
+					battle._slot_chosen("pass")
+					continue
+				# A veces POKéMON (cambiar), casi siempre LUCHAR.
+				var quiero := 2 if rng.randf() < 0.12 else 0
+				await _ir_a(battle, quiero)
+				await pulsar(&"nova_a")
+				elecciones += 1
+			battle.Mode.MOVES:
+				# Si se puede teracristalizar, Select hasta tenerla.
+				if battle.mechanic_kinds.has("tera") and battle.current_mechanic() != "tera":
+					for i in battle.mechanic_kinds.size() + 1:
+						if battle.current_mechanic() == "tera":
+							break
+						await pulsar(&"nova_select")
+					if battle.current_mechanic() == "tera":
+						teras += 1
+				var entradas: Array = battle._move_entries()
+				var validos := []
+				for i in entradas.size():
+					if not entradas[i].get("disabled", false):
+						validos.append(i)
+				if validos.is_empty():
+					await pulsar(&"nova_b")
+				else:
+					await _ir_a(battle, validos[rng.randi() % validos.size()])
+					await pulsar(&"nova_a")
+			battle.Mode.TARGET:
+				objetivos += 1
+				var entradas: Array = battle._target_entries()
+				var validos := []
+				for i in entradas.size():
+					if not entradas[i].get("disabled", false):
+						validos.append(i)
+				if not validos.is_empty():
+					await _ir_a(battle, validos[rng.randi() % validos.size()])
+				await pulsar(&"nova_a")
+			battle.Mode.PARTY:
+				if battle.forced_switch:
+					forzados += 1
+				var entradas: Array = battle._party_entries()
+				var validos := []
+				for i in entradas.size():
+					if not entradas[i].get("disabled", false):
+						validos.append(i)
+				if validos.is_empty():
+					await pulsar(&"nova_b")
+				else:
+					var dest: int = validos[0]
+					var vueltas := 0
+					while battle.cursor != dest and vueltas < 8 and battle.mode == battle.Mode.PARTY:
+						await pulsar(&"nova_down")
+						vueltas += 1
+					await pulsar(&"nova_a")
+					cambios += 1
+			_:
+				pass
+		if parado > 2400:
+			break
+	var lg: Array = battle.runner.get_log() if is_instance_valid(battle) and battle.runner != null else []
+	var ok := acabado
+	if not ok:
+		print("PROBE   parado: modo=%s texto=«%s» puesto=%s petición=%s" % [battle.mode, battle.get_node("%MessageLabel").text, battle.choice_slot, JSON.stringify(battle.request).left(600)])
+		print("PROBE   registro: \n  ", "\n  ".join(lg.slice(maxi(0, lg.size() - 30))))
+	check(ok, "[%s] el combate doble termina (%d turnos, %d elecciones, %d objetivos, %d tera, %d cambios, %d forzados; ganador %s)" % [seed, turnos, elecciones, objetivos, teras, cambios, forzados, battle.winner if is_instance_valid(battle) else "?"])
+	check(teras >= 1 and objetivos >= 1, "[%s] se teracristaliza y se eligen objetivos" % seed)
+	if seed == "9,8,7,6":
+		check(objetos == 1, "[%s] un objeto de la mochila en dobles gasta solo la acción de uno" % seed)
+	check(rechazos.is_empty(), "[%s] el simulador no rechaza ninguna elección (%s)" % [seed, rechazos])
+	if nivel_mio > nivel_rival:
+		check(is_instance_valid(battle) and battle.winner == "Tú", "[%s] se gana el combate (%s)" % [seed, battle.winner if is_instance_valid(battle) else "?"])
+	if is_instance_valid(battle):
+		battle.queue_free()
+	await get_tree().physics_frame
+
+
+## Mueve el cursor de la cuadrícula 2×2 (o la lista) hasta `dest` con la cruceta.
+func _ir_a(battle: Node, dest: int) -> void:
+	var vueltas := 0
+	while battle.cursor != dest and vueltas < 8:
+		var c: int = battle.cursor
+		if dest / 2 > c / 2:
+			await pulsar(&"nova_down")
+		elif dest / 2 < c / 2:
+			await pulsar(&"nova_up")
+		elif dest % 2 > c % 2:
+			await pulsar(&"nova_right")
+		else:
+			await pulsar(&"nova_left")
+		vueltas += 1

@@ -610,6 +610,12 @@ func start_battle() -> void:
 	close()
 	if map != null and map.request_battle(info):
 		return
+	# Mapa 3D: el campo lo lanza con su transición y vuelve a él al acabar (si no, el combate no
+	# sabría a qué mapa volver y acabaría en el 2D de reserva).
+	var actual := tree.current_scene
+	var campo: Node = actual.get("campo") if actual != null and "campo" in actual else null
+	if campo != null and campo.has_method("pedir_combate") and campo.pedir_combate(info):
+		return
 	# Sin mapa: la escena de combate directamente.
 	var battle: Node = (load("res://scenes/battle/battle_scene.tscn") as PackedScene).instantiate()
 	if info["kind"] == "wild":

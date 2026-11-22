@@ -20,4 +20,5 @@ clases = PackedInt32Array(9)
 flags = 32
 animacion = SubResource("animacion")
 cuadro_reposo = 5
+acaba_al_salir = true
 encuentro = "dark_grass"

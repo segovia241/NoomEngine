@@ -64,7 +64,7 @@ const STATUS_TEXT := {"brn": "se ha quemado", "par": "está paralizado", "slp": 
 const STAT_NAMES := {"atk": "Ataque", "def": "Defensa", "spa": "At. Esp.", "spd": "Def. Esp.",
 	"spe": "Velocidad", "accuracy": "Precisión", "evasion": "Evasión"}
 
-enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END, BAG }
+enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END, BAG, TARGET }
 const WIN_WILD_MUSIC := "res://data/music/battle_win_wild.tres"
 const WIN_TRAINER_MUSIC := "res://data/music/battle_win_trainer.tres"
 ## Multiplicador del dinero perdido por número de medallas (pokebw2 LOST_MONEY_MULTIPLIERS).
@@ -300,6 +300,15 @@ var _loading := false
 var _load_waited := false
 var _early_lines := PackedStringArray()
 var forced_switch: bool = false
+## Dobles y triples: el puesto (índice de request.active) para el que se está eligiendo, las
+## elecciones ya hechas este turno (una por puesto, en orden; se mandan juntas con «, ») y los
+## puestos que esperan elección (los debilitados y los que comandan, no: el simulador los pasa).
+var choice_slot := 0
+var _slot_choices: Array[Dictionary] = []
+## El movimiento que espera a que se elija su objetivo (Mode.TARGET): {choice, target}.
+var _pending_move: Dictionary = {}
+## Nombre del Pokémon en cada posición del combate («p2a», «p1b»…), para el menú de objetivos.
+var _pos_names := {}
 var _queue_busy := false
 var _a_pressed := false
 ## A o B pulsado desde el último _wait_button (ventana de subida de nivel).
@@ -590,6 +599,7 @@ func begin_loading() -> void:
 	runner.request.connect(func(side: String, rq: Variant) -> void:
 		if side == "p1" and rq is Dictionary:
 			pending_request = rq)
+	runner.choice_error.connect(_on_choice_error, CONNECT_DEFERRED)
 	_loading = true
 	_load_task = WorkerThreadPool.add_task(_init_battle.bind(seed, runner))
 
@@ -637,6 +647,9 @@ func _start_battle() -> void:
 
 func _init_battle(seed: String, r: PSBattleRunner) -> void:
 	# (Hilo de carga) usa `r` y no `runner`, por si la escena se quita mientras tanto.
+	# Si el simulador se está calentando en segundo plano (BattleWarmup, desde la pantalla de
+	# título), se espera a que acabe en vez de cargar lo mismo a la vez.
+	BattleWarmup.wait()
 	# El equipo de la partida (PlayerData) si tiene Pokémon que puedan luchar; si no, uno aleatorio.
 	var party := PlayerData.current.party
 	var team := PackedStringArray()
@@ -1381,6 +1394,7 @@ func _parse_line(line: String) -> void:
 			var details := p[3].split(", ")
 			var species := details[0]
 			var slot := _slot_of(p[2])
+			_pos_names[p[2].substr(0, 3)] = name
 			var level := 100
 			var gender := ""
 			for d in details:
@@ -1722,7 +1736,7 @@ func _physics_process(_delta: float) -> void:
 			if keys & (RpgInput.A | RpgInput.B):
 				_button_pressed = true
 			_update_messages(keys)
-		Mode.MAIN, Mode.MOVES, Mode.PARTY:
+		Mode.MAIN, Mode.MOVES, Mode.PARTY, Mode.TARGET:
 			_update_menu(keys)
 		Mode.END:
 			# Los mensajes del final avanzan solos o con A (_wait_message); no se espera ninguna tecla.
@@ -1747,11 +1761,7 @@ func _update_messages(keys: int) -> void:
 		pending_request = {}
 		_sync_player_hp()
 		forced_switch = request.has("forceSwitch")
-		cursor = 0
-		if forced_switch:
-			_open_party()
-		else:
-			_open_main()
+		_start_choices()
 
 
 ## Los pasos de uno en uno: cada animación se espera entera y cada mensaje se queda
@@ -1795,7 +1805,7 @@ func _sync_player_hp() -> void:
 
 func _open_moves() -> void:
 	mode = Mode.MOVES
-	cursor = clampi(int(_move_cursor.get(active["p1"].get("name", ""), 0)), 0, maxi(0, _move_entries().size() - 1))
+	cursor = clampi(int(_move_cursor.get(slot_name(), 0)), 0, maxi(0, _move_entries().size() - 1))
 	mechanic_kinds = _available_mechanics()
 	mechanic_index = -1
 	if not mechanic_kinds.is_empty():
@@ -1809,7 +1819,7 @@ func _open_main() -> void:
 	view.camera.reset()
 	mode = Mode.MAIN
 	_refresh_action_button()
-	_say("¿Qué debería hacer %s?" % active["p1"].get("name", ""))
+	_say("¿Qué debería hacer %s?" % slot_name())
 	_show_menu(_main_entries())
 
 
@@ -1819,7 +1829,7 @@ func _main_entries() -> Array:
 
 func _move_entries() -> Array:
 	var out: Array = []
-	var act: Dictionary = request.get("active", [{}])[0]
+	var act := slot_request()
 	var kind := current_mechanic()
 	var moves: Array = act.get("moves", [])
 	for i in moves.size():
@@ -1850,7 +1860,7 @@ func _move_entries() -> Array:
 
 ## Las mecánicas que ofrece la petición de este turno, filtradas por las reglas del juego.
 func _available_mechanics() -> Array:
-	var act: Dictionary = request.get("active", [{}])[0] if not request.get("active", []).is_empty() else {}
+	var act := slot_request()
 	var out: Array = []
 	if act.get("canMegaEvo", false) and allow_mega: out.append("mega")
 	if act.get("canMegaEvoX", false) and allow_mega: out.append("megax")
@@ -1859,7 +1869,12 @@ func _available_mechanics() -> Array:
 	if act.get("canZMove", null) is Array and allow_zmove: out.append("zmove")
 	if act.get("canDynamax", false) and allow_dynamax: out.append("dynamax")
 	if act.get("canTerastallize", null) and allow_tera: out.append("tera")
-	return out.filter(func(k: String) -> bool: return _mechanic_allowed(k))
+	# Cada mecánica, una vez por lado: si otro Pokémon ya la eligió este turno, este no puede.
+	var used := {}
+	for c in _slot_choices:
+		used[String(c.get("mechanic", ""))] = true
+	return out.filter(func(k: String) -> bool:
+		return _mechanic_allowed(k) and not used.has(String(MECHANIC_CHOICE[k])))
 
 
 func _mechanic_allowed(kind: String) -> bool:
@@ -1913,8 +1928,11 @@ func _party_entries() -> Array:
 		var cond := String(d.get("condition", ""))
 		var fainted := cond.ends_with("fnt")
 		var is_active := bool(d.get("active", false))
+		var chosen := false
+		for c in _slot_choices:
+			chosen = chosen or String(c.get("choice", "")) == "switch %d" % (out.size() + 1)
 		out.append({"text": "%s  %s%s" % [name, "debilitado" if fainted else cond.split(" ")[0], "  (en combate)" if is_active and not forced_switch else ""],
-			"disabled": fainted or (is_active and not forced_switch) or (is_active and forced_switch)})
+			"disabled": fainted or is_active or chosen})
 	return out
 
 
@@ -1931,6 +1949,7 @@ func _current_entries() -> Array:
 		Mode.MAIN: return _main_entries()
 		Mode.MOVES: return _move_entries()
 		Mode.PARTY: return _party_entries()
+		Mode.TARGET: return _target_entries()
 	return []
 
 
@@ -1958,9 +1977,17 @@ func _update_menu(keys: int) -> void:
 	elif keys & RpgInput.SELECT and mode == Mode.MOVES:
 		toggle_mechanic()
 	elif keys & RpgInput.B:
-		if mode == Mode.MOVES or (mode == Mode.PARTY and not forced_switch):
+		if mode == Mode.TARGET:
+			_pending_move = {}
+			_open_moves()
+		elif mode == Mode.MOVES or (mode == Mode.PARTY and not forced_switch):
 			if mode == Mode.MOVES:
-				_move_cursor[active["p1"].get("name", "")] = cursor
+				_move_cursor[slot_name()] = cursor
+			cursor = 0
+			_open_main()
+		elif mode == Mode.MAIN and not _slot_choices.is_empty():
+			# Dobles: B en el menú del segundo vuelve a elegir para el anterior.
+			choice_slot = int(_slot_choices.pop_back()["slot"])
 			cursor = 0
 			_open_main()
 	elif keys & RpgInput.A:
@@ -1974,20 +2001,28 @@ func _update_menu(keys: int) -> void:
 					1:
 						_open_bag()
 					2:
-						cursor = 0
-						_open_party()
+						_select_party()
 					3:
 						_select_run()
 			Mode.MOVES:
-				_move_cursor[active["p1"].get("name", "")] = cursor
+				_move_cursor[slot_name()] = cursor
 				var kind := current_mechanic()
-				var choice := "move %d" % (cursor + 1)
-				if not kind.is_empty():
-					choice += " " + String(MECHANIC_CHOICE[kind])
+				var mech := String(MECHANIC_CHOICE[kind]) if not kind.is_empty() else ""
+				var target := _move_target(cursor, kind)
 				mechanic_index = -1
-				_choose(choice)
+				if side_size() > 1 and target in TARGET_CHOICES:
+					_pending_move = {"move": cursor + 1, "mechanic": mech, "target": target}
+					_open_targets()
+				else:
+					_slot_chosen("move %d" % (cursor + 1) + (" " + mech if not mech.is_empty() else ""), mech)
+			Mode.TARGET:
+				var loc := int(entries[cursor]["loc"])
+				var mv := _pending_move
+				_pending_move = {}
+				var mech2 := String(mv["mechanic"])
+				_slot_chosen("move %d %d" % [mv["move"], loc] + (" " + mech2 if not mech2.is_empty() else ""), mech2)
 			Mode.PARTY:
-				_choose("switch %d" % (cursor + 1))
+				_slot_chosen("switch %d" % (cursor + 1))
 
 
 ## La mochila en modo combate. Si se usa un objeto, el jugador gasta el turno.
@@ -2004,18 +2039,189 @@ func _open_bag() -> void:
 			return
 		_menu_panel.visible = false
 		mode = Mode.MESSAGES
-		bridge.end_turn())
+		# Usar un objeto gasta la acción de este Pokémon; en dobles se sigue con el siguiente.
+		_slot_chosen("pass"))
 	bag.closed.connect(func() -> void:
 		if not used[0]:
 			cursor = 1
 			_open_main())
 
 
+# ---------------------------------------------------------------------------
+# Elección por puesto (dobles y triples) y objetivos
+# ---------------------------------------------------------------------------
+
+## Al intentar cambiar a un Pokémon atrapado.
+const TRAPPED_TEXT := "¡%s no puede cambiarse!"
+
+## Los tipos de objetivo en los que hay que elegir a quién (Showdown: targetTypeChoices).
+const TARGET_CHOICES := ["normal", "any", "adjacentAlly", "adjacentAllyOrSelf", "adjacentFoe"]
+
+
+## La parte de la petición del puesto que se está eligiendo (moves, canTerastallize...).
+func slot_request() -> Dictionary:
+	var acts: Array = request.get("active", [])
+	return acts[choice_slot] if choice_slot < acts.size() and acts[choice_slot] is Dictionary else {}
+
+
+## El Pokémon del puesto que se está eligiendo (en la petición, los activos van primero).
+func slot_name() -> String:
+	var mons: Array = request.get("side", {}).get("pokemon", [])
+	if choice_slot < mons.size():
+		var ident := String(mons[choice_slot].get("ident", ""))
+		if not ident.is_empty():
+			return _name_of(ident)
+		return String(mons[choice_slot].get("details", "")).split(",")[0]
+	return String(active["p1"].get("name", ""))
+
+
+## ¿Hay que elegir para el puesto i? Con un cambio forzado, solo los que deben cambiar; si no, los
+## que no están debilitados ni comandando (a esos los pasa el simulador).
+func _slot_needs_choice(i: int) -> bool:
+	if forced_switch:
+		var fs: Array = request.get("forceSwitch", [])
+		return i < fs.size() and bool(fs[i])
+	var acts: Array = request.get("active", [])
+	if i >= acts.size():
+		return false
+	var mons: Array = request.get("side", {}).get("pokemon", [])
+	if i < mons.size() and String(mons[i].get("condition", "")).ends_with("fnt"):
+		return false
+	return not bool(acts[i].get("commanding", false))
+
+
+func _slot_count() -> int:
+	return request.get("forceSwitch", []).size() if forced_switch else request.get("active", []).size()
+
+
+## Empieza a elegir para la petición nueva desde el primer puesto que lo necesite.
+func _start_choices() -> void:
+	_slot_choices.clear()
+	_pending_move = {}
+	choice_slot = -1
+	_next_slot()
+
+
+## Pasa al siguiente puesto que espera elección o, si no queda ninguno, manda todo.
+func _next_slot() -> void:
+	var i := choice_slot + 1
+	while i < _slot_count() and not _slot_needs_choice(i):
+		i += 1
+	if i >= _slot_count():
+		var parts := PackedStringArray()
+		for c in _slot_choices:
+			parts.append(String(c["choice"]))
+		_choose(", ".join(parts) if not parts.is_empty() else "default")
+		return
+	choice_slot = i
+	cursor = 0
+	if forced_switch:
+		_open_party()
+	else:
+		_open_main()
+
+
+## Lo elegido para el puesto actual; en singles se manda ya, en dobles se pasa al siguiente.
+func _slot_chosen(choice: String, mechanic := "") -> void:
+	_slot_choices.append({"slot": choice_slot, "choice": choice, "mechanic": mechanic})
+	_next_slot()
+
+
+## El tipo de objetivo del movimiento i del puesto actual (el del Movimiento Z o Dinamax si toca).
+func _move_target(i: int, kind: String) -> String:
+	var act := slot_request()
+	var moves: Array = act.get("moves", [])
+	var target := String(moves[i].get("target", "")) if i < moves.size() else ""
+	if kind == "zmove":
+		var z: Array = act.get("canZMove", [])
+		if i < z.size() and z[i] is Dictionary:
+			target = String(z[i].get("target", target))
+	elif kind == "dynamax" or bool(act.get("dynamaxed", false)):
+		var mx: Array = act.get("maxMoves", {}).get("maxMoves", [])
+		if i < mx.size():
+			target = String(mx[i].get("target", target))
+	if target.is_empty():
+		var mid := String(moves[i].get("id", "")) if i < moves.size() else ""
+		var mdata := BattleDex.get_move(mid)
+		if mdata != null:
+			target = mdata.target
+	return target
+
+
+func _open_targets() -> void:
+	mode = Mode.TARGET
+	_refresh_action_button()
+	var entries := _target_entries()
+	cursor = 0
+	for i in entries.size():
+		if not entries[i].get("disabled", false):
+			cursor = i
+			break
+	_say("¿A quién?")
+	_show_menu(entries)
+
+
+## Los objetivos, como en Showdown: arriba los rivales (posiciones 1, 2...), abajo los propios
+## (−1, −2...; el propio puesto es −(puesto+1)). Los que no valen para el movimiento, desactivados.
+func _target_entries() -> Array:
+	var n := side_size()
+	var target := String(_pending_move.get("target", "normal"))
+	var me := choice_slot + 1
+	var out: Array = []
+	for k in n:
+		var name := String(_pos_names.get("p2" + "abc"[k], ""))
+		var ok := target in ["normal", "any", "adjacentFoe"] and (target == "any" or absi(k + 1 - me) <= 1)
+		out.append({"text": name if not name.is_empty() else "—", "loc": k + 1, "disabled": not ok or name.is_empty()})
+	for k in n:
+		var loc := -(k + 1)
+		var name := String(_pos_names.get("p1" + "abc"[k], ""))
+		var is_self := k + 1 == me
+		var ok := false
+		match target:
+			"normal", "any": ok = not is_self and (target == "any" or absi(k + 1 - me) <= 1)
+			"adjacentAlly": ok = not is_self and absi(k + 1 - me) <= 1
+			"adjacentAllyOrSelf": ok = is_self or absi(k + 1 - me) <= 1
+		out.append({"text": name if not name.is_empty() else "—", "loc": loc, "disabled": not ok or name.is_empty()})
+	return out
+
+
+## El simulador rechazó la elección (no debería pasar): se vuelve a elegir en vez de quedarse sin
+## menú esperando.
+func _on_choice_error(side: String, message: String) -> void:
+	if side != "p1" or request.is_empty() or mode == Mode.END:
+		return
+	push_warning("Combate: elección rechazada: " + message)
+	if "Can't undo" in message or "Unknown error" in message:
+		return
+	_start_choices()
+
+
 func _choose(choice: String) -> void:
 	_menu_panel.visible = false
 	mode = Mode.MESSAGES
 	_refresh_action_button()
-	runner.choose("p1", choice)
+	# «pass» de quien usó un objeto: el simulador solo lo acepta para un debilitado, el puente de la
+	# mochila lo deja pasar (BattleBagBridge.choose_with_pass).
+	var parts := choice.split(", ")
+	if bridge != null and parts.has("pass"):
+		bridge.choose_with_pass(choice)
+	else:
+		runner.choose("p1", choice)
+
+
+## POKéMON en el menú. Atrapado (Sombra Trampa, Bloqueo, Telaraña...): no puede cambiarse, se dice
+## y se vuelve al menú (si no, el simulador rechazaría el cambio).
+func _select_party() -> void:
+	if bool(slot_request().get("trapped", false)):
+		_menu_panel.visible = false
+		mode = Mode.MESSAGES
+		_refresh_action_button()
+		await _show(TRAPPED_TEXT % slot_name())
+		cursor = 2
+		_open_main()
+		return
+	cursor = 0
+	_open_party()
 
 
 ## HUIR en el menú (BattleClient_ActionSelectEscape, pokebw2 src/ov167/btl_client.c): contra un

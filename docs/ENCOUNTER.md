@@ -31,6 +31,26 @@ que la prepara en un hilo. Al terminar, `play_into_scene` cambia a ese mismo nod
 **La cámara:** desde el primer fotograma está en la pose inicial de la presentación (sobre el
 rival, acercada; `BattleCamera.intro_pose()`), así que `intro()` la abre sin saltos.
 
+**El primer combate y el primer mapa (`BattleWarmup`).** La primera vez que se usa, el simulador
+(la conversión de Showdown) cuesta unos 2 s: compilar sus scripts y cargar sus datos. El mapa 3D
+también lo arrastra (sus clases llegan al simulador: jugador → Surf → mochila…), así que el primer
+mapa tras el profesor se quedaba parado ~1-2,5 s y el primer combate otros ~2 s. La pantalla de
+título (y la presentación del profesor) llaman a `BattleWarmup.start()`, que hace ese trabajo en
+otro hilo con un combate de prueba que no se ve; `_init_battle` lo espera (`BattleWarmup.wait()`)
+antes de preparar el suyo. Además, la presentación carga su `next_scene` en otro hilo
+(`ResourceLoader.load_threaded_request`) y cambia a ella ya cargada. Medido en un proyecto nuevo:
+fin del profesor → mapa 3D, de 1016 ms a 59 ms; preparar el primer combate, de ~1,9 s a ~0,17 s.
+
+**Dobles:** el menú elige para cada Pokémon por turno (`choice_slot`), pide el objetivo de los
+movimientos que lo necesitan (`Mode.TARGET`: arriba los rivales, abajo los propios) y cada mecánica
+(Teracristalización, Mega…) solo una vez por turno; todo se manda junto («move 1 1 terastallize,
+move 2»). Usar un objeto de la mochila gasta solo la acción de ese Pokémon («pass»,
+`BattleBagBridge.choose_with_pass`). Un Pokémon atrapado no puede ir a POKéMON («¡X no puede
+cambiarse!»). Si aun así el simulador rechaza una elección (`choice_error`), se vuelve a elegir en
+vez de quedarse sin menú. Prueba: `tests/test_combate_doble.gd` juega combates dobles contra
+entrenador enteros pulsando botones (objetivos, Teracristalización, cambios forzados, la mochila,
+ganar y perder) y falla si se para o si el simulador rechaza algo.
+
 **Sin precarga** (el combate abierto solo con F6): «Cargando el combate…» sale solo si la espera
 pasa de `loading_message_delay` (0,4 s).
 

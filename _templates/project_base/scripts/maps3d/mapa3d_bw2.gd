@@ -48,6 +48,15 @@ enum Resolucion {
 @export var tabla_encuentros: EncounterTable
 ## Encuentros salvajes al andar por la hierba (y al surfear).
 @export var encuentros_activos := true
+## Pokémon del equipo que siguen al jugador (Seguidor3DBW2; cuántos: GameFlags «followers»). Como
+## RpgMap.party_followers: se quitan en un mapa poniéndolo a false.
+@export var pokemon_seguidores := true
+## La luz del campo sobre los efectos que la llevan (la hierba que se sacude): B2W2 los dibuja con la
+## luz 0 del área (fldeff_grass.c: `lights = 1`; material de BILLBOARD_ACTOR_DEFAULT_CONFIG, difuso
+## 31 y ambiente 16, normal hacia la cámara), así que salen más oscuros que el jugador, que va sin
+## luz. La calcula tools/rpg/build_bw2_mapa3d.py de las luces del área («luz_efectos» del JSON, que
+## manda si está); por defecto, la de día de Ciudad Hiún.
+@export var luz_efectos := Color(0.732, 0.732, 0.854)
 
 ## Escena a la que vuelve Esc (la pone quien abre el mapa, DEBUG; el mapa la recoge al empezar).
 static var volver_a: String = ""
@@ -184,6 +193,9 @@ func cargar(ruta: String) -> void:
 	info = parsed
 	planos = info.get("planos", [])
 	_cam = info.get("camara", {})
+	var luz: Array = info.get("luz_efectos", [])
+	if luz.size() >= 3:
+		luz_efectos = Color(float(luz[0]), float(luz[1]), float(luz[2]))
 	trozos.clear()
 	for t: Dictionary in info.get("trozos", []):
 		var m: Array = t["matriz"]

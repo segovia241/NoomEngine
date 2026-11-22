@@ -621,10 +621,26 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 
 > vamos a corregir, estamos trabajando en el proyecto noomengine, lo que vamos a corregir es un pequeño de detalle de la msgbox que se replicó de pokebw2, actualmente se muestra una especie de indicador que señala quien está hablando, pero entre eso y la msgbox hay una separación , no deberia ser asi
 
-## 144 · 2026-11-22 07:40 · pendiente
+## 144 · 2026-11-22 07:40 · resuelto
 
 > has commit y push y despues vamos a crear otra rama y corregir lo siguiente
 >
 > al salir de un combate estando en el mapa 3d queda la pantalla oscura y no continua
 >
 > puntos a corregir > 1. combates dobles cotra entrenador > se lanz[o un charizardgmax, charizardY, en mi equipo > charizard, charizardgmax, luego al intentar teracrystalizar mi charizard se rompi[o en senido de que pedia seleccionar un ataque pero en la interfaz no habia para seleccionar, el segundo punto es la demora al cargar la primera vez el mapa, despues de la escena del profesor al mapa demora demasiado una primera vez en un juego nuevo creado por nova, lo mismo sucede en el primer combate, revisa que solucion se di[o para evitar la demora , igual sucede la primeravez que se combate
+
+## 145 · 2026-11-22 08:40 · resuelto
+
+> un proceso está abriendo la escena de profesor pero la deja ahi y no hace nada con eso
+
+## 146 · 2026-11-22 08:23 · resuelto
+
+> en combates dobles al intentar hacer acciones de batalla se cuelga, intenta completar un combate doble de principio a fin para encontrar los fallos y corregir luego commitea y pushea, quiero limpio para proseguir
+
+## 147 · 2026-11-22 08:59 · resuelto
+
+> okey, por corregir : al terminar un combate en el mapa 3d, me regresa al mapa 2d,no se stá aplicando el follow pokemon en el mapa 3d
+
+## 148 · 2026-11-22 09:38 · resuelto
+
+> después de corregir lo anterior, proseguiras a corregir los efectos graficos al pisar la hierba alta,revisa como funciona pokebw2, actualmente no es fiel a como funciona

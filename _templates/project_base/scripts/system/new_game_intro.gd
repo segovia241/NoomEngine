@@ -120,14 +120,26 @@ var _idle_last_frame := 0
 var _done := false
 var _speed_acc := 0.0
 var _rng := RandomNumberGenerator.new()
+## Escena que se carga en otro hilo mientras dura la presentación (la de `next_scene`): al acabar,
+## el mapa ya está listo y no se queda la pantalla parada (el mapa 3D tarda unos 2 s en cargar).
+var _precargando := ""
 
 
 func _ready() -> void:
 	RpgInput.ensure_actions()
 	GameSettings.ensure()
 	_rng.randomize()
+	BattleWarmup.start()
+	_precargar(next_scene)
 	_build_ui()
 	start()
+
+
+func _precargar(path: String) -> void:
+	if not change_scene or path.is_empty() or not ResourceLoader.exists(path):
+		return
+	if ResourceLoader.load_threaded_request(path, "PackedScene", true) == OK:
+		_precargando = path
 
 
 func _build_ui() -> void:
@@ -260,6 +272,13 @@ func finish(scene: String = "") -> void:
 	finished.emit()
 	var target := scene if not scene.is_empty() else next_scene
 	if change_scene and not target.is_empty() and is_inside_tree():
+		if target == _precargando:
+			# Ya cargada en otro hilo (o termina de cargarse aquí).
+			var ps := ResourceLoader.load_threaded_get(target) as PackedScene
+			_precargando = ""
+			if ps != null:
+				get_tree().change_scene_to_packed(ps)
+				return
 		get_tree().change_scene_to_file(target)
 
 

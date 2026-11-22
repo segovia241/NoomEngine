@@ -31,6 +31,12 @@ extends Resource
 ## Al subir (hacia el norte) se lanza al terminar el paso, como ActorTerrainEffect_TallGrassUp: si
 ## no, se dibujaría antes de que el actor llegue.
 @export var al_subir_al_terminar := true
+## Se va en cuanto el actor sale de la casilla, en cualquier dirección (GRASS_ENDS_ON_LEAVE: la hierba
+## muy alta). Si no, al salir hacia el norte se queda hasta que acaba el paso
+## (GrassTask_IsActorOnTile): el actor aún la pisa mientras sube.
+@export var acaba_al_salir := false
+## Con la luz del campo (Mapa3DBW2.luz_efectos), como la hierba de B2W2 (`lights = 1`).
+@export var con_luz := true
 
 @export_group("Sonido")
 ## Sonido al pisarlo (B2W2 no pone ninguno en la hierba; vacío = sin sonido).

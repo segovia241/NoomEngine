@@ -228,11 +228,18 @@ func use_item(item: GameItem, party_index: int = -1, move_index: int = -1) -> Di
 
 ## Gasta el turno del jugador sin hacer nada (como al usar un objeto en los juegos).
 func end_turn() -> void:
+	choose_with_pass("pass")
+
+
+## Manda la elección del jugador dejando que «pass» valga para un Pokémon que podría actuar (el
+## que ha usado un objeto: su turno ya se gastó). En dobles va junto a lo de los otros, p. ej.
+## «pass, move 1 2».
+func choose_with_pass(choice: String) -> void:
 	var side := get_side()
 	side._dyn["choosePass"] = func() -> bool:
 		JS.getp(side.choice, "actions").append({"choice": "pass"})
 		return true
-	runner.choose("p1", "pass")
+	runner.choose("p1", choice)
 	side._dyn.erase("choosePass")
 
 

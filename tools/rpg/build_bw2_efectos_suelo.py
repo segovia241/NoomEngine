@@ -96,6 +96,8 @@ def escribir_efecto(nombre, clases, texs, larga, encuentro, cuadros) -> str:
         "flags = 32",
         'animacion = SubResource("animacion")',
         f"cuadro_reposo = {5 if larga else 3}",
+        # GRASS_ENDS_ON_LEAVE: la hierba muy alta se va en cuanto el actor sale de la casilla.
+        *(["acaba_al_salir = true"] if larga else []),
         f'encuentro = "{encuentro}"',
         "",
     ])

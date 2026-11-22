@@ -35,6 +35,9 @@ var flash_tween: Tween
 
 func _ready() -> void:
 	GameSettings.ensure()
+	# Mientras se ve el título, el simulador de combate se compila y carga sus datos en otro hilo:
+	# si no, el primer mapa (sus clases lo arrastran) y el primer combate se paran unos segundos.
+	BattleWarmup.start()
 	splash.modulate.a = 0.0
 	title.modulate.a = 0.0
 	if music.stream is AudioStreamOggVorbis:

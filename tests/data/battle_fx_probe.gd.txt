@@ -59,6 +59,7 @@ func _ready() -> void:
 	await mech("gen7randombattle", "pikachu", &"electriumz", ["thunderbolt"], "", "zmove", "zmove")
 	await mech("gen8randombattle", "lucario", &"", ["aurasphere"], "", "dynamax", "dynamax")
 	await faint_switch()
+	await dobles_tera()
 	print("PROBE ", "OK" if fails.is_empty() else "FAIL " + str(fails))
 	get_tree().quit(0 if fails.is_empty() else 1)
 
@@ -108,6 +109,54 @@ func faint_switch() -> void:
 			battle._update_menu(RpgInput.A)
 	check(switches >= 1, "se debilita y sale otro (%d cambios)" % switches)
 	check(bad.is_empty(), "tras debilitarse, en el puesto solo se ve el nuevo Pokémon (%s)" % [bad])
+	battle.queue_free()
+	await frames(3)
+
+
+## Dobles: se elige para cada Pokémon, con objetivo, y la Teracristalización solo una vez por turno
+## (antes el menú mandaba «move 1 terastallize» sin objetivo ni el segundo Pokémon, el simulador lo
+## rechazaba y el combate se quedaba sin menú).
+func dobles_tera() -> void:
+	PlayerData.new_game()
+	for i in 2:
+		var pk := PartyPokemon.create("charizard", 100)
+		pk.moves = PackedStringArray(["flamethrower", "heatwave"])
+		pk.reset_pp()
+		pk.tera_type = "Fire"
+		PlayerData.current.add_to_party(pk)
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_format = "gen9randomdoublesbattle"
+	battle.battle_seed = "3,4,5,6"
+	triggered.clear()
+	battle.mechanic_triggered.connect(func(k, side, slot, info): triggered.append([k, side]))
+	add_child(battle)
+	var t := 0
+	while battle.mode != 2 and t < 60 * 90:
+		await frames(1)
+		t += 1
+	check(battle.mode == 2 and battle.choice_slot == 0, "dobles: menú del primer Pokémon")
+	battle._open_moves()
+	check(battle.mechanic_kinds.has("tera"), "dobles: tera disponible (%s)" % [battle.mechanic_kinds])
+	while battle.current_mechanic() != "tera":
+		battle.toggle_mechanic()
+	battle.cursor = 0
+	battle._update_menu(RpgInput.A)   # Lanzallamas: pide objetivo
+	check(battle.mode == battle.Mode.TARGET, "dobles: Lanzallamas pide objetivo")
+	var objetivos: Array = battle._target_entries()
+	var rivales := objetivos.slice(0, 2).filter(func(e): return not e["disabled"]).size()
+	check(rivales == 2 and objetivos[2]["disabled"] and not objetivos[3]["disabled"], "dobles: los dos rivales y el compañero, no él mismo (%s)" % [objetivos])
+	battle._update_menu(RpgInput.A)
+	check(battle.mode == 2 and battle.choice_slot == 1, "dobles: luego el menú del segundo")
+	battle._open_moves()
+	check(not battle.mechanic_kinds.has("tera"), "dobles: el segundo ya no puede teracristalizarse (%s)" % [battle.mechanic_kinds])
+	battle.cursor = 1
+	battle._update_menu(RpgInput.A)   # Onda Ígnea: a los dos rivales, sin objetivo
+	check(battle.mode == battle.Mode.MESSAGES, "dobles: Onda Ígnea no pide objetivo y se manda el turno")
+	t = 0
+	while not triggered.any(func(e): return e[0] == "tera" and e[1] == "p1") and t < 60 * 60:
+		await frames(1)
+		t += 1
+	check(triggered.any(func(e): return e[0] == "tera" and e[1] == "p1"), "dobles: se teracristaliza (%s)" % [triggered])
 	battle.queue_free()
 	await frames(3)
 

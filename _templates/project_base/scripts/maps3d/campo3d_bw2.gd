@@ -27,11 +27,19 @@ const MENU := [MENU_POKEDEX, MENU_BAG, MENU_PC, MENU_SAVE, MENU_OPTIONS, MENU_DE
 const FLAG_SURF := "mapa3d_surfeando"
 const TEXTO_SURF := "El agua es de un azul intenso.\n¿Quieres usar Surf?"
 const TEXTO_USA_SURF := "¡%s ha usado Surf!"
+## Al hablar con un Pokémon seguidor (como RpgFollowers.pokemon_message en el 2D).
+const TEXTO_SEGUIDOR := "%s parece contento de ir contigo."
+## Música de los combates contra entrenadores (la de map_test).
+const MUSICA_ENTRENADOR := "res://data/music/battle_trainer.tres"
 
 var mapa: Mapa3DBW2
 var jugador: Jugador3DBW2
 var personajes: Array[Personaje3DBW2] = []
 var surf: Surf3DBW2
+## Pokémon del equipo que siguen al jugador, en orden (Seguidor3DBW2; cuántos: GameFlags «followers»).
+var seguidores: Array[Seguidor3DBW2] = []
+## Ya se ha pedido un combate: el campo no se suelta hasta cambiar de escena.
+var en_combate := false
 ## El suelo: hierba que se sacude, su sonido y los encuentros salvajes (Suelo3DBW2).
 var suelo: Suelo3DBW2
 var caja: RpgMessageBox
@@ -80,6 +88,25 @@ func iniciar(m: Mapa3DBW2) -> void:
 		suelo.seguir(p, false)
 	suelo.encuentro.connect(combate_salvaje)
 	_volver_al_sitio_guardado()
+	jugador.paso_empezado.connect(func(desde: Vector2i, _hacia: Vector2i, _dir: int) -> void: _mover_seguidor(0, desde))
+	jugador.colocado.connect(func(_c: Vector2i) -> void: colocar_seguidores())
+	refrescar_seguidores()
+	_aclarar_al_llegar()
+
+
+## Al volver del combate (o al cargar partida) la pantalla llega en negro: el combate funde a negro
+## y deja el fundido de llegada en RpgMapTravel.next_arrival_fade (8 fotogramas de B2W2), como hace
+## RpgMap._fade_in_after_load en el mapa 2D. Sin esto, la pantalla se queda negra.
+func _aclarar_al_llegar() -> void:
+	NovaScript.returning_from_battle = false
+	var t := RpgMapTravel.next_arrival_fade
+	RpgMapTravel.next_arrival_fade = -1.0
+	if not RpgMapTravel.is_black():
+		return
+	# Dos fotogramas para que el mapa ya esté dibujado al aclarar.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	RpgMapTravel.fade(0.0, t if t >= 0.0 else RpgMapTravel.ARRIVAL_FADE)
 
 
 ## Combate salvaje (como map_test._start_wild_battle): apunta el sitio para volver aquí (GameState),
@@ -87,12 +114,12 @@ func iniciar(m: Mapa3DBW2) -> void:
 func combate_salvaje(info: Dictionary) -> void:
 	if ocupado:
 		return
+	_lanzar_salvaje(info)
+
+
+func _lanzar_salvaje(info: Dictionary) -> void:
 	registro.append("combate %s" % info.get("kind", ""))
-	_parar()
-	GameState.return_scene = mapa.scene_file_path
-	GameState.return_coords = jugador.casilla
-	GameState.return_facing = jugador.direccion
-	apuntar_sitio()
+	_apuntar_vuelta()
 	GameState.battle_stage_id = String(info.get("stage", ""))
 	const MUSICA := "res://data/music/battle_wild.tres"
 	if ResourceLoader.exists(MUSICA):
@@ -110,6 +137,58 @@ func combate_salvaje(info: Dictionary) -> void:
 	combate.use_encounter_music()
 	combate.begin_loading()
 	var fx := EncounterEffects.load_default().for_zone(String(info.get("zone", "grass")))
+	EncounterTransition.play_into_scene(mapa, fx, combate)
+
+
+## Antes de un combate: parar el campo y apuntar este mapa, la casilla y la dirección para volver
+## aquí al acabar (GameState.back_scene; si no, el combate vuelve al mapa 2D de reserva).
+func _apuntar_vuelta() -> void:
+	_parar()
+	en_combate = true
+	GameState.return_scene = mapa.scene_file_path
+	GameState.return_coords = jugador.casilla
+	GameState.return_facing = jugador.direccion
+	apuntar_sitio()
+
+
+## Un combate pedido desde fuera del mapa (DEBUG > Combate; como RpgMap.request_battle en el 2D):
+## info {kind: "wild"/"trainer", ...} de DebugMenu.battle_info. Vuelve aquí al acabar.
+func pedir_combate(info: Dictionary) -> bool:
+	match String(info.get("kind", "")):
+		"wild":
+			_lanzar_salvaje({"kind": "wild", "pokemon": info.get("pokemon", []), "zone": "grass",
+				"double": bool(info.get("double", false)), "stage": String(info.get("stage", ""))})
+			return true
+		"trainer":
+			_combate_entrenador(info)
+			return true
+	return false
+
+
+## Combate contra un entrenador (como map_test._start_trainer_battle): su música, la transición de
+## entrenador y el combate con su equipo.
+func _combate_entrenador(info: Dictionary) -> void:
+	registro.append("combate trainer")
+	_apuntar_vuelta()
+	var musica: RpgMusicTrack = info.get("battle_music")
+	if musica == null and ResourceLoader.exists(MUSICA_ENTRENADOR):
+		musica = load(MUSICA_ENTRENADOR)
+	if musica != null:
+		RpgMusic.play(musica, get_tree(), 0.0)
+	var combate := (load("res://scenes/battle/battle_scene.tscn") as PackedScene).instantiate()
+	combate.encounter = combate.Encounter.TRAINER
+	combate.trainer_name = String(info.get("name", ""))
+	combate.trainer_team = String(info.get("team", ""))
+	combate.prize_money = int(info.get("prize", 0))
+	combate.trainer_lose_text = String(info.get("lose_text", ""))
+	combate.trainer_sprite = String(info.get("sprite", ""))
+	if info.get("win_music") != null:
+		combate.win_trainer_music = info["win_music"]
+	if not String(info.get("format", "")).is_empty():
+		combate.battle_format = String(info["format"])
+	combate.use_encounter_music()
+	combate.begin_loading()
+	var fx := EncounterEffects.load_default().for_zone("trainer")
 	EncounterTransition.play_into_scene(mapa, fx, combate)
 
 
@@ -150,6 +229,9 @@ func permite_paso(desde: Vector2i, hacia: Vector2i) -> bool:
 			return false
 	elif Surf3DBW2.es_agua(mapa, hacia):
 		return false
+	elif seguidor_en(hacia) != null:
+		# Los NPC no pisan a los seguidores; el jugador sí les pasa por encima (como en el 2D).
+		return false
 	return not ocupada(hacia)
 
 
@@ -180,6 +262,10 @@ func _entrada_del_jugador() -> void:
 		if p != null:
 			hablar(p)
 			return
+		var s := seguidor_en(frente)
+		if s != null:
+			hablar_seguidor(s)
+			return
 		var destino := surf.destino_entrada(jugador.direccion)
 		if destino.x >= 0 or destino.y >= 0:
 			_preguntar_surf(destino)
@@ -204,6 +290,111 @@ func _process(_delta: float) -> void:
 		if is_instance_valid(p):
 			p.ajustar_a_pantalla(mapa.camara, alto, jugador.escala_pantalla)
 	surf.ajustar_a_pantalla(mapa.camara, alto, jugador.escala_pantalla)
+	for sg in seguidores:
+		if is_instance_valid(sg):
+			# Mientras se hace Surf, ocultos (salen al volver a tierra, _mover_seguidor).
+			if jugador.surfeando:
+				sg.visible = false
+			sg.ajustar_a_pantalla(mapa.camara, alto, jugador.escala_pantalla)
+
+
+# --- Pokémon seguidores ---------------------------------------------------------------
+
+## El seguidor en la casilla `c` (o null).
+func seguidor_en(c: Vector2i) -> Seguidor3DBW2:
+	for sg in seguidores:
+		if is_instance_valid(sg) and sg.visible and sg.casilla == c:
+			return sg
+	return null
+
+
+## Rehace la fila con los primeros Pokémon del equipo que pueden salir (RpgFollowers.eligible: con
+## PS, sin huevos), hasta GameFlags «followers». Los que siguen igual se quedan donde están. Se
+## llama al entrar en el mapa y al soltar el campo (tras la mochila, el DEBUG, un combate...).
+func refrescar_seguidores() -> void:
+	var pd := PlayerData.current
+	var quiero: Array[PartyPokemon] = []
+	if pd != null and mapa.pokemon_seguidores:
+		quiero = RpgFollowers.eligible(pd.party, GameFlags.value("followers"))
+	var hojas: Array[Texture2D] = []
+	for pk in quiero:
+		var g := OverworldSprites.for_pokemon(pk)
+		hojas.append(g.texture if g != null else null)
+	var igual := quiero.size() == seguidores.size()
+	for i in mini(quiero.size(), seguidores.size()):
+		igual = igual and is_instance_valid(seguidores[i]) and seguidores[i].pokemon == quiero[i] and seguidores[i].hoja == hojas[i]
+	if igual:
+		return
+	for sg in seguidores:
+		if is_instance_valid(sg):
+			sg.queue_free()
+	seguidores.clear()
+	for i in quiero.size():
+		if hojas[i] == null:
+			continue
+		var sg := Seguidor3DBW2.new()
+		sg.name = "Seguidor%d" % seguidores.size()
+		sg.pokemon = quiero[i]
+		sg.hoja = hojas[i]
+		sg.mapa = mapa
+		jugador.get_parent().add_child(sg)
+		var n := seguidores.size()
+		sg.paso_empezado.connect(func(desde: Vector2i, _hacia: Vector2i, _dir: int) -> void: _mover_seguidor(n + 1, desde))
+		suelo.seguir(sg, false)
+		seguidores.append(sg)
+	colocar_seguidores()
+
+
+## Pone la fila detrás del jugador (al entrar, al volver de un combate, al teletransportarse): cada
+## uno detrás del anterior si se puede pasar; si no, a un lado; si no, en la casilla del anterior.
+func colocar_seguidores() -> void:
+	var lider := jugador.casilla
+	var dir := jugador.direccion
+	var vistas := {lider: true}
+	for sg in seguidores:
+		if not is_instance_valid(sg):
+			continue
+		var sitio := lider
+		var atras := Jugador3DBW2._vector(_opuesta(dir))
+		for d in [atras, Vector2i(atras.y, atras.x), Vector2i(-atras.y, -atras.x)]:
+			var c: Vector2i = lider + d
+			if not vistas.has(c) and not mapa.bloquea(c) and not Surf3DBW2.es_agua(mapa, c) and not ocupada(c):
+				sitio = c
+				break
+		sg.colocar(sitio, dir)
+		sg.visible = not jugador.surfeando
+		vistas[sitio] = true
+		lider = sitio
+
+
+## El seguidor `i` pisa la casilla `desde` que deja el de delante.
+func _mover_seguidor(i: int, desde: Vector2i) -> void:
+	if i >= seguidores.size() or not is_instance_valid(seguidores[i]):
+		return
+	var sg := seguidores[i]
+	if jugador.surfeando:
+		sg.visible = false
+		return
+	if not sg.visible:
+		# Vuelve a salir al bajar del agua: en la primera casilla de tierra que deja el de delante.
+		if Surf3DBW2.es_agua(mapa, desde):
+			return
+		sg.colocar(desde, jugador.direccion)
+		sg.visible = true
+		_mover_seguidor(i + 1, desde)
+		return
+	sg.seguir_a(desde, jugador.corriendo)
+
+
+## Hablar con un Pokémon seguidor: se gira hacia el jugador y «X parece contento de ir contigo.».
+func hablar_seguidor(sg: Seguidor3DBW2) -> void:
+	_parar()
+	registro.append("hablar seguidor")
+	while sg.moviendo:
+		await fotograma
+	sg.mirar_a(_opuesta(jugador.direccion))
+	await mensaje(TEXTO_SEGUIDOR % (sg.pokemon.display_name() if sg.pokemon != null else "…"), sg)
+	_soltar()
 
 
 # --- Parar y soltar ----------------------------------------------------------------
@@ -217,11 +408,16 @@ func _parar() -> void:
 
 
 func _soltar() -> void:
+	# Camino del combate (p. ej. el DEBUG se cierra en diferido después de pedirlo): sigue parado.
+	if en_combate:
+		return
 	ocupado = false
 	jugador.bloqueado = false
 	for p in personajes:
 		if is_instance_valid(p):
 			p.bloqueado = false
+	# El equipo puede haber cambiado (mochila, DEBUG, PC...).
+	refrescar_seguidores()
 
 
 # --- Mensajes ----------------------------------------------------------------------

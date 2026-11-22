@@ -53,6 +53,18 @@ el equipo por otro camino.
 **Por mapa:** `RpgMap.party_followers = false` los desactiva en ese mapa (interiores
 pequeños, por ejemplo).
 
+## En los mapas 3D de B2W2
+`Seguidor3DBW2` (`scripts/maps3d/seguidor3d_bw2.gd`) hace lo mismo en un mapa 3D (`Mapa3DBW2`):
+- Lo crea y mueve `Campo3DBW2` (`refrescar_seguidores`, `colocar_seguidores`, `_mover_seguidor`):
+  los mismos Pokémon (`RpgFollowers.eligible`, `GameFlags «followers»`) con su hoja de mapa, dibujados
+  como el jugador (billboard a escala entera, sombra).
+- Pisa la casilla que deja el de delante a su misma velocidad; parado, se mueve en el sitio.
+- El jugador le pasa por encima; los NPC no. Al hablarle: «X parece contento de ir contigo.».
+- Con Surf se oculta; sale en la primera casilla de tierra que deja el jugador al bajar.
+- Se rehace al entrar en el mapa y al soltar el campo (mochila, DEBUG, PC...). Por mapa:
+  `Mapa3DBW2.pokemon_seguidores = false`.
+- Prueba: `tests/test_suelo3d_bw2.gd`.
+
 ## Hojas de mapa de los Pokémon
 `graphics/pokemon/overworld/<id>/` lleva **las mismas variantes que sus sprites de combate**
 (`graphics/pokemon/animated/<id>/`):

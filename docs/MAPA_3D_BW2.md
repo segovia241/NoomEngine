@@ -267,5 +267,11 @@ terminar el paso. Lo hacen el jugador y los NPC. B2W2 no pone sonido a la hierba
 - **Encuentros salvajes**: `Suelo3DBW2` usa `RpgEncounters` (las tasas y la tabla de B2W2 del 2D) con la
   tabla del mapa (`Mapa3DBW2.tabla_encuentros`; Ciudad Hiún lleva `data/encounters/pueblo_prueba.tres`,
   la hierba de la Ruta 19) y también al surfear. `Campo3DBW2.combate_salvaje` lanza el combate con la
-  música y la transición de B2W2 y, al acabar, se vuelve al mapa 3D en la misma casilla.
+  música y la transición de B2W2 y, al acabar, se vuelve al mapa 3D en la misma casilla. El combate
+  sale fundiendo a negro y el mapa 3D aclara la pantalla al llegar (`Campo3DBW2._aclarar_al_llegar`,
+  con `RpgMapTravel.next_arrival_fade`, como `RpgMap` en 2D); sin eso se quedaba en negro.
+- **Combates pedidos desde fuera** (DEBUG > Combate): `Campo3DBW2.pedir_combate` los lanza con su
+  transición y apunta este mapa para volver (antes el combate no sabía a qué mapa volver y acababa en
+  el 2D de reserva, `map_test`).
+- **Pokémon seguidores**: `Seguidor3DBW2` (ver `docs/FOLLOWERS.md`).
 - Prueba: `tests/test_suelo3d_bw2.gd`.

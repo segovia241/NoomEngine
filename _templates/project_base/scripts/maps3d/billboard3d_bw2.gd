@@ -15,6 +15,9 @@ var fotograma := 0
 var voltear := false
 ## Opacidad (1 = opaco; menos, translúcido: la sombra de B2W2 va a 19/31).
 var alfa := 1.0
+## Color por el que se multiplica (la luz del campo en los efectos que la llevan, como la hierba de
+## B2W2: Mapa3DBW2.luz_efectos). Blanco = sin cambio.
+var tinte := Color.WHITE
 ## Dónde cae el punto que se le pasa a `colocar` dentro del cuadro: (0,5; 0) = centro del borde de
 ## abajo (los pies), (0,5; 0,5) = el centro.
 var ancla := Vector2(0.5, 0.5)
@@ -47,6 +50,7 @@ func actualizar_material() -> void:
 		return
 	_material.set_shader_parameter("hoja", hoja)
 	_material.set_shader_parameter("alfa", alfa)
+	_material.set_shader_parameter("tinte", tinte)
 	if hoja == null:
 		return
 	_material.set_shader_parameter("tam", Vector2(hoja.get_size()))
@@ -99,13 +103,14 @@ uniform vec2 tam = vec2(16.0, 16.0);
 uniform vec4 region = vec4(0.0, 0.0, 16.0, 16.0);
 uniform float alfa = 1.0;
 uniform bool voltear = false;
+uniform vec4 tinte : source_color = vec4(1.0);
 
 void fragment() {
 	vec2 uv = clamp(vec2(voltear ? 1.0 - UV.x : UV.x, UV.y), 0.0, 0.9999);
 	ivec2 t = ivec2(floor(region.xy + uv * region.zw));
 	vec4 c = texelFetch(hoja, t, 0);
 	if (c.a < 0.5) discard;
-	ALBEDO = c.rgb;
+	ALBEDO = c.rgb * tinte.rgb;
 	%s
 }
 """ % ["blend_mix, depth_draw_never" if translucido else "depth_draw_opaque",

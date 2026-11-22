@@ -100,6 +100,8 @@ func lanzar(actor: Jugador3DBW2, c: Vector2i, e: EfectoSueloBW2, animar: bool) -
 	var b := Billboard3DBW2.new()
 	b.name = "Efecto_%s" % e.nombre
 	b.ancla = Vector2(0.5, 0.5)
+	if e.con_luz:
+		b.tinte = mapa.luz_efectos
 	add_child(b)
 	var a := {"actor": actor, "casilla": c, "efecto": e, "nodo": b, "anim": anim,
 		"cuadro": 0 if animar else _reposo(e, anim), "t": 0.0, "animar": animar}
@@ -123,17 +125,28 @@ func _process(delta: float) -> void:
 	var escala := _jugador.escala_pantalla if _jugador != null else 1
 	for a in _activos.duplicate():
 		var actor: Jugador3DBW2 = a["actor"]
+		var e: EfectoSueloBW2 = a["efecto"]
 		# Se va cuando el actor ya no está en su casilla (GrassTask_IsActorOnTile).
-		if not is_instance_valid(actor) or actor.casilla != a["casilla"]:
+		if not is_instance_valid(actor) or not sigue_en(actor, a["casilla"], e):
 			_quitar(a)
 			continue
-		var e: EfectoSueloBW2 = a["efecto"]
 		if a["animar"]:
 			_animar(a, delta)
 		var centro := Mapa3DBW2.centro_casilla(a["casilla"])
 		centro.y = mapa.altura_en(centro)
 		var b: Billboard3DBW2 = a["nodo"]
 		b.colocar(mapa.camara, alto, centro + e.desplazamiento, ADELANTO, maxi(1, roundi(escala * e.escala)))
+
+
+## ¿Sigue el actor en la casilla del efecto? (GrassTask_IsActorOnTile de B2W2): sí si está en ella; y
+## también si sale hacia el norte desde ella y aún no ha acabado el paso, salvo la hierba que acaba al
+## salir (la muy alta).
+static func sigue_en(actor: Jugador3DBW2, c: Vector2i, e: EfectoSueloBW2) -> bool:
+	if actor.casilla == c:
+		return true
+	if e.acaba_al_salir or not actor.moviendo or actor.direccion != RpgConst.DIR_NORTH:
+		return false
+	return Mapa3DBW2.casilla_de(actor._desde) == c
 
 
 ## Avanza la animación (duración de cada cuadro / velocidad de la animación); al acabar, el reposo.
