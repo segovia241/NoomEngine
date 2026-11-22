@@ -189,8 +189,16 @@ func _combate_entrenador(info: Dictionary) -> void:
 		combate.battle_format = String(info["format"])
 	combate.use_encounter_music()
 	combate.begin_loading()
-	var fx := EncounterEffects.load_default().for_zone("trainer")
+	var fx := EncounterEffects.load_default().for_zone(zona_entrenador())
 	EncounterTransition.play_into_scene(mapa, fx, combate)
+
+
+## La transición del combate de entrenador (como EncounterEffects.zone_for): en el agua si se surfea;
+## si no, la del entorno del mapa (Mapa3DBW2.entorno: «trainer_indoor» en cueva o interior).
+func zona_entrenador() -> String:
+	if jugador != null and jugador.surfeando:
+		return "trainer_water"
+	return "trainer_indoor" if mapa.entorno in ["cave", "indoor"] else "trainer"
 
 
 ## Continuar (o volver de otra escena): GameState.resume_location apunta este mapa, la casilla y la

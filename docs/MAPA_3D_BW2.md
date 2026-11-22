@@ -27,7 +27,8 @@ edificios y objetos (props), el terreno (alturas y colisiones) y la cámara del 
 | `graphics/bw2_campo/maps/textures/<juego>/*.png` | Texturas del mapa que usan esos modelos |
 | `graphics/bw2_campo/props/exterior/models/<lote>/<prop>/model.glb` | Edificios y objetos (casas, carteles, cielo, nubes...) y sus texturas en `props/exterior/textures/` |
 | `graphics/bw2_campo/props/naturaleza/<nombre>/model.glb` | Árboles, hierba alta, flores y jardinera recortados de los trozos para pintarlos con el editor (`tools/rpg/build_bw2_naturaleza.py`, ver `docs/EDITOR_MAPAS_3D.md`) |
-| `data/mapas3d/<zona>.json` | Terreno de cada trozo, cámara, color de fondo, casilla de llegada |
+| `data/mapas3d/<zona>.json` | Terreno de cada trozo, cámara, color de fondo, casilla de llegada, nombre, música, cartel y clima de la zona |
+| `audio/bgm/field/aspertia_city.ogg`, `data/music/aspertia_city.tres` | La música de Ciudad Hiún (`SEQ_BGM_SW_C_12`) y su `RpgMusicTrack` con el bucle |
 | `scenes/maps3d/<zona>.tscn` | El mapa: los trozos (`Trozos`) y los props colocados (`Props`); se puede abrir y editar en Godot |
 | `scripts/maps3d/mapa3d_bw2.gd` | `Mapa3DBW2`: terreno, cámara, jugador, aspecto de la DS |
 | `scripts/maps3d/jugador3d_bw2.gd` | `Jugador3DBW2`: el jugador (billboard) andando por casillas |
@@ -46,6 +47,10 @@ si hace falta cambiar algo, se cambia el script y se vuelve a generar):
 python3 tools/rpg/build_bw2_mapa3d.py                          # Ciudad Hiún
 godot --headless --editor --path . --script res://tools/battle/build_template.gd
 ```
+
+Con `--solo-lugar` solo toca la música de la zona y añade al JSON que ya hay el lugar (música,
+cartel, clima; ver «Lugar, música y clima»), sin regenerar lo demás ni perder lo editado en Nova.
+Si `pokebw2` no está al lado del repositorio (un worktree), se le dice dónde con `POKEBW2=<ruta>`.
 
 `--zona` es el nombre de `res/field/zones/<zona>.json`; `--vecinos N` carga también los trozos de
 alrededor (1 por defecto). Cada zona que se genere sale sola en DEBUG > Mapas 3D. De momento solo
@@ -240,6 +245,47 @@ estanque de Ciudad Hiún hay dos tipos: el agua (`0x56003d`: flags agua + encuen
 - **Bajar** (`EventSurfExit`): al empujar hacia tierra (ni colisión ni agua; por encima de la
   orilla si la hay) se baja de un salto.
 
+## Lugar, música y clima
+Lo que en los mapas 2D son `environment`, `weather`, `weather_fade_time` y el grupo «Lugar» de
+`RpgMap` (`map_name`, `name_icon`, `show_map_name`, `name_popup_scene`, `music`) en `Mapa3DBW2` es
+su grupo «Lugar» del inspector. Lo que se deja vacío (o en «Del JSON») sale del JSON del mapa, que
+el generador copia de la zona de B2W2 (`res/field/zones/<zona>.json`):
+
+| Export | Del JSON | De la zona de B2W2 | Qué hace |
+|---|---|---|---|
+| `nombre_lugar` | `nombre` | `place` (`PLACE_ASPERTIA_CITY`) | Nombre del cartel |
+| `icono_lugar` | `icono_nombre` | `name_icon` (11) | Escudo: archivo `name_icon + 2` de `field_place_name` (`Mapa3DBW2.icono_de_b2w2`: 11 -> `icon_city.png`) |
+| `mostrar_nombre` | | | Con `false` no sale nunca (como `show_map_name`) |
+| `cartel` | `cartel` | `place_display` (1) | 0 nunca, 1 siempre, 2 solo al continuar, 3 nunca al continuar |
+| `escena_cartel` | | | El cartel (`RpgMapNamePopup`); vacío = `scenes/ui/map_name_popup.tscn` |
+| `musica` | `pista_musica` (o `musica` en `MUSICA_BW2`) | `bgm` (`SEQ_BGM_SW_C_12`) | `RpgMusicTrack` del mapa |
+| `clima`, `fundido_clima` | `clima` | `weather` (0) | `RpgWeather.Kind` (0 despejado, 1 nieve, 2 lluvia...: `CLIMAS` del generador) |
+| `entorno` | | | `ground` / `cave` / `indoor`: transición de los combates de entrenador |
+
+Al llegar al mapa (`Mapa3DBW2._al_llegar`, como `RpgMap._ready`):
+- **Clima:** se borran los temporales y el clima de script (no al volver de un combate) y se pone el
+  que toca: DEBUG > Clima (flag `weather_override`), el de script (`NovaScript.map_weather`, que ahora
+  acepta también el mapa 3D; `setweather`) o el del mapa. `refresh_weather()`,
+  `refresh_weather_with_fade()` y `current_weather()` se llaman igual que en `RpgMap` (el menú DEBUG
+  los usa). `RpgWeather` va en **modo pantalla**: sin `Camera2D`, las partículas van en su propia
+  `CanvasLayer` (capa 6, bajo la capa de pantalla del clima) con la transformación que haría la
+  cámara, centrada en el jugador (`centro_clima`: su X-Z) y con el zoom de sus pies
+  (`zoom_clima`: píxeles por unidad, ~2,3 a 360 líneas); así la lluvia se queda en su sitio al andar.
+  Con la resolución DS el clima se dibuja a la de la ventana (como la caja de mensajes), encima.
+- **Música:** `RpgMusic.play` con la del mapa, también al volver de un combate (como el 2D, que la
+  vuelve a poner tras la del combate).
+- **Cartel:** como B2W2 (`src/ov036/field_place_name.c`). Al entrar (`PlaceName_OnZoneChange`) solo si
+  el nombre es otro que el último enseñado (`IsLocNameIdxChanged`; `RpgMapTravel.last_place_name`, el
+  mismo del 2D) y la regla lo permite (`CheckPopupPlaceNameDispAuto`); al continuar la partida
+  (`BeginContinuePlaceNameDisp`; se nota porque `GameState.return_scene` es este mapa y no se viene
+  de un combate) sale aunque el nombre sea el mismo; al volver de un combate no. `mostrar_lugar(continuando,
+  forzar)` lo enseña a mano (`forzar`: `BeginForcePlaceNameDisp`, sin mirar la regla).
+
+La música de Ciudad Hiún la toca `tools/rpg/nds_sseq.py` (el mismo que la de Pueblo Arcilla y la
+Ruta 1) desde las secuencias de `res/sound`: introducción + una vuelta del bucle (vuelve a 5,58 s).
+Para otras zonas el generador hace lo mismo con su `bgm`; un JSON sin `pista_musica` busca la pista en
+`MUSICA_BW2` (nombre de B2W2 -> `.tres`) y, si no la hay, sigue la música que suene.
+
 ## Piezas planas
 Árboles, estatuas, banderas y otros adornos son en B2W2 tarjetas planas fijas dentro del modelo
 (planos verticales cruzados y capas horizontales); ningún modelo de mapa o prop tiene nodos que
@@ -247,10 +293,11 @@ miren a la cámara. Se ven igual que en la DS, pero hacia los lados de la pantal
 los enseña de canto, y a 16:9 se ve más de los lados que en la 4:3 de la DS.
 
 ## Lo que falta
-- Música de la zona (`SEQ_BGM_SW_C_12`): la plantilla no trae la música de las ciudades.
+- Música por estación u hora (B2W2 tiene variantes de algunas zonas) y la de la bici / Surf
+  (`cycle_surf_bgm`): suena siempre la `bgm` de la zona.
 - Warps, carteles y scripts sobre el mapa 3D (los de los mapas 2D de Nova aún no se usan aquí); los
   NPC de prueba solo dicen un mensaje (sin scripts `.pks`).
-- Encuentros salvajes en la hierba alta del 3D, música de la zona, animación del agua.
+- Animación del agua.
 - El Pokémon de Surf es el de Nova (2D); en B2W2 es un modelo propio (`FldeffSurfPokemon`).
 - Animaciones de texturas (agua, flores: `maps/pattern_animations`, `srt_animation` del área).
 - Luces de los actores por hora del día y bordes (`edge_colors`): los actores van sin sombrear.

@@ -833,6 +833,8 @@ func _mark_weather() -> void:
 	var current: int = forced
 	if forced < 0 and scene is RpgMap:
 		current = (scene as RpgMap).weather
+	elif forced < 0 and scene is Mapa3DBW2:
+		current = (scene as Mapa3DBW2).clima_del_mapa()
 	for k in _weather_buttons:
 		_weather_buttons[k].button_pressed = k == current
 	if _weather_info != null:
