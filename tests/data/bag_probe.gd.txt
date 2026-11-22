@@ -270,7 +270,11 @@ func _ready() -> void:
 	await tap("nova_b")
 	await frames(2)
 	await tap("nova_start")
-	await taps(["nova_down", "nova_a"])   # MOCHILA
+	var want_bag: int = Array(map.start_menu.items).find("MOCHILA")
+	for _k in 8:
+		if map.start_menu.cursor == want_bag: break
+		await tap("nova_down")
+	await tap("nova_a")   # MOCHILA
 	await frames(2)
 	var mbag: BagScreen = null
 	for c in map.get_children():

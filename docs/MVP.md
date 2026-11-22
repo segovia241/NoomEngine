@@ -100,7 +100,7 @@ La columna «pokebw2» dice de dónde sale cada sistema en B2W2.
 | Mochila en el mapa | ✅ | `itemmenu.c` (ov142) | `BAG.md` |
 | PC (cajas) | ✅ | `box2*.c` (ov255) | `STORAGE.md` |
 | Pokédex | ✅ | `pokedex*.c` (ov296–304) | `POKEDEX.md` |
-| **Lista del equipo en el mapa** (ordenar, usar objeto, ver datos) | ❌ | `pokelist.c`, `plist_*.c` (ov165) | El combate tiene su propia lista; el mapa no |
+| **Lista del equipo en el mapa** (ordenar, usar objeto, ver datos) | 🟡 | `pokelist.c`, `plist_*.c` (ov165) | `PartyScreen` (`docs/EQUIPO.md`): ordenar, dar y quitar objetos; falta la ficha (DATOS) |
 | **Ficha de un Pokémon** (stats, movimientos, habilidad) | ❌ | `p_status.c`, `p_sta_*.c` (ov207) | |
 | Ficha de entrenador, medallas | ❌ | `trainer_card.c`, `badge_view.c` (ov186) | `PlayerData.badges` existe |
 | Escribir un nombre (jugador, mote) | ✅ | `name_input*.c` (ov280) | `NameInputScreen` con los gráficos, teclados, táctil y sonidos de B2W2 (`docs/NAME_INPUT.md`); `open_pokemon` para el mote, falta llamarla al capturar |
@@ -153,13 +153,12 @@ en pokebw2 (y en pokeemerald si allí es más simple).
 5. ✅ **GUARDAR en el menú del mapa** (`event_save.c`): hecho con `SaveScreen`
    (`scripts/ui/save/save_screen.gd`): resumen (nombre, medallas, Dex, tiempo), «¿Quieres
    guardar?» y `GameState.save_game`.
-6. **Lista del equipo en el mapa** (ov165 `pokelist.c`):
-   - ordenar;
-   - dar y quitar objetos;
+6. 🟡 **Lista del equipo en el mapa** (ov165 `pokelist.c`): hecha con `PartyScreen`
+   (`docs/EQUIPO.md`):
+   - ✅ ordenar (cambiar de posición, con el deslizamiento de B2W2);
+   - ✅ dar y quitar objetos;
    - usar objetos (ya está en la mochila);
-   - abrir la ficha.
-
-   La del combate (`b_plist`) puede servir de base visual.
+   - abrir la ficha: DATOS emite `datos_pedidos`; falta la ficha (punto 7).
 7. **Ficha de un Pokémon** (ov207 `p_status.c`): datos, stats, movimientos y habilidad. La usan la
    lista del equipo, el PC y la captura.
 

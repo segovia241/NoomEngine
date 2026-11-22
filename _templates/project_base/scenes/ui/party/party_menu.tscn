@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/party/party_menu.gd" id="1"]
+[ext_resource type="Shader" path="res://addons/nova_rpg/mensajes/texto_bw2.gdshader" id="2"]
+[ext_resource type="AudioStream" path="res://audio/sfx/ui/select.ogg" id="3"]
+[ext_resource type="AudioStream" path="res://audio/sfx/ui/decide.ogg" id="4"]
+[ext_resource type="AudioStream" path="res://audio/sfx/ui/cancel.ogg" id="5"]
+
+[sub_resource type="ShaderMaterial" id="texto"]
+shader = ExtResource("2")
+shader_parameter/letra = Color(1, 1, 1, 1)
+shader_parameter/sombra = Color(0.545098, 0.545098, 0.545098, 1)
+shader_parameter/extra = Color(0, 0, 0, 0)
+
+[node name="PartyMenu" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+script = ExtResource("1")
+material_texto = SubResource("texto")
+sonido_cursor = ExtResource("3")
+sonido_elegir = ExtResource("4")
+sonido_cancelar = ExtResource("5")

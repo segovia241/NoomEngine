@@ -1,0 +1,171 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/party/party_plate.gd" id="1"]
+[ext_resource type="Shader" path="res://addons/nova_rpg/mensajes/texto_bw2.gdshader" id="2"]
+[ext_resource type="FontFile" path="res://graphics/ui/mensajes/fuente_bw2.fnt" id="3"]
+[ext_resource type="FontFile" path="res://graphics/ui/equipo/fuente_bw2_pequena.fnt" id="4"]
+[ext_resource type="Texture2D" path="res://graphics/ui/equipo/placa_normal.png" id="5"]
+[ext_resource type="Texture2D" path="res://graphics/ui/equipo/barra_ps.png" id="6"]
+[ext_resource type="Texture2D" path="res://graphics/ui/equipo/objeto.png" id="7"]
+
+[sub_resource type="ShaderMaterial" id="texto"]
+shader = ExtResource("2")
+shader_parameter/letra = Color(1, 1, 1, 1)
+shader_parameter/sombra = Color(0.513726, 0.513726, 0.513726, 1)
+shader_parameter/extra = Color(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="macho"]
+shader = ExtResource("2")
+shader_parameter/letra = Color(0, 0.933333, 1, 1)
+shader_parameter/sombra = Color(0, 0.415686, 0.384314, 1)
+shader_parameter/extra = Color(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="hembra"]
+shader = ExtResource("2")
+shader_parameter/letra = Color(0.901961, 0.223529, 0.223529, 1)
+shader_parameter/sombra = Color(0.45098, 0.12549, 0.192157, 1)
+shader_parameter/extra = Color(0, 0, 0, 0)
+
+[node name="PartyPlate" type="Control"]
+texture_filter = 1
+custom_minimum_size = Vector2(128, 48)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 48.0
+script = ExtResource("1")
+material_macho = SubResource("macho")
+material_hembra = SubResource("hembra")
+
+[node name="Fondo" type="TextureRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 48.0
+mouse_filter = 2
+texture = ExtResource("5")
+
+[node name="Brillo" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="Contenido" type="Control" parent="."]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="BarraPs" type="TextureRect" parent="Contenido"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 45.0
+offset_top = 24.0
+offset_right = 117.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("6")
+
+[node name="RellenoPs" type="Control" parent="Contenido/BarraPs"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 3.0
+offset_right = 64.0
+offset_bottom = 5.0
+mouse_filter = 2
+
+[node name="Arriba" type="ColorRect" parent="Contenido/BarraPs/RellenoPs"]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.384314, 1, 0.384314, 1)
+
+[node name="Abajo" type="ColorRect" parent="Contenido/BarraPs/RellenoPs"]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 48.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.0941176, 0.772549, 0.12549, 1)
+
+[node name="Icono" type="TextureRect" parent="Contenido"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_right = 40.0
+offset_bottom = 32.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Objeto" type="TextureRect" parent="Contenido"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 56.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("7")
+
+[node name="Estado" type="TextureRect" parent="Contenido"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 16.0
+offset_top = 38.0
+offset_right = 48.0
+offset_bottom = 46.0
+mouse_filter = 2
+
+[node name="Nombre" type="Label" parent="Contenido"]
+unique_name_in_owner = true
+material = SubResource("texto")
+layout_mode = 0
+offset_left = 41.0
+offset_top = 9.0
+offset_right = 105.0
+offset_bottom = 25.0
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 15
+text = "POKéMON"
+
+[node name="Sexo" type="Label" parent="Contenido"]
+unique_name_in_owner = true
+material = SubResource("macho")
+layout_mode = 0
+offset_left = 105.0
+offset_top = 9.0
+offset_right = 121.0
+offset_bottom = 25.0
+theme_override_fonts/font = ExtResource("3")
+theme_override_font_sizes/font_size = 15
+
+[node name="Nivel" type="Label" parent="Contenido"]
+unique_name_in_owner = true
+material = SubResource("texto")
+layout_mode = 0
+offset_left = 9.0
+offset_top = 35.0
+offset_right = 49.0
+offset_bottom = 43.0
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 8
+
+[node name="Ps" type="Label" parent="Contenido"]
+unique_name_in_owner = true
+material = SubResource("texto")
+layout_mode = 0
+offset_left = 57.0
+offset_top = 35.0
+offset_right = 121.0
+offset_bottom = 43.0
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 8

@@ -1,0 +1,159 @@
+extends Node
+## Sonda de test_party_screen (dentro de un proyecto nuevo): la lista del equipo de B2W2.
+
+var failures := 0
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	await get_tree().process_frame
+	var pd := PlayerData.new_game()
+	PlayerData.current = pd
+	for e in [["charizard", 36], ["pikachu", 22], ["garchomp", 48], ["eevee", 12]]:
+		pd.add_to_party(PartyPokemon.create(e[0], e[1]))
+	pd.party[1].status = "par"
+	pd.party[2].hp = 0
+	pd.party[3].item = &"potion"
+
+	# Al abrir, como B2W2: el mapa funde a negro (16 fotogramas) y la lista aparece desde negro (6).
+	var l := PartyScreen.open_overlay(self)
+	await frames(2)
+	check(l.estado == PartyScreen.Estado.ENTRANDO and not l.visible, "al abrir: primero el mapa funde a negro, sin la lista")
+	var aparece_en_negro := false
+	for f in 40:
+		await frames(1)
+		if l.visible and not aparece_en_negro:
+			aparece_en_negro = RpgMapTravel._fade_rect.color.a > 0.9
+		if l.estado == PartyScreen.Estado.ELEGIR:
+			break
+	check(aparece_en_negro, "en negro aparece la lista")
+	check(l.estado == PartyScreen.Estado.ELEGIR and RpgMapTravel._fade_rect.color.a < 0.01, "y se aclara: ya se puede elegir")
+	check(l.placas.size() == 6 and l.estado == PartyScreen.Estado.ELEGIR, "seis placas, eligiendo")
+	check(l.placas[0].lider and not l.placas[1].lider, "la primera, con la forma de líder")
+	check(l.placas[0].nombre_fondo() == "placa_lider_seleccionado" and l.placas[1].nombre_fondo() == "placa_normal", "el cursor en la primera: seleccionada; las demás, normales")
+	check(l.placas[2].nombre_fondo() == "placa_debilitado", "el debilitado, con su placa")
+	check(l.placas[4].nombre_fondo() == "placa_vacia" and l.placas[5].nombre_fondo() == "placa_vacia", "los huecos, vacíos")
+	var p1: PartyPlate = l.placas[1]
+	check(p1.get_node("%Nivel").text == "" and p1.get_node("%Estado").visible, "con estado alterado: el icono del estado en vez del nivel")
+	check(l.placas[0].get_node("%Nivel").text.ends_with("36") and not l.placas[0].get_node("%Estado").visible, "sin estado: el nivel")
+	check(l.placas[3].get_node("%Objeto").visible and not l.placas[0].get_node("%Objeto").visible, "el icono del objeto, solo si lleva")
+	check(l.placas[0].get_node("%Ps").text == "%3d/%3d" % [pd.party[0].max_hp(), pd.party[0].max_hp()], "los PS (%s)" % l.placas[0].get_node("%Ps").text)
+	# El brillo del borde late en la seleccionada.
+	var a0: float = l.placas[0].get_node("%Brillo").modulate.a
+	await frames(16)
+	var a1: float = l.placas[0].get_node("%Brillo").modulate.a
+	check(l.placas[0].get_node("%Brillo").visible and absf(a0 - a1) > 0.2, "el borde de la seleccionada late (%.2f -> %.2f)" % [a0, a1])
+
+	# El cursor: derecha, abajo, y saltándose los huecos.
+	l.teclas(RpgInput.RIGHT)
+	check(l.cursor == 1, "derecha: al de al lado")
+	l.teclas(RpgInput.DOWN)
+	check(l.cursor == 3, "abajo: a la fila de abajo")
+	l.teclas(RpgInput.DOWN)
+	check(l.cursor == 1, "abajo desde la última fila con Pokémon: se salta los huecos y da la vuelta (%d)" % l.cursor)
+	check(l.placas[1].nombre_fondo() == "placa_seleccionado" and l.placas[0].nombre_fondo() == "placa_lider_normal", "la seleccionada cambia con el cursor")
+
+	# El menú del Pokémon, con una entrada propia.
+	var propia := [false]
+	l.menu_pedido.connect(func(_i: int, entradas: Array) -> void:
+		entradas.append({"texto": "VUELO", "id": &"vuelo", "accion": func(i: int) -> void: propia[0] = i == 1}))
+	l.teclas(RpgInput.A)
+	await frames(2)
+	var textos: Array = l.get_node("%Menu").entradas.map(func(e): return e["texto"])
+	check(l.estado == PartyScreen.Estado.MENU and textos == ["DATOS", "CAMBIAR", "OBJETO", "VUELO", "SALIR"], "A: su menú (%s)" % [textos])
+	check(l.get_node("%Oscurecer").visible and l.get_node("%Mensaje").text.contains("Pikachu"), "con el resto oscurecido y «¿Qué hacer con Pikachu?»")
+	for k in 3:
+		l.get_node("%Menu").teclas(RpgInput.DOWN)
+	l.get_node("%Menu").teclas(RpgInput.A)
+	check(propia[0] and l.estado == PartyScreen.Estado.ELEGIR, "la entrada propia llama a su acción con el Pokémon")
+
+	# Cambiar: marcado, el cursor en «marcado y seleccionado», y las placas que salen y vuelven.
+	l.teclas(RpgInput.A)
+	l.get_node("%Menu").teclas(RpgInput.DOWN)
+	l.get_node("%Menu").teclas(RpgInput.A)
+	check(l.estado == PartyScreen.Estado.ELEGIR_CAMBIO and l.marcado == 1, "CAMBIAR: a elegir con quién")
+	check(l.placas[1].nombre_fondo() == "placa_marcado_seleccionado", "bajo el cursor, «marcado y seleccionado»")
+	l.teclas(RpgInput.DOWN)
+	check(l.placas[1].nombre_fondo() == "placa_marcado" and l.placas[3].nombre_fondo() == "placa_marcado_seleccionado", "el marcado se queda verde y el cursor va en «marcado y seleccionado»")
+	var cambio := [-1, -1]
+	l.cambiados.connect(func(a: int, b: int) -> void: cambio[0] = a; cambio[1] = b)
+	l.teclas(RpgInput.A)
+	check(l.estado == PartyScreen.Estado.CAMBIANDO, "A en otro: empieza el cambio")
+	await frames(16)
+	check(l.placas[3].paso_cambio == 16 and l.placas[1].paso_cambio == 16, "las dos placas salen 16 pasos")
+	check(pd.party[1].species == "Eevee" and pd.party[3].species == "Pikachu", "y se cambian en el equipo")
+	await frames(20)
+	check(l.estado == PartyScreen.Estado.ELEGIR and l.placas[1].paso_cambio == 0 and cambio == [3, 1], "vuelven y termina (%s)" % [cambio])
+
+	# Quitar el objeto (ahora Eevee está en la placa 1).
+	l.cursor = 1
+	l.teclas(RpgInput.A)
+	l.get_node("%Menu").teclas(RpgInput.DOWN)
+	l.get_node("%Menu").teclas(RpgInput.DOWN)
+	l.get_node("%Menu").teclas(RpgInput.A)
+	check(l.estado == PartyScreen.Estado.MENU_OBJETO, "OBJETO: DAR / QUITAR")
+	var quitado := [&""]
+	l.objeto_quitado.connect(func(_i: int, o: StringName) -> void: quitado[0] = o)
+	l.get_node("%Menu").teclas(RpgInput.DOWN)
+	l.get_node("%Menu").teclas(RpgInput.A)
+	check(pd.party[1].item == &"" and pd.bag.has(&"potion") and quitado[0] == &"potion", "QUITAR: a la mochila")
+	check(not l.placas[1].get_node("%Objeto").visible, "y la placa ya no lleva el icono")
+	# Al salir con B, como B2W2: SEQ_SE_CANCEL1, el botón de volver pulsado y el fundido a negro; el mapa se aclara.
+	var cerrada := [false]
+	l.closed.connect(func() -> void: cerrada[0] = true)
+	l.teclas(RpgInput.B)
+	await frames(1)
+	check(l.estado == PartyScreen.Estado.SALIENDO and l.get_node("%Sonido").stream == l.sonido_cancelar, "B: sale con el sonido de cancelar")
+	check(l.get_node("%BotonVolver").texture == l.boton_volver_pulsado, "y el botón de volver pulsado")
+	check(l.placas[l.cursor].estado == PartyPlate.Estado.NORMAL, "la placa deja de estar seleccionada")
+	await frames(14)
+	check(not cerrada[0], "espera a que acabe el botón antes del fundido")
+	var negro_al_cerrar := false
+	for f in 30:
+		await frames(1)
+		if RpgMapTravel._fade_rect.color.a > 0.9:
+			negro_al_cerrar = true
+		if cerrada[0]:
+			break
+	check(cerrada[0] and negro_al_cerrar, "funde a negro y se cierra")
+	await frames(12)
+	check(RpgMapTravel._fade_rect.color.a < 0.01, "y el mapa se aclara")
+	# Start (o el botón ×): cerrar, con SEQ_SE_CLOSE1.
+	var c := PartyScreen.open_overlay(self)
+	await frames(30)
+	c.teclas(RpgInput.START)
+	await frames(1)
+	check(c.estado == PartyScreen.Estado.SALIENDO and c.get_node("%Sonido").stream == c.sonido_cerrar and c.get_node("%BotonCerrar").texture == c.boton_cerrar_pulsado, "Start: cerrar, con su sonido y su botón")
+	await frames(40)
+
+	# Modo ELEGIR con filtro: el debilitado no se puede elegir.
+	var elegido := [-1]
+	var e := PartyScreen.open_overlay(self, PartyScreen.Modo.ELEGIR, pd, func(p: PartyPokemon, _i: int) -> bool: return not p.is_fainted())
+	e.pokemon_elegido.connect(func(i: int) -> void: elegido[0] = i)
+	await frames(30)
+	e.cursor = 2
+	e.teclas(RpgInput.A)
+	check(elegido[0] == -1 and e.estado == PartyScreen.Estado.ELEGIR, "ELEGIR: el debilitado no vale")
+	e.cursor = 0
+	e.teclas(RpgInput.A)
+	await frames(30)
+	check(elegido[0] == 0 and not is_instance_valid(e), "el primero sí: lo devuelve y se cierra")
+
+	# La entrada de los menús del mapa.
+	check(Campo3DBW2.MENU.has("POKéMON"), "POKéMON en el menú del mapa 3D")
+	# (Sin instanciar el mapa 2D: cerrar el programa con él cargado revienta al salir.)
+	var fuente_mapa := FileAccess.get_file_as_string("res://scripts/maps/map_test.gd")
+	check(fuente_mapa.contains("MENU_POKEDEX, MENU_POKEMON, MENU_BAG") and fuente_mapa.contains("PartyScreen.open_overlay"), "y en el del mapa 2D")
+	print("PROBE OK" if failures == 0 else "PROBE FALLA (%d)" % failures)
+	get_tree().quit(1 if failures > 0 else 0)

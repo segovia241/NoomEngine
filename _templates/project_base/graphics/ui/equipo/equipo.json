@@ -1,0 +1,178 @@
+{
+ "fuente": "pokebw2 src/ov165 (tools/rpg/build_bw2_equipo.py)",
+ "placas": [
+  [
+   0,
+   1
+  ],
+  [
+   16,
+   2
+  ],
+  [
+   0,
+   7
+  ],
+  [
+   16,
+   8
+  ],
+  [
+   0,
+   13
+  ],
+  [
+   16,
+   14
+  ]
+ ],
+ "icono": [
+  24,
+  16
+ ],
+ "icono_seleccionado": [
+  26,
+  19
+ ],
+ "salto": 6,
+ "fotogramas_salto": 10,
+ "barra_ps": [
+  84,
+  28
+ ],
+ "objeto": [
+  32,
+  24
+ ],
+ "estado": [
+  32,
+  42
+ ],
+ "nombre": [
+  41,
+  9
+ ],
+ "sexo": [
+  105,
+  9
+ ],
+ "nivel": [
+  9,
+  35
+ ],
+ "ps": [
+  57,
+  35
+ ],
+ "barra_ps_max": [
+  91,
+  35
+ ],
+ "barra": [
+  0,
+  168
+ ],
+ "boton_volver": [
+  224,
+  168
+ ],
+ "boton_cerrar": [
+  204,
+  168
+ ],
+ "origenes": {
+  "boton_cerrar": [
+   0,
+   0
+  ],
+  "boton_volver": [
+   0,
+   0
+  ],
+  "boton_cerrar_pulsado": [
+   0,
+   0
+  ],
+  "boton_volver_pulsado": [
+   0,
+   0
+  ],
+  "barra_ps": [
+   -39,
+   -4
+  ],
+  "objeto": [
+   -8,
+   0
+  ],
+  "carta": [
+   -8,
+   0
+  ]
+ },
+ "texto": [
+  255,
+  255,
+  255
+ ],
+ "sombra": [
+  131,
+  131,
+  131
+ ],
+ "relleno_ps": [
+  61,
+  27
+ ],
+ "ancho_ps": 48,
+ "colores_ps": {
+  "verde": [
+   [
+    98,
+    255,
+    98
+   ],
+   [
+    24,
+    197,
+    32
+   ]
+  ],
+  "amarillo": [
+   [
+    255,
+    222,
+    0
+   ],
+   [
+    238,
+    172,
+    0
+   ]
+  ],
+  "rojo": [
+   [
+    255,
+    156,
+    156
+   ],
+   [
+    255,
+    74,
+    57
+   ]
+  ]
+ },
+ "icono_fotogramas": {
+  "verde": 12,
+  "amarillo": 24,
+  "rojo": 40
+ },
+ "icono_estado": [
+  90,
+  2,
+  2
+ ],
+ "pasos_brillo": 64,
+ "pasos_cambio": 16
+}

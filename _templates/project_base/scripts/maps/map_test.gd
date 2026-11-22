@@ -28,6 +28,7 @@ const RODS: Array[StringName] = [&"oldrod", &"goodrod", &"superrod"]
 const BOY_GRAPHICS := "res://data/characters/player_normal.tres"
 const GIRL_GRAPHICS := "res://data/characters/player_girl.tres"
 const MENU_POKEDEX := "POKéDEX"
+const MENU_POKEMON := "POKéMON"
 const MENU_BAG := "MOCHILA"
 const MENU_PC := "PC"
 const MENU_BATTLE := "SIMULACIÓN DE BATALLA"
@@ -46,7 +47,7 @@ func _on_map_ready() -> void:
 	object_interacted.connect(_on_object_interacted)
 	wild_encounter.connect(_on_wild_encounter)
 	battle_requested.connect(_on_battle_requested)
-	start_menu_items = PackedStringArray([MENU_POKEDEX, MENU_BAG, MENU_PC, MENU_SAVE, MENU_BATTLE, MENU_OPTIONS, MENU_DEBUG, MENU_EXIT])
+	start_menu_items = PackedStringArray([MENU_POKEDEX, MENU_POKEMON, MENU_BAG, MENU_PC, MENU_SAVE, MENU_BATTLE, MENU_OPTIONS, MENU_DEBUG, MENU_EXIT])
 	start_menu_selected.connect(_on_start_menu_selected)
 	GameState.restore_player(self)
 	# Aspecto elegido en la nueva partida (PlayerData.appearance: 0 chico, 1 chica).
@@ -94,6 +95,8 @@ func _on_start_menu_selected(_index: int, label: String) -> void:
 			_pause_for(DebugMenu.open_overlay(self))
 		MENU_POKEDEX:
 			_pause_for(PokedexScreen.open_overlay(self))
+		MENU_POKEMON:
+			_pause_for(PartyScreen.open_overlay(self))
 		MENU_PC:
 			_pause_for(StorageScreen.open_overlay(self))
 		MENU_SAVE:

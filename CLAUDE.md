@@ -33,6 +33,10 @@ Caja de mensajes de B2W2 (marcos, cola hacia quien habla, fuente, flecha, cartel
 personalizables en `data/mensajes/`, `msgstyle` en los scripts): `docs/MENSAJES.md`,
 `tools/rpg/build_bw2_mensajes.py`. Prueba: `tests/test_mensajes_bw2.gd`.
 
+Lista del equipo de B2W2 (POKéMON en el menú del mapa: placas con sus estados, menú, cambiar de
+posición, objetos; escenas personalizables con callbacks): `docs/EQUIPO.md`,
+`tools/rpg/build_bw2_equipo.py`. Prueba: `tests/test_party_screen.gd`.
+
 Tilesets y mapas de Pokémon Esmeralda (pokeemerald) a mapas de Nova: `tools/emerald/convert_emerald_tileset.py`
 (`docs/CONVERTIR_EMERALD.md`; proceso, formato y trampas en `docs/guia_claude/10_tilesets_emerald.md`).
 

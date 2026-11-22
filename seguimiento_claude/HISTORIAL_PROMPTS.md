@@ -661,6 +661,10 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 
 > vmos a modificar, la sombra, esta apareciendo por delante de los pies, vamos a hacer que sea hacia atra atrás, no hacia adelante
 
-## 153 · 2026-11-22 10:45 · pendiente
+## 153 · 2026-11-22 10:45 · resuelto
 
 > casi perfecto, lo adeltamos un par de px, unos 2 hacia la direccion de los pies, después de eso corregir la sombra de los npc, la sombra de los npc se ven mal se ven como que giradas, despues de modificar eso commitea y pushea y crearas despues una nueva rama git, que será el party menu replicado del pokebw2, pero adaptado a nuestra vista actual, agarras los recursos graficos del pokebw2 para hacer el party screen, generarás escenas customizables con los callbacks necesarios, las escenas que debes contemplar son la principal, la escena de la box de la especie, debe tener su estado de cual estamos seleccionando para pintarlo de color diferente según trabaja pokebw2, tambien el estado cuando vamos a hacer switch de posición con otro, etc
+
+## 154 · 2026-11-22 12:09 · resuelto
+
+> vamos a modificar, actualmente la transicion entre la interfaz y el ow es muy brusca, revisa como lo maneja pokebw2, es mas natural y al salir verifica si hace un play a algun sonido
