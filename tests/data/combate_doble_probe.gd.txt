@@ -141,7 +141,7 @@ func combate(seed: String, nivel_mio := 50, nivel_rival := 50) -> void:
 							banca = i
 							break
 					if banca >= 0:
-						var ya := battle._slot_choices.any(func(c): return String(c["choice"]) == "switch %d" % (banca + 1))
+						var ya: bool = battle._slot_choices.any(func(c): return String(c["choice"]) == "switch %d" % (banca + 1))
 						if ya:
 							# El primero ya eligió sacarlo (POKéMON en su menú): el segundo no puede.
 							check(battle.switch_error(lista[banca], banca) == battle.SWITCH_CHOSEN_TEXT, "[%s] el que ya eligió el otro puesto no puede salir" % seed)
