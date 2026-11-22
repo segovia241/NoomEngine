@@ -568,3 +568,7 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 130 · 2026-11-21 22:32 · pendiente
 
 > hay momentos en los que algunos elementos planos se ven realmente planos, por ejemplo los arboles u los adornos en el edifcio gimnasio
+
+## 131 · 2026-11-21 22:39 · resuelto
+
+> al sprite del personaje se le está aplicando un filtro de textura, no deberia

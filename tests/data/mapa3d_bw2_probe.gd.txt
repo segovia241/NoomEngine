@@ -100,7 +100,7 @@ func _ready() -> void:
 	# adelantado hacia la cámara.
 	var spr := mapa.jugador.sprite
 	mapa.actualizar_camara()
-	check(spr.material_override is ShaderMaterial and spr.material_override.get_shader_parameter("hoja") != null, "sprite con la hoja de Nate/Rosa")
+	check(spr.material_override is ShaderMaterial and spr.material_override.get_shader_parameter("hoja") != null and "texelFetch" in spr.material_override.shader.code and not "filter_linear" in spr.material_override.shader.code, "sprite con la hoja de Nate/Rosa, sin filtrar")
 	check(spr.global_basis.orthonormalized().z.is_equal_approx(mapa.camara.global_basis.z), "mira a la cámara")
 	var pie := mapa.jugador.global_position
 	var hacia := (mapa.camara.global_position - pie).normalized()

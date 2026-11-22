@@ -7,10 +7,7 @@ extends Node3D
 ## `position` es el pie del jugador (centro de la casilla, a la altura del suelo). El sprite:
 ## - Tamaño: el de B2W2, que dibuja el cuadro de un actor de 32×32 de ±1 con escala 2
 ##   (BILLBOARD_SCALES[0], field_actor_drawdata.c) en una escena de escala 7: 28 unidades, 0,875 por
-##   píxel. Ese tamaño casi nunca es un número entero de píxeles de pantalla por píxel de la hoja, así
-##   que el sprite se dibuja con «sharp bilinear»: cada píxel de la hoja es un bloque nítido del mismo
-##   tamaño y solo el borde de un píxel entre bloques se suaviza (sin píxeles de distinto tamaño ni
-##   borrosidad), como se ve en su hoja.
+##   píxel. Se dibuja con el texel exacto de la hoja (nearest, sin filtrar), como las texturas del mapa.
 ## - Profundidad: B2W2 dibuja los actores con la proyección movida hacia la cámara
 ##   (objectProjectionMatrixOffset, FieldRenderPhase2_Fieldmap en src/ov036/fieldmap.c) para que el
 ##   billboard, que se inclina hacia atrás, no se meta en el edificio que tiene detrás. Aquí el
@@ -72,25 +69,20 @@ func _ready() -> void:
 
 static var _shader: Shader
 
-## Billboard (lo orienta ajustar_a_pantalla) con muestreo «sharp bilinear» del cuadro `region` de la hoja.
+## Billboard (lo orienta ajustar_a_pantalla) con el texel exacto del cuadro `region` de la hoja.
 static func _shader_sprite() -> Shader:
 	if _shader == null:
 		_shader = Shader.new()
 		_shader.code = """shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_opaque;
-uniform sampler2D hoja : source_color, filter_linear, repeat_disable;
+// El texel exacto de la hoja (nearest, sin filtrar) dentro del cuadro `region`.
+uniform sampler2D hoja : source_color, filter_nearest, repeat_disable;
 uniform vec2 tam = vec2(96.0, 256.0);
 uniform vec4 region = vec4(0.0, 32.0, 32.0, 32.0);
 
 void fragment() {
-	vec2 p = region.xy + UV * region.zw;
-	// Sharp bilinear: dentro de cada píxel de la hoja, el color del píxel; solo en la franja de un
-	// píxel de pantalla junto al borde se mezcla con el vecino.
-	vec2 junta = floor(p + 0.5);
-	vec2 ancho = max(fwidth(p), vec2(1e-4));
-	p = junta + clamp((p - junta) / ancho, -0.5, 0.5);
-	p = clamp(p, region.xy + 0.5, region.xy + region.zw - 0.5);
-	vec4 c = texture(hoja, p / tam);
+	ivec2 t = ivec2(floor(region.xy + clamp(UV, 0.0, 0.9999) * region.zw));
+	vec4 c = texelFetch(hoja, t, 0);
 	if (c.a < 0.5) discard;
 	ALBEDO = c.rgb;
 }

@@ -89,10 +89,8 @@ campo vertical, así que se ve lo mismo de arriba abajo y algo más a los lados.
   siempre a la cámara (es el hijo `sprite` de `Jugador3DBW2`; el nodo es el pie del jugador).
 - **Tamaño:** el de B2W2, un cuadro de ±1 con escala 2 (`BILLBOARD_SCALES[0]`) en una escena de
   escala 7: 28 unidades para un sprite de 32 px (0,875 por píxel; unos 1,8 píxeles de pantalla por
-  píxel de la hoja a 640×360 y 3,6 a 1280×720). Como casi nunca es un número entero, el sprite se
-  dibuja con un shader «sharp bilinear»: cada píxel de la hoja es un bloque nítido del mismo tamaño
-  y solo se suaviza el borde de un píxel de pantalla entre bloques, así que se ve como en su hoja,
-  sin píxeles de distinto tamaño ni borrosidad.
+  píxel de la hoja a 640×360 y 3,6 a 1280×720). Se dibuja con el texel exacto de la hoja (nearest,
+  sin filtrar), como las texturas del mapa.
 - **Profundidad:** el billboard se inclina hacia atrás con la cámara y su cabeza se metía en el
   edificio de detrás. B2W2 dibuja los actores con la proyección movida hacia la cámara
   (`objectProjectionMatrixOffset`, `FieldRenderPhase2_Fieldmap` en `src/ov036/fieldmap.c`); aquí el
