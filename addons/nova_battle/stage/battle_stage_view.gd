@@ -81,25 +81,37 @@ const CAMERA_SETTING := "nova_battle/camera/enabled"
 		_update_camera_enabled()
 ## Tamaño y tinte de un Pokémon dinamizado.
 @export_group("Sombras")
-## Sombra de cada Pokémon: una copia de su sprite en negro, volteada, aplastada e inclinada
-## (SpeciesShadow). Se cambia en marcha; `refresh_shadows()` la aplica a los que ya están.
+## Sombra de cada Pokémon: una copia de su sprite en negro, aplastada e inclinada (SpeciesShadow), como
+## la de B2W2: el sprite tumbado hacia el fondo (mcss.c, giro en X de 0xc400) visto con la cámara de
+## combate (btlv_camera.c: de 6,7 / 6,7 / 17,3 a 0 / 2,6 / 0) sale de los pies hacia arriba y a la
+## derecha; el alto y la inclinación salen de proyectarlo en las posiciones de los dos lados
+## (DEFAULT_POS_SINGLE). Se cambia en marcha; `refresh_shadows()` la aplica a los que ya están.
 @export var shadows := true:
 	set(v):
 		shadows = v
 		refresh_shadows()
-@export var shadow_color := Color(0, 0, 0, 0.35):
+## Negra (la paleta 355) a la mitad de la opacidad del sprite (MCSS_SHADOW_ALPHA_HALF: 15 de 31).
+@export var shadow_color := Color(0, 0, 0, 0.48):
 	set(v):
 		shadow_color = v
 		refresh_shadows()
-## Alto de la sombra respecto al Pokémon (0..1).
-@export_range(0.0, 1.0, 0.01) var shadow_squash := 0.3:
+## Alto de la sombra respecto al Pokémon, hacia arriba (0..1), del jugador (espalda) y del rival.
+@export_range(0.0, 1.0, 0.01) var shadow_squash_player := 0.65:
 	set(v):
-		shadow_squash = v
+		shadow_squash_player = v
 		refresh_shadows()
-## Inclinación de la sombra (grados): negativo, hacia la derecha.
-@export_range(-80.0, 80.0, 1.0) var shadow_lean_degrees := -35.0:
+@export_range(0.0, 1.0, 0.01) var shadow_squash_foe := 0.36:
 	set(v):
-		shadow_lean_degrees = v
+		shadow_squash_foe = v
+		refresh_shadows()
+## Inclinación de la sombra (grados): positivo, hacia la derecha según sube.
+@export_range(-80.0, 80.0, 1.0) var shadow_lean_player_degrees := 42.0:
+	set(v):
+		shadow_lean_player_degrees = v
+		refresh_shadows()
+@export_range(-80.0, 80.0, 1.0) var shadow_lean_foe_degrees := 38.0:
+	set(v):
+		shadow_lean_foe_degrees = v
 		refresh_shadows()
 ## Desplazamiento desde los pies del Pokémon, para el jugador (espalda) y el rival (frente).
 @export var shadow_offset_player := Vector2(0, 0):
@@ -521,8 +533,8 @@ func add_shadow(source: Sprite2D, player_side: bool) -> SpeciesShadow:
 	sh.name = "Shadow_" + source.name
 	sh.source = source
 	sh.color = shadow_color
-	sh.squash = shadow_squash
-	sh.lean = deg_to_rad(shadow_lean_degrees)
+	sh.squash = shadow_squash_player if player_side else shadow_squash_foe
+	sh.lean = deg_to_rad(shadow_lean_player_degrees if player_side else shadow_lean_foe_degrees)
 	sh.shift = shadow_offset_player if player_side else shadow_offset_foe
 	sh.texture_filter = source.texture_filter
 	sh.z_index = source.z_index - 1
@@ -541,10 +553,11 @@ func refresh_shadows() -> void:
 		var sh := b.get_node_or_null("Shadow") as SpeciesShadow
 		if sh == null:
 			continue
+		var jugador := int(i) % 2 == 0
 		sh.color = shadow_color
-		sh.squash = shadow_squash
-		sh.lean = deg_to_rad(shadow_lean_degrees)
-		sh.shift = shadow_offset_player if int(i) % 2 == 0 else shadow_offset_foe
+		sh.squash = shadow_squash_player if jugador else shadow_squash_foe
+		sh.lean = deg_to_rad(shadow_lean_player_degrees if jugador else shadow_lean_foe_degrees)
+		sh.shift = shadow_offset_player if jugador else shadow_offset_foe
 		sh.set_process(shadows)
 		sh.sync()
 		if not shadows:

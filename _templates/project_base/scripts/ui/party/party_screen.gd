@@ -21,8 +21,12 @@ extends Control
 ##   CAMBIANDO      las dos placas salen 16 pasos de una pieza por su lado, se cambian y vuelven
 ##                  (PokeList_UpdateSwap), con sus sonidos.
 ##
-## Modos: CAMPO (desde el menú del mapa) y ELEGIR (elegir un Pokémon que cumpla `filtro`; emite
-## `pokemon_elegido` y se cierra).
+## Modos: CAMPO (desde el menú del mapa), ELEGIR (elegir un Pokémon que cumpla `filtro`; emite
+## `pokemon_elegido` y se cierra) y COMBATE (la lista del combate, b_plist_main.c de B2W2: el equipo en
+## el orden del combate, `opciones.lista`; su menú es CAMBIAR, DATOS, SALIR; CAMBIAR pasa por
+## `opciones.validar`, que devuelve el mensaje de por qué no puede salir —sin PS, ya combatiendo, ya
+## elegido por el otro puesto…— o "" si puede, y entonces emite `pokemon_elegido`; con
+## `opciones.puede_cancelar = false` (cambio forzado) B no la cierra).
 ##
 ## Abrir encima de cualquier escena:
 ##   var lista := PartyScreen.open_overlay(self)
@@ -41,7 +45,7 @@ signal objeto_quitado(indice: int, objeto: StringName)
 ## ({"texto", "id", "accion": Callable(indice)}); van antes de SALIR.
 signal menu_pedido(indice: int, entradas: Array)
 
-enum Modo { CAMPO, ELEGIR }
+enum Modo { CAMPO, ELEGIR, COMBATE }
 enum Estado { CERRADA, ENTRANDO, ELEGIR, MENU, MENU_OBJETO, ELEGIR_CAMBIO, CAMBIANDO, SALIENDO }
 
 const ESCENA := "res://scenes/ui/party/party_screen.tscn"
@@ -58,6 +62,19 @@ const ESCENA := "res://scenes/ui/party/party_screen.tscn"
 ## Repetición de la cruceta mantenida (fotogramas hasta la primera y entre las demás).
 @export var repeticion_inicio := 20
 @export var repeticion := 6
+
+@export_group("Fondo con paralaje")
+## El fondo de cuadrícula (BG3 de B2W2, que allí no se mueve) en un Parallax2D de Godot (`%Fondo`, en la
+## raíz de la pantalla, sin escalar): su Sprite2D es la textura a ×2, `repeat_size` su tamaño en
+## pantalla (512 × 512) y el nodo la repite (`repeat_times`) para cubrir todo; `autoscroll` lo mueve solo
+## hacia abajo a la izquierda (de la esquina de arriba a la derecha a la de abajo a la izquierda), en
+## píxeles de pantalla por segundo. Más capas: otros Parallax2D antes de `Escenario`.
+@export var paralaje := true:
+	set(v):
+		paralaje = v
+		if is_node_ready():
+			%Fondo.autoscroll = autoscroll_fondo if v else Vector2.ZERO
+@export var autoscroll_fondo := Vector2(-16, 12)
 
 @export_group("Fundidos")
 ## Como B2W2 (EventFieldAppCall_Callback y PokeList_Main): el mapa funde a negro
@@ -87,6 +104,7 @@ const ESCENA := "res://scenes/ui/party/party_screen.tscn"
 @export var menu_cambiar := "CAMBIAR"
 @export var menu_objeto := "OBJETO"
 @export var menu_salir := "SALIR"
+@export var menu_entrar := "CAMBIAR"
 @export var menu_dar := "DAR"
 @export var menu_quitar := "QUITAR"
 
@@ -110,6 +128,12 @@ var cursor := 0
 ## La placa marcada para el cambio (-1 = ninguna).
 var marcado := -1
 var placas: Array[PartyPlate] = []
+## Lista propia de Pokémon (el combate: su orden y sus PS); vacía = el equipo de `datos`.
+var lista: Array = []
+## COMBATE: func(p: PartyPokemon, indice: int) -> String (mensaje de error, o "" si puede salir).
+var validar: Callable
+## B (y el botón de volver) cierran la lista; no en un cambio forzado.
+var puede_cancelar := true
 var _angulo := 0
 var _brillo_quieto := false
 var _paso := 0
@@ -120,20 +144,37 @@ var _entradas_menu: Array = []
 
 
 ## Abre la lista encima de `host` (en una capa propia, que se borra al cerrar).
+## `opciones`: {lista, validar, puede_cancelar, texto_elegir, fundidos: [mapa_sale, lista_entra,
+## lista_sale, mapa_entra]} (sobre todo para el modo COMBATE).
 static func open_overlay(host: Node, lista_modo: Modo = Modo.CAMPO, player_data: PlayerData = null,
-		filtro_elegir: Callable = Callable(), scene_path: String = ESCENA) -> PartyScreen:
+		filtro_elegir: Callable = Callable(), scene_path: String = ESCENA, opciones: Dictionary = {}) -> PartyScreen:
 	var capa := CanvasLayer.new()
 	capa.layer = 30
 	host.add_child(capa)
 	var lista: PartyScreen = (load(scene_path) as PackedScene).instantiate()
 	capa.add_child(lista)
 	lista.closed.connect(capa.queue_free)
+	lista.aplicar_opciones(opciones)
 	lista.open(lista_modo, player_data, filtro_elegir)
 	return lista
 
 
+func aplicar_opciones(opciones: Dictionary) -> void:
+	lista = opciones.get("lista", lista)
+	validar = opciones.get("validar", validar)
+	puede_cancelar = bool(opciones.get("puede_cancelar", puede_cancelar))
+	texto_elegir = String(opciones.get("texto_elegir", texto_elegir))
+	var f: Array = opciones.get("fundidos", [])
+	if f.size() == 4:
+		fundido_mapa_sale = f[0]
+		fundido_lista_entra = f[1]
+		fundido_lista_sale = f[2]
+		fundido_mapa_entra = f[3]
+
+
 func _ready() -> void:
 	RpgInput.ensure_actions()
+	%Fondo.autoscroll = autoscroll_fondo if paralaje else Vector2.ZERO
 	%Menu.elegido.connect(_on_menu_elegido)
 	%Menu.cancelado.connect(_on_menu_cancelado)
 	%Menu.cerrar()
@@ -217,6 +258,8 @@ func _pulsar(boton: TextureRect, pulsado: Texture2D) -> void:
 
 ## El Pokémon de la placa `i` (null si está vacía).
 func pokemon(i: int) -> PartyPokemon:
+	if not lista.is_empty():
+		return lista[i] if i >= 0 and i < lista.size() else null
 	return datos.party[i] if datos != null and i >= 0 and i < datos.party.size() else null
 
 
@@ -241,7 +284,7 @@ func _ir_a(nuevo: Estado) -> void:
 	# Con el menú abierto, todo lo demás a media luz y el brillo quieto (PokeList_OpenMenu).
 	%Oscurecer.visible = en_menu
 	_brillo_quieto = en_menu
-	%BotonVolver.visible = not en_menu and nuevo != Estado.CAMBIANDO
+	%BotonVolver.visible = not en_menu and nuevo != Estado.CAMBIANDO and puede_cancelar
 	%BotonCerrar.visible = %BotonVolver.visible and modo == Modo.CAMPO
 	if not en_menu:
 		%Menu.cerrar()
@@ -333,7 +376,7 @@ func teclas(nuevas: int) -> void:
 				_confirmar()
 			elif nuevas & RpgInput.B:
 				_cancelar()
-			elif nuevas & RpgInput.START and estado == Estado.ELEGIR:
+			elif nuevas & RpgInput.START and estado == Estado.ELEGIR and puede_cancelar:
 				close(&"cerrar")
 
 
@@ -383,15 +426,21 @@ func _cancelar() -> void:
 		_sonar(sonido_cancelar)
 		marcado = -1
 		_ir_a(Estado.ELEGIR)
+	elif not puede_cancelar:
+		_sonar(sonido_error)
 	else:
 		close(&"volver")
 
 
 func _abrir_menu() -> void:
 	var p := pokemon(cursor)
-	_entradas_menu = [{"texto": menu_datos, "id": &"datos"}, {"texto": menu_cambiar, "id": &"cambiar"}]
-	if not p.is_egg():
-		_entradas_menu.append({"texto": menu_objeto, "id": &"objeto"})
+	if modo == Modo.COMBATE:
+		# b_plist_main.c: la página del Pokémon elegido (CAMBIAR, DATOS, volver).
+		_entradas_menu = [{"texto": menu_entrar, "id": &"entrar"}, {"texto": menu_datos, "id": &"datos"}]
+	else:
+		_entradas_menu = [{"texto": menu_datos, "id": &"datos"}, {"texto": menu_cambiar, "id": &"cambiar"}]
+		if not p.is_egg():
+			_entradas_menu.append({"texto": menu_objeto, "id": &"objeto"})
 	var propias: Array = []
 	menu_pedido.emit(cursor, propias)
 	_entradas_menu.append_array(propias)
@@ -413,6 +462,17 @@ func _on_menu_elegido(id: StringName) -> void:
 				_ir_a(Estado.ELEGIR)
 		return
 	match id:
+		&"entrar":
+			# BPlistMain_GetSwitchError: si no puede salir, su mensaje y se queda en la lista.
+			var error: String = String(validar.call(p, cursor)) if validar.is_valid() else ""
+			if error != "":
+				_sonar(sonido_error)
+				_ir_a(Estado.ELEGIR)
+				_mensaje(error, p)
+				return
+			_ir_a(Estado.ELEGIR)
+			pokemon_elegido.emit(cursor)
+			close()
 		&"datos":
 			_ir_a(Estado.ELEGIR)
 			datos_pedidos.emit(cursor)

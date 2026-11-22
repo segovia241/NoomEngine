@@ -127,13 +127,17 @@ tienen hoja en `graphics/pokemon/animated/<id>/`: `front.png`, `back.png`, `fron
 
 ## Sombras
 Cada Pokémon lleva una sombra (`SpeciesShadow`, nodo `Shadow` del combatiente).
-- **Cómo es:** una copia de su sprite en negro translúcido, volteada desde los pies, aplastada
-  contra el suelo e inclinada.
+- **Cómo es (como B2W2, `mcss.c`):** B2W2 dibuja el mismo sprite con la paleta 355 (negra) a la mitad
+  de su opacidad, tumbado hacia el fondo desde los pies (giro en X de `0xc400`). Con la cámara de
+  combate de B2W2 (`btlv_camera.c`) eso se ve como una copia del sprite que sale de los pies **hacia
+  arriba y a la derecha**: aplastada (0,65 del alto en el jugador, 0,36 en el rival) e inclinada (42° y
+  38°), valores sacados de proyectar el sprite tumbado en las posiciones de `DEFAULT_POS_SINGLE`.
+  Negra al 48 %.
 - **Qué sigue:** copia el sprite en cada fotograma: animación, recorte al debilitarse y Dinamax.
 - **Al debilitarse:** se borra en cuanto el Pokémon empieza a hundirse.
 - **Ajustes** (grupo «Sombras» del inspector de `BattleStageView`): `shadows`, `shadow_color`,
-  `shadow_squash` (alto), `shadow_lean_degrees` (inclinación), `shadow_offset_player` y
-  `shadow_offset_foe`.
+  `shadow_squash_player` / `shadow_squash_foe` (alto), `shadow_lean_player_degrees` /
+  `shadow_lean_foe_degrees` (inclinación), `shadow_offset_player` y `shadow_offset_foe`.
 
 ## Barra inferior y cursor de movimientos
 - **Barra inferior:** mientras corren los mensajes del turno, después de elegir, la parte de abajo

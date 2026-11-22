@@ -159,7 +159,7 @@ func _ready() -> void:
 	var bat := view.get_battler(1)
 	var sh := bat.get_node_or_null("Shadow") as Sprite2D
 	var spr := bat.get_node("Sprite") as Sprite2D
-	check(sh != null and sh.texture == spr.texture and sh.frame == spr.frame and sh.scale.y < 0.0 and sh.get_index() < spr.get_index(), "sombra: copia del sprite, volteada y detrás")
+	check(sh != null and sh.texture == spr.texture and sh.frame == spr.frame and sh.scale.y > 0.0 and sh.skew > 0.0 and sh.get_index() < spr.get_index(), "sombra: copia del sprite, hacia arriba y a la derecha (tumbada hacia el fondo, como B2W2) y detrás")
 	await frames(10)
 	check(sh.frame == spr.frame, "la sombra sigue la animación (%d/%d)" % [sh.frame, spr.frame])
 	view.shadows = false

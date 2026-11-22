@@ -55,6 +55,30 @@ func _ready() -> void:
 	var a1: float = l.placas[0].get_node("%Brillo").modulate.a
 	check(l.placas[0].get_node("%Brillo").visible and absf(a0 - a1) > 0.2, "el borde de la seleccionada late (%.2f -> %.2f)" % [a0, a1])
 
+	# El fondo con paralaje: un Parallax2D (sin escalar) con la cuadrícula a ×2, que el nodo repite y
+	# mueve solo hacia abajo a la izquierda, en todos los fotogramas.
+	var fondo: Parallax2D = l.get_node("%Fondo")
+	var cuadricula: Sprite2D = fondo.get_child(0)
+	check(fondo.repeat_size == cuadricula.texture.get_size() * cuadricula.scale and fondo.autoscroll.x < 0 and fondo.autoscroll.y > 0, "paralaje: Parallax2D con repeat_size del fondo y hacia abajo a la izquierda (%s)" % fondo.autoscroll)
+	# Copias para cubrir la pantalla con el fondo desplazado casi una repetición entera: con 2 quedaba
+	# una franja sin fondo por la derecha al cabo de un rato.
+	var vista := l.get_viewport_rect().size
+	check(fondo.repeat_times >= 3 and (fondo.repeat_times - 1) * fondo.repeat_size.x >= vista.x and (fondo.repeat_times - 1) * fondo.repeat_size.y >= vista.y, "repite lo bastante para cubrir la pantalla en cualquier momento (repeat_times %d)" % fondo.repeat_times)
+	var quieto := 0
+	var total := Vector2.ZERO
+	var antes := cuadricula.get_global_transform_with_canvas().origin
+	for f in 30:
+		await get_tree().physics_frame
+		var ahora := cuadricula.get_global_transform_with_canvas().origin
+		var d := ahora - antes
+		if d.length() > 100.0:
+			d = Vector2.ZERO   # la vuelta de la repetición
+		if d.length() < 0.001:
+			quieto += 1
+		total += d
+		antes = ahora
+	check(quieto <= 2 and total.x < 0 and total.y > 0, "se mueve seguido hacia abajo a la izquierda (%s en 30 fotogramas, %d quietos)" % [total, quieto])
+
 	# El cursor: derecha, abajo, y saltándose los huecos.
 	l.teclas(RpgInput.RIGHT)
 	check(l.cursor == 1, "derecha: al de al lado")
@@ -149,6 +173,30 @@ func _ready() -> void:
 	e.teclas(RpgInput.A)
 	await frames(30)
 	check(elegido[0] == 0 and not is_instance_valid(e), "el primero sí: lo devuelve y se cierra")
+
+	# Modo COMBATE: su menú, la validación con su mensaje y el cambio forzado sin cancelar.
+	var elegido_c := [-1]
+	var cb := PartyScreen.open_overlay(self, PartyScreen.Modo.COMBATE, pd, Callable(), PartyScreen.ESCENA, {
+		"lista": pd.party.duplicate(),
+		"validar": func(p: PartyPokemon, i: int) -> String: return "¡{nombre} ya está combatiendo!" if i == 0 else "",
+		"puede_cancelar": false,
+		"fundidos": [0.1, 0.1, 0.1, 0.1]})
+	cb.pokemon_elegido.connect(func(i: int) -> void: elegido_c[0] = i)
+	await frames(30)
+	cb.teclas(RpgInput.B)
+	await frames(2)
+	check(cb.estado == PartyScreen.Estado.ELEGIR and not cb.get_node("%BotonVolver").visible, "COMBATE forzado: B no la cierra (ni hay botón de volver)")
+	cb.cursor = 0
+	cb.teclas(RpgInput.A)
+	var textos_c: Array = cb.get_node("%Menu").entradas.map(func(e): return e["texto"])
+	check(textos_c == ["CAMBIAR", "DATOS", "SALIR"], "COMBATE: CAMBIAR, DATOS, SALIR (%s)" % [textos_c])
+	cb.get_node("%Menu").teclas(RpgInput.A)
+	check(elegido_c[0] == -1 and cb.get_node("%Mensaje").text.contains("ya está combatiendo"), "CAMBIAR con el que ya combate: su mensaje y sigue en la lista")
+	cb.cursor = 1
+	cb.teclas(RpgInput.A)
+	cb.get_node("%Menu").teclas(RpgInput.A)
+	await frames(20)
+	check(elegido_c[0] == 1 and not is_instance_valid(cb), "CAMBIAR con uno que puede: lo devuelve y se cierra")
 
 	# La entrada de los menús del mapa.
 	check(Campo3DBW2.MENU.has("POKéMON"), "POKéMON en el menú del mapa 3D")

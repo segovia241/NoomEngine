@@ -46,6 +46,11 @@ func _team_text(mons: Array[PartyPokemon]) -> String:
 	return "\n\n".join(sets)
 
 
+func frames_fisica(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
 ## Pulsa un botón durante dos fotogramas de física (como un toque).
 func pulsar(boton: StringName) -> void:
 	Input.action_press(boton)
@@ -84,6 +89,7 @@ func combate(seed: String, nivel_mio := 50, nivel_rival := 50) -> void:
 	var cambios := 0
 	var forzados := 0
 	var objetos := 0
+	var reglas_vistas := false
 	var ultimo := ""
 	var parado := 0
 	var t0 := Time.get_ticks_msec()
@@ -122,6 +128,28 @@ func combate(seed: String, nivel_mio := 50, nivel_rival := 50) -> void:
 			battle.Mode.MAIN:
 				if battle.choice_slot == 0:
 					turnos += 1
+				# Las reglas de la lista del combate (BPlistMain_GetSwitchError), en el segundo puesto.
+				if battle.choice_slot == 1 and not reglas_vistas:
+					reglas_vistas = true
+					var lista: Array = battle.battle_party_list()
+					var activos_primero: bool = lista.size() >= 2 and lista[0].get_meta("battle_active") and lista[1].get_meta("battle_active")
+					check(activos_primero, "[%s] la lista del combate: los que luchan, primero" % seed)
+					check(battle.switch_error(lista[0], 0) == battle.SWITCH_IN_BATTLE_TEXT, "[%s] el que ya combate no puede salir" % seed)
+					var banca := -1
+					for i in lista.size():
+						if not lista[i].get_meta("battle_active") and lista[i].hp > 0:
+							banca = i
+							break
+					if banca >= 0:
+						var ya := battle._slot_choices.any(func(c): return String(c["choice"]) == "switch %d" % (banca + 1))
+						if ya:
+							# El primero ya eligió sacarlo (POKéMON en su menú): el segundo no puede.
+							check(battle.switch_error(lista[banca], banca) == battle.SWITCH_CHOSEN_TEXT, "[%s] el que ya eligió el otro puesto no puede salir" % seed)
+						else:
+							check(battle.switch_error(lista[banca], banca) == "", "[%s] uno del banquillo sí" % seed)
+							battle._slot_choices.append({"slot": 0, "choice": "switch %d" % (banca + 1), "mechanic": ""})
+							check(battle.switch_error(lista[banca], banca) == battle.SWITCH_CHOSEN_TEXT, "[%s] pero no si ya lo eligió el otro puesto" % seed)
+							battle._slot_choices.pop_back()
 				# Turno 2 de esta semilla: el primero usa un objeto de la mochila (lo que hace la
 				# mochila al usarlo: gasta su acción) y el segundo elige como siempre.
 				if seed == "9,8,7,6" and turnos == 2 and battle.choice_slot == 0 and objetos == 0:
@@ -163,6 +191,30 @@ func combate(seed: String, nivel_mio := 50, nivel_rival := 50) -> void:
 				if not validos.is_empty():
 					await _ir_a(battle, validos[rng.randi() % validos.size()])
 				await pulsar(&"nova_a")
+			battle.Mode.PARTY_SCREEN:
+				# La lista del equipo de B2W2 (PartyScreen, modo COMBATE): se elige con los botones.
+				var ps: PartyScreen = battle.party_screen
+				if ps == null or ps.estado != PartyScreen.Estado.ELEGIR:
+					continue
+				if battle.forced_switch:
+					forzados += 1
+				var dest := -1
+				for i in ps.placas.size():
+					var pk := ps.pokemon(i)
+					if pk != null and battle.switch_error(pk, i) == "":
+						dest = i
+						break
+				if dest < 0:
+					await pulsar(&"nova_b")
+				else:
+					var vueltas := 0
+					while ps.cursor != dest and vueltas < 8 and ps.estado == PartyScreen.Estado.ELEGIR:
+						await pulsar(&"nova_right")
+						vueltas += 1
+					await pulsar(&"nova_a")
+					await pulsar(&"nova_a")
+					cambios += 1
+				await frames_fisica(20)
 			battle.Mode.PARTY:
 				if battle.forced_switch:
 					forzados += 1

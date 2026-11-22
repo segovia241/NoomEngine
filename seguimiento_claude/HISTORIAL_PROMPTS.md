@@ -668,3 +668,28 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 154 · 2026-11-22 12:09 · resuelto
 
 > vamos a modificar, actualmente la transicion entre la interfaz y el ow es muy brusca, revisa como lo maneja pokebw2, es mas natural y al salir verifica si hace un play a algun sonido
+
+## 155 · 2026-11-22 12:17 · resuelto
+
+> commitea y pushea, vamos a modificar las sombra de los pokemon en batalla actualmente no son fieles a como se ven en pokebw2 esta que se vé en otra dirección corregirlo, perfecto, el fondo del party menu lo haremos movimiento paralax, y lo siguiente será poder acceder al party menu desde los combates, para poder seleccionar otro pokemon a combatir, revisar como funciona cuando estamos en combates indivudales y dobles
+
+## 156 · 2026-11-22 12:47 · resuelto
+
+> vamos a corregir el paralax, se ve feo, debes utilizar los nodos que ya ofrece godot para los paralax
+
+## 157 · 2026-11-22 12:52 · resuelto
+
+> ya probé el paralax, no está correcto, utiliza los nodos 2d que ofrece godot, actualmente no se mueve, hay un movimiento corto pero cada x tiempo, por lo que en resumen está mal, lo que debes hacer es conseguir el fondo, luego aplicar lo que pide el nodo paralax que este ya duplica el fondo en los necesarios para cubrir todo el background
+
+## 158 · 2026-11-22 12:57 · resuelto
+
+> hay algo que corregir, si dejamos mucho tiempo la vista del party menu el paralax se aprecia de que desaparece por un momento y se termina viendo el fondo de la escena que está detrás
+
+## 159 · 2026-11-22 13:04 · pendiente
+
+> okey, commiteamos y pusheamos
+>
+> utiliza los agentes que creas necesarios para poder finalizar bien y rapido
+> modificar la animacion al pisar hierba alta: el color no coincide con el que aparece en pokebw2, ademas al caminar sobre ellas parece que saltan algunas particulasde hierba por encima pequeñas que si nos quedamos quietos desaparecen.
+>
+> modificar los letreros al estar en un mapa, al mapa 3d le faltan las propiedades que tienen los mapas 2d, musica por ejemplo, clima etc, al entrar al mapa 3d debe verse el mismo letrero que aparece en bw2, con su mismo esitlo grafico : en pokebw2 aparece un letrero superior y otro inferior, revisalos bien debemos re implementarlos fielmente en el port, despues de hacer todo eso hacer un push con esos cambios

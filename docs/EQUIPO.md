@@ -50,6 +50,32 @@ mapa 2D y del mapa 3D.
   parpadea ese botón. Luego la lista funde a negro (6) y el mapa se aclara (8). Los tiempos son exports
   (grupo «Fundidos»; `con_fundidos = false` los quita). Mientras entra o sale no lee botones.
 
+- **Fondo con paralaje** (no está en B2W2, donde el fondo no se mueve): un `Parallax2D` de Godot
+  (`%Fondo`, en la raíz de la pantalla, sin escalar) con la cuadrícula como `Sprite2D` a ×2;
+  `repeat_size` es su tamaño en pantalla (512 × 512) y el nodo la repite (`repeat_times = 3`: con 2,
+  al cabo de un rato quedaba una franja sin fondo por la derecha) para cubrir todo. `autoscroll` la mueve sola hacia abajo a la izquierda (de la esquina de arriba a la derecha a la
+  de abajo a la izquierda; export `autoscroll_fondo`, `paralaje = false` la para). Más capas: otros
+  `Parallax2D` antes de `Escenario`.
+
+## En combate (como `b_plist_main.c`)
+POKéMON en el menú del combate y los cambios forzados (al debilitarse) abren la misma lista en modo
+**COMBATE** (`BattleScene.use_party_screen`):
+- El equipo en el **orden del combate** (`request.side.pokemon`: los que luchan primero) con sus PS y
+  estados de ahora (copias: no cambia el equipo de la partida hasta que acaba el combate).
+- A en un Pokémon: CAMBIAR, DATOS, SALIR. CAMBIAR comprueba, como `BPlistMain_GetSwitchError`:
+
+  | No puede salir si… | Mensaje |
+  |---|---|
+  | no le quedan PS | «¡A X no le quedan fuerzas para luchar!» |
+  | ya está combatiendo | «¡X ya está combatiendo!» |
+  | es un Huevo | «¡Un Huevo no puede combatir!» |
+  | en dobles, ya lo eligió el otro puesto este turno | «¡X ya ha sido elegido!» |
+
+  (Atrapado: el combate ya no deja entrar en POKéMON, «¡X no puede cambiarse!».)
+- Si puede, se cierra y el combate manda `switch N` para ese puesto; en dobles sigue con el siguiente
+  puesto. En un **cambio forzado** no se puede cancelar (B y el botón de volver no la cierran).
+- Entra y sale con un fundido de 6 fotogramas (`GFL_WipeSet` 6, 1), sin el fundido largo del mapa.
+
 ## Escenas y personalización
 | Escena | Script | Qué es |
 |---|---|---|

@@ -96,13 +96,16 @@ func faint_switch() -> void:
 				bad.append(["active", battle.active["p1"].get("name", "")])
 			if txt != "¡Adelante, Pikachu!":
 				switches += 1
-		if battle.mode == 4 and battle.forced_switch:
-			var e: Array = battle._party_entries()
-			for i in e.size():
-				if not e[i]["disabled"]:
-					battle.cursor = i
+		# Cambio forzado: la lista del equipo (PartyScreen en modo COMBATE); el primero que puede salir.
+		var ps: PartyScreen = battle.party_screen
+		if battle.forced_switch and ps != null and ps.estado == PartyScreen.Estado.ELEGIR:
+			for i in ps.placas.size():
+				var pk := ps.pokemon(i)
+				if pk != null and battle.switch_error(pk, i) == "":
+					ps.cursor = i
 					break
-			battle._update_menu(RpgInput.A)
+			ps.teclas(RpgInput.A)
+			ps.get_node("%Menu").teclas(RpgInput.A)
 		elif battle.mode == 2:
 			battle._open_moves()
 			battle.cursor = 0

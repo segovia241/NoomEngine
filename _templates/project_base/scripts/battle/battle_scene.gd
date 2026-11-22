@@ -64,7 +64,7 @@ const STATUS_TEXT := {"brn": "se ha quemado", "par": "está paralizado", "slp": 
 const STAT_NAMES := {"atk": "Ataque", "def": "Defensa", "spa": "At. Esp.", "spd": "Def. Esp.",
 	"spe": "Velocidad", "accuracy": "Precisión", "evasion": "Evasión"}
 
-enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END, BAG, TARGET }
+enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END, BAG, TARGET, PARTY_SCREEN }
 const WIN_WILD_MUSIC := "res://data/music/battle_win_wild.tres"
 const WIN_TRAINER_MUSIC := "res://data/music/battle_win_trainer.tres"
 ## Multiplicador del dinero perdido por número de medallas (pokebw2 LOST_MONEY_MULTIPLIERS).
@@ -113,6 +113,11 @@ const LOST_MONEY_MULTIPLIERS := [2, 4, 6, 9, 12, 16, 20, 25, 30]
 @export var allow_zmove := true
 @export var allow_dynamax := true
 @export var allow_tera := true
+## POKéMON (y los cambios forzados) abren la lista del equipo de B2W2 (PartyScreen en modo COMBATE);
+## si no, la lista sencilla del panel de abajo.
+@export var use_party_screen := true
+## Segundos de los fundidos de esa lista (b_plist_main.c: 6 fotogramas).
+@export var party_screen_fade := 6.0 / 60.0
 ## Exigir el objeto clave en la mochila (solo si ese objeto existe en data/items).
 @export var require_key_items := false
 @export var key_items: Dictionary = {"mega": "megaring", "ultra": "zring", "zmove": "zring",
@@ -1938,10 +1943,100 @@ func _party_entries() -> Array:
 
 func _open_party() -> void:
 	view.camera.reset()
+	if use_party_screen and ResourceLoader.exists(PartyScreen.ESCENA):
+		_open_party_screen()
+		return
 	mode = Mode.PARTY
 	_refresh_action_button()
 	_say("Elige un Pokémon." if not forced_switch else "¿A quién vas a sacar?")
 	_show_menu(_party_entries())
+
+
+# ---------------------------------------------------------------------------
+# La lista del equipo en combate (PartyScreen en modo COMBATE, como b_plist_main.c de B2W2)
+# ---------------------------------------------------------------------------
+
+## Los mensajes de BPlistMain_GetSwitchError (battle_party_list).
+const SWITCH_FAINTED_TEXT := "¡A {nombre} no le quedan fuerzas para luchar!"
+const SWITCH_IN_BATTLE_TEXT := "¡{nombre} ya está combatiendo!"
+const SWITCH_CHOSEN_TEXT := "¡{nombre} ya ha sido elegido!"
+const SWITCH_EGG_TEXT := "¡Un Huevo no puede combatir!"
+
+## La lista que se abrió (o null).
+var party_screen: PartyScreen
+
+
+## El equipo en el orden del combate (request.side.pokemon: los que luchan primero), como
+## PartyPokemon con los PS y el estado de ahora (copias: la lista no cambia el equipo de la partida).
+func battle_party_list() -> Array:
+	var out: Array = []
+	var party: Array = PlayerData.current.party if PlayerData.current != null else []
+	var usados := {}
+	for mon in request.get("side", {}).get("pokemon", []):
+		var d: Dictionary = mon
+		var name := _name_of(String(d.get("ident", "")))
+		var species := String(d.get("details", "")).split(",")[0]
+		var base: PartyPokemon = null
+		for i in party.size():
+			var pk: PartyPokemon = party[i]
+			if not usados.has(i) and (pk.display_name() == name or pk.species == species):
+				base = pk
+				usados[i] = true
+				break
+		var copia: PartyPokemon = PartyPokemon.from_dict(base.to_dict()) if base != null else PartyPokemon.create(species, 50)
+		if copia == null:
+			continue
+		var cond := String(d.get("condition", "")).split(" ")
+		var hp := cond[0].split("/")
+		copia.hp = 0 if cond[0] == "0" or cond.has("fnt") else int(hp[0])
+		copia.status = cond[1] if cond.size() > 1 and cond[1] != "fnt" else ""
+		copia.set_meta("battle_active", bool(d.get("active", false)))
+		out.append(copia)
+	return out
+
+
+## Por qué no puede salir el Pokémon `i` de la lista ("" = puede): BPlistMain_GetSwitchError.
+func switch_error(p: PartyPokemon, i: int) -> String:
+	if p.is_egg():
+		return SWITCH_EGG_TEXT
+	if p.hp <= 0:
+		return SWITCH_FAINTED_TEXT
+	if bool(p.get_meta("battle_active", false)):
+		return SWITCH_IN_BATTLE_TEXT
+	for c in _slot_choices:
+		if String(c.get("choice", "")) == "switch %d" % (i + 1):
+			return SWITCH_CHOSEN_TEXT
+	return ""
+
+
+func _open_party_screen() -> void:
+	mode = Mode.PARTY_SCREEN
+	_refresh_action_button()
+	_menu_panel.visible = false
+	var elegido := [false]
+	party_screen = PartyScreen.open_overlay(self, PartyScreen.Modo.COMBATE, PlayerData.current, Callable(),
+		PartyScreen.ESCENA, {
+			"lista": battle_party_list(),
+			"validar": switch_error,
+			"puede_cancelar": not forced_switch,
+			"texto_elegir": "Elige un Pokémon." if not forced_switch else "¿A quién vas a sacar?",
+			# b_plist_main.c: la lista entra y sale con un fundido de 6 fotogramas (GFL_WipeSet 6, 1).
+			"fundidos": [party_screen_fade, party_screen_fade, party_screen_fade, party_screen_fade],
+		})
+	party_screen.pokemon_elegido.connect(func(i: int) -> void:
+		elegido[0] = true
+		_party_choice = i)
+	party_screen.closed.connect(func() -> void:
+		party_screen = null
+		if elegido[0]:
+			mode = Mode.MESSAGES
+			_slot_chosen("switch %d" % (_party_choice + 1))
+		else:
+			cursor = 2
+			_open_main(), CONNECT_DEFERRED)
+
+
+var _party_choice := -1
 
 
 func _current_entries() -> Array:
