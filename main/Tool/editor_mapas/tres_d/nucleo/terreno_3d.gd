@@ -19,6 +19,9 @@ var planos: Array = []
 var trozos: Dictionary = {}
 ## Capa de terreno editable (siempre hay una, puede estar vacía).
 var capa: CapaTerreno3D = CapaTerreno3D.new()
+## Tiles 3D (el nodo «Tiles3D»; RejillaTiles3D del addon nova_tiles3d, el mismo código que el juego):
+## mandan en sus casillas antes que la capa y los trozos. Siempre hay una, puede estar vacía.
+var tiles: RejillaTiles3D = RejillaTiles3D.new()
 ## Casillas que pisan los props con `tipo_casilla_modelos` (la hierba alta): Vector2i -> tipo
 ## (como Mapa3DBW2.tipos_de_props; lo pone Mapa3DDoc).
 var tipos_de_props: Dictionary = {}
@@ -47,10 +50,25 @@ func poner_capa(c: CapaTerreno3D) -> void:
 	capa.altura_base = _altura_base
 
 
-## {"altura", "tipo"} bajo la posición: el de la capa editable si la casilla es suya, si no el de los
-## trozos; vacío fuera de los dos.
-func terreno_en(pos: Vector3) -> Dictionary:
+## Pone los tiles 3D (con la altura de lo de debajo para sus paredes, como el juego).
+func poner_tiles(r: RejillaTiles3D) -> void:
+	tiles = r
+	tiles.altura_base = _altura_bajo_tiles
+
+
+func _altura_bajo_tiles(pos: Vector3) -> Variant:
 	var t := capa.terreno_en(pos)
+	if not t.is_empty():
+		return t["altura"]
+	return _altura_base(pos)
+
+
+## {"altura", "tipo"} bajo la posición: el de los tiles si la casilla es suya, si no el de la capa
+## editable, si no el de los trozos; vacío fuera de todo.
+func terreno_en(pos: Vector3) -> Dictionary:
+	var t := tiles.terreno_en(pos)
+	if t.is_empty():
+		t = capa.terreno_en(pos)
 	if t.is_empty():
 		t = terreno_base_en(pos)
 	# Los props que ponen su tipo de casilla, donde el suelo no bloquea (como el juego).
@@ -103,12 +121,13 @@ func altura_en(pos: Vector3) -> float:
 
 
 func dentro(pos: Vector3) -> bool:
-	return trozos.has(Vector2i(floori(pos.x / TROZO), floori(pos.z / TROZO))) or capa.tiene(casilla_de(pos))
+	var c := casilla_de(pos)
+	return trozos.has(Vector2i(floori(pos.x / TROZO), floori(pos.z / TROZO))) or capa.tiene(c) or tiles.tiene(c)
 
 
 ## ¿Se puede andar de `desde` a `hacia`? (lo de Mapa3DBW2.puede_pasar que depende del terreno).
 func puede_pasar(desde: Vector2i, hacia: Vector2i) -> bool:
-	return capa.permite_paso(desde, hacia) and not bloquea(hacia)
+	return capa.permite_paso(desde, hacia) and tiles.permite_paso(desde, hacia) and not bloquea(hacia)
 
 
 ## ¿Bloquea la casilla según los trozos y la capa, sin la colisión pintada?
@@ -125,7 +144,10 @@ func bloquea(c: Vector2i) -> bool:
 	if t.is_empty():
 		return true
 	# Colisión pintada (como Mapa3DBW2.bloquea con TerrenoEditableBW2.colision_en).
-	if capa.colisiones.has(c):
+	if tiles.tiene(c):
+		if tiles.colisiones.has(c):
+			return int(tiles.colisiones[c]) == 1
+	elif capa.colisiones.has(c):
 		return int(capa.colisiones[c]) == 1
 	var tipo := int(t["tipo"])
 	return tipo == SIN_TIPO or (tipo & 0xffff) == CLASE_NINGUNA or ((tipo >> 16) & FLAG_COLISION) != 0
@@ -136,6 +158,9 @@ func casillas() -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
 	for c: Vector2i in capa.celdas:
 		if not trozos.has(Vector2i(floori(c.x / 32.0), floori(c.y / 32.0))):
+			out.append(c)
+	for c: Vector2i in tiles.celdas:
+		if not capa.celdas.has(c) and not trozos.has(Vector2i(floori(c.x / 32.0), floori(c.y / 32.0))):
 			out.append(c)
 	for clave: Vector2i in trozos:
 		var ter: Dictionary = trozos[clave]["terreno"]
@@ -197,7 +222,7 @@ func _en_vacio(origen: Vector3, d: Vector3) -> Variant:
 func caja_capa() -> Rect2i:
 	var caja := Rect2i()
 	var primera := true
-	for c: Vector2i in capa.celdas:
+	for c: Vector2i in capa.celdas.keys() + tiles.celdas.keys():
 		if primera:
 			caja = Rect2i(c, Vector2i.ONE)
 			primera = false

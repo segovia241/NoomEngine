@@ -44,6 +44,7 @@ static func abrir(raiz: String, nombre_zona: String) -> Mapa3DDoc:
 	d.info = parsed if parsed is Dictionary else {}
 	d.terreno = Terreno3D.desde(d.info)
 	d.terreno.poner_capa(CapaTerreno3D.leer(d))
+	d.terreno.poner_tiles(Tiles3DDoc.leer(d))
 	if d.tscn.nodo(PROPS) == null:
 		d.tscn.anadir_nodo(PROPS, "Node3D", ".", [])
 	d.tipos_de_props()
@@ -167,6 +168,7 @@ func poner_texto(texto: String) -> void:
 	tscn.ruta_abs = ruta
 	tscn.fecha_mod = fecha
 	terreno.poner_capa(CapaTerreno3D.leer(self))
+	terreno.poner_tiles(Tiles3DDoc.leer(self))
 	cambiado.emit()
 
 

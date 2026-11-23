@@ -113,6 +113,9 @@ var camara: Camera3D
 var jugador: Jugador3DBW2
 ## Capa de terreno editable (el hijo «TerrenoEditable», TerrenoEditableBW2) o null.
 var capa: TerrenoEditableBW2
+## Tiles 3D del mapa (el hijo «Tiles3D», CapaTiles3D del addon nova_tiles3d) o null: mandan en sus
+## casillas antes que la capa de terreno y los trozos (docs/EDITOR_MAPAS_3D_TILES.md).
+var tiles: CapaTiles3D
 var _cam: Dictionary = {}
 ## Campo de visión vertical de B2W2 (40°) y escala del sprite elegida en el último ajuste.
 var fov_bw2 := 40.0
@@ -160,6 +163,11 @@ func _ready() -> void:
 	# La capa de terreno editable, antes de las animaciones: su orilla (kawa_fuchi) también se anima.
 	if capa != null:
 		capa.construir(_altura_base)
+	# Los tiles 3D (sobre lo de debajo: la capa de terreno y los trozos).
+	tiles = get_node_or_null("Tiles3D") as CapaTiles3D
+	if tiles != null:
+		tiles.leer()
+		tiles.construir(_altura_bajo_tiles)
 	# Flores, orillas, espuma y cascadas animadas (paquete de patrones del área; AnimacionesPatronBW2).
 	if info.has("animacion_patron"):
 		animaciones_patron = AnimacionesPatronBW2.new()
@@ -471,7 +479,9 @@ static func centro_casilla(c: Vector2i) -> Vector3:
 ## editable manda en sus casillas; en las demás, el de los trozos (terreno_base_en).
 func terreno_en(pos: Vector3) -> Dictionary:
 	var t: Dictionary = {}
-	if capa != null:
+	if tiles != null:
+		t = tiles.terreno_en(pos)
+	if t.is_empty() and capa != null:
 		t = capa.terreno_en(pos)
 	if t.is_empty():
 		t = terreno_base_en(pos)
@@ -530,6 +540,15 @@ func terreno_base_en(pos: Vector3) -> Dictionary:
 	return {"altura": altura, "tipo": int(ter["tipo"][i]), "normal": normal}
 
 
+## Altura de lo que hay bajo los tiles (la capa de terreno o los trozos), o null (para sus paredes).
+func _altura_bajo_tiles(pos: Vector3) -> Variant:
+	if capa != null:
+		var t := capa.terreno_en(pos)
+		if not t.is_empty():
+			return t["altura"]
+	return _altura_base(pos)
+
+
 ## Altura de los trozos bajo el punto, o null fuera de ellos (para la capa editable).
 func _altura_base(pos: Vector3) -> Variant:
 	var t := terreno_base_en(pos)
@@ -547,7 +566,11 @@ func bloquea(c: Vector2i) -> bool:
 	if t.is_empty():
 		return true
 	# Colisión pintada en el editor (bloquear o dejar pisar sin tocar el suelo).
-	if capa != null:
+	if tiles != null and tiles.tiene(c):
+		var forzada_tiles := tiles.colision_en(c)
+		if forzada_tiles >= 0:
+			return forzada_tiles == 1
+	elif capa != null:
 		var forzada := capa.colision_en(c)
 		if forzada >= 0:
 			return forzada == 1
@@ -562,6 +585,9 @@ func bloquea(c: Vector2i) -> bool:
 func puede_pasar(desde: Vector2i, hacia: Vector2i) -> bool:
 	# Capa editable: no se cruza un desnivel de más de 8 (salvo por los extremos de rampas y escaleras).
 	if capa != null and not capa.permite_paso(desde, hacia):
+		return false
+	# Tiles 3D: lo mismo (acantilados de 16 no; escalones de 8 y rampas por sus extremos sí).
+	if tiles != null and not tiles.permite_paso(desde, hacia):
 		return false
 	# Colisión del terreno; NPC que ocupan casilla, agua y Surf (Campo3DBW2).
 	return not bloquea(hacia) and (campo == null or campo.permite_paso(desde, hacia))

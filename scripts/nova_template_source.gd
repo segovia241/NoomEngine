@@ -14,6 +14,7 @@ const SOURCE_ADDON_DIRS: Array[String] = [
 	"res://addons/nova_embed",
 	"res://addons/nova_rpg",
 	"res://addons/nova_script",
+	"res://addons/nova_tiles3d",
 ]
 const ADDON_EXTENSIONS: Array = ["gd", "uid", "json", "gdshader"]
 
