@@ -95,6 +95,12 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Cuadro de PS por puesto — 100 %
   - Compañero del jugador (multi) — 0 %
 - **Ventana de habilidad** — 100 % (`docs/ABILITY_POPUP.md`)
+- **Interfaz de abajo de B2W2** (pantalla táctil y caja de mensajes del combate) — 75 % (`docs/BATTLE_STAGE.md`)
+  - Gráficos sacados de pokebw2 (`tools/battle/build_b2w2_battle_ui.py`) — 100 %
+  - LUCHAR / MOCHILA / POKéMON / HUIR, casillas de movimiento por tipo, objetivos, sí / no, cursor — 100 %
+  - Caja de mensajes del combate (btlv_scu.c, no la del mapa) — 100 %
+  - Revisado a mano por el usuario — 0 %
+- **Mensajes y daño del clima como en B2W2** — 100 % (prueba `test_climas_combate`)
 - **Megaevolución, Z, Dinamax, Tera** — 100 % (`docs/BATTLE_MECHANICS.md`)
 - **Poké Balls al sacar Pokémon** (26 de Essentials) — 100 %
 - **Experiencia, EV, subir de nivel** — 100 % (`docs/EXPERIENCE.md`)

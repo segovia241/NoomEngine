@@ -858,3 +858,19 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 199 · 2026-11-23 00:05 · resuelto
 
 > despues de eso comiteas y pusheas, me haces una lista viendo todo lo de pokebw2 que nos falta agregar a noomengine y viendo lo que falta a nova para que no necesitemos abrigr godot para hacer un fangame completo
+
+## 200 · 2026-11-23 00:17 · resuelto
+
+> okey, vas a modificar la UI de combate , vamos a traernos los graficos de pokebw2 de combate y vas a hacer un port a las dimensiones que manejamos tambien te traeras su cuadro de texto en combate, tambien verifica los climas : que por ejemplo el granizo pegue a los que debe hacer daño igual las tormentas de arena, y que aparezca el mensaje de "el sol sigue brillando" u algo asi cuando el clima continua verifica que mensaje usa pokebw2
+
+## 201 · 2026-11-23 02:33 · resuelto
+
+> revisa que fue lo ultimo que se quedó en camino, noomengine, y continuas
+
+## 202 · 2026-11-23 02:33 · resuelto
+
+> tener en cuenta que la caja de textos que usa pokebw2 en el combate es diferente a la del overworld
+
+## 203 · 2026-11-23 02:33 · pendiente
+
+> después de eso, en una nueva rama git harmeos lo siguiente, paso 1 traerte los sprites animados de mega charizard x y mega lucario, lo encuentras aqui PokemonGodotPersonal-main, y tras eso, vamos a cambiar la transición de la mega evolución, paso 1 oscurecer todo como se ve en la imagen y luego aplicar particulas hasta envolver completamente el sprite y luego cambiar su sprite por el mega evolucionado [imagen: Gardevoir megaevolucionando con el fondo oscurecido, la Piedra Activadora brillando y estelas de colores alrededor]
