@@ -30,6 +30,10 @@ const ESPERAS := [32, 64, 96, 128]
 @export var estilo_mensaje := ""
 ## Semilla de sus decisiones al azar (0 = una distinta cada vez).
 @export var semilla := 0
+## Un cartel (lo que se lee al pulsar A delante): no se ve, no se gira ni se mueve; el dibujo del cartel
+## es el tile o el prop de su casilla. `mensaje` es lo que pone (con el estilo de cartel de
+## data/mensajes, p. ej. «cartel_0»).
+@export var cartel := false
 
 ## Casilla de la que sale mientras da un paso (también la ocupa).
 var origen := Vector2i.ZERO
@@ -43,6 +47,9 @@ func _ready() -> void:
 	if hoja == null and graficos != null:
 		hoja = graficos.texture
 	super._ready()
+	if cartel:
+		sprite.visible = false
+		comportamiento = Comportamiento.QUIETO
 	if semilla != 0:
 		_rng.seed = semilla
 	else:

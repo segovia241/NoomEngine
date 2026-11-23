@@ -1,0 +1,51 @@
+{
+	"zona": "ruta_tiles",
+	"nombre": "Ruta de Teselia",
+	"fuente": "Nova (editor de mapas 3D, mapa nuevo)",
+	"casilla": 16.0,
+	"trozo": 512.0,
+	"camara": {
+		"distancia": 237.0,
+		"pitch": 9688.0,
+		"yaw": 0.0,
+		"fov": 3640.0,
+		"cerca": 1.0,
+		"lejos": 1024.0,
+		"objetivo": [
+			0.0,
+			4.0,
+			0.0
+		]
+	},
+	"fondo": [
+		0.5161,
+		0.7742,
+		0.9677
+	],
+	"llegada": [
+		22,
+		40
+	],
+	"exterior": true,
+	"planos": [],
+	"trozos": [],
+	"props": [],
+	"repeticion": {},
+	"warps": [
+		{
+			"casilla": [
+				22,
+				43
+			],
+			"ancho": 2,
+			"alto": 1,
+			"zona": "ejemplo_tiles",
+			"warp": 0,
+			"direccion": 1,
+			"tipo": "ninguno"
+		}
+	],
+	"clima": "CLEAR",
+	"animacion_patron": 0.0,
+	"efecto_transicion": 0
+}

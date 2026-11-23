@@ -344,10 +344,15 @@ func permite_paso(desde: Vector2i, hacia: Vector2i) -> bool:
 	return true
 
 
-## ¿La vecina `v` es «igual» a `c` para el autotile? (se une con su suelo y está a la misma altura).
+## ¿La vecina `v` es «igual» a `c` para el autotile (no pone borde en ese lado)?
+##   - una celda vacía (el borde del mapa: allí va la pared que baja) sí;
+##   - una vecina más baja sí: en el canto de una meseta ya está la cornisa de la pared, sin pieza de
+##     borde encima (si no, el camino o el agua de arriba sacaban su borde en el canto);
+##   - si no (a la misma altura, más alta o una rampa), lo que diga el tile: el mismo o de `une_con`.
 func igual_para_borde(c: Vector2i, v: Vector2i) -> bool:
 	if not celdas.has(v):
-		return false
-	if altura_de(v) != altura_de(c) or rampa(int(celdas[v][1])) != 0:
-		return false
+		return true
+	var rampas := rampa(int(celdas[v][1])) != 0 or rampa(int(celdas[c][1])) != 0
+	if not rampas and altura_de(v) < altura_de(c):
+		return true
 	return tileset == null or tileset.une(suelo_en(c), suelo_en(v))

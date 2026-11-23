@@ -1,0 +1,187 @@
+extends Node
+## Sonda de test_ruta_tiles3d (dentro del proyecto): la Ruta de Teselia (ruta_tiles), hecha solo con tiles
+## 3D, se juega de punta a punta: no tiene trozos, capa de terreno ni modelos; el jugador anda, choca con
+## el bosque que la cierra, sube a la montaña por la rampa y al segundo piso por la escalera, entra en la
+## hierba alta (encuentros), habla con un NPC, lee un cartel, surfea en el lago y sale por el warp del sur
+## al mapa de ejemplo y vuelve.
+
+var failures := 0
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func _press(action: String, on: bool) -> void:
+	var e := InputEventAction.new()
+	e.action = action
+	e.pressed = on
+	Input.parse_input_event(e)
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _tap(action: String) -> void:
+	_press(action, true)
+	await _frames(3)
+	_press(action, false)
+	await _frames(3)
+
+
+func _hasta(cond: Callable, n: int) -> bool:
+	for i in n:
+		if cond.call():
+			return true
+		await _frames(1)
+	return cond.call()
+
+
+func _cerrar_mensajes(campo: Campo3DBW2) -> void:
+	for i in 80:
+		if not campo.caja.is_open():
+			return
+		await _tap("nova_a")
+
+
+func _hasta_eleccion(campo: Campo3DBW2) -> bool:
+	for i in 60:
+		if campo._eleccion != null:
+			return true
+		await _tap("nova_a")
+	return campo._eleccion != null
+
+
+func _andar(j: Jugador3DBW2, accion: String, cond: Callable, n := 120) -> bool:
+	_press(accion, true)
+	var ok := await _hasta(cond, n)
+	_press(accion, false)
+	await _hasta(func() -> bool: return not j.moviendo, 40)
+	return ok
+
+
+## El mapa actual si es `zona` y ya acabó de llegar (o null).
+func _en(zona: String) -> Mapa3DBW2:
+	var m := get_tree().current_scene as Mapa3DBW2
+	if m == null or String(m.info.get("zona", "")) != zona or m.campo == null or m.campo.warps == null:
+		return null
+	return m if not m.campo.warps.pasando and not RpgMapTravel.is_black() else null
+
+
+## Mantiene `accion` hasta cambiar de escena y espera a llegar a `zona`.
+func _ir(accion: String, zona: String, n := 600) -> Mapa3DBW2:
+	var antes := get_tree().current_scene
+	_press(accion, true)
+	await _hasta(func() -> bool: return get_tree().current_scene != antes, n)
+	_press(accion, false)
+	await _hasta(func() -> bool: return _en(zona) != null, 300)
+	return _en(zona)
+
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	PlayerData.new_game()
+	PlayerData.current.player_name = "Nico"
+	GameFlags.set_value("followers", 0)
+	await _frames(2)
+	# La sonda deja de ser la escena actual (los cambios de escena quitan la actual del árbol).
+	var hueco := Node.new()
+	get_tree().root.add_child(hueco)
+	get_tree().current_scene = hueco
+	check(DebugMenu.maps3d_list().has("ruta_tiles"), "sale en DEBUG > Mapas 3D")
+	get_tree().change_scene_to_file("res://scenes/maps3d/ruta_tiles.tscn")
+	await _hasta(func() -> bool: return _en("ruta_tiles") != null, 300)
+	var m := _en("ruta_tiles")
+	check(m != null, "la Ruta de Teselia carga")
+	if m == null:
+		_fin()
+		return
+	# Solo tiles: ni trozos de B2W2, ni capa de terreno, ni modelos.
+	check(m.get_node("Trozos").get_child_count() == 0 and (m.info.get("trozos", []) as Array).is_empty(), "sin trozos de B2W2")
+	check(m.capa == null and m.get_node("Props").get_child_count() == 0, "sin capa de terreno ni modelos (props)")
+	check(m.tiles != null and m.tiles.rejilla.celdas.size() == 48 * 44 and m.tiles.juego.ruta.ends_with("teselia.json"), "48 × 44 casillas de tiles del tileset Teselia")
+	var mallas := m.tiles.find_children("*", "MeshInstance3D", false, false)
+	check(mallas.size() >= 9, "su malla, por bloques (%d)" % mallas.size())
+	m.encuentros_activos = false
+	var j := m.jugador
+	var campo := m.campo
+	# Anda.
+	check(j.casilla == Vector2i(22, 40), "empieza en la llegada, en el camino (%s)" % j.casilla)
+	check(await _andar(j, "nova_up", func() -> bool: return j.casilla == Vector2i(22, 38)), "anda por el camino (%s)" % j.casilla)
+	# El bosque que la cierra.
+	j.colocar(Vector2i(2, 30), RpgConst.DIR_WEST)
+	await _frames(2)
+	await _andar(j, "nova_left", func() -> bool: return j.casilla.x < 2, 40)
+	check(j.casilla == Vector2i(2, 30) and m.bloquea(Vector2i(1, 30)), "el bosque del borde no se atraviesa (%s)" % j.casilla)
+	# La montaña: el acantilado no; la rampa y la escalera sí.
+	check(not m.puede_pasar(Vector2i(27, 15), Vector2i(27, 14)), "el acantilado de la montaña no se sube andando")
+	j.colocar(Vector2i(29, 16), RpgConst.DIR_NORTH)
+	await _frames(2)
+	var sube := await _andar(j, "nova_up", func() -> bool: return j.casilla == Vector2i(29, 14))
+	check(sube and absf(j.position.y - 16.0) < 0.5, "sube a la montaña por la rampa (%s, altura %.1f)" % [j.casilla, j.position.y])
+	j.colocar(Vector2i(37, 11), RpgConst.DIR_NORTH)
+	await _frames(2)
+	var piso := await _andar(j, "nova_up", func() -> bool: return j.casilla == Vector2i(37, 9))
+	check(piso and absf(j.position.y - 32.0) < 0.5, "y al segundo piso por la escalera (%s, altura %.1f)" % [j.casilla, j.position.y])
+	# Hierba alta: con encuentros (aquí apagados) y la hierba que se mueve al pisarla.
+	j.colocar(Vector2i(12, 25), RpgConst.DIR_SOUTH)
+	await _frames(2)
+	var en_hierba := await _andar(j, "nova_down", func() -> bool: return j.casilla == Vector2i(12, 27))
+	check(en_hierba and campo.suelo.tipo_de_encuentro(Vector2i(12, 27)) != "" and int(m.terreno_en(Mapa3DBW2.centro_casilla(Vector2i(12, 27)))["tipo"]) == Tileset3D.TIPO_HIERBA_ALTA, "entra en la hierba alta, con encuentros (%s)" % campo.suelo.tipo_de_encuentro(Vector2i(12, 27)))
+	check(campo.suelo.registro.size() > 0, "la hierba se mueve al pisarla (%s)" % [campo.suelo.registro])
+	# Hablar con un NPC.
+	var chica := m.get_node("Personajes/Chica") as Personaje3DBW2
+	j.colocar(Vector2i(28, 24), RpgConst.DIR_SOUTH)
+	await _frames(2)
+	await _tap("nova_a")
+	await _frames(2)
+	check(campo.caja.is_open() and "hablar Chica" in campo.registro and chica.direccion == RpgConst.DIR_NORTH, "A: la chica se gira y habla")
+	await _cerrar_mensajes(campo)
+	await _frames(2)
+	# Leer un cartel.
+	var cartel := m.get_node("Personajes/Cartel") as Personaje3DBW2
+	check(cartel.cartel and not cartel.sprite.visible and m.bloquea(Vector2i(21, 39)) and not m.puede_pasar(Vector2i(21, 40), Vector2i(21, 39)), "el cartel: sin sprite de personaje y no se atraviesa")
+	j.colocar(Vector2i(21, 40), RpgConst.DIR_NORTH)
+	var dir_antes := cartel.direccion
+	await _frames(2)
+	await _tap("nova_a")
+	await _frames(2)
+	check(campo.caja.is_open() and "hablar Cartel" in campo.registro and cartel.direccion == dir_antes, "A delante del cartel: se lee (y no se gira)")
+	await _cerrar_mensajes(campo)
+	await _frames(2)
+	# Surf en el lago.
+	check(Surf3DBW2.es_agua(m, Vector2i(30, 32)) and Surf3DBW2.es_agua(m, Vector2i(7, 30)), "el lago y el río son agua (Surf)")
+	GameFlags.set_flag("surf_sin_pokemon", true)
+	j.colocar(Vector2i(29, 32), RpgConst.DIR_EAST)
+	await _frames(4)
+	await _tap("nova_a")
+	check(await _hasta_eleccion(campo), "A mirando al lago: «¿Quieres usar Surf?»")
+	await _tap("nova_a")
+	await _cerrar_mensajes(campo)
+	var surfea := await _hasta(func() -> bool: return j.surfeando and not campo.surf.saltando and not campo.ocupado, 240)
+	check(surfea and j.casilla == Vector2i(30, 32), "salta al lago y surfea (%s)" % j.casilla)
+	check(await _andar(j, "nova_right", func() -> bool: return j.casilla == Vector2i(32, 32)) and j.surfeando, "nada por el lago (%s)" % j.casilla)
+	_press("nova_left", true)
+	var baja := await _hasta(func() -> bool: return not j.surfeando and not campo.ocupado and j.casilla.x <= 29, 300)
+	_press("nova_left", false)
+	await _hasta(func() -> bool: return not j.moviendo, 40)
+	check(baja, "vuelve a la playa (%s)" % j.casilla)
+	# La salida al sur: al mapa de ejemplo y vuelta.
+	j.colocar(Vector2i(22, 42), RpgConst.DIR_SOUTH)
+	await _frames(4)
+	var e := await _ir("nova_down", "ejemplo_tiles")
+	check(e != null and e.jugador.casilla == Vector2i(13, 23), "el warp del sur lleva al mapa de ejemplo (%s)" % (e.jugador.casilla if e != null else "-"))
+	if e != null:
+		await _andar(e.jugador, "nova_up", func() -> bool: return e.jugador.casilla == Vector2i(13, 22), 60)
+		var vuelta := await _ir("nova_down", "ruta_tiles")
+		check(vuelta != null and vuelta.jugador.casilla == Vector2i(22, 43), "y su warp trae de vuelta a la ruta (%s)" % (vuelta.jugador.casilla if vuelta != null else "-"))
+	_fin()
+
+
+func _fin() -> void:
+	print("PROBE OK" if failures == 0 else "PROBE FALLA (%d)" % failures)
+	get_tree().quit(1 if failures > 0 else 0)

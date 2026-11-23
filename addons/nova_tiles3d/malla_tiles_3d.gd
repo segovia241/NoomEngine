@@ -84,7 +84,10 @@ static func _casilla(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2
 	if not inclinada:
 		for capa: Variant in t.get("capas", []):
 			if capa is Array and (capa as Array).size() >= 2:
-				_quad_tapa(g, _sup(g, str(capa[0]), true, 1, 0.0), p, float(capa[1]), tx)
+				# [png, altura] o [png, altura, fotogramas, fps]: una capa animada (las flores).
+				var fc := int(capa[2]) if (capa as Array).size() > 2 else 1
+				var vc := float(capa[3]) if (capa as Array).size() > 3 else 0.0
+				_quad_tapa(g, _sup(g, str(capa[0]), true, fc, vc), p, float(capa[1]), tx)
 		var borde := str(t.get("borde", ""))
 		if not borde.is_empty():
 			_borde(g, r, ts, c, p, borde, int(t.get("piezas", 47)))

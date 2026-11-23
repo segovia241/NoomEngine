@@ -242,7 +242,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Crear mapas 3D nuevos y cambiar trozos desde el editor — 50 %
     - Mapa nuevo sin trozos (solo capa de terreno) y ampliarlo alrededor — 100 %
     - Poner o cambiar trozos de B2W2 desde el editor — 0 %
-- **Mapas 3D por tiles, como el 2D** (`docs/EDITOR_MAPAS_3D_TILES.md`; addon `addons/nova_tiles3d`, mismo código en editor y juego) — 70 %
+- **Mapas 3D por tiles, como el 2D** (`docs/EDITOR_MAPAS_3D_TILES.md`; addon `addons/nova_tiles3d`, mismo código en editor y juego) — 72 %
   - Tileset 3D (JSON + PNG en el proyecto, sin importar en Nova) — 100 %
   - Creador de tiles desde PNG (suelo, agua animada, montaña con pared y cornisa, objetos en cruz, plano o bloque) — 100 %
   - Autotile de 47 / 16 piezas generado desde un PNG de borde (orilla del agua, hierba sobre el camino, bordillo) — 100 %
@@ -253,6 +253,11 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Interfaz reorganizada: barra de herramientas por grupos, paleta de tiles con miniaturas a la izquierda, panel de la herramienta a la derecha, B2W2… plegado — 100 %
   - «Nuevo tile…» (creador en Nova) y «Nuevo…» por tiles — 100 %
   - Tileset Básico de la plantilla (13 tiles de B2W2) y mapa de ejemplo `ejemplo_tiles` hecho solo con tiles — 100 %
+  - Tileset Teselia con texturas sueltas de pokebw2 (27 tiles: aguas, caminos, playa, flores animadas, árboles, carteles, casa; `tools/rpg/build_tiles3d_teselia.gd`) — 100 %
+  - Mapa de demostración completo `ruta_tiles` (48 × 44, solo tiles: montaña de dos pisos, río con puente, lago con playa, casa, NPC, carteles y warp de ida y vuelta) — 100 %
+  - Carteles legibles en los mapas 3D (`Personaje3DBW2.cartel`) — 100 %
+  - Bordes del autotile sin pieza en el canto de las mesetas — 100 %
+  - Editar warps desde la interfaz de Nova — 0 %
   - Editar o borrar un tile ya creado desde Nova — 0 %
   - Saltos de salientes y puentes con tiles — 0 %
   - Objetos de varias casillas y billboards que miran a la cámara — 0 %

@@ -4,7 +4,7 @@ extends SceneTree
 ## (NuevoMapa3D.crear_con_tiles, RejillaTiles3D: rectángulo, pincel, subir, rampa, escalera, objetos;
 ## ComandoTiles3D y Mapa3DDoc para guardarlo), sin trozos de B2W2 ni modelos: un lago con orilla de
 ## arena, una montaña de dos pisos con su rampa y su escalera, un camino, hierba alta, flores, árboles,
-## vallas y peñas. Necesita el tileset Básico (tools/rpg/build_tiles3d_basico.gd). Sale en DEBUG > Mapas 3D.
+## vallas y peñas, y la salida al sur hacia la Ruta de Teselia (ruta_tiles). Necesita el tileset Básico (tools/rpg/build_tiles3d_basico.gd). Sale en DEBUG > Mapas 3D.
 ## docs/EDITOR_MAPAS_3D_TILES.md, «Mapa de ejemplo».
 ##   godot --headless --path . --script res://tools/rpg/build_mapa_tiles_ejemplo.gd
 
@@ -52,7 +52,7 @@ func _init() -> void:
 	r.poner_rampa(Vector2i(21, 7), r.direccion_rampa(Vector2i(21, 7)), true)
 	# El camino: de la llegada a la rampa y bajando hacia el lago.
 	rect.call(Vector2i(13, 11), Vector2i(20, 12), t["Camino"])
-	rect.call(Vector2i(13, 13), Vector2i(14, 22), t["Camino"])
+	rect.call(Vector2i(13, 13), Vector2i(14, ALTO - 1), t["Camino"])
 	# Hierba alta (encuentros) y flores.
 	rect.call(Vector2i(17, 15), Vector2i(23, 20), t["Hierba alta"])
 	rect.call(Vector2i(3, 3), Vector2i(6, 6), t["Flores"])
@@ -66,8 +66,13 @@ func _init() -> void:
 		r.pintar(Vector2i(15, z + 4), t["Valla"])
 	for c in [Vector2i(17, 3), Vector2i(24, 8), Vector2i(20, 4)]:
 		r.pintar(c, t["Peña"])
+	# La salida al sur (warp de pisar) hacia la Ruta de Teselia (tools/rpg/build_mapa_ruta_tiles.gd), que
+	# trae la vuelta a este.
+	doc.info["efecto_transicion"] = 0
+	doc.poner_warps([{"casilla": [13, ALTO - 1], "ancho": 2, "alto": 1, "zona": "ruta_tiles", "warp": 0,
+			"direccion": 1, "tipo": "ninguno"}])
 	var h := Historial3D.new(doc)
-	if not h.ejecutar(ComandoTiles3D.new(r, "Mapa de ejemplo")) or doc.guardar() != OK:
+	if not h.ejecutar(ComandoTiles3D.new(r, "Mapa de ejemplo")) or doc.guardar() != OK or doc.guardar_datos() != OK:
 		push_error("No se pudo guardar el mapa de ejemplo: %s" % doc.error)
 		quit(1)
 		return

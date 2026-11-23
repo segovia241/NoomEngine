@@ -176,6 +176,27 @@ func texto() -> String:
 	return tscn.texto()
 
 
+## Los warps del mapa (los del JSON: casilla, ancho, alto, zona y warp de destino, dirección y tipo;
+## Warps3DBW2). Se guardan con `guardar_datos`.
+func warps() -> Array:
+	return info.get("warps", [])
+
+
+func poner_warps(lista: Array) -> void:
+	info["warps"] = lista
+
+
+## Escribe data/mapas3d/<zona>.json tal como está `info`.
+func guardar_datos() -> Error:
+	var f := FileAccess.open(ruta_datos_abs(), FileAccess.WRITE)
+	if f == null:
+		error = "No se pudo escribir %s" % ruta_datos_abs()
+		return ERR_FILE_CANT_WRITE
+	f.store_string(JSON.stringify(info, "\t", false))
+	f.close()
+	return OK
+
+
 ## Guarda la escena y apunta en el JSON el modo de repetición de los modelos nuevos (el juego lo
 ## necesita para el material de la DS: Godot lo pierde al importar).
 func guardar() -> Error:

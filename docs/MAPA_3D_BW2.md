@@ -216,6 +216,7 @@ Nova), cada uno un `Node3D` con el script `Personaje3DBW2`:
 | `comportamiento` | QUIETO (`MOVE_CODE_NONE`), MIRAR (se gira al azar), DEAMBULAR (`MOVE_CODE_WALK_RANDOM`: pasos al azar sin salir de `radio` casillas) |
 | `mensaje` | Lo que dice (`{nombre}` = el del jugador; un párrafo en blanco separa páginas) |
 | `semilla` | Semilla de sus decisiones al azar (0 = distinta cada vez) |
+| `cartel` | Es un cartel: no se ve ni se gira; A delante lee `mensaje` (el dibujo es el tile o el prop de la casilla) |
 
 Es un `Jugador3DBW2` con otro `_physics_process`: el mismo billboard (texel exacto, escala entera,
 pie en la rejilla, adelanto hacia la cámara), la misma sombra y los mismos pasos (16 fotogramas por

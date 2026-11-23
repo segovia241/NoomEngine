@@ -123,7 +123,8 @@ static func tira(fotogramas: Array) -> Image:
 ##   tapa (ruta o Image; o `fotogramas_png`: lista de rutas/Image para agua animada; o `desplazar`:
 ##   número de fotogramas generados desplazando la tapa), fps, borde (ruta/Image o lista de
 ##   [ruta/Image, ancho en texels]: capas del borde, la última encima), piezas (47 o 16), une_con,
-##   pared, cornisa, capas ([[ruta/Image, altura]]), tipo, nombre.
+##   pared, cornisa, capas ([[ruta/Image, altura]]; con una lista de imágenes en vez de una, la capa
+##   se anima con esos fotogramas: [[[f1, f2, …], altura, fps]], las flores de B2W2), tipo, nombre.
 ## Devuelve el id (0 si falla, con `error`).
 static func anadir_suelo(ts: Tileset3D, opciones: Dictionary, agua: bool = false) -> int:
 	error = ""
@@ -162,6 +163,12 @@ static func anadir_suelo(ts: Tileset3D, opciones: Dictionary, agua: bool = false
 			tile[campo] = guardar_png(ts, im, base + "_" + campo)
 	var capas := []
 	for capa: Variant in opciones.get("capas", []):
+		if capa[0] is Array:
+			var tc := tira(capa[0])
+			if tc != null:
+				capas.append([guardar_png(ts, tc, base + "_capa%d" % capas.size()), float(capa[1]),
+						(capa[0] as Array).size(), float(capa[2]) if (capa as Array).size() > 2 else 4.0])
+			continue
 		var im := imagen(capa[0])
 		if im != null:
 			capas.append([guardar_png(ts, im, base + "_capa%d" % capas.size()), float(capa[1])])

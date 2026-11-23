@@ -30,7 +30,9 @@ Pasos para hacer un mapa:
 La plantilla trae el tileset **Básico** (13 tiles de B2W2: hierba, hierba alta, flores, camino, arena,
 baldosa, agua animada con orilla, montaña, roca, árbol, pino, valla y peña;
 `tools/rpg/build_tiles3d_basico.gd`) y el mapa de ejemplo **ejemplo_tiles** (DEBUG > Mapas 3D), hecho
-solo con estas herramientas (`tools/rpg/build_mapa_tiles_ejemplo.gd`).
+solo con estas herramientas (`tools/rpg/build_mapa_tiles_ejemplo.gd`). El tileset **Teselia** (27 tiles con
+texturas sueltas de pokebw2) y el mapa de demostración **ruta_tiles** («Ruta de Teselia», 48 × 44, con
+montaña, río, lago, casa, NPC, carteles y warp), en `EDITOR_MAPAS_3D_TILES.md`, secciones 10 y 11.
 
 ### La barra de herramientas
 Todas las herramientas están en la segunda fila, por grupos; a la izquierda la paleta de tiles y a la
@@ -98,6 +100,8 @@ Con la herramienta **Personajes** (5) la derecha pasa a ser el panel de personaj
   se ponen dos en la misma casilla).
 - **Clic en una casilla vacía** la apunta: **Añadir personaje en (x, z)** pone uno ahí (con el gráfico
   `youngster` si lo hay).
+- **Es un cartel**: no se ve ni se gira; es lo que se lee al pulsar A delante (el dibujo es el tile
+  o el modelo de su casilla; estilo `cartel_0`…`cartel_3`).
 - El panel: **Nombre** (renombra el nodo), **Gráfico** (los `RpgObjectGraphics` de `data/characters/`),
   **Casilla X / Z**, **Mirando**, **Hace** (quieto, mirar alrededor, deambular), **Radio** (al deambular),
   **Estilo** de la caja de mensajes y **lo que dice** (una línea en blanco separa páginas), y **Borrar**.

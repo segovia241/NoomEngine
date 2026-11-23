@@ -269,6 +269,17 @@ func miniatura(id: int, lado: int = 32) -> Image:
 		var tr := tapa.get_region(Rect2i(0, 0, w, h))
 		tr.resize(lado, lado, Image.INTERPOLATE_NEAREST)
 		out.blit_rect(tr, Rect2i(0, 0, lado, lado), Vector2i.ZERO)
+	# Las capas de encima (hierba alta, flores; de las animadas, el primer fotograma).
+	for capa: Variant in t.get("capas", []):
+		var ci := imagen(str(capa[0])) if capa is Array else null
+		if ci == null:
+			continue
+		ci.convert(Image.FORMAT_RGBA8)
+		var fc := int(capa[2]) if (capa as Array).size() > 2 else 1
+		var celda_c := int(16 * texels)
+		var cr := ci.get_region(Rect2i(0, 0, mini(celda_c, ci.get_width() / maxi(1, fc)), mini(celda_c, ci.get_height())))
+		cr.resize(lado, lado, Image.INTERPOLATE_NEAREST)
+		out.blend_rect(cr, Rect2i(0, 0, lado, lado), Vector2i.ZERO)
 	var borde := imagen(str(t.get("borde", "")))
 	if borde != null:
 		borde.convert(Image.FORMAT_RGBA8)

@@ -1,0 +1,137 @@
+extends Node
+## El mapa de demostración por tiles 3D, la Ruta de Teselia (ruta_tiles; tools/rpg/build_mapa_ruta_tiles.gd)
+## y el tileset Teselia con texturas sueltas de pokebw2 (tools/rpg/build_tiles3d_teselia.gd), sobre un
+## proyecto nuevo desde la plantilla (docs/EDITOR_MAPAS_3D_TILES.md, «Mapa de demostración»):
+##   - el tileset: sus tiles (suelos, aguas, montaña, objetos, carteles, casa) con todos sus PNG; las flores
+##     animadas;
+##   - el mapa en el editor: solo tiles (sin trozos ni capa de terreno), varias alturas, agua, hierba alta,
+##     NPC y carteles, y el warp al mapa de ejemplo con su vuelta;
+##   - en el juego (tests/data/ruta_tiles3d_probe.gd.txt): andar, chocar con el bosque, rampa y escalera,
+##     hierba alta, hablar, leer el cartel, surfear y el warp de ida y vuelta.
+##   timeout 900 godot --headless --path . res://tests/test_ruta_tiles3d.tscn
+
+var failures := 0
+var _base := ""
+var _proj := ""
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func _ready() -> void:
+	_base = NovaTemp.dir().path_join("nova_ruta_tiles3d_%d" % Time.get_ticks_usec())
+	DirAccess.make_dir_recursive_absolute(_base)
+	var manager := NovaProjectManager.new()
+	var ok := manager.create_project(_base.path_join("proyecto"), "RutaTiles3D") == OK
+	check(ok, "proyecto creado desde la plantilla")
+	if ok:
+		_proj = manager.project_path
+		_tileset()
+		_mapa()
+		_juego()
+	ModeloGlb.vaciar_cache()
+	Tileset3D.vaciar_cache()
+	_borrar(_base)
+	print("\nRESULTADO: %s (%d fallos)" % ["PASA" if failures == 0 else "FALLA", failures])
+	get_tree().quit(1 if failures > 0 else 0)
+
+
+func _tileset() -> void:
+	print("  -- tileset Teselia (texturas sueltas de pokebw2)")
+	var ts := Tileset3D.cargar("res://data/tiles3d/teselia.json", _proj)
+	check(ts.error.is_empty() and ts.orden.size() >= 25, "el tileset Teselia (%d tiles)" % ts.orden.size())
+	var nombres := {}
+	var faltan: Array = []
+	for id in ts.orden:
+		var t := ts.tile(id)
+		nombres[t["nombre"]] = t
+		for campo in ["tapa", "borde", "pared", "cornisa", "sprite"]:
+			if t.has(campo) and ts.textura(str(t[campo])) == null:
+				faltan.append("%s.%s" % [t["nombre"], campo])
+		for capa: Array in t.get("capas", []):
+			if ts.textura(str(capa[0])) == null:
+				faltan.append("%s.capa" % t["nombre"])
+	check(faltan.is_empty(), "todos sus PNG están en graphics/tiles3d/teselia/ %s" % [faltan])
+	for n in ["Hierba", "Hierba alta", "Flores", "Camino", "Camino de piedra", "Arena", "Puente", "Montaña", "Lago", "Río", "Mar",
+			"Árbol", "Pino alto", "Arbusto", "Valla", "Roca grande", "Cartel", "Pared de casa", "Puerta de casa"]:
+		check(nombres.has(n), "tiene «%s»" % n)
+	if nombres.is_empty():
+		return
+	var flores: Array = nombres["Flores"]["capas"][0]
+	check(flores.size() >= 4 and int(flores[2]) == 4, "las flores, animadas (4 fotogramas de hana01)")
+	for agua in ["Lago", "Río", "Mar"]:
+		check(int(nombres[agua].get("fotogramas", 1)) == 4 and nombres[agua].has("borde") and (int(nombres[agua]["tipo"]) >> 16) & Tileset3D.FLAG_AGUA != 0, "%s: animada, con orilla y de Surf" % agua)
+	check(nombres["Pared de casa"]["forma"] == "bloque" and float(nombres["Pared de casa"]["alto"]) == 32.0, "la casa: bloques de 32 de alto con fachada y tejado de B2W2")
+
+
+func _mapa() -> void:
+	print("  -- el mapa en el editor")
+	check(Mapa3DDoc.zonas(_proj).has("ruta_tiles"), "la Ruta de Teselia está en los mapas 3D")
+	var doc := Mapa3DDoc.abrir(_proj, "ruta_tiles")
+	check(doc.error.is_empty() and doc.trozos().is_empty() and doc.terreno.capa.celdas.is_empty() and doc.props().is_empty(), "sin trozos, sin capa de terreno y sin modelos")
+	var r := doc.terreno.tiles
+	check(r.celdas.size() == 48 * 44 and r.tileset != null and r.tileset.ruta.ends_with("teselia.json"), "48 × 44 casillas de tiles (Teselia)")
+	var alturas := {}
+	var rampas := 0
+	var escaleras := 0
+	var agua := 0
+	var alta := 0
+	var objetos := 0
+	for c: Vector2i in r.celdas:
+		alturas[r.altura_de(c)] = true
+		var s := int(r.celdas[c][1])
+		if RejillaTiles3D.rampa(s) > 0:
+			if RejillaTiles3D.escalera(s):
+				escaleras += 1
+			else:
+				rampas += 1
+		var tipo := r.tipo_en(c)
+		if (tipo >> 16) & Tileset3D.FLAG_AGUA != 0:
+			agua += 1
+		if tipo == Tileset3D.TIPO_HIERBA_ALTA:
+			alta += 1
+		if r.objeto_en(c) > 0:
+			objetos += 1
+	check(alturas.has(0) and alturas.has(16) and alturas.has(32), "tres alturas (0, 16 y 32)")
+	check(rampas >= 2 and escaleras >= 1, "rampas (%d) y escalera (%d)" % [rampas, escaleras])
+	check(agua >= 150, "río y lago (%d casillas de agua)" % agua)
+	check(alta >= 100, "hierba alta (%d casillas)" % alta)
+	check(objetos >= 180, "árboles del bosque, casa, vallas, rocas y carteles (%d objetos)" % objetos)
+	var pers := Personajes3D.lista(doc)
+	var carteles := pers.filter(func(p: Dictionary) -> bool: return bool(p.get("cartel", false)))
+	check(pers.size() - carteles.size() >= 4 and carteles.size() >= 2, "%d NPC y %d carteles" % [pers.size() - carteles.size(), carteles.size()])
+	var w: Array = doc.warps()
+	check(w.size() == 1 and w[0]["zona"] == "ejemplo_tiles", "el warp del sur al mapa de ejemplo")
+	var ej := Mapa3DDoc.abrir(_proj, "ejemplo_tiles")
+	check(ej.warps().size() == 1 and ej.warps()[0]["zona"] == "ruta_tiles", "y el mapa de ejemplo trae la vuelta")
+
+
+func _juego() -> void:
+	print("  -- en el juego")
+	var fl := FileAccess.open(_proj.path_join("probe.gd"), FileAccess.WRITE)
+	fl.store_string(FileAccess.get_file_as_string("res://tests/data/ruta_tiles3d_probe.gd.txt"))
+	fl.close()
+	fl = FileAccess.open(_proj.path_join("probe.tscn"), FileAccess.WRITE)
+	fl.store_string('[gd_scene format=3]\n\n[ext_resource type="Script" path="res://probe.gd" id="1"]\n\n[node name="Probe" type="Node"]\nscript = ExtResource("1")\n')
+	fl.close()
+	var exe := OS.get_executable_path()
+	var out: Array = []
+	OS.execute("timeout", ["300", exe, "--headless", "--import", "--path", _proj], out, true)
+	out = []
+	var code := OS.execute("timeout", ["400", exe, "--headless", "--path", _proj, "res://probe.tscn"], out, true)
+	var text := "".join(out)
+	for line in text.split("\n"):
+		if line.begins_with("  OK") or line.begins_with("  FAIL") or line.begins_with("PROBE") or "SCRIPT ERROR" in line or "Parse Error" in line:
+			print("    ", line.left(300))
+	check("PROBE OK" in text, "prueba dentro del proyecto (código %d)" % code)
+
+
+func _borrar(path: String) -> void:
+	for d in DirAccess.get_directories_at(path):
+		_borrar(path.path_join(d))
+	for f in DirAccess.get_files_at(path):
+		DirAccess.remove_absolute(path.path_join(f))
+	DirAccess.remove_absolute(path)

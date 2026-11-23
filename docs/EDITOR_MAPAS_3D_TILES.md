@@ -165,10 +165,70 @@ proyecto nuevo; y siguen pasando `test_editor_mapas_3d`, `test_terreno_editable_
 Regenerar lo de la plantilla (en este orden):
 ```
 godot --headless --path . --script res://tools/rpg/build_tiles3d_basico.gd
+godot --headless --path . --script res://tools/rpg/build_tiles3d_teselia.gd      # necesita ../pokebw2 (o POKEBW2=…)
 godot --headless --path . --script res://tools/rpg/build_mapa_tiles_ejemplo.gd
+godot --headless --path . --script res://tools/rpg/build_mapa_ruta_tiles.gd
 godot --headless --editor --path . --script res://tools/battle/build_template.gd
 timeout 900 godot --headless --path . res://tests/test_tiles3d.tscn
+timeout 900 godot --headless --path . res://tests/test_ruta_tiles3d.tscn
 ```
+
+## 10. Recursos de pokebw2 (tileset Teselia)
+`tools/rpg/build_tiles3d_teselia.gd` hace el tileset **Teselia** (`data/tiles3d/teselia.json`, 27 tiles,
+`graphics/tiles3d/teselia/`) con **texturas sueltas** de pokebw2, una por pieza, pasadas por
+`GeneradorTiles3D` (lo mismo que «Nuevo tile…»): nada de trozos horneados ni de modelos de mapa. Busca
+pokebw2 subiendo desde el repositorio (también desde un worktree) o en `POKEBW2=<ruta>`.
+
+| Tile | Textura de pokebw2 | De dónde |
+|---|---|---|
+| Hierba, Hierba alta, Montaña, Roca | `grass01ax` (+ `kusa_ec2`, `kusa_ec1`), `yamagrs01`, `gake01a` | `res/field/maps/textures/aspertia_city/` (las comunes de todas las áreas) |
+| Pared y cornisa de los acantilados, escalones | `yamagake01`, `gake1_1`, `kaidan01a` | ídem |
+| Flores (animadas, 4 fotogramas) | `hana01.1`–`hana01.4` | paquete de animaciones de patrón 0 (`res/field/maps/pattern_animations/0`, ya en RGBA en `graphics/bw2_campo/mapas/animaciones_patron/0/`) |
+| Hierba del bosque | `out25_kusa01` | `textures/entree_forest/` (bosque Azulino) |
+| Camino, Camino de piedra, Sendero (con su borde) | `michi01b`+`michi01a`, `michi02b`+`michi02a`, `michi03b`+`michi03a` | `textures/aspertia_city/` |
+| Arena (playa) | `sea_jimen` | `textures/shared_dansa01a_102/` |
+| Baldosa con bordillo, Puente | `C12_tile`+`C12_tile04`, `hashi01a` | `textures/aspertia_city/` |
+| Lago, Río, Mar (animados desplazando la textura, con orilla de 47 piezas) | `ike01`, `kawa01b`, `sea_mizu1`; orilla `kawa_fuchi.1`+`shore01` y `sea_zanami2` | `textures/aspertia_city/` |
+| Árbol, Árbol redondo, Pino | `C12_ki01`, `ki03ax`, `ki02ax` | `textures/aspertia_city/` |
+| Pino alto | `ki00a2` | `textures/lostlorn_forest/` |
+| Arbusto, Flores rosas | `out25_ki01`, `out25_hana01` | `textures/entree_forest/` |
+| Valla, Peña | `fence_01`; `gake01a` + `yamagake01` (bloque) | `textures/aspertia_city/` |
+| Roca grande | `rock01` | `res/field/props/exterior/textures/aspertia_city/` (textura del prop) |
+| Cartel | `sign04a` (tablero) sobre dos postes de `plant_tex2`, compuesto en un sprite de 24 × 24 | ídem |
+| Pared de casa, Puerta de casa (bloques de 32 de alto) | `c12_b_01_kabe` (fachada), `door_n_01` (puerta), `c12_b_01_yane` (tejado) | ídem |
+
+Para añadir otra: una línea más en el script (`suelo.call` u `objeto.call`) con la textura y el juego de
+texturas de pokebw2 (`_t("nombre", "juego")`). Hay unas 400 carpetas de texturas por área en
+`res/field/maps/textures/`; las de casi todas las áreas son las mismas (las de arriba).
+
+## 11. Mapa de demostración: la Ruta de Teselia
+`ruta_tiles` («Ruta de Teselia», DEBUG > Mapas 3D) es un mapa completo de 48 × 44 casillas hecho **solo
+con tiles** del tileset Teselia, sin trozos, sin capa de terreno y sin modelos. Lo genera
+`tools/rpg/build_mapa_ruta_tiles.gd` con las mismas APIs que usa el editor (`NuevoMapa3D.crear_con_tiles`,
+`RejillaTiles3D` —rectángulo, pincel, subir, rampa, escalera, objetos—, `ComandoTiles3D`,
+`Personajes3D.Crear`, `Mapa3DDoc.poner_warps`):
+
+- **Bosque** de dos casillas de pinos y árboles redondos que cierra la ruta, como en B2W2, con la salida
+  al sur.
+- **Montaña** al noreste: un piso a 16 con hierba alta y peñas, y otro a 32; **rampa** desde el camino y
+  **escalera** al segundo piso; acantilados con su pared y su cornisa.
+- **Río** al oeste de norte a sur con su **puente** y su orilla; **lago** al sureste con **playa** de arena,
+  una roca y su orilla: los dos de Surf.
+- **Caminos** (camino, camino de piedra, sendero), **hierba alta** con encuentros, **flores** animadas y
+  flores rosas, arbustos y árboles sueltos.
+- Una **casa** (bloques con la fachada, la puerta y el tejado de B2W2) con su jardín de flores y su valla.
+- **NPC** con mensajes (excursionista en lo alto de la montaña, chica junto al lago, joven junto al puente,
+  científico que mira alrededor junto a la casa) y dos **carteles** (`cartel = true` en
+  `Personaje3DBW2`: no se ve ni se gira; el dibujo es el tile Cartel de su casilla; estilo `cartel_0`).
+- **Warp** de pisar al sur (dos casillas) hacia el mapa de ejemplo `ejemplo_tiles`, que trae la vuelta.
+
+Verlo: en el juego, F6 > DEBUG > Mapas 3D > Ruta de Teselia; en Nova, pestaña Mapas > Vista 3D > el mapa
+`ruta_tiles` (y «Probar aquí»). Prueba: `tests/test_ruta_tiles3d.gd` (el tileset, el mapa en el editor y,
+en un proyecto nuevo, recorrerlo: andar, chocar con el bosque, rampa y escalera, hierba alta, hablar,
+leer el cartel, surfear y el warp de ida y vuelta).
+
+Los bordes del autotile ya **no salen en el canto de una meseta**: una vecina más baja (o el borde del
+mapa) cuenta como igual (`RejillaTiles3D.igual_para_borde`); allí ya está la cornisa de la pared.
 
 ### Cómo ampliarlo
 - **Un tile nuevo** sin interfaz: `GeneradorTiles3D.anadir_suelo(ts, {...})` / `anadir_objeto` y
@@ -186,5 +246,4 @@ timeout 900 godot --headless --path . res://tests/test_tiles3d.tscn
 - Importar autotiles ya hechos (atlas de 47 de otros editores) además de generarlos.
 - Mezclar tiles encima de un mapa con trozos de B2W2 funciona (los tiles mandan en sus casillas), pero
   no tiene prueba propia.
-- Bordes entre tiles a distinta altura más finos (hoy la pieza de borde sale también en el canto de
-  una meseta si el tile tiene borde).
+- Warps editables desde la interfaz de Nova (hoy, `Mapa3DDoc.poner_warps` desde un script).
