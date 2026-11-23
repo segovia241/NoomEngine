@@ -36,4 +36,4 @@ Ficha del Pokémon (`docs/FICHA_POKEMON.md`):
 - Los iconos de especie son de 64 px y la columna de 56: se recortan (Charizard pierde puntas de alas).
 - Las pruebas ya no usan `/tmp` (tmpfs en RAM): sus proyectos van a `~/.cache/nova_pruebas` (`NovaTemp.dir()`,
   ver CLAUDE.md). Esa carpeta se puede vaciar cuando no corra ninguna prueba.
-- La plantilla trae 38 especies de B2W2 (`SPECIES`); otras: `extract_bw2.py pokemon --destino`.
+- La plantilla trae solo 4 especies de B2W2 (charizard, lucario, eevee, pikachu; `SPECIES`); las demás salen como silueta. Otras: `extract_bw2.py pokemon --destino`.

@@ -6,7 +6,7 @@ Aquí, cómo funciona `tools/extract/bw2_pokemon.py` y lo que no es obvio.
 ## Comandos
 
 ```bash
-python3 tools/rpg/build_bw2_pokemon_sprites.py            # las de la plantilla (SPECIES), ~5 s
+python3 tools/rpg/build_bw2_pokemon_sprites.py            # las de la plantilla (SPECIES: charizard, lucario, eevee, pikachu)
 python3 tools/extract/extract_bw2.py pokemon              # las 732 especies y formas, ~1,5 min, ~63 MB
 python3 tools/extract/extract_bw2.py pokemon --sprites rotomwash,snivy --destino RUTA_DEL_PROYECTO
 ```

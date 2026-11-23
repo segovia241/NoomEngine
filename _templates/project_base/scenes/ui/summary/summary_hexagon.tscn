@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/summary/summary_hexagon.gd" id="1_as6eg"]
 
-[node name="SummaryHexagon" type="Control" unique_id=303941100]
+[node name="SummaryHexagon" type="Control" unique_id=41308289]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 170.0

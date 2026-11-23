@@ -17,7 +17,7 @@ shader_parameter/letra = Color(0.15686275, 0.19215687, 0.25882354, 1)
 shader_parameter/sombra = Color(0.7764706, 0.80784315, 0.84705883, 1)
 shader_parameter/extra = Color(0, 0, 0, 0)
 
-[node name="SummaryPageInfo" type="Control" unique_id=982800150]
+[node name="SummaryPageInfo" type="Control" unique_id=482257686]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 572.0
@@ -29,7 +29,7 @@ botones = [["X", "Detalles"], ["Y", "Vista"], ["SELECT", "Grito"]]
 texto_entrar = "Marcas"
 botones_interaccion = [["A", "Marcar"]]
 
-[node name="Cabecera" parent="." unique_id=1667191172 instance=ExtResource("2_368gq")]
+[node name="Cabecera" parent="." unique_id=1011771837 instance=ExtResource("2_368gq")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -37,7 +37,7 @@ offset_top = 10.0
 offset_right = 564.0
 offset_bottom = 32.0
 
-[node name="Datos" parent="." unique_id=800676528 instance=ExtResource("3_6l3jh")]
+[node name="Datos" parent="." unique_id=868124984 instance=ExtResource("3_6l3jh")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -46,7 +46,7 @@ offset_right = 348.0
 offset_bottom = 312.0
 cortes = Vector4(0, 0, 14, 0)
 
-[node name="Especie" parent="Datos" unique_id=1132234730 instance=ExtResource("4_1cq0r")]
+[node name="Especie" parent="Datos" unique_id=1932295086 instance=ExtResource("4_1cq0r")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -56,7 +56,7 @@ offset_bottom = 24.0
 nombre = "Nº 000"
 columna_valor = 120.0
 
-[node name="Tipos" parent="Datos" unique_id=1665853901 instance=ExtResource("4_1cq0r")]
+[node name="Tipos" parent="Datos" unique_id=148725872 instance=ExtResource("4_1cq0r")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -66,7 +66,7 @@ offset_bottom = 46.0
 nombre = "Tipo"
 columna_valor = 120.0
 
-[node name="TiposCaja" type="HBoxContainer" parent="Datos/Tipos" unique_id=721200059]
+[node name="TiposCaja" type="HBoxContainer" parent="Datos/Tipos" unique_id=1380369050]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 120.0
@@ -75,7 +75,7 @@ offset_right = 120.0
 offset_bottom = 2.0
 theme_override_constants/separation = 4
 
-[node name="PS" parent="Datos" unique_id=1358115573 instance=ExtResource("4_1cq0r")]
+[node name="PS" parent="Datos" unique_id=23132567 instance=ExtResource("4_1cq0r")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -85,7 +85,7 @@ offset_bottom = 68.0
 nombre = "PS"
 columna_valor = 120.0
 
-[node name="BarraPS" parent="Datos/PS" unique_id=1038058190 instance=ExtResource("5_mriab")]
+[node name="BarraPS" parent="Datos/PS" unique_id=752551604 instance=ExtResource("5_mriab")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 220.0
@@ -93,7 +93,7 @@ offset_top = 6.0
 offset_right = 316.0
 offset_bottom = 14.0
 
-[node name="Habilidad" parent="Datos" unique_id=747876382 instance=ExtResource("4_1cq0r")]
+[node name="Habilidad" parent="Datos" unique_id=779211938 instance=ExtResource("4_1cq0r")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -103,7 +103,7 @@ offset_bottom = 90.0
 nombre = "Habilidad"
 columna_valor = 120.0
 
-[node name="Objeto" parent="Datos" unique_id=495640191 instance=ExtResource("4_1cq0r")]
+[node name="Objeto" parent="Datos" unique_id=2117691592 instance=ExtResource("4_1cq0r")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -113,7 +113,7 @@ offset_bottom = 112.0
 nombre = "Objeto"
 columna_valor = 120.0
 
-[node name="IconoObjeto" type="TextureRect" parent="Datos/Objeto" unique_id=490399759]
+[node name="IconoObjeto" type="TextureRect" parent="Datos/Objeto" unique_id=525761648]
 unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 0
@@ -125,7 +125,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Naturaleza" parent="Datos" unique_id=1196619141 instance=ExtResource("4_1cq0r")]
+[node name="Naturaleza" parent="Datos" unique_id=270308054 instance=ExtResource("4_1cq0r")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -135,7 +135,7 @@ offset_bottom = 134.0
 nombre = "Naturaleza"
 columna_valor = 120.0
 
-[node name="Caracteristica" parent="Datos" unique_id=794045804 instance=ExtResource("4_1cq0r")]
+[node name="Caracteristica" parent="Datos" unique_id=1614639490 instance=ExtResource("4_1cq0r")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -145,7 +145,7 @@ offset_bottom = 156.0
 nombre = "Carácter"
 columna_valor = 120.0
 
-[node name="Teratipo" parent="Datos" unique_id=966382499 instance=ExtResource("4_1cq0r")]
+[node name="Teratipo" parent="Datos" unique_id=617499091 instance=ExtResource("4_1cq0r")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -155,7 +155,7 @@ offset_bottom = 178.0
 nombre = "Teratipo"
 columna_valor = 120.0
 
-[node name="TeraTipo" parent="Datos/Teratipo" unique_id=1928663610 instance=ExtResource("6_r03hg")]
+[node name="TeraTipo" parent="Datos/Teratipo" unique_id=1383673714 instance=ExtResource("6_r03hg")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 120.0
@@ -163,7 +163,7 @@ offset_top = 2.0
 offset_right = 152.0
 offset_bottom = 18.0
 
-[node name="Dinamax" parent="Datos" unique_id=659028002 instance=ExtResource("4_1cq0r")]
+[node name="Dinamax" parent="Datos" unique_id=174614954 instance=ExtResource("4_1cq0r")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -173,7 +173,7 @@ offset_bottom = 200.0
 nombre = "Nivel Dinamax"
 columna_valor = 120.0
 
-[node name="BarraDinamax" parent="Datos/Dinamax" unique_id=52736160 instance=ExtResource("5_mriab")]
+[node name="BarraDinamax" parent="Datos/Dinamax" unique_id=1515935764 instance=ExtResource("5_mriab")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 180.0
@@ -182,7 +182,7 @@ offset_right = 316.0
 offset_bottom = 14.0
 modo = 2
 
-[node name="Gigamax" parent="Datos" unique_id=1471397268 instance=ExtResource("4_1cq0r")]
+[node name="Gigamax" parent="Datos" unique_id=548591921 instance=ExtResource("4_1cq0r")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -192,7 +192,7 @@ offset_bottom = 222.0
 nombre = "Factor Gigamax"
 columna_valor = 120.0
 
-[node name="EtiquetaMarcas" parent="Datos" unique_id=381871802 instance=ExtResource("3_6l3jh")]
+[node name="EtiquetaMarcas" parent="Datos" unique_id=725833873 instance=ExtResource("3_6l3jh")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -206,7 +206,7 @@ sombra = Vector2(0, 0)
 titulo = "Marcas"
 alto_cabecera = 20.0
 
-[node name="Marcas" parent="Datos" unique_id=1538902845 instance=ExtResource("7_ubd3g")]
+[node name="Marcas" parent="Datos" unique_id=1587542529 instance=ExtResource("7_ubd3g")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 104.0
@@ -214,16 +214,15 @@ offset_top = 236.0
 offset_right = 184.0
 offset_bottom = 248.0
 
-[node name="Arte" parent="." unique_id=1490180539 instance=ExtResource("8_opdnc")]
+[node name="Arte" parent="." unique_id=315059753 instance=ExtResource("8_opdnc")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 356.0
 offset_top = 38.0
 offset_right = 564.0
 offset_bottom = 312.0
-caja_referencia = Vector2(112, 112)
 
-[node name="Descripcion" parent="." unique_id=1348326123 instance=ExtResource("3_6l3jh")]
+[node name="Descripcion" parent="." unique_id=544012381 instance=ExtResource("3_6l3jh")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
@@ -233,7 +232,7 @@ offset_right = 532.0
 offset_bottom = 246.0
 titulo = "Detalles"
 
-[node name="TextoDescripcion" type="Label" parent="Descripcion" unique_id=1093457118]
+[node name="TextoDescripcion" type="Label" parent="Descripcion" unique_id=1555405430]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_up2d6")
 layout_mode = 0

@@ -94,8 +94,8 @@ tienen hoja en `graphics/pokemon/animated/<id>/`: `front.png`, `back.png`, `fron
 sprite estático `graphics/pokemon/front|back/<id>.png` (la plantilla ya no trae ninguno).
 - **Origen: B2W2.** Las animaciones de pokebw2 (marionetas MCSS) horneadas a hojas por
   `tools/extract/bw2_pokemon.py` (proceso: `docs/guia_claude/15_sprites_especies.md`).
-  - La plantilla trae las que usa (`SPECIES` de `tools/rpg/build_bw2_pokemon_sprites.py`:
-    encuentros y Pokémon del mapa, presentación, vista previa, familia de Eevee, iniciales de Teselia…).
+  - La plantilla trae de momento solo **Charizard, Lucario, Eevee y Pikachu** (`SPECIES` de
+    `tools/rpg/build_bw2_pokemon_sprites.py`); el resto sale como silueta con su nombre.
   - **Otras en un proyecto:** `python3 tools/extract/extract_bw2.py pokemon --sprites rotomwash,snivy
     --destino RUTA_DEL_PROYECTO`; sin `--sprites`, las 732 especies y formas (~63 MB).
   - **Las formas** llevan su id de Showdown: `rotomwash`, `deoxysattack`, `unownb`, `kyuremblack`…

@@ -22,7 +22,7 @@ shader_parameter/letra = Color(0.15686275, 0.19215687, 0.25882354, 1)
 shader_parameter/sombra = Color(0.7764706, 0.80784315, 0.84705883, 1)
 shader_parameter/extra = Color(0, 0, 0, 0)
 
-[node name="SummaryPageStats" type="Control" unique_id=1458530887]
+[node name="SummaryPageStats" type="Control" unique_id=1793399521]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 572.0
@@ -33,7 +33,7 @@ textos_vistas = PackedStringArray("ESTADÍSTICAS", "IVs", "EVs")
 titulo = "ESTADÍSTICAS"
 botones = [["SELECT", "Estad. / IVs / EVs"]]
 
-[node name="Cabecera" parent="." unique_id=1667191172 instance=ExtResource("2_t2cen")]
+[node name="Cabecera" parent="." unique_id=1011771837 instance=ExtResource("2_t2cen")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -41,41 +41,42 @@ offset_top = 10.0
 offset_right = 564.0
 offset_bottom = 32.0
 
-[node name="PanelHex" parent="." unique_id=800676528 instance=ExtResource("3_bsvft")]
+[node name="PanelHex" parent="." unique_id=868124984 instance=ExtResource("3_bsvft")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
 offset_top = 38.0
-offset_right = 232.0
+offset_right = 218.0
 offset_bottom = 240.0
 cortes = Vector4(10, 0, 10, 0)
 
-[node name="Vista" type="Label" parent="PanelHex" unique_id=59366760]
+[node name="Vista" type="Label" parent="PanelHex" unique_id=600780878]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_c65i1")
 layout_mode = 0
 offset_left = 10.0
 offset_top = 4.0
-offset_right = 214.0
+offset_right = 200.0
 offset_bottom = 27.0
 theme_override_fonts/font = ExtResource("5_pp0ns")
 theme_override_font_sizes/font_size = 15
 text = "ESTADÍSTICAS"
 
-[node name="Hexagono" parent="PanelHex" unique_id=303941100 instance=ExtResource("6_b5qja")]
+[node name="Hexagono" parent="PanelHex" unique_id=41308289 instance=ExtResource("6_b5qja")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_top = 14.0
-offset_right = 224.0
+offset_right = 210.0
 offset_bottom = 202.0
-radio = 56.0
+radio = 48.0
+separacion_etiquetas = 30.0
 
-[node name="Fila_hp" parent="." unique_id=1132234730 instance=ExtResource("7_uikmh")]
+[node name="Fila_hp" parent="." unique_id=1932295086 instance=ExtResource("7_uikmh")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 240.0
+offset_left = 226.0
 offset_top = 38.0
-offset_right = 390.0
+offset_right = 376.0
 offset_bottom = 58.0
 nombre = "PS"
 columna_valor = 88.0
@@ -83,12 +84,12 @@ valor_a_la_derecha = true
 nombre_oscuro = true
 ancho_nombre = 84.0
 
-[node name="Fila_atk" parent="." unique_id=1012583878 instance=ExtResource("7_uikmh")]
+[node name="Fila_atk" parent="." unique_id=1488858560 instance=ExtResource("7_uikmh")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 240.0
+offset_left = 226.0
 offset_top = 60.0
-offset_right = 390.0
+offset_right = 376.0
 offset_bottom = 80.0
 nombre = "Ataque"
 columna_valor = 88.0
@@ -96,12 +97,12 @@ valor_a_la_derecha = true
 nombre_oscuro = true
 ancho_nombre = 84.0
 
-[node name="Fila_def" parent="." unique_id=357066146 instance=ExtResource("7_uikmh")]
+[node name="Fila_def" parent="." unique_id=302151136 instance=ExtResource("7_uikmh")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 240.0
+offset_left = 226.0
 offset_top = 82.0
-offset_right = 390.0
+offset_right = 376.0
 offset_bottom = 102.0
 nombre = "Defensa"
 columna_valor = 88.0
@@ -109,12 +110,12 @@ valor_a_la_derecha = true
 nombre_oscuro = true
 ancho_nombre = 84.0
 
-[node name="Fila_spa" parent="." unique_id=1810444258 instance=ExtResource("7_uikmh")]
+[node name="Fila_spa" parent="." unique_id=1685922887 instance=ExtResource("7_uikmh")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 240.0
+offset_left = 226.0
 offset_top = 104.0
-offset_right = 390.0
+offset_right = 376.0
 offset_bottom = 124.0
 nombre = "At. Esp."
 columna_valor = 88.0
@@ -122,12 +123,12 @@ valor_a_la_derecha = true
 nombre_oscuro = true
 ancho_nombre = 84.0
 
-[node name="Fila_spd" parent="." unique_id=1477049555 instance=ExtResource("7_uikmh")]
+[node name="Fila_spd" parent="." unique_id=1778456189 instance=ExtResource("7_uikmh")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 240.0
+offset_left = 226.0
 offset_top = 126.0
-offset_right = 390.0
+offset_right = 376.0
 offset_bottom = 146.0
 nombre = "Def. Esp."
 columna_valor = 88.0
@@ -135,12 +136,12 @@ valor_a_la_derecha = true
 nombre_oscuro = true
 ancho_nombre = 84.0
 
-[node name="Fila_spe" parent="." unique_id=1323009787 instance=ExtResource("7_uikmh")]
+[node name="Fila_spe" parent="." unique_id=142062044 instance=ExtResource("7_uikmh")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 240.0
+offset_left = 226.0
 offset_top = 148.0
-offset_right = 390.0
+offset_right = 376.0
 offset_bottom = 168.0
 nombre = "Velocidad"
 columna_valor = 88.0
@@ -148,49 +149,50 @@ valor_a_la_derecha = true
 nombre_oscuro = true
 ancho_nombre = 84.0
 
-[node name="Arte" parent="." unique_id=1490180539 instance=ExtResource("8_4a5f2")]
+[node name="Arte" parent="." unique_id=315059753 instance=ExtResource("8_4a5f2")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 398.0
+offset_left = 384.0
 offset_top = 38.0
 offset_right = 564.0
-offset_bottom = 168.0
-caja_referencia = Vector2(112, 112)
+offset_bottom = 240.0
 
-[node name="Naturaleza" parent="." unique_id=292164078 instance=ExtResource("7_uikmh")]
+[node name="Naturaleza" parent="." unique_id=113044534 instance=ExtResource("7_uikmh")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 240.0
+offset_left = 226.0
 offset_top = 176.0
-offset_right = 564.0
+offset_right = 376.0
 offset_bottom = 196.0
 nombre = "Naturaleza"
-columna_valor = 110.0
+columna_valor = 70.0
 
-[node name="EtiquetaCaracteristica" type="Label" parent="." unique_id=906321762]
+[node name="EtiquetaCaracteristica" type="Label" parent="." unique_id=224948801]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_up2d6")
 layout_mode = 0
-offset_left = 242.0
-offset_top = 200.0
-offset_right = 242.0
-offset_bottom = 200.0
+offset_left = 228.0
+offset_top = 198.0
+offset_right = 228.0
+offset_bottom = 198.0
 theme_override_fonts/font = ExtResource("5_pp0ns")
 theme_override_font_sizes/font_size = 15
 text = "Característica"
 
-[node name="TextoCaracteristica" type="Label" parent="." unique_id=1385571399]
+[node name="TextoCaracteristica" type="Label" parent="." unique_id=1884539478]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_up2d6")
 layout_mode = 0
-offset_left = 242.0
-offset_top = 218.0
-offset_right = 564.0
-offset_bottom = 241.0
+offset_left = 228.0
+offset_top = 214.0
+offset_right = 378.0
+offset_bottom = 240.0
 theme_override_fonts/font = ExtResource("5_pp0ns")
 theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+clip_text = true
 
-[node name="PanelExp" parent="." unique_id=1838222505 instance=ExtResource("3_bsvft")]
+[node name="PanelExp" parent="." unique_id=1333021862 instance=ExtResource("3_bsvft")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -199,7 +201,7 @@ offset_right = 564.0
 offset_bottom = 312.0
 cortes = Vector4(0, 0, 10, 0)
 
-[node name="Exp" parent="PanelExp" unique_id=221048212 instance=ExtResource("7_uikmh")]
+[node name="Exp" parent="PanelExp" unique_id=1887310025 instance=ExtResource("7_uikmh")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -210,7 +212,7 @@ nombre = "Puntos Exp."
 columna_valor = 120.0
 valor_a_la_derecha = true
 
-[node name="Siguiente" parent="PanelExp" unique_id=337124447 instance=ExtResource("7_uikmh")]
+[node name="Siguiente" parent="PanelExp" unique_id=853740643 instance=ExtResource("7_uikmh")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 284.0
@@ -221,7 +223,7 @@ nombre = "Siguiente Nv."
 columna_valor = 120.0
 valor_a_la_derecha = true
 
-[node name="BarraExp" parent="PanelExp" unique_id=1038058190 instance=ExtResource("9_ooo3u")]
+[node name="BarraExp" parent="PanelExp" unique_id=752551604 instance=ExtResource("9_ooo3u")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 12.0

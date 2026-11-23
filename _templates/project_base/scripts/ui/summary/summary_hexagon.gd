@@ -20,6 +20,9 @@ extends Control
 	set(v): maximo = v; queue_redraw()
 @export var radio := 58.0:
 	set(v): radio = v; _rehacer()
+## Distancia de las etiquetas (nombre y valor) a los vértices.
+@export var separacion_etiquetas := 22.0:
+	set(v): separacion_etiquetas = v; _rehacer()
 @export var anillos := 4:
 	set(v): anillos = v; queue_redraw()
 @export var color_relleno := Color(0.37, 0.8, 0.98, 0.85)
@@ -69,7 +72,7 @@ func _rehacer() -> void:
 		var l := SummaryStyle.etiqueta(texto, color)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.size = Vector2(80, 32)
-		var p := vertice(i, radio + 22)
+		var p := vertice(i, radio + separacion_etiquetas)
 		l.position = (p - l.size / 2.0).round()
 		add_child(l, false, Node.INTERNAL_MODE_FRONT)
 		_etiquetas.append(l)

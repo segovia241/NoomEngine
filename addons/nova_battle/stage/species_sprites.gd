@@ -100,7 +100,8 @@ static func is_animated(tex: Texture2D) -> bool:
 
 
 ## {hframes, vframes, frames (los que tienen algo), size (del fotograma), used (Rect2i: dónde
-## está el Pokémon dentro del fotograma), scale}. Se calcula una vez por hoja.
+## está el Pokémon dentro del fotograma), scale; con el .json de B2W2 también origin (Vector2i: el
+## origen de MCSS en la celda, el punto del suelo) y la línea de tiempo}. Se calcula una vez por hoja.
 static func sheet_info(tex: Texture2D) -> Dictionary:
 	if tex == null:
 		return {}
@@ -128,6 +129,11 @@ static func sheet_info(tex: Texture2D) -> Dictionary:
 			fsz = Vector2i(int(mfs[0]), int(mfs[1]))
 			hf = maxi(1, int(meta.get("columns", 1)))
 			vf = maxi(1, ceili(float(meta.get("frame_count", 1)) / hf))
+			# El origen de MCSS dentro de cada celda: el punto del suelo de B2W2 (los voladores
+			# quedan por encima de él).
+			var o: Array = meta.get("origin", [])
+			if o.size() == 2:
+				info["origin"] = Vector2i(int(o[0]), int(o[1]))
 			var seqs: Array = meta.get("sequences", [])
 			if not seqs.is_empty():
 				var seq: Dictionary = seqs[0]
@@ -210,6 +216,15 @@ static func cycle_time(info: Dictionary) -> float:
 	for f in tl:
 		total += int(f[1])
 	return total / float(info.get("fps", 60.0))
+
+
+## El punto del suelo dentro de la celda: el origen de MCSS (hojas de B2W2) o, si la hoja no lo trae,
+## abajo en el centro de lo usado.
+static func ground_point(info: Dictionary) -> Vector2:
+	if info.has("origin"):
+		return Vector2(info["origin"])
+	var u: Rect2i = info.get("used", Rect2i())
+	return Vector2(u.position.x + u.size.x / 2.0, u.position.y + u.size.y)
 
 
 ## Rect del fotograma `i` en la hoja (en píxeles de la textura).

@@ -32,7 +32,7 @@ shader_parameter/letra = Color(0.15686275, 0.19215687, 0.25882354, 1)
 shader_parameter/sombra = Color(0.7764706, 0.80784315, 0.84705883, 1)
 shader_parameter/extra = Color(0, 0, 0, 0)
 
-[node name="SummaryPageMoves" type="Control" unique_id=986208542]
+[node name="SummaryPageMoves" type="Control" unique_id=450622320]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 572.0
@@ -41,7 +41,7 @@ mouse_filter = 2
 script = ExtResource("1_byp1k")
 titulo = "MOVIMIENTOS"
 
-[node name="Cabecera" parent="." unique_id=1667191172 instance=ExtResource("2_70sor")]
+[node name="Cabecera" parent="." unique_id=1011771837 instance=ExtResource("2_70sor")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -49,7 +49,7 @@ offset_top = 10.0
 offset_right = 564.0
 offset_bottom = 32.0
 
-[node name="Mov0" parent="." unique_id=1415864080 instance=ExtResource("3_qq31a")]
+[node name="Mov0" parent="." unique_id=1999451971 instance=ExtResource("3_qq31a")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 14.0
@@ -57,7 +57,7 @@ offset_top = 42.0
 offset_right = 278.0
 offset_bottom = 82.0
 
-[node name="Mov1" parent="." unique_id=1526604912 instance=ExtResource("3_qq31a")]
+[node name="Mov1" parent="." unique_id=161153717 instance=ExtResource("3_qq31a")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 14.0
@@ -65,7 +65,7 @@ offset_top = 88.0
 offset_right = 278.0
 offset_bottom = 128.0
 
-[node name="Mov2" parent="." unique_id=2051395773 instance=ExtResource("3_qq31a")]
+[node name="Mov2" parent="." unique_id=456477245 instance=ExtResource("3_qq31a")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 296.0
@@ -73,7 +73,7 @@ offset_top = 42.0
 offset_right = 560.0
 offset_bottom = 82.0
 
-[node name="Mov3" parent="." unique_id=726530782 instance=ExtResource("3_qq31a")]
+[node name="Mov3" parent="." unique_id=1213855865 instance=ExtResource("3_qq31a")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 296.0
@@ -81,7 +81,7 @@ offset_top = 88.0
 offset_right = 560.0
 offset_bottom = 128.0
 
-[node name="Detalle" parent="." unique_id=800676528 instance=ExtResource("4_n4r10")]
+[node name="Detalle" parent="." unique_id=868124984 instance=ExtResource("4_n4r10")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -90,7 +90,7 @@ offset_right = 564.0
 offset_bottom = 312.0
 cortes = Vector4(0, 12, 0, 0)
 
-[node name="CabMov" parent="Detalle" unique_id=472394449 instance=ExtResource("4_n4r10")]
+[node name="CabMov" parent="Detalle" unique_id=101586205 instance=ExtResource("4_n4r10")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_right = 240.0
@@ -100,7 +100,7 @@ borde = Color(0.17254902, 0.22745098, 0.32156864, 1)
 cortes = Vector4(0, 10, 0, 0)
 sombra = Vector2(0, 0)
 
-[node name="NombreMov" type="Label" parent="Detalle" unique_id=1473124800]
+[node name="NombreMov" type="Label" parent="Detalle" unique_id=392072996]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_3shhm")
 layout_mode = 0
@@ -111,7 +111,7 @@ offset_bottom = 26.0
 theme_override_fonts/font = ExtResource("6_r1hk6")
 theme_override_font_sizes/font_size = 15
 
-[node name="Icono" type="TextureRect" parent="Detalle" unique_id=1961764934]
+[node name="Icono" type="TextureRect" parent="Detalle" unique_id=1739199721]
 unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 0
@@ -123,7 +123,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="TipoMov" parent="Detalle" unique_id=1928663610 instance=ExtResource("7_dr7bn")]
+[node name="TipoMov" parent="Detalle" unique_id=1383673714 instance=ExtResource("7_dr7bn")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 80.0
@@ -131,7 +131,7 @@ offset_top = 34.0
 offset_right = 112.0
 offset_bottom = 50.0
 
-[node name="Categoria" parent="Detalle" unique_id=1051816846 instance=ExtResource("7_dr7bn")]
+[node name="Categoria" parent="Detalle" unique_id=2135726617 instance=ExtResource("7_dr7bn")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 118.0
@@ -140,7 +140,7 @@ offset_right = 150.0
 offset_bottom = 50.0
 tipo = "categoria:special"
 
-[node name="TextoCategoria" type="Label" parent="Detalle" unique_id=303064614]
+[node name="TextoCategoria" type="Label" parent="Detalle" unique_id=1856405765]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_c65i1")
 layout_mode = 0
@@ -151,7 +151,7 @@ offset_bottom = 81.0
 theme_override_fonts/font = ExtResource("6_r1hk6")
 theme_override_font_sizes/font_size = 15
 
-[node name="CabPotencia" type="Label" parent="Detalle" unique_id=602194098]
+[node name="CabPotencia" type="Label" parent="Detalle" unique_id=724537237]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_3ydep")
 layout_mode = 0
@@ -163,7 +163,7 @@ theme_override_fonts/font = ExtResource("6_r1hk6")
 theme_override_font_sizes/font_size = 15
 text = "Potencia"
 
-[node name="Potencia" type="Label" parent="Detalle" unique_id=1046654974]
+[node name="Potencia" type="Label" parent="Detalle" unique_id=2019070684]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_up2d6")
 layout_mode = 0
@@ -176,7 +176,7 @@ theme_override_font_sizes/font_size = 15
 text = "-"
 horizontal_alignment = 2
 
-[node name="LineaPotencia" type="ColorRect" parent="Detalle" unique_id=171024498]
+[node name="LineaPotencia" type="ColorRect" parent="Detalle" unique_id=495117602]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 117.0
@@ -185,7 +185,7 @@ offset_bottom = 118.0
 mouse_filter = 2
 color = Color(0.7647059, 0.8, 0.8392157, 1)
 
-[node name="CabPrecision" type="Label" parent="Detalle" unique_id=881804934]
+[node name="CabPrecision" type="Label" parent="Detalle" unique_id=1580876198]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_3ydep")
 layout_mode = 0
@@ -197,7 +197,7 @@ theme_override_fonts/font = ExtResource("6_r1hk6")
 theme_override_font_sizes/font_size = 15
 text = "Precisión"
 
-[node name="Precision" type="Label" parent="Detalle" unique_id=1954136907]
+[node name="Precision" type="Label" parent="Detalle" unique_id=1850641559]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_up2d6")
 layout_mode = 0
@@ -210,7 +210,7 @@ theme_override_font_sizes/font_size = 15
 text = "-"
 horizontal_alignment = 2
 
-[node name="LineaPrecision" type="ColorRect" parent="Detalle" unique_id=1337795513]
+[node name="LineaPrecision" type="ColorRect" parent="Detalle" unique_id=970772172]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 141.0
@@ -219,7 +219,7 @@ offset_bottom = 142.0
 mouse_filter = 2
 color = Color(0.7647059, 0.8, 0.8392157, 1)
 
-[node name="CabPPMov" type="Label" parent="Detalle" unique_id=1129389655]
+[node name="CabPPMov" type="Label" parent="Detalle" unique_id=1331784448]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_3ydep")
 layout_mode = 0
@@ -231,7 +231,7 @@ theme_override_fonts/font = ExtResource("6_r1hk6")
 theme_override_font_sizes/font_size = 15
 text = "PP"
 
-[node name="PPMov" type="Label" parent="Detalle" unique_id=1125503249]
+[node name="PPMov" type="Label" parent="Detalle" unique_id=371605351]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_up2d6")
 layout_mode = 0
@@ -244,7 +244,7 @@ theme_override_font_sizes/font_size = 15
 text = "-"
 horizontal_alignment = 2
 
-[node name="LineaPPMov" type="ColorRect" parent="Detalle" unique_id=33456683]
+[node name="LineaPPMov" type="ColorRect" parent="Detalle" unique_id=625098623]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 165.0
@@ -253,7 +253,7 @@ offset_bottom = 166.0
 mouse_filter = 2
 color = Color(0.7647059, 0.8, 0.8392157, 1)
 
-[node name="Separador" type="ColorRect" parent="Detalle" unique_id=1701885223]
+[node name="Separador" type="ColorRect" parent="Detalle" unique_id=1536494025]
 layout_mode = 0
 offset_left = 248.0
 offset_top = 30.0
@@ -262,7 +262,7 @@ offset_bottom = 164.0
 mouse_filter = 2
 color = Color(0.7647059, 0.8, 0.8392157, 1)
 
-[node name="DescripcionMov" type="Label" parent="Detalle" unique_id=1528945836]
+[node name="DescripcionMov" type="Label" parent="Detalle" unique_id=1923407683]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_up2d6")
 layout_mode = 0

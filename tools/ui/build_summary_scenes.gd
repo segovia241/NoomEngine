@@ -11,7 +11,6 @@ const DIR := "res://scenes/ui/summary/"
 const SCRIPTS := "res://scripts/ui/summary/"
 const S := preload("res://scripts/ui/summary/summary_style.gd")
 ## El recuadro con el que se escala el sprite del Pokémon: el mismo en todas las páginas.
-const CAJA_SPRITE := Vector2(112, 112)
 ## El tamaño de cada página (el marco blanco menos su borde).
 const CONTENIDO := Vector2(572, 320)
 
@@ -153,9 +152,9 @@ func fila(padre: Node, nodo: String, nombre: String, pos: Vector2, tam: Vector2,
 
 
 func arte(padre: Node, pos: Vector2, tam: Vector2, props := {}) -> Control:
-	var p := {"caja_referencia": CAJA_SPRITE}
-	p.merge(props)
-	return c(padre, "art", "Arte", pos, tam, p)
+	# Misma escala para todas las especies (la del combate): el recuadro tiene que dar cabida a los
+	# grandes (Charizard ocupa 178 × 182 a ×2), unos 180 × 202 como mínimo.
+	return c(padre, "art", "Arte", pos, tam, props)
 
 
 func _perfil() -> void:
@@ -201,19 +200,21 @@ func _pagina_info() -> void:
 
 func _pagina_stats() -> void:
 	pagina("summary_page_stats.gd", "ESTADÍSTICAS", {"botones": [["SELECT", "Estad. / IVs / EVs"]]})
-	var ph := panel(raiz, "PanelHex", Vector2(8, 38), Vector2(224, 202), {"cortes": Vector4(10, 0, 10, 0)})
-	etiqueta(ph, "Vista", "ESTADÍSTICAS", Vector2(10, 4), Vector2(204, 16), S.AZUL_OSCURO)
-	c(ph, "hexagon", "Hexagono", Vector2(0, 14), Vector2(224, 188), {"radio": 56.0})
+	var ph := panel(raiz, "PanelHex", Vector2(8, 38), Vector2(210, 202), {"cortes": Vector4(10, 0, 10, 0)})
+	etiqueta(ph, "Vista", "ESTADÍSTICAS", Vector2(10, 4), Vector2(190, 16), S.AZUL_OSCURO)
+	c(ph, "hexagon", "Hexagono", Vector2(0, 14), Vector2(210, 188), {"radio": 48.0, "separacion_etiquetas": 30.0})
 	var nombres := {"hp": "PS", "atk": "Ataque", "def": "Defensa", "spa": "At. Esp.", "spd": "Def. Esp.", "spe": "Velocidad"}
 	var y := 38.0
 	for s in ["hp", "atk", "def", "spa", "spd", "spe"]:
-		fila(raiz, "Fila_" + s, nombres[s], Vector2(240, y), Vector2(150, 20), {"nombre_oscuro": true,
+		fila(raiz, "Fila_" + s, nombres[s], Vector2(226, y), Vector2(150, 20), {"nombre_oscuro": true,
 			"ancho_nombre": 84.0, "columna_valor": 88.0, "valor_a_la_derecha": true})
 		y += 22.0
-	arte(raiz, Vector2(398, 38), Vector2(166, 130))
-	fila(raiz, "Naturaleza", "Naturaleza", Vector2(240, 176), Vector2(324, 20), {"columna_valor": 110.0})
-	etiqueta(raiz, "EtiquetaCaracteristica", "Característica", Vector2(242, 200))
-	etiqueta(raiz, "TextoCaracteristica", "", Vector2(242, 218), Vector2(322, 16))
+	# El sprite a la escala del combate necesita alto: va a la derecha de las filas, de arriba abajo.
+	arte(raiz, Vector2(384, 38), Vector2(180, 202))
+	# Debajo de las filas, la naturaleza y la característica.
+	fila(raiz, "Naturaleza", "Naturaleza", Vector2(226, 176), Vector2(150, 20), {"columna_valor": 70.0})
+	etiqueta(raiz, "EtiquetaCaracteristica", "Característica", Vector2(228, 198))
+	etiqueta(raiz, "TextoCaracteristica", "", Vector2(228, 214), Vector2(150, 26), S.TEXTO, S.TEXTO_SOMBRA, true)
 	var pe := panel(raiz, "PanelExp", Vector2(8, 246), Vector2(556, 66), {"cortes": Vector4(0, 0, 10, 0)})
 	fila(pe, "Exp", "Puntos Exp.", Vector2(8, 4), Vector2(264, 20), {"columna_valor": 120.0, "valor_a_la_derecha": true})
 	fila(pe, "Siguiente", "Siguiente Nv.", Vector2(284, 4), Vector2(264, 20), {"columna_valor": 120.0, "valor_a_la_derecha": true})
@@ -263,7 +264,7 @@ func _pagina_moves() -> void:
 
 func _pagina_origin() -> void:
 	pagina("summary_page_origin.gd", "ORIGEN", {"texto_entrar": "Elegir"})
-	arte(raiz, Vector2(8, 38), Vector2(178, 170))
+	arte(raiz, Vector2(8, 38), Vector2(180, 202))
 	var en := panel(raiz, "Entrenador", Vector2(194, 38), Vector2(370, 90), {"titulo": "Entrenador original", "ancho_cabecera": 200.0})
 	fila(en, "EntNombre", "Nombre", Vector2(6, 22), Vector2(280, 20), {"columna_valor": 90.0})
 	fila(en, "EntID", "ID", Vector2(6, 44), Vector2(280, 20), {"columna_valor": 90.0})
@@ -276,9 +277,9 @@ func _pagina_origin() -> void:
 		fila(enc, f[0], f[1], Vector2(6, y), Vector2(358, 20), {"columna_valor": 90.0})
 		y += 24.0
 	imagen(enc.get_node("BallEncuentro"), "IconoBall", Vector2(322, -8), Vector2(32, 32))
-	var hu := panel(raiz, "Huevo", Vector2(8, 216), Vector2(178, 70), {"titulo": "Huevo", "ancho_cabecera": 80.0})
-	fila(hu, "HuevoLugar", "Lugar", Vector2(4, 24), Vector2(170, 18), {"columna_valor": 56.0})
-	fila(hu, "HuevoFecha", "Fecha", Vector2(4, 46), Vector2(170, 18), {"columna_valor": 56.0})
+	var hu := panel(raiz, "Huevo", Vector2(8, 246), Vector2(180, 66), {"titulo": "Huevo", "ancho_cabecera": 80.0})
+	fila(hu, "HuevoLugar", "Lugar", Vector2(4, 22), Vector2(172, 18), {"columna_valor": 56.0})
+	fila(hu, "HuevoFecha", "Fecha", Vector2(4, 42), Vector2(172, 18), {"columna_valor": 56.0})
 	_guardar(raiz, DIR + "summary_page_origin.tscn")
 
 

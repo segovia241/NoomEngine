@@ -772,3 +772,23 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 178 · 2026-11-22 18:29 · resuelto
 
 > has commit y push
+
+## 179 · 2026-11-22 18:31 · resuelto
+
+> lo ultimo que pedí fue que usaramos las animaciones originales de pokebw2, confirmame si se realizó, porque aun me aparecen las viejas segun veo
+
+## 180 · 2026-11-22 18:31 · resuelto
+
+> borra todos los animated sprites que habia y usa la tool para traerte la de charizard, lucario, eevee, pikachu, solo deberiamos tener esas por ahora
+
+## 181 · 2026-11-22 18:39 · resuelto
+
+> okey, necesito que investigues en pokebw2, como es que se resuelve esto, el spritesheet de eevee es mucho más grande que el de charizard lo cual no cuadra, revisa si para visualizarlos los modifica de alguna manera, tambien si tienen alguna propiedad de elevación a aplicar porque algunos están más elevedos de lo que deberian estarlo, también si tienen una propiedad para los sprites que están volando etc
+
+## 182 · 2026-11-22 18:49 · resuelto
+
+> acabo de comprobar, en los combates doble se pude observar la diferencia de tamaño y es correcta, es perfecta, pero en el summary screen no es así, en el summary screen está que se coloca de manera que charizard se ve muy pequeño y eevee muy grande
+
+## 183 · 2026-11-22 19:01 · pendiente
+
+> perfecto has commit push y seguimos : el caracter lo colocaremos en la ultima pestaña, las marcas las colcoaresmo en vertical arriba a la izquierda del espacio del sprite de la especie, el objeto lo colocaremos con un icono y nombre compartiendo espacio en el spripe de la especie, debermos colocar el sprite icon del objeto, vamos a quitar ese fondo rayado de donde se ve actualmente los sprites, colocaremos sombra del sprite animado igual como estan en los combates, al hacer click en el sprite animado del pokemon deberá realizar play a su cry, en la pestaña de stats vamos a quitar el label que muestra los stats ya que actualmente tenemos los graficos y es redundante, quitamos tambien la descripcion de naturaleza y su detalle porque ya se muestra en la primera pagina, en la pestaña de ataque actualmente dice si es fisico, especial o estado, se quita porque eso ya nos lo indica su icono, actualmente no se puede cambiar de posicion los ataques corrigelo, vamos a modificar la ultima pestaña dejala igual con lo que muestra pokebw2 originalmente, quitas el icono de la ball tambien y por el momento quitaremos el vertical que muestra a todo el equipo y ampliaremos lo otro, vas a redistribuir para que todo quede bien, dividete en agentes para que acabes antes de ser necesario

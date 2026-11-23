@@ -8,12 +8,16 @@ extends Control
 
 signal grito_sonado(especie: String)
 
+## Escala extra sobre la del combate (las hojas de B2W2 ya van a ×2, SpeciesSprites.animated_scale).
+## La misma para todas las especies, como en B2W2 (p_sta_sub.c: MCSSSys_AddPartyPkm a tamaño fijo):
+## Charizard se ve más grande que Eevee igual que en combate; lo que no cabe en el recuadro se recorta.
 @export var escala := 1.0:
 	set(v): escala = v; _aplicar_escala()
 @export var escala_ampliada := 1.5
-## El recuadro con el que se decide la escala del sprite (el mismo en todas las páginas, para que el
-## Pokémon se vea igual de grande en todas): si no cabe en él, a la mitad.
-@export var caja_referencia := Vector2(120, 120)
+## Dónde va el Pokémon en el recuadro: x (fracción del ancho) es el centro de lo que ocupa; y (píxeles
+## desde abajo) es su suelo, el origen de MCSS: los voladores quedan por encima, como en combate.
+@export var suelo := Vector2(0.5, 14.0):
+	set(v): suelo = v; _centrar()
 @export var con_fondo := true:
 	set(v): con_fondo = v; queue_redraw()
 @export var color_fondo := Color("dfe8f2")
@@ -88,26 +92,27 @@ func grito() -> void:
 	grito_sonado.emit(especie)
 
 
-## Pone la hoja con la escala pedida y, si no cabe en `caja_referencia` (sin ampliar), a la mitad (y
-## otra vez si hace falta); luego la centra en el recuadro.
+## Pone la hoja con la escala pedida (la misma para todas las especies) y la coloca.
 func _ajustar() -> void:
 	if sprite == null or sprite.sheet == null:
 		return
-	var vis := sprite.set_sheet(sprite.sheet)
-	var caja := caja_referencia * (escala_ampliada if ampliado else 1.0)
-	while (vis.x > caja.x or vis.y > caja.y) and sprite.display_scale > 0.25:
-		sprite.display_scale *= 0.5
-		vis = sprite.set_sheet(sprite.sheet)
+	sprite.set_sheet(sprite.sheet)
 	_centrar()
 
 
+## Coloca el Pokémon según `suelo` (su suelo: SpeciesSprites.ground_point, el origen de MCSS).
 func _centrar() -> void:
-	if sprite == null or sprite.texture == null:
+	if sprite == null or sprite.texture == null or sprite.info.is_empty():
 		return
 	# Sin el pivote de abajo en el centro de AnimatedSpeciesRect: la escala cuenta desde la esquina.
 	sprite.pivot_offset = Vector2.ZERO
-	var vis := sprite.size * sprite.scale
-	sprite.position = ((size - vis) / 2.0).round()
+	var info := sprite.info
+	var used: Rect2i = info["used"] if info["animated"] else Rect2i(Vector2i.ZERO, info["size"])
+	# En vertical, el suelo de B2W2 (los voladores flotan); en horizontal, centrado por lo que ocupa
+	# en toda su animación (el origen de MCSS no está en el centro y se saldría del recuadro).
+	var g := Vector2(used.size.x / 2.0, SpeciesSprites.ground_point(info).y - used.position.y)
+	var destino := Vector2(size.x * suelo.x, size.y - suelo.y)
+	sprite.position = (destino - g * sprite.scale).round()
 
 
 func _draw() -> void:

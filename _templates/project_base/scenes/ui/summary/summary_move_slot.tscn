@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/summary/summary_move_slot.gd" id="1_vm88j"]
 
-[node name="SummaryMoveSlot" type="Control" unique_id=1415864080]
+[node name="SummaryMoveSlot" type="Control" unique_id=1999451971]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 170.0

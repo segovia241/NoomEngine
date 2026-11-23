@@ -32,8 +32,12 @@ Las ayudas de abajo cambian con el estado (L / R, A si se puede entrar, los de l
 | 4 Origen | entrenador original (nombre, ID, idioma, sprite), encuentro (lugar, fecha, nivel, Ball, juego, región) y Huevo | — | arriba / abajo eligen apartado, A acción propia |
 
 En todas, la cabecera (Ball, nombre, sexo, nivel, número) lleva la **estrella roja de B2W2** si el
-Pokémon es variocolor (`graphics/ui/resumen/variocolor.png`), y el sprite se ve **del mismo tamaño en
-todas las páginas** (`SummaryArt.caja_referencia`, 112 × 112). Teclas nuevas de `RpgInput`: **L / R**
+Pokémon es variocolor (`graphics/ui/resumen/variocolor.png`), y el sprite se ve **a la escala del
+combate en todas las páginas y para todas las especies** (×2, como B2W2: `p_sta_sub.c` los pone todos a
+tamaño fijo), así que Charizard se ve más grande que Eevee. Se apoya en su suelo, el origen de MCSS
+(`SpeciesSprites.ground_point`: los voladores flotan), centrado en horizontal por lo que ocupa
+(`SummaryArt.suelo`); lo que no quepa en el recuadro se recorta. Los recuadros miden al menos 180 × 202
+para que quepan los grandes. Teclas nuevas de `RpgInput`: **L / R**
 (Q / E, gatillos) y **X / Y** (F / G, botones X / Y del mando).
 
 ## Escenas (todo personalizable)

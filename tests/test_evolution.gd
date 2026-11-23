@@ -21,7 +21,7 @@ func _ready() -> void:
 	check(manager.create_project(base, "Evolucion") == OK, "proyecto creado")
 	var proj := manager.project_path
 	for f in ["data/evolutions/eevee.tres", "scenes/evolution/evolution_scene.tscn",
-			"addons/nova_rpg/evolution/evolutions.gd", "graphics/ui/evolution/sparkle.png", "graphics/pokemon/animated/flareon/front.png", "graphics/pokemon/animated/flareon/front.json"]:
+			"addons/nova_rpg/evolution/evolutions.gd", "graphics/ui/evolution/sparkle.png", "graphics/pokemon/animated/eevee/front.png", "graphics/pokemon/animated/eevee/front.json"]:
 		check(FileAccess.file_exists(proj.path_join(f)), "en el proyecto: " + f)
 	var fl := FileAccess.open(proj.path_join("probe.gd"), FileAccess.WRITE)
 	fl.store_string(FileAccess.get_file_as_string("res://tests/data/evolution_probe.gd.txt"))

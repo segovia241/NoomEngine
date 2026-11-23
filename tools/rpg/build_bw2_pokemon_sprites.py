@@ -27,20 +27,9 @@ from extract_bw2 import default_pokebw2  # noqa: E402
 
 DEFAULT_DEST = os.path.join(ROOT, "_templates", "project_base")
 
-# Las que usa la plantilla: encuentros (route_1, pueblo_prueba) y sus Pokémon del mapa, entrenadores de
-# prueba, presentación (eevee), vista previa de escenarios, mapa de prueba (lucario), las de
-# muestra de las pruebas y los iniciales de Teselia.
-SPECIES = [
-    # encuentros y seguidores
-    "audino", "azumarill", "azurill", "basculin", "basculinbluestriped", "dunsparce", "goldeen", "marill",
-    "patrat", "pidove", "politoed", "poliwag", "poliwhirl", "purrloin", "seaking", "sewaddle", "sunkern",
-    "venipede",
-    # presentación, vista previa de escenarios y muestras
-    "eevee", "vaporeon", "jolteon", "flareon", "espeon", "umbreon", "leafeon", "glaceon",
-    "pikachu", "lucario", "charizard", "charmander", "garchomp", "gengar", "gyarados", "bulbasaur", "squirtle",
-    # iniciales de Teselia
-    "snivy", "tepig", "oshawott",
-]
+# Las de la plantilla (de momento solo estas cuatro; las demás especies salen como silueta hasta que
+# se añadan aquí o se traigan con extract_bw2.py pokemon --destino).
+SPECIES = ["charizard", "lucario", "eevee", "pikachu"]
 
 # Carpetas de sprites de especie que se rehacen (overworld/ se queda).
 GENERATED = ["animated", "icons", "front", "back"]

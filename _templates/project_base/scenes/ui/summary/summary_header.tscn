@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/summary/summary_header.gd" id="1_m6hmr"]
 
-[node name="SummaryHeader" type="Control" unique_id=1667191172]
+[node name="SummaryHeader" type="Control" unique_id=1011771837]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 440.0

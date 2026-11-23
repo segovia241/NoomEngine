@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_page_dots.tscn" id="10_uiwqa"]
 [ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_button_hints.tscn" id="11_csj2w"]
 
-[node name="SummaryScreen" type="Control" unique_id=1442383518]
+[node name="SummaryScreen" type="Control" unique_id=1596294869]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 640.0
@@ -21,33 +21,33 @@ script = ExtResource("1_6f1jd")
 paginas = Array[PackedScene]([ExtResource("2_cfpkk"), ExtResource("3_chct5"), ExtResource("4_2rx4u"), ExtResource("5_xny3c")])
 perfil = ExtResource("6_ihr72")
 
-[node name="Fondo" type="Parallax2D" parent="." unique_id=383674677]
+[node name="Fondo" type="Parallax2D" parent="." unique_id=893463392]
 unique_name_in_owner = true
 repeat_size = Vector2(256, 256)
 autoscroll = Vector2(-12, 12)
 repeat_times = 4
 ignore_camera_scroll = true
 
-[node name="Cuadricula" type="Sprite2D" parent="Fondo" unique_id=1635080398]
+[node name="Cuadricula" type="Sprite2D" parent="Fondo" unique_id=449953815]
 texture_filter = 1
 texture = ExtResource("7_6fhj0")
 centered = false
 
-[node name="Escenario" type="Control" parent="." unique_id=817195340]
+[node name="Escenario" type="Control" parent="." unique_id=275964152]
 unique_name_in_owner = true
 anchors_preset = 0
 offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
 
-[node name="Lateral" type="Control" parent="Escenario" unique_id=1922206381]
+[node name="Lateral" type="Control" parent="Escenario" unique_id=500063534]
 unique_name_in_owner = true
 anchors_preset = 0
 offset_right = 60.0
 offset_bottom = 330.0
 mouse_filter = 2
 
-[node name="Equipo" parent="Escenario/Lateral" unique_id=95991164 instance=ExtResource("8_j8jay")]
+[node name="Equipo" parent="Escenario/Lateral" unique_id=2651227 instance=ExtResource("8_j8jay")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 2.0
@@ -55,7 +55,7 @@ offset_top = 6.0
 offset_right = 58.0
 offset_bottom = 326.0
 
-[node name="Marco" parent="Escenario" unique_id=800676528 instance=ExtResource("9_wrllq")]
+[node name="Marco" parent="Escenario" unique_id=868124984 instance=ExtResource("9_wrllq")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 60.0
@@ -66,7 +66,7 @@ cortes = Vector4(16, 0, 0, 16)
 sombra = Vector2(3, 3)
 color_sombra = Color(0, 0, 0, 0.4)
 
-[node name="Contenido" type="Control" parent="Escenario" unique_id=876530537]
+[node name="Contenido" type="Control" parent="Escenario" unique_id=2067994592]
 unique_name_in_owner = true
 anchors_preset = 0
 offset_left = 62.0
@@ -75,7 +75,7 @@ offset_right = 634.0
 offset_bottom = 326.0
 mouse_filter = 2
 
-[node name="Paginador" parent="Escenario" unique_id=1751471686 instance=ExtResource("10_uiwqa")]
+[node name="Paginador" parent="Escenario" unique_id=136974540 instance=ExtResource("10_uiwqa")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 296.0
@@ -84,14 +84,14 @@ offset_right = 400.0
 offset_bottom = 14.0
 paginas = 4
 
-[node name="Abajo" type="ColorRect" parent="Escenario" unique_id=149210160]
+[node name="Abajo" type="ColorRect" parent="Escenario" unique_id=1411838292]
 layout_mode = 0
 offset_top = 330.0
 offset_right = 640.0
 offset_bottom = 360.0
 color = Color(0.078431375, 0.101960786, 0.14901961, 1)
 
-[node name="Botones" parent="Escenario" unique_id=678453637 instance=ExtResource("11_csj2w")]
+[node name="Botones" parent="Escenario" unique_id=493258961 instance=ExtResource("11_csj2w")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
