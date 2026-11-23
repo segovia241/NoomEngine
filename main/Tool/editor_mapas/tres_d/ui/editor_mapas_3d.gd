@@ -34,6 +34,8 @@ var boton_goma: Button
 var barra_pincel: BarraPincel3D
 ## Pinceles de terreno (segunda fila de la barra).
 var herr_terreno: HerrTerreno3D
+## Personajes (NPC) y warps: herramienta Personajes (5) y su panel a la derecha.
+var herr_eventos: HerrEventos3D
 var rejilla: OptionButton
 var check_colisiones: CheckBox
 var check_3d: CheckBox
@@ -144,6 +146,9 @@ func _ready() -> void:
 	derecha.add_child(HSeparator.new())
 	inspector = _crear_inspector()
 	derecha.add_child(inspector)
+	herr_eventos = HerrEventos3D.new()
+	derecha.add_child(herr_eventos)
+	herr_eventos.conectar(self)
 	estado = Label.new()
 	estado.text = ""
 	estado.clip_text = true
@@ -196,6 +201,9 @@ func abrir(zona: String) -> Error:
 	historial.cambiado.connect(_al_cambiar)
 	vista.cargar(doc)
 	herr_terreno.refrescar()
+	herr_eventos.elegido = ""
+	herr_eventos.refrescar()
+	herr_eventos.llenar()
 	for i in zonas.item_count:
 		if zonas.get_item_text(i) == zona:
 			zonas.select(i)
@@ -240,9 +248,21 @@ func rehacer() -> void:
 func herramienta(h: int) -> void:
 	vista.poner_herramienta(h)
 	var botones := {VistaMapa3D.Herramienta.COLOCAR: boton_colocar, VistaMapa3D.Herramienta.PINCEL: boton_pincel,
-			VistaMapa3D.Herramienta.GOMA: boton_goma}
+			VistaMapa3D.Herramienta.GOMA: boton_goma, VistaMapa3D.Herramienta.EVENTOS: herr_eventos.boton}
 	(botones.get(h, boton_seleccionar) as Button).button_pressed = true
 	_actualizar_barra_pincel()
+	_panel_derecho()
+
+
+## A la derecha, la paleta y el inspector del prop, o el panel de personajes con su herramienta.
+func _panel_derecho() -> void:
+	var ev := vista.herramienta == VistaMapa3D.Herramienta.EVENTOS
+	herr_eventos.visible = ev
+	paleta.visible = not ev
+	inspector.visible = not ev
+	if ev:
+		vista.elegir(PackedStringArray())
+		herr_eventos.llenar()
 
 
 func _actualizar_barra_pincel() -> void:
@@ -372,6 +392,8 @@ func atajo(k: InputEventKey) -> bool:
 	var paso := vista.rejilla if vista.rejilla > 0.0 else 1.0
 	match k.keycode:
 		KEY_DELETE, KEY_BACKSPACE:
+			if herr_eventos.activo():
+				return herr_eventos.borrar()
 			return borrar()
 		KEY_D:
 			if ctrl:
@@ -410,9 +432,13 @@ func atajo(k: InputEventKey) -> bool:
 		KEY_4:
 			herramienta(VistaMapa3D.Herramienta.GOMA)
 			return true
+		KEY_5:
+			herramienta(VistaMapa3D.Herramienta.EVENTOS)
+			return true
 		KEY_ESCAPE:
 			herramienta(VistaMapa3D.Herramienta.SELECCIONAR)
 			vista.elegir(PackedStringArray())
+			herr_eventos.elegir("")
 			return true
 	return false
 
@@ -422,6 +448,8 @@ func atajo(k: InputEventKey) -> bool:
 func _al_cambiar() -> void:
 	vista.refrescar_props()
 	herr_terreno.refrescar()
+	herr_eventos.refrescar()
+	herr_eventos.llenar()
 	_llenar_inspector()
 	_actualizar()
 

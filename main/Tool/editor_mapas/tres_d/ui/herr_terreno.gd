@@ -133,6 +133,7 @@ func elegir(p: int) -> void:
 	pincel = p
 	(botones[p] as Button).button_pressed = true
 	editor.vista.poner_herramienta(VistaMapa3D.Herramienta.TERRENO)
+	editor._panel_derecho()
 	# Las colisiones se pintan viéndolas.
 	if p in [Pincel.BLOQUEAR, Pincel.LIBERAR, Pincel.RECORTAR, Pincel.RESTAURAR]:
 		editor.ver_colisiones(true)

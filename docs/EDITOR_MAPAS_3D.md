@@ -25,12 +25,32 @@ guardar. Quitar la casilla vuelve al editor 2D.
 | Montañas, desniveles, suelo | La fila **Terreno** (ver abajo) |
 | Poner o quitar colisiones | **Bloquear** / **Liberar** en la fila Terreno (detrás de «Colisión:»): sin tocar el suelo |
 | Borrar árboles y adornos que vienen en el mapa de B2W2 | **Recortar** (con «y su colisión» deja pisar donde estaban); **Restaurar** lo devuelve |
+| Personajes (NPC, los OW) y warps | **Personajes** (5): se ven siempre; clic elige, arrastrar cambia de casilla, panel a la derecha (ver abajo) |
 | Guardar | Ctrl+S (**Guardar*** si hay cambios) |
 | Probar | **Probar aquí** (Ctrl+F5): guarda y lo juega en la pestaña Jugar desde la casilla del cursor; Mayús+Ctrl+F5 en ventana aparte |
 
 El inspector (abajo a la derecha) enseña el prop elegido: nombre, modelo, **Sobre el suelo**
 («apoyado», «flotando +N», «enterrado −N»), posición X, altura Y, Z y giro, que se pueden escribir,
 y botones para girar, poner en el suelo, duplicar y borrar. Sin nada elegido se vacía.
+
+## Personajes y warps
+Los personajes del mapa (los OW: nodos de `Personajes` en la escena, script `Personaje3DBW2`) se ven en
+la vista con su gráfico, de pie en su casilla y mirando a su dirección (el cuadro quieto de la hoja); los
+warps del JSON, como cajas cian con su destino («→ aspertia_gate»).
+
+Con la herramienta **Personajes** (5) la derecha pasa a ser el panel de personajes:
+- **Clic** en un personaje lo elige; **arrastrarlo** lo lleva a otra casilla (un paso de deshacer; no
+  se ponen dos en la misma casilla).
+- **Clic en una casilla vacía** la apunta: **Añadir personaje en (x, z)** pone uno ahí (con el gráfico
+  `youngster` si lo hay).
+- El panel: **Nombre** (renombra el nodo), **Gráfico** (los `RpgObjectGraphics` de `data/characters/`),
+  **Casilla X / Z**, **Mirando**, **Hace** (quieto, mirar alrededor, deambular), **Radio** (al deambular),
+  **Estilo** de la caja de mensajes y **lo que dice** (una línea en blanco separa páginas), y **Borrar**.
+- **Supr** borra el elegido. Todo se deshace.
+
+Como Godot, no escribe en la escena las propiedades que quedan con su valor por defecto. Los warps de
+momento solo se ven (vienen de B2W2, `tools/rpg/build_bw2_mapa3d.py`). Núcleo: `nucleo/personajes_3d.gd`
+(`Personajes3D`, con los comandos `Crear`, `Cambiar` y `Borrar`); vista y panel: `ui/herr_eventos_3d.gd`.
 
 ## Contacto con el suelo
 - Se compara el **punto de apoyo** del prop con la altura del terreno bajo su origen; apoyado si
@@ -214,7 +234,7 @@ Todo en `main/Tool/editor_mapas/tres_d/`:
 - `tools/rpg/build_bw2_mapa3d.py` no vuelve a escribir una escena que ya existe (lo editado no se
   pierde) salvo con `--sobrescribir`, y en el JSON conserva los `repeticion` del editor.
 
-Pruebas: `tests/test_editor_mapas_3d.gd` y, del terreno, `tests/test_terreno_editable_3d.gd` (pinceles,
+Pruebas: `tests/test_editor_mapas_3d.gd`, de los personajes `tests/test_personajes_3d.gd` y, del terreno, `tests/test_terreno_editable_3d.gd` (pinceles,
 deshacer de un trazo byte a byte, guardar, y en un proyecto nuevo que el juego da lo mismo que el editor).
 
 ## Lo que falta (siguientes pasos)

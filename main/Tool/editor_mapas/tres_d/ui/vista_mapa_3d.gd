@@ -10,7 +10,7 @@ extends SubViewportContainer
 ## con «colocar», clic pone `modelo_colocar` en el cursor. La vista no cambia el mapa: pide los
 ## cambios con señales y el panel los convierte en comandos (con deshacer).
 
-enum Herramienta { SELECCIONAR, COLOCAR, PINCEL, GOMA, TERRENO }
+enum Herramienta { SELECCIONAR, COLOCAR, PINCEL, GOMA, TERRENO, EVENTOS }
 
 signal seleccion_cambiada(nombres: PackedStringArray)
 signal cursor_cambiado(casilla: Vector2i, punto: Vector3, bloquea: bool)
@@ -18,6 +18,8 @@ signal pedir_colocar(modelo: String, t: Transform3D)
 signal pedir_mover(cambios: Dictionary)
 ## Pincel de terreno (HerrTerreno3D): fase 0 = empieza el trazo, 1 = sigue por otra casilla, 2 = suelta.
 signal trazo_terreno(fase: int, casilla: Vector2i)
+## Personajes (HerrEventos3D): fase 0 = clic en una casilla, 1 = arrastra a otra, 2 = suelta.
+signal trazo_eventos(fase: int, casilla: Vector2i)
 
 const PITCH_BW2 := 53.2178
 const DIST_BW2 := 237.0
@@ -61,6 +63,7 @@ var _arrastre_inicio := Vector3.ZERO
 var _arrastre_orig: Dictionary = {}
 var _arrastre_movido := false
 var _trazo := false
+var _trazo_eventos := false
 
 
 func _ready() -> void:
@@ -290,6 +293,8 @@ func _gui_input(event: InputEvent) -> void:
 		_mover_cursor(m.position)
 		if _trazo and hay_cursor:
 			trazo_terreno.emit(1, cursor)
+		if _trazo_eventos and hay_cursor:
+			trazo_eventos.emit(1, cursor)
 		if _arrastre:
 			_arrastrar()
 
@@ -370,6 +375,11 @@ func _clic(pos: Vector2, sumar: bool) -> void:
 			_trazo = true
 			trazo_terreno.emit(0, cursor)
 		return
+	if herramienta == Herramienta.EVENTOS:
+		if hay_cursor:
+			_trazo_eventos = true
+			trazo_eventos.emit(0, cursor)
+		return
 	var p := prop_en(pos)
 	if p.is_empty():
 		if not sumar:
@@ -419,6 +429,10 @@ func _soltar() -> void:
 	if _trazo:
 		_trazo = false
 		trazo_terreno.emit(2, cursor)
+		return
+	if _trazo_eventos:
+		_trazo_eventos = false
+		trazo_eventos.emit(2, cursor)
 		return
 	if not _arrastre:
 		return

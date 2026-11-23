@@ -195,7 +195,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Fase 6: editor de tilesets — 0 %
   - Fase 7: mapa de región — 0 %
   - Fase 8: extras — 0 %
-- **Editor de mapas 3D** (pestaña Mapas > Vista 3D; `docs/EDITOR_MAPAS_3D.md`) — 76 %
+- **Editor de mapas 3D** (pestaña Mapas > Vista 3D; `docs/EDITOR_MAPAS_3D.md`) — 80 %
   - Vista con el material de la DS y cámara (orbital y la de B2W2) — 100 %
   - Elegir, mover con rejilla, girar, subir, duplicar y borrar props — 100 %
   - Deshacer y rehacer (byte a byte) y guardar — 100 %
@@ -218,7 +218,10 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
     - Transiciones entre materiales, orillas y saltos de salientes — 0 %
   - Colisiones pintadas (Bloquear, Liberar) sin tocar el suelo — 100 %
   - Quitar lo horneado en los trozos de B2W2 (Recortar / Restaurar, con su colisión) — 100 %
-  - Eventos sobre el mapa 3D (NPC, warps, carteles) — 0 %
+  - Eventos sobre el mapa 3D (NPC, warps, carteles) — 67 %
+    - Ver, poner, mover, editar y borrar personajes (NPC) con su gráfico — 100 %
+    - Ver los warps con su destino — 100 %
+    - Editar warps y carteles — 0 %
   - Miniaturas en la paleta — 0 %
   - Crear mapas 3D nuevos y cambiar trozos desde el editor — 0 %
 - **Editores de entrenadores, encuentros y tiendas** — 30 % (se editan en el inspector de Godot; sin pestaña propia)

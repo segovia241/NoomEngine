@@ -1,0 +1,42 @@
+extends Node
+## Sonda de test_personajes_3d (dentro del proyecto): Ciudad Hiún con el personaje que puso el editor.
+## Comprueba que el juego lo coloca en su casilla, mirando a donde dijo el editor, con su gráfico y su
+## mensaje, que ocupa la casilla y que el borrado ya no está.
+
+var failures := 0
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func _ready() -> void:
+	var esperado: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://personajes_esperado.json"))
+	var mapa := (load("res://scenes/maps3d/aspertia_city.tscn") as PackedScene).instantiate() as Mapa3DBW2
+	add_child(mapa)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var campo := mapa.campo
+	check(campo != null, "el mapa tiene el campo")
+	var nombre: String = esperado["nombre"]
+	var p: Personaje3DBW2 = null
+	for q in campo.personajes:
+		if q.name == nombre:
+			p = q
+	check(p != null, "el personaje nuevo está en el juego (%s)" % nombre)
+	if p != null:
+		var c := Vector2i(esperado["casilla"][0], esperado["casilla"][1])
+		check(p.casilla == c, "en su casilla (%s)" % str(p.casilla))
+		check(p.mirando == int(esperado["mirando"]), "mirando a donde dijo el editor")
+		check(p.mensaje == esperado["mensaje"], "con su mensaje")
+		check(p.graficos != null and p.graficos.resource_path == esperado["graficos"], "con su gráfico")
+		check(campo.ocupada(c), "ocupa su casilla")
+	var borrado: String = esperado["borrado"]
+	var sigue := false
+	for q in campo.personajes:
+		sigue = sigue or q.name == borrado
+	check(not sigue, "el borrado ya no está (%s)" % borrado)
+	print("PROBE OK" if failures == 0 else "PROBE FALLA (%d)" % failures)
+	get_tree().quit(1 if failures > 0 else 0)
