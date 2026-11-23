@@ -325,6 +325,21 @@ static func register_all() -> void:
 					NovaScript.set_flag(o.event_flag, true)
 				ctx.map.remove_object(o)
 			_show(ctx, "¡%s encontró %s!" % [who, what], false)
+			# Como B2W2 (global_7000: PlayerSetSpecialSequence 16 + movimiento 154 mientras sale el
+			# mensaje): el jugador alza el objeto (pose «objeto», con gráficos de B2W2) y, encima, se ve
+			# su icono. Al cerrarse el mensaje, vuelve a su cuadro.
+			var pl: ObjectEvent = ctx.map.player if ctx.map != null else null
+			if pl != null and not ctx.immediate:
+				var icono := pl.mostrar_icono_encima(it.get_icon() if it != null else null)
+				pl.reproducir_pose("objeto")
+				var espera := _wait_closed(ctx)
+				return func() -> bool:
+					if not espera.call():
+						return false
+					pl.terminar_pose()
+					if is_instance_valid(icono):
+						icono.queue_free()
+					return true
 		else:
 			_show(ctx, "%s encontró %s, pero no le queda sitio en la mochila..." % [who, what], false)
 		return _wait_closed(ctx)

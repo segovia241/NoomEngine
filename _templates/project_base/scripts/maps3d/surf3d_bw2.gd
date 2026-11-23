@@ -83,6 +83,16 @@ static func permite_paso(m: Mapa3DBW2, surfeando: bool, hacia: Vector2i) -> bool
 	return es_agua(m, hacia) == surfeando
 
 
+## El Pokémon del equipo que sabe `movimiento` (el primero) o null: el que sale en el corte de la MO.
+static func pokemon_con_mo(movimiento := "surf") -> PartyPokemon:
+	var pd := PlayerData.current
+	if pd != null:
+		for p: PartyPokemon in pd.party:
+			if p != null and p.knows_move(movimiento):
+				return p
+	return null
+
+
 ## ¿El equipo tiene un Pokémon con Surf (o está el flag de depuración «surf_sin_pokemon»)? Devuelve
 ## su mote ("" si no hay ninguno; el del flag, «tu Pokémon»).
 static func pokemon_con_surf() -> String:

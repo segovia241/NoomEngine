@@ -345,6 +345,25 @@ Ejemplo, de Ciudad Hiún a la Ruta 19 por su acceso (`tests/test_warps3d_bw2.gd`
 miren a la cámara. Se ven igual que en la DS, pero hacia los lados de la pantalla la perspectiva
 los enseña de canto, y a 16:9 se ve más de los lados que en la 4:3 de la DS.
 
+## Usar una MO y encontrar un objeto (poses del jugador)
+Como B2W2 (global_10000: «¡X usó Surf!», `PlayerSetSpecialSequence 128` + movimiento 162,
+`PlayHMCutInEffect`, `PlayerSetSpecialSequence 8`): `Campo3DBW2.usar_mo(movimiento)` hace la **pose
+«mo»** del jugador (saca y alza la Poké Ball: `Jugador3DBW2.reproducir_pose`), el **corte con el
+Pokémon** que sabe la MO (`CorteMOBW2`) y vuelve a su hoja (`terminar_pose`); el Surf lo usa antes de
+saltar al agua.
+- Las poses son tiras de fotogramas **en el orden en que se ven**, en
+  `graphics/characters/bw2/<nate|rosa>/pose_mo.png` (4 × 32×32, OBJ_CODE_237 / 246) y `pose_objeto.png`
+  (2 × 32×32, OBJ_CODE_234 / 243), con su ritmo en `data/characters/bw2/poses.json` ([fotograma, ticks a
+  30 fps], de los juegos de animaciones 11 y 7 de B2W2). Para cambiar una pose basta otra hoja con el
+  mismo orden de fotogramas. Las genera `tools/rpg/build_bw2_overworld.py`.
+- **El corte** es una aproximación: en B2W2 es una escena 3D propia (`fld3d_ci.c`, el sprite del Pokémon
+  como textura, partículas y fundidos); aquí, una banda con el Pokémon animado que entra, se queda
+  mientras suena su grito y sale (`scripts/maps3d/corte_mo_bw2.gd`, tiempos y colores exportados).
+- **Encontrar un objeto** (`finditem` de los scripts `.pks`, mapas 2D): mientras sale «¡X encontró
+  Y!» el jugador alza el objeto (pose «objeto», solo con gráficos de B2W2: `ObjectEvent.reproducir_pose`;
+  B2W2 la pide con `PlayerSetSpecialSequence 16` + movimiento 154 en global_7000) y **encima se ve el
+  icono del objeto** (esto B2W2 no lo hace; `ObjectEvent.mostrar_icono_encima`).
+
 ## Profundidad de los sprites (qué tapa a quién)
 Los sprites (jugador, NPC, seguidores, la montura del Surf, la hierba al pisar) son billboards que
 miran a la cámara: se inclinan hacia atrás y se meterían en lo que tienen detrás. B2W2 lo resuelve

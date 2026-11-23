@@ -71,8 +71,11 @@ imágenes); las 8-39 son lo mismo a otras velocidades.
 | 4, 22-26, 33 | objetos y escenas | 1-20 | sin direcciones |
 
 El jugador: `PLAYER_SPRITE_MAP` (`src/ov036/field_player.c`), por sexo, la forma → código:
-normal `HERO`/`HEROINE`, bici `232`/`241`, surf y buceo `233`/`242`, y las formas 4-9
-(`234-239` / `243-248`; la 9 es pescar). La mayoría de códigos no tiene nombre (`OBJ_CODE_10`…); se
+normal `HERO`/`HEROINE`, bici `232`/`241`, surf y buceo `233`/`242`, y las formas 4-9 en el orden
+de la tabla: `234` alzar el objeto (`objeto`), `235`, `236` el mostrador del Centro (`mostrador`), `238`
+brazos abiertos, `239` pescar y `237` sacar la Poké Ball de una MO (`mo`) (`243-248` la chica). Qué es
+cada una sale de `PlayerSetSpecialSequence N` en los scripts (el bit i es la forma del índice i de
+`PLAYER_EXSTATE_CHANGE_VTABLES`); antes los nombres de 7, 8 y 9 estaban corridos. La mayoría de códigos no tiene nombre (`OBJ_CODE_10`…); se
 reconocieron por la imagen: `10` el rival (Matís/Hugh), `249` Bel, `223` Cheren, `7` el Cheren de B/N.
 
 ## La tabla de conversión

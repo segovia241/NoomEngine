@@ -319,8 +319,70 @@ static func soft_shadow_texture() -> Texture2D:
 	return _soft_shadow_texture
 
 
+## Poses de B2W2 (usar una MO, encontrar un objeto): res://data/characters/bw2/poses.json (lo escribe
+## tools/rpg/build_bw2_overworld.py; cada una, una tira de fotogramas en orden y su ritmo). Solo con
+## gráficos de B2W2 (la hoja de la pose está junto a la de andar: graphics/characters/bw2/<quien>/).
+const POSES_BW2 := "res://data/characters/bw2/poses.json"
+## Mientras dura una pose, la animación normal no cambia el cuadro.
+var pose_activa := false
+
+
+## Hace la pose `nombre` («objeto», «mo»): pasa sus fotogramas a su ritmo y se queda en el último hasta
+## terminar_pose(). No hace nada si los gráficos no son de B2W2 o no hay pose. Corrutina.
+func reproducir_pose(nombre: String) -> void:
+	if graphics == null or graphics.texture == null or not graphics.texture.resource_path.contains("/characters/bw2/"):
+		return
+	if not FileAccess.file_exists(POSES_BW2):
+		return
+	var d = JSON.parse_string(FileAccess.get_file_as_string(POSES_BW2))
+	var p: Dictionary = (d.get("poses", {}) as Dictionary).get(nombre, {}) if d is Dictionary else {}
+	var ruta := graphics.texture.resource_path.get_base_dir().path_join(String(p.get("hoja", "")))
+	if p.is_empty() or not ResourceLoader.exists(ruta):
+		return
+	_ensure_visual()
+	var tex: Texture2D = load(ruta)
+	var marco: Array = p.get("marco", [32, 32])
+	var fps := float(p.get("fps", 30))
+	pose_activa = true
+	_visual.texture = tex
+	_visual.region_enabled = true
+	_visual.flip_h = false
+	for paso: Array in p.get("fotogramas", []):
+		if not pose_activa:
+			return
+		_visual.region_rect = Rect2(int(paso[0]) * int(marco[0]), 0, int(marco[0]), int(marco[1]))
+		await get_tree().create_timer(float(paso[1]) / fps).timeout
+
+
+## Vuelve al cuadro normal tras una pose.
+func terminar_pose() -> void:
+	if not pose_activa:
+		return
+	pose_activa = false
+	_apply_frame(sprite.image_value, sprite.h_flip)
+
+
+## Enseña `tex` (p. ej. el icono del objeto encontrado) encima de la cabeza, subiendo un poco.
+## Devuelve el nodo (se borra con queue_free).
+func mostrar_icono_encima(tex: Texture2D) -> Sprite2D:
+	if tex == null:
+		return null
+	_ensure_visual()
+	var ancho := _visual.region_rect.size.x if _visual.region_enabled else 16.0
+	var s := Sprite2D.new()
+	s.name = "IconoEncima"
+	s.texture = tex
+	s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	s.position = Vector2(ancho / 2.0, -2.0)
+	s.z_index = 5
+	add_child(s, false, Node.INTERNAL_MODE_FRONT)
+	var tw := s.create_tween()
+	tw.tween_property(s, "position:y", -12.0, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	return s
+
+
 func _apply_frame(image: int, h_flip: bool) -> void:
-	if graphics == null or graphics.texture == null:
+	if graphics == null or graphics.texture == null or pose_activa:
 		return
 	var r: Array = graphics.frame_region(image, h_flip)
 	_visual.texture = graphics.texture

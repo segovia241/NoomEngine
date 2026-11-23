@@ -60,12 +60,18 @@ PLAYER_FORMS = {
     1: ("bici", "en bici"),
     2: ("surf", "haciendo surf"),
     3: ("buceo", "buceando (el mismo sprite que el surf)"),
-    4: ("forma_4", "pose especial (2 fotogramas, juego 7)"),
+    # En el orden de PLAYER_SPRITE_MAP (4..9 = OBJ_CODE_234, 235, 236, 238, 239, 237 / 243..248). Qué
+    # es cada una sale de quién la pide: PlayerSetSpecialSequence N (bit i -> forma del índice i de
+    # PLAYER_EXSTATE_CHANGE_VTABLES, src/ov036/field_player_core.c) en los scripts de res/field/scripts.
+    4: ("objeto", "alzar el objeto encontrado (2 fotogramas, juego 7; PlayerSetSpecialSequence 16 en la Poké "
+                  "Ball del suelo de global_7000, movimiento 154)"),
     5: ("forma_5", "pose especial (2 fotogramas, juego 9)"),
-    6: ("forma_6", "pose especial (5 fotogramas, juego 8)"),
-    7: ("forma_7", "lanzar la Poké Ball (4 fotogramas, juego 11; nombre deducido de la imagen)"),
-    8: ("forma_8", "brazos abiertos por dirección (juego 12; ¿equilibrio?, nombre deducido de la imagen)"),
-    9: ("pescar", "pescar con la caña (64×64, juego 10)"),
+    6: ("mostrador", "entregar los Pokémon en el mostrador (5 fotogramas, juego 8; PlayerSetSpecialSequence 64 "
+                     "en el Centro Pokémon, global_2000 / global_2100)"),
+    7: ("brazos", "brazos abiertos por dirección (16 fotogramas, juego 12)"),
+    8: ("pescar", "pescar con la caña (64×64, juego 10)"),
+    9: ("mo", "sacar la Poké Ball para usar una MO (4 fotogramas, juego 11; PlayerSetSpecialSequence 128 "
+              "antes de PlayHMCutInEffect en global_10000, movimiento 162)"),
 }
 PLAYER_NAMES = ["nate", "rosa"]
 

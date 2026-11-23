@@ -257,8 +257,65 @@ func ajustar_a_pantalla(cam: Camera3D, alto: float, escala_fija := 0) -> void:
 		sombra.seguir(cam, alto, global_position, escala_pantalla)
 
 
+## Poses del jugador de B2W2 (usar una MO, encontrar un objeto): res://data/characters/bw2/poses.json
+## (lo escribe tools/rpg/build_bw2_overworld.py). Cada pose: una tira de fotogramas en orden
+## (graphics/characters/bw2/<nate|rosa>/<hoja>) y su ritmo [fotograma, ticks a fps]. Se puede cambiar
+## la hoja por otra con el mismo orden de fotogramas.
+const POSES := "res://data/characters/bw2/poses.json"
+
+## Mientras hace una pose, el andar no cambia el cuadro.
+var en_pose := false
+var _hoja_antes_pose: Texture2D
+
+
+## La pose `nombre` («mo», «objeto») de poses.json o {}.
+static func datos_pose(nombre: String) -> Dictionary:
+	if not FileAccess.file_exists(POSES):
+		return {}
+	var d = JSON.parse_string(FileAccess.get_file_as_string(POSES))
+	return (d.get("poses", {}) as Dictionary).get(nombre, {}) if d is Dictionary else {}
+
+
+## La hoja de la pose para el aspecto del jugador (Nate o Rosa).
+static func hoja_pose(nombre: String) -> Texture2D:
+	var p := datos_pose(nombre)
+	if p.is_empty():
+		return null
+	var chica := PlayerData.current != null and PlayerData.current.appearance == 1
+	var ruta := "res://graphics/characters/bw2/%s/%s" % ["rosa" if chica else "nate", String(p.get("hoja", ""))]
+	return load(ruta) as Texture2D if ResourceLoader.exists(ruta) else null
+
+
+## Hace la pose `nombre` (como PlayerSetSpecialSequence de B2W2): cambia a su hoja y pasa sus
+## fotogramas a su ritmo; se queda en el último hasta terminar_pose(). Corrutina.
+func reproducir_pose(nombre: String) -> void:
+	var p := datos_pose(nombre)
+	var tex := hoja_pose(nombre)
+	if p.is_empty() or tex == null or _material == null:
+		return
+	if not en_pose:
+		_hoja_antes_pose = hoja
+	en_pose = true
+	_material.set_shader_parameter("hoja", tex)
+	_material.set_shader_parameter("tam", Vector2(tex.get_size()))
+	var marco: Array = p.get("marco", [MARCO, MARCO])
+	var fps := float(p.get("fps", 30))
+	for paso: Array in p.get("fotogramas", []):
+		var f := int(paso[0])
+		_material.set_shader_parameter("region", Vector4(f * int(marco[0]), 0, int(marco[0]), int(marco[1])))
+		await get_tree().create_timer(float(paso[1]) / fps).timeout
+
+
+## Vuelve a la hoja de antes de la pose (PlayerSetSpecialSequence 8 de B2W2).
+func terminar_pose() -> void:
+	if not en_pose:
+		return
+	en_pose = false
+	cambiar_hoja(_hoja_antes_pose if _hoja_antes_pose != null else hoja)
+
+
 func _cuadro(columna: int) -> void:
-	if hoja == null or _material == null:
+	if hoja == null or _material == null or en_pose:
 		return
 	var fila := 0
 	match direccion:

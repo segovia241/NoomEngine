@@ -1,0 +1,51 @@
+{
+ "nota": "Hojas graphics/characters/bw2/<jugador>/<hoja>: una tira de fotogramas de <marco> en este orden; cada paso [fotograma, ticks a <fps>]. Se puede cambiar la hoja por otra con el mismo orden.",
+ "poses": {
+  "mo": {
+   "que": "usar una MO: saca la Poké Ball y la alza, antes del corte con el Pokémon",
+   "hoja": "pose_mo.png",
+   "marco": [
+    32,
+    32
+   ],
+   "fps": 30,
+   "fotogramas": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  "objeto": {
+   "que": "encontrar un objeto: lo alza mientras sale «¡X encontró Y!»",
+   "hoja": "pose_objeto.png",
+   "marco": [
+    32,
+    32
+   ],
+   "fps": 30,
+   "fotogramas": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     4
+    ]
+   ]
+  }
+ }
+}

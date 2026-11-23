@@ -357,6 +357,8 @@ func _juego(mapa: Mapa3DBW2) -> void:
 	await _cerrar_mensajes(campo)
 	var surfea := await _hasta(func() -> bool: return j.surfeando and not campo.surf.saltando and not campo.ocupado, 200)
 	check(surfea and j.casilla == Vector2i(52, 763), "Sí: salta al agua y surfea (%s)" % j.casilla)
+	var corte := Array(campo.registro).filter(func(r: String) -> bool: return r.begins_with("corte mo"))
+	check("pose mo" in campo.registro and not j.en_pose, "antes del salto, la pose de la MO (sacar la Poké Ball) y vuelve a su hoja (%s)" % [corte])
 	check(j.hoja != null and j.hoja.resource_path.ends_with("nate/surf.png"), "con la hoja de Surf de Nate")
 	check(campo.surf.pokemon != null and campo.surf.pokemon.hoja != null, "el Pokémon de Surf bajo el jugador")
 	mapa.actualizar_camara()

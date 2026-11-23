@@ -819,7 +819,7 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 
 > [imagen] durante el surf hay momentos en los que el sprite de la montura está por encima del player, corregir
 
-## 190 · 2026-11-22 20:24 · pendiente
+## 190 · 2026-11-22 20:24 · resuelto
 
 > al activar una hmo, encontrar un objeto el personaje hace una animación previa y se llega a ver quien usó la hmo o que objeto encontró con una animación, hay que implementarlo, vas a sacar el spritesheet ordenado de la animación del personaje y exportarla y usarla y usaremos ese orden de spritesheet por si quisieramos reemplazarlo por otro mas adelante con el mismo orden de frames
 

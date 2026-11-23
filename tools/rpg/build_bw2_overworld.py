@@ -10,6 +10,9 @@ Se hornean con tools/extract/bw2_overworld.py (el mismo código que el extractor
   graphics/characters/bw2/<jugador>/andar_correr.png  3×8: andar (filas 0-3) y correr (4-7)
   graphics/characters/bw2/<jugador>/bici.png        3×4 pedaleando (+ bici_quieto.png 1×4, parado)
   graphics/characters/bw2/<jugador>/surf.png        1×4 una pose por dirección
+  graphics/characters/bw2/<jugador>/pose_mo.png     1×4 sacar la Poké Ball para usar una MO (en orden)
+  graphics/characters/bw2/<jugador>/pose_objeto.png 1×2 alzar el objeto encontrado (en orden)
+  data/characters/bw2/poses.json                    el ritmo de cada pose: [fotograma, ticks a 30 fps]
   graphics/characters/bw2/indice.json               de qué código de pokebw2 sale cada uno
 
   data/characters/bw2/<nombre>.tres                 PNJ: tabla STANDARD (andar)
@@ -53,7 +56,14 @@ NPCS = {
 }
 # Jugador: hoja de Nova -> forma de PLAYER_SPRITE_MAP.
 PLAYER_SHEETS = {"andar_correr": ("normal", "andar_correr"), "bici": ("bici", "andar"),
-                 "bici_quieto": ("bici", "quieto"), "surf": ("surf", "direcciones")}
+                 "bici_quieto": ("bici", "quieto"), "surf": ("surf", "direcciones"),
+                 # Poses (la tira de pokebw2 tal cual, en el orden en que se ve; ver POSES).
+                 "pose_mo": ("mo", "original"), "pose_objeto": ("objeto", "original")}
+# Las poses del jugador: hoja -> (juego de animaciones, animación) de B2W2. El ritmo sale de ahí:
+# la MO (juego 11, animación 0: 0-3 a 2 ticks; movimiento 162 de global_10000) y el objeto (juego 7,
+# animación 1: el 0 cinco ticks y el 1 cuatro, y se queda; movimiento 154 de global_7000).
+POSES = {"pose_mo": (11, 0, "usar una MO: saca la Poké Ball y la alza, antes del corte con el Pokémon"),
+         "pose_objeto": (7, 1, "encontrar un objeto: lo alza mientras sale «¡X encontró Y!»")}
 
 # Imágenes de las tablas de pokeemerald -> fotograma de la hoja (como RpgObjectGraphics.from_sheet_3x4).
 WALK = [3, 0, 6, 4, 5, 1, 2, 7, 8]
@@ -105,7 +115,8 @@ def main():
         entry = {"que": f"El jugador ({who.capitalize()}): PLAYER_SPRITE_MAP de src/ov036/field_player.c", "hojas": {}}
         for sheet, (form, src_sheet) in PLAYER_SHEETS.items():
             rel = by_code[fs[form]]
-            e = bw2_overworld.write_actor(nitro_2d, os.path.join(actors, rel), tmp, sets, original=False)
+            e = bw2_overworld.write_actor(nitro_2d, os.path.join(actors, rel), tmp, sets,
+                                          original=src_sheet == "original")
             h = e["hojas"][src_sheet]
             os.makedirs(os.path.join(GFX, who), exist_ok=True)
             shutil.move(os.path.join(tmp, h["archivo"]), os.path.join(GFX, who, sheet + ".png"))
@@ -120,6 +131,16 @@ def main():
              f"{who.capitalize()} en bici")
         tres(os.path.join(RES, who + "_surf.tres"), g + "surf.png", SURF, SURF_EAST, "SURFING",
              f"{who.capitalize()} haciendo surf")
+    poses = {}
+    for sheet, (anim_set, anim, que) in POSES.items():
+        pasos = [[int(f), int(t)] for f, _v, t in [x for x in sets[anim_set][anim] if x[0] != "END"]]
+        poses[sheet.removeprefix("pose_")] = {"que": que, "hoja": sheet + ".png", "marco": [32, 32], "fps": 30,
+                                              "fotogramas": pasos}
+    with open(os.path.join(RES, "poses.json"), "w", encoding="utf-8") as f:
+        json.dump({"nota": "Hojas graphics/characters/bw2/<jugador>/<hoja>: una tira de fotogramas de <marco> en "
+                           "este orden; cada paso [fotograma, ticks a <fps>]. Se puede cambiar la hoja por otra "
+                           "con el mismo orden.", "poses": poses}, f, indent=1, ensure_ascii=False)
+        f.write("\n")
     with open(os.path.join(GFX, "indice.json"), "w", encoding="utf-8") as f:
         json.dump(index, f, indent=1, ensure_ascii=False)
         f.write("\n")

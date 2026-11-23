@@ -910,6 +910,20 @@
     ],
     "pokebw2": "233",
     "forma": "surf"
+   },
+   "pose_mo": {
+    "archivo": "pose_mo.png",
+    "columnas": 4,
+    "filas": 1,
+    "pokebw2": "237",
+    "forma": "mo"
+   },
+   "pose_objeto": {
+    "archivo": "pose_objeto.png",
+    "columnas": 2,
+    "filas": 1,
+    "pokebw2": "234",
+    "forma": "objeto"
    }
   }
  },
@@ -1167,6 +1181,20 @@
     ],
     "pokebw2": "242",
     "forma": "surf"
+   },
+   "pose_mo": {
+    "archivo": "pose_mo.png",
+    "columnas": 4,
+    "filas": 1,
+    "pokebw2": "246",
+    "forma": "mo"
+   },
+   "pose_objeto": {
+    "archivo": "pose_objeto.png",
+    "columnas": 2,
+    "filas": 1,
+    "pokebw2": "243",
+    "forma": "objeto"
    }
   }
  }

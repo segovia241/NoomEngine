@@ -508,8 +508,22 @@ func _preguntar_surf(destino: Vector2i) -> void:
 		return
 	await mensaje(TEXTO_USA_SURF % quien)
 	registro.append("surf")
+	await usar_mo("surf")
 	await surf.entrar(destino)
 	_soltar()
+
+
+## Lo de antes de una MO, como B2W2 (global_10000: PlayerSetSpecialSequence 128 + movimiento 162,
+## PlayHMCutInEffect, PlayerSetSpecialSequence 8): el jugador saca la Poké Ball (pose «mo»), sale el
+## corte con el Pokémon que la sabe (CorteMOBW2) y vuelve a su hoja. Corrutina.
+func usar_mo(movimiento: String) -> void:
+	registro.append("pose mo")
+	await jugador.reproducir_pose("mo")
+	var pk := Surf3DBW2.pokemon_con_mo(movimiento)
+	if pk != null:
+		registro.append("corte mo " + pk.species)
+		await CorteMOBW2.mostrar(mapa, pk).terminado
+	jugador.terminar_pose()
 
 
 func _bajar_del_agua(tierra: Vector2i) -> void:
