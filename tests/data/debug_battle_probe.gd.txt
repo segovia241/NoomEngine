@@ -19,10 +19,45 @@ func _ready() -> void:
 	RpgInput.ensure_actions()
 	NovaLanguage.ensure()
 	PlayerData.new_game()
+	await _pokerus()
 	await _run(1, "entrenador")
 	await _run(0, "salvaje")
 	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
 	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+## Pestaña Pokémon: dar Pokérus (cepa y días, como lo guarda B2W2) al Pokémon elegido del equipo.
+func _pokerus() -> void:
+	print("  -- pokérus")
+	var party := PlayerData.current.party
+	PlayerData.current.add_to_party(PartyPokemon.create("pikachu", 10))
+	PlayerData.current.add_to_party(PartyPokemon.create("eevee", 12))
+	var menu: DebugMenu = DebugMenu.open_overlay(self)
+	await frames(3)
+	check(menu.find_child("Pokerus", true, false) != null, "fila «Pokérus» en la pestaña Pokémon")
+	menu._party_list.deselect_all()
+	menu._dar_pokerus()
+	check(party[0].pokerus == 0 and party[1].pokerus == 0 and "Elige" in menu._status.text, "sin elegir Pokémon: no da nada")
+	menu._party_list.select(1)
+	menu._pkrs_cepa.value = 6
+	check(int(menu._pkrs_dias.value) == 3, "al cambiar la cepa, los días de B2W2 (6 mód. 4 + 1 = 3)")
+	menu._dar_pokerus()
+	check(party[1].pokerus == 0x63 and party[1].pokerus_activo() and party[0].pokerus == 0, "«Dar Pokérus»: el elegido (Eevee) con cepa 6 y 3 días; el otro no")
+	check("PKRS 6/3" in menu._party_list.get_item_text(1) and menu._party_list.is_selected(1), "la lista del equipo lo enseña y sigue elegido")
+	menu._pkrs_dias.value = 0
+	menu._dar_pokerus()
+	check(party[1].pokerus == 0x60 and party[1].pokerus_curado(), "días 0: ya pasado (la carita de la ficha)")
+	menu._pkrs_cepa.value = 0
+	menu._dar_pokerus()
+	check(party[1].pokerus == 0, "cepa 0: se lo quita")
+	party[1].dar_pokerus(6)
+	# Como la partida guardada (JSON): los números vuelven como float.
+	var copia := PlayerData.from_dict(JSON.parse_string(JSON.stringify(PlayerData.current.to_dict())))
+	check(copia.party[1].pokerus == 0x63 and typeof(copia.party[1].pokerus) == TYPE_INT, "se guarda y se carga con la partida")
+	menu.close()
+	await frames(2)
+	while not party.is_empty():
+		PlayerData.current.remove_from_party(0)
 
 
 func _map() -> RpgMap:
