@@ -270,6 +270,12 @@ func finish(scene: String = "") -> void:
 	log_event("fin")
 	finished.emit()
 	var target := scene if not scene.is_empty() else next_scene
+	# Hasta curar en un Centro Pokémon, perder lleva a «casa»: donde empieza la partida (su llegada).
+	var pd := PlayerData.current
+	if pd != null and pd.respawn_scene.is_empty() and not target.is_empty():
+		pd.respawn_scene = target
+		pd.respawn_coords = Vector2i(-1, -1)
+		pd.respawn_nurse = 0
 	if change_scene and not target.is_empty() and is_inside_tree():
 		if target == _precargando:
 			# Ya cargada en otro hilo (o termina de cargarse aquí).

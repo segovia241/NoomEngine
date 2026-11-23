@@ -237,6 +237,9 @@ const NO_RUNNING_TEXT := "¡No! ¡No puedes huir de un combate contra un Entrena
 @export var loss_wild_text := "%s dejó caer %d $ presa del pánico..."
 @export var loss_trainer_text := "%s pagó %d $ al ganador..."
 @export var blackout_text := "¡%s se ha desmayado!"
+## Al perder, al último Centro Pokémon con el equipo curado (Blackout, como B2W2). Sin esto, vuelve
+## al mismo sitio (los combates que se pueden perder sin más).
+@export var blackout_on_loss := true
 ## Segundos del fundido a negro al salir (BtlMain_ProcExit: 16 pasos de brillo, uno por fotograma).
 @export var exit_fade_time := 16.0 / 60.0
 ## Segundos en que baja la música al salir (GFL_SndBGMFadeOut(30)).
@@ -2586,6 +2589,10 @@ func _leave() -> void:
 	await _wait_tween(own_fade)
 	view.stop_music()
 	GameState.battle_stage_id = ""
+	# Perdido: el texto sobre negro, curar y al último Centro Pokémon (Blackout; EventBattleLose).
+	if winner == "Rival" and blackout_on_loss and PlayerData.current != null:
+		await Blackout.run(get_tree())
+		return
 	RpgMapTravel.next_arrival_fade = return_fade_time
 	# El mapa no repite sus scripts de llegada y retoma el script que pidió el combate.
 	NovaScript.returning_from_battle = true

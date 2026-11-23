@@ -77,6 +77,10 @@ static var pending: Dictionary = {}
 static var battle_outcome := 0
 ## La escena de combate lo pone al volver al mapa: así el mapa no repite sus scripts de llegada.
 static var returning_from_battle := false
+## Script que corre al llegar a un mapa (lo pone quien cambia de escena; RpgMap lo lanza con
+## run_arrival_script): {map (escena), path, label, object (local_id de con quién se habla, o 0)}.
+## Lo usa la vuelta tras perder: la frase de la enfermera (EventBattleLose de B2W2).
+static var arrival_script: Dictionary = {}
 ## Clima puesto por setweather en cada mapa: ruta de la escena -> RpgWeather.Kind.
 static var _map_weather: Dictionary = {}
 ## Movimientos de Nova que pokeemerald no tiene (los globos «...» y nota de B2W2).
@@ -159,6 +163,20 @@ static func resume_pending(map: RpgMap) -> PksScriptContext:
 	ctx.restore(state, battle_outcome)
 	map.add_task(ctx)
 	return ctx
+
+
+## Lanza el script de llegada (arrival_script) si es para este mapa. VAR_LAST_TALKED = su objeto.
+static func run_arrival_script(map: RpgMap) -> PksScriptContext:
+	if arrival_script.is_empty() or map == null:
+		return null
+	if String(arrival_script.get("map", "")) != map.scene_file_path:
+		return null
+	var s := arrival_script
+	arrival_script = {}
+	var id := int(s.get("object", 0))
+	var obj: ObjectEvent = find_object(map, id) if id != 0 else null
+	set_var("VAR_LAST_TALKED", id)
+	return run(map, String(s.get("path", "")), String(s.get("label", "")), obj)
 
 
 ## Un objeto del mapa por su nombre de nodo, su local_id o OBJ_EVENT_ID_PLAYER.

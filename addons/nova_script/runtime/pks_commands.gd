@@ -415,8 +415,9 @@ static func register_all() -> void:
 	c["warp"] = func(ctx: PksScriptContext, a: Array) -> Variant: return _warp(ctx, a, false)
 	c["warpsilent"] = func(ctx: PksScriptContext, a: Array) -> Variant: return _warp(ctx, a, true)
 	c["warpteleport"] = c["warp"]
-	# setrespawn: el sitio al que vuelve el jugador al perder, sin argumentos donde está ahora, o
-	# setrespawn(MAPA, X, Y[, DIRECCIÓN]).
+	# setrespawn: el sitio al que vuelve el jugador al perder. Sin argumentos, donde está ahora (en el
+	# script de la enfermera: la casilla delante de ella, y ella es la que habla al volver); o
+	# setrespawn(MAPA, X, Y[, DIRECCIÓN[, ENFERMERA]]) con el local_id de la enfermera (0 = casa).
 	c["setrespawn"] = func(ctx: PksScriptContext, a: Array) -> Variant:
 		var pd := PlayerData.current
 		if a.is_empty():
@@ -424,6 +425,7 @@ static func register_all() -> void:
 				pd.respawn_scene = ctx.map.scene_file_path
 				pd.respawn_coords = ctx.map.player.current_coords
 				pd.respawn_facing = ctx.map.player.facing_direction
+				pd.respawn_nurse = ctx.object.local_id if ctx.object != null and ctx.object != ctx.map.player else 0
 			return null
 		var scene := NovaScript.map_scene_path(_arg(a, 0))
 		if scene.is_empty():
@@ -432,7 +434,20 @@ static func register_all() -> void:
 		pd.respawn_scene = scene
 		pd.respawn_coords = Vector2i(NovaScript.value(_arg(a, 1, "0")), NovaScript.value(_arg(a, 2, "0")))
 		pd.respawn_facing = NovaScript.value(_arg(a, 3, "DIR_SOUTH")) if a.size() > 3 else RpgConst.DIR_SOUTH
+		pd.respawn_nurse = NovaScript.value(_arg(a, 4, "0")) if a.size() > 4 else 0
 		return null
+	# dofieldeffect(FLDEFF_POKECENTER_HEAL) + waitfieldeffect(FLDEFF_POKECENTER_HEAL): la máquina del
+	# Centro Pokémon con una Poké Ball por Pokémon del equipo y la fanfarria de curar
+	# (RpgFieldEffects.pokecenter_heal; EventPokeCenHeal de B2W2). Otros efectos no hacen nada.
+	c["dofieldeffect"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		if _arg(a, 0) == "FLDEFF_POKECENTER_HEAL" and not ctx.immediate and ctx.map != null and ctx.map.field_effects != null:
+			var count := PlayerData.current.party.size() if PlayerData.current != null else 0
+			ctx.data["fldeff_" + _arg(a, 0)] = ctx.map.field_effects.pokecenter_heal(count)
+		return null
+	c["waitfieldeffect"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var w: Variant = ctx.data.get("fldeff_" + _arg(a, 0))
+		ctx.data.erase("fldeff_" + _arg(a, 0))
+		return w if w is Callable else null
 
 	# --- Equipo: checkpartymove MOVIMIENTO. VAR_RESULT = puesto del primer Pokémon que lo sabe
 	# (0..5) o 6 si ninguno; VAR_0x8004 = ese puesto y STR_VAR_1 = su especie.
@@ -525,6 +540,13 @@ static func register_all() -> void:
 		if PlayerData.current != null:
 			PlayerData.current.heal_party()
 		return null
+	# El PC (las cajas: la pantalla «pc» que registra el mapa, StorageScreen en la plantilla). Espera a
+	# que se cierre.
+	NovaScript.specials["ShowPokemonStorageSystemPC"] = func(ctx: PksScriptContext) -> Variant:
+		return _open_screen(ctx, "pc", [])
+	# Medallas conseguidas (PlayerData.badges): la enfermera cambia su frase tras perder.
+	NovaScript.specials["GetBadgeCount"] = func(_ctx: PksScriptContext) -> Variant:
+		return PlayerData.current.badges.size() if PlayerData.current != null else 0
 	NovaScript.specials["GetBattleOutcome"] = func(_ctx: PksScriptContext) -> Variant:
 		return NovaScript.battle_outcome
 	NovaScript.specials["GetPlayerFacingDirection"] = func(ctx: PksScriptContext) -> Variant:
@@ -1033,6 +1055,8 @@ static func _object(ctx: PksScriptContext, id: String) -> ObjectEvent:
 		key = int(NovaScript.constant(id))
 	elif id.is_valid_int() or id.begins_with("0x"):
 		key = NovaScript.raw_value(id)
+	elif NovaScript.is_var_name(id):
+		key = NovaScript.get_var(id)   # applymovement(VAR_LAST_TALKED, ...) como en pokeemerald
 	var o := NovaScript.find_object(ctx.map, key)
 	if o == null:
 		ctx.fail("no hay ningún objeto «%s» en el mapa (nombre del nodo, local_id u OBJ_EVENT_ID_PLAYER)" % id)

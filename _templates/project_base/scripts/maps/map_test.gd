@@ -55,8 +55,9 @@ func _on_map_ready() -> void:
 		player.graphics_normal = load(GIRL_GRAPHICS)
 		if player.graphics != null and player.graphics.texture == (load(BOY_GRAPHICS) as RpgObjectGraphics).texture:
 			player.set_graphics_id(player.graphics_normal)
-	# Pantallas que abren los scripts (pokemart).
+	# Pantallas que abren los scripts (pokemart y el PC del Centro: special(ShowPokemonStorageSystemPC)).
 	NovaScript.register_screen("shop", func(m: RpgMap, args: Array) -> Object: return ShopScreen.open_overlay(m, args[0]))
+	NovaScript.register_screen("pc", func(m: RpgMap, _args: Array) -> Object: return StorageScreen.open_overlay(m))
 	# Los NPC Pokémon (metadato overworld_species) con su gráfico de mapa.
 	for o in objects:
 		if o.has_meta("overworld_species"):

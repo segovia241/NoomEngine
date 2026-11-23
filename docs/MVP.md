@@ -68,7 +68,8 @@ La columna «pokebw2» dice de dónde sale cada sistema en B2W2.
 | Seguidores (equipo y NPC acompañante) | 🟡 | `pair_sys.c` | El acompañante no lucha a tu lado |
 | Repelente, Cuerda Huida | ✅ | `itemuse_event.c` | |
 | Scripts de eventos (NPC, mapscripts, flags, vars) | ✅ | `script_sys.c`, `scrcmd_*.c` | `.pks` (Poryscript), 90 comandos; `SCRIPTING.md` |
-| Mapas de ejemplo | 🟡 | — | 3: Pueblo de prueba (con tendera y objetos en el suelo), Ruta 1, Centro Pokémon (sin NPC) |
+| Mapas de ejemplo | 🟡 | — | 3: Pueblo de prueba (con tendera y objetos en el suelo), Ruta 1, Centro Pokémon (enfermera, PC y dos NPC) |
+| Centro Pokémon: enfermera, máquina con las Balls, PC | ✅ | `event_pokemon_center.c`, `scrcmd_buildmodel.c`, `global_2100` | `scripts/maps/pokecenter.pks`, `FLDEFF_POKECENTER_HEAL` (`PERDER_CENTRO.md`) |
 
 ### Combate
 | Sistema | Estado | pokebw2 | En Nova |
@@ -88,7 +89,7 @@ La columna «pokebw2» dice de dónde sale cada sistema en B2W2.
 | Cambiar de Pokémon, huir | ✅ | `b_plist*.c` (ov287) | |
 | **Captura** | ❌ | `btl_server_flow.c` (lanzar Ball), `btl_calc.c` (fórmula) | La Ball se gasta y el Pokémon siempre escapa |
 | Final: mensajes, premio, música de victoria, fundido | ✅ | `btl_client.c` (`ExitTrainerBattle`...) | |
-| **Perder (volver al Centro Pokémon)** | ❌ | `event_battle_lose.c` | Vuelve al mismo sitio |
+| Perder (volver al Centro Pokémon) | ✅ | `event_battle_lose.c`, `battle_lose_message.c`, `respawn_zone.c` | `Blackout`: texto sobre negro, curar, al último Centro (o a casa) y la frase de la enfermera; también desde un mapa 3D (`PERDER_CENTRO.md`) |
 | Sprites de entrenador (rival y jugador) | ✅ | `btlv_effect.c`, `mcss.c`, `btl_client.c` | El rival aparece, se aparta y vuelve al vencerle; el jugador lanza; dos rivales; sombra |
 
 ### Pantallas y datos de la partida
@@ -140,16 +141,16 @@ en pokebw2 (y en pokeemerald si allí es más simple).
 2. **Olvidar un movimiento** al aprender uno con cuatro (`btl_client.c`, la secuencia de
    `waza_oboe`): «¿Olvidar uno?», elegir y «1, 2 y… ¡ya está!». Sirve también en el mapa (MT,
    tutor).
-3. **Perder:** vuelta al último Centro Pokémon (`event_battle_lose.c`, `respawn_zone.c`).
-   - Guardar el sitio de reaparición al curar (`setrespawn`).
-   - Curar al llegar.
-   - Fundido y mensaje.
-
-   Ya se calcula el dinero perdido.
-4. **Centro Pokémon:**
-   - **La enfermera:** un script que pregunta, cura (`special(HealPlayerParty)`), con la animación de
-     las Balls si se puede (`event_pokemon_center.c`, `scrcmd_pokemon_center.c`) y `setrespawn`.
-   - **NPC en `pokecenter.tscn`** y el PC del Centro abriendo `StorageScreen`.
+3. ✅ **Perder** (`event_battle_lose.c`, `battle_lose_message.c`, `respawn_zone.c`): hecho con
+   `Blackout` (`scripts/system/blackout.gd`; `docs/PERDER_CENTRO.md`): tras el dinero perdido, el
+   texto de B2W2 sobre negro, el equipo curado y al sitio de `setrespawn` (el último Centro donde
+   curó la enfermera, o la llegada del mapa donde empezó la partida), y allí la enfermera dice su
+   frase y cura con su máquina. Vale también si el combate empezó en un mapa 3D o lo pidió un script
+   (que no sigue).
+4. ✅ **Centro Pokémon** (`event_pokemon_center.c`, `global_2100`): la enfermera
+   (`scripts/maps/pokecenter.pks`) pregunta, pone una Ball por Pokémon en la máquina con la
+   fanfarria de B2W2 (`dofieldeffect(FLDEFF_POKECENTER_HEAL)`), cura y hace `setrespawn`; en
+   `pokecenter.tscn` hay dos NPC y el PC abre `StorageScreen` (`special(ShowPokemonStorageSystemPC)`).
 5. ✅ **GUARDAR en el menú del mapa** (`event_save.c`): hecho con `SaveScreen`
    (`scripts/ui/save/save_screen.gd`): resumen (nombre, medallas, Dex, tiempo), «¿Quieres
    guardar?» y `GameState.save_game`.
@@ -193,7 +194,7 @@ en pokebw2 (y en pokeemerald si allí es más simple).
     «Viajes y equipo»):
     - `warp` / `warpsilent` / `warpteleport` (por `RpgMapTravel`: fundido, llegada a un warp, a unas
       casillas o al centro);
-    - `setrespawn` (guarda el sitio en `PlayerData.respawn_*`; lo usará el punto 3, perder);
+    - `setrespawn` (guarda el sitio en `PlayerData.respawn_*`; lo usa el punto 3, perder);
     - `playbgm`, `savebgm`, `fadenewbgm`, `fadedefaultbgm`, `fadeoutbgm` / `fadeinbgm`, y
       `playfanfare` / `waitfanfare`;
     - `addobject`, `showobjectat` y `hideobjectat`;

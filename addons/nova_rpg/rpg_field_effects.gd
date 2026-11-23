@@ -47,6 +47,21 @@ const EMOTION_WAIT := 60
 ## Altura del globo sobre los pies del personaje (VecFx32 offset = {0, 22, 0}): su centro queda
 ## 6 px por encima de la cabeza de un sprite de 32.
 const EMOTION_ABOVE_HEAD := 6
+## Efectos de sonido de playse sin RpgMap.sound_effects: <nombre>.ogg en esta carpeta.
+const SE_DIR := "res://audio/sfx/field/"
+## La máquina del Centro Pokémon (pokecenter_heal): nombre de su nodo en el mapa, la fanfarria
+## (SEQ_ME_ASA, 0x514) y el sonido de cada Ball (SEQ_SE_BOWA1, 0x568); tools/rpg/build_pokecenter_sounds.py.
+const HEAL_MACHINE_NODE := "MaquinaCuracion"
+const HEAL_FANFARE := "res://audio/me/heal.ogg"
+const HEAL_BALL_SE := "res://audio/sfx/field/pokecenter_ball.ogg"
+const HEAL_MAX_BALLS := 6
+const HEAL_BALL_INTERVAL := 15
+const HEAL_ANIM_DELAY := 10
+## Sin fanfarria, lo que dura la animación (fotogramas); y el parpadeo de las Balls.
+const HEAL_MIN_FRAMES := 60
+const HEAL_BLINK_FRAMES := 8
+## POKECEN_HEAL_MONSBALL_POSITIONS (x, z del 3D de B2W2 en px) respecto a la máquina.
+const HEAL_BALL_OFFSETS: Array[Vector2] = [Vector2(-4, -3), Vector2(4, -3), Vector2(9, 4), Vector2(4, 8), Vector2(-4, 8), Vector2(-9, 4)]
 
 
 class Effect:
@@ -70,6 +85,8 @@ var map: RpgMap
 var effects: Array[Effect] = []
 var _textures: Dictionary = {}
 var _audio: AudioStreamPlayer
+## Las Balls que hay ahora en la máquina del Centro (pokecenter_heal).
+var heal_balls: Array[Sprite2D] = []
 
 
 func _init(m: RpgMap = null) -> void:
@@ -318,13 +335,126 @@ func _place_emotion(e: Effect) -> void:
 
 # --- Sonido -------------------------------------------------------------------
 
-## PlaySE: si el mapa define un AudioStream para el efecto, lo reproduce.
+## PlaySE: el AudioStream que el mapa define para el efecto (RpgMap.sound_effects) o, si no,
+## res://audio/sfx/field/<efecto>.ogg (playse(SE_PC_ON) -> pc_on.ogg). Sin ninguno, no suena.
 func play_se(se: StringName) -> void:
-	if map == null or not map.sound_effects.has(se):
+	var stream: AudioStream = null
+	if map != null and map.sound_effects.has(se):
+		stream = map.sound_effects[se]
+	else:
+		var path := "%s%s.ogg" % [SE_DIR, se]
+		if ResourceLoader.exists(path):
+			stream = load(path)
+	if stream == null:
 		return
 	if _audio == null:
 		_audio = AudioStreamPlayer.new()
 		_audio.bus = &"SFX"
 		add_child(_audio)
-	_audio.stream = map.sound_effects[se]
+	_audio.stream = stream
 	_audio.play()
+
+
+# --- Máquina del Centro Pokémon (pokebw2 ov033/event_pokemon_center.c, EventPokeCenHeal) --------
+
+## FLDEFF_POKECENTER_HEAL: una Poké Ball por Pokémon (hasta 6) en la máquina, cada 15 fotogramas y
+## con su sonido; 10 fotogramas después de la última, la máquina se anima (aquí las Balls parpadean)
+## y suena la fanfarria de curar; al acabar, las Balls se quitan. La máquina es el nodo del mapa
+## HEAL_MACHINE_NODE: sus Marker2D hijos son los huecos de las Balls (en orden); sin ellos, los de
+## B2W2 alrededor del nodo (POKECEN_HEAL_MONSBALL_POSITIONS). Devuelve la espera (true al acabar).
+func pokecenter_heal(count: int) -> Callable:
+	var state := {"done": false}
+	_pokecenter_heal(clampi(count, 0, HEAL_MAX_BALLS), state)
+	return func() -> bool: return state["done"]
+
+
+func _pokecenter_heal(count: int, state: Dictionary) -> void:
+	var machine: Node2D = map.find_child(HEAL_MACHINE_NODE, true, false) as Node2D if map != null else null
+	var slots := heal_ball_slots(machine)
+	var tex := _heal_ball_texture()
+	heal_balls.clear()
+	# POKECEN_HEAL_STEP_SPAWN_BALLS: una cada 15 fotogramas (la primera al momento).
+	for i in count:
+		if i > 0:
+			await _physics_frames(HEAL_BALL_INTERVAL)
+		var b := Sprite2D.new()
+		b.name = "HealBall%d" % (i + 1)
+		b.texture = tex
+		b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		b.z_as_relative = false
+		b.z_index = RpgMap.sprite_z(1, 0)
+		b.position = slots[i]
+		add_child(b)
+		heal_balls.append(b)
+		_play_once(HEAL_BALL_SE)
+	# POKECEN_HEAL_STEP_START_ANIMATIONS: con frameCounter > 10.
+	await _physics_frames(HEAL_ANIM_DELAY + 1)
+	var playing := NovaScript.play_fanfare(HEAL_FANFARE)
+	# WAIT_ANIMATIONS: las Balls (y la máquina) brillan mientras suena la fanfarria.
+	var f := 0
+	while (playing and NovaScript.fanfare_playing()) or f < HEAL_MIN_FRAMES:
+		await _physics_frames(1)
+		f += 1
+		for b in heal_balls:
+			if is_instance_valid(b):
+				b.modulate = Color(1.6, 1.6, 1.6) if (f / HEAL_BLINK_FRAMES) % 2 == 0 else Color.WHITE
+	# STEP_FINISH (EventPokeCenHeal_End): se quitan.
+	for b in heal_balls:
+		if is_instance_valid(b):
+			b.queue_free()
+	heal_balls.clear()
+	state["done"] = true
+
+
+## Los huecos de las Balls (en coordenadas de este nodo).
+func heal_ball_slots(machine: Node2D) -> Array[Vector2]:
+	var out: Array[Vector2] = []
+	if machine == null:
+		var p := map.player.get_pixel_position() if map != null and map.player != null else Vector2.ZERO
+		machine = null
+		for o in HEAL_BALL_OFFSETS:
+			out.append(Vector2(p) + Vector2(8, -40) + o)
+		return out
+	for c in machine.get_children():
+		if c is Marker2D:
+			out.append(to_local((c as Marker2D).global_position))
+	if out.size() < HEAL_MAX_BALLS:
+		out.clear()
+		for o in HEAL_BALL_OFFSETS:
+			out.append(to_local(machine.global_position) + o)
+	return out
+
+
+## Una Poké Ball de 4×4 (rojo arriba, blanco abajo) dibujada aquí: en la máquina se ve así de pequeña.
+func _heal_ball_texture() -> Texture2D:
+	if _textures.has("_heal_ball"):
+		return _textures["_heal_ball"]
+	var img := Image.create(4, 4, false, Image.FORMAT_RGBA8)
+	var red := Color8(232, 48, 48)
+	var white := Color8(248, 248, 248)
+	var dark := Color8(56, 56, 56)
+	var rows := [".rr.", "rrrr", "dwwd", ".ww."]
+	for y in 4:
+		for x in 4:
+			var ch: String = rows[y][x]
+			if ch != ".":
+				img.set_pixel(x, y, {"r": red, "w": white, "d": dark}[ch])
+	var t := ImageTexture.create_from_image(img)
+	_textures["_heal_ball"] = t
+	return t
+
+
+func _physics_frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _play_once(path: String) -> void:
+	if not ResourceLoader.exists(path):
+		return
+	var a := AudioStreamPlayer.new()
+	a.bus = &"SFX"
+	a.stream = load(path)
+	add_child(a)
+	a.finished.connect(a.queue_free)
+	a.play()

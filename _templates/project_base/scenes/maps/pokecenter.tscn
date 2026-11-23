@@ -14,10 +14,15 @@
 [ext_resource type="Script" path="res://addons/nova_rpg/rpg_warp.gd" id="12_pdjkh"]
 [ext_resource type="AudioStream" path="res://audio/sfx/field/door_open.ogg" id="13_8ve0i"]
 [ext_resource type="AudioStream" path="res://audio/sfx/field/door_close.ogg" id="14_sop3p"]
+[ext_resource type="Script" path="res://addons/nova_rpg/object_event.gd" id="15_objev"]
+[ext_resource type="Resource" path="res://data/characters/bw2/nurse.tres" id="16_nurse"]
+[ext_resource type="Resource" path="res://data/characters/bw2/scientist_m.tres" id="17_scien"]
+[ext_resource type="Resource" path="res://data/characters/bw2/lass.tres" id="18_lass"]
 
 [node name="PokemonCenter" type="Node2D" unique_id=614339720]
 script = ExtResource("1_vrhhs")
 map_size = Vector2i(11, 10)
+script_file = "res://scripts/maps/pokecenter.pks"
 start_menu_items = PackedStringArray()
 environment = "indoor"
 post_fx = false
@@ -61,6 +66,75 @@ graphics_surfing = ExtResource("9_gbx70")
 graphics_field_move = ExtResource("10_al04j")
 graphics = ExtResource("11_5h60h")
 movement_type = 11
+
+[node name="Enfermera" type="Node2D" parent="Objects" unique_id=1592611301]
+position = Vector2(80, 48)
+script = ExtResource("15_objev")
+graphics = ExtResource("16_nurse")
+movement_type = 8
+local_id = 1
+script_label = "PokemonCenter_EventScript_Enfermera"
+
+[node name="PC" type="Node2D" parent="Objects" unique_id=1592611302]
+position = Vector2(144, 112)
+script = ExtResource("15_objev")
+movement_type = 76
+local_id = 2
+script_label = "PokemonCenter_EventScript_PC"
+
+[node name="PC_2" type="Node2D" parent="Objects" unique_id=1592611303]
+position = Vector2(160, 112)
+script = ExtResource("15_objev")
+movement_type = 76
+local_id = 3
+script_label = "PokemonCenter_EventScript_PC"
+
+[node name="Caballero" type="Node2D" parent="Objects" unique_id=1592611304]
+position = Vector2(128, 96)
+script = ExtResource("15_objev")
+graphics = ExtResource("17_scien")
+movement_type = 10
+local_id = 4
+message = "Estoy mirando las cajas del PC y
+repasando mi viaje.
+
+Ya sabes: dónde conocí a este Pokémon
+o dónde capturé a aquel otro...
+
+Le doy vueltas a esas cosas.
+
+Igual cambio de equipo y vuelvo
+a alguno de esos sitios."
+
+[node name="Chica" type="Node2D" parent="Objects" unique_id=1592611305]
+position = Vector2(48, 128)
+script = ExtResource("15_objev")
+graphics = ExtResource("18_lass")
+movement_type = 1
+local_id = 5
+message = "¡Hala! ¡Una Pokédex!
+Oye, ¿cuántos Pokémon llevas vistos?"
+
+[node name="MaquinaCuracion" type="Node2D" parent="." unique_id=1592611306]
+position = Vector2(128, 32)
+
+[node name="Ball1" type="Marker2D" parent="MaquinaCuracion" unique_id=1592611307]
+position = Vector2(13, 12)
+
+[node name="Ball2" type="Marker2D" parent="MaquinaCuracion" unique_id=1592611308]
+position = Vector2(18, 12)
+
+[node name="Ball3" type="Marker2D" parent="MaquinaCuracion" unique_id=1592611309]
+position = Vector2(13, 16)
+
+[node name="Ball4" type="Marker2D" parent="MaquinaCuracion" unique_id=1592611310]
+position = Vector2(18, 16)
+
+[node name="Ball5" type="Marker2D" parent="MaquinaCuracion" unique_id=1592611311]
+position = Vector2(13, 20)
+
+[node name="Ball6" type="Marker2D" parent="MaquinaCuracion" unique_id=1592611312]
+position = Vector2(18, 20)
 
 [node name="Warps" type="Node2D" parent="." unique_id=1474686154]
 
