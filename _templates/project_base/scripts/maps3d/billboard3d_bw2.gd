@@ -33,16 +33,20 @@ static var _shaders: Dictionary = {}
 ## objectProjectionMatrixOffset (FieldRenderPhase2_Fieldmap, src/ov036/fieldmap.c): solo mueve la
 ## profundidad, un poco, los actores un paso y los efectos medio (la montura del Surf queda detrás del
 ## jugador). Al ser un plano, la profundidad interpolada en pantalla es la exacta.
+## POSITION se escribe **siempre**, también sin plano (la proyección de siempre): en cuanto un shader
+## espacial usa POSITION, Godot toma `gl_Position = position` con `position` empezando en vec4(1.0), así
+## que si solo se escribiera dentro del `if`, sin plano todos los vértices caerían en el mismo punto y
+## el cuadro no se vería (le pasó a la sombra de los actores, que no usa el plano).
 const VERTEX_PLANO := """
 uniform bool plano_activo = false;
 uniform vec3 plano_pie = vec3(0.0);
 uniform float plano_adelanto = 0.0;
 
 void vertex() {
+	vec3 mundo = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	vec4 clip = PROJECTION_MATRIX * VIEW_MATRIX * vec4(mundo, 1.0);
 	if (plano_activo) {
-		vec3 mundo = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 		vec3 cam = INV_VIEW_MATRIX[3].xyz;
-		vec4 clip = PROJECTION_MATRIX * VIEW_MATRIX * vec4(mundo, 1.0);
 		vec3 n = vec3(cam.x - plano_pie.x, 0.0, cam.z - plano_pie.z);
 		float ln = length(n);
 		if (ln > 0.001) {
@@ -56,8 +60,8 @@ void vertex() {
 				clip.z = ch.z / ch.w * clip.w;
 			}
 		}
-		POSITION = clip;
 	}
+	POSITION = clip;
 }
 """
 

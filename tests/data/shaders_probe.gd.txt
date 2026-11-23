@@ -5,6 +5,16 @@ func check(c: bool, label: String) -> void:
 	print(("  OK   " if c else "  FAIL ") + label)
 	if not c: fails.append(label)
 
+## z con la que se dibuja un nodo (sumando la de sus padres si es relativa).
+func _z_abs(c: CanvasItem) -> int:
+	var z := c.z_index
+	var n: Node = c
+	while n is CanvasItem and (n as CanvasItem).z_as_relative:
+		n = n.get_parent()
+		if n is CanvasItem:
+			z += (n as CanvasItem).z_index
+	return z
+
 func frames(n: int) -> void:
 	for i in n:
 		await get_tree().process_frame
@@ -26,6 +36,13 @@ func _ready() -> void:
 	var sh: Sprite2D = map.player.get_children(true).filter(func(c): return c.name == "SoftShadow")[0]
 	var vis: Sprite2D = map.player.get_children(true).filter(func(c): return c.name == "Sprite")[0]
 	check(sh.z_index < vis.z_index and sh.position.y > 8, "la sombra va detrás del sprite y en el suelo")
+	# Que se vea: con textura y opacidad, visible en el árbol, centrada bajo los pies, y que ninguna capa
+	# del mapa quede entre ella y el sprite (si no, el suelo la taparía).
+	check(sh.texture != null and sh.modulate.a > 0.2 and sh.is_visible_in_tree() and absf(sh.position.x - 8.0) < 0.01, "la sombra se ve: textura, opacidad %.2f, centrada bajo los pies" % sh.modulate.a)
+	var tapa := map.find_children("*", "CanvasItem", true, false).filter(func(c): return not (c.get_parent() is ObjectEvent) and not (c is ObjectEvent) and c.is_visible_in_tree() and c.get_canvas() == sh.get_canvas() and _z_abs(c) >= sh.z_index and _z_abs(c) < vis.z_index)
+	check(tapa.is_empty(), "ninguna capa del mapa entre la sombra y el sprite (%s)" % [tapa.map(func(c): return c.name)])
+	var npcs := map.find_children("*", "ObjectEvent", true, false).filter(func(o): return o != map.player and not o.inanimate and o.graphics != null and o._visual != null and o._visual.visible)
+	check(npcs.is_empty() or npcs.all(func(o): return o.get_children(true).any(func(c): return c.name == "SoftShadow" and c.visible)), "los NPC también llevan sombra (%d)" % npcs.size())
 	check(map.ambient_particles != null and map.ambient_particles.emitting, "partículas de luz")
 	GameFlags.set_flag("shader_daynight", true)
 	GameFlags.set_value("shader_daynight_hour", 21)

@@ -13,8 +13,9 @@ extends Billboard3DBW2
 ## - Altura: los pies + 1 (FldeffShadow_Draw: pos.y += FX32_ONE).
 ## - Profundidad: la escena de efectos se dibuja con la mitad del adelanto de los actores
 ##   (FieldRenderPhase2_Fieldmap: objectProjectionMatrixOffset / 2): por delante del suelo, por
-##   detrás de los personajes. Aquí se acerca a la cámara y se encoge en la misma proporción, así
-##   que se ve en el mismo sitio y del mismo tamaño.
+##   detrás de los personajes. Aquí su profundidad es la de un plano vertical por el pie (`PLANO`,
+##   Billboard3DBW2.VERTEX_PLANO), la mitad de adelantado que el de los actores; además se acerca un
+##   poco a la cámara y se encoge en la misma proporción (se ve en el mismo sitio y del mismo tamaño).
 ## Se esconde mientras el actor no puede tenerla (FldeffShadow_Update; aquí, al surfear).
 
 const TEXTURA := "res://graphics/bw2_campo/effects/kage.png"
@@ -23,6 +24,11 @@ const OPACIDAD := 19.0 / 31.0
 ## Adelanto hacia la cámara de la sombra (va tumbada en el suelo): lo justo para no pelearse con él,
 ## y menos que el plano de profundidad del actor (Jugador3DBW2.PROFUNDIDAD), que queda delante de ella.
 const ADELANTO := Jugador3DBW2.PROFUNDIDAD / 4.0
+## Plano de profundidad de la sombra (Billboard3DBW2.VERTEX_PLANO): vertical por el pie y la mitad de
+## adelantado que el de los actores, como B2W2 dibuja los efectos (objectProjectionMatrixOffset / 2).
+## Queda por delante del suelo de alrededor (si no, con solo `ADELANTO` el suelo la tapaba a trozos
+## donde no es plano) y por detrás del plano del actor (Jugador3DBW2.PROFUNDIDAD), que la tapa.
+const PLANO := Jugador3DBW2.PROFUNDIDAD / 2.0
 ## Lado del cuadro tumbado, en unidades (FIELD_EFFECT_SCALE 8 × ±1).
 const LADO := 16.0
 ## FldeffShadow_Draw: pos.y += FX32_ONE.
@@ -71,6 +77,7 @@ func seguir(cam: Camera3D, _alto: float, pie: Vector3, _escala: int) -> void:
 	var centro := cam.global_position - hacia_cam * k
 	# FACE_CAMERA_Y_FLAT: girada solo en horizontal hacia la cámara y tumbada (el cuadro, en XY,
 	# pasa a XZ con la cara hacia arriba).
+	poner_plano(_material, pie, PLANO)
 	var yaw := atan2(horizontal.x, horizontal.z)
 	var b := Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, -PI / 2.0)
 	global_transform = Transform3D(b.scaled_local(Vector3(LADO * k, LADO * k, 1.0)), centro)

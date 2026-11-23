@@ -242,6 +242,68 @@ func _hasta_eleccion(campo: Campo3DBW2) -> bool:
 	return campo._eleccion != null
 
 
+## Que la sombra de los actores se dibuje de verdad (las pruebas no renderizan: se mira el shader y la
+## profundidad a mano). Se dejó de ver con el plano de profundidad de los sprites (VERTEX_PLANO): el
+## shader solo escribía POSITION dentro de `if (plano_activo)` y Godot empieza POSITION en vec4(1.0), así
+## que la sombra, sin plano, se quedaba en un punto.
+func _sombra_se_dibuja(mapa: Mapa3DBW2) -> void:
+	var j := mapa.jugador
+	var sombra := j.sombra
+	var cod_sombra: String = sombra.material_override.shader.code
+	var cod_sprite: String = j.sprite.material_override.shader.code
+	for par in [["la sombra", cod_sombra], ["el sprite del jugador", cod_sprite]]:
+		var cod: String = par[1]
+		check(not "POSITION" in cod or "\n\tPOSITION = clip;\n}" in cod, "el shader de %s escribe POSITION siempre, con plano o sin él" % par[0])
+	var mat := sombra.material_override as ShaderMaterial
+	var plano_v: Variant = mat.get_shader_parameter("plano_adelanto")
+	var plano := float(plano_v) if plano_v != null else 0.0
+	check(mat.get_shader_parameter("plano_activo") == true and plano > 0.0 and plano < Jugador3DBW2.PROFUNDIDAD, "la sombra con su plano de profundidad, entre el suelo y el del actor (%.1f < %.1f)" % [plano, Jugador3DBW2.PROFUNDIDAD])
+	check(sombra.visible and sombra.is_visible_in_tree() and sombra.hoja != null and sombra.alfa > 0.5, "la sombra del jugador visible")
+	# El suelo no tapa el centro de la sombra: la distancia de la cámara a su
+	# plano de profundidad, menor que la de los triángulos del mapa que cortan ese rayo cerca de ella y a
+	# la altura del suelo (una valla o un escalón por delante también le tapa los pies al actor, y está bien).
+	var mallas: Array = []
+	for mi: MeshInstance3D in mapa.find_children("*", "MeshInstance3D", true, false):
+		if mi is Billboard3DBW2 or mi.get_parent() is Jugador3DBW2 or mi.mesh == null or not mi.is_visible_in_tree():
+			continue
+		mallas.append([mi, mi.mesh.generate_triangle_mesh()])
+	var casilla := j.casilla
+	var direccion := j.direccion
+	var probadas := 0
+	var tapadas: Array = []
+	for x in range(36, 56, 2):
+		for y in range(750, 775, 3):
+			var c := Vector2i(x, y)
+			if mapa.bloquea(c):
+				continue
+			j.colocar(c, RpgConst.DIR_SOUTH)
+			mapa.actualizar_camara()
+			mapa.campo._process(0.0)
+			if not sombra.visible:
+				continue
+			var o := mapa.camara.global_position
+			var p := sombra.global_position
+			var d := (p - o).normalized()
+			var pie := j.global_position
+			var n := Vector3(o.x - pie.x, 0, o.z - pie.z).normalized()
+			var prof := o.distance_to(o + d * ((pie + n * plano - o).dot(n) / d.dot(n)))
+			for par in mallas:
+				var mi: MeshInstance3D = par[0]
+				var inv := mi.global_transform.affine_inverse()
+				var r: Dictionary = (par[1] as TriangleMesh).intersect_ray(inv * o, (inv.basis * d).normalized())
+				if r.is_empty():
+					continue
+				var g: Vector3 = mi.global_transform * Vector3(r["position"])
+				if o.distance_to(g) < prof and g.distance_to(p) < 20.0 and absf(g.y - pie.y) < 4.0:
+					tapadas.append(c)
+					break
+			probadas += 1
+	check(probadas >= 20 and tapadas.is_empty(), "el suelo no tapa la sombra (%d casillas; tapada en %s)" % [probadas, tapadas])
+	j.colocar(casilla, direccion)
+	mapa.actualizar_camara()
+	mapa.campo._process(0.0)
+
+
 ## El juego encima del mapa (Campo3DBW2): NPC, sombras, hablar, agua y Surf, menú, guardar.
 func _juego(mapa: Mapa3DBW2) -> void:
 	PlayerData.new_game()
@@ -315,6 +377,7 @@ func _juego(mapa: Mapa3DBW2) -> void:
 	var hacia_h := Vector3(d_cam.x - j.global_position.x, 0, d_cam.z - j.global_position.z).normalized()
 	var plano_pt := j.global_position + hacia_h * Jugador3DBW2.PROFUNDIDAD
 	check(sombra.global_position.distance_to(d_cam) > plano_pt.distance_to(d_cam), "la sombra va detrás del plano de profundidad del sprite")
+	_sombra_se_dibuja(mapa)
 	# Hablar: A mirando al vecino -> se gira hacia el jugador y habla; el jugador se para.
 	await _tap("nova_a")
 	await _frames(2)
