@@ -1,0 +1,33 @@
+extends Node
+## Sonda de test_nuevo_mapa_3d (dentro del proyecto): el mapa nuevo (sin trozos de B2W2) se juega: el
+## jugador empieza en la llegada sobre el suelo de la capa, anda por él, no sale del borde, sube a la meseta
+## que se pintó solo por la rampa, y sale en DEBUG > Mapas 3D.
+
+var failures := 0
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func _ready() -> void:
+	var esperado: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://nuevo_esperado.json"))
+	var zona: String = esperado["zona"]
+	check(DebugMenu.maps3d_list().has(zona), "sale en DEBUG > Mapas 3D")
+	var mapa := (load("res://scenes/maps3d/%s.tscn" % zona) as PackedScene).instantiate() as Mapa3DBW2
+	add_child(mapa)
+	await get_tree().physics_frame
+	check(mapa.capa != null and mapa.capa.malla != null and mapa.capa.malla.mesh.get_surface_count() > 0, "la capa tiene su malla")
+	var ll := Vector2i(esperado["llegada"][0], esperado["llegada"][1])
+	check(mapa.jugador.casilla == ll and absf(mapa.jugador.position.y) < 0.01, "el jugador empieza en la llegada, a altura 0")
+	check(not mapa.bloquea(ll) and mapa.puede_pasar(ll, ll + Vector2i(1, 0)), "se anda por el suelo")
+	check(mapa.bloquea(Vector2i(-1, 0)) and not mapa.puede_pasar(Vector2i(0, 0), Vector2i(-1, 0)), "no se sale por el borde")
+	var meseta := Vector2i(esperado["meseta"][0], esperado["meseta"][1])
+	check(absf(mapa.altura_en(Mapa3DBW2.centro_casilla(meseta)) - 16.0) < 0.01, "la meseta pintada está a 16")
+	check(not mapa.puede_pasar(meseta + Vector2i(0, 2), meseta + Vector2i(0, 1)), "acantilado: no se sube andando")
+	var ext := Vector2i(esperado["ampliada"][0], esperado["ampliada"][1])
+	check(not mapa.bloquea(ext), "la casilla ampliada fuera del rectángulo tiene suelo")
+	print("PROBE OK" if failures == 0 else "PROBE FALLA (%d)" % failures)
+	get_tree().quit(1 if failures > 0 else 0)

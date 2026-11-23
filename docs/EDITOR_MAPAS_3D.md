@@ -11,6 +11,7 @@ guardar. Quitar la casilla vuelve al editor 2D.
 | Para | Cómo |
 |---|---|
 | Elegir mapa | El desplegable de la barra (los de `data/mapas3d/` con su escena) |
+| Crear un mapa | **Nuevo…**: zona, nombre, tamaño, texturas y suelo (ver «Mapas nuevos») |
 | Mirar | Rueda: acercar · botón derecho: girar · botón central o Mayús + derecho: desplazar · **Vista B2W2** (B): la cámara del juego · **Centrar** (F) |
 | Elegir props | **Seleccionar** (1) y clic; Ctrl o Mayús + clic añade o quita; Esc suelta |
 | Mover | Arrastrar por el suelo (ajusta a la **rejilla**: media casilla, casilla o libre) · flechas: un paso · RePág / AvPág: subir y bajar · G: al suelo |
@@ -32,6 +33,16 @@ guardar. Quitar la casilla vuelve al editor 2D.
 El inspector (abajo a la derecha) enseña el prop elegido: nombre, modelo, **Sobre el suelo**
 («apoyado», «flotando +N», «enterrado −N»), posición X, altura Y, Z y giro, que se pueden escribir,
 y botones para girar, poner en el suelo, duplicar y borrar. Sin nada elegido se vacía.
+
+## Mapas nuevos
+**Nuevo…** (junto al desplegable de mapas) crea un mapa 3D sin trozos de B2W2: un rectángulo llano de
+casillas de la capa de terreno editable (de 1 a 128 por lado, del material elegido, a altura 0) con el
+juego de texturas elegido (los del proyecto que tienen las texturas de la capa). Escribe
+`data/mapas3d/<zona>.json` (cámara y fondo de B2W2, llegada en medio) y `scenes/maps3d/<zona>.tscn`
+(Mapa3DBW2 con Trozos, Props, Personajes y la capa), lo abre y sale en DEBUG > Mapas 3D. Se sigue con la
+fila Terreno: el ratón apunta también al vacío hasta 32 casillas alrededor de la capa, así que **Subir**,
+**Pintar**… ahí amplían el mapa. Núcleo: `nucleo/nuevo_mapa_3d.gd` (`NuevoMapa3D`); diálogo:
+`ui/dialogo_nuevo_mapa_3d.gd`. Prueba: `tests/test_nuevo_mapa_3d.gd`.
 
 ## Personajes y warps
 Los personajes del mapa (los OW: nodos de `Personajes` en la escena, script `Personaje3DBW2`) se ven en

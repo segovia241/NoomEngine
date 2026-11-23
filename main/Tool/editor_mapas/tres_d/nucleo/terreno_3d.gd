@@ -11,6 +11,8 @@ const TROZO := 512.0
 const SIN_TIPO := 0xffffffff
 const CLASE_NINGUNA := 0xff
 const FLAG_COLISION := 0x1
+## Casillas alrededor de la capa editable en las que el ratón apunta al vacío (para ampliar el mapa).
+const AMPLIAR := 32
 
 var planos: Array = []
 ## Vector2i(columna, fila) de la matriz -> datos del trozo.
@@ -184,4 +186,21 @@ func _en_vacio(origen: Vector3, d: Vector3) -> Variant:
 		for dx in range(-1, 2):
 			if trozos.has(m + Vector2i(dx, dz)):
 				return p
+	# Junto a la capa (los mapas nuevos no tienen trozos): hasta AMPLIAR casillas de sus bordes.
+	var caja := caja_capa()
+	if caja.size.x > 0 and caja.grow(AMPLIAR).has_point(casilla_de(p)):
+		return p
 	return null
+
+
+## Rectángulo (en casillas) que ocupa la capa editable; vacío sin casillas.
+func caja_capa() -> Rect2i:
+	var caja := Rect2i()
+	var primera := true
+	for c: Vector2i in capa.celdas:
+		if primera:
+			caja = Rect2i(c, Vector2i.ONE)
+			primera = false
+		else:
+			caja = caja.expand(c).expand(c + Vector2i.ONE)
+	return caja

@@ -162,7 +162,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 - **Final del juego (créditos)** — 0 %
 - **Datos de la partida** (dinero, tiempo, flags, vars, Dex) — 100 %
 
-## 4. Herramientas de Nova — 81 %
+## 4. Herramientas de Nova — 82 %
 - **Crear proyectos, plantilla `.novatpl` y sandbox** — 100 % (`docs/SANDBOX.md`)
 - **Jugar dentro de Nova (pestaña Jugar)** — 100 % (`docs/JUGAR_EN_NOVA.md`)
 - **Estilo de la app y tema del juego** — 100 % (`docs/ESTILO_NOVA.md`, `docs/TEMA_JUEGO.md`)
@@ -195,7 +195,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Fase 6: editor de tilesets — 0 %
   - Fase 7: mapa de región — 0 %
   - Fase 8: extras — 0 %
-- **Editor de mapas 3D** (pestaña Mapas > Vista 3D; `docs/EDITOR_MAPAS_3D.md`) — 80 %
+- **Editor de mapas 3D** (pestaña Mapas > Vista 3D; `docs/EDITOR_MAPAS_3D.md`) — 83 %
   - Vista con el material de la DS y cámara (orbital y la de B2W2) — 100 %
   - Elegir, mover con rejilla, girar, subir, duplicar y borrar props — 100 %
   - Deshacer y rehacer (byte a byte) y guardar — 100 %
@@ -223,5 +223,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
     - Ver los warps con su destino — 100 %
     - Editar warps y carteles — 0 %
   - Miniaturas en la paleta — 0 %
-  - Crear mapas 3D nuevos y cambiar trozos desde el editor — 0 %
+  - Crear mapas 3D nuevos y cambiar trozos desde el editor — 50 %
+    - Mapa nuevo sin trozos (solo capa de terreno) y ampliarlo alrededor — 100 %
+    - Poner o cambiar trozos de B2W2 desde el editor — 0 %
 - **Editores de entrenadores, encuentros y tiendas** — 30 % (se editan en el inspector de Godot; sin pestaña propia)

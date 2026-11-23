@@ -36,6 +36,9 @@ var barra_pincel: BarraPincel3D
 var herr_terreno: HerrTerreno3D
 ## Personajes (NPC) y warps: herramienta Personajes (5) y su panel a la derecha.
 var herr_eventos: HerrEventos3D
+## «Nuevo mapa…»: crea un mapa 3D sin trozos (solo la capa de terreno) y lo abre.
+var dialogo_nuevo: DialogoNuevoMapa3D
+var boton_nuevo: Button
 var rejilla: OptionButton
 var check_colisiones: CheckBox
 var check_3d: CheckBox
@@ -69,6 +72,13 @@ func _ready() -> void:
 	zonas.tooltip_text = "Mapa 3D (data/mapas3d del proyecto)"
 	zonas.item_selected.connect(func(i: int) -> void: abrir(zonas.get_item_text(i)))
 	barra.add_child(zonas)
+	boton_nuevo = _boton("Nuevo…", "Crear un mapa 3D nuevo: un suelo llano que se sube, se baja, se pinta y se amplía con la fila Terreno", func() -> void: nuevo_mapa())
+	dialogo_nuevo = DialogoNuevoMapa3D.new()
+	add_child(dialogo_nuevo)
+	dialogo_nuevo.creado.connect(func(z: String) -> void:
+		_listar_zonas()
+		abrir(z)
+		avisar("Mapa nuevo %s: pinta con la fila Terreno y guarda." % z))
 	boton_guardar = _boton("Guardar", "Guardar el mapa 3D (Ctrl+S)", func() -> void: guardar())
 	boton_deshacer = _boton("Deshacer", "Deshacer (Ctrl+Z)", func() -> void: deshacer())
 	boton_rehacer = _boton("Rehacer", "Rehacer (Ctrl+Y, Ctrl+Mayús+Z)", func() -> void: rehacer())
@@ -119,7 +129,7 @@ func _ready() -> void:
 	move_child(barra_pincel, barra.get_index() + 1)
 	herr_terreno.conectar(self)
 	_sin_mapa = Label.new()
-	_sin_mapa.text = "Este proyecto no tiene mapas 3D (tools/rpg/build_bw2_mapa3d.py)."
+	_sin_mapa.text = "Este proyecto no tiene mapas 3D: «Nuevo…» crea uno (o tools/rpg/build_bw2_mapa3d.py trae los de B2W2)."
 	_sin_mapa.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_sin_mapa.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	centro.add_child(_sin_mapa)
@@ -177,9 +187,7 @@ func abrir_proyecto(raiz: String) -> void:
 	raiz_abs = raiz
 	catalogo = CatalogoModelos3D.de(raiz)
 	paleta.poner_catalogo(catalogo)
-	zonas.clear()
-	for z in Mapa3DDoc.zonas(raiz):
-		zonas.add_item(z)
+	_listar_zonas()
 	if zonas.item_count > 0:
 		zonas.select(0)
 		abrir(zonas.get_item_text(0))
@@ -187,6 +195,19 @@ func abrir_proyecto(raiz: String) -> void:
 		doc = null
 		historial = null
 		_actualizar()
+
+
+func _listar_zonas() -> void:
+	zonas.clear()
+	for z in Mapa3DDoc.zonas(raiz_abs):
+		zonas.add_item(z)
+
+
+## Abre el diálogo «Nuevo mapa 3D».
+func nuevo_mapa() -> void:
+	if raiz_abs.is_empty():
+		return
+	dialogo_nuevo.preguntar(raiz_abs)
 
 
 func abrir(zona: String) -> Error:
@@ -459,6 +480,7 @@ func _actualizar() -> void:
 	vista.visible = hay
 	_sin_mapa.visible = not hay
 	boton_guardar.disabled = not hay
+	boton_nuevo.disabled = raiz_abs.is_empty()
 	boton_deshacer.disabled = historial == null or not historial.puede_deshacer()
 	boton_rehacer.disabled = historial == null or not historial.puede_rehacer()
 	boton_guardar.text = "Guardar*" if historial != null and historial.sucio() else "Guardar"
