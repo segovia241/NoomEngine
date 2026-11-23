@@ -1,36 +1,97 @@
+@tool
 class_name BattleCommandButton
-extends PanelContainer
-## Botón del menú de combate (LUCHAR, MOCHILA, POKéMON, HUIR y los movimientos), con forma de
-## paralelogramo: icono, texto y una flecha cuando está elegido. Escena plantilla:
-## scenes/battle/battle_command_button.tscn. Sustituible por cualquier escena con setup(info).
+extends Control
+## Botón de la pantalla táctil del combate de B2W2 (LUCHAR, MOCHILA, POKéMON, HUIR, volver y los de
+## sí / no y objetivos): la imagen de su placa (graphics/ui/battle/touch/, de
+## tools/battle/build_b2w2_battle_ui.py, sin las letras de la versión americana) y el texto encima,
+## con la fuente de B2W2 y su sombra. Todo se cambia en el inspector: imagen, texto, dónde va el texto,
+## colores y el rectángulo que rodea el cursor de esquinas. Escena: scenes/battle/battle_command_button.tscn.
+## Se pulsa con el ratón o el dedo (como la pantalla táctil): `pressed`.
 
-@export var normal_style: StyleBox
-@export var selected_style: StyleBox
-@export var disabled_style: StyleBox
-@export var text_color := Color(0.88, 0.93, 1.0)
-@export var selected_text_color := Color(1, 1, 1)
-@export var disabled_text_color := Color(0.45, 0.5, 0.6)
+signal pressed
 
-@onready var _arrow: Label = %Arrow
-@onready var _icon: TextureRect = %Icon
-@onready var _label: Label = %Label
-@onready var _detail: Label = %Detail
+## La placa del botón.
+@export var texture: Texture2D:
+	set(v):
+		texture = v
+		_refrescar()
+@export var text := "":
+	set(v):
+		text = v
+		_refrescar()
+## Dónde va el texto (en píxeles del botón; el texto se centra en él).
+@export var text_rect := Rect2(0, 0, 64, 16):
+	set(v):
+		text_rect = v
+		_refrescar()
+## Colores de la letra y de la sombra (los de la placa de B2W2).
+@export var text_color := Color8(255, 255, 255):
+	set(v):
+		text_color = v
+		_refrescar()
+@export var shadow_color := Color8(115, 115, 115):
+	set(v):
+		shadow_color = v
+		_refrescar()
+## Cómo se ve desactivado (B2W2 oscurece la paleta).
+@export var disabled_modulate := Color(0.45, 0.45, 0.5)
+## El rectángulo que rodea el cursor de esquinas (vacío = todo el botón), como los TouchRect de
+## btlv_input.c.
+@export var cursor_rect := Rect2()
+
+var disabled := false
+var selected := false
+
+@onready var _imagen: TextureRect = $Imagen
+@onready var _texto: Label = $Texto
 
 
-## info: {text, icon (Texture2D), detail (p. ej. "PP 10/15"), selected, disabled}.
+func _ready() -> void:
+	_refrescar()
+
+
+## info: {text, selected, disabled, texture} (la API del menú del combate). Con `texture` (las
+## casillas de objetivo y de sí / no), el texto va centrado en toda la placa.
 func setup(info: Dictionary) -> void:
+	var tex: Texture2D = info.get("texture", null)
+	if tex != null:
+		texture = tex
+		text_rect = Rect2(Vector2.ZERO, tex.get_size())
+	if info.has("text") and not String(info["text"]).is_empty():
+		text = String(info["text"])
+	selected = bool(info.get("selected", false))
+	disabled = bool(info.get("disabled", false))
+	_refrescar()
+
+
+## El rectángulo del cursor en coordenadas del padre de este botón.
+func cursor_area() -> Rect2:
+	var r := cursor_rect if cursor_rect.has_area() else Rect2(Vector2.ZERO, size)
+	return Rect2(position + r.position * scale, r.size * scale)
+
+
+func _refrescar() -> void:
 	if not is_node_ready():
-		await ready
-	var selected: bool = info.get("selected", false)
-	var disabled: bool = info.get("disabled", false)
-	add_theme_stylebox_override("panel", disabled_style if disabled and disabled_style else (selected_style if selected else normal_style))
-	_label.text = String(info.get("text", ""))
-	var col := disabled_text_color if disabled else (selected_text_color if selected else text_color)
-	_label.add_theme_color_override("font_color", col)
-	_detail.text = String(info.get("detail", ""))
-	_detail.visible = not _detail.text.is_empty()
-	_detail.add_theme_color_override("font_color", col)
-	var icon: Texture2D = info.get("icon", null)
-	_icon.texture = icon
-	_icon.visible = icon != null
-	_arrow.modulate.a = 1.0 if selected else 0.0
+		return
+	_imagen.texture = texture
+	if texture != null:
+		custom_minimum_size = texture.get_size()
+		size = texture.get_size()
+	_texto.text = text
+	_texto.visible = not text.is_empty()
+	_texto.position = text_rect.position
+	_texto.size = text_rect.size
+	var m := _texto.material as ShaderMaterial
+	if m != null:
+		m.set_shader_parameter("letra", text_color)
+		m.set_shader_parameter("sombra", shadow_color)
+	modulate = disabled_modulate if disabled else Color.WHITE
+
+
+func _gui_input(event: InputEvent) -> void:
+	if disabled:
+		return
+	if (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) \
+			or (event is InputEventScreenTouch and event.pressed):
+		accept_event()
+		pressed.emit()

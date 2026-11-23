@@ -302,8 +302,8 @@ const NO_RUNNING_TEXT := "¡No! ¡No puedes huir de un combate contra un Entrena
 ## de mensajes a lo ancho, como en pokeemerald; al elegir acción o movimiento se vuelve a partir
 ## en mensaje + menú (la caja recupera el tamaño que tiene en el editor).
 @export var compact_messages := true
-@export var message_full_left := 8.0
-@export var message_full_right := 632.0
+@export var message_full_left := 0.0
+@export var message_full_right := 640.0
 ## Ocultar también la franja oscura de abajo y su línea mientras salen mensajes.
 @export var hide_bottom_bar_in_messages := false
 @export var bottom_layout_time := 0.12
@@ -311,6 +311,12 @@ const NO_RUNNING_TEXT := "¡No! ¡No puedes huir de un combate contra un Entrena
 @export_group("Menús")
 ## Botón del menú de acciones y movimientos (cuadrícula de 2×2): escena con setup(info).
 @export var command_button_scene: PackedScene
+## Casilla de un movimiento (scenes/battle/battle_move_button.tscn: la de B2W2 con la paleta del tipo).
+@export var move_button_scene: PackedScene
+## Placas de los objetivos (dobles: rivales arriba, propios abajo) y de sí / no.
+@export var target_foe_texture: Texture2D
+@export var target_ally_texture: Texture2D
+@export var choice_texture: Texture2D
 ## Icono de cada acción del menú principal.
 @export var command_icons: Dictionary = {}
 ## Insignias de tipo (types_ico.png) para los movimientos, en el orden de BattleHud.type_order.
@@ -323,6 +329,8 @@ const NO_RUNNING_TEXT := "¡No! ¡No puedes huir de un combate contra un Entrena
 @export var cursor_blank := "   "
 
 var runner: PSBattleRunner
+## Los botones del menú abierto, en el orden de sus entradas.
+var _menu_buttons: Array = []
 ## Filtro propio de mecánicas: func(kind: String, request: Dictionary) -> bool.
 var mechanic_filter: Callable
 ## Mecánicas que se pueden usar este turno y la elegida (-1 = ninguna).
@@ -407,7 +415,7 @@ var _panels := {}
 ## Última habilidad enseñada (para no repetirla en varias líneas del mismo efecto).
 var _last_ability := ""
 var _menu_panel: Control
-var _menu_box: Container
+var _menu_box: Control
 var _prev_keys: int = 0
 
 
@@ -445,6 +453,13 @@ func _build_ui() -> void:
 	_menu_panel = %CommandPanel
 	_menu_box = %CommandItems
 	_msg_rect = Vector2(%MessageBox.offset_left, %MessageBox.offset_right)
+	# La caja de mensajes del combate de B2W2 (btlv_scu.c) va a ×2 en %MessageBox/Escala.
+	var box: Control = %MessageBox
+	var esc := box.get_node_or_null("Escala") as Control
+	if esc != null:
+		var fit := func() -> void: esc.size = box.size / esc.scale
+		box.resized.connect(fit)
+		fit.call()
 	_apply_bottom_layout(true)
 
 
@@ -661,16 +676,38 @@ func _say(text: String) -> void:
 
 
 func _show_menu(entries: Array) -> void:
-	# Acciones y movimientos: botones en la cuadrícula %CommandItems; el equipo, lista en %PartyPanel.
+	# El equipo, lista en %PartyPanel. LUCHAR / MOCHILA / POKéMON / HUIR, los botones de
+	# %MainCommands (colocados en la escena); movimientos, objetivos y sí / no, botones de la pantalla
+	# táctil de B2W2 en la cuadrícula %CommandItems. El cursor de esquinas (%MenuCursor) rodea el elegido.
 	var party := mode == Mode.PARTY
 	var panel: Control = %PartyPanel if party else %CommandPanel
 	if panel != _menu_panel:
 		_menu_panel.visible = false
 	_menu_panel = panel
-	_menu_box = %PartyItems if party else %CommandItems
+	var main_box := get_node_or_null("%MainCommands") as Control
+	var use_main := mode == Mode.MAIN and main_box != null and main_box.get_child_count() >= entries.size()
+	if main_box != null:
+		main_box.visible = use_main
+	_menu_box = %PartyItems if party else (main_box if use_main else %CommandItems)
+	if not party:
+		%CommandItems.visible = not use_main
+	_menu_buttons = []
+	if use_main:
+		for i in entries.size():
+			var b: Node = main_box.get_child(i)
+			var info: Dictionary = entries[i].duplicate()
+			info["selected"] = i == cursor
+			b.setup(info)
+			_connect_menu_button(b, i)
+			_menu_buttons.append(b)
+		_menu_panel.visible = true
+		_point_menu_cursor()
+		return
 	for c in _menu_box.get_children():
 		_menu_box.remove_child(c)
 		c.queue_free()
+	if not party and _menu_box is GridContainer:
+		(_menu_box as GridContainer).columns = 1 if mode == Mode.CHOICE else 2
 	for i in entries.size():
 		var e: Dictionary = entries[i]
 		if party or command_button_scene == null:
@@ -680,14 +717,86 @@ func _show_menu(entries: Array) -> void:
 			l.text = (cursor_mark if i == cursor else cursor_blank) + String(e["text"])
 			_menu_box.add_child(l)
 			continue
-		var b: Node = command_button_scene.instantiate()
+		var scene := move_button_scene if mode == Mode.MOVES and move_button_scene != null else command_button_scene
+		var b: Node = scene.instantiate()
 		_menu_box.add_child(b)
 		var info := e.duplicate()
 		info["selected"] = i == cursor
 		if not info.has("icon"):
 			info["icon"] = command_icons.get(String(e["text"]), null)
+		if not info.has("texture"):
+			match mode:
+				Mode.TARGET:
+					info["texture"] = target_foe_texture if i < side_size() else target_ally_texture
+				Mode.CHOICE:
+					info["texture"] = choice_texture
 		b.setup(info)
+		_connect_menu_button(b, i)
+		_menu_buttons.append(b)
 	_menu_panel.visible = true
+	_point_menu_cursor()
+
+
+## Clic o toque en un botón del menú (como la pantalla táctil de B2W2): lo elige y lo confirma.
+func _connect_menu_button(b: Node, i: int) -> void:
+	if not b.has_signal("pressed"):
+		return
+	for c in b.get_signal_connection_list("pressed"):
+		b.disconnect("pressed", c["callable"])
+	b.connect("pressed", _on_menu_button_pressed.bind(i))
+
+
+func _on_menu_button_pressed(i: int) -> void:
+	if mode == Mode.CHOICE:
+		cursor = i
+		_choice_made.emit(i == 0)
+		return
+	if not mode in [Mode.MAIN, Mode.MOVES, Mode.TARGET]:
+		return
+	var entries := _current_entries()
+	if i >= entries.size() or entries[i].get("disabled", false):
+		return
+	cursor = i
+	_show_menu(entries)
+	_menu_accept(entries)
+
+
+## El cursor de esquinas alrededor del botón elegido (cuando la cuadrícula ya colocó los botones).
+func _point_menu_cursor() -> void:
+	var cur := get_node_or_null("%MenuCursor") as Control
+	if cur == null:
+		return
+	cur.visible = cursor >= 0 and cursor < _menu_buttons.size()
+	if not cur.visible:
+		return
+	await get_tree().process_frame
+	if not is_instance_valid(cur) or cursor >= _menu_buttons.size() or not is_instance_valid(_menu_buttons[cursor]):
+		return
+	var b: Control = _menu_buttons[cursor]
+	var r: Rect2 = b.cursor_rect if "cursor_rect" in b and (b.cursor_rect as Rect2).has_area() else Rect2(Vector2.ZERO, b.size)
+	cur.point_to(Rect2(b.global_position - cur.global_position + r.position, r.size))
+
+
+## Botón vecino en una dirección según dónde están en pantalla (el mando de LUCHAR, MOCHILA,
+## POKéMON y HUIR no es una cuadrícula). -1 si no hay.
+func _menu_neighbor(dir: Vector2) -> int:
+	if cursor < 0 or cursor >= _menu_buttons.size():
+		return -1
+	var from: Vector2 = (_menu_buttons[cursor] as Control).get_global_rect().get_center()
+	var best := -1
+	var best_d := INF
+	for i in _menu_buttons.size():
+		if i == cursor:
+			continue
+		var d: Vector2 = (_menu_buttons[i] as Control).get_global_rect().get_center() - from
+		var along := d.dot(dir)
+		if along <= 1.0:
+			continue
+		var score := along + absf(d.dot(Vector2(dir.y, dir.x))) * 2.0
+		if score < best_d:
+			best_d = score
+			best = i
+	return best
 
 
 ## Insignia de tipo de un movimiento ("Fire") para su botón.
@@ -2011,7 +2120,11 @@ func _move_entries() -> Array:
 			var mx: Array = act.get("maxMoves", {}).get("maxMoves", [])
 			if i < mx.size():
 				mname = ItemEffects.move_name(String(mx[i].get("move", "")))
-		out.append({"text": mname, "detail": pp, "disabled": disabled, "icon": _type_icon(mtype)})
+		var e := {"text": mname, "detail": pp, "disabled": disabled, "icon": _type_icon(mtype), "type": mtype}
+		if d.has("pp") and d.has("maxpp"):
+			e["pp"] = int(d["pp"])
+			e["maxpp"] = int(d["maxpp"])
+		out.append(e)
 	return out
 
 
@@ -2209,7 +2322,14 @@ func _update_menu(keys: int) -> void:
 	if entries.is_empty():
 		return
 	var grid := mode != Mode.PARTY and command_button_scene != null
-	if grid and keys & (RpgInput.UP | RpgInput.DOWN | RpgInput.LEFT | RpgInput.RIGHT):
+	if grid and mode == Mode.MAIN and keys & (RpgInput.UP | RpgInput.DOWN | RpgInput.LEFT | RpgInput.RIGHT) \
+			and _menu_box == get_node_or_null("%MainCommands"):
+		var dir := Vector2.UP if keys & RpgInput.UP else (Vector2.DOWN if keys & RpgInput.DOWN else (Vector2.LEFT if keys & RpgInput.LEFT else Vector2.RIGHT))
+		var n := _menu_neighbor(dir)
+		if n >= 0:
+			cursor = n
+			_show_menu(entries)
+	elif grid and keys & (RpgInput.UP | RpgInput.DOWN | RpgInput.LEFT | RpgInput.RIGHT):
 		# Cuadrícula de 2×2: arriba/abajo cambian de fila, izquierda/derecha de columna.
 		var c := cursor
 		if keys & RpgInput.UP and c >= 2: c -= 2
@@ -2242,38 +2362,43 @@ func _update_menu(keys: int) -> void:
 			cursor = 0
 			_open_main()
 	elif keys & RpgInput.A:
-		if entries[cursor].get("disabled", false):
-			return
-		match mode:
-			Mode.MAIN:
-				match cursor:
-					0:
-						_open_moves()
-					1:
-						_open_bag()
-					2:
-						_select_party()
-					3:
-						_select_run()
-			Mode.MOVES:
-				_move_cursor[slot_name()] = cursor
-				var kind := current_mechanic()
-				var mech := String(MECHANIC_CHOICE[kind]) if not kind.is_empty() else ""
-				var target := _move_target(cursor, kind)
-				mechanic_index = -1
-				if side_size() > 1 and target in TARGET_CHOICES:
-					_pending_move = {"move": cursor + 1, "mechanic": mech, "target": target}
-					_open_targets()
-				else:
-					_slot_chosen("move %d" % (cursor + 1) + (" " + mech if not mech.is_empty() else ""), mech)
-			Mode.TARGET:
-				var loc := int(entries[cursor]["loc"])
-				var mv := _pending_move
-				_pending_move = {}
-				var mech2 := String(mv["mechanic"])
-				_slot_chosen("move %d %d" % [mv["move"], loc] + (" " + mech2 if not mech2.is_empty() else ""), mech2)
-			Mode.PARTY:
-				_slot_chosen("switch %d" % (cursor + 1))
+		_menu_accept(entries)
+
+
+## Confirma la entrada del cursor (A o un toque en su botón).
+func _menu_accept(entries: Array) -> void:
+	if entries[cursor].get("disabled", false):
+		return
+	match mode:
+		Mode.MAIN:
+			match cursor:
+				0:
+					_open_moves()
+				1:
+					_open_bag()
+				2:
+					_select_party()
+				3:
+					_select_run()
+		Mode.MOVES:
+			_move_cursor[slot_name()] = cursor
+			var kind := current_mechanic()
+			var mech := String(MECHANIC_CHOICE[kind]) if not kind.is_empty() else ""
+			var target := _move_target(cursor, kind)
+			mechanic_index = -1
+			if side_size() > 1 and target in TARGET_CHOICES:
+				_pending_move = {"move": cursor + 1, "mechanic": mech, "target": target}
+				_open_targets()
+			else:
+				_slot_chosen("move %d" % (cursor + 1) + (" " + mech if not mech.is_empty() else ""), mech)
+		Mode.TARGET:
+			var loc := int(entries[cursor]["loc"])
+			var mv := _pending_move
+			_pending_move = {}
+			var mech2 := String(mv["mechanic"])
+			_slot_chosen("move %d %d" % [mv["move"], loc] + (" " + mech2 if not mech2.is_empty() else ""), mech2)
+		Mode.PARTY:
+			_slot_chosen("switch %d" % (cursor + 1))
 
 
 ## La mochila en modo combate. Si se usa un objeto, el jugador gasta el turno.

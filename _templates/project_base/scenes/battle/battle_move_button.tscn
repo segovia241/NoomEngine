@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battle_move_button.gd" id="1_script"]
+[ext_resource type="Shader" path="res://addons/nova_rpg/mensajes/texto_bw2.gdshader" id="2_shader"]
+[ext_resource type="FontFile" path="res://graphics/ui/mensajes/fuente_bw2.fnt" id="3_font"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/touch/movimiento_vacio.png" id="4_empty"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/touch/movimiento_normal.png" id="5_tile"]
+[ext_resource type="Texture2D" path="res://graphics/ui/resumen/tipos/normal.png" id="6_type"]
+
+[sub_resource type="ShaderMaterial" id="NombreMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("2_shader")
+shader_parameter/letra = Color(1, 1, 1, 1)
+shader_parameter/sombra = Color(0.45, 0.45, 0.45, 1)
+shader_parameter/extra = Color(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="PPMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("2_shader")
+shader_parameter/letra = Color(1, 1, 1, 1)
+shader_parameter/sombra = Color(0.45, 0.45, 0.45, 1)
+shader_parameter/extra = Color(0, 0, 0, 0)
+
+[node name="BattleMoveButton" type="Control"]
+custom_minimum_size = Vector2(127, 44)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 127.0
+offset_bottom = 44.0
+script = ExtResource("1_script")
+empty_tile = ExtResource("4_empty")
+
+[node name="Casilla" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 127.0
+offset_bottom = 44.0
+mouse_filter = 2
+texture = ExtResource("5_tile")
+stretch_mode = 2
+
+[node name="Tipo" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 23.0
+offset_right = 50.0
+offset_bottom = 39.0
+mouse_filter = 2
+texture = ExtResource("6_type")
+stretch_mode = 2
+
+[node name="Nombre" type="Label" parent="."]
+material = SubResource("NombreMaterial")
+layout_mode = 0
+offset_top = 8.0
+offset_right = 127.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 15
+text = "Placaje"
+horizontal_alignment = 1
+
+[node name="PPTexto" type="Label" parent="."]
+material = SubResource("PPMaterial")
+layout_mode = 0
+offset_left = 53.0
+offset_top = 24.0
+offset_right = 70.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 15
+text = "PP"
+
+[node name="PP" type="Label" parent="."]
+material = SubResource("PPMaterial")
+layout_mode = 0
+offset_left = 70.0
+offset_top = 24.0
+offset_right = 110.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 15
+text = "35/35"
+horizontal_alignment = 1
