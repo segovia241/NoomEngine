@@ -234,8 +234,9 @@ el actor no puede tenerla. Ese billboard es del tipo `BILLBOARD_ACTOR_TYPE_FACE_
 unidades (escala 1 en la escena de efectos, `FIELD_EFFECT_SCALE` 8, con el cuadro de ±1), y se dibuja
 con la mitad del adelanto de los actores (`objectProjectionMatrixOffset / 2`). Aquí es
 `Sombra3DBW2` (hijo `Sombra` del actor): un cuadro tumbado de una casilla bajo los pies, acercado a la
-cámara 1 unidad (menos que el plano de profundidad del actor) y encogido en la misma proporción, así
-que se ve en el mismo sitio y tamaño, por delante del suelo y detrás del personaje. (Antes iba de pie mirando a la
+cámara 1 unidad y encogido en la misma proporción (se ve en el mismo sitio y tamaño), con la
+profundidad de un plano vertical por el pie adelantado `Sombra3DBW2.PLANO` (2, la mitad que los
+actores, como los efectos de B2W2): por delante del suelo de alrededor y detrás del personaje. (Antes iba de pie mirando a la
 cámara, como un sprite: la elipse subía por detrás de las piernas y los personajes parecían
 flotar.) A diferencia de B2W2, que la centra en los pies (la elipse asoma por delante), Nova la
 lleva 2,5 unidades hacia atrás, alejándose de la cámara (`Sombra3DBW2.atras`; 0 = como B2W2): el borde
@@ -378,9 +379,16 @@ vertical por el pie**, adelantado hacia la cámara (`Billboard3DBW2.VERTEX_PLANO
 la posición en pantalla no cambia, solo la z del clip):
 - actores `Jugador3DBW2.PROFUNDIDAD` (4); la montura del Surf la mitad (queda siempre detrás del
   jugador); la hierba al pisar, 6 más que el actor (le tapa las piernas a quien está en ella);
+- la sombra, la mitad (2): por delante del suelo, por detrás del actor;
 - así una roca o un cartel que el jugador tiene delante lo tapan, y el edificio que tiene detrás no se
   le mete en la cabeza. (Antes se adelantaba el sprite entero 28 unidades por la línea de visión y se
   dibujaba encima de lo que tenía hasta casi dos casillas por delante.)
+- **Trampa:** `VERTEX_PLANO` escribe `POSITION` siempre, también sin plano (`plano_activo` falso, la
+  proyección de siempre). En cuanto un shader espacial usa `POSITION`, Godot hace
+  `gl_Position = position` con `position` empezando en `vec4(1.0)`: si solo se escribe dentro del `if`,
+  sin plano todos los vértices caen en el mismo punto y el cuadro no se ve. Así desaparecieron las
+  sombras de los actores con el commit que trajo el plano (08efa5e5), porque la sombra no lo usaba; la
+  prueba lo comprueba en el código del shader y mira, con la malla del mapa, que el suelo no la tape.
 
 ## Animaciones de patrón (flores, orillas, espuma, cascadas)
 Como B2W2 (`FieldTerrainAnimator_LoadTexPat`, `field_ground_anime.c`): el área dice qué paquete usa
