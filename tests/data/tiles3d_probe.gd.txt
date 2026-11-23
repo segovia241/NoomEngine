@@ -1,0 +1,161 @@
+extends Node
+## Sonda de test_tiles3d (dentro del proyecto): el mapa hecho solo con tiles 3D se juega: la malla de
+## los tiles (con la orilla del agua y las paredes de la meseta), el jugador empieza en la llegada, anda,
+## choca con el árbol y con el acantilado, sube a la meseta por la rampa y surfea en el estanque. Y el
+## mapa de ejemplo de la plantilla (ejemplo_tiles: agua con orilla y montaña con bordes).
+
+var failures := 0
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func _press(action: String, on: bool) -> void:
+	var e := InputEventAction.new()
+	e.action = action
+	e.pressed = on
+	Input.parse_input_event(e)
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _tap(action: String) -> void:
+	_press(action, true)
+	await _frames(3)
+	_press(action, false)
+	await _frames(3)
+
+
+func _hasta(cond: Callable, n: int) -> bool:
+	for i in n:
+		if cond.call():
+			return true
+		await _frames(1)
+	return cond.call()
+
+
+func _cerrar_mensajes(campo: Campo3DBW2) -> void:
+	for i in 80:
+		if not campo.caja.is_open():
+			return
+		await _tap("nova_a")
+
+
+func _hasta_eleccion(campo: Campo3DBW2) -> bool:
+	for i in 60:
+		if campo._eleccion != null:
+			return true
+		await _tap("nova_a")
+	return campo._eleccion != null
+
+
+## Anda hacia `accion` hasta que `cond` (o se acaben los fotogramas) y suelta.
+func _andar(j: Jugador3DBW2, accion: String, cond: Callable, n := 90) -> bool:
+	_press(accion, true)
+	var ok := await _hasta(cond, n)
+	_press(accion, false)
+	await _hasta(func() -> bool: return not j.moviendo, 40)
+	return ok
+
+
+func _v(a: Array) -> Vector2i:
+	return Vector2i(int(a[0]), int(a[1]))
+
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	PlayerData.new_game()
+	PlayerData.current.player_name = "Nico"
+	var esperado: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tiles_esperado.json"))
+	var zona: String = esperado["zona"]
+	check(DebugMenu.maps3d_list().has(zona), "sale en DEBUG > Mapas 3D")
+	var mapa := (load("res://scenes/maps3d/%s.tscn" % zona) as PackedScene).instantiate() as Mapa3DBW2
+	add_child(mapa)
+	await _frames(2)
+	check(mapa.tiles != null and mapa.capa == null, "el mapa tiene tiles 3D (sin capa de terreno ni trozos)")
+	var superficies := {}
+	if mapa.tiles != null:
+		for mi: MeshInstance3D in mapa.tiles.find_children("*", "MeshInstance3D", false, false):
+			for s in mi.mesh.get_surface_count():
+				superficies[mi.mesh.surface_get_name(s)] = true
+				var mat := mi.mesh.surface_get_material(s) as ShaderMaterial
+				if mat == null or not "texelFetch" in mat.shader.code:
+					superficies["sin material de la DS"] = true
+	var ts := mapa.tiles.juego if mapa.tiles != null else null
+	var nombres := {}
+	if ts != null:
+		for id in ts.orden:
+			nombres[ts.tile(id)["nombre"]] = ts.tile(id)
+	check(ts != null and nombres.has("Agua") and superficies.has(nombres["Agua"]["borde"]), "la malla tiene la orilla del agua (autotile) %s" % [superficies.keys()])
+	check(ts != null and superficies.has(nombres["Montaña"]["pared"]) and superficies.has(nombres["Montaña"]["cornisa"]), "y las paredes de la meseta con su cornisa")
+	check(ts != null and superficies.has(nombres["Árbol"]["sprite"]) and not superficies.has("sin material de la DS"), "y el árbol; todo con el material de la DS")
+	var j := mapa.jugador
+	var campo := mapa.campo
+	var ll := _v(esperado["llegada"])
+	check(j.casilla == ll and absf(j.position.y) < 0.01, "el jugador empieza en la llegada, a altura 0 (%s)" % j.casilla)
+	# Anda.
+	var anda := await _andar(j, "nova_right", func() -> bool: return j.casilla == ll + Vector2i(1, 0))
+	check(anda, "anda por los tiles (%s)" % j.casilla)
+	# Choca con el árbol.
+	var arbol := _v(esperado["arbol"])
+	check(mapa.bloquea(arbol), "el árbol bloquea su casilla")
+	j.colocar(arbol - Vector2i(1, 0), RpgConst.DIR_EAST)
+	await _frames(2)
+	await _andar(j, "nova_right", func() -> bool: return j.casilla == arbol, 40)
+	check(j.casilla == arbol - Vector2i(1, 0), "y no lo atraviesa (%s)" % j.casilla)
+	# El acantilado de la meseta: no se sube andando; por la rampa sí.
+	var meseta := _v(esperado["meseta"])
+	var rampa := _v(esperado["rampa"])
+	check(absf(mapa.altura_en(Mapa3DBW2.centro_casilla(meseta)) - 16.0) < 0.01, "la meseta está a 16")
+	check(not mapa.puede_pasar(meseta + Vector2i(-2, 0), meseta + Vector2i(-1, 0)), "acantilado: no se sube andando")
+	j.colocar(rampa + Vector2i(0, 1), RpgConst.DIR_NORTH)
+	await _frames(2)
+	var sube := await _andar(j, "nova_up", func() -> bool: return j.casilla == rampa + Vector2i(0, -1), 120)
+	check(sube and absf(j.position.y - 16.0) < 0.5, "sube a la meseta por la rampa (%s, altura %.1f)" % [j.casilla, j.position.y])
+	# El agua: Surf.
+	var agua := _v(esperado["agua"])
+	check(Surf3DBW2.es_agua(mapa, agua) and not Surf3DBW2.permite_paso(mapa, false, agua), "el estanque es agua; a pie no se entra")
+	GameFlags.set_flag("surf_sin_pokemon", true)
+	var orilla := _v(esperado["orilla_desde"])
+	j.colocar(orilla, RpgConst.DIR_EAST)
+	await _frames(4)
+	await _tap("nova_a")
+	var hay := await _hasta_eleccion(campo)
+	check(hay, "A mirando al agua: «¿Quieres usar Surf?»")
+	await _tap("nova_a")
+	await _cerrar_mensajes(campo)
+	var surfea := await _hasta(func() -> bool: return j.surfeando and not campo.surf.saltando and not campo.ocupado, 240)
+	check(surfea and j.casilla == orilla + Vector2i(1, 0), "salta al agua y surfea (%s)" % j.casilla)
+	var nada := await _andar(j, "nova_right", func() -> bool: return j.casilla == orilla + Vector2i(2, 0))
+	check(nada and j.surfeando, "surfeando anda por el agua (%s)" % j.casilla)
+	mapa.queue_free()
+	await _frames(2)
+	# El mapa de ejemplo de la plantilla, hecho solo con tiles.
+	if ResourceLoader.exists("res://scenes/maps3d/ejemplo_tiles.tscn"):
+		var ej := (load("res://scenes/maps3d/ejemplo_tiles.tscn") as PackedScene).instantiate() as Mapa3DBW2
+		add_child(ej)
+		await _frames(2)
+		var n_agua := 0
+		var n_alto := 0
+		var hay_rampa := false
+		if ej.tiles != null:
+			for c: Vector2i in ej.tiles.rejilla.celdas:
+				var t := ej.terreno_en(Mapa3DBW2.centro_casilla(c))
+				if Surf3DBW2.es_agua(ej, c):
+					n_agua += 1
+				if float(t.get("altura", 0.0)) >= 16.0:
+					n_alto += 1
+				hay_rampa = hay_rampa or RejillaTiles3D.rampa(int(ej.tiles.rejilla.celdas[c][1])) > 0
+		check(ej.tiles != null and ej.get_node("Trozos").get_child_count() == 0 and ej.capa == null, "ejemplo_tiles: solo tiles (sin trozos)")
+		check(n_agua >= 20 and n_alto >= 20 and hay_rampa, "con agua (%d casillas), montaña (%d) y rampa" % [n_agua, n_alto])
+		check(not ej.bloquea(ej.jugador.casilla), "el jugador empieza en una casilla libre (%s)" % ej.jugador.casilla)
+	else:
+		check(false, "la plantilla trae el mapa de ejemplo ejemplo_tiles")
+	print("PROBE OK" if failures == 0 else "PROBE FALLA (%d)" % failures)
+	get_tree().quit(1 if failures > 0 else 0)

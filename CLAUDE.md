@@ -33,7 +33,10 @@ los warps de B2W2 (`Warps3DBW2`, transiciones `TransicionBW2`): prueba `tests/te
 mover, girar y borrar props, pincel y goma para árboles y hierba, contacto con el suelo, importar .glb,
 deshacer, probar; vegetación de B2W2 sacada de los trozos con `tools/rpg/build_bw2_naturaleza.py`): `docs/EDITOR_MAPAS_3D.md`
 (`main/Tool/editor_mapas/tres_d/`): pincel de árboles y hierba, terreno editable (elevaciones,
-acantilados, tipo de suelo). Pruebas: `tests/test_editor_mapas_3d.gd`, `tests/test_terreno_editable_3d.gd`. Biblioteca de todos
+acantilados, tipo de suelo). Pruebas: `tests/test_editor_mapas_3d.gd`, `tests/test_terreno_editable_3d.gd`.
+Mapas 3D **por tiles como el 2D** (paleta de tiles 3D con autotile, alturas, colisión del tile, creador de tiles desde PNG,
+sin trozos ni Blender; addon `addons/nova_tiles3d`, mismo código en editor y juego): `docs/EDITOR_MAPAS_3D_TILES.md`.
+Prueba: `tests/test_tiles3d.gd`. Biblioteca de todos
 los recursos de mapas de B2W2 por carpetas: `tools/rpg/extraer_bw2_mapas.py` (+ `bw2_biblioteca.py`).
 
 Caja de mensajes de B2W2 (marcos, cola hacia quien habla, fuente, flecha, carteles; estilos

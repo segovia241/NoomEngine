@@ -1,0 +1,37 @@
+{
+	"zona": "ejemplo_tiles",
+	"nombre": "Prado de ejemplo",
+	"fuente": "Nova (editor de mapas 3D, mapa nuevo)",
+	"casilla": 16,
+	"trozo": 512,
+	"camara": {
+		"distancia": 237,
+		"pitch": 9688,
+		"yaw": 0,
+		"fov": 3640,
+		"cerca": 1.0,
+		"lejos": 1024.0,
+		"objetivo": [
+			0.0,
+			4.0,
+			0.0
+		]
+	},
+	"fondo": [
+		0.5161,
+		0.7742,
+		0.9677
+	],
+	"llegada": [
+		14,
+		12
+	],
+	"exterior": true,
+	"planos": [],
+	"trozos": [],
+	"props": [],
+	"repeticion": {},
+	"warps": [],
+	"clima": "CLEAR",
+	"animacion_patron": 0
+}

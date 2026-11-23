@@ -11,7 +11,7 @@ hijos** (redondeada); al cambiar un detalle, recalcula hacia arriba hasta la ra�
 Fuentes al crearlo (21/11/2026): `docs/MVP.md`, `docs/PENDIENTES.md`, `docs/EDITOR_MAPAS_DISENO.md` y
 los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 
-**Nova en total: 79 %**
+**Nova en total: 78 %**
 
 ---
 
@@ -177,7 +177,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 - **Final del juego (créditos)** — 0 %
 - **Datos de la partida** (dinero, tiempo, flags, vars, Dex) — 100 %
 
-## 4. Herramientas de Nova — 82 %
+## 4. Herramientas de Nova — 81 %
 - **Crear proyectos, plantilla `.novatpl` y sandbox** — 100 % (`docs/SANDBOX.md`)
 - **Jugar dentro de Nova (pestaña Jugar)** — 100 % (`docs/JUGAR_EN_NOVA.md`)
 - **Estilo de la app y tema del juego** — 100 % (`docs/ESTILO_NOVA.md`, `docs/TEMA_JUEGO.md`)
@@ -242,4 +242,20 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Crear mapas 3D nuevos y cambiar trozos desde el editor — 50 %
     - Mapa nuevo sin trozos (solo capa de terreno) y ampliarlo alrededor — 100 %
     - Poner o cambiar trozos de B2W2 desde el editor — 0 %
+- **Mapas 3D por tiles, como el 2D** (`docs/EDITOR_MAPAS_3D_TILES.md`; addon `addons/nova_tiles3d`, mismo código en editor y juego) — 70 %
+  - Tileset 3D (JSON + PNG en el proyecto, sin importar en Nova) — 100 %
+  - Creador de tiles desde PNG (suelo, agua animada, montaña con pared y cornisa, objetos en cruz, plano o bloque) — 100 %
+  - Autotile de 47 / 16 piezas generado desde un PNG de borde (orilla del agua, hierba sobre el camino, bordillo) — 100 %
+  - Rejilla con altura por casilla, rampas y escaleras; paredes de acantilado con cornisa — 100 %
+  - Colisión y tipo de casilla desde el tile (agua de Surf, hierba alta con encuentros, objetos que bloquean) y colisión pintada — 100 %
+  - En el juego (`Mapa3DBW2`): malla por bloques, andar, chocar, subir por la rampa y surfear — 100 %
+  - Pintar en el editor: pincel, goma, relleno, rectángulo, cuentagotas, subir, bajar, aplanar, rampa, escalera, bloquear, liberar (un trazo = un paso de deshacer) — 100 %
+  - Interfaz reorganizada: barra de herramientas por grupos, paleta de tiles con miniaturas a la izquierda, panel de la herramienta a la derecha, B2W2… plegado — 100 %
+  - «Nuevo tile…» (creador en Nova) y «Nuevo…» por tiles — 100 %
+  - Tileset Básico de la plantilla (13 tiles de B2W2) y mapa de ejemplo `ejemplo_tiles` hecho solo con tiles — 100 %
+  - Editar o borrar un tile ya creado desde Nova — 0 %
+  - Saltos de salientes y puentes con tiles — 0 %
+  - Objetos de varias casillas y billboards que miran a la cámara — 0 %
+  - Importar atlas de autotile ya hechos — 0 %
+  - Tiles encima de un mapa con trozos de B2W2 (funciona, sin prueba propia) — 50 %
 - **Editores de entrenadores, encuentros y tiendas** — 30 % (se editan en el inspector de Godot; sin pestaña propia)

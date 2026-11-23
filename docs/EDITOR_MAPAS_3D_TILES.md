@@ -128,14 +128,19 @@ tileset **Básico** de la plantilla con texturas de B2W2: hierba, camino, arena,
 `shore01`, montaña `yamagake01` + `gake1_1`, hierba alta, árbol, valla, roca).
 
 ## 7. Interfaz (reorganizada)
-- **Izquierda: paleta de tiles** (como la de tiles del 2D): tileset, cuadrícula de miniaturas por
-  grupos (Suelos, Agua, Objetos), «Nuevo tile…».
-- **Barra única de herramientas** con grupos claros: *Tiles* — Pincel, Goma, Relleno,
-  Rectángulo; *Altura* — Subir, Bajar, Aplanar, Rampa; *Colisión* — Bloquear, Liberar; *Eventos*
-  (personajes); *Modelos* — Seleccionar, Colocar, Pincel y Goma de modelos. Las herramientas de la capa
-  de terreno de B2W2 y de los trozos (Recortar, Restaurar) pasan a un grupo **B2W2 (avanzado)** plegado.
-- **Derecha: panel de la herramienta** (opciones del pincel —tamaño, paso de altura—, el inspector del
-  prop o el de personajes).
+- **Fila 1, el mapa y la vista**: Vista 3D, mapa, Nuevo…, Guardar, Deshacer, Rehacer, Colisiones,
+  Vista B2W2, Centrar, Probar aquí.
+- **Fila 2, todas las herramientas por grupos**: *Tiles* — Pincel (P), Goma (E), Relleno (L),
+  Rectángulo (Q), Cuentagotas (I o Alt + clic); *Altura* — Subir, Bajar, Aplanar, Rampa, Escalera;
+  *Colisión* — Bloquear, Liberar, Por tile; *Eventos* — Personajes (5); *Modelos* — Elegir (1),
+  Colocar (2), Pincel (3), Goma (4) y la rejilla; **B2W2…** (plegado) enseña la fila de la capa de
+  terreno de B2W2 y Recortar / Restaurar los trozos.
+- **Izquierda: paleta de tiles** (`PaletaTiles3D`, como la de tiles del 2D): tileset, miniaturas por
+  grupos (Suelos, Agua, Objetos) con su ayuda (borde, animado, tipo, bloquea), «Nuevo tile…» y debajo el
+  tamaño del pincel (1, 2, 3, 5) y el paso de altura (16 acantilado, 8 escalón).
+- **Derecha: panel de la herramienta**: la paleta de modelos y el inspector con las de Modelos, los
+  personajes con Personajes; con las de tiles se esconde (más vista).
+- Un mapa sin trozos se abre con el Pincel de tiles; la barra de estado dice el tile de la casilla.
 
 ## 8. Fases
 | Fase | Qué | Prueba |
@@ -145,5 +150,41 @@ tileset **Básico** de la plantilla con texturas de B2W2: hierba, camino, arena,
 | (c) | Interfaz reorganizada con la paleta de tiles, Pincel / Goma / Relleno / Rectángulo / Altura / Colisión | `tests/test_tiles3d.gd`, `test_editor_mapas_3d`, `test_terreno_editable_3d`, `test_nuevo_mapa_3d`, `test_personajes_3d` |
 | (d) | Mapa de ejemplo hecho solo con tiles (sin trozos): agua con orilla y montaña con bordes | sonda del juego sobre ese mapa |
 
-## 9. Estado
-(Se va completando al cerrar cada fase.)
+## 9. Estado (23/11/2026)
+Las cuatro fases están hechas y probadas (`tests/test_tiles3d.gd`, que también juega el mapa en un
+proyecto nuevo; y siguen pasando `test_editor_mapas_3d`, `test_terreno_editable_3d`,
+`test_nuevo_mapa_3d` y `test_personajes_3d`).
+
+| Fase | Estado | Archivos |
+|---|---|---|
+| (a) Tileset y generador desde PNG | Hecha | `addons/nova_tiles3d/` (`Tileset3D`, `Autotile3D`, `GeneradorTiles3D`); `tools/rpg/build_tiles3d_basico.gd` → `data/tiles3d/basico.json` y `graphics/tiles3d/basico/` de la plantilla |
+| (b) Rejilla, malla, autotile, alturas, colisión y juego | Hecha | `RejillaTiles3D`, `MallaTiles3D`, `MaterialTiles3D`, `CapaTiles3D`; `Mapa3DBW2` (tiles → capa → trozos); editor: `Terreno3D.tiles`, `Tiles3DDoc`, `ComandoTiles3D`, `NuevoMapa3D.crear_con_tiles` |
+| (c) Interfaz reorganizada con paleta | Hecha | `EditorMapas3D` (barras), `HerrTiles3D`, `PaletaTiles3D`, `DialogoNuevoTile3D`, `DialogoNuevoMapa3D` (por tiles por defecto) |
+| (d) Mapa de ejemplo solo con tiles | Hecha | `tools/rpg/build_mapa_tiles_ejemplo.gd` → `scenes/maps3d/ejemplo_tiles.tscn` (lago con orilla de arena, montaña de dos pisos con rampa y escalera, camino, hierba alta, flores, árboles, vallas, peñas) |
+
+Regenerar lo de la plantilla (en este orden):
+```
+godot --headless --path . --script res://tools/rpg/build_tiles3d_basico.gd
+godot --headless --path . --script res://tools/rpg/build_mapa_tiles_ejemplo.gd
+godot --headless --editor --path . --script res://tools/battle/build_template.gd
+timeout 900 godot --headless --path . res://tests/test_tiles3d.tscn
+```
+
+### Cómo ampliarlo
+- **Un tile nuevo** sin interfaz: `GeneradorTiles3D.anadir_suelo(ts, {...})` / `anadir_objeto` y
+  `ts.guardar()`; con interfaz, «Nuevo tile…». Un campo nuevo del tile se lee en `MallaTiles3D._casilla`
+  (y su tipo en `RejillaTiles3D.tipo_en`).
+- **Una herramienta nueva**: un valor en `HerrTiles3D.Herr`, su fila en `HERRAMIENTAS` (sale sola en la
+  barra, en su grupo) y su caso en `HerrTiles3D._aplicar`.
+- **Una forma de objeto nueva**: `Tileset3D.FORMAS` y su caso en `MallaTiles3D._objeto`.
+- El editor y el juego usan el mismo código del addon: no hay copia que mantener.
+
+### Lo que falta
+- Editar o borrar un tile ya creado desde Nova (hoy: «Nuevo tile…» y el JSON a mano).
+- Saltos de salientes (`TILE_CLASS_LEDGE_*`) y puentes (dos alturas en una casilla).
+- Objetos de varias casillas (un edificio de 3 × 2 como tile) y billboards que miran a la cámara.
+- Importar autotiles ya hechos (atlas de 47 de otros editores) además de generarlos.
+- Mezclar tiles encima de un mapa con trozos de B2W2 funciona (los tiles mandan en sus casillas), pero
+  no tiene prueba propia.
+- Bordes entre tiles a distinta altura más finos (hoy la pieza de borde sale también en el canto de
+  una meseta si el tile tiene borde).
