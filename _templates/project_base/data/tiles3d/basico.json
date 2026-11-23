@@ -1,0 +1,169 @@
+{
+	"nombre": "Básico (B2W2)",
+	"carpeta": "res://graphics/tiles3d/basico",
+	"texels": 1.0,
+	"tiles": [
+		{
+			"nombre": "Hierba",
+			"clase": "suelo",
+			"tapa": "hierba.png",
+			"tipo": 8388608,
+			"id": 1,
+			"une_con": [
+				1,
+				2,
+				3,
+				8
+			]
+		},
+		{
+			"nombre": "Hierba alta",
+			"clase": "suelo",
+			"tapa": "hierba.png",
+			"capas": [
+				[
+					"hierba_alta_capa0.png",
+					3.0
+				],
+				[
+					"hierba_alta_capa1.png",
+					6.0
+				]
+			],
+			"tipo": 2359300,
+			"id": 2,
+			"une_con": [
+				1,
+				2,
+				3,
+				8
+			]
+		},
+		{
+			"nombre": "Flores",
+			"clase": "suelo",
+			"tapa": "hierba.png",
+			"capas": [
+				[
+					"flores_capa0.png",
+					0.25
+				]
+			],
+			"tipo": 8388608,
+			"id": 3,
+			"une_con": [
+				1,
+				2,
+				3,
+				8
+			]
+		},
+		{
+			"nombre": "Camino",
+			"clase": "suelo",
+			"tapa": "camino.png",
+			"borde": "camino_borde47.png",
+			"piezas": 47,
+			"cornisa": "camino_cornisa.png",
+			"tipo": 8388608,
+			"id": 4,
+			"une_con": [
+				5,
+				6
+			]
+		},
+		{
+			"nombre": "Arena",
+			"clase": "suelo",
+			"tapa": "arena.png",
+			"borde": "arena_borde47.png",
+			"piezas": 47,
+			"tipo": 8388619,
+			"id": 5,
+			"une_con": [
+				4,
+				6
+			]
+		},
+		{
+			"nombre": "Baldosa",
+			"clase": "suelo",
+			"tapa": "baldosa.png",
+			"borde": "baldosa_borde47.png",
+			"piezas": 47,
+			"tipo": 8388608,
+			"id": 6
+		},
+		{
+			"nombre": "Agua",
+			"clase": "agua",
+			"tapa": "agua.png",
+			"fotogramas": 4,
+			"fps": 3.0,
+			"borde": "agua_borde47.png",
+			"piezas": 47,
+			"tipo": 5636157,
+			"id": 7
+		},
+		{
+			"nombre": "Montaña",
+			"clase": "suelo",
+			"tapa": "montana.png",
+			"pared": "_pared.png",
+			"cornisa": "_cornisa.png",
+			"tipo": 8388608,
+			"id": 8,
+			"une_con": [
+				1,
+				2,
+				3
+			]
+		},
+		{
+			"nombre": "Roca",
+			"clase": "suelo",
+			"tapa": "roca.png",
+			"tipo": 8454145,
+			"id": 9
+		},
+		{
+			"nombre": "Árbol",
+			"clase": "objeto",
+			"forma": "cruz",
+			"bloquea": true,
+			"sprite": "arbol.png",
+			"id": 10
+		},
+		{
+			"nombre": "Pino",
+			"clase": "objeto",
+			"forma": "cruz",
+			"bloquea": true,
+			"sprite": "pino.png",
+			"id": 11
+		},
+		{
+			"nombre": "Valla",
+			"clase": "objeto",
+			"forma": "plano",
+			"bloquea": true,
+			"sprite": "valla.png",
+			"alto": 16.0,
+			"id": 12
+		},
+		{
+			"nombre": "Peña",
+			"clase": "objeto",
+			"forma": "bloque",
+			"bloquea": true,
+			"sprite": "roca.png",
+			"tapa": "roca.png",
+			"pared": "_pared.png",
+			"alto": 16.0,
+			"id": 13
+		}
+	],
+	"pared": "_pared.png",
+	"cornisa": "_cornisa.png",
+	"escalon": "_escalon.png"
+}

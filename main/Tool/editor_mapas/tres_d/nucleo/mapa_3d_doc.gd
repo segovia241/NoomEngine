@@ -44,6 +44,7 @@ static func abrir(raiz: String, nombre_zona: String) -> Mapa3DDoc:
 	d.info = parsed if parsed is Dictionary else {}
 	d.terreno = Terreno3D.desde(d.info)
 	d.terreno.poner_capa(CapaTerreno3D.leer(d))
+	d.terreno.poner_tiles(Tiles3DDoc.leer(d))
 	if d.tscn.nodo(PROPS) == null:
 		d.tscn.anadir_nodo(PROPS, "Node3D", ".", [])
 	d.tipos_de_props()
@@ -167,11 +168,33 @@ func poner_texto(texto: String) -> void:
 	tscn.ruta_abs = ruta
 	tscn.fecha_mod = fecha
 	terreno.poner_capa(CapaTerreno3D.leer(self))
+	terreno.poner_tiles(Tiles3DDoc.leer(self))
 	cambiado.emit()
 
 
 func texto() -> String:
 	return tscn.texto()
+
+
+## Los warps del mapa (los del JSON: casilla, ancho, alto, zona y warp de destino, dirección y tipo;
+## Warps3DBW2). Se guardan con `guardar_datos`.
+func warps() -> Array:
+	return info.get("warps", [])
+
+
+func poner_warps(lista: Array) -> void:
+	info["warps"] = lista
+
+
+## Escribe data/mapas3d/<zona>.json tal como está `info`.
+func guardar_datos() -> Error:
+	var f := FileAccess.open(ruta_datos_abs(), FileAccess.WRITE)
+	if f == null:
+		error = "No se pudo escribir %s" % ruta_datos_abs()
+		return ERR_FILE_CANT_WRITE
+	f.store_string(JSON.stringify(info, "\t", false))
+	f.close()
+	return OK
 
 
 ## Guarda la escena y apunta en el JSON el modo de repetición de los modelos nuevos (el juego lo

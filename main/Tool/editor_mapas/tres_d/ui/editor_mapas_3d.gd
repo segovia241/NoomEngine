@@ -1,13 +1,17 @@
 class_name EditorMapas3D
 extends VBoxContainer
 ## La vista 3D de la pestaña «Mapas» (la casilla «Vista 3D» de la barra la enseña en lugar del
-## editor 2D): edita los mapas 3D de B2W2 del proyecto (scenes/maps3d/<zona>.tscn, ver
-## docs/EDITOR_MAPAS_3D.md) casi como el 2D:
-##   - barra: mapa, Guardar (Ctrl+S), Deshacer / Rehacer (Ctrl+Z / Ctrl+Y), Seleccionar (1), Colocar
-##     (2), Pincel (3) y Goma (4) (con sus opciones debajo, BarraPincel3D), rejilla (media casilla, casilla o libre), Colisiones, Vista B2W2 (B), Centrar (F),
-##     Probar aquí (Ctrl+F5) y la casilla Vista 3D (quitarla vuelve al 2D);
-##   - en el centro la VistaMapa3D, a la derecha la paleta de modelos (con «Importar .glb…») y el
-##     inspector del prop elegido (posición, giro y acciones);
+## editor 2D): edita los mapas 3D del proyecto (scenes/maps3d/<zona>.tscn) como el 2D
+## (docs/EDITOR_MAPAS_3D.md y docs/EDITOR_MAPAS_3D_TILES.md):
+##   - fila 1 (el mapa y la vista): Vista 3D, mapa, Nuevo…, Guardar (Ctrl+S), Deshacer / Rehacer
+##     (Ctrl+Z / Ctrl+Y), Colisiones, Vista B2W2 (B), Centrar (F), Probar aquí (Ctrl+F5);
+##   - fila 2 (todas las herramientas, por grupos): Tiles — Pincel (P), Goma (E), Relleno (L),
+##     Rectángulo (Q), Cuentagotas (I o Alt + clic); Altura — Subir, Bajar, Aplanar, Rampa, Escalera;
+##     Colisión — Bloquear, Liberar, Por tile; Eventos — Personajes (5); Modelos — Elegir (1), Colocar
+##     (2), Pincel (3), Goma (4) y la rejilla; B2W2… (la capa de terreno de antes y recortar los trozos);
+##   - a la izquierda la paleta de tiles (PaletaTiles3D: tileset, tiles con miniatura, «Nuevo tile…»,
+##     tamaño del pincel y paso de altura), en el centro la VistaMapa3D y a la derecha el panel de la
+##     herramienta (paleta de modelos e inspector, o los personajes; con las de tiles se esconde);
 ##   - teclado con la vista enfocada: Supr borra, Ctrl+D duplica, R / Mayús+R gira 90°, flechas
 ##     mueven un paso de rejilla, RePág / AvPág suben y bajan, G pone en el suelo, Esc suelta.
 ## Todo cambio es un Comando3D del Historial3D del mapa.
@@ -23,6 +27,17 @@ var historial: Historial3D
 var catalogo: CatalogoModelos3D
 
 var barra: HBoxContainer
+## Fila 2: las herramientas por grupos (Tiles, Altura, Colisión, Eventos, Modelos, B2W2).
+var barra_herr: NovaBarraHerramientas
+## Tiles 3D: la paleta (izquierda), las herramientas de la vista y el creador de tiles.
+var paleta_tiles: PaletaTiles3D
+var herr_tiles: HerrTiles3D
+var dialogo_tile: DialogoNuevoTile3D
+var botones_tiles: Dictionary = {}   # HerrTiles3D.Herr -> Button
+var boton_b2w2: Button
+## Panel de la derecha: la paleta de modelos y el inspector, o los personajes.
+var derecha: VBoxContainer
+var _grupo_eventos := 0
 var zonas: OptionButton
 var boton_guardar: Button
 var boton_deshacer: Button
@@ -56,7 +71,9 @@ const REJILLAS := [[8.0, "Media casilla (8)"], [16.0, "Casilla (16)"], [0.0, "Li
 func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
+	# Fila 1: el mapa (abrir, nuevo, guardar, deshacer) y la vista (colisiones, cámara, probar).
 	barra = HBoxContainer.new()
+	barra.name = "BarraMapa"
 	add_child(barra)
 	check_3d = CheckBox.new()
 	check_3d.text = "Vista 3D"
@@ -72,70 +89,124 @@ func _ready() -> void:
 	zonas.tooltip_text = "Mapa 3D (data/mapas3d del proyecto)"
 	zonas.item_selected.connect(func(i: int) -> void: abrir(zonas.get_item_text(i)))
 	barra.add_child(zonas)
-	boton_nuevo = _boton("Nuevo…", "Crear un mapa 3D nuevo: un suelo llano que se sube, se baja, se pinta y se amplía con la fila Terreno", func() -> void: nuevo_mapa())
+	boton_nuevo = _boton("Nuevo…", "Crear un mapa 3D nuevo: un suelo llano de tiles que se pinta como el 2D", func() -> void: nuevo_mapa())
 	dialogo_nuevo = DialogoNuevoMapa3D.new()
 	add_child(dialogo_nuevo)
 	dialogo_nuevo.creado.connect(func(z: String) -> void:
 		_listar_zonas()
 		abrir(z)
-		avisar("Mapa nuevo %s: pinta con la fila Terreno y guarda." % z))
+		avisar("Mapa nuevo %s: elige un tile en la paleta y pinta." % z))
 	boton_guardar = _boton("Guardar", "Guardar el mapa 3D (Ctrl+S)", func() -> void: guardar())
 	boton_deshacer = _boton("Deshacer", "Deshacer (Ctrl+Z)", func() -> void: deshacer())
 	boton_rehacer = _boton("Rehacer", "Rehacer (Ctrl+Y, Ctrl+Mayús+Z)", func() -> void: rehacer())
 	barra.add_child(VSeparator.new())
-	var grupo := ButtonGroup.new()
-	boton_seleccionar = _boton("Seleccionar", "Elegir y arrastrar props (1)", func() -> void: herramienta(VistaMapa3D.Herramienta.SELECCIONAR))
-	boton_colocar = _boton("Colocar", "Poner el modelo de la paleta con un clic (2)", func() -> void: herramienta(VistaMapa3D.Herramienta.COLOCAR))
-	boton_pincel = _boton("Pincel", "Pintar el modelo de la paleta arrastrando, uno por celda: árboles, hierba, flores (3)", func() -> void: herramienta(VistaMapa3D.Herramienta.PINCEL))
-	boton_goma = _boton("Goma", "Borrar arrastrando los props bajo el pincel (4)", func() -> void: herramienta(VistaMapa3D.Herramienta.GOMA))
-	for b in [boton_seleccionar, boton_colocar, boton_pincel, boton_goma]:
-		b.toggle_mode = true
-		b.button_group = grupo
-	boton_seleccionar.button_pressed = true
-	rejilla = OptionButton.new()
-	rejilla.tooltip_text = "Paso al mover y colocar"
-	for r in REJILLAS:
-		rejilla.add_item(r[1])
-	rejilla.item_selected.connect(func(i: int) -> void: vista.rejilla = REJILLAS[i][0])
-	barra.add_child(rejilla)
 	check_colisiones = CheckBox.new()
 	check_colisiones.text = "Colisiones"
-	check_colisiones.tooltip_text = "Ver en rojo las casillas que bloquean el paso"
+	check_colisiones.tooltip_text = "Ver en rojo las casillas que bloquean el paso y los desniveles que no se cruzan"
 	check_colisiones.focus_mode = Control.FOCUS_NONE
 	check_colisiones.toggled.connect(func(v: bool) -> void: vista.ver_colisiones(v))
 	barra.add_child(check_colisiones)
-	barra.add_child(VSeparator.new())
 	_boton("Vista B2W2", "La cámara del juego (B)", func() -> void: vista.vista_bw2())
 	_boton("Centrar", "Centrar la cámara en la selección o el cursor (F)", func() -> void: vista.centrar())
 	_boton("Probar aquí", "Guardar y jugar el mapa desde la casilla del cursor (Ctrl+F5)", func() -> void: probar_aqui())
+	# Fila 2: TODAS las herramientas, por grupos (Tiles, Altura, Colisión, Eventos, Modelos, B2W2).
+	barra_herr = NovaBarraHerramientas.new()
+	barra_herr.name = "BarraHerramientas3D"
+	add_child(barra_herr)
+	var grupo := ButtonGroup.new()
+	herr_tiles = HerrTiles3D.new()
+	herr_tiles.name = "HerrTiles3D"
+	add_child(herr_tiles)
+	var grupo_actual := ""
+	for d: Array in HerrTiles3D.HERRAMIENTAS:
+		if d[3] != grupo_actual:
+			if not grupo_actual.is_empty():
+				barra_herr.separador()
+			grupo_actual = d[3]
+			_titulo_grupo(grupo_actual)
+		var h: int = d[0]
+		var b := barra_herr.boton(d[1], d[2], func() -> void: herramienta_tiles(h))
+		b.toggle_mode = true
+		b.button_group = grupo
+		botones_tiles[h] = b
+	barra_herr.separador()
+	_titulo_grupo("Eventos")
+	_grupo_eventos = barra_herr.fila.get_child_count()
+	barra_herr.separador()
+	_titulo_grupo("Modelos")
+	boton_seleccionar = barra_herr.boton("Elegir", "Elegir y arrastrar modelos (props) (1)", func() -> void: herramienta(VistaMapa3D.Herramienta.SELECCIONAR))
+	boton_colocar = barra_herr.boton("Colocar", "Poner el modelo de la paleta de modelos con un clic (2)", func() -> void: herramienta(VistaMapa3D.Herramienta.COLOCAR))
+	boton_pincel = barra_herr.boton("Pincel", "Pintar el modelo de la paleta arrastrando, uno por celda (3)", func() -> void: herramienta(VistaMapa3D.Herramienta.PINCEL))
+	boton_goma = barra_herr.boton("Goma", "Borrar arrastrando los modelos bajo el pincel (4)", func() -> void: herramienta(VistaMapa3D.Herramienta.GOMA))
+	for b in [boton_seleccionar, boton_colocar, boton_pincel, boton_goma]:
+		b.toggle_mode = true
+		b.button_group = grupo
+	rejilla = OptionButton.new()
+	rejilla.tooltip_text = "Paso al mover y colocar modelos"
+	for r in REJILLAS:
+		rejilla.add_item(r[1])
+	rejilla.focus_mode = Control.FOCUS_NONE
+	rejilla.item_selected.connect(func(i: int) -> void: vista.rejilla = REJILLAS[i][0])
+	barra_herr.fila.add_child(rejilla)
+	barra_herr.separador()
+	boton_b2w2 = barra_herr.boton("B2W2…", "Herramientas de los mapas de B2W2: la capa de terreno de antes y recortar o restaurar lo que viene en los trozos", func() -> void: _ver_b2w2(boton_b2w2.button_pressed))
+	boton_b2w2.toggle_mode = true
 	herr_terreno = HerrTerreno3D.new()
+	herr_terreno.visible = false
 	add_child(herr_terreno)
+	# Centro: paleta de tiles | vista | panel de la herramienta.
 	var division := HSplitContainer.new()
 	division.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(division)
+	paleta_tiles = PaletaTiles3D.new()
+	paleta_tiles.custom_minimum_size = Vector2(230, 0)
+	division.add_child(paleta_tiles)
+	var division2 := HSplitContainer.new()
+	division2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	division.add_child(division2)
 	var centro := PanelContainer.new()
 	centro.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	centro.theme_type_variation = NovaEstilo.PANEL_HUNDIDO
-	division.add_child(centro)
+	division2.add_child(centro)
 	vista = VistaMapa3D.new()
 	vista.name = "Vista3D"
 	vista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vista.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	centro.add_child(vista)
-	# Las opciones del pincel, bajo la barra (el pincel lo crea la vista al entrar en el árbol).
+	# Las opciones del pincel de modelos, bajo la barra (el pincel lo crea la vista al entrar en el árbol).
 	barra_pincel = BarraPincel3D.new(vista.pincel)
 	barra_pincel.visible = false
 	add_child(barra_pincel)
-	move_child(barra_pincel, barra.get_index() + 1)
+	move_child(barra_pincel, barra_herr.get_index() + 1)
+	move_child(herr_terreno, barra_pincel.get_index() + 1)
 	herr_terreno.conectar(self)
+	herr_tiles.conectar(self)
+	dialogo_tile = DialogoNuevoTile3D.new()
+	add_child(dialogo_tile)
+	dialogo_tile.creado.connect(_al_crear_tile)
+	paleta_tiles.tile_elegido.connect(func(id: int) -> void:
+		herr_tiles.tile_sel = id
+		if not herr_tiles.activo() or herr_tiles.herr not in [HerrTiles3D.Herr.PINCEL, HerrTiles3D.Herr.RELLENO, HerrTiles3D.Herr.RECTANGULO]:
+			herramienta_tiles(HerrTiles3D.Herr.PINCEL)
+		var ts := herr_tiles.tileset()
+		avisar("Pintar %s: clic y arrastrar en el mapa." % (ts.tile(id).get("nombre", id) if ts != null else id)))
+	paleta_tiles.tileset_elegido.connect(poner_tileset)
+	paleta_tiles.nuevo_tile_pedido.connect(func() -> void: dialogo_tile.preguntar(raiz_abs, herr_tiles.tileset()))
+	paleta_tiles.tamano_cambiado.connect(func(n: int) -> void:
+		herr_tiles.tamano = n
+		herr_tiles._dibujar_contorno())
+	paleta_tiles.paso_cambiado.connect(func(n: int) -> void: herr_tiles.paso = n)
+	herr_tiles.tile_elegido.connect(func(id: int) -> void: paleta_tiles.marcar(id))
+	herr_tiles.herramienta_cambiada.connect(func(h: int) -> void: (botones_tiles[h] as Button).button_pressed = true)
 	_sin_mapa = Label.new()
 	_sin_mapa.text = "Este proyecto no tiene mapas 3D: «Nuevo…» crea uno (o tools/rpg/build_bw2_mapa3d.py trae los de B2W2)."
 	_sin_mapa.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_sin_mapa.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	centro.add_child(_sin_mapa)
-	var derecha := VBoxContainer.new()
+	derecha = VBoxContainer.new()
+	derecha.name = "PanelHerramienta"
 	derecha.custom_minimum_size = Vector2(260, 0)
-	division.add_child(derecha)
+	division2.add_child(derecha)
 	paleta = Paleta.new()
 	paleta.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	paleta.modelo_elegido.connect(func(r: String) -> void:
@@ -150,23 +221,27 @@ func _ready() -> void:
 		vista.poner_herramienta(VistaMapa3D.Herramienta.COLOCAR, r)
 		boton_colocar.button_pressed = true
 		_actualizar_barra_pincel()
+		_panel_derecho()
 		avisar("Colocar %s: clic en el mapa." % r.get_base_dir().get_file()))
 	paleta.aviso.connect(avisar)
 	derecha.add_child(paleta)
-	derecha.add_child(HSeparator.new())
 	inspector = _crear_inspector()
 	derecha.add_child(inspector)
 	herr_eventos = HerrEventos3D.new()
 	derecha.add_child(herr_eventos)
 	herr_eventos.conectar(self)
+	# El botón Personajes, en su grupo «Eventos» de la barra.
+	herr_eventos.boton.get_parent().remove_child(herr_eventos.boton)
+	barra_herr.fila.add_child(herr_eventos.boton)
+	barra_herr.fila.move_child(herr_eventos.boton, _grupo_eventos)
 	estado = Label.new()
 	estado.text = ""
 	estado.clip_text = true
 	add_child(estado)
 	vista.seleccion_cambiada.connect(func(_s: PackedStringArray) -> void: _llenar_inspector())
 	vista.cursor_cambiado.connect(func(c: Vector2i, p: Vector3, bloq: bool) -> void:
-		estado.text = "Casilla (%d, %d)  altura %.1f  %s%s" % [c.x, c.y, p.y, "bloquea" if bloq else "libre",
-			"  ·  sin guardar" if historial != null and historial.sucio() else ""])
+		estado.text = "Casilla (%d, %d)  altura %.1f  %s%s%s" % [c.x, c.y, p.y, "bloquea" if bloq else "libre",
+			_texto_tile(c), "  ·  sin guardar" if historial != null and historial.sucio() else ""])
 	vista.pedir_colocar.connect(func(modelo: String, t: Transform3D) -> void:
 		var c := Comando3D.Crear.new(modelo, t)
 		if ejecutar(c):
@@ -174,7 +249,76 @@ func _ready() -> void:
 	vista.pedir_mover.connect(func(cambios: Dictionary) -> void:
 		ejecutar(Comando3D.Transformar.new(cambios, "Mover")))
 	vista.pincel.trazo.connect(func(c: ComandoPincel3D) -> void: ejecutar(c))
+	boton_seleccionar.button_pressed = true
+	_panel_derecho()
 	_actualizar()
+
+
+func _titulo_grupo(texto: String) -> void:
+	barra_herr.fila.add_child(NovaEstilo.etiqueta(texto + ":", NovaEstilo.TEXTO_SECUNDARIO))
+
+
+## El tile de la casilla para la barra de estado.
+func _texto_tile(c: Vector2i) -> String:
+	if doc == null or not doc.terreno.tiles.tiene(c):
+		return ""
+	var r := doc.terreno.tiles
+	var ts := r.tileset
+	var texto := "  ·  "
+	texto += str(ts.tile(r.suelo_en(c)).get("nombre", r.suelo_en(c))) if ts != null else str(r.suelo_en(c))
+	if r.objeto_en(c) > 0 and ts != null:
+		texto += " + " + str(ts.tile(r.objeto_en(c)).get("nombre", r.objeto_en(c)))
+	return texto
+
+
+## Pone una herramienta de tiles (HerrTiles3D.Herr).
+func herramienta_tiles(h: int) -> void:
+	if herr_tiles.tile_sel <= 0 and paleta_tiles.elegido() > 0:
+		herr_tiles.tile_sel = paleta_tiles.elegido()
+	herr_tiles.elegir(h)
+	(botones_tiles[h] as Button).button_pressed = true
+	_actualizar_barra_pincel()
+	_panel_derecho()
+
+
+## Enseña u oculta la fila de herramientas de B2W2 (la capa de terreno de antes, recortar los trozos).
+func _ver_b2w2(si: bool) -> void:
+	herr_terreno.visible = si
+	if boton_b2w2.button_pressed != si:
+		boton_b2w2.set_pressed_no_signal(si)
+
+
+## Cambia el tileset del mapa (un paso de deshacer si el mapa ya tiene tiles).
+func poner_tileset(ruta: String) -> bool:
+	if doc == null:
+		return false
+	var r := doc.terreno.tiles.duplicar()
+	if r.tileset != null and r.tileset.ruta == ruta:
+		return false
+	var ts := Tiles3DDoc.tileset(raiz_abs, ruta)
+	r.tileset = ts
+	if r.vacia():
+		# Sin casillas no hay nodo que guardar: basta con que la paleta lo enseñe.
+		doc.terreno.tiles.tileset = ts
+		_llenar_paleta_tiles()
+		return true
+	return ejecutar(ComandoTiles3D.new(r, "Tileset %s" % ts.nombre))
+
+
+func _al_crear_tile(id: int) -> void:
+	var ts := Tiles3DDoc.tileset(raiz_abs, dialogo_tile.tileset.ruta)
+	if doc != null and (doc.terreno.tiles.tileset == null or doc.terreno.tiles.tileset.ruta == ts.ruta):
+		doc.terreno.tiles.tileset = ts
+	_llenar_paleta_tiles()
+	paleta_tiles.marcar(id)
+	herr_tiles.tile_sel = id
+	herramienta_tiles(HerrTiles3D.Herr.PINCEL)
+	herr_tiles.refrescar()
+	avisar("Tile nuevo «%s»: píntalo en el mapa." % ts.tile(id).get("nombre", id))
+
+
+func _llenar_paleta_tiles() -> void:
+	paleta_tiles.poner(raiz_abs, doc.terreno.tiles.tileset if doc != null else null)
 
 
 func _exit_tree() -> void:
@@ -222,13 +366,23 @@ func abrir(zona: String) -> Error:
 	historial.cambiado.connect(_al_cambiar)
 	vista.cargar(doc)
 	herr_terreno.refrescar()
+	_llenar_paleta_tiles()
+	var ts := doc.terreno.tiles.tileset
+	if ts != null and (herr_tiles.tile_sel <= 0 or not ts.tiene(herr_tiles.tile_sel)):
+		var suelos := ts.ids(Tileset3D.CLASE_SUELO)
+		herr_tiles.tile_sel = suelos[0] if not suelos.is_empty() else 0
+	paleta_tiles.marcar(herr_tiles.tile_sel)
+	herr_tiles.refrescar()
+	# Un mapa sin trozos de B2W2 se hace con tiles: empieza con el Pincel de tiles.
+	if doc.trozos().is_empty() and not herr_tiles.activo():
+		herramienta_tiles(HerrTiles3D.Herr.PINCEL)
 	herr_eventos.elegido = ""
 	herr_eventos.refrescar()
 	herr_eventos.llenar()
 	for i in zonas.item_count:
 		if zonas.get_item_text(i) == zona:
 			zonas.select(i)
-	avisar("%s: %d trozos, %d props." % [zona, doc.trozos().size(), doc.props().size()])
+	avisar("%s: %d casillas de tiles, %d trozos, %d props." % [zona, doc.terreno.tiles.celdas.size(), doc.trozos().size(), doc.props().size()])
 	_actualizar()
 	return OK
 
@@ -275,12 +429,18 @@ func herramienta(h: int) -> void:
 	_panel_derecho()
 
 
-## A la derecha, la paleta y el inspector del prop, o el panel de personajes con su herramienta.
+## A la derecha, el panel de la herramienta: la paleta de modelos y el inspector del prop con las de
+## Modelos, el panel de personajes con Personajes; con las de tiles, nada (la paleta de tiles está a la
+## izquierda), así la vista es más ancha.
 func _panel_derecho() -> void:
-	var ev := vista.herramienta == VistaMapa3D.Herramienta.EVENTOS
+	var h := vista.herramienta
+	var ev := h == VistaMapa3D.Herramienta.EVENTOS
+	var modelos := h in [VistaMapa3D.Herramienta.SELECCIONAR, VistaMapa3D.Herramienta.COLOCAR,
+			VistaMapa3D.Herramienta.PINCEL, VistaMapa3D.Herramienta.GOMA]
 	herr_eventos.visible = ev
-	paleta.visible = not ev
-	inspector.visible = not ev
+	paleta.visible = modelos
+	inspector.visible = modelos
+	derecha.visible = ev or modelos
 	if ev:
 		vista.elegir(PackedStringArray())
 		herr_eventos.llenar()
@@ -456,6 +616,21 @@ func atajo(k: InputEventKey) -> bool:
 		KEY_5:
 			herramienta(VistaMapa3D.Herramienta.EVENTOS)
 			return true
+		KEY_P:
+			herramienta_tiles(HerrTiles3D.Herr.PINCEL)
+			return true
+		KEY_E:
+			herramienta_tiles(HerrTiles3D.Herr.GOMA)
+			return true
+		KEY_L:
+			herramienta_tiles(HerrTiles3D.Herr.RELLENO)
+			return true
+		KEY_Q:
+			herramienta_tiles(HerrTiles3D.Herr.RECTANGULO)
+			return true
+		KEY_I:
+			herramienta_tiles(HerrTiles3D.Herr.CUENTAGOTAS)
+			return true
 		KEY_ESCAPE:
 			herramienta(VistaMapa3D.Herramienta.SELECCIONAR)
 			vista.elegir(PackedStringArray())
@@ -469,6 +644,9 @@ func atajo(k: InputEventKey) -> bool:
 func _al_cambiar() -> void:
 	vista.refrescar_props()
 	herr_terreno.refrescar()
+	if doc != null and paleta_tiles.tileset != doc.terreno.tiles.tileset:
+		_llenar_paleta_tiles()
+	herr_tiles.refrescar()
 	herr_eventos.refrescar()
 	herr_eventos.llenar()
 	_llenar_inspector()

@@ -1,0 +1,133 @@
+extends SceneTree
+## Genera el tileset 3D «Teselia» de la plantilla (data/tiles3d/teselia.json y graphics/tiles3d/teselia/)
+## con texturas SUELTAS de pokebw2 (nada de trozos horneados ni modelos de mapa: una textura = una pieza),
+## pasadas por GeneradorTiles3D (lo mismo que «Nuevo tile…» de Nova). docs/EDITOR_MAPAS_3D_TILES.md,
+## «Recursos de pokebw2 (tileset Teselia)».
+##
+## De dónde sale cada cosa (pokebw2, solo lectura):
+##   res/field/maps/textures/<juego>/<textura>.png        texturas de los mapas (las comunes de todas las
+##       áreas, del juego de Ciudad Hiún, y las de zonas concretas: el bosque Azulino (entree_forest), el
+##       bosque Lostlorn (lostlorn_forest), la playa (shared_dansa01a_102));
+##   res/field/props/exterior/textures/aspertia_city/     texturas de los props: carteles, roca, la casa
+##       (fachada y tejado), la puerta y la madera de los postes;
+##   las flores animadas (hana01.1-4), del paquete de animaciones de patrón 0
+##       (res/field/maps/pattern_animations/0, ya pasado a RGBA por tools/rpg/build_bw2_mapa3d.py en
+##       graphics/bw2_campo/mapas/animaciones_patron/0/ de la plantilla).
+## Si pokebw2 no está al lado del repositorio (un worktree), se busca hacia arriba o se dice con POKEBW2=<ruta>.
+##   godot --headless --path . --script res://tools/rpg/build_tiles3d_teselia.gd
+
+const BASE := "res://_templates/project_base"
+const NOMBRE := "teselia"
+const PATRONES := "graphics/bw2_campo/mapas/animaciones_patron/0"
+
+var tex := ""
+var props := ""
+
+
+func _init() -> void:
+	var bw2 := _pokebw2()
+	if bw2.is_empty():
+		push_error("No se encuentra pokebw2 (dilo con POKEBW2=<ruta>).")
+		quit(1)
+		return
+	tex = bw2.path_join("res/field/maps/textures")
+	props = bw2.path_join("res/field/props/exterior/textures/aspertia_city")
+	var raiz := ProjectSettings.globalize_path(BASE)
+	var carpeta := raiz.path_join(Tileset3D.CARPETA_GRAFICOS).path_join(NOMBRE)
+	if DirAccess.dir_exists_absolute(carpeta):
+		for f in DirAccess.get_files_at(carpeta):
+			DirAccess.remove_absolute(carpeta.path_join(f))
+	var ts := GeneradorTiles3D.nuevo_tileset(raiz, NOMBRE, "Teselia (B2W2)")
+	GeneradorTiles3D.poner_por_defecto(ts, _t("yamagake01"), _t("gake1_1"), _t("kaidan01a"))
+	var ids := {}
+	var suelo := func(nombre: String, op: Dictionary, agua := false) -> void:
+		op["nombre"] = nombre
+		ids[nombre] = GeneradorTiles3D.anadir_suelo(ts, op, agua)
+	var objeto := func(nombre: String, op: Dictionary) -> void:
+		op["nombre"] = nombre
+		ids[nombre] = GeneradorTiles3D.anadir_objeto(ts, op)
+	# Suelos (texturas comunes de todas las áreas, del juego de Ciudad Hiún).
+	suelo.call("Hierba", {"tapa": _t("grass01ax")})
+	suelo.call("Hierba alta", {"tapa": _t("grass01ax"), "capas": [[_t("kusa_ec2"), 3.0], [_t("kusa_ec1"), 6.0]],
+			"tipo": Tileset3D.TIPO_HIERBA_ALTA})
+	var flores: Array = []
+	for i in range(1, 5):
+		flores.append(raiz.path_join(PATRONES).path_join("hana01.%d.png" % i))
+	suelo.call("Flores", {"tapa": _t("grass01ax"), "capas": [[flores, 0.25, 4.0]]})
+	suelo.call("Hierba del bosque", {"tapa": _t("out25_kusa01", "entree_forest")})
+	suelo.call("Camino", {"tapa": _t("michi01b"), "borde": [[_t("michi01a"), 8]], "cornisa": _t("gake1_3")})
+	suelo.call("Camino de piedra", {"tapa": _t("michi02b"), "borde": [[_t("michi02a"), 8]]})
+	suelo.call("Sendero", {"tapa": _t("michi03b"), "borde": [[_t("michi03a"), 6]]})
+	suelo.call("Arena", {"tapa": _t("sea_jimen", "shared_dansa01a_102"), "tipo": Tileset3D.TIPO_ARENA})
+	suelo.call("Baldosa", {"tapa": _t("C12_tile"), "borde": [[_t("C12_tile04"), 4]]})
+	suelo.call("Puente", {"tapa": _t("hashi01a")})
+	suelo.call("Montaña", {"tapa": _t("yamagrs01"), "pared": _t("yamagake01"), "cornisa": _t("gake1_1")})
+	suelo.call("Roca", {"tapa": _t("gake01a"), "tipo": Tileset3D.TIPO_BLOQUEA})
+	# Aguas (Surf): animadas desplazando la textura, con su orilla (autotile de 47).
+	var orilla := [[_t("kawa_fuchi.1"), 6], [_t("shore01"), 4]]
+	suelo.call("Lago", {"tapa": _t("ike01"), "desplazar": 4, "fps": 3.0, "borde": orilla}, true)
+	suelo.call("Río", {"tapa": _t("kawa01b"), "desplazar": 4, "fps": 6.0, "borde": orilla}, true)
+	suelo.call("Mar", {"tapa": _t("sea_mizu1"), "desplazar": 4, "fps": 3.0, "borde": [[_t("sea_zanami2"), 6]]}, true)
+	# Se unen sin borde: la hierba con la hierba alta, las flores y la montaña; las aguas entre sí; los
+	# caminos entre sí y con el puente.
+	var verdes := [ids["Hierba"], ids["Hierba alta"], ids["Flores"], ids["Hierba del bosque"], ids["Montaña"]]
+	var aguas := [ids["Lago"], ids["Río"], ids["Mar"]]
+	var caminos := [ids["Camino"], ids["Camino de piedra"], ids["Sendero"], ids["Arena"], ids["Baldosa"], ids["Puente"]]
+	for grupo: Array in [verdes, aguas, caminos]:
+		for id: int in grupo:
+			ts.tiles[id]["une_con"] = grupo
+	# Objetos.
+	objeto.call("Árbol", {"sprite": _t("C12_ki01"), "forma": "cruz", "bloquea": true})
+	objeto.call("Árbol redondo", {"sprite": _t("ki03ax"), "forma": "cruz", "bloquea": true})
+	objeto.call("Pino", {"sprite": _t("ki02ax"), "forma": "cruz", "bloquea": true})
+	objeto.call("Pino alto", {"sprite": _t("ki00a2", "lostlorn_forest"), "forma": "cruz", "bloquea": true})
+	objeto.call("Arbusto", {"sprite": _t("out25_ki01", "entree_forest"), "forma": "cruz", "bloquea": true, "alto": 20.0})
+	objeto.call("Flores rosas", {"sprite": _t("out25_hana01", "entree_forest"), "forma": "cruz", "bloquea": false, "alto": 12.0})
+	objeto.call("Valla", {"sprite": _t("fence_01"), "forma": "plano", "bloquea": true, "alto": 16.0})
+	objeto.call("Roca grande", {"sprite": props.path_join("rock01.png"), "forma": "plano", "bloquea": true, "alto": 18.0})
+	objeto.call("Peña", {"sprite": _t("gake01a"), "forma": "bloque", "bloquea": true, "alto": 16.0,
+			"tapa": _t("gake01a"), "pared": _t("yamagake01")})
+	objeto.call("Cartel", {"sprite": _cartel(), "forma": "plano", "bloquea": true, "alto": 16.0})
+	objeto.call("Pared de casa", {"sprite": props.path_join("c12_b_01_kabe.png"), "forma": "bloque", "bloquea": true,
+			"alto": 32.0, "pared": props.path_join("c12_b_01_kabe.png"), "tapa": props.path_join("c12_b_01_yane.png")})
+	objeto.call("Puerta de casa", {"sprite": props.path_join("door_n_01.png"), "forma": "bloque", "bloquea": true,
+			"alto": 32.0, "pared": props.path_join("door_n_01.png"), "tapa": props.path_join("c12_b_01_yane.png")})
+	var err := ts.guardar()
+	var fallos := ids.keys().filter(func(k: String) -> bool: return int(ids[k]) == 0)
+	print("Tileset Teselia: %d tiles en %s (%s)%s" % [ts.orden.size(), ts.ruta, error_string(err),
+			"" if fallos.is_empty() else " FALTAN: %s" % [fallos]])
+	quit(0 if err == OK and fallos.is_empty() else 1)
+
+
+## Una textura de los mapas de pokebw2 (del juego de Ciudad Hiún o del que se diga).
+func _t(nombre: String, juego := "aspertia_city") -> String:
+	return tex.path_join(juego).path_join(nombre + ".png")
+
+
+## El cartel de las rutas: el tablero de madera de sign04a sobre dos postes de plant_tex2 (las dos
+## texturas del prop del cartel de B2W2), en un sprite de 24 × 24.
+func _cartel() -> Image:
+	var tablero := Image.load_from_file(props.path_join("sign04a.png"))
+	var madera := Image.load_from_file(props.path_join("plant_tex2.png"))
+	tablero.convert(Image.FORMAT_RGBA8)
+	madera.convert(Image.FORMAT_RGBA8)
+	tablero.resize(24, 16, Image.INTERPOLATE_NEAREST)
+	var img := Image.create_empty(24, 24, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	for x0 in [5, 17]:
+		img.blit_rect(madera, Rect2i(0, 0, 2, 8), Vector2i(x0, 16))
+	img.blit_rect(tablero, Rect2i(0, 0, 24, 16), Vector2i(0, 0))
+	return img
+
+
+## La carpeta de pokebw2: POKEBW2, o la primera «pokebw2» con res/field subiendo desde el repositorio.
+func _pokebw2() -> String:
+	var env := OS.get_environment("POKEBW2")
+	if not env.is_empty() and DirAccess.dir_exists_absolute(env.path_join("res/field")):
+		return env
+	var dir := ProjectSettings.globalize_path("res://").trim_suffix("/")
+	for i in 8:
+		dir = dir.get_base_dir()
+		if DirAccess.dir_exists_absolute(dir.path_join("pokebw2/res/field")):
+			return dir.path_join("pokebw2")
+	return ""

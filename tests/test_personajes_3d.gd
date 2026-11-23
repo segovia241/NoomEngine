@@ -110,7 +110,7 @@ func _interfaz() -> void:
 	await get_tree().process_frame
 	var e3 := editor.editor_3d
 	var he := e3.herr_eventos
-	check(he != null and he.boton != null and he.boton.get_parent() == e3.barra, "botón Personajes en la barra")
+	check(he != null and he.boton != null and he.boton.get_parent() == e3.barra_herr.fila, "botón Personajes en la barra de herramientas (grupo Eventos)")
 	check(he.sprites.size() == 4, "los 4 personajes se ven en la vista (%d)" % he.sprites.size())
 	var s: Sprite3D = he.sprites.get("Montanero")
 	check(s != null and s.texture != null and s.region_rect == Rect2(0, 64, 32, 32), "con su gráfico, mirando a la izquierda (fila 2)")

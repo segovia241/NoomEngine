@@ -26,6 +26,7 @@ var lista_comportamiento: OptionButton
 var campo_radio: SpinBox
 var campo_mensaje: TextEdit
 var campo_estilo: LineEdit
+var casilla_cartel: CheckBox
 var boton_anadir: Button
 var boton_borrar: Button
 var titulo: Label
@@ -52,8 +53,8 @@ func conectar(e: EditorMapas3D) -> void:
 	boton.focus_mode = Control.FOCUS_NONE
 	boton.button_group = editor.boton_seleccionar.button_group
 	boton.pressed.connect(func() -> void: editor.herramienta(VistaMapa3D.Herramienta.EVENTOS))
-	editor.barra.add_child(boton)
-	editor.barra.move_child(boton, editor.boton_goma.get_index() + 1)
+	editor.boton_goma.get_parent().add_child(boton)
+	editor.boton_goma.get_parent().move_child(boton, editor.boton_goma.get_index() + 1)
 	_crear_panel()
 	_nodo = Node3D.new()
 	_nodo.name = "Personajes"
@@ -130,6 +131,11 @@ func _crear_panel() -> void:
 	campo_estilo.text_submitted.connect(func(_t: String) -> void: _aplicar({"estilo": campo_estilo.text}, "Estilo del mensaje"))
 	campo_estilo.focus_exited.connect(func() -> void: _aplicar({"estilo": campo_estilo.text}, "Estilo del mensaje"))
 	_fila(rejilla, "Estilo", campo_estilo)
+	casilla_cartel = CheckBox.new()
+	casilla_cartel.text = "Es un cartel"
+	casilla_cartel.tooltip_text = "No se ve ni se gira: es lo que se lee delante del cartel (el dibujo es el tile o el modelo de la casilla). Estilo: cartel_0…cartel_3"
+	casilla_cartel.toggled.connect(func(si: bool) -> void: _aplicar({"cartel": si}, "Cartel"))
+	_fila(rejilla, "Cartel", casilla_cartel)
 	var et := Label.new()
 	et.text = "Lo que dice (una línea en blanco separa páginas; {nombre} = el jugador)"
 	et.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -188,6 +194,7 @@ func llenar() -> void:
 		campo_radio.set_value_no_signal(int(p["radio"]))
 		campo_radio.editable = int(p["comportamiento"]) == 2
 		campo_estilo.text = p["estilo"]
+		casilla_cartel.set_pressed_no_signal(bool(p.get("cartel", false)))
 		if campo_mensaje.text != p["mensaje"]:
 			campo_mensaje.text = p["mensaje"]
 	_llenando = false

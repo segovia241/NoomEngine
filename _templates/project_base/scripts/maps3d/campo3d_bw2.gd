@@ -475,7 +475,8 @@ func hablar(p: Personaje3DBW2) -> void:
 	# Si estaba dando un paso, lo acaba antes de girarse.
 	while p.moviendo:
 		await fotograma
-	p.mirar_a(_opuesta(jugador.direccion))
+	if not p.cartel:
+		p.mirar_a(_opuesta(jugador.direccion))
 	var texto := p.mensaje if not p.mensaje.is_empty() else "…"
 	await mensaje(texto.replace("{nombre}", _nombre_jugador()), p, p.estilo_mensaje)
 	_soltar()

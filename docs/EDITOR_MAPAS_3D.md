@@ -7,6 +7,47 @@ guardar. Quitar la casilla vuelve al editor 2D.
 
 ![Editor de mapas 3D](screenshots/editor_mapas_3d.png)
 
+## Por tiles, como el 2D (lo recomendado)
+Un mapa 3D se hace como uno 2D: **una rejilla de casillas donde se pintan tiles 3D** (suelo, agua con
+su orilla, montaña con su acantilado, hierba alta, árboles, vallas, rocas) con la **paleta de tiles** de
+la izquierda. Los bordes salen solos al pintar (autotile de 47 piezas: la orilla del agua, la hierba que
+asoma sobre el camino, el bordillo), cada casilla tiene su altura (Subir / Bajar: montañas con su pared
+de roca y su cornisa, rampas, escaleras) y la colisión sale del tile (el agua es de Surf, la hierba alta
+da encuentros, el árbol bloquea). Sin trozos de B2W2 ni Blender: los tiles nuevos se crean en Nova
+desde PNG (**Nuevo tile…**). Todo lo de los tiles: [`EDITOR_MAPAS_3D_TILES.md`](EDITOR_MAPAS_3D_TILES.md).
+
+Pasos para hacer un mapa:
+1. **Nuevo…** (por tiles): zona, nombre, tamaño y el tile del suelo. Se abre con el **Pincel** de tiles.
+2. Elige un tile en la paleta (izquierda) y pinta: **Pincel** (P), **Rectángulo** (Q), **Relleno** (L),
+   **Goma** (E), **Cuentagotas** (I o Alt + clic). El tamaño del pincel va debajo de la paleta.
+3. **Subir** sobre una zona hace una montaña (paso 16: acantilado; 8: escalón que se anda); **Rampa** o
+   **Escalera** en una casilla junto a la meseta hace la subida.
+4. Agua: pinta el tile **Agua** (sale la orilla sola). Objetos (**Árbol**, **Valla**, **Peña**…) encima
+   del suelo; la goma los quita primero.
+5. **Colisiones** para ver lo que bloquea; **Bloquear** / **Liberar** / **Por tile** para cambiarlo.
+6. **Probar aquí** (Ctrl+F5): se juega desde la casilla del cursor. **Guardar** (Ctrl+S).
+
+La plantilla trae el tileset **Básico** (13 tiles de B2W2: hierba, hierba alta, flores, camino, arena,
+baldosa, agua animada con orilla, montaña, roca, árbol, pino, valla y peña;
+`tools/rpg/build_tiles3d_basico.gd`) y el mapa de ejemplo **ejemplo_tiles** (DEBUG > Mapas 3D), hecho
+solo con estas herramientas (`tools/rpg/build_mapa_tiles_ejemplo.gd`). El tileset **Teselia** (27 tiles con
+texturas sueltas de pokebw2) y el mapa de demostración **ruta_tiles** («Ruta de Teselia», 48 × 44, con
+montaña, río, lago, casa, NPC, carteles y warp), en `EDITOR_MAPAS_3D_TILES.md`, secciones 10 y 11.
+
+### La barra de herramientas
+Todas las herramientas están en la segunda fila, por grupos; a la izquierda la paleta de tiles y a la
+derecha el panel de la herramienta (la paleta de modelos y el inspector con las de Modelos, los
+personajes con Personajes; con las de tiles se esconde para dejar más vista):
+
+| Grupo | Herramientas |
+|---|---|
+| **Tiles** | Pincel (P), Goma (E), Relleno (L), Rectángulo (Q), Cuentagotas (I, o Alt + clic) |
+| **Altura** | Subir, Bajar, Aplanar, Rampa, Escalera (el paso, 16 u 8, debajo de la paleta) |
+| **Colisión** | Bloquear, Liberar, Por tile |
+| **Eventos** | Personajes (5) |
+| **Modelos** | Elegir (1), Colocar (2), Pincel (3), Goma (4) y la rejilla (los .glb de la paleta de modelos) |
+| **B2W2…** | Enseña la fila de los mapas de B2W2: la capa de terreno de antes (Subir, Pintar materiales…), Recortar y Restaurar lo de los trozos |
+
 ## Uso
 | Para | Cómo |
 |---|---|
@@ -23,7 +64,8 @@ guardar. Quitar la casilla vuelve al editor 2D.
 | Duplicar / borrar | Ctrl+D (al lado, un paso de rejilla) · Supr |
 | Deshacer / rehacer | Ctrl+Z · Ctrl+Y o Ctrl+Mayús+Z (todo se puede deshacer) |
 | Ver colisiones | Casilla **Colisiones**: en rojo las casillas que bloquean y los bordes de la capa de terreno que no se cruzan andando |
-| Montañas, desniveles, suelo | La fila **Terreno** (ver abajo) |
+| Pintar tiles, montañas, agua | La paleta de tiles y los grupos **Tiles** y **Altura** (arriba, «Por tiles») |
+| Montañas, desniveles, suelo con la capa de B2W2 | **B2W2…** > la fila **Terreno** (ver abajo) |
 | Bordes del agua, del camino, pie de las montañas | Solos al pintar (**Bordes automáticos**, abajo); la casilla **Bordes** de la fila Terreno los quita |
 | Poner o quitar colisiones | **Bloquear** / **Liberar** en la fila Terreno (detrás de «Colisión:»): sin tocar el suelo |
 | Borrar árboles y adornos que vienen en el mapa de B2W2 | **Recortar** (con «y su colisión» deja pisar donde estaban); **Restaurar** lo devuelve |
@@ -36,7 +78,9 @@ El inspector (abajo a la derecha) enseña el prop elegido: nombre, modelo, **Sob
 y botones para girar, poner en el suelo, duplicar y borrar. Sin nada elegido se vacía.
 
 ## Mapas nuevos
-**Nuevo…** (junto al desplegable de mapas) crea un mapa 3D sin trozos de B2W2: un rectángulo llano de
+**Nuevo…** (junto al desplegable de mapas) crea un mapa 3D sin trozos de B2W2. Por defecto **por tiles**
+(`NuevoMapa3D.crear_con_tiles`: un rectángulo llano del tile de suelo elegido del tileset; ver «Por
+tiles»). Con «Cómo se hace: Capa de terreno de B2W2», como antes: un rectángulo llano de
 casillas de la capa de terreno editable (de 1 a 128 por lado, del material elegido, a altura 0) con el
 juego de texturas elegido (los del proyecto que tienen las texturas de la capa). Escribe
 `data/mapas3d/<zona>.json` (cámara y fondo de B2W2, llegada en medio y, si el proyecto las tiene, las
@@ -56,6 +100,8 @@ Con la herramienta **Personajes** (5) la derecha pasa a ser el panel de personaj
   se ponen dos en la misma casilla).
 - **Clic en una casilla vacía** la apunta: **Añadir personaje en (x, z)** pone uno ahí (con el gráfico
   `youngster` si lo hay).
+- **Es un cartel**: no se ve ni se gira; es lo que se lee al pulsar A delante (el dibujo es el tile
+  o el modelo de su casilla; estilo `cartel_0`…`cartel_3`).
 - El panel: **Nombre** (renombra el nodo), **Gráfico** (los `RpgObjectGraphics` de `data/characters/`),
   **Casilla X / Z**, **Mirando**, **Hace** (quieto, mirar alrededor, deambular), **Radio** (al deambular),
   **Estilo** de la caja de mensajes y **lo que dice** (una línea en blanco separa páginas), y **Borrar**.
@@ -262,7 +308,10 @@ Todo en `main/Tool/editor_mapas/tres_d/`:
 | `ui/herr_pincel_3d.gd` (`HerrPincel3D`), `ui/barra_pincel_3d.gd` (`BarraPincel3D`) | El pincel en la vista (contorno, vista previa, trazo) y sus opciones |
 | `ui/ayuda_suelo_3d.gd` (`AyudaSuelo3D`) | La huella y la línea de contacto con el suelo, con su color |
 | `ui/vista_mapa_3d.gd` (`VistaMapa3D`) | La vista: cámara, cursor, elegir, arrastrar, colocar, colisiones |
-| `ui/paleta_modelos_3d.gd`, `ui/editor_mapas_3d.gd` (`EditorMapas3D`) | La paleta y el panel (barra, inspector, atajos, Probar aquí) |
+| `ui/paleta_modelos_3d.gd`, `ui/editor_mapas_3d.gd` (`EditorMapas3D`) | La paleta y el panel (barras, inspector, atajos, Probar aquí) |
+| `addons/nova_tiles3d/` (`Tileset3D`, `RejillaTiles3D`, `MallaTiles3D`, `Autotile3D`, `GeneradorTiles3D`, `CapaTiles3D`, `MaterialTiles3D`) | Los tiles 3D: el mismo código en el editor y en el juego (`docs/EDITOR_MAPAS_3D_TILES.md`) |
+| `nucleo/tiles_3d_doc.gd` (`Tiles3DDoc`), `nucleo/comando_tiles_3d.gd` (`ComandoTiles3D`) | Leer y escribir el nodo `Tiles3D` de la escena; un trazo de tiles (un paso de deshacer) |
+| `ui/herr_tiles_3d.gd` (`HerrTiles3D`), `ui/paleta_tiles_3d.gd` (`PaletaTiles3D`), `ui/dialogo_nuevo_tile_3d.gd` (`DialogoNuevoTile3D`) | Las herramientas de tiles en la vista, la paleta de la izquierda y el creador de tiles |
 
 - **Una operación nueva**: una subclase de `Comando3D` con `aplicar(doc)` (usando las funciones de
   `Mapa3DDoc`) y `nombre()`, y un botón o atajo en `EditorMapas3D` que la pase a `ejecutar()`. El
@@ -279,7 +328,7 @@ Todo en `main/Tool/editor_mapas/tres_d/`:
 - `tools/rpg/build_bw2_mapa3d.py` no vuelve a escribir una escena que ya existe (lo editado no se
   pierde) salvo con `--sobrescribir`, y en el JSON conserva los `repeticion` del editor.
 
-Pruebas: `tests/test_editor_mapas_3d.gd`, de los personajes `tests/test_personajes_3d.gd` y, del terreno, `tests/test_terreno_editable_3d.gd` (pinceles,
+Pruebas: de los tiles `tests/test_tiles3d.gd`, `tests/test_editor_mapas_3d.gd`, de los personajes `tests/test_personajes_3d.gd` y, del terreno, `tests/test_terreno_editable_3d.gd` (pinceles,
 deshacer de un trazo byte a byte, guardar, bordes automáticos y sus esquinas, y en un proyecto nuevo que el juego da
 lo mismo que el editor: vértices y uv, con los bordes, y la orilla animada).
 

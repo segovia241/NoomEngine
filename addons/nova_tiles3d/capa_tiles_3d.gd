@@ -1,0 +1,101 @@
+@tool
+class_name CapaTiles3D
+extends Node3D
+## Los tiles 3D de un mapa (el hijo «Tiles3D» de un Mapa3DBW2; docs/EDITOR_MAPAS_3D_TILES.md): la
+## rejilla de casillas con su tile de suelo, su objeto y su altura, pintada en el editor de mapas 3D de
+## Nova como los tiles del 2D. Al cargar genera su malla (MallaTiles3D, por bloques) con el tileset
+## (`tileset`, un JSON de data/tiles3d/). Mapa3DBW2 la mira antes que la capa de terreno y los trozos:
+## altura, tipo de casilla (agua para el Surf, hierba alta para los encuentros, colisión) y paso
+## (no se cruza un desnivel de más de 8). También se ve en el editor de Godot (@tool).
+##
+## `celdas`: 5 enteros por casilla (x, z, altura, suelo, objeto; RejillaTiles3D) y `colisiones`
+## (x, z, 1 bloquea / 0 libre).
+
+const NODO := "Tiles3D"
+const SCRIPT := "res://addons/nova_tiles3d/capa_tiles_3d.gd"
+
+## El tileset (res://data/tiles3d/<nombre>.json).
+@export_file("*.json") var tileset := "":
+	set(v):
+		tileset = v
+		_pedir_construir()
+@export var celdas := PackedInt32Array():
+	set(v):
+		celdas = v
+		_pedir_construir()
+@export var colisiones := PackedInt32Array():
+	set(v):
+		colisiones = v
+		_pedir_construir()
+
+var rejilla: RejillaTiles3D
+var juego: Tileset3D
+## Altura del terreno de debajo (trozos o capa de terreno) bajo un punto, o null; la pone el mapa.
+var altura_base: Callable
+var _pendiente := false
+
+
+func _ready() -> void:
+	leer()
+	if Engine.is_editor_hint():
+		construir(altura_base)
+
+
+## Lee `celdas`, `colisiones` y el tileset.
+func leer() -> void:
+	if juego == null or juego.ruta != tileset:
+		juego = Tileset3D.cargar(tileset) if not tileset.is_empty() else null
+	rejilla = RejillaTiles3D.desde_datos(celdas, colisiones)
+	rejilla.tileset = juego
+	rejilla.altura_base = altura_base
+
+
+func _pedir_construir() -> void:
+	if not Engine.is_editor_hint() or not is_inside_tree() or _pendiente:
+		return
+	_pendiente = true
+	(func() -> void:
+		_pendiente = false
+		leer()
+		construir(altura_base)).call_deferred()
+
+
+## Genera las mallas (la llama Mapa3DBW2 al cargar, con la altura de lo de debajo).
+func construir(base: Callable = Callable()) -> void:
+	altura_base = base
+	if rejilla == null:
+		leer()
+	rejilla.altura_base = base
+	for n in get_children():
+		if n.has_meta("malla_tiles"):
+			remove_child(n)
+			n.free()
+	var mallas := MallaTiles3D.mallas(rejilla, juego)
+	var claves: Array = mallas.keys()
+	claves.sort()
+	for b: Vector2i in claves:
+		var mi := MeshInstance3D.new()
+		mi.name = "Bloque_%d_%d" % [b.x, b.y]
+		mi.mesh = mallas[b]
+		mi.set_meta("malla_tiles", true)
+		add_child(mi)
+
+
+func tiene(c: Vector2i) -> bool:
+	return rejilla != null and rejilla.tiene(c)
+
+
+## {"altura", "tipo", "normal"} bajo el punto; vacío si la casilla no es de los tiles.
+func terreno_en(pos: Vector3) -> Dictionary:
+	if rejilla == null:
+		leer()
+	return rejilla.terreno_en(pos)
+
+
+## Colisión forzada (1 bloquea, 0 libre, -1 la del tile).
+func colision_en(c: Vector2i) -> int:
+	return rejilla.colision_en(c) if rejilla != null else -1
+
+
+func permite_paso(desde: Vector2i, hacia: Vector2i) -> bool:
+	return rejilla == null or rejilla.permite_paso(desde, hacia)
