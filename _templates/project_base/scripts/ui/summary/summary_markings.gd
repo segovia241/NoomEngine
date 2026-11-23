@@ -14,6 +14,9 @@ const NOMBRES := ["circulo", "triangulo", "cuadrado", "corazon", "estrella", "ro
 	set(v): marcas = v; _actualizar()
 @export var separacion := 12.0:
 	set(v): separacion = v; _actualizar()
+## Una debajo de otra (en columna) en vez de en fila.
+@export var vertical := false:
+	set(v): vertical = v; _actualizar()
 @export var escala := 1.0:
 	set(v): escala = v; _actualizar()
 @export var color_cursor := SummaryStyle.AZUL
@@ -51,16 +54,19 @@ func _actualizar() -> void:
 		_iconos[i].texture = t
 		if t != null:
 			_iconos[i].size = t.get_size() * escala
-		_iconos[i].position = Vector2(i * separacion, (size.y - _iconos[i].size.y) / 2.0).round()
+		if vertical:
+			_iconos[i].position = Vector2((size.x - _iconos[i].size.x) / 2.0, i * separacion).round()
+		else:
+			_iconos[i].position = Vector2(i * separacion, (size.y - _iconos[i].size.y) / 2.0).round()
 	queue_redraw()
 
 
-## Lee los botones mientras se edita: izquierda / derecha mueven, A cambia, B termina. Devuelve si
-## sigue editando.
+## Lee los botones mientras se edita: izquierda / derecha (o arriba / abajo, en columna) mueven, A
+## cambia, B termina. Devuelve si sigue editando.
 func entrada(nuevas: int) -> bool:
-	if nuevas & RpgInput.LEFT:
+	if nuevas & (RpgInput.LEFT | RpgInput.UP):
 		cursor -= 1
-	elif nuevas & RpgInput.RIGHT:
+	elif nuevas & (RpgInput.RIGHT | RpgInput.DOWN):
 		cursor += 1
 	elif nuevas & RpgInput.A:
 		cambiar(cursor)

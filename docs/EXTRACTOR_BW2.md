@@ -5,7 +5,7 @@ especial (PNG, OGG y JSON) en **`extraido/bw2/`**. Esa carpeta no se versiona (`
 lleva un `.gdignore` para que el editor de NoomEngine no la importe: es un almacén del que copiar a
 un juego lo que haga falta.
 
-De momento hay tres categorías: **pokemon** (sprites de combate animados e iconos de las especies), **entrenadores** (sus sprites de combate animados y su música) y
+De momento hay cuatro categorías: **pokemon** (sprites de combate animados e iconos de las especies), **objetos** (iconos de los objetos), **entrenadores** (sus sprites de combate animados y su música) y
 **overworld** (los sprites del mapa: personas, el jugador en todas sus formas, objetos y Pokémon que
 pasean, en el orden de fotogramas de Nova). El resto (gráficos de pantallas, efectos, sonidos…) irá
 entrando por categorías con el mismo comando.
@@ -21,6 +21,8 @@ python3 tools/extract/extract_bw2.py overworld                    # los 968, ~10
 python3 tools/extract/extract_bw2.py overworld --sprites hero,youngster,pokemon/axew
 python3 tools/extract/extract_bw2.py pokemon                      # 732 especies y formas, ~1,5 min
 python3 tools/extract/extract_bw2.py pokemon --sprites pikachu,rotomwash --destino RUTA_DEL_PROYECTO
+python3 tools/extract/extract_bw2.py objetos                      # iconos de los 618 objetos (32 × 32)
+python3 tools/extract/extract_bw2.py objetos --destino _templates/project_base   # los de la plantilla
 ```
 
 ## Qué sale
@@ -41,6 +43,12 @@ extraido/bw2/pokemon/
 `front.json`: `{"fps": 60, "frame_size": [w, h], "columns": c, "frame_count": n, "origin": [x, y],
 "sequences": [{"loop", "loop_start", "frames": [[fotograma, ticks], ...]}]}`. Con `--destino` se escribe
 directamente en `graphics/pokemon/` del proyecto; `SpeciesSprites` lo anima solo.
+
+**objetos**: el icono de cada objeto en `extraido/bw2/objetos/<id>.png` (o `graphics/items/` del proyecto
+con `--destino`), con el id de Nova / Showdown (`ALIASES` de `bw2_items.py` para los que B2W2 llama
+distinto: `x_defend` → `xdefense`, `blk_apricorn` → `blackapricorn`…). El dibujo y la paleta de cada
+objeto salen de `ITEM_GRAPHICS_CHARS_AND_PALETTES` (`pml_item.c`): varios comparten dibujo con otra
+paleta (Despertar usa el de Antiquemar).
 
 **entrenadores** y **overworld**:
 

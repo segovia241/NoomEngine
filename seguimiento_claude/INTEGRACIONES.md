@@ -11,7 +11,7 @@ hijos** (redondeada); al cambiar un detalle, recalcula hacia arriba hasta la ra�
 Fuentes al crearlo (21/11/2026): `docs/MVP.md`, `docs/PENDIENTES.md`, `docs/EDITOR_MAPAS_DISENO.md` y
 los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 
-**Nova en total: 74 %**
+**Nova en total: 75 %**
 
 ---
 
@@ -162,7 +162,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 - **Final del juego (créditos)** — 0 %
 - **Datos de la partida** (dinero, tiempo, flags, vars, Dex) — 100 %
 
-## 4. Herramientas de Nova — 80 %
+## 4. Herramientas de Nova — 81 %
 - **Crear proyectos, plantilla `.novatpl` y sandbox** — 100 % (`docs/SANDBOX.md`)
 - **Jugar dentro de Nova (pestaña Jugar)** — 100 % (`docs/JUGAR_EN_NOVA.md`)
 - **Estilo de la app y tema del juego** — 100 % (`docs/ESTILO_NOVA.md`, `docs/TEMA_JUEGO.md`)
@@ -173,7 +173,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Coloreado en VS Code — 100 %
   - Comandos — 90 % (faltan `trainerbattle_double`, `setmetatile`, `giveegg`)
   - Compilar al importar (`EditorImportPlugin`) — 0 %
-- **Extractor de B2W2** — 75 % (`docs/EXTRACTOR_BW2.md`)
+- **Extractor de B2W2** — 79 % (`docs/EXTRACTOR_BW2.md`)
   - Sprites de entrenador y su música — 100 %
   - Sprites del mapa (overworld) — 100 %
   - Sprites de combate e iconos de las especies (`tools/extract/bw2_pokemon.py`, `docs/guia_claude/15_sprites_especies.md`) — 75 %
@@ -181,6 +181,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
     - Iconos a ×2 — 100 %
     - Plantilla solo con B2W2 (`tools/rpg/build_bw2_pokemon_sprites.py`) y `SpeciesSprites.frame_at` — 100 %
     - Nodos «idle» y secuencias 1-2 — 0 %
+  - Iconos de los objetos (`tools/extract/bw2_items.py`, tabla de pml_item.c; plantilla en graphics/items) — 100 %
   - Mapas 3D (terreno, props, texturas; `tools/rpg/build_bw2_mapa3d.py`) — 60 % (probado en Ciudad Hiún)
   - Resto de gráficos, audio y animaciones — 40 %
 - **Convertidor de pokeemerald** — 100 % (`docs/CONVERTIR_EMERALD.md`)

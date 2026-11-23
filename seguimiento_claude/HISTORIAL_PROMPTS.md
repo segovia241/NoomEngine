@@ -789,6 +789,18 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 
 > acabo de comprobar, en los combates doble se pude observar la diferencia de tamaño y es correcta, es perfecta, pero en el summary screen no es así, en el summary screen está que se coloca de manera que charizard se ve muy pequeño y eevee muy grande
 
-## 183 · 2026-11-22 19:01 · pendiente
+## 183 · 2026-11-22 19:01 · resuelto
 
 > perfecto has commit push y seguimos : el caracter lo colocaremos en la ultima pestaña, las marcas las colcoaresmo en vertical arriba a la izquierda del espacio del sprite de la especie, el objeto lo colocaremos con un icono y nombre compartiendo espacio en el spripe de la especie, debermos colocar el sprite icon del objeto, vamos a quitar ese fondo rayado de donde se ve actualmente los sprites, colocaremos sombra del sprite animado igual como estan en los combates, al hacer click en el sprite animado del pokemon deberá realizar play a su cry, en la pestaña de stats vamos a quitar el label que muestra los stats ya que actualmente tenemos los graficos y es redundante, quitamos tambien la descripcion de naturaleza y su detalle porque ya se muestra en la primera pagina, en la pestaña de ataque actualmente dice si es fisico, especial o estado, se quita porque eso ya nos lo indica su icono, actualmente no se puede cambiar de posicion los ataques corrigelo, vamos a modificar la ultima pestaña dejala igual con lo que muestra pokebw2 originalmente, quitas el icono de la ball tambien y por el momento quitaremos el vertical que muestra a todo el equipo y ampliaremos lo otro, vas a redistribuir para que todo quede bien, dividete en agentes para que acabes antes de ser necesario
+
+## 184 · 2026-11-22 19:14 · resuelto
+
+> acabo de comprobar que si se pueden cambiar de posicion los ataques, omitelo
+
+## 185 · 2026-11-22 19:23 · resuelto
+
+> quita de la barra inferior los botones l y r, solo ocultalos, quitas tambien el boton de select de la barra inferior, y el boton de detalles y su funcionalidad de la primera pestaña, hay que corregir : si abrimos el summary screen desde el party menu aun se pueden observar algunas cosas del party screen en el fondo como los botones, del summary screen quita la funcionalidad de vista, en la segunda pestaña que es de estadisticas cada que presionamos select se renicia la animacion del sprite corregir y ocultar tambien los botones l y r, de la ultima pestaña quita la accion de "elegir", el summary screen quitaremos el paralax que se ve de fondo nose si es que está reciclando el del party screen por lo que parece pero quitalo deja un solid color que se pueda reemplazar luego por un sprite background u otra cosa, después de eso ya puedes hacer commit y push
+
+## 186 · 2026-11-22 19:24 · resuelto
+
+> en el summary screen eleva un poco las sombras, ya que no se ve muy ahora mismo

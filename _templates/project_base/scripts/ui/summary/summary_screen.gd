@@ -42,8 +42,17 @@ const ESCENA := "res://scenes/ui/summary/summary_screen.tscn"
 @export var paginas: Array[PackedScene] = []
 @export var perfil: SummaryProfile
 @export_group("Fondo")
-@export var paralaje := true
-@export var autoscroll_fondo := Vector2(-12, 12)
+## El fondo detrás de la ficha: un color liso (nodo %Fondo, un ColorRect que tapa toda la pantalla).
+## Para poner una imagen u otra cosa, se cambia o se añade en la escena encima de %Fondo.
+@export var color_fondo := Color("1b2a3a"):
+	set(v):
+		color_fondo = v
+		var f := get_node_or_null("%Fondo") as ColorRect
+		if f != null:
+			f.color = v
+@export_group("Barra de botones")
+## Botones que no se enseñan en la barra de abajo (siguen funcionando): L / R (páginas) y Select.
+@export var botones_ocultos: PackedStringArray = ["L", "R", "SELECT"]
 @export_group("Fundidos")
 @export var con_fundidos := true
 @export var fundido_entra := 6.0 / 30.0
@@ -99,7 +108,9 @@ func _ready() -> void:
 	RpgInput.ensure_actions()
 	if perfil == null:
 		perfil = SummaryProfile.new()
-	%Fondo.autoscroll = autoscroll_fondo if paralaje else Vector2.ZERO
+	var f := get_node_or_null("%Fondo") as ColorRect
+	if f != null:
+		f.color = color_fondo
 	_audio = AudioStreamPlayer.new()
 	_audio.bus = &"SFX"
 	add_child(_audio)
@@ -115,7 +126,9 @@ func _ready() -> void:
 		pg.accion.connect(func(id: StringName, datos: Variant) -> void: accion.emit(pg, id, datos))
 		paginas_vivas.append(pg)
 	%Paginador.paginas = maxi(paginas_vivas.size(), 1)
-	%Equipo.elegido.connect(ir_a_pokemon)
+	var equipo := get_node_or_null("%Equipo")
+	if equipo != null:   # la columna del equipo es opcional (la escena de Nova no la trae de momento)
+		equipo.elegido.connect(ir_a_pokemon)
 
 
 ## Abre la ficha con los Pokémon de `pokemon` empezando por `inicio`, en la página `en_pagina`.
@@ -273,7 +286,9 @@ func _poner_pokemon() -> void:
 	var pg := pagina_actual()
 	if pg != null:
 		pg.mostrar(actual())
-	%Equipo.mostrar(lista, indice)
+	var equipo := get_node_or_null("%Equipo")
+	if equipo != null:
+		equipo.mostrar(lista, indice)
 	actualizar_botones()
 
 
@@ -294,7 +309,7 @@ func actualizar_botones() -> void:
 			pistas.append(["A", pg.texto_entrar])
 		pistas.append_array(pg.botones)
 		pistas.append(["B", texto_salir])
-	%Botones.pistas = pistas
+	%Botones.pistas = pistas.filter(func(b: Array) -> bool: return not botones_ocultos.has(String(b[0])))
 
 
 ## Lo que piden las páginas (SummaryPage.dato).

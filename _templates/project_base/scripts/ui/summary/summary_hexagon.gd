@@ -20,6 +20,9 @@ extends Control
 	set(v): maximo = v; queue_redraw()
 @export var radio := 58.0:
 	set(v): radio = v; _rehacer()
+## Ancho de cada etiqueta (nombre y valor; con los IVs, también la valoración del Juez).
+@export var ancho_etiquetas := 110.0:
+	set(v): ancho_etiquetas = v; _rehacer()
 ## Distancia de las etiquetas (nombre y valor) a los vértices.
 @export var separacion_etiquetas := 22.0:
 	set(v): separacion_etiquetas = v; _rehacer()
@@ -71,7 +74,7 @@ func _rehacer() -> void:
 			(textos[i] if i < textos.size() and not textos[i].is_empty() else str(int(valores[i])))
 		var l := SummaryStyle.etiqueta(texto, color)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.size = Vector2(80, 32)
+		l.size = Vector2(ancho_etiquetas, 32)
 		var p := vertice(i, radio + separacion_etiquetas)
 		l.position = (p - l.size / 2.0).round()
 		add_child(l, false, Node.INTERNAL_MODE_FRONT)

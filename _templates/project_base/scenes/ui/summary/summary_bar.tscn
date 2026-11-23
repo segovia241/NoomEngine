@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/summary/summary_bar.gd" id="1_4v7ww"]
 
-[node name="SummaryBar" type="Control" unique_id=752551604]
+[node name="SummaryBar" type="Control" unique_id=1179894476]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 80.0

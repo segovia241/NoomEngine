@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/summary/summary_panel.gd" id="1_fxlbp"]
 
-[node name="SummaryPanel" type="Control" unique_id=868124984]
+[node name="SummaryPanel" type="Control" unique_id=429152471]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 200.0

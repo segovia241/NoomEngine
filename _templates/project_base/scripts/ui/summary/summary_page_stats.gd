@@ -1,11 +1,11 @@
 class_name SummaryPageStats
 extends SummaryPage
-## Página 2 de la ficha: estadísticas (como p_sta_sub.c de B2W2): el hexágono y la lista de las seis
-## (la que sube la naturaleza en rojo y la que baja en azul), la naturaleza, la característica y la
-## experiencia con su barra. Escena: scenes/ui/summary/summary_page_stats.tscn.
+## Página 2 de la ficha: estadísticas (como p_sta_sub.c de B2W2): el hexágono con el valor de cada una
+## (la que sube la naturaleza en rojo y la que baja en azul), el Pokémon y la experiencia con su barra.
+## Escena: scenes/ui/summary/summary_page_stats.tscn.
 ##
-## Vista general: Select cambia lo que enseñan el hexágono y la lista: estadísticas, IVs (con la
-## valoración del Juez) y EVs. Acción: &"stats_vista".
+## Vista general: Select cambia lo que enseña el hexágono: estadísticas, IVs (con la valoración del
+## Juez) y EVs. Acción: &"stats_vista".
 
 enum Vista { STATS, IVS, EVS }
 
@@ -43,33 +43,17 @@ func _mostrar(p: PartyPokemon) -> void:
 			_:
 				v = st.get(s, 0)
 		valores.append(v)
-		textos.append("%d / %d" % [p.hp if p.hp >= 0 else hp_max, hp_max] if s == "hp" and vista == Vista.STATS else "")
+		var t := ""
+		if s == "hp" and vista == Vista.STATS:
+			t = "%d / %d" % [p.hp if p.hp >= 0 else hp_max, hp_max]
+		elif vista == Vista.IVS:
+			t = "%d %s" % [int(v), SummaryData.juez(int(v))]
+		textos.append(t)
 	%Hexagono.maximo = maximo
 	%Hexagono.textos = textos
 	%Hexagono.valores = valores
 	%Hexagono.sube = orden_hex.find(efecto["sube"]) if vista == Vista.STATS else -1
 	%Hexagono.baja = orden_hex.find(efecto["baja"]) if vista == Vista.STATS else -1
-	for s in SummaryData.STATS:
-		var fila: SummaryRow = get_node("%Fila_" + s)
-		var texto := ""
-		match vista:
-			Vista.IVS:
-				texto = "%d %s" % [int(p.ivs.get(s, 0)), SummaryData.juez(int(p.ivs.get(s, 0)))]
-			Vista.EVS:
-				texto = str(int(p.evs.get(s, 0)))
-			_:
-				texto = str(int(st.get(s, 0)))
-		var color := SummaryStyle.TEXTO
-		var resalte := Color(0, 0, 0, 0)
-		if vista == Vista.STATS and s == efecto["sube"]:
-			color = SummaryStyle.ROJO
-			resalte = Color(1, 0.35, 0.4, 0.22)
-		elif vista == Vista.STATS and s == efecto["baja"]:
-			color = Color("3a7ff0")
-		fila.poner(texto, color)
-		fila.color_resalte = resalte
-	%Naturaleza.valor = SummaryData.nombre_naturaleza(p.nature)
-	%TextoCaracteristica.text = String(dato(&"caracteristica", SummaryData.caracteristica(p)))
 	%Arte.mostrar(p)
 	%Exp.valor = _miles(p.experience)
 	var siguiente := 0 if p.level >= PartyPokemon.MAX_LEVEL else maxi(p.exp_at(p.level + 1) - p.experience, 0)

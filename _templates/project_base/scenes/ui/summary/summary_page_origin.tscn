@@ -6,190 +6,148 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_panel.tscn" id="4_y4eij"]
 [ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_row.tscn" id="5_clw67"]
 
-[node name="SummaryPageOrigin" type="Control" unique_id=548922140]
+[node name="SummaryPageOrigin" type="Control" unique_id=1116950135]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 572.0
+offset_right = 624.0
 offset_bottom = 320.0
 mouse_filter = 2
 script = ExtResource("1_3ukon")
 titulo = "ORIGEN"
 
-[node name="Cabecera" parent="." unique_id=1011771837 instance=ExtResource("2_ewfgl")]
+[node name="Cabecera" parent="." unique_id=1463129382 instance=ExtResource("2_ewfgl")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
 offset_top = 10.0
-offset_right = 564.0
+offset_right = 616.0
 offset_bottom = 32.0
 
-[node name="Arte" parent="." unique_id=315059753 instance=ExtResource("3_axwef")]
+[node name="Arte" parent="." unique_id=740630751 instance=ExtResource("3_axwef")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
 offset_top = 38.0
-offset_right = 188.0
-offset_bottom = 240.0
+offset_right = 208.0
+offset_bottom = 312.0
 
-[node name="Entrenador" parent="." unique_id=868124984 instance=ExtResource("4_y4eij")]
+[node name="Entrenador" parent="." unique_id=429152471 instance=ExtResource("4_y4eij")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 194.0
+offset_left = 216.0
 offset_top = 38.0
-offset_right = 564.0
-offset_bottom = 128.0
+offset_right = 616.0
+offset_bottom = 108.0
 titulo = "Entrenador original"
 ancho_cabecera = 200.0
 
-[node name="EntNombre" parent="Entrenador" unique_id=1932295086 instance=ExtResource("5_clw67")]
+[node name="EntNombre" parent="Entrenador" unique_id=585910139 instance=ExtResource("5_clw67")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 6.0
 offset_top = 22.0
-offset_right = 286.0
+offset_right = 326.0
 offset_bottom = 42.0
-columna_valor = 90.0
+columna_valor = 140.0
 
-[node name="EntID" parent="Entrenador" unique_id=1836585028 instance=ExtResource("5_clw67")]
+[node name="EntID" parent="Entrenador" unique_id=175101831 instance=ExtResource("5_clw67")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 6.0
 offset_top = 44.0
-offset_right = 286.0
+offset_right = 326.0
 offset_bottom = 64.0
-nombre = "ID"
-columna_valor = 90.0
+nombre = "Nº ID"
+columna_valor = 140.0
 
-[node name="EntIdioma" parent="Entrenador" unique_id=2114962440 instance=ExtResource("5_clw67")]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 6.0
-offset_top = 66.0
-offset_right = 286.0
-offset_bottom = 86.0
-nombre = "Idioma"
-columna_valor = 90.0
-
-[node name="EntSprite" type="TextureRect" parent="Entrenador" unique_id=30464218]
+[node name="EntSprite" type="TextureRect" parent="Entrenador" unique_id=588001395]
 unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 0
-offset_left = 296.0
-offset_top = 20.0
-offset_right = 360.0
-offset_bottom = 84.0
+offset_left = 336.0
+offset_top = 8.0
+offset_right = 392.0
+offset_bottom = 64.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Encuentro" parent="." unique_id=919198852 instance=ExtResource("4_y4eij")]
+[node name="Memoria" parent="." unique_id=1505908659 instance=ExtResource("4_y4eij")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 194.0
-offset_top = 134.0
-offset_right = 564.0
+offset_left = 216.0
+offset_top = 114.0
+offset_right = 616.0
 offset_bottom = 312.0
-titulo = "Encuentro"
-ancho_cabecera = 140.0
+titulo = "Memoria del entrenador"
+ancho_cabecera = 220.0
 
-[node name="Lugar" parent="Encuentro" unique_id=678609678 instance=ExtResource("5_clw67")]
+[node name="Naturaleza" parent="Memoria" unique_id=637548046 instance=ExtResource("5_clw67")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 6.0
-offset_top = 24.0
-offset_right = 364.0
-offset_bottom = 44.0
-nombre = "Lugar"
-columna_valor = 90.0
+offset_top = 26.0
+offset_right = 394.0
+offset_bottom = 46.0
+nombre = "Naturaleza"
+columna_valor = 140.0
 
-[node name="Fecha" parent="Encuentro" unique_id=2119323798 instance=ExtResource("5_clw67")]
+[node name="HuevoFecha" parent="Memoria" unique_id=2038750810 instance=ExtResource("5_clw67")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 6.0
-offset_top = 48.0
-offset_right = 364.0
-offset_bottom = 68.0
+offset_top = 50.0
+offset_right = 394.0
+offset_bottom = 70.0
+nombre = "Huevo obtenido"
+columna_valor = 140.0
+
+[node name="HuevoLugar" parent="Memoria" unique_id=337817126 instance=ExtResource("5_clw67")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 74.0
+offset_right = 394.0
+offset_bottom = 94.0
+nombre = "Lugar del Huevo"
+columna_valor = 140.0
+
+[node name="Fecha" parent="Memoria" unique_id=1465543656 instance=ExtResource("5_clw67")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 98.0
+offset_right = 394.0
+offset_bottom = 118.0
 nombre = "Fecha"
-columna_valor = 90.0
+columna_valor = 140.0
 
-[node name="NivelEncuentro" parent="Encuentro" unique_id=1733964187 instance=ExtResource("5_clw67")]
+[node name="Lugar" parent="Memoria" unique_id=2089415853 instance=ExtResource("5_clw67")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 6.0
-offset_top = 72.0
-offset_right = 364.0
-offset_bottom = 92.0
+offset_top = 122.0
+offset_right = 394.0
+offset_bottom = 142.0
+nombre = "Lugar"
+columna_valor = 140.0
+
+[node name="NivelEncuentro" parent="Memoria" unique_id=415691894 instance=ExtResource("5_clw67")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 146.0
+offset_right = 394.0
+offset_bottom = 166.0
 nombre = "Nivel"
-columna_valor = 90.0
+columna_valor = 140.0
 
-[node name="BallEncuentro" parent="Encuentro" unique_id=1668582127 instance=ExtResource("5_clw67")]
+[node name="Caracteristica" parent="Memoria" unique_id=675224854 instance=ExtResource("5_clw67")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 6.0
-offset_top = 96.0
-offset_right = 364.0
-offset_bottom = 116.0
-nombre = "Ball"
-columna_valor = 90.0
-
-[node name="IconoBall" type="TextureRect" parent="Encuentro/BallEncuentro" unique_id=74267179]
-unique_name_in_owner = true
-texture_filter = 1
-layout_mode = 0
-offset_left = 322.0
-offset_top = -8.0
-offset_right = 354.0
-offset_bottom = 24.0
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Juego" parent="Encuentro" unique_id=1079131344 instance=ExtResource("5_clw67")]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 6.0
-offset_top = 120.0
-offset_right = 364.0
-offset_bottom = 140.0
-nombre = "Juego"
-columna_valor = 90.0
-
-[node name="Region" parent="Encuentro" unique_id=1793868917 instance=ExtResource("5_clw67")]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 6.0
-offset_top = 144.0
-offset_right = 364.0
-offset_bottom = 164.0
-nombre = "Región"
-columna_valor = 90.0
-
-[node name="Huevo" parent="." unique_id=174503970 instance=ExtResource("4_y4eij")]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 8.0
-offset_top = 246.0
-offset_right = 188.0
-offset_bottom = 312.0
-titulo = "Huevo"
-ancho_cabecera = 80.0
-
-[node name="HuevoLugar" parent="Huevo" unique_id=1037809681 instance=ExtResource("5_clw67")]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 4.0
-offset_top = 22.0
-offset_right = 176.0
-offset_bottom = 40.0
-nombre = "Lugar"
-columna_valor = 56.0
-
-[node name="HuevoFecha" parent="Huevo" unique_id=1040234881 instance=ExtResource("5_clw67")]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 4.0
-offset_top = 42.0
-offset_right = 176.0
-offset_bottom = 60.0
-nombre = "Fecha"
-columna_valor = 56.0
+offset_top = 170.0
+offset_right = 394.0
+offset_bottom = 190.0
+nombre = "Carácter"
+columna_valor = 140.0

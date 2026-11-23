@@ -21,7 +21,8 @@ su música, y los sprites del mapa (overworld) en el orden de Nova (`docs/guia_c
 los de la plantilla, en `graphics/characters/bw2/` y `data/characters/bw2/`).
 Sprites de combate animados e iconos de las especies (y formas) de B2W2: categoría `pokemon` del
 extractor (`tools/extract/bw2_pokemon.py`: MCSS horneado a hojas + `.json` con la línea de tiempo); los de la
-plantilla, `tools/rpg/build_bw2_pokemon_sprites.py` (`docs/guia_claude/15_sprites_especies.md`).
+plantilla, `tools/rpg/build_bw2_pokemon_sprites.py` (`docs/guia_claude/15_sprites_especies.md`). Iconos de los
+objetos: categoría `objetos` (`tools/extract/bw2_items.py`; los de la plantilla en `graphics/items/`).
 
 Mapas 3D de B2W2 recreados con sus recursos (modelos, texturas, props, terreno y cámara del campo;
 Ciudad Hiún, su acceso a la Ruta 19 y la Ruta 19, DEBUG > Mapas 3D): `tools/rpg/build_bw2_mapa3d.py`,

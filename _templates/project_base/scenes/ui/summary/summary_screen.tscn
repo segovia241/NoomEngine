@@ -1,97 +1,76 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/ui/summary/summary_screen.gd" id="1_6f1jd"]
-[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_page_info.tscn" id="2_cfpkk"]
-[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_page_stats.tscn" id="3_chct5"]
-[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_page_moves.tscn" id="4_2rx4u"]
-[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_page_origin.tscn" id="5_xny3c"]
-[ext_resource type="Resource" path="res://data/resumen/perfil_nova.tres" id="6_ihr72"]
-[ext_resource type="Texture2D" path="res://graphics/ui/resumen/fondo.png" id="7_6fhj0"]
-[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_party_column.tscn" id="8_j8jay"]
-[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_panel.tscn" id="9_wrllq"]
-[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_page_dots.tscn" id="10_uiwqa"]
-[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_button_hints.tscn" id="11_csj2w"]
+[ext_resource type="Script" path="res://scripts/ui/summary/summary_screen.gd" id="1_c6eh1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_page_info.tscn" id="2_eufmc"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_page_stats.tscn" id="3_6f1jd"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_page_moves.tscn" id="4_cfpkk"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_page_origin.tscn" id="5_chct5"]
+[ext_resource type="Resource" path="res://data/resumen/perfil_nova.tres" id="6_2rx4u"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_panel.tscn" id="7_xny3c"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_page_dots.tscn" id="8_ihr72"]
+[ext_resource type="PackedScene" path="res://scenes/ui/summary/summary_button_hints.tscn" id="9_6fhj0"]
 
-[node name="SummaryScreen" type="Control" unique_id=1596294869]
+[node name="SummaryScreen" type="Control" unique_id=149835786]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 640.0
 offset_bottom = 360.0
-script = ExtResource("1_6f1jd")
-paginas = Array[PackedScene]([ExtResource("2_cfpkk"), ExtResource("3_chct5"), ExtResource("4_2rx4u"), ExtResource("5_xny3c")])
-perfil = ExtResource("6_ihr72")
+script = ExtResource("1_c6eh1")
+paginas = Array[PackedScene]([ExtResource("2_eufmc"), ExtResource("3_6f1jd"), ExtResource("4_cfpkk"), ExtResource("5_chct5")])
+perfil = ExtResource("6_2rx4u")
+botones_ocultos = PackedStringArray("L", "R", "SELECT")
 
-[node name="Fondo" type="Parallax2D" parent="." unique_id=893463392]
+[node name="Fondo" type="ColorRect" parent="." unique_id=1684759916]
 unique_name_in_owner = true
-repeat_size = Vector2(256, 256)
-autoscroll = Vector2(-12, 12)
-repeat_times = 4
-ignore_camera_scroll = true
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.105882354, 0.16470589, 0.22745098, 1)
 
-[node name="Cuadricula" type="Sprite2D" parent="Fondo" unique_id=449953815]
-texture_filter = 1
-texture = ExtResource("7_6fhj0")
-centered = false
-
-[node name="Escenario" type="Control" parent="." unique_id=275964152]
+[node name="Escenario" type="Control" parent="." unique_id=481173472]
 unique_name_in_owner = true
 anchors_preset = 0
 offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
 
-[node name="Lateral" type="Control" parent="Escenario" unique_id=500063534]
-unique_name_in_owner = true
-anchors_preset = 0
-offset_right = 60.0
-offset_bottom = 330.0
-mouse_filter = 2
-
-[node name="Equipo" parent="Escenario/Lateral" unique_id=2651227 instance=ExtResource("8_j8jay")]
+[node name="Marco" parent="Escenario" unique_id=429152471 instance=ExtResource("7_xny3c")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 2.0
-offset_top = 6.0
-offset_right = 58.0
-offset_bottom = 326.0
-
-[node name="Marco" parent="Escenario" unique_id=868124984 instance=ExtResource("9_wrllq")]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 60.0
+offset_left = 6.0
 offset_top = 4.0
-offset_right = 636.0
+offset_right = 634.0
 offset_bottom = 328.0
 cortes = Vector4(16, 0, 0, 16)
 sombra = Vector2(3, 3)
 color_sombra = Color(0, 0, 0, 0.4)
 
-[node name="Contenido" type="Control" parent="Escenario" unique_id=2067994592]
+[node name="Contenido" type="Control" parent="Escenario" unique_id=1994005117]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_left = 62.0
+offset_left = 8.0
 offset_top = 6.0
-offset_right = 634.0
+offset_right = 632.0
 offset_bottom = 326.0
 mouse_filter = 2
 
-[node name="Paginador" parent="Escenario" unique_id=136974540 instance=ExtResource("10_uiwqa")]
+[node name="Paginador" parent="Escenario" unique_id=1961973950 instance=ExtResource("8_ihr72")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 296.0
+offset_left = 268.0
 offset_top = 6.0
-offset_right = 400.0
+offset_right = 372.0
 offset_bottom = 14.0
 paginas = 4
 
-[node name="Abajo" type="ColorRect" parent="Escenario" unique_id=1411838292]
+[node name="Abajo" type="ColorRect" parent="Escenario" unique_id=1929612708]
 layout_mode = 0
 offset_top = 330.0
 offset_right = 640.0
 offset_bottom = 360.0
 color = Color(0.078431375, 0.101960786, 0.14901961, 1)
 
-[node name="Botones" parent="Escenario" unique_id=493258961 instance=ExtResource("11_csj2w")]
+[node name="Botones" parent="Escenario" unique_id=308070614 instance=ExtResource("9_6fhj0")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0

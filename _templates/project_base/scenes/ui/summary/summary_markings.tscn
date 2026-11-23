@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/summary/summary_markings.gd" id="1_kku1r"]
 
-[node name="SummaryMarkings" type="Control" unique_id=1587542529]
+[node name="SummaryMarkings" type="Control" unique_id=221722355]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 80.0

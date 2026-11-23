@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/summary/summary_party_column.gd" id="1_m7sx5"]
 
-[node name="SummaryPartyColumn" type="Control" unique_id=2651227]
+[node name="SummaryPartyColumn" type="Control" unique_id=906979439]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 56.0

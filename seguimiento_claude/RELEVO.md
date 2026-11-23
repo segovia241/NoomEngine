@@ -27,6 +27,11 @@ Ficha del Pokémon (`docs/FICHA_POKEMON.md`):
 - Solo pruebas del sistema tocado (no `tests/run_all.sh` entero).
 
 ## Pendiente / avisos
+- Ficha (prompt 183): sin columna del equipo (contenido a 624 de ancho), Origen como la memoria del
+  entrenador de B2W2 (con el carácter), sprite con sombra del combate y clic = grito, marcas en columna,
+  objeto con icono de B2W2 (`graphics/items`, `extract_bw2.py objetos`). Pasan summary_screen y party_screen.
+- `tests/test_bag.gd` falla en «Poké Ball contra un entrenador» y «Poké Muñeco: no en combate de
+  entrenador» (el texto del mensaje al usar el objeto). No parece tener que ver con los iconos; sin investigar.
 - Sprites de especie (prompt 175, sin commitear): los de la plantilla salen de B2W2
   (`tools/rpg/build_bw2_pokemon_sprites.py`, `docs/guia_claude/15_sprites_especies.md`). Pasan
   battle_stage, evolution, summary_screen, party_screen y new_game_intro.

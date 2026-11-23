@@ -1,24 +1,21 @@
 class_name SummaryPageInfo
 extends SummaryPage
 ## Página 1 de la ficha: información general (como p_sta_info.c de B2W2): especie y número, tipos, PS
-## con su barra, habilidad, objeto, naturaleza, característica; el teratipo, el nivel Dinamax y el
-## factor Gigamax (según el perfil del juego, SummaryProfile); las seis marcas (pequeñas, como en B2W2);
-## el Pokémon a la derecha. Los variocolor llevan la estrella roja de B2W2 en la cabecera. Escena:
+## con su barra, habilidad, naturaleza; el teratipo, el nivel Dinamax y el factor Gigamax (según el
+## perfil del juego, SummaryProfile). A la derecha el Pokémon con su sombra (clic = grito) y, en su mismo
+## espacio, las seis marcas en columna (pequeñas, como en B2W2) y el objeto (icono y nombre). El
+## carácter va en la página Origen. Los variocolor llevan la estrella roja de B2W2 en la cabecera. Escena:
 ## scenes/ui/summary/summary_page_info.tscn.
 ##
-## Vista general: X enseña la descripción de la habilidad y del objeto, Y cambia la vista del Pokémon
-## (normal, volteado, ampliado), Select su grito. A entra a editar las marcas: izquierda / derecha
-## eligen, A cambia, B termina. Acciones (SummaryScreen.acciones): &"info_marcas", &"info_detalles",
-## &"info_vista", &"info_grito", &"marcas_cambiadas".
+## Vista general: Select (o un clic sobre el Pokémon) suena su grito. A entra a editar las marcas:
+## arriba / abajo (o izquierda / derecha) eligen, A cambia, B termina. Acciones (SummaryScreen.acciones):
+## &"info_marcas", &"info_grito", &"marcas_cambiadas".
 
 @export var texto_numero := "Nº %03d"
 @export var texto_sin_objeto := "Ninguno"
 @export var texto_si := "Sí"
 @export var texto_no := "No"
 @export var texto_nivel_dinamax := "%d / 10"
-
-var _vista := 0
-
 
 func _ready() -> void:
 	%Marcas.cambiadas.connect(func(m: int) -> void:
@@ -45,10 +42,9 @@ func _mostrar(p: PartyPokemon) -> void:
 	%BarraPS.valor = float(ps) / maxf(maximo, 1)
 	%Habilidad.valor = SummaryData.nombre_habilidad(p.ability)
 	var it := GameItem.get_item(p.item) if not String(p.item).is_empty() else null
-	%Objeto.valor = it.name if it != null else texto_sin_objeto
+	%Objeto.text = it.name if it != null else texto_sin_objeto
 	%IconoObjeto.texture = it.get_icon() if it != null else null
 	%Naturaleza.valor = SummaryData.nombre_naturaleza(p.nature)
-	%Caracteristica.valor = String(dato(&"caracteristica", SummaryData.caracteristica(p)))
 	# Mecánicas especiales, según el perfil del juego.
 	var perf := perfil()
 	%Teratipo.visible = perf.teracristal
@@ -63,7 +59,6 @@ func _mostrar(p: PartyPokemon) -> void:
 	%Marcas.marcas = p.markings
 	%Marcas.editando = false
 	%Arte.mostrar(p)
-	%Descripcion.visible = false
 
 
 func puede_interactuar() -> bool:
@@ -89,43 +84,8 @@ func entrada(nuevas: int) -> bool:
 
 
 func entrada_general(nuevas: int) -> bool:
-	if %Descripcion.visible and nuevas & (RpgInput.X | RpgInput.B):
-		%Descripcion.visible = false
-		return true
-	if nuevas & RpgInput.X:
-		if not hacer(&"info_detalles"):
-			_detalles()
-		return true
-	if nuevas & RpgInput.Y:
-		if not hacer(&"info_vista"):
-			_cambiar_vista()
-		return true
 	if nuevas & RpgInput.SELECT:
 		if not hacer(&"info_grito"):
 			%Arte.grito()
 		return true
 	return false
-
-
-func _detalles() -> void:
-	if pokemon == null:
-		return
-	var texto := "%s: %s" % [SummaryData.nombre_habilidad(pokemon.ability), SummaryData.descripcion_habilidad(pokemon.ability)]
-	var it := GameItem.get_item(pokemon.item) if not String(pokemon.item).is_empty() else null
-	if it != null:
-		texto += "\n%s: %s" % [it.name, it.description]
-	%TextoDescripcion.text = texto
-	%Descripcion.visible = true
-
-
-## Normal -> volteado -> ampliado -> normal.
-func _cambiar_vista() -> void:
-	_vista = (_vista + 1) % 3
-	match _vista:
-		1:
-			%Arte.girar()
-		2:
-			%Arte.girar()
-			%Arte.ampliar()
-		_:
-			%Arte.ampliar()

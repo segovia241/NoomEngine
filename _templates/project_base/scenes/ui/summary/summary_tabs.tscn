@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/summary/summary_tabs.gd" id="1_dwign"]
 
-[node name="SummaryTabs" type="Control" unique_id=601966237]
+[node name="SummaryTabs" type="Control" unique_id=963364039]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 266.0

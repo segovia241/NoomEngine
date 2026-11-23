@@ -7,10 +7,10 @@ los iconos comunes de `res/graphics/app_menu_common`) con una disposición propi
 (`PartyScreen`) o desde código.
 
 ## Disposición
-- **Izquierda: la columna del equipo** (`SummaryPartyColumn`): seis casillas en vertical con el icono
-  de cada especie (a 1:1, recortado a la casilla); la del Pokémon que se ve, en cian y con el icono
-  moviéndose; las vacías, apagadas; los debilitados, oscurecidos. **Con el ratón, un clic** en una
-  casilla enseña ese Pokémon (`SummaryScreen.ir_a_pokemon`; los Huevos no).
+- **La columna del equipo** (`SummaryPartyColumn`: los iconos de los seis, clic para ver otro) está
+  **quitada de momento**: el contenido va a todo el ancho (624 × 320). La escena del componente sigue
+  ahí; `SummaryScreen` la usa si la escena trae un nodo `%Equipo` (en `build_summary_scenes.gd`,
+  `_pantalla()`, cómo volver a ponerla).
 - **Arriba: el paginador** (`SummaryPageDots`): un cuadrito 1:1 por página en su orden; el de la
   actual, relleno en cian. No hay pestañas con nombre ni título en el lateral.
 - **El marco blanco** a la derecha (572 × 320 por página) con la cabecera y la página.
@@ -22,14 +22,15 @@ los iconos comunes de `res/graphics/app_menu_common`) con una disposición propi
 - **Dentro de la página**: los botones son de la página; B vuelve a la vista general. Así, por
   ejemplo, abajo en Movimientos cambia de Pokémon en la vista general y solo elige movimiento dentro.
 
-Las ayudas de abajo cambian con el estado (L / R, A si se puede entrar, los de la página y B).
+Las ayudas de abajo cambian con el estado (A si se puede entrar, los de la página y B). L / R y Select
+funcionan pero **no se enseñan** (`SummaryScreen.botones_ocultos`: L, R, SELECT).
 
 | Página | Qué enseña | Vista general | Dentro (A) |
 |---|---|---|---|
-| 1 Información | especie y número, tipos, PS con su barra, habilidad, objeto (con icono), naturaleza, característica, teratipo, nivel Dinamax, factor Gigamax; las seis marcas (pequeñas, como en B2W2); el Pokémon | X detalles de habilidad y objeto, Y vista (volteado, ampliado), Select grito | editar las marcas: izquierda / derecha, A cambia |
-| 2 Estadísticas | hexágono y lista (la que sube la naturaleza en rojo, la que baja en azul), naturaleza, característica, experiencia con su barra | Select: estadísticas / IVs (Juez) / EVs | — |
-| 3 Movimientos | las cuatro casillas arriba en dos columnas (1 y 2, 3 y 4: tipo, nombre, PP); debajo, a lo ancho, el detalle del elegido: icono del Pokémon, tipo, categoría, potencia, precisión y PP a la izquierda, su descripción a la derecha | — | arriba / abajo eligen en orden, izquierda / derecha cambian de columna, X reordena, A acción propia |
-| 4 Origen | entrenador original (nombre, ID, idioma, sprite), encuentro (lugar, fecha, nivel, Ball, juego, región) y Huevo | — | arriba / abajo eligen apartado, A acción propia |
+| 1 Información | a la izquierda: especie y número, tipos, PS con su barra, habilidad, naturaleza, teratipo, nivel Dinamax, factor Gigamax. A la derecha, el Pokémon y, en su mismo espacio, las seis marcas **en columna** arriba a la izquierda (pequeñas, como en B2W2) y el **objeto con su icono de B2W2** y su nombre abajo | Select (o clic sobre el Pokémon): grito | editar las marcas: arriba / abajo (o izquierda / derecha), A cambia |
+| 2 Estadísticas | el hexágono con el valor de cada estadística (la que sube la naturaleza en rojo, la que baja en azul; con los IVs, la valoración del Juez), el Pokémon, la experiencia con su barra. Sin lista aparte ni naturaleza ni carácter (están en otras páginas) | Select: estadísticas / IVs (Juez) / EVs | — |
+| 3 Movimientos | las cuatro casillas arriba en dos columnas (1 y 2, 3 y 4: tipo, nombre, PP); debajo, a lo ancho, el detalle del elegido: icono del Pokémon, tipo, categoría (solo su icono), potencia, precisión y PP a la izquierda, su descripción a la derecha | — | arriba / abajo eligen en orden, izquierda / derecha cambian de columna, X reordena, A acción propia |
+| 4 Origen | la «memoria del entrenador» de B2W2 (`PStaInfo_PrintMemo`, `p_sta_info.c`; `memo.txt`): arriba el entrenador original (nombre, ID; su sprite solo si lo da el proveedor); debajo, en el orden de B2W2, naturaleza, encuentro (fecha, lugar, nivel; si nació de un Huevo, dónde y cuándo se obtuvo y dónde y cuándo eclosionó, sin nivel) y carácter (la característica); el Pokémon a la izquierda. Sin Ball (está en la cabecera), idioma, juego ni región | — | — (no se entra: sin «Elegir») |
 
 En todas, la cabecera (Ball, nombre, sexo, nivel, número) lleva la **estrella roja de B2W2** si el
 Pokémon es variocolor (`graphics/ui/resumen/variocolor.png`), y el sprite se ve **a la escala del
@@ -37,7 +38,12 @@ combate en todas las páginas y para todas las especies** (×2, como B2W2: `p_st
 tamaño fijo), así que Charizard se ve más grande que Eevee. Se apoya en su suelo, el origen de MCSS
 (`SpeciesSprites.ground_point`: los voladores flotan), centrado en horizontal por lo que ocupa
 (`SummaryArt.suelo`); lo que no quepa en el recuadro se recorta. Los recuadros miden al menos 180 × 202
-para que quepan los grandes. Teclas nuevas de `RpgInput`: **L / R**
+para que quepan los grandes. Lleva **la sombra del combate** (`SpeciesShadow` como la del rival, algo más alta para que se vea:
+`SummaryArt.sombra_*`). Repintar el mismo Pokémon (p. ej. Select en Estadísticas) no reinicia su animación. Sin «Vista» (voltear / ampliar), sin fondo rayado, y **un clic sobre el Pokémon suena su grito**.
+
+Los iconos de los objetos (`graphics/items/<id>.png`, los que usa `GameItem.get_icon`) son los de B2W2:
+`python3 tools/extract/extract_bw2.py objetos --destino _templates/project_base` (`tools/extract/bw2_items.py`,
+con la tabla de dibujo y paleta de cada objeto de `pml_item.c`). Teclas nuevas de `RpgInput`: **L / R**
 (Q / E, gatillos) y **X / Y** (F / G, botones X / Y del mando).
 
 ## Escenas (todo personalizable)
@@ -46,16 +52,16 @@ Cada componente es su escena en `scenes/ui/summary/`, con sus colores, textos y 
 
 | Escena | Script | Qué es |
 |---|---|---|
-| `summary_screen.tscn` | `SummaryScreen` | La pantalla: fondo con paralaje (la cuadrícula de p_status 072), columna del equipo, paginador, marco, página y ayudas de los botones |
+| `summary_screen.tscn` | `SummaryScreen` | La pantalla: fondo de color liso (`%Fondo`, `SummaryScreen.color_fondo`; se puede cambiar por una imagen en la escena; tapa lo de detrás, también la lista del equipo), paginador, marco, página y ayudas de los botones |
 | `summary_page_info/stats/moves/origin.tscn` | `SummaryPage*` | Las páginas, con sus componentes colocados (nombres únicos `%...`) |
 | `summary_panel.tscn` | `SummaryPanel` | Panel de esquinas cortadas en diagonal, con cabecera oscura opcional |
 | `summary_row.tscn` | `SummaryRow` | Fila nombre / valor con línea (o con el nombre en franja oscura) |
 | `summary_header.tscn` | `SummaryHeader` | Ball, nombre, estrella del variocolor, sexo, nivel y número |
 | `summary_type_badge.tscn` | `SummaryTypeBadge` | Etiqueta de tipo o de categoría (gráficos de B2W2; hada y astral dibujados) |
 | `summary_bar.tscn` | `SummaryBar` | Barra de PS (verde / amarilla / roja), de experiencia o de segmentos (Dinamax) |
-| `summary_art.tscn` | `SummaryArt` | El Pokémon animado sobre rayas; voltear, ampliar, grito |
+| `summary_art.tscn` | `SummaryArt` | El Pokémon animado con la sombra del combate (sin fondo); clic sobre él = grito; voltear, ampliar |
 | `summary_hexagon.tscn` | `SummaryHexagon` | Gráfico de N lados (estadísticas, IVs, EVs) |
-| `summary_markings.tscn` | `SummaryMarkings` | Las seis marcas, editables |
+| `summary_markings.tscn` | `SummaryMarkings` | Las seis marcas, editables (en fila o en columna: `vertical`) |
 | `summary_move_slot.tscn` | `SummaryMoveSlot` | Casilla de un movimiento (borde que late, flechas, marcada al reordenar) |
 | `summary_party_column.tscn` | `SummaryPartyColumn` | La columna del equipo (iconos, el actual resaltado, clic: señal `elegido`) |
 | `summary_page_dots.tscn` | `SummaryPageDots` | El paginador: cuadritos 1:1, el de la página actual relleno |
@@ -87,8 +93,8 @@ ficha.pokemon_cambiado.connect(func(i): ...)
 ficha.interaccion_cambiada.connect(func(dentro): ...)
 ficha.accion.connect(func(pagina, id, datos): ...)
 ```
-Acciones: `info_marcas`, `info_detalles`, `info_vista`, `info_grito`, `marcas_cambiadas`, `stats_vista`,
-`mov_elegido`, `mov_reordenar`, `mov_cambiados`, `origen_apartado`. Claves del proveedor:
+Acciones: `info_marcas`, `info_grito`, `marcas_cambiadas`, `stats_vista`,
+`mov_elegido`, `mov_reordenar`, `mov_cambiados`. Claves del proveedor:
 `caracteristica`, `descripcion_movimiento`, `sprite_entrenador`.
 
 Páginas propias: una escena cuyo script extienda `SummaryPage` (`_mostrar(p)`, `puede_interactuar()`,

@@ -68,7 +68,6 @@ func _detalle() -> void:
 	%NombreMov.text = mv.name
 	%TipoMov.tipo = String(mv.type.id) if mv.type != null else "normal"
 	%Categoria.tipo = "categoria:" + mv.category.to_lower()
-	%TextoCategoria.text = String(SummaryData.CATEGORIAS.get(mv.category, mv.category))
 	%Potencia.text = str(mv.base_power) if mv.base_power > 0 else "-"
 	%Precision.text = "-" if mv.always_hits else str(mv.accuracy)
 	%PPMov.text = str(pokemon.move_max_pp(cursor))
