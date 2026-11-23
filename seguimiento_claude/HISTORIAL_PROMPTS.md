@@ -922,3 +922,7 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 212 · 2026-11-23 07:21 · resuelto
 
 > realiza un nuevo mapa 3d completo donde demuestres que sin usar las partes ya pre realizadas se puede hacer un mapa completo, de ser necesario extrae más recursos individuales para la creacion de mapas de pokebw2
+
+## 213 · 2026-11-23 09:25 · pendiente
+
+> añade lo que falta, vuelve a hacer las pruebas para estar seguros si se puede hacer un mapa completo, tras revisar ello revisa los pendientes y dividete en agentes que creas necesarios para concluirlo, cada fase es un push git, depués de esto vas a hacer otra animación como hiciste para la megaevolución pero ahora para el dinamax y gigamax donde aparecen nubes electricas por lo que tendrás que jugar más con los efectos, revisa como funciona el dinamax y gigamax en web y lo impleemntas , antes que nada deja limpio fusionando ramas y commiteando y pusheando
