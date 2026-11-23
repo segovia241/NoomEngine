@@ -41,6 +41,26 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/battle/critical_throw.ogg" id="s_critical_throw"]
 [ext_resource type="AudioStream" path="res://audio/me/capture.ogg" id="s_capture"]
 
+[ext_resource type="PackedScene" path="res://scenes/battle/battle_move_button.tscn" id="ui_move"]
+[ext_resource type="Script" path="res://scripts/battle/battle_menu_cursor.gd" id="ui_cursor_script"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/touch/cursor.png" id="ui_cursor"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/touch/fondo_barra.png" id="ui_barra"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/touch/luchar.png" id="ui_luchar"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/touch/mochila.png" id="ui_mochila"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/touch/pokemon.png" id="ui_pokemon"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/touch/huir.png" id="ui_huir"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/touch/objetivo_rival.png" id="ui_obj_rival"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/touch/objetivo_propio.png" id="ui_obj_propio"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/touch/si_no.png" id="ui_si_no"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/message/marco.png" id="ui_marco"]
+[ext_resource type="FontFile" path="res://graphics/ui/mensajes/fuente_bw2.fnt" id="ui_fuente"]
+[ext_resource type="Shader" path="res://addons/nova_rpg/mensajes/texto_bw2.gdshader" id="ui_texto"]
+[sub_resource type="ShaderMaterial" id="MensajeMaterial"]
+shader = ExtResource("ui_texto")
+shader_parameter/letra = Color(1, 1, 1, 1)
+shader_parameter/sombra = Color(0.415686, 0.415686, 0.415686, 1)
+shader_parameter/extra = Color(0, 0, 0, 0)
+
 [sub_resource type="Shader" id="flash_shader"]
 code = "shader_type canvas_item;
 // Destello en blanco de la ventana de habilidad (PaletteFade hacia 0x7FFF en B2W2).
@@ -61,19 +81,6 @@ shader_parameter/flash = 0.0
 resource_local_to_scene = true
 shader = SubResource("flash_shader")
 shader_parameter/flash = 0.0
-
-[sub_resource type="StyleBoxFlat" id="StyleMessage"]
-content_margin_left = 18.0
-content_margin_top = 10.0
-content_margin_right = 18.0
-content_margin_bottom = 8.0
-bg_color = Color(0.035, 0.07, 0.13, 0.97)
-skew = Vector2(0.18, 0)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.16, 0.55, 0.96, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleCommands"]
 
@@ -126,6 +133,10 @@ sound_jump_to_ball = ExtResource("s_jump_to_ball")
 sound_critical_throw = ExtResource("s_critical_throw")
 sound_capture = ExtResource("s_capture")
 command_button_scene = ExtResource("9_cmd")
+move_button_scene = ExtResource("ui_move")
+target_foe_texture = ExtResource("ui_obj_rival")
+target_ally_texture = ExtResource("ui_obj_propio")
+choice_texture = ExtResource("ui_si_no")
 command_icons = {
 "HUIR": ExtResource("13_run"),
 "LUCHAR": ExtResource("10_fight"),
@@ -226,67 +237,177 @@ offset_right = 544.0
 offset_bottom = 156.0
 scale = Vector2(2, 2)
 
-[node name="BottomBar" type="ColorRect" parent="Hud" unique_id=952837372]
+[node name="BottomBar" type="TextureRect" parent="Hud" unique_id=952837372]
 unique_name_in_owner = true
 layout_mode = 0
 offset_top = 258.0
 offset_right = 640.0
 offset_bottom = 360.0
-color = Color(0.02, 0.05, 0.1, 1)
-
-[node name="BottomLine" type="ColorRect" parent="Hud" unique_id=346979366]
-layout_mode = 0
-offset_top = 256.0
-offset_right = 640.0
-offset_bottom = 258.0
 mouse_filter = 2
-color = Color(0.16, 0.55, 0.96, 1)
+texture = ExtResource("ui_barra")
+expand_mode = 1
 
-[node name="MessageBox" type="PanelContainer" parent="Hud" unique_id=1871435839]
+[node name="MessageBox" type="Control" parent="Hud" unique_id=1871435839]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 8.0
-offset_top = 266.0
+layout_mode = 3
+anchors_preset = 0
+offset_top = 264.0
 offset_right = 330.0
-offset_bottom = 352.0
-theme_override_styles/panel = SubResource("StyleMessage")
+offset_bottom = 360.0
+mouse_filter = 2
 
-[node name="MessageLabel" type="Label" parent="Hud/MessageBox" unique_id=1456687790]
+[node name="Escala" type="Control" parent="Hud/MessageBox" unique_id=1871435840]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 165.0
+offset_bottom = 48.0
+scale = Vector2(2, 2)
+mouse_filter = 2
+
+[node name="Marco" type="NinePatchRect" parent="Hud/MessageBox/Escala" unique_id=1871435841]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("ui_marco")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="MessageLabel" type="Label" parent="Hud/MessageBox/Escala" unique_id=1456687790]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 16
+material = SubResource("MensajeMaterial")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("ui_fuente")
+theme_override_font_sizes/font_size = 15
+theme_override_constants/line_spacing = 0
 text = "¿Qué debería hacer Pokémon?"
 autowrap_mode = 3
 
-[node name="CommandPanel" type="PanelContainer" parent="Hud" unique_id=1540370816]
+[node name="CommandPanel" type="Control" parent="Hud" unique_id=1540370816]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 342.0
-offset_top = 264.0
-offset_right = 626.0
-offset_bottom = 354.0
-theme_override_styles/panel = SubResource("StyleCommands")
+layout_mode = 3
+anchors_preset = 0
+offset_left = 336.0
+offset_top = 260.0
+offset_right = 640.0
+offset_bottom = 360.0
 
 [node name="CommandItems" type="GridContainer" parent="Hud/CommandPanel" unique_id=1281590176]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/h_separation = 6
-theme_override_constants/v_separation = 6
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 266.0
+offset_bottom = 96.0
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
 columns = 2
 
-[node name="Fight" parent="Hud/CommandPanel/CommandItems" unique_id=2049776027 instance=ExtResource("9_cmd")]
-layout_mode = 2
+[node name="MainCommands" type="Control" parent="Hud/CommandPanel" unique_id=1281590177]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 304.0
+offset_bottom = 100.0
+mouse_filter = 2
 
-[node name="Bag" parent="Hud/CommandPanel/CommandItems" unique_id=1067098231 instance=ExtResource("9_cmd")]
-layout_mode = 2
+[node name="Fight" parent="Hud/CommandPanel/MainCommands" unique_id=2049776027 instance=ExtResource("9_cmd")]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 132.0
+offset_bottom = 92.0
+texture = ExtResource("ui_luchar")
+text = "LUCHAR"
+text_rect = Rect2(16, 34, 96, 16)
+text_color = Color(1, 0.12549, 0.0941176, 1)
+shadow_color = Color(0.580392, 0.0941176, 0.0941176, 1)
 
-[node name="Pokemon" parent="Hud/CommandPanel/CommandItems" unique_id=459598664 instance=ExtResource("9_cmd")]
-layout_mode = 2
+[node name="Bag" parent="Hud/CommandPanel/MainCommands" unique_id=1067098231 instance=ExtResource("9_cmd")]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 2.0
+offset_right = 215.0
+offset_bottom = 48.0
+texture = ExtResource("ui_mochila")
+text = "MOCHILA"
+text_rect = Rect2(4, 15, 71, 16)
+text_color = Color(1, 0.803922, 0.160784, 1)
+shadow_color = Color(0.580392, 0.45098, 0.0313725, 1)
 
-[node name="Run" parent="Hud/CommandPanel/CommandItems" unique_id=439586098 instance=ExtResource("9_cmd")]
-layout_mode = 2
+[node name="Pokemon" parent="Hud/CommandPanel/MainCommands" unique_id=459598664 instance=ExtResource("9_cmd")]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 50.0
+offset_right = 215.0
+offset_bottom = 96.0
+texture = ExtResource("ui_pokemon")
+text = "POKéMON"
+text_rect = Rect2(4, 15, 71, 16)
+text_color = Color(0.45098, 0.870588, 0.192157, 1)
+shadow_color = Color(0.12549, 0.45098, 0.0313725, 1)
+
+[node name="Run" parent="Hud/CommandPanel/MainCommands" unique_id=439586098 instance=ExtResource("9_cmd")]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 30.0
+offset_right = 286.0
+offset_bottom = 67.0
+texture = ExtResource("ui_huir")
+text = "HUIR"
+text_rect = Rect2(2, 11, 60, 16)
+text_color = Color(0.12549, 0.643137, 1, 1)
+shadow_color = Color(0, 0.352941, 0.580392, 1)
+
+[node name="MenuCursor" type="Control" parent="Hud/CommandPanel" unique_id=1281590178]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("ui_cursor_script")
+corner = ExtResource("ui_cursor")
+
+[node name="ArribaIzquierda" type="TextureRect" parent="Hud/CommandPanel/MenuCursor"]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("ui_cursor")
+
+[node name="ArribaDerecha" type="TextureRect" parent="Hud/CommandPanel/MenuCursor"]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("ui_cursor")
+
+[node name="AbajoIzquierda" type="TextureRect" parent="Hud/CommandPanel/MenuCursor"]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("ui_cursor")
+
+[node name="AbajoDerecha" type="TextureRect" parent="Hud/CommandPanel/MenuCursor"]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("ui_cursor")
 
 [node name="ActionButton" parent="Hud" unique_id=276023621 instance=ExtResource("5_action")]
 unique_name_in_owner = true

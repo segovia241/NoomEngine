@@ -51,9 +51,9 @@ con el inspector, sin tocar código.
 | `Stage/World/FoeSpot` (Marker2D) | El suelo del rival y sus Pokémon (centro) |
 | `Stage/World/Background` | El fondo (su textura la pone el escenario) |
 | `Hud/FoeHud`, `Hud/PlayerHud` | Cuadros de PS de B2W2 (`scenes/battle/battle_hud_foe.tscn` / `battle_hud_player.tscn`, ver *Cuadro de PS*) |
-| `Hud/BottomBar` | La franja de abajo |
-| `Hud/MessageBox` / `MessageLabel` | Caja de mensajes |
-| `Hud/CommandPanel` / `CommandItems` | Acciones y movimientos en una cuadrícula de 2×2 de `BattleCommandButton` (`scenes/battle/battle_command_button.tscn`): paralelogramos con icono, texto y flecha si está elegido. Los movimientos muestran su insignia de tipo y sus PP |
+| `Hud/BottomBar` | La franja de abajo: una columna del fondo de la Poké Ball de la pantalla táctil de B2W2 (`graphics/ui/battle/touch/fondo_barra.png`) estirada |
+| `Hud/MessageBox` / `Escala/Marco` / `MessageLabel` | Caja de mensajes **del combate** de B2W2 (no la del mapa): `btlv_scu.c`, ventana de 30×4 piezas en (1, 19) con el marco 0x164 y la paleta 0x165, letra blanca con sombra gris (`GFL_TextRndUpdateColorIndexLUT(1, 9, 12)`) y fondo negro mezclado con lo de detrás (ev1 31, ev2 7); a ×2 en `Escala`, de borde a borde mientras salen mensajes |
+| `Hud/CommandPanel` | Pantalla táctil de B2W2 a ×1 (`btlv_input.c`; gráficos de `tools/battle/build_b2w2_battle_ui.py`). `MainCommands`: LUCHAR, MOCHILA, POKéMON y HUIR (`BattleCommandButton`, placa + texto con los colores de B2W2), colocados a mano; las flechas van al vecino en pantalla. `CommandItems`: cuadrícula de los movimientos (`BattleMoveButton`: casilla con la paleta del tipo, insignia, PP con los colores de `BtlvInput_GetPPColor`), de los objetivos y del sí / no. `MenuCursor`: el cursor de cuatro esquinas que late (`BattleMenuCursor`). Se pulsan también con el ratón o el dedo |
 | `Hud/PartyPanel` / `PartyItems` | Elegir Pokémon del equipo |
 
 - **Siluetas en el editor:** en cada puesto se ven siluetas de ejemplo
