@@ -27,6 +27,10 @@ Ficha del Pokémon (`docs/FICHA_POKEMON.md`):
 - Solo pruebas del sistema tocado (no `tests/run_all.sh` entero).
 
 ## Pendiente / avisos
+- Pruebas que ya fallaban antes de los cambios de esta sesión (comprobado con la versión anterior):
+  `test_battle_sequence` (se queda en «Elige un movimiento»), `test_battle_end` (8 comprobaciones),
+  `test_bag` (Poké Ball / Poké Muñeco contra entrenador). `test_mapa3d_bw2`: la sonda pasa (PROBE OK)
+  pero Godot se cae al salir (código 139), también sin las animaciones de patrón.
 - Ficha (prompt 183): sin columna del equipo (contenido a 624 de ancho), Origen como la memoria del
   entrenador de B2W2 (con el carácter), sprite con sombra del combate y clic = grito, marcas en columna,
   objeto con icono de B2W2 (`graphics/items`, `extract_bw2.py objetos`). Pasan summary_screen y party_screen.

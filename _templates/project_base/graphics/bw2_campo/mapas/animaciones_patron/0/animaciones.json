@@ -1,0 +1,156 @@
+{
+ "fps": 30,
+ "animaciones": [
+  {
+   "duracion": 120,
+   "objetivos": [
+    {
+     "textura": "sea_simi.1",
+     "claves": [
+      [
+       0,
+       "sea_simi.4"
+      ],
+      [
+       59,
+       "sea_simi.1"
+      ],
+      [
+       94,
+       "sea_simi.2"
+      ],
+      [
+       101,
+       "sea_simi.3"
+      ],
+      [
+       107,
+       "sea_simi.4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "duracion": 15,
+   "objetivos": [
+    {
+     "textura": "taki_sakai.1",
+     "claves": [
+      [
+       0,
+       "taki_sakai.1"
+      ],
+      [
+       3,
+       "taki_sakai.2"
+      ],
+      [
+       7,
+       "taki_sakai.3"
+      ],
+      [
+       11,
+       "taki_sakai.4"
+      ]
+     ]
+    },
+    {
+     "textura": "kawa_fuchi.1",
+     "claves": [
+      [
+       0,
+       "kawa_fuchi.1"
+      ],
+      [
+       3,
+       "kawa_fuchi.2"
+      ],
+      [
+       7,
+       "kawa_fuchi.3"
+      ],
+      [
+       11,
+       "kawa_fuchi.4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "duracion": 5,
+   "objetivos": [
+    {
+     "textura": "kawa_nose.1",
+     "claves": [
+      [
+       0,
+       "kawa_nose.1"
+      ],
+      [
+       1,
+       "kawa_nose.2"
+      ],
+      [
+       3,
+       "kawa_nose.1"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "duracion": 30,
+   "objetivos": [
+    {
+     "textura": "hana01.1",
+     "claves": [
+      [
+       0,
+       "hana01.1"
+      ],
+      [
+       5,
+       "hana01.2"
+      ],
+      [
+       14,
+       "hana01.3"
+      ],
+      [
+       25,
+       "hana01.4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "duracion": 12,
+   "objetivos": [
+    {
+     "textura": "taki_shibu.1",
+     "claves": [
+      [
+       0,
+       "taki_shibu.1"
+      ],
+      [
+       3,
+       "taki_shibu.2"
+      ],
+      [
+       6,
+       "taki_shibu.3"
+      ],
+      [
+       9,
+       "taki_shibu.4"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

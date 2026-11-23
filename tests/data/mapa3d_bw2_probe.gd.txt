@@ -142,8 +142,22 @@ func _ready() -> void:
 	await _lugar_y_clima(mapa)
 	await _juego(mapa)
 	# DEBUG > Mapas 3D.
+	# Animaciones de patrón (flores hana01, orillas, espuma): AnimacionesPatronBW2.
+	var ap := mapa.animaciones_patron
+	check(ap != null and not ap.animaciones.is_empty(), "animaciones de patrón del área (%d)" % (ap.animaciones.size() if ap != null else -1))
+	if ap != null and not ap.animaciones.is_empty():
+		var obj_pat: Dictionary = ap.animaciones[0]["objetivos"][0]
+		var mat_pat: ShaderMaterial = obj_pat["materiales"][0]
+		var antes_pat: Texture2D = mat_pat.get_shader_parameter("textura")
+		var cambia := false
+		for i in 240:
+			ap._process(1.0 / 60.0)
+			if mat_pat.get_shader_parameter("textura") != antes_pat:
+				cambia = true
+				break
+		check(cambia, "la textura animada cambia sola (%s)" % (antes_pat.resource_path.get_file() if antes_pat != null else "?"))
 	var lista: PackedStringArray = load("res://scripts/ui/debug/debug_menu.gd").maps3d_list()
-	check("aspertia_city" in lista, "DEBUG > Mapas 3D lista Ciudad Hiún")
+	check("aspertia_city" in lista and "floccesy_town" in lista, "DEBUG > Mapas 3D lista Ciudad Hiún y Floccesy Town (%s)" % [lista])
 	mapa.queue_free()
 	await _frames(1)
 	var menu := (load("res://scenes/ui/debug/debug_menu.tscn") as PackedScene).instantiate()

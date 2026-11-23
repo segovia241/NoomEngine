@@ -139,6 +139,8 @@ const MUSICA_BW2 := {
 }
 const DIR_CARTEL := "res://graphics/ui/place_name/"
 
+## Las animaciones de patrón de las texturas (AnimacionesPatronBW2) o null.
+var animaciones_patron: AnimacionesPatronBW2
 ## El clima del mapa (RpgWeather, en modo pantalla: no hay Camera2D; ver centro_clima).
 var weather_node: RpgWeather
 ## El cartel del lugar (RpgMapNamePopup) y cuántas veces se ha enseñado (lo miran las pruebas).
@@ -150,6 +152,12 @@ var _fundido_clima := 0.0
 func _ready() -> void:
 	cargar(datos)
 	preparar_materiales()
+	# Flores, orillas, espuma y cascadas animadas (paquete de patrones del área; AnimacionesPatronBW2).
+	if info.has("animacion_patron"):
+		animaciones_patron = AnimacionesPatronBW2.new()
+		animaciones_patron.name = "AnimacionesPatron"
+		add_child(animaciones_patron)
+		animaciones_patron.preparar(self, int(info["animacion_patron"]))
 	_tipos_de_props()
 	if efectos_suelo == null and ResourceLoader.exists(EFECTOS_POR_DEFECTO):
 		efectos_suelo = load(EFECTOS_POR_DEFECTO)

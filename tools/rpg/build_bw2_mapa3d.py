@@ -181,6 +181,54 @@ def warps(zona: str, info_zona: dict) -> dict:
     return {"warps": lista, "efecto_transicion": int(info_zona.get("transition", 0))}
 
 
+def animaciones_patron(area: dict) -> dict:
+    """El paquete de animaciones de patrón del área (`pattern_animation`: res/field/maps/pattern_animations/<n>/,
+    FieldTerrainAnimator_LoadTexPat en field_ground_anime.c): cada fotograma a RGBA con su paleta JASC
+    en graphics/bw2_campo/mapas/animaciones_patron/<n>/<textura>.png, y un animaciones.json con, por
+    animación, su duración (fotogramas a 30 por segundo) y sus objetivos: la textura del mapa que se
+    sustituye (la primera de las suyas en el orden del paquete: hana01.1, sea_simi.1...) y las claves
+    [fotograma, textura]. Devuelve {"animacion_patron": n} o {} si el área no tiene."""
+    n = area.get("pattern_animation")
+    origen = CAMPO / "maps" / "pattern_animations" / str(n)
+    if n is None or not (origen / "animations.json").exists():
+        return {}
+    sys.path.insert(0, str(RAIZ / "tools" / "extract"))
+    import bw2_trainers  # noqa: E402  (read_indexed_png)
+    from png_rgba import write_png_rgba  # noqa: E402
+    destino = PLANTILLA / GRAFICOS / "mapas" / "animaciones_patron" / str(n)
+    destino.mkdir(parents=True, exist_ok=True)
+    salida = []
+    for anim in json.loads((origen / "animations.json").read_text())["animations"]:
+        orden = [t["name"] for t in anim["textures"]]
+        transparente = {t["name"]: t["color0_transparent"] for t in anim["textures"]}
+        # La paleta de cada textura: la de su grupo (<primer nombre>.pal).
+        paleta_de = {}
+        for grupo in anim["palettes"]:
+            pal = origen / f"{grupo[0]}.pal"
+            if pal.exists():
+                lineas = pal.read_text().split()
+                colores = [tuple(int(v) for v in lineas[3 + i * 3:6 + i * 3]) for i in range(int(lineas[2]))]
+                for nombre in grupo:
+                    paleta_de[nombre.removesuffix("_pl")] = colores
+        for i, nombre in enumerate(orden):
+            png = origen / f"{nombre}.png"
+            if not png.exists():
+                continue
+            w, h, px, plte = bw2_trainers.read_indexed_png(str(png))
+            pal = paleta_de.get(nombre) or (paleta_de[orden[0]] if orden[0] in paleta_de else plte)
+            filas = [[(0, 0, 0, 0) if (px[y * w + x] == 0 and transparente[nombre]) else tuple(pal[px[y * w + x]]) + (255,)
+                      for x in range(w)] for y in range(h)]
+            write_png_rgba(str(destino / f"{nombre}.png"), w, h, filas)
+        objetivos = []
+        for claves in anim["targets"]:
+            usadas = sorted({k["texture"] for k in claves}, key=lambda t: orden.index(t) if t in orden else 999)
+            objetivos.append({"textura": usadas[0], "claves": [[k["frame"], k["texture"]] for k in claves]})
+        salida.append({"duracion": anim["length"], "objetivos": objetivos})
+    (destino / "animaciones.json").write_text(json.dumps({"fps": 30, "animaciones": salida}, ensure_ascii=False, indent=1))
+    print(f"  animaciones de patrón {n}: {len(salida)} -> {destino.relative_to(RAIZ)}")
+    return {"animacion_patron": int(n)}
+
+
 def leer_glb(ruta: Path) -> dict:
     datos = ruta.read_bytes()
     largo = struct.unpack("<I", datos[12:16])[0]
@@ -360,10 +408,12 @@ def main() -> int:
         previo = json.loads(datos.read_text())
         previo.update(lugar(zona, info_zona))
         previo.update(warps(zona, info_zona))
+        area_l = json.loads((CAMPO / "areas" / f"{constante(info_zona['area'], 'AREA_')}.json").read_text())
+        previo.update(animaciones_patron(area_l))
         sonidos_warp()
         previo["nombre"] = NOMBRES.get(zona, previo.get("nombre", zona))
         datos.write_text(json.dumps(previo, ensure_ascii=False, separators=(",", ":")))
-        print(f"{zona}: lugar y warps añadidos a {datos.relative_to(RAIZ)}")
+        print(f"{zona}: lugar, warps y animaciones de patrón añadidos a {datos.relative_to(RAIZ)}")
         return 0
     matriz = json.loads((CAMPO / "matrices" / f"{constante(info_zona['matrix'], 'MAP_MATRIX_')}.json").read_text())
     fuente_c = (BW2 / "src" / "ov036" / "field_map_chunk_height.c").read_text()
@@ -465,6 +515,7 @@ def main() -> int:
         **lugar(zona, info_zona),
         **warps(zona, info_zona),
         "exterior": bool(area.get("exterior", True)),
+        **animaciones_patron(area),
         "llegada": llegada,
         "planos": planos.lista,
         "trozos": trozos,

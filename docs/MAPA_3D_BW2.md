@@ -345,6 +345,19 @@ Ejemplo, de Ciudad Hiún a la Ruta 19 por su acceso (`tests/test_warps3d_bw2.gd`
 miren a la cámara. Se ven igual que en la DS, pero hacia los lados de la pantalla la perspectiva
 los enseña de canto, y a 16:9 se ve más de los lados que en la 4:3 de la DS.
 
+## Animaciones de patrón (flores, orillas, espuma, cascadas)
+Como B2W2 (`FieldTerrainAnimator_LoadTexPat`, `field_ground_anime.c`): el área dice qué paquete usa
+(`pattern_animation`); cada animación cambia, en bucle a 30 fotogramas por segundo, la textura del mapa
+que se llama como su primera textura (`hana01.1`, `sea_simi.1`, `kawa_fuchi.1`…) por la de cada clave.
+- El generador copia el paquete a `graphics/bw2_campo/mapas/animaciones_patron/<n>/` (cada fotograma en
+  RGBA con su paleta JASC) con un `animaciones.json` (`duracion`, `objetivos`: `textura` y `claves`
+  [fotograma, textura]) y pone `animacion_patron` en el JSON del mapa (también con `--solo-lugar`).
+- En el juego lo hace `AnimacionesPatronBW2` (`scripts/maps3d/animaciones_patron_bw2.gd`), que crea
+  `Mapa3DBW2`: busca los materiales de la DS con esa textura (trozos y props, también la naturaleza
+  pintada en el editor) y les cambia el parámetro `textura`.
+- **Floccesy Town** (`floccesy_town`, área de la Ruta 19): flores y orillas animadas.
+  `python3 tools/rpg/build_bw2_mapa3d.py --zona floccesy_town`.
+
 ## Lo que falta
 - Música por hora y la de la bici / Surf (`cycle_surf_bgm`); la de la estación sí (`pistas_musica`,
   la del calendario).
@@ -355,7 +368,8 @@ los enseña de canto, y a 16:9 se ve más de los lados que en la 4:3 de la DS.
   prueba solo dicen un mensaje (sin scripts `.pks`) y los de los JSON de eventos no se colocan.
 - Animación del agua.
 - El Pokémon de Surf es el de Nova (2D); en B2W2 es un modelo propio (`FldeffSurfPokemon`).
-- Animaciones de texturas (agua, flores: `maps/pattern_animations`, `srt_animation` del área).
+- Animaciones SRT de texturas (el agua que se desplaza: `srt_animation` del área, `effects/area_anime_srt/<n>.nsbta`).
+  Las de patrón ya están (ver «Animaciones de patrón»).
 - Luces de los actores por hora del día y bordes (`edge_colors`): los actores van sin sombrear.
 - Capa 2 del terreno (`terrain_1.csv`, los 60 trozos `GC` con puentes) y saltos de salientes.
 - Límites de la cámara (`cam_bound` de la zona; Ciudad Hiún no tiene).

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RpgMusicTrack" format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/rpg_music_track.gd" id="1"]
+[ext_resource type="AudioStream" path="res://audio/bgm/field/floccesy_town.ogg" id="2"]
+
+[resource]
+script = ExtResource("1")
+stream = ExtResource("2")
+loop_offset = 0.4348
+title = "floccesy_town (pokebw2 SEQ_BGM_SW_T_06)"
