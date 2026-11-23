@@ -10,7 +10,7 @@ extends SubViewportContainer
 ## con «colocar», clic pone `modelo_colocar` en el cursor. La vista no cambia el mapa: pide los
 ## cambios con señales y el panel los convierte en comandos (con deshacer).
 
-enum Herramienta { SELECCIONAR, COLOCAR, PINCEL, GOMA, TERRENO, EVENTOS }
+enum Herramienta { SELECCIONAR, COLOCAR, PINCEL, GOMA, TERRENO, EVENTOS, TILES }
 
 signal seleccion_cambiada(nombres: PackedStringArray)
 signal cursor_cambiado(casilla: Vector2i, punto: Vector3, bloquea: bool)
@@ -20,6 +20,9 @@ signal pedir_mover(cambios: Dictionary)
 signal trazo_terreno(fase: int, casilla: Vector2i)
 ## Personajes (HerrEventos3D): fase 0 = clic en una casilla, 1 = arrastra a otra, 2 = suelta.
 signal trazo_eventos(fase: int, casilla: Vector2i)
+## Herramientas de tiles 3D (HerrTiles3D): fase 0 = empieza, 1 = sigue por otra casilla, 2 = suelta;
+## `alt`: con Alt pulsado (cuentagotas).
+signal trazo_tiles(fase: int, casilla: Vector2i, alt: bool)
 
 const PITCH_BW2 := 53.2178
 const DIST_BW2 := 237.0
@@ -64,6 +67,7 @@ var _arrastre_orig: Dictionary = {}
 var _arrastre_movido := false
 var _trazo := false
 var _trazo_eventos := false
+var _trazo_tiles := false
 
 
 func _ready() -> void:
@@ -273,7 +277,12 @@ func _gui_input(event: InputEvent) -> void:
 				accept_event()
 			MOUSE_BUTTON_LEFT:
 				grab_focus()
-				if b.pressed:
+				if b.pressed and herramienta == Herramienta.TILES:
+					_mover_cursor(b.position)
+					if hay_cursor:
+						_trazo_tiles = true
+						trazo_tiles.emit(0, cursor, b.alt_pressed)
+				elif b.pressed:
 					_clic(b.position, b.ctrl_pressed or b.shift_pressed)
 				else:
 					_soltar()
@@ -295,6 +304,8 @@ func _gui_input(event: InputEvent) -> void:
 			trazo_terreno.emit(1, cursor)
 		if _trazo_eventos and hay_cursor:
 			trazo_eventos.emit(1, cursor)
+		if _trazo_tiles and hay_cursor:
+			trazo_tiles.emit(1, cursor, false)
 		if _arrastre:
 			_arrastrar()
 
@@ -426,6 +437,10 @@ func _arrastrar() -> void:
 
 func _soltar() -> void:
 	pincel.terminar()
+	if _trazo_tiles:
+		_trazo_tiles = false
+		trazo_tiles.emit(2, cursor, false)
+		return
 	if _trazo:
 		_trazo = false
 		trazo_terreno.emit(2, cursor)

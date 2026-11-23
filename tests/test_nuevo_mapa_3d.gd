@@ -95,6 +95,10 @@ func _interfaz() -> void:
 	d.campo_nombre.text = "Playa"
 	d.campo_ancho.value = 8
 	d.campo_alto.value = 6
+	check(d.modo() == DialogoNuevoMapa3D.MODO_TILES, "por defecto, el mapa nuevo es por tiles")
+	# Este, con la capa de terreno de antes (los de tiles: tests/test_tiles3d.gd).
+	d.lista_modo.select(DialogoNuevoMapa3D.MODO_CAPA)
+	d.lista_modo.item_selected.emit(DialogoNuevoMapa3D.MODO_CAPA)
 	d.lista_material.select(CapaTerreno3D.MAT_ARENA)
 	check(not d.get_ok_button().disabled, "zona libre: se puede crear")
 	d.hide()

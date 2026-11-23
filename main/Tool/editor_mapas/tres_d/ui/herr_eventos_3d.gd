@@ -52,8 +52,8 @@ func conectar(e: EditorMapas3D) -> void:
 	boton.focus_mode = Control.FOCUS_NONE
 	boton.button_group = editor.boton_seleccionar.button_group
 	boton.pressed.connect(func() -> void: editor.herramienta(VistaMapa3D.Herramienta.EVENTOS))
-	editor.barra.add_child(boton)
-	editor.barra.move_child(boton, editor.boton_goma.get_index() + 1)
+	editor.boton_goma.get_parent().add_child(boton)
+	editor.boton_goma.get_parent().move_child(boton, editor.boton_goma.get_index() + 1)
 	_crear_panel()
 	_nodo = Node3D.new()
 	_nodo.name = "Personajes"
