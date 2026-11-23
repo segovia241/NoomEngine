@@ -17,7 +17,13 @@ Uso:
   python3 tools/rpg/import_animated_sprites.py                      # especies de muestra -> plantilla
   python3 tools/rpg/import_animated_sprites.py --all --dest RUTA_DEL_PROYECTO   # todas (~200 MB)
   python3 tools/rpg/import_animated_sprites.py --species pikachu,eevee --dest RUTA
+  python3 tools/rpg/import_animated_sprites.py --species charizard/mega_x,lucario/mega   # solo esas formas
   [--src ruta/a/animatedPokemonSprites]
+
+Con «especie/forma» solo se copia la forma (la especie base, p. ej. las hojas de B2W2 de la plantilla, no se
+toca). Si la forma no tiene hoja animada en PokemonGodotPersonal (Mega Lucario: su carpeta solo trae el
+icono), se usa su sprite fijo de Essentials (Pokemon_data_from_essentials/Front/<especie>/<especie>_N/,
+96×96, un solo fotograma; ESSENTIALS_FORMS dice qué N es cada forma).
 """
 import argparse
 import os
@@ -52,6 +58,29 @@ def form_id(sub):
     return sid(sub)
 
 
+# Formas sin hoja animada -> número de forma de Essentials (LUCARIO_1 = Mega Lucario).
+ESSENTIALS_FORMS = {("lucario", "mega"): 1, ("charizard", "mega_x"): 1, ("charizard", "mega_y"): 2}
+ESSENTIALS_FILES = {("Front", "front.png"): "front.png", ("Front shiny", "front_shiny.png"): "front_shiny.png",
+                    ("Back", "back.png"): "back.png", ("Back shiny", "back_shiny.png"): "back_shiny.png"}
+
+
+def copy_essentials(src, species, form, dest_id, out):
+    """El sprite fijo de Essentials de una forma (96×96) en lugar de la hoja animada."""
+    n_form = ESSENTIALS_FORMS.get((species, form))
+    if n_form is None:
+        return 0
+    ess = os.path.join(os.path.dirname(src), "Pokemon_data_from_essentials")
+    n = 0
+    for (folder, f), dst in ESSENTIALS_FILES.items():
+        p = os.path.join(ess, folder, species, "%s_%d" % (species, n_form), f)
+        if os.path.isfile(p):
+            d = os.path.join(out, dest_id)
+            os.makedirs(d, exist_ok=True)
+            shutil.copyfile(p, os.path.join(d, dst))
+            n += 1
+    return n
+
+
 def copy_folder(src, dest_id, out):
     n = 0
     for f, dst in FILES.items():
@@ -75,6 +104,17 @@ def main():
     names = sorted(os.listdir(a.src)) if a.all else (a.species.split(",") if a.species else SAMPLES)
     files = species = 0
     for name in names:
+        if "/" in name:
+            # Solo una forma: charizard/mega_x -> charizardmegax.
+            species_name, form = name.split("/", 1)
+            dest_id = sid(species_name) + form_id(form)
+            n = copy_folder(os.path.join(a.src, species_name, form), dest_id, out)
+            if not any(os.path.isfile(os.path.join(a.src, species_name, form, f)) for f in ("anim_front.png", "back.png")):
+                n += copy_essentials(a.src, species_name, form, dest_id, out)
+            if n:
+                species += 1
+                files += n
+            continue
         folder = os.path.join(a.src, name)
         if not os.path.isdir(folder):
             continue

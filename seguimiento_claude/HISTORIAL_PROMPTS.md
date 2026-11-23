@@ -871,6 +871,6 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 
 > tener en cuenta que la caja de textos que usa pokebw2 en el combate es diferente a la del overworld
 
-## 203 · 2026-11-23 02:33 · pendiente
+## 203 · 2026-11-23 02:33 · resuelto
 
 > después de eso, en una nueva rama git harmeos lo siguiente, paso 1 traerte los sprites animados de mega charizard x y mega lucario, lo encuentras aqui PokemonGodotPersonal-main, y tras eso, vamos a cambiar la transición de la mega evolución, paso 1 oscurecer todo como se ve en la imagen y luego aplicar particulas hasta envolver completamente el sprite y luego cambiar su sprite por el mega evolucionado [imagen: Gardevoir megaevolucionando con el fondo oscurecido, la Piedra Activadora brillando y estelas de colores alrededor]

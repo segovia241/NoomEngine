@@ -128,6 +128,9 @@ const LOST_MONEY_MULTIPLIERS := [2, 4, 6, 9, 12, 16, 20, 25, 30]
 	"dynamax": "dynamaxband", "tera": "teraorb"}
 ## Iconos del cuadro de PS tras la mecánica.
 @export var icon_mega: Texture2D
+## Transición de la megaevolución (scenes/battle/mega_evolution_effect.tscn); vacía = la animación
+## de Essentials «mega_evolution».
+@export var mega_effect_scene: PackedScene
 @export var icon_primal_groudon: Texture2D
 @export var icon_primal_kyogre: Texture2D
 
@@ -1288,6 +1291,33 @@ func _take_forme(slot: int) -> void:
 		_anim(swap)
 
 
+## Megaevolución, paso 1: oscurece todo menos el Pokémon (MegaEvolutionEffect de `mega_effect_scene`).
+## null sin animaciones de combate o sin escena (entonces _mega_transform usa la animación de Essentials).
+func _mega_begin(slot: int) -> MegaEvolutionEffect:
+	if mega_effect_scene == null or not GameSettings.battle_animations() or view.world == null:
+		return null
+	var fx := mega_effect_scene.instantiate() as MegaEvolutionEffect
+	if fx == null:
+		return null
+	view.world.add_child(fx)
+	fx.setup(view, slot)
+	await fx.darken()
+	return fx
+
+
+## Megaevolución, paso 2: envolver al Pokémon y cambiar su sprite (`swap`, el detailschange).
+func _mega_transform(fx: Variant, slot: int, swap: Variant) -> void:
+	var f: Callable = swap if swap is Callable else Callable()
+	if fx is MegaEvolutionEffect and is_instance_valid(fx):
+		await (fx as MegaEvolutionEffect).transform(f)
+		return
+	var p := view.play_animation("mega_evolution", slot)
+	if p != null:
+		await p.finished
+	if f.is_valid():
+		f.call()
+
+
 ## Animación común de Essentials (res://data/battle/animations/<id>.json) en la cola. Si no
 ## existe, suena `fallback` (si hay).
 func _common(id: String, slot: int, fallback: AudioStream = null, target: int = -1) -> void:
@@ -1894,14 +1924,24 @@ func _parse_line(line: String) -> void:
 			var pos := _pos_of(p[2])
 			var slot := _slot_of(p[2])
 			var species := p[3] if p.size() > 3 else ""
+			# Transición (MegaEvolutionEffect): se oscurece todo, sale el mensaje, las partículas
+			# envuelven al Pokémon y debajo de la luz cambia a la forma mega; la luz vuelve al final.
+			var swap: Variant = _forme_pending.get(slot)
+			if swap is Callable:
+				_forme_pending.erase(slot)
+			var fx := {}
+			_anim(func() -> void: fx["node"] = await _mega_begin(slot))
 			_msg("¡%s reacciona a la Megapiedra!" % _who(p[2]))
-			_common("mega_evolution", slot)
-			_take_forme(slot)
+			_anim(func() -> void: await _mega_transform(fx.get("node"), slot, swap))
 			_anim(func() -> void:
 				active[pos]["icon"] = icon_mega
 				_panels[pos].set_mechanic_icon(icon_mega)
 				mechanic_triggered.emit("mega", side, slot, {"name": _name_of(p[2]), "species": species}))
 			_msg("¡%s ha megaevolucionado!" % _who(p[2]))
+			_anim(func() -> void:
+				var node: Variant = fx.get("node")
+				if node is MegaEvolutionEffect and is_instance_valid(node):
+					await (node as MegaEvolutionEffect).restore())
 		"-primal":
 			var side := _side_of(p[2])
 			var pos := _pos_of(p[2])

@@ -55,6 +55,7 @@
 [ext_resource type="Texture2D" path="res://graphics/ui/battle/message/marco.png" id="ui_marco"]
 [ext_resource type="FontFile" path="res://graphics/ui/mensajes/fuente_bw2.fnt" id="ui_fuente"]
 [ext_resource type="Shader" path="res://addons/nova_rpg/mensajes/texto_bw2.gdshader" id="ui_texto"]
+[ext_resource type="PackedScene" path="res://scenes/battle/mega_evolution_effect.tscn" id="mega_fx"]
 [sub_resource type="ShaderMaterial" id="MensajeMaterial"]
 shader = ExtResource("ui_texto")
 shader_parameter/letra = Color(1, 1, 1, 1)
@@ -112,6 +113,7 @@ sound_level_up = ExtResource("s_level_up")
 sound_exp = ExtResource("s_exp")
 sound_exp_full = ExtResource("s_exp_full")
 icon_mega = ExtResource("6_mega")
+mega_effect_scene = ExtResource("mega_fx")
 icon_primal_groudon = ExtResource("7_groudon")
 icon_primal_kyogre = ExtResource("8_kyogre")
 sound_hit_normal = ExtResource("s_hit_normal")

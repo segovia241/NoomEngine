@@ -12,6 +12,8 @@ Para tener otras en un juego: `python3 tools/extract/extract_bw2.py pokemon --sp
 Uso:
   python3 tools/rpg/build_bw2_pokemon_sprites.py                 # las de SPECIES -> plantilla
   python3 tools/rpg/build_bw2_pokemon_sprites.py --dest PROYECTO [--todas]
+Al final trae las megas que B2W2 no tiene (MEGAS, con tools/rpg/import_animated_sprites.py desde
+PokemonGodotPersonal): Mega Charizard X animado y Mega Lucario (fijo de Essentials).
 Después, regenerar la plantilla (tools/battle/build_template.gd).
 """
 import argparse
@@ -31,6 +33,9 @@ DEFAULT_DEST = os.path.join(ROOT, "_templates", "project_base")
 # se añadan aquí o se traigan con extract_bw2.py pokemon --destino).
 SPECIES = ["charizard", "lucario", "eevee", "pikachu"]
 
+# Formas que B2W2 no tiene (las megas), de PokemonGodotPersonal: carpeta especie/forma.
+MEGAS = ["charizard/mega_x", "lucario/mega"]
+
 # Carpetas de sprites de especie que se rehacen (overworld/ se queda).
 GENERATED = ["animated", "icons", "front", "back"]
 
@@ -49,6 +54,10 @@ def main():
             shutil.rmtree(d)
     done = bw2_pokemon.extract(a.pokebw2, out, None if a.todas else set(SPECIES), a.j)
     print(f"{len(done)} especies -> {out}")
+    if a.dest == DEFAULT_DEST:
+        import import_animated_sprites  # noqa: E402
+        sys.argv = [sys.argv[0], "--species", ",".join(MEGAS), "--dest", a.dest]
+        import_animated_sprites.main()
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ hijos** (redondeada); al cambiar un detalle, recalcula hacia arriba hasta la ra�
 Fuentes al crearlo (21/11/2026): `docs/MVP.md`, `docs/PENDIENTES.md`, `docs/EDITOR_MAPAS_DISENO.md` y
 los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 
-**Nova en total: 79 %**
+**Nova en total: 78 %**
 
 ---
 
@@ -84,7 +84,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
     - Animación de las puertas y cámara de entrada — 0 %
   - Carteles y scripts — 0 %
 
-## 2. Combate — 89 %
+## 2. Combate — 86 %
 - **Reglas (simulador de Showdown portado)** — 100 % (`docs/BATTLE_SIMULATOR.md`)
 - **IA de los rivales** — 100 %
 - **Escena individual** (presentación, cámara, animaciones, PS, mensajes) — 100 % (`docs/BATTLE_STAGE.md`)
@@ -102,6 +102,10 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Revisado a mano por el usuario — 0 %
 - **Mensajes y daño del clima como en B2W2** — 100 % (prueba `test_climas_combate`)
 - **Megaevolución, Z, Dinamax, Tera** — 100 % (`docs/BATTLE_MECHANICS.md`)
+- **Transición de la megaevolución** (oscurecer, partículas que envuelven, cambio de sprite) — 33 % (`test_megaevolucion`)
+  - Sprites: Mega Charizard X animado — 100 %
+  - Sprites: Mega Lucario animado — 0 % (no hay hoja animada en PokemonGodotPersonal; hoy, el fijo de Essentials)
+  - Revisado a mano por el usuario — 0 %
 - **Poké Balls al sacar Pokémon** (26 de Essentials) — 100 %
 - **Experiencia, EV, subir de nivel** — 100 % (`docs/EXPERIENCE.md`)
 - **Aprender movimientos** — 50 %

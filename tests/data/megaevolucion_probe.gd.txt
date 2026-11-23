@@ -1,0 +1,173 @@
+extends Node
+## Megaevolución: sprites de las megas y la transición MegaEvolutionEffect. Ver tests/test_megaevolucion.gd.
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _ready() -> void:
+	await get_tree().process_frame
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	GameSettings.set_value("battle_animations", true)
+	_sprites()
+	await _mega("charizard", &"charizarditex", ["flamethrower", "roost"], "charizardmegax")
+	await _mega("lucario", &"lucarionite", ["aurasphere", "swordsdance"], "lucariomega")
+	await _no_animations()
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func _sprites() -> void:
+	print("  -- sprites")
+	for c in [["Charizard-Mega-X", "charizardmegax"], ["Lucario-Mega", "lucariomega"]]:
+		for back in [false, true]:
+			for shiny in [false, true]:
+				var p := SpeciesSprites.animated_path(c[0], back, shiny)
+				check(p.contains("/%s/" % c[1]) and p.ends_with(("back" if back else "front") + ("_shiny" if shiny else "") + ".png"), "%s %s%s: %s" % [c[0], "espalda" if back else "frente", " variocolor" if shiny else "", p])
+	var info := SpeciesSprites.sheet_info(SpeciesSprites.texture("Charizard-Mega-X", false))
+	check(info.get("animated", false) and int(info.get("frames", 0)) > 100 and info.get("size") == Vector2i(160, 160), "Mega Charizard X animado: %d fotogramas de 160 (%s)" % [info.get("frames", 0), info.get("size")])
+	info = SpeciesSprites.sheet_info(SpeciesSprites.texture("Lucario-Mega", false))
+	check(int(info.get("frames", 0)) == 1 and info.get("size") == Vector2i(96, 96), "Mega Lucario: un fotograma de 96 (Essentials) (%s)" % info.get("size"))
+	# Las bases siguen siendo las de B2W2.
+	check(SpeciesSprites.animated_path("Charizard", false).ends_with("/charizard/front.png") and FileAccess.file_exists("res://graphics/pokemon/animated/charizard/front.json"), "Charizard sigue con su hoja de B2W2")
+
+
+func _open(species: String, item: StringName, moves: Array) -> Node:
+	PlayerData.new_game()
+	var pk := PartyPokemon.create(species, 100)
+	pk.item = item
+	pk.moves = PackedStringArray(moves)
+	pk.reset_pp()
+	PlayerData.current.add_to_party(pk)
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_format = "gen7randombattle"
+	battle.battle_seed = "3,4,5,6"
+	battle.message_frames = 20
+	add_child(battle)
+	return battle
+
+
+func _mega(species: String, item: StringName, moves: Array, sprite_id: String) -> void:
+	print("  -- " + species)
+	var battle := _open(species, item, moves)
+	var t := 0
+	while battle.mode != 2 and t < 60 * 90:
+		await frames(1)
+		t += 1
+	if battle.mode != 2:
+		check(false, "%s: llega al menú" % species)
+		battle.queue_free()
+		return
+	battle._open_moves()
+	if not battle.mechanic_kinds.has("mega"):
+		check(false, "%s: mega disponible (%s)" % [species, battle.mechanic_kinds])
+		battle.queue_free()
+		return
+	while battle.current_mechanic() != "mega":
+		battle.toggle_mechanic()
+	battle.cursor = 0
+	battle._update_menu(RpgInput.A)
+	var label: Label = battle.get_node("%MessageLabel")
+	var seen_fx := false
+	var particles := false
+	var dim_at_msg := -1.0
+	var foe_mod_at_msg := Color.WHITE
+	var white_before_swap := 0.0
+	var white_after_swap := -1.0
+	var swapped_during := ""
+	var msgs := []
+	var last_species := String(battle._species.get(0, ""))
+	t = 0
+	while t < 60 * 60:
+		await frames(1)
+		t += 1
+		var txt := label.text
+		if msgs.is_empty() or msgs[-1] != txt:
+			msgs.append(txt)
+		var fx: Node = null
+		for c in battle.view.world.get_children():
+			if c is MegaEvolutionEffect:
+				fx = c
+		if fx != null:
+			seen_fx = true
+			for c in fx.get_children():
+				if c is CPUParticles2D and c.emitting:
+					particles = true
+		if txt.contains("reacciona a la Megapiedra") and fx != null:
+			dim_at_msg = maxf(dim_at_msg, battle.view.stage_fade().a)
+			var foe: Node2D = battle.view.get_battler(1)
+			if foe != null:
+				foe_mod_at_msg = foe.modulate
+		var spr: Sprite2D = battle.view.get_battler(0).get_node_or_null("Sprite") if battle.view.get_battler(0) != null else null
+		var white := 0.0
+		if spr != null and spr.material is ShaderMaterial:
+			var fc: Color = spr.material.get_shader_parameter("flash_color")
+			if fc.r > 0.9 and fc.g > 0.9 and fc.b > 0.9:
+				white = fc.a
+		var sp := String(battle._species.get(0, ""))
+		if sp != last_species:
+			if sp.contains("Mega") and white_after_swap < 0.0:
+				white_after_swap = white
+				swapped_during = msgs[-1]
+			last_species = sp
+		elif not sp.contains("Mega"):
+			white_before_swap = maxf(white_before_swap, white)
+		if sp.contains("Mega") and fx == null and txt.contains("ha megaevolucionado") == false and msgs.any(func(m): return m.contains("ha megaevolucionado")):
+			break
+		if battle.mode == 2 and msgs.any(func(m): return m.contains("ha megaevolucionado")):
+			break
+	print("    mensajes: ", msgs.slice(0, 8))
+	check(seen_fx, "%s: MegaEvolutionEffect en el escenario" % species)
+	check(dim_at_msg > 0.6, "%s: oscurecido mientras sale «reacciona a la Megapiedra» (%.2f)" % [species, dim_at_msg])
+	check(foe_mod_at_msg.r < 0.6 and foe_mod_at_msg.b < 0.7, "%s: el rival también se oscurece (%s)" % [species, foe_mod_at_msg])
+	check(particles, "%s: partículas alrededor" % species)
+	check(white_before_swap > 0.95, "%s: envuelto del todo (blanco %.2f) antes de cambiar" % [species, white_before_swap])
+	check(white_after_swap > 0.95, "%s: la forma mega aparece bajo la luz (blanco %.2f)" % [species, white_after_swap])
+	var i_react := msgs.find(msgs.filter(func(m): return m.contains("reacciona")).front() if msgs.any(func(m): return m.contains("reacciona")) else "?")
+	var i_done := msgs.find(msgs.filter(func(m): return m.contains("ha megaevolucionado")).front() if msgs.any(func(m): return m.contains("ha megaevolucionado")) else "?")
+	check(i_react >= 0 and i_done > i_react, "%s: «reacciona» y luego «ha megaevolucionado»" % species)
+	await frames(90)
+	var fx_left: bool = battle.view.world.get_children().any(func(c): return c is MegaEvolutionEffect)
+	check(not fx_left, "%s: el efecto se borra al final" % species)
+	check(battle.view.stage_fade().a < 0.01, "%s: vuelve la luz (%.2f)" % [species, battle.view.stage_fade().a])
+	var foe2: Node2D = battle.view.get_battler(1)
+	check(foe2 == null or foe2.modulate.is_equal_approx(Color.WHITE), "%s: el rival vuelve a su color" % species)
+	var spr2: Sprite2D = battle.view.get_battler(0).get_node("Sprite")
+	check(spr2.texture != null and spr2.texture.resource_path.contains("/%s/back" % sprite_id), "%s: sprite de la mega (%s)" % [species, spr2.texture.resource_path if spr2.texture else "-"])
+	check(spr2.material == null, "%s: sin el blanco al final" % species)
+	battle.queue_free()
+	await frames(5)
+
+
+func _no_animations() -> void:
+	print("  -- sin animaciones de combate")
+	GameSettings.set_value("battle_animations", false)
+	var battle := _open("charizard", &"charizarditex", ["flamethrower"])
+	var t := 0
+	while battle.mode != 2 and t < 60 * 90:
+		await frames(1)
+		t += 1
+	battle._open_moves()
+	while battle.mechanic_kinds.has("mega") and battle.current_mechanic() != "mega":
+		battle.toggle_mechanic()
+	battle.cursor = 0
+	battle._update_menu(RpgInput.A)
+	var seen_fx := false
+	t = 0
+	while not String(battle._species.get(0, "")).contains("Mega") and t < 60 * 60:
+		await frames(1)
+		t += 1
+		seen_fx = seen_fx or battle.view.world.get_children().any(func(c): return c is MegaEvolutionEffect)
+	check(String(battle._species.get(0, "")).contains("Mega") and not seen_fx, "sin animaciones: cambia de forma sin la transición")
+	GameSettings.set_value("battle_animations", true)
+	battle.queue_free()
+	await frames(5)

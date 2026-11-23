@@ -68,7 +68,7 @@ La escena es sustituible por cualquier otra con `setup(kind, active)` y la seña
 ### Qué se ve
 | Mecánica | Animación | Cuadro de PS | Mensaje |
 |---|---|---|---|
-| Mega | `mega_evolution` de Essentials, y después aparece la nueva forma | Icono Mega (`icon_mega.png`) | «¡X reacciona a la Megapiedra!» / «¡X ha megaevolucionado!» |
+| Mega | La transición propia `MegaEvolutionEffect` (abajo); sin su escena, `mega_evolution` de Essentials | Icono Mega (`icon_mega.png`) | «¡X reacciona a la Megapiedra!» / «¡X ha megaevolucionado!» |
 | Primigenia | `primal_kyogre` / `primal_groudon` | Icono Primigenio (`icon_primal_*.png`) | «¡Regresión Primigenia de X!…» |
 | Ultraexplosión | `ultra_burst` | — | «¡Una luz deslumbrante emana de X!…» |
 | Movimiento Z | `zpower` | — | «¡X se rodea de su poder Z!» |
@@ -77,6 +77,33 @@ La escena es sustituible por cualquier otra con `setup(kind, active)` y la seña
 
 Showdown escribe el cambio de forma (`detailschange`) antes de la línea de la mecánica. La escena
 lo guarda y pone el sprite nuevo **después** de la animación.
+
+### Transición de la megaevolución
+`scenes/battle/mega_evolution_effect.tscn` (`scripts/battle/mega_evolution_effect.gd`,
+`MegaEvolutionEffect`), en `mega_effect_scene` de la escena de combate. Tres pasos que la escena va
+encadenando con sus mensajes:
+
+1. **Oscurecer** (`darken`): el fondo y las bases se funden hacia `dim_color` (`dim_amount`) y los
+   demás Pokémon pasan a `others_modulate`; el que megaevoluciona y los cuadros de PS no cambian.
+   Mientras, «¡X reacciona a la Megapiedra!».
+2. **Envolver y cambiar** (`transform`): partículas de colores (`colors`, arcoíris) salen de un anillo
+   y giran cayendo hacia el Pokémon, unas estelas elípticas lo rodean y se cierran, el sprite se vuelve
+   blanco y una esfera de luz crece hasta cubrirlo (`charge_time`, `orb_cover`). Envuelto del todo, se
+   cambia el sprite por la forma mega (el `detailschange` de Showdown), estalla la luz (`burst_*`) y la
+   nueva forma pierde el blanco (`reveal_time`). Sonidos: `PRSFX- Mega Evolution1/2.wav`.
+3. **Volver** (`restore`): tras «¡X ha megaevolucionado!» vuelve la luz y el efecto se borra.
+
+Todo se ajusta en el inspector de la escena del efecto. Sin animaciones de combate (Opciones), la forma
+cambia sin transición. Prueba: `tests/test_megaevolucion.tscn`.
+
+### Sprites de las megas
+B2W2 no tiene megas: vienen de PokemonGodotPersonal con `tools/rpg/import_animated_sprites.py
+--species charizard/mega_x,lucario/mega` (con «especie/forma» solo se copia la forma; las hojas de B2W2
+de la especie base no se tocan). `build_bw2_pokemon_sprites.py` las vuelve a traer al final (`MEGAS`),
+porque borra `graphics/pokemon/animated/`.
+- **Mega Charizard X**: hoja animada (111 fotogramas de 160×160) → `animated/charizardmegax/`.
+- **Mega Lucario**: PokemonGodotPersonal no tiene hoja animada (su carpeta solo trae el icono); se usa el
+  fijo de Essentials de 96×96 (`Pokemon_data_from_essentials/*/lucario/lucario_1/`) → `animated/lucariomega/`.
 
 ### Sprites de Essentials que se pueden usar
 - **Copiados a la plantilla:** el botón ACCIÓN, el icono Mega y los iconos Primigenios.
