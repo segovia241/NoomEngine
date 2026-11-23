@@ -13,6 +13,10 @@ extends RefCounted
 
 ## Combate contra un Pokémon salvaje (Poké Balls y Poké Muñeco solo en ese caso).
 var wild := false
+## No se pueden lanzar Poké Balls (BTL_SETUP_FLAG_NO_BALLS de B2W2, el aparato de Ghechis): la
+## mochila lo dice y la Ball no se usa, ni contra salvajes ni contra entrenadores. Lo pone la escena
+## del combate (su `no_balls` o la bandera `FLAG_NO_BALLS` de los scripts).
+var no_balls := false
 ## Captura propia (combates salvajes): Callable(item: GameItem) -> Dictionary {ok, message, consume,
 ## capture}. Si no hay, la de B2W2 (throw_ball).
 var catch_handler: Callable
@@ -22,6 +26,12 @@ var capture_context: Dictionary = {}
 ## Los Pokémon salvajes como PartyPokemon, en el orden del equipo rival (opcional): al capturar uno
 ## se usa el suyo (personalidad, fecha...). Si no hay, se crea desde el combate (caught_pokemon).
 var wild_party: Array = []
+
+## Los mensajes de BBagMain_CheckUse (res/text/system/battle_bag.txt de pokebw2).
+const BALL_BOXES_FULL := "¡No queda sitio en el PC!"
+const BALL_TWO_TARGETS := "¡No es posible! ¡No se puede apuntar\ncuando hay dos Pokémon!"
+const BALL_HIDDEN := "¡No es posible! ¡No se puede apuntar\na un Pokémon que no está a la vista!"
+const BALL_BLOCKED := "¡No se pueden usar Poké Balls\npor el aparato que ha creado Ghechis!"
 
 var runner: PSBattleRunner
 var party: Array[PartyPokemon] = []
@@ -151,6 +161,32 @@ func sync_to_party() -> void:
 				p.move_pp[k] = int(slot["pp"])
 
 
+## Por qué no se puede lanzar una Poké Ball ahora ("" si se puede): BtlvCore_StartItemSelect
+## (btlv_core.c, BBagParam.ballError) y sus mensajes de BBagMain_CheckUse (b_bag_main.c). En ese
+## orden: equipo y cajas llenos; en salvajes, dos rivales o el rival fuera de la vista (Vuelo,
+## Excavar...); y en cualquier combate, BTL_SETUP_FLAG_NO_BALLS. Contra un entrenador sin esa
+## bandera sí se lanza (y la desvía: ThrowBall).
+func ball_error() -> String:
+	var pd := PlayerData.current
+	if pd != null and pd.party.size() >= PlayerData.MAX_PARTY and pd.storage.first_free().x < 0:
+		return BALL_BOXES_FULL
+	if wild:
+		var foes := 0
+		var b := get_battle()
+		if b != null:
+			for s in b.p2.active:
+				if s != null and not s.fainted:
+					foes += 1
+		if foes > 1:
+			return BALL_TWO_TARGETS
+		var target := capture_target()
+		if target != null and JS.truthy(target.isSemiInvulnerable()):
+			return BALL_HIDDEN
+	if no_balls:
+		return BALL_BLOCKED
+	return ""
+
+
 ## ¿Se puede usar ahora? "" si sí; si no, el motivo.
 func check(item: GameItem, party_index: int = -1, move_index: int = -1) -> String:
 	var why := ItemEffects.usable_in(item, ItemEffects.Context.BATTLE)
@@ -159,7 +195,7 @@ func check(item: GameItem, party_index: int = -1, move_index: int = -1) -> Strin
 	var e := ItemEffects.effect_of(item)
 	match e:
 		&"poke_ball":
-			return ""
+			return ball_error()
 		&"escape_battle":
 			return "" if wild else "¡No puedes usar eso aquí!"
 		&"poke_flute":

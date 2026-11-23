@@ -20,6 +20,7 @@ func _ready() -> void:
 	_formula()
 	await frames(1)   # _ready aún está montando la escena: los combates van después
 	await _trainer_blocks()
+	await _no_balls()
 	await _master_ball()
 	await _party_full()
 	await _forced_fail()
@@ -99,8 +100,9 @@ func _formula() -> void:
 	check(res[0] == res[1], "con la misma semilla, las mismas sacudidas")
 
 
-func _open(encounter: int, team: String, seed: String) -> Node:
+func _open(encounter: int, team: String, seed: String, no_balls := false) -> Node:
 	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.no_balls = no_balls
 	battle.battle_seed = seed
 	battle.encounter = encounter
 	if encounter == 1:
@@ -177,6 +179,40 @@ func _trainer_blocks() -> void:
 	check(r["ok"] and String(r["message"]).contains("bloqueado") and not r["consume"],
 		"la Ball se bloquea y no se gasta (ThrowBall devuelve FALSE)")
 	check(not r.has("capture"), "sin intento de captura")
+	battle.queue_free()
+	await frames(2)
+
+
+## BTL_SETUP_FLAG_NO_BALLS (la bandera FLAG_NO_BALLS de los scripts o battle.no_balls) y el PC
+## lleno: la mochila dice por qué y la Ball ni se lanza ni se gasta (BBagMain_CheckUse).
+func _no_balls() -> void:
+	print("  -- sin Poké Balls (FLAG_NO_BALLS) y PC lleno")
+	for enc in [1, 0]:
+		PlayerData.new_game()
+		PlayerData.current.add_to_party(PartyPokemon.create("groudon", 50))
+		NovaScript.set_flag("FLAG_NO_BALLS", true)
+		var battle := _open(enc, "Patrat\nLevel: 2\n- Tackle", "1,2,3,4")
+		check(await _wait_main(battle), "menú del combate")
+		var r: Dictionary = battle.bridge.use_item(GameItem.get_item(&"masterball"))
+		check(not r["ok"] and not r["consume"] and String(r["message"]) == BattleBagBridge.BALL_BLOCKED and not r.has("capture"),
+			"con FLAG_NO_BALLS no se lanza (%s)" % ("salvaje" if enc == 1 else "entrenador"))
+		battle.queue_free()
+		await frames(2)
+	NovaScript.set_flag("FLAG_NO_BALLS", false)
+	PlayerData.new_game()
+	PlayerData.current.add_to_party(PartyPokemon.create("groudon", 50))
+	var battle := _open(1, "Patrat\nLevel: 2\n- Tackle", "1,2,3,4", true)
+	check(await _wait_main(battle), "menú del combate")
+	check(battle.bridge.ball_error() == BattleBagBridge.BALL_BLOCKED, "battle.no_balls también lo impide")
+	battle.bridge.no_balls = false
+	check(battle.bridge.ball_error() == "", "sin la bandera sí se puede")
+	var pd := PlayerData.current
+	while pd.party.size() < PlayerData.MAX_PARTY:
+		pd.add_to_party(PartyPokemon.create("patrat", 2))
+	while pd.storage.first_free().x >= 0:
+		pd.storage.deposit(PartyPokemon.create("patrat", 2))
+	var r: Dictionary = battle.bridge.use_item(GameItem.get_item(&"pokeball"))
+	check(not r["ok"] and String(r["message"]) == BattleBagBridge.BALL_BOXES_FULL, "equipo y PC llenos: «No queda sitio en el PC»")
 	battle.queue_free()
 	await frames(2)
 

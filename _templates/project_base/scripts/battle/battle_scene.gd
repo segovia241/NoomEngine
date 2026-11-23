@@ -242,6 +242,11 @@ const NO_RUNNING_TEXT := "¡No! ¡No puedes huir de un combate contra un Entrena
 ## Para la fórmula: hierba oscura (BTL_SETUP_FLAG_DARK_GRASS), pesca (Buceo Ball) y escenario oscuro
 ## a cualquier hora (cueva: Ocaso Ball). La noche sale de la hora real y la estación.
 @export var dark_grass := false
+## Combate en que no se pueden lanzar Poké Balls (BTL_SETUP_FLAG_NO_BALLS de B2W2: el aparato de
+## Ghechis): la mochila lo dice y la Ball no se gasta. También si un script ha puesto la bandera
+## `no_balls_flag` (setflag FLAG_NO_BALLS antes del combate del evento, clearflag después).
+@export var no_balls := false
+@export var no_balls_flag := "FLAG_NO_BALLS"
 @export var fishing := false
 @export var dark_place := false
 ## Sonidos de la animación (Essentials: Battle ball hit, ball drop, ball shake, catch click, jump to
@@ -801,6 +806,7 @@ func _init_battle(seed: String, r: PSBattleRunner) -> void:
 	bridge = BattleBagBridge.new(r, party if not team.is_empty() else ([] as Array[PartyPokemon]), indices)
 	# Contra salvajes la mochila deja lanzar Poké Balls (y la Cuerda Huida); contra entrenadores no.
 	bridge.wild = encounter == Encounter.WILD
+	bridge.no_balls = no_balls or (not no_balls_flag.is_empty() and NovaScript.get_flag(no_balls_flag))
 	bridge.capture_context = {"dark_grass": dark_grass, "fishing": fishing, "dark_place": dark_place}
 	if not team.is_empty():
 		bridge.apply_party_state()
