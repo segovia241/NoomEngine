@@ -41,7 +41,7 @@ func _ready() -> void:
 		if line.begins_with("  OK") or line.begins_with("  FAIL") or line.begins_with("PROBE") or line.begins_with("  --") or line.begins_with("  mensajes") or "SCRIPT ERROR" in line or "Parse Error" in line:
 			print("    ", line.left(300))
 	check(code == 0 and "PROBE OK" in text, "prueba dentro del proyecto (código %d)" % code)
-	_remove_recursive(base)
+	if OS.get_environment("NOVA_KEEP") == "": _remove_recursive(base)
 	print("\nRESULTADO: %s (%d fallos)" % ["PASA" if failures == 0 else "FALLA", failures])
 	get_tree().quit(1 if failures > 0 else 0)
 

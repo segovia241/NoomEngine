@@ -18,6 +18,7 @@ func _ready() -> void:
 	GameSettings.ensure()
 	GameSettings.set_value("language", "es")
 	_formula()
+	await frames(1)   # _ready aún está montando la escena: los combates van después
 	await _trainer_blocks()
 	await _master_ball()
 	await _party_full()
@@ -128,9 +129,8 @@ func _throw(battle: Node, ball: StringName, nick: String, until_map := true) -> 
 	battle._open_bag()
 	await frames(2)
 	var bag: BagScreen = null
-	for c in battle.get_children():
-		if c is BagScreen:
-			bag = c
+	for c in battle.find_children("*", "BagScreen", true, false):
+		bag = c
 	check(bag != null, "la mochila del combate se abre")
 	if bag == null:
 		return seen
@@ -153,8 +153,8 @@ func _throw(battle: Node, ball: StringName, nick: String, until_map := true) -> 
 		if battle.mode == 9:
 			seen["asked"] = true
 			battle.answer_choice(not nick.is_empty())
-		for c in battle.get_children():
-			if c is NameInputScreen and not c._done:
+		for c in battle.find_children("*", "NameInputScreen", true, false):
+			if not c._done:
 				c.text = nick
 				c._accept()
 				seen["named"] = true
@@ -274,4 +274,8 @@ func _forced_fail() -> void:
 	check(pd.party.size() == 1 and pd.storage.count() == 0 and not pd.pokedex.is_caught("mewtwo"), "ni al equipo, ni al PC, ni a la Pokédex")
 	check(NovaScript.battle_outcome != NovaScript.OUTCOME_CAUGHT, "sin B_OUTCOME_CAUGHT")
 	battle._flee()
+	var t := Time.get_ticks_msec()
+	while not (get_tree().current_scene is RpgMap) and Time.get_ticks_msec() - t < 20000:
+		await frames(1)
+	check(get_tree().current_scene is RpgMap, "huye y vuelve al mapa")
 	await frames(30)

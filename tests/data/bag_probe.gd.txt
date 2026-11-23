@@ -190,6 +190,9 @@ func _ready() -> void:
 	pd.heal_party()
 	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
 	battle.battle_seed = "1,2,3,4"
+	# Combate de entrenador (la escena de la plantilla viene como salvaje): la Poké Ball se bloquea y
+	# el Poké Muñeco no sirve.
+	battle.encounter = 0
 	add_child(battle)
 	var t := 0
 	while battle.mode != 2 and t < 60 * 120:

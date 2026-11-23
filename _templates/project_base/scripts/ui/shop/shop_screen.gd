@@ -61,6 +61,11 @@ static func open_overlay(host: Node, items: Array, player_data: PlayerData = nul
 	return s
 
 
+## Para NovaScript.register_screen("shop", ShopScreen.open_for_script) (pokemart: args = [objetos]).
+static func open_for_script(map: Node, args: Array) -> Object:
+	return open_overlay(map, args[0])
+
+
 func _init() -> void:
 	layer = 30
 
