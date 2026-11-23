@@ -30,6 +30,9 @@ func _initialize() -> void:
 	outside_ts = _make_tileset("res://graphics/tilesets/unova/outside.png", 8)
 	_save(outside_ts, "res://data/tilesets/unova_outside.tres")
 	pc_ts = _make_tileset("res://graphics/tilesets/unova/pokecenter.png", 16)
+	# El frente del mostrador (fila 26 del tileset): se habla con la enfermera por encima (MB_COUNTER).
+	for x in 5:
+		(pc_ts.get_source(0) as TileSetAtlasSource).get_tile_data(Vector2i(x, 26), 0).set_custom_data("behavior", RpgConst.MB_COUNTER)
 	_save(pc_ts, "res://data/tilesets/unova_pokecenter.tres")
 	outside_ts = load("res://data/tilesets/unova_outside.tres")
 	pc_ts = load("res://data/tilesets/unova_pokecenter.tres")
@@ -181,8 +184,49 @@ func _make_pokecenter(town: Node) -> void:
 			"res://scenes/maps/map_test.tscn", &"pokecenter_door", RpgConst.DIR_SOUTH, RpgConst.DIR_NORTH)
 	var player: Node2D = root.get_node("Objects/Player")
 	player.position = Vector2(5, 8) * TILE
+	_pokecenter_events(root)
 	_own_all(root)
 	_save_scene(root, "res://scenes/maps/pokecenter.tscn")
+
+
+## La enfermera tras el mostrador (se le habla desde la casilla (5, 5)), el PC, dos personas y la
+## máquina de curación con los huecos de las Balls (scripts en res://scripts/maps/pokecenter.pks).
+func _pokecenter_events(root: Node) -> void:
+	root.set("script_file", "res://scripts/maps/pokecenter.pks")
+	var objects := root.get_node("Objects")
+	var nurse := _object(objects, "Enfermera", Vector2i(5, 3), "res://data/characters/bw2/nurse.tres", RpgConst.MOVEMENT_TYPE_FACE_DOWN, 1)
+	nurse.set("script_label", "PokemonCenter_EventScript_Enfermera")
+	for i in 2:
+		var pc := _object(objects, "PC" if i == 0 else "PC_2", Vector2i(9 + i, 7), "", RpgConst.MOVEMENT_TYPE_INVISIBLE, 2 + i)
+		pc.set("script_label", "PokemonCenter_EventScript_PC")
+	_object(objects, "Caballero", Vector2i(8, 6), "res://data/characters/bw2/scientist_m.tres", RpgConst.MOVEMENT_TYPE_FACE_RIGHT, 4).set("message",
+		"Estoy mirando las cajas del PC y\nrepasando mi viaje.\n\nYa sabes: dónde conocí a este Pokémon\no dónde capturé a aquel otro...\n\nLe doy vueltas a esas cosas.\n\nIgual cambio de equipo y vuelvo\na alguno de esos sitios.")
+	_object(objects, "Chica", Vector2i(3, 8), "res://data/characters/bw2/lass.tres", RpgConst.MOVEMENT_TYPE_LOOK_AROUND, 5).set("message",
+		"¡Hala! ¡Una Pokédex!\nOye, ¿cuántos Pokémon llevas vistos?")
+	# Los seis huecos verdes de la máquina (casillas (8, 2)-(9, 3)): 2 columnas por 3 filas.
+	var machine := Node2D.new()
+	machine.name = "MaquinaCuracion"
+	machine.position = Vector2(8, 2) * TILE
+	root.add_child(machine)
+	root.move_child(machine, root.get_node("Warps").get_index())
+	for i in 6:
+		var m := Marker2D.new()
+		m.name = "Ball%d" % (i + 1)
+		m.position = Vector2(13 + 5 * (i % 2), 12 + 4 * (i / 2))
+		machine.add_child(m)
+
+
+func _object(parent: Node, name: String, tile: Vector2i, graphics: String, movement: int, local_id: int) -> Node2D:
+	var o := Node2D.new()
+	o.set_script(load("res://addons/nova_rpg/object_event.gd"))
+	o.name = name
+	o.position = Vector2(tile * TILE)
+	if not graphics.is_empty():
+		o.set("graphics", load(graphics))
+	o.set("movement_type", movement)
+	o.set("local_id", local_id)
+	parent.add_child(o)
+	return o
 
 
 # --- Ruta 1 (outside.png, tiles de 8) --------------------------------------------------------------

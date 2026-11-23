@@ -50,8 +50,6 @@ Cosas que faltan o que quedaron a medias. Al resolver una, se borra de aquí.
   mapa no la usa al salir de un warp (`Overworld_PlaySpecialMapMusic`).
 - **Exportar:** los `.pks` hay que incluirlos a mano en el filtro de exportación (`*.pks`). Un
   `EditorImportPlugin` que los compile al importar lo evitaría.
-- **Al perder un combate de script:** el script acaba (como en pokeemerald), pero no hay vuelta al
-  Centro Pokémon (ver «Final del combate»).
 
 ## Pantallas nuevas
 - **Mote al capturar:** `NameInputScreen.open_pokemon` ya hace el mote (con el icono del Pokémon;
@@ -62,8 +60,11 @@ Cosas que faltan o que quedaron a medias. Al resolver una, se borra de aquí.
   (no hay gráficos de presentación).
 
 ## Final del combate
-- **Al perder:** se vuelve al mapa en el mismo sitio; en B2W2 se aparece en el último Centro
-  Pokémon (`EventBattleLose`).
+- **Combates que se pueden perder** (los del rival de B2W2, que siguen tras perder): solo con
+  `blackout_on_loss = false` en la escena de combate; `trainerbattle` no tiene aún la opción.
+- **Perder:** la enfermera no hace la reverencia de B2W2 (el sprite no la tiene; mira abajo un
+  momento) y en casa no hay madre que hable (la plantilla no tiene casa: se aparece en la llegada
+  del mapa donde empezó la partida).
 - **Músicas de victoria de líderes, Alto Mando y Campeón** (`SEQ_BGM_WIN3` a `WIN6`): ya las elige
   la clase (`TrainerData.class_id`), pero la plantilla no las lleva: hay que copiarlas del extractor
   a `audio/bgm/trainer/`.

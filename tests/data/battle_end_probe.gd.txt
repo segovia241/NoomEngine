@@ -76,6 +76,10 @@ func _run(battle: Node, pick: Callable) -> Dictionary:
 	while Time.get_ticks_msec() - start < 240000:
 		await get_tree().process_frame
 		frame += 1
+		# Al perder, el texto sobre negro de B2W2 (Blackout) espera a A: se pasa.
+		if Blackout.screen != null:
+			seen["blackout"] = true
+			Blackout.confirm()
 		var cur := get_tree().current_scene
 		if cur is RpgMap:
 			if seen["map_frame"] < 0:

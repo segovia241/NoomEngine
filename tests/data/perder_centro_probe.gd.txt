@@ -1,0 +1,282 @@
+extends Node
+## Perder un combate y el Centro Pokémon en un proyecto nuevo (ver tests/test_perder_centro.gd):
+## la enfermera (pregunta, máquina con las Balls, cura y setrespawn), el PC del Centro, perder
+## (texto sobre negro, dinero, curar, al Centro y la frase de la enfermera) también viniendo de un
+## mapa 3D, y perder sin Centro (la casa: la llegada del mapa donde empezó, aquí uno 3D).
+var fails := []
+var map: RpgMap
+## Lo visto mientras corre un script: textos, Balls en la máquina, fanfarria.
+var s := {}
+
+const PC_MAP := "res://scenes/maps/pokecenter.tscn"
+const TOWN := "res://scenes/maps/map_test.tscn"
+const MAP3D := "res://scenes/maps3d/aspertia_city.tscn"
+
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _ready() -> void:
+	# La sonda vive en la raíz: los cambios de escena no la borran.
+	get_parent().remove_child.call_deferred(self)
+	get_tree().root.add_child.call_deferred(self)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	PlayerData.new_game()
+	for sp in ["eevee", "pikachu"]:
+		PlayerData.current.add_to_party(PartyPokemon.create(sp, 10))
+	await _enfermera()
+	await _pc()
+	await _perder_al_centro()
+	await _perder_en_casa()
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func _go(path: String) -> void:
+	get_tree().change_scene_to_file(path)
+	await _wait_map(path)
+
+
+func _wait_map(path: String) -> void:
+	map = null
+	for i in 3000:
+		await frames(1)
+		var m := get_tree().current_scene as RpgMap
+		if m != null and m.scene_file_path == path and m.player != null and not RpgMapTravel.is_black() and i > 20:
+			map = m
+			return
+	check(false, "carga el mapa " + path)
+
+
+func _hurt_party() -> void:
+	for pk in PlayerData.current.party:
+		pk.hp = 1
+
+
+func _healed() -> bool:
+	return PlayerData.current.party.all(func(pk: PartyPokemon) -> bool: return pk.hp == pk.max_hp())
+
+
+func _message() -> String:
+	return map.message_box._label.text if map.message_box != null and map.message_box.is_open() else ""
+
+
+func _choice() -> PksChoiceBox:
+	for c in map.get_children():
+		if c is PksChoiceBox:
+			return c
+	return null
+
+
+func _press(keys: int) -> void:
+	map.forced_held_keys = keys
+	await frames(2)
+	map.forced_held_keys = 0
+	await frames(2)
+
+
+func _place(t: Vector2i, dir: int) -> void:
+	map.forced_held_keys = 0
+	await frames(3)
+	map.player.move_to_map_coords(t.x, t.y)
+	map.player.object_event_turn(dir)
+	await frames(3)
+
+
+## Deja correr el script de ahora (pulsando A cuando el texto de la caja lleva un rato quieto, en
+## cada página, y en el Sí/No) hasta que acaba; `on_frame` mira cada fotograma (p. ej. el PC).
+func _run_script(on_frame := Callable(), limit := 4000) -> void:
+	s = {"texts": [], "balls": 0, "fanfare": false}
+	var prev := ""
+	var still := 0
+	var idle := 0
+	for i in limit:
+		await frames(1)
+		if on_frame.is_valid():
+			on_frame.call()
+		if map.field_effects != null:
+			s["balls"] = maxi(s["balls"], map.field_effects.heal_balls.size())
+		if NovaScript.fanfare_playing():
+			s["fanfare"] = true
+		var t := _message()
+		still = still + 1 if t == prev else 0
+		prev = t
+		if _choice() != null:
+			await frames(6)
+			await _press(RpgInput.A)
+			still = 0
+		elif not t.is_empty() and still == 12:
+			if s["texts"].is_empty() or s["texts"][-1] != t:
+				s["texts"].append(t)
+			if map.field_effects.heal_balls.is_empty() and not _heal_pending():
+				await _press(RpgInput.A)
+				still = 0
+		if map.tasks.is_empty() and not map.player_controls_locked and not map.message_box.is_open():
+			idle += 1
+			if idle > 20:
+				return
+		else:
+			idle = 0
+	check(false, "el script acaba")
+
+
+## Mientras la enfermera se gira y pone las Balls, el mensaje se queda (no se pulsa A).
+func _heal_pending() -> bool:
+	return s["texts"].size() > 0 and (s["texts"][-1].contains("me quedo con") or s["texts"][-1].contains("Primero vamos")) and s["balls"] == 0
+
+
+func _enfermera() -> void:
+	print("  -- la enfermera")
+	await _go(PC_MAP)
+	if map == null:
+		return
+	var nurse := map.get_node_or_null("Objects/Enfermera") as ObjectEvent
+	check(nurse != null and nurse.current_coords == Vector2i(5, 3) and nurse.local_id == 1, "la enfermera tras el mostrador (5, 3)")
+	check(RpgMetatileBehavior.MetatileBehavior_IsCounter(map.get_metatile_behavior_at(5, 4)), "el mostrador deja hablar por encima")
+	var machine := map.find_child("MaquinaCuracion", true, false)
+	check(machine != null and machine.get_child_count() == 6, "la máquina con sus 6 huecos")
+	check(map.get_node_or_null("Objects/Caballero") != null and map.get_node_or_null("Objects/Chica") != null, "dos personas en el Centro")
+	_hurt_party()
+	PlayerData.current.respawn_scene = ""
+	await _place(Vector2i(5, 5), RpgConst.DIR_NORTH)
+	await _press(RpgInput.A)
+	await _run_script()
+	print("  textos: ", s["texts"])
+	var txt := "\n".join(s["texts"])
+	check(txt.contains("bienvenida al\nCentro Pokémon") and txt.contains("curamos"), "da la bienvenida y pregunta si curar")
+	check(txt.contains("me quedo con"), "«De acuerdo, me quedo con tus Pokémon…»")
+	check(s["balls"] == 2, "una Ball por Pokémon en la máquina (%d)" % s["balls"])
+	check(s["fanfare"], "suena la fanfarria de curar")
+	check(map.field_effects.heal_balls.is_empty(), "las Balls se quitan al acabar")
+	check(_healed(), "el equipo queda curado")
+	check(txt.contains("Gracias por esperar") and txt.contains("volver a verte"), "«Gracias por esperar…» y «¡Esperamos volver a verte!»")
+	var pd := PlayerData.current
+	check(pd.respawn_scene == PC_MAP and pd.respawn_coords == Vector2i(5, 5) and pd.respawn_nurse == 1,
+		"setrespawn: el Centro, delante de la enfermera (%s %s %d)" % [pd.respawn_scene, pd.respawn_coords, pd.respawn_nurse])
+	var d := PlayerData.from_dict(JSON.parse_string(JSON.stringify(pd.to_dict())))
+	check(d.respawn_scene == PC_MAP and d.respawn_coords == Vector2i(5, 5) and d.respawn_nurse == 1, "el sitio se guarda con la partida")
+	check(not map.player_controls_locked, "devuelve el control")
+
+
+func _pc() -> void:
+	print("  -- el PC del Centro")
+	await _place(Vector2i(9, 8), RpgConst.DIR_NORTH)
+	await _press(RpgInput.A)
+	var seen := {"pc": false}
+	await _run_script(func() -> void:
+		var pc := map.find_child("StorageScreen", true, false)
+		if pc == null:
+			for c in map.get_children():
+				if c is CanvasLayer and c.get_child_count() > 0 and c.get_child(0) is StorageScreen:
+					pc = c.get_child(0)
+		if pc != null and not seen["pc"]:
+			seen["pc"] = true
+			(pc as StorageScreen).close())
+	check(s["texts"].any(func(t): return t.contains("ha encendido el PC")), "«X ha encendido el PC.»")
+	check(seen["pc"], "abre las cajas (StorageScreen)")
+
+
+## Un combate salvaje que se pierde (el final de B2W2 desde _finish_battle con el rival ganador).
+func _lose_battle(from_scene: String) -> Dictionary:
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.encounter = 1
+	battle.battle_seed = "1,2,3,4"
+	battle.wild_team = "Patrat\nLevel: 2\n- Tackle"
+	GameState.return_scene = from_scene
+	GameState.return_coords = Vector2i(3, 3)
+	var old := get_tree().current_scene
+	get_tree().root.add_child(battle)
+	get_tree().current_scene = battle
+	if old != null:
+		old.queue_free()
+	for i in 3000:
+		await frames(1)
+		if battle.mode == 2:
+			break
+	var seen := {"text": "", "msgs": [], "loss": battle.lost_money()}
+	battle.winner = "Rival"
+	battle._finish_battle()
+	for i in 6000:
+		await get_tree().process_frame
+		if is_instance_valid(battle) and battle.is_inside_tree():
+			var t: String = battle.get_node("%MessageLabel").text
+			if not t.is_empty() and (seen["msgs"].is_empty() or seen["msgs"][-1] != t):
+				seen["msgs"].append(t)
+		if Blackout.screen != null and seen["text"].is_empty():
+			var l := Blackout.screen.get_node("Texto") as Label
+			seen["text"] = l.text
+			seen["black"] = RpgMapTravel.is_black()
+			for k in 30:
+				await get_tree().process_frame
+			seen["waits"] = Blackout.screen != null
+			Blackout.confirm()
+		var cur := get_tree().current_scene
+		if cur != battle and cur != null and cur.scene_file_path != "" and cur.is_node_ready():
+			seen["scene"] = cur.scene_file_path
+			break
+	return seen
+
+
+func _perder_al_centro() -> void:
+	print("  -- perder: al Centro Pokémon (el combate empezó en un mapa 3D)")
+	var pd := PlayerData.current
+	pd.money = 3000
+	_hurt_party()
+	NovaScript.pending = {"path": "res://scripts/maps/map_test.pks", "pc": 0, "map": MAP3D}
+	var seen := await _lose_battle(MAP3D)
+	print("  mensajes: ", seen["msgs"], "  texto: ", seen["text"].replace("\n", " "))
+	check(seen["msgs"].any(func(t): return t.contains("no le quedan Pokémon")), "«¡A Jugador no le quedan Pokémon…!»")
+	check(seen["loss"] > 0 and pd.money == 3000 - seen["loss"], "pierde el dinero (%d, %d)" % [seen["loss"], pd.money])
+	check(seen["text"].contains("Centro Pokémon") and seen["text"].contains(pd.player_name), "el texto de B2W2 sobre negro: «…volvió corriendo a un Centro Pokémon…»")
+	check(seen.get("black", false), "con la pantalla en negro")
+	check(seen.get("waits", false), "espera a que se pulse A")
+	check(seen.get("scene", "") == PC_MAP, "aparece en el Centro, no en el mapa 3D del combate (%s)" % seen.get("scene", ""))
+	check(_healed(), "con el equipo curado")
+	check(NovaScript.pending.is_empty(), "el script que pidió el combate no sigue")
+	await _wait_map(PC_MAP)
+	if map == null:
+		return
+	check(map.player.current_coords == Vector2i(5, 5) and map.player.facing_direction == RpgConst.DIR_NORTH,
+		"delante de la enfermera, mirándola (%s)" % map.player.current_coords)
+	_hurt_party()   # para ver que la enfermera vuelve a curar con su máquina
+	await _run_script()
+	print("  textos: ", s["texts"])
+	var txt := "\n".join(s["texts"])
+	check(txt.contains("Primero vamos a curar"), "la enfermera: «Primero vamos a curar a tus Pokémon.»")
+	check(s["balls"] == 2 and s["fanfare"], "con la máquina y la fanfarria")
+	check(txt.contains("Ven al Centro Pokémon"), "sin medallas, su consejo")
+	check(_healed(), "y cura")
+	check(not map.player_controls_locked, "devuelve el control")
+
+
+func _perder_en_casa() -> void:
+	print("  -- perder sin Centro: a casa (la llegada del mapa 3D donde empezó)")
+	var pd := PlayerData.current
+	pd.respawn_scene = MAP3D
+	pd.respawn_coords = Vector2i(-1, -1)
+	pd.respawn_nurse = 0
+	await _go(TOWN)
+	_hurt_party()
+	var seen := await _lose_battle(TOWN)
+	print("  texto: ", seen["text"].replace("\n", " "))
+	check(seen["text"].contains("casa"), "«…volvió corriendo a casa…»")
+	check(seen.get("scene", "") == MAP3D, "aparece en el mapa 3D (%s)" % seen.get("scene", ""))
+	check(_healed(), "con el equipo curado")
+	check(NovaScript.arrival_script.is_empty(), "sin enfermera no hay script de llegada")
+	for i in 600:
+		await frames(1)
+		if not RpgMapTravel.is_black():
+			break
+	check(not RpgMapTravel.is_black(), "la pantalla se aclara en el mapa 3D")

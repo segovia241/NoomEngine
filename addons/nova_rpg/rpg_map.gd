@@ -319,6 +319,8 @@ func _finish_setup(carried_followers: RpgFollowers) -> void:
 	_on_map_ready()
 	# El script que esperaba un combate sigue (ya con el jugador en su sitio).
 	NovaScript.resume_pending(self)
+	# El que pidió quien trajo aquí al jugador (tras perder: la enfermera; NovaScript.arrival_script).
+	NovaScript.run_arrival_script(self)
 
 
 ## Para los scripts que extienden RpgMap: el mapa ya está en marcha, con su jugador. Lo que use al

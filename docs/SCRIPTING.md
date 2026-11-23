@@ -232,12 +232,13 @@ Ver `docs/SEASONS.md`.
 | `playfanfare(item)` + `waitfanfare` | Fanfarria de `audio/me/` con la música pausada |
 | `fadescreen(FADE_TO_BLACK)`, `fadescreenspeed(FADE_X, V)` | Funde la pantalla a negro o blanco y espera |
 | `warp(MAP_X, X, Y)`, `warpsilent(...)` | Viaja a otro mapa (a una casilla, a un warp por su nombre o al centro); el script acaba |
-| `setrespawn`, `setrespawn(MAP_X, X, Y)` | Dónde reaparece el jugador al perder |
+| `setrespawn`, `setrespawn(MAP_X, X, Y[, DIR[, ENFERMERA]])` | Dónde reaparece el jugador al perder (sin argumentos: aquí, y quien habla es la enfermera; `docs/PERDER_CENTRO.md`) |
+| `dofieldeffect(FLDEFF_POKECENTER_HEAL)` + `waitfieldeffect(…)` | La máquina del Centro Pokémon con las Balls y la fanfarria |
 | `checkpartymove(MOVE_X)` | `VAR_RESULT` = puesto del Pokémon que lo sabe (6 si ninguno) |
 | `addobject(ID)`, `showobjectat(ID, MAP_X)`, `hideobjectat(ID, MAP_X)` | Hace salir, muestra u oculta un objeto del mapa |
-| `playse(SE_X)` | Efecto del mapa (`SE_WALL_HIT` = el `wall_hit` de `RpgMap.sound_effects`) |
+| `playse(SE_X)` | Efecto del mapa (`SE_WALL_HIT` = el `wall_hit` de `RpgMap.sound_effects`; si no, `audio/sfx/field/wall_hit.ogg`) |
 | `playmoncry(SPECIES_X, 0)` + `waitmoncry` | Grito |
-| `special(Nombre)` / `specialvar(VAR, Nombre)` | Funciones del juego. Vienen `HealPlayerParty`, `GetBattleOutcome` y `GetPlayerFacingDirection` |
+| `special(Nombre)` / `specialvar(VAR, Nombre)` | Funciones del juego. Vienen `HealPlayerParty`, `GetBattleOutcome`, `GetPlayerFacingDirection`, `ShowPokemonStorageSystemPC` (el PC) y `GetBadgeCount` |
 
 ### Cinemáticas (eventos de mapa de B2W2)
 Los momentos en los que pasa algo en el mapa: la cámara va a otro personaje, sale un globo «!», el
