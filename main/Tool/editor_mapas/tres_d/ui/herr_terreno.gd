@@ -4,6 +4,8 @@ extends HBoxContainer
 ## Pintar, Rampa, Escalera y Quitar, con el material, el tamaño del pincel (1, 3 o 5 casillas) y el
 ## paso de altura (8 o 16). Se pinta como los tiles del 2D: clic y arrastrar sobre el mapa; cada
 ## casilla cambia una vez por trazo y el trazo entero es UN paso de deshacer (ComandoTerreno3D).
+## La casilla «Bordes» pone o quita los bordes automáticos de la capa (orilla, hierba sobre el camino,
+## bordillo, pie de las paredes; CapaTerreno3D.FRANJAS), también un paso de deshacer.
 ##
 ## También dibuja la capa de terreno editable en la vista (la misma malla que el juego, CapaTerreno3D),
 ## la vista previa del pincel y, con «Colisiones», los bordes que no se pueden cruzar (desniveles).
@@ -47,6 +49,8 @@ var lista_paso: OptionButton
 ## Recortar también libera la colisión de las casillas que bloqueaban (el árbol quitado ya no estorba).
 var recortar_colision := true
 var casilla_colision: CheckBox
+## Bordes automáticos de la capa (orilla, hierba sobre el camino, bordillo, pie de las paredes).
+var casilla_bordes: CheckBox
 
 var _malla: MeshInstance3D
 var _vista_pincel: MeshInstance3D
@@ -112,6 +116,14 @@ func conectar(e: EditorMapas3D) -> void:
 	casilla_colision.focus_mode = Control.FOCUS_NONE
 	casilla_colision.toggled.connect(func(si: bool) -> void: recortar_colision = si)
 	add_child(casilla_colision)
+	add_child(VSeparator.new())
+	casilla_bordes = CheckBox.new()
+	casilla_bordes.text = "Bordes"
+	casilla_bordes.tooltip_text = "Bordes automáticos al pintar, como en B2W2: orilla del agua, hierba sobre el camino y la arena, bordillo de la baldosa y pie de roca de las paredes"
+	casilla_bordes.button_pressed = true
+	casilla_bordes.focus_mode = Control.FOCUS_NONE
+	casilla_bordes.toggled.connect(poner_bordes)
+	add_child(casilla_bordes)
 	var vista := editor.vista
 	_malla = MeshInstance3D.new()
 	_malla.name = "TerrenoEditable"
@@ -149,8 +161,21 @@ func refrescar() -> void:
 	if editor == null or editor.doc == null:
 		return
 	_dibujar(editor.doc.terreno.capa)
+	casilla_bordes.set_pressed_no_signal(editor.doc.terreno.capa.bordes)
 	editor.vista.aplicar_recortes()
 	editor.vista._construir_colisiones()
+
+
+## Pone o quita los bordes automáticos de la capa (un paso de deshacer).
+func poner_bordes(si: bool) -> bool:
+	if editor == null or editor.doc == null or editor.doc.terreno.capa.bordes == si:
+		return false
+	var c := editor.doc.terreno.capa.duplicar()
+	c.bordes = si
+	if c.vacia() or not editor.ejecutar(ComandoTerreno3D.new(c, "Bordes del terreno" if si else "Sin bordes del terreno")):
+		refrescar()
+		return false
+	return true
 
 
 # --- Trazo ----------------------------------------------------------------------------------------

@@ -5,11 +5,16 @@ extends Node
 ##     hierba alta y agua (tipo de B2W2), ampliar el mapa en una celda vacía de la matriz; cada trazo
 ##     es un paso de deshacer que deja la escena byte a byte; guardar y volver a leer; quitar la capa
 ##     entera deja la escena como estaba;
+##   - bordes automáticos (FRANJAS y PIE): el pie gake01a de la meseta, la orilla shore01 / kawa_fuchi del
+##     agua y la hierba michi01a sobre el camino salen donde tocan; las esquinas de fuera y de dentro sin
+##     huecos ni solapes (áreas de las franjas y del pie en un estanque y una meseta en L); la casilla
+##     «Bordes» (bordes = false en la escena, un paso de deshacer) y las texturas que falten;
 ##   - interfaz: la fila de pinceles, un trazo arrastrado de varias casillas = un paso de deshacer, la
 ##     malla en la vista, el cursor sobre la capa y los bordes de la capa «Colisiones»;
 ##   - en el juego (tests/data/terreno_editable_3d_probe.gd.txt): Mapa3DBW2 con la capa: alturas, tipo,
 ##     colisión del acantilado, rampa, malla con el material de la DS; y editor y juego dan lo mismo
-##     (alturas, tipos, paso y número de triángulos de cada textura).
+##     (alturas, tipos, paso, número de triángulos de cada textura y la huella de todos sus vértices y uv,
+##     también en los escenarios de bordes), y la orilla kawa_fuchi se anima con AnimacionesPatronBW2.
 ##   timeout 900 godot --headless --path . res://tests/test_terreno_editable_3d.tscn
 
 const ESCENA := "res://main/Tool/editor_mapas/editor_mapas.tscn"
@@ -178,6 +183,7 @@ func _nucleo() -> void:
 	neg.celdas[Vector2i(1, 2)] = [8, 0, 0x80000001]
 	check(CapaTerreno3D.celdas_de(neg.datos())[Vector2i(1, 2)][2] == 0x80000001, "tipo de 32 bits: ida y vuelta")
 	_nucleo_colisiones(doc, h)
+	_nucleo_bordes(doc, h)
 	_recorte_sintetico()
 
 
@@ -209,6 +215,164 @@ func _nucleo_colisiones(doc: Mapa3DDoc, h: Historial3D) -> void:
 	var sola := CapaTerreno3D.new()
 	sola.colisiones[libre] = 1
 	check(not sola.vacia() and CapaTerreno3D.new().vacia(), "una capa con solo colisiones no está vacía")
+
+
+## Bordes automáticos sobre la capa de la prueba y en escenarios hechos a mano.
+func _nucleo_bordes(doc: Mapa3DDoc, h: Historial3D) -> void:
+	print("  -- bordes automáticos")
+	var editor_txt := FileAccess.get_file_as_string("res://main/Tool/editor_mapas/tres_d/nucleo/capa_terreno_3d.gd")
+	var juego_txt := FileAccess.get_file_as_string("res://_templates/project_base/scripts/maps3d/terreno_editable_bw2.gd")
+	var iguales := true
+	for tramo: Array in [["const MAT_HIERBA", "## Tamaño de las texturas"], ["# --- Malla", "## Triángulos de la geometría"]]:
+		var a := _tramo(editor_txt, tramo[0], tramo[1])
+		iguales = iguales and not a.is_empty() and a == _tramo(juego_txt, tramo[0], tramo[1])
+	check(iguales, "materiales, bordes y malla: el editor es copia exacta del juego")
+	var g := doc.terreno.capa.geometria_de(_proj)
+	var agua := meseta + Vector2i(1, -1)
+	# gake01a es también la tapa de la Roca (en lo alto de la meseta): el pie es lo de más abajo.
+	var hm := doc.terreno.altura_en(Terreno3D.centro_casilla(meseta))
+	var pie_fuera := true
+	var n_pie := 0
+	for v: Vector3 in (g["gake01a"][0] if g.has("gake01a") else PackedVector3Array()):
+		if v.y > hm - 1.0:
+			continue
+		n_pie += 1
+		var c := Terreno3D.casilla_de(v + Vector3(0.01, 0, 0.01))
+		var c2 := Terreno3D.casilla_de(v - Vector3(0.01, 0, 0.01))
+		pie_fuera = pie_fuera and not (doc.terreno.capa.tiene(c) and doc.terreno.capa.tiene(c2) and c == c2)
+	check(n_pie > 0 and pie_fuera, "el pie de roca (gake01a) al pie de la meseta, fuera de ella")
+	check(g.has("shore01") and g.has("kawa_fuchi.1") and _dentro(g["shore01"][0], [agua]) and _dentro(g["kawa_fuchi.1"][0], [agua]),
+			"la orilla (shore01 y kawa_fuchi) solo en la casilla de agua")
+	check(not g.has("michi01a"), "sin camino no hay borde de camino")
+	var camino := meseta + Vector2i(-1, 0)
+	check(_trazo(h, func(c: CapaTerreno3D) -> void: c.pintar(camino, CapaTerreno3D.MAT_CAMINO), "Pintar"), "pintar camino en la meseta")
+	g = doc.terreno.capa.geometria_de(_proj)
+	check(g.has("michi01a") and _dentro(g["michi01a"][0], [camino]), "la hierba sobre el camino (michi01a) solo en la casilla de camino")
+	# Quitar los bordes: «bordes = false» en la escena, un paso de deshacer.
+	var con_texto := doc.texto()
+	var sin := doc.terreno.capa.duplicar()
+	sin.bordes = false
+	check(h.ejecutar(ComandoTerreno3D.new(sin, "Sin bordes")) and "bordes = false" in doc.texto() and not CapaTerreno3D.leer(doc).bordes, "quitar los bordes: «bordes = false» en la escena")
+	var g0 := doc.terreno.capa.geometria_de(_proj)
+	var ninguno := true
+	for t in ["shore01", "kawa_fuchi.1", "michi01a"]:
+		ninguno = ninguno and not g0.has(t)
+	for v: Vector3 in (g0["gake01a"][0] if g0.has("gake01a") else PackedVector3Array()):
+		ninguno = ninguno and v.y > hm - 1.0
+	check(ninguno and g0.has("gake1_1") and g0.has("yamagake01"), "sin bordes: ni pie, ni orilla, ni borde de camino (la pared sigue: %s)" % ", ".join(g0.keys()))
+	h.deshacer()
+	check(doc.texto() == con_texto and doc.terreno.capa.bordes, "deshacerlo: vuelven y la escena byte a byte")
+	var g1 := CapaTerreno3D.geometria(doc.terreno.capa.celdas, doc.terreno.capa.altura_base, true, func(t: String) -> bool: return t != "shore01")
+	check(not g1.has("shore01") and g1.has("kawa_fuchi.1"), "una textura de borde que no está en el juego de texturas no se pone")
+	check(doc.guardar() == OK, "guardar con el camino")
+	# Esquinas de fuera y de dentro sin huecos ni solapes: el área de cada franja es la de la banda de
+	# su ancho por dentro del borde (en L, la esquina de dentro cuenta lo mismo que una de fuera).
+	var esc := _sinteticos()
+	var ge := CapaTerreno3D.geometria(esc["estanque"], Callable())
+	var a_shore := _area_llana(ge, "shore01")
+	var a_kawa := _area_llana(ge, "kawa_fuchi.1")
+	check(absf(a_shore - 704.0) < 0.01 and absf(a_kawa - 1008.0) < 0.01, "estanque en L: orilla sin huecos ni solapes (shore01 %.1f de 704, kawa_fuchi %.1f de 1008)" % [a_shore, a_kawa])
+	var dentro_agua := true
+	for t in ["shore01", "kawa_fuchi.1"]:
+		var celdas_agua: Array = []
+		for c: Vector2i in esc["estanque"]:
+			if CapaTerreno3D.material(int(esc["estanque"][c][1])) == CapaTerreno3D.MAT_AGUA:
+				celdas_agua.append(c)
+		dentro_agua = dentro_agua and _dentro(ge[t][0], celdas_agua)
+	check(dentro_agua, "la orilla, dentro del agua")
+	var gm := CapaTerreno3D.geometria(esc["meseta"], Callable())
+	var a_pie := _area_planta(gm, "gake01a")
+	check(absf(a_pie - 832.0) < 0.01, "meseta en L: el pie rodea la pared sin huecos ni solapes (planta %.1f de 832)" % a_pie)
+	var gc := CapaTerreno3D.geometria(esc["camino"], Callable())
+	var celdas_camino: Array = []
+	for c: Vector2i in esc["camino"]:
+		if CapaTerreno3D.material(int(esc["camino"][c][1])) == CapaTerreno3D.MAT_CAMINO:
+			celdas_camino.append(c)
+	check(gc.has("michi01a") and _dentro(gc["michi01a"][0], celdas_camino) and _area_llana(gc, "michi01a") > 0.0, "camino en T: la hierba de michi01a solo sobre el camino")
+	var sin_bordes := CapaTerreno3D.geometria(esc["camino"], Callable(), false)
+	check(not sin_bordes.has("michi01a") and CapaTerreno3D.triangulos(sin_bordes) < CapaTerreno3D.triangulos(gc), "con_bordes = false: sin franjas")
+
+
+## Escenarios de bordes (casillas de la capa, sin trozos): un estanque en L, una meseta en L y un camino en T,
+## en un prado de 7 × 7 a altura 0. La L: 3 × 3 sin la casilla del noreste.
+static func _sinteticos() -> Dictionary:
+	var out := {}
+	for nombre in ["estanque", "meseta", "camino"]:
+		var celdas := {}
+		for z in 7:
+			for x in 7:
+				celdas[Vector2i(x, z)] = [0, CapaTerreno3D.forma_de(CapaTerreno3D.MAT_HIERBA), 0x800000]
+		for z in range(2, 5):
+			for x in range(2, 5):
+				if Vector2i(x, z) == Vector2i(4, 2):
+					continue
+				if nombre == "estanque":
+					celdas[Vector2i(x, z)] = [0, CapaTerreno3D.forma_de(CapaTerreno3D.MAT_AGUA), 0x56003d]
+				elif nombre == "meseta":
+					celdas[Vector2i(x, z)] = [16, CapaTerreno3D.forma_de(CapaTerreno3D.MAT_HIERBA), 0x800000]
+		if nombre == "camino":
+			for k: Vector2i in [Vector2i(1, 3), Vector2i(2, 3), Vector2i(3, 3), Vector2i(4, 3), Vector2i(5, 3), Vector2i(3, 4), Vector2i(3, 5)]:
+				celdas[k] = [0, CapaTerreno3D.forma_de(CapaTerreno3D.MAT_CAMINO), 0x800000]
+		out[nombre] = celdas
+	return out
+
+
+## El texto entre dos marcas (la primera incluida).
+static func _tramo(texto: String, desde: String, hasta: String) -> String:
+	var a := texto.find(desde)
+	var b := texto.find(hasta, a)
+	return "" if a < 0 or b < 0 else texto.substr(a, b - a)
+
+
+## ¿Todos los vértices caen dentro de (o en el borde de) esas casillas?
+static func _dentro(v: PackedVector3Array, celdas: Array) -> bool:
+	for p: Vector3 in v:
+		var ok := false
+		for c: Vector2i in celdas:
+			ok = ok or (p.x >= c.x * 16.0 - 0.001 and p.x <= c.x * 16.0 + 16.001 and p.z >= c.y * 16.0 - 0.001 and p.z <= c.y * 16.0 + 16.001)
+		if not ok:
+			return false
+	return not v.is_empty()
+
+
+## Área de los triángulos llanos de una textura (sin los cantos verticales).
+static func _area_llana(g: Dictionary, tex: String) -> float:
+	var a := 0.0
+	if not g.has(tex):
+		return a
+	var v: PackedVector3Array = g[tex][0]
+	for i in range(0, v.size(), 3):
+		if absf(v[i].y - v[i + 1].y) < 0.001 and absf(v[i].y - v[i + 2].y) < 0.001:
+			a += absf((v[i + 1] - v[i]).cross(v[i + 2] - v[i]).y) * 0.5
+	return a
+
+
+## Área en planta (proyectada en x, z) de los triángulos de una textura.
+static func _area_planta(g: Dictionary, tex: String) -> float:
+	var a := 0.0
+	if not g.has(tex):
+		return a
+	var v: PackedVector3Array = g[tex][0]
+	for i in range(0, v.size(), 3):
+		a += absf((v[i + 1] - v[i]).cross(v[i + 2] - v[i]).y) * 0.5
+	return a
+
+
+## Huella de una geometría (texturas, vértices y uv redondeados) para comparar el editor y el juego.
+static func huella(g: Dictionary) -> String:
+	var nombres: Array = g.keys()
+	nombres.sort()
+	var ctx := HashingContext.new()
+	ctx.start(HashingContext.HASH_MD5)
+	for t: String in nombres:
+		ctx.update(t.to_utf8_buffer())
+		var v: PackedVector3Array = g[t][0]
+		var uv: PackedVector2Array = g[t][1]
+		var trozo := PackedStringArray()
+		for i in v.size():
+			trozo.append("%.3f,%.3f,%.3f,%.3f,%.3f" % [v[i].x, v[i].y, v[i].z, uv[i].x, uv[i].y])
+		ctx.update(";".join(trozo).to_utf8_buffer())
+	return ctx.finish().hex_encode()
 
 
 ## RecorteTrozos3D sobre una malla hecha a mano: suelo y un plano vertical que cruza dos casillas.
@@ -297,6 +461,21 @@ func _interfaz() -> void:
 		mat_ok = mat_ok and ht._malla.mesh.surface_get_material(s) is ShaderMaterial
 	check(mat_ok, "con el material de la DS")
 	check(ht._bordes.mesh != null and ht._bordes.mesh.get_surface_count() == 1, "la capa «Colisiones» enseña los bordes del acantilado")
+	# La casilla «Bordes»: quitarlos y ponerlos es un paso de deshacer y la vista cambia.
+	var con_bordes := ht._malla.mesh.get_surface_count()
+	var texto_bordes := e3.doc.texto()
+	var n_bordes := e3.historial.entradas().size()
+	check(ht.casilla_bordes != null and ht.casilla_bordes.button_pressed, "casilla «Bordes» marcada")
+	ht.casilla_bordes.button_pressed = false
+	check(not e3.doc.terreno.capa.bordes and "bordes = false" in e3.doc.texto() and e3.historial.entradas().size() == n_bordes + 1, "desmarcarla quita los bordes (un paso de deshacer)")
+	check(ht._malla.mesh.get_surface_count() < con_bordes, "la vista, sin las texturas de borde (%d de %d superficies)" % [ht._malla.mesh.get_surface_count(), con_bordes])
+	e3.deshacer()
+	check(e3.doc.texto() == texto_bordes and ht.casilla_bordes.button_pressed and ht._malla.mesh.get_surface_count() == con_bordes, "deshacer: vuelven y la casilla se marca")
+	# Rehacer y volver a marcarla (sin dejar nada por rehacer para lo que sigue).
+	e3.rehacer()
+	check(not ht.casilla_bordes.button_pressed, "rehacer: la casilla se desmarca")
+	ht.casilla_bordes.button_pressed = true
+	check(e3.doc.texto() == texto_bordes and e3.doc.terreno.capa.bordes, "volver a marcarla: la escena como estaba")
 	ht.elegir(Pincel.SUBIR)
 	check(e3.vista.herramienta == VistaMapa3D.Herramienta.TERRENO and ht.botones[Pincel.SUBIR].button_pressed and not e3.boton_seleccionar.button_pressed, "elegir Subir pone la herramienta Terreno")
 	# Un trazo arrastrado por tres casillas con pincel 3×3, por las señales de la vista.
@@ -420,11 +599,18 @@ func _juego() -> void:
 			puntos.append([p.x, p.z, t.get("altura", null), t.get("tipo", null)])
 		for v: Vector2i in [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]:
 			pares.append([c.x, c.y, c.x + v.x, c.y + v.y, capa.permite_paso(c, c + v)])
-	var g := CapaTerreno3D.geometria(capa.celdas, capa.altura_base)
+	var g := capa.geometria_de(_proj)
 	var tris := {}
 	for tex: String in g:
 		tris[tex] = (g[tex][0] as PackedVector3Array).size() / 3
-	var esperado := {"puntos": puntos, "pares": pares, "triangulos": tris,
+	var sinteticos := []
+	var esc := _sinteticos()
+	for nombre: String in esc:
+		var c := CapaTerreno3D.new()
+		c.celdas = esc[nombre]
+		sinteticos.append([nombre, Array(c.datos()), huella(CapaTerreno3D.geometria(c.celdas, Callable()))])
+	check(g.has("michi01a") and g.has("shore01") and g.has("gake01a"), "la capa guardada tiene sus bordes (%s)" % ", ".join(g.keys()))
+	var esperado := {"puntos": puntos, "pares": pares, "triangulos": tris, "huella": huella(g), "sinteticos": sinteticos,
 		"meseta": [meseta.x, meseta.y], "rampa": [rampa_c.x, rampa_c.y], "vacia": [vacia.x, vacia.y],
 		"bloqueada": [bloqueada.x, bloqueada.y], "recortada": [recortada.x, recortada.y]}
 	var f := FileAccess.open(_proj.path_join("terreno_esperado.json"), FileAccess.WRITE)

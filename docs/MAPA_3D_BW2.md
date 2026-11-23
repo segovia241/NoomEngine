@@ -118,8 +118,13 @@ texturas del área). Formato y pinceles: `docs/EDITOR_MAPAS_3D.md`, «Terreno».
 - **Malla**: al cargar, `Mapa3DBW2._ready` llama a `TerrenoEditableBW2.construir` con la altura de los
   trozos. Tapas con la textura del material (o `kaidan01a` en las escaleras, y las capas `kusa_ec2` y
   `kusa_ec1` encima de la hierba alta), y paredes donde la vecina queda más baja: `yamagake01` con el
-  borde de hierba `gake1_1` arriba (como los acantilados de los trozos); junto a una celda vacía la
-  pared baja 16. 1 texel = 1 unidad, como en B2W2, y el material de la DS (`Mapa3DBW2.material_ds`).
+  borde de hierba `gake1_1` arriba (`gake1_3` en el camino; como los acantilados de los trozos); junto a
+  una celda vacía la pared baja 16. 1 texel = 1 unidad, como en B2W2, y el material de la DS
+  (`Mapa3DBW2.material_ds`). Con **bordes automáticos** (`bordes`, por defecto sí): la orilla del agua
+  (`kawa_fuchi.1` animada y `shore01`), la hierba sobre el camino y la arena (`michi01a`), el bordillo de
+  la baldosa (`C12_tile04`) y el pie de roca `gake01a` de las paredes, como los montan los trozos
+  (`docs/EDITOR_MAPAS_3D.md`, «Bordes automáticos»). La capa se construye antes de las animaciones de
+  patrón, así su orilla se anima como la de los trozos.
 - **Altura y tipo**: `Mapa3DBW2.terreno_en` mira primero la capa; si la casilla no es suya, los
   trozos (`terreno_base_en`, el cálculo de antes). Las rampas y escaleras suben en línea hasta la
   altura de la vecina hacia la que miran. `bloquea` no cambia: usa el tipo que da `terreno_en`
@@ -129,7 +134,7 @@ texturas del área). Formato y pinceles: `docs/EDITOR_MAPAS_3D.md`, «Terreno».
   un acantilado de 16 no se sube ni se baja, un escalón de 8 sí, y una rampa o escalera solo por sus
   extremos. Entre casillas de los trozos no cambia nada.
 - El editor tiene una copia de este cálculo (`CapaTerreno3D`); `tests/test_terreno_editable_3d.gd`
-  comprueba que el editor y el juego dan las mismas alturas, tipos, paso y triángulos.
+  comprueba que el editor y el juego dan las mismas alturas, tipos, paso y triángulos (vértices y uv).
 
 ### Cámara
 `res/field/cameras/setups/<camera de la zona>.json` (la 0 en Ciudad Hiún):
@@ -386,7 +391,8 @@ que se llama como su primera textura (`hana01.1`, `sea_simi.1`, `kawa_fuchi.1`�
   [fotograma, textura]) y pone `animacion_patron` en el JSON del mapa (también con `--solo-lugar`).
 - En el juego lo hace `AnimacionesPatronBW2` (`scripts/maps3d/animaciones_patron_bw2.gd`), que crea
   `Mapa3DBW2`: busca los materiales de la DS con esa textura (trozos y props, también la naturaleza
-  pintada en el editor) y les cambia el parámetro `textura`.
+  pintada en el editor y la orilla de la capa de terreno editable, que lleva el material en la malla y
+  no como override) y les cambia el parámetro `textura`.
 - **Floccesy Town** (`floccesy_town`, área de la Ruta 19): flores y orillas animadas.
   `python3 tools/rpg/build_bw2_mapa3d.py --zona floccesy_town`.
 

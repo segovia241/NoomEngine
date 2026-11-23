@@ -11,6 +11,8 @@ const CARPETA_TEXTURAS := "graphics/bw2_campo/mapas/texturas"
 const CAMARA := {"distancia": 237, "pitch": 9688, "yaw": 0, "fov": 3640, "cerca": 1.0, "lejos": 1024.0, "objetivo": [0.0, 4.0, 0.0]}
 const FONDO := [0.5161, 0.7742, 0.9677]
 const MAXIMO := 128
+## El paquete de animaciones de patrón de las texturas (AnimacionesPatronBW2) que usan los mapas nuevos.
+const ANIMACIONES := "graphics/bw2_campo/mapas/animaciones_patron/0/animaciones.json"
 ## Texturas que necesita la capa para verse bien (las de la hierba, el camino, el agua y la pared).
 const NECESARIAS := ["grass01ax", "michi01b", "ike01", "yamagake01"]
 
@@ -72,6 +74,9 @@ static func crear(raiz_abs: String, zona: String, nombre: String, ancho: int, al
 		"camara": CAMARA, "fondo": FONDO, "llegada": [ancho / 2, alto / 2], "exterior": true,
 		"planos": [], "trozos": [], "props": [], "repeticion": {}, "warps": [], "clima": "CLEAR",
 	}
+	# Las animaciones de patrón de B2W2 (la orilla kawa_fuchi de los bordes del agua), si el proyecto las tiene.
+	if FileAccess.file_exists(raiz_abs.path_join(ANIMACIONES)):
+		info["animacion_patron"] = 0
 	DirAccess.make_dir_recursive_absolute(raiz_abs.path_join(Mapa3DDoc.DATOS))
 	DirAccess.make_dir_recursive_absolute(raiz_abs.path_join(Mapa3DDoc.ESCENAS))
 	var f := FileAccess.open(raiz_abs.path_join(Mapa3DDoc.DATOS).path_join(zona + ".json"), FileAccess.WRITE)

@@ -24,6 +24,7 @@ guardar. Quitar la casilla vuelve al editor 2D.
 | Deshacer / rehacer | Ctrl+Z · Ctrl+Y o Ctrl+Mayús+Z (todo se puede deshacer) |
 | Ver colisiones | Casilla **Colisiones**: en rojo las casillas que bloquean y los bordes de la capa de terreno que no se cruzan andando |
 | Montañas, desniveles, suelo | La fila **Terreno** (ver abajo) |
+| Bordes del agua, del camino, pie de las montañas | Solos al pintar (**Bordes automáticos**, abajo); la casilla **Bordes** de la fila Terreno los quita |
 | Poner o quitar colisiones | **Bloquear** / **Liberar** en la fila Terreno (detrás de «Colisión:»): sin tocar el suelo |
 | Borrar árboles y adornos que vienen en el mapa de B2W2 | **Recortar** (con «y su colisión» deja pisar donde estaban); **Restaurar** lo devuelve |
 | Personajes (NPC, los OW) y warps | **Personajes** (5): se ven siempre; clic elige, arrastrar cambia de casilla, panel a la derecha (ver abajo) |
@@ -38,7 +39,8 @@ y botones para girar, poner en el suelo, duplicar y borrar. Sin nada elegido se 
 **Nuevo…** (junto al desplegable de mapas) crea un mapa 3D sin trozos de B2W2: un rectángulo llano de
 casillas de la capa de terreno editable (de 1 a 128 por lado, del material elegido, a altura 0) con el
 juego de texturas elegido (los del proyecto que tienen las texturas de la capa). Escribe
-`data/mapas3d/<zona>.json` (cámara y fondo de B2W2, llegada en medio) y `scenes/maps3d/<zona>.tscn`
+`data/mapas3d/<zona>.json` (cámara y fondo de B2W2, llegada en medio y, si el proyecto las tiene, las
+animaciones de patrón, para la orilla animada) y `scenes/maps3d/<zona>.tscn`
 (Mapa3DBW2 con Trozos, Props, Personajes y la capa), lo abre y sale en DEBUG > Mapas 3D. Se sigue con la
 fila Terreno: el ratón apunta también al vacío hasta 32 casillas alrededor de la capa, así que **Subir**,
 **Pintar**… ahí amplían el mapa. Núcleo: `nucleo/nuevo_mapa_3d.gd` (`NuevoMapa3D`); diálogo:
@@ -156,12 +158,43 @@ Se pinta como los tiles del 2D, con la segunda fila de la barra:
 - Se ve como en el juego: las tapas con las texturas del juego de texturas del área (hierba
   `grass01ax`, camino `michi01b`, arena `out65_zimen1`, baldosa `C12_tile`, agua `ike01`, roca `gake01a`,
   escalones `kaidan01a`, hierba alta con las capas `kusa_ec2` y `kusa_ec1`) y, donde la vecina queda
-  más baja, una pared de acantilado `yamagake01` con el borde de hierba `gake1_1`; texel exacto y
-  sin luz, como los trozos (1 texel = 1 unidad, como en B2W2).
+  más baja, una pared de acantilado `yamagake01` con el borde de arriba `gake1_1` (hierba) o `gake1_3`
+  (camino); texel exacto y sin luz, como los trozos (1 texel = 1 unidad, como en B2W2). Y los
+  **bordes automáticos** (abajo).
 - Al juego le llega en la misma escena: alturas, colisión (no se cruza un desnivel de más de 8) y el
   tipo de casilla (agua para el surf, hierba alta para los encuentros). `docs/MAPA_3D_BW2.md`.
 - Bajar por debajo del suelo de un trozo no se ve (la malla del trozo queda encima): para un estanque
   o un foso, primero se sube alrededor (o se hace en una zona nueva).
+
+### Bordes automáticos
+Al pintar, la malla pone sola los bordes que en B2W2 vienen montados en los trozos (sin pinceles
+aparte): basta pintar el agua, el camino o subir una meseta. La casilla **Bordes** de la fila Terreno
+los quita (un paso de deshacer; en la escena, `bordes = false`).
+
+![Bordes automáticos: orilla del estanque, hierba sobre el camino y la arena, bordillo y pie de la meseta](screenshots/editor_mapas_3d_bordes.png)
+
+| Dónde | Qué sale | Cómo es en los trozos de B2W2 |
+|---|---|---|
+| Agua junto a tierra (de la capa o de los trozos, no más baja) | En el agua, a lo largo de la orilla: la sombra `kawa_fuchi.1` (6 de ancho, **animada**: es del paquete de animaciones de patrón del área) y encima la orilla de piedra `shore01` (4 de ancho) | `shore01`: tira de 4 en el borde del estanque de Ciudad Hiún, v de 0 (tierra) a 16 (agua); `kawa_fuchi`: tira de 6 sobre el agua de los ríos, v de 0 (orilla) a 8 |
+| Camino junto a hierba (o hierba alta) | `michi01a` (la hierba que asoma sobre el camino), 8 de ancho en el camino | Tira de 16 entre `grass01ax` y `michi01b`, v de 0 (hierba) a 16 (camino), 2 texels por unidad a lo largo |
+| Arena junto a hierba | Solo el flequillo de hierba y la raya de tierra de `michi01a` (5 de ancho) | (no hay textura de arena-hierba en el juego de texturas) |
+| Baldosa junto a otro suelo | El bordillo `C12_tile04`, 4 de ancho | Tira de 4 al borde de la plaza de Ciudad Hiún |
+| Pie de las paredes | La roca `gake01a` (mitad de abajo, que se deshace en el suelo) sale 4 hacia fuera y sube 4 por la pared, si quedan 8 de pared bajo la tira de arriba; no sobre el agua (allí va la orilla) ni en el vacío | Bajo `yamagake01`, `gake01a` baja inclinado de la pared al suelo, v de 0 a 16 |
+| Arriba de las paredes | La tira `gake1_1` (hierba) o `gake1_3` (camino), como antes | `gake1_1` / `gake1_3` arriba de `yamagake01` |
+
+- Las franjas van dentro de su casilla y solo junto a vecinas a la misma altura (la orilla: no más
+  bajas). Las **esquinas de fuera** (dos lados con borde) se unen a inglete por la diagonal; las **de
+  dentro** (la vecina en diagonal pone el borde y las dos de los lados son del mismo material) siguen
+  las franjas de las vecinas hasta la esquina. Sin huecos ni solapes (la prueba mide el área de la
+  orilla de un estanque en L y la planta del pie de una meseta en L).
+- El pie, igual: en una esquina de fuera se alarga hasta unirse a inglete con el del otro lado y en una
+  de dentro se acorta para no cruzarse con el de la vecina.
+- Las franjas van un poco por encima de la tapa (`ALZA`, 0,125; la orilla en dos capas) con un canto
+  hasta la tapa en el borde de fuera, así no se ve rendija ni pelea de profundidad.
+- Solo se ponen las texturas de borde que tenga el juego de texturas del mapa (`hay` en `geometria`).
+- Están en `FRANJAS` y `PIE*` de `TerrenoEditableBW2` (y la copia de `CapaTerreno3D`): un borde nuevo
+  es una fila más de `FRANJAS` (material, materiales vecinos, textura, ancho, escala a lo largo, v del
+  borde y del final, capa).
 
 ### Colisiones y lo que viene dentro de los trozos
 En B2W2 los árboles, setos, flores y muchos adornos no son props: van horneados en el modelo de cada
@@ -200,7 +233,7 @@ texturas = "res://graphics/bw2_campo/maps/textures/aspertia_city"
 | `forma` | bits 0-7 material (`TerrenoEditableBW2.MATERIALES`), bits 8-10 rampa hacia (0 ninguna, 1 norte −z, 2 este +x, 3 sur +z, 4 oeste −x), bit 11 escalera |
 | `tipo` | Tipo de casilla de B2W2 (32 bits con signo): clase en los 16 bits bajos y flags en los altos (colisión 0x1, agua 0x2, encuentro 0x4; `include/field/field_map.h`) |
 
-Y, solo si hay: `colisiones = PackedInt32Array(x, z, valor, …)` (1 bloquea, 0 libre; `Mapa3DBW2.bloquea`
+Y, solo si hay: `bordes = false` (sin bordes automáticos), `colisiones = PackedInt32Array(x, z, valor, …)` (1 bloquea, 0 libre; `Mapa3DBW2.bloquea`
 lo mira antes que el tipo) y `recortes = PackedInt32Array(x, z, …)` (casillas recortadas; `Mapa3DBW2` las
 quita de las mallas de los trozos al cargar, antes de poner los materiales de la DS).
 
@@ -236,7 +269,8 @@ Todo en `main/Tool/editor_mapas/tres_d/`:
   deshacer sale solo.
 - **Más carpetas de modelos**: `CatalogoModelos3D.CARPETAS`.
 - **Un material de terreno nuevo**: una fila más en `MATERIALES` de `TerrenoEditableBW2` (plantilla)
-  y la misma en `CapaTerreno3D` (la prueba compara los dos).
+  y la misma en `CapaTerreno3D` (la prueba compara los dos, también el texto: materiales, bordes y
+  malla); sus bordes, filas en `FRANJAS`.
 - **Una herramienta nueva de la vista**: un valor más en `VistaMapa3D.Herramienta` y su caso en
   `_clic`, que pide el cambio con una señal (la vista no cambia el mapa).
 - El juego (plantilla, `scripts/maps3d/`) no depende del editor: la escena que guarda es la misma
@@ -246,11 +280,14 @@ Todo en `main/Tool/editor_mapas/tres_d/`:
   pierde) salvo con `--sobrescribir`, y en el JSON conserva los `repeticion` del editor.
 
 Pruebas: `tests/test_editor_mapas_3d.gd`, de los personajes `tests/test_personajes_3d.gd` y, del terreno, `tests/test_terreno_editable_3d.gd` (pinceles,
-deshacer de un trazo byte a byte, guardar, y en un proyecto nuevo que el juego da lo mismo que el editor).
+deshacer de un trazo byte a byte, guardar, bordes automáticos y sus esquinas, y en un proyecto nuevo que el juego da
+lo mismo que el editor: vértices y uv, con los bordes, y la orilla animada).
 
 ## Lo que falta (siguientes pasos)
-- **Terreno**: transiciones entre materiales (bordes de camino, orilla del agua `shore01`), saltos de
-  salientes (`TILE_CLASS_LEDGE_*`) y verla en el editor de Godot (el script de la capa no es `@tool`).
+- **Terreno**: más bordes (arena con su propia textura, agua translúcida con fondo `mizu_sita2` como el
+  estanque de Ciudad Hiún, bordes junto a rampas y escaleras, esquinas redondeadas con `gake1_0`), saltos
+  de salientes (`TILE_CLASS_LEDGE_*`) y verla en el editor de Godot (el script de la capa no es `@tool`).
+  En el editor la orilla no se anima (sí en el juego).
 - **Eventos** sobre el mapa 3D: NPC, warps, carteles y disparadores, como en la pestaña Eventos 2D.
 - **Miniaturas** de los modelos en la paleta.
 - Más modelos de Naturaleza (setos, vallas, árboles de otras zonas con su juego de texturas).
