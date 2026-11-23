@@ -1,0 +1,31 @@
+extends Node
+## Sonda de test_cabecera_3d (dentro del proyecto): el mapa de ejemplo con la cabecera puesta en el
+## editor: Mapa3DBW2 usa su nombre, cartel, música, clima, entorno, encuentros, cámara y fondo.
+
+var failures := 0
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func _ready() -> void:
+	PlayerData.new_game()
+	var m := (load("res://scenes/maps3d/ejemplo_tiles.tscn") as PackedScene).instantiate() as Mapa3DBW2
+	add_child(m)
+	for i in 3:
+		await get_tree().physics_frame
+	check(m.nombre_del_lugar() == "Prado Nuevo", "el nombre del lugar (%s)" % m.nombre_del_lugar())
+	check(m.regla_cartel() == 1, "el cartel: siempre")
+	var mus := m.musica_del_mapa()
+	check(mus != null and mus.resource_path.ends_with("aspertia_city.tres"), "la música (%s)" % (mus.resource_path if mus != null else "-"))
+	check(m.clima_del_mapa() == RpgWeather.Kind.RAIN, "el clima: lluvia")
+	check(m.entorno == "cave", "el entorno de los combates: cueva")
+	check(m.tabla_encuentros != null and m.tabla_encuentros.resource_path.ends_with("route_1.tres"), "la tabla de encuentros")
+	check(absf(float(m.info["camara"]["distancia"]) - 200.0) < 0.01 and m.camara.position.distance_to(m.jugador.position + Vector3(0, 4, 0)) > 199.0
+			and m.camara.position.distance_to(m.jugador.position + Vector3(0, 4, 0)) < 201.0, "la cámara a 200")
+	check(m.camara.environment.background_color.is_equal_approx(Color(0.9, 0.5, 0.2)), "el color de fondo")
+	print("PROBE OK" if failures == 0 else "PROBE FALLA (%d)" % failures)
+	get_tree().quit(1 if failures > 0 else 0)

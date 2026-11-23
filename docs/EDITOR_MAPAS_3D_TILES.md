@@ -269,3 +269,14 @@ Lo que hacía falta para hacer un mapa completo sin tocar scripts ni archivos a 
   (`RpgMapTravel.pending` «script_warp»).
 - Prueba: `tests/test_warps_editor_3d.gd` (con la UI del editor y, en el juego, un warp de pisar a una casilla
   de otro mapa 3D y uno de borde a un mapa 2D).
+
+### Cabecera del mapa (botón **Mapa…** de la barra)
+Lo que en un mapa 2D son las propiedades del `RpgMap`, en el JSON del mapa: **nombre** del lugar, **cartel**
+(nunca, siempre, solo al continuar, nunca al continuar), **escudo** (name_icon de B2W2), **música**
+(`data/music`), **clima** (`RpgWeather`), **tipo** (exterior o interior), **zona** para las transiciones de
+los warps (ciudad o ruta, cueva, acceso o edificio…), **combates** (entorno: exterior, cueva, interior),
+**encuentros** (la tabla de `data/encounters` de la hierba alta y el agua), **cámara** (distancia,
+inclinación y campo de visión) y **fondo**. Solo se escribe lo que cambia y es un paso de deshacer.
+`Mapa3DBW2` lee del JSON la tabla de encuentros (`encuentros`) y el entorno (`entorno`) si la escena no los
+dice. Núcleo: `nucleo/cabecera_3d.gd` (`Cabecera3D`); diálogo: `ui/dialogo_cabecera_3d.gd`. Prueba:
+`tests/test_cabecera_3d.gd`.

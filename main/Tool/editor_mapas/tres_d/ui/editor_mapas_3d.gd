@@ -53,6 +53,9 @@ var herr_terreno: HerrTerreno3D
 var herr_eventos: HerrEventos3D
 ## Warps (herramienta Warps, 6) y su panel a la derecha.
 var herr_warps: HerrWarps3D
+## «Mapa…»: la cabecera del mapa (nombre, cartel, música, clima, tipo, encuentros, cámara).
+var boton_cabecera: Button
+var dialogo_cabecera: DialogoCabecera3D
 ## «Nuevo mapa…»: crea un mapa 3D sin trozos (solo la capa de terreno) y lo abre.
 var dialogo_nuevo: DialogoNuevoMapa3D
 var boton_nuevo: Button
@@ -98,6 +101,11 @@ func _ready() -> void:
 		_listar_zonas()
 		abrir(z)
 		avisar("Mapa nuevo %s: elige un tile en la paleta y pinta." % z))
+	boton_cabecera = _boton("Mapa…", "La cabecera del mapa: nombre y cartel del lugar, música, clima, tipo, encuentros, cámara y fondo", func() -> void:
+		if doc != null:
+			dialogo_cabecera.abrir())
+	dialogo_cabecera = DialogoCabecera3D.new(self)
+	add_child(dialogo_cabecera)
 	boton_guardar = _boton("Guardar", "Guardar el mapa 3D (Ctrl+S)", func() -> void: guardar())
 	boton_deshacer = _boton("Deshacer", "Deshacer (Ctrl+Z)", func() -> void: deshacer())
 	boton_rehacer = _boton("Rehacer", "Rehacer (Ctrl+Y, Ctrl+Mayús+Z)", func() -> void: rehacer())
@@ -677,6 +685,7 @@ func _actualizar() -> void:
 	vista.visible = hay
 	_sin_mapa.visible = not hay
 	boton_guardar.disabled = not hay
+	boton_cabecera.disabled = not hay
 	boton_nuevo.disabled = raiz_abs.is_empty()
 	boton_deshacer.disabled = historial == null or not historial.puede_deshacer()
 	boton_rehacer.disabled = historial == null or not historial.puede_rehacer()
