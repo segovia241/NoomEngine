@@ -87,7 +87,7 @@ La columna «pokebw2» dice de dónde sale cada sistema en B2W2.
 | Evolución (escena, cancelar, métodos) | 🟡 | `evolution_demo*.c` (ov284) | Faltan movimientos de evolución y métodos de contador (`EVOLUTION.md`) |
 | Mochila en combate | ✅ | `b_bag*.c` (ov286) | |
 | Cambiar de Pokémon, huir | ✅ | `b_plist*.c` (ov287) | |
-| **Captura** | ❌ | `btl_server_flow.c` (lanzar Ball), `btl_calc.c` (fórmula) | La Ball se gasta y el Pokémon siempre escapa |
+| Captura | ✅ | `btl_server_flow_sub.c` (`ThrowBall`, `CheckBallCapture`), `btl_client.c` (`ScBallThrow`) | Fórmula de B2W2 (`CaptureCalc`), animación de Essentials, mote, equipo o PC (`BATTLE_STAGE.md`, *Captura*) |
 | Final: mensajes, premio, música de victoria, fundido | ✅ | `btl_client.c` (`ExitTrainerBattle`...) | |
 | Perder (volver al Centro Pokémon) | ✅ | `event_battle_lose.c`, `battle_lose_message.c`, `respawn_zone.c` | `Blackout`: texto sobre negro, curar, al último Centro (o a casa) y la frase de la enfermera; también desde un mapa 3D (`PERDER_CENTRO.md`) |
 | Sprites de entrenador (rival y jugador) | ✅ | `btlv_effect.c`, `mcss.c`, `btl_client.c` | El rival aparece, se aparta y vuelve al vencerle; el jugador lanza; dos rivales; sombra |
@@ -104,7 +104,7 @@ La columna «pokebw2» dice de dónde sale cada sistema en B2W2.
 | **Lista del equipo en el mapa** (ordenar, usar objeto, ver datos) | 🟡 | `pokelist.c`, `plist_*.c` (ov165) | `PartyScreen` (`docs/EQUIPO.md`): ordenar, dar y quitar objetos; falta la ficha (DATOS) |
 | **Ficha de un Pokémon** (stats, movimientos, habilidad) | ❌ | `p_status.c`, `p_sta_*.c` (ov207) | |
 | Ficha de entrenador, medallas | ❌ | `trainer_card.c`, `badge_view.c` (ov186) | `PlayerData.badges` existe |
-| Escribir un nombre (jugador, mote) | ✅ | `name_input*.c` (ov280) | `NameInputScreen` con los gráficos, teclados, táctil y sonidos de B2W2 (`docs/NAME_INPUT.md`); `open_pokemon` para el mote, falta llamarla al capturar |
+| Escribir un nombre (jugador, mote) | ✅ | `name_input*.c` (ov280) | `NameInputScreen` con los gráficos, teclados, táctil y sonidos de B2W2 (`docs/NAME_INPUT.md`); `open_pokemon` para el mote al capturar |
 | Nueva partida: presentación, profesor, inicial | 🟡 | `new_game.c` (ov279), `intro*.c` (ov294) | `NewGameIntro` (secuencia de pasos, `NEW_GAME_INTRO.md`): el profesor se presenta y saca a su Pokémon, chico o chica con la pantalla de B2W2 (`GenderSelect`, cruceta o toque) y nombre. Falta elegir el inicial |
 | Mapa de la región / Vuelo | ❌ | `townmap*.c` (ov144), `event_fly.c` | |
 | Datos de la partida: dinero, tiempo, flags, vars, Dex | ✅ | `savedata` | `PlayerData` |
@@ -127,17 +127,11 @@ Por orden: cada fase deja el juego más jugable que la anterior. Cada punto dice
 en pokebw2 (y en pokeemerald si allí es más simple).
 
 ### Fase 1 · El bucle básico (imprescindible)
-1. **Captura.** El simulador ya gasta la Ball; falta:
-   - la fórmula (`btl_calc.c`, `BtlCalc_*Capture*`; o `pokeemerald src/battle_script_commands.c`
-     `Cmd_handleballthrow`);
-   - las sacudidas (`ballBurstCapture` / `PokeballThrowCapture` de Essentials, ya tenemos
-     `BallBurst`);
-   - «¡Ya está! ¡X atrapado!», el mote (necesita el punto 14, escribir un nombre) y meterlo al equipo o al PC
-     (`PlayerData.receive`, `poke_ball` del Pokémon);
-   - registrarlo en la Pokédex;
-   - `B_OUTCOME_CAUGHT` para los scripts.
-
-   Se engancha en `BattleBagBridge.catch_handler`.
+1. ✅ **Captura** (`btl_server_flow_sub.c`: `ThrowBall`, `CheckBallCapture`; `btl_client.c`:
+   `BattleClient_ScBallThrow`): hecha. La fórmula de B2W2 con su punto fijo, Balls, estados,
+   hierba oscura y captura crítica (`CaptureCalc`), las sacudidas con la animación de Essentials
+   (`PokeballThrowCapture`), «¡Ya está! ¡X atrapado!», la Pokédex, el mote (`NameInputScreen`), al
+   equipo o al PC con su Ball y `B_OUTCOME_CAUGHT` (`docs/BATTLE_STAGE.md`, *Captura*).
 2. **Olvidar un movimiento** al aprender uno con cuatro (`btl_client.c`, la secuencia de
    `waza_oboe`): «¿Olvidar uno?», elegir y «1, 2 y… ¡ya está!». Sirve también en el mapa (MT,
    tutor).
@@ -214,8 +208,8 @@ en pokebw2 (y en pokeemerald si allí es más simple).
     Con `checkpartymove` y objetos de mapa.
 
 ### Fase 3 · Principio y final
-14. 🟡 **Escribir un nombre** (ov280 `name_input.c`): `NameInputScreen` (la de B2W2, `docs/NAME_INPUT.md`) usada para el
-    jugador al empezar; `NameInputScreen.open_pokemon` hace el mote, falta llamarla al capturar (con el punto 1).
+14. ✅ **Escribir un nombre** (ov280 `name_input.c`): `NameInputScreen` (la de B2W2, `docs/NAME_INPUT.md`) usada para el
+    jugador al empezar y para el mote al capturar (`NameInputScreen.open_pokemon`).
 15. ✅ **Nueva partida** (ov279 `new_game.c`, ov294 `intro*.c`): hecha con `NewGameIntro`
     (`scenes/system/new_game_intro.tscn`):
     - presentación del profesor como en B2W2 (fundidos, música que sube, el profesor se aparta y

@@ -211,4 +211,3 @@ TUVWXYZ    ♂♀    tuvwxyz    ♂♀    …·~#%+-*/=&@
 - Los teclados japoneses (dakuten, componer kana): las tablas de palabras de B2W2 en inglés están
   vacías.
 - La pantalla de arriba de la DS (su fondo, `03.nscr`, no se usa).
-- Llamarla al capturar un Pokémon: aún no hay captura (`docs/PENDIENTES.md`).

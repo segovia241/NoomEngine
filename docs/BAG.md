@@ -50,14 +50,14 @@ dar, y al elegir Pokémon aparece APTO / NO APTO / APRENDIDO.
   - Solo se ven los bolsillos de combate (Medicinas, Poké Balls, Bayas y Obj. Batalla), y lo que
     no sirve en combate sale apagado.
   - Si se usa un objeto, se gasta el turno, como en los juegos.
+  - **Poké Ball:** contra salvajes intenta atraparlo (la mochila se cierra y el combate lo cuenta:
+    `docs/BATTLE_STAGE.md`, *Captura*); contra un entrenador se bloquea y no se gasta.
   - **Fuera de combate no se pueden usar:** Ataque X, Crítico X, Protección X, Poké Ball, Poké
     Muñeco y Poké Flauta.
   - **En combate no se pueden usar:** Repelente, Cuerda Huida, Bici, MT, vitaminas, mentas, etc.
 - **Elegir un objeto** (`Mode.GIVE` o `Mode.CHOOSE`): emite `item_chosen`.
 
 ### Qué no hace todavía
-- **Poké Ball:** contra un entrenador se bloquea, como en los juegos. La captura en combates
-  salvajes es `BattleBagBridge.catch_handler`, aún sin escribir.
 - **Poké Muñeco:** solo funciona en combates salvajes.
 - **Caramelos Exp.:** usan una curva de experiencia aproximada (nivel³).
 - **Hooks del juego:** Caña, Mapa, Buscaobjetos y similares avisan con `field_action(item,

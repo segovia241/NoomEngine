@@ -11,11 +11,17 @@ _templates/project_base/audio/sfx/battle/ con nombres en minúscula:
   stat_up, stat_down                subir y bajar características (Anim/increase, decrease)
   heal                              recuperar PS
   exp_gain, level_up                experiencia y subir de nivel
+  ball_hit, ball_drop, ball_shake   captura (PokeballThrowCapture): la Ball choca, bota y se sacude
+  catch_click, jump_to_ball         la Ball se cierra con el Pokémon dentro / el Pokémon entra en ella
+  critical_throw                    lanzamiento de la captura crítica
+
+Y de Audio/ME, a audio/me/: capture (Battle capture success, la fanfarria al atraparlo).
 
 Y los gritos (Audio/SE/Cries/<ESPECIE>[_faint].ogg) a audio/cries/<id>[_faint].ogg (id como los
 sprites: "pikachu"). Por defecto solo los de las especies de muestra; con --all, todos (~19 MB).
 
-Uso: python3 tools/battle/build_battle_audio.py [--all] [ruta de Essentials]
+Uso: python3 tools/battle/build_battle_audio.py [--all] [--sin-gritos] [ruta de Essentials]
+(--sin-gritos: solo los sonidos, sin tocar audio/cries).
 """
 import os
 import re
@@ -26,6 +32,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 BASE = os.path.join(ROOT, "_templates", "project_base")
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 ALL = "--all" in sys.argv
+NO_CRIES = "--sin-gritos" in sys.argv
 SRC = args[0] if args else os.path.join(os.path.dirname(ROOT), "LA BASE DE SKY")
 SE = os.path.join(SRC, "Audio", "SE")
 
@@ -43,6 +50,15 @@ GENERIC = {
     "heal": "Use item in party.ogg",
     "exp_gain": "Pkmn exp gain.ogg",
     "level_up": "Pkmn level up.ogg",
+    "ball_hit": "Battle ball hit.ogg",
+    "ball_drop": "Battle ball drop.ogg",
+    "ball_shake": "Battle ball shake.ogg",
+    "catch_click": "Battle catch click.ogg",
+    "jump_to_ball": "Battle jump to ball.ogg",
+    "critical_throw": "Battle critical catch throw.ogg",
+}
+ME = {
+    "capture": "Battle capture success.ogg",
 }
 SAMPLE_SPECIES = ["PIKACHU", "CHARIZARD", "GARCHOMP", "GENGAR", "LUCARIO", "GYARADOS",
                   # Familia de Eevee, para probar las evoluciones con piedras.
@@ -60,6 +76,13 @@ def main():
     os.makedirs(out, exist_ok=True)
     for dst, src in GENERIC.items():
         shutil.copyfile(os.path.join(SE, src), os.path.join(out, dst + ".ogg"))
+    me_out = os.path.join(BASE, "audio", "me")
+    os.makedirs(me_out, exist_ok=True)
+    for dst, src in ME.items():
+        shutil.copyfile(os.path.join(SRC, "Audio", "ME", src), os.path.join(me_out, dst + ".ogg"))
+    if NO_CRIES:
+        print(f"{len(GENERIC)} sonidos de combate, {len(ME)} fanfarrias")
+        return
     cries_out = os.path.join(BASE, "audio", "cries")
     shutil.rmtree(cries_out, ignore_errors=True)
     os.makedirs(cries_out)

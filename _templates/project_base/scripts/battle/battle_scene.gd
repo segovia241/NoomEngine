@@ -58,13 +58,17 @@ signal mechanic_triggered(kind: String, side: String, slot: int, info: Dictionar
 signal ability_shown(side: String, slot: int, pokemon: String, ability: String)
 ## El jugador ha ganado el combate (antes de los mensajes del final).
 signal battle_won
+## Se ha atrapado un Pokémon salvaje (ya está en el equipo o en el PC; `where`: "party", "pc" o "").
+signal pokemon_caught(pokemon: PartyPokemon, where: String)
+## Respuesta a una pregunta de sí o no (_ask_yes_no).
+signal _choice_made(yes: bool)
 const STATUS_NAMES := {"brn": "QUE", "par": "PAR", "slp": "DOR", "frz": "CON", "psn": "ENV", "tox": "ENV"}
 const STATUS_TEXT := {"brn": "se ha quemado", "par": "está paralizado", "slp": "se ha dormido",
 	"frz": "se ha congelado", "psn": "ha sido envenenado", "tox": "ha sido gravemente envenenado"}
 const STAT_NAMES := {"atk": "Ataque", "def": "Defensa", "spa": "At. Esp.", "spd": "Def. Esp.",
 	"spe": "Velocidad", "accuracy": "Precisión", "evasion": "Evasión"}
 
-enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END, BAG, TARGET, PARTY_SCREEN }
+enum Mode { LOADING, MESSAGES, MAIN, MOVES, PARTY, END, BAG, TARGET, PARTY_SCREEN, CHOICE }
 const WIN_WILD_MUSIC := "res://data/music/battle_win_wild.tres"
 const WIN_TRAINER_MUSIC := "res://data/music/battle_win_trainer.tres"
 ## Multiplicador del dinero perdido por número de medallas (pokebw2 LOST_MONEY_MULTIPLIERS).
@@ -213,6 +217,42 @@ const NO_RUNNING_TEXT := "¡No! ¡No puedes huir de un combate contra un Entrena
 ## entra deslizándose `foe_trainer_win_slide` píxeles en 16 fotogramas mientras aparece.
 @export var foe_trainer_win_slide := Vector2(60, 0)
 @export var sound_throw: AudioStream
+
+@export_group("Captura")
+## La captura de B2W2 (pokebw2: ThrowBall y CheckBallCapture en btl_server_flow_sub.c, la fórmula en
+## CaptureCalc; BattleClient_ScBallThrow en btl_client.c, los mensajes) con la animación de
+## Essentials (PokeballThrowCapture). Al atraparlo: «¡Ya está!», fanfarria y música de victoria, la
+## Pokédex, el mote (NameInputScreen) y al equipo o al PC; los scripts reciben B_OUTCOME_CAUGHT.
+## Al usar la Ball (STD 0x21 de B2W2: «{jugador} used the {objeto}»).
+@export var ball_used_text := "¡%s ha usado %s!"
+## Según las sacudidas al escaparse (STD 0x3d-0x40 de B2W2: 0, 1, 2 y 3).
+@export var capture_fail_texts: PackedStringArray = ["¡Oh, no! ¡El Pokémon se ha escapado!",
+	"¡Vaya! ¡Parecía que lo habías atrapado!", "¡Arg! ¡Casi lo consigues!", "¡Qué pena! ¡Te ha faltado poco!"]
+## STD 0x41 y 0x42 (este, solo si la especie no estaba capturada).
+@export var caught_text := "¡Ya está! ¡%s atrapado!"
+@export var dex_added_text := "Los datos de %s se han añadido a la Pokédex."
+## Pregunta del mote y aviso de la caja (pokedex_nickname.c: PokedexDetail_Text_GiveNicknameCaught y
+## TransferredSomeonesPc).
+@export var ask_nickname := true
+@export var nickname_question_text := "¿Quieres ponerle un mote a %s?"
+@export var sent_to_pc_text := "¡%s se ha enviado a la %s del PC!"
+@export var no_room_text := "¡No queda sitio para más Pokémon!"
+@export var choice_yes_text := "Sí"
+@export var choice_no_text := "No"
+## Para la fórmula: hierba oscura (BTL_SETUP_FLAG_DARK_GRASS), pesca (Buceo Ball) y escenario oscuro
+## a cualquier hora (cueva: Ocaso Ball). La noche sale de la hora real y la estación.
+@export var dark_grass := false
+@export var fishing := false
+@export var dark_place := false
+## Sonidos de la animación (Essentials: Battle ball hit, ball drop, ball shake, catch click, jump to
+## ball, critical catch throw) y la fanfarria al atraparlo (Battle capture success).
+@export var sound_ball_hit: AudioStream
+@export var sound_ball_drop: AudioStream
+@export var sound_ball_shake: AudioStream
+@export var sound_catch_click: AudioStream
+@export var sound_jump_to_ball: AudioStream
+@export var sound_critical_throw: AudioStream
+@export var sound_capture: AudioStream
 
 @export_group("Final del combate")
 ## Como B2W2 (BattleClient_ExitTrainerBattle / ExitWildBattleWin / ExitWildBattleLose de
@@ -761,6 +801,7 @@ func _init_battle(seed: String, r: PSBattleRunner) -> void:
 	bridge = BattleBagBridge.new(r, party if not team.is_empty() else ([] as Array[PartyPokemon]), indices)
 	# Contra salvajes la mochila deja lanzar Poké Balls (y la Cuerda Huida); contra entrenadores no.
 	bridge.wild = encounter == Encounter.WILD
+	bridge.capture_context = {"dark_grass": dark_grass, "fishing": fishing, "dark_place": dark_place}
 	if not team.is_empty():
 		bridge.apply_party_state()
 	var parts := seed.split(",")
@@ -1847,6 +1888,14 @@ func _physics_process(_delta: float) -> void:
 			# Los mensajes del final avanzan solos o con A (_wait_message); no se espera ninguna tecla.
 			if keys & RpgInput.A:
 				_a_pressed = true
+		Mode.CHOICE:
+			if keys & (RpgInput.UP | RpgInput.DOWN | RpgInput.LEFT | RpgInput.RIGHT):
+				cursor = 1 - cursor
+				_show_menu(_choice_entries())
+			elif keys & RpgInput.A:
+				_choice_made.emit(cursor == 0)
+			elif keys & RpgInput.B:
+				_choice_made.emit(false)
 
 
 ## Ejecuta la cola de pasos y, al vaciarse, abre el menú que pida el combate.
@@ -2228,10 +2277,17 @@ func _open_bag() -> void:
 	_menu_panel.visible = false
 	var bag := BagScreen.open_overlay(self, BagScreen.Mode.BATTLE, PlayerData.current, bridge)
 	var used := [false]
-	bag.battle_item_used.connect(func(_item: GameItem, result: Dictionary) -> void:
+	bag.battle_item_used.connect(func(item: GameItem, result: Dictionary) -> void:
 		used[0] = true
 		if result.get("flee", false):
 			_flee()
+			return
+		if result.has("capture"):
+			# Si se escapa, el turno sigue (la Ball gastó la acción); si no, se acaba el combate.
+			if not await _capture(item, result["capture"]):
+				_menu_panel.visible = false
+				mode = Mode.MESSAGES
+				_slot_chosen("pass")
 			return
 		_menu_panel.visible = false
 		mode = Mode.MESSAGES
@@ -2444,6 +2500,109 @@ func _flee() -> void:
 	mode = Mode.END
 	await _show("¡Escapaste sin problemas!")
 	_leave()
+
+
+# ---------------------------------------------------------------------------
+# Captura
+# ---------------------------------------------------------------------------
+
+## Lanza la Ball (el resultado ya lo calculó BattleBagBridge.throw_ball): mensaje, animación y, si
+## se escapa, el mensaje según las sacudidas (BattleClient_ScBallThrow). Si lo atrapa, termina el
+## combate (_caught). Devuelve si lo ha atrapado.
+func _capture(item: GameItem, cap: Dictionary) -> bool:
+	_menu_panel.visible = false
+	mode = Mode.MESSAGES
+	_refresh_action_button()
+	_queue_busy = true
+	var pd := PlayerData.current
+	var player: String = pd.player_name if pd != null else "Jugador"
+	var target: PSPokemon = cap["target"]
+	var ident := String(target.toString())
+	var shakes := int(cap["shakes"])
+	var caught := bool(cap["caught"])
+	await _show(ball_used_text % [player, item.name])
+	await view.capture(_slot_of(ident), item.id, shakes, caught, bool(cap.get("critical", false)), _play, {
+		"throw": sound_throw, "critical_throw": sound_critical_throw, "hit": sound_ball_hit,
+		"jump": sound_jump_to_ball, "drop": sound_ball_drop, "shake": sound_ball_shake,
+		"click": sound_catch_click, "open": sound_recall})
+	if not caught:
+		if not capture_fail_texts.is_empty():
+			await _show(capture_fail_texts[clampi(shakes, 0, capture_fail_texts.size() - 1)])
+		_queue_busy = false
+		return false
+	await _caught(item, target, bool(cap.get("is_new", false)))
+	return true
+
+
+## Atrapado (BALL_THROW_SEQ_MSG y siguientes, y después lo de pokedex_nickname.c): «¡Ya está!» con
+## la fanfarria, la música de victoria, «Los datos de X…» si es nuevo, el mote y al equipo o al PC.
+func _caught(item: GameItem, target: PSPokemon, is_new: bool) -> void:
+	_finishing = true
+	mode = Mode.END
+	NovaScript.battle_outcome = NovaScript.OUTCOME_CAUGHT
+	var pos := String(target.toString()).substr(0, 3)
+	if _panels.has(pos):
+		_panels[pos].visible = false
+	var mon_name := String(target.name)
+	var pk := bridge.caught_pokemon(target, item.id)
+	# BtlvEffect_PlayBgmNoPinch(0x518): la fanfarria con la música parada; luego SEQ_BGM_WIN1.
+	if sound_capture != null:
+		if _me_player == null:
+			_me_player = _make_player(&"Music")
+		_pause_battle_music(true)
+		_me_player.stream = sound_capture
+		_me_player.play()
+	await _show_end(caught_text % mon_name)
+	if _me_player != null and sound_capture != null:
+		await _wait_player(_me_player, 8.0)
+	_play_bgm(_win_music(true))
+	if is_new:
+		await _show_end(dex_added_text % mon_name)
+	if ask_nickname and await _ask_yes_no(nickname_question_text % mon_name):
+		var screen := NameInputScreen.open_pokemon(self, pk)
+		var nick: String = await screen.finished
+		var sp := pk.get_species()
+		pk.nickname = "" if nick == (sp.name if sp != null else pk.species) else nick
+	# Al equipo o, si está lleno, al primer hueco del PC desde la caja actual (PlayerData.receive,
+	# que también la marca como capturada en la Pokédex).
+	var pd := PlayerData.current
+	var where := ""
+	if pd != null:
+		var box := pd.storage.first_free(pd.storage.current_box).x
+		where = pd.receive(pk)
+		if where == "pc":
+			var box_name := pd.storage.box_name(box)
+			if box_name.is_empty():
+				box_name = NameInputScreen.default_box_name(box)
+			await _show_end(sent_to_pc_text % [pk.display_name(), box_name])
+	if where.is_empty():
+		await _show_end(no_room_text)
+	pokemon_caught.emit(pk, where)
+	view.clear_capture_ball()
+	_leave()
+
+
+## Pregunta de sí o no en el menú del combate (cruceta para elegir, A acepta, B es «no»).
+func _ask_yes_no(text: String) -> bool:
+	_say(text)
+	var prev := mode
+	mode = Mode.CHOICE
+	cursor = 0
+	_show_menu(_choice_entries())
+	var yes: bool = await _choice_made
+	_menu_panel.visible = false
+	mode = prev
+	return yes
+
+
+func _choice_entries() -> Array:
+	return [{"text": choice_yes_text}, {"text": choice_no_text}]
+
+
+## Contesta la pregunta de sí o no que esté abierta (para pruebas y scripts).
+func answer_choice(yes: bool) -> void:
+	if mode == Mode.CHOICE:
+		_choice_made.emit(yes)
 
 
 ## El final de B2W2 según el resultado, sin esperar ninguna tecla (cada mensaje avanza solo o con A):

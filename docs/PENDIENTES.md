@@ -52,8 +52,6 @@ Cosas que faltan o que quedaron a medias. Al resolver una, se borra de aquí.
   `EditorImportPlugin` que los compile al importar lo evitaría.
 
 ## Pantallas nuevas
-- **Mote al capturar:** `NameInputScreen.open_pokemon` ya hace el mote (con el icono del Pokémon;
-  `docs/NAME_INPUT.md`); falta llamarla al capturar, cuando haya captura.
 - **Objetos ocultos:** son un ObjectEvent sin gráfico con `finditem`; no hay el aviso del «Buscaobjetos».
 - **Tienda:** sin objetos de decoración y sin precios distintos por tienda.
 - **Nueva partida:** sin elegir el inicial; el profesor y el jugador usan los sprites de mapa
@@ -70,10 +68,11 @@ Cosas que faltan o que quedaron a medias. Al resolver una, se borra de aquí.
   a `audio/bgm/trainer/`.
 
 ## Poké Balls
-- **Captura:** contra salvajes la Poké Ball se gasta pero el Pokémon siempre escapa: falta la
-  fórmula de captura y añadirlo al equipo o a la caja (`BattleBagBridge.catch_handler`).
-- **Captura y retirada:** las animaciones de Essentials (`ballBurstCapture`, `ballBurstRecall`,
-  `PokeballThrowCapture`) no están portadas. Al retirarse, el Pokémon se desvanece.
+- **Retirada:** la animación de Essentials (`ballBurstRecall`) no está portada: al retirarse, el
+  Pokémon se desvanece.
+- **Captura:** en dobles salvajes la Ball va al primer rival en pie (como `ThrowBall`), sin elegir;
+  la Buceo Ball no mira el terreno de agua (solo `fishing`); no hay pases de poder ni la pantalla de
+  registro de la Pokédex de B2W2 (solo su mensaje); la fanfarria y los sonidos son los de Essentials.
 - **Dos Pokémon iguales sin mote:** el registro del combate los identifica por nombre, así que los
   dos usan la Ball (y la experiencia) del primero.
 

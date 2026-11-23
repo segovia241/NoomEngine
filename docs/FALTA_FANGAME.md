@@ -11,7 +11,6 @@ juego completo; **P3** extras de B2W2.
 ### Bucle básico (P1)
 | Falta | De dónde en pokebw2 |
 |---|---|
-| **Captura**: fórmula, sacudidas, «¡Ya está!», mote, al equipo o al PC, Pokédex | `btl_server_flow.c`, `btl_calc.c` |
 | **Olvidar un movimiento** al aprender con cuatro (combate, MT, tutor) | `btl_client.c` (`waza_oboe`) |
 | **Elegir el inicial** en la partida nueva | `new_game.c` (ov279) |
 | **Entrenadores que te ven**: línea de visión, «!» y acercarse | `field_trainer_sight`, `ev_trainer` |

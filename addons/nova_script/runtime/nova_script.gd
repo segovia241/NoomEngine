@@ -213,6 +213,9 @@ static func register_special(name: String, handler: Callable) -> void:
 	specials[name] = handler
 
 
+## `opener`: mejor una función estática (ShopScreen.open_for_script) que una lambda de un script de
+## escena: Godot 4.7 libera dos veces, al cerrar, las lambdas de otro script guardadas en estos
+## static var (GDScriptLanguage::finish; «double free or corruption», código 134).
 static func register_screen(name: String, opener: Callable) -> void:
 	_ensure()
 	screens[name] = opener

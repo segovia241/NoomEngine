@@ -108,6 +108,11 @@ static func open_overlay(host: Node, player_data: PlayerData = null, scene_path:
 	return pc
 
 
+## Para NovaScript.register_screen("pc", StorageScreen.open_for_script) (el PC del Centro Pokémon).
+static func open_for_script(map: Node, _args: Array) -> Object:
+	return open_overlay(map)
+
+
 func _ready() -> void:
 	RpgInput.ensure_actions()
 	NovaLanguage.ensure()

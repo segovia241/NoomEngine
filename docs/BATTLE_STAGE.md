@@ -217,6 +217,56 @@ la Malla Ball, remolino en la Ocaso Ball...), sus tonos y el color del Pokémon.
 **Desde código:** `BallBurst.play(world, posición, &"ultraball")` hace el destello y
 `BallBurst.battler_color(&"ultraball")` da el color.
 
+## Captura
+Contra un Pokémon salvaje, una Poké Ball de la mochila del combate intenta atraparlo como en B2W2.
+
+**La fórmula** es la de pokebw2 (`src/ov167/btl_server_flow_sub.c`: `ThrowBall`, `CheckBallCapture`,
+`GetBallCaptureMod`, `GetDarkGrassCaptureMod`, `CheckCriticalCapture`), en `CaptureCalc`
+(`addons/nova_rpg/game/capture_calc.gd`), con la aritmética de punto fijo de la DS:
+- valor = (3·PS máx − 2·PS) × ratio de captura × Ball / (3·PS máx); ×2,5 dormido o congelado, ×1,5
+  paralizado, quemado o envenenado; ×0,3-1 en hierba oscura según las especies capturadas;
+- si llega a 255 se atrapa; si no, tres comprobaciones con 65536 / ⁴√(255 / valor) sobre 65536:
+  cada una que pasa es una sacudida y a la primera que falla se escapa (0, 1 o 2 sacudidas);
+- **captura crítica** (5.ª generación): con más de 30 especies capturadas puede salir; entonces
+  hay una sola comprobación y una sacudida;
+- **Balls:** Master siempre; Super ×1,5; Ultra ×2; Malla ×3 contra Agua o Bicho; Buceo ×3,5 pescando;
+  Nido (41 − nivel) / 10 por debajo del nivel 30; Acopio ×3 si ya está en la Pokédex; Turno
+  1 + 0,3 por turno (hasta ×4); Ocaso ×3,5 de noche (hora real y estación) o en cuevas; Veloz ×5 en
+  el primer turno. Las demás (Bonguri, Ensueño, Ente...) ×1, como en B2W2. La Sana Ball lo cura y la
+  Amigo Ball le pone 200 de amistad.
+- El ratio de captura de cada especie es el de B2W2 (`data/pokemon/catch_rates.json`, generado por
+  `tools/rpg/build_catch_rates.py` desde `../pokebw2/res/pokemon/*/data.json`; las especies
+  posteriores, de Essentials).
+- El azar es el PRNG del simulador (como `BattleRandom`): con la misma semilla, el mismo resultado.
+- `dark_grass`, `fishing` y `dark_place` (grupo «Captura» del combate) dicen lo que el combate no sabe.
+
+**La animación** es la de Essentials (`PokeballThrowCapture`, `ballBurstCapture`,
+`ballCaptureSuccess`; `BattleStageView.capture` y `BallBurst.play_capture` / `play_capture_stars`):
+la Ball vuela y choca, se abre, el Pokémon se mete encogiendo entre su destello, se cierra, cae
+botando y se sacude; si se atrapa, «clic», se oscurece, salen tres estrellas y se queda en el suelo;
+si no, se abre y el Pokémon vuelve a salir del color de la Ball. Sonidos `sound_ball_*`,
+`sound_catch_click`, `sound_jump_to_ball`, `sound_critical_throw` (de Essentials,
+`tools/battle/build_battle_audio.py`).
+
+**Mensajes** (`BattleClient_ScBallThrow` de `btl_client.c`; se cambian en el inspector):
+«¡X ha usado Poké Ball!»; al escaparse, uno según las sacudidas (`capture_fail_texts`) y el turno
+sigue (el rival actúa); al atraparlo, «¡Ya está! ¡X atrapado!» con la fanfarria (`sound_capture`) y
+la música de victoria, «Los datos de X se han añadido a la Pokédex.» si es una especie nueva, «¿Quieres
+ponerle un mote a X?» (sí: `NameInputScreen.open_pokemon`; `ask_nickname` lo quita) y, si el equipo
+está lleno, «¡X se ha enviado a la Caja N del PC!». Va al equipo o al PC con `PlayerData.receive`
+(que lo marca como capturado en la Pokédex), con la Ball en `PartyPokemon.poke_ball`, y el combate
+termina con `B_OUTCOME_CAUGHT` (7) para los scripts y la señal `pokemon_caught(pokemon, where)`.
+
+Contra un entrenador la Ball se bloquea y **no se gasta** (en pokebw2 solo se resta si `ThrowBall`
+devuelve TRUE).
+
+**Desde código:** `BattleBagBridge.throw_ball(item)` hace el intento; `catch_handler` lo cambia por
+uno propio; `capture_context` añade datos a la fórmula y `wild_party` da los PartyPokemon de los
+salvajes (si no, el atrapado se crea con lo que tiene en el combate: `caught_pokemon`).
+
+Prueba: `tests/test_capture.tscn` (fórmula, Master Ball desde la mochila, equipo lleno → PC, se escapa
+con la semilla del combate, la Ball contra un entrenador).
+
 ## Final del combate
 Como B2W2 (`BattleClient_ExitWildBattleWin`, `ExitWildBattleLose` y `ExitTrainerBattle` de
 `src/ov167/btl_client.c`): al acabar **no se espera a ninguna tecla**. Salen los mensajes del

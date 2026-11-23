@@ -33,6 +33,13 @@
 [ext_resource type="AudioStream" path="res://audio/sfx/battle/stat_down.ogg" id="s_stat_down"]
 [ext_resource type="AudioStream" path="res://audio/sfx/battle/stat_up.ogg" id="s_stat_up"]
 [ext_resource type="AudioStream" path="res://audio/sfx/battle/throw.ogg" id="s_throw"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/ball_hit.ogg" id="s_ball_hit"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/ball_drop.ogg" id="s_ball_drop"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/ball_shake.ogg" id="s_ball_shake"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/catch_click.ogg" id="s_catch_click"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/jump_to_ball.ogg" id="s_jump_to_ball"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/critical_throw.ogg" id="s_critical_throw"]
+[ext_resource type="AudioStream" path="res://audio/me/capture.ogg" id="s_capture"]
 
 [sub_resource type="Shader" id="flash_shader"]
 code = "shader_type canvas_item;
@@ -111,6 +118,13 @@ sound_stat_down = ExtResource("s_stat_down")
 sound_heal = ExtResource("s_heal")
 encounter = 1
 sound_throw = ExtResource("s_throw")
+sound_ball_hit = ExtResource("s_ball_hit")
+sound_ball_drop = ExtResource("s_ball_drop")
+sound_ball_shake = ExtResource("s_ball_shake")
+sound_catch_click = ExtResource("s_catch_click")
+sound_jump_to_ball = ExtResource("s_jump_to_ball")
+sound_critical_throw = ExtResource("s_critical_throw")
+sound_capture = ExtResource("s_capture")
 command_button_scene = ExtResource("9_cmd")
 command_icons = {
 "HUIR": ExtResource("13_run"),

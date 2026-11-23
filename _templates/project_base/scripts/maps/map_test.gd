@@ -56,8 +56,11 @@ func _on_map_ready() -> void:
 		if player.graphics != null and player.graphics.texture == (load(BOY_GRAPHICS) as RpgObjectGraphics).texture:
 			player.set_graphics_id(player.graphics_normal)
 	# Pantallas que abren los scripts (pokemart y el PC del Centro: special(ShowPokemonStorageSystemPC)).
-	NovaScript.register_screen("shop", func(m: RpgMap, args: Array) -> Object: return ShopScreen.open_overlay(m, args[0]))
-	NovaScript.register_screen("pc", func(m: RpgMap, _args: Array) -> Object: return StorageScreen.open_overlay(m))
+	# Funciones estáticas, no lambdas: una lambda de este script guardada en un static var de NovaScript
+	# hace que Godot 4.7 libere dos veces su memoria al cerrar el juego (GDScriptLanguage::finish ->
+	# «double free or corruption», código 134).
+	NovaScript.register_screen("shop", ShopScreen.open_for_script)
+	NovaScript.register_screen("pc", StorageScreen.open_for_script)
 	# Los NPC Pokémon (metadato overworld_species) con su gráfico de mapa.
 	for o in objects:
 		if o.has_meta("overworld_species"):
