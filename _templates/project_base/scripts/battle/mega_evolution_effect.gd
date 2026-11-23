@@ -4,12 +4,14 @@ extends Node2D
 ## Transición de la megaevolución en el combate, en tres pasos que la escena de combate va llamando
 ## entre sus mensajes (BattleScene, «-mega»):
 ##   1. darken()     todo se oscurece (fondo, bases y los demás Pokémon) hacia `dim_color`; el que
-##                   megaevoluciona y los cuadros de PS siguen igual. Aparece el símbolo Mega.
+##                   megaevoluciona y los cuadros de PS siguen igual.
 ##   2. transform(f) estelas de colores orbitan al Pokémon (la mitad de atrás por detrás de él),
-##                   cometas cruzan la pantalla hacia él, suben haces de luz, giran partículas y
-##                   destellos; el Pokémon se tiñe con un contorno de luz, se vuelve blanco y una esfera
+##                   cometas cruzan la pantalla hacia él y rayos largos y ordenados (repartidos por
+##                   igual alrededor, en oleadas que giran en espiral) caen hacia él; el Pokémon se tiñe
+##                   con un contorno de luz, se vuelve blanco y una esfera
 ##                   de luz (por delante) crece hasta cubrirlo. Entonces se llama `f` (el cambio de
-##                   sprite a la forma mega), fogonazo, onda y estallido, y la nueva forma pierde el blanco.
+##                   sprite a la forma mega), fogonazo, onda y rayos largos hacia fuera, y la nueva forma
+##                   pierde el blanco.
 ##   3. restore()    vuelve la luz y el efecto se borra.
 ## Todo se ajusta en el inspector (escena scenes/battle/mega_evolution_effect.tscn).
 ##
@@ -27,20 +29,18 @@ signal finished
 @export var dim_time := 0.35
 @export var undim_time := 0.5
 
-@export_group("Símbolo Mega")
-@export var symbol_texture: Texture2D
-@export var symbol_scale := 3.0
-## Dónde va respecto a la parte de arriba del Pokémon (en tamaños del Pokémon).
-@export var symbol_offset := Vector2(0.55, -0.15)
-
 @export_group("Envolver")
 ## Segundos desde que empiezan las partículas hasta que el Pokémon queda envuelto del todo.
 @export var charge_time := 2.4
 ## Colores de las partículas, estelas y cometas.
 @export var colors: Gradient
-@export var swirl_amount := 320
-@export var sparkle_amount := 70
-@export var shaft_amount := 40
+## Rayos que caen hacia el Pokémon: cuántos hay a la vez (repartidos por igual), cuánto tarda cada
+## uno en llegar, su largo (en tamaños del Pokémon) y su grosor, y cuánto gira el conjunto por segundo.
+@export var ray_count := 28
+@export var ray_time := 0.55
+@export var ray_length := 1.6
+@export var ray_width := 3.0
+@export var ray_spin := 0.6
 @export var comet_count := 6
 @export var trail_count := 4
 @export var trail_width := 5.0
@@ -53,13 +53,25 @@ signal finished
 @export var orb_color := Color(1, 1, 1, 1)
 
 @export_group("Estallido")
-@export var burst_amount := 220
-@export var burst_speed := Vector2(220, 520)
+## Rayos del estallido (hacia fuera).
+@export var burst_rays := 40
 @export var flash_time := 0.4
 @export var shockwave_time := 0.6
 ## Segundos que la nueva forma tarda en perder el blanco.
 @export var reveal_time := 0.65
 @export var burst_time := 0.7
+
+@export_group("Cámara")
+## La cámara se centra en el Pokémon al oscurecerse con el zoom que hace falta para que quepa con
+## margen (`frame_margin` × su tamaño, para el efecto de alrededor), entre el encuadre normal y
+## `camera_max_zoom` × el normal; mientras lo envuelve la luz se acerca un poco más (`camera_push`),
+## tiembla en el estallido y vuelve al final.
+@export var camera_move := true
+@export var frame_margin := Vector2(2.6, 1.9)
+@export var camera_max_zoom := 1.25
+@export var camera_push := 1.06
+@export var camera_time := 0.6
+@export var camera_shake := 4.0
 
 @export_group("Capas")
 @export var front_z := 61
@@ -77,8 +89,8 @@ var _t := 0.0
 var _progress := 0.0
 var _trail_alpha := 0.0
 var _comet_t := -1.0
-var _symbol_alpha := 0.0
-var _symbol_pop := 0.0
+var _rays := 0.0
+var _burst := -1.0
 var _flash := 0.0
 var _shock := -1.0
 var _tint := 0.0
@@ -88,15 +100,10 @@ var _front: Node2D
 var _ghost: Sprite2D
 var _orb: Sprite2D
 var _orb_halo: Sprite2D
-var _symbol: Sprite2D
-var _emitters: Array[CPUParticles2D] = []
 var _comets: Array = []
 var _dimmed: Array = []
 var _sfx: AudioStreamPlayer
 var _dot: Texture2D
-var _star: Texture2D
-var _streak: Texture2D
-var _shaft: Texture2D
 
 
 func setup(stage_view: BattleStageView, battler_slot: int) -> void:
@@ -106,9 +113,6 @@ func setup(stage_view: BattleStageView, battler_slot: int) -> void:
 	if colors == null:
 		colors = default_colors()
 	_dot = _make_dot(16)
-	_star = _make_star(32)
-	_streak = _make_streak(6, 28)
-	_shaft = _make_streak(10, 96)
 	var bz := BattleStageView.BATTLER_Z
 	var b := view.get_battler(slot)
 	if b != null:
@@ -125,12 +129,6 @@ func setup(stage_view: BattleStageView, battler_slot: int) -> void:
 	_ghost.material = sm
 	_ghost.visible = false
 	_front.add_child(_ghost)
-	_symbol = Sprite2D.new()
-	_symbol.name = "Simbolo"
-	_symbol.texture = symbol_texture
-	_symbol.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_symbol.visible = false
-	_front.add_child(_symbol)
 	_sfx = AudioStreamPlayer.new()
 	_sfx.bus = &"SFX"
 	add_child(_sfx)
@@ -183,15 +181,11 @@ func darken() -> void:
 		var b := view.get_battler(int(s))
 		if b != null:
 			_dimmed.append(b)
+	_frame_camera(1.0, camera_time)
 	var tw := create_tween().set_parallel()
 	tw.tween_method(func(a: float) -> void: view.set_stage_fade(a, dim_color), 0.0, dim_amount, maxf(0.01, dim_time))
 	for b in _dimmed:
 		tw.tween_property(b, "modulate", others_modulate, maxf(0.01, dim_time))
-	# El símbolo Mega aparece con un salto.
-	if symbol_texture != null:
-		_symbol.visible = true
-		tw.tween_property(self, "_symbol_alpha", 1.0, maxf(0.01, dim_time))
-		tw.tween_property(self, "_symbol_pop", 1.0, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await tw.finished
 
 
@@ -201,54 +195,13 @@ func transform(swap: Callable) -> void:
 	var size := maxf(box.size.x, box.size.y)
 	var c := box.get_center()
 	_play(sound_charge)
-	# Partículas en estela que giran cayendo hacia el centro (por delante).
-	var swirl := _emitter(_front, _streak, swirl_amount, 1.0)
-	swirl.position = c
-	swirl.emission_shape = CPUParticles2D.EMISSION_SHAPE_RING
-	swirl.emission_ring_radius = size * 1.4
-	swirl.emission_ring_inner_radius = size * 0.9
-	swirl.orbit_velocity_min = 0.45
-	swirl.orbit_velocity_max = 0.9
-	swirl.radial_accel_min = -size * 3.2
-	swirl.radial_accel_max = -size * 2.0
-	swirl.particle_flag_align_y = true
-	swirl.scale_amount_min = 0.7
-	swirl.scale_amount_max = 1.6
-	# Destellos en estrella que parpadean alrededor.
-	var sparkle := _emitter(_front, _star, sparkle_amount, 0.8)
-	sparkle.position = c
-	sparkle.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
-	sparkle.emission_sphere_radius = size * 1.3
-	sparkle.scale_amount_min = 0.4
-	sparkle.scale_amount_max = 1.3
-	var tw_curve := Curve.new()
-	tw_curve.add_point(Vector2(0, 0))
-	tw_curve.add_point(Vector2(0.5, 1))
-	tw_curve.add_point(Vector2(1, 0))
-	sparkle.scale_amount_curve = tw_curve
-	sparkle.angle_min = 0.0
-	sparkle.angle_max = 45.0
-	# Haces de luz que suben desde el suelo (por detrás del Pokémon, por encima de su base).
-	var shafts := _emitter(_back, _shaft, shaft_amount, 0.9)
-	shafts.position = Vector2(c.x, box.end.y)
-	shafts.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	shafts.emission_rect_extents = Vector2(size * 0.75, 4)
-	shafts.direction = Vector2.UP
-	shafts.spread = 4.0
-	shafts.initial_velocity_min = 90.0
-	shafts.initial_velocity_max = 200.0
-	shafts.scale_amount_min = 0.6
-	shafts.scale_amount_max = 1.4
-	for e in [swirl, sparkle, shafts]:
-		e.emitting = true
 	# Cometas que entran desde fuera y acaban orbitando.
 	_comets = []
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 7 + slot
-	for i in maxi(0, comet_count):
-		var ang := TAU * float(i) / maxi(1, comet_count) + rng.randf_range(-0.4, 0.4)
-		_comets.append({"start": c + Vector2.from_angle(ang) * size * rng.randf_range(4.0, 6.0),
-			"angle": ang, "delay": rng.randf_range(0.0, 0.45), "col": rng.randf(), "turn": rng.randf_range(1.6, 2.6) * (1 if i % 2 == 0 else -1)})
+	var nc := maxi(0, comet_count)
+	for i in nc:
+		var ang := TAU * float(i) / maxi(1, nc) + 0.3
+		_comets.append({"start": c + Vector2.from_angle(ang) * size * 5.0, "angle": ang,
+			"delay": 0.08 * i, "col": float(i) / maxi(1, nc), "turn": 2.0})
 	_comet_t = 0.0
 	# La esfera de luz, por delante: un núcleo que tapa y un halo que suma luz.
 	_orb = Sprite2D.new()
@@ -265,11 +218,13 @@ func transform(swap: Callable) -> void:
 	_front.add_child(_orb_halo)
 	_ghost.visible = true
 	var ct := maxf(0.1, charge_time)
+	_frame_camera(camera_push, ct)
 	var cover := size * orb_cover / 128.0
 	var tw := create_tween().set_parallel()
 	tw.tween_property(self, "_progress", 1.0, ct).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	tw.tween_property(self, "_comet_t", ct, ct)
 	tw.tween_property(self, "_trail_alpha", 1.0, ct * 0.25)
+	tw.tween_property(self, "_rays", 1.0, ct * 0.3)
 	# Imagen 2: tinte lila y contorno de luz; imagen 1: blanco del todo.
 	tw.tween_property(self, "_tint", 0.55, ct * 0.4).set_delay(ct * 0.1)
 	tw.tween_property(self, "_outline", 1.0, ct * 0.3).set_delay(ct * 0.1)
@@ -281,38 +236,15 @@ func transform(swap: Callable) -> void:
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await tw.finished
 	# Envuelto: cambia el sprite debajo de la luz.
-	for e in _emitters:
-		e.emitting = false
 	if swap.is_valid():
 		swap.call()
 	view.set_silhouette(slot, 1.0, Color.WHITE)
 	box = battler_box(view, slot)
 	_play(sound_burst)
-	var burst := _emitter(_front, _star, burst_amount, burst_time + 0.3)
-	burst.position = box.get_center()
-	burst.one_shot = true
-	burst.explosiveness = 1.0
-	burst.initial_velocity_min = burst_speed.x
-	burst.initial_velocity_max = burst_speed.y
-	burst.damping_min = 160.0
-	burst.damping_max = 320.0
-	burst.scale_amount_min = 0.5
-	burst.scale_amount_max = 1.6
-	burst.angle_min = 0.0
-	burst.angle_max = 90.0
-	var burst2 := _emitter(_front, _streak, burst_amount / 2, burst_time)
-	burst2.position = box.get_center()
-	burst2.one_shot = true
-	burst2.explosiveness = 1.0
-	burst2.initial_velocity_min = burst_speed.x * 1.2
-	burst2.initial_velocity_max = burst_speed.y * 1.4
-	burst2.damping_min = 200.0
-	burst2.damping_max = 400.0
-	burst2.particle_flag_align_y = true
-	burst2.scale_amount_min = 1.0
-	burst2.scale_amount_max = 2.2
-	burst.emitting = true
-	burst2.emitting = true
+	if camera_move and view.camera != null and camera_shake > 0.0:
+		view.camera.shake(true, camera_shake, 2, 0, 6)
+	_burst = 0.0
+	_rays = 0.0
 	_flash = 1.0
 	_shock = 0.0
 	var tw2 := create_tween().set_parallel()
@@ -323,7 +255,7 @@ func transform(swap: Callable) -> void:
 	tw2.tween_property(self, "_flash", 0.0, maxf(0.05, flash_time))
 	tw2.tween_property(self, "_shock", 1.0, maxf(0.05, shockwave_time)).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	tw2.tween_property(self, "_trail_alpha", 0.0, burst_time * 0.6)
-	tw2.tween_property(self, "_symbol_alpha", 0.0, burst_time * 0.6)
+	tw2.tween_property(self, "_burst", 1.0, burst_time).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw2.tween_property(self, "_tint", 0.0, reveal_time)
 	tw2.tween_property(self, "_outline", 0.0, reveal_time * 1.3)
 	tw2.tween_method(func(a: float) -> void: view.set_silhouette(slot, a, Color.WHITE), 1.0, 0.0, maxf(0.05, reveal_time))
@@ -332,21 +264,35 @@ func transform(swap: Callable) -> void:
 	_ghost.visible = false
 	_comet_t = -1.0
 	_shock = -1.0
+	_burst = -1.0
 
 
 # --- 3. Volver ---------------------------------------------------------------------------------
 
 func restore() -> void:
+	if camera_move and view.camera != null:
+		view.camera.reset(undim_time)
 	var tw := create_tween().set_parallel()
 	tw.tween_method(func(a: float) -> void: view.set_stage_fade(a, dim_color), dim_amount, 0.0, maxf(0.01, undim_time))
 	for b in _dimmed:
 		if is_instance_valid(b):
 			tw.tween_property(b, "modulate", Color.WHITE, maxf(0.01, undim_time))
-	tw.tween_property(self, "_symbol_alpha", 0.0, maxf(0.01, undim_time))
 	await tw.finished
 	view.set_stage_fade(0.0)
 	finished.emit()
 	queue_free()
+
+
+## Encuadre del Pokémon según su tamaño (ver el grupo «Cámara»).
+func _frame_camera(push: float, duration: float) -> void:
+	if not camera_move or view.camera == null:
+		return
+	var base_z := float(view.camera.base_frame()[1])
+	var z := base_z
+	var need := Vector2(box.size.x * frame_margin.x, box.size.y * frame_margin.y)
+	if need.x > 0.0 and need.y > 0.0:
+		z = clampf(minf(view.view_size.x / need.x, view.view_size.y / need.y), base_z, base_z * camera_max_zoom)
+	view.camera.frame_free(box.get_center(), z * push, duration)
 
 
 ## Todo de una vez (sin mensajes entre medias).
@@ -361,13 +307,6 @@ func _process(delta: float) -> void:
 		return
 	_t += delta
 	_sync_ghost()
-	if _symbol != null and _symbol.visible:
-		var top := Vector2(box.get_center().x, box.position.y)
-		var sz := maxf(box.size.x, box.size.y)
-		_symbol.position = top + symbol_offset * sz + Vector2(0, sin(_t * 3.0) * 3.0)
-		var s := symbol_scale * _symbol_pop * (1.0 + 0.06 * sin(_t * 8.0))
-		_symbol.scale = Vector2(s, s)
-		_symbol.modulate.a = _symbol_alpha
 	if _back != null:
 		_back.queue_redraw()
 		_front.queue_redraw()
@@ -455,21 +394,35 @@ func _draw_layer(layer: Node2D, front: bool) -> void:
 				layer.draw_line(p0, p1, col, 2.0 + 9.0 * f, true)
 				if f > 0.7:
 					layer.draw_line(p0, p1, Color(1, 1, 1, col.a), 2.0 + 3.0 * f, true)
-	# Anillo arcoíris y rayos del símbolo.
-	if _symbol != null and _symbol.visible and _symbol_alpha > 0.0:
-		var sp := _symbol.position
-		var r := 14.0 * _symbol.scale.x * 1.05
-		for j in 48:
-			var a0 := TAU * j / 48.0 + _t * 1.5
-			var a1 := TAU * (j + 1) / 48.0 + _t * 1.5
-			var col := colors.sample(float(j) / 48.0)
-			col.a = _symbol_alpha
-			layer.draw_line(sp + Vector2.from_angle(a0) * r, sp + Vector2.from_angle(a1) * r, col, 4.0, true)
-		layer.draw_circle(sp, r * 0.95, Color(1, 1, 1, 0.18 * _symbol_alpha))
-		for j in 8:
-			var a := TAU * j / 8.0 + _t * 0.6
-			var l := r * (1.5 + 0.35 * sin(_t * 6.0 + j))
-			layer.draw_line(sp + Vector2.from_angle(a) * r * 1.1, sp + Vector2.from_angle(a) * l, Color(1, 1, 1, 0.7 * _symbol_alpha), 2.0, true)
+	# Rayos largos y ordenados que caen hacia el Pokémon, en oleadas que giran en espiral.
+	if _rays > 0.0:
+		var n := maxi(4, ray_count)
+		for wave in 2:
+			for i in n:
+				var k := float(i) / n
+				var ph := fposmod(_t / maxf(0.05, ray_time) + k * 0.5 + wave * 0.5, 1.0)
+				var ang := TAU * (k + wave * 0.5 / n) + _t * ray_spin
+				var dir := Vector2.from_angle(ang)
+				dir.y *= 0.75
+				var far := size * 3.2
+				var near := size * 0.25
+				var head := lerpf(far, near, ph * ph)
+				var tail := minf(far * 1.1, head + size * ray_length * (1.0 - 0.4 * ph))
+				var col := colors.sample(k)
+				col.a = _rays * sin(ph * PI)
+				_ray(layer, c + dir * tail, c + dir * head, col, ray_width)
+	# Rayos del estallido, hacia fuera.
+	if _burst >= 0.0 and _burst < 1.0:
+		var n2 := maxi(4, burst_rays)
+		for i in n2:
+			var k := float(i) / n2
+			var dir := Vector2.from_angle(TAU * k)
+			dir.y *= 0.75
+			var head := size * (0.3 + 4.0 * _burst)
+			var tail := maxf(size * 0.2, head - size * 2.0 * (1.0 - _burst * 0.5))
+			var col := colors.sample(k)
+			col.a = 1.0 - _burst
+			_ray(layer, c + dir * tail, c + dir * head, col, ray_width * 1.5)
 	# Onda expansiva y fogonazo del estallido.
 	if _shock >= 0.0 and _shock < 1.0:
 		var rr := size * (0.4 + 3.2 * _shock)
@@ -493,25 +446,21 @@ func _comet_point(cm: Dictionary, u: float, c: Vector2, size: float) -> Vector2:
 	return c + Vector2(cos(a) * d, sin(a) * d * 0.55)
 
 
-func _emitter(parent: Node2D, tex: Texture2D, amount: int, lifetime: float) -> CPUParticles2D:
-	var e := CPUParticles2D.new()
-	e.texture = tex
-	e.amount = maxi(8, amount)
-	e.lifetime = lifetime
-	e.gravity = Vector2.ZERO
-	e.spread = 180.0
-	e.initial_velocity_min = 0.0
-	e.initial_velocity_max = 10.0
-	e.color_initial_ramp = colors
-	var fade := Gradient.new()
-	fade.offsets = PackedFloat32Array([0.0, 0.15, 0.75, 1.0])
-	fade.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)])
-	e.color_ramp = fade
-	e.material = _additive()
-	e.emitting = false
-	parent.add_child(e)
-	_emitters.append(e)
-	return e
+## Un rayo: de la cola (fina, transparente) a la cabeza (gruesa, con núcleo blanco).
+func _ray(layer: Node2D, tail: Vector2, head: Vector2, col: Color, width: float) -> void:
+	var steps := 8
+	for j in steps:
+		var f0 := float(j) / steps
+		var f1 := float(j + 1) / steps
+		var cc := col
+		cc.a = col.a * f1
+		layer.draw_line(tail.lerp(head, f0), tail.lerp(head, f1), cc, width * (0.3 + 0.9 * f1), true)
+	layer.draw_line(tail.lerp(head, 0.7), head, Color(1, 1, 1, col.a * 0.9), width * 0.45, true)
+
+
+## ¿Se están dibujando rayos? (para pruebas)
+func rays_active() -> bool:
+	return _rays > 0.0 or (_burst >= 0.0 and _burst < 1.0)
 
 
 func _play(stream: AudioStream) -> void:
@@ -577,29 +526,3 @@ func _radial(g: Gradient, px: int) -> Texture2D:
 	t.width = px
 	t.height = px
 	return t
-
-
-## Estrella de cuatro puntas (destellos).
-func _make_star(px: int) -> Texture2D:
-	var img := Image.create(px, px, false, Image.FORMAT_RGBA8)
-	var h := (px - 1) * 0.5
-	for y in px:
-		for x in px:
-			var dx := absf(x - h) / h
-			var dy := absf(y - h) / h
-			var v := maxf(exp(-dy * 18.0) * (1.0 - dx), exp(-dx * 18.0) * (1.0 - dy))
-			v = maxf(v, exp(-(dx * dx + dy * dy) * 12.0))
-			img.set_pixel(x, y, Color(1, 1, 1, clampf(v, 0.0, 1.0)))
-	return ImageTexture.create_from_image(img)
-
-
-## Trazo vertical suave (estelas de partículas y haces de luz).
-func _make_streak(w: int, h: int) -> Texture2D:
-	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
-	for y in h:
-		for x in w:
-			var dx := absf(x - (w - 1) * 0.5) / ((w - 1) * 0.5)
-			var fy := float(y) / (h - 1)
-			var v := (1.0 - dx * dx) * sin(fy * PI)
-			img.set_pixel(x, y, Color(1, 1, 1, clampf(v, 0.0, 1.0)))
-	return ImageTexture.create_from_image(img)

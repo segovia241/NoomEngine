@@ -6,6 +6,8 @@ func check(c: bool, label: String) -> void:
 	print(("  OK   " if c else "  FAIL ") + label)
 	if not c: fails.append(label)
 
+const CALLS := ["¡Presta atención a la llamada de mi corazón, Piedra Activadora!", "Trasciende la evolución... ¡Mega Evolución!"]
+
 func frames(n: int) -> void:
 	for i in n:
 		await get_tree().physics_frame
@@ -51,6 +53,7 @@ func _open(species: String, item: StringName, moves: Array) -> Node:
 	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
 	battle.battle_format = "gen7randombattle"
 	battle.battle_seed = "3,4,5,6"
+	check(battle.has_method("_choose"), "la escena de combate carga con su script (sin errores de sintaxis)")
 	battle.message_frames = 20
 	add_child(battle)
 	return battle
@@ -83,6 +86,21 @@ func _mega(species: String, item: StringName, moves: Array, sprite_id: String) -
 	var layers_seen := false
 	var orb_front := false
 	var symbol_seen := false
+	var cut_seen := false
+	var foe_after_fx: Variant = null
+	var fx_frames := 0
+	var call_frames := {}
+	var base_zoom: float = battle.view.world.scale.x
+	var max_zoom := 0.0
+	var zoom_after_fx := -1.0
+	var sprite_on_screen := false
+	var box_in_fx := 0
+	var cut_gone := false
+	var cut_overlaps_fx := false
+	var cut_slid := false
+	var cut_tex := false
+	var cut_under_box := false
+	var dim_during_call := 0.0
 	var dim_at_msg := -1.0
 	var foe_mod_at_msg := Color.WHITE
 	var white_before_swap := 0.0
@@ -95,17 +113,27 @@ func _mega(species: String, item: StringName, moves: Array, sprite_id: String) -
 		await frames(1)
 		t += 1
 		var txt := label.text
+		# La frase del entrenador no pasa sola: se pulsa A a los 70 fotogramas de cada página.
+		if txt in CALLS:
+			call_frames[txt] = int(call_frames.get(txt, 0)) + 1
+			if call_frames[txt] == 70:
+				battle._a_pressed = true
 		if msgs.is_empty() or msgs[-1] != txt:
 			msgs.append(txt)
 		var fx: Node = null
 		for c in battle.view.world.get_children():
 			if c is MegaEvolutionEffect:
 				fx = c
+		if fx == null and seen_fx and foe_after_fx == null:
+			var fz: Node2D = battle.view.get_battler(1)
+			foe_after_fx = fz.modulate if fz != null else Color.WHITE
+			zoom_after_fx = battle.view.world.scale.x
 		if fx != null:
 			seen_fx = true
-			for c in fx.find_children("*", "CPUParticles2D", true, false):
-				if c.emitting:
-					particles = true
+			if fx.rays_active():
+				particles = true
+			if cut_seen and not cut_gone:
+				cut_gone = true
 			var front: Node = fx.get_node_or_null("Delante")
 			var back: Node = fx.get_node_or_null("Detras")
 			var bz: int = battle.view.get_battler(0).z_index if battle.view.get_battler(0) != null else 20
@@ -115,14 +143,36 @@ func _mega(species: String, item: StringName, moves: Array, sprite_id: String) -
 			var orb_nodes: Array = front.get_children().filter(func(n): return n is Sprite2D and n.name != "Contorno" and n.name != "Simbolo" and n.scale.x > 0.0) if front != null else []
 			if not orb_nodes.is_empty():
 				orb_front = true
-			var sym: Node = front.get_node_or_null("Simbolo") if front != null else null
-			if sym != null and sym.visible and sym.modulate.a > 0.5:
+			if front != null and front.get_node_or_null("Simbolo") != null:
 				symbol_seen = true
-		if txt.contains("reacciona a la Megapiedra") and fx != null:
+		var cut: Node = null
+		for c in battle.get_node("%MessageBox").get_parent().get_children():
+			if c is MegaCutin:
+				cut = c
+		if cut != null:
+			cut_seen = true
+			if fx != null and cut.visible:
+				cut_overlaps_fx = true
+			if txt.contains("Presta atención"):
+				var banda: Control = cut.get_node("Banda")
+				cut_slid = cut_slid or absf(banda.position.x) < 1.0
+				cut_tex = cut_tex or (cut.get_node("Banda/Retrato").texture != null and cut.get_node("Banda/Retrato").texture.resource_path.ends_with("mega_entrenador_provisional.png"))
+				dim_during_call = maxf(dim_during_call, battle.view.stage_fade().a)
+				cut_under_box = cut.get_index() < battle.get_node("%MessageBox").get_index()
+		if fx != null and not String(battle._species.get(0, "")).contains("Mega"):
 			dim_at_msg = maxf(dim_at_msg, battle.view.stage_fade().a)
-			var foe: Node2D = battle.view.get_battler(1)
-			if foe != null:
-				foe_mod_at_msg = foe.modulate
+			if battle.view.stage_fade().a > 0.6:
+				fx_frames += 1
+				max_zoom = maxf(max_zoom, battle.view.world.scale.x)
+				if battle.view.world.scale.x >= max_zoom - 0.001 and fx.box.size.x > 0.0:
+					var xf: Transform2D = battle.view.world.get_global_transform()
+					var r: Rect2 = xf * (fx.box as Rect2)
+					sprite_on_screen = r.position.x >= -2 and r.position.y >= -2 and r.end.x <= 642 and r.end.y <= 362
+				if battle.get_node("%MessageBox").visible:
+					box_in_fx += 1
+			var foe0: Node2D = battle.view.get_battler(1)
+			if foe0 != null:
+				foe_mod_at_msg = foe0.modulate
 		var spr: Sprite2D = battle.view.get_battler(0).get_node_or_null("Sprite") if battle.view.get_battler(0) != null else null
 		var white := 0.0
 		if spr != null and spr.material is ShaderMaterial:
@@ -143,23 +193,34 @@ func _mega(species: String, item: StringName, moves: Array, sprite_id: String) -
 			break
 	print("    mensajes: ", msgs.slice(0, 8))
 	check(seen_fx, "%s: MegaEvolutionEffect en el escenario" % species)
-	check(dim_at_msg > 0.6, "%s: oscurecido mientras sale «reacciona a la Megapiedra» (%.2f)" % [species, dim_at_msg])
+	check(cut_seen and cut_slid, "%s: entra la presentación del entrenador desde la izquierda" % species)
+	check(CALLS.all(func(c): return int(call_frames.get(c, 0)) >= 70), "%s: las dos páginas de la frase esperan a que se pulse A (%s fotogramas; solas pasarían a los 20)" % [species, call_frames.values()])
+	check(cut_tex, "%s: con el retrato provisional de 64×64" % species)
+	check(cut_under_box, "%s: la presentación va debajo de la caja de mensajes" % species)
+	check(msgs.has("¡Presta atención a la llamada de mi corazón, Piedra Activadora!") and msgs.has("Trasciende la evolución... ¡Mega Evolución!"), "%s: la frase del entrenador" % species)
+	check(not msgs.any(func(m): return m.contains("reacciona a la Megapiedra")), "%s: sin «reacciona a la Megapiedra» (lo sustituye la frase)" % species)
+	check(dim_during_call < 0.01, "%s: la animación empieza al acabar la frase (oscuro %.2f durante ella)" % [species, dim_during_call])
+	check(not cut_overlaps_fx, "%s: la presentación se va antes de la transición" % species)
+	check(dim_at_msg > 0.6, "%s: oscurecido durante la transición (%.2f)" % [species, dim_at_msg])
+	check(max_zoom >= base_zoom and max_zoom <= base_zoom * 1.35, "%s: la cámara se acerca poco, según su tamaño (%.2f → %.2f)" % [species, base_zoom, max_zoom])
+	check(sprite_on_screen, "%s: el Pokémon entero en pantalla con la cámara cerca" % species)
+	check(fx_frames > 30 and box_in_fx <= 5, "%s: la caja de mensajes se oculta durante la animación (%d de %d fotogramas)" % [species, box_in_fx, fx_frames])
 	check(foe_mod_at_msg.r < 0.6 and foe_mod_at_msg.b < 0.7, "%s: el rival también se oscurece (%s)" % [species, foe_mod_at_msg])
-	check(particles, "%s: partículas alrededor" % species)
+	check(particles, "%s: rayos largos hacia el Pokémon" % species)
 	check(layers_seen and layers_ok, "%s: capa de delante por encima del Pokémon y la de detrás entre él y su base" % species)
 	check(orb_front, "%s: la esfera de luz va en la capa de delante" % species)
-	check(symbol_seen, "%s: símbolo Mega" % species)
+	check(not symbol_seen, "%s: sin el símbolo Mega en la animación" % species)
 	check(white_before_swap > 0.95, "%s: envuelto del todo (blanco %.2f) antes de cambiar" % [species, white_before_swap])
 	check(white_after_swap > 0.95, "%s: la forma mega aparece bajo la luz (blanco %.2f)" % [species, white_after_swap])
-	var i_react := msgs.find(msgs.filter(func(m): return m.contains("reacciona")).front() if msgs.any(func(m): return m.contains("reacciona")) else "?")
+	var i_react := msgs.find("Trasciende la evolución... ¡Mega Evolución!")
 	var i_done := msgs.find(msgs.filter(func(m): return m.contains("ha megaevolucionado")).front() if msgs.any(func(m): return m.contains("ha megaevolucionado")) else "?")
-	check(i_react >= 0 and i_done > i_react, "%s: «reacciona» y luego «ha megaevolucionado»" % species)
+	check(i_react >= 0 and i_done > i_react, "%s: la frase y luego «ha megaevolucionado»" % species)
 	await frames(90)
 	var fx_left: bool = battle.view.world.get_children().any(func(c): return c is MegaEvolutionEffect)
 	check(not fx_left, "%s: el efecto se borra al final" % species)
 	check(battle.view.stage_fade().a < 0.01, "%s: vuelve la luz (%.2f)" % [species, battle.view.stage_fade().a])
-	var foe2: Node2D = battle.view.get_battler(1)
-	check(foe2 == null or foe2.modulate.is_equal_approx(Color.WHITE), "%s: el rival vuelve a su color" % species)
+	check(absf(zoom_after_fx - base_zoom) < 0.02, "%s: la cámara vuelve al encuadre normal al acabar (%.2f)" % [species, zoom_after_fx])
+	check(foe_after_fx is Color and (foe_after_fx as Color).is_equal_approx(Color.WHITE), "%s: el rival vuelve a su color al acabar (%s)" % [species, foe_after_fx])
 	var spr2: Sprite2D = battle.view.get_battler(0).get_node("Sprite")
 	check(spr2.texture != null and spr2.texture.resource_path.contains("/%s/back" % sprite_id), "%s: sprite de la mega (%s)" % [species, spr2.texture.resource_path if spr2.texture else "-"])
 	check(spr2.material == null, "%s: sin el blanco al final" % species)
@@ -185,6 +246,8 @@ func _no_animations() -> void:
 	while not String(battle._species.get(0, "")).contains("Mega") and t < 60 * 60:
 		await frames(1)
 		t += 1
+		if battle.get_node("%MessageLabel").text in CALLS:
+			battle._a_pressed = true
 		seen_fx = seen_fx or battle.view.world.get_children().any(func(c): return c is MegaEvolutionEffect)
 	check(String(battle._species.get(0, "")).contains("Mega") and not seen_fx, "sin animaciones: cambia de forma sin la transición")
 	GameSettings.set_value("battle_animations", true)

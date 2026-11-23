@@ -124,6 +124,18 @@ func focus(slot: int, zoom_mult: float = -1.0, duration: float = -1.0) -> void:
 	_go([[view.slot_focus_point(slot), b[1] * zoom_mult, duration]])
 
 
+## Encuadre libre en vertical (p. ej. la megaevolución): centra `c` con `z`; en horizontal se queda
+## dentro del fondo, en vertical puede bajar hasta las copias del fondo de debajo
+## (BattleStageView._bg_below), así se ven enteros los Pokémon del jugador.
+func frame_free(c: Vector2, z: float, duration: float = -1.0) -> void:
+	if duration < 0.0:
+		duration = settings.move_duration
+	var t := view.clamp_center(c, z)
+	var half := view.view_size.y * 0.5 / z
+	t.y = clampf(c.y, half, view.get_backdrop_size().y * 2.0 - half)
+	_go([[t, z, duration, "libre"]])
+
+
 ## Aleja la cámara para ver todo el campo.
 func wide(duration: float = -1.0) -> void:
 	if duration < 0.0:
@@ -290,7 +302,7 @@ func _go(shots: Array) -> void:
 		if shot[0] is String:
 			_tween.tween_interval(shot[1])
 			continue
-		var target: Vector2 = view.clamp_center(shot[0], shot[1])
+		var target: Vector2 = shot[0] if shot.size() > 3 and shot[3] is String and shot[3] == "libre" else view.clamp_center(shot[0], shot[1])
 		var z: float = float(shot[1])
 		if shot.size() > 3 and shot[3] is Dictionary:
 			# Transición de B2W2: lineal, con el paso a la mitad tras `brake` fotogramas (60 fps).

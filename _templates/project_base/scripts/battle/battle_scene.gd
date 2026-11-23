@@ -131,6 +131,11 @@ const LOST_MONEY_MULTIPLIERS := [2, 4, 6, 9, 12, 16, 20, 25, 30]
 ## Transición de la megaevolución (scenes/battle/mega_evolution_effect.tscn); vacía = la animación
 ## de Essentials «mega_evolution».
 @export var mega_effect_scene: PackedScene
+## Presentación del entrenador antes de megaevolucionar (scenes/battle/mega_cutin.tscn) y lo que dice
+## (una página por texto). Vacía = sin presentación («¡X reacciona a la Megapiedra!»).
+@export var mega_cutin_scene: PackedScene
+@export var mega_call_texts: PackedStringArray = ["¡Presta atención a la llamada de mi corazón, Piedra Activadora!",
+	"Trasciende la evolución... ¡Mega Evolución!"]
 @export var icon_primal_groudon: Texture2D
 @export var icon_primal_kyogre: Texture2D
 
@@ -345,10 +350,21 @@ const NO_RUNNING_TEXT := "¡No! ¡No puedes huir de un combate contra un Entrena
 ## Ocultar también la franja oscura de abajo y su línea mientras salen mensajes.
 @export var hide_bottom_bar_in_messages := false
 @export var bottom_layout_time := 0.12
+## Ocultar la caja de mensajes mientras se ven las animaciones (ataques, megaevolución...).
+@export var hide_message_in_animations := true
+@export var hide_message_after_frames := 3
 
 @export_group("Menús")
 ## Botón del menú de acciones y movimientos (cuadrícula de 2×2): escena con setup(info).
 @export var command_button_scene: PackedScene
+## Menús solo de texto (acciones, movimientos, objetivos, sí / no) sobre el fondo de %CommandPanel,
+## con la fuente de la caja de mensajes; sin las placas de la pantalla táctil de B2W2.
+@export var text_menus := true
+@export var text_menu_color := Color(0.82, 0.82, 0.86)
+@export var text_menu_selected_color := Color(1, 1, 1)
+@export var text_menu_disabled_color := Color(0.5, 0.5, 0.55)
+## Marca delante de la opción elegida (la fuente de B2W2 no tiene «▶»).
+@export var text_menu_mark := "> "
 ## Casilla de un movimiento (scenes/battle/battle_move_button.tscn: la de B2W2 con la paleta del tipo).
 @export var move_button_scene: PackedScene
 ## Placas de los objetivos (dobles: rivales arriba, propios abajo) y de sí / no.
@@ -367,6 +383,8 @@ const NO_RUNNING_TEXT := "¡No! ¡No puedes huir de un combate contra un Entrena
 @export var cursor_blank := "   "
 
 var runner: PSBattleRunner
+## Fotograma en que empezó el paso de animación que corre (-1 si ninguno o si ya escribió un mensaje).
+var _step_started := -1
 ## Los botones del menú abierto, en el orden de sus entradas.
 var _menu_buttons: Array = []
 ## Filtro propio de mecánicas: func(kind: String, request: Dictionary) -> bool.
@@ -493,6 +511,12 @@ func _build_ui() -> void:
 	_menu_panel = %CommandPanel
 	_menu_box = %CommandItems
 	_msg_rect = Vector2(%MessageBox.offset_left, %MessageBox.offset_right)
+	# Un clic o toque en la caja de mensajes es como pulsar A.
+	%MessageBox.mouse_filter = Control.MOUSE_FILTER_STOP
+	%MessageBox.gui_input.connect(func(ev: InputEvent) -> void:
+		if (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT) \
+				or (ev is InputEventScreenTouch and ev.pressed):
+			_a_pressed = true)
 	# La caja de mensajes del combate de B2W2 (btlv_scu.c) va a ×2 en %MessageBox/Escala.
 	var box: Control = %MessageBox
 	var esc := box.get_node_or_null("Escala") as Control
@@ -713,6 +737,11 @@ func _party_mon(name: String) -> PartyPokemon:
 
 func _say(text: String) -> void:
 	_msg_label.text = text
+	# Un paso que escribe su propio mensaje (captura, experiencia...) no oculta la caja.
+	if not text.is_empty():
+		_step_started = -1
+	# Como B2W2: sin mensaje no se ve la caja (al elegir, la parte de abajo desaparece).
+	%MessageBox.visible = not text.is_empty()
 
 
 func _show_menu(entries: Array) -> void:
@@ -725,7 +754,10 @@ func _show_menu(entries: Array) -> void:
 		_menu_panel.visible = false
 	_menu_panel = panel
 	var main_box := get_node_or_null("%MainCommands") as Control
-	var use_main := mode == Mode.MAIN and main_box != null and main_box.get_child_count() >= entries.size()
+	var use_main := not text_menus and mode == Mode.MAIN and main_box != null and main_box.get_child_count() >= entries.size()
+	var cur := get_node_or_null("%MenuCursor") as Control
+	if cur != null and text_menus:
+		cur.visible = false
 	if main_box != null:
 		main_box.visible = use_main
 	_menu_box = %PartyItems if party else (main_box if use_main else %CommandItems)
@@ -750,6 +782,9 @@ func _show_menu(entries: Array) -> void:
 		(_menu_box as GridContainer).columns = 1 if mode == Mode.CHOICE else 2
 	for i in entries.size():
 		var e: Dictionary = entries[i]
+		if not party and text_menus:
+			_menu_box.add_child(_text_menu_label(e, i))
+			continue
 		if party or command_button_scene == null:
 			var l := Label.new()
 			l.add_theme_font_size_override("font_size", menu_font_size)
@@ -774,7 +809,35 @@ func _show_menu(entries: Array) -> void:
 		_connect_menu_button(b, i)
 		_menu_buttons.append(b)
 	_menu_panel.visible = true
-	_point_menu_cursor()
+	if not text_menus or party:
+		_point_menu_cursor()
+
+
+## Una opción de los menús de texto: la fuente y el material de %MessageLabel con el color de su
+## estado; los movimientos llevan sus PP. Se elige también con un clic.
+func _text_menu_label(e: Dictionary, i: int) -> Label:
+	var l := Label.new()
+	var src: Label = %MessageLabel
+	l.add_theme_font_override("font", src.get_theme_font("font"))
+	l.add_theme_font_size_override("font_size", src.get_theme_font_size("font_size"))
+	var col := text_menu_disabled_color if e.get("disabled", false) else (text_menu_selected_color if i == cursor else text_menu_color)
+	if src.material is ShaderMaterial:
+		var m := (src.material as ShaderMaterial).duplicate() as ShaderMaterial
+		m.set_shader_parameter("letra", col)
+		l.material = m
+	else:
+		l.add_theme_color_override("font_color", col)
+	var text := String(e["text"])
+	if mode == Mode.MOVES and e.has("pp"):
+		text += "  %d/%d" % [int(e["pp"]), int(e.get("maxpp", e["pp"]))]
+	l.text = (text_menu_mark if i == cursor else " ".repeat(text_menu_mark.length())) + text
+	l.mouse_filter = Control.MOUSE_FILTER_STOP
+	l.gui_input.connect(func(ev: InputEvent) -> void:
+		if (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT) \
+				or (ev is InputEventScreenTouch and ev.pressed):
+			_on_menu_button_pressed(i))
+	_menu_buttons.append(l)
+	return l
 
 
 ## Clic o toque en un botón del menú (como la pantalla táctil de B2W2): lo elige y lo confirma.
@@ -1291,6 +1354,18 @@ func _take_forme(slot: int) -> void:
 		_anim(swap)
 
 
+## Presentación del entrenador antes de su megaevolución (MegaCutin), debajo de la caja de mensajes.
+func _mega_cutin_in() -> MegaCutin:
+	var cut := mega_cutin_scene.instantiate() as MegaCutin
+	if cut == null:
+		return null
+	var hud: Node = %MessageBox.get_parent()
+	hud.add_child(cut)
+	hud.move_child(cut, %MessageBox.get_index())
+	await cut.show_in()
+	return cut
+
+
 ## Megaevolución, paso 1: oscurece todo menos el Pokémon (MegaEvolutionEffect de `mega_effect_scene`).
 ## null sin animaciones de combate o sin escena (entonces _mega_transform usa la animación de Essentials).
 func _mega_begin(slot: int) -> MegaEvolutionEffect:
@@ -1585,6 +1660,15 @@ func _msg(text: String) -> void:
 
 func _anim(step: Callable) -> void:
 	events.append(step)
+
+
+## Mensaje que no pasa solo: espera a que el jugador pulse A (o haga clic en la caja de mensajes).
+func _msg_wait(text: String) -> void:
+	_anim(func() -> void:
+		_say(text)
+		_a_pressed = false
+		while not _a_pressed and is_inside_tree():
+			await get_tree().physics_frame)
 
 
 func _play(stream: AudioStream, pitch := 1.0) -> void:
@@ -1930,8 +2014,20 @@ func _parse_line(line: String) -> void:
 			if swap is Callable:
 				_forme_pending.erase(slot)
 			var fx := {}
-			_anim(func() -> void: fx["node"] = await _mega_begin(slot))
-			_msg("¡%s reacciona a la Megapiedra!" % _who(p[2]))
+			if side == "p1" and mega_cutin_scene != null and not mega_call_texts.is_empty():
+				# El jugador: entra su retrato (MegaCutin) y dice la frase; al acabar, la transición.
+				var cut := {}
+				_anim(func() -> void: cut["node"] = await _mega_cutin_in())
+				for call_text in mega_call_texts:
+					_msg_wait(String(call_text))
+				_anim(func() -> void:
+					var node: Variant = cut.get("node")
+					if node is MegaCutin and is_instance_valid(node):
+						await (node as MegaCutin).hide_out())
+				_anim(func() -> void: fx["node"] = await _mega_begin(slot))
+			else:
+				_anim(func() -> void: fx["node"] = await _mega_begin(slot))
+				_msg("¡%s reacciona a la Megapiedra!" % _who(p[2]))
 			_anim(func() -> void: await _mega_transform(fx.get("node"), slot, swap))
 			_anim(func() -> void:
 				active[pos]["icon"] = icon_mega
@@ -2097,6 +2193,11 @@ func _parse_line(line: String) -> void:
 # ---------------------------------------------------------------------------
 
 func _physics_process(_delta: float) -> void:
+	# Mientras corre una animación (ataque, megaevolución...) la caja de mensajes se oculta para que se
+	# vea entera; solo si dura más de `hide_message_after_frames` (los pasos instantáneos no parpadean).
+	if hide_message_in_animations and _step_started >= 0 and mode in [Mode.MESSAGES, Mode.END] \
+			and Engine.get_physics_frames() - _step_started >= hide_message_after_frames:
+		%MessageBox.visible = false
 	var held := RpgInput.read_held()
 	var keys := held & ~_prev_keys
 	_prev_keys = held
@@ -2148,7 +2249,9 @@ func _run_queue() -> void:
 	while not events.is_empty() and is_inside_tree():
 		var e: Variant = events.pop_front()
 		if e is Callable:
+			_step_started = Engine.get_physics_frames()
 			await (e as Callable).call()
+			_step_started = -1
 		elif e is String and not (e as String).is_empty():
 			_say(e)
 			await _wait_message()
@@ -2429,7 +2532,7 @@ func _update_menu(keys: int) -> void:
 	var entries := _current_entries()
 	if entries.is_empty():
 		return
-	var grid := mode != Mode.PARTY and command_button_scene != null
+	var grid := mode != Mode.PARTY and (command_button_scene != null or text_menus)
 	if grid and mode == Mode.MAIN and keys & (RpgInput.UP | RpgInput.DOWN | RpgInput.LEFT | RpgInput.RIGHT) \
 			and _menu_box == get_node_or_null("%MainCommands"):
 		var dir := Vector2.UP if keys & RpgInput.UP else (Vector2.DOWN if keys & RpgInput.DOWN else (Vector2.LEFT if keys & RpgInput.LEFT else Vector2.RIGHT))
@@ -2689,6 +2792,7 @@ func _on_choice_error(side: String, message: String) -> void:
 
 func _choose(choice: String) -> void:
 	_menu_panel.visible = false
+	_say("")
 	mode = Mode.MESSAGES
 	_refresh_action_button()
 	# «pass» de quien usó un objeto: el simulador solo lo acepta para un debilitado, el puente de la

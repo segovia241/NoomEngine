@@ -52,6 +52,44 @@ const CAMERA_SETTING := "nova_battle/camera/enabled"
 		if stage != null and not stage.changed.is_connected(_rebuild):
 			stage.changed.connect(_rebuild)
 		_rebuild()
+## Dobles: cuánto se separan en horizontal los dos Pokémon de cada lado respecto a los puestos de
+## Essentials (OFFSET_2: ±48 y ±32 px).
+@export var doubles_player_spread := 2.2:
+	set(v):
+		doubles_player_spread = v
+		_layout_battlers()
+@export var doubles_foe_spread := 1.5:
+	set(v):
+		doubles_foe_spread = v
+		_layout_battlers()
+## Escala de los Pokémon del jugador (de espaldas), en individuales y en dobles.
+@export var player_scale := 1.5:
+	set(v):
+		player_scale = v
+		_layout_battlers()
+## Dobles: desplazamiento de los dos del jugador (≈ 15 % de su posición hacia la izquierda) y de los
+## dos rivales (algo a la derecha). En dobles cada lado va a la misma altura.
+@export var doubles_player_shift := Vector2(-19, 0):
+	set(v):
+		doubles_player_shift = v
+		_layout_battlers()
+@export var doubles_foe_shift := Vector2(20, 0):
+	set(v):
+		doubles_foe_shift = v
+		_layout_battlers()
+## Ver los suelos (plataformas) del escenario. De momento, ocultos (siguen en la escena).
+@export var show_bases := false:
+	set(v):
+		show_bases = v
+		if _player_base != null:
+			_player_base.visible = v
+			_foe_base.visible = v
+## Cuánto se bajan (y se mueven) los del jugador respecto a su puesto, en individuales y en dobles
+## (al crecer con `player_scale` suben).
+@export var player_offset := Vector2(0, 34):
+	set(v):
+		player_offset = v
+		_layout_battlers()
 ## Pokémon por lado (1 = individual, 2 = dobles, 3 = triples).
 @export_range(1, 3) var player_side_size := 1:
 	set(v):
@@ -138,6 +176,9 @@ var music_player: AudioStreamPlayer
 
 var _bg: Sprite2D
 var _bg_mirrors: Array[Sprite2D] = []
+## Copias del fondo volteadas en vertical por debajo (izquierda, centro, derecha): con la caja de
+## mensajes transparente se ve lo que hay bajo el borde de abajo del fondo.
+var _bg_below: Array[Sprite2D] = []
 var _player_spot: Node2D
 var _foe_spot: Node2D
 var _player_base: Sprite2D
@@ -201,6 +242,14 @@ func _ensure_nodes() -> void:
 		m.flip_h = true
 		world.add_child(m, false, Node.INTERNAL_MODE_FRONT)
 		_bg_mirrors.append(m)
+	for i in 3:
+		var m := Sprite2D.new()
+		m.name = "BackgroundBelow%d" % i
+		m.centered = false
+		m.flip_v = true
+		m.flip_h = i != 1
+		world.add_child(m, false, Node.INTERNAL_MODE_FRONT)
+		_bg_below.append(m)
 	_player_spot = _child_or_new(world, "PlayerSpot", Marker2D, PLAYER_BASE, own)
 	_foe_spot = _child_or_new(world, "FoeSpot", Marker2D, FOE_BASE, own)
 	_player_base = _child_or_new(_player_spot, "PlayerBase", Sprite2D, Vector2.ZERO, own) as Sprite2D
@@ -246,8 +295,14 @@ func _rebuild() -> void:
 		_bg_mirrors[i].texture = _bg.texture
 		_bg_mirrors[i].visible = bd != null and bd.mirror_edges
 		_bg_mirrors[i].position = Vector2(-size.x if i == 0 else size.x, 0)
+	for i in 3:
+		_bg_below[i].texture = _bg.texture
+		_bg_below[i].visible = bd != null and (i == 1 or bd.mirror_edges)
+		_bg_below[i].position = Vector2((i - 1) * size.x, size.y)
 	_player_base.texture = bd.player_base if bd else null
 	_foe_base.texture = bd.enemy_base if bd else null
+	_player_base.visible = show_bases
+	_foe_base.visible = show_bases
 	# Como pbCreateBackdropSprites: el del jugador por su borde de abajo, el del rival por el
 	# centro (relativos a su marcador).
 	if _player_base.texture:
@@ -337,9 +392,23 @@ static func battler_position(index: int, side_size: int = 1, player_spot: Vector
 
 ## Centro de abajo del Pokémon del puesto `index` en esta vista (según los marcadores).
 func slot_position(index: int) -> Vector2:
-	if _player_spot == null:
-		return battler_position(index, side_size_of(index))
-	return battler_position(index, side_size_of(index), _player_spot.position, _foe_spot.position)
+	var ps := _player_spot.position if _player_spot != null else PLAYER_BASE
+	var fs := _foe_spot.position if _foe_spot != null else FOE_BASE
+	if side_size_of(index) == 2 and index < 4:
+		# Solo la x de los puestos de Essentials: los dos de cada lado a la misma altura.
+		var o := Vector2(OFFSET_2[index].x, 0)
+		if index % 2 == 0:
+			o.x *= doubles_player_spread
+			o += player_offset + doubles_player_shift
+			return ps + o
+		o.x *= doubles_foe_spread
+		return fs + o + doubles_foe_shift
+	return battler_position(index, side_size_of(index), ps, fs) + (player_offset if index % 2 == 0 else Vector2.ZERO)
+
+
+## Escala del Pokémon del puesto sin Dinamax (los del jugador, `player_scale`).
+func base_scale(index: int) -> float:
+	return player_scale if index % 2 == 0 else 1.0
 
 
 func side_size_of(index: int) -> int:
@@ -836,6 +905,7 @@ func play_bw2_effect(id: String, user: int, mute := false) -> Bw2EffectPlayer:
 func set_stage_fade(amount: float, color: Color = Color.BLACK) -> void:
 	var sprites: Array = [_bg, _player_base, _foe_base]
 	sprites.append_array(_bg_mirrors)
+	sprites.append_array(_bg_below)
 	for spr in sprites:
 		if spr == null:
 			continue
@@ -871,7 +941,7 @@ func set_dynamax(index: int, on: bool, animate := true) -> Tween:
 	var b: Node2D = _battlers.get(index)
 	if b == null:
 		return null
-	var target := Vector2.ONE * (dynamax_scale if on else 1.0)
+	var target := Vector2.ONE * base_scale(index) * (dynamax_scale if on else 1.0)
 	if not animate or not is_inside_tree():
 		b.scale = target
 		b.self_modulate = dynamax_tint if on else Color.WHITE
@@ -988,6 +1058,8 @@ func _layout_battlers() -> void:
 	for index in _battlers:
 		var b: Node2D = _battlers[index]
 		b.position = slot_position(index)
+		if not bool(get_meta("dynamax_%d" % index, false)):
+			b.scale = Vector2.ONE * base_scale(index)
 		# Como BattlerSprite.pbSetPosition: delante los del jugador con índice alto, detrás
 		# los del rival con índice alto.
 		b.z_index = BATTLER_Z + (5 * index / 2) if index % 2 == 0 else BATTLER_Z - (5 * (index + 1) / 2)

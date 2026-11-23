@@ -203,6 +203,9 @@ func mech(format: String, species: String, item: StringName, moves: Array, tera:
 	while not triggered.any(func(e): return e[0] == event and e[1] == "p1") and t < 60 * 60:
 		await frames(1)
 		t += 1
+		# La frase antes de la megaevolución espera a que se pulse A.
+		if battle.get_node("%MessageLabel").text.begins_with("¡Presta") or battle.get_node("%MessageLabel").text.begins_with("Trasciende"):
+			battle._a_pressed = true
 	var ok: bool = triggered.any(func(e): return e[0] == event and e[1] == "p1")
 	if not ok:
 		var lg: Array = battle.runner.get_log()

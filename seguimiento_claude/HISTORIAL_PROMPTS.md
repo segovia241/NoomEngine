@@ -878,3 +878,43 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 204 · 2026-11-23 02:59 · resuelto
 
 > vamos a modificar un poco la mega, actualmente las particulas y el efecto están apareciendo por detrás del sprite piso que se le colocó al escenario, lo siguiente amodificar es que el circulo blanco que debe envolver el sprite está por detras del sprite, deberia estar por delante cubriendolo [imágenes: Gardevoir con estelas de colores y el símbolo Mega, luego teñido con contorno de luz, luego blanco del todo y brillando], debemos exagerar más con las particulas y animacion
+
+## 205 · 2026-11-23 03:14 · resuelto
+
+> me gustó bastante la animación, pero las particulas parecian que no tenian un orden y el icono de la mega piedra deberia ser algo más pequeña y arriba del sprite no en frente, correción, el icono de la mega evolución no deberia aparecer en la animación, todas las particulas deben ir hacia el sprite pero fomando como lineas largas, no cortos, aprovechando que estmaos en el combate doble : cuando es combate doble separalos un poco más las especies horizontalmente, estan muy juntas, y las especies que están de lado del player vamos a hacerlas crecer en 1.5 de escala e igualmente separarlas un poco más, vamos a quitar de momento todo el diseño de la ui de la msgbox, solo dejemosla fondo medio gris transparente  y las letras blancas nada más, las acciones solo texto, vamos a desaparecer la ui de abajo cuando terminesmo de elegir ataque para apreciar mejor los pokemon, como hace pokebw2, cuando se vaya a activar la mega evolución vamos a hacer que aparezca desde el lado izquierdo hacia derecha un hud que tendrá el sprite del protagonista pero solo la mitad superior de su sprite y ell cuadro de texto dirá "¡Presta atenciń a la llamada de mi corazón, Piedra Activadora!" /salto de linea, Trasciende la evolución... ¡ Mega Evolución ! al terminar ese dialogo se empieza a disparar la animación, de momento coloca un sprite 64x64 en donde deberia aparecer el entrenador ya que se prepararán sprites specialziados para estos casospero de moemnto usa algo provisional
+
+## 206 · 2026-11-23 03:31 · resuelto
+
+> vamos a corregir: actualmente cuando se efecutó la animación de paralizis se redujo el tamaño del sprite del pokemon del jugador, además la posicion d los sprites del lado del player están muy arriba, hay que bajarlos más y separarlos un poco en horizontal, después del mensaje de la mega evolución se debe ocultar la caja de texto para dejar maxima visibilidad a la animación, igual cuando se hacen ataques
+
+## 207 · 2026-11-23 03:33 · resuelto
+
+> el 1.5 de escala debe estar en combate individual tambien
+
+## 208 · 2026-11-23 03:52 · resuelto
+
+> vamos a corregir en combates dobles: la posicion de los sprites del lado del enemigo : el de la izquierda está mas elevadod que el de la derecha, corregirlo y moverlos ambos un poco más a la derecha, para el caso del player vamos a separarlos un par de px mas en horizontal entre las 2 especies y moverlas hacia la izquierda un 15% más , igualmente asegurar que estan en la misma altura Y alineados, vamos a tener invislbes los suelos por el momento, no los elimines oslo invisebles, para la mega evolución haremos un movimiento de camara para darle protagonismo bueno
+
+## 209 · 2026-11-23 03:56 · resuelto
+
+> vamos a corregir la camara, está haciendo mucho zoom, más deberia alejar y enfocar bien, considerar dimensiones
+
+## 210 · 2026-11-23 03:59 · resuelto
+
+> actualmente el dialogo de la mega evolución pasa muy rapido, debe dejar que el usuario continue el texto, son 2 veces que deberia proseguir el texto el usuario
+
+## 211 · 2026-11-23 04:05 · pendiente
+
+> después de que tengas todo correcto haces commit y push, luego procedes con esto , dividete en los sub agentes que creas necesario
+>
+> -el summary screen deberia mostrar el estado del pokemon : paralziado, dormido, evenenado, en el debug coloca una opcion para dar pokerus a uno del equipo
+>
+> los pokemon salvajes que aparecen tienen muchos pp en sus ataques, al captuirarlos aparece que tienen mas pp dispoibles que los que itenen su limite.
+>
+> los ivs de los salvajes tambien estan aparaciendo perfectos, corregirlo.
+>
+> -en una de las actualziaciones las sombras de los OW desaparecio, corregir eso, antes estaban bien.
+>
+> -esto sera una nueva rama git, actualmente me encantan los mapas 3d pero siguen siendo complejos de hacer, porque segun veo tiene toda una base ya hecha, pero deberia tood poder editarse como los tiles en 2d, por ejemplo hay bordes que no aparecen porque son parte de toda una escena 3d, hay que darle solucion a eso, debe ser prioridad el que sea igual de sencillo que hacer los mapas 2d y poder crear nuevos "tiles" para el 3d, este es el punto mas critico a resolver, actualmente todas las opciones estan muy dispersas lo que lo hace poco entendible, tenemos que mejorar ello, poder hacer un mapa completo sin ninguna base(lo que esta marcado como "trozos") ,unicamente con las herramientas que nos da ello deberia poderse sin tener que usar blender u algo asi externo, poder crear desde ahi las estructuras por ejemplo si tengo sprites 2d que me sirvan para poder generar nuevos pisos u algo asi, no quiero que dependamos de ello para hacer espacios de surf, montañas, etc
+>
+> -prueba el ataque "avivar" sube 2 estadisticas, pero la camara trabaja mal, hace 2 acercamientas  uno tras cada cambio de estadistica, corregir.

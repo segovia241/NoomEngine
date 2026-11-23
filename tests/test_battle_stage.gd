@@ -33,6 +33,15 @@ func _ready() -> void:
 	# 2. Posiciones (Battle::Scene.pbBattlerPosition)
 	check(BattleStageView.battler_position(0, 1) == Vector2(128, 304) and BattleStageView.battler_position(1, 1) == Vector2(384, 176), "individual")
 	check(BattleStageView.battler_position(2, 2) == Vector2(160, 320) and BattleStageView.battler_position(3, 2) == Vector2(352, 160), "dobles")
+	var dv := BattleStageView.new()
+	dv.player_side_size = 2
+	dv.foe_side_size = 2
+	check(is_equal_approx(dv.slot_position(2).x - dv.slot_position(0).x, 80.0 * dv.doubles_player_spread) and is_equal_approx(dv.slot_position(1).x - dv.slot_position(3).x, 80.0 * dv.doubles_foe_spread) and is_equal_approx(dv.slot_position(0).y, dv.slot_position(2).y) and is_equal_approx(dv.slot_position(1).y, dv.slot_position(3).y), "dobles: más separados (jugador ×%.1f, rival ×%.1f)" % [dv.doubles_player_spread, dv.doubles_foe_spread])
+	check(dv.doubles_player_spread > 1.0 and dv.doubles_foe_spread > 1.0, "dobles: separación mayor que la de Essentials")
+	check(is_equal_approx(dv.base_scale(0), 1.5) and is_equal_approx(dv.base_scale(2), 1.5) and is_equal_approx(dv.base_scale(1), 1.0), "dobles: los del jugador a ×1,5")
+	dv.player_side_size = 1
+	check(is_equal_approx(dv.base_scale(0), 1.5) and is_equal_approx(dv.base_scale(1), 1.0), "individual: el del jugador también a ×1,5, el rival a ×1")
+	dv.free()
 	check(BattleStageView.battler_position(4, 3) == Vector2(208, 320) and BattleStageView.battler_position(5, 3) == Vector2(304, 160), "triples")
 
 	# 3. Vista previa sin combate
@@ -67,10 +76,27 @@ func _ready() -> void:
 	view.player_side_size = 2
 	view.foe_side_size = 2
 	preview._place_battlers()
-	check(view.get_battler(2).position == Vector2(160, 320) and view.get_battler(3).position == Vector2(352, 160), "dobles en la vista")
+	check(is_equal_approx(view.get_battler(2).position.y, view.get_battler(0).position.y) and is_equal_approx(view.get_battler(1).position.y, view.get_battler(3).position.y), "dobles en la vista: los dos de cada lado a la misma altura (%s %s / %s %s)" % [view.get_battler(0).position, view.get_battler(2).position, view.get_battler(1).position, view.get_battler(3).position])
+	check(is_equal_approx(view.get_battler(2).position.x, 128 + 32 * view.doubles_player_spread + view.doubles_player_shift.x) and is_equal_approx(view.get_battler(3).position.x, 384 - 32 * view.doubles_foe_spread + view.doubles_foe_shift.x), "dobles en la vista: separados y desplazados (jugador a la izquierda, rivales a la derecha)")
+	check(view.doubles_player_shift.x < 0 and view.doubles_foe_shift.x > 0, "dobles: jugador más a la izquierda, rivales más a la derecha")
+	check(is_equal_approx(view.get_battler(2).scale.x, view.player_scale) and is_equal_approx(view.get_battler(3).scale.x, 1.0), "dobles en la vista: los del jugador más grandes (%s)" % view.get_battler(2).scale)
 	check(view.get_battler(2).z_index > view.get_battler(0).z_index and view.get_battler(1).z_index > view.get_battler(3).z_index, "orden de dibujo de Essentials")
 	var base_z: int = maxi(view._player_base.z_index, view._foe_base.z_index)
 	check(view.get_battler(3).z_index > base_z and view.get_battler(2).z_index > base_z, "en dobles todos por encima de las plataformas (%d, %d > %d)" % [view.get_battler(3).z_index, view.get_battler(2).z_index, base_z])
+	# Una animación de Essentials (parálisis) no le quita la escala ×1,5 al del jugador.
+	view.set_battler(2, "pikachu", "Pikachu")
+	view._layout_battlers()
+	GameSettings.set_value("battle_animations", true)
+	var anim_p = view.play_animation("paralysis", 2)
+	var min_sc := 99.0
+	for i in 40:
+		await get_tree().process_frame
+		if view.get_battler(2) != null:
+			min_sc = minf(min_sc, view.get_battler(2).scale.x)
+	if anim_p != null and is_instance_valid(anim_p):
+		await anim_p.finished
+	check(anim_p != null and min_sc > view.player_scale * 0.9, "la animación de parálisis no encoge al del jugador en dobles (mín. %.2f)" % min_sc)
+	check(is_equal_approx(view.get_battler(2).scale.x, view.player_scale), "y al acabar sigue a ×%.1f (%.2f)" % [view.player_scale, view.get_battler(2).scale.x])
 	view.foe_side_size = 3
 	view.set_battler(5, "eevee", "Eevee")
 	check(view.get_battler(5).z_index > base_z, "y en triples (%d > %d)" % [view.get_battler(5).z_index, base_z])
@@ -80,10 +106,11 @@ func _ready() -> void:
 	var foe_spot: Marker2D = view.get_node("World/FoeSpot")
 	var foe_base: Sprite2D = view.get_node("World/FoeSpot/EnemyBase")
 	check(foe_spot.owner == preview and foe_base.texture != null, "World/FoeSpot y su suelo son nodos de la escena")
+	check(not foe_base.visible and not view.get_node("World/PlayerSpot/PlayerBase").visible, "suelos ocultos (show_bases), pero siguen en la escena")
 	var base_global := foe_base.global_position
 	foe_spot.position += Vector2(20, -10)
 	view._layout_battlers()
-	check(view.get_battler(1).position == Vector2(384, 176) + Vector2(48, 0) + Vector2(20, -10), "mover FoeSpot mueve al Pokémon rival (%s)" % view.get_battler(1).position)
+	check(view.get_battler(1).position.is_equal_approx(Vector2(384, 176) + Vector2(48 * view.doubles_foe_spread, 0) + view.doubles_foe_shift + Vector2(20, -10)), "mover FoeSpot mueve al Pokémon rival (%s)" % view.get_battler(1).position)
 	check(foe_base.global_position.is_equal_approx(base_global + Vector2(20, -10)), "y su suelo")
 	foe_spot.position -= Vector2(20, -10)
 	view._layout_battlers()
@@ -152,29 +179,38 @@ func _ready() -> void:
 	Input.action_release("nova_a")
 	check(battle.mode == 2, "llega al menú de acción")
 	check(battle.view.has_battler(0) and battle.view.has_battler(1), "los dos Pokémon en el escenario")
+	check(battle.view.get_battler(0).position.is_equal_approx(battle.view.get_node("World/PlayerSpot").position + battle.view.player_offset), "individual: el del jugador bajado como en dobles (%s)" % battle.view.get_battler(0).position)
+	var below: Sprite2D = battle.view.get_node("World/BackgroundBelow1")
+	check(below.visible and below.texture != null and below.flip_v and is_equal_approx(below.position.y, battle.view.get_backdrop_size().y), "fondo volteado debajo del borde de abajo (se ve a través de la caja)")
+	check(is_equal_approx(battle.view.get_battler(0).scale.x, 1.5) and is_equal_approx(battle.view.get_battler(1).scale.x, 1.0), "individual: el Pokémon del jugador a ×1,5 (%s), el rival a ×1" % battle.view.get_battler(0).scale)
 	await wait(0.6)
 	check(is_equal_approx(battle.view.world.scale.x, 1.0), "en el menú, encuadre normal")
-	check(battle.get_node("%CommandPanel").visible and battle.get_node("%MainCommands").visible and battle.get_node("%MainCommands").get_child_count() == 4, "menú de acción en %CommandPanel (LUCHAR, MOCHILA, POKéMON, HUIR de B2W2)")
-	check(battle.get_node("%MainCommands/Fight").texture != null and battle.get_node("%MainCommands/Fight").text == "LUCHAR", "LUCHAR con la placa de B2W2")
-	check(battle.get_node("%MenuCursor").visible, "cursor de esquinas de B2W2")
-	check(battle.get_node("%MessageBox/Escala/Marco").texture != null and is_equal_approx(battle.get_node("%MessageBox/Escala").size.x * 2.0, battle.get_node("%MessageBox").size.x), "caja de mensajes del combate de B2W2 a ×2")
+	# La última pulsación de A de la espera puede haber abierto LUCHAR: vuelve al menú de acción.
+	battle.cursor = 0
+	battle._open_main()
+	await get_tree().process_frame
+	var items: Node = battle.get_node("%CommandItems")
+	check(battle.get_node("%CommandPanel").visible and items.visible and items.get_child_count() == 4 and items.get_child(0) is Label, "menú de acción: cuatro opciones de texto en %CommandItems")
+	check(items.get_child_count() == 4 and items.get_child(0).text == "> LUCHAR" and items.get_child(3).text.ends_with("HUIR"), "LUCHAR elegido con su marca (%s)" % (items.get_child(0).text if items.get_child_count() > 0 else "-"))
+	check(not battle.get_node("%MainCommands").visible and not battle.get_node("%MenuCursor").visible, "sin las placas ni el cursor de la pantalla táctil")
+	var fondo: ColorRect = battle.get_node("%MessageBox/Fondo")
+	check(fondo.color.a < 0.9 and absf(fondo.color.r - fondo.color.b) < 0.1 and fondo.color.r > 0.3 and fondo.color.r < 0.6, "caja de mensajes: fondo gris medio transparente (%s)" % fondo.color)
+	check(battle.get_node("%MessageBox").get_node_or_null("Escala/Marco") == null and not battle.get_node("%BottomBar").visible, "sin marco ni franja de abajo")
 	battle._update_menu(RpgInput.RIGHT)
 	check(battle.cursor == 1, "derecha desde LUCHAR: MOCHILA (%d)" % battle.cursor)
 	battle._update_menu(RpgInput.DOWN)
-	check(battle.cursor == 2, "abajo desde MOCHILA: POKéMON (%d)" % battle.cursor)
-	battle._update_menu(RpgInput.RIGHT)
-	check(battle.cursor == 3, "derecha: HUIR (%d)" % battle.cursor)
+	check(battle.cursor == 3, "abajo desde MOCHILA: HUIR (%d)" % battle.cursor)
 	battle._update_menu(RpgInput.LEFT)
-	battle._update_menu(RpgInput.LEFT)
-	check(battle.cursor == 0, "izquierda, izquierda: LUCHAR (%d)" % battle.cursor)
+	check(battle.cursor == 2, "izquierda: POKéMON (%d)" % battle.cursor)
+	battle._update_menu(RpgInput.UP)
+	check(battle.cursor == 0, "arriba: LUCHAR (%d)" % battle.cursor)
 	battle._open_moves()
 	await get_tree().process_frame
-	var items: Node = battle.get_node("%CommandItems")
-	check(items.visible and items.get_child_count() > 0 and items.get_child(0) is BattleMoveButton, "movimientos: casillas de B2W2")
-	if items.get_child_count() > 0 and items.get_child(0) is BattleMoveButton:
-		var mb: BattleMoveButton = items.get_child(0)
-		check(mb.get_node("Casilla").texture != null and mb.get_node("Casilla").texture.resource_path.contains("movimiento_" + mb.move_type), "casilla con la paleta de su tipo (%s)" % mb.move_type)
-		check(mb.get_node("PP").text.contains("/"), "PP en la casilla (%s)" % mb.get_node("PP").text)
+	check(items.get_child_count() > 0 and items.get_child(0) is Label and items.get_child(0).text.contains("/"), "movimientos en texto con sus PP (%s)" % (items.get_child(0).text if items.get_child_count() > 0 else "-"))
+	battle._update_menu(RpgInput.A)
+	await get_tree().process_frame
+	check(not battle.get_node("%CommandPanel").visible, "al elegir el ataque desaparece el menú de abajo")
+	check(not battle.get_node("%MessageBox").visible or not battle.get_node("%MessageLabel").text.is_empty(), "la caja solo se ve con un mensaje")
 	check(battle.get_node("%PlayerHud").visible and battle.get_node("%FoeHud").visible, "cuadros de PS visibles")
 	check(battle.get_node("%PlayerHud/HpDigits/Digit5").texture != null or battle.get_node("%PlayerHud/HpDigits/Digit2").texture != null, "PS del jugador en números")
 	print("PROBE ", "OK" if fails.is_empty() else "FAIL " + str(fails))

@@ -216,7 +216,8 @@ func _apply_battler(slot: int, cel: Array) -> void:
 		return
 	# La celda dice dónde va el centro del sprite; el nodo del Pokémon va por su base.
 	b.position = d["position"] + (_cel_position(cel) - view.slot_focus_point(slot))
-	b.scale = Vector2(cel[Cel.ZOOM_X], cel[Cel.ZOOM_Y]) / 100.0
+	# El zoom de la celda sobre la escala que ya tenía (dobles del jugador ×1,5, Dinamax...).
+	b.scale = (d["scale"] as Vector2) * Vector2(cel[Cel.ZOOM_X], cel[Cel.ZOOM_Y]) / 100.0
 	b.rotation = -deg_to_rad(float(cel[Cel.ANGLE]))
 	var spr: Sprite2D = d["sprite"]
 	var mat: ShaderMaterial = spr.material as ShaderMaterial if spr != null else null
