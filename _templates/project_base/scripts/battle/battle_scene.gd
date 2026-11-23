@@ -163,6 +163,41 @@ const LOST_MONEY_MULTIPLIERS := [2, 4, 6, 9, 12, 16, 20, 25, 30]
 ## Nombres de habilidad propios (id o nombre de Showdown -> texto); si no, data/text/abilities_es.json.
 @export var ability_names: Dictionary = {}
 
+@export_group("Clima")
+## Mensajes del clima por id de Showdown. Al empezar, después de su animación de B2W2
+## (BattleClient_ScWeatherStart, sWeatherStartTable de btl_client.c: «The sunlight turned harsh!»,
+## «It started to rain!», «A sandstorm kicked up!», «It started to hail!»).
+@export var weather_start_texts: Dictionary = {
+	"SunnyDay": "¡El sol pega fuerte!", "RainDance": "¡Ha empezado a llover!",
+	"Sandstorm": "¡Se ha desatado una tormenta de arena!", "Hail": "¡Ha empezado a granizar!",
+	"Snow": "¡Ha empezado a nevar!", "Snowscape": "¡Ha empezado a nevar!",
+	"DesolateLand": "¡El sol que hace ahora es realmente abrasador!", "PrimordialSea": "¡Ha empezado a diluviar!",
+	"DeltaStream": "¡Las misteriosas turbulencias protegen a los Pokémon de tipo Volador!"}
+## Al acabar (BattleClient_ScWeatherEnd: «The sunlight faded.», «The rain stopped.», «The sandstorm
+## subsided.», «The hail stopped.»).
+@export var weather_end_texts: Dictionary = {
+	"SunnyDay": "El sol vuelve a brillar como siempre.", "RainDance": "Ha dejado de llover.",
+	"Sandstorm": "La tormenta de arena ha amainado.", "Hail": "Ha dejado de granizar.",
+	"Snow": "Ha dejado de nevar.", "Snowscape": "Ha dejado de nevar.",
+	"DesolateLand": "El sol vuelve a brillar como siempre.", "PrimordialSea": "Ha dejado de llover.",
+	"DeltaStream": "Las misteriosas turbulencias han amainado."}
+## Daño del clima al final del turno, con el nombre (ServerControl_WeatherDamage: «{0} is buffeted
+## by the sandstorm!», «{0} is buffeted by the hail!», con sus variantes salvaje y enemigo).
+@export var weather_damage_texts: Dictionary = {
+	"Sandstorm": "¡La tormenta de arena zarandea a %s!", "Hail": "¡El granizo golpea a %s!"}
+## B2W2 (ServerControl_TurnCheckWeather) no dice nada ni repite la animación en los turnos en que
+## el clima sigue: solo el daño y el final. Con esto, como desde Gen 6: la animación y el mensaje
+## de `weather_upkeep_texts` al final de cada turno.
+@export var weather_upkeep_messages := false
+@export var weather_upkeep_texts: Dictionary = {
+	"SunnyDay": "El sol pega fuerte.", "RainDance": "Sigue lloviendo.",
+	"Sandstorm": "La tormenta de arena arrecia.", "Hail": "Sigue granizando.",
+	"Snow": "Sigue nevando.", "Snowscape": "Sigue nevando.",
+	"DesolateLand": "El sol es realmente abrasador.", "PrimordialSea": "La lluvia está siendo muy intensa.",
+	"DeltaStream": "El aire está lleno de turbulencias."}
+## Bucle Aire / Aclimatación al salir (HandlerAirLockMemberIn: «The effects of weather disappeared.»).
+@export var weather_suppressed_text := "Los efectos del tiempo atmosférico han desaparecido."
+
 @export_group("Presentación")
 enum Encounter { TRAINER, WILD }
 ## «No! There's no running from a Trainer battle!» (pokebw2 res/text/system/0019.txt, 76).
@@ -376,6 +411,8 @@ var _split := 0
 ## Cambio de forma pendiente por puesto: Showdown escribe detailschange antes de -mega/-primal/
 ## -burst, pero en pantalla la animación va primero y la nueva forma aparece al final.
 var _forme_pending := {}
+## Clima en el campo (id de Showdown; "" sin clima): «-weather|none» no dice cuál acaba.
+var _weather := ""
 ## Experiencia: quién está en el campo (al leer el registro), quién ha combatido contra cada
 ## rival (nombre -> {índice en la partida: true}) y especie/nivel de cada rival.
 var _field := {"p1": "", "p2": ""}
@@ -833,8 +870,12 @@ func _name_of(ident: String) -> String:
 	return ident.substr(i + 2) if i >= 0 else ident
 
 
+## Nombre en los mensajes: el rival, «X salvaje» o «X enemigo» (las variantes Wild/Foes de los
+## mensajes de B2W2, res/text/system/0016.txt y 0018.txt).
 func _who(ident: String) -> String:
-	return _name_of(ident) + (" enemigo" if _side_of(ident) == "p2" else "")
+	if _side_of(ident) != "p2":
+		return _name_of(ident)
+	return _name_of(ident) + (" salvaje" if encounter == Encounter.WILD else " enemigo")
 
 
 ## "123/300 par" -> [123, 300, "par"]; "0 fnt" -> [0, max, "fnt"]. Para el jugador, los
@@ -1633,6 +1674,9 @@ func _parse_line(line: String) -> void:
 					_common(STATUS_ANIMS[from], slot)
 				elif from.contains("Leech Seed"):
 					_common("leech_seed", slot)
+				elif weather_damage_texts.has(from):
+					# B2W2 (ServerControl_WeatherDamage): primero el mensaje, luego el golpe y la barra.
+					_msg(String(weather_damage_texts[from]) % _who(p[2]))
 			var fx: Dictionary = {} if residual else _fx.get(slot, {})
 			if not residual:
 				_fx.erase(slot)
@@ -1842,10 +1886,34 @@ func _parse_line(line: String) -> void:
 		"-enditem":
 			if line.contains("[eat]"):
 				_common("eat_berry", _slot_of(p[2]))
+		"-ability":
+			# Bucle Aire / Aclimatación al salir: la ventana de habilidad y el mensaje de B2W2.
+			if p.size() > 3 and p[3] in ["Air Lock", "Cloud Nine"] and not weather_suppressed_text.is_empty():
+				_msg(weather_suppressed_text)
 		"-weather":
+			# B2W2: al empezar, la animación y su mensaje (BattleClient_ScWeatherStart); en los
+			# turnos que sigue («[upkeep]»), nada (ServerControl_TurnCheckWeather solo hace el daño);
+			# al acabar, su mensaje (BattleClient_ScWeatherEnd). Un clima que sustituye a otro no
+			# dice que el anterior acaba, como ServerControl_ChangeWeatherCore.
 			var w := p[2]
-			if WEATHER_ANIMS.has(w):
-				_bw2_effect(WEATHER_ANIMS[w], 0)
+			if w == "none":
+				var ended := _weather
+				_weather = ""
+				if weather_end_texts.has(ended):
+					_msg(String(weather_end_texts[ended]))
+			elif line.contains("[upkeep]"):
+				_weather = w
+				if weather_upkeep_messages:
+					if WEATHER_ANIMS.has(w):
+						_bw2_effect(WEATHER_ANIMS[w], 0)
+					if weather_upkeep_texts.has(w):
+						_msg(String(weather_upkeep_texts[w]))
+			else:
+				_weather = w
+				if WEATHER_ANIMS.has(w):
+					_bw2_effect(WEATHER_ANIMS[w], 0)
+				if weather_start_texts.has(w):
+					_msg(String(weather_start_texts[w]))
 		"-fieldactivate":
 			# Día de Pago (HandlerPayDay): nivel de quien lo usa × 5, de cualquier lado.
 			if p[2].trim_prefix("move: ") == "Pay Day" and not _last_move_user.is_empty():

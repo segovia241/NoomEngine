@@ -1,0 +1,229 @@
+extends Node
+## Climas del combate como en B2W2: a quién daña el granizo y la tormenta de arena (1/16, tipos,
+## habilidades, Excavar/Buceo, orden por velocidad) en el simulador, y los mensajes y animaciones de
+## la escena (empieza, sigue, daño, acaba). Ver tests/test_climas_combate.gd.
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _ready() -> void:
+	await get_tree().process_frame
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	GameSettings.set_value("battle_animations", true)
+	_simulator()
+	await _hail_wild()
+	await _sandstorm_trainer()
+	await _sun_rain_upkeep()
+	await _air_lock()
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+# ---------------------------------------------------------------------------
+# Simulador: daño e inmunidades (BtlCalc_GetWeatherDamage, BTL_EVENT_CHECK_WEATHER_DAMAGE)
+# ---------------------------------------------------------------------------
+
+func _team(species: String, ability: String, moves: Array, item := "") -> String:
+	var s := species + ((" @ " + item) if item != "" else "") + "\nAbility: %s\nLevel: 50\n" % ability
+	return s + "\n".join(moves.map(func(m): return "- " + m))
+
+
+## Combate del simulador: p1 pone el clima con su primer movimiento y luego usa Salpicadura;
+## p2 usa sus movimientos en orden. Devuelve las líneas del registro.
+func _sim(fmt: String, p1: String, p2: String, turns: int, p2_moves: Array = []) -> PackedStringArray:
+	var r := PSBattleRunner.new()
+	r.start(fmt, "1,2,3,4", {"p1": p1, "p2": p2}, {"p1": "A", "p2": "B"})
+	r.run()
+	for t in turns:
+		r.choose("p1", "move 1" if t == 0 else "move 2")
+		r.choose("p2", p2_moves[t] if t < p2_moves.size() else "move 1")
+	return PSBattleRunner.omniscient(r.get_log())
+
+
+## Daños del clima a p2 (PS que quedan) en un combate de `turns` turnos.
+func _weather_hits(lines: PackedStringArray, weather: String, who := "p2a") -> Array:
+	var out := []
+	for l in lines:
+		if l.begins_with("|-damage|" + who) and l.ends_with("[from] " + weather):
+			out.append(int(l.split("|")[3].split("/")[0]))
+	return out
+
+
+func _simulator() -> void:
+	print("  -- simulador")
+	# [especie, habilidad, objeto, ¿le daña el granizo?, ¿le daña la arena?]
+	var cases := [
+		["Pikachu", "Static", "", true, true],
+		["Glaceon", "Snow Cloak", "", false, true],        # Hielo: inmune al granizo
+		["Glalie", "Inner Focus", "", false, true],
+		["Onix", "Sturdy", "", true, false],              # Roca
+		["Sandslash", "Sand Veil", "", true, false],      # Tierra
+		["Steelix", "Sturdy", "", true, false],           # Acero (el granizo sí le daña)
+		["Pikachu", "Overcoat", "", false, false],        # Funda (HandlerOvercoat)
+		["Pikachu", "Magic Guard", "", false, false],     # Muro Mágico
+		["Pikachu", "Ice Body", "", false, true],         # Gélido (CommonWeatherRecoveryAbility)
+		["Pikachu", "Snow Cloak", "", false, true],       # Manto Níveo
+		["Pikachu", "Sand Veil", "", true, false],        # Velo Arena
+		["Pikachu", "Sand Rush", "", true, false],        # Ímpetu Arena
+		["Pikachu", "Sand Force", "", true, false],       # Poder Arena
+	]
+	for fmt in ["gen9randombattle", "gen5randombattle"]:
+		for w in ["Hail", "Sandstorm"]:
+			var setter := _team("Tyranitar" if w == "Sandstorm" else "Abomasnow", "Unnerve" if w == "Sandstorm" else "Soundproof", [w, "Splash"])
+			for c in cases:
+				var lines := _sim(fmt, setter, _team(c[0], c[1], ["Splash"], c[2]), 2)
+				var hits := _weather_hits(lines, w)
+				var want: bool = c[3] if w == "Hail" else c[4]
+				check((hits.size() == 2) == want and (want or hits.is_empty()), "%s %s: %s (%s) %s" % [fmt, w, c[0], c[1], "recibe daño" if want else "no recibe daño"])
+		# 1/16 de los PS máximos por turno (Pikachu L50: 110 PS -> 6 por turno), 4 turnos y acaba al 5.º.
+		var lines := _sim(fmt, _team("Abomasnow", "Soundproof", ["Hail", "Splash"]), _team("Pikachu", "Static", ["Splash"]), 6)
+		var hits := _weather_hits(lines, "Hail")
+		check(hits == [104, 98, 92, 86], "%s: el granizo quita 1/16 cada turno, 4 turnos (%s)" % [fmt, hits])
+		check(lines.has("|-weather|none") and lines.find("|-weather|none") > lines.rfind("|-damage|p2a: Pikachu|86/110|[from] Hail"), "%s: acaba al final del 5.º turno, sin daño ese turno" % fmt)
+		# Mínimo 1 PS (Shedinja: 1 PS máximo).
+		lines = _sim(fmt, _team("Tyranitar", "Unnerve", ["Sandstorm", "Splash"]), _team("Shedinja", "Wonder Guard", ["Splash"]) + "\n\n" + _team("Pikachu", "Static", ["Splash"]), 1)
+		check(Array(lines).any(func(l): return l.begins_with("|-damage|p2a: Shedinja|0 fnt|[from] Sandstorm")), "%s: la arena quita como mínimo 1 PS (Shedinja se debilita)" % fmt)
+		# Excavar y Buceo libran del daño ese turno; Vuelo, Bote y Golpe Umbrío no (B2W2: solo los
+		# estados «bajo tierra» y «bajo el agua», ServerControl_TurnCheckWeather).
+		for mv in [["Dig", false], ["Dive", false], ["Fly", true], ["Bounce", true], ["Shadow Force", true]]:
+			lines = _sim(fmt, _team("Glalie", "Inner Focus", ["Hail", "Splash"]), _team("Mew", "Synchronize", [mv[0]]), 1)
+			var got := not _weather_hits(lines, "Hail").is_empty()
+			check(got == mv[1], "%s: %s %s" % [fmt, mv[0], "recibe el granizo" if mv[1] else "le libra del granizo"])
+		# Orden por velocidad (StoreBattleMonsSpeedOrder): primero el más rápido.
+		lines = _sim(fmt, _team("Ninetales", "Flash Fire", ["Sandstorm", "Splash"]), _team("Snorlax", "Thick Fat", ["Splash"]), 1)
+		var order := []
+		for l in lines:
+			if l.ends_with("[from] Sandstorm"):
+				order.append(l.split("|")[2])
+		check(order == ["p1a: Ninetales", "p2a: Snorlax"], "%s: el daño va por orden de velocidad (%s)" % [fmt, order])
+
+
+# ---------------------------------------------------------------------------
+# Escena de combate: mensajes y animaciones
+# ---------------------------------------------------------------------------
+
+func _open(encounter: int, foe: String, player: PartyPokemon, upkeep := false) -> Node:
+	PlayerData.new_game()
+	player.reset_pp()
+	PlayerData.current.add_to_party(player)
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_seed = "1,2,3,4"
+	battle.encounter = encounter
+	battle.message_frames = 8
+	battle.weather_upkeep_messages = upkeep
+	if encounter == 1:
+		battle.wild_team = foe
+	else:
+		battle.trainer_name = "Rival"
+		battle.trainer_team = foe
+	GameState.return_scene = ""
+	get_tree().root.add_child(battle)
+	get_tree().current_scene = battle
+	return battle
+
+
+func _mon(species: String, ability: String, moves: Array) -> PartyPokemon:
+	var pk := PartyPokemon.create(species, 50)
+	pk.ability = ability
+	pk.moves = PackedStringArray(moves)
+	return pk
+
+
+## Juega el combate eligiendo `choices` en orden; devuelve los mensajes vistos y los efectos de
+## B2W2 que empiezan ({"msgs": [...], "effects": [id, ...]}). Termina el combate al acabar.
+func _play(battle: Node, choices: Array) -> Dictionary:
+	var seen := {"msgs": [], "effects": []}
+	var players := {}
+	var last := ""
+	var i := 0
+	var t := 0
+	var label: Label = battle.get_node("%MessageLabel")
+	while t < 60 * 240:
+		await frames(1)
+		t += 1
+		var text := label.text
+		if text != last:
+			last = text
+			if not text.is_empty():
+				seen["msgs"].append(text)
+		for c in battle.view.get_children():
+			if c is Bw2EffectPlayer and not players.has(c.get_instance_id()):
+				players[c.get_instance_id()] = true
+				seen["effects"].append(c.effect_id)
+		if battle.mode == 2 and battle.events.is_empty() and not battle._queue_busy:
+			if i >= choices.size():
+				break
+			battle._choose(choices[i])
+			i += 1
+	print("    mensajes: ", seen["msgs"])
+	print("    efectos: ", seen["effects"])
+	battle.winner = "Tú"
+	battle._finish_battle()
+	await frames(5)
+	if is_instance_valid(battle):
+		battle.queue_free()
+	await frames(5)
+	return seen
+
+
+func _count(arr: Array, text: String) -> int:
+	return arr.filter(func(m): return m == text).size()
+
+
+func _hail_wild() -> void:
+	print("  -- granizo contra un salvaje")
+	var battle := _open(1, "Pikachu\nAbility: Static\nLevel: 50\n- Splash", _mon("glalie", "innerfocus", ["hail", "splash"]))
+	var s := await _play(battle, ["move 1", "move 2", "move 2", "move 2", "move 2"])
+	var msgs: Array = s["msgs"]
+	check(_count(msgs, "¡Ha empezado a granizar!") == 1, "«¡Ha empezado a granizar!» al empezar (It started to hail!)")
+	check(_count(msgs, "¡El granizo golpea a Pikachu salvaje!") == 4, "«¡El granizo golpea a Pikachu salvaje!» 4 turnos (The wild {0} is buffeted by the hail!)")
+	check(not msgs.any(func(m): return m.contains("golpea a Glalie")), "a Glalie (Hielo) no le golpea")
+	check(_count(msgs, "Ha dejado de granizar.") == 1 and msgs.find("Ha dejado de granizar.") > msgs.rfind("¡El granizo golpea a Pikachu salvaje!"), "«Ha dejado de granizar.» al acabar (The hail stopped.)")
+	check(not msgs.has("Sigue granizando."), "como B2W2, sin mensaje en los turnos que sigue")
+	check(_count(s["effects"], "hail") == 1, "la animación del granizo de B2W2 solo al empezar (%d)" % _count(s["effects"], "hail"))
+	var start := msgs.find("¡Ha empezado a granizar!")
+	check(start > 0 and msgs[start - 1].contains("usó"), "el mensaje va después de «usó Granizo»")
+
+
+func _sandstorm_trainer() -> void:
+	print("  -- tormenta de arena contra un entrenador")
+	var battle := _open(0, "Pikachu\nAbility: Static\nLevel: 50\n- Splash", _mon("tyranitar", "unnerve", ["sandstorm", "splash"]))
+	var s := await _play(battle, ["move 1", "move 2", "move 2", "move 2", "move 2"])
+	var msgs: Array = s["msgs"]
+	check(_count(msgs, "¡Se ha desatado una tormenta de arena!") == 1, "«¡Se ha desatado una tormenta de arena!» (A sandstorm kicked up!)")
+	check(_count(msgs, "¡La tormenta de arena zarandea a Pikachu enemigo!") == 4, "«¡La tormenta de arena zarandea a Pikachu enemigo!» 4 turnos (The foe's {0} is buffeted by the sandstorm!)")
+	check(not msgs.any(func(m): return m.contains("zarandea a Tyranitar")), "a Tyranitar (Roca) no le zarandea")
+	check(_count(msgs, "La tormenta de arena ha amainado.") == 1, "«La tormenta de arena ha amainado.» (The sandstorm subsided.)")
+	check(not msgs.has("La tormenta de arena arrecia."), "sin «La tormenta de arena arrecia.» (en pokebw2 existe pero no se usa)")
+	check(_count(s["effects"], "sandstorm") == 1, "la animación de la arena solo al empezar")
+
+
+func _sun_rain_upkeep() -> void:
+	print("  -- sol (Sequía) y lluvia, con los mensajes de cada turno activados")
+	var battle := _open(1, "Pikachu\nAbility: Static\nLevel: 50\n- Splash", _mon("ninetales", "drought", ["splash", "raindance"]), true)
+	var s := await _play(battle, ["move 1", "move 2", "move 1", "move 1", "move 1", "move 1"])
+	var msgs: Array = s["msgs"]
+	check(_count(msgs, "¡El sol pega fuerte!") == 1, "«¡El sol pega fuerte!» al salir con Sequía (The sunlight turned harsh!)")
+	check(_count(msgs, "El sol pega fuerte.") == 1, "con weather_upkeep_messages: «El sol pega fuerte.» al final del turno")
+	check(_count(msgs, "¡Ha empezado a llover!") == 1, "«¡Ha empezado a llover!» (It started to rain!)")
+	check(not msgs.has("El sol vuelve a brillar como siempre."), "la lluvia sustituye al sol sin decir que acaba (ServerControl_ChangeWeatherCore)")
+	check(_count(msgs, "Sigue lloviendo.") == 4, "«Sigue lloviendo.» cada turno que sigue (%d)" % _count(msgs, "Sigue lloviendo."))
+	check(_count(msgs, "Ha dejado de llover.") == 1, "«Ha dejado de llover.» (The rain stopped.)")
+	check(_count(s["effects"], "sun") == 2 and _count(s["effects"], "rain") == 5, "con weather_upkeep_messages la animación se repite cada turno (sol %d, lluvia %d)" % [_count(s["effects"], "sun"), _count(s["effects"], "rain")])
+
+
+func _air_lock() -> void:
+	print("  -- Bucle Aire")
+	var battle := _open(0, "Rayquaza\nAbility: Air Lock\nLevel: 50\n- Splash", _mon("pikachu", "static", ["splash"]))
+	var s := await _play(battle, ["move 1"])
+	check(_count(s["msgs"], "Los efectos del tiempo atmosférico han desaparecido.") == 1, "«Los efectos del tiempo atmosférico han desaparecido.» (The effects of weather disappeared.)")

@@ -476,6 +476,33 @@ if p: await p.finished
 Si un proyecto borra `data/battle/bw2_effects.json` o un efecto, el combate usa la animación de
 Essentials del mismo nombre. Prueba: `tests/test_bw2_effects.tscn`.
 
+### Mensajes y daño del clima
+Como en pokebw2 (`btl_client.c` `BattleClient_ScWeatherStart`/`ScWeatherEnd`, `btl_server_flow.c`
+`ServerControl_TurnCheckWeather`/`ServerControl_WeatherDamage`; textos de `res/text/system/0019.txt`
+y `0018.txt`):
+
+| Caso | pokebw2 | Escena (`BattleScene`) |
+|---|---|---|
+| Empieza el sol / lluvia / arena / granizo (`-weather\|X`) | animación y luego «The sunlight turned harsh!», «It started to rain!», «A sandstorm kicked up!», «It started to hail!» | «¡El sol pega fuerte!», «¡Ha empezado a llover!», «¡Se ha desatado una tormenta de arena!», «¡Ha empezado a granizar!» |
+| El clima sigue (`-weather\|X\|[upkeep]`) | nada: ni mensaje ni animación («The sandstorm rages.» / «The hail crashes down.» están en el banco pero ningún código los usa) | nada; con `weather_upkeep_messages` (como desde Gen 6), la animación y «El sol pega fuerte.», «Sigue lloviendo.», «La tormenta de arena arrecia.», «Sigue granizando.» |
+| Daño (`-damage\|…\|[from] Sandstorm/Hail`) | «{0} is buffeted by the sandstorm!» / «…by the hail!» (y «The wild…», «The foe's…»), antes del golpe | «¡La tormenta de arena zarandea a X!» / «¡El granizo golpea a X!» (X, «X salvaje», «X enemigo»), luego el golpe y la barra |
+| Acaba (`-weather\|none`) | «The sunlight faded.», «The rain stopped.», «The sandstorm subsided.», «The hail stopped.» | «El sol vuelve a brillar como siempre.», «Ha dejado de llover.», «La tormenta de arena ha amainado.», «Ha dejado de granizar.» |
+| Un clima sustituye a otro | solo el nuevo (`ServerControl_ChangeWeatherCore`) | igual |
+| Bucle Aire / Aclimatación | «The effects of weather disappeared.» | «Los efectos del tiempo atmosférico han desaparecido.» |
+
+Los textos están en los `@export` del grupo «Clima» (`weather_start_texts`, `weather_end_texts`,
+`weather_damage_texts`, `weather_upkeep_texts`, `weather_suppressed_text`), por id de Showdown
+(también Nevada y los climas primigenios). `-weather|none` no dice qué clima acaba: la escena lo
+guarda en `_weather`. En todos los mensajes, el Pokémon rival es «X salvaje» contra salvajes y
+«X enemigo» contra entrenadores (`_who`).
+
+El daño lo decide el simulador (Showdown), que coincide con B2W2 (`BtlCalc_GetWeatherDamage`,
+manejadores de `BTL_EVENT_CHECK_WEATHER_DAMAGE`): 1/16 de los PS máximos (mínimo 1) a cada uno
+por orden de velocidad; el granizo no daña a los de tipo Hielo ni a Funda, Muro Mágico, Gélido
+(cura) o Manto Níveo; la arena, a los de tipo Roca, Tierra o Acero ni a Funda, Muro Mágico, Velo
+Arena, Ímpetu Arena o Poder Arena; Excavar y Buceo libran (Vuelo, Bote y Golpe Umbrío no); el
+turno en que el clima acaba no daña. Prueba: `tests/test_climas_combate.tscn`.
+
 ## Cámara de B2W2
 `tools/battle/build_b2w2_camera.py` saca de los guiones de animación de pokebw2
 (`res/battle/animations/moves/*.s`) lo que hace la cámara en cada uno de los 560 movimientos:
