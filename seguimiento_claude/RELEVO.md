@@ -26,6 +26,15 @@ Ficha del Pokémon (`docs/FICHA_POKEMON.md`):
   build_template → `godot --headless --path . res://tests/test_summary_screen.tscn`.
 - Solo pruebas del sistema tocado (no `tests/run_all.sh` entero).
 
+## Sesión del prompt 192-193 (22/11/2026)
+- Editor 3D: Bloquear / Liberar colisión, Recortar / Restaurar lo horneado en los trozos (juego y editor,
+  `recorte_trozos_bw2.gd` = copia de `nucleo/recorte_trozos_3d.gd`), personajes (NPC) editables y warps
+  visibles (`Personajes3D`, `HerrEventos3D`, herramienta 5), mapas nuevos sin trozos (`NuevoMapa3D`, «Nuevo…»).
+  Pruebas: test_terreno_editable_3d, test_personajes_3d, test_nuevo_mapa_3d, test_editor_mapas_3d (pasan).
+- **Queda del prompt 187**: bordes automáticos en el 3D (orilla del agua `shore01`, base y borde de las
+  montañas, transiciones entre materiales) y editar warps/carteles.
+- Lista de lo que falta (pokebw2 y Nova sin Godot): `docs/FALTA_FANGAME.md`.
+
 ## Pendiente / avisos
 - Pruebas que ya fallaban antes de los cambios de esta sesión (comprobado con la versión anterior):
   `test_battle_sequence` (se queda en «Elige un movimiento»), `test_battle_end` (8 comprobaciones),

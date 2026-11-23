@@ -827,6 +827,10 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 
 > una de tus pruebas abrió godot  y quedó en blanco
 
-## 192 · 2026-11-22 21:18 · pendiente
+## 192 · 2026-11-22 21:18 · resuelto
 
 > revisa lo ultimo que quedó pendiente, analiza y continua segun se requiere, noomengine
+
+## 193 · 2026-11-22 21:38 · resuelto
+
+> depues de eso commiteas y pusheas, me haces una lista viendo todo lo de pokebw2 que nos falta agregar a noomegine y viendo lo que le falta a nova para que no necesitemos de godot para hacer un fangame completo
