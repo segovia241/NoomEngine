@@ -96,6 +96,13 @@ func _preview() -> void:
 
 
 ## info: {name, level, hp, max, status, gender ("M"/"F"), exp (0..1), icon, tera}. Vacío = oculto.
+## Cambia la posición de reposo del cuadro (a la que vuelve al deslizarse y al reiniciarse): la usa
+## la escena de combate para colocar los de dobles y triples.
+func set_base_position(p: Vector2) -> void:
+	_base_position = p
+	position = p
+
+
 func setup(info: Dictionary) -> void:
 	if not is_node_ready():
 		await ready

@@ -132,7 +132,7 @@ func _trainer(map: RpgMap, trainer: ObjectEvent) -> void:
 	check(battle.prize_money == 112, "y su premio")
 	while battle.mode != 2:
 		await frames(1)
-	check(String(battle.active["p2"].get("name", "")) == "Patrat", "saca a Patrat (%s)" % battle.active["p2"].get("name", ""))
+	check(String(battle.active["p2a"].get("name", "")) == "Patrat", "saca a Patrat (%s)" % battle.active["p2a"].get("name", ""))
 	var r: Dictionary = battle.bridge.use_item(GameItem.get_item(&"pokeball"))
 	check(String(r.get("message", "")).contains("Entrenador ha bloqueado"), "contra un entrenador la Poké Ball se bloquea")
 	# HUIR contra un entrenador: el aviso de B2W2 y otra vez el menú, sin gastar el turno.

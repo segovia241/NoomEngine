@@ -94,6 +94,7 @@ func combate(seed: String, nivel_mio := 50, nivel_rival := 50) -> void:
 	var parado := 0
 	var t0 := Time.get_ticks_msec()
 	var acabado := false
+	var huds_vistos := false
 	while Time.get_ticks_msec() - t0 < 300000:
 		if not is_instance_valid(battle) or not battle.is_inside_tree():
 			print("PROBE   la escena de combate salió del árbol (modo %s, ganador «%s»)" % [battle.mode if is_instance_valid(battle) else -1, battle.winner if is_instance_valid(battle) else "?"])
@@ -101,6 +102,18 @@ func combate(seed: String, nivel_mio := 50, nivel_rival := 50) -> void:
 			break
 		await get_tree().physics_frame
 		var modo: int = battle.mode
+		# La primera vez que toca elegir: un cuadro de PS por Pokémon (cuatro), como B2W2 en dobles.
+		if not huds_vistos and modo == battle.Mode.MAIN:
+			huds_vistos = true
+			var cuadros: Array = battle._panels.values()
+			var visibles := cuadros.filter(func(c: Control) -> bool: return c.visible)
+			var solapan := false
+			for i in cuadros.size():
+				for j in range(i + 1, cuadros.size()):
+					if Rect2(cuadros[i].position, cuadros[i].size).grow(-1).intersects(Rect2(cuadros[j].position, cuadros[j].size).grow(-1)):
+						solapan = true
+			check(battle._panels.size() == 4 and visibles.size() == 4 and not solapan, "[%s] dobles: un cuadro de PS por Pokémon (%d, visibles %d, se tapan: %s %s)" % [seed, battle._panels.size(), visibles.size(), solapan, battle._panels.keys().map(func(k): return "%s %s %s" % [k, battle._panels[k].position, battle._panels[k].size])])
+			check(battle.active["p1b"].get("name", "") != "" and battle.active["p2b"].get("name", "") != "", "[%s] dobles: los dos de cada lado en active (p1b %s, p2b %s)" % [seed, battle.active["p1b"].get("name", ""), battle.active["p2b"].get("name", "")])
 		var texto: String = battle.get_node("%MessageLabel").text
 		var firma := "%d|%s|%d|%d|%s" % [modo, texto, battle.cursor, battle.choice_slot, battle.events.size()]
 		if firma == ultimo:

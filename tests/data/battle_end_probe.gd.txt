@@ -202,7 +202,7 @@ func _trainer_win() -> void:
 	battle._note_amulet_coin(pika.nickname if not pika.nickname.is_empty() else "Pikachu")
 	check(battle._money_doubled, "Pikachu con la Moneda Amuleto sale: el dinero se dobla")
 	battle._last_move_user = "p1a: Pikachu"
-	battle.active["p1"] = {"level": 10}
+	battle.active["p1a"] = {"level": 10}
 	battle._parse_line("|-fieldactivate|move: Pay Day")
 	check(battle._bonus_money == 50, "Día de Pago: nivel 10 × 5 (%d)" % battle._bonus_money)
 	battle.winner = "Tú"

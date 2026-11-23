@@ -198,7 +198,7 @@ func _ready() -> void:
 		t += 1
 	Input.action_release("nova_a")
 	await frames(2)
-	check(battle.mode == 2 and battle.active["p1"].get("name", "") == "Raichu", "combate con el equipo de la partida (%s)" % battle.active["p1"].get("name", ""))
+	check(battle.mode == 2 and battle.active["p1a"].get("name", "") == "Raichu", "combate con el equipo de la partida (%s)" % battle.active["p1a"].get("name", ""))
 	var sim: PSPokemon = battle.bridge.sim_of(0)
 	sim.hp = 10
 	var turn_before: int = battle.runner.stream.battle.turn

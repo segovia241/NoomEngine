@@ -84,8 +84,8 @@ func _run(kind: int, label: String) -> void:
 		check(battle.encounter == 1 and battle.wild_team.contains("Pikachu") and battle.wild_team.contains("Eevee"), "salvaje con los Pokémon del rival")
 	while battle.mode != 2:
 		await frames(1)
-	check(String(battle.active["p1"].get("name", "")) == "Garchomp", "saca a mi Garchomp (%s)" % battle.active["p1"].get("name", ""))
-	check(String(battle.active["p2"].get("name", "")) == "Pikachu", "el rival saca a Pikachu (%s)" % battle.active["p2"].get("name", ""))
+	check(String(battle.active["p1a"].get("name", "")) == "Garchomp", "saca a mi Garchomp (%s)" % battle.active["p1a"].get("name", ""))
+	check(String(battle.active["p2a"].get("name", "")) == "Pikachu", "el rival saca a Pikachu (%s)" % battle.active["p2a"].get("name", ""))
 	battle.winner = "Tú"
 	battle._finish_battle()
 	await _map()

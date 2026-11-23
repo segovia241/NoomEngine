@@ -92,8 +92,8 @@ func faint_switch() -> void:
 			var want := txt.trim_prefix("¡Adelante, ").trim_suffix("!")
 			if shown.size() != 1 or String(shown[0].get_meta("species")) != want:
 				bad.append([want, shown.map(func(c): return c.get_meta("species"))])
-			if battle.active["p1"].get("name", "") != want:
-				bad.append(["active", battle.active["p1"].get("name", "")])
+			if battle.active["p1a"].get("name", "") != want:
+				bad.append(["active", battle.active["p1a"].get("name", "")])
 			if txt != "¡Adelante, Pikachu!":
 				switches += 1
 		# Cambio forzado: la lista del equipo (PartyScreen en modo COMBATE); el primero que puede salir.

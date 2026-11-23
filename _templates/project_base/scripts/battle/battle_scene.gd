@@ -346,11 +346,15 @@ const MONEY_DOUBLING_ITEMS: Array[StringName] = [&"amuletcoin", &"luckincense"]
 var _foe_team_size := 0
 var _foes_fainted := 0
 var _finishing := false
-var active := {"p1": {}, "p2": {}}   # nombre, nivel, hp, max, estado
+## Por puesto ("p1a", "p2a", "p1b", "p2b", "p1c", "p2c"): nombre, nivel, hp, max, estado...
+var active := {}
+## El puesto del Pokémon del jugador al que se le da la experiencia / sube de nivel ahora.
+var _exp_pos := "p1a"
 
 @onready var view: BattleStageView = $Stage
 @onready var _msg_label: Label = %MessageLabel
-@onready var _panels := {"p1": %PlayerHud, "p2": %FoeHud}
+## Cuadros de PS por puesto (como active): en dobles y triples, uno por Pokémon (_build_huds).
+var _panels := {}
 @onready var _ability_popups := {"p1": get_node_or_null("%PlayerAbility"), "p2": get_node_or_null("%FoeAbility")}
 ## Última habilidad enseñada (para no repetirla en varias líneas del mismo efecto).
 var _last_ability := ""
@@ -381,8 +385,9 @@ func _ready() -> void:
 func _build_ui() -> void:
 	if stage != null or not GameState.battle_stage_id.is_empty() or view.stage == null:
 		view.stage = _pick_stage()
-	for side in _panels:
-		_panels[side].setup({})
+	_build_huds()
+	for k in _panels:
+		_panels[k].setup({})
 	%CommandPanel.visible = false
 	%PartyPanel.visible = false
 	%ActionButton.setup("", false)
@@ -499,13 +504,87 @@ func _slot_of(ident: String) -> int:
 	return pos * 2 + side
 
 
-func _refresh_panel(side: String) -> void:
-	var a: Dictionary = active[side]
+## Los puestos del combate ("p1a", "p2a", "p1b"...), según side_size().
+func _positions() -> Array:
+	var out := []
+	for i in side_size():
+		var letter := char("a".unicode_at(0) + i)
+		out.append("p1" + letter)
+		out.append("p2" + letter)
+	return out
+
+
+## Puesto de un ident ("p1a: X" -> "p1a"; "p2: X" -> "p2a").
+func _pos_of(ident: String) -> String:
+	if ident.length() > 2 and ident[2] >= "a" and ident[2] <= "c":
+		return ident.substr(0, 3)
+	return ident.substr(0, 2) + "a"
+
+
+## El puesto del jugador donde está el Pokémon de nombre `name` ("" si no está en el campo).
+func _player_pos_of(name: String) -> String:
+	for k in active:
+		if String(k).begins_with("p1") and not active[k].is_empty() and active[k].get("name", "") == name:
+			return k
+	return ""
+
+
+## Posiciones de los cuadros de PS de B2W2 (BtlvGauge_SetPos, btlv_gauge.c; píxeles de la DS) por
+## posición de la vista: 0 / 1 en individuales; 2, 4 (jugador) y 3, 5 (rival) en dobles; 2, 4, 6 y
+## 3, 5, 7 en triples.
+const GAUGE_POS_BASE := [Vector2(216, 120), Vector2(44, 40), Vector2(216, 100), Vector2(48, 28), Vector2(220, 128), Vector2(44, 52)]
+const GAUGE_POS_TRIPLE := [Vector2(216, 120), Vector2(44, 40), Vector2(216, 98), Vector2(48, 20), Vector2(220, 117), Vector2(44, 39), Vector2(224, 136), Vector2(40, 58)]
+
+
+## Un cuadro de PS por puesto: los de la escena (%PlayerHud, %FoeHud) son los de individuales; en
+## dobles y triples se colocan como en B2W2 (desplazados lo que difieren de los de individuales, ×2) y
+## se añaden copias para los demás puestos.
+func _build_huds() -> void:
+	active.clear()
+	_panels.clear()
+	var base := {"p1": %PlayerHud as Control, "p2": %FoeHud as Control}
+	var n := side_size()
+	var shift := {"p1": Vector2.ZERO, "p2": Vector2.ZERO}
+	var offsets := {}
+	if n > 1:
+		var table: Array = GAUGE_POS_TRIPLE if n == 3 else GAUGE_POS_BASE
+		for i in n:
+			for sd in ["p1", "p2"]:
+				var single: Vector2 = GAUGE_POS_BASE[0 if sd == "p1" else 1]
+				var view_pos: Vector2 = table[2 + i * 2 + (0 if sd == "p1" else 1)]
+				offsets[sd + char("a".unicode_at(0) + i)] = (view_pos - single) * 2.0
+		# Ninguno más arriba que el de individuales (el rival ya va pegado al borde de arriba).
+		for k in offsets:
+			var sd := String(k).substr(0, 2)
+			shift[sd].y = maxf(shift[sd].y, -offsets[k].y) if sd == "p2" else shift[sd].y
+	for k in _positions():
+		var sd := String(k).substr(0, 2)
+		var hud: Control = base[sd]
+		if not String(k).ends_with("a"):
+			hud = base[sd].duplicate() as Control
+			hud.unique_name_in_owner = false
+			hud.name = ("PlayerHud" if sd == "p1" else "FoeHud") + String(k).right(1).to_upper()
+			base[sd].get_parent().add_child(hud)
+		active[k] = {}
+		_panels[k] = hud
+	if n > 1:
+		var start := {"p1": base["p1"].position, "p2": base["p2"].position}
+		for k in _panels:
+			var sd := String(k).substr(0, 2)
+			var destino: Vector2 = start[sd] + offsets[k] + shift[sd]
+			if _panels[k].has_method("set_base_position"):
+				_panels[k].set_base_position(destino)
+			else:
+				_panels[k].position = destino
+
+
+func _refresh_panel(pos: String) -> void:
+	var a: Dictionary = active[pos]
 	if a.is_empty():
-		_panels[side].setup({})
+		_panels[pos].setup({})
 		return
-	_panels[side].setup({"name": a["name"], "level": a["level"], "hp": a["hp"], "max": a["max"],
-		"status": a.get("status", ""), "gender": a.get("gender", ""), "exp": _exp_ratio(side),
+	_panels[pos].setup({"name": a["name"], "level": a["level"], "hp": a["hp"], "max": a["max"],
+		"status": a.get("status", ""), "gender": a.get("gender", ""), "exp": _exp_ratio(pos),
 		"icon": a.get("icon", null), "tera": a.get("tera", ""), "types": a.get("types", [])})
 
 
@@ -516,8 +595,8 @@ static func species_types(species: String) -> Array:
 
 
 ## Barra de experiencia del Pokémon del jugador (si es de la partida): 0..1 dentro de su nivel.
-func _exp_ratio(side: String) -> float:
-	var p := _party_mon(String(active[side].get("name", ""))) if side == "p1" else null
+func _exp_ratio(pos: String) -> float:
+	var p := _party_mon(String(active[pos].get("name", ""))) if pos.begins_with("p1") else null
 	return p.exp_progress() if p != null else 0.0
 
 
@@ -710,13 +789,14 @@ func _who(ident: String) -> String:
 
 ## "123/300 par" -> [123, 300, "par"]; "0 fnt" -> [0, max, "fnt"]. Para el jugador, los
 ## porcentajes del registro se pasan a sus PS reales si se conocen.
-func _parse_hp(text: String, side: String, name: String = "") -> Array:
+func _parse_hp(text: String, pos: String, name: String = "") -> Array:
+	var side := pos.substr(0, 2)
 	var parts := text.split(" ")
 	var status := parts[1] if parts.size() > 1 else ""
 	if name.is_empty():
-		name = String(active[side].get("name", ""))
+		name = String(active[pos].get("name", ""))
 	var hp := 0
-	var mx := int(active[side].get("max", 1))
+	var mx := int(active[pos].get("max", 1))
 	if parts[0].contains("/"):
 		hp = int(parts[0].split("/")[0])
 		mx = int(parts[0].split("/")[1])
@@ -779,7 +859,10 @@ func _award_exp(foe_name: String) -> void:
 		exp_rules.add_evs(pk, info["species"])
 		if gain <= 0:
 			continue
-		var on_field: bool = active["p1"].get("name", "") == pk.display_name() and not active["p1"].is_empty()
+		_exp_pos = _player_pos_of(pk.display_name())
+		var on_field := not _exp_pos.is_empty()
+		if not on_field:
+			_exp_pos = "p1a"
 		var start := pk.exp_progress()
 		var old_level := pk.level
 		var levels := pk.add_exp(gain)
@@ -803,10 +886,10 @@ func _award_exp(foe_name: String) -> void:
 			bridge.apply_level_up(i)
 			if on_field:
 				var s := bridge.sim_of(i)
-				active["p1"]["level"] = pk.level
-				active["p1"]["hp"] = int(s.hp) if s else pk.hp
-				active["p1"]["max"] = int(s.maxhp) if s else pk.max_hp()
-				_panels["p1"].set_level(pk.level, active["p1"]["hp"], active["p1"]["max"])
+				active[_exp_pos]["level"] = pk.level
+				active[_exp_pos]["hp"] = int(s.hp) if s else pk.hp
+				active[_exp_pos]["max"] = int(s.maxhp) if s else pk.max_hp()
+				_panels[_exp_pos].set_level(pk.level, active[_exp_pos]["hp"], active[_exp_pos]["max"])
 			await _check_level_evolution(i, pk, on_field)
 	if others:
 		await _show("¡Tus otros Pokémon también ganaron puntos de experiencia!")
@@ -831,14 +914,15 @@ func _check_level_evolution(i: int, pk: PartyPokemon, on_field: bool) -> void:
 	var new_name := bridge.apply_evolution(i)
 	if on_field:
 		var s := bridge.sim_of(i)
+		var slot := _slot_of(_exp_pos)
 		_field["p1"] = new_name
-		active["p1"]["name"] = new_name
-		active["p1"]["types"] = species_types(pk.species)
-		active["p1"]["hp"] = int(s.hp) if s else pk.hp
-		active["p1"]["max"] = int(s.maxhp) if s else pk.max_hp()
-		_species[0] = pk.species
-		view.set_battler(0, pk.species, new_name)
-		_refresh_panel("p1")
+		active[_exp_pos]["name"] = new_name
+		active[_exp_pos]["types"] = species_types(pk.species)
+		active[_exp_pos]["hp"] = int(s.hp) if s else pk.hp
+		active[_exp_pos]["max"] = int(s.maxhp) if s else pk.max_hp()
+		_species[slot] = pk.species
+		view.set_battler(slot, pk.species, new_name)
+		_refresh_panel(_exp_pos)
 
 
 ## Al terminar el combate: las evoluciones por nivel pendientes (sin el flag battle_evolution).
@@ -871,11 +955,11 @@ func _level_up(i: int, pk: PartyPokemon, lv: int, on_field: bool) -> void:
 	var after := _stats_at(pk, lv)
 	if on_field:
 		var mx := int(after["hp"])
-		var hp := mini(mx, int(active["p1"].get("hp", mx)) + mx - int(before["hp"]))
-		active["p1"]["level"] = lv
-		active["p1"]["hp"] = hp
-		active["p1"]["max"] = mx
-		_panels["p1"].set_level(lv, hp, mx)
+		var hp := mini(mx, int(active[_exp_pos].get("hp", mx)) + mx - int(before["hp"]))
+		active[_exp_pos]["level"] = lv
+		active[_exp_pos]["hp"] = hp
+		active[_exp_pos]["max"] = mx
+		_panels[_exp_pos].set_level(lv, hp, mx)
 		if not level_up_animation.is_empty():
 			var anim := view.play_animation(level_up_animation, 0, -1, true)
 			if anim != null:
@@ -924,7 +1008,7 @@ func _fill_exp(from: float, to: float) -> void:
 	if sound_exp != null:
 		_exp_player.stream = sound_exp
 		_exp_player.play()
-	await _wait_tween(_panels["p1"].animate_exp(from, to))
+	await _wait_tween(_panels[_exp_pos].animate_exp(from, to))
 	_exp_player.stop()
 	if to >= 1.0 and sound_exp_full != null:
 		_exp_player.stream = sound_exp_full
@@ -1046,7 +1130,7 @@ func _place(e: Dictionary) -> void:
 	var hp: Array = e["hp"]
 	_species[slot] = e["species"]
 	view.shiny_slots[slot] = e["shiny"]
-	active[e["side"]] = {"name": e["name"], "level": e["level"], "hp": hp[0], "max": hp[1], "status": hp[2],
+	active[e["pos"]] = {"name": e["name"], "level": e["level"], "hp": hp[0], "max": hp[1], "status": hp[2],
 		"gender": e["gender"], "types": species_types(e["species"])}
 	view.set_battler(slot, e["species"], e["name"])
 
@@ -1114,7 +1198,7 @@ func _play_intro() -> void:
 		await _wait_cries(await _send_out_all(foes, false))
 		await _wait_message(intro_message_frames / 2)
 	for e in foes:
-		_refresh_panel("p2")
+		_refresh_panel(e["pos"])
 	_say("")
 	# El jugador: la cámara va a su lado mientras lanza la Poké Ball.
 	for e in mine:
@@ -1135,7 +1219,8 @@ func _play_intro() -> void:
 		await _wait_time(intro_after_send_out)
 		view.camera.reset()
 		await view.camera.wait()
-		_refresh_panel("p1")
+		for e in mine:
+			_refresh_panel(e["pos"])
 		await _wait_time(intro_after_send_out)
 
 
@@ -1358,16 +1443,16 @@ func _fx_of(slot: int) -> Dictionary:
 
 
 ## PS de un lado a partir del registro, con la barra animada. Devuelve el Tween de la barra.
-func _animate_hp(side: String, hp_text: String) -> Tween:
-	if active[side].is_empty():
+func _animate_hp(pos: String, hp_text: String) -> Tween:
+	if active[pos].is_empty():
 		return null
-	var hp := _parse_hp(hp_text, side)
-	active[side]["hp"] = hp[0]
-	active[side]["max"] = hp[1]
-	if hp[2] != "fnt" and hp[2] != active[side].get("status", ""):
-		active[side]["status"] = hp[2]
-		_panels[side].set_status(hp[2])
-	return _panels[side].animate_hp(float(hp[0]), float(hp[1]))
+	var hp := _parse_hp(hp_text, pos)
+	active[pos]["hp"] = hp[0]
+	active[pos]["max"] = hp[1]
+	if hp[2] != "fnt" and hp[2] != active[pos].get("status", ""):
+		active[pos]["status"] = hp[2]
+		_panels[pos].set_status(hp[2])
+	return _panels[pos].animate_hp(float(hp[0]), float(hp[1]))
 
 
 func _parse_line(line: String) -> void:
@@ -1393,6 +1478,7 @@ func _parse_line(line: String) -> void:
 			_flush_fx()
 			_cam_back()
 			var side := _side_of(p[2])
+			var pos := _pos_of(p[2])
 			var name := _name_of(p[2])
 			if side == "p1":
 				_note_amulet_coin(name)
@@ -1407,7 +1493,7 @@ func _parse_line(line: String) -> void:
 					gender = d
 				if d.begins_with("L"):
 					level = int(d.substr(1))
-			var hp := _parse_hp(p[4], side, name)
+			var hp := _parse_hp(p[4], pos, name)
 			var text := (player_send_out_text % name) if side == "p1" else (trainer_send_out_text % [trainer_name, name])
 			_field[side] = name
 			if side == "p2":
@@ -1416,7 +1502,7 @@ func _parse_line(line: String) -> void:
 				if PlayerData.current != null:
 					PlayerData.current.pokedex.register_seen(species, gender, details.has("shiny"))
 			_mark_participation()
-			var entry := {"side": side, "slot": slot, "species": species, "name": name, "level": level, "hp": hp,
+			var entry := {"side": side, "pos": pos, "slot": slot, "species": species, "name": name, "level": level, "hp": hp,
 				"gender": gender, "shiny": details.has("shiny"), "ball": _ball_of(side, name)}
 			# Los que salen antes del primer turno van a la presentación (_play_intro), como en B2W2.
 			if _intro_pending:
@@ -1433,7 +1519,7 @@ func _parse_line(line: String) -> void:
 					var old := view.get_battler(slot)
 					var tw := create_tween()
 					tw.tween_property(old, "modulate:a", 0.0, 0.25)
-					_panels[side].hide_box()
+					_panels[pos].hide_box()
 					await _wait_tween(tw)
 				_place(entry)
 				# «¡Adelante, X!» y sale de su Poké Ball (el jugador la lanza; el entrenador rival la
@@ -1443,7 +1529,7 @@ func _parse_line(line: String) -> void:
 					await _wait_cries(await _send_out_all([entry], thrown))
 				else:
 					_cry(slot)
-				_refresh_panel(side)
+				_refresh_panel(pos)
 				await _wait_message(message_frames / 2))
 		"move":
 			_flush_fx()
@@ -1486,6 +1572,7 @@ func _parse_line(line: String) -> void:
 			_fx_of(_slot_of(p[2]))["eff"] = "weak"
 		"-damage":
 			var side := _side_of(p[2])
+			var pos := _pos_of(p[2])
 			var slot := _slot_of(p[2])
 			var hp_text := p[3]
 			var residual := line.contains("[from]")
@@ -1507,7 +1594,7 @@ func _parse_line(line: String) -> void:
 					hit_tw = view.hit(slot, _move_tint)
 				else:
 					hit_tw = view.hit(slot, Color.WHITE, 2, 0.16)
-				var bar_tw := _animate_hp(side, hp_text)
+				var bar_tw := _animate_hp(pos, hp_text)
 				await _wait_tween(hit_tw)
 				await _wait_tween(bar_tw))
 			if not residual:
@@ -1515,11 +1602,12 @@ func _parse_line(line: String) -> void:
 				_fx_messages(fx)
 		"-heal", "-sethp":
 			var side := _side_of(p[2])
+			var pos := _pos_of(p[2])
 			var slot := _slot_of(p[2])
 			var hp_text := p[3]
 			if p[1] == "-heal":
 				_common("use_item" if line.contains("[from] item:") else "health_up", slot, sound_heal)
-			_anim(func() -> void: await _wait_tween(_animate_hp(side, hp_text)))
+			_anim(func() -> void: await _wait_tween(_animate_hp(pos, hp_text)))
 		"-immune":
 			_flush_fx()
 			_msg("No afecta a %s…" % _who(p[2]))
@@ -1540,15 +1628,16 @@ func _parse_line(line: String) -> void:
 			_flush_fx()
 			_cam_back()
 			var side := _side_of(p[2])
+			var pos := _pos_of(p[2])
 			var slot := _slot_of(p[2])
 			_anim(func() -> void:
 				# pokeemerald BattleScript_FaintTarget: grito, pausa, cae; B2W2: además se va el cuadro.
 				var cry_time := _cry(slot, true)
 				await _wait_time(minf(cry_time, faint_cry_max_time))
 				_play(sound_faint)
-				_panels[side].hide_box()
+				_panels[pos].hide_box()
 				await _wait_tween(view.faint(slot))
-				active[side] = {})
+				active[pos] = {})
 			_msg("¡%s se debilitó!" % _who(p[2]))
 			var fainted_name := _name_of(p[2])
 			if side == "p1":
@@ -1563,19 +1652,21 @@ func _parse_line(line: String) -> void:
 				_anim(func() -> void: await _award_exp(fainted_name))
 		"-status":
 			var side := _side_of(p[2])
+			var pos := _pos_of(p[2])
 			var st := p[3]
 			if STATUS_ANIMS.has(st):
 				_common(STATUS_ANIMS[st], _slot_of(p[2]))
 			_event("¡%s %s!" % [_who(p[2]), STATUS_TEXT.get(st, st)], func() -> void:
-				if not active[side].is_empty():
-					active[side]["status"] = st
-					_panels[side].set_status(st))
+				if not active[pos].is_empty():
+					active[pos]["status"] = st
+					_panels[pos].set_status(st))
 		"-curestatus":
 			var side := _side_of(p[2])
+			var pos := _pos_of(p[2])
 			_anim(func() -> void:
-				if not active[side].is_empty():
-					active[side]["status"] = ""
-					_panels[side].set_status(""))
+				if not active[pos].is_empty():
+					active[pos]["status"] = ""
+					_panels[pos].set_status(""))
 		"-boost", "-unboost":
 			var amount := int(p[4]) if p.size() > 4 else 1
 			var up := p[1] == "-boost"
@@ -1584,30 +1675,33 @@ func _parse_line(line: String) -> void:
 			_msg("¡%s de %s %s!" % [STAT_NAMES.get(p[3], p[3]), _who(p[2]), word])
 		"-terastallize":
 			var side := _side_of(p[2])
+			var pos := _pos_of(p[2])
 			var slot := _slot_of(p[2])
 			var tera_type := p[3]
 			_common("rainbow_t", slot)
 			_anim(func() -> void:
-				active[side]["tera"] = tera_type
-				active[side]["types"] = [tera_type]
-				_panels[side].set_tera(ItemEffects.TYPE_NAMES.get(tera_type, tera_type))
-				_panels[side].set_types([tera_type])
+				active[pos]["tera"] = tera_type
+				active[pos]["types"] = [tera_type]
+				_panels[pos].set_tera(ItemEffects.TYPE_NAMES.get(tera_type, tera_type))
+				_panels[pos].set_types([tera_type])
 				mechanic_triggered.emit("tera", side, slot, {"name": _name_of(p[2]), "type": tera_type}))
 			_msg("¡%s se ha teracristalizado en tipo %s!" % [_who(p[2]), ItemEffects.TYPE_NAMES.get(tera_type, tera_type)])
 		"-mega":
 			var side := _side_of(p[2])
+			var pos := _pos_of(p[2])
 			var slot := _slot_of(p[2])
 			var species := p[3] if p.size() > 3 else ""
 			_msg("¡%s reacciona a la Megapiedra!" % _who(p[2]))
 			_common("mega_evolution", slot)
 			_take_forme(slot)
 			_anim(func() -> void:
-				active[side]["icon"] = icon_mega
-				_panels[side].set_mechanic_icon(icon_mega)
+				active[pos]["icon"] = icon_mega
+				_panels[pos].set_mechanic_icon(icon_mega)
 				mechanic_triggered.emit("mega", side, slot, {"name": _name_of(p[2]), "species": species}))
 			_msg("¡%s ha megaevolucionado!" % _who(p[2]))
 		"-primal":
 			var side := _side_of(p[2])
+			var pos := _pos_of(p[2])
 			var slot := _slot_of(p[2])
 			var ident := p[2]
 			# La especie se mira al reproducir (al salir al campo aún no está en _species).
@@ -1620,12 +1714,13 @@ func _parse_line(line: String) -> void:
 			_take_forme(slot)
 			_anim(func() -> void:
 				var icon := icon_primal_kyogre if is_kyogre.call() else icon_primal_groudon
-				active[side]["icon"] = icon
-				_panels[side].set_mechanic_icon(icon)
+				active[pos]["icon"] = icon
+				_panels[pos].set_mechanic_icon(icon)
 				mechanic_triggered.emit("primal", side, slot, {"name": _name_of(ident)}))
 			_msg("¡Regresión Primigenia de %s! ¡Ha recuperado su apariencia primitiva!" % _who(ident))
 		"-burst":
 			var side := _side_of(p[2])
+			var pos := _pos_of(p[2])
 			var slot := _slot_of(p[2])
 			_msg("¡Una luz deslumbrante emana de %s!" % _who(p[2]))
 			_common("ultra_burst", slot)
@@ -1634,6 +1729,7 @@ func _parse_line(line: String) -> void:
 			_msg("¡%s ha recuperado su verdadera forma con la Ultraexplosión!" % _who(p[2]))
 		"-zpower":
 			var side := _side_of(p[2])
+			var pos := _pos_of(p[2])
 			var slot := _slot_of(p[2])
 			_common("zpower", slot)
 			_anim(func() -> void: mechanic_triggered.emit("zmove", side, slot, {"name": _name_of(p[2])}))
@@ -1645,7 +1741,7 @@ func _parse_line(line: String) -> void:
 			var name := _name_of(p[2])
 			var swap := func() -> void:
 				_species[slot] = new_species
-				var sd := "p1" if slot % 2 == 0 else "p2"
+				var sd := ("p1" if slot % 2 == 0 else "p2") + char("a".unicode_at(0) + slot / 2)
 				if not active[sd].is_empty() and active[sd].get("tera", "") == "":
 					active[sd]["types"] = species_types(new_species)
 					_panels[sd].set_types(active[sd]["types"])
@@ -1662,6 +1758,7 @@ func _parse_line(line: String) -> void:
 		"-start":
 			var slot := _slot_of(p[2])
 			var side := _side_of(p[2])
+			var pos := _pos_of(p[2])
 			var what := p[3] if p.size() > 3 else ""
 			if what == "Dynamax":
 				var gmax := p.size() > 4 and p[4] == "Gmax"
@@ -1702,7 +1799,7 @@ func _parse_line(line: String) -> void:
 		"-fieldactivate":
 			# Día de Pago (HandlerPayDay): nivel de quien lo usa × 5, de cualquier lado.
 			if p[2].trim_prefix("move: ") == "Pay Day" and not _last_move_user.is_empty():
-				var lv := int(active.get(_side_of(_last_move_user), {}).get("level", 0))
+				var lv := int(active.get(_pos_of(_last_move_user), {}).get("level", 0))
 				_bonus_money = mini(_bonus_money + lv * 5, MAX_MONEY)
 		"-fieldstart":
 			var t := p[2].trim_prefix("move: ")
@@ -1802,10 +1899,11 @@ func _sync_player_hp() -> void:
 		var cond := String(d.get("condition", "")).split(" ")
 		if cond[0].contains("/"):
 			real_max[name] = int(cond[0].split("/")[1])
-			if bool(d.get("active", false)) and active["p1"].get("name", "") == name:
-				active["p1"]["hp"] = int(cond[0].split("/")[0])
-				active["p1"]["max"] = real_max[name]
-				_refresh_panel("p1")
+			var mpos := _player_pos_of(name) if bool(d.get("active", false)) else ""
+			if not mpos.is_empty():
+				active[mpos]["hp"] = int(cond[0].split("/")[0])
+				active[mpos]["max"] = real_max[name]
+				_refresh_panel(mpos)
 
 
 func _open_moves() -> void:
@@ -2167,7 +2265,7 @@ func slot_name() -> String:
 		if not ident.is_empty():
 			return _name_of(ident)
 		return String(mons[choice_slot].get("details", "")).split(",")[0]
-	return String(active["p1"].get("name", ""))
+	return String(active.get("p1a", {}).get("name", ""))
 
 
 ## ¿Hay que elegir para el puesto i? Con un cambio forzado, solo los que deben cambiar; si no, los
