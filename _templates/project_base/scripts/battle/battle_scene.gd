@@ -218,6 +218,10 @@ const NO_RUNNING_TEXT := "¡No! ¡No puedes huir de un combate contra un Entrena
 @export_multiline var trainer_team := ""
 ## Pokémon salvajes (texto de equipo de Showdown; vacío = aleatorios del formato: uno, o dos en dobles).
 @export_multiline var wild_team := ""
+## Los mismos Pokémon salvajes como PartyPokemon (opcional; los que crean los encuentros). Si
+## `wild_team` está vacío, el equipo sale de ellos; al capturar uno se guarda ese mismo (con sus IVs,
+## naturaleza y personalidad) y no uno rehecho desde el combate.
+var wild_party: Array[PartyPokemon] = []
 @export var wild_intro_text := "¡Un %s salvaje apareció!"
 @export var wild_intro_text_many := "¡Aparecieron %s salvajes!"
 @export var trainer_intro_text := "¡%s quiere luchar!"
@@ -437,6 +441,10 @@ var _fx := {}               # puesto -> {"crit": bool, "eff": "super"/"weak"/""}
 var _cam_away := false      # la cámara está fuera del encuadre normal por un ataque
 var _move_tint := Color.WHITE
 var _split := 0
+## «-boost|<quién>» o «-unboost|<quién>» de la última línea si era un cambio de características: los
+## siguientes seguidos del mismo Pokémon en el mismo sentido (Avivar, Paz Mental, Danza Dragón...)
+## comparten el efecto y el encuadre de la cámara del primero y solo añaden su mensaje.
+var _boost_group := ""
 ## Cambio de forma pendiente por puesto: Showdown escribe detailschange antes de -mega/-primal/
 ## -burst, pero en pantalla la animación va primero y la nueva forma aparece al final.
 var _forme_pending := {}
@@ -1004,6 +1012,11 @@ func _init_battle(seed: String, r: PSBattleRunner) -> void:
 			indices.append(i)
 	var foe_team := ""
 	if encounter == Encounter.WILD:
+		if wild_team.strip_edges().is_empty() and not wild_party.is_empty():
+			var sets := PackedStringArray()
+			for wp in wild_party:
+				sets.append(wp.to_showdown_set())
+			wild_team = "\n\n".join(sets)
 		if not wild_team.strip_edges().is_empty():
 			foe_team = wild_team
 		else:
@@ -1018,6 +1031,8 @@ func _init_battle(seed: String, r: PSBattleRunner) -> void:
 	bridge = BattleBagBridge.new(r, party if not team.is_empty() else ([] as Array[PartyPokemon]), indices)
 	# Contra salvajes la mochila deja lanzar Poké Balls (y la Cuerda Huida); contra entrenadores no.
 	bridge.wild = encounter == Encounter.WILD
+	if bridge.wild:
+		bridge.wild_party = wild_party
 	bridge.no_balls = no_balls or (not no_balls_flag.is_empty() and NovaScript.get_flag(no_balls_flag))
 	bridge.capture_context = {"dark_grass": dark_grass, "fishing": fishing, "dark_place": dark_place}
 	if not team.is_empty():
@@ -1782,6 +1797,8 @@ func _parse_line(line: String) -> void:
 		_split -= 1
 		if _split == 0:
 			return
+	if p[1] != "-boost" and p[1] != "-unboost":
+		_boost_group = ""
 	if show_ability_popups:
 		if p[1] in ["move", "switch", "drag", "turn", "upkeep", "faint", "cant"]:
 			_last_ability = ""
@@ -1988,7 +2005,13 @@ func _parse_line(line: String) -> void:
 			var amount := int(p[4]) if p.size() > 4 else 1
 			var up := p[1] == "-boost"
 			var word := ("subió" if amount < 2 else "subió mucho") if up else ("bajó" if amount < 2 else "bajó mucho")
-			_bw2_effect("stat_up" if up else "stat_down", _slot_of(p[2]), sound_stat_up if up else sound_stat_down)
+			# En B2W2 cada característica pide su efecto (SC_STAT_UP_EFFECT en ServerDisplay_StatChange),
+			# y el efecto acerca la cámara y la devuelve: con dos seguidas se veían dos acercamientos. Aquí
+			# un solo efecto (un encuadre) por grupo de subidas o bajadas seguidas, y luego sus mensajes.
+			var group := "%s|%s" % [p[1], p[2]]
+			if group != _boost_group:
+				_boost_group = group
+				_bw2_effect("stat_up" if up else "stat_down", _slot_of(p[2]), sound_stat_up if up else sound_stat_down)
 			_msg("¡%s de %s %s!" % [STAT_NAMES.get(p[3], p[3]), _who(p[2]), word])
 		"-terastallize":
 			var side := _side_of(p[2])

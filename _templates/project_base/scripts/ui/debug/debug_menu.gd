@@ -401,6 +401,9 @@ static var battle_trainer_name := "Rival de prueba"
 static var battle_trainer_lose_text := "¡Vaya! ¡Me has ganado!"
 ## Clase del rival de prueba (data/trainer_classes.json): su sprite y su dinero base.
 const DEBUG_TRAINER_CLASS := "pkmn_trainer_rival"
+## Dificultad (0-255) de los Pokémon del rival de prueba: IV = dificultad × 31 / 255 (tr_tool.c).
+## 255 = IV 31 en todo, como antes de que los IVs fueran aleatorios.
+const DEBUG_TRAINER_DIFFICULTY := 255
 
 const BATTLE_SINGLE_FORMAT := "gen9randombattle"
 const BATTLE_DOUBLE_FORMAT := "gen9randomdoublesbattle"
@@ -580,6 +583,8 @@ func battle_info() -> Dictionary:
 	for e in battle_foe:
 		var pk := PartyPokemon.create(String(e["species"]), int(e["level"]))
 		if pk != null:
+			# Los de un entrenador llevan el mismo IV en todo, según la dificultad de su ficha (tr_tool.c).
+			pk.set_all_ivs(PartyPokemon.trainer_iv(DEBUG_TRAINER_DIFFICULTY))
 			sets.append(pk.to_showdown_set())
 	# Como un TrainerData de la clase del rival (sprite y dinero base de data/trainer_classes.json):
 	# premio = nivel del último × base × 4 (BtlCalc_GetTrainerPrizeMoney).
@@ -621,9 +626,13 @@ func start_battle() -> void:
 	if info["kind"] == "wild":
 		battle.encounter = battle.Encounter.WILD
 		var sets := PackedStringArray()
+		var salvajes: Array[PartyPokemon] = []
 		for m in info["pokemon"]:
-			sets.append(PartyPokemon.create(String(m["species"]), int(m["level"])).to_showdown_set())
+			var pk := PartyPokemon.create(String(m["species"]), int(m["level"]))
+			salvajes.append(pk)
+			sets.append(pk.to_showdown_set())
 		battle.wild_team = "\n\n".join(sets)
+		battle.wild_party = salvajes
 	else:
 		battle.encounter = battle.Encounter.TRAINER
 		battle.trainer_name = info["name"]

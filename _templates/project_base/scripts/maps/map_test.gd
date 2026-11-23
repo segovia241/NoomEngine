@@ -133,6 +133,7 @@ func _start_wild_battle(info: Dictionary) -> void:
 	var battle := _battle_scene().instantiate()
 	battle.encounter = battle.Encounter.WILD
 	var sets := PackedStringArray()
+	var salvajes: Array[PartyPokemon] = []
 	for p in info["pokemon"]:
 		var pk := PartyPokemon.create(String(p["species"]), int(p["level"]))
 		if pk == null:
@@ -140,8 +141,10 @@ func _start_wild_battle(info: Dictionary) -> void:
 			continue
 		if not String(p.get("item", "")).is_empty() and String(p.get("item", "")) != "none":
 			pk.item = StringName(p["item"])
+		salvajes.append(pk)
 		sets.append(pk.to_showdown_set())
 	battle.wild_team = "\n\n".join(sets)
+	battle.wild_party = salvajes
 	if info.get("double", false):
 		battle.battle_format = "gen9randomdoublesbattle"
 	battle.use_encounter_music()

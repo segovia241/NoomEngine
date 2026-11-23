@@ -7,6 +7,13 @@ extends RefCounted
 ## También pasa el estado del equipo entre la partida y el combate: PS, estado y PP del
 ## PlayerData entran al combate (apply_party_state) y salen al terminar (sync_to_party).
 ##
+## PP: Showdown da a todos los movimientos 3 Más PP (PP × 8/5, `ppUps = 3` en el constructor de
+## PSPokemon). En B2W2 un Pokémon salvaje o de entrenador tiene los PP del movimiento sin Más PP
+## (PokeParty_CreatePkm / PokeParty_SetDefaultMoves) y los del jugador, los suyos con sus Más PP.
+## Por eso, al crearse, el puente cambia `calculatePP` del combate para que no sume Más PP (afecta a
+## los Pokémon que se creen después: el rival) y apply_party_state pone a los del jugador los PP
+## máximos de su PartyPokemon. Al volver a la partida o al capturar, los PP nunca pasan del máximo.
+##
 ##   var bridge := BattleBagBridge.new(runner, party_indices)   # tras procesar ">player p1"
 ##   var r := bridge.use_item(item, party_index, move_index)
 ##   if r.ok: bridge.end_turn()
@@ -49,6 +56,15 @@ func _init(r: PSBattleRunner, team_party: Array[PartyPokemon] = [], indices: Pac
 	var side := get_side()
 	if side != null:
 		sim_team = Array(side.pokemon).duplicate()
+	var b := get_battle()
+	if b != null:
+		b._dyn["calculatePP"] = base_pp
+
+
+## PP de un movimiento en el combate sin Más PP (los de B2W2 para salvajes y entrenadores); sustituye
+## a PSBattle.calculatePP, que suponía 3. `_pp_ups` se ignora: Showdown siempre pasa 3.
+static func base_pp(move: Variant, _pp_ups: Variant = null) -> int:
+	return int(JS.getp(move, "pp"))
 
 
 func get_battle() -> PSBattle:
@@ -158,7 +174,7 @@ func sync_to_party() -> void:
 		for slot in s.baseMoveSlots:
 			var k := p.moves.find(String(slot["id"]))
 			if k >= 0:
-				p.move_pp[k] = int(slot["pp"])
+				p.move_pp[k] = clampi(int(slot["pp"]), 0, p.move_max_pp(k))
 
 
 ## Por qué no se puede lanzar una Poké Ball ahora ("" si se puede): BtlvCore_StartItemSelect
@@ -330,7 +346,17 @@ func caught_pokemon(target: PSPokemon, ball: StringName) -> PartyPokemon:
 	var b := get_battle()
 	var p: PartyPokemon = null
 	var i: int = Array(b.p2.pokemon).find(target)
-	if i >= 0 and i < wild_party.size() and wild_party[i] is PartyPokemon:
+	# side.pokemon cambia de orden con los cambios: si no coincide la especie, se busca por especie y nivel.
+	var sp_id := BattleUtils.to_id(String(JS.getp(target.species, "name")))
+	if not (i >= 0 and i < wild_party.size() and wild_party[i] is PartyPokemon
+			and BattleUtils.to_id(wild_party[i].species) == sp_id):
+		i = -1
+		for k in wild_party.size():
+			if wild_party[k] is PartyPokemon and BattleUtils.to_id(wild_party[k].species) == sp_id \
+					and wild_party[k].level == int(target.level):
+				i = k
+				break
+	if i >= 0:
 		p = wild_party[i]
 	else:
 		p = PartyPokemon.new()
@@ -369,7 +395,7 @@ func caught_pokemon(target: PSPokemon, ball: StringName) -> PartyPokemon:
 	for slot in target.baseMoveSlots:
 		var k := p.moves.find(String(slot["id"]))
 		if k >= 0 and k < p.move_pp.size():
-			p.move_pp[k] = int(slot["pp"])
+			p.move_pp[k] = clampi(int(slot["pp"]), 0, p.move_max_pp(k))
 	p.poke_ball = ball
 	# Lo que hacen algunas Balls al atraparlo (4.ª y 5.ª generación): la Sana Ball lo cura y la Amigo
 	# Ball le da 200 de amistad.
@@ -426,15 +452,17 @@ func _push(item: GameItem, p: PartyPokemon, s: PSPokemon, before_hp: int, before
 	_pp_to_sim(p, s)
 
 
+## PP de la partida al combate: el máximo, el del PartyPokemon (con sus Más PP), y los actuales,
+## sin pasar de él.
 func _pp_to_sim(p: PartyPokemon, s: PSPokemon) -> void:
-	for slot in s.baseMoveSlots:
-		var k := p.moves.find(String(slot["id"]))
-		if k >= 0:
-			slot["pp"] = mini(p.move_pp[k], int(slot["maxpp"]))
-	for slot in s.moveSlots:
-		var k := p.moves.find(String(slot["id"]))
-		if k >= 0:
-			slot["pp"] = mini(p.move_pp[k], int(slot["maxpp"]))
+	for slots in [s.baseMoveSlots, s.moveSlots]:
+		for slot in slots:
+			var k := p.moves.find(String(slot["id"]))
+			if k >= 0 and k < p.move_pp.size():
+				var mx := p.move_max_pp(k)
+				if mx > 0:
+					slot["maxpp"] = mx
+				slot["pp"] = clampi(p.move_pp[k], 0, int(slot["maxpp"]))
 
 
 ## Estado al empezar el combate (sin mensaje). El sueño dura 1-3 turnos como en Showdown.

@@ -473,8 +473,17 @@ var p := view.play_bw2_effect("stat_up", slot)   # null sin animaciones o sin el
 if p: await p.finished
 ```
 
+**Varias características a la vez** (Avivar, Paz Mental, Danza Dragón, Rapidez Corpo...):
+Showdown escribe un `-boost` por característica y en B2W2 el servidor también pide un efecto por
+cada una (`ServerDisplay_StatChange` → `SC_STAT_UP_EFFECT`). Como el guion del efecto acerca la
+cámara al Pokémon y la devuelve, eso eran dos acercamientos seguidos. La escena de combate agrupa
+los `-boost` (o `-unboost`) seguidos del mismo Pokémon (`_boost_group` en `battle_scene.gd`): un
+solo efecto, un solo encuadre, y después un mensaje por característica. Cualquier otra línea entre
+medias (otro movimiento, otro Pokémon, una subida tras una bajada como en Rompecoraza) empieza un
+grupo nuevo.
+
 Si un proyecto borra `data/battle/bw2_effects.json` o un efecto, el combate usa la animación de
-Essentials del mismo nombre. Prueba: `tests/test_bw2_effects.tscn`.
+Essentials del mismo nombre. Prueba: `tests/test_bw2_effects.tscn` (con Avivar: un efecto y dos mensajes).
 
 ### Mensajes y daño del clima
 Como en pokebw2 (`btl_client.c` `BattleClient_ScWeatherStart`/`ScWeatherEnd`, `btl_server_flow.c`
