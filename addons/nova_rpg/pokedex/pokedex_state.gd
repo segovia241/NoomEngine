@@ -19,11 +19,10 @@ var shiny := {}       # id de forma -> true
 var last_species := ""
 
 
+## Especie base, del índice ligero de la Pokédex (sin cargar el .tres de la especie: esto se
+## llama por cada especie de la lista).
 static func _base(species_id: String) -> String:
-	var sp := BattleDex.get_species(species_id)
-	if sp != null and not sp.base_species.is_empty():
-		return BattleUtils.to_id(sp.base_species)
-	return BattleUtils.to_id(species_id)
+	return Pokedex.base_of(species_id)
 
 
 func register_seen(species_id: String, gender := "", is_shiny := false) -> void:

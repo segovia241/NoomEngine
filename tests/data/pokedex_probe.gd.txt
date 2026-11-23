@@ -85,5 +85,75 @@ func _ready() -> void:
 	await tap("nova_b")
 	await frames(3)
 	check(not is_instance_valid(s), "B cierra la Pokédex")
+	# 5. Rapidez: índice ligero y lista virtual con toda la Nacional vista
+	check(Pokedex.has_index() and Pokedex.display_name("charizard") == "Charizard" and Pokedex.types_of("charizard") == PackedStringArray(["Fire", "Flying"]), "índice ligero (nombre y tipos)")
+	check(Pokedex.base_of("charizardmegax") == "charizard" and Pokedex.national_number("pecharunt") == 1025, "índice ligero (formas y números)")
+	for id in Pokedex.national_list():
+		dex.seen[id] = true
+	dex.caught["pikachu"] = true
+	Pokedex._entries = {}   # como recién arrancado: sin fichas completas leídas
+	var t0 := Time.get_ticks_usec()
+	s = PokedexScreen.open_overlay(self)
+	var open_ms := (Time.get_ticks_usec() - t0) / 1000.0
+	print("  primera apertura con toda la Nacional: %.1f ms" % open_ms)
+	check(open_ms < 500.0, "abre deprisa con %d especies (%.1f ms < 500)" % [s.entries.size(), open_ms])
+	check(s.entries.size() == 1025 and not Pokedex.entries_loaded(), "la lista no lee las fichas completas (entries.json)")
+	var rows: Control = s.get_node("%Rows")
+	var n_rows: int = rows.get_child_count()
+	check(n_rows == s.row_count() and n_rows <= s.rows_visible + 2, "filas creadas: %d para %d entradas" % [n_rows, s.entries.size()])
+	await frames(3)
+	check(s.row_for(0) != null and s.row_for(0).get_node("Name").text == "Bulbasaur", "fila 0: Bulbasaur")
+	# Mantener ↓: repite y luego acelera; la fila del cursor siempre se ve.
+	Input.action_press("nova_down")
+	var cursor_seen := true
+	for i in 150:
+		await frames(1)
+		var cr: Control = s.row_for(s.cursor)
+		if cr == null or cr.get_node("Bg").texture != s.row_cursor:
+			cursor_seen = false
+	Input.action_release("nova_down")
+	await frames(10)
+	check(s.cursor > 60, "mantener ↓ recorre la lista y acelera (cursor %d)" % s.cursor)
+	check(cursor_seen, "la fila del cursor se ve siempre al bajar")
+	check(rows.get_child_count() == n_rows, "mismas filas tras bajar manteniendo (%d)" % rows.get_child_count())
+	# Saltos por toda la lista: la fila N enseña la especie N.
+	var all_ok := true
+	for idx in [100, 400, 777, 1024, 3]:
+		s._set_cursor(idx)
+		s._refresh_list()
+		await frames(8)
+		var r: Control = s.row_for(idx)
+		if r == null or r.get_node("Name").text != Pokedex.display_name(s.entries[idx]) \
+				or r.get_node("Num").text != "%03d" % (idx + 1) or r.position.y < -1.0 or r.position.y > rows.size.y - 47.0:
+			all_ok = false
+			print("    fila %d: %s" % [idx, r.get_node("Name").text if r else "sin fila"])
+	check(all_ok, "tras desplazarse, la fila N enseña la especie N (100, 400, 777, 1024, 3)")
+	check(rows.get_child_count() == n_rows, "filas constantes al recorrer toda la lista (%d)" % rows.get_child_count())
+	var bar: Control = s.get_node("%ScrollKnob")
+	s._set_cursor(1024)
+	s._refresh_list()
+	await frames(30)
+	check(is_equal_approx(bar.position.y + bar.size.y, bar.get_parent().size.y), "barra de desplazamiento al final")
+	# Rueda: mueve la vista una fila.
+	s._set_cursor(0)
+	s._show_list()
+	var wheel := InputEventMouseButton.new()
+	wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+	wheel.pressed = true
+	s._on_rows_input(wheel)
+	await frames(8)
+	check(s.scroll == 1 and s.cursor == 1 and s.row_for(6) != null, "rueda: baja la vista una fila")
+	# Icono de menú (precargado en hilo) y ficha al elegir: entonces sí se leen sus datos.
+	s._set_cursor(24)
+	s._refresh_list()
+	await frames(20)
+	var pr: Control = s.row_for(24)
+	check(pr != null and pr.get_node("Icon").visible and pr.get_node("Icon").texture is AtlasTexture, "icono de menú en la fila de Pikachu")
+	await tap("nova_a")
+	check(s.state == PokedexScreen.State.DETAIL and s.get_node("%Name").text == "Pikachu" and Pokedex.entries_loaded(), "elegir una especie lee su ficha")
+	check(s.get_node("%Description").text.begins_with("Tiene") and s.get_node("%Category").text.contains("Ratón"), "ficha completa de Pikachu")
+	await tap("nova_b")
+	await tap("nova_b")
+	await frames(3)
 	print("PROBE ", "OK" if fails.is_empty() else "FAIL " + str(fails))
 	get_tree().quit(0 if fails.is_empty() else 1)

@@ -2,7 +2,8 @@ extends Node
 ## Pokédex en un proyecto nuevo (tests/data/pokedex_probe.gd.txt): fichas y Pokédex regionales de
 ## Essentials, estado de la partida (vistos/capturados, formas, variocolores, guardar), registro al
 ## entrar en el equipo, al evolucionar y al ver un rival en combate, y la pantalla (lista, ficha,
-## páginas, búsqueda, cambio de Pokédex).
+## páginas, búsqueda, cambio de Pokédex) y la rapidez: índice ligero, primera apertura con toda la
+## Nacional, lista virtual (filas recicladas, constantes al recorrerla), iconos en hilo y ficha al elegir.
 ##   godot --headless --path . res://tests/test_pokedex.tscn
 
 var failures := 0

@@ -8,6 +8,7 @@ Escribe en _templates/project_base/data/pokedex/:
                       Settings.pokedex_names: Kanto, Johto, Hoenn, Sinnoh, Teselia, Kalos, Alola,
                       Galar, Paldea)
   pokedex_config.tres PokedexConfig con esas Pokédex y la Nacional
+  index.json          índice ligero de la lista (tools/rpg/build_pokedex_index.py)
 
 Uso: python3 tools/rpg/build_pokedex.py [ruta de Essentials]
 """
@@ -88,6 +89,10 @@ def main():
     with open(os.path.join(OUT, "pokedex_config.tres"), "w", encoding="utf-8") as f:
         f.write(cfg)
     print("%d fichas, %d Pokédex regionales" % (len(entries), len(ids)))
+    # El índice ligero de la lista (index.json) sale de entries.json y del Dex de combate.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_pokedex_index
+    build_pokedex_index.main()
 
 
 if __name__ == "__main__":

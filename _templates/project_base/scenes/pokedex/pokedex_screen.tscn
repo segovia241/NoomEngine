@@ -136,14 +136,32 @@ theme_override_constants/shadow_offset_y = 1
 theme_override_font_sizes/font_size = 17
 text = "Nº 025  Pikachu"
 
-[node name="Rows" type="VBoxContainer" parent="ListView"]
+[node name="Rows" type="Control" parent="ListView"]
 unique_name_in_owner = true
+clip_contents = true
 layout_mode = 0
 offset_left = 256.0
 offset_top = 60.0
 offset_right = 640.0
 offset_bottom = 348.0
-theme_override_constants/separation = 0
+
+[node name="ScrollBar" type="ColorRect" parent="ListView"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 632.0
+offset_top = 62.0
+offset_right = 637.0
+offset_bottom = 346.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.35)
+
+[node name="ScrollKnob" type="ColorRect" parent="ListView/ScrollBar"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 5.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.85, 0.7, 0.15, 1)
 
 [node name="Empty" type="Label" parent="ListView"]
 unique_name_in_owner = true

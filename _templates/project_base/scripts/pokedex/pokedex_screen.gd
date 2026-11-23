@@ -18,8 +18,15 @@ extends Control
 ##   Búsqueda   Start: orden (número, nombre, peso, altura), inicial, tipo 1 y 2, color y
 ##              mostrar todos/vistos/capturados.
 ##
-## Datos: PlayerData.current.pokedex (PokedexState), Pokedex (fichas de Essentials) y
+## Datos: PlayerData.current.pokedex (PokedexState), Pokedex (índice ligero y fichas de Essentials) y
 ## PokedexConfig (res://data/pokedex/pokedex_config.tres: qué Pokédex hay).
+##
+## Rapidez (docs/POKEDEX.md, «Carga y lista virtual»): la lista solo usa el índice ligero de Pokedex
+## (número, nombre, tipos), nunca los .tres de las especies; la ficha completa se lee al elegir una.
+## La lista es virtual: solo existen las filas que se ven más dos, y al desplazarse se reciclan (la
+## que sale por arriba entra por abajo con la especie nueva) con un desplazamiento suave por píxeles,
+## como si fuera una lista larga. Los iconos de las filas que van a entrar se precargan en hilos
+## (ResourceLoader.load_threaded_request) y quedan en caché entre aperturas.
 ## Callbacks: las señales y `area_provider` (func(species_id) -> Array[String]).
 
 signal closed
@@ -33,6 +40,18 @@ enum State { LIST, DETAIL, SEARCH, CLOSED }
 const DEFAULT_SCENE := "res://scenes/pokedex/pokedex_screen.tscn"
 const REPEAT_DELAY := 16
 const REPEAT_RATE := 3
+## Manteniendo ↑/↓ en la lista: tras este tiempo (fotogramas de repetición) va a una fila por fotograma.
+const REPEAT_FAST_AFTER := 45
+const REPEAT_RATE_FAST := 1
+## Segundos que tarda la vista en deslizarse una fila (= el ritmo de repetición de ↑/↓: manteniendo
+## pulsado, la lista corre sin parones; con la repetición rápida, a una fila por fotograma).
+const SCROLL_TIME := 0.05
+## Lo más que puede quedar el cursor fuera de la vista mientras se desliza (fracción de fila).
+const SCROLL_LAG := 0.5
+## Iconos de fila guardados en memoria entre aperturas (los más recientes).
+const ICON_CACHE_MAX := 256
+## Segundos por fotograma del icono de la fila elegida (2 fotogramas, como en B2W2).
+const ICON_FRAME_TIME := 0.16
 const TYPES := ["Normal", "Fire", "Water", "Grass", "Electric", "Ice", "Fighting", "Poison", "Ground", "Flying",
 	"Psychic", "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel", "Fairy"]
 
@@ -45,9 +64,15 @@ const TYPES := ["Normal", "Fire", "Water", "Grass", "Electric", "Ice", "Fighting
 @export var row_cursor: Texture2D
 @export var type_icons: Texture2D
 @export var sprite_scale := 1.0
-## Escala del sprite pequeño dentro del hexágono de cada fila (como el icono de B2W2).
+## Escala del sprite pequeño de la fila cuando la especie no tiene icono de menú.
 @export var row_icon_scale := 0.25
+## Lado en pantalla del icono de menú de cada fila (graphics/pokemon/icons, como en B2W2).
+@export var row_icon_px := 48.0
 @export_range(3, 10) var rows_visible := 6
+## Alto de cada fila de la lista (px).
+@export var row_height := 48
+## Filas por encima y por debajo de las que se ven cuyos iconos se precargan.
+@export var preload_margin := 8
 @export var unknown_name := "-----"
 
 @export_group("Textos")
@@ -81,7 +106,21 @@ var _search_cursor := 0
 var _form_index := 0
 var _prev := 0
 var _hold := 0
+## Filas de la lista (recicladas: rows_visible + 2, sea cual sea el largo de la lista).
 var _rows: Array[Control] = []
+## Desplazamiento de la vista en píxeles (se acerca suave a scroll × row_height).
+var _scroll_px := 0.0
+var _dragging := false
+var _drag_moved := 0.0
+var _sprite_dirty := false
+var _icon_time := 0.0
+
+## Caché entre aperturas: ruta del icono de cada especie ("" si no tiene) y las texturas.
+static var _icon_paths := {}
+static var _icon_textures := {}
+static var _icon_order: Array[String] = []
+## Iconos pedidos al cargador en hilos que aún no se han recogido.
+static var _icon_pending := {}
 
 const ORDERS := ["Número", "Nombre", "Más pesado", "Más ligero", "Más alto", "Más bajo"]
 const SHOW := ["Todos", "Vistos", "Capturados"]
@@ -103,9 +142,16 @@ static func open_overlay(host: Node, player_data: PlayerData = null, scene_path:
 
 func _ready() -> void:
 	RpgInput.ensure_actions()
-	for i in rows_visible:
+	var rows := %Rows as Control
+	rows.clip_contents = true
+	rows.size.y = rows_visible * row_height
+	rows.mouse_filter = Control.MOUSE_FILTER_STOP
+	rows.gui_input.connect(_on_rows_input)
+	# Las que se ven, una más (a medio desplazar asoman dos a medias) y otra de margen.
+	for i in rows_visible + 2:
 		var row := _make_row()
-		%Rows.add_child(row)
+		row.set_meta("index", -1)
+		rows.add_child(row)
 		_rows.append(row)
 	if state == State.CLOSED and get_parent() == get_tree().root:
 		_prepare_preview()
@@ -136,6 +182,8 @@ func open(player_data: PlayerData = null) -> void:
 	_prev = RpgInput.read_held()
 	state = State.LIST
 	_rebuild()
+	cursor = 0
+	scroll = 0
 	var last := entries.find(data.pokedex.last_species)
 	if last >= 0:
 		_set_cursor(last)
@@ -215,20 +263,22 @@ func _rebuild() -> void:
 
 
 func _types_of(id: String) -> Array:
-	var sp := BattleDex.get_species(id)
-	return Array(sp.get_type_names()) if sp != null else []
+	return Array(Pokedex.types_of(id))
 
 
 func _make_row() -> Control:
 	var row := Control.new()
-	row.custom_minimum_size = Vector2(384, 48)
+	row.size = Vector2(384, row_height)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var bg := TextureRect.new()
 	bg.name = "Bg"
 	bg.scale = Vector2(2, 2)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(bg)
 	var icon := AnimatedSpeciesRect.new()
 	icon.name = "Icon"
 	icon.playing = false
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	icon.position = Vector2(72, 0)
 	row.add_child(icon)
 	var num := Label.new()
@@ -264,40 +314,308 @@ func _show_list() -> void:
 	var list := dex_species()
 	(%Counts as Label).text = "VISTOS %d   CAPTURADOS %d" % [data.pokedex.seen_count(list), data.pokedex.caught_count(list)]
 	(%Hints as Label).text = hints_list
+	# Al entrar (abrir, volver de la ficha, otra Pokédex, búsqueda) la vista salta a su sitio.
+	scroll = clampi(scroll, 0, _max_scroll())
+	_scroll_px = scroll * row_height
+	for row in _rows:
+		row.set_meta("index", -1)
 	_refresh_list()
 
 
+func _max_scroll() -> int:
+	return maxi(0, entries.size() - rows_visible)
+
+
+## La vista nunca deja el cursor más de SCROLL_LAG filas fuera (y no se sale de la lista).
+func _clamp_view() -> void:
+	var lag := SCROLL_LAG * row_height
+	_scroll_px = clampf(_scroll_px, float((cursor - rows_visible + 1) * row_height) - lag, float(cursor * row_height) + lag)
+	_scroll_px = clampf(_scroll_px, 0.0, float(_max_scroll() * row_height))
+
+
+## Pone al día la lista tras mover el cursor o cambiar las entradas: recoloca y rellena solo las
+## filas que lo necesitan, el nombre del elegido y (si no se está manteniendo una dirección) su sprite.
 func _refresh_list() -> void:
-	for i in _rows.size():
-		var idx := scroll + i
-		var row := _rows[i]
-		row.visible = idx < entries.size()
-		if not row.visible:
-			continue
-		var id := entries[idx]
-		var seen := data.pokedex.is_seen(id)
-		var caught := data.pokedex.is_caught(id)
-		(row.get_node("Bg") as TextureRect).texture = row_cursor if idx == cursor else (row_caught if caught else row_seen)
-		(row.get_node("Num") as Label).text = "%03d" % dex_number(id)
-		(row.get_node("Name") as Label).text = Pokedex.display_name(id) if seen else unknown_name
-		var icon := row.get_node("Icon") as AnimatedSpeciesRect
-		icon.display_scale = row_icon_scale
-		if seen:
-			icon.set_species(id)
-		else:
-			icon.set_sheet(null)
-		icon.visible = icon.texture != null
-		if icon.visible:
-			# Cabe en el hexágono (40 px de alto).
-			var shown := icon.size * icon.scale
-			if shown.y > 40.0:
-				icon.scale *= 40.0 / shown.y
-			icon.pivot_offset = Vector2.ZERO
-			icon.position = Vector2(96, 24) - icon.size * icon.scale / 2.0
+	_clamp_view()
+	_layout_rows()
 	(%Empty as Label).visible = entries.is_empty()
 	var sel := entries[cursor] if cursor < entries.size() else ""
-	_show_sprite(%ListSprite, sel, data.pokedex.is_seen(sel) if not sel.is_empty() else false)
 	(%ListName as Label).text = ("Nº %03d  %s" % [dex_number(sel), Pokedex.display_name(sel) if data.pokedex.is_seen(sel) else unknown_name]) if not sel.is_empty() else ""
+	# Manteniendo pulsado no se carga el sprite grande de cada especie que pasa: al soltar.
+	_sprite_dirty = true
+	if _hold <= REPEAT_DELAY:
+		_update_list_sprite()
+
+
+func _update_list_sprite() -> void:
+	_sprite_dirty = false
+	var sel := entries[cursor] if cursor < entries.size() else ""
+	_show_sprite(%ListSprite, sel, data.pokedex.is_seen(sel) if not sel.is_empty() else false)
+
+
+## Filas que existen (siempre rows_visible + 2, sea cual sea el largo de la lista).
+func row_count() -> int:
+	return _rows.size()
+
+
+## La fila que enseña la entrada `idx`, o null si no se ve.
+func row_for(idx: int) -> Control:
+	for row in _rows:
+		if row.visible and int(row.get_meta("index", -1)) == idx:
+			return row
+	return null
+
+
+## Lista virtual: la fila de la entrada `idx` es siempre _rows[idx % filas], así al bajar una fila
+## solo cambia de contenido la que entra (la que salió por arriba); las demás solo se mueven.
+func _layout_rows() -> void:
+	var pool := _rows.size()
+	if pool == 0:
+		return
+	var first := maxi(0, floori(_scroll_px / row_height))
+	for idx in range(first, first + pool):
+		var row := _rows[idx % pool]
+		if idx >= entries.size():
+			row.visible = false
+			row.set_meta("index", -1)
+			continue
+		if int(row.get_meta("index", -1)) != idx or bool(row.get_meta("cursor", false)) != (idx == cursor):
+			_bind_row(row, idx)
+		row.visible = true
+		row.position = Vector2(0, idx * row_height - _scroll_px)
+	_update_scrollbar()
+	_preload_icons(first - preload_margin, first + pool + preload_margin)
+
+
+## Rellena una fila con la entrada `idx` (reciclado).
+func _bind_row(row: Control, idx: int) -> void:
+	var id := entries[idx]
+	var seen := data.pokedex.is_seen(id)
+	var caught := data.pokedex.is_caught(id)
+	row.set_meta("index", idx)
+	row.set_meta("cursor", idx == cursor)
+	row.set_meta("species", id)
+	(row.get_node("Bg") as TextureRect).texture = row_cursor if idx == cursor else (row_caught if caught else row_seen)
+	(row.get_node("Num") as Label).text = "%03d" % dex_number(id)
+	(row.get_node("Name") as Label).text = Pokedex.display_name(id) if seen else unknown_name
+	var icon := row.get_node("Icon") as AnimatedSpeciesRect
+	icon.set_sheet(null)
+	icon.visible = false
+	row.set_meta("icon_wait", "")
+	if not seen:
+		return
+	var path := _row_icon_path(id)
+	if path.is_empty():
+		return
+	var tex := _icon_texture(path)
+	if tex == null:
+		row.set_meta("icon_wait", path)   # se pone en _process cuando acabe de cargarse
+	else:
+		_apply_row_icon(row, tex)
+
+
+func _apply_row_icon(row: Control, tex: Texture2D) -> void:
+	row.set_meta("icon_wait", "")
+	var icon := row.get_node("Icon") as AnimatedSpeciesRect
+	if tex.resource_path.begins_with(SpeciesSprites.ICONS_DIR):
+		# Icono de menú: 2 fotogramas cuadrados en fila; se ve el primero (la fila elegida los alterna).
+		var side := float(tex.get_height())
+		var at := AtlasTexture.new()
+		at.atlas = tex
+		at.region = Rect2(0, 0, side, side)
+		icon.set_sheet(null)
+		icon.texture = at
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_SCALE
+		icon.size = Vector2(side, side)
+		icon.scale = Vector2.ONE * (row_icon_px / side)
+	else:
+		# Sin icono: el sprite en pequeño, que quepa en el hexágono (40 px de alto).
+		icon.display_scale = row_icon_scale
+		icon.set_sheet(tex)
+		var shown := icon.size * icon.scale
+		if shown.y > 40.0:
+			icon.scale *= 40.0 / shown.y
+	icon.visible = icon.texture != null
+	icon.pivot_offset = Vector2.ZERO
+	icon.position = Vector2(96, 24) - icon.size * icon.scale / 2.0
+
+
+## Ruta del icono de la fila sin cargarlo: icono de menú, si no la hoja animada y si no el sprite
+## estático ("" si no hay nada). Se recuerda entre aperturas.
+static func _row_icon_path(id: String) -> String:
+	if _icon_paths.has(id):
+		return _icon_paths[id]
+	var p := ""
+	var sid := BattleStageView.sprite_id(id)
+	var ip := SpeciesSprites.ICONS_DIR.path_join(sid + ".png")
+	if ResourceLoader.exists(ip):
+		p = ip
+	else:
+		p = SpeciesSprites.animated_path(id, false)
+		if p.is_empty():
+			var fp := BattleStageView.SPRITES_DIR.path_join("front").path_join(sid + ".png")
+			if ResourceLoader.exists(fp):
+				p = fp
+	_icon_paths[id] = p
+	return p
+
+
+## La textura de un icono si ya está (caché, o terminada de cargar en su hilo); si no, la pide al
+## cargador en hilos y devuelve null.
+static func _icon_texture(path: String) -> Texture2D:
+	if _icon_textures.has(path):
+		return _icon_textures[path]
+	var tex: Texture2D = null
+	# Lo pedido en hilos se recoge siempre con load_threaded_get (si no, su petición queda viva).
+	if not _icon_pending.has(path) and ResourceLoader.has_cached(path):
+		tex = load(path)
+	else:
+		match ResourceLoader.load_threaded_get_status(path):
+			ResourceLoader.THREAD_LOAD_LOADED:
+				tex = ResourceLoader.load_threaded_get(path) as Texture2D
+			ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+				return null
+			ResourceLoader.THREAD_LOAD_FAILED:
+				tex = load(path)
+			_:
+				if ResourceLoader.load_threaded_request(path, "Texture2D") != OK:
+					tex = load(path)
+				else:
+					_icon_pending[path] = true
+					return null
+	_icon_pending.erase(path)
+	if tex != null:
+		_icon_textures[path] = tex
+		_icon_order.append(path)
+		if _icon_order.size() > ICON_CACHE_MAX:
+			_icon_textures.erase(_icon_order.pop_front())
+	return tex
+
+
+## Pide en hilos los iconos de las filas que van a entrar (por encima y por debajo de la vista).
+func _preload_icons(from: int, to: int) -> void:
+	for idx in range(maxi(0, from), mini(entries.size(), to)):
+		var id := entries[idx]
+		if data.pokedex.is_seen(id):
+			var path := _row_icon_path(id)
+			if not path.is_empty():
+				_icon_texture(path)
+
+
+func _update_scrollbar() -> void:
+	var bar := get_node_or_null("%ScrollBar") as Control
+	if bar == null:
+		return
+	bar.visible = entries.size() > rows_visible
+	var knob := get_node_or_null("%ScrollKnob") as Control
+	if knob == null or not bar.visible:
+		return
+	var total := float(entries.size() * row_height)
+	var h := maxf(12.0, bar.size.y * rows_visible * row_height / total)
+	knob.size = Vector2(bar.size.x, h)
+	var max_px := float(_max_scroll() * row_height)
+	knob.position = Vector2(0, (bar.size.y - h) * (_scroll_px / max_px if max_px > 0.0 else 0.0))
+
+
+## Vista suave: se acerca a su sitio sin dejar nunca el cursor fuera; iconos que acaban de
+## cargarse; animación del icono elegido; sprite grande al soltar.
+func _process(delta: float) -> void:
+	if state != State.LIST:
+		return
+	var before := _scroll_px
+	var max_px := float(_max_scroll() * row_height)
+	if not _dragging:
+		var target := float(scroll * row_height)
+		var diff := target - _scroll_px
+		if diff != 0.0:
+			# Al menos una fila cada SCROLL_TIME; más deprisa si va con retraso.
+			var step := maxf(absf(diff), float(row_height)) / SCROLL_TIME * delta
+			_scroll_px = target if absf(diff) <= step else _scroll_px + signf(diff) * step
+		_clamp_view()
+	_scroll_px = clampf(_scroll_px, 0.0, max_px)
+	if _scroll_px != before:
+		_layout_rows()
+	_icon_time += delta
+	# Se recogen los iconos precargados que ya han terminado (aunque su fila aún no se vea).
+	for path in _icon_pending.keys():
+		if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			_icon_texture(path)
+	for row in _rows:
+		if not row.visible:
+			continue
+		var wait := String(row.get_meta("icon_wait", ""))
+		if not wait.is_empty():
+			var tex := _icon_texture(wait)
+			if tex != null:
+				_apply_row_icon(row, tex)
+		if bool(row.get_meta("cursor", false)):
+			var icon := row.get_node("Icon") as TextureRect
+			var at := icon.texture as AtlasTexture
+			if at != null and icon.visible and at.atlas != null and at.atlas.resource_path.begins_with(SpeciesSprites.ICONS_DIR):
+				var side := at.region.size.x
+				var f := int(_icon_time / ICON_FRAME_TIME) % maxi(1, int(at.atlas.get_width() / side))
+				at.region.position.x = f * side
+	if _sprite_dirty and _hold <= REPEAT_DELAY:
+		_update_list_sprite()
+
+
+## Rueda, arrastre (ratón o pantalla táctil) y toque sobre la lista.
+func _on_rows_input(ev: InputEvent) -> void:
+	if state != State.LIST or entries.is_empty():
+		return
+	if ev is InputEventMouseButton:
+		var mb := ev as InputEventMouseButton
+		if mb.pressed and mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			_scroll_view(-1 if mb.button_index == MOUSE_BUTTON_WHEEL_UP else 1)
+		elif mb.button_index == MOUSE_BUTTON_LEFT:
+			if mb.pressed:
+				_dragging = true
+				_drag_moved = 0.0
+			elif _dragging:
+				_dragging = false
+				if _drag_moved < 6.0:
+					var idx := floori((mb.position.y + _scroll_px) / row_height)
+					if idx == cursor:
+						_open_detail()
+					elif idx >= 0 and idx < entries.size():
+						_set_cursor(idx)
+						_play(sound_cursor)
+						_refresh_list()
+				else:
+					# Al soltar, la vista acaba en una fila entera.
+					scroll = clampi(roundi(_scroll_px / row_height), 0, _max_scroll())
+					cursor = clampi(cursor, scroll, mini(scroll + rows_visible - 1, entries.size() - 1))
+					_refresh_list()
+	elif ev is InputEventMouseMotion and _dragging:
+		var dy := (ev as InputEventMouseMotion).relative.y
+		_drag_moved += absf(dy)
+		if _drag_moved < 6.0:
+			return
+		_scroll_px = clampf(_scroll_px - dy, 0.0, float(_max_scroll() * row_height))
+		# El cursor se queda dentro de lo que se ve.
+		var top := ceili(_scroll_px / row_height)
+		var bottom := floori(_scroll_px / row_height) + rows_visible - 1
+		var c := clampi(cursor, top, mini(bottom, entries.size() - 1))
+		if c != cursor:
+			cursor = c
+			scroll = clampi(floori(_scroll_px / row_height), 0, _max_scroll())
+			_refresh_list()
+		else:
+			_layout_rows()
+
+
+## Mueve la vista `d` filas (rueda); el cursor se queda dentro.
+func _scroll_view(d: int) -> void:
+	var s := clampi(scroll + d, 0, _max_scroll())
+	if s == scroll:
+		return
+	scroll = s
+	var c := clampi(cursor, scroll, mini(scroll + rows_visible - 1, entries.size() - 1))
+	if c != cursor:
+		cursor = c
+		_play(sound_cursor)
+	_refresh_list()
 
 
 ## Sprite de la especie (animado si hay hoja, SpeciesSprites) con los pies en su sitio del editor.
@@ -477,11 +795,17 @@ func _physics_process(_d: float) -> void:
 	var dirs := RpgInput.UP | RpgInput.DOWN | RpgInput.LEFT | RpgInput.RIGHT
 	if held & dirs and held == _prev:
 		_hold += 1
-		if _hold > REPEAT_DELAY and (_hold - REPEAT_DELAY) % REPEAT_RATE == 0:
+		# En la lista, ↑/↓ mantenidos aceleran tras un rato (para recorrer la Nacional entera).
+		var fast := state == State.LIST and _hold > REPEAT_DELAY + REPEAT_FAST_AFTER \
+			and (held & (RpgInput.UP | RpgInput.DOWN)) != 0
+		var rate := REPEAT_RATE_FAST if fast else REPEAT_RATE
+		if _hold > REPEAT_DELAY and (_hold - REPEAT_DELAY) % rate == 0:
 			keys |= held & dirs
 	else:
 		_hold = 0
 	_prev = held
+	if keys == 0 and _sprite_dirty and _hold == 0 and state == State.LIST:
+		_update_list_sprite()
 	if keys == 0:
 		return
 	match state:
