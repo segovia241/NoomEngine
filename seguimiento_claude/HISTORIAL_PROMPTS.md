@@ -834,3 +834,7 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 193 · 2026-11-22 21:38 · resuelto
 
 > depues de eso commiteas y pusheas, me haces una lista viendo todo lo de pokebw2 que nos falta agregar a noomegine y viendo lo que le falta a nova para que no necesitemos de godot para hacer un fangame completo
+
+## 194 · 2026-11-22 21:42 · pendiente
+
+> dividete en agentes, y separalo por partes que puedan commitearse y pushearse de manera independiente, si tienen 2 o mas agentes trabajan en algo en comun entonces que se esperen entre ellos para fusionar ramas y subir el push, un punto critico a solucionar es la pokedex, que la primera vez en entrar demora en verdad demasiado, no deberia pasar eso, verifica cuales son los datos que necesitamos cargar y corrigelo además de que solo debemos cargar una parte no cargar todas las especies, sino solo una parte la cual se irá reemplazando conforme bajemos haciendo un efecto de que estamos bajando pero en verdad solo estamos remplazando lo que vemos mejora esa idea

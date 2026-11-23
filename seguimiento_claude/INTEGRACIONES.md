@@ -131,7 +131,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 - **Menú del mapa** — 70 % (faltan POKéMON y la ficha de entrenador)
 - **Mochila** — 100 % (`docs/BAG.md`)
 - **PC (cajas)** — 100 % (`docs/STORAGE.md`)
-- **Pokédex** — 100 % (`docs/POKEDEX.md`)
+- **Pokédex** — 100 % (`docs/POKEDEX.md`; carga rápida con índice y lista virtual)
 - **Lista del equipo en el mapa** — 100 % (`docs/EQUIPO.md`)
   - Placas con sus estados (normal, seleccionado con brillo, marcado, debilitado, vacía) — 100 %
   - Cursor y menú (DATOS, CAMBIAR, OBJETO, SALIR, entradas propias) — 100 %
@@ -207,7 +207,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Modelos de Naturaleza sacados de los trozos (árbol, árbol de monte, hierba alta, flores, jardinera; `tools/rpg/build_bw2_naturaleza.py`) — 100 %
   - Más vegetación (setos, vallas, otras zonas y juegos de texturas) — 0 %
   - Probar aquí (pestaña Jugar o ventana) — 100 %
-  - Terreno editable (capa por casillas en la escena; pinceles en la fila «Terreno») — 88 %
+  - Terreno editable (capa por casillas en la escena; pinceles en la fila «Terreno») — 89 %
     - Subir, bajar y aplanar con pincel 1, 3 o 5 y un paso de deshacer por trazo — 100 %
     - Acantilados con las texturas de B2W2 (pared y borde de hierba) — 100 %
     - Rampas y escaleras — 100 %
@@ -215,7 +215,8 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
     - En el juego: alturas, desniveles que no se cruzan y tipo (surf, encuentros) — 100 %
     - Ampliar el mapa en celdas vacías de la matriz — 100 %
     - Ver la capa y sus bordes en «Colisiones» — 100 %
-    - Transiciones entre materiales, orillas y saltos de salientes — 0 %
+    - Bordes automáticos: orilla del agua, pie de acantilado, transiciones entre materiales — 100 %
+    - Saltos de salientes — 0 %
   - Colisiones pintadas (Bloquear, Liberar) sin tocar el suelo — 100 %
   - Quitar lo horneado en los trozos de B2W2 (Recortar / Restaurar, con su colisión) — 100 %
   - Eventos sobre el mapa 3D (NPC, warps, carteles) — 67 %
