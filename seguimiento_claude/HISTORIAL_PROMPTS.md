@@ -811,14 +811,18 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 >
 > en combates dobles solo se ve un hud en ambos lados, corrige y pushea, tras el push vamos a revisar  Floccesy Town , ya que este maapa tiene algunas flores y otras cosas animadas y necesitamos implementar ello. en el editor de nova debemos poder editar las colisiones, actualmente no se pueden borrar cosas que estan en el mapa como por ejemplo algunos arboles, etc, solo permite borrar cosas que se agregan nuevas, no podemos colocar colisiones  corregir ello, tambien debemos poder tener una manera de crear otro mapa, extender superficies etc, actualmente no se pueden recrear los bordes facilmente, no hay manera, deberia ser sencillo e intuitivo, por ejemplo los bordes del agua no se pueden hacer facilmente, tambien los bordes base de una montaña ni los bordes de su superficie como actualmente aparecen en el mapa, poder ver y editar los OW como en el mapa2d
 
-## 188 · 2026-11-22 20:24 · pendiente
+## 188 · 2026-11-22 20:24 · resuelto
 
 > corregir lo que se ve en las imagenes, en el cartel se ve como se sobreponen, y en la roca se ve como el personaje se sobrepone [imágenes: cartel delante del personaje y Charizard; el personaje encima de una roca en Ciudad Hiún 3D]
 
-## 189 · 2026-11-22 20:24 · pendiente
+## 189 · 2026-11-22 20:24 · resuelto
 
 > [imagen] durante el surf hay momentos en los que el sprite de la montura está por encima del player, corregir
 
 ## 190 · 2026-11-22 20:24 · pendiente
 
 > al activar una hmo, encontrar un objeto el personaje hace una animación previa y se llega a ver quien usó la hmo o que objeto encontró con una animación, hay que implementarlo, vas a sacar el spritesheet ordenado de la animación del personaje y exportarla y usarla y usaremos ese orden de spritesheet por si quisieramos reemplazarlo por otro mas adelante con el mismo orden de frames
+
+## 191 · 2026-11-22 20:49 · resuelto
+
+> una de tus pruebas abrió godot  y quedó en blanco

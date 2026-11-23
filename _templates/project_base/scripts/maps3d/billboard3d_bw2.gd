@@ -3,8 +3,8 @@ extends MeshInstance3D
 ## Un cuadro de una hoja de píxeles que mira a la cámara en un mapa 3D de B2W2 (Mapa3DBW2), con la
 ## misma técnica que el sprite del jugador (Jugador3DBW2.ajustar_a_pantalla): el texel exacto (sin
 ## filtrar), un número entero de píxeles de pantalla por píxel de la hoja, el ancla en un borde de
-## píxel de la pantalla y adelantado hacia la cámara (como objectProjectionMatrixOffset de B2W2) para
-## no meterse en lo que tiene detrás. Lo usan la sombra de los actores (Sombra3DBW2) y el Pokémon
+## píxel de la pantalla y con la profundidad de un plano vertical por su pie (VERTEX_PLANO, como
+## objectProjectionMatrixOffset de B2W2) para no meterse en lo que tiene detrás. Lo usan la sombra de los actores (Sombra3DBW2) y el Pokémon
 ## sobre el que se surfea (Surf3DBW2).
 
 ## Hoja de fotogramas y tamaño de cada fotograma (en píxeles de la hoja).
@@ -24,6 +24,51 @@ var ancla := Vector2(0.5, 0.5)
 var _material: ShaderMaterial
 
 static var _shaders: Dictionary = {}
+
+## Trozo de shader común a todos los sprites de los mapas 3D (este y el de Jugador3DBW2): la posición
+## en pantalla no cambia, pero la profundidad (z del clip) es la de un **plano vertical** que pasa por
+## el pie (`plano_pie`), mirando a la cámara en horizontal y adelantado `plano_adelanto` unidades hacia
+## ella. Así el billboard, que se inclina hacia atrás para mirar a la cámara, no se mete en lo que tiene
+## detrás, y lo que tiene delante (una roca, un cartel) sí lo tapa. Es lo que hace B2W2 con
+## objectProjectionMatrixOffset (FieldRenderPhase2_Fieldmap, src/ov036/fieldmap.c): solo mueve la
+## profundidad, un poco, los actores un paso y los efectos medio (la montura del Surf queda detrás del
+## jugador). Al ser un plano, la profundidad interpolada en pantalla es la exacta.
+const VERTEX_PLANO := """
+uniform bool plano_activo = false;
+uniform vec3 plano_pie = vec3(0.0);
+uniform float plano_adelanto = 0.0;
+
+void vertex() {
+	if (plano_activo) {
+		vec3 mundo = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		vec3 cam = INV_VIEW_MATRIX[3].xyz;
+		vec4 clip = PROJECTION_MATRIX * VIEW_MATRIX * vec4(mundo, 1.0);
+		vec3 n = vec3(cam.x - plano_pie.x, 0.0, cam.z - plano_pie.z);
+		float ln = length(n);
+		if (ln > 0.001) {
+			n /= ln;
+			vec3 p0 = plano_pie + n * plano_adelanto;
+			vec3 dir = mundo - cam;
+			float den = dot(dir, n);
+			if (abs(den) > 0.0001) {
+				vec3 hit = cam + dir * (dot(p0 - cam, n) / den);
+				vec4 ch = PROJECTION_MATRIX * VIEW_MATRIX * vec4(hit, 1.0);
+				clip.z = ch.z / ch.w * clip.w;
+			}
+		}
+		POSITION = clip;
+	}
+}
+"""
+
+
+## Pone el plano de profundidad (ver VERTEX_PLANO) de un material con ese trozo de shader.
+static func poner_plano(mat: ShaderMaterial, pie: Vector3, adelanto: float) -> void:
+	if mat == null:
+		return
+	mat.set_shader_parameter("plano_activo", adelanto >= 0.0)
+	mat.set_shader_parameter("plano_pie", pie)
+	mat.set_shader_parameter("plano_adelanto", maxf(adelanto, 0.0))
 
 
 func _init(textura: Texture2D = null, tam_marco := Vector2i(16, 16), opacidad := 1.0) -> void:
@@ -65,9 +110,12 @@ func actualizar_material() -> void:
 ## `adelanto` unidades hacia ella por la línea de visión, a `escala` píxeles de pantalla por píxel
 ## de la hoja. `subir` lo sube en la pantalla esos píxeles de la hoja (p. ej. el Pokémon de Surf, un
 ## poco por encima de los pies). `alto` es el alto real en píxeles de la imagen 3D.
-func colocar(cam: Camera3D, alto: float, punto: Vector3, adelanto: float, escala: int, subir := 0.0) -> void:
+func colocar(cam: Camera3D, alto: float, punto: Vector3, adelanto: float, escala: int, subir := 0.0,
+		plano := -1.0, pie_plano := Vector3.INF) -> void:
 	if cam == null or not is_inside_tree():
 		return
+	# Con `plano` >= 0, la profundidad es la del plano vertical por el pie (VERTEX_PLANO).
+	poner_plano(_material, punto if pie_plano == Vector3.INF else pie_plano, plano)
 	var hacia_cam := cam.global_position - punto
 	var dist := hacia_cam.length()
 	if dist < 1.0:
@@ -104,7 +152,7 @@ uniform vec4 region = vec4(0.0, 0.0, 16.0, 16.0);
 uniform float alfa = 1.0;
 uniform bool voltear = false;
 uniform vec4 tinte : source_color = vec4(1.0);
-
+%s
 void fragment() {
 	vec2 uv = clamp(vec2(voltear ? 1.0 - UV.x : UV.x, UV.y), 0.0, 0.9999);
 	ivec2 t = ivec2(floor(region.xy + uv * region.zw));
@@ -113,7 +161,7 @@ void fragment() {
 	ALBEDO = c.rgb * tinte.rgb;
 	%s
 }
-""" % ["blend_mix, depth_draw_never" if translucido else "depth_draw_opaque",
+""" % ["blend_mix, depth_draw_never" if translucido else "depth_draw_opaque", VERTEX_PLANO,
 			"ALPHA = alfa;" if translucido else ""]
 	_shaders[translucido] = sh
 	return sh

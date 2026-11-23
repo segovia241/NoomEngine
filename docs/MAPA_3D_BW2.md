@@ -229,8 +229,8 @@ el actor no puede tenerla. Ese billboard es del tipo `BILLBOARD_ACTOR_TYPE_FACE_
 unidades (escala 1 en la escena de efectos, `FIELD_EFFECT_SCALE` 8, con el cuadro de ±1), y se dibuja
 con la mitad del adelanto de los actores (`objectProjectionMatrixOffset / 2`). Aquí es
 `Sombra3DBW2` (hijo `Sombra` del actor): un cuadro tumbado de una casilla bajo los pies, acercado a la
-cámara la mitad que el sprite (14 unidades) y encogido en la misma proporción, así que se ve en el
-mismo sitio y tamaño, por delante del suelo y detrás del personaje. (Antes iba de pie mirando a la
+cámara 1 unidad (menos que el plano de profundidad del actor) y encogido en la misma proporción, así
+que se ve en el mismo sitio y tamaño, por delante del suelo y detrás del personaje. (Antes iba de pie mirando a la
 cámara, como un sprite: la elipse subía por detrás de las piernas y los personajes parecían
 flotar.) A diferencia de B2W2, que la centra en los pies (la elipse asoma por delante), Nova la
 lleva 2,5 unidades hacia atrás, alejándose de la cámara (`Sombra3DBW2.atras`; 0 = como B2W2): el borde
@@ -344,6 +344,19 @@ Ejemplo, de Ciudad Hiún a la Ruta 19 por su acceso (`tests/test_warps3d_bw2.gd`
 (planos verticales cruzados y capas horizontales); ningún modelo de mapa o prop tiene nodos que
 miren a la cámara. Se ven igual que en la DS, pero hacia los lados de la pantalla la perspectiva
 los enseña de canto, y a 16:9 se ve más de los lados que en la 4:3 de la DS.
+
+## Profundidad de los sprites (qué tapa a quién)
+Los sprites (jugador, NPC, seguidores, la montura del Surf, la hierba al pisar) son billboards que
+miran a la cámara: se inclinan hacia atrás y se meterían en lo que tienen detrás. B2W2 lo resuelve
+moviendo solo la profundidad un poco hacia la cámara (`objectProjectionMatrixOffset`, los actores un
+paso y los efectos medio). Aquí el sprite se queda en su sitio y su profundidad es la de un **plano
+vertical por el pie**, adelantado hacia la cámara (`Billboard3DBW2.VERTEX_PLANO`, en el vertex shader:
+la posición en pantalla no cambia, solo la z del clip):
+- actores `Jugador3DBW2.PROFUNDIDAD` (4); la montura del Surf la mitad (queda siempre detrás del
+  jugador); la hierba al pisar, 6 más que el actor (le tapa las piernas a quien está en ella);
+- así una roca o un cartel que el jugador tiene delante lo tapan, y el edificio que tiene detrás no se
+  le mete en la cabeza. (Antes se adelantaba el sprite entero 28 unidades por la línea de visión y se
+  dibujaba encima de lo que tenía hasta casi dos casillas por delante.)
 
 ## Animaciones de patrón (flores, orillas, espuma, cascadas)
 Como B2W2 (`FieldTerrainAnimator_LoadTexPat`, `field_ground_anime.c`): el área dice qué paquete usa

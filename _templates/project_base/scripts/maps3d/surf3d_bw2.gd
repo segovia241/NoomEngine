@@ -28,7 +28,10 @@ const ESPERA := 15
 const FOTOGRAMAS_SALTO := 16
 const ALTURA_SALTO := 8.0
 ## El Pokémon, entre la sombra (24) y el sprite (28): el jugador le queda delante.
-const ADELANTO_POKEMON := 26.0
+## La montura: en su sitio, con el plano de profundidad a la mitad que el jugador (los efectos de B2W2
+## van con objectProjectionMatrixOffset / 2): siempre queda detrás de él.
+const ADELANTO_POKEMON := 0.0
+const PROFUNDIDAD_POKEMON := Jugador3DBW2.PROFUNDIDAD / 2.0
 ## Centro del Pokémon sobre los pies del jugador, en píxeles de la hoja (en 2D, centro del jugador + 8).
 const SUBIR_POKEMON := 8.0
 const HOJA_POKEMON := "res://graphics/field_effects/surf_blob.png"
@@ -233,4 +236,4 @@ func ajustar_a_pantalla(cam: Camera3D, alto: float, escala: int) -> void:
 	pokemon.actualizar_material()
 	var pie := _pokemon_en if _pokemon_en != Vector3.INF else j.global_position
 	var subir := SUBIR_POKEMON + (-vaiven if j.surfeando and not saltando else 0)
-	pokemon.colocar(cam, alto, pie, ADELANTO_POKEMON, escala, subir)
+	pokemon.colocar(cam, alto, pie, ADELANTO_POKEMON, escala, subir, PROFUNDIDAD_POKEMON)

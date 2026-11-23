@@ -11,11 +11,13 @@ extends Node3D
 ##   del mismo tamaño) va a un número entero de píxeles de pantalla por píxel de la hoja, con el texel
 ##   exacto (sin filtrar) y alineado a la rejilla de la pantalla. Mapa3DBW2 ajusta el campo de visión
 ##   para que ese entero sea justo el tamaño de B2W2 (`_ajustar_campo_de_vision`).
-## - Profundidad: B2W2 dibuja los actores con la proyección movida hacia la cámara
+## - Profundidad: B2W2 dibuja los actores con la proyección movida un poco hacia la cámara
 ##   (objectProjectionMatrixOffset, FieldRenderPhase2_Fieldmap en src/ov036/fieldmap.c) para que el
-##   billboard, que se inclina hacia atrás, no se meta en el edificio que tiene detrás. Aquí el
-##   sprite se acerca a la cámara `ADELANTO` unidades por la línea de visión y se encoge en la misma
-##   proporción: se ve en el mismo sitio y del mismo tamaño, pero por delante de lo que tiene detrás.
+##   billboard, que se inclina hacia atrás, no se meta en el edificio que tiene detrás. Aquí el sprite
+##   se queda donde está y su profundidad es la de un plano vertical por el pie, `PROFUNDIDAD`
+##   unidades hacia la cámara (Billboard3DBW2.VERTEX_PLANO): no se mete en lo de detrás y lo que tiene
+##   delante (una roca, un cartel) lo tapa. Antes se adelantaba 28 unidades enteras por la línea de
+##   visión y se dibujaba encima de lo que tenía hasta casi dos casillas por delante.
 ## La hoja es la de B2W2 en el orden de Nova: 3 columnas (quieto, paso 1, paso 2) y 8 filas (andar
 ## arriba, abajo, izquierda, derecha; luego correr en el mismo orden).
 ## Andar: 16 fotogramas por casilla a 60 por segundo (8 a 30, como B2W2); correr (B): la mitad.
@@ -24,7 +26,12 @@ extends Node3D
 
 const PIXEL_BW2 := 0.875
 const MARCO := 32
-const ADELANTO := 28.0
+## Adelanto del sprite hacia la cámara por la línea de visión (0: en su sitio; la profundidad la da el
+## plano, PROFUNDIDAD).
+const ADELANTO := 0.0
+## Cuánto se adelanta hacia la cámara el plano de profundidad de los actores (jugador, NPC,
+## seguidores). Los efectos van a la mitad (la montura del Surf: queda detrás del jugador).
+const PROFUNDIDAD := 4.0
 const FOTOGRAMAS_ANDAR := 16
 const FOTOGRAMAS_CORRER := 8
 ## Fotogramas que tarda en girarse sin moverse cuando se pulsa otra dirección (toque corto = girar).
@@ -120,14 +127,14 @@ render_mode unshaded, cull_disabled, depth_draw_opaque;
 uniform sampler2D hoja : source_color, filter_nearest, repeat_disable;
 uniform vec2 tam = vec2(96.0, 256.0);
 uniform vec4 region = vec4(0.0, 32.0, 32.0, 32.0);
-
+%s
 void fragment() {
 	ivec2 t = ivec2(floor(region.xy + clamp(UV, 0.0, 0.9999) * region.zw));
 	vec4 c = texelFetch(hoja, t, 0);
 	if (c.a < 0.5) discard;
 	ALBEDO = c.rgb;
 }
-"""
+""" % Billboard3DBW2.VERTEX_PLANO
 	return _shader
 
 
@@ -244,6 +251,7 @@ func ajustar_a_pantalla(cam: Camera3D, alto: float, escala_fija := 0) -> void:
 	var px := cam.unproject_position(pos) * factor
 	pos += b.x * ((roundf(px.x) - px.x) / ppu) - b.y * ((roundf(px.y) - px.y) / ppu)
 	sprite.global_transform = Transform3D(b.scaled_local(Vector3(lado, lado, lado)), pos)
+	Billboard3DBW2.poner_plano(_material, pie, PROFUNDIDAD)
 	if sombra != null:
 		sombra.visible = sprite.visible and not surfeando and not sin_sombra
 		sombra.seguir(cam, alto, global_position, escala_pantalla)

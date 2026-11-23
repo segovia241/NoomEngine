@@ -20,8 +20,9 @@ extends Billboard3DBW2
 const TEXTURA := "res://graphics/bw2_campo/effects/kage.png"
 ## FldeffShadow_Init: alpha 19 (de 31).
 const OPACIDAD := 19.0 / 31.0
-## La mitad del adelanto de los actores (objectProjectionMatrixOffset / 2).
-const ADELANTO := Jugador3DBW2.ADELANTO / 2.0
+## Adelanto hacia la cámara de la sombra (va tumbada en el suelo): lo justo para no pelearse con él,
+## y menos que el plano de profundidad del actor (Jugador3DBW2.PROFUNDIDAD), que queda delante de ella.
+const ADELANTO := Jugador3DBW2.PROFUNDIDAD / 4.0
 ## Lado del cuadro tumbado, en unidades (FIELD_EFFECT_SCALE 8 × ±1).
 const LADO := 16.0
 ## FldeffShadow_Draw: pos.y += FX32_ONE.

@@ -14,12 +14,12 @@ extends Node
 ## Un encuentro salvaje del jugador ({"kind", "pokemon", "double", "zone", "stage"}, como RpgMap.wild_encounter).
 signal encuentro(info: Dictionary)
 
-## Adelanto hacia la cámara: el mismo que los personajes (Jugador3DBW2.ADELANTO), como B2W2, que
-## dibuja la hierba con el mismo objectProjectionMatrixOffset que los actores. Le tapa las piernas a
-## quien está en su casilla porque está 9 más arriba y 2 más al fondo (fldeff_grass.c): su plano
-## queda 6 unidades por delante del suyo; la de la casilla de detrás queda 3,6 por detrás. Con más
-## adelanto, la hierba de la casilla de detrás (la del seguidor) le tapaba la cabeza.
-const ADELANTO := Jugador3DBW2.ADELANTO
+## La hierba que salta al pisar: en su sitio, con el plano de profundidad (Billboard3DBW2.VERTEX_PLANO)
+## por el centro de su casilla y algo más adelantado que el del actor (Jugador3DBW2.PROFUNDIDAD), para
+## que le tape las piernas a quien está en ella (como en B2W2, fldeff_grass.c) sin taparle la cabeza
+## al de la casilla de delante (su plano queda una casilla más al fondo).
+const ADELANTO := 0.0
+const PROFUNDIDAD := Jugador3DBW2.PROFUNDIDAD + 6.0
 
 var mapa: Mapa3DBW2
 var efectos: EfectosSueloBW2
@@ -139,7 +139,7 @@ func _process(delta: float) -> void:
 		var centro := Mapa3DBW2.centro_casilla(a["casilla"])
 		centro.y = mapa.altura_en(centro)
 		var b: Billboard3DBW2 = a["nodo"]
-		b.colocar(mapa.camara, alto, centro + e.desplazamiento, ADELANTO, maxi(1, roundi(escala * e.escala)))
+		b.colocar(mapa.camara, alto, centro + e.desplazamiento, ADELANTO, maxi(1, roundi(escala * e.escala)), 0.0, PROFUNDIDAD, centro)
 
 
 ## ¿Sigue el actor en la casilla del efecto? (GrassTask_IsActorOnTile de B2W2): sí si está en ella; y
