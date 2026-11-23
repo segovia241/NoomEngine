@@ -9,6 +9,9 @@ extends RefCounted
 ## Texto de la escena antes y después (los pone el historial).
 var antes: String = ""
 var despues: String = ""
+## Y el JSON del mapa (warps, cabecera), en texto (lo pone el historial).
+var antes_info: String = ""
+var despues_info: String = ""
 
 
 func aplicar(_doc: Mapa3DDoc) -> void:

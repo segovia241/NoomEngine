@@ -1,0 +1,97 @@
+extends Node
+## Sonda de test_warps_editor_3d (dentro del proyecto): los warps puestos con el editor en el mapa de
+## ejemplo: el de pisar (5, 10) lleva a la casilla (10, 30) de la Ruta de Teselia mirando arriba; el de
+## borde (27, 11), empujando al este, lleva a la casilla (5, 5) del mapa 2D route_1.
+
+var failures := 0
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func _press(action: String, on: bool) -> void:
+	var e := InputEventAction.new()
+	e.action = action
+	e.pressed = on
+	Input.parse_input_event(e)
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _hasta(cond: Callable, n: int) -> bool:
+	for i in n:
+		if cond.call():
+			return true
+		await _frames(1)
+	return cond.call()
+
+
+func _en(zona: String) -> Mapa3DBW2:
+	var m := get_tree().current_scene as Mapa3DBW2
+	if m == null or String(m.info.get("zona", "")) != zona or m.campo == null or m.campo.warps == null:
+		return null
+	return m if not m.campo.warps.pasando and not RpgMapTravel.is_black() else null
+
+
+func _ir_a(zona: String) -> Mapa3DBW2:
+	get_tree().change_scene_to_file("res://scenes/maps3d/%s.tscn" % zona)
+	await _hasta(func() -> bool: return _en(zona) != null, 300)
+	return _en(zona)
+
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	PlayerData.new_game()
+	PlayerData.current.player_name = "Nico"
+	GameFlags.set_value("followers", 0)
+	await _frames(2)
+	var hueco := Node.new()
+	get_tree().root.add_child(hueco)
+	get_tree().current_scene = hueco
+	# 1. De pisar, a una casilla de otro mapa 3D.
+	var m := await _ir_a("ejemplo_tiles")
+	check(m != null, "el mapa de ejemplo carga")
+	if m == null:
+		_fin()
+		return
+	m.jugador.colocar(Vector2i(4, 10), RpgConst.DIR_EAST)
+	await _frames(2)
+	var antes := get_tree().current_scene
+	_press("nova_right", true)
+	await _hasta(func() -> bool: return get_tree().current_scene != antes, 300)
+	_press("nova_right", false)
+	await _hasta(func() -> bool: return _en("ruta_tiles") != null, 300)
+	var r := _en("ruta_tiles")
+	check(r != null and r.jugador.casilla == Vector2i(10, 30) and r.jugador.direccion == RpgConst.DIR_NORTH,
+			"el warp de pisar lleva a la casilla (10, 30) de la Ruta de Teselia mirando arriba (%s)" % (r.jugador.casilla if r != null else "-"))
+	# 2. De borde, a un mapa 2D.
+	m = await _ir_a("ejemplo_tiles")
+	if m == null:
+		_fin()
+		return
+	m.jugador.colocar(Vector2i(27, 11), RpgConst.DIR_EAST)
+	await _frames(2)
+	check(m.bloquea(Vector2i(28, 11)), "más allá del borde no se puede andar")
+	antes = get_tree().current_scene
+	_press("nova_right", true)
+	await _hasta(func() -> bool: return get_tree().current_scene != antes, 300)
+	_press("nova_right", false)
+	await _hasta(func() -> bool: return get_tree().current_scene is RpgMap and (get_tree().current_scene as RpgMap).player != null, 300)
+	await _frames(10)
+	var r2 := get_tree().current_scene as RpgMap
+	check(r2 != null and r2.scene_file_path == "res://scenes/maps/route_1.tscn", "el warp de borde lleva al mapa 2D route_1 (%s)" % (r2.scene_file_path if r2 != null else get_tree().current_scene))
+	if r2 != null:
+		var c := r2.player.current_coords
+		check(c == Vector2i(5, 5), "a la casilla (5, 5) (%s)" % c)
+	_fin()
+
+
+func _fin() -> void:
+	print("PROBE OK" if failures == 0 else "PROBE FALLA (%d)" % failures)
+	get_tree().quit(1 if failures > 0 else 0)

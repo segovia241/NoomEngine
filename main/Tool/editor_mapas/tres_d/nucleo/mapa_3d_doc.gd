@@ -20,6 +20,8 @@ var tscn: TscnDocumento
 var info: Dictionary = {}
 var terreno: Terreno3D
 var error: String = ""
+## El JSON tal como está en el disco (para escribirlo solo si cambia).
+var _info_disco := ""
 
 
 ## Zonas con mapa 3D en el proyecto (data/mapas3d/<zona>.json con su escena).
@@ -42,6 +44,7 @@ static func abrir(raiz: String, nombre_zona: String) -> Mapa3DDoc:
 		return d
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(d.ruta_datos_abs()))
 	d.info = parsed if parsed is Dictionary else {}
+	d._info_disco = d.texto_info()
 	d.terreno = Terreno3D.desde(d.info)
 	d.terreno.poner_capa(CapaTerreno3D.leer(d))
 	d.terreno.poner_tiles(Tiles3DDoc.leer(d))
@@ -176,6 +179,20 @@ func texto() -> String:
 	return tscn.texto()
 
 
+## El JSON del mapa en texto (para el historial).
+func texto_info() -> String:
+	return JSON.stringify(info, "", true)
+
+
+## Vuelve a un JSON del historial.
+func poner_info(texto_json: String) -> void:
+	if texto_json.is_empty() or texto_json == texto_info():
+		return
+	var d: Variant = JSON.parse_string(texto_json)
+	if d is Dictionary:
+		info = d
+
+
 ## Los warps del mapa (los del JSON: casilla, ancho, alto, zona y warp de destino, dirección y tipo;
 ## Warps3DBW2). Se guardan con `guardar_datos`.
 func warps() -> Array:
@@ -194,6 +211,7 @@ func guardar_datos() -> Error:
 		return ERR_FILE_CANT_WRITE
 	f.store_string(JSON.stringify(info, "\t", false))
 	f.close()
+	_info_disco = texto_info()
 	return OK
 
 
@@ -225,11 +243,15 @@ func guardar() -> Error:
 	if cambio:
 		info["tipo_casilla_modelos"] = tipos
 		info["repeticion"] = rep
+	# Warps y cabecera: se escribe si el JSON cambió.
+	if cambio or texto_info() != _info_disco:
 		var f := FileAccess.open(ruta_datos_abs(), FileAccess.WRITE)
 		if f == null:
 			error = "No se pudo escribir %s" % ruta_datos_abs()
 			return ERR_FILE_CANT_WRITE
 		f.store_string(JSON.stringify(info))
+		f.close()
+		_info_disco = texto_info()
 	return OK
 
 

@@ -28,6 +28,15 @@ extends Node
 ##   acceso: la transición del edificio.
 ## Y después el cartel del lugar (EventWarpSequenceIn_ShowPlaceName).
 ##
+## Además de los de B2W2, los warps que pone el editor de mapas 3D de Nova (docs/EDITOR_MAPAS_3D_TILES.md,
+## «Warps») pueden llevar:
+##   tipo «borde»         se coge empujando desde encima hacia su dirección (el borde de un mapa);
+##   «casilla_destino»    [x, z]: se llega a esa casilla del destino (y no a uno de sus warps), mirando a
+##                        «direccion_destino» (1 arriba, 2 abajo, 3 izquierda, 4 derecha; 0 la de ahora);
+##   «mapa2d»             res:// de la escena de un mapa 2D (RpgMap) en vez de «zona»: se llega a su warp
+##                        «warp_2d» (por nombre) o a «casilla_destino», como el comando warp de los scripts;
+##   «transicion»         la transición (TransicionBW2) en vez de la de las tablas (-1 o sin ella: las tablas).
+##
 ## Qué transición: las tablas de EventGameTransition_LookupExitEffect / LookupEntranceEffect con el
 ## tipo de efecto de las dos zonas («efecto_transicion» del JSON: GetMapTransitionEffectType); p. ej.
 ## de la ciudad (0) al acceso (2), la cortinilla hacia donde se mira al salir y el fundido a negro al
@@ -40,6 +49,9 @@ const TABLA_ENTRADA := [[9, 2, 0, 0, 9, 0], [0, 0, 0, 0, 0, 0], [9, 0, 2, 0, 9, 
 	[1, 1, 1, 0, 1, 0], [9, 0, 0, 0, 2, 0], [0, 0, 0, 0, 0, 0]]
 ## Los que se cogen al pisarlos (IsStepOnWarp).
 const DE_PISAR := ["ninguno", "baldosa", "acceso"]
+## Tipos (con su nombre para el editor de Nova): de B2W2 y «borde».
+const TIPOS := [["ninguno", "Pisar"], ["puerta", "Puerta"], ["entrar", "Entrar (empujando)"],
+	["felpudo", "Felpudo"], ["borde", "Borde (empujar hacia su dirección)"], ["acceso", "Acceso"], ["baldosa", "Baldosa"]]
 const SONIDO_SALIDA := "res://audio/sfx/field/warp_salida.ogg"
 const SONIDO_ACCESO := "res://audio/sfx/field/warp_acceso.ogg"
 const DIR_ESCENAS := "res://scenes/maps3d/"
@@ -130,6 +142,9 @@ static func escena_de(zona: String) -> String:
 
 ## ¿Lleva a algún sitio? (el mapa de destino existe).
 func tiene_destino(w: Dictionary) -> bool:
+	var m2 := String(w.get("mapa2d", ""))
+	if not m2.is_empty():
+		return ResourceLoader.exists(m2)
 	return ResourceLoader.exists(escena_de(String(w.get("zona", ""))))
 
 
@@ -140,6 +155,12 @@ func _al_chocar(dir: int) -> void:
 	if pasando or campo.ocupado or campo.jugador.moviendo:
 		return
 	var aqui := campo.jugador.casilla
+	# Un borde: empujando desde encima hacia su dirección.
+	var b := indice_en(aqui)
+	if b >= 0 and String(lista[b].get("tipo", "")) == "borde" and direccion_nova(int(lista[b].get("direccion", 0))) == dir \
+			and tiene_destino(lista[b]):
+		salir(b, aqui)
+		return
 	var i := warp_para_entrar(aqui, dir)
 	if i >= 0 and String(lista[i].get("tipo", "")) == "felpudo" and tiene_destino(lista[i]):
 		salir(i, aqui)
@@ -164,6 +185,9 @@ func _al_pisar(c: Vector2i, _dir: int) -> void:
 ## Sale por el warp `i`, cogido en la casilla `en`. Corrutina: acaba cambiando de escena.
 func salir(i: int, en: Vector2i) -> void:
 	var w: Dictionary = lista[i]
+	if not String(w.get("mapa2d", "")).is_empty():
+		_salir_a_2d(w)
+		return
 	var zona := String(w["zona"])
 	var info_destino := leer_datos(zona)
 	pasando = true
@@ -179,6 +203,9 @@ func salir(i: int, en: Vector2i) -> void:
 	var efecto_alli := clampi(int(info_destino.get("efecto_transicion", 0)), 0, 5)
 	var t_salida: int = TABLA_SALIDA[efecto_aqui][efecto_alli]
 	var t_entrada: int = TABLA_ENTRADA[efecto_aqui][efecto_alli]
+	if int(w.get("transicion", -1)) >= 0:
+		t_salida = int(w["transicion"])
+		t_entrada = int(w["transicion"])
 	var jugador := campo.jugador
 	var dir := jugador.direccion
 	var tipo := String(w.get("tipo", ""))
@@ -203,9 +230,33 @@ func salir(i: int, en: Vector2i) -> void:
 	await TransicionBW2.salir(t_salida, dir)
 	llegada = {"zona": zona, "warp": int(w.get("warp", 0)), "desplazamiento": desplazamiento,
 		"entrada": t_entrada}
+	if w.has("casilla_destino"):
+		var cd: Array = w["casilla_destino"]
+		llegada["casilla"] = [int(cd[0]), int(cd[1])]
+		llegada["direccion"] = int(w.get("direccion_destino", 0))
 	# Guardar después apunta el sitio nuevo; el de este mapa ya no vale para volver.
 	GameState.return_scene = ""
 	get_tree().change_scene_to_file(escena_de(zona))
+
+
+## A un mapa 2D (RpgMap): como el comando warp de los scripts (RpgMapTravel.pending «script_warp»): a su
+## warp «warp_2d» o a «casilla_destino»; el mapa 2D quita el negro al llegar.
+func _salir_a_2d(w: Dictionary) -> void:
+	pasando = true
+	campo._parar()
+	var escena := String(w["mapa2d"])
+	registro.append("salir " + escena)
+	var dir := campo.jugador.direccion
+	var t := int(w.get("transicion", -1))
+	_sonido(SONIDO_SALIDA)
+	await TransicionBW2.salir(t if t >= 0 else TransicionBW2.FUNDIDO_NEGRO, dir)
+	RpgMapTravel.set_black(true)
+	var cd: Array = w.get("casilla_destino", [-1, -1])
+	var dd := direccion_nova(int(w.get("direccion_destino", 0)))
+	RpgMapTravel.pending = {"kind": "script_warp", "warp": StringName(String(w.get("warp_2d", ""))),
+		"coords": Vector2i(int(cd[0]), int(cd[1])), "facing": dd if dd != RpgConst.DIR_NONE else dir}
+	GameState.return_scene = ""
+	get_tree().change_scene_to_file(escena)
 
 
 ## FieldSnd_SetZoneBGM: la música de la zona de destino suena ya al salir.
@@ -244,6 +295,13 @@ func llegar() -> bool:
 		return false
 	var datos := llegada
 	llegada = {}
+	# A una casilla del mapa (los warps del editor de Nova con «casilla_destino»).
+	if datos.has("casilla"):
+		var cc: Array = datos["casilla"]
+		var dc := direccion_nova(int(datos.get("direccion", 0)))
+		campo.jugador.colocar(Vector2i(int(cc[0]), int(cc[1])), dc if dc != RpgConst.DIR_NONE else campo.jugador.direccion)
+		_entrada({}, int(datos.get("entrada", TransicionBW2.FUNDIDO_NEGRO)))
+		return true
 	var n := int(datos.get("warp", 0))
 	if n < 0 or n >= lista.size():
 		RpgMapTravel.set_black(false)
@@ -257,8 +315,9 @@ func llegar() -> bool:
 	elif int(w.get("alto", 1)) > 1:
 		c.y += clampi(d, 0, int(w["alto"]) - 1)
 	var dir := direccion_nova(int(w.get("direccion", 0)))
-	if dir == RpgConst.DIR_NONE:
-		dir = campo.jugador.direccion
+	if dir == RpgConst.DIR_NONE or String(w.get("tipo", "")) == "borde":
+		# Al llegar por un borde se mira hacia dentro (al revés de su dirección).
+		dir = opuesta(dir) if dir != RpgConst.DIR_NONE else campo.jugador.direccion
 	campo.jugador.colocar(c, dir)
 	_entrada(w, int(datos.get("entrada", TransicionBW2.FUNDIDO_NEGRO)))
 	return true

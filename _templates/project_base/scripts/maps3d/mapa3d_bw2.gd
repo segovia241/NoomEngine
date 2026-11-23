@@ -154,6 +154,12 @@ var _fundido_clima := 0.0
 
 func _ready() -> void:
 	cargar(datos)
+	# Lo que la cabecera del editor de Nova pone en el JSON (si la escena no lo dice).
+	var t_enc := String(info.get("encuentros", ""))
+	if tabla_encuentros == null and not t_enc.is_empty() and ResourceLoader.exists(t_enc):
+		tabla_encuentros = load(t_enc) as EncounterTable
+	if info.has("entorno") and entorno == "ground":
+		entorno = String(info["entorno"])
 	capa = get_node_or_null("TerrenoEditable") as TerrenoEditableBW2
 	# Árboles y adornos horneados en los trozos que el editor quitó (antes de los materiales de la DS).
 	if capa != null:

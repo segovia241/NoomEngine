@@ -51,6 +51,8 @@ var barra_pincel: BarraPincel3D
 var herr_terreno: HerrTerreno3D
 ## Personajes (NPC) y warps: herramienta Personajes (5) y su panel a la derecha.
 var herr_eventos: HerrEventos3D
+## Warps (herramienta Warps, 6) y su panel a la derecha.
+var herr_warps: HerrWarps3D
 ## «Nuevo mapa…»: crea un mapa 3D sin trozos (solo la capa de terreno) y lo abre.
 var dialogo_nuevo: DialogoNuevoMapa3D
 var boton_nuevo: Button
@@ -234,6 +236,11 @@ func _ready() -> void:
 	herr_eventos.boton.get_parent().remove_child(herr_eventos.boton)
 	barra_herr.fila.add_child(herr_eventos.boton)
 	barra_herr.fila.move_child(herr_eventos.boton, _grupo_eventos)
+	herr_warps = HerrWarps3D.new()
+	derecha.add_child(herr_warps)
+	herr_warps.conectar(self)
+	barra_herr.fila.add_child(herr_warps.boton)
+	barra_herr.fila.move_child(herr_warps.boton, _grupo_eventos + 1)
 	estado = Label.new()
 	estado.text = ""
 	estado.clip_text = true
@@ -377,6 +384,7 @@ func abrir(zona: String) -> Error:
 	if doc.trozos().is_empty() and not herr_tiles.activo():
 		herramienta_tiles(HerrTiles3D.Herr.PINCEL)
 	herr_eventos.elegido = ""
+	herr_warps.elegido = -1
 	herr_eventos.refrescar()
 	herr_eventos.llenar()
 	for i in zonas.item_count:
@@ -423,7 +431,8 @@ func rehacer() -> void:
 func herramienta(h: int) -> void:
 	vista.poner_herramienta(h)
 	var botones := {VistaMapa3D.Herramienta.COLOCAR: boton_colocar, VistaMapa3D.Herramienta.PINCEL: boton_pincel,
-			VistaMapa3D.Herramienta.GOMA: boton_goma, VistaMapa3D.Herramienta.EVENTOS: herr_eventos.boton}
+			VistaMapa3D.Herramienta.GOMA: boton_goma, VistaMapa3D.Herramienta.EVENTOS: herr_eventos.boton,
+		VistaMapa3D.Herramienta.WARPS: herr_warps.boton}
 	(botones.get(h, boton_seleccionar) as Button).button_pressed = true
 	_actualizar_barra_pincel()
 	_panel_derecho()
@@ -437,10 +446,14 @@ func _panel_derecho() -> void:
 	var ev := h == VistaMapa3D.Herramienta.EVENTOS
 	var modelos := h in [VistaMapa3D.Herramienta.SELECCIONAR, VistaMapa3D.Herramienta.COLOCAR,
 			VistaMapa3D.Herramienta.PINCEL, VistaMapa3D.Herramienta.GOMA]
+	var wa := h == VistaMapa3D.Herramienta.WARPS
 	herr_eventos.visible = ev
+	herr_warps.visible = wa
 	paleta.visible = modelos
 	inspector.visible = modelos
-	derecha.visible = ev or modelos
+	derecha.visible = ev or modelos or wa
+	if wa:
+		herr_warps.llenar()
 	if ev:
 		vista.elegir(PackedStringArray())
 		herr_eventos.llenar()
@@ -575,6 +588,8 @@ func atajo(k: InputEventKey) -> bool:
 		KEY_DELETE, KEY_BACKSPACE:
 			if herr_eventos.activo():
 				return herr_eventos.borrar()
+			if herr_warps.activo():
+				return herr_warps.borrar()
 			return borrar()
 		KEY_D:
 			if ctrl:
@@ -616,6 +631,9 @@ func atajo(k: InputEventKey) -> bool:
 		KEY_5:
 			herramienta(VistaMapa3D.Herramienta.EVENTOS)
 			return true
+		KEY_6:
+			herramienta(VistaMapa3D.Herramienta.WARPS)
+			return true
 		KEY_P:
 			herramienta_tiles(HerrTiles3D.Herr.PINCEL)
 			return true
@@ -649,6 +667,7 @@ func _al_cambiar() -> void:
 	herr_tiles.refrescar()
 	herr_eventos.refrescar()
 	herr_eventos.llenar()
+	herr_warps.llenar()
 	_llenar_inspector()
 	_actualizar()
 

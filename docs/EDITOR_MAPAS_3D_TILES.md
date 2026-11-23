@@ -246,4 +246,26 @@ mapa) cuenta como igual (`RejillaTiles3D.igual_para_borde`); allí ya está la c
 - Importar autotiles ya hechos (atlas de 47 de otros editores) además de generarlos.
 - Mezclar tiles encima de un mapa con trozos de B2W2 funciona (los tiles mandan en sus casillas), pero
   no tiene prueba propia.
-- Warps editables desde la interfaz de Nova (hoy, `Mapa3DDoc.poner_warps` desde un script).
+
+## 12. Fase 2: todo desde Nova
+Lo que hacía falta para hacer un mapa completo sin tocar scripts ni archivos a mano.
+
+### Warps (herramienta **Warps**, tecla 6, grupo Eventos)
+- **Poner**: clic en una casilla sin warp (la apunta) y **Añadir warp**. **Mover**: arrastrar el warp.
+  **Borrar**: Supr o **Borrar warp**. En la vista son las cajas cian con su destino; el elegido, en amarillo.
+- **Lleva a**: cualquier mapa 3D (`data/mapas3d`) o 2D (`scenes/maps`) del proyecto. Llega **al warp**
+  de destino (3D: lista de sus warps; 2D: el nombre de su `RpgWarp`) o, con **A una casilla**, a una
+  casilla X, Z del destino mirando hacia donde se diga.
+- **Tipo**: Pisar, Puerta, Entrar (empujando), Felpudo, **Borde** (se coge empujando desde encima hacia su
+  dirección: el borde de un mapa; al llegar por él se mira hacia dentro), Acceso, Baldosa. **Dirección**,
+  **ancho** y **alto**.
+- **Transición**: la automática de B2W2 (las tablas según el tipo de las dos zonas) o una fija: fundido a
+  negro o a blanco, la del edificio, cortinilla hacia donde se mira o hacia un lado.
+- Todo se deshace: el historial guarda también el JSON del mapa (`Comando3D.antes_info` / `despues_info`),
+  y Guardar lo escribe si cambió. Núcleo: `nucleo/warps_3d.gd` (`Warps3D`, comandos `Crear`, `Cambiar`,
+  `Borrar`); panel: `ui/herr_warps_3d.gd` (`HerrWarps3D`).
+- En el juego (`Warps3DBW2`): los campos nuevos `casilla_destino`, `direccion_destino`, `mapa2d`, `warp_2d`
+  y `transicion`, y el tipo `borde`. A un mapa 2D se va como con el comando `warp` de los scripts
+  (`RpgMapTravel.pending` «script_warp»).
+- Prueba: `tests/test_warps_editor_3d.gd` (con la UI del editor y, en el juego, un warp de pisar a una casilla
+  de otro mapa 3D y uno de borde a un mapa 2D).

@@ -1,7 +1,8 @@
 class_name Historial3D
 extends RefCounted
-## Deshacer y rehacer de un Mapa3DDoc. Cada comando se apila con el texto de la escena antes y
-## después de aplicarse; deshacer y rehacer ponen ese texto (Mapa3DDoc.poner_texto).
+## Deshacer y rehacer de un Mapa3DDoc. Cada comando se apila con el texto de la escena (y el del JSON
+## del mapa: warps, cabecera) antes y después de aplicarse; deshacer y rehacer los vuelven a poner
+## (Mapa3DDoc.poner_texto y poner_info).
 
 signal cambiado
 
@@ -19,9 +20,11 @@ func _init(d: Mapa3DDoc) -> void:
 ## Aplica el comando y lo apila (si no cambió nada, no se apila). Devuelve si cambió algo.
 func ejecutar(c: Comando3D) -> bool:
 	c.antes = doc.texto()
+	c.antes_info = doc.texto_info()
 	c.aplicar(doc)
 	c.despues = doc.texto()
-	if c.despues == c.antes:
+	c.despues_info = doc.texto_info()
+	if c.despues == c.antes and c.despues_info == c.antes_info:
 		return false
 	_pila.resize(_indice)
 	if _guardado > _indice:
@@ -40,6 +43,7 @@ func deshacer() -> bool:
 	if _indice == 0:
 		return false
 	_indice -= 1
+	doc.poner_info(_pila[_indice].antes_info)
 	doc.poner_texto(_pila[_indice].antes)
 	cambiado.emit()
 	return true
@@ -48,6 +52,7 @@ func deshacer() -> bool:
 func rehacer() -> bool:
 	if _indice >= _pila.size():
 		return false
+	doc.poner_info(_pila[_indice].despues_info)
 	doc.poner_texto(_pila[_indice].despues)
 	_indice += 1
 	cambiado.emit()

@@ -34,6 +34,7 @@ EDITOR_MAPAS=(
 	test_nuevo_mapa_3d
 	test_tiles3d
 	test_ruta_tiles3d
+	test_warps_editor_3d
 )
 for t in "${EDITOR_MAPAS[@]}"; do
 	echo "=== $t"

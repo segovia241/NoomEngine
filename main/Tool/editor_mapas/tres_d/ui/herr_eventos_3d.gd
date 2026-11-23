@@ -267,7 +267,7 @@ func mover_a(c: Vector2i) -> bool:
 
 
 func _al_trazo(fase: int, c: Vector2i) -> void:
-	if editor.doc == null:
+	if not activo() or editor.doc == null:
 		return
 	match fase:
 		0:

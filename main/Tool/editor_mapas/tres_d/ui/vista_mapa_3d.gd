@@ -10,7 +10,7 @@ extends SubViewportContainer
 ## con «colocar», clic pone `modelo_colocar` en el cursor. La vista no cambia el mapa: pide los
 ## cambios con señales y el panel los convierte en comandos (con deshacer).
 
-enum Herramienta { SELECCIONAR, COLOCAR, PINCEL, GOMA, TERRENO, EVENTOS, TILES }
+enum Herramienta { SELECCIONAR, COLOCAR, PINCEL, GOMA, TERRENO, EVENTOS, TILES, WARPS, DISPARADORES }
 
 signal seleccion_cambiada(nombres: PackedStringArray)
 signal cursor_cambiado(casilla: Vector2i, punto: Vector3, bloquea: bool)
@@ -18,7 +18,8 @@ signal pedir_colocar(modelo: String, t: Transform3D)
 signal pedir_mover(cambios: Dictionary)
 ## Pincel de terreno (HerrTerreno3D): fase 0 = empieza el trazo, 1 = sigue por otra casilla, 2 = suelta.
 signal trazo_terreno(fase: int, casilla: Vector2i)
-## Personajes (HerrEventos3D): fase 0 = clic en una casilla, 1 = arrastra a otra, 2 = suelta.
+## Personajes, warps y disparadores (HerrEventos3D, HerrWarps3D, HerrDisparadores3D; cada uno mira si
+## su herramienta es la de la vista): fase 0 = clic en una casilla, 1 = arrastra a otra, 2 = suelta.
 signal trazo_eventos(fase: int, casilla: Vector2i)
 ## Herramientas de tiles 3D (HerrTiles3D): fase 0 = empieza, 1 = sigue por otra casilla, 2 = suelta;
 ## `alt`: con Alt pulsado (cuentagotas).
@@ -386,7 +387,7 @@ func _clic(pos: Vector2, sumar: bool) -> void:
 			_trazo = true
 			trazo_terreno.emit(0, cursor)
 		return
-	if herramienta == Herramienta.EVENTOS:
+	if herramienta in [Herramienta.EVENTOS, Herramienta.WARPS, Herramienta.DISPARADORES]:
 		if hay_cursor:
 			_trazo_eventos = true
 			trazo_eventos.emit(0, cursor)
