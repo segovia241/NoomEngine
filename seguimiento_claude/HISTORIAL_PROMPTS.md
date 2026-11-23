@@ -903,7 +903,7 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 
 > actualmente el dialogo de la mega evolución pasa muy rapido, debe dejar que el usuario continue el texto, son 2 veces que deberia proseguir el texto el usuario
 
-## 211 · 2026-11-23 04:05 · pendiente
+## 211 · 2026-11-23 04:05 · resuelto
 
 > después de que tengas todo correcto haces commit y push, luego procedes con esto , dividete en los sub agentes que creas necesario
 >
@@ -918,3 +918,7 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 > -esto sera una nueva rama git, actualmente me encantan los mapas 3d pero siguen siendo complejos de hacer, porque segun veo tiene toda una base ya hecha, pero deberia tood poder editarse como los tiles en 2d, por ejemplo hay bordes que no aparecen porque son parte de toda una escena 3d, hay que darle solucion a eso, debe ser prioridad el que sea igual de sencillo que hacer los mapas 2d y poder crear nuevos "tiles" para el 3d, este es el punto mas critico a resolver, actualmente todas las opciones estan muy dispersas lo que lo hace poco entendible, tenemos que mejorar ello, poder hacer un mapa completo sin ninguna base(lo que esta marcado como "trozos") ,unicamente con las herramientas que nos da ello deberia poderse sin tener que usar blender u algo asi externo, poder crear desde ahi las estructuras por ejemplo si tengo sprites 2d que me sirvan para poder generar nuevos pisos u algo asi, no quiero que dependamos de ello para hacer espacios de surf, montañas, etc
 >
 > -prueba el ataque "avivar" sube 2 estadisticas, pero la camara trabaja mal, hace 2 acercamientas  uno tras cada cambio de estadistica, corregir.
+
+## 212 · 2026-11-23 07:21 · resuelto
+
+> realiza un nuevo mapa 3d completo donde demuestres que sin usar las partes ya pre realizadas se puede hacer un mapa completo, de ser necesario extrae más recursos individuales para la creacion de mapas de pokebw2
