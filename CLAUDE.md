@@ -3,6 +3,8 @@
 **Al empezar cada sesión** lee `seguimiento_claude/README.md` (y `seguimiento_claude/RELEVO.md` si existe) y sigue sus reglas: apunta cada prompt
 en `seguimiento_claude/HISTORIAL_PROMPTS.md` (fecha, hora y estado `pendiente` / `resuelto` /
 `fallido`) y mantén al día el árbol de avance de `seguimiento_claude/INTEGRACIONES.md`.
+Cuando se vaya a acabar el uso de la sesión, el usuario llama a `/relevo` (`.claude/skills/relevo/SKILL.md`),
+que guarda el trabajo de los agentes y deja `RELEVO.md` listo para la siguiente sesión.
 
 Antes de portar o modificar sistemas o recursos de Black 2 / White 2 (encuentros, música, sonidos,
 gráficos, mapas), lee `docs/guia_claude/README.md`: explica de dónde sale cada recurso

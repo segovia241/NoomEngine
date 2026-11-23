@@ -36,3 +36,7 @@ Léela al empezar una sesión y mantenla al día.
   avances algo, sube el porcentaje de sus detalles.
 - 100 % solo si está hecho y tiene su prueba en `tests/`.
 - Que coincida con `docs/MVP.md` y `docs/PENDIENTES.md`: si cierras algo allí, súbelo aquí.
+
+## Fin de sesión
+Cuando se acaba el uso de la sesión, `/relevo` (`.claude/skills/relevo/SKILL.md`) guarda el trabajo
+de los agentes, actualiza `RELEVO.md`, el historial y el árbol, y lo sube.
