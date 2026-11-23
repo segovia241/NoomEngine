@@ -468,7 +468,7 @@ siguiente (sección 11).
 | `waitfanfare` | | Espera a que acabe |
 | `fadescreen` | FADE_X | `FADE_TO_BLACK`, `FADE_FROM_BLACK`, `FADE_TO_WHITE`, `FADE_FROM_WHITE`: funde la pantalla y espera. Queda como la deje (hay que deshacerlo) |
 | `fadescreenspeed` | FADE_X, VELOCIDAD | Igual, más rápido cuanto mayor es la velocidad (0 = la de siempre, 0,3 s) |
-| `playse` | SE_X | Suena `RpgMap.sound_effects["x"]` (`SE_WALL_HIT` = `wall_hit`) |
+| `playse` | SE_X | Suena `RpgMap.sound_effects["x"]` (`SE_WALL_HIT` = `wall_hit`) o, si no, `res://audio/sfx/field/x.ogg` |
 | `waitse` | | Nada (no espera) |
 | `playmoncry` | SPECIES, MODO | El grito (el modo no se usa) |
 | `waitmoncry` | | Espera a que acabe el grito |
@@ -480,6 +480,8 @@ siguiente (sección 11).
 | Especial | Qué hace |
 |---|---|
 | `HealPlayerParty` | Cura el equipo |
+| `ShowPokemonStorageSystemPC` | Abre el PC (pantalla «pc» del mapa) y espera a que se cierre |
+| `GetBadgeCount` | Número de medallas |
 | `GetBattleOutcome` | Devuelve el último `B_OUTCOME_*` |
 | `GetPlayerFacingDirection` | Devuelve `DIR_*` |
 
@@ -491,7 +493,8 @@ siguiente (sección 11).
 | `warp` | MAPA[, WARP \| X, Y \| WARP, X, Y] | Con sonido de salida (`exit` de `RpgMap.sound_effects`), funde y cambia de mapa. Llega a la casilla del warp con ese nombre, o a (X, Y), o al centro del mapa. El jugador mantiene hacia dónde mira. **El script acaba** |
 | `warpsilent` | igual | Igual, sin sonido |
 | `warpteleport` | igual | Como `warp` |
-| `setrespawn` | [MAPA, X, Y[, DIR_X]] | Apunta dónde reaparece el jugador al perder (`PlayerData.respawn_*`, se guarda). Sin argumentos, donde está ahora |
+| `setrespawn` | [MAPA, X, Y[, DIR_X[, ENFERMERA]]] | Apunta dónde reaparece el jugador al perder (`PlayerData.respawn_*`, se guarda). Sin argumentos, donde está ahora y la enfermera es el objeto del script (dice su frase al volver; `docs/PERDER_CENTRO.md`) |
+| `dofieldeffect` / `waitfieldeffect` | FLDEFF_POKECENTER_HEAL | La máquina del Centro Pokémon: una Ball por Pokémon y la fanfarria de curar; `waitfieldeffect` espera a que acabe |
 | `checkpartymove` | MOVE_X | `VAR_RESULT` = puesto (0..5) del primer Pokémon que lo sabe, o 6 si ninguno. `VAR_0x8004` = el puesto y `STR_VAR_1` = su especie |
 
 `MAPA` es `MAP_X` (= `res://scenes/maps/x.tscn`), una ruta `res://` o un nombre de `NovaScript.maps`. `WARP` es
