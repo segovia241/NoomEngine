@@ -1,0 +1,277 @@
+extends Node
+## Captura de Pokémon salvajes (fórmula de B2W2, animación, mensajes, Pokédex, mote, equipo o PC),
+## en un proyecto nuevo. Ver tests/test_capture.gd.
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	_formula()
+	await _trainer_blocks()
+	await _master_ball()
+	await _party_full()
+	await _forced_fail()
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+## La fórmula sola (CaptureCalc), con PRNG dados.
+func _formula() -> void:
+	print("  -- fórmula")
+	check(CaptureCalc.catch_rate_of("pikachu") == 190 and CaptureCalc.catch_rate_of("Mewtwo") == 3
+		and CaptureCalc.catch_rate_of("magikarp") == 255, "ratios de captura de B2W2 (Pikachu 190, Mewtwo 3, Magikarp 255)")
+	check(CaptureCalc.catch_rate_of("Rotom-Wash") == 45, "una forma usa el de su especie")
+	check(CaptureCalc.fx_mul(CaptureCalc.fx(1.5), CaptureCalc.fx(2.0)) == CaptureCalc.fx(3.0)
+		and CaptureCalc.fx_sqrt(CaptureCalc.fx(16.0)) == CaptureCalc.fx(4.0)
+		and CaptureCalc.fx_div(CaptureCalc.fx(255.0), CaptureCalc.fx(15.0)) == CaptureCalc.fx(17.0), "punto fijo fx32")
+	var never := func(n: int) -> int: return n - 1   # ninguna sacudida pasa
+	var always := func(_n: int) -> int: return 0      # todas pasan
+	var base := {"ball": &"pokeball", "species": "pidove", "max_hp": 20, "hp": 20}
+	# Poké Ball, ratio 255, PS llenos: (60 - 40) · 255 / 60 = 85.
+	check(CaptureCalc.capture_value(base) == CaptureCalc.fx(85.0), "valor de captura: (3·PS máx − 2·PS) · ratio / (3·PS máx)")
+	var r: Dictionary = CaptureCalc.attempt({"ball": &"masterball", "species": "mewtwo", "max_hp": 300, "hp": 300}, never)
+	check(r["caught"] and r["shakes"] == 3 and not r["critical"], "Master Ball: siempre, 3 sacudidas")
+	var t := CaptureCalc.shake_threshold(CaptureCalc.fx(15.0))
+	check(absi(t - int(65536.0 / pow(17.0, 0.25))) < 40, "sacudida: 65536 / ⁴√(255 / valor) (%d)" % t)
+	r = CaptureCalc.attempt(base, never)
+	check(not r["caught"] and r["shakes"] == 0, "falla la primera comprobación: 0 sacudidas")
+	var calls := [0]
+	var two := func(n: int) -> int:
+		calls[0] += 1
+		return 0 if calls[0] <= 2 else n - 1
+	r = CaptureCalc.attempt(base, two)
+	check(not r["caught"] and r["shakes"] == 2, "pasan dos de tres: se escapa tras 2 sacudidas")
+	r = CaptureCalc.attempt(base, always)
+	check(r["caught"] and r["shakes"] == 3, "pasan las tres: atrapado")
+	r = CaptureCalc.attempt({"ball": &"ultraball", "species": "magikarp", "max_hp": 30, "hp": 1, "status": "slp"}, never)
+	check(r["caught"] and r["shakes"] == 3, "valor ≥ 255: atrapado sin sacudidas al azar")
+	var v1 := CaptureCalc.capture_value(base.merged({"species": "mewtwo"}))
+	check(CaptureCalc.capture_value(base.merged({"species": "mewtwo", "status": "par"})) == CaptureCalc.fx_mul(v1, CaptureCalc.fx(1.5))
+		and CaptureCalc.capture_value(base.merged({"species": "mewtwo", "status": "frz"})) == CaptureCalc.fx_mul(v1, CaptureCalc.fx(2.5)),
+		"estado: ×1,5 (parálisis…) y ×2,5 (sueño, congelado)")
+	var m := func(ctx: Dictionary) -> int: return CaptureCalc.ball_modifier(ctx)
+	check(m.call({"ball": &"greatball"}) == CaptureCalc.fx(1.5) and m.call({"ball": &"ultraball"}) == CaptureCalc.fx(2.0)
+		and m.call({"ball": &"pokeball"}) == CaptureCalc.FX_ONE and m.call({"ball": &"levelball"}) == CaptureCalc.FX_ONE,
+		"Super ×1,5, Ultra ×2, Poké y Bonguri ×1")
+	check(m.call({"ball": &"netball", "types": PackedStringArray(["Bug"])}) == CaptureCalc.fx(3.0)
+		and m.call({"ball": &"netball", "types": PackedStringArray(["Fire"])}) == CaptureCalc.FX_ONE, "Malla Ball ×3 contra Bicho o Agua")
+	check(m.call({"ball": &"nestball", "level": 10}) == CaptureCalc.fx(31.0) / 10 and m.call({"ball": &"nestball", "level": 40}) == CaptureCalc.FX_ONE,
+		"Nido Ball: (41 − nivel) / 10 por debajo del 30")
+	check(m.call({"ball": &"timerball", "turn": 0}) == CaptureCalc.FX_ONE and m.call({"ball": &"timerball", "turn": 20}) == CaptureCalc.fx(4.0),
+		"Turno Ball: 1 + 0,3 por turno, hasta ×4")
+	check(m.call({"ball": &"quickball", "turn": 0}) == CaptureCalc.fx(5.0) and m.call({"ball": &"quickball", "turn": 1}) == CaptureCalc.FX_ONE,
+		"Veloz Ball ×5 solo en el primer turno")
+	check(m.call({"ball": &"repeatball", "already_caught": true}) == CaptureCalc.fx(3.0), "Acopio Ball ×3 si ya está en la Pokédex")
+	check(m.call({"ball": &"duskball", "night": true}) == CaptureCalc.fx(3.5) and m.call({"ball": &"duskball", "night": false}) == CaptureCalc.FX_ONE
+		and m.call({"ball": &"duskball", "night": false, "dark_place": true}) == CaptureCalc.fx(3.5), "Ocaso Ball ×3,5 de noche o en cuevas")
+	check(m.call({"ball": &"diveball", "fishing": true}) == CaptureCalc.fx(3.5), "Buceo Ball ×3,5 pescando")
+	check(CaptureCalc.is_night(0, 21) and not CaptureCalc.is_night(0, 12) and CaptureCalc.is_night(3, 19) and not CaptureCalc.is_night(1, 20),
+		"la noche según la estación (LIGHT_CHANGE_HOURS)")
+	check(CaptureCalc.capture_value(base.merged({"dark_grass": true, "dex_caught": 0})) == CaptureCalc.fx_mul(CaptureCalc.fx(85.0), CaptureCalc.fx(0.3)),
+		"hierba oscura: ×0,3 con pocas especies capturadas")
+	check(not CaptureCalc.critical_check(30, CaptureCalc.fx(255.0), always) and CaptureCalc.critical_check(601, CaptureCalc.fx(255.0), always),
+		"captura crítica: nunca con 30 especies o menos")
+	r = CaptureCalc.attempt(base.merged({"dex_caught": 601}), always)
+	check(r["critical"] and r["caught"] and r["shakes"] == 1, "captura crítica: una sola sacudida")
+	# Con un PRNG con semilla, el mismo resultado cada vez.
+	var res := []
+	for k in 2:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 1234
+		var f := func(n: int) -> int: return rng.randi() % n
+		var seq := []
+		for i in 20:
+			var a: Dictionary = CaptureCalc.attempt(base.merged({"species": "mewtwo", "hp": 5}), f)
+			seq.append([a["caught"], a["shakes"]])
+		res.append(seq)
+	check(res[0] == res[1], "con la misma semilla, las mismas sacudidas")
+
+
+func _open(encounter: int, team: String, seed: String) -> Node:
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_seed = seed
+	battle.encounter = encounter
+	if encounter == 1:
+		battle.wild_team = team
+	else:
+		battle.trainer_team = team
+	GameState.return_scene = ""
+	get_tree().root.add_child(battle)
+	get_tree().current_scene = battle
+	return battle
+
+
+func _wait_main(battle: Node) -> bool:
+	var t := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t < 120000:
+		await frames(1)
+		if is_instance_valid(battle) and battle.mode == 2:
+			return true
+	return false
+
+
+## Usa la Ball desde la mochila del combate (como el jugador) y sigue hasta volver al mapa o al menú.
+## `nick`: mote que se escribe ("" = contestar que no). Devuelve lo visto.
+func _throw(battle: Node, ball: StringName, nick: String, until_map := true) -> Dictionary:
+	var seen := {"msgs": [], "capture_ball": false, "asked": false, "named": false, "map": false, "main": false}
+	battle._open_bag()
+	await frames(2)
+	var bag: BagScreen = null
+	for c in battle.get_children():
+		if c is BagScreen:
+			bag = c
+	check(bag != null, "la mochila del combate se abre")
+	if bag == null:
+		return seen
+	bag._use_in_battle(GameItem.get_item(ball))
+	var t := Time.get_ticks_msec()
+	var left_main := false
+	while Time.get_ticks_msec() - t < 120000:
+		await frames(1)
+		var cur := get_tree().current_scene
+		if cur is RpgMap:
+			seen["map"] = true
+			break
+		if not is_instance_valid(battle) or cur != battle:
+			continue
+		var text: String = battle.get_node("%MessageLabel").text
+		if not text.is_empty() and (seen["msgs"].is_empty() or seen["msgs"][-1] != text):
+			seen["msgs"].append(text)
+		if battle.view.world.get_node_or_null("CaptureBall") != null and battle.view.capture_ball != null:
+			seen["capture_ball"] = true
+		if battle.mode == 9:
+			seen["asked"] = true
+			battle.answer_choice(not nick.is_empty())
+		for c in battle.get_children():
+			if c is NameInputScreen and not c._done:
+				c.text = nick
+				c._accept()
+				seen["named"] = true
+		if battle.mode != 2:
+			left_main = true
+		elif left_main and not until_map:
+			seen["main"] = true
+			break
+	return seen
+
+
+func _trainer_blocks() -> void:
+	print("  -- contra un entrenador")
+	PlayerData.new_game()
+	var pk := PartyPokemon.create("groudon", 50)
+	PlayerData.current.add_to_party(pk)
+	var battle := _open(0, "Patrat\nLevel: 2\n- Tackle", "1,2,3,4")
+	check(await _wait_main(battle), "menú del combate")
+	var r: Dictionary = battle.bridge.use_item(GameItem.get_item(&"pokeball"))
+	check(r["ok"] and String(r["message"]).contains("bloqueado") and not r["consume"],
+		"la Ball se bloquea y no se gasta (ThrowBall devuelve FALSE)")
+	check(not r.has("capture"), "sin intento de captura")
+	battle.queue_free()
+	await frames(2)
+
+
+func _master_ball() -> void:
+	print("  -- Master Ball")
+	PlayerData.new_game()
+	NovaScript.battle_outcome = 0
+	var pk := PartyPokemon.create("groudon", 50)
+	pk.moves = PackedStringArray(["earthquake"])
+	pk.move_pp = PackedInt32Array([16])
+	var pd := PlayerData.current
+	pd.add_to_party(pk)
+	pd.bag.add(&"masterball", 2)
+	check(not pd.pokedex.is_caught("patrat"), "Patrat aún no está capturado")
+	var battle := _open(1, "Patrat\nLevel: 2\n- Tackle", "1,2,3,4")
+	check(await _wait_main(battle), "menú del combate")
+	var seen := await _throw(battle, &"masterball", "Pepe")
+	print("  mensajes: ", seen["msgs"])
+	check(seen["map"], "vuelve al mapa")
+	check(pd.bag.quantity(&"masterball") == 1, "la Master Ball se gasta")
+	check(seen["capture_ball"], "la Ball se queda en el suelo con el Pokémon dentro")
+	var msgs := "\n".join(seen["msgs"])
+	check(msgs.contains("ha usado Master Ball"), "«ha usado Master Ball»")
+	check(msgs.contains("¡Ya está! ¡Patrat atrapado!"), "«¡Ya está! ¡Patrat atrapado!»")
+	check(msgs.contains("Los datos de Patrat se han añadido a la Pokédex"), "aviso de la Pokédex (especie nueva)")
+	check(seen["asked"] and seen["named"], "pregunta el mote y abre la pantalla de nombres")
+	check(pd.party.size() == 2, "al equipo (%d)" % pd.party.size())
+	if pd.party.size() == 2:
+		var c := pd.party[1]
+		check(c.species == "Patrat" and c.level == 2, "es Patrat de nivel 2")
+		check(c.poke_ball == &"masterball", "guarda la Ball con que se atrapó")
+		check(c.nickname == "Pepe", "con su mote (%s)" % c.nickname)
+		check(c.moves.has("tackle") and c.ot_name == pd.player_name, "sus movimientos y el jugador como entrenador original")
+	check(pd.pokedex.is_caught("patrat"), "la Pokédex lo marca como capturado")
+	check(NovaScript.battle_outcome == NovaScript.OUTCOME_CAUGHT, "B_OUTCOME_CAUGHT para los scripts (%d)" % NovaScript.battle_outcome)
+	await frames(10)
+
+
+func _party_full() -> void:
+	print("  -- equipo lleno")
+	PlayerData.new_game()
+	var pd := PlayerData.current
+	var pk := PartyPokemon.create("groudon", 50)
+	pk.moves = PackedStringArray(["earthquake"])
+	pk.move_pp = PackedInt32Array([16])
+	pd.add_to_party(pk)
+	for i in 5:
+		pd.add_to_party(PartyPokemon.create("pidove", 5))
+	pd.bag.add(&"masterball", 1)
+	var battle := _open(1, "Lillipup\nLevel: 3\n- Tackle", "5,6,7,8")
+	check(await _wait_main(battle), "menú del combate")
+	var seen := await _throw(battle, &"masterball", "")
+	print("  mensajes: ", seen["msgs"])
+	check(seen["map"], "vuelve al mapa")
+	check(seen["asked"] and not seen["named"], "contesta que no al mote")
+	check(pd.party.size() == 6, "el equipo sigue con 6")
+	check(pd.storage.count() == 1, "va al PC")
+	var p := pd.storage.get_at(0, 0)
+	check(p != null and p.species == "Lillipup" and p.nickname.is_empty() and p.poke_ball == &"masterball",
+		"en la Caja 1, sin mote y con su Ball")
+	check("\n".join(seen["msgs"]).contains("se ha enviado a la Caja 1"), "«se ha enviado a la Caja 1»")
+	check(pd.pokedex.is_caught("lillipup"), "la Pokédex lo marca como capturado")
+	await frames(10)
+
+
+func _forced_fail() -> void:
+	print("  -- se escapa (semilla del combate)")
+	PlayerData.new_game()
+	NovaScript.battle_outcome = 0
+	var pd := PlayerData.current
+	var pk := PartyPokemon.create("groudon", 100)
+	pk.moves = PackedStringArray(["earthquake"])
+	pk.move_pp = PackedInt32Array([16])
+	pd.add_to_party(pk)
+	pd.bag.add(&"pokeball", 3)
+	# Mewtwo (ratio 3) con los PS llenos y la Poké Ball: valor 1, ~1,6 % de atraparlo; con esta semilla
+	# el PRNG del simulador hace que se escape.
+	var battle := _open(1, "Mewtwo\nLevel: 70\n- Splash", "1,2,3,4")
+	check(await _wait_main(battle), "menú del combate")
+	var turn_before := int(battle.runner.stream.battle.turn)
+	var seen := await _throw(battle, &"pokeball", "", false)
+	print("  mensajes: ", seen["msgs"])
+	check(seen["main"], "vuelve al menú: el combate sigue")
+	check(pd.bag.quantity(&"pokeball") == 2, "la Poké Ball se gasta")
+	var msgs := "\n".join(seen["msgs"])
+	var fail_text := false
+	for s in battle.capture_fail_texts:
+		fail_text = fail_text or msgs.contains(s)
+	check(fail_text and not msgs.contains("atrapado!"), "mensaje de que se ha escapado")
+	check(int(battle.runner.stream.battle.turn) == turn_before + 1, "gasta el turno (%d -> %d)" % [turn_before, int(battle.runner.stream.battle.turn)])
+	check(battle.view.capture_ball == null and battle.view.world.get_node_or_null("CaptureBall") == null, "no queda Ball en el suelo")
+	var foe: Node2D = battle.view._battlers.get(1)
+	check(foe != null and foe.visible and foe.scale.x > 0.5, "Mewtwo vuelve a aparecer")
+	check(pd.party.size() == 1 and pd.storage.count() == 0 and not pd.pokedex.is_caught("mewtwo"), "ni al equipo, ni al PC, ni a la Pokédex")
+	check(NovaScript.battle_outcome != NovaScript.OUTCOME_CAUGHT, "sin B_OUTCOME_CAUGHT")
+	battle._flee()
+	await frames(30)

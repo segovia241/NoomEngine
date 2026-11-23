@@ -11,7 +11,6 @@ juego completo; **P3** extras de B2W2.
 ### Bucle básico (P1)
 | Falta | De dónde en pokebw2 |
 |---|---|
-| **Captura**: fórmula, sacudidas, «¡Ya está!», mote, al equipo o al PC, Pokédex | `btl_server_flow.c`, `btl_calc.c` |
 | **Olvidar un movimiento** al aprender con cuatro (combate, MT, tutor) | `btl_client.c` (`waza_oboe`) |
 | **Perder**: volver al último Centro Pokémon, curar, fundido y mensaje | `event_battle_lose.c`, `respawn_zone.c` |
 | **Centro Pokémon**: enfermera que cura (`setrespawn`), NPC y PC del Centro | scripts del Centro, `field_heal` |

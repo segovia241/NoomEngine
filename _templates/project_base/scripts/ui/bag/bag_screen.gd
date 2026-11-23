@@ -616,9 +616,14 @@ func _use_in_battle(it: GameItem) -> void:
 		return
 	if r["consume"]:
 		data.bag.remove(it.id)
-	_message(r["message"], func() -> void:
+	var after := func() -> void:
 		close()
-		battle_item_used.emit(it, r))
+		battle_item_used.emit(it, r)
+	# Sin mensaje (las Poké Balls contra salvajes: lo cuenta el combate), se cierra ya.
+	if String(r["message"]).is_empty():
+		after.call()
+	else:
+		_message(r["message"], after)
 
 
 func _give(it: GameItem) -> void:

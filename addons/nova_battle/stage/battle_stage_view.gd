@@ -517,6 +517,203 @@ func send_out(index: int, thrown: bool, play_sound: Callable = Callable(), throw
 	await _wait_or_null(reveal(index, 10 * f))
 
 
+## La Ball que se queda en el suelo tras una captura (se quita con clear_capture_ball).
+var capture_ball: Sprite2D
+
+
+## Intento de captura del Pokémon del puesto `index`, como Essentials (PokeballThrowCapture con
+## BallAnimationMixin, a 20 fotogramas por segundo):
+##   la Ball vuela desde abajo a la izquierda en 16 fotogramas (parábola, girando) y choca (`hit`);
+##   6 después se aplasta, se abre y el Pokémon se mete en ella encogiendo (5) entre el destello de
+##   captura (BallBurst.play_capture, `jump`); se cierra con un brillo, cae botando 4 veces (`drop`),
+##   y tras 12 fotogramas se sacude `shakes` veces (0-3; `shake`). En la captura crítica suena
+##   `critical_throw` y antes de caer se sacude una vez en el aire.
+##   Si `caught`: suena `click`, la Ball se oscurece y salen tres estrellas; la Ball se queda.
+##   Si no: se abre (`open`) con el destello de salida y el Pokémon vuelve a aparecer.
+## `sounds`: {"throw", "critical_throw", "hit", "jump", "drop", "shake", "click", "open"} -> AudioStream.
+## `play_sound`: func(AudioStream). Esperar con `await`.
+func capture(index: int, ball: StringName, shakes: int, caught: bool, critical: bool = false,
+		play_sound: Callable = Callable(), sounds: Dictionary = {}) -> void:
+	var b: Node2D = _battlers.get(index)
+	if b == null or world == null or not is_inside_tree():
+		return
+	clear_capture_ball()
+	var f := 1.0 / ANIM_FPS
+	var snd := func(key: String) -> void:
+		var st: AudioStream = sounds.get(key)
+		if play_sound.is_valid() and st != null:
+			play_sound.call(st)
+	var spot := b.position
+	var end := spot + Vector2(0, -64)
+	var ground := spot + Vector2(0, -4)
+	var ball_id := BallBurst.resolve(ball)
+	var spr := Sprite2D.new()
+	spr.name = "CaptureBall"
+	spr.texture = BallBurst.texture(ball_id)
+	spr.hframes = BallBurst.frame_count(spr.texture)
+	spr.z_index = 50
+	spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	spr.material = BattleAnimPlayer.material_for(0)
+	world.add_child(spr, true)
+	# createBallTrajectory: x lineal; y en parábola que pasa por la cima (34 px sobre el final) a mitad.
+	var start := Vector2(-6, 230)
+	var mid_y := end.y - 34.0
+	var qa := 2.0 * start.y - 4.0 * mid_y + 2.0 * end.y
+	var qb := 4.0 * mid_y - 3.0 * start.y - end.y
+	var frames := spr.hframes
+	spr.position = start
+	snd.call("critical_throw" if critical and sounds.has("critical_throw") else "throw")
+	var tw := create_tween()
+	tw.tween_method(func(t: float) -> void:
+		spr.position = Vector2(lerpf(start.x, end.x, t), qa * t * t + qb * t + start.y)
+		spr.frame = int(frames * t) % frames
+		spr.rotation = -TAU * 3.0 * t, 0.0, 1.0, 16 * f)
+	await tw.finished
+	if not is_instance_valid(spr) or not is_instance_valid(b):
+		return
+	spr.frame = 0
+	spr.rotation = 0.0
+	snd.call("hit")
+	# ballOpenUp sin sonido, 6 fotogramas después: se aplasta (1), se desaplasta 5 después y se abre.
+	await _frames(6)
+	var sq := create_tween()
+	sq.tween_property(spr, "scale", Vector2(1.2, 0.8), f)
+	sq.tween_interval(4 * f)
+	sq.tween_property(spr, "scale", Vector2.ONE, f)
+	await sq.finished
+	if not is_instance_valid(spr):
+		return
+	spr.texture = BallBurst.texture(ball_id, true)
+	spr.hframes = BallBurst.frame_count(spr.texture)
+	spr.frame = 0
+	# El Pokémon se mete en la Ball: encoge hacia ella en 5 fotogramas con el destello de captura.
+	var burst := BallBurst.play_capture(world, end, ball_id, 51)
+	snd.call("jump")
+	var full := b.scale
+	var shadow := b.get_node_or_null("Shadow") as Node2D
+	var absorb := create_tween().set_parallel()
+	absorb.tween_property(b, "position", end, 5 * f)
+	absorb.tween_property(b, "scale", Vector2.ZERO, 5 * f)
+	if shadow != null:
+		absorb.tween_property(shadow, "modulate:a", 0.0, 5 * f)
+	await absorb.finished
+	if not is_instance_valid(b):
+		return
+	b.visible = false
+	await get_tree().create_timer(maxf(0.0, burst - 5 * f)).timeout
+	if not is_instance_valid(spr):
+		return
+	# ballSetClosed con un brillo naranja que se va (moveTone 96, 64, -160).
+	spr.texture = BallBurst.texture(ball_id)
+	spr.hframes = BallBurst.frame_count(spr.texture)
+	spr.frame = 0
+	var m := spr.material as ShaderMaterial
+	var glow := Vector4(96 / 255.0, 64 / 255.0, -160 / 255.0, 0.0)
+	var tone_tw := create_tween()
+	tone_tw.tween_method(func(v: Vector4) -> void: m.set_shader_parameter("tone", v), Vector4.ZERO, glow, 3 * f)
+	tone_tw.tween_interval(2 * f)
+	tone_tw.tween_method(func(v: Vector4) -> void: m.set_shader_parameter("tone", v), glow, Vector4.ZERO, 3 * f)
+	await tone_tw.finished
+	await _frames(3)
+	# Captura crítica: una sacudida en el aire antes de caer.
+	if critical:
+		snd.call("shake")
+		var c := create_tween()
+		c.tween_property(spr, "position:x", end.x + 4, f)
+		c.tween_property(spr, "position:x", end.x - 4, 2 * f)
+		c.tween_property(spr, "position:x", end.x + 4, 2 * f)
+		c.tween_callback(func() -> void: snd.call("shake"))
+		c.tween_property(spr, "position:x", end.x - 4, 2 * f)
+		c.tween_property(spr, "position:x", end.x, f)
+		await c.finished
+		await _frames(3)
+	# Cae al suelo botando: sube a 1/1, 1/2, 1/4 y 1/8 de la altura.
+	var times := [4, 4, 3, 2]
+	var parts := [1, 2, 4, 8]
+	for i in 4:
+		if not is_instance_valid(spr):
+			return
+		var t: int = times[i]
+		var bt := create_tween()
+		if i > 0:
+			var k := 0.05 * (5 - i)
+			spr.scale = Vector2(1.0 + k, 1.0 - k)
+			bt.set_parallel()
+			bt.tween_property(spr, "scale", Vector2.ONE, 2 * f)
+			bt.tween_property(spr, "position:y", ground.y - (ground.y - end.y) / parts[i], t * f)
+			bt.chain()
+		bt.tween_property(spr, "position:y", ground.y, t * f)
+		await bt.finished
+		snd.call("drop")
+	if not is_instance_valid(spr):
+		return
+	b.position = ground
+	await _frames(12)
+	# Sacudidas: a la izquierda (2), a la derecha (4) y al centro (2), cada vez menos.
+	for i in mini(shakes, 3):
+		if not is_instance_valid(spr):
+			return
+		snd.call("shake")
+		var w := 4 - i
+		var st := create_tween()
+		st.set_parallel()
+		st.tween_property(spr, "position:x", ground.x - 2 * w, 2 * f)
+		st.tween_property(spr, "rotation", -deg_to_rad(5.0 * w), 2 * f)
+		st.chain().tween_property(spr, "position:x", ground.x + 2 * w, 4 * f)
+		st.tween_property(spr, "rotation", deg_to_rad(5.0 * w), 4 * f)
+		st.chain().tween_property(spr, "position:x", ground.x, 2 * f)
+		st.tween_property(spr, "rotation", 0.0, 2 * f)
+		await st.finished
+		await _frames(8)
+	if not is_instance_valid(spr) or not is_instance_valid(b):
+		return
+	if caught:
+		# ballCaptureSuccess: «clic», la Ball se oscurece en 4 fotogramas y salen las estrellas.
+		snd.call("click")
+		var dark := create_tween()
+		dark.tween_method(func(v: Vector4) -> void: m.set_shader_parameter("tone", v), Vector4.ZERO,
+			Vector4(-0.5, -0.5, -0.5, 0.0), 4 * f)
+		await dark.finished
+		var stars := BallBurst.play_capture_stars(world, ground, 60)
+		capture_ball = spr
+		b.scale = full
+		b.position = spot
+		await get_tree().create_timer(stars).timeout
+		return
+	# Se escapa: la Ball se abre con su destello y el Pokémon aparece del color de la Ball.
+	spr.texture = BallBurst.texture(ball_id, true)
+	spr.hframes = BallBurst.frame_count(spr.texture)
+	spr.frame = 0
+	snd.call("open")
+	BallBurst.play(world, ground, ball_id, 51)
+	var fade := create_tween()
+	fade.tween_interval(2 * f)
+	fade.tween_property(spr, "modulate:a", 0.0, 2 * f)
+	fade.tween_callback(spr.queue_free)
+	b.position = ground
+	b.visible = true
+	set_silhouette(index, 1.0, BallBurst.battler_color(ball_id))
+	var grow := create_tween().set_parallel()
+	grow.tween_property(b, "position", spot, 5 * f)
+	grow.tween_property(b, "scale", full, 5 * f)
+	await grow.finished
+	if shadow != null and is_instance_valid(shadow):
+		create_tween().tween_property(shadow, "modulate:a", 1.0, 10 * f)
+	await _wait_or_null(reveal(index, 10 * f))
+
+
+## Quita la Ball que quedó en el suelo tras una captura.
+func clear_capture_ball() -> void:
+	if capture_ball != null and is_instance_valid(capture_ball):
+		capture_ball.queue_free()
+	capture_ball = null
+
+
+func _frames(n: int) -> void:
+	if n > 0 and is_inside_tree():
+		await get_tree().create_timer(n / ANIM_FPS).timeout
+
+
 func _wait_or_null(tw: Tween) -> void:
 	if tw != null and tw.is_valid() and tw.is_running():
 		await tw.finished

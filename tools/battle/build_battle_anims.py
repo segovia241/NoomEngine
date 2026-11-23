@@ -167,8 +167,8 @@ def main():
     # BallAnimationMixin#ballBurst): de cada Ball, la hoja de giro (fotogramas de alto/2 × alto, arriba
     # cerrada) y la abierta, como ball_<id>.png / ball_<id>_open.png con el id de GameItem
     # (ball_POKEBALL.png -> ball_pokeball.png); y las piezas del destello (ballBurst_<x>.png ->
-    # ball_burst_<x>.png: rayo, partículas, destellos, burbuja, telaraña...). ring4 es un .bmp y solo
-    # lo usa la captura, que aún no está portada.
+    # ball_burst_<x>.png: rayo, partículas, destellos, burbuja, telaraña...). ring4 es un .bmp: donde la captura
+    # lo pide, BallBurst usa la partícula en su lugar.
     ball_dir = os.path.join(BASE, "graphics", "battle")
     os.makedirs(ball_dir, exist_ok=True)
     anim_gfx = os.path.join(SRC, "Graphics", "Battle animations")
@@ -200,6 +200,9 @@ def ball_burst_table(dst):
     "send_out":  BALL_BURST_VARIANCES, el destello al salir: por Ball
                  {"ray": [tono inicial, final], "top_particle"/"bottom_particle"/"top_glare"/"bottom_glare":
                   [archivo, tono inicial, final]}; tono = Tone de RGSS [r, g, b] (-255..255, se suma).
+    "capture":   BALL_BURST_CAPTURE_VARIANCES, el destello al meterse el Pokémon en la Ball al
+                 capturar (ballBurstCapture): por Ball {"top_glare"/"middle_glare"/"bottom_glare"/
+                  "top_particle"/"bottom_particle": [archivo, tono inicial, final], "ring": [inicial, final]}.
     Ids en minúsculas, como GameItem (POKEBALL -> pokeball).
     """
     src = os.path.join(SRC, "Data", "Scripts", "031_Scene", "008_Battle_Scene_BaseAnimation.rb")
@@ -226,9 +229,25 @@ def ball_burst_table(dst):
             "top_glare": [files[2]] + tones[6:8],
             "bottom_glare": [files[3]] + tones[8:10],
         }
+    body = re.search(r"BALL_BURST_CAPTURE_VARIANCES = \{(.*?)\n  \}", rb, re.S).group(1)
+    capture = {}
+    for ball, entry in re.findall(r":(\w+)\s*=>\s*\[(.*?)\]", body, re.S):
+        entry = re.sub(r"#[^\n]*", "", entry)
+        tones = [[int(x) for x in t] for t in re.findall(tone, entry)]
+        files = re.findall(r'"(\w+)"', entry)
+        assert len(tones) == 12 and len(files) == 5, ball
+        capture[ball.lower()] = {
+            "top_glare": [files[0]] + tones[0:2],
+            "middle_glare": [files[1]] + tones[2:4],
+            "bottom_glare": [files[2]] + tones[4:6],
+            "top_particle": [files[3]] + tones[6:8],
+            "bottom_particle": [files[4]] + tones[8:10],
+            "ring": tones[10:12],
+        }
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     with open(dst, "w", encoding="utf-8") as f:
-        json.dump({"colors": colors, "send_out": send_out}, f, ensure_ascii=False, indent=1, sort_keys=True)
+        json.dump({"colors": colors, "send_out": send_out, "capture": capture}, f, ensure_ascii=False,
+                  indent=1, sort_keys=True)
 
 
 if __name__ == "__main__":

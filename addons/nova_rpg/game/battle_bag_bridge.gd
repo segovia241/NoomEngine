@@ -13,8 +13,15 @@ extends RefCounted
 
 ## Combate contra un Pokémon salvaje (Poké Balls y Poké Muñeco solo en ese caso).
 var wild := false
-## Captura (combates salvajes): Callable(item: GameItem) -> Dictionary {ok, message, consume}.
+## Captura propia (combates salvajes): Callable(item: GameItem) -> Dictionary {ok, message, consume,
+## capture}. Si no hay, la de B2W2 (throw_ball).
 var catch_handler: Callable
+## Lo que la fórmula de captura no saca del combate (CaptureCalc): "dark_grass", "fishing",
+## "dark_place", "night"...
+var capture_context: Dictionary = {}
+## Los Pokémon salvajes como PartyPokemon, en el orden del equipo rival (opcional): al capturar uno
+## se usa el suyo (personalidad, fecha...). Si no hay, se crea desde el combate (caught_pokemon).
+var wild_party: Array = []
 
 var runner: PSBattleRunner
 var party: Array[PartyPokemon] = []
@@ -184,12 +191,14 @@ func use_item(item: GameItem, party_index: int = -1, move_index: int = -1) -> Di
 	var used := "Has usado %s." % item.name
 	match e:
 		&"poke_ball":
+			# ThrowBall (pokebw2 btl_server_flow_sub.c): contra un entrenador la Ball no se gasta
+			# (solo se resta si ThrowBall devuelve TRUE, que es en los combates salvajes).
 			if not wild:
-				return {"ok": true, "consume": true,
+				return {"ok": true, "consume": false,
 					"message": "Has usado %s.\n¡El Entrenador ha bloqueado la Poké Ball!\n¡No seas ladrón!" % item.name}
 			if catch_handler.is_valid():
 				return catch_handler.call(item)
-			return {"ok": true, "consume": true, "message": used + "\n¡Oh, no! ¡El Pokémon se ha escapado!"}
+			return throw_ball(item)
 		&"escape_battle":
 			return {"ok": true, "consume": true, "flee": true, "message": "¡Escapaste sin problemas!"}
 		&"poke_flute":
@@ -224,6 +233,116 @@ func use_item(item: GameItem, party_index: int = -1, move_index: int = -1) -> Di
 		_push(item, p, s, before_hp, before_status)
 	r["message"] = used + "\n" + String(r["message"])
 	return r
+
+
+# ---------------------------------------------------------------------------
+# Captura (pokebw2 ThrowBall / CheckBallCapture)
+# ---------------------------------------------------------------------------
+
+## El Pokémon al que va la Ball: el primer rival en pie (ThrowBall: BTL_EXPOS_ALL_FOES).
+func capture_target() -> PSPokemon:
+	var b := get_battle()
+	if b == null:
+		return null
+	for s in b.p2.active:
+		if s != null and not s.fainted:
+			return s
+	return null
+
+
+## Lanza la Ball contra el salvaje: la fórmula de B2W2 con el PRNG del combate (BattleRandom).
+## Devuelve {ok, consume, message: "", capture: {caught, shakes, critical, ball, target, is_new}}:
+## la escena del combate hace la animación, los mensajes y, si lo atrapa, lo guarda.
+func throw_ball(item: GameItem) -> Dictionary:
+	var target := capture_target()
+	if target == null:
+		return {"ok": true, "consume": true, "message": "Has usado %s.\n¡Pero no había objetivo!" % item.name}
+	var ctx := capture_context_for(target, item.id)
+	var b := get_battle()
+	var r := CaptureCalc.attempt(ctx, func(n: int) -> int: return int(b.random(n)))
+	r["ball"] = item.id
+	r["target"] = target
+	r["is_new"] = r["caught"] and not ctx["already_caught"]
+	return {"ok": true, "consume": true, "message": "", "capture": r}
+
+
+## Lo que la fórmula de captura necesita del objetivo y de la partida.
+func capture_context_for(target: PSPokemon, ball: StringName) -> Dictionary:
+	var b := get_battle()
+	var species := String(JS.getp(target.species, "name"))
+	var dex: PokedexState = PlayerData.current.pokedex if PlayerData.current != null else null
+	var ctx := capture_context.duplicate()
+	ctx.merge({
+		"ball": ball,
+		"species": species,
+		"max_hp": int(target.maxhp),
+		"hp": int(target.hp),
+		"status": String(target.status) if target.status != null else "",
+		"level": int(target.level),
+		"types": PackedStringArray(Array(target.getTypes())),
+		"turn": maxi(0, int(b.turn) - 1),   # Showdown empieza en el turno 1; flow->turnCount en 0
+		"already_caught": dex != null and dex.is_caught(species),
+		"dex_caught": dex.caught_count() if dex != null else 0,
+	}, true)
+	return ctx
+
+
+## El Pokémon atrapado como PartyPokemon: el de `wild_party` si lo hay; si no, uno nuevo con lo
+## que tiene en el combate (especie, nivel, sexo, naturaleza, habilidad, movimientos con sus PP,
+## IV, EV, objeto, PS y estado). Lleva la Ball con que se atrapó.
+func caught_pokemon(target: PSPokemon, ball: StringName) -> PartyPokemon:
+	var b := get_battle()
+	var p: PartyPokemon = null
+	var i: int = Array(b.p2.pokemon).find(target)
+	if i >= 0 and i < wild_party.size() and wild_party[i] is PartyPokemon:
+		p = wild_party[i]
+	else:
+		p = PartyPokemon.new()
+		p.species = String(JS.getp(target.species, "name"))
+		p.level = int(target.level)
+		p.experience = GrowthRate.exp_for(GrowthRate.curve_of(p.species), p.level)
+		p.gender = String(target.gender) if target.gender != null and String(target.gender) != "" else "N"
+		p.shiny = JS.truthy(JS.getp(target.set_, "shiny"))
+		var nature: Variant = JS.getp(target.set_, "nature")
+		if JS.truthy(nature):
+			p.nature = String(nature)
+		p.ability = String(target.baseAbility)
+		for k in ["ivs", "evs"]:
+			var src: Variant = JS.getp(target.set_, k)
+			if src != null:
+				var d: Dictionary = p.get(k)
+				for st in d:
+					var v: Variant = JS.getp(src, st)
+					if v != null:
+						d[st] = int(v)
+		var hap: Variant = target.happiness
+		if hap != null:
+			p.happiness = int(hap)
+		p.personality = randi()
+		p.moves = PackedStringArray()
+		p.move_pp = PackedInt32Array()
+		for slot in target.baseMoveSlots:
+			p.moves.append(String(slot["id"]))
+		p.reset_pp()
+		var held := String(target.item) if target.item != null else ""
+		if not held.is_empty() and GameItem.get_item(StringName(held)) != null:
+			p.item = StringName(held)
+	# Lo que le queda del combate: PS, estado y PP.
+	p.hp = clampi(int(target.hp), 0, p.max_hp())
+	p.status = String(target.status) if target.status != null and not target.fainted else ""
+	for slot in target.baseMoveSlots:
+		var k := p.moves.find(String(slot["id"]))
+		if k >= 0 and k < p.move_pp.size():
+			p.move_pp[k] = int(slot["pp"])
+	p.poke_ball = ball
+	# Lo que hacen algunas Balls al atraparlo (4.ª y 5.ª generación): la Sana Ball lo cura y la Amigo
+	# Ball le da 200 de amistad.
+	match ball:
+		&"healball":
+			p.heal_full()
+		&"friendball":
+			p.happiness = 200
+	return p
 
 
 ## Gasta el turno del jugador sin hacer nada (como al usar un objeto en los juegos).
