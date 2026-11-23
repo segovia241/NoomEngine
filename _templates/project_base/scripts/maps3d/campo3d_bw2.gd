@@ -137,11 +137,14 @@ func _lanzar_salvaje(info: Dictionary) -> void:
 	var combate := (load("res://scenes/battle/battle_scene.tscn") as PackedScene).instantiate()
 	combate.encounter = combate.Encounter.WILD
 	var sets := PackedStringArray()
+	var salvajes: Array[PartyPokemon] = []
 	for p in info.get("pokemon", []):
 		var pk := PartyPokemon.create(String(p["species"]), int(p["level"]))
 		if pk != null:
+			salvajes.append(pk)
 			sets.append(pk.to_showdown_set())
 	combate.wild_team = "\n\n".join(sets)
+	combate.wild_party = salvajes
 	if info.get("double", false):
 		combate.battle_format = "gen9randomdoublesbattle"
 	combate.use_encounter_music()

@@ -21,6 +21,7 @@ func _ready() -> void:
 	await _emitter()
 	await _effects()
 	await _battle()
+	await _avivar()
 	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
 	get_tree().quit(0 if fails.is_empty() else 1)
 
@@ -146,6 +147,50 @@ func _battle() -> void:
 	check(seen.has("rain"), "Llovizna: la lluvia de B2W2 al empezar (efecto 055)")
 	check(seen.has("stat_up"), "Agilidad: la subida de B2W2 (efecto 048)")
 	check(seen.has("stat_down"), "Malicioso: la bajada de B2W2 (efecto 049)")
+	battle.winner = "Tú"
+	battle._finish_battle()
+	for i in 300:
+		await frames(1)
+		if get_tree().current_scene is RpgMap:
+			break
+
+
+## Avivar sube Ataque y At. Esp.: Showdown escribe dos «-boost» seguidos. Debe verse UN solo efecto de
+## subida (un acercamiento de la cámara) y luego los dos mensajes.
+func _avivar() -> void:
+	print("  -- Avivar (dos subidas, un efecto)")
+	PlayerData.new_game()
+	var pk := PartyPokemon.create("patrat", 50)
+	pk.moves = PackedStringArray(["workup"])
+	pk.reset_pp()
+	PlayerData.current.add_to_party(pk)
+	var battle := _new_battle("Patrat\nLevel: 50\n- Splash")
+	var effects := {}        # instancia -> id
+	var msgs: Array = []
+	var t := 0
+	var chosen := false
+	while t < 60 * 90:
+		await frames(1)
+		t += 1
+		for c in battle.view.get_children():
+			if c is Bw2EffectPlayer and c.effect_id == "stat_up":
+				effects[c.get_instance_id()] = true
+		var text: String = battle.get_node("%MessageLabel").text
+		if not text.is_empty() and (msgs.is_empty() or msgs[-1] != text):
+			msgs.append(text)
+		if battle.mode == 1 and t % 30 == 0:
+			Input.action_press("nova_a")
+			await frames(2)
+			Input.action_release("nova_a")
+		if battle.mode == 2:
+			if chosen:
+				break
+			chosen = true
+			battle._choose("move 1")
+	var all := "\n".join(msgs)
+	print("  mensajes: ", msgs)
+	check(all.contains("Ataque de Patrat subió") and all.contains("At. Esp. de Patrat subió"), "los dos mensajes de Avivar")
+	check(effects.size() == 1, "un solo efecto de subida (un acercamiento de la cámara): %d" % effects.size())
 	battle.winner = "Tú"
 	battle._finish_battle()
 	for i in 300:

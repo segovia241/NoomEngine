@@ -127,6 +127,18 @@ Si el jugador tiene Pokémon que puedan luchar, la simulación de batalla usa su
 - usa los PS, estados, PP y objetos equipados de la partida;
 - al terminar, los PS, estados y PP quedan como acabó el combate.
 
+**PP en el combate.** Showdown da a todos los movimientos 3 Más PP (PP × 8/5). El puente
+(`BattleBagBridge`) lo corrige como en B2W2: al crearse cambia `calculatePP` del combate por
+`base_pp` (sin Más PP: los del rival, salvaje o entrenador), y a los del jugador les pone el máximo
+de su `PartyPokemon` (`move_max_pp`, con sus Más PP). Al volver a la partida, al capturar y al
+cargar una partida (`PartyPokemon.clamp_pp`), los PP nunca pasan del máximo.
+
+**IVs.** `PartyPokemon.create` sortea los seis IVs de 0 a 31 (`PokeParty_CreatePkm` con
+`PKM_IVS_RANDOM`): salvajes, regalos, intercambios. Los de un entrenador son todos iguales según la
+dificultad de su ficha, `PartyPokemon.trainer_iv(dificultad)` = dificultad × 31 / 255 (`tr_tool.c`),
+con `set_all_ivs`; en los equipos de Showdown (`TrainerData.team`) se escriben con `IVs:` (sin esa
+línea, 31).
+
 Sin equipo, usa uno aleatorio como antes.
 
 ## Regenerar desde Essentials

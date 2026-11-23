@@ -22,6 +22,8 @@ func _ready() -> void:
 	await _trainer_blocks()
 	await _no_balls()
 	await _master_ball()
+	_ivs_pp()
+	await _wild_party_pp()
 	await _party_full()
 	await _forced_fail()
 	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
@@ -315,3 +317,97 @@ func _forced_fail() -> void:
 		await frames(1)
 	check(get_tree().current_scene is RpgMap, "huye y vuelve al mapa")
 	await frames(30)
+
+
+## IVs de B2W2 (PokeParty_CreatePkm): aleatorios 0-31 con create(); los de entrenador, iguales según
+## la dificultad (tr_tool.c). PP: nunca más que el máximo (partidas guardadas con los del simulador).
+func _ivs_pp() -> void:
+	print("  -- IVs y PP de PartyPokemon")
+	var all_31 := true
+	var in_range := true
+	var distinct := {}
+	for i in 30:
+		var p := PartyPokemon.create("patrat", 5)
+		for st in PartyPokemon.STATS:
+			var v := int(p.ivs[st])
+			in_range = in_range and v >= 0 and v <= 31
+			all_31 = all_31 and v == 31
+			distinct[v] = true
+	check(in_range and not all_31 and distinct.size() > 10, "create(): IVs aleatorios de 0 a 31 (%d valores distintos)" % distinct.size())
+	check(PartyPokemon.trainer_iv(255) == 31 and PartyPokemon.trainer_iv(0) == 0 and PartyPokemon.trainer_iv(128) == 15,
+		"IV de entrenador: dificultad × 31 / 255")
+	var t := PartyPokemon.create("patrat", 5)
+	t.set_all_ivs(PartyPokemon.trainer_iv(100))
+	var same := true
+	for st in PartyPokemon.STATS:
+		same = same and int(t.ivs[st]) == 12
+	check(same and t.hp == t.max_hp(), "set_all_ivs: el mismo en las seis y PS llenos")
+	var p := PartyPokemon.create("patrat", 5)
+	p.moves = PackedStringArray(["tackle", "leer"])
+	p.reset_pp()
+	check(p.move_pp[0] == 35 and p.move_pp[1] == 30, "PP de un Pokémon nuevo: los del movimiento (Placaje 35, Malicioso 30)")
+	var d := p.to_dict()
+	d["move_pp"] = [56, 48]   # los que daba el simulador (3 Más PP)
+	var q := PartyPokemon.from_dict(d)
+	check(q.move_pp[0] == 35 and q.move_pp[1] == 30, "una partida guardada con PP de más se corrige al cargar (%s)" % [q.move_pp])
+	d["pp_ups"] = [3, 0]
+	q = PartyPokemon.from_dict(d)
+	check(q.move_pp[0] == 56 and q.move_max_pp(0) == 56 and q.move_pp[1] == 30, "con 3 Más PP sí caben 56")
+
+
+## Combate salvaje con su PartyPokemon (como los encuentros): el rival tiene los PP del movimiento (sin
+## los 3 Más PP de Showdown), el jugador los suyos con sus Más PP, y al capturarlo se guarda ese mismo
+## Pokémon (sus IVs) con los PP que le quedan, sin pasar del máximo.
+func _wild_party_pp() -> void:
+	print("  -- PP del salvaje y captura con su PartyPokemon")
+	PlayerData.new_game()
+	NovaScript.battle_outcome = 0
+	var pd := PlayerData.current
+	var pk := PartyPokemon.create("groudon", 50)
+	pk.moves = PackedStringArray(["earthquake", "bulkup"])
+	pk.reset_pp()
+	pk.pp_ups = PackedInt32Array([1, 0])
+	pk.move_pp = PackedInt32Array([12, 20])
+	pd.add_to_party(pk)
+	pd.bag.add(&"masterball", 1)
+	var wp := PartyPokemon.create("patrat", 3)
+	wp.moves = PackedStringArray(["tackle", "leer"])
+	wp.reset_pp()
+	wp.ivs = {"hp": 7, "atk": 1, "def": 2, "spa": 3, "spd": 4, "spe": 5}
+	wp.hp = wp.max_hp()
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_seed = "1,2,3,4"
+	battle.encounter = 1
+	var wl: Array[PartyPokemon] = [wp]
+	battle.wild_party = wl
+	GameState.return_scene = ""
+	get_tree().root.add_child(battle)
+	get_tree().current_scene = battle
+	check(await _wait_main(battle), "menú del combate")
+	check(String(battle.wild_team).contains("Patrat") and String(battle.wild_team).contains("IVs:"), "el equipo salvaje sale de wild_party, con sus IVs")
+	var b: PSBattle = battle.runner.stream.battle
+	var foe: PSPokemon = b.p2.pokemon[0]
+	var foe_pp := {}
+	for slot in foe.baseMoveSlots:
+		foe_pp[String(slot["id"])] = [int(slot["pp"]), int(slot["maxpp"])]
+	check(foe_pp.get("tackle", []) == [35, 35] and foe_pp.get("leer", []) == [30, 30],
+		"el salvaje tiene los PP del movimiento, no ×8/5 (%s)" % foe_pp)
+	var mine: PSPokemon = b.p1.pokemon[0]
+	var my_pp := {}
+	for slot in mine.baseMoveSlots:
+		my_pp[String(slot["id"])] = [int(slot["pp"]), int(slot["maxpp"])]
+	check(my_pp.get("earthquake", []) == [12, 12] and my_pp.get("bulkup", []) == [20, 20],
+		"el jugador: los PP y el máximo de su PartyPokemon (Terremoto con 1 Más PP: 12) (%s)" % my_pp)
+	var seen := await _throw(battle, &"masterball", "")
+	check(seen["map"], "atrapado y vuelta al mapa")
+	check(pd.party.size() == 2, "al equipo")
+	if pd.party.size() == 2:
+		var c := pd.party[1]
+		check(c == wp, "se guarda el PartyPokemon del encuentro")
+		check(int(c.ivs["hp"]) == 7 and int(c.ivs["spe"]) == 5, "con sus IVs (%s)" % c.ivs)
+		var ok := c.move_pp.size() == c.moves.size()
+		for i in c.moves.size():
+			ok = ok and c.move_pp[i] <= c.move_max_pp(i)
+		check(ok and c.move_pp[c.moves.find("tackle")] == 35, "sus PP no pasan del máximo (%s)" % [c.move_pp])
+	check(pk.move_pp[0] <= pk.move_max_pp(0) and pk.move_pp[1] <= pk.move_max_pp(1), "los PP del jugador al volver, dentro del máximo")
+	await frames(10)

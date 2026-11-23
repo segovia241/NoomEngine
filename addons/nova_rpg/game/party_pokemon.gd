@@ -5,13 +5,15 @@ extends Resource
 ## PP de cada movimiento, objeto equipado, experiencia... Las stats salen del Dex de combate
 ## (BattleDex) con la misma fórmula que Showdown, así que en combate tiene los mismos PS.
 ##
-## Crear uno: PartyPokemon.create("pikachu", 25) (movimientos por nivel, habilidad, naturaleza y
-## género aleatorios). Para combatir: to_showdown_set() (formato de exportación de Showdown).
+## Crear uno: PartyPokemon.create("pikachu", 25) (movimientos por nivel, habilidad, naturaleza,
+## género e IVs aleatorios, como PokeParty_CreatePkm con PKM_IVS_RANDOM). Para combatir: to_showdown_set() (formato de exportación de Showdown).
 
 const MAX_LEVEL := 100
 const MAX_EV_TOTAL := 510
 const MAX_EV_STAT := 252
 const STATS := ["hp", "atk", "def", "spa", "spd", "spe"]
+## Los IVs van de 0 a 31: GFL_RandomMTRange(IV_RANGE) en PokeParty_CreatePkm (poke_tool.c).
+const IV_RANGE := 32
 const NATURES := ["Hardy", "Lonely", "Brave", "Adamant", "Naughty", "Bold", "Docile", "Relaxed",
 	"Impish", "Lax", "Timid", "Hasty", "Serious", "Jolly", "Naive", "Modest", "Mild", "Quiet",
 	"Bashful", "Rash", "Calm", "Gentle", "Sassy", "Careful", "Quirky"]
@@ -37,6 +39,9 @@ const NATURES := ["Hardy", "Lonely", "Brave", "Adamant", "Naughty", "Bold", "Doc
 ## PP actuales y Más PP usados de cada movimiento (mismo orden que `moves`).
 @export var move_pp: PackedInt32Array = []
 @export var pp_ups: PackedInt32Array = []
+## IVs (0-31). Los que crea create() son aleatorios (salvajes, regalos...); los de los entrenadores,
+## todos iguales según su dificultad (trainer_iv). El valor por defecto (31) solo queda en los
+## creados con new() o en partidas guardadas sin IVs.
 @export var ivs: Dictionary = {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}
 @export var evs: Dictionary = {"hp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0}
 ## PS actuales (-1 = llenos; se fija al crear).
@@ -115,12 +120,41 @@ static func create(species_id: String, lvl: int = 5, rng: RandomNumberGenerator 
 		var male: float = sp.gender_ratio.get("M", 0.5)
 		p.gender = "M" if rng.randf() < male else "F"
 	p.shiny = rng.randi() % 4096 == 0
+	# IVs aleatorios, uno por estadística (PokeParty_CreatePkm con PKM_IVS_RANDOM, poke_tool.c): así
+	# nacen los salvajes (FieldEncount_CreateWildPkm), los regalos y los intercambios de B2W2.
+	p.ivs = random_ivs(rng)
 	# Con el aleatorio global, no con `rng`: no cambia lo que salga después con la misma semilla.
 	p.personality = randi()
 	p.moves = level_up_moves(sp, p.level)
 	p.reset_pp()
 	p.hp = p.max_hp()
 	return p
+
+
+## Seis IVs al azar de 0 a 31 (PKM_IVS_RANDOM).
+static func random_ivs(rng: RandomNumberGenerator = null) -> Dictionary:
+	if rng == null:
+		rng = RandomNumberGenerator.new()
+		rng.randomize()
+	var out := {}
+	for s in STATS:
+		out[s] = rng.randi() % IV_RANGE
+	return out
+
+
+## IV de los Pokémon de un entrenador según la dificultad de su ficha (0-255): el mismo en las seis
+## estadísticas, `difficulty * 31 / 255` (tr_tool.c, PACK_IVS(iv, iv, iv, iv, iv, iv)).
+static func trainer_iv(difficulty: int) -> int:
+	return clampi(difficulty, 0, 255) * 31 / 255
+
+
+## Pone el mismo IV en las seis estadísticas (Pokémon de entrenador) y recalcula los PS.
+func set_all_ivs(iv: int) -> void:
+	var full := hp >= max_hp() if hp >= 0 else true
+	for s in STATS:
+		ivs[s] = clampi(iv, 0, IV_RANGE - 1)
+	if full:
+		hp = max_hp()
 
 
 ## Movimientos aprendidos por nivel hasta `lvl` (los 4 últimos, como un Pokémon salvaje).
@@ -239,6 +273,16 @@ func move_max_pp(index: int) -> int:
 	var base := mv.pp
 	var ups := pp_ups[index] if index < pp_ups.size() else 0
 	return base + base * ups / 5
+
+
+## Deja los PP de cada movimiento entre 0 y su máximo (con sus Más PP). Arregla partidas en las que
+## un Pokémon atrapado se guardó con los PP del simulador (que suponía 3 Más PP).
+func clamp_pp() -> void:
+	move_pp.resize(moves.size())
+	pp_ups.resize(moves.size())
+	for i in moves.size():
+		pp_ups[i] = clampi(pp_ups[i], 0, 3)
+		move_pp[i] = clampi(move_pp[i], 0, move_max_pp(i))
 
 
 func reset_pp() -> void:
@@ -385,4 +429,5 @@ static func from_dict(d: Dictionary) -> PartyPokemon:
 			"level", "experience", "hp", "happiness", "ot_id", "met_level", "personality", "markings", "dynamax_level": p.set(k, int(d[k]))
 			"ribbons": p.ribbons = PackedInt32Array(d[k])
 			_: p.set(k, d[k])
+	p.clamp_pp()
 	return p
