@@ -157,6 +157,9 @@ func _ready() -> void:
 		capa.leer()
 		capa.recortar_trozos(self, get_node_or_null("Trozos"), _altura_base)
 	preparar_materiales()
+	# La capa de terreno editable, antes de las animaciones: su orilla (kawa_fuchi) también se anima.
+	if capa != null:
+		capa.construir(_altura_base)
 	# Flores, orillas, espuma y cascadas animadas (paquete de patrones del área; AnimacionesPatronBW2).
 	if info.has("animacion_patron"):
 		animaciones_patron = AnimacionesPatronBW2.new()
@@ -169,8 +172,6 @@ func _ready() -> void:
 	# Los interiores (área sin «exterior»): la transición de los combates de entrenador de interior.
 	if not bool(info.get("exterior", true)) and entorno == "ground":
 		entorno = "indoor"
-	if capa != null:
-		capa.construir(_altura_base)
 	camara = Camera3D.new()
 	camara.name = "CamaraBW2"
 	var c: Dictionary = info.get("camara", {})

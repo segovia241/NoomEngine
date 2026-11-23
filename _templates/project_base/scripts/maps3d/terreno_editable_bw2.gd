@@ -6,7 +6,8 @@ extends Node3D
 ## (pincel Subir, Bajar, Aplanar, Pintar, Rampa, Escalera; docs/EDITOR_MAPAS_3D.md).
 ##
 ## Al cargar genera su malla con las texturas del juego de texturas del área (tapas, paredes de
-## acantilado donde la vecina es más baja, rampas y escaleras) y el material de la DS
+## acantilado donde la vecina es más baja, rampas y escaleras), los bordes automáticos de B2W2 (orilla
+## del agua, hierba sobre el camino, bordillo, pie de las paredes; se quitan con `bordes`) y el material de la DS
 ## (Mapa3DBW2.material_ds). Mapa3DBW2.terreno_en la usa antes que los trozos: altura y tipo de las
 ## casillas que tenga, y Mapa3DBW2.puede_pasar no deja cruzar un desnivel de más de 8.
 ##
@@ -46,7 +47,7 @@ const MAT_ROCA := 6
 const MATERIALES := [
 	["Hierba", "grass01ax", [], "gake1_1", 0x800000],
 	["Hierba alta", "grass01ax", [["kusa_ec2", 3.0], ["kusa_ec1", 6.0]], "gake1_1", 0x240004],
-	["Camino", "michi01b", [], "", 0x800000],
+	["Camino", "michi01b", [], "gake1_3", 0x800000],
 	["Arena", "out65_zimen1", [], "", 0x80000b],
 	["Baldosa", "C12_tile", [], "", 0x800000],
 	["Agua", "ike01", [], "", 0x56003d],
@@ -56,6 +57,33 @@ const PARED := "yamagake01"
 const ESCALON := "kaidan01a"
 ## Alto de la tira de arriba de la pared (gake1_1: la hierba que asoma por el borde).
 const TIRA := 8.0
+## Bordes automáticos (`bordes`; docs/EDITOR_MAPAS_3D.md, «Bordes automáticos»), sacados de cómo los
+## montan los trozos de B2W2. Lo que se levantan las franjas sobre la tapa, por capa (el borde de fuera
+## baja hasta la tapa con un canto de la fila v del borde, para que no se vea la rendija).
+const ALZA := 0.125
+## Franjas de borde sobre la tapa: [material de la casilla, materiales de la vecina que la ponen ([] = la
+## orilla: cualquier suelo que no sea agua, también el de los trozos), textura, ancho hacia dentro, texels
+## por unidad a lo largo del borde, v en el borde, v al final, capa (la 2 va encima de la 1)].
+const FRANJAS := [
+	# La hierba que asoma sobre el camino (michi01a, 2 texels por unidad a lo largo, como en los trozos).
+	[MAT_CAMINO, [MAT_HIERBA, MAT_HIERBA_ALTA], "michi01a", 8.0, 2.0, 0.0, 8.0, 1],
+	# Sobre la arena, solo el flequillo de hierba y la línea de tierra de michi01a.
+	[MAT_ARENA, [MAT_HIERBA, MAT_HIERBA_ALTA], "michi01a", 5.0, 2.0, 0.0, 5.0, 1],
+	# El bordillo de la plaza de Ciudad Hiún (C12_tile04, 4 de ancho junto al resto de suelos).
+	[MAT_BALDOSA, [MAT_HIERBA, MAT_HIERBA_ALTA, MAT_CAMINO, MAT_ARENA, MAT_ROCA], "C12_tile04", 4.0, 1.0, 0.0, 8.0, 1],
+	# La orilla: la sombra del borde en el agua (kawa_fuchi, 6 de ancho, animada por AnimacionesPatronBW2)
+	# y encima la orilla de piedra del estanque de Ciudad Hiún (shore01, 4 de ancho, v 0 a 16).
+	[MAT_AGUA, [], "kawa_fuchi.1", 6.0, 1.0, 0.0, 8.0, 1],
+	[MAT_AGUA, [], "shore01", 4.0, 1.0, 0.0, 16.0, 2],
+]
+## Pie de las paredes: la roca gake01a que en B2W2 baja de yamagake01 hacia fuera hasta el suelo (alto,
+## lo que sale, la pared que tiene que quedar bajo la tira para ponerlo y las v de arriba y de abajo: la
+## mitad de abajo de la textura, que se deshace en el suelo).
+const PIE := "gake01a"
+const PIE_ALTO := 4.0
+const PIE_SALIENTE := 4.0
+const PIE_MINIMO := 8.0
+const PIE_V := [8.0, 16.0]
 ## Lados: dirección de la vecina y las dos esquinas de la casilla en ese lado (0 NO, 1 NE, 2 SE, 3 SO).
 const LADOS := [[Vector2i(0, -1), 0, 1], [Vector2i(1, 0), 1, 2], [Vector2i(0, 1), 2, 3], [Vector2i(-1, 0), 3, 0]]
 ## Tamaño de las texturas si no se pueden leer (en texels; 1 texel = 1 unidad de la DS).
@@ -69,6 +97,9 @@ const TAMANO_DEFECTO := Vector2(16, 16)
 @export var recortes := PackedInt32Array()
 ## Juego de texturas del área (la carpeta de graphics/bw2_campo/mapas/texturas/<juego>).
 @export_dir var texturas := "res://graphics/bw2_campo/mapas/texturas/aspertia_city"
+## Bordes automáticos al generar la malla (orilla del agua, hierba sobre el camino, bordillo, pie de
+## las paredes; FRANJAS y PIE). En la escena solo se escribe si se quitan (bordes = false).
+@export var bordes := true
 
 ## Vector2i -> [altura, forma, tipo].
 var _celdas: Dictionary = {}
@@ -157,8 +188,16 @@ func construir(base: Callable = Callable()) -> void:
 		malla.free()
 	malla = MeshInstance3D.new()
 	malla.name = "Malla"
-	malla.mesh = malla_de(geometria(_celdas, altura_base), texturas)
+	malla.mesh = malla_de(geometria_capa(), texturas)
 	add_child(malla)
+
+
+## La geometría de la capa tal como se ve (con sus bordes si `bordes`, solo con las texturas de borde
+## que tenga el juego de texturas).
+func geometria_capa() -> Dictionary:
+	var carpeta := texturas
+	return geometria(_celdas, altura_base, bordes,
+			func(tex: String) -> bool: return ResourceLoader.exists(carpeta.path_join(tex + ".png")))
 
 
 # --- Altura, tipo y paso --------------------------------------------------------------------------
@@ -270,15 +309,19 @@ static func paso_de(celdas_capa: Dictionary, base: Callable, desde: Vector2i, ha
 
 ## La geometría de la capa: {textura: [PackedVector3Array vértices, PackedVector2Array uv en texels]},
 ## triángulos sueltos. Tapas (con la textura del material o de escalones), capas por encima (hierba
-## alta) y paredes de acantilado (tira de arriba y roca) donde la vecina queda más baja.
-static func geometria(celdas_capa: Dictionary, base: Callable) -> Dictionary:
+## alta) y paredes de acantilado (tira de arriba y roca) donde la vecina queda más baja. Con
+## `con_bordes`, los bordes automáticos de B2W2 (FRANJAS: orilla del agua, hierba sobre el camino,
+## bordillo de la baldosa; y el pie gake01a de las paredes). `hay` (textura -> bool) dice si el juego de
+## texturas tiene una textura de borde (sin él, se dan todas por buenas): las que falten no se ponen.
+static func geometria(celdas_capa: Dictionary, base: Callable, con_bordes: bool = true, hay: Callable = Callable()) -> Dictionary:
 	var g := {}
 	var claves: Array = celdas_capa.keys()
 	claves.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.y < b.y or (a.y == b.y and a.x < b.x))
 	for c: Vector2i in claves:
 		var dato: Array = celdas_capa[c]
 		var forma := int(dato[1])
-		var m: Array = MATERIALES[material(forma)]
+		var mat := material(forma)
+		var m: Array = MATERIALES[mat]
 		var e := esquinas(celdas_capa, c)
 		var x0 := c.x * TILE
 		var z0 := c.y * TILE
@@ -294,11 +337,21 @@ static func geometria(celdas_capa: Dictionary, base: Callable) -> Dictionary:
 		if not inclinada:
 			for capa: Array in m[2]:
 				_quad_tapa(g, capa[0], p, Vector3(0, float(capa[1]), 0))
+			if con_bordes:
+				for f: Array in FRANJAS:
+					if int(f[0]) == mat and _hay(hay, f[2]):
+						_franjas(g, celdas_capa, base, c, f)
+		var tira: String = m[3] if _hay(hay, m[3]) else ""
+		var pie := con_bordes and _hay(hay, PIE)
 		for lado: Array in LADOS:
-			_pared(g, celdas_capa, base, c, lado, p, m[3])
+			_pared(g, celdas_capa, base, c, lado, p, tira, pie)
 	for tex: String in g:
 		g[tex] = [PackedVector3Array(g[tex][0]), PackedVector2Array(g[tex][1])]
 	return g
+
+
+static func _hay(hay: Callable, tex: String) -> bool:
+	return not tex.is_empty() and (not hay.is_valid() or bool(hay.call(tex)))
 
 
 static func _quad_tapa(g: Dictionary, tex: String, p: Array, alto: Vector3, girada := false) -> void:
@@ -307,7 +360,129 @@ static func _quad_tapa(g: Dictionary, tex: String, p: Array, alto: Vector3, gira
 		_vertice(g, tex, v, Vector2(v.z, v.x) if girada else Vector2(v.x, v.z))
 
 
-static func _pared(g: Dictionary, celdas_capa: Dictionary, base: Callable, c: Vector2i, lado: Array, p: Array, tira: String) -> void:
+## Esquina (0 NO, 1 NE, 2 SE, 3 SO) de la casilla `c` que cae en el punto `k` (x, z) del mundo.
+static func _esquina_de_punto(c: Vector2i, k: Vector2) -> int:
+	var este := k.x - c.x * TILE > TILE * 0.5
+	var sur := k.y - c.y * TILE > TILE * 0.5
+	return (2 if este else 3) if sur else (1 if este else 0)
+
+
+## Altura en el punto `k` (una esquina de la casilla) de la casilla `c`: la de la capa o la de los trozos
+## (null en una celda vacía).
+static func _altura_punto(celdas_capa: Dictionary, base: Callable, c: Vector2i, k: Vector2) -> Variant:
+	return esquina_de(celdas_capa, base, c, _esquina_de_punto(c, k))
+
+
+## Las cuatro esquinas de la casilla en el mundo (x, z): NO, NE, SE, SO.
+static func _puntos(c: Vector2i) -> Array:
+	var x0 := c.x * TILE
+	var z0 := c.y * TILE
+	return [Vector2(x0, z0), Vector2(x0 + TILE, z0), Vector2(x0 + TILE, z0 + TILE), Vector2(x0, z0 + TILE)]
+
+
+## ¿La vecina `v` de la casilla `c` le pone la franja `f`? Por material (la orilla: cualquier suelo que
+## no sea agua, también el de los trozos) y por altura en los puntos `ks` que comparten: iguales (la
+## orilla: la vecina no más baja; si lo está, la casilla de agua ya tiene su pared).
+static func _pone_franja(celdas_capa: Dictionary, base: Callable, c: Vector2i, f: Array, v: Vector2i, ks: Array) -> bool:
+	var vecinos: Array = f[1]
+	var orilla := vecinos.is_empty()
+	if celdas_capa.has(v):
+		var mv := material(int(celdas_capa[v][1]))
+		if (orilla and mv == MAT_AGUA) or (not orilla and not vecinos.has(mv)):
+			return false
+	elif not orilla:
+		return false
+	for k: Vector2 in ks:
+		var h: Variant = _altura_punto(celdas_capa, base, v, k)
+		if h == null:
+			return false
+		var d := float(h) - float(_altura_punto(celdas_capa, base, c, k))
+		if (orilla and d < -0.01) or (not orilla and absf(d) > 0.01):
+			return false
+	return true
+
+
+## Las franjas de borde de la regla `f` sobre la tapa (llana) de la casilla `c`, como las tiras de B2W2
+## (la hierba que asoma sobre el camino en michi01a, la orilla shore01 y kawa_fuchi): a lo largo de cada
+## lado cuya vecina la pone, `ancho` hacia dentro, con u a lo largo del borde y v del borde hacia dentro.
+## Las esquinas, sin huecos ni solapes: de fuera (dos lados), a inglete por la diagonal; de dentro (la
+## vecina en diagonal la pone, las dos de los lados son del mismo material), la diagonal con las
+## franjas de las vecinas siguiendo hasta la esquina.
+static func _franjas(g: Dictionary, celdas_capa: Dictionary, base: Callable, c: Vector2i, f: Array) -> void:
+	var mat := material(int(celdas_capa[c][1]))
+	var h := float(celdas_capa[c][0]) + ALZA * float(f[7])
+	var k := _puntos(c)
+	var con: Array[bool] = []
+	for l in LADOS.size():
+		var lado: Array = LADOS[l]
+		con.append(_pone_franja(celdas_capa, base, c, f, c + lado[0], [k[lado[1]], k[lado[2]]]))
+	var w := float(f[3])
+	# El canto de fuera de cada lado con franja, de la altura de la capa de abajo a la suya.
+	for l in LADOS.size():
+		if con[l]:
+			var a: Vector2 = k[LADOS[l][1]]
+			var b: Vector2 = k[LADOS[l][2]]
+			var abajo := h - ALZA
+			for q: Array in [[a, h], [b, h], [b, abajo], [a, h], [b, abajo], [a, abajo]]:
+				var pq: Vector2 = q[0]
+				_vertice(g, f[2], Vector3(pq.x, q[1], pq.y), Vector2((pq.x if l % 2 == 0 else pq.y) * float(f[4]), float(f[5])))
+	# El tramo de en medio de cada lado (entre los cuadrados de las esquinas).
+	if TILE - 2.0 * w > 0.01:
+		for l in LADOS.size():
+			if not con[l]:
+				continue
+			var a: Vector2 = k[LADOS[l][1]]
+			var b: Vector2 = k[LADOS[l][2]]
+			var ab := (b - a) / TILE
+			var dentro := -Vector2(LADOS[l][0])
+			_poligono_franja(g, f, c, l, h, [a + ab * w, b - ab * w, b - ab * w + dentro * w, a + ab * w + dentro * w])
+	# Los cuadrados de las esquinas: j toca el lado horizontal (norte o sur) y el vertical (este u oeste).
+	for j in 4:
+		var lh := j if j % 2 == 0 else (j + 3) % 4
+		var lv := (j + 3) % 4 if j % 2 == 0 else j
+		var ix := 1.0 if j == 0 or j == 3 else -1.0
+		var iz := 1.0 if j == 0 or j == 1 else -1.0
+		var p0: Vector2 = k[j]
+		var px := p0 + Vector2(ix * w, 0)
+		var pd := p0 + Vector2(ix * w, iz * w)
+		var pz := p0 + Vector2(0, iz * w)
+		if con[lh] and con[lv]:
+			_poligono_franja(g, f, c, lh, h, [p0, px, pd])
+			_poligono_franja(g, f, c, lv, h, [p0, pd, pz])
+		elif con[lh]:
+			_poligono_franja(g, f, c, lh, h, [p0, px, pd, pz])
+		elif con[lv]:
+			_poligono_franja(g, f, c, lv, h, [p0, px, pd, pz])
+		else:
+			var vh: Vector2i = c + LADOS[lh][0]
+			var vv: Vector2i = c + LADOS[lv][0]
+			var igual := true
+			for v: Vector2i in [vh, vv]:
+				igual = igual and celdas_capa.has(v) and material(int(celdas_capa[v][1])) == mat \
+						and rampa(int(celdas_capa[v][1])) == 0
+				if igual:
+					igual = absf(float(_altura_punto(celdas_capa, base, v, p0)) - float(_altura_punto(celdas_capa, base, c, p0))) < 0.01
+			if igual and _pone_franja(celdas_capa, base, c, f, c + LADOS[lh][0] + LADOS[lv][0], [p0]):
+				_poligono_franja(g, f, c, lv, h, [p0, px, pd])
+				_poligono_franja(g, f, c, lh, h, [p0, pd, pz])
+
+
+## Un polígono (3 o 4 puntos x, z) de la franja `f` medida desde el lado `l` de la casilla `c`, a altura `h`.
+static func _poligono_franja(g: Dictionary, f: Array, c: Vector2i, l: int, h: float, pts: Array) -> void:
+	var tex: String = f[2]
+	var w := float(f[3])
+	var x0 := c.x * TILE
+	var z0 := c.y * TILE
+	var orden := [0, 1, 2] if pts.size() == 3 else [0, 1, 2, 0, 2, 3]
+	for i: int in orden:
+		var q: Vector2 = pts[i]
+		var a_lo_largo := q.x if l % 2 == 0 else q.y
+		var dist: float = [q.y - z0, x0 + TILE - q.x, z0 + TILE - q.y, q.x - x0][l]
+		var uv := Vector2(a_lo_largo * float(f[4]), float(f[5]) + (float(f[6]) - float(f[5])) * dist / w)
+		_vertice(g, tex, Vector3(q.x, h, q.y), uv)
+
+
+static func _pared(g: Dictionary, celdas_capa: Dictionary, base: Callable, c: Vector2i, lado: Array, p: Array, tira: String, con_pie: bool = false) -> void:
 	var dir: Vector2i = lado[0]
 	var ia: int = lado[1]
 	var ib: int = lado[2]
@@ -328,7 +503,51 @@ static func _pared(g: Dictionary, celdas_capa: Dictionary, base: Callable, c: Ve
 		_quad_pared(g, tira, ta, tb, corte, corte, eje_x, ta.y)
 		ta.y = corte
 		tb.y = corte
+	# El pie de roca (gake01a) sobre el suelo de abajo, como B2W2 bajo yamagake01: no en el vacío ni
+	# sobre el agua (allí va la orilla), con el suelo llano a lo largo y pared de sobra.
+	var agua := celdas_capa.has(vecina) and material(int(celdas_capa[vecina][1])) == MAT_AGUA
+	if con_pie and na != null and nb != null and not agua and absf(ba - bb) < 0.01 \
+			and ta.y - ba >= PIE_MINIMO and tb.y - bb >= PIE_MINIMO:
+		var ka := Vector2(ta.x, ta.z)
+		var kb := Vector2(tb.x, tb.z)
+		var t: Vector2i = Vector2i((ka - kb).normalized().round())
+		var ea := _remate(celdas_capa, base, c, dir, t, ka, ba)
+		var eb := _remate(celdas_capa, base, c, dir, -t, kb, bb)
+		_quad_pared(g, PARED, ta, tb, ba + PIE_ALTO, bb + PIE_ALTO, eje_x, NAN)
+		_pie(g, ta, tb, ba, bb, dir, ea, eb, eje_x)
+		return
 	_quad_pared(g, PARED, ta, tb, ba, bb, eje_x, NAN)
+
+
+## Cómo acaba el pie de la pared de `c` (vecina más baja hacia `dir`) en su extremo `k`, mirando hacia
+## `t` a lo largo del borde: esquina de fuera (la pared dobla: el pie se alarga PIE_SALIENTE para unirse a
+## inglete con el del otro lado), esquina de dentro (la pared sigue por la vecina en diagonal: se acorta
+## para no solaparse con el suyo) o recto (0).
+static func _remate(celdas_capa: Dictionary, base: Callable, c: Vector2i, dir: Vector2i, t: Vector2i, k: Vector2, abajo: float) -> float:
+	var lado: Variant = _altura_punto(celdas_capa, base, c + t, k)
+	var diagonal: Variant = _altura_punto(celdas_capa, base, c + dir + t, k)
+	if lado == null or diagonal == null:
+		return 0.0
+	if absf(float(lado) - abajo) < 0.01 and absf(float(diagonal) - abajo) < 0.01:
+		return PIE_SALIENTE
+	if float(lado) - abajo >= PIE_MINIMO and float(diagonal) - abajo >= PIE_MINIMO:
+		return -PIE_SALIENTE
+	return 0.0
+
+
+## El pie: de la pared (PIE_ALTO sobre el suelo) baja hacia fuera PIE_SALIENTE hasta el suelo, con la
+## mitad de abajo de gake01a (la roca que se deshace en el suelo); `ea` y `eb` alargan o acortan el
+## borde de abajo en cada extremo (_remate).
+static func _pie(g: Dictionary, ta: Vector3, tb: Vector3, ba: float, bb: float, dir: Vector2i, ea: float, eb: float, eje_x: bool) -> void:
+	var fuera := Vector3(dir.x, 0, dir.y) * PIE_SALIENTE
+	var ab := Vector3(tb.x - ta.x, 0, tb.z - ta.z).normalized()
+	var a_arriba := Vector3(ta.x, ba + PIE_ALTO, ta.z)
+	var b_arriba := Vector3(tb.x, bb + PIE_ALTO, tb.z)
+	var a_abajo := Vector3(ta.x, ba, ta.z) + fuera - ab * ea
+	var b_abajo := Vector3(tb.x, bb, tb.z) + fuera + ab * eb
+	for v: Vector3 in [a_arriba, b_arriba, b_abajo, a_arriba, b_abajo, a_abajo]:
+		var arriba := v == a_arriba or v == b_arriba
+		_vertice(g, PIE, v, Vector2(v.x if eje_x else v.z, PIE_V[0] if arriba else PIE_V[1]))
 
 
 ## Pared de ta-tb (arriba) hasta las alturas ba y bb (abajo). uv: a lo largo del borde y hacia abajo,

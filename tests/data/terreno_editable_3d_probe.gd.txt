@@ -2,7 +2,9 @@ extends Node
 ## Sonda de test_terreno_editable_3d (dentro del proyecto): Ciudad Hiún con la capa de terreno
 ## editable que pintó el editor. Comprueba la capa en el juego (alturas, tipo, colisión del
 ## acantilado, rampa, malla con el material de la DS) y que da lo mismo que el editor
-## (terreno_esperado.json: alturas y tipos, paso entre casillas y triángulos de cada textura).
+## (terreno_esperado.json: alturas y tipos, paso entre casillas, triángulos de cada textura y la huella
+## de vértices y uv, con los bordes automáticos, también en los escenarios de bordes), y que la orilla
+## kawa_fuchi de la capa se anima con las animaciones de patrón del área.
 
 var failures := 0
 
@@ -49,7 +51,7 @@ func _ready() -> void:
 		if capa.permite_paso(Vector2i(q[0], q[1]), Vector2i(q[2], q[3])) != bool(q[4]):
 			mal_paso += 1
 	check(mal_paso == 0, "el mismo paso entre casillas (%d pares, %d distintos)" % [esperado["pares"].size(), mal_paso])
-	var g := TerrenoEditableBW2.geometria(capa.celdas(), capa.altura_base)
+	var g := capa.geometria_capa()
 	var tris := {}
 	for tex: String in g:
 		tris[tex] = (g[tex][0] as PackedVector3Array).size() / 3
@@ -61,6 +63,25 @@ func _ready() -> void:
 	for s in m.get_surface_count():
 		en_malla += m.surface_get_array_len(s) / 3
 	check(en_malla == TerrenoEditableBW2.triangulos(g), "la malla tiene esos triángulos")
+	check(huella(g) == String(esperado["huella"]), "los mismos vértices y uv que el editor, con sus bordes (%s)" % ", ".join(g.keys()))
+	var mal_esc := []
+	for e: Array in esperado["sinteticos"]:
+		var celdas := TerrenoEditableBW2.celdas_de(PackedInt32Array(e[1]))
+		if huella(TerrenoEditableBW2.geometria(celdas, Callable())) != String(e[2]):
+			mal_esc.append(e[0])
+	check(mal_esc.is_empty() and esperado["sinteticos"].size() == 3, "escenarios de bordes (estanque, meseta y camino en L y T): iguales que en el editor %s" % str(mal_esc))
+	# La orilla kawa_fuchi de la capa, animada como la de los trozos (AnimacionesPatronBW2).
+	var kawa: ShaderMaterial = null
+	for s in m.get_surface_count():
+		var mat := m.surface_get_material(s) as ShaderMaterial
+		if mat != null and mat.resource_name == "kawa_fuchi.1":
+			kawa = mat
+	var animada := false
+	if kawa != null and mapa.animaciones_patron != null:
+		for a: Dictionary in mapa.animaciones_patron.animaciones:
+			for o: Dictionary in a["objetivos"]:
+				animada = animada or (o["materiales"] as Array).has(kawa)
+	check(animada, "la orilla de la capa (kawa_fuchi) se anima con las animaciones de patrón")
 	# Lo que importa al jugar.
 	var meseta := Vector2i(esperado["meseta"][0], esperado["meseta"][1])
 	var rampa := Vector2i(esperado["rampa"][0], esperado["rampa"][1])
@@ -114,6 +135,23 @@ func _ready() -> void:
 	await get_tree().physics_frame
 	check(absf(mapa.jugador.position.y - hm) < 0.01, "el jugador, encima de la meseta (%.1f)" % mapa.jugador.position.y)
 	_fin()
+
+
+## Huella de una geometría (texturas, vértices y uv redondeados), la misma que la de la prueba del editor.
+static func huella(g: Dictionary) -> String:
+	var nombres: Array = g.keys()
+	nombres.sort()
+	var ctx := HashingContext.new()
+	ctx.start(HashingContext.HASH_MD5)
+	for t: String in nombres:
+		ctx.update(t.to_utf8_buffer())
+		var v: PackedVector3Array = g[t][0]
+		var uv: PackedVector2Array = g[t][1]
+		var trozo := PackedStringArray()
+		for i in v.size():
+			trozo.append("%.3f,%.3f,%.3f,%.3f,%.3f" % [v[i].x, v[i].y, v[i].z, uv[i].x, uv[i].y])
+		ctx.update(";".join(trozo).to_utf8_buffer())
+	return ctx.finish().hex_encode()
 
 
 func _fin() -> void:

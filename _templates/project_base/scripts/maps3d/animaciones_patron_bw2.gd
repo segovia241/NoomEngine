@@ -35,7 +35,10 @@ func preparar(raiz: Node, n: int) -> int:
 		if mi.mesh == null:
 			continue
 		for s in mi.mesh.get_surface_count():
+			# Los trozos llevan el material de la DS como override; la capa de terreno editable, en la malla.
 			var m := mi.get_surface_override_material(s) as ShaderMaterial
+			if m == null:
+				m = mi.mesh.surface_get_material(s) as ShaderMaterial
 			if m == null:
 				continue
 			var tex := m.get_shader_parameter("textura") as Texture2D
