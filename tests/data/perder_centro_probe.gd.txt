@@ -95,11 +95,12 @@ func _place(t: Vector2i, dir: int) -> void:
 	await frames(3)
 
 
-## Deja correr el script de ahora (pulsando A en cada mensaje y en el Sí/No) hasta que acaba;
-## `on_frame` mira cada fotograma (p. ej. para cerrar el PC).
-func _run_script(on_frame := Callable(), limit := 3000) -> void:
+## Deja correr el script de ahora (pulsando A cuando el texto de la caja lleva un rato quieto, en
+## cada página, y en el Sí/No) hasta que acaba; `on_frame` mira cada fotograma (p. ej. el PC).
+func _run_script(on_frame := Callable(), limit := 4000) -> void:
 	s = {"texts": [], "balls": 0, "fanfare": false}
-	var last := ""
+	var prev := ""
+	var still := 0
 	var idle := 0
 	for i in limit:
 		await frames(1)
@@ -110,19 +111,18 @@ func _run_script(on_frame := Callable(), limit := 3000) -> void:
 		if NovaScript.fanfare_playing():
 			s["fanfare"] = true
 		var t := _message()
-		if not t.is_empty() and map.message_box.is_printed() and t != last:
-			last = t
-			s["texts"].append(t)
-			await frames(8)
-			if _choice() != null:
-				await frames(4)
-			if map.field_effects.heal_balls.is_empty() and not _heal_pending():
-				await _press(RpgInput.A)
-		elif _choice() != null:
+		still = still + 1 if t == prev else 0
+		prev = t
+		if _choice() != null:
 			await frames(6)
 			await _press(RpgInput.A)
-		if t.is_empty():
-			last = ""
+			still = 0
+		elif not t.is_empty() and still == 12:
+			if s["texts"].is_empty() or s["texts"][-1] != t:
+				s["texts"].append(t)
+			if map.field_effects.heal_balls.is_empty() and not _heal_pending():
+				await _press(RpgInput.A)
+				still = 0
 		if map.tasks.is_empty() and not map.player_controls_locked and not map.message_box.is_open():
 			idle += 1
 			if idle > 20:
@@ -155,7 +155,7 @@ func _enfermera() -> void:
 	await _run_script()
 	print("  textos: ", s["texts"])
 	var txt := "\n".join(s["texts"])
-	check(txt.contains("Centro Pokémon") and txt.contains("descansen"), "pregunta si curar")
+	check(txt.contains("bienvenida al\nCentro Pokémon") and txt.contains("curamos"), "da la bienvenida y pregunta si curar")
 	check(txt.contains("me quedo con"), "«De acuerdo, me quedo con tus Pokémon…»")
 	check(s["balls"] == 2, "una Ball por Pokémon en la máquina (%d)" % s["balls"])
 	check(s["fanfare"], "suena la fanfarria de curar")
