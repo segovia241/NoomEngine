@@ -4,6 +4,12 @@ extends Control
 ## La barra de identificación de la ficha: la Ball en la que vive, el nombre (o mote), el sexo, el nivel
 ## y, si `con_numero`, el número de la Pokédex en su caja blanca a la derecha. Escena:
 ## scenes/ui/summary/summary_header.tscn.
+##
+## Como la ficha de B2W2 (PStaSub_CreateActors / PStaSub_Load, src/ov207/p_sta_sub.c), también el
+## estado: tras el nivel, el icono del problema de estado (graphics/ui/resumen/estados/, el de
+## AppMenuCommon_GetStatusIcon: debilitado si no le quedan PS) o, si no tiene ninguno y tiene el
+## Pokérus ahora, la etiqueta «PKRS» (pokerus.png); y tras el nombre y la estrella del variocolor, la
+## carita del Pokérus ya pasado (pokerus_curado.png).
 
 @export var con_numero := true:
 	set(v): con_numero = v; _colocar()
@@ -24,6 +30,12 @@ var _nivel: Label
 var _numero: Label
 ## La estrella roja de B2W2 de los variocolor (graphics/ui/resumen/variocolor.png), tras el nombre.
 var _variocolor: TextureRect
+## El icono del problema de estado o, sin estado, «PKRS» si tiene el Pokérus (estados/<clave>.png, pokerus.png).
+var _estado: TextureRect
+## La carita del Pokérus ya pasado (pokerus_curado.png), tras el nombre y la estrella.
+var _pokerus_curado: TextureRect
+## Lo que enseña `_estado`: "par", "slp", "frz", "psn", "tox", "brn", "fnt", "pkrs" o "" (nada).
+var estado_mostrado := ""
 
 
 func _ready() -> void:
@@ -45,6 +57,9 @@ func _ready() -> void:
 	_variocolor.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_variocolor.visible = false
 	add_child(_variocolor, false, Node.INTERNAL_MODE_FRONT)
+	_estado = _icono("Estado")
+	_pokerus_curado = _icono("PokerusCurado")
+	_pokerus_curado.texture = SummaryStyle.textura("pokerus_curado.png")
 	resized.connect(_colocar)
 	if Engine.is_editor_hint():
 		mostrar_datos("pokeball", "Serperior", "M", 50, 497)
@@ -57,6 +72,51 @@ func mostrar(p: PartyPokemon) -> void:
 		return
 	var sp := p.get_species()
 	mostrar_datos(String(p.poke_ball), p.display_name(), p.gender, p.level, sp.num if sp != null else 0, p.shiny)
+	if p.is_egg():
+		mostrar_estado("", false)
+	else:
+		mostrar_estado(clave_estado(p), p.pokerus_curado())
+
+
+## La clave del icono de estado de un Pokémon como AppMenuCommon_GetStatusIcon (app_menu_common.c): «fnt»
+## si no le quedan PS, si no su problema de estado («tox», el gravemente envenenado, con su icono de
+## B2W2); sin estado, «pkrs» si tiene el Pokérus ahora (doesPokerusHaveDuration); "" si nada.
+static func clave_estado(p: PartyPokemon) -> String:
+	if p == null or p.is_egg():
+		return ""
+	if p.hp == 0:
+		return "fnt"
+	if p.status in ["par", "slp", "frz", "psn", "tox", "brn"]:
+		return p.status
+	if p.pokerus_activo():
+		return "pkrs"
+	return ""
+
+
+## Enseña el icono de estado `clave` (ver `clave_estado`; "" = ninguno) y la carita del Pokérus pasado.
+func mostrar_estado(clave: String, pokerus_curado := false) -> void:
+	if _estado == null:
+		return
+	estado_mostrado = clave
+	var t: Texture2D = null
+	if clave == "pkrs":
+		t = SummaryStyle.textura("pokerus.png")
+	elif clave != "":
+		t = SummaryStyle.textura("estados/%s.png" % clave)
+	_estado.texture = t
+	_estado.visible = t != null
+	_pokerus_curado.visible = pokerus_curado
+	_colocar()
+
+
+func _icono(nombre: String) -> TextureRect:
+	var r := TextureRect.new()
+	r.name = nombre
+	r.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.visible = false
+	add_child(r, false, Node.INTERNAL_MODE_FRONT)
+	return r
 
 
 func mostrar_datos(ball: String, nombre: String, sexo: String, nivel: int, numero: int, variocolor := false) -> void:
@@ -84,6 +144,14 @@ func _colocar() -> void:
 	_nombre.position = Vector2(40, y)
 	var ancho_nombre := SummaryStyle.fuente().get_string_size(_nombre.text, HORIZONTAL_ALIGNMENT_LEFT, -1, SummaryStyle.TAM_FUENTE).x
 	_variocolor.position = Vector2(40 + ancho_nombre + 4, (size.y - 8) / 2.0).round()
+	# La carita del Pokérus pasado va tras la estrella (en B2W2, sIconXs: estrella en 152, carita en 160).
+	var x_carita := 40 + ancho_nombre + 4 + (10.0 if _variocolor.visible else 0.0)
+	_pokerus_curado.position = Vector2(x_carita, (size.y - 8) / 2.0).round()
+	# El icono de estado tras la columna del nivel (en B2W2, a la derecha del nivel: statusSetup 241, 31).
+	var ancho_nivel := SummaryStyle.fuente().get_string_size(prefijo_nivel + "100", HORIZONTAL_ALIGNMENT_LEFT, -1, SummaryStyle.TAM_FUENTE).x
+	if _estado.texture != null:
+		_estado.size = _estado.texture.get_size()
+		_estado.position = Vector2(barra * 0.6 + ancho_nivel + 10, (size.y - _estado.size.y) / 2.0).round()
 	_sexo.position = Vector2(barra * 0.48, y)
 	_nivel.position = Vector2(barra * 0.6, y)
 	_numero.visible = con_numero

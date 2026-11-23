@@ -154,7 +154,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Dar y quitar objetos — 100 %
   - Modo elegir con filtro — 100 %
   - Abrir la ficha (DATOS) — 100 %
-- **Ficha de un Pokémon** (Summary; `docs/FICHA_POKEMON.md`) — 90 %
+- **Ficha de un Pokémon** (Summary; `docs/FICHA_POKEMON.md`) — 92 %
   - Gráficos de la ficha de B2W2 (tipos, categorías, Balls, marcas, estrella del variocolor, fondo) y textos — 100 %
   - Componentes, cada uno su escena, personalizables — 100 %
   - Vista general y dentro de la página (A / B), páginas con L / R — 100 %
@@ -164,6 +164,8 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Página Movimientos (icono, detalle y descripción, reordenar; cuadrícula 2 × 2 y detalle a lo ancho) — 100 %
   - Página Origen (entrenador original, encuentro, Huevo) — 100 %
   - Callbacks (acciones, proveedor de datos, perfil de juego, páginas propias) — 100 %
+  - Estado (paralizado, dormido, envenenado, gravemente envenenado, quemado, congelado, debilitado) y Pokérus («PKRS» y la carita) en la cabecera, como B2W2 — 100 %
+  - Pokérus en el Pokémon (cepa y días de B2W2, se guarda) y en DEBUG > Pokémon (dar Pokérus al elegido) — 100 %
   - Aspecto revisado por el usuario — 0 %
 - **Ficha de entrenador y medallas** — 0 %
 - **Escribir un nombre** — 100 % (`docs/NAME_INPUT.md`)

@@ -41,6 +41,19 @@ tamaño fijo), así que Charizard se ve más grande que Eevee. Se apoya en su su
 para que quepan los grandes. Lleva **la sombra del combate** (`SpeciesShadow` como la del rival, algo más alta para que se vea:
 `SummaryArt.sombra_*`). Repintar el mismo Pokémon (p. ej. Select en Estadísticas) no reinicia su animación. Sin «Vista» (voltear / ampliar), sin fondo rayado, y **un clic sobre el Pokémon suena su grito**.
 
+**Estado y Pokérus en la cabecera**, como en la ficha de B2W2 (`PStaSub_CreateActors` / `PStaSub_Load`,
+`src/ov207/p_sta_sub.c`; `SummaryHeader.clave_estado` y `mostrar_estado`):
+- Tras el nivel, el **icono del problema de estado** (`graphics/ui/resumen/estados/<clave>.png`): paralizado
+  (`par`), dormido (`slp`), envenenado (`psn`), gravemente envenenado (`tox`, su icono de B2W2, la secuencia 7),
+  quemado (`brn`), congelado (`frz`) y **debilitado** (`fnt`) si no le quedan PS (lo primero que mira
+  `AppMenuCommon_GetStatusIcon`). En B2W2 va a la derecha del nivel (`statusSetup` 241, 31).
+- Si no tiene estado y **tiene el Pokérus ahora** (quedan días: `doesPokerusHaveDuration`), en ese sitio la
+  etiqueta **«PKRS»** (`pokerus.png`; el `pokerusIcon` de B2W2, 236, 26). Con estado, gana el estado (como B2W2).
+- Si **ya pasó el Pokérus** (cepa sin días: `doesPokeHavePokerus`), la **carita** (`pokerus_curado.png`, la
+  secuencia 13 de las marcas, `PSTA_SUB_ICON_POKERUS`) tras el nombre y la estrella del variocolor (en B2W2
+  van juntas: estrella en x 152 y carita en 160, bajo el Pokémon).
+- Los Huevos no enseñan nada.
+
 Los iconos de los objetos (`graphics/items/<id>.png`, los que usa `GameItem.get_icon`) son los de B2W2:
 `python3 tools/extract/extract_bw2.py objetos --destino _templates/project_base` (`tools/extract/bw2_items.py`,
 con la tabla de dibujo y paleta de cada objeto de `pml_item.c`). Teclas nuevas de `RpgInput`: **L / R**
@@ -109,14 +122,26 @@ En la lista del equipo, `PartyScreen.abrir_ficha` (true) y `PartyScreen.opciones
 `PartyPokemon` guarda ahora (y los guarda la partida): entrenador original (`ot_name`, `ot_id`,
 `ot_gender`, `language`), encuentro (`met_location`, `met_level`, `met_date`, `origin_game`,
 `origin_region`), Huevo (`egg_location`, `egg_date`), `personality` (la característica), `markings`,
-`ribbons` y `title`, `dynamax_level`, `alpha` y `contest`. `PlayerData.marcar_origen` pone el
+`ribbons` y `title`, `dynamax_level`, `alpha` y `contest`. Y el **Pokérus** (`pokerus`), un byte como
+`PKM_PARAM_POKERUS` de B2W2 (`src/system/pokerus.c`): la cepa en el nibble alto y los días que le quedan en
+el bajo (0 = nunca lo tuvo; cepa con días = lo tiene; cepa sin días = ya lo pasó). `dar_pokerus(cepa, dias
+:= -1)` (con -1, los días de B2W2: cepa mód. 4 + 1; cepa 0 lo quita), `pokerus_cepa()`, `pokerus_dias()`,
+`pokerus_activo()`, `pokerus_curado()` y `pokerus_pasar_dias(n)` (`pokerusDecay`). Aún no se contagia ni
+se pasan los días solos (`pokerusHandler`, `pokerusSpread`) ni dobla los EVs.
+
+**DEBUG (F6) > Pokémon > Pokérus**: elige un Pokémon en la lista del equipo, pon la cepa (1-15; al
+cambiarla se ponen los días de B2W2) y los días (0 = ya pasado) y pulsa «Dar Pokérus»; cepa 0 se lo
+quita. La lista del equipo del menú enseña «PKRS cepa/días» o «PKRS ya pasado». Para guardarlo, DEBUG >
+Partida > Guardar. `PlayerData.marcar_origen` pone el
 entrenador, el sitio (el último cartel), el nivel y la fecha al recibirlo; `PlayerData.trainer_id` es
 el ID del jugador.
 
 ## Gráficos (`tools/rpg/build_bw2_resumen.py`)
 En `graphics/ui/resumen/`: `fondo.png` (p_status 072.nscr), `tipos/` (app_menu_common 034-050),
 `concursos/` (051-055), `categorias/` (056-058), `balls/` (112 + ball, por id de Nova), `marcas/`
-(144, encendidas y apagadas), `estados/` (012, con el Pokérus), `cintas/` (p_status 018-063 con la paleta
+(144, encendidas y apagadas), `estados/` (012.png, 015.ncer, 018.nanr, 011.pal; secuencias
+`APP_STATUS_ICON_*`), `pokerus.png` («PKRS»: 154.png, 159.ncer, 162.nanr, 153.pal), `pokerus_curado.png` (la carita:
+secuencia 13 de las marcas), `cintas/` (p_status 018-063 con la paleta
 de cada una, y `cintas.json`; ahora sin uso en la ficha), `variocolor.png` (la estrella roja). Y
 `data/resumen/textos_bw2.json`: las
 descripciones de movimientos y habilidades de pokebw2 (en inglés: es la versión americana).
@@ -125,4 +150,4 @@ descripciones de movimientos y habilidades de pokebw2 (en inglés: es la versió
 - Los textos de B2W2 (descripciones de movimientos y habilidades) están en inglés.
 - El modelo 3D del Pokémon (es su sprite animado) y el sprite del entrenador original (proveedor).
 
-Prueba: `tests/test_summary_screen.gd`.
+Pruebas: `tests/test_summary_screen.gd` (también el estado y el Pokérus de la cabecera y el modelo del Pokérus) y `tests/test_debug_battle.gd` (la opción del Pokérus del menú DEBUG).

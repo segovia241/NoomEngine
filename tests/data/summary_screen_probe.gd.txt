@@ -56,6 +56,17 @@ func _ready() -> void:
 	check(p.ot_name == "Nico" and p.ot_id == PlayerData.current.trainer_id and p.met_location == "Ruta 19" and p.met_level == 50 and not p.met_date.is_empty(), "al recibirlo: entrenador original, sitio, nivel y fecha")
 	var copia := PartyPokemon.from_dict(p.to_dict())
 	check(copia.markings == p.markings and copia.ribbons == p.ribbons and copia.ot_name == "Nico" and copia.dynamax_level == 5, "los datos nuevos se guardan y se cargan (to_dict / from_dict)")
+	# El Pokérus como en B2W2 (pokerus.c): cepa en el nibble alto, días en el bajo.
+	var q := PartyPokemon.create("pikachu", 5)
+	q.dar_pokerus(5)
+	check(q.pokerus == 0x52 and q.pokerus_cepa() == 5 and q.pokerus_dias() == 2 and q.pokerus_activo() and not q.pokerus_curado(), "dar_pokerus: cepa 5 con los días de B2W2 (5 mód. 4 + 1 = 2)")
+	check(PartyPokemon.from_dict(q.to_dict()).pokerus == 0x52, "el Pokérus se guarda y se carga")
+	q.pokerus_pasar_dias(1)
+	check(q.pokerus_dias() == 1 and q.pokerus_activo(), "pasa un día: le queda uno")
+	q.pokerus_pasar_dias(2)
+	check(q.pokerus == 0x50 and q.pokerus_curado() and not q.pokerus_activo(), "se le acaba: queda la cepa sin días (ya pasado)")
+	q.dar_pokerus(0)
+	check(q.pokerus == 0 and not q.pokerus_curado(), "cepa 0: sin Pokérus")
 
 	var llamadas: Array = []
 	var opciones := {"con_fundidos": false,
@@ -107,6 +118,34 @@ func _ready() -> void:
 	arte_info.mostrar(p)
 	check(info.get_node("%TeraTipo").tipo == "grass" and info.get_node("%Dinamax").valor == "5 / 10" and info.get_node("%BarraDinamax").llenos == 5 and info.get_node("%Gigamax").valor == "No", "teratipo, nivel Dinamax y factor Gigamax")
 	check(info.get_node("%Cabecera")._variocolor.visible, "variocolor: la estrella roja de B2W2 en la cabecera")
+	# El estado y el Pokérus en la cabecera, como en B2W2 (p_sta_sub.c).
+	var cab: SummaryHeader = info.get_node("%Cabecera")
+	check(cab.estado_mostrado == "" and not cab._estado.visible and not cab._pokerus_curado.visible, "sin estado ni Pokérus: sin iconos")
+	var bien := true
+	for st in ["par", "slp", "psn", "tox", "brn", "frz"]:
+		p.status = st
+		info.mostrar(p)
+		bien = bien and cab.estado_mostrado == st and cab._estado.visible and cab._estado.texture != null and cab._estado.texture.resource_path.ends_with("estados/%s.png" % st)
+	check(bien, "el icono de cada problema de estado (paralizado, dormido, envenenado, gravemente envenenado, quemado, congelado)")
+	check(cab._estado.position.x > cab._nivel.position.x + 20 and cab._estado.position.x + cab._estado.size.x < cab.size.x - cab.ancho_numero, "el icono de estado tras el nivel, dentro de la barra")
+	p.status = ""
+	p.hp = 0
+	info.mostrar(p)
+	check(cab.estado_mostrado == "fnt" and cab._estado.texture.resource_path.ends_with("estados/fnt.png"), "debilitado (sin PS): su icono")
+	p.hp = p.max_hp()
+	p.dar_pokerus(3)
+	info.mostrar(p)
+	check(cab.estado_mostrado == "pkrs" and cab._estado.texture.resource_path.ends_with("pokerus.png") and not cab._pokerus_curado.visible, "con Pokérus y sin estado: «PKRS»")
+	p.status = "par"
+	info.mostrar(p)
+	check(cab.estado_mostrado == "par", "con estado y Pokérus: el estado (como B2W2)")
+	p.status = ""
+	p.dar_pokerus(3, 0)
+	info.mostrar(p)
+	check(cab.estado_mostrado == "" and not cab._estado.visible and cab._pokerus_curado.visible and cab._pokerus_curado.position.x > cab._variocolor.position.x, "Pokérus ya pasado: la carita, tras la estrella")
+	p.dar_pokerus(0)
+	info.mostrar(p)
+	check(not cab._pokerus_curado.visible and not cab._estado.visible, "sin Pokérus otra vez: sin iconos")
 	check(info.get_node("%Marcas").marcas == 0b000101 and info.get_node("%Marcas").escala == 1.0, "las marcas del Pokémon, pequeñas como en B2W2")
 	await _tap("nova_right")
 	check(ficha.pagina == 0, "izquierda / derecha no cambian de página (solo L / R)")

@@ -43,6 +43,10 @@ const NATURES := ["Hardy", "Lonely", "Brave", "Adamant", "Naughty", "Bold", "Doc
 @export var hp: int = -1
 ## Problema de estado de Showdown: "", "brn", "par", "slp", "frz", "psn", "tox".
 @export var status: String = ""
+## Pokérus como lo guarda B2W2 (PKM_PARAM_POKERUS, src/system/pokerus.c): un byte con la cepa en el
+## nibble alto y los días que le quedan en el bajo. 0 = nunca lo ha tenido; cepa con días = lo tiene;
+## cepa sin días = ya lo pasó (la carita de la ficha). Ver `dar_pokerus`, `pokerus_activo`, `pokerus_curado`.
+@export_range(0, 255) var pokerus: int = 0
 @export var happiness: int = 70
 ## Tipo Teracristal (Gen 9; "" = el primer tipo de la especie, como en Showdown).
 @export var tera_type: String = ""
@@ -255,6 +259,52 @@ func heal_full() -> void:
 	reset_pp()
 
 
+## La cepa del Pokérus (1-15; 0 = nunca lo ha tenido).
+func pokerus_cepa() -> int:
+	return (pokerus >> 4) & 0xf
+
+
+## Los días que le quedan de Pokérus (0 = no lo tiene ahora).
+func pokerus_dias() -> int:
+	return pokerus & 0xf
+
+
+## Si tiene el Pokérus ahora (doesPokerusHaveDuration: quedan días). La ficha enseña «PKRS».
+func pokerus_activo() -> bool:
+	return pokerus & 0xf != 0
+
+
+## Si ya pasó el Pokérus (doesPokeHavePokerus: cepa sin días). La ficha enseña la carita.
+func pokerus_curado() -> bool:
+	return pokerus & 0xf == 0 and pokerus & 0xf0 != 0
+
+
+## Le da el Pokérus de la cepa `cepa` (1-15) con `dias` días (0-15). Con `dias` < 0, los de B2W2
+## (pokerusHandler: la cepa módulo 4, más 1). Con `dias` = 0 queda como ya pasado (si la cepa es
+## 0 queda la 1, como pokerusDecay). Cepa 0 lo quita del todo.
+func dar_pokerus(cepa: int, dias := -1) -> void:
+	cepa = clampi(cepa, 0, 15)
+	if cepa == 0:
+		pokerus = 0
+		return
+	if dias < 0:
+		dias = (cepa & 3) + 1
+	pokerus = (cepa << 4) | clampi(dias, 0, 15)
+
+
+## Pasan `dias` días (pokerusDecay de B2W2): si le quedan menos o pasan más de 4, se le acaba (se queda
+## la cepa: curado); si no, se le restan.
+func pokerus_pasar_dias(dias: int) -> void:
+	if pokerus & 0xf == 0:
+		return
+	if pokerus & 0xf < dias or dias > 4:
+		pokerus &= 0xf0
+	else:
+		pokerus -= dias
+	if pokerus == 0:
+		pokerus = 0x10
+
+
 func ev_total() -> int:
 	var t := 0
 	for s in STATS:
@@ -364,7 +414,7 @@ func to_dict() -> Dictionary:
 	return {"species": species, "nickname": nickname, "level": level, "experience": experience, "gender": gender,
 		"shiny": shiny, "nature": nature, "ability": ability, "ability_slot": ability_slot,
 		"item": String(item), "moves": Array(moves), "move_pp": Array(move_pp), "pp_ups": Array(pp_ups),
-		"ivs": ivs, "evs": evs, "hp": hp, "status": status, "happiness": happiness,
+		"ivs": ivs, "evs": evs, "hp": hp, "status": status, "pokerus": pokerus, "happiness": happiness,
 		"tera_type": tera_type, "gigantamax": gigantamax, "poke_ball": String(poke_ball),
 		"ot_name": ot_name, "ot_id": ot_id, "ot_gender": ot_gender, "language": language,
 		"met_location": met_location, "met_level": met_level, "met_date": met_date,
@@ -382,7 +432,7 @@ static func from_dict(d: Dictionary) -> PartyPokemon:
 			"moves": p.moves = PackedStringArray(d[k])
 			"move_pp": p.move_pp = PackedInt32Array(d[k])
 			"pp_ups": p.pp_ups = PackedInt32Array(d[k])
-			"level", "experience", "hp", "happiness", "ot_id", "met_level", "personality", "markings", "dynamax_level": p.set(k, int(d[k]))
+			"level", "experience", "hp", "happiness", "ot_id", "met_level", "personality", "markings", "dynamax_level", "pokerus": p.set(k, int(d[k]))
 			"ribbons": p.ribbons = PackedInt32Array(d[k])
 			_: p.set(k, d[k])
 	return p

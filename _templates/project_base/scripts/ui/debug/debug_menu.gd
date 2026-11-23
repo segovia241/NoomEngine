@@ -296,6 +296,33 @@ func _build_pokemon_tab() -> Control:
 			p.status = ["", "psn", "par", "brn", "slp"][randi() % 5]
 		_refresh_party()
 		_say("Equipo dañado (para probar las medicinas)."))
+	# Pokérus del Pokémon elegido, como lo guarda B2W2 (PartyPokemon.pokerus: cepa y días).
+	var prow := HBoxContainer.new()
+	prow.name = "Pokerus"
+	right.add_child(prow)
+	var pkl := Label.new()
+	pkl.text = "Pokérus: cepa"
+	prow.add_child(pkl)
+	_pkrs_cepa = SpinBox.new()
+	_pkrs_cepa.name = "Cepa"
+	_pkrs_cepa.min_value = 0
+	_pkrs_cepa.max_value = 15
+	_pkrs_cepa.value = 1
+	_pkrs_cepa.tooltip_text = "Cepa 1-15 (0 = quitarlo)"
+	prow.add_child(_pkrs_cepa)
+	var pdl := Label.new()
+	pdl.text = "días"
+	prow.add_child(pdl)
+	_pkrs_dias = SpinBox.new()
+	_pkrs_dias.name = "Dias"
+	_pkrs_dias.min_value = 0
+	_pkrs_dias.max_value = 15
+	_pkrs_dias.value = 2
+	_pkrs_dias.tooltip_text = "Días que le quedan (0 = ya lo pasó: la carita)"
+	prow.add_child(_pkrs_dias)
+	# Los días de B2W2 para esa cepa (pokerusHandler: cepa módulo 4, más 1).
+	_pkrs_cepa.value_changed.connect(func(v: float) -> void: _pkrs_dias.value = (int(v) & 3) + 1 if v > 0 else 0)
+	_button(prow, "Dar Pokérus", _dar_pokerus)
 	# Evoluciones del Pokémon elegido (EvolutionTree): forzar una con la escena de evolución.
 	_evo_pick = OptionButton.new()
 	_evo_pick.fit_to_longest_item = false
@@ -317,6 +344,29 @@ func _build_pokemon_tab() -> Control:
 
 var _evo_pick: OptionButton
 var _evo_options: Array = []
+var _pkrs_cepa: SpinBox
+var _pkrs_dias: SpinBox
+
+
+## Da el Pokérus (cepa y días de los SpinBox) al Pokémon elegido en la lista del equipo; cepa 0 lo quita.
+func _dar_pokerus() -> void:
+	var sel := _party_list.get_selected_items()
+	if sel.is_empty():
+		_say("Elige un Pokémon del equipo.")
+		return
+	var p := data.party[sel[0]]
+	if p.is_egg():
+		_say("Un Huevo no puede tener Pokérus.")
+		return
+	p.dar_pokerus(int(_pkrs_cepa.value), int(_pkrs_dias.value))
+	_refresh_party()
+	_party_list.select(sel[0])
+	if p.pokerus == 0:
+		_say("%s ya no tiene Pokérus." % p.display_name())
+	elif p.pokerus_activo():
+		_say("%s tiene Pokérus (cepa %d, %d días)." % [p.display_name(), p.pokerus_cepa(), p.pokerus_dias()])
+	else:
+		_say("%s ya pasó el Pokérus (cepa %d)." % [p.display_name(), p.pokerus_cepa()])
 
 
 func _fill_evolutions() -> void:
@@ -386,8 +436,13 @@ func _refresh_party() -> void:
 	_party_list.clear()
 	for p in data.party:
 		var held := GameItem.get_item(p.item)
-		_party_list.add_item("%s Nv.%d  PS %d/%d %s %s" % [p.display_name(), p.level, p.hp, p.max_hp(),
-			p.status.to_upper(), ("◆ " + held.name) if held else ""])
+		var pkrs := ""
+		if p.pokerus_activo():
+			pkrs = "PKRS %d/%d " % [p.pokerus_cepa(), p.pokerus_dias()]
+		elif p.pokerus_curado():
+			pkrs = "PKRS ya pasado "
+		_party_list.add_item("%s Nv.%d  PS %d/%d %s %s%s" % [p.display_name(), p.level, p.hp, p.max_hp(),
+			p.status.to_upper(), pkrs, ("◆ " + held.name) if held else ""])
 
 
 # --- Combate de prueba ---------------------------------------------------------

@@ -119,7 +119,8 @@ Hiperpoción 120 y objetos X +2. Se cambian en el `.tres` de cada objeto.
 - **Objetos:** buscar por nombre o id y filtrar por bolsillo; añadir N, añadir 99 de cada uno de
   la lista o vaciar la mochila.
 - **Pokémon:** buscar una especie y añadirla al equipo con el nivel elegido; quitar, curar el
-  equipo o dañarlo (para probar las medicinas).
+  equipo o dañarlo (para probar las medicinas); dar Pokérus al elegido (cepa y días, como B2W2; ver
+  `docs/FICHA_POKEMON.md`).
 - **Partida:** dinero, guardar, cargar o empezar una partida nueva.
 
 ## Combates con el equipo del jugador

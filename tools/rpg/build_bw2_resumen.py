@@ -18,8 +18,12 @@ de las aplicaciones (src/system/app_menu_common.c; res/graphics/app_menu_common)
                             139/142), por el id de Nova (pokeball, greatball...)
   marcas/<marca>_<on|off>.png  las seis marcas (144.png, 149.ncer, 152.nanr, 143.pal)
   variocolor.png            la estrella roja de los variocolor (la secuencia 12 de las marcas)
-  estados/<estado>.png      problemas de estado (012.png, 015.ncer, 018.nanr, 011.pal)
-  pokerus.png               el icono del Pokérus (154.png, 159.ncer, 162.nanr, 153.pal)
+  pokerus_curado.png        la carita del Pokérus ya pasado (la secuencia 13 de las marcas;
+                            PSTA_SUB_ICON_POKERUS de p_sta_sub.c, al lado de la estrella)
+  estados/<estado>.png      problemas de estado (012.png, 015.ncer, 018.nanr, 011.pal; la secuencia
+                            de cada uno es APP_STATUS_ICON_*, app_menu_common.h)
+  pokerus.png               la etiqueta «PKRS» del Pokérus activo (154.png, 159.ncer, 162.nanr,
+                            153.pal; el pokerusIcon de p_sta_sub.c)
   cintas/<n>.png            los iconos de las cintas (p_status 018-063 con 008.pal y la paleta de cada
                             cinta, ribbon.c), con `cintas.json` (nombre e icono de cada una)
 
@@ -112,6 +116,9 @@ def marcas():
     # La estrella roja del variocolor (la secuencia 12, tras las seis marcas): así marca B2W2 a los
     # Pokémon variocolor en la ficha.
     guardar("variocolor.png", celda_sec(COMUN / "149.ncer", COMUN / "152.nanr", COMUN / "144.png", pal, 12, unidad=1))
+    # La carita del Pokérus que ya pasó (la secuencia 13: sIconSequences[PSTA_SUB_ICON_POKERUS] de p_sta_sub.c,
+    # visible si doesPokeHavePokerus: cepa sin días).
+    guardar("pokerus_curado.png", celda_sec(COMUN / "149.ncer", COMUN / "152.nanr", COMUN / "144.png", pal, 13, unidad=1))
     print(f"  marcas: {n} secuencias")
 
 
