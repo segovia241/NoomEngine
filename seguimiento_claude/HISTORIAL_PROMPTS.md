@@ -874,3 +874,7 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 ## 203 · 2026-11-23 02:33 · resuelto
 
 > después de eso, en una nueva rama git harmeos lo siguiente, paso 1 traerte los sprites animados de mega charizard x y mega lucario, lo encuentras aqui PokemonGodotPersonal-main, y tras eso, vamos a cambiar la transición de la mega evolución, paso 1 oscurecer todo como se ve en la imagen y luego aplicar particulas hasta envolver completamente el sprite y luego cambiar su sprite por el mega evolucionado [imagen: Gardevoir megaevolucionando con el fondo oscurecido, la Piedra Activadora brillando y estelas de colores alrededor]
+
+## 204 · 2026-11-23 02:59 · resuelto
+
+> vamos a modificar un poco la mega, actualmente las particulas y el efecto están apareciendo por detrás del sprite piso que se le colocó al escenario, lo siguiente amodificar es que el circulo blanco que debe envolver el sprite está por detras del sprite, deberia estar por delante cubriendolo [imágenes: Gardevoir con estelas de colores y el símbolo Mega, luego teñido con contorno de luz, luego blanco del todo y brillando], debemos exagerar más con las particulas y animacion

@@ -79,6 +79,10 @@ func _mega(species: String, item: StringName, moves: Array, sprite_id: String) -
 	var label: Label = battle.get_node("%MessageLabel")
 	var seen_fx := false
 	var particles := false
+	var layers_ok := true
+	var layers_seen := false
+	var orb_front := false
+	var symbol_seen := false
 	var dim_at_msg := -1.0
 	var foe_mod_at_msg := Color.WHITE
 	var white_before_swap := 0.0
@@ -99,9 +103,21 @@ func _mega(species: String, item: StringName, moves: Array, sprite_id: String) -
 				fx = c
 		if fx != null:
 			seen_fx = true
-			for c in fx.get_children():
-				if c is CPUParticles2D and c.emitting:
+			for c in fx.find_children("*", "CPUParticles2D", true, false):
+				if c.emitting:
 					particles = true
+			var front: Node = fx.get_node_or_null("Delante")
+			var back: Node = fx.get_node_or_null("Detras")
+			var bz: int = battle.view.get_battler(0).z_index if battle.view.get_battler(0) != null else 20
+			if front != null and back != null:
+				layers_ok = layers_ok and front.z_index > bz and back.z_index < bz and back.z_index > 3 and not front.z_as_relative
+				layers_seen = true
+			var orb_nodes: Array = front.get_children().filter(func(n): return n is Sprite2D and n.name != "Contorno" and n.name != "Simbolo" and n.scale.x > 0.0) if front != null else []
+			if not orb_nodes.is_empty():
+				orb_front = true
+			var sym: Node = front.get_node_or_null("Simbolo") if front != null else null
+			if sym != null and sym.visible and sym.modulate.a > 0.5:
+				symbol_seen = true
 		if txt.contains("reacciona a la Megapiedra") and fx != null:
 			dim_at_msg = maxf(dim_at_msg, battle.view.stage_fade().a)
 			var foe: Node2D = battle.view.get_battler(1)
@@ -130,6 +146,9 @@ func _mega(species: String, item: StringName, moves: Array, sprite_id: String) -
 	check(dim_at_msg > 0.6, "%s: oscurecido mientras sale «reacciona a la Megapiedra» (%.2f)" % [species, dim_at_msg])
 	check(foe_mod_at_msg.r < 0.6 and foe_mod_at_msg.b < 0.7, "%s: el rival también se oscurece (%s)" % [species, foe_mod_at_msg])
 	check(particles, "%s: partículas alrededor" % species)
+	check(layers_seen and layers_ok, "%s: capa de delante por encima del Pokémon y la de detrás entre él y su base" % species)
+	check(orb_front, "%s: la esfera de luz va en la capa de delante" % species)
+	check(symbol_seen, "%s: símbolo Mega" % species)
 	check(white_before_swap > 0.95, "%s: envuelto del todo (blanco %.2f) antes de cambiar" % [species, white_before_swap])
 	check(white_after_swap > 0.95, "%s: la forma mega aparece bajo la luz (blanco %.2f)" % [species, white_after_swap])
 	var i_react := msgs.find(msgs.filter(func(m): return m.contains("reacciona")).front() if msgs.any(func(m): return m.contains("reacciona")) else "?")

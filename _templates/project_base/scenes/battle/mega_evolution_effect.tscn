@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/battle/mega_evolution_effect.gd" id="1_script"]
 [ext_resource type="AudioStream" path="res://audio/sfx/anim/PRSFX- Mega Evolution1.wav" id="2_charge"]
 [ext_resource type="AudioStream" path="res://audio/sfx/anim/PRSFX- Mega Evolution2.wav" id="3_burst"]
+[ext_resource type="Texture2D" path="res://graphics/ui/battle/icon_mega.png" id="4_symbol"]
 
 [sub_resource type="Gradient" id="Colores"]
 offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75, 1)
@@ -10,6 +11,7 @@ colors = PackedColorArray(0.35, 1, 0.95, 1, 0.3, 0.55, 1, 1, 0.75, 0.35, 1, 1, 1
 
 [node name="MegaEvolutionEffect" type="Node2D"]
 script = ExtResource("1_script")
+symbol_texture = ExtResource("4_symbol")
 colors = SubResource("Colores")
 sound_charge = ExtResource("2_charge")
 sound_burst = ExtResource("3_burst")

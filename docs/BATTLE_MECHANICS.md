@@ -85,14 +85,19 @@ encadenando con sus mensajes:
 
 1. **Oscurecer** (`darken`): el fondo y las bases se funden hacia `dim_color` (`dim_amount`) y los
    demás Pokémon pasan a `others_modulate`; el que megaevoluciona y los cuadros de PS no cambian.
-   Mientras, «¡X reacciona a la Megapiedra!».
-2. **Envolver y cambiar** (`transform`): partículas de colores (`colors`, arcoíris) salen de un anillo
-   y giran cayendo hacia el Pokémon, unas estelas elípticas lo rodean y se cierran, el sprite se vuelve
-   blanco y una esfera de luz crece hasta cubrirlo (`charge_time`, `orb_cover`). Envuelto del todo, se
-   cambia el sprite por la forma mega (el `detailschange` de Showdown), estalla la luz (`burst_*`) y la
+   Aparece el símbolo Mega (`symbol_texture`) con su anillo arcoíris y rayos. Mientras, «¡X reacciona a
+   la Megapiedra!».
+2. **Envolver y cambiar** (`transform`): estelas elípticas orbitan al Pokémon (la mitad de atrás por
+   detrás de él), cometas cruzan la pantalla curvándose hacia él, suben haces de luz desde el suelo y
+   giran partículas en estela y destellos en estrella. El Pokémon se tiñe de lila con un contorno de luz
+   (`tint_color`, `outline_*`), se vuelve blanco y una esfera de luz **por delante** crece hasta taparlo
+   (`orb_cover`). Tapado del todo, cambia a la forma mega (el `detailschange` de Showdown): fogonazo
+   blanco, onda expansiva y estallido de destellos (`burst_*`, `flash_time`, `shockwave_time`), y la
    nueva forma pierde el blanco (`reveal_time`). Sonidos: `PRSFX- Mega Evolution1/2.wav`.
 3. **Volver** (`restore`): tras «¡X ha megaevolucionado!» vuelve la luz y el efecto se borra.
 
+**Capas:** el efecto va en `BattleStageView.world` en dos capas con `z_index` absoluto: `Detras`, justo
+por debajo del Pokémon y por encima de las bases (z 3), y `Delante` (`front_z`, 61), por encima de todo.
 Todo se ajusta en el inspector de la escena del efecto. Sin animaciones de combate (Opciones), la forma
 cambia sin transición. Prueba: `tests/test_megaevolucion.tscn`.
 
