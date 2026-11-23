@@ -317,6 +317,14 @@ func probar_aqui(ventana_aparte := false) -> Error:
 	return PlayTool.probar_mapa_3d(self, doc.ruta_escena_res(), c, RpgConst.DIR_SOUTH, ventana_aparte)
 
 
+## Enciende o apaga la capa «Colisiones» (con su casilla de la barra).
+func ver_colisiones(si: bool) -> void:
+	if check_colisiones.button_pressed != si:
+		check_colisiones.button_pressed = si
+	else:
+		vista.ver_colisiones(si)
+
+
 func avisar(texto: String, es_error: bool = false) -> void:
 	if estado == null:
 		return

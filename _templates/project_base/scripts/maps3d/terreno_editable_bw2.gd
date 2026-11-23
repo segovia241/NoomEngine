@@ -17,6 +17,11 @@ extends Node3D
 ##            3 sur +z, 4 oeste -x), bit 11 escalera (la rampa con escalones);
 ##   tipo     tipo de casilla de B2W2: clase en los 16 bits bajos y flags en los altos (colisión 0x1,
 ##            agua 0x2, encuentro 0x4; include/field/field_map.h).
+## Además, sin tapar el suelo de los trozos:
+##   colisiones  3 enteros por casilla (x, z, valor): 1 la casilla bloquea, 0 se puede pisar aunque el
+##               tipo de B2W2 diga que bloquea (Mapa3DBW2.bloquea lo mira antes que el tipo);
+##   recortes    2 enteros por casilla (x, z): se quita de las mallas de los trozos lo que sobresale del
+##               suelo en ella (árboles y adornos horneados; RecorteTrozosBW2).
 ## El editor de Nova tiene una copia de este cálculo (main/Tool/editor_mapas/tres_d/nucleo/
 ## capa_terreno_3d.gd); si cambia uno, cambia el otro (tests/test_terreno_editable_3d.gd los compara).
 
@@ -58,11 +63,18 @@ const TAMANO_DEFECTO := Vector2(16, 16)
 
 ## Las casillas de la capa (ver arriba).
 @export var casillas := PackedInt32Array()
+## Colisión forzada por casilla (x, z, 1 bloquea / 0 libre), sin tocar el suelo.
+@export var colisiones := PackedInt32Array()
+## Casillas donde se quita lo que sobresale del suelo de los trozos (x, z).
+@export var recortes := PackedInt32Array()
 ## Juego de texturas del área (la carpeta de graphics/bw2_campo/mapas/texturas/<juego>).
 @export_dir var texturas := "res://graphics/bw2_campo/mapas/texturas/aspertia_city"
 
 ## Vector2i -> [altura, forma, tipo].
 var _celdas: Dictionary = {}
+## Vector2i -> 0 / 1 (colisiones) y Vector2i -> true (recortes).
+var _colisiones: Dictionary = {}
+var _recortes: Dictionary = {}
 ## Altura del terreno de B2W2 bajo un punto (null fuera de los trozos); la pone el mapa.
 var altura_base: Callable
 var malla: MeshInstance3D
@@ -75,6 +87,50 @@ func _ready() -> void:
 ## Lee `casillas`.
 func leer() -> void:
 	_celdas = celdas_de(casillas)
+	_colisiones = colisiones_de(colisiones)
+	_recortes = recortes_de(recortes)
+
+
+static func colisiones_de(datos: PackedInt32Array) -> Dictionary:
+	var out := {}
+	for i in range(0, datos.size() - 2, 3):
+		out[Vector2i(datos[i], datos[i + 1])] = 1 if datos[i + 2] != 0 else 0
+	return out
+
+
+static func recortes_de(datos: PackedInt32Array) -> Dictionary:
+	var out := {}
+	for i in range(0, datos.size() - 1, 2):
+		out[Vector2i(datos[i], datos[i + 1])] = true
+	return out
+
+
+## Colisión forzada de la casilla: 1 bloquea, 0 libre, -1 la del terreno.
+func colision_en(c: Vector2i) -> int:
+	return int(_colisiones.get(c, -1))
+
+
+func recortadas() -> Dictionary:
+	return _recortes
+
+
+## Quita de las mallas de los trozos (bajo `trozos`, hijos de `raiz`) lo que sobresale del suelo en las
+## casillas recortadas (lo llama Mapa3DBW2 al cargar, antes de poner los materiales de la DS).
+func recortar_trozos(raiz: Node3D, trozos: Node, base: Callable) -> void:
+	if _recortes.is_empty() and not recortes.is_empty():
+		leer()
+	if _recortes.is_empty() or trozos == null:
+		return
+	for mi: MeshInstance3D in trozos.find_children("*", "MeshInstance3D", true, false):
+		var xf := Transform3D.IDENTITY
+		var n: Node = mi
+		while n != null and n != raiz:
+			if n is Node3D:
+				xf = (n as Node3D).transform * xf
+			n = n.get_parent()
+		var nueva := RecorteTrozosBW2.recortar(mi.mesh, xf, _recortes, base)
+		if nueva != null:
+			mi.mesh = nueva
 
 
 static func celdas_de(datos: PackedInt32Array) -> Dictionary:
@@ -95,7 +151,7 @@ func celdas() -> Dictionary:
 ## Genera la malla (la llama Mapa3DBW2 al cargar, con la altura de sus trozos).
 func construir(base: Callable = Callable()) -> void:
 	altura_base = base
-	if _celdas.is_empty() and not casillas.is_empty():
+	if _celdas.is_empty() and not (casillas.is_empty() and colisiones.is_empty() and recortes.is_empty()):
 		leer()
 	if malla != null:
 		malla.free()

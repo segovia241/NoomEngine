@@ -17,6 +17,9 @@ var planos: Array = []
 var trozos: Dictionary = {}
 ## Capa de terreno editable (siempre hay una, puede estar vacía).
 var capa: CapaTerreno3D = CapaTerreno3D.new()
+## Casillas que pisan los props con `tipo_casilla_modelos` (la hierba alta): Vector2i -> tipo
+## (como Mapa3DBW2.tipos_de_props; lo pone Mapa3DDoc).
+var tipos_de_props: Dictionary = {}
 
 
 static func desde(info: Dictionary) -> Terreno3D:
@@ -46,9 +49,15 @@ func poner_capa(c: CapaTerreno3D) -> void:
 ## trozos; vacío fuera de los dos.
 func terreno_en(pos: Vector3) -> Dictionary:
 	var t := capa.terreno_en(pos)
-	if not t.is_empty():
-		return t
-	return terreno_base_en(pos)
+	if t.is_empty():
+		t = terreno_base_en(pos)
+	# Los props que ponen su tipo de casilla, donde el suelo no bloquea (como el juego).
+	if not t.is_empty() and not tipos_de_props.is_empty():
+		var c := casilla_de(pos)
+		if tipos_de_props.has(c) and ((int(t["tipo"]) >> 16) & FLAG_COLISION) == 0:
+			t = t.duplicate()
+			t["tipo"] = tipos_de_props[c]
+	return t
 
 
 func _altura_base(pos: Vector3) -> Variant:
@@ -100,10 +109,22 @@ func puede_pasar(desde: Vector2i, hacia: Vector2i) -> bool:
 	return capa.permite_paso(desde, hacia) and not bloquea(hacia)
 
 
+## ¿Bloquea la casilla según los trozos y la capa, sin la colisión pintada?
+func bloquea_sin_forzar(c: Vector2i) -> bool:
+	var t := terreno_en(centro_casilla(c))
+	if t.is_empty():
+		return true
+	var tipo := int(t["tipo"])
+	return tipo == SIN_TIPO or (tipo & 0xffff) == CLASE_NINGUNA or ((tipo >> 16) & FLAG_COLISION) != 0
+
+
 func bloquea(c: Vector2i) -> bool:
 	var t := terreno_en(centro_casilla(c))
 	if t.is_empty():
 		return true
+	# Colisión pintada (como Mapa3DBW2.bloquea con TerrenoEditableBW2.colision_en).
+	if capa.colisiones.has(c):
+		return int(capa.colisiones[c]) == 1
 	var tipo := int(t["tipo"])
 	return tipo == SIN_TIPO or (tipo & 0xffff) == CLASE_NINGUNA or ((tipo >> 16) & FLAG_COLISION) != 0
 

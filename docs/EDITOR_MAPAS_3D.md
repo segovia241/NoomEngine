@@ -23,6 +23,8 @@ guardar. Quitar la casilla vuelve al editor 2D.
 | Deshacer / rehacer | Ctrl+Z · Ctrl+Y o Ctrl+Mayús+Z (todo se puede deshacer) |
 | Ver colisiones | Casilla **Colisiones**: en rojo las casillas que bloquean y los bordes de la capa de terreno que no se cruzan andando |
 | Montañas, desniveles, suelo | La fila **Terreno** (ver abajo) |
+| Poner o quitar colisiones | **Bloquear** / **Liberar** en la fila Terreno (detrás de «Colisión:»): sin tocar el suelo |
+| Borrar árboles y adornos que vienen en el mapa de B2W2 | **Recortar** (con «y su colisión» deja pisar donde estaban); **Restaurar** lo devuelve |
 | Guardar | Ctrl+S (**Guardar*** si hay cambios) |
 | Probar | **Probar aquí** (Ctrl+F5): guarda y lo juega en la pestaña Jugar desde la casilla del cursor; Mayús+Ctrl+F5 en ventana aparte |
 
@@ -130,6 +132,23 @@ Se pinta como los tiles del 2D, con la segunda fila de la barra:
 - Bajar por debajo del suelo de un trozo no se ve (la malla del trozo queda encima): para un estanque
   o un foso, primero se sube alrededor (o se hace en una zona nueva).
 
+### Colisiones y lo que viene dentro de los trozos
+En B2W2 los árboles, setos, flores y muchos adornos no son props: van horneados en el modelo de cada
+trozo, y su colisión está en el tipo de casilla. Para cambiarlos sin tapar el suelo, la fila Terreno
+tiene, detrás de **Colisión:**:
+
+| Pincel | Qué hace |
+|---|---|
+| **Bloquear** | La casilla no se puede pisar (el suelo sigue igual) |
+| **Liberar** | La casilla se puede pisar aunque su tipo de B2W2 bloquee |
+| **Recortar** | Quita de la malla de los trozos lo que **sobresale del suelo** en la casilla (el árbol, el seto); con **y su colisión** (por defecto) también la libera si bloqueaba |
+| **Restaurar** | Quita Bloquear, Liberar y Recortar de las casillas: vuelve lo de B2W2 |
+
+Al elegir uno se encienden las **Colisiones**. Recortar corta los triángulos por la rejilla de casillas
+(interpolando UV y color, así que lo que queda se ve igual) y quita los trozos cuyo centro está más de 1
+unidad por encima del suelo del trozo: el suelo se queda. Es el mismo código en el editor
+(`nucleo/recorte_trozos_3d.gd`) y en el juego (`scripts/maps3d/recorte_trozos_bw2.gd`, copia exacta).
+
 ### Formato en la escena
 Un nodo `TerrenoEditable` (Node3D) hijo de la raíz de `scenes/maps3d/<zona>.tscn`, con el script de
 la plantilla `res://scripts/maps3d/terreno_editable_bw2.gd` (`TerrenoEditableBW2`):
@@ -149,6 +168,10 @@ texturas = "res://graphics/bw2_campo/maps/textures/aspertia_city"
 | `altura` | Altura de la tapa en unidades de la DS (múltiplo de 8; una casilla mide 16) |
 | `forma` | bits 0-7 material (`TerrenoEditableBW2.MATERIALES`), bits 8-10 rampa hacia (0 ninguna, 1 norte −z, 2 este +x, 3 sur +z, 4 oeste −x), bit 11 escalera |
 | `tipo` | Tipo de casilla de B2W2 (32 bits con signo): clase en los 16 bits bajos y flags en los altos (colisión 0x1, agua 0x2, encuentro 0x4; `include/field/field_map.h`) |
+
+Y, solo si hay: `colisiones = PackedInt32Array(x, z, valor, …)` (1 bloquea, 0 libre; `Mapa3DBW2.bloquea`
+lo mira antes que el tipo) y `recortes = PackedInt32Array(x, z, …)` (casillas recortadas; `Mapa3DBW2` las
+quita de las mallas de los trozos al cargar, antes de poner los materiales de la DS).
 
 Los tipos de los materiales son los de Ciudad Hiún: suelo `0x800000`, hierba alta `0x240004`
 (`TILE_CLASS_GRASS` + encuentro), arena `0x80000b`, agua `0x56003d` (`TILE_CLASS_WATER_3D` + agua y
@@ -196,8 +219,7 @@ deshacer de un trazo byte a byte, guardar, y en un proyecto nuevo que el juego d
 
 ## Lo que falta (siguientes pasos)
 - **Terreno**: transiciones entre materiales (bordes de camino, orilla del agua `shore01`), saltos de
-  salientes (`TILE_CLASS_LEDGE_*`), pintar solo la colisión de una casilla de un trozo sin taparla, y
-  verla en el editor de Godot (el script de la capa no es `@tool`).
+  salientes (`TILE_CLASS_LEDGE_*`) y verla en el editor de Godot (el script de la capa no es `@tool`).
 - **Eventos** sobre el mapa 3D: NPC, warps, carteles y disparadores, como en la pestaña Eventos 2D.
 - **Miniaturas** de los modelos en la paleta.
 - Más modelos de Naturaleza (setos, vallas, árboles de otras zonas con su juego de texturas).

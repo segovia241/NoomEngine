@@ -9,7 +9,7 @@ extends HBoxContainer
 ## la vista previa del pincel y, con «Colisiones», los bordes que no se pueden cruzar (desniveles).
 ## docs/EDITOR_MAPAS_3D.md, «Terreno».
 
-enum Pincel { SUBIR, BAJAR, APLANAR, PINTAR, RAMPA, ESCALERA, QUITAR }
+enum Pincel { SUBIR, BAJAR, APLANAR, PINTAR, RAMPA, ESCALERA, QUITAR, BLOQUEAR, LIBERAR, RECORTAR, RESTAURAR }
 
 const BOTONES := [
 	[Pincel.SUBIR, "Subir", "Levantar las casillas del pincel (un paso de altura por trazo)"],
@@ -20,6 +20,18 @@ const BOTONES := [
 	[Pincel.ESCALERA, "Escalera", "Escalera hacia la casilla vecina más alta de la capa"],
 	[Pincel.QUITAR, "Quitar", "Quitar casillas de la capa (vuelve el suelo de B2W2)"],
 ]
+## Segunda tanda (detrás de «Colisión:»): colisiones y lo horneado en los trozos de B2W2.
+const BOTONES_COLISION := [
+	[Pincel.BLOQUEAR, "Bloquear", "Las casillas no se pueden pisar (sin cambiar el suelo)"],
+	[Pincel.LIBERAR, "Liberar", "Las casillas se pueden pisar aunque el suelo de B2W2 las bloquee"],
+	[Pincel.RECORTAR, "Recortar", "Quitar lo que viene dentro del mapa de B2W2 y sobresale del suelo (árboles, setos, farolas…); con «y su colisión», también deja pisar"],
+	[Pincel.RESTAURAR, "Restaurar", "Deshace Bloquear, Liberar y Recortar en las casillas: vuelve lo de B2W2"],
+]
+const NOMBRES := {
+	Pincel.SUBIR: "Subir", Pincel.BAJAR: "Bajar", Pincel.APLANAR: "Aplanar", Pincel.PINTAR: "Pintar",
+	Pincel.RAMPA: "Rampa", Pincel.ESCALERA: "Escalera", Pincel.QUITAR: "Quitar", Pincel.BLOQUEAR: "Bloquear",
+	Pincel.LIBERAR: "Liberar", Pincel.RECORTAR: "Recortar", Pincel.RESTAURAR: "Restaurar",
+}
 const TAMANOS := [1, 3, 5]
 const PASOS := [16, 8]
 
@@ -32,6 +44,9 @@ var botones: Dictionary = {}   # {Pincel: Button}
 var lista_material: OptionButton
 var lista_tamano: OptionButton
 var lista_paso: OptionButton
+## Recortar también libera la colisión de las casillas que bloqueaban (el árbol quitado ya no estorba).
+var recortar_colision := true
+var casilla_colision: CheckBox
 
 var _malla: MeshInstance3D
 var _vista_pincel: MeshInstance3D
@@ -49,7 +64,13 @@ func conectar(e: EditorMapas3D) -> void:
 	var etiqueta := Label.new()
 	etiqueta.text = "Terreno:"
 	add_child(etiqueta)
-	for d in BOTONES:
+	for d in BOTONES + [null] + BOTONES_COLISION:
+		if d == null:
+			add_child(VSeparator.new())
+			var et := Label.new()
+			et.text = "Colisión:"
+			add_child(et)
+			continue
 		var b := Button.new()
 		b.text = d[1]
 		b.tooltip_text = d[2]
@@ -84,6 +105,13 @@ func conectar(e: EditorMapas3D) -> void:
 	lista_paso.focus_mode = Control.FOCUS_NONE
 	lista_paso.item_selected.connect(func(i: int) -> void: paso = PASOS[i])
 	add_child(lista_paso)
+	casilla_colision = CheckBox.new()
+	casilla_colision.text = "y su colisión"
+	casilla_colision.tooltip_text = "Recortar también deja pisar las casillas que bloqueaban"
+	casilla_colision.button_pressed = recortar_colision
+	casilla_colision.focus_mode = Control.FOCUS_NONE
+	casilla_colision.toggled.connect(func(si: bool) -> void: recortar_colision = si)
+	add_child(casilla_colision)
 	var vista := editor.vista
 	_malla = MeshInstance3D.new()
 	_malla.name = "TerrenoEditable"
@@ -105,6 +133,9 @@ func elegir(p: int) -> void:
 	pincel = p
 	(botones[p] as Button).button_pressed = true
 	editor.vista.poner_herramienta(VistaMapa3D.Herramienta.TERRENO)
+	# Las colisiones se pintan viéndolas.
+	if p in [Pincel.BLOQUEAR, Pincel.LIBERAR, Pincel.RECORTAR, Pincel.RESTAURAR]:
+		editor.ver_colisiones(true)
 	_dibujar_pincel()
 
 
@@ -117,6 +148,7 @@ func refrescar() -> void:
 	if editor == null or editor.doc == null:
 		return
 	_dibujar(editor.doc.terreno.capa)
+	editor.vista.aplicar_recortes()
 	editor.vista._construir_colisiones()
 
 
@@ -168,8 +200,22 @@ func seguir(c: Vector2i) -> void:
 					_trabajo.poner_rampa(k, _dir_rampa, pincel == Pincel.ESCALERA, material_sel)
 			Pincel.QUITAR:
 				_trabajo.quitar(k)
+			Pincel.BLOQUEAR:
+				_trabajo.colisiones[k] = 1
+			Pincel.LIBERAR:
+				_trabajo.colisiones[k] = 0
+			Pincel.RECORTAR:
+				_trabajo.recortes[k] = true
+				if recortar_colision and editor.doc.terreno.bloquea_sin_forzar(k):
+					_trabajo.colisiones[k] = 0
+			Pincel.RESTAURAR:
+				_trabajo.recortes.erase(k)
+				_trabajo.colisiones.erase(k)
 	if cambio:
 		_dibujar(_trabajo)
+		if pincel >= Pincel.BLOQUEAR:
+			editor.vista.aplicar_recortes()
+			editor.vista._construir_colisiones()
 		_dibujar_pincel()
 
 
@@ -181,8 +227,8 @@ func terminar() -> bool:
 	var hecho := _trabajo
 	_trabajo = null
 	doc.terreno.poner_capa(_original)
-	var nombre: String = BOTONES[pincel][1] + " terreno"
-	if hecho.datos() == _original.datos() or not editor.ejecutar(ComandoTerreno3D.new(hecho, nombre)):
+	var nombre: String = NOMBRES[pincel] + (" colisión" if pincel in [Pincel.BLOQUEAR, Pincel.LIBERAR] else " terreno")
+	if hecho.firma() == _original.firma() or not editor.ejecutar(ComandoTerreno3D.new(hecho, nombre)):
 		refrescar()
 		return false
 	return true

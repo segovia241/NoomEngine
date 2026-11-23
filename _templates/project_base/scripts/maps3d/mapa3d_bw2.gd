@@ -151,6 +151,11 @@ var _fundido_clima := 0.0
 
 func _ready() -> void:
 	cargar(datos)
+	capa = get_node_or_null("TerrenoEditable") as TerrenoEditableBW2
+	# Árboles y adornos horneados en los trozos que el editor quitó (antes de los materiales de la DS).
+	if capa != null:
+		capa.leer()
+		capa.recortar_trozos(self, get_node_or_null("Trozos"), _altura_base)
 	preparar_materiales()
 	# Flores, orillas, espuma y cascadas animadas (paquete de patrones del área; AnimacionesPatronBW2).
 	if info.has("animacion_patron"):
@@ -164,7 +169,6 @@ func _ready() -> void:
 	# Los interiores (área sin «exterior»): la transición de los combates de entrenador de interior.
 	if not bool(info.get("exterior", true)) and entorno == "ground":
 		entorno = "indoor"
-	capa = get_node_or_null("TerrenoEditable") as TerrenoEditableBW2
 	if capa != null:
 		capa.construir(_altura_base)
 	camara = Camera3D.new()
@@ -541,6 +545,11 @@ func bloquea(c: Vector2i) -> bool:
 	var t := terreno_en(centro_casilla(c))
 	if t.is_empty():
 		return true
+	# Colisión pintada en el editor (bloquear o dejar pisar sin tocar el suelo).
+	if capa != null:
+		var forzada := capa.colision_en(c)
+		if forzada >= 0:
+			return forzada == 1
 	var tipo := int(t["tipo"])
 	return tipo == SIN_TIPO or (tipo & 0xffff) == CLASE_NINGUNA or ((tipo >> 16) & FLAG_COLISION) != 0
 

@@ -46,7 +46,20 @@ static func abrir(raiz: String, nombre_zona: String) -> Mapa3DDoc:
 	d.terreno.poner_capa(CapaTerreno3D.leer(d))
 	if d.tscn.nodo(PROPS) == null:
 		d.tscn.anadir_nodo(PROPS, "Node3D", ".", [])
+	d.tipos_de_props()
+	d.cambiado.connect(d.tipos_de_props)
 	return d
+
+
+## Las casillas que pisan los props con su tipo de casilla (`tipo_casilla_modelos` del JSON) al terreno.
+func tipos_de_props() -> void:
+	terreno.tipos_de_props.clear()
+	var por_modelo: Dictionary = info.get("tipo_casilla_modelos", {})
+	if por_modelo.is_empty():
+		return
+	for p in props():
+		if por_modelo.has(p["modelo"]):
+			terreno.tipos_de_props[Terreno3D.casilla_de((p["transform"] as Transform3D).origin)] = int(por_modelo[p["modelo"]])
 
 
 func ruta_escena_res() -> String:

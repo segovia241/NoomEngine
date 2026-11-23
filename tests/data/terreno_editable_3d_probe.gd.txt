@@ -41,6 +41,8 @@ func _ready() -> void:
 			mal_altura += 0 if t.is_empty() else 1
 		elif t.is_empty() or absf(float(t["altura"]) - float(p[2])) > 0.001 or int(t["tipo"]) != int(p[3]):
 			mal_altura += 1
+			if mal_altura <= 4:
+				print("  FAIL  · (%.1f, %.1f): editor %s / %x, juego %s" % [p[0], p[1], str(p[2]), int(p[3]), str(t)])
 	check(mal_altura == 0, "alturas y tipos iguales que en el editor (%d puntos, %d distintos)" % [esperado["puntos"].size(), mal_altura])
 	var mal_paso := 0
 	for q: Array in esperado["pares"]:
@@ -75,6 +77,38 @@ func _ready() -> void:
 	check((tipo_alta >> 16) & 0x4 != 0 and (tipo_agua >> 16) & 0x2 != 0, "hierba alta con encuentros y agua con el flag de agua")
 	check(mapa.bloquea(meseta + Vector2i(1, 1)), "la roca bloquea")
 	check(not mapa.bloquea(vacia) and absf(mapa.altura_en(Mapa3DBW2.centro_casilla(vacia)) - 16.0) < 0.001, "la ampliación en una celda vacía tiene suelo")
+	# Colisión pintada y recorte de lo horneado en los trozos.
+	var bloq := Vector2i(esperado["bloqueada"][0], esperado["bloqueada"][1])
+	var rec := Vector2i(esperado["recortada"][0], esperado["recortada"][1])
+	check(mapa.bloquea(bloq) and capa.colision_en(bloq) == 1, "la casilla bloqueada en el editor bloquea")
+	check(not mapa.bloquea(rec) and capa.colision_en(rec) == 0, "la recortada se puede pisar")
+	var sobresalen := 0
+	for mi: MeshInstance3D in mapa.get_node("Trozos").find_children("*", "MeshInstance3D", true, false):
+		var xf := Transform3D.IDENTITY
+		var n: Node = mi
+		while n != mapa:
+			xf = (n as Node3D).transform * xf
+			n = n.get_parent()
+		for s in mi.mesh.get_surface_count():
+			var a := mi.mesh.surface_get_arrays(s)
+			var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+			var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX] if a[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+			var cuenta := idx.size() if not idx.is_empty() else v.size()
+			for i in range(0, cuenta, 3):
+				var p := Vector3.ZERO
+				for j in 3:
+					p += xf * v[idx[i + j] if not idx.is_empty() else i + j]
+				p /= 3.0
+				if Mapa3DBW2.casilla_de(p) == rec:
+					var hb2 := mapa.terreno_base_en(p)
+					if not hb2.is_empty() and p.y > float(hb2["altura"]) + 1.0:
+						sobresalen += 1
+	check(sobresalen == 0, "en el juego no sobresale nada en la casilla recortada")
+	var con_ds := true
+	for mi: MeshInstance3D in mapa.get_node("Trozos").find_children("*", "MeshInstance3D", true, false):
+		for s in mi.mesh.get_surface_count():
+			con_ds = con_ds and mi.get_surface_override_material(s) is ShaderMaterial
+	check(con_ds, "los trozos recortados siguen con el material de la DS")
 	# El jugador anda por la capa: colocado en la meseta, a su altura.
 	mapa.jugador.colocar(meseta, RpgConst.DIR_SOUTH)
 	await get_tree().physics_frame

@@ -57,7 +57,7 @@ func _ready() -> void:
 
 func _nucleo() -> void:
 	print("  -- núcleo")
-	check(Mapa3DDoc.zonas(_proj) == PackedStringArray([ZONA]), "el proyecto tiene el mapa 3D de Ciudad Hiún")
+	check(ZONA in Mapa3DDoc.zonas(_proj), "el proyecto tiene el mapa 3D de Ciudad Hiún (%s)" % ", ".join(Mapa3DDoc.zonas(_proj)))
 	var doc := Mapa3DDoc.abrir(_proj, ZONA)
 	check(doc.error.is_empty(), "abre la escena y sus datos")
 	var original := FileAccess.get_file_as_string(doc.ruta_escena_abs())

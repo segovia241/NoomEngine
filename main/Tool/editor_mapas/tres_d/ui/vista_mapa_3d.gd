@@ -121,6 +121,7 @@ func cargar(d: Mapa3DDoc) -> void:
 		inst.name = t["nombre"]
 		inst.position = t["centro"]
 		nodo_trozos.add_child(inst)
+	aplicar_recortes()
 	var f: Array = doc.info.get("fondo", [0.52, 0.77, 0.97])
 	camara.environment.background_color = Color(f[0], f[1], f[2])
 	seleccion = PackedStringArray()
@@ -132,6 +133,29 @@ func cargar(d: Mapa3DDoc) -> void:
 	p.y = doc.terreno.altura_en(p)
 	pivote = p
 	vista_bw2()
+
+
+## Quita de las mallas de los trozos lo que sobresale del suelo en las casillas recortadas de la capa
+## (como Mapa3DBW2 en el juego, RecorteTrozos3D); guarda la malla original para volver a recortar.
+func aplicar_recortes() -> void:
+	if doc == null:
+		return
+	var recortes: Dictionary = doc.terreno.capa.recortes
+	var base := Callable(doc.terreno, "_altura_base")
+	for mi: MeshInstance3D in nodo_trozos.find_children("*", "MeshInstance3D", true, false):
+		if not mi.has_meta("malla_original"):
+			if recortes.is_empty():
+				continue
+			mi.set_meta("malla_original", mi.mesh)
+		var orig: Mesh = mi.get_meta("malla_original")
+		var xf := Transform3D.IDENTITY
+		var n: Node = mi
+		while n != null and n != nodo_trozos:
+			if n is Node3D:
+				xf = (n as Node3D).transform * xf
+			n = n.get_parent()
+		var nueva := RecorteTrozos3D.recortar(orig, xf, recortes, base)
+		mi.mesh = nueva if nueva != null else orig
 
 
 ## Vuelve a poner los props como están en el documento (tras cada cambio, deshacer o rehacer).

@@ -50,6 +50,10 @@ const TAMANO_DEFECTO := Vector2(16, 16)
 
 ## Vector2i -> [altura, forma, tipo].
 var celdas: Dictionary = {}
+## Colisión forzada sin tapar el suelo: Vector2i -> 1 bloquea / 0 libre (`colisiones` de la escena).
+var colisiones: Dictionary = {}
+## Casillas donde se quita lo que sobresale del suelo de los trozos: Vector2i -> true (`recortes`).
+var recortes: Dictionary = {}
 ## Altura del terreno de los trozos bajo un punto (null fuera); la pone Terreno3D.
 var altura_base: Callable
 ## Juego de texturas del área (res://).
@@ -73,13 +77,21 @@ static func leer(doc: Mapa3DDoc) -> CapaTerreno3D:
 	var datos: Variant = s.valor("casillas")
 	if datos is PackedInt32Array:
 		c.celdas = celdas_de(datos)
+	var col: Variant = s.valor("colisiones")
+	if col is PackedInt32Array:
+		for i in range(0, col.size() - 2, 3):
+			c.colisiones[Vector2i(col[i], col[i + 1])] = 1 if col[i + 2] != 0 else 0
+	var rec: Variant = s.valor("recortes")
+	if rec is PackedInt32Array:
+		for i in range(0, rec.size() - 1, 2):
+			c.recortes[Vector2i(rec[i], rec[i + 1])] = true
 	return c
 
 
 ## Escribe la capa en la escena del documento (sin la capa, quita el nodo).
 func escribir(doc: Mapa3DDoc) -> void:
 	var s := doc.tscn.nodo(NODO)
-	if celdas.is_empty():
+	if vacia():
 		if s != null:
 			doc.tscn.quitar_nodo(NODO)
 			doc.tscn.limpiar_huerfanos()
@@ -89,7 +101,36 @@ func escribir(doc: Mapa3DDoc) -> void:
 		s = doc.tscn.anadir_nodo(NODO, "Node3D", ".", [])
 		s.poner_crudo("script", 'ExtResource("%s")' % id)
 	s.poner_crudo("casillas", TscnValor.escribir(datos()))
+	for campo in ["colisiones", "recortes"]:
+		var d := datos_colisiones() if campo == "colisiones" else datos_recortes()
+		if d.is_empty():
+			s.quitar(campo)
+		else:
+			s.poner_crudo(campo, TscnValor.escribir(d))
 	s.poner("texturas", texturas)
+
+
+func vacia() -> bool:
+	return celdas.is_empty() and colisiones.is_empty() and recortes.is_empty()
+
+
+func datos_colisiones() -> PackedInt32Array:
+	var out := PackedInt32Array()
+	for c: Vector2i in ordenadas(colisiones):
+		out.append_array([c.x, c.y, int(colisiones[c])])
+	return out
+
+
+func datos_recortes() -> PackedInt32Array:
+	var out := PackedInt32Array()
+	for c: Vector2i in ordenadas(recortes):
+		out.append_array([c.x, c.y])
+	return out
+
+
+## Todo lo de la capa (para saber si un trazo cambió algo).
+func firma() -> Array:
+	return [datos(), datos_colisiones(), datos_recortes()]
 
 
 ## Las casillas en el formato de la escena, ordenadas por fila y columna.
@@ -128,6 +169,8 @@ static func juego_de_texturas(doc: Mapa3DDoc) -> String:
 func duplicar() -> CapaTerreno3D:
 	var c := CapaTerreno3D.new()
 	c.celdas = celdas.duplicate(true)
+	c.colisiones = colisiones.duplicate()
+	c.recortes = recortes.duplicate()
 	c.altura_base = altura_base
 	c.texturas = texturas
 	return c
