@@ -11,11 +11,11 @@ hijos** (redondeada); al cambiar un detalle, recalcula hacia arriba hasta la ra�
 Fuentes al crearlo (21/11/2026): `docs/MVP.md`, `docs/PENDIENTES.md`, `docs/EDITOR_MAPAS_DISENO.md` y
 los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 
-**Nova en total: 75 %**
+**Nova en total: 79 %**
 
 ---
 
-## 1. Mundo (mapa) — 72 %
+## 1. Mundo (mapa) — 77 %
 - **Movimiento y colisiones por casillas, elevación, salientes** — 100 % (`docs/RPG_BASE.md`)
 - **NPC con tipos de movimiento** (deambular, girar, rutas, copiar) — 100 %
 - **Bicis y correr** — 100 %
@@ -54,10 +54,10 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Línea de visión — 0 %
   - «!» y acercarse — 0 %
 - **Movimientos de campo con requisito** (Corte, Fuerza, Golpe Roca) — 0 %
-- **Centro Pokémon** — 0 %
-  - Enfermera que cura (`setrespawn`) — 0 %
-  - NPC en `pokecenter.tscn` — 0 %
-  - PC del Centro — 0 %
+- **Centro Pokémon** — 100 %
+  - Enfermera que cura (`setrespawn`) — 100 %
+  - NPC en `pokecenter.tscn` — 100 %
+  - PC del Centro — 100 %
 - **Mapas de ejemplo** — 60 % (Pueblo de prueba, Ruta 1, Centro Pokémon, Pueblo Esmeralda; falta un gimnasio)
 - **Mapa 3D de B2W2** (Ciudad Hiún, recreado con sus recursos; `docs/MAPA_3D_BW2.md`) — 82 %
   - Modelos y texturas de los trozos (repetición, espejo y recorte por eje) — 100 %
@@ -84,7 +84,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
     - Animación de las puertas y cámara de entrada — 0 %
   - Carteles y scripts — 0 %
 
-## 2. Combate — 79 %
+## 2. Combate — 89 %
 - **Reglas (simulador de Showdown portado)** — 100 % (`docs/BATTLE_SIMULATOR.md`)
 - **IA de los rivales** — 100 %
 - **Escena individual** (presentación, cámara, animaciones, PS, mensajes) — 100 % (`docs/BATTLE_STAGE.md`)
@@ -112,20 +112,22 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Contra entrenadores no se puede huir (aviso de B2W2, otra vez el menú) — 100 %
   - Objetos de huida bloqueados contra entrenadores — 100 %
   - Huida de salvajes con la fórmula de velocidad, Humo/Fuga y atrapamiento (Sombra Trampa, Trampa Arena) — 0 % (siempre escapa)
-- **Captura** — 0 %
-  - Fórmula — 0 %
-  - Sacudidas y animación — 0 %
-  - Mensaje y mote — 0 %
-  - Al equipo o al PC, y a la Pokédex — 0 %
+- **Captura** — 83 %
+  - Fórmula — 100 % (CheckBallCapture de pokebw2)
+  - Sacudidas y animación — 100 %
+  - Mensaje y mote — 100 %
+  - Al equipo o al PC, y a la Pokédex — 100 %
+  - La mochila rechaza la Ball (PC lleno, dos salvajes, fuera de la vista) y `FLAG_NO_BALLS` / `no_balls` — 100 %
+  - El entrenador desvía la Ball con su animación (SC_BALL_THROW_TRAINER) — 0 % (hoy solo el mensaje)
 - **Final del combate** (mensajes, premio, música de victoria, fundido) — 100 %
-- **Perder** — 25 %
+- **Perder** — 100 %
   - Dinero perdido — 100 %
-  - Volver al último Centro Pokémon — 0 %
-  - Curar al llegar — 0 %
-  - Fundido y mensaje — 0 %
+  - Volver al último Centro Pokémon (o a casa) — 100 %
+  - Curar al llegar — 100 %
+  - Fundido y mensaje — 100 %
 - **Sprites de entrenador** (rival y jugador) — 90 % (la entrada al vencerle es aproximada)
 
-## 3. Pantallas y datos de la partida — 68 %
+## 3. Pantallas y datos de la partida — 69 %
 - **Título, menú de inicio, Opciones** — 100 % (`docs/START_MENU.md`)
 - **Guardar y continuar** — 100 %
 - **Menú del mapa** — 70 % (faltan POKéMON y la ficha de entrenador)
@@ -151,7 +153,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Callbacks (acciones, proveedor de datos, perfil de juego, páginas propias) — 100 %
   - Aspecto revisado por el usuario — 0 %
 - **Ficha de entrenador y medallas** — 0 %
-- **Escribir un nombre** — 90 % (`docs/NAME_INPUT.md`; falta el mote al capturar)
+- **Escribir un nombre** — 100 % (`docs/NAME_INPUT.md`)
 - **Nueva partida** — 75 % (`docs/NEW_GAME_INTRO.md`)
   - Presentación del profesor — 100 %
   - Chico o chica — 100 %

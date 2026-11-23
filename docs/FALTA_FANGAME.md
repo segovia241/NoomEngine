@@ -1,10 +1,15 @@
 # Qué falta para un fangame completo hecho solo con Nova
 
-Revisión del 22/11/2026: (A) lo que tiene Black 2 / White 2 (`../pokebw2`) y aún no tiene NoomEngine (la
+Revisión del 23/11/2026 (la primera fue el 22/11): (A) lo que tiene Black 2 / White 2 (`../pokebw2`) y aún no tiene NoomEngine (la
 plantilla de los juegos) y (B) lo que le falta a Nova para no tener que abrir Godot en ningún momento.
 El detalle con porcentajes está en `seguimiento_claude/INTEGRACIONES.md`; el orden para el MVP, en
 `docs/MVP.md`. Prioridad: **P1** sin esto no hay juego de principio a fin; **P2** hace falta para un
 juego completo; **P3** extras de B2W2.
+
+**Hecho desde la primera revisión**: captura completa (fórmula de B2W2, sacudidas, «¡Ya está!», mote,
+equipo o PC, Pokédex, rechazos de la mochila y `FLAG_NO_BALLS`), perder (texto sobre negro, curar y
+al último Centro o a casa), Centro Pokémon (enfermera con `setrespawn`, PC), bordes automáticos del
+terreno 3D y Pokédex rápida.
 
 ## A. Lo de pokebw2 que falta en NoomEngine
 
@@ -33,6 +38,8 @@ juego completo; **P3** extras de B2W2.
 
 ### Combate (P2)
 - Huida de salvajes con la fórmula de velocidad (hoy siempre escapa), Humo y atrapamiento.
+- El entrenador que desvía la Ball con su animación (`SC_BALL_THROW_TRAINER`; hoy solo el mensaje).
+- Perder sin volver al Centro (combates de evento) y la reverencia de la enfermera.
 - Evolución: métodos de contador y de evento, movimientos de evolución.
 - Combates triples y rotación (el cuadro de PS ya sirve para triples).
 - Músicas de victoria de líderes, Alto Mando y Campeón; músicas de entrenador que faltan en la plantilla.
@@ -56,7 +63,7 @@ movimientos.
 | 2 | **Editor de tilesets** (metatiles, comportamientos, animaciones, estaciones) | en Godot o con los conversores |
 | 3 | **Editores de datos con pestaña propia**: entrenadores (equipo, IA, premio, sprite, música), tablas de encuentros, tiendas, objetos, regalos e iniciales | en el inspector de Godot |
 | 4 | **Scripts `.pks` dentro de Nova**: editor con coloreado y errores, compilar al guardar o importar, y los comandos que faltan (`trainerbattle_double` y demás, `setmetatile`, `giveegg`) | en VS Code |
-| 5 | **Editor 3D**, lo que queda: **bordes automáticos** (orilla del agua, base y borde de las montañas, transiciones entre materiales: pendiente del prompt 187), saltos de salientes, editar warps (destino) y carteles/scripts, poner o cambiar trozos, cabecera del mapa 3D (nombre, música, clima, cámara), miniaturas en la paleta | — |
+| 5 | **Editor 3D**, lo que queda: saltos de salientes, editar warps (destino) y carteles/scripts, poner o cambiar trozos, cabecera del mapa 3D (nombre, música, clima, cámara), miniaturas en la paleta | — |
 | 6 | **Panel del proyecto**: nombre e icono del juego, resolución, pantalla de título, presentación del profesor, estilos de mensajes, tema del juego, Pokédex regional | en el inspector de Godot o en `project.godot` |
 | 7 | **Música y sonidos**: importar audio, puntos de bucle y asignarlo a mapas y combates | creando `.tres` en Godot |
 | 8 | **Pantallas personalizables** (ficha, equipo, menús) sin editar escenas | «Editar la plantilla en Godot» |

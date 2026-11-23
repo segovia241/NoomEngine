@@ -1,48 +1,27 @@
-# Relevo entre sesiones de Claude Code (22/11/2026, noche)
+# Relevo entre sesiones de Claude Code (23/11/2026, madrugada)
 
 Léelo junto con `seguimiento_claude/README.md` al empezar.
 
-## LO PRIMERO: trabajo de agentes sin fusionar (prompt 194)
-El usuario pidió repartir el trabajo en agentes, cada uno en su rama y su worktree, y que cada parte se
-pueda commitear y pushear por separado. Si dos ramas tocan lo mismo, se fusionan juntas, se prueba y se
-sube. Estado:
+## Estado: todo fusionado en `claude-summary-bw2` (prompts 195-199)
+- `claude-perder-centro` fusionada (76de7b41) y `claude-captura` fusionada (5959131f). No quedan ramas de
+  agentes a medias. Los worktrees de `.claude/worktrees/agent-*` se pueden borrar (pregunta antes).
+- El cierre con código 134 de test_capture era una lambda de `map_test.gd` guardada en un `static var` de
+  NovaScript (`register_screen`): Godot 4.7 la libera dos veces al salir. **Registra siempre funciones
+  estáticas** (`ShopScreen.open_for_script`, `StorageScreen.open_for_script`), nunca lambdas de escena.
+- Captura como en B2W2: `BattleBagBridge.ball_error` (PC lleno, dos salvajes, rival fuera de la vista,
+  `BTL_SETUP_FLAG_NO_BALLS`). Bandera para eventos: `no_balls` en la escena de combate o `FLAG_NO_BALLS`
+  (setflag/clearflag). Contra entrenadores no se captura.
+- Pruebas que pasan: test_capture, test_bag (ya sin sus 2 fallos antiguos), test_perder_centro,
+  test_new_game_intro, test_town_travel. test_battle_end: 13 fallos, los mismos que antes de fusionar.
+- El usuario probó a mano: perder en la hierba lleva al Centro Pokémon del mapa 2D.
 
-| Rama | Qué | Estado |
-|---|---|---|
-| `claude-pokedex-rapida` | Pokédex: índice ligero, lista virtual (8 filas recicladas), iconos en hilo | **Fusionada y subida** (2253b624) |
-| `claude-bordes-3d` | Bordes automáticos de la capa de terreno 3D (orilla, pie de acantilado, transiciones) | **Fusionada y subida** (cce5b65f) |
-| `claude-captura` | Captura: fórmula de B2W2, sacudidas, mensajes, mote, equipo/PC, Pokédex | **SIN FUSIONAR**: estaba a medias cuando se acabó la sesión |
-| `claude-perder-centro` | Perder → último Centro Pokémon, `setrespawn`, enfermera que cura, PC del Centro | **SIN FUSIONAR**: estaba a medias |
-
-Cómo seguir con las dos que faltan:
-1. Mira si llegaron a subir algo: `git log --oneline claude-captura -5` y `git log --oneline claude-perder-centro -5`
-   (o `origin/…`). Si no hay commits nuevos, su trabajo sin commitear puede estar en sus worktrees:
-   `.claude/worktrees/agent-af4a5f0b4c91a35ec` (captura) y `.claude/worktrees/agent-a538d01ecdd2f4977`
-   (perder/centro). Mira `git -C <worktree> status` y `git -C <worktree> diff`, termínalo allí (o cópialo).
-   Archivos que tenían cambiados:
-   - captura: `addons/nova_battle/stage/ball_burst.gd`, `addons/nova_battle/stage/battle_stage_view.gd`,
-     `addons/nova_rpg/game/battle_bag_bridge.gd`, `scripts/battle/battle_scene.gd`, `scenes/battle/battle_scene.tscn`,
-     `scripts/ui/bag/bag_screen.gd`, `data/battle/ball_burst.json`, `docs/BAG.md`.
-   - perder/centro: `addons/nova_rpg/game/player_data.gd`, `addons/nova_rpg/rpg_field_effects.gd`,
-     `scripts/battle/battle_scene.gd`, `scripts/maps/map_test.gd`, `scenes/maps/pokecenter.tscn`,
-     `data/tilesets/unova_pokecenter.tres`, `scripts/system/new_game_intro.gd`.
-   **Las dos tocan `scripts/battle/battle_scene.gd`**: fusiónalas una detrás de otra y resuelve ese choque a mano.
-2. Lo que pedían (lo detallado está en `docs/MVP.md`, Fase 1, puntos 1, 3 y 4, y en `docs/PENDIENTES.md`):
-   - Captura: fórmula de pokebw2 (`btl_server_flow.c` / `btl_calc.c`) o, si no está, `Cmd_handleballthrow` de
-     pokeemerald; sacudidas con `BallBurst`; «¡Ya está!»; mote con `NameInputScreen.open_pokemon`; al equipo o al
-     PC; marcado en la Pokédex; resultado capturado para los scripts. Contra entrenadores no se captura. Va
-     enganchada en `BattleBagBridge.catch_handler`.
-   - Perder: dinero, mensaje, fundido, aparecer en el respawn y curar (`event_battle_lose.c`). La enfermera
-     (`data/characters/bw2/nurse.tres`) cura, hace `setrespawn` y el jingle; hay NPC y PC en `pokecenter.tscn`.
-3. Cada una necesita su prueba en `tests/` (con su sonda dentro de un proyecto creado desde la plantilla) y estar en
-   `tests/run_all.sh`. Luego: fusionar en `claude-summary-bw2`, regenerar la plantilla
-   (`godot --headless --editor --path . --script res://tools/battle/build_template.gd`), pasar SOLO sus pruebas
-   (y `test_bag` / `test_battle_end`, que ya fallaban antes en algunas comprobaciones) y hacer push.
-4. Después, sube los porcentajes en `INTEGRACIONES.md` (Captura, Perder, Centro Pokémon) y marca el prompt 194
-   como `resuelto` en `HISTORIAL_PROMPTS.md`.
+## Lo siguiente
+`docs/FALTA_FANGAME.md` (actualizado el 23/11): olvidar un movimiento al subir de nivel, elegir el inicial,
+línea de visión de los entrenadores, gimnasio y medallas; después las pestañas de Nova para entrenadores,
+encuentros y tiendas, y el editor 2D. Pendiente pequeño: la animación del entrenador que desvía la Ball.
 
 ## Avisos importantes
-- **Cambios del usuario sin commitear en el sandbox. NO los commitees ni los borres**: un NPC «tt» y una capa de
+- **Cambios del usuario sin commitear en el sandbox (siguen así el 23/11). NO los commitees ni los borres**: un NPC «tt» y una capa de
   terreno distinta en `_templates/project_base/scenes/maps3d/aspertia_city.tscn`, y
   `_templates/project_base/scenes/maps3d/mapa_nuevo_1.tscn` (no tiene JSON, así que no sale en la lista).
   Por ese NPC, `test_mapa3d_bw2` falla en «4 personajes» (cuenta 5); no es un error del código.
@@ -52,8 +31,8 @@ Cómo seguir con las dos que faltan:
   regenera, commitea el `.novatpl`, y vuelve a ponerlas con `git stash pop`. O pregunta al usuario.
 - `git fetch` falla por una referencia rota (`refs/remotes/origin/claude-sistema-batalla`). Fusiona desde las ramas
   locales (los worktrees comparten repositorio). Para arreglarlo habría que borrar esa referencia: pregunta antes.
-- Pruebas que ya fallaban antes: `test_battle_sequence`, `test_battle_end` (8), `test_bag` (Poké Ball / Poké Muñeco
-  contra entrenador), `test_followers` (2), `test_mapa3d_bw2` (cierre con código 139).
+- Pruebas que ya fallaban antes: `test_battle_sequence`, `test_battle_end` (13), `test_followers` (2),
+  `test_mapa3d_bw2` (cierre con código 139: quizá otra lambda en un static var, como la del 134).
 
 ## Hecho en esta sesión (prompts 192-194), todo subido a `claude-summary-bw2`
 - Editor 3D: Bloquear / Liberar colisión; Recortar / Restaurar lo horneado en los trozos

@@ -52,6 +52,10 @@ dar, y al elegir Pokémon aparece APTO / NO APTO / APRENDIDO.
   - Si se usa un objeto, se gasta el turno, como en los juegos.
   - **Poké Ball:** contra salvajes intenta atraparlo (la mochila se cierra y el combate lo cuenta:
     `docs/BATTLE_STAGE.md`, *Captura*); contra un entrenador se bloquea y no se gasta.
+    Como en B2W2 (`BBagMain_CheckUse`), la mochila no la deja lanzar y dice por qué si el equipo y el
+    PC están llenos, si quedan dos salvajes, si el rival está fuera de la vista (Vuelo, Excavar…) o
+    si el combate no admite Poké Balls (`BTL_SETUP_FLAG_NO_BALLS`): `no_balls` en la escena de
+    combate o la bandera `FLAG_NO_BALLS` de los scripts (`BattleBagBridge.ball_error`).
   - **Fuera de combate no se pueden usar:** Ataque X, Crítico X, Protección X, Poké Ball, Poké
     Muñeco y Poké Flauta.
   - **En combate no se pueden usar:** Repelente, Cuerda Huida, Bici, MT, vitaminas, mentas, etc.

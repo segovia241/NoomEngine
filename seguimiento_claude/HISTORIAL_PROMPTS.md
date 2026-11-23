@@ -835,6 +835,26 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 
 > depues de eso commiteas y pusheas, me haces una lista viendo todo lo de pokebw2 que nos falta agregar a noomegine y viendo lo que le falta a nova para que no necesitemos de godot para hacer un fangame completo
 
-## 194 · 2026-11-22 21:42 · pendiente
+## 194 · 2026-11-22 21:42 · resuelto
 
 > dividete en agentes, y separalo por partes que puedan commitearse y pushearse de manera independiente, si tienen 2 o mas agentes trabajan en algo en comun entonces que se esperen entre ellos para fusionar ramas y subir el push, un punto critico a solucionar es la pokedex, que la primera vez en entrar demora en verdad demasiado, no deberia pasar eso, verifica cuales son los datos que necesitamos cargar y corrigelo además de que solo debemos cargar una parte no cargar todas las especies, sino solo una parte la cual se irá reemplazando conforme bajemos haciendo un efecto de que estamos bajando pero en verdad solo estamos remplazando lo que vemos mejora esa idea
+
+## 195 · 2026-11-22 23:00 · resuelto
+
+> revisa lo ultimo trabajado en noomengine, revisa lo que te menciona el relevo y continua
+
+## 196 · 2026-11-22 23:20 · resuelto
+
+> dividete en los sub agentes que necesites para completar lo que falta
+
+## 197 · 2026-11-22 23:50 · resuelto
+
+> enlistame las pruebas, las hare manualmente y te confirmare, reivsa las shells para cancelarlas y dime que quieres que te confirme
+
+## 198 · 2026-11-22 23:55 · resuelto
+
+> estoy en una batalla con pokemon salvaje, estoy entrando a la mochila y usando la pokeball, en todas se queda en la mochila y dice que escapó, deberia ser la misma secuencia de pokebw2, incluso usé la masterball y sigue en lo mismo, recuerda considerar una flag de que no se puede capturar que podremos activar o desactivar para eventos y para combates con entrenadores no deberiamos poder capturar revisa como lo maneja pokebw2
+
+## 199 · 2026-11-23 00:05 · resuelto
+
+> despues de eso comiteas y pusheas, me haces una lista viendo todo lo de pokebw2 que nos falta agregar a noomengine y viendo lo que falta a nova para que no necesitemos abrigr godot para hacer un fangame completo

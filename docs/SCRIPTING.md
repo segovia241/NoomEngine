@@ -186,6 +186,7 @@ Tienen los nombres y argumentos de pokeemerald (`asm/macros/event.inc`), salvo d
 | `trainerbattle_two_trainers(TRAINER_A, INTRO_A, DERROTA_A, TRAINER_B, INTRO_B, DERROTA_B[, SCRIPT_DESPUÉS])` | Combate doble contra dos entrenadores a la vez: habla cada uno, salen los dos, cada uno saca a su primer Pokémon y al ganar quedan vencidos los dos (premio sumado). Si los dos ya estaban vencidos, sigue |
 | `trainerbattle_no_intro(TRAINER_X, DERROTA)` | Igual, sin texto de inicio |
 | `setwildbattle(SPECIES_X, NIVEL[, ITEM_X])` + `dowildbattle` | Combate salvaje. **Al volver, el script sigue** con `VAR_RESULT` = `B_OUTCOME_WON`, `LOST`, `RAN`, `DREW` o `CAUGHT` |
+| `setflag(FLAG_NO_BALLS)` … `clearflag(FLAG_NO_BALLS)` | Combates de evento sin Poké Balls (`BTL_SETUP_FLAG_NO_BALLS` de B2W2): la mochila dice que no se pueden usar y no se gastan. Quítala después del combate |
 
 **Los entrenadores** son recursos `TrainerData` en `data/trainers/<id>.tres`: clase, nombre,
 equipo (texto de Showdown), premio, frase de derrota y formato. Se crean desde el FileSystem:
