@@ -83,3 +83,69 @@ static func escribir(doc: Mapa3DDoc, r: RejillaTiles3D) -> void:
 		s.quitar("colisiones")
 	else:
 		s.poner_crudo("colisiones", TscnValor.escribir(col))
+
+
+# --- Borrar o cambiar un tile en todos los mapas ---------------------------------------------------
+
+## Una copia de la rejilla con el tile `id` cambiado por `nuevo` (0: sin él: la casilla, si es de suelo;
+## el objeto, si es un objeto). Las rampas y escaleras se quedan.
+static func reemplazar(r: RejillaTiles3D, id: int, nuevo: int) -> RejillaTiles3D:
+	var out := r.duplicar()
+	for c: Vector2i in r.celdas.keys():
+		var d: Array = out.celdas[c]
+		var suelo := int(d[1])
+		if RejillaTiles3D.id_de(suelo) == id:
+			if nuevo <= 0:
+				out.celdas.erase(c)
+				continue
+			d[1] = RejillaTiles3D.suelo_de(nuevo, RejillaTiles3D.rampa(suelo), RejillaTiles3D.escalera(suelo))
+		if int(d[2]) & 0xffff == id:
+			d[2] = RejillaTiles3D.objeto_de(nuevo, (int(d[2]) >> 16) & 0x3) if nuevo > 0 else 0
+	return out
+
+
+## ¿Usa la rejilla el tile `id`?
+static func usa(r: RejillaTiles3D, id: int) -> bool:
+	for c: Vector2i in r.celdas:
+		var d: Array = r.celdas[c]
+		if RejillaTiles3D.id_de(int(d[1])) == id or int(d[2]) & 0xffff == id:
+			return true
+	return false
+
+
+## Los mapas 3D del proyecto (zonas) con tiles del tileset `ruta_ts` que usan el tile `id`.
+static func usos(raiz_abs: String, ruta_ts: String, id: int) -> PackedStringArray:
+	var out := PackedStringArray()
+	for z in Mapa3DDoc.zonas(raiz_abs):
+		var r := _rejilla_en_disco(raiz_abs, z, ruta_ts)
+		if r != null and usa(r, id):
+			out.append(z)
+	return out
+
+
+static func _rejilla_en_disco(raiz_abs: String, zona: String, ruta_ts: String) -> RejillaTiles3D:
+	var doc := TscnDocumento.leer(raiz_abs.path_join(Mapa3DDoc.ESCENAS).path_join(zona + ".tscn"))
+	if doc == null:
+		return null
+	var s := doc.nodo(NODO)
+	if s == null or String(s.valor("tileset", "")) != ruta_ts:
+		return null
+	var d: Variant = s.valor("celdas")
+	return RejillaTiles3D.desde_datos(d if d is PackedInt32Array else PackedInt32Array())
+
+
+## Cambia el tile `id` por `nuevo` (0: lo quita) en los mapas guardados del proyecto que lo usan, menos
+## `excepto` (el abierto: ese va con deshacer). Devuelve cuántos cambió.
+static func reemplazar_en_disco(raiz_abs: String, ruta_ts: String, id: int, nuevo: int, excepto := "") -> int:
+	var n := 0
+	for z in usos(raiz_abs, ruta_ts, id):
+		if z == excepto:
+			continue
+		var ruta := raiz_abs.path_join(Mapa3DDoc.ESCENAS).path_join(z + ".tscn")
+		var doc := TscnDocumento.leer(ruta)
+		var s := doc.nodo(NODO)
+		var r := reemplazar(_rejilla_en_disco(raiz_abs, z, ruta_ts), id, nuevo)
+		s.poner_crudo("celdas", TscnValor.escribir(r.datos()))
+		if doc.guardar(ruta) == OK:
+			n += 1
+	return n

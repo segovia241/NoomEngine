@@ -165,3 +165,74 @@ static func mascara_de(c: Vector2i, igual: Callable) -> int:
 		if bool(igual.call(c + VECINAS[i])):
 			m |= 1 << i
 	return m
+
+
+# --- Importar atlas ya hechos ---------------------------------------------------------------------
+
+## Formatos de atlas de autotile que se importan: [clave, nombre].
+##   nova47        47 piezas en el orden de Nova (8 × 6: la posición de cada máscara en lista_47()).
+##   nova16        16 piezas (4 × 4): pieza = N·1 + E·2 + S·4 + O·8 (bit puesto = la vecina es igual),
+##                 el orden de los «wang» de bordes de Tiled.
+##   rpgmaker_a2   un autotile de suelo de RPG Maker (VX / VX Ace / MV / MZ, hoja A2): 2 × 3 casillas;
+##                 de sus cuartos de casilla salen las 47 piezas (como Tilemap de MV).
+const FORMATOS := [["nova47", "Atlas de 47 piezas (Nova, 8 × 6)"], ["nova16", "Atlas de 16 piezas (4 × 4, Tiled)"],
+	["rpgmaker_a2", "Autotile de RPG Maker (A2, 2 × 3)"]]
+
+
+## Lado de una pieza en un atlas `formato` de la imagen `img`.
+static func lado_pieza(img: Image, formato: String) -> int:
+	match formato:
+		"nova16":
+			return img.get_width() / COLUMNAS_16
+		"rpgmaker_a2":
+			return img.get_width() / 2
+	return img.get_width() / COLUMNAS_47
+
+
+## Piezas del atlas que da un formato (47 o 16).
+static func piezas_de(formato: String) -> int:
+	return 16 if formato == "nova16" else 47
+
+
+## El atlas de Nova (47 o 16 piezas, piezas de lado_pieza) desde una imagen de otro formato.
+static func importar(img: Image, formato: String) -> Image:
+	var src := img.duplicate() as Image
+	src.convert(Image.FORMAT_RGBA8)
+	if formato != "rpgmaker_a2":
+		return src
+	var t := lado_pieza(src, formato)
+	var h := t / 2
+	var tam := tamano_atlas(47)
+	var atlas := Image.create_empty(tam.x * t, tam.y * t, false, Image.FORMAT_RGBA8)
+	atlas.fill(Color(0, 0, 0, 0))
+	for i in 47:
+		var m := mascara_de_pieza(i)
+		var o := celda(i) * t
+		for qy in 2:
+			for qx in 2:
+				var hor := (E if qx == 1 else O)
+				var ver := (S if qy == 1 else N)
+				var dia: int = [[NO, NE], [SO, SE]][qy][qx]
+				var hh := m & hor != 0
+				var vv := m & ver != 0
+				var dd := m & dia != 0
+				# El cuarto de la hoja A2 (en medias casillas): como FLOOR_AUTOTILE_TABLE de MV.
+				var q := Vector2i.ZERO
+				if not hh and not vv:
+					q = Vector2i(qx * 3, 2 + qy * 3)
+				elif hh and not vv:
+					q = Vector2i(2 - qx, 2 + qy * 3)
+				elif not hh and vv:
+					q = Vector2i(qx * 3, 4 - qy)
+				elif dd:
+					q = Vector2i(2 - qx, 4 - qy)
+				else:
+					q = Vector2i(2 + qx, qy)
+				atlas.blit_rect(src, Rect2i(q * h, Vector2i(h, h)), o + Vector2i(qx, qy) * h)
+	return atlas
+
+
+## La pieza «rodeada» (todas las vecinas iguales) de un atlas de Nova: la tapa de un autotile importado.
+static func pieza_rodeada(atlas: Image, piezas: int, lado: int) -> Image:
+	var i := pieza(0xff, piezas)
+	return atlas.get_region(Rect2i(celda(i, piezas) * lado, Vector2i(lado, lado)))

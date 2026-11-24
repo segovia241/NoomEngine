@@ -1,0 +1,29 @@
+extends Node
+## Sonda de test_tiles3d_editar (dentro del proyecto): el mapa de ejemplo con el autotile de RPG Maker
+## importado y el camino cambiado (otra textura, tipo arena) en el editor.
+
+var failures := 0
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func _ready() -> void:
+	PlayerData.new_game()
+	var esp: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://editar_esperado.json"))
+	var m := (load("res://scenes/maps3d/ejemplo_tiles.tscn") as PackedScene).instantiate() as Mapa3DBW2
+	add_child(m)
+	for i in 3:
+		await get_tree().physics_frame
+	var sup := {}
+	for mi: MeshInstance3D in m.tiles.find_children("*", "MeshInstance3D", false, false):
+		for s in mi.mesh.get_surface_count():
+			sup[mi.mesh.surface_get_name(s)] = true
+	check(sup.has(esp["importado"]), "la malla tiene el autotile importado (%s)" % esp["importado"])
+	check(sup.has(esp["camino_tapa"]) and not sup.has("camino.png"), "y la textura nueva del camino")
+	check(int(m.terreno_en(Mapa3DBW2.centro_casilla(Vector2i(13, 15)))["tipo"]) == Tileset3D.TIPO_ARENA, "el camino es arena en el juego")
+	print("PROBE OK" if failures == 0 else "PROBE FALLA (%d)" % failures)
+	get_tree().quit(1 if failures > 0 else 0)

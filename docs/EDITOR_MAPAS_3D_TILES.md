@@ -303,3 +303,22 @@ dice. Núcleo: `nucleo/cabecera_3d.gd` (`Cabecera3D`); diálogo: `ui/dialogo_cab
 - Núcleo: `nucleo/scripts_pks_3d.gd` (`ScriptsPks3D`), `nucleo/disparadores_3d.gd` (`Disparadores3D`);
   interfaz: `ui/selector_script_3d.gd`, `ui/dialogo_script_pks.gd`, `ui/herr_disparadores_3d.gd`. Prueba:
   `tests/test_scripts_3d.gd`.
+
+### Editar, borrar e importar tiles (paleta de tiles)
+- **Editar tile…** (con un tile elegido): el diálogo del tile con sus datos; se cambia el nombre, el tipo de
+  casilla, la colisión, la forma y el alto, y los PNG que se elijan (textura, borde o autotile, pared,
+  cornisa, sprite); los que no, se quedan. El tile conserva su id, así que **los mapas que lo usan lo ven
+  cambiado** (el editor lo redibuja; el juego lee el tileset al cargar). `GeneradorTiles3D.actualizar`.
+- **Borrar…**: dice qué mapas lo usan y en ellos lo **cambia por otro tile de su clase** o lo quita (la
+  casilla si es de suelo, el objeto si es un objeto): en el mapa abierto con un paso de deshacer, en los
+  demás mapas del proyecto guardando su escena. `Tiles3DDoc.reemplazar`, `usos`, `reemplazar_en_disco`;
+  diálogo `ui/dialogo_borrar_tile_3d.gd`. Quitar el tile del tileset no se deshace.
+- **Importar autotiles ya hechos** («Autotile» del diálogo; el PNG de «Borde» es entonces el atlas):
+  `Autotile3D.importar` con los formatos de `Autotile3D.FORMATOS`:
+  | Formato | Qué es |
+  |---|---|
+  | Atlas de 47 (Nova, 8 × 6) | el que genera Nova: la pieza de cada máscara en el orden de `lista_47()` |
+  | Atlas de 16 (4 × 4, Tiled) | pieza = N·1 + E·2 + S·4 + O·8 (bit = la vecina es igual), como un wang de bordes de Tiled |
+  | Autotile de RPG Maker (A2) | la hoja de 2 × 3 casillas de RPG Maker VX/Ace/MV/MZ; las 47 piezas se componen por cuartos de casilla como `FLOOR_AUTOTILE_TABLE` de MV |
+  Sin textura, la tapa es la pieza rodeada. Si las piezas no miden 16 × texels (32 o 48 px en RPG Maker), el
+  tile lleva sus propios `texels` (una casilla = una pieza). Prueba: `tests/test_tiles3d_editar.gd`.

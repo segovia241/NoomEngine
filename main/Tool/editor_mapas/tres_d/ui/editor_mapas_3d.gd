@@ -33,6 +33,7 @@ var barra_herr: NovaBarraHerramientas
 var paleta_tiles: PaletaTiles3D
 var herr_tiles: HerrTiles3D
 var dialogo_tile: DialogoNuevoTile3D
+var dialogo_borrar_tile: DialogoBorrarTile3D
 var botones_tiles: Dictionary = {}   # HerrTiles3D.Herr -> Button
 var boton_b2w2: Button
 ## Panel de la derecha: la paleta de modelos y el inspector, o los personajes.
@@ -196,6 +197,18 @@ func _ready() -> void:
 	dialogo_tile = DialogoNuevoTile3D.new()
 	add_child(dialogo_tile)
 	dialogo_tile.creado.connect(_al_crear_tile)
+	dialogo_tile.editado.connect(_al_editar_tile)
+	dialogo_borrar_tile = DialogoBorrarTile3D.new()
+	add_child(dialogo_borrar_tile)
+	dialogo_borrar_tile.borrar_pedido.connect(borrar_tile)
+	paleta_tiles.editar_tile_pedido.connect(func(id: int) -> void:
+		var ts := herr_tiles.tileset()
+		if ts != null and ts.tiene(id):
+			dialogo_tile.preguntar_editar(raiz_abs, ts, id))
+	paleta_tiles.borrar_tile_pedido.connect(func(id: int) -> void:
+		var ts := herr_tiles.tileset()
+		if ts != null and ts.tiene(id):
+			dialogo_borrar_tile.preguntar(ts, id, Tiles3DDoc.usos(raiz_abs, ts.ruta, id)))
 	paleta_tiles.tile_elegido.connect(func(id: int) -> void:
 		herr_tiles.tile_sel = id
 		if not herr_tiles.activo() or herr_tiles.herr not in [HerrTiles3D.Herr.PINCEL, HerrTiles3D.Herr.RELLENO, HerrTiles3D.Herr.RECTANGULO]:
@@ -337,6 +350,48 @@ func _al_crear_tile(id: int) -> void:
 	herramienta_tiles(HerrTiles3D.Herr.PINCEL)
 	herr_tiles.refrescar()
 	avisar("Tile nuevo «%s»: píntalo en el mapa." % ts.tile(id).get("nombre", id))
+
+
+## Tras «Editar tile…»: el tileset se vuelve a leer y los tiles del mapa se redibujan con el cambio.
+func _al_editar_tile(id: int) -> void:
+	if doc == null:
+		return
+	var ts := Tiles3DDoc.tileset(raiz_abs, dialogo_tile.tileset.ruta)
+	if doc.terreno.tiles.tileset != null and doc.terreno.tiles.tileset.ruta == ts.ruta:
+		doc.terreno.tiles.tileset = ts
+	Tileset3D.vaciar_cache()
+	MaterialTiles3D.vaciar_cache()
+	_llenar_paleta_tiles()
+	paleta_tiles.marcar(id)
+	herr_tiles.refrescar()
+	avisar("Tile «%s» cambiado: los mapas que lo usan se ven con el cambio." % ts.tile(id).get("nombre", id))
+
+
+## Quita el tile `id` del tileset del mapa; en los mapas que lo usan lo cambia por `nuevo` (0: lo quita):
+## en el abierto con un paso de deshacer, en los demás guardando su escena. Devuelve cuántos mapas cambió.
+func borrar_tile(id: int, nuevo: int) -> int:
+	if doc == null:
+		return 0
+	var ts := herr_tiles.tileset()
+	if ts == null or not ts.tiene(id):
+		return 0
+	var n := 0
+	if Tiles3DDoc.usa(doc.terreno.tiles, id):
+		if ejecutar(ComandoTiles3D.new(Tiles3DDoc.reemplazar(doc.terreno.tiles, id, nuevo), "Borrar tile")):
+			n += 1
+	n += Tiles3DDoc.reemplazar_en_disco(raiz_abs, ts.ruta, id, nuevo, doc.zona)
+	ts.quitar(id)
+	if ts.guardar() != OK:
+		avisar(ts.error, true)
+		return n
+	Tiles3DDoc.olvidar_tilesets()
+	doc.terreno.tiles.tileset = Tiles3DDoc.tileset(raiz_abs, ts.ruta)
+	if herr_tiles.tile_sel == id:
+		herr_tiles.tile_sel = 0
+	_llenar_paleta_tiles()
+	herr_tiles.refrescar()
+	avisar("Tile borrado (%d mapas cambiados)." % n)
+	return n
 
 
 func _llenar_paleta_tiles() -> void:

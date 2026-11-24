@@ -8,6 +8,8 @@ extends VBoxContainer
 signal tile_elegido(id: int)
 signal tileset_elegido(ruta: String)
 signal nuevo_tile_pedido
+signal editar_tile_pedido(id: int)
+signal borrar_tile_pedido(id: int)
 signal tamano_cambiado(n: int)
 signal paso_cambiado(n: int)
 
@@ -19,6 +21,8 @@ var lista_tilesets: OptionButton
 var listas: Dictionary = {}   # clase -> ItemList
 var titulos: Dictionary = {}  # clase -> Label
 var boton_nuevo: Button
+var boton_editar: Button
+var boton_borrar: Button
 var lista_tamano: OptionButton
 var lista_paso: OptionButton
 var nombre_tile: Label
@@ -69,6 +73,19 @@ func _ready() -> void:
 	boton_nuevo.focus_mode = Control.FOCUS_NONE
 	boton_nuevo.pressed.connect(func() -> void: nuevo_tile_pedido.emit())
 	add_child(boton_nuevo)
+	var fila := HBoxContainer.new()
+	add_child(fila)
+	boton_editar = NovaEstilo.boton("Editar tile…")
+	boton_editar.tooltip_text = "Cambiar el tile elegido (textura, borde o autotile, pared, tipo, colisión…): los mapas que lo usan se ven con el cambio"
+	boton_editar.focus_mode = Control.FOCUS_NONE
+	boton_editar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	boton_editar.pressed.connect(func() -> void: editar_tile_pedido.emit(_elegido))
+	fila.add_child(boton_editar)
+	boton_borrar = NovaEstilo.boton("Borrar…", NovaEstilo.BOTON_PELIGRO)
+	boton_borrar.tooltip_text = "Quitar el tile del tileset (en los mapas que lo usan, se cambia por otro o se quita)"
+	boton_borrar.focus_mode = Control.FOCUS_NONE
+	boton_borrar.pressed.connect(func() -> void: borrar_tile_pedido.emit(_elegido))
+	fila.add_child(boton_borrar)
 	add_child(HSeparator.new())
 	lista_tamano = OptionButton.new()
 	lista_tamano.tooltip_text = "Casillas por lado del pincel"
@@ -148,7 +165,11 @@ func marcar(id: int) -> void:
 		for i in l.item_count:
 			if int(l.get_item_metadata(i)) == id:
 				l.select(i)
-	nombre_tile.text = _ayuda(id) if tileset != null and tileset.tiene(id) else "Ningún tile elegido"
+	var hay := tileset != null and tileset.tiene(id)
+	nombre_tile.text = _ayuda(id) if hay else "Ningún tile elegido"
+	if boton_editar != null:
+		boton_editar.disabled = not hay
+		boton_borrar.disabled = not hay
 
 
 func elegido() -> int:

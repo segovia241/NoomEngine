@@ -124,13 +124,37 @@ static func tira(fotogramas: Array) -> Image:
 ##   número de fotogramas generados desplazando la tapa), fps, borde (ruta/Image o lista de
 ##   [ruta/Image, ancho en texels]: capas del borde, la última encima), piezas (47 o 16), une_con,
 ##   pared, cornisa, capas ([[ruta/Image, altura]]; con una lista de imágenes en vez de una, la capa
-##   se anima con esos fotogramas: [[[f1, f2, …], altura, fps]], las flores de B2W2), tipo, nombre.
+##   se anima con esos fotogramas: [[[f1, f2, …], altura, fps]], las flores de B2W2), tipo, nombre;
+##   autotile (ruta/Image de un atlas ya hecho) y formato_autotile (Autotile3D.FORMATOS: nova47, nova16,
+##   rpgmaker_a2): en vez de generar el borde, se importa (con sus piezas completas; sin tapa, la tapa es
+##   la pieza rodeada; si sus piezas no miden 16 × texels, el tile lleva sus propios `texels`).
 ## Devuelve el id (0 si falla, con `error`).
 static func anadir_suelo(ts: Tileset3D, opciones: Dictionary, agua: bool = false) -> int:
+	var tile := tile_suelo(ts, opciones, agua)
+	return ts.anadir(tile) if not tile.is_empty() else 0
+
+
+## El tile de suelo de `opciones` (como anadir_suelo) sin añadirlo; vacío si falla (con `error`).
+static func tile_suelo(ts: Tileset3D, opciones: Dictionary, agua: bool = false) -> Dictionary:
 	error = ""
 	var nombre := str(opciones.get("nombre", "Agua" if agua else "Suelo"))
 	var base := limpio(nombre)
 	var tile := {"nombre": nombre, "clase": Tileset3D.CLASE_AGUA if agua else Tileset3D.CLASE_SUELO}
+	# Un atlas de autotile ya hecho (RPG Maker, Tiled, el de Nova).
+	var importado: Image = null
+	var lado_imp := 0
+	var formato := str(opciones.get("formato_autotile", "nova47"))
+	var fuente_auto: Variant = opciones.get("autotile")
+	if fuente_auto != null:
+		var im_auto := imagen(fuente_auto)
+		if im_auto == null:
+			error = "No se pudo leer el autotile (PNG)."
+			return {}
+		importado = Autotile3D.importar(im_auto, formato)
+		lado_imp = Autotile3D.lado_pieza(im_auto, formato)
+		if lado_imp < 2:
+			error = "El autotile es demasiado pequeño para el formato elegido."
+			return {}
 	var tapa: Image = null
 	var fot := 1
 	if opciones.has("fotogramas_png"):
@@ -141,16 +165,24 @@ static func anadir_suelo(ts: Tileset3D, opciones: Dictionary, agua: bool = false
 		if tapa != null and int(opciones.get("desplazar", 0)) > 1:
 			fot = int(opciones["desplazar"])
 			tapa = animar_desplazando(tapa, fot)
+	if tapa == null and importado != null:
+		tapa = Autotile3D.pieza_rodeada(importado, Autotile3D.piezas_de(formato), lado_imp)
 	if tapa == null:
 		error = "Falta la textura del suelo (PNG)."
-		return 0
+		return {}
 	tile["tapa"] = guardar_png(ts, tapa, base)
 	if fot > 1:
 		tile["fotogramas"] = fot
 		tile["fps"] = float(opciones.get("fps", 4.0))
 	var celda := int(16 * ts.texels)
 	var capas_borde := _capas_borde(opciones.get("borde"), celda)
-	if not capas_borde.is_empty():
+	if importado != null:
+		var piezas_imp := Autotile3D.piezas_de(formato)
+		tile["borde"] = guardar_png(ts, importado, base + "_autotile%d" % piezas_imp)
+		tile["piezas"] = piezas_imp
+		if lado_imp != celda:
+			tile["texels"] = lado_imp / 16.0
+	elif not capas_borde.is_empty():
 		var piezas := 16 if int(opciones.get("piezas", 47)) == 16 else 47
 		var atlas := Autotile3D.generar_atlas(capas_borde, celda, piezas)
 		tile["borde"] = guardar_png(ts, atlas, base + "_borde%d" % piezas)
@@ -175,7 +207,7 @@ static func anadir_suelo(ts: Tileset3D, opciones: Dictionary, agua: bool = false
 	if not capas.is_empty():
 		tile["capas"] = capas
 	tile["tipo"] = int(opciones.get("tipo", Tileset3D.TIPO_AGUA if agua else Tileset3D.TIPO_SUELO))
-	return ts.anadir(tile)
+	return tile
 
 
 ## Las capas del borde: una imagen (ancho = su alto, como mucho media casilla) o [[imagen, ancho], …].
@@ -196,6 +228,12 @@ static func _capas_borde(borde: Variant, celda: int) -> Array:
 ## Añade un objeto: `opciones` sprite (ruta/Image), forma ("cruz", "plano", "bloque"), alto, bloquea,
 ## tipo, tapa y pared (el bloque; si no, el sprite), nombre. Devuelve el id (0 si falla).
 static func anadir_objeto(ts: Tileset3D, opciones: Dictionary) -> int:
+	var tile := tile_objeto(ts, opciones)
+	return ts.anadir(tile) if not tile.is_empty() else 0
+
+
+## El tile objeto de `opciones` sin añadirlo; vacío si falla (con `error`).
+static func tile_objeto(ts: Tileset3D, opciones: Dictionary) -> Dictionary:
 	error = ""
 	var nombre := str(opciones.get("nombre", "Objeto"))
 	var base := limpio(nombre)
@@ -207,7 +245,7 @@ static func anadir_objeto(ts: Tileset3D, opciones: Dictionary) -> int:
 	var spr := imagen(opciones.get("sprite"))
 	if spr == null:
 		error = "Falta el sprite del objeto (PNG)."
-		return 0
+		return {}
 	tile["sprite"] = guardar_png(ts, spr, base)
 	for campo in ["tapa", "pared"]:
 		var im := imagen(opciones.get(campo))
@@ -217,4 +255,48 @@ static func anadir_objeto(ts: Tileset3D, opciones: Dictionary) -> int:
 		tile["alto"] = float(opciones["alto"])
 	if opciones.has("tipo"):
 		tile["tipo"] = int(opciones["tipo"])
-	return ts.anadir(tile)
+	return tile
+
+
+## Cambia un tile que ya existe (mismo id: los mapas que lo usan lo ven cambiado al cargarse). `opciones`
+## como al crearlo, solo con lo que cambia: los PNG que no se dan (tapa, sprite, borde, pared, cornisa,
+## capas, la animación) se quedan los de antes; nombre, tipo, forma, alto y bloquea, los nuevos.
+## Devuelve si se pudo (si no, `error`). Hay que guardar el tileset después.
+static func actualizar(ts: Tileset3D, id: int, opciones: Dictionary) -> bool:
+	error = ""
+	if not ts.tiene(id):
+		error = "No hay tile %d en el tileset." % id
+		return false
+	var viejo: Dictionary = ts.tile(id).duplicate(true)
+	var objeto := ts.es_objeto(id)
+	var op := opciones.duplicate()
+	if not op.has("nombre"):
+		op["nombre"] = viejo.get("nombre", "Tile")
+	var principal := "sprite" if objeto else "tapa"
+	var principal_viejo := not op.has(principal) and not op.has("autotile") and not op.has("fotogramas_png")
+	if principal_viejo and viejo.has(principal):
+		op[principal] = ts.a_abs(ts.ruta_png(str(viejo[principal])))
+	for campo in ["pared", "cornisa", "tapa"]:
+		if campo != principal and not op.has(campo) and viejo.has(campo):
+			op[campo] = ts.a_abs(ts.ruta_png(str(viejo[campo])))
+	for campo in ["tipo", "forma", "alto", "bloquea"]:
+		if not op.has(campo) and viejo.has(campo):
+			op[campo] = viejo[campo]
+	var nuevo := tile_objeto(ts, op) if objeto else tile_suelo(ts, op, ts.clase(id) == Tileset3D.CLASE_AGUA)
+	if nuevo.is_empty():
+		return false
+	if not objeto:
+		if principal_viejo:
+			for campo in ["tapa", "fotogramas", "fps"]:
+				if viejo.has(campo) and not op.has("desplazar"):
+					nuevo[campo] = viejo[campo]
+		if not op.has("borde") and not op.has("autotile") and viejo.has("borde"):
+			for campo in ["borde", "piezas", "texels"]:
+				if viejo.has(campo):
+					nuevo[campo] = viejo[campo]
+		for campo in ["capas", "une_con"]:
+			if not op.has(campo) and viejo.has(campo):
+				nuevo[campo] = viejo[campo]
+	nuevo["id"] = id
+	ts.tiles[id] = nuevo
+	return true

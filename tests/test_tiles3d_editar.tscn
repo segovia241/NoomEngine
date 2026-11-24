@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/test_tiles3d_editar.gd" id="1"]
+
+[node name="TestTiles3DEditar" type="Node"]
+script = ExtResource("1")

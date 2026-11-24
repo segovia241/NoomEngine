@@ -67,7 +67,8 @@ static func _casilla(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2
 	var suelo := int(dato[1])
 	var id := RejillaTiles3D.id_de(suelo)
 	var t: Dictionary = ts.tile(id) if ts != null else {}
-	var tx := ts.texels if ts != null else 1.0
+	# Texels por unidad: los del tile (un autotile importado de 32 o 48 px por casilla) o los del tileset.
+	var tx := float(t.get("texels", ts.texels if ts != null else 1.0))
 	var e := r.esquinas(c)
 	var x0 := c.x * TILE
 	var z0 := c.y * TILE
@@ -90,7 +91,7 @@ static func _casilla(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2
 				_quad_tapa(g, _sup(g, str(capa[0]), true, fc, vc), p, float(capa[1]), tx)
 		var borde := str(t.get("borde", ""))
 		if not borde.is_empty():
-			_borde(g, r, ts, c, p, borde, int(t.get("piezas", 47)))
+			_borde(g, r, ts, c, p, borde, int(t.get("piezas", 47)), tx)
 	var pared := str(t.get("pared", ts.pared if ts != null else ""))
 	var cornisa := str(t.get("cornisa", ts.cornisa if ts != null else ""))
 	for l in RejillaTiles3D.LADOS.size():
@@ -124,14 +125,13 @@ static func _quad_tapa(g: Dictionary, s: Dictionary, p: Array, alto: float, tx: 
 
 
 ## La pieza de borde del autotile (si alguna vecina es distinta), un poco por encima de la tapa.
-static func _borde(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, p: Array, png: String, piezas: int) -> void:
+static func _borde(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, p: Array, png: String, piezas: int, tx := 1.0) -> void:
 	var m := Autotile3D.mascara_de(c, func(v: Vector2i) -> bool: return r.igual_para_borde(c, v))
 	if Autotile3D.reducir(m) == 0xff or (piezas == 16 and m & 0x55 == 0x55):
 		return
 	var i := Autotile3D.pieza(m, piezas)
 	if i < 0:
 		return
-	var tx := ts.texels if ts != null else 1.0
 	var lado := TILE * tx
 	var o := Vector2(Autotile3D.celda(i, piezas)) * lado
 	var d := 0.001
