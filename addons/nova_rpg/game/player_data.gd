@@ -150,6 +150,14 @@ func step_repel() -> bool:
 	return repel_steps == 0
 
 
+## Un paso en el mapa para los contadores de evolución (LevelWalk: Pawmo, Bramblin): cada Pokémon
+## del equipo que no esté debilitado suma uno (Evolutions.count).
+func count_step() -> void:
+	for p in party:
+		if not p.is_fainted():
+			Evolutions.count(p, "steps")
+
+
 func to_dict() -> Dictionary:
 	return {"player_name": player_name, "appearance": appearance, "trainer_id": trainer_id, "money": money, "bag": bag.to_dict(),
 		"party": party.map(func(p: PartyPokemon) -> Dictionary: return p.to_dict()),

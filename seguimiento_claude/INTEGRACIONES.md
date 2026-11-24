@@ -11,7 +11,7 @@ hijos** (redondeada); al cambiar un detalle, recalcula hacia arriba hasta la ra�
 Fuentes al crearlo (21/11/2026): `docs/MVP.md`, `docs/PENDIENTES.md`, `docs/EDITOR_MAPAS_DISENO.md` y
 los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 
-**Nova en total: 79 %**
+**Nova en total: 80 %**
 
 ---
 
@@ -84,7 +84,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
     - Animación de las puertas y cámara de entrada — 0 %
   - Carteles y scripts — 0 %
 
-## 2. Combate — 89 %
+## 2. Combate — 92 %
 - **Reglas (simulador de Showdown portado)** — 100 % (`docs/BATTLE_SIMULATOR.md`)
 - **IA de los rivales** — 100 %
 - **Escena individual** (presentación, cámara, animaciones, PS, mensajes) — 100 % (`docs/BATTLE_STAGE.md`)
@@ -114,11 +114,12 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 - **Aprender movimientos** — 50 %
   - Aprender con hueco libre — 100 %
   - Olvidar uno con cuatro — 0 %
-- **Evolución** — 50 % (`docs/EVOLUTION.md`)
+- **Evolución** — 100 % (`docs/EVOLUTION.md`)
   - Escena y cancelar — 100 %
   - Métodos de nivel, objeto e intercambio — 100 %
-  - Métodos de contador y evento — 0 %
-  - Movimientos de evolución — 0 %
+  - Métodos de contador y evento (pasos, movimiento usado, retroceso, de su especie vencidos, monedas, críticos y PS perdidos en un combate, eventos) — 100 % (`PartyPokemon.evo_counters`, `test_evolution`)
+  - Como CheckEvolveSpecies de B2W2 (Piedra Eterna, amistad 220, día y noche por estación, personalidad de Wurmple, lugar con `RpgMap.evolution_flags`, belleza) — 100 % (`test_evolution`)
+  - Movimientos de evolución (los de «nivel 0» y los de su nivel; sin hueco quedan en `not_learned`) — 100 % (`test_evolution`)
 - **Mochila en combate** — 100 %
 - **Cambiar de Pokémon y huir** — 100 %
   - Cambiar de Pokémon — 100 %

@@ -20,7 +20,7 @@ func _ready() -> void:
 	RpgInput.ensure_actions()
 	# 1. Árboles
 	var t := EvolutionTree.for_species("eevee")
-	check(t != null and t.evolutions_from("eevee").size() == 8, "Eevee: 8 ramas (%d)" % (t.evolutions_from("eevee").size() if t else -1))
+	check(t != null and t.evolutions_from("eevee").size() == 10, "Eevee: 10 ramas, con las de Roca Musgo y Roca Hielo de B2W2 (%d)" % (t.evolutions_from("eevee").size() if t else -1))
 	check(EvolutionTree.for_species("flareon") == t, "Flareon está en el árbol de Eevee")
 	var cz := EvolutionTree.for_species("charizard")
 	var forms := cz.megas_of("charizard").map(func(m): return m.form)
@@ -35,7 +35,9 @@ func _ready() -> void:
 		var e := Evolutions.item_target(ee, stone)
 		check(e != null and e.into == want[stone], "Eevee + %s -> %s" % [stone, e.into if e else "nada"])
 	check(Evolutions.item_target(ee, &"dawnstone") == null, "Eevee no evoluciona con Piedra Alba")
-	ee.happiness = 200
+	ee.happiness = 219
+	check(Evolutions.level_up_target(ee, {"time": "afternoon"}) == null, "con 219 de amistad no basta (EVO_FRIENDSHIP de B2W2: 220)")
+	ee.happiness = 220
 	ee.moves = PackedStringArray(["tackle"])   # sin movimientos de tipo Hada (si no, Sylveon manda)
 	check(Evolutions.level_up_target(ee, {"time": "afternoon"}).into == "espeon", "Eevee feliz de día -> Espeon")
 	check(Evolutions.level_up_target(ee, {"time": "night"}).into == "umbreon", "Eevee feliz de noche -> Umbreon")
@@ -56,6 +58,7 @@ func _ready() -> void:
 	check(se != null and se.into == "scizor", "Scyther con Revestimiento Metálico al intercambiar -> Scizor")
 	var res := Evolutions.evolve(sc, se)
 	check(sc.species == "Scizor" and sc.item == &"" and res["consumed_item"] == "metalcoat", "evolve(): especie nueva y gasta el objeto")
+	await _b2w2_y_contadores()
 	# 3. Flags
 	PlayerData.new_game()
 	check(GameFlags.is_on("exp_gain") and not GameFlags.is_on("battle_evolution"), "flags por defecto (experiencia sí, evolución en combate no)")
@@ -108,6 +111,155 @@ func _ready() -> void:
 	check(r_off["evolved"] == "" and r_off["pending"], "sin el flag: queda pendiente para el final del combate (%s)" % [r_off])
 	print("PROBE ", "OK" if fails.is_empty() else "FAIL " + str(fails))
 	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+## Lo de CheckEvolveSpecies de B2W2 (Piedra Eterna, estaciones, personalidad, lugar, belleza), los
+## contadores (pasos, veces que usa un movimiento, retroceso, de su especie vencidos, monedas), lo de
+## después del combate y los eventos, y los movimientos al evolucionar.
+func _b2w2_y_contadores() -> void:
+	print("  -- B2W2: Piedra Eterna, estación, personalidad, lugar")
+	var ch := PartyPokemon.create("charmander", 16)
+	ch.item = &"everstone"
+	check(Evolutions.level_up_target(ch) == null, "con la Piedra Eterna no evoluciona por nivel")
+	var ee := PartyPokemon.create("eevee", 20)
+	ee.item = &"everstone"
+	check(Evolutions.item_target(ee, &"firestone") != null, "con objetos sí (EVO_CHECK_ITEM)")
+	var mc := PartyPokemon.create("machoke", 40)
+	mc.item = &"everstone"
+	check(Evolutions.trade_target(mc) == null, "ni por intercambio")
+	var kd := PartyPokemon.create("kadabra", 20)
+	kd.item = &"everstone"
+	var kde := Evolutions.trade_target(kd)
+	check(kde != null and kde.into == "alakazam", "Kadabra evoluciona aunque la lleve")
+	var kb := PartyPokemon.create("karrablast", 20)
+	var sh := PartyPokemon.create("shelmet", 20)
+	check(Evolutions.trade_target(kb, "shelmet", {"trade_partner": sh}) != null, "Karrablast por Shelmet -> Escavalier")
+	sh.item = &"everstone"
+	check(Evolutions.trade_target(kb, "shelmet", {"trade_partner": sh}) == null, "si Shelmet lleva la Piedra Eterna, no")
+	var e2 := PartyPokemon.create("eevee", 20)
+	e2.happiness = 255
+	e2.moves = PackedStringArray(["tackle"])
+	var night := ""
+	var day := ""
+	for h in 24:
+		if CaptureCalc.is_night(3, h) and night.is_empty(): night = str(h)
+		if not CaptureCalc.is_night(3, h) and day.is_empty(): day = str(h)
+	check(Evolutions.level_up_target(e2, {"season": 3, "hour": int(night)}).into == "umbreon"
+		and Evolutions.level_up_target(e2, {"season": 3, "hour": int(day)}).into == "espeon",
+		"día y noche con las horas de la estación (IsDayPeriodNight)")
+	var w := PartyPokemon.create("wurmple", 7)
+	w.personality = 4 << 16
+	check(Evolutions.level_up_target(w).into == "silcoon", "Wurmple: personalidad alta % 10 < 5 -> Silcoon")
+	w.personality = 5 << 16
+	check(Evolutions.level_up_target(w).into == "cascoon", "personalidad alta % 10 ≥ 5 -> Cascoon")
+	var mg := PartyPokemon.create("magneton", 35)
+	check(Evolutions.level_up_target(mg) == null, "Magneton fuera de un campo magnético no evoluciona")
+	check(Evolutions.level_up_target(mg, {"location_flags": ["Magnetic"]}).into == "magnezone", "en la Cueva Electrolito (Magnetic) -> Magnezone")
+	var e3 := PartyPokemon.create("eevee", 20)
+	e3.moves = PackedStringArray(["tackle"])
+	check(Evolutions.level_up_target(e3, {"location_flags": ["MossRock"]}).into == "leafeon", "Roca Musgo -> Leafeon")
+	check(Evolutions.level_up_target(e3, {"location_flags": ["IceRock"]}).into == "glaceon", "Roca Hielo -> Glaceon")
+	Evolutions.location_flags = PackedStringArray(["IceRock"])
+	check(Evolutions.level_up_target(e3, Evolutions.game_context()).into == "glaceon", "game_context() lleva las marcas del mapa")
+	Evolutions.location_flags = PackedStringArray()
+	var beauty := Evolution.new()
+	beauty.species = "feebas"
+	beauty.into = "milotic"
+	beauty.method = "Beauty"
+	beauty.parameter = "170"
+	var fb := PartyPokemon.create("feebas", 20)
+	fb.contest["beauty"] = 169
+	var b_no := Evolutions._check(fb, beauty, {})
+	fb.contest["beauty"] = 170
+	check(not b_no and Evolutions._check(fb, beauty, {}), "Beauty: belleza ≥ 170")
+	print("  -- contadores")
+	PlayerData.new_game()
+	var pm := PartyPokemon.create("pawmo", 25)
+	PlayerData.current.add_to_party(pm)
+	for i in 999:
+		PlayerData.current.count_step()
+	check(Evolutions.level_up_target(pm) == null, "Pawmo con 999 pasos, aún no")
+	PlayerData.current.count_step()
+	var pe := Evolutions.level_up_target(pm)
+	check(pe != null and pe.into == "pawmot", "con 1000 pasos en el equipo -> Pawmot (LevelWalk)")
+	check(PartyPokemon.from_dict(pm.to_dict()).evo_counters.get("steps", 0) == 1000, "los contadores se guardan con la partida")
+	pm.moves = PackedStringArray(["thundershock", "quickattack", "nuzzle"])
+	var expected := PartyPokemon.create("pawmot", 25).moves_learned_at(0)
+	var res := Evolutions.evolve(pm, pe)
+	check(not expected.is_empty() and Array(res["learned"]).has(expected[0]), "aprende sus movimientos de evolución (%s)" % [res["learned"]])
+	check(not pm.evo_counters.has("steps"), "y los pasos se gastan")
+	var full := PartyPokemon.create("pawmo", 25)
+	full.moves = PackedStringArray(["thundershock", "quickattack", "nuzzle", "dig"])
+	var res2 := Evolutions.evolve(full, pe)
+	check(Array(res2["not_learned"]).has(expected[0]) and full.moves.size() == 4, "con cuatro movimientos quedan en not_learned (%s)" % [res2["not_learned"]])
+	var st := PartyPokemon.create("stantler", 30)
+	Evolutions.count(st, "move:psyshieldbash", 19)
+	check(Evolutions.level_up_target(st) == null, "Stantler con 19 Asalto Barrera, aún no")
+	Evolutions.count(st, "move:psyshieldbash")
+	check(Evolutions.level_up_target(st).into == "wyrdeer", "con 20 -> Wyrdeer (LevelUseMoveCount)")
+	var bs := PartyPokemon.create("basculinwhitestriped", 30)
+	bs.gender = "F"
+	Evolutions.count(bs, "recoil", 294)
+	var be := Evolutions.level_up_target(bs)
+	check(be != null and be.into == "basculegionf", "Basculin con 294 PS de retroceso -> Basculegion (hembra) (%s)" % [be.into if be else "nada"])
+	var bi := PartyPokemon.create("bisharp", 55)
+	bi.item = &"leaderscrest"
+	Evolutions.count(bi, "crest:leaderscrest", 3)
+	check(Evolutions.level_up_target(bi).into == "kingambit", "Bisharp tras vencer a 3 de su especie con el objeto -> Kingambit")
+	var gm := PartyPokemon.create("gimmighoul", 20)
+	check(Evolutions.level_up_target(gm, {"coins": 998}) == null and Evolutions.level_up_target(gm, {"coins": 999}).into == "gholdengo",
+		"Gimmighoul con 999 monedas -> Gholdengo")
+	print("  -- después del combate y eventos")
+	var fg := PartyPokemon.create("farfetchdgalar", 30)
+	check(Evolutions.after_battle_target(fg, {"crits": 2}) == null and Evolutions.after_battle_target(fg, {"crits": 3}).into == "sirfetchd",
+		"Farfetch'd de Galar con 3 críticos en un combate -> Sirfetch'd")
+	var yg := PartyPokemon.create("yamaskgalar", 34)
+	check(Evolutions.after_battle_target(yg, {"damage": 49}).into == "runerigus", "Yamask de Galar con 49 PS perdidos -> Runerigus")
+	yg.hp = 0
+	check(Evolutions.after_battle_target(yg, {"damage": 49}) == null, "debilitado, no")
+	var kf := PartyPokemon.create("kubfu", 30)
+	check(Evolutions.event_target(kf, "urshifurapidstrike").into == "urshifurapidstrike" and Evolutions.event_target(kf).into == "urshifu",
+		"Kubfu por evento (Event): la rama pedida o la primera")
+	check(Evolutions.level_up_target(kf) == null, "los eventos no saltan al subir de nivel")
+	await _contadores_combate()
+
+
+## El combate cuenta los movimientos usados (record_battle_counters).
+func _contadores_combate() -> void:
+	PlayerData.new_game()
+	GameFlags.set_flag("battle_evolution", false)
+	var st := PartyPokemon.create("stantler", 50)
+	st.moves = PackedStringArray(["psyshieldbash"])
+	st.reset_pp()
+	PlayerData.current.add_to_party(st)
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_seed = "1,2,3,4"
+	battle.encounter = 1
+	battle.wild_team = "Snorlax\nLevel: 100\n- Splash"
+	add_child(battle)
+	var turns := 0
+	var t := 0
+	while t < 60 * 180 and turns < 3:
+		await frames(1)
+		t += 1
+		if t % 30 == 0: Input.action_press("nova_a")
+		if t % 30 == 2: Input.action_release("nova_a")
+		if battle.mode == 2:
+			battle.runner.choose("p1", "move 1")
+			turns += 1
+			await frames(5)
+	while battle.mode != 2 and t < 60 * 240:
+		await frames(1)
+		t += 1
+		if t % 30 == 0: Input.action_press("nova_a")
+		if t % 30 == 2: Input.action_release("nova_a")
+	check(battle.bridge != null and turns == 3, "el combate llega a tres turnos (%d)" % turns)
+	if battle.bridge != null:
+		var counters: Dictionary = battle.bridge.record_battle_counters()
+		check(Evolutions.counter(st, "move:psyshieldbash") == 3, "el combate cuenta las veces que usa Asalto Barrera (%d)" % Evolutions.counter(st, "move:psyshieldbash"))
+		check(counters.is_empty() or counters.has(0), "y devuelve los contadores del combate (%s)" % [counters])
+	battle.queue_free()
+	await frames(10)
 
 
 func battle_evo(flag: bool) -> Dictionary:

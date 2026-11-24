@@ -1179,7 +1179,7 @@ func _award_exp(foe_name: String) -> void:
 ## Tras subir de nivel: con el flag battle_evolution evoluciona ya (escena de evolución encima del
 ## combate y el Pokémon del simulador cambia de especie); si no, al terminar el combate.
 func _check_level_evolution(i: int, pk: PartyPokemon, on_field: bool) -> void:
-	var ctx := {"in_battle": true, "party": bridge.party, "bag": PlayerData.current.bag, "party_data": PlayerData.current}
+	var ctx := Evolutions.game_context({"in_battle": true, "party": bridge.party})
 	if Evolutions.level_up_target(pk, ctx) == null:
 		return
 	if not GameFlags.is_on("battle_evolution"):
@@ -1206,16 +1206,24 @@ func _check_level_evolution(i: int, pk: PartyPokemon, on_field: bool) -> void:
 		_refresh_panel(_exp_pos)
 
 
-## Al terminar el combate: las evoluciones por nivel pendientes (sin el flag battle_evolution).
+## Al terminar el combate: los contadores de evolución del combate (BattleBagBridge.
+## record_battle_counters), las evoluciones por nivel pendientes (sin el flag battle_evolution) y las
+## que dependen del combate (Evolutions.after_battle_target: golpes críticos, PS perdidos).
 func _run_pending_evolutions() -> void:
 	if bridge == null:
 		return
+	var counters := bridge.record_battle_counters()
+	for i in counters:
+		if not _pending_evolutions.has(i) and i < bridge.party.size() 				and Evolutions.after_battle_target(bridge.party[i], counters[i]) != null:
+			_pending_evolutions.append(i)
 	for i in _pending_evolutions:
 		if i >= bridge.party.size():
 			continue
 		var pk := bridge.party[i]
-		var ctx := {"party": bridge.party, "bag": PlayerData.current.bag, "party_data": PlayerData.current}
+		var ctx := Evolutions.game_context({"party": bridge.party})
 		var evo := Evolutions.level_up_target(pk, ctx)
+		if evo == null:
+			evo = Evolutions.after_battle_target(pk, counters.get(i, {}), ctx)
 		if evo == null or pk.is_fainted():   # los debilitados no evolucionan
 			continue
 		var scene := EvolutionScene.open_overlay(self, pk, evo, ctx)

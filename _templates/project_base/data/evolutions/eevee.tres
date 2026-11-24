@@ -27,38 +27,54 @@ parameter = "icestone"
 [sub_resource type="Resource" id="Resource_q10q4"]
 script = ExtResource("1_wqhgs")
 species = "eevee"
+into = "glaceon"
+method = "LocationFlag"
+parameter = "IceRock"
+note = "Roca Hielo del Monte Tuerca (B2W2)"
+
+[sub_resource type="Resource" id="Resource_jt25f"]
+script = ExtResource("1_wqhgs")
+species = "eevee"
 into = "jolteon"
 method = "Item"
 parameter = "thunderstone"
 
-[sub_resource type="Resource" id="Resource_jt25f"]
+[sub_resource type="Resource" id="Resource_53peh"]
 script = ExtResource("1_wqhgs")
 species = "eevee"
 into = "leafeon"
 method = "Item"
 parameter = "leafstone"
 
-[sub_resource type="Resource" id="Resource_53peh"]
+[sub_resource type="Resource" id="Resource_wqtow"]
+script = ExtResource("1_wqhgs")
+species = "eevee"
+into = "leafeon"
+method = "LocationFlag"
+parameter = "MossRock"
+note = "Roca Musgo del Bosque Azulejo (B2W2)"
+
+[sub_resource type="Resource" id="Resource_gw06q"]
 script = ExtResource("1_wqhgs")
 species = "eevee"
 into = "sylveon"
 method = "HappinessMoveType"
 parameter = "Fairy"
 
-[sub_resource type="Resource" id="Resource_wqtow"]
+[sub_resource type="Resource" id="Resource_3yiyq"]
 script = ExtResource("1_wqhgs")
 species = "eevee"
 into = "umbreon"
 method = "HappinessNight"
 
-[sub_resource type="Resource" id="Resource_gw06q"]
+[sub_resource type="Resource" id="Resource_6ocxk"]
 script = ExtResource("1_wqhgs")
 species = "eevee"
 into = "vaporeon"
 method = "Item"
 parameter = "waterstone"
 
-[sub_resource type="Resource" id="Resource_3yiyq"]
+[sub_resource type="Resource" id="Resource_xrw32"]
 script = ExtResource("2_qsqb6")
 species = "eevee"
 form = "eeveegmax"
@@ -67,5 +83,5 @@ kind = "gigantamax"
 [resource]
 script = ExtResource("3_uiqc2")
 root = "eevee"
-evolutions = Array[ExtResource("1_wqhgs")]([SubResource("Resource_ydfm6"), SubResource("Resource_lyx4k"), SubResource("Resource_78jh3"), SubResource("Resource_q10q4"), SubResource("Resource_jt25f"), SubResource("Resource_53peh"), SubResource("Resource_wqtow"), SubResource("Resource_gw06q")])
-megas = Array[ExtResource("2_qsqb6")]([SubResource("Resource_3yiyq")])
+evolutions = Array[ExtResource("1_wqhgs")]([SubResource("Resource_ydfm6"), SubResource("Resource_lyx4k"), SubResource("Resource_78jh3"), SubResource("Resource_q10q4"), SubResource("Resource_jt25f"), SubResource("Resource_53peh"), SubResource("Resource_wqtow"), SubResource("Resource_gw06q"), SubResource("Resource_3yiyq"), SubResource("Resource_6ocxk")])
+megas = Array[ExtResource("2_qsqb6")]([SubResource("Resource_xrw32")])

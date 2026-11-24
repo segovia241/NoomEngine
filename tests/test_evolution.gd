@@ -1,7 +1,9 @@
 extends Node
 ## Evolución en un proyecto nuevo (tests/data/evolution_probe.gd.txt): árboles (EvolutionTree,
 ## con Megas/Primigenia/Gigamax), condiciones (nivel, piedra, sexo, amistad y hora, intercambio con
-## objeto), flags (GameFlags), las piedras de Eevee desde la mochila con la escena de evolución y la
+## objeto), lo de CheckEvolveSpecies de B2W2 (Piedra Eterna, amistad 220, estación, personalidad, lugar,
+## belleza), los contadores (pasos, movimiento usado, retroceso, especie vencida, monedas, también los
+## del combate), lo de después del combate, los eventos, los movimientos de evolución, flags (GameFlags), las piedras de Eevee desde la mochila con la escena de evolución y la
 ## evolución en combate con y sin el flag battle_evolution.
 ##   godot --headless --path . res://tests/test_evolution.tscn
 

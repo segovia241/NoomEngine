@@ -17,7 +17,15 @@ into = "magnezone"
 method = "Item"
 parameter = "thunderstone"
 
+[sub_resource type="Resource" id="Resource_cy3jx"]
+script = ExtResource("1_ff4hn")
+species = "magneton"
+into = "magnezone"
+method = "LocationFlag"
+parameter = "Magnetic"
+note = "Cueva Electrolito (B2W2)"
+
 [resource]
 script = ExtResource("3_v83fp")
 root = "magnemite"
-evolutions = Array[ExtResource("1_ff4hn")]([SubResource("Resource_akq6s"), SubResource("Resource_8v1wr")])
+evolutions = Array[ExtResource("1_ff4hn")]([SubResource("Resource_akq6s"), SubResource("Resource_8v1wr"), SubResource("Resource_cy3jx")])
