@@ -67,6 +67,10 @@ Jugar el juego dentro de la ventana de Nova (pestaña «Jugar», addon `addons/n
 de fotogramas por TCP local): `docs/JUGAR_EN_NOVA.md` (uso, protocolo, cómo se esconde la ventana real,
 limitaciones por plataforma y rendimiento). Prueba: `tests/test_play_tab.gd`.
 
+Datos del juego sin el inspector de Godot (pestaña «Datos»: entrenadores con equipo, IA, premio, músicas y
+frases; tablas de encuentros por mapa y estación; tiendas (bloques `mart` de los `.pks`); objetos; regalos `givemon`):
+`docs/NOVA_DATOS.md` (`main/Tool/datos/`). Prueba: `tests/test_nova_datos.gd`.
+
 Estilo de la app Nova (no del juego): tema global `themes/nova_theme.tres` generado por
 `tools/ui/build_nova_theme.gd` desde la paleta de `main/components/nova_estilo.gd`, variantes
 (`BotonPrimario`, `Titulo`, `PanelTarjeta`…) y componentes en `main/components/`; nada de `theme` por

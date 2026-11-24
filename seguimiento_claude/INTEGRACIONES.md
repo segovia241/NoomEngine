@@ -179,12 +179,20 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 - **Final del juego (créditos)** — 0 %
 - **Datos de la partida** (dinero, tiempo, flags, vars, Dex) — 100 %
 
-## 4. Herramientas de Nova — 81 %
+## 4. Herramientas de Nova — 80 %
 - **Crear proyectos, plantilla `.novatpl` y sandbox** — 100 % (`docs/SANDBOX.md`)
 - **Jugar dentro de Nova (pestaña Jugar)** — 100 % (`docs/JUGAR_EN_NOVA.md`)
 - **Estilo de la app y tema del juego** — 100 % (`docs/ESTILO_NOVA.md`, `docs/TEMA_JUEGO.md`)
 - **Recursos por lotes** (sprites, iconos, gritos) — 100 %
 - **Battle Lab y escenas sueltas** — 100 %
+- **Datos del juego sin el inspector (pestaña Datos)** — 71 % (`docs/NOVA_DATOS.md`)
+  - Entrenadores (equipo, IA, dificultad, premio, sprite, músicas, frases, dobles) — 100 %
+  - Tablas de encuentros por mapa y estación — 100 %
+  - Tiendas (bloques `mart` de los `.pks`) — 100 %
+  - Objetos (nombre, precio, descripción, icono, efecto) — 100 %
+  - Regalos (`givemon` de los scripts) — 100 %
+  - Elegir el inicial (no existe aún en la plantilla) — 0 %
+  - IA de combate que use `ai_flags` — 0 %
 - **Scripts `.pks`** — 72 % (`docs/SCRIPTING.md`)
   - Compilador — 100 %
   - Coloreado en VS Code — 100 %

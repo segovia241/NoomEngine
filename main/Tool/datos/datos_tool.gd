@@ -8,6 +8,9 @@ extends Control
 const SECCIONES := [
 	["Entrenadores", preload("res://main/Tool/datos/ui/seccion_entrenadores.gd")],
 	["Encuentros", preload("res://main/Tool/datos/ui/seccion_encuentros.gd")],
+	["Tiendas", preload("res://main/Tool/datos/ui/seccion_tiendas.gd")],
+	["Objetos", preload("res://main/Tool/datos/ui/seccion_objetos.gd")],
+	["Regalos", preload("res://main/Tool/datos/ui/seccion_regalos.gd")],
 ]
 
 var proyecto: ProyectoDatos

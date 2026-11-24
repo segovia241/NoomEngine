@@ -61,7 +61,7 @@ movimientos.
 |---|---|---|
 | 1 | **Mapas 2D completos** (fases 3-8 del editor): crear mapas nuevos, cabecera (música, clima, tipo, cartel), conexiones, borde y tamaño, encuentros por mapa, pintura avanzada | en el editor de Godot |
 | 2 | **Editor de tilesets** (metatiles, comportamientos, animaciones, estaciones) | en Godot o con los conversores |
-| 3 | **Editores de datos con pestaña propia**: entrenadores (equipo, IA, premio, sprite, música), tablas de encuentros, tiendas, objetos, regalos e iniciales | en el inspector de Godot |
+| 3 | ~~**Editores de datos con pestaña propia**: entrenadores (equipo, IA, premio, sprite, música), tablas de encuentros, tiendas, objetos, regalos e iniciales~~ **Hecho** (pestaña «Datos», `docs/NOVA_DATOS.md`); falta elegir el inicial (no existe aún en la plantilla) y que el combate use la IA (`ai_flags`) | en Nova |
 | 4 | **Scripts `.pks` dentro de Nova**: editor con coloreado y errores, compilar al guardar o importar, y los comandos que faltan (`trainerbattle_double` y demás, `setmetatile`, `giveegg`) | en VS Code |
 | 5 | **Editor 3D**, lo que queda: saltos de salientes, editar warps (destino) y carteles/scripts, poner o cambiar trozos, cabecera del mapa 3D (nombre, música, clima, cámara), miniaturas en la paleta | — |
 | 6 | **Panel del proyecto**: nombre e icono del juego, resolución, pantalla de título, presentación del profesor, estilos de mensajes, tema del juego, Pokédex regional | en el inspector de Godot o en `project.godot` |

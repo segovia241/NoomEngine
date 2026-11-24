@@ -6,6 +6,9 @@ extends Node
 ##     frases, dobles), crear uno nuevo y que Godot lo cargue como TrainerData.
 ##   - Encuentros: huecos y probabilidades de B2W2, activar y quitar tipos, tasas, guardar sin
 ##     cambios igual, tabla nueva, ponerla en un mapa (todo el año y por estación) y buscar especies.
+##   - Objetos: nombre, precio, descripción, icono, efecto y parámetros; objeto nuevo.
+##   - Tiendas: los bloques mart de los .pks (leer, cambiar sin tocar el resto, compilar, nueva).
+##   - Regalos: los givemon de los scripts (especie, nivel y objeto).
 ##   godot --headless --path . res://tests/test_nova_datos.tscn
 var fails := 0
 var base := ""
@@ -31,6 +34,9 @@ func _ready() -> void:
 
 	await _entrenadores(tool)
 	await _encuentros(tool)
+	await _objetos(tool)
+	await _tiendas(tool)
+	await _regalos(tool)
 
 	OS.execute("rm", ["-rf", base])
 	print("\nRESULTADO: %s (%d fallos)" % ["PASA" if fails == 0 else "FALLA", fails])
@@ -46,7 +52,7 @@ func _crear_proyecto() -> void:
 	var plantilla := ProjectSettings.globalize_path("res://_templates/project_base")
 	DirAccess.make_dir_recursive_absolute(proj.path_join("addons"))
 	OS.execute("cp", ["-r", ProjectSettings.globalize_path("res://addons/nova_rpg"), proj.path_join("addons/")])
-	for d in ["data/trainers", "data/music", "data/encounters", "graphics/battle/trainers/front", "scripts",
+	for d in ["data/trainers", "data/music", "data/encounters", "data/items", "graphics/items", "graphics/battle/trainers/front", "scripts",
 			"scenes/maps", "data/tilesets", "graphics/tilesets", "addons/nova_rpg"]:
 		DirAccess.make_dir_recursive_absolute(proj.path_join(d).get_base_dir())
 		if d != "addons/nova_rpg":
@@ -201,3 +207,113 @@ func _encuentros(tool: DatosTool) -> void:
 		and not _texto(proj.path_join("scenes/maps/route_1.tscn")).contains("season_encounter_tables"), "quitarla de invierno deja el mapa sin tablas por estación")
 	check(EncuentrosDoc.asignar_a_mapa(sec.mapas, "res://scenes/maps/route_1.tscn", "res://data/encounters/cueva_prueba.tres") == OK
 		and EncuentrosDoc.tablas_de_mapa(sec.mapas, "res://scenes/maps/route_1.tscn")["base"] == "res://data/encounters/cueva_prueba.tres", "y como tabla de todo el año")
+
+
+func _objetos(tool: DatosTool) -> void:
+	print("Objetos")
+	var it := GameItem.new()
+	var bien := true
+	for k: String in ObjetoJuegoDoc.DEFECTOS:
+		if not TscnValor.iguales(it.get(k), ObjetoJuegoDoc.DEFECTOS[k]):
+			bien = false
+			print("    defecto distinto: ", k)
+	check(bien, "ObjetoJuegoDoc.DEFECTOS = GameItem.new()")
+	var sec: SeccionObjetos = tool.seccion("Objetos")
+	check(sec.lista.item_count > 700, "lista los objetos de la plantilla (%d)" % sec.lista.item_count)
+	var ruta := proj.path_join("data/items/potion.tres")
+	var antes := _texto(ruta)
+	sec.seleccionar("potion")
+	await get_tree().process_frame
+	check(sec.guardar_todo() == 0 and _texto(ruta) == antes, "guardar sin cambios deja el archivo igual")
+	var d: ObjetoJuegoDoc = sec.doc_actual()
+	check(d.textura() != null, "icono por defecto de graphics/items")
+	d.poner("name", "Poción Mejor")
+	d.poner("price", 350)
+	d.poner("description", "Cura 30 PS.\nDe prueba.")
+	check(d.poner_parametros_texto("{\"amount\": 30}") == "", "parámetros del efecto en JSON")
+	check(d.poner_parametros_texto("{roto") != "", "y avisa si el JSON está mal")
+	d.poner_parametros_texto("{\"amount\": 30}")
+	sec.guardar_todo()
+	var g: GameItem = ResourceLoader.load(ruta, "", ResourceLoader.CACHE_MODE_IGNORE)
+	check(g != null and g.name == "Poción Mejor" and g.price == 350 and g.description == "Cura 30 PS.\nDe prueba.", "Godot lo carga: nombre, precio y descripción")
+	check(g != null and g.effect == &"heal_hp" and g.effect_params == {"amount": 30} and typeof(g.effect_params["amount"]) == TYPE_INT, "efecto y parámetros (enteros)")
+	# Icono propio (solo en el texto: Nova no tiene las rutas res:// del proyecto para cargarlo).
+	d.poner_icono("res://graphics/items/superpotion.png")
+	sec.guardar_todo()
+	check(_texto(ruta).contains("path=\"res://graphics/items/superpotion.png\"") and _texto(ruta).contains("icon = ExtResource("), "icono propio")
+	d.poner_icono("")
+	sec.guardar_todo()
+	check(not _texto(ruta).contains("superpotion"), "y quitarlo vuelve al de graphics/items")
+	var efectos := ObjetoJuegoDoc.efectos_conocidos(tool.proyecto)
+	check(efectos.has("heal_hp") and efectos.has("poke_ball") and efectos.has("repel"), "efectos existentes para el desplegable (%d)" % efectos.size())
+	sec.nuevo("Baya Nova")
+	check(sec.actual == "bayanova", "objeto nuevo (%s)" % sec.actual)
+	var n: ObjetoJuegoDoc = sec.doc_actual()
+	n.poner("pocket", 5)
+	n.poner("price", 80)
+	n.poner("effect", "heal_hp")
+	n.poner_parametros_texto("{\"amount\": 10}")
+	sec.guardar_todo()
+	var gn: GameItem = ResourceLoader.load(proj.path_join("data/items/bayanova.tres"), "", ResourceLoader.CACHE_MODE_IGNORE)
+	check(gn != null and gn.id == &"bayanova" and gn.name == "Baya Nova" and gn.pocket == 5 and gn.price == 80 and gn.effect == &"heal_hp", "Godot carga el objeto nuevo")
+
+
+func _tiendas(tool: DatosTool) -> void:
+	print("Tiendas")
+	var sec: SeccionTiendas = tool.seccion("Tiendas")
+	# Los objetos cambiaron en la sección de objetos: vuelve a abrir el proyecto en esta sección.
+	sec.usar_proyecto(tool.proyecto)
+	var ids := sec._ids()
+	check(ids.has("map_test:MapTest_Mart") and ids.has("emerald_town:EmeraldTown_Mart"), "las tiendas de los .pks (%s)" % [ids])
+	var ruta := proj.path_join("scripts/maps/map_test.pks")
+	var antes := _texto(ruta)
+	sec.seleccionar("map_test:MapTest_Mart")
+	await get_tree().process_frame
+	var t: TiendaDoc = sec.doc_actual()
+	check(t.objetos.size() == 7 and t.objetos[0] == "pokeball" and t.objetos[2] == "potion", "lee sus objetos (%s)" % [t.objetos])
+	check(sec._lista_obj.item_count == 7 and sec._lista_obj.get_item_text(2).contains("Poción Mejor") and sec._lista_obj.get_item_text(2).contains("350"), "con nombre y precio del objeto")
+	check(sec.guardar_todo() == 0 and _texto(ruta) == antes, "sin cambios no toca el script")
+	sec.anadir_objeto(t, "bayanova")
+	t.objetos.remove_at(1)
+	sec.guardar_todo()
+	var texto := _texto(ruta)
+	check(texto.contains("    ITEM_POKE_BALL\n    ITEM_POTION\n") and texto.contains("    ITEM_BAYANOVA\n    ITEM_NONE\n}"), "guarda el bloque mart (conserva ITEM_POKE_BALL)")
+	check(texto.count("\n") == antes.count("\n") and texto.count("mart ") == antes.count("mart "), "y nada más del script")
+	var prog := PksProgram.from_source(texto, "res://scripts/maps/map_test.pks")
+	check(prog != null and prog.error.is_empty() and prog.mart("MapTest_Mart").size() == 7 and prog.mart("MapTest_Mart")[-1] == "ITEM_BAYANOVA", "el script compila y pokemart ve la tienda nueva")
+	var releida: TiendaDoc = TiendaDoc.listar(tool.proyecto).filter(func(x: TiendaDoc) -> bool: return x.nombre == "MapTest_Mart")[0]
+	check(releida.objetos.size() == 7 and releida.objetos[-1] == "bayanova" and not releida.objetos.has("greatball"), "se vuelve a leer igual")
+	sec._scripts.select(0)
+	var script_nuevo := String(sec._scripts.get_item_metadata(0))
+	sec.nuevo("Tienda_Nueva")
+	var tn: TiendaDoc = sec.doc_actual()
+	check(tn != null and tn.nombre == "Tienda_Nueva" and tn.error.is_empty(), "tienda nueva")
+	sec.anadir_objeto(tn, "potion")
+	sec.guardar_todo()
+	check(_texto(tool.proyecto.a_abs(script_nuevo)).contains("mart Tienda_Nueva {\n    ITEM_POTION\n    ITEM_NONE\n}"), "se añade al final de %s" % script_nuevo.get_file())
+	sec.nuevo("Tienda_Nueva")
+	check(sec.estado.text.contains("Ya hay"), "no deja dos con el mismo nombre")
+
+
+func _regalos(tool: DatosTool) -> void:
+	print("Regalos")
+	var sec: SeccionRegalos = tool.seccion("Regalos")
+	var ids := sec._ids()
+	var eevee := ""
+	for id in ids:
+		if (sec.docs[id] as RegaloDoc).especie == "eevee":
+			eevee = id
+	check(not eevee.is_empty(), "encuentra el givemon de Eevee (%s)" % [ids])
+	if eevee.is_empty():
+		return
+	sec.seleccionar(eevee)
+	await get_tree().process_frame
+	var r: RegaloDoc = sec.doc_actual()
+	check(r.nivel == 5 and r.objeto.is_empty(), "nivel 5, sin objeto")
+	r.especie = "snivy"
+	r.nivel = 7
+	r.objeto = "oranberry"
+	sec.guardar_todo()
+	var texto := _texto(proj.path_join("scripts/maps/map_test.pks"))
+	check(texto.contains("            givemon(SPECIES_SNIVY, 7, ITEM_ORANBERRY)\n"), "cambia la llamada givemon en su línea")
+	check(not texto.contains("SPECIES_EEVEE, 5"), "y ya no está la de antes")
