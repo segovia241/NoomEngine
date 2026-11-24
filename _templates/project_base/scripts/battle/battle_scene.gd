@@ -2844,7 +2844,8 @@ func _select_party() -> void:
 
 ## HUIR en el menú (BattleClient_ActionSelectEscape, pokebw2 src/ov167/btl_client.c): contra un
 ## entrenador (BTL_RUN_MODE_NO_RUNNING) no se puede: el mensaje 0x4c y otra vez el menú, sin gastar
-## el turno. Contra salvajes, se huye.
+## el turno. Contra salvajes, BattleEscape (la fórmula de B2W2, Bola de Humo / Fuga y atrapamiento):
+## atrapado, su mensaje y otra vez el menú; si falla, «¡No has podido escapar!» y se gasta el turno.
 func _select_run() -> void:
 	if encounter != Encounter.WILD:
 		_menu_panel.visible = false
@@ -2854,17 +2855,49 @@ func _select_run() -> void:
 		cursor = 3
 		_open_main()
 		return
-	_flee()
+	if bridge == null:
+		_flee()
+		return
+	var r := bridge.try_escape(maxi(choice_slot, 0), func(p: PSPokemon) -> String: return _who(String(p.toString())))
+	_menu_panel.visible = false
+	mode = Mode.MESSAGES
+	_refresh_action_button()
+	if r.has("popup_mon"):
+		await _escape_popup(r["popup_mon"], String(r["popup_ability"]))
+	match String(r["result"]):
+		"escaped":
+			_flee(String(r["message"]))
+		"blocked":
+			await _show(String(r["message"]))
+			cursor = 3
+			_open_main()
+		_:
+			await _show(String(r["message"]))
+			_slot_chosen("pass")
 
 
-func _flee() -> void:
+## La ventana de habilidad antes del mensaje de huida (Fuga, Sombra Trampa, Trampa Arena, Imán).
+func _escape_popup(mon: PSPokemon, ability: String) -> void:
+	if not show_ability_popups:
+		return
+	var ident := String(mon.toString())
+	var side := _side_of(ident)
+	var pokemon := _name_of(ident)
+	var shown := String(ability_names.get(ability, ItemEffects.ability_name(ability)))
+	ability_shown.emit(side, _slot_of(ident), pokemon, shown)
+	var popup: BattleAbilityPopup = _ability_popups.get(side)
+	if popup != null:
+		await popup.show_ability(pokemon, shown)
+
+
+func _flee(text := BattleEscape.ESCAPED_TEXT) -> void:
 	_menu_panel.visible = false
 	events.clear()
 	_play(sound_flee)
 	winner = "-"
 	NovaScript.battle_outcome = NovaScript.OUTCOME_RAN
 	mode = Mode.END
-	await _show("¡Escapaste sin problemas!")
+	await _show(text)
 	_leave()
 
 

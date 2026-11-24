@@ -282,8 +282,33 @@ final, que avanzan solos o con A, y se vuelve al mapa.
   - **El mensaje del dinero:** contra salvajes, «Y dejó caer N $ presa del pánico...»; contra
     entrenadores, «Y pagó N $ al ganador...».
   - **Al final:** «¡Y se ha desmayado!».
-- **Huir:** «¡Escapaste sin problemas!» y se sale.
+- **Huir:** «¡Escapaste sin problemas!» y se sale (ver «Huir de un salvaje»).
 - **Empate:** «¡El combate contra X ha terminado en empate!» y se sale.
+
+### Huir de un salvaje
+Como B2W2 (`BattleEscape`, `addons/nova_rpg/game/battle_escape.gd`; pokebw2 `btl_client.c`
+`CheckEscapeBlocked` / `IsMonTrapped` y `btl_server_flow.c` `ServerControl_EscapeSub`):
+- **Atrapado** (al elegir HUIR, sin gastar el turno; vuelve el menú con el cursor en HUIR):
+  Sombra Trampa de un rival adyacente (salvo si el propio también la tiene), Trampa Arena si toca el
+  suelo (Gravedad, Antiaéreo, Arraigo y Bola Férrea atan; Levitación, tipo Volador, Levitón,
+  Telequinesis y Globo libran), Imán si es de tipo Acero: ventana de la habilidad y «¡X impide la
+  huida con Y!» (0x365). Mal de Ojo / Bloqueo / Telaraña, los ataques que atrapan (Atadura, Giro
+  Fuego, Torbellino, Bucle Arena...) y Arraigo: «¡No puedes escapar!» (0x4a). Los fantasma **no** se
+  libran (eso es de la 6.ª generación).
+- **Bola de Humo o Fuga** en un Pokémon propio en el campo: se huye siempre, incluso atrapado.
+  Fuga saca su ventana y «¡Escapaste sin problemas!»; la Bola de Humo, «¡X ha huido gracias a su
+  Bola de Humo!» (0x3ec).
+- **La tirada:** si el Pokémon es más rápido que el primer rival, huye. Si no, huye si
+  `BattleRandom(256)` < (vel × 128 / vel_rival) + 30 × intentos fallidos. Las velocidades son las
+  de la ficha, sin cambios de características. Cada fallo suma un intento (hasta 30): «¡No has
+  podido escapar!» (0x49) y se gasta el turno (el rival actúa).
+- El azar es el del simulador: con la misma semilla, el mismo resultado.
+- Contra entrenadores, «¡No! ¡No puedes huir de un combate contra un Entrenador!» (0x4c) y otra vez
+  el menú. El Poké Muñeco y la Cola Skitty huyen siempre.
+
+**Desde código:** `BattleBagBridge.try_escape(puesto)` hace el intento (y cuenta los fallos en
+`escape_attempts`); `BattleEscape.check_blocked`, `trapped_by`, `sure_escape` y `chance` sirven por
+separado. Prueba: `tests/test_huida.tscn`.
 
 **La salida** (`BtlMain_ProcExit` y `EventBattleCall`):
 - La música baja en 30 fotogramas (`exit_music_fade`).

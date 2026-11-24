@@ -33,6 +33,8 @@ var capture_context: Dictionary = {}
 ## Los Pokémon salvajes como PartyPokemon, en el orden del equipo rival (opcional): al capturar uno
 ## se usa el suyo (personalidad, fecha...). Si no hay, se crea desde el combate (caught_pokemon).
 var wild_party: Array = []
+## Intentos de huida fallidos de este combate (flow->escapeAttempts de B2W2; ver BattleEscape).
+var escape_attempts := 0
 
 ## Los mensajes de BBagMain_CheckUse (res/text/system/battle_bag.txt de pokebw2).
 const BALL_BOXES_FULL := "¡No queda sitio en el PC!"
@@ -405,6 +407,25 @@ func caught_pokemon(target: PSPokemon, ball: StringName) -> PartyPokemon:
 		&"friendball":
 			p.happiness = 200
 	return p
+
+
+## HUIR con el Pokémon del puesto `slot` (BattleEscape.try_escape, la fórmula de B2W2). Si falla,
+## suma un intento (hasta 30); el que llama gasta el turno con «pass». `name_of`: Callable(PSPokemon)
+## -> String para los mensajes.
+func try_escape(slot: int = 0, name_of := Callable()) -> Dictionary:
+	var b := get_battle()
+	var side := get_side()
+	if b == null or side == null:
+		return {"result": "escaped", "message": BattleEscape.ESCAPED_TEXT}
+	var mon: PSPokemon = side.active[slot] if slot < side.active.size() and side.active[slot] != null else _active()
+	BattleEscape.held_item_of = func(s: PSPokemon) -> String:
+		var i := sim_team.find(s)
+		return String(party[party_index_of[i]].item) if i >= 0 and i < party_index_of.size() and party_index_of[i] < party.size() else ""
+	var r := BattleEscape.try_escape(b, mon, escape_attempts, func(n: int) -> int: return int(b.random(n)), name_of)
+	BattleEscape.held_item_of = Callable()
+	if r["result"] == "failed":
+		escape_attempts = mini(escape_attempts + 1, BattleEscape.MAX_ATTEMPTS)
+	return r
 
 
 ## Gasta el turno del jugador sin hacer nada (como al usar un objeto en los juegos).
