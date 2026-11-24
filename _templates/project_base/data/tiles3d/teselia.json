@@ -356,9 +356,38 @@
 			"pared": "puerta_de_casa.png",
 			"alto": 32.0,
 			"id": 27
+		},
+		{
+			"nombre": "Casa grande",
+			"clase": "objeto",
+			"forma": "bloque",
+			"bloquea": true,
+			"sprite": "pared_de_casa.png",
+			"tapa": "pared_de_casa_tapa.png",
+			"pared": "pared_de_casa.png",
+			"alto": 40.0,
+			"huella": [
+				3,
+				2
+			],
+			"id": 28
+		},
+		{
+			"nombre": "Árbol grande",
+			"clase": "objeto",
+			"forma": "cruz",
+			"bloquea": true,
+			"sprite": "arbol_redondo.png",
+			"alto": 64.0,
+			"huella": [
+				2,
+				2
+			],
+			"id": 29
 		}
 	],
 	"pared": "_pared.png",
 	"cornisa": "_cornisa.png",
-	"escalon": "_escalon.png"
+	"escalon": "_escalon.png",
+	"salto": "_salto.png"
 }

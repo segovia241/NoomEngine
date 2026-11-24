@@ -15,6 +15,7 @@ static func leer(doc: Mapa3DDoc) -> RejillaTiles3D:
 	var s := doc.tscn.nodo(NODO)
 	var datos := PackedInt32Array()
 	var col := PackedInt32Array()
+	var pts := PackedInt32Array()
 	var ruta := ""
 	if s != null:
 		var d: Variant = s.valor("celdas")
@@ -26,7 +27,10 @@ static func leer(doc: Mapa3DDoc) -> RejillaTiles3D:
 		var t: Variant = s.valor("tileset")
 		if t is String:
 			ruta = t
-	var r := RejillaTiles3D.desde_datos(datos, col)
+		var p: Variant = s.valor("puentes")
+		if p is PackedInt32Array:
+			pts = p
+	var r := RejillaTiles3D.desde_datos(datos, col, pts)
 	if ruta.is_empty():
 		ruta = tileset_por_defecto(doc.raiz_abs)
 	if not ruta.is_empty():
@@ -83,6 +87,11 @@ static func escribir(doc: Mapa3DDoc, r: RejillaTiles3D) -> void:
 		s.quitar("colisiones")
 	else:
 		s.poner_crudo("colisiones", TscnValor.escribir(col))
+	var pts := r.datos_puentes()
+	if pts.is_empty():
+		s.quitar("puentes")
+	else:
+		s.poner_crudo("puentes", TscnValor.escribir(pts))
 
 
 # --- Borrar o cambiar un tile en todos los mapas ---------------------------------------------------

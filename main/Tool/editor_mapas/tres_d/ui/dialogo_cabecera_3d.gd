@@ -2,7 +2,8 @@ class_name DialogoCabecera3D
 extends ConfirmationDialog
 ## «Mapa…» del editor de mapas 3D: la cabecera del mapa (Cabecera3D): nombre del lugar, cartel, escudo,
 ## música, clima, tipo (exterior, zona para las transiciones, entorno de los combates), encuentros,
-## cámara (distancia, inclinación, campo de visión) y color de fondo. Al aceptar, un paso de deshacer.
+## cámara (distancia, inclinación, campo de visión), casilla de llegada y color de fondo. Al aceptar, un
+## paso de deshacer.
 
 var editor: EditorMapas3D
 var campo_nombre: LineEdit
@@ -18,6 +19,9 @@ var campo_distancia: SpinBox
 var campo_inclinacion: SpinBox
 var campo_vision: SpinBox
 var color_fondo: ColorPickerButton
+## La casilla donde se empieza (DEBUG > Mapas 3D, partida nueva) si no se llega por un warp.
+var campo_llegada_x: SpinBox
+var campo_llegada_z: SpinBox
 var _musicas: PackedStringArray = PackedStringArray()
 var _encuentros: PackedStringArray = PackedStringArray()
 var _climas: PackedStringArray = PackedStringArray()
@@ -73,6 +77,11 @@ func _init(e: EditorMapas3D) -> void:
 	box.add_child(NovaFilaCampo.crear("Inclinación (°)", campo_inclinacion, 130))
 	campo_vision = _numero(10, 90, 0.1)
 	box.add_child(NovaFilaCampo.crear("Campo de visión (°)", campo_vision, 130))
+	campo_llegada_x = _numero(-100000, 100000, 1)
+	campo_llegada_x.tooltip_text = "La casilla donde se empieza en el mapa (si no se llega por un warp)"
+	box.add_child(NovaFilaCampo.crear("Llegada X", campo_llegada_x, 130))
+	campo_llegada_z = _numero(-100000, 100000, 1)
+	box.add_child(NovaFilaCampo.crear("Llegada Z", campo_llegada_z, 130))
 	color_fondo = ColorPickerButton.new()
 	color_fondo.custom_minimum_size = Vector2(0, 28)
 	box.add_child(NovaFilaCampo.crear("Fondo", color_fondo, 130))
@@ -128,6 +137,9 @@ func llenar() -> void:
 	campo_distancia.value = float(cam["distancia"])
 	campo_inclinacion.value = Cabecera3D.a_grados(float(cam["pitch"]))
 	campo_vision.value = Cabecera3D.a_grados(float(cam["fov"])) * 2.0
+	var ll: Array = info.get("llegada", [0, 0])
+	campo_llegada_x.value = int(ll[0])
+	campo_llegada_z.value = int(ll[1])
 	var f: Array = info.get("fondo", [0.52, 0.77, 0.97])
 	color_fondo.color = Color(float(f[0]), float(f[1]), float(f[2]))
 	_inicial = valores()
@@ -154,6 +166,7 @@ func valores() -> Dictionary:
 		"encuentros": _encuentros[enc] if enc >= 0 else null,
 		"camara": cam,
 		"fondo": [snappedf(c.r, 0.0001), snappedf(c.g, 0.0001), snappedf(c.b, 0.0001)],
+		"llegada": [int(campo_llegada_x.value), int(campo_llegada_z.value)],
 	}
 
 

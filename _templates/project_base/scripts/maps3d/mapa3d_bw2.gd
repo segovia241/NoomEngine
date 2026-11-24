@@ -561,6 +561,25 @@ func _altura_base(pos: Vector3) -> Variant:
 	return null if t.is_empty() else t["altura"]
 
 
+## Altura para un actor: la del tablero si va por un puente; si no, la del suelo.
+func altura_actor(pos: Vector3, en_puente: bool) -> float:
+	if en_puente and tiles != null:
+		var h: Variant = tiles.altura_actor(pos, true)
+		if h != null:
+			return float(h)
+	return altura_en(pos)
+
+
+## ¿El paso de `desde` a `hacia` es un salto de saliente? (tiles: RejillaTiles3D.es_salto).
+func es_salto(desde: Vector2i, hacia: Vector2i) -> bool:
+	return tiles != null and tiles.es_salto(desde, hacia)
+
+
+## ¿Tras el paso se va por encima de un puente?
+func sobre_puente_tras(desde: Vector2i, hacia: Vector2i, en_puente: bool) -> bool:
+	return tiles != null and tiles.sobre_puente_tras(desde, hacia, en_puente)
+
+
 func altura_en(pos: Vector3) -> float:
 	var t := terreno_en(pos)
 	return float(t.get("altura", 0.0))
@@ -588,7 +607,15 @@ func bloquea(c: Vector2i) -> bool:
 ## decide el paso del jugador (Jugador3DBW2.intentar_paso): cada sistema añade aquí su regla
 ## (colisión del terreno, desniveles, agua y surf, NPC que ocupan casilla…). También lo usan los NPC
 ## (Personaje3DBW2): quien se mueve es quien está en `desde`.
-func puede_pasar(desde: Vector2i, hacia: Vector2i) -> bool:
+## `en_puente`: el actor va por encima de un puente de los tiles (RejillaTiles3D.puentes): por encima solo
+## cuentan el tablero y quien ocupe la casilla; por debajo, lo de siempre.
+func puede_pasar(desde: Vector2i, hacia: Vector2i, en_puente := false) -> bool:
+	if tiles != null:
+		var pp := tiles.paso_puente(desde, hacia, en_puente)
+		if pp == 0:
+			return false
+		if pp == 1:
+			return campo == null or not campo.ocupada(hacia)
 	# Capa editable: no se cruza un desnivel de más de 8 (salvo por los extremos de rampas y escaleras).
 	if capa != null and not capa.permite_paso(desde, hacia):
 		return false

@@ -7,10 +7,16 @@ extends RefCounted
 ## Por casilla (`celdas`: Vector2i -> [altura, suelo, objeto]):
 ##   altura  altura de la tapa en unidades de la DS (múltiplo de 8; una casilla mide 16);
 ##   suelo   bits 0-15 id del tile de suelo; bits 16-18 rampa hacia (0 ninguna, 1 norte -z, 2 este +x,
-##           3 sur +z, 4 oeste -x); bit 19 escalera;
-##   objeto  bits 0-15 id del tile objeto (0 ninguno); bits 16-17 giro en cuartos de vuelta.
-## En la escena: `celdas` = PackedInt32Array(x, z, altura, suelo, objeto, …) por fila y columna, y
-## `colisiones` = (x, z, 1 bloquea / 0 libre, …).
+##           3 sur +z, 4 oeste -x); bit 19 escalera; bits 20-22 salto (saliente) hacia (las mismas
+##           direcciones): desde esta casilla se salta a la vecina de ese lado, más baja, y no se sube;
+##   objeto  bits 0-15 id del tile objeto (0 ninguno); bits 16-17 giro en cuartos de vuelta. Un objeto con
+##           `huella` [ancho, alto] en el tileset ocupa (y bloquea) ese rectángulo de casillas desde la
+##           suya hacia el este y el sur (casas, árboles grandes).
+## `puentes`: Vector2i -> [altura, tile, eje] (eje 0: este-oeste, 1: norte-sur): un segundo nivel en la
+##   casilla, el tablero del puente a esa altura. Se anda por encima entrando por sus extremos desde una
+##   casilla a su altura y siguiendo el eje; por debajo, la casilla de siempre (el agua del río, un camino).
+## En la escena: `celdas` = PackedInt32Array(x, z, altura, suelo, objeto, …) por fila y columna,
+## `colisiones` = (x, z, 1 bloquea / 0 libre, …) y `puentes` = (x, z, altura, tile, eje, …).
 
 const TILE := 16.0
 const CAMPOS := 5
@@ -24,6 +30,12 @@ const LADOS := [[Vector2i(0, -1), 0, 1], [Vector2i(1, 0), 1, 2], [Vector2i(0, 1)
 
 var celdas: Dictionary = {}
 var colisiones: Dictionary = {}
+var puentes: Dictionary = {}
+const CAMPOS_PUENTE := 5
+## Lo más que se baja de un salto.
+const SALTO_MAX := 32.0
+## Lo más grande que es la huella de un objeto (para buscar qué objeto cubre una casilla).
+const HUELLA_MAX := 6
 var tileset: Tileset3D
 ## Altura del terreno de debajo (trozos de B2W2 o la capa de terreno) bajo un punto, o null; opcional.
 var altura_base: Callable
@@ -31,8 +43,11 @@ var altura_base: Callable
 
 # --- Datos -------------------------------------------------------------------------------------------
 
-static func desde_datos(datos: PackedInt32Array, col: PackedInt32Array = PackedInt32Array()) -> RejillaTiles3D:
+static func desde_datos(datos: PackedInt32Array, col: PackedInt32Array = PackedInt32Array(),
+		pts: PackedInt32Array = PackedInt32Array()) -> RejillaTiles3D:
 	var r := RejillaTiles3D.new()
+	for i in range(0, pts.size() - CAMPOS_PUENTE + 1, CAMPOS_PUENTE):
+		r.puentes[Vector2i(pts[i], pts[i + 1])] = [pts[i + 2], pts[i + 3], pts[i + 4]]
 	for i in range(0, datos.size() - CAMPOS + 1, CAMPOS):
 		r.celdas[Vector2i(datos[i], datos[i + 1])] = [datos[i + 2], datos[i + 3], datos[i + 4]]
 	for i in range(0, col.size() - 2, 3):
@@ -61,11 +76,21 @@ func datos_colisiones() -> PackedInt32Array:
 	return out
 
 
+func datos_puentes() -> PackedInt32Array:
+	var out := PackedInt32Array()
+	for c: Vector2i in ordenadas(puentes):
+		var p: Array = puentes[c]
+		out.append_array([c.x, c.y, int(p[0]), int(p[1]), int(p[2])])
+	return out
+
+
 func duplicar() -> RejillaTiles3D:
 	var r := RejillaTiles3D.new()
 	for c: Vector2i in celdas:
 		r.celdas[c] = (celdas[c] as Array).duplicate()
 	r.colisiones = colisiones.duplicate()
+	for c: Vector2i in puentes:
+		r.puentes[c] = (puentes[c] as Array).duplicate()
 	r.tileset = tileset
 	r.altura_base = altura_base
 	return r
@@ -73,11 +98,11 @@ func duplicar() -> RejillaTiles3D:
 
 ## Para comparar dos estados (¿cambió algo en el trazo?).
 func firma() -> Array:
-	return [datos(), datos_colisiones()]
+	return [datos(), datos_colisiones(), datos_puentes()]
 
 
 func vacia() -> bool:
-	return celdas.is_empty() and colisiones.is_empty()
+	return celdas.is_empty() and colisiones.is_empty() and puentes.is_empty()
 
 
 func tiene(c: Vector2i) -> bool:
@@ -96,8 +121,12 @@ static func escalera(suelo: int) -> bool:
 	return (suelo >> 19) & 1 == 1
 
 
-static func suelo_de(id: int, dir_rampa: int = 0, con_escalones: bool = false) -> int:
-	return (id & 0xffff) | ((dir_rampa & 0x7) << 16) | ((1 if con_escalones else 0) << 19)
+static func salto(suelo: int) -> int:
+	return (suelo >> 20) & 0x7
+
+
+static func suelo_de(id: int, dir_rampa: int = 0, con_escalones: bool = false, dir_salto: int = 0) -> int:
+	return (id & 0xffff) | ((dir_rampa & 0x7) << 16) | ((1 if con_escalones else 0) << 19) | ((dir_salto & 0x7) << 20)
 
 
 static func objeto_de(id: int, giro: int = 0) -> int:
@@ -124,7 +153,7 @@ func pintar_suelo(c: Vector2i, id: int, altura: int = 0) -> void:
 		celdas[c] = [altura, suelo_de(id), 0]
 		return
 	var s := int(celdas[c][1])
-	celdas[c][1] = suelo_de(id, rampa(s), escalera(s))
+	celdas[c][1] = suelo_de(id, rampa(s), escalera(s), salto(s))
 
 
 ## Pone el objeto `id` (0 lo quita) en una casilla que ya tiene suelo.
@@ -143,12 +172,14 @@ func pintar(c: Vector2i, id: int, altura: int = 0) -> void:
 		pintar_suelo(c, id, altura)
 
 
-## Goma: quita el objeto si lo hay; si no, la casilla.
+## Goma: quita el objeto si lo hay; si no, el puente; si no, la casilla.
 func borrar(c: Vector2i) -> void:
 	if not celdas.has(c):
 		return
 	if objeto_en(c) > 0:
 		celdas[c][2] = 0
+	elif puentes.has(c):
+		puentes.erase(c)
 	else:
 		celdas.erase(c)
 
@@ -165,6 +196,119 @@ func poner_altura(c: Vector2i, h: int) -> void:
 func poner_rampa(c: Vector2i, dir: int, con_escalones: bool) -> void:
 	if celdas.has(c):
 		celdas[c][1] = suelo_de(id_de(int(celdas[c][1])), dir, con_escalones)
+
+
+## Pone o quita (dir 0) el salto de la casilla hacia `dir` (1 norte, 2 este, 3 sur, 4 oeste).
+func poner_salto(c: Vector2i, dir: int) -> void:
+	if celdas.has(c):
+		var s := int(celdas[c][1])
+		celdas[c][1] = suelo_de(id_de(s), 0, false, dir)
+
+
+func salto_en(c: Vector2i) -> int:
+	return salto(int(celdas[c][1])) if celdas.has(c) else 0
+
+
+## Hacia qué vecina se salta desde `c`: la más baja de las cuatro, si lo está (0 si ninguna).
+func direccion_salto(c: Vector2i) -> int:
+	var h := altura_de(c)
+	var mejor := 0
+	var bajo := h
+	for l in LADOS.size():
+		var v: Vector2i = c + LADOS[l][0]
+		if celdas.has(v) and altura_de(v) < bajo:
+			bajo = altura_de(v)
+			mejor = l + 1
+	return mejor
+
+
+## ¿Desde `desde` hacia `hacia` es un salto? (el salto de `desde` mira hacia ahí y `hacia` está más baja,
+## como mucho SALTO_MAX).
+func es_salto(desde: Vector2i, hacia: Vector2i) -> bool:
+	var d := salto_en(desde)
+	if d == 0 or LADOS[d - 1][0] != hacia - desde or not celdas.has(hacia):
+		return false
+	var caida := altura_de(desde) - altura_de(hacia)
+	return caida > 0 and caida <= SALTO_MAX
+
+
+# --- Puentes ---------------------------------------------------------------------------------------
+
+func poner_puente(c: Vector2i, altura: int, tile: int, eje: int) -> void:
+	puentes[c] = [altura, tile, eje]
+
+
+func quitar_puente(c: Vector2i) -> void:
+	puentes.erase(c)
+
+
+func puente_en(c: Vector2i) -> Array:
+	return puentes.get(c, [])
+
+
+static func _en_eje(eje: int, d: Vector2i) -> bool:
+	return (eje == 0 and d.y == 0) or (eje == 1 and d.x == 0)
+
+
+## El paso con puentes, para un actor que está `en_puente` o no: -1 los puentes no deciden (lo de
+## siempre, también pasar por debajo), 0 no se pasa, 1 se pasa por encima del puente (o se sale de él a
+## tierra por un extremo: lo de debajo no cuenta).
+func paso_puente(desde: Vector2i, hacia: Vector2i, en_puente: bool) -> int:
+	var pd: Array = puentes.get(desde, [])
+	var ph: Array = puentes.get(hacia, [])
+	var d := hacia - desde
+	if en_puente and not pd.is_empty():
+		if not _en_eje(int(pd[2]), d):
+			return 0
+		if not ph.is_empty():
+			return 1 if absf(float(ph[0]) - float(pd[0])) <= DESNIVEL_MAX else 0
+		# Al acabar el puente, a tierra a la altura del tablero.
+		if celdas.has(hacia) and absf(float(altura_de(hacia)) - float(pd[0])) <= DESNIVEL_MAX and not bloquea(hacia):
+			return 1
+		return 0
+	if not ph.is_empty() and _en_eje(int(ph[2]), d) and celdas.has(desde) \
+			and absf(float(altura_de(desde)) - float(ph[0])) <= DESNIVEL_MAX:
+		return 1
+	return -1
+
+
+## ¿Tras el paso se está sobre el puente?
+func sobre_puente_tras(desde: Vector2i, hacia: Vector2i, en_puente: bool) -> bool:
+	return puentes.has(hacia) and paso_puente(desde, hacia, en_puente) == 1
+
+
+## Altura de un actor en `pos`: la del tablero si va por el puente y lo hay ahí; si no, la del suelo.
+func altura_actor(pos: Vector3, en_puente: bool) -> Variant:
+	if en_puente:
+		var c := Vector2i(floori(pos.x / TILE), floori(pos.z / TILE))
+		if puentes.has(c):
+			return float(puentes[c][0])
+	var t := terreno_en(pos)
+	return null if t.is_empty() else t["altura"]
+
+
+# --- Objetos de varias casillas --------------------------------------------------------------------
+
+## La huella [ancho, alto] del objeto `id` (1 × 1 si no dice).
+func huella(id: int) -> Vector2i:
+	if tileset == null or not tileset.tiene(id):
+		return Vector2i.ONE
+	var h: Variant = tileset.tile(id).get("huella", [1, 1])
+	return Vector2i(maxi(1, int(h[0])), maxi(1, int(h[1]))) if h is Array and (h as Array).size() >= 2 else Vector2i.ONE
+
+
+## La casilla del objeto que cubre `c` (la suya o la de un objeto grande al noroeste); (-99999, …) si no.
+func ancla_de(c: Vector2i) -> Vector2i:
+	for dz in HUELLA_MAX:
+		for dx in HUELLA_MAX:
+			var a := c - Vector2i(dx, dz)
+			var ob := objeto_en(a)
+			if ob <= 0:
+				continue
+			var h := huella(ob)
+			if dx < h.x and dz < h.y:
+				return a
+	return Vector2i(-99999, -99999)
 
 
 ## Hacia qué vecina sube una rampa en `c`: la más alta de las cuatro (0 si ninguna lo está).
@@ -279,7 +423,9 @@ func tipo_en(c: Vector2i) -> int:
 		return SIN_TIPO
 	var suelo := suelo_en(c)
 	var t := tileset.tipo(suelo) if tileset != null else Tileset3D.TIPO_SUELO
-	var ob := objeto_en(c)
+	# El objeto de la casilla o el de un objeto grande que la cubre.
+	var ancla := ancla_de(c)
+	var ob := objeto_en(ancla) if ancla.x != -99999 else 0
 	if ob > 0 and tileset != null and tileset.tiene(ob):
 		var to := tileset.tipo(ob)
 		if to != 0:
@@ -328,6 +474,11 @@ func bloquea(c: Vector2i) -> bool:
 func permite_paso(desde: Vector2i, hacia: Vector2i) -> bool:
 	if not celdas.has(desde) and not celdas.has(hacia):
 		return true
+	# Saltos de salientes: hacia abajo sí (con el salto), hacia arriba nunca.
+	if es_salto(desde, hacia):
+		return true
+	if es_salto(hacia, desde):
+		return false
 	var d := hacia - desde
 	for l in LADOS.size():
 		if LADOS[l][0] != d:

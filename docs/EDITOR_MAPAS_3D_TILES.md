@@ -276,7 +276,8 @@ Lo que en un mapa 2D son las propiedades del `RpgMap`, en el JSON del mapa: **no
 (`data/music`), **clima** (`RpgWeather`), **tipo** (exterior o interior), **zona** para las transiciones de
 los warps (ciudad o ruta, cueva, acceso o edificio…), **combates** (entorno: exterior, cueva, interior),
 **encuentros** (la tabla de `data/encounters` de la hierba alta y el agua), **cámara** (distancia,
-inclinación y campo de visión) y **fondo**. Solo se escribe lo que cambia y es un paso de deshacer.
+inclinación y campo de visión), **llegada** (la casilla donde se empieza si no se llega por un warp) y
+**fondo**. Solo se escribe lo que cambia y es un paso de deshacer.
 `Mapa3DBW2` lee del JSON la tabla de encuentros (`encuentros`) y el entorno (`entorno`) si la escena no los
 dice. Núcleo: `nucleo/cabecera_3d.gd` (`Cabecera3D`); diálogo: `ui/dialogo_cabecera_3d.gd`. Prueba:
 `tests/test_cabecera_3d.gd`.
@@ -322,3 +323,24 @@ dice. Núcleo: `nucleo/cabecera_3d.gd` (`Cabecera3D`); diálogo: `ui/dialogo_cab
   | Autotile de RPG Maker (A2) | la hoja de 2 × 3 casillas de RPG Maker VX/Ace/MV/MZ; las 47 piezas se componen por cuartos de casilla como `FLOOR_AUTOTILE_TABLE` de MV |
   Sin textura, la tapa es la pieza rodeada. Si las piezas no miden 16 × texels (32 o 48 px en RPG Maker), el
   tile lleva sus propios `texels` (una casilla = una pieza). Prueba: `tests/test_tiles3d_editar.gd`.
+
+### Salientes, puentes y objetos grandes
+- **Salto** (grupo Altura): las casillas del trazo pasan a ser un **saliente** hacia su vecina más baja (la de
+  la casilla donde empieza el trazo): desde ellas se **salta** a esa vecina con el arco del salto de B2W2
+  (16 fotogramas; el sprite sube y la sombra se queda) y desde abajo **no se sube**, aunque el escalón sea
+  de 8. Esa cara de la pared lleva la textura `salto` del tileset (en Básico y Teselia, `dansa01a`, la de los
+  salientes de B2W2), sin cornisa. Datos: bits 20-22 del suelo de la casilla (`RejillaTiles3D.salto`).
+- **Puente** (grupo Altura): arrastrar desde una orilla por encima de un río (u hondonada) pone un
+  **tablero** con el tile de suelo de la paleta a la altura de la casilla donde empieza el trazo, en las
+  casillas más bajas que ella, con el eje del trazo (este-oeste o norte-sur). Es un **segundo nivel**: se
+  entra por sus extremos desde una casilla a su altura y se sigue el eje (por los lados no se cae); por
+  debajo se pasa como siempre (surfeando por el río). El actor lleva su nivel (`Jugador3DBW2.en_puente`) y
+  su altura es la del tablero (`Mapa3DBW2.altura_actor`, `puede_pasar(…, en_puente)`). Para que se pase por
+  debajo, el tablero tiene que quedar más de 8 por encima de lo de abajo. La goma quita primero el objeto,
+  después el puente y después la casilla. En la escena: `puentes` del nodo Tiles3D (x, z, altura, tile, eje).
+- **Objetos de varias casillas**: un objeto con **huella** (ancho × fondo; «Ocupa» en el diálogo del tile)
+  ocupa y bloquea ese rectángulo desde su casilla hacia el este y el sur: una cruz o un plano centrados en
+  él (un árbol grande) o una caja de ese tamaño (una casa). Teselia trae **Casa grande** (3 × 2, fachada y
+  tejado de B2W2) y **Árbol grande** (2 × 2). `RejillaTiles3D.huella`, `ancla_de`.
+- Prueba: `tests/test_estructuras_3d.gd` (con las herramientas del editor y, en el juego, saltar, cruzar el
+  puente por encima, pasar por debajo surfeando y la huella de la casa).

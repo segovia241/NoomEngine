@@ -34,6 +34,9 @@ var campo_fotogramas: SpinBox
 var lista_forma: OptionButton
 var campo_alto: SpinBox
 var casilla_bloquea: CheckBox
+## Huella de un objeto de varias casillas (ancho y alto, hacia el este y el sur).
+var campo_huella_x: SpinBox
+var campo_huella_z: SpinBox
 var vista_previa: TextureRect
 var aviso: Label
 var dialogo_png: FileDialog
@@ -106,6 +109,14 @@ func _init() -> void:
 	casilla_bloquea.button_pressed = true
 	filas["bloquea"] = NovaFilaCampo.crear("Colisión", casilla_bloquea, 130)
 	box.add_child(filas["bloquea"])
+	campo_huella_x = _numero(1, 1, 6)
+	campo_huella_x.tooltip_text = "Casillas que ocupa hacia el este (una casa de 3 × 2, un árbol grande de 2 × 2): todas bloquean"
+	filas["huella_x"] = NovaFilaCampo.crear("Ocupa (ancho)", campo_huella_x, 130)
+	box.add_child(filas["huella_x"])
+	campo_huella_z = _numero(1, 1, 6)
+	campo_huella_z.tooltip_text = "Casillas que ocupa hacia el sur"
+	filas["huella_z"] = NovaFilaCampo.crear("Ocupa (fondo)", campo_huella_z, 130)
+	box.add_child(filas["huella_z"])
 	lista_tipo = OptionButton.new()
 	for t: Array in Tileset3D.TIPOS:
 		lista_tipo.add_item(t[0])
@@ -177,6 +188,9 @@ func preguntar_editar(raiz: String, ts: Tileset3D, id: int) -> void:
 			lista_forma.select(i)
 	campo_alto.value = float(t.get("alto", 0))
 	casilla_bloquea.button_pressed = bool(t.get("bloquea", true))
+	var hu: Array = t.get("huella", [1, 1])
+	campo_huella_x.value = int(hu[0])
+	campo_huella_z.value = int(hu[1])
 	_validar()
 	popup_centered()
 
@@ -193,7 +207,7 @@ func _al_cambiar_clase() -> void:
 	for campo in ["borde", "ancho_borde", "piezas", "pared", "cornisa"]:
 		filas[campo].visible = not objeto
 	filas["fotogramas"].visible = c == Tileset3D.CLASE_AGUA
-	for campo in ["forma", "alto", "bloquea"]:
+	for campo in ["forma", "alto", "bloquea", "huella_x", "huella_z"]:
 		filas[campo].visible = objeto
 	# El tipo por defecto de cada clase.
 	var tipo := Tileset3D.TIPO_AGUA if c == Tileset3D.CLASE_AGUA else Tileset3D.TIPO_SUELO
@@ -257,6 +271,7 @@ func crear() -> int:
 		op["bloquea"] = casilla_bloquea.button_pressed
 		if campo_alto.value > 0:
 			op["alto"] = campo_alto.value
+		op["huella"] = [int(campo_huella_x.value), int(campo_huella_z.value)]
 		# El tipo de un objeto: solo si no es «Suelo» (si no, manda el del suelo de debajo).
 		if int(op["tipo"]) == Tileset3D.TIPO_SUELO:
 			op.erase("tipo")

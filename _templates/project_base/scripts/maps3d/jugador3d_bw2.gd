@@ -67,6 +67,13 @@ var bloqueado := false
 var surfeando := false
 ## Altura del sprite sobre los pies, en unidades (saltos y el vaivén de Surf); la sombra no sube.
 var elevacion := 0.0
+## Va por encima de un puente (RejillaTiles3D.puentes): su altura es la del tablero y por debajo no choca.
+var en_puente := false
+## Saltando un saliente (el paso de ahora es un salto: arco, sin seguir el suelo).
+var saltando_saliente := false
+## Fotogramas del salto de un saliente y lo que sube (en píxeles del sprite), como el JUMP de B2W2.
+const FOTOGRAMAS_SALIENTE := 16
+const ALTURA_SALIENTE := 10.0
 var sombra: Sombra3DBW2
 ## La casilla no lleva sombra (ActorTerrainEffect_UpdateShadowVisible de B2W2: solo las casillas con el
 ## flag 0x80 la tienen; la hierba alta y el agua, no). Se mira al colocarse y al acabar cada paso.
@@ -139,10 +146,13 @@ void fragment() {
 
 
 ## Pone al jugador en una casilla del mundo, mirando a `dir`.
-func colocar(c: Vector2i, dir: int) -> void:
+func colocar(c: Vector2i, dir: int, sobre_puente := false) -> void:
 	casilla = c
 	direccion = dir
 	moviendo = false
+	en_puente = sobre_puente
+	saltando_saliente = false
+	elevacion = 0.0 if not surfeando else elevacion
 	position = _suelo(Mapa3DBW2.centro_casilla(c))
 	_cuadro(0)
 	_sombra_de_casilla()
@@ -158,7 +168,7 @@ func _sombra_de_casilla() -> void:
 
 
 func _suelo(p: Vector3) -> Vector3:
-	return Vector3(p.x, mapa.altura_en(p) if mapa != null else 0.0, p.z)
+	return Vector3(p.x, mapa.altura_actor(p, en_puente) if mapa != null else 0.0, p.z)
 
 
 func _physics_process(_delta: float) -> void:
@@ -192,15 +202,20 @@ func _physics_process(_delta: float) -> void:
 func intentar_paso(dir: int, forzar := false) -> bool:
 	direccion = dir
 	var destino := casilla + _vector(dir)
-	if not forzar and not mapa.puede_pasar(casilla, destino):
+	if not forzar and not mapa.puede_pasar(casilla, destino, en_puente):
 		_cuadro(0)
 		choque.emit(dir)
 		return false
+	saltando_saliente = mapa.es_salto(casilla, destino) and not en_puente
+	en_puente = mapa.sobre_puente_tras(casilla, destino, en_puente)
 	_desde = position
 	_hasta = Mapa3DBW2.centro_casilla(destino)
 	casilla = destino
 	_paso = 0
 	_duracion = FOTOGRAMAS_CORRER if corriendo else FOTOGRAMAS_ANDAR
+	if saltando_saliente:
+		_duracion = FOTOGRAMAS_SALIENTE
+		_hasta = _suelo(_hasta)
 	_pie = 1 - _pie
 	moviendo = true
 	paso_empezado.emit(casilla - _vector(dir), casilla, dir)
@@ -210,11 +225,19 @@ func intentar_paso(dir: int, forzar := false) -> bool:
 func _avanzar() -> void:
 	_paso += 1
 	var t := float(_paso) / _duracion
-	position = _suelo(_desde.lerp(_hasta, t))
+	if saltando_saliente:
+		# El salto de un saliente: un arco del borde de arriba al suelo de abajo (no sigue el acantilado).
+		position = _desde.lerp(_hasta, t)
+		elevacion = 4.0 * t * (1.0 - t) * ALTURA_SALIENTE * PIXEL_BW2
+	else:
+		position = _suelo(_desde.lerp(_hasta, t))
 	# Primera mitad del paso: el pie (alternando 1 y 2); segunda mitad: quieto.
 	_cuadro(1 + _pie if _paso <= _duracion / 2 else 0)
 	if _paso >= _duracion:
 		moviendo = false
+		if saltando_saliente:
+			saltando_saliente = false
+			elevacion = 0.0
 		position = _suelo(_hasta)
 		_sombra_de_casilla()
 		paso_terminado.emit(casilla, direccion)

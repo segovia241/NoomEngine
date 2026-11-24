@@ -94,11 +94,19 @@ static func _casilla(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2
 			_borde(g, r, ts, c, p, borde, int(t.get("piezas", 47)), tx)
 	var pared := str(t.get("pared", ts.pared if ts != null else ""))
 	var cornisa := str(t.get("cornisa", ts.cornisa if ts != null else ""))
+	# El lado del salto (saliente): su cara propia, sin cornisa.
+	var salto := RejillaTiles3D.salto(suelo)
+	var cara_salto := str(t.get("salto", ts.salto if ts != null else ""))
 	for l in RejillaTiles3D.LADOS.size():
-		_pared(g, r, c, l, p, pared, cornisa, tx)
+		if salto == l + 1 and not cara_salto.is_empty():
+			_pared(g, r, c, l, p, cara_salto, "", tx)
+		else:
+			_pared(g, r, c, l, p, pared, cornisa, tx)
 	var ob := int(dato[2])
 	if ob & 0xffff > 0 and ts != null and ts.tiene(ob & 0xffff):
-		_objeto(g, ts, ob & 0xffff, (ob >> 16) & 0x3, c, (e[0] + e[1] + e[2] + e[3]) / 4.0)
+		_objeto(g, ts, ob & 0xffff, (ob >> 16) & 0x3, c, (e[0] + e[1] + e[2] + e[3]) / 4.0, r.huella(ob & 0xffff))
+	if r.puentes.has(c):
+		_puente(g, r, ts, c)
 
 
 ## La superficie de un PNG (se crea al usarla).
@@ -183,16 +191,20 @@ static func _quad_pared(s: Dictionary, ta: Vector3, tb: Vector3, ba: float, bb: 
 
 ## El objeto de la casilla: cruz (dos planos cruzados), plano (uno, girado con `giro`) o bloque (una
 ## caja con `pared` a los lados y `tapa` arriba), centrado y apoyado a la altura `h`.
-static func _objeto(g: Dictionary, ts: Tileset3D, id: int, giro: int, c: Vector2i, h: float) -> void:
+## Con `huella` (ancho, alto en casillas) el objeto ocupa ese rectángulo desde `c` hacia el este y el sur:
+## centrado en él (la cruz o el plano) o una caja de ese tamaño (el bloque: una casa).
+static func _objeto(g: Dictionary, ts: Tileset3D, id: int, giro: int, c: Vector2i, h: float, huella := Vector2i.ONE) -> void:
 	var t := ts.tile(id)
 	var forma := str(t.get("forma", "cruz"))
-	var cx := (c.x + 0.5) * TILE
-	var cz := (c.y + 0.5) * TILE
+	var cx := (c.x + huella.x * 0.5) * TILE
+	var cz := (c.y + huella.y * 0.5) * TILE
 	if forma == "bloque":
 		var alto := float(t.get("alto", TILE))
 		var x0 := c.x * TILE
 		var z0 := c.y * TILE
-		var top := [Vector3(x0, h + alto, z0), Vector3(x0 + TILE, h + alto, z0), Vector3(x0 + TILE, h + alto, z0 + TILE), Vector3(x0, h + alto, z0 + TILE)]
+		var x1 := x0 + TILE * huella.x
+		var z1 := z0 + TILE * huella.y
+		var top := [Vector3(x0, h + alto, z0), Vector3(x1, h + alto, z0), Vector3(x1, h + alto, z1), Vector3(x0, h + alto, z1)]
 		var tapa := str(t.get("tapa", t.get("sprite", "")))
 		_quad_tapa(g, _sup(g, tapa, true, 1, 0.0), top, 0.0, ts.texels)
 		var lados := str(t.get("pared", t.get("sprite", "")))
@@ -221,6 +233,33 @@ static func _objeto(g: Dictionary, ts: Tileset3D, id: int, giro: int, c: Vector2
 		var uv := [Vector2(0, 0), Vector2(tam.x, 0), tam, Vector2(0, tam.y)]
 		for i in [0, 1, 2, 0, 2, 3]:
 			_vertice(s, q[i], uv[i], LUZ_TAPA)
+
+
+## El tablero de un puente (RejillaTiles3D.puentes): la tapa del tile a su altura y sus dos cantos a lo
+## largo (4 de alto, con la pared del tile), los de los lados que no siguen el eje; por debajo se ve lo de
+## la casilla (el río).
+static func _puente(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i) -> void:
+	var pt: Array = r.puentes[c]
+	var h := float(pt[0])
+	var id := int(pt[1])
+	var eje := int(pt[2])
+	var t: Dictionary = ts.tile(id) if ts != null else {}
+	var tx := float(t.get("texels", ts.texels if ts != null else 1.0))
+	var x0 := c.x * TILE
+	var z0 := c.y * TILE
+	var q := [Vector3(x0, h, z0), Vector3(x0 + TILE, h, z0), Vector3(x0 + TILE, h, z0 + TILE), Vector3(x0, h, z0 + TILE)]
+	_quad_tapa(g, _sup(g, str(t.get("tapa", "")), true, 1, 0.0), q, 0.0, tx, eje == 1)
+	var canto := str(t.get("pared", ts.pared if ts != null else ""))
+	for l in RejillaTiles3D.LADOS.size():
+		var lado: Array = RejillaTiles3D.LADOS[l]
+		var d: Vector2i = lado[0]
+		var a_lo_largo := (eje == 0 and d.y == 0) or (eje == 1 and d.x == 0)
+		# Los extremos (siguiendo el eje) no llevan canto si sigue el puente o hay tierra.
+		if a_lo_largo:
+			continue
+		var ta: Vector3 = q[lado[1]]
+		var tb: Vector3 = q[lado[2]]
+		_quad_pared(_sup(g, canto, true, 1, 0.0), ta, tb, h - 4.0, h - 4.0, d.y != 0, NAN, tx, LUZ_LADOS[l])
 
 
 ## ArrayMesh con una superficie por PNG (en orden de clave) y su material.

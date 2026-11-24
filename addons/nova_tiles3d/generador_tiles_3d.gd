@@ -26,8 +26,9 @@ static func nuevo_tileset(raiz_abs: String, nombre: String, titulo: String = "")
 
 
 ## Pared, cornisa y escalón del tileset (para los tiles que no traen los suyos): rutas o Image.
-static func poner_por_defecto(ts: Tileset3D, pared: Variant, cornisa: Variant = null, escalon: Variant = null) -> void:
-	for par in [["pared", pared], ["cornisa", cornisa], ["escalon", escalon]]:
+static func poner_por_defecto(ts: Tileset3D, pared: Variant, cornisa: Variant = null, escalon: Variant = null,
+		salto: Variant = null) -> void:
+	for par in [["pared", pared], ["cornisa", cornisa], ["escalon", escalon], ["salto", salto]]:
 		var im := imagen(par[1])
 		if im != null:
 			ts.set(par[0], guardar_png(ts, im, "_" + str(par[0])))
@@ -253,6 +254,10 @@ static func tile_objeto(ts: Tileset3D, opciones: Dictionary) -> Dictionary:
 			tile[campo] = guardar_png(ts, im, base + "_" + campo)
 	if opciones.has("alto"):
 		tile["alto"] = float(opciones["alto"])
+	# Objetos de varias casillas: [ancho, alto] desde su casilla hacia el este y el sur.
+	var hu: Variant = opciones.get("huella")
+	if hu is Array and (hu as Array).size() >= 2 and (int(hu[0]) > 1 or int(hu[1]) > 1):
+		tile["huella"] = [maxi(1, int(hu[0])), maxi(1, int(hu[1]))]
 	if opciones.has("tipo"):
 		tile["tipo"] = int(opciones["tipo"])
 	return tile
@@ -279,7 +284,7 @@ static func actualizar(ts: Tileset3D, id: int, opciones: Dictionary) -> bool:
 	for campo in ["pared", "cornisa", "tapa"]:
 		if campo != principal and not op.has(campo) and viejo.has(campo):
 			op[campo] = ts.a_abs(ts.ruta_png(str(viejo[campo])))
-	for campo in ["tipo", "forma", "alto", "bloquea"]:
+	for campo in ["tipo", "forma", "alto", "bloquea", "huella"]:
 		if not op.has(campo) and viejo.has(campo):
 			op[campo] = viejo[campo]
 	var nuevo := tile_objeto(ts, op) if objeto else tile_suelo(ts, op, ts.clase(id) == Tileset3D.CLASE_AGUA)

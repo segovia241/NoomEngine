@@ -20,7 +20,7 @@ func _init() -> void:
 		for f in DirAccess.get_files_at(carpeta):
 			DirAccess.remove_absolute(carpeta.path_join(f))
 	var ts := GeneradorTiles3D.nuevo_tileset(raiz, "basico", "Básico (B2W2)")
-	GeneradorTiles3D.poner_por_defecto(ts, png.call("yamagake01"), png.call("gake1_1"), png.call("kaidan01a"))
+	GeneradorTiles3D.poner_por_defecto(ts, png.call("yamagake01"), png.call("gake1_1"), png.call("kaidan01a"), png.call("dansa01a"))
 	var hierba := GeneradorTiles3D.anadir_suelo(ts, {"nombre": "Hierba", "tapa": png.call("grass01ax")})
 	var alta := GeneradorTiles3D.anadir_suelo(ts, {"nombre": "Hierba alta", "tapa": png.call("grass01ax"),
 			"capas": [[png.call("kusa_ec2"), 3.0], [png.call("kusa_ec1"), 6.0]], "tipo": Tileset3D.TIPO_HIERBA_ALTA})

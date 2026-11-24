@@ -38,7 +38,8 @@ func _init() -> void:
 		for f in DirAccess.get_files_at(carpeta):
 			DirAccess.remove_absolute(carpeta.path_join(f))
 	var ts := GeneradorTiles3D.nuevo_tileset(raiz, NOMBRE, "Teselia (B2W2)")
-	GeneradorTiles3D.poner_por_defecto(ts, _t("yamagake01"), _t("gake1_1"), _t("kaidan01a"))
+	# La cara de los saltos de salientes: dansa01a, la del saliente de B2W2.
+	GeneradorTiles3D.poner_por_defecto(ts, _t("yamagake01"), _t("gake1_1"), _t("kaidan01a"), _t("dansa01a"))
 	var ids := {}
 	var suelo := func(nombre: String, op: Dictionary, agua := false) -> void:
 		op["nombre"] = nombre
@@ -92,6 +93,10 @@ func _init() -> void:
 			"alto": 32.0, "pared": props.path_join("c12_b_01_kabe.png"), "tapa": props.path_join("c12_b_01_yane.png")})
 	objeto.call("Puerta de casa", {"sprite": props.path_join("door_n_01.png"), "forma": "bloque", "bloquea": true,
 			"alto": 32.0, "pared": props.path_join("door_n_01.png"), "tapa": props.path_join("c12_b_01_yane.png")})
+	# Objetos de varias casillas (con su huella: todas bloquean).
+	objeto.call("Casa grande", {"sprite": props.path_join("c12_b_01_kabe.png"), "forma": "bloque", "bloquea": true,
+			"alto": 40.0, "pared": props.path_join("c12_b_01_kabe.png"), "tapa": props.path_join("c12_b_01_yane.png"), "huella": [3, 2]})
+	objeto.call("Árbol grande", {"sprite": _t("ki03ax"), "forma": "cruz", "bloquea": true, "alto": 64.0, "huella": [2, 2]})
 	var err := ts.guardar()
 	var fallos := ids.keys().filter(func(k: String) -> bool: return int(ids[k]) == 0)
 	print("Tileset Teselia: %d tiles en %s (%s)%s" % [ts.orden.size(), ts.ruta, error_string(err),

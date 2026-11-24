@@ -27,6 +27,11 @@ const SCRIPT := "res://addons/nova_tiles3d/capa_tiles_3d.gd"
 	set(v):
 		colisiones = v
 		_pedir_construir()
+## Puentes: (x, z, altura, tile, eje) por casilla (RejillaTiles3D.puentes).
+@export var puentes := PackedInt32Array():
+	set(v):
+		puentes = v
+		_pedir_construir()
 
 var rejilla: RejillaTiles3D
 var juego: Tileset3D
@@ -45,7 +50,7 @@ func _ready() -> void:
 func leer() -> void:
 	if juego == null or juego.ruta != tileset:
 		juego = Tileset3D.cargar(tileset) if not tileset.is_empty() else null
-	rejilla = RejillaTiles3D.desde_datos(celdas, colisiones)
+	rejilla = RejillaTiles3D.desde_datos(celdas, colisiones, puentes)
 	rejilla.tileset = juego
 	rejilla.altura_base = altura_base
 
@@ -99,3 +104,20 @@ func colision_en(c: Vector2i) -> int:
 
 func permite_paso(desde: Vector2i, hacia: Vector2i) -> bool:
 	return rejilla == null or rejilla.permite_paso(desde, hacia)
+
+
+## Saltos de salientes y puentes (RejillaTiles3D): lo usa Mapa3DBW2 con el estado del actor.
+func es_salto(desde: Vector2i, hacia: Vector2i) -> bool:
+	return rejilla != null and rejilla.es_salto(desde, hacia)
+
+
+func paso_puente(desde: Vector2i, hacia: Vector2i, en_puente: bool) -> int:
+	return rejilla.paso_puente(desde, hacia, en_puente) if rejilla != null else -1
+
+
+func sobre_puente_tras(desde: Vector2i, hacia: Vector2i, en_puente: bool) -> bool:
+	return rejilla != null and rejilla.sobre_puente_tras(desde, hacia, en_puente)
+
+
+func altura_actor(pos: Vector3, en_puente: bool) -> Variant:
+	return rejilla.altura_actor(pos, en_puente) if rejilla != null else null

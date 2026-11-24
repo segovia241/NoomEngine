@@ -13,12 +13,12 @@ extends Node
 ## También dibuja la malla de los tiles en la vista (la misma que el juego, MallaTiles3D), el contorno
 ## del pincel o del rectángulo y, con «Colisiones», los bordes que no se cruzan andando.
 
-enum Herr { PINCEL, GOMA, RELLENO, RECTANGULO, CUENTAGOTAS, SUBIR, BAJAR, APLANAR, RAMPA, ESCALERA, BLOQUEAR, LIBERAR, POR_TILE }
+enum Herr { PINCEL, GOMA, RELLENO, RECTANGULO, CUENTAGOTAS, SUBIR, BAJAR, APLANAR, RAMPA, ESCALERA, BLOQUEAR, LIBERAR, POR_TILE, SALTO, PUENTE }
 
 ## [herramienta, texto, ayuda, grupo]
 const HERRAMIENTAS := [
 	[Herr.PINCEL, "Pincel", "Pintar el tile de la paleta (P); los bordes de agua, camino y montaña salen solos", "Tiles"],
-	[Herr.GOMA, "Goma", "Borrar: primero el objeto y después la casilla (E)", "Tiles"],
+	[Herr.GOMA, "Goma", "Borrar: primero el objeto, después el puente y después la casilla (E)", "Tiles"],
 	[Herr.RELLENO, "Relleno", "Rellenar las casillas unidas del mismo tile y altura (o el hueco vacío) (L)", "Tiles"],
 	[Herr.RECTANGULO, "Rectángulo", "Arrastrar de una esquina a otra para pintar un rectángulo (Q)", "Tiles"],
 	[Herr.CUENTAGOTAS, "Cuentagotas", "Elegir el tile de una casilla del mapa (I, o Alt + clic con cualquier herramienta de tiles)", "Tiles"],
@@ -27,6 +27,8 @@ const HERRAMIENTAS := [
 	[Herr.APLANAR, "Aplanar", "Dejar las casillas a la altura de donde empieza el trazo (y quitar rampas)", "Altura"],
 	[Herr.RAMPA, "Rampa", "Rampa hacia la vecina más alta (se sube por sus extremos)", "Altura"],
 	[Herr.ESCALERA, "Escalera", "Escalera hacia la vecina más alta", "Altura"],
+	[Herr.SALTO, "Salto", "Saliente: desde estas casillas se salta a la vecina más baja (la de donde empieza el trazo), y no se sube", "Altura"],
+	[Herr.PUENTE, "Puente", "Arrastrar desde una orilla por encima del río: un puente con el tile de la paleta a la altura de donde empieza; se pasa por encima y por debajo", "Altura"],
 	[Herr.BLOQUEAR, "Bloquear", "Que no se pueda pisar (sin cambiar el tile)", "Colisión"],
 	[Herr.LIBERAR, "Liberar", "Que se pueda pisar aunque el tile bloquee", "Colisión"],
 	[Herr.POR_TILE, "Por tile", "Quitar lo pintado con Bloquear y Liberar: manda el tile", "Colisión"],
@@ -54,6 +56,7 @@ var _tocadas: Dictionary = {}
 var _inicio := Vector2i.ZERO
 var _altura_inicio := 0
 var _dir_rampa := 0
+var _dir_salto := 0
 var _ultimo := Vector2i.ZERO
 
 
@@ -144,6 +147,11 @@ func empezar(c: Vector2i) -> void:
 	_ultimo = c
 	_altura_inicio = _trabajo.altura_de(c)
 	_dir_rampa = _trabajo.direccion_rampa(c) if herr in [Herr.RAMPA, Herr.ESCALERA] else 0
+	_dir_salto = _trabajo.direccion_salto(c) if herr == Herr.SALTO else 0
+	if herr == Herr.SALTO and _dir_salto == 0:
+		editor.avisar("El salto baja hacia una casilla vecina más baja: no hay ninguna junto a (%d, %d)." % [c.x, c.y], true)
+	if herr == Herr.PUENTE and (tile_sel <= 0 or tileset() == null or tileset().es_objeto(tile_sel)):
+		editor.avisar("Elige en la paleta el suelo del tablero del puente (un tile de suelo).", true)
 	if herr in [Herr.PINCEL, Herr.RELLENO, Herr.RECTANGULO] and (tile_sel <= 0 or tileset() == null or not tileset().tiene(tile_sel)):
 		editor.avisar("Elige un tile en la paleta de la izquierda.", true)
 	elif herr in [Herr.RAMPA, Herr.ESCALERA] and _dir_rampa == 0:
@@ -191,6 +199,13 @@ func _aplicar(casillas: Array) -> void:
 			Herr.APLANAR:
 				_trabajo.poner_altura(k, _altura_inicio)
 				_trabajo.poner_rampa(k, 0, false)
+			Herr.SALTO:
+				if _dir_salto > 0:
+					_trabajo.poner_salto(k, _dir_salto)
+			Herr.PUENTE:
+				# El tablero a la altura de donde empieza el trazo, por encima de lo que haya debajo.
+				if hay_tile and not ts.es_objeto(tile_sel) and _trabajo.tiene(k) and _trabajo.altura_de(k) < _altura_inicio:
+					_trabajo.poner_puente(k, _altura_inicio, tile_sel, _eje_puente())
 			Herr.RAMPA, Herr.ESCALERA:
 				if _dir_rampa > 0:
 					_trabajo.poner_rampa(k, _dir_rampa, herr == Herr.ESCALERA)
@@ -213,6 +228,12 @@ func terminar() -> bool:
 		return false
 	if herr == Herr.RECTANGULO:
 		_aplicar(RejillaTiles3D.rectangulo(_inicio, _ultimo))
+	if herr == Herr.PUENTE:
+		# Todo el puente con el eje del trazo entero.
+		var eje := _eje_puente()
+		for k: Vector2i in _trabajo.puentes:
+			if _tocadas.has(k):
+				_trabajo.puentes[k][2] = eje
 	var doc := editor.doc
 	var hecho := _trabajo
 	_trabajo = null
@@ -237,6 +258,12 @@ func trazo(casillas: Array[Vector2i]) -> bool:
 	for i in range(1, casillas.size()):
 		seguir(casillas[i])
 	return terminar()
+
+
+## El eje del puente que se arrastra: el de la dirección del trazo (0 este-oeste, 1 norte-sur).
+func _eje_puente() -> int:
+	var d := _ultimo - _inicio
+	return 0 if absi(d.x) >= absi(d.y) else 1
 
 
 func _limite_relleno() -> Rect2i:
