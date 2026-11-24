@@ -25,15 +25,43 @@ oficiales. Su parámetro va en `parameter`.
 |---|---|---|
 | **Nivel** | `Level`, `LevelMale`/`Female`, `LevelDay`/`Night`/`Morning`/`Afternoon`/`Evening`, `LevelRain`/`Sun`/`Snow`/`Sandstorm`/`NoWeather`, `LevelDarkInParty`, `LevelCycling`/`Surfing`/`Diving`/`Darkness` | Al subir de nivel |
 | **Estadísticas y personalidad** | `AttackGreater`, `DefenseGreater`, `AtkDefEqual` (Tyrogue); `Silcoon`, `Cascoon` (Wurmple); `Ninjask` y `Shedinja` (Nincada: Shedinja aparece si hay hueco en el equipo y una Poké Ball) | Al subir de nivel |
-| **Amistad** | `Happiness` (amistad ≥ 160 desde Gen 8; antes 220), `HappinessMale`/`Female`/`Day`/`Night`, `HappinessMove`, `HappinessMoveType` (Sylveon: un movimiento Hada), `HappinessHoldItem`, `MaxHappiness`, `Beauty` | Al subir de nivel |
+| **Amistad** | `Happiness` (amistad ≥ 220, la de B2W2; `Evolutions.happiness_threshold` lo cambia: 160 desde la Gen 8), `HappinessMale`/`Female`/`Day`/`Night`, `HappinessMove`, `HappinessMoveType` (Sylveon: un movimiento Hada), `HappinessHoldItem`, `MaxHappiness`, `Beauty` | Al subir de nivel |
 | **Objeto equipado** | `HoldItem` (+ `Male`/`Female`), `DayHoldItem`, `NightHoldItem`, `HoldItemHappiness`. El objeto se gasta al evolucionar | Al subir de nivel |
-| **Movimiento, equipo y lugar** | `HasMove`, `HasMoveType`, `HasInParty` (Mantyke con Remoraid), `Location`, `LocationFlag` (campo magnético, Roca Musgo, Roca Hielo), `Region` | Al subir de nivel |
+| **Movimiento, equipo y lugar** | `HasMove`, `HasMoveType`, `HasInParty` (Mantyke con Remoraid), `Location`, `LocationFlag` (`Magnetic`: Magneton y Nosepass; `MossRock`: Leafeon; `IceRock`: Glaceon), `Region` | Al subir de nivel |
+| **Belleza** | `Beauty` (condición «belleza» ≥ parámetro, `PartyPokemon.contest`) | Al subir de nivel |
 | **Objeto usado** | `Item` (piedras evolutivas), `ItemMale`/`Female` (Piedra Alba), `ItemDay`/`Night`, `ItemHappiness` | Al usarlo desde la mochila |
 | **Intercambio** | `Trade`, `TradeMale`/`Female`/`Day`/`Night`, `TradeItem` (con objeto equipado, que se gasta), `TradeSpecies` (Karrablast ↔ Shelmet) | Al intercambiar (`Evolutions.trade_target`) |
-| **Contadores y eventos** | `LevelWalk` (1000 pasos), `LevelUseMoveCount` (Puño Furia ×20), `LevelCoins` (999 monedas), `LevelRecoilDamage`, `LevelDefeatItsKindWithItem` (Kingambit), `BattleDealCriticalHit` (Sirfetch'd), `AfterBattleCounter`, `Event` | Los decide el juego (`Evolutions.register_check`) |
+| **Contadores** | `LevelWalk` (1000 pasos en el equipo: Pawmot, Brambleghast), `LevelUseMoveCount` (20 veces Puño Furia, Asalto Barrera o Mil Púas Tóxicas), `LevelRecoilDamage` (294 PS de retroceso: Basculegion, macho o hembra), `LevelDefeatItsKindWithItem` (3 Bisharp con el Distintivo de Líder: Kingambit), `LevelCoins` (999 monedas, ctx `coins` o `PlayerData.coins`; se gastan) | Al subir de nivel, con `PartyPokemon.evo_counters` |
+| **Después del combate** | `BattleDealCriticalHit` (3 golpes críticos en un combate: Sirfetch'd), `AfterBattleCounter` (49 PS perdidos sin debilitarse: Runerigus) | Al terminar el combate (`Evolutions.after_battle_target`) |
+| **Eventos** | `Event` (Milcery, Kubfu) | Cuando lo pide el juego (`Evolutions.event_target(pkmn, valor)`) |
 
-El contexto (`ctx`) dice la hora, el clima, el lugar, las marcas de lugar, el equipo y la mochila.
-Sin hora, se usa el reloj del sistema.
+El contexto (`ctx`) dice la hora, el clima, el lugar, las marcas de lugar, el equipo, la mochila y
+las monedas; `Evolutions.game_context()` lo rellena con la partida y el mapa actual (lo usan el
+combate y los objetos). Sin hora (`time`), día y noche son los de la estación de B2W2
+(`IsDayPeriodNight`: `CaptureCalc.is_night(estación, hora)`; `season` y `hour` los cambian).
+
+### Como B2W2 (`CheckEvolveSpecies`, pokebw2 `src/system/evolution_check.c`)
+- **Piedra Eterna:** no evoluciona por nivel ni por intercambio (con objetos sí), salvo Kadabra. Si
+  el Pokémon que llega a cambio la lleva (ctx `trade_partner`), Karrablast y Shelmet no evolucionan.
+- **Amistad:** 220.
+- **Wurmple:** la parte alta de su personalidad (`PartyPokemon.personality`) % 10 < 5 da Silcoon.
+- **Lugar:** en B2W2 Magneton y Nosepass evolucionan en la Cueva Electrolito, Eevee en Leafeon junto
+  a la Roca Musgo del Bosque Azulejo y en Glaceon junto a la Roca Hielo del Monte Tuerca. Cada mapa
+  dice sus marcas en `RpgMap.evolution_flags` (inspector, grupo «Lugar»: `Magnetic`, `MossRock`,
+  `IceRock`); al entrar quedan en `Evolutions.location` y `location_flags`. Las ramas de B2W2 se
+  añaden a las de los datos modernos (las piedras siguen valiendo; `tools/rpg/build_evolutions.gd`,
+  `B2W2_LOCATION_EVOLUTIONS`).
+
+### Contadores
+`PartyPokemon.evo_counters` (se guarda con la partida): `steps`, `move:<id>`, `recoil` y
+`crest:<objeto>`. Los suben:
+- **El mapa:** cada paso, `PlayerData.count_step()` (todos los del equipo que no estén debilitados).
+- **El combate, al terminar:** `BattleBagBridge.record_battle_counters()` lee el registro del
+  simulador: movimientos usados, PS de retroceso, rivales de su especie con su mismo objeto que
+  debilita. Devuelve también los golpes críticos y los PS perdidos en ese combate para
+  `after_battle_target`.
+- **Desde código:** `Evolutions.count(pkmn, clave, n)`.
+Al evolucionar, los contadores del método se gastan.
 
 **Prioridad:** gana la primera rama que se cumple, en el orden del árbol. Por ejemplo, un Eevee
 con amistad alta y un movimiento Hada es Sylveon aunque sea de noche, como en los juegos modernos.
@@ -42,7 +70,10 @@ con amistad alta y un movimiento Hada es Sylveon aunque sea de noche, como en lo
 ```gdscript
 var evo := Evolutions.level_up_target(pkmn, ctx)     # tras subir de nivel (o null)
 var evo := Evolutions.item_target(pkmn, &"firestone") # al usar un objeto
-var evo := Evolutions.trade_target(pkmn, "shelmet")   # al intercambiar
+var evo := Evolutions.trade_target(pkmn, "shelmet", {"trade_partner": otro})   # al intercambiar
+var evo := Evolutions.after_battle_target(pkmn, {"crits": 3})   # al terminar un combate
+var evo := Evolutions.event_target(pkmn, "urshifurapidstrike")  # un evento del juego
+var ctx := Evolutions.game_context()                   # equipo, mochila, monedas y lugar
 var result := Evolutions.evolve(pkmn, evo, ctx)        # la aplica sin escena
 var scene := EvolutionScene.open_overlay(self, pkmn, evo, ctx)
 var evolved: bool = await scene.finished
@@ -51,7 +82,10 @@ var evolved: bool = await scene.finished
 - cambia la especie y la habilidad (mismo hueco);
 - conserva el daño recibido;
 - gasta el objeto equipado si el método lo pide;
-- enseña los movimientos de su nivel si tiene hueco;
+- enseña sus **movimientos de evolución** (los de «nivel 0» de los datos, desde la Gen 7) y los de
+  su nivel actual (en B2W2, solo estos), si tiene hueco; los que no caben quedan en
+  `result["not_learned"]` (para olvidar uno cuando exista);
+- gasta los contadores del método (y las monedas de `LevelCoins`);
 - crea a Shedinja si corresponde.
 
 ## Escena de evolución
@@ -105,6 +139,8 @@ Fuego.
     (`BattleBagBridge.apply_evolution`, señal `evolved_in_battle`).
   - **Flag desactivado (por defecto, como en los juegos):** queda apuntado y evoluciona al terminar
     el combate, antes de volver al mapa. Los debilitados no evolucionan.
+  - **Al terminar** también se cuentan los contadores del combate y se miran las evoluciones de
+    después del combate (Sirfetch'd, Runerigus).
 - **Menú DEBUG > Pokémon:**
   - un desplegable con las ramas del Pokémon elegido;
   - «Evolucionar», que fuerza una evolución con la escena sin comprobar condiciones;

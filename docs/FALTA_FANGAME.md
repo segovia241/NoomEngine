@@ -9,7 +9,9 @@ juego completo; **P3** extras de B2W2.
 **Hecho desde la primera revisión**: captura completa (fórmula de B2W2, sacudidas, «¡Ya está!», mote,
 equipo o PC, Pokédex, rechazos de la mochila y `FLAG_NO_BALLS`), perder (texto sobre negro, curar y
 al último Centro o a casa), Centro Pokémon (enfermera con `setrespawn`, PC), bordes automáticos del
-terreno 3D y Pokédex rápida.
+terreno 3D y Pokédex rápida; huida de salvajes como B2W2 (fórmula de velocidad, Bola de Humo / Fuga,
+atrapamiento), el entrenador que desvía la Ball con su animación y la evolución completa (métodos de
+B2W2 con la Piedra Eterna y el lugar, contadores, eventos y movimientos de evolución).
 
 ## A. Lo de pokebw2 que falta en NoomEngine
 
@@ -37,10 +39,7 @@ terreno 3D y Pokédex rápida.
   (Ciudad Hiún, su acceso, Ruta 19 y Floccesy): faltan el resto de Teselia.
 
 ### Combate (P2)
-- Huida de salvajes con la fórmula de velocidad (hoy siempre escapa), Humo y atrapamiento.
-- El entrenador que desvía la Ball con su animación (`SC_BALL_THROW_TRAINER`; hoy solo el mensaje).
 - Perder sin volver al Centro (combates de evento) y la reverencia de la enfermera.
-- Evolución: métodos de contador y de evento, movimientos de evolución.
 - Combates triples y rotación (el cuadro de PS ya sirve para triples).
 - Músicas de victoria de líderes, Alto Mando y Campeón; músicas de entrenador que faltan en la plantilla.
 - Entrada del entrenador al vencerle (hoy aproximada).

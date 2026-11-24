@@ -1,0 +1,232 @@
+extends Node
+## Huida de los combates salvajes (BattleEscape, fórmula y bloqueos de B2W2), en un proyecto nuevo.
+## Ver tests/test_huida.gd.
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	_formula()
+	await frames(1)
+	await _bloqueos()
+	await _huye_rapido()
+	await _falla_lento()
+	await _atrapado_escena()
+	await _bola_humo()
+	await _entrenador()
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+## ServerControl_EscapeSub: (vel << 12) / vel_rival · 128 >> 12, + 30 por intento.
+func _formula() -> void:
+	print("  -- fórmula")
+	check(BattleEscape.chance(50, 100, 0) == 64, "mitad de velocidad: 64 / 256 (%d)" % BattleEscape.chance(50, 100, 0))
+	check(BattleEscape.chance(50, 100, 2) == 124, "+30 por cada intento fallido")
+	check(BattleEscape.chance(100, 100, 0) == 128, "misma velocidad: 128 / 256 (no es seguro)")
+	check(BattleEscape.chance(101, 100, 0) == 256, "más rápido: huye siempre")
+	check(BattleEscape.chance(1, 300, 99) == 1 * 128 / 300 + 30 * 30, "los intentos se cuentan hasta 30")
+
+
+func _open(encounter: int, team: String, seed: String) -> Node:
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_seed = seed
+	battle.encounter = encounter
+	if encounter == 1:
+		battle.wild_team = team
+	else:
+		battle.trainer_team = team
+	GameState.return_scene = ""
+	get_tree().root.add_child(battle)
+	get_tree().current_scene = battle
+	return battle
+
+
+func _wait_main(battle: Node) -> bool:
+	var t := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t < 120000:
+		await frames(1)
+		if is_instance_valid(battle) and battle.mode == 2:
+			return true
+	return false
+
+
+func _player(species: String, level: int, item := &"", ability := "") -> void:
+	PlayerData.new_game()
+	NovaScript.battle_outcome = 0
+	var pk := PartyPokemon.create(species, level)
+	pk.moves = PackedStringArray(["splash"])
+	pk.reset_pp()
+	pk.item = item
+	if not ability.is_empty():
+		pk.ability = ability
+	PlayerData.current.add_to_party(pk)
+
+
+## Pulsa HUIR y sigue hasta volver al mapa o al menú. Devuelve lo visto.
+func _run(battle: Node) -> Dictionary:
+	var seen := {"msgs": [], "map": false, "main": false, "popup": ""}
+	battle.ability_shown.connect(func(_s, _sl, p, a) -> void: seen["popup"] = "%s|%s" % [p, a])
+	battle._select_run()
+	var t := Time.get_ticks_msec()
+	var left_main := false
+	while Time.get_ticks_msec() - t < 120000:
+		await frames(1)
+		var cur := get_tree().current_scene
+		if cur is RpgMap:
+			seen["map"] = true
+			break
+		if not is_instance_valid(battle) or cur != battle:
+			continue
+		var text: String = battle.get_node("%MessageLabel").text
+		if not text.is_empty() and (seen["msgs"].is_empty() or seen["msgs"][-1] != text):
+			seen["msgs"].append(text)
+		if battle.mode != 2:
+			left_main = true
+		elif left_main:
+			seen["main"] = true
+			break
+	return seen
+
+
+## Los bloqueos sobre el estado del simulador (CheckEscapeBlocked / IsMonTrapped).
+func _bloqueos() -> void:
+	print("  -- atrapamiento (CheckEscapeBlocked)")
+	_player("pidove", 20)
+	var battle := _open(1, "Wobbuffet\nLevel: 20\nAbility: Shadow Tag\n- Splash", "1,2,3,4")
+	check(await _wait_main(battle), "menú del combate")
+	var b: PSBattle = battle.runner.stream.battle
+	var me: PSPokemon = b.p1.active[0]
+	var foe: PSPokemon = b.p2.active[0]
+	var t := BattleEscape.check_blocked(b, b.p1)
+	check(t.get("ability", "") == "shadowtag" and t.get("trapper") == foe, "Sombra Trampa del rival atrapa")
+	me.ability = "shadowtag"
+	check(BattleEscape.check_blocked(b, b.p1).is_empty(), "otro Sombra Trampa no queda atrapado")
+	me.ability = "bigpecks"
+	foe.ability = "arenatrap"
+	check(BattleEscape.check_blocked(b, b.p1).is_empty(), "Trampa Arena no atrapa a un Volador (Pidove)")
+	JS.setp(b.field.pseudoWeather, "gravity", {"id": "gravity"})
+	check(BattleEscape.check_blocked(b, b.p1).get("ability", "") == "arenatrap", "con Gravedad, sí")
+	JS.del(b.field.pseudoWeather, "gravity")
+	foe.ability = "magnetpull"
+	check(BattleEscape.check_blocked(b, b.p1).is_empty(), "Imán no atrapa si no es de tipo Acero")
+	me.setType(["Steel"])
+	check(BattleEscape.check_blocked(b, b.p1).get("ability", "") == "magnetpull", "Imán atrapa a un tipo Acero")
+	me.setType(["Normal", "Flying"])
+	foe.ability = "telepathy"
+	check(BattleEscape.check_blocked(b, b.p1).is_empty(), "sin habilidad ni condición se puede huir")
+	for v in ["trapped", "partiallytrapped", "ingrain"]:
+		JS.setp(me.volatiles, v, {"id": v})
+		var r := BattleEscape.check_blocked(b, b.p1)
+		check(r.get("ability", "x") == "" and r.get("mon") == me, "condición «%s» (Mal de Ojo / Bloqueo, ataques que atrapan, Arraigo)" % v)
+		var e := BattleEscape.try_escape(b, me, 0, func(_n: int) -> int: return 0)
+		check(e["result"] == "blocked" and e["message"] == BattleEscape.CANT_ESCAPE_TEXT, "«¡No puedes escapar!»")
+		JS.del(me.volatiles, v)
+	JS.setp(me.volatiles, "trapped", {"id": "trapped"})
+	me.item = "smokeball"
+	check(BattleEscape.check_blocked(b, b.p1).is_empty(), "la Bola de Humo evita el atrapamiento")
+	var e2 := BattleEscape.try_escape(b, me, 0, func(_n: int) -> int: return 255)
+	check(e2["result"] == "escaped" and String(e2["message"]).contains("gracias a su Bola de Humo"), "y huye con su mensaje (%s)" % e2["message"])
+	me.item = ""
+	me.ability = "runaway"
+	var e3 := BattleEscape.try_escape(b, me, 0, func(_n: int) -> int: return 255)
+	check(e3["result"] == "escaped" and e3.get("popup_ability", "") == "runaway" and e3["message"] == BattleEscape.ESCAPED_TEXT,
+		"Fuga: ventana de la habilidad y «¡Escapaste sin problemas!»")
+	me.ability = "bigpecks"
+	JS.del(me.volatiles, "trapped")
+	# La tirada: más lento que el rival, con la probabilidad justa.
+	JS.setp(me.storedStats, "spe", 50)
+	JS.setp(foe.storedStats, "spe", 100)
+	check(BattleEscape.try_escape(b, me, 0, func(_n: int) -> int: return 63)["result"] == "escaped", "tirada 63 < 64: huye")
+	check(BattleEscape.try_escape(b, me, 0, func(_n: int) -> int: return 64)["result"] == "failed", "tirada 64 ≥ 64: no huye")
+	check(BattleEscape.try_escape(b, me, 1, func(_n: int) -> int: return 64)["result"] == "escaped", "con un intento fallido (94), sí")
+	JS.setp(me.boosts, "spe", 6)
+	check(BattleEscape.try_escape(b, me, 0, func(_n: int) -> int: return 64)["result"] == "failed", "los cambios de Velocidad no cuentan")
+	battle.queue_free()
+	await frames(2)
+
+
+func _huye_rapido() -> void:
+	print("  -- más rápido que el salvaje: huye")
+	_player("jolteon", 50)
+	var battle := _open(1, "Shuckle\nLevel: 2\n- Splash", "1,2,3,4")
+	check(await _wait_main(battle), "menú del combate")
+	var seen := await _run(battle)
+	print("  mensajes: ", seen["msgs"])
+	check(seen["map"], "vuelve al mapa")
+	check("\n".join(seen["msgs"]).contains(BattleEscape.ESCAPED_TEXT), "«¡Escapaste sin problemas!»")
+	check(NovaScript.battle_outcome == NovaScript.OUTCOME_RAN, "B_OUTCOME_RAN")
+	await frames(10)
+
+
+func _falla_lento() -> void:
+	print("  -- mucho más lento: no huye y gasta el turno")
+	_player("shuckle", 2)
+	var battle := _open(1, "Ninjask\nLevel: 100\n- Splash", "1,2,3,4")
+	check(await _wait_main(battle), "menú del combate")
+	var turn := int(battle.runner.stream.battle.turn)
+	# Velocidad ~5 contra ~400: 1/256; con esta semilla, falla.
+	var seen := await _run(battle)
+	print("  mensajes: ", seen["msgs"])
+	check(seen["main"] and not seen["map"], "sigue el combate")
+	check("\n".join(seen["msgs"]).contains(BattleEscape.FAILED_TEXT), "«¡No has podido escapar!»")
+	check(int(battle.runner.stream.battle.turn) == turn + 1, "gasta el turno (%d -> %d)" % [turn, int(battle.runner.stream.battle.turn)])
+	check(battle.bridge.escape_attempts == 1, "cuenta el intento fallido")
+	battle.bridge.escape_attempts = 30
+	seen = await _run(battle)
+	check(seen["map"], "con 30 intentos (900 / 256) huye")
+	await frames(10)
+
+
+func _atrapado_escena() -> void:
+	print("  -- atrapado por Sombra Trampa (escena)")
+	_player("patrat", 10)
+	var battle := _open(1, "Wobbuffet\nLevel: 10\nAbility: Shadow Tag\n- Splash", "1,2,3,4")
+	check(await _wait_main(battle), "menú del combate")
+	var turn := int(battle.runner.stream.battle.turn)
+	var seen := await _run(battle)
+	print("  mensajes: ", seen["msgs"])
+	check(seen["main"] and not seen["map"], "otra vez el menú")
+	check("\n".join(seen["msgs"]).contains("¡Wobbuffet salvaje impide la huida con Sombra Trampa!"), "mensaje con la habilidad (0x365)")
+	check(seen["popup"] == "Wobbuffet|Sombra Trampa", "ventana de la habilidad (%s)" % seen["popup"])
+	check(int(battle.runner.stream.battle.turn) == turn, "no gasta el turno")
+	check(battle.cursor == 3, "el cursor sigue en HUIR")
+	battle._flee()
+	var t := Time.get_ticks_msec()
+	while not (get_tree().current_scene is RpgMap) and Time.get_ticks_msec() - t < 20000:
+		await frames(1)
+	await frames(10)
+
+
+func _bola_humo() -> void:
+	print("  -- Bola de Humo contra Sombra Trampa (escena)")
+	_player("patrat", 10, &"smokeball")
+	var battle := _open(1, "Wobbuffet\nLevel: 10\nAbility: Shadow Tag\n- Splash", "1,2,3,4")
+	check(await _wait_main(battle), "menú del combate")
+	var seen := await _run(battle)
+	print("  mensajes: ", seen["msgs"])
+	check(seen["map"], "huye")
+	check("\n".join(seen["msgs"]).contains("¡Patrat ha huido gracias a su Bola de Humo!"), "«¡Patrat ha huido gracias a su Bola de Humo!»")
+	await frames(10)
+
+
+func _entrenador() -> void:
+	print("  -- contra un entrenador")
+	_player("jolteon", 50)
+	var battle := _open(0, "Patrat\nLevel: 2\n- Tackle", "1,2,3,4")
+	check(await _wait_main(battle), "menú del combate")
+	var seen := await _run(battle)
+	check(seen["main"] and "\n".join(seen["msgs"]).contains("No puedes huir de un combate contra un Entrenador"), "no se puede huir (0x4c)")
+	battle.queue_free()
+	await frames(2)

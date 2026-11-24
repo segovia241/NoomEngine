@@ -33,11 +33,15 @@ var capture_context: Dictionary = {}
 ## Los Pokémon salvajes como PartyPokemon, en el orden del equipo rival (opcional): al capturar uno
 ## se usa el suyo (personalidad, fecha...). Si no hay, se crea desde el combate (caught_pokemon).
 var wild_party: Array = []
+## Intentos de huida fallidos de este combate (flow->escapeAttempts de B2W2; ver BattleEscape).
+var escape_attempts := 0
 
 ## Los mensajes de BBagMain_CheckUse (res/text/system/battle_bag.txt de pokebw2).
 const BALL_BOXES_FULL := "¡No queda sitio en el PC!"
 const BALL_TWO_TARGETS := "¡No es posible! ¡No se puede apuntar\ncuando hay dos Pokémon!"
 const BALL_HIDDEN := "¡No es posible! ¡No se puede apuntar\na un Pokémon que no está a la vista!"
+## Mensaje 0x43 (TrainerBlockedBallDont, res/text/system/0017.txt) tras desviar la Ball.
+const BALL_DEFLECTED := "¡El Entrenador ha bloqueado la Poké Ball!\n¡No seas ladrón!"
 const BALL_BLOCKED := "¡No se pueden usar Poké Balls\npor el aparato que ha creado Ghechis!"
 
 var runner: PSBattleRunner
@@ -245,9 +249,10 @@ func use_item(item: GameItem, party_index: int = -1, move_index: int = -1) -> Di
 		&"poke_ball":
 			# ThrowBall (pokebw2 btl_server_flow_sub.c): contra un entrenador la Ball no se gasta
 			# (solo se resta si ThrowBall devuelve TRUE, que es en los combates salvajes).
+			# El entrenador la desvía (SC_BALL_THROW_TRAINER): la escena hace la animación y el mensaje
+			# (BALL_DEFLECTED); la mochila se cierra sin mensaje. Se gasta el turno.
 			if not wild:
-				return {"ok": true, "consume": false,
-					"message": "Has usado %s.\n¡El Entrenador ha bloqueado la Poké Ball!\n¡No seas ladrón!" % item.name}
+				return {"ok": true, "consume": false, "message": "", "deflected": true, "target": capture_target()}
 			if catch_handler.is_valid():
 				return catch_handler.call(item)
 			return throw_ball(item)
@@ -405,6 +410,124 @@ func caught_pokemon(target: PSPokemon, ball: StringName) -> PartyPokemon:
 		&"friendball":
 			p.happiness = 200
 	return p
+
+
+## HUIR con el Pokémon del puesto `slot` (BattleEscape.try_escape, la fórmula de B2W2). Si falla,
+## suma un intento (hasta 30); el que llama gasta el turno con «pass». `name_of`: Callable(PSPokemon)
+## -> String para los mensajes.
+func try_escape(slot: int = 0, name_of := Callable()) -> Dictionary:
+	var b := get_battle()
+	var side := get_side()
+	if b == null or side == null:
+		return {"result": "escaped", "message": BattleEscape.ESCAPED_TEXT}
+	var mon: PSPokemon = side.active[slot] if slot < side.active.size() and side.active[slot] != null else _active()
+	BattleEscape.held_item_of = func(s: PSPokemon) -> String:
+		var i := sim_team.find(s)
+		return String(party[party_index_of[i]].item) if i >= 0 and i < party_index_of.size() and party_index_of[i] < party.size() else ""
+	var r := BattleEscape.try_escape(b, mon, escape_attempts, func(n: int) -> int: return int(b.random(n)), name_of)
+	BattleEscape.held_item_of = Callable()
+	if r["result"] == "failed":
+		escape_attempts = mini(escape_attempts + 1, BattleEscape.MAX_ATTEMPTS)
+	return r
+
+
+## Contadores de evolución de este combate, leídos del registro del simulador (battle.log): cada
+## Pokémon del jugador suma las veces que usa cada movimiento ("move:<id>"), los PS que pierde por
+## retroceso ("recoil") y los rivales de su especie con su mismo objeto que debilita
+## ("crest:<objeto>") a PartyPokemon.evo_counters (Evolutions.count). Devuelve lo que solo vale para
+## este combate, {índice en la partida: {"crits": golpes críticos que da, "damage": PS que pierde}},
+## para Evolutions.after_battle_target. Se llama una vez, al terminar.
+func record_battle_counters() -> Dictionary:
+	var b := get_battle()
+	var out := {}
+	if b == null or b.log == null:
+		return out
+	var hp := {}           # "p1a: Nombre" -> PS (exactos los del jugador)
+	var last_p1 := ""      # el último Pokémon del jugador que usó un movimiento
+	var skip := false
+	var lines: Array = Array(b.log)
+	for li in lines.size():
+		var line := String(lines[li])
+		if skip:
+			skip = false
+			continue
+		if line.begins_with("|split|"):
+			skip = false
+			# Tras «split» van la línea secreta (PS exactos) y la pública: se usa la primera.
+			if li + 2 < lines.size():
+				var secret := String(lines[li + 1])
+				_count_line(secret, hp, out, b)
+				if secret.begins_with("|move|p1"):
+					last_p1 = secret.split("|")[2]
+				skip = true
+			continue
+		var parts := line.split("|")
+		if parts.size() < 3:
+			continue
+		if parts[1] == "move" and parts[2].begins_with("p1"):
+			last_p1 = parts[2]
+			var idx := party_index_for_name(_name_in(parts[2]))
+			if idx >= 0 and parts.size() > 3:
+				Evolutions.count(party[idx], "move:" + BattleUtils.to_id(parts[3]))
+		elif parts[1] == "move":
+			last_p1 = ""
+		elif parts[1] == "-crit" and parts[2].begins_with("p2") and not last_p1.is_empty():
+			var idx := party_index_for_name(_name_in(last_p1))
+			if idx >= 0:
+				out[idx] = out.get(idx, {"crits": 0, "damage": 0})
+				out[idx]["crits"] += 1
+		elif parts[1] == "faint" and parts[2].begins_with("p2") and not last_p1.is_empty():
+			var idx := party_index_for_name(_name_in(last_p1))
+			var foe := _sim_by_ident(b.p2, parts[2])
+			var me := sim_of(idx) if idx >= 0 else null
+			if foe != null and me != null and BattleUtils.to_id(String(foe.species.name)) == BattleUtils.to_id(String(me.species.name)) \
+					and String(foe.item) != "" and String(foe.item) == String(party[idx].item):
+				Evolutions.count(party[idx], "crest:" + String(foe.item))
+		else:
+			_count_line(line, hp, out, b)
+	return out
+
+
+## PS de una línea de cambio, daño o curación; el daño al jugador va a "damage" (y a "recoil" si
+## es retroceso).
+func _count_line(line: String, hp: Dictionary, out: Dictionary, _b: PSBattle) -> void:
+	var parts := line.split("|")
+	if parts.size() < 4:
+		return
+	var who := parts[2]
+	var pos := who.substr(0, 3) + ": " + _name_in(who)
+	match parts[1]:
+		"switch", "drag", "replace":
+			if parts.size() > 4:
+				hp[pos] = int(parts[4].split("/")[0])
+		"-heal", "-sethp":
+			hp[pos] = int(parts[3].split("/")[0])
+		"-damage":
+			var now := int(parts[3].split(" ")[0].split("/")[0])
+			var before := int(hp.get(pos, now))
+			hp[pos] = now
+			if not who.begins_with("p1") or before <= now:
+				return
+			var idx := party_index_for_name(_name_in(who))
+			if idx < 0:
+				return
+			out[idx] = out.get(idx, {"crits": 0, "damage": 0})
+			out[idx]["damage"] += before - now
+			if "[from] Recoil" in line or "[from] recoil" in line:
+				Evolutions.count(party[idx], "recoil", before - now)
+
+
+func _name_in(ident: String) -> String:
+	var i := ident.find(": ")
+	return ident.substr(i + 2) if i >= 0 else ident
+
+
+func _sim_by_ident(side: PSSide, ident: String) -> PSPokemon:
+	var nm := _name_in(ident)
+	for s in side.pokemon:
+		if s != null and String(s.name) == nm:
+			return s
+	return null
 
 
 ## Gasta el turno del jugador sin hacer nada (como al usar un objeto en los juegos).

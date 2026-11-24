@@ -201,6 +201,8 @@ func _physics_process(delta: float) -> void:
 		return
 	# Repelente: un paso por casilla nueva.
 	if player.current_coords != _last_coords:
+		if _last_coords != Vector2i(-999, -999):
+			PlayerData.current.count_step()
 		if _last_coords != Vector2i(-999, -999) and PlayerData.current.step_repel():
 			show_message("Se ha acabado el efecto del repelente.")
 		_last_coords = player.current_coords

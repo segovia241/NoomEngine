@@ -7,6 +7,12 @@ extends SceneTree
 ##   godot --headless --path . --script res://tools/rpg/build_evolutions.gd
 
 const OUT := "res://_templates/project_base/data/evolutions"
+## [especie, evolución, marca del lugar, nota] de las evoluciones por lugar de B2W2.
+const B2W2_LOCATION_EVOLUTIONS := [
+	["magneton", "magnezone", "Magnetic", "Cueva Electrolito (B2W2)"],
+	["eevee", "leafeon", "MossRock", "Roca Musgo del Bosque Azulejo (B2W2)"],
+	["eevee", "glaceon", "IceRock", "Roca Hielo del Monte Tuerca (B2W2)"],
+]
 
 
 func _initialize() -> void:
@@ -46,6 +52,25 @@ func _initialize() -> void:
 			mg.move = BattleUtils.to_id(sp.required_move)
 			_tree(trees, _root_of(base, species)).megas.append(mg)
 			n_mega += 1
+	# Las evoluciones por lugar de B2W2 que la 8.ª generación cambió por piedras (CheckEvolveSpecies de
+	# pokebw2: EVO_METHOD_LEVEL_MAGNETIC_FIELD, _MOSS_ROCK y _ICE_ROCK; RpgMap.evolution_flags): se
+	# añaden a las de Showdown, que siguen valiendo.
+	for extra in B2W2_LOCATION_EVOLUTIONS:
+		var root := _root_of(extra[0], species)
+		var t := _tree(trees, root)
+		var dup := false
+		for e0 in t.evolutions:
+			dup = dup or (e0.species == extra[0] and e0.into == extra[1] and e0.method == "LocationFlag")
+		if dup or not species.has(extra[1]):
+			continue
+		var e := Evolution.new()
+		e.species = extra[0]
+		e.into = extra[1]
+		e.method = "LocationFlag"
+		e.parameter = extra[2]
+		e.note = extra[3]
+		t.evolutions.append(e)
+		n_evo += 1
 	for root in trees:
 		var t: EvolutionTree = trees[root]
 		if t.evolutions.is_empty() and t.megas.is_empty():

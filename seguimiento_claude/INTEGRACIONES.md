@@ -11,7 +11,7 @@ hijos** (redondeada); al cambiar un detalle, recalcula hacia arriba hasta la ra�
 Fuentes al crearlo (21/11/2026): `docs/MVP.md`, `docs/PENDIENTES.md`, `docs/EDITOR_MAPAS_DISENO.md` y
 los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 
-**Nova en total: 78 %**
+**Nova en total: 80 %**
 
 ---
 
@@ -84,7 +84,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
     - Animación de las puertas y cámara de entrada — 0 %
   - Carteles y scripts — 0 %
 
-## 2. Combate — 87 %
+## 2. Combate — 92 %
 - **Reglas (simulador de Showdown portado)** — 100 % (`docs/BATTLE_SIMULATOR.md`)
 - **IA de los rivales** — 100 %
 - **Escena individual** (presentación, cámara, animaciones, PS, mensajes) — 100 % (`docs/BATTLE_STAGE.md`)
@@ -114,24 +114,25 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 - **Aprender movimientos** — 50 %
   - Aprender con hueco libre — 100 %
   - Olvidar uno con cuatro — 0 %
-- **Evolución** — 50 % (`docs/EVOLUTION.md`)
+- **Evolución** — 100 % (`docs/EVOLUTION.md`)
   - Escena y cancelar — 100 %
   - Métodos de nivel, objeto e intercambio — 100 %
-  - Métodos de contador y evento — 0 %
-  - Movimientos de evolución — 0 %
+  - Métodos de contador y evento (pasos, movimiento usado, retroceso, de su especie vencidos, monedas, críticos y PS perdidos en un combate, eventos) — 100 % (`PartyPokemon.evo_counters`, `test_evolution`)
+  - Como CheckEvolveSpecies de B2W2 (Piedra Eterna, amistad 220, día y noche por estación, personalidad de Wurmple, lugar con `RpgMap.evolution_flags`, belleza) — 100 % (`test_evolution`)
+  - Movimientos de evolución (los de «nivel 0» y los de su nivel; sin hueco quedan en `not_learned`) — 100 % (`test_evolution`)
 - **Mochila en combate** — 100 %
-- **Cambiar de Pokémon y huir** — 75 %
+- **Cambiar de Pokémon y huir** — 100 %
   - Cambiar de Pokémon — 100 %
   - Contra entrenadores no se puede huir (aviso de B2W2, otra vez el menú) — 100 %
   - Objetos de huida bloqueados contra entrenadores — 100 %
-  - Huida de salvajes con la fórmula de velocidad, Humo/Fuga y atrapamiento (Sombra Trampa, Trampa Arena) — 0 % (siempre escapa)
-- **Captura** — 83 %
+  - Huida de salvajes con la fórmula de B2W2 (velocidades e intentos), Bola de Humo/Fuga y atrapamiento (Sombra Trampa, Trampa Arena, Imán, Mal de Ojo/Bloqueo, ataques que atrapan, Arraigo) — 100 % (`BattleEscape`, `test_huida`)
+- **Captura** — 100 %
   - Fórmula — 100 % (CheckBallCapture de pokebw2)
   - Sacudidas y animación — 100 %
   - Mensaje y mote — 100 %
   - Al equipo o al PC, y a la Pokédex — 100 %
   - La mochila rechaza la Ball (PC lleno, dos salvajes, fuera de la vista) y `FLAG_NO_BALLS` / `no_balls` — 100 %
-  - El entrenador desvía la Ball con su animación (SC_BALL_THROW_TRAINER) — 0 % (hoy solo el mensaje)
+  - El entrenador desvía la Ball con su animación (SC_BALL_THROW_TRAINER: efecto 0x23d, mensaje 0x43, gasta el turno) — 100 % (`BattleStageView.deflect_ball`, `test_capture`)
 - **Final del combate** (mensajes, premio, música de victoria, fundido) — 100 %
 - **Perder** — 100 %
   - Dinero perdido — 100 %

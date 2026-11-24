@@ -96,6 +96,11 @@ const NATURES := ["Hardy", "Lonely", "Brave", "Adamant", "Naughty", "Bold", "Doc
 @export var alpha := false
 ## Condiciones de concurso (Gen 3-4, 6) y lustre.
 @export var contest := {"cool": 0, "beauty": 0, "cute": 0, "smart": 0, "tough": 0, "sheen": 0}
+## Contadores de los métodos de evolución que no son de B2W2 (Evolutions.count): "steps" (pasos
+## en el equipo, LevelWalk), "move:<id>" (veces que ha usado el movimiento, LevelUseMoveCount),
+## "recoil" (PS perdidos por retroceso, LevelRecoilDamage), "crest:<objeto>" (de su especie con ese
+## objeto vencidos, LevelDefeatItsKindWithItem). Se guardan con la partida.
+@export var evo_counters: Dictionary = {}
 
 
 ## Nuevo Pokémon con lo que tendría uno salvaje: los últimos 4 movimientos aprendidos por nivel,
@@ -465,7 +470,7 @@ func to_dict() -> Dictionary:
 		"origin_game": origin_game, "origin_region": origin_region, "egg_location": egg_location,
 		"egg_date": egg_date, "personality": personality, "markings": markings,
 		"ribbons": Array(ribbons), "title": title, "dynamax_level": dynamax_level, "alpha": alpha,
-		"contest": contest}
+		"contest": contest, "evo_counters": evo_counters}
 
 
 static func from_dict(d: Dictionary) -> PartyPokemon:

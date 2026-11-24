@@ -299,7 +299,7 @@ static func evolution_for(pkmn: PartyPokemon, item: GameItem) -> BattleSpecies:
 
 ## Tras subir de nivel con un objeto: r["evolve"] con la evolución por nivel que toque (o nada).
 static func _with_level_evolution(r: Dictionary, pkmn: PartyPokemon) -> Dictionary:
-	var e := Evolutions.level_up_target(pkmn, {"party": PlayerData.current.party if PlayerData.current else []})
+	var e := Evolutions.level_up_target(pkmn, Evolutions.game_context())
 	if e != null:
 		r["evolve"] = e
 	return r

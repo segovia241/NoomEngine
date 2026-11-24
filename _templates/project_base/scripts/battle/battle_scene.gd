@@ -1179,7 +1179,7 @@ func _award_exp(foe_name: String) -> void:
 ## Tras subir de nivel: con el flag battle_evolution evoluciona ya (escena de evolución encima del
 ## combate y el Pokémon del simulador cambia de especie); si no, al terminar el combate.
 func _check_level_evolution(i: int, pk: PartyPokemon, on_field: bool) -> void:
-	var ctx := {"in_battle": true, "party": bridge.party, "bag": PlayerData.current.bag, "party_data": PlayerData.current}
+	var ctx := Evolutions.game_context({"in_battle": true, "party": bridge.party})
 	if Evolutions.level_up_target(pk, ctx) == null:
 		return
 	if not GameFlags.is_on("battle_evolution"):
@@ -1206,16 +1206,24 @@ func _check_level_evolution(i: int, pk: PartyPokemon, on_field: bool) -> void:
 		_refresh_panel(_exp_pos)
 
 
-## Al terminar el combate: las evoluciones por nivel pendientes (sin el flag battle_evolution).
+## Al terminar el combate: los contadores de evolución del combate (BattleBagBridge.
+## record_battle_counters), las evoluciones por nivel pendientes (sin el flag battle_evolution) y las
+## que dependen del combate (Evolutions.after_battle_target: golpes críticos, PS perdidos).
 func _run_pending_evolutions() -> void:
 	if bridge == null:
 		return
+	var counters := bridge.record_battle_counters()
+	for i in counters:
+		if not _pending_evolutions.has(i) and i < bridge.party.size() 				and Evolutions.after_battle_target(bridge.party[i], counters[i]) != null:
+			_pending_evolutions.append(i)
 	for i in _pending_evolutions:
 		if i >= bridge.party.size():
 			continue
 		var pk := bridge.party[i]
-		var ctx := {"party": bridge.party, "bag": PlayerData.current.bag, "party_data": PlayerData.current}
+		var ctx := Evolutions.game_context({"party": bridge.party})
 		var evo := Evolutions.level_up_target(pk, ctx)
+		if evo == null:
+			evo = Evolutions.after_battle_target(pk, counters.get(i, {}), ctx)
 		if evo == null or pk.is_fainted():   # los debilitados no evolucionan
 			continue
 		var scene := EvolutionScene.open_overlay(self, pk, evo, ctx)
@@ -2647,6 +2655,11 @@ func _open_bag() -> void:
 		if result.get("flee", false):
 			_flee()
 			return
+		if result.get("deflected", false):
+			# Contra un entrenador: la desvía (SC_BALL_THROW_TRAINER) y se gasta el turno.
+			await _deflect_ball(item, result.get("target"))
+			_slot_chosen("pass")
+			return
 		if result.has("capture"):
 			# Si se escapa, el turno sigue (la Ball gastó la acción); si no, se acaba el combate.
 			if not await _capture(item, result["capture"]):
@@ -2844,7 +2857,8 @@ func _select_party() -> void:
 
 ## HUIR en el menú (BattleClient_ActionSelectEscape, pokebw2 src/ov167/btl_client.c): contra un
 ## entrenador (BTL_RUN_MODE_NO_RUNNING) no se puede: el mensaje 0x4c y otra vez el menú, sin gastar
-## el turno. Contra salvajes, se huye.
+## el turno. Contra salvajes, BattleEscape (la fórmula de B2W2, Bola de Humo / Fuga y atrapamiento):
+## atrapado, su mensaje y otra vez el menú; si falla, «¡No has podido escapar!» y se gasta el turno.
 func _select_run() -> void:
 	if encounter != Encounter.WILD:
 		_menu_panel.visible = false
@@ -2854,23 +2868,71 @@ func _select_run() -> void:
 		cursor = 3
 		_open_main()
 		return
-	_flee()
+	if bridge == null:
+		_flee()
+		return
+	var r := bridge.try_escape(maxi(choice_slot, 0), func(p: PSPokemon) -> String: return _who(String(p.toString())))
+	_menu_panel.visible = false
+	mode = Mode.MESSAGES
+	_refresh_action_button()
+	if r.has("popup_mon"):
+		await _escape_popup(r["popup_mon"], String(r["popup_ability"]))
+	match String(r["result"]):
+		"escaped":
+			_flee(String(r["message"]))
+		"blocked":
+			await _show(String(r["message"]))
+			cursor = 3
+			_open_main()
+		_:
+			await _show(String(r["message"]))
+			_slot_chosen("pass")
 
 
-func _flee() -> void:
+## La ventana de habilidad antes del mensaje de huida (Fuga, Sombra Trampa, Trampa Arena, Imán).
+func _escape_popup(mon: PSPokemon, ability: String) -> void:
+	if not show_ability_popups:
+		return
+	var ident := String(mon.toString())
+	var side := _side_of(ident)
+	var pokemon := _name_of(ident)
+	var shown := String(ability_names.get(ability, ItemEffects.ability_name(ability)))
+	ability_shown.emit(side, _slot_of(ident), pokemon, shown)
+	var popup: BattleAbilityPopup = _ability_popups.get(side)
+	if popup != null:
+		await popup.show_ability(pokemon, shown)
+
+
+func _flee(text := BattleEscape.ESCAPED_TEXT) -> void:
 	_menu_panel.visible = false
 	events.clear()
 	_play(sound_flee)
 	winner = "-"
 	NovaScript.battle_outcome = NovaScript.OUTCOME_RAN
 	mode = Mode.END
-	await _show("¡Escapaste sin problemas!")
+	await _show(text)
 	_leave()
 
 
 # ---------------------------------------------------------------------------
 # Captura
 # ---------------------------------------------------------------------------
+
+## Ball contra un entrenador (BattleClient_ScBallThrowTrainer de pokebw2): «¡X ha usado Poké Ball!»
+## (0x21), el entrenador la desvía (BattleStageView.deflect_ball, efecto 0x23d) y el mensaje 0x43.
+## La Ball no se gasta.
+func _deflect_ball(item: GameItem, target: Variant) -> void:
+	_menu_panel.visible = false
+	mode = Mode.MESSAGES
+	_refresh_action_button()
+	_queue_busy = true
+	var pd := PlayerData.current
+	await _show(ball_used_text % [pd.player_name if pd != null else "Jugador", item.name])
+	var slot := _slot_of(String(target.toString())) if target is PSPokemon else 1
+	await view.deflect_ball(slot, item.id, _play, {"throw": sound_throw, "hit": sound_ball_hit})
+	await _show(BattleBagBridge.BALL_DEFLECTED)
+	_queue_busy = false
+
 
 ## Lanza la Ball (el resultado ya lo calculó BattleBagBridge.throw_ball): mensaje, animación y, si
 ## se escapa, el mensaje según las sacudidas (BattleClient_ScBallThrow). Si lo atrapa, termina el

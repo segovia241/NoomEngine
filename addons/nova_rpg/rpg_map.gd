@@ -90,6 +90,10 @@ const DEFAULT_LAYER_PRIORITIES: PackedInt32Array = [3, 2, 1]
 ## 1 siempre que cambie el nombre, 2 solo al continuar la partida, 3 siempre menos al continuar.
 ## Al continuar sale aunque el nombre sea el mismo (BeginContinuePlaceNameDisp).
 @export_enum("Nunca", "Siempre", "Solo al continuar", "Nunca al continuar") var place_display := 1
+## Marcas del lugar para las evoluciones (Evolutions, método LocationFlag): "Magnetic" (Magneton,
+## Nosepass), "MossRock" (Leafeon) o "IceRock" (Glaceon), como las zonas de B2W2 (Cueva Electrolito,
+## Bosque Azulejo, Monte Tuerca: EVOLVE_ELEC_ZONES, EVOLVE_MOSSROCK_ZONES, EVOLVE_ICEROCK_ZONES).
+@export var evolution_flags: PackedStringArray = []
 ## Escena del cartel (vacío = res://scenes/ui/map_name_popup.tscn si existe).
 @export var name_popup_scene: PackedScene
 ## Música del mapa (RpgMusicTrack). Vacío = sigue la que suene.
@@ -1103,6 +1107,8 @@ func _fade_in_after_load(seconds: float) -> void:
 ## Al venir de CONTINUAR (RpgMapTravel.continuing) decide `place_display` y no hace falta que cambie.
 ## El cartel lleva la estación del mundo (RpgSeason.current()).
 func show_place_name(force: bool = false) -> void:
+	Evolutions.location = map_name
+	Evolutions.location_flags = evolution_flags
 	var continuing := RpgMapTravel.continuing
 	RpgMapTravel.continuing = false
 	if map_name.is_empty() or not show_map_name:
