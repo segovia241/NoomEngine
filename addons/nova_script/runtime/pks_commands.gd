@@ -216,13 +216,14 @@ static func register_all() -> void:
 	# --- Combates
 	# trainerbattle_single TRAINER, TEXTO_INICIO, TEXTO_DERROTA[, SCRIPT_DESPUÉS]: si ya está
 	# vencido, sigue; si no, dice su texto, combate y, si se gana, queda vencido (y va al script de
-	# después, si lo hay; si no, el script acaba).
+	# después, si lo hay; si no, el script acaba). Sin textos, los de su TrainerData (intro_text,
+	# lose_text; y after_text si ya está vencido).
 	c["trainerbattle_single"] = func(ctx: PksScriptContext, a: Array) -> Variant:
 		return _trainer_battle(ctx, _arg(a, 0), _arg(a, 1), _arg(a, 2), _arg(a, 3))
 	c["trainerbattle_two_trainers"] = func(ctx: PksScriptContext, a: Array) -> Variant:
 		return _two_trainers_battle(ctx, a)
 	c["trainerbattle_no_intro"] = func(ctx: PksScriptContext, a: Array) -> Variant:
-		return _trainer_battle(ctx, _arg(a, 0), "", _arg(a, 1), "")
+		return _trainer_battle(ctx, _arg(a, 0), "", _arg(a, 1), "", false)
 	c["setwildbattle"] = func(ctx: PksScriptContext, a: Array) -> Variant:
 		ctx.wild_battle = [NovaScript.species_id(_arg(a, 0)), NovaScript.value(_arg(a, 1, "5")), NovaScript.item_id(_arg(a, 2, "ITEM_NONE"))]
 		return null
@@ -1116,21 +1117,31 @@ static func _trainer_data_or_fail(ctx: PksScriptContext, trainer: String) -> Tra
 ## Lo que el combate necesita de un entrenador (map_test._start_trainer_battle); su sprite y sus
 ## músicas, las suyas o las de su clase (TrainerData.class_id).
 static func _trainer_info(ctx: PksScriptContext, trainer: String, td: TrainerData, defeat: String) -> Dictionary:
-	return {"trainer": trainer, "name": td.display_name(), "team": td.team, "prize": td.prize(),
+	return {"trainer": trainer, "name": td.display_name(), "team": td.battle_team(), "prize": td.prize(),
 		"lose_text": NovaScript.format_text(_text(ctx, defeat)) if not defeat.is_empty() else td.lose_text,
-		"format": td.battle_format, "data": td, "sprite": td.battle_sprite(),
+		"format": td.effective_format(), "data": td, "sprite": td.battle_sprite(),
 		"battle_music": td.battle_track(), "win_music": td.victory_track()}
 
 
-static func _trainer_battle(ctx: PksScriptContext, trainer: String, intro: String, defeat: String, cont: String) -> Variant:
+## Sin texto de inicio, el de sus datos (TrainerData.intro_text). Con solo el entrenador
+## (`trainerbattle_single(TRAINER_X)`), ya vencido dice su TrainerData.after_text.
+static func _trainer_battle(ctx: PksScriptContext, trainer: String, intro: String, defeat: String, cont: String, use_data_intro := true) -> Variant:
 	if NovaScript.trainer_defeated(trainer):
+		if intro.is_empty() and defeat.is_empty() and cont.is_empty() and use_data_intro:
+			var done_td := NovaScript.trainer_data(trainer)
+			if done_td != null and not done_td.after_text.is_empty():
+				_show(ctx, NovaScript.format_text(done_td.after_text), false)
+				return _wait_closed(ctx)
 		return null
 	var td := _trainer_data_or_fail(ctx, trainer)
 	if td == null:
 		return null
 	var info := _trainer_info(ctx, trainer, td, defeat)
 	info.merge({"kind": "trainer", "continue": cont})
-	return _intros_then_battle(ctx, info, [[td, intro]] if not intro.is_empty() else [])
+	var said := intro
+	if said.is_empty() and use_data_intro and not td.intro_text.is_empty():
+		said = "\"%s\"" % td.intro_text.replace("\"", "\\\"")   # como un texto entre comillas del script
+	return _intros_then_battle(ctx, info, [[td, said]] if not said.is_empty() else [])
 
 
 ## trainerbattle_two_trainers A, INICIO_A, DERROTA_A, B, INICIO_B, DERROTA_B[, SCRIPT_DESPUÉS]: un

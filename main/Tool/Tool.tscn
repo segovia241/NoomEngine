@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" path="res://main/Tool/play/PlayTool.tscn" id="17_play"]
 [ext_resource type="Texture2D" path="res://assets/graphics/ui/play-solid.png" id="18_play_icon"]
 [ext_resource type="PackedScene" path="res://main/Tool/editor_mapas/editor_mapas.tscn" id="19_editor_mapas"]
+[ext_resource type="PackedScene" path="res://main/Tool/datos/Datos.tscn" id="20_datos"]
+[ext_resource type="Texture2D" path="res://assets/graphics/ui/floppy-disk-regular.png" id="21_datos_icon"]
 
 [sub_resource type="Resource" id="Resource_v3xt0"]
 script = ExtResource("2_6fitb")
@@ -96,6 +98,13 @@ icon = ExtResource("18_play_icon")
 scene = ExtResource("17_play")
 metadata/_custom_type_script = "uid://bp6f16d4fxcom"
 
+[sub_resource type="Resource" id="Resource_datos"]
+script = ExtResource("2_6fitb")
+title = "Datos"
+icon = ExtResource("21_datos_icon")
+scene = ExtResource("20_datos")
+metadata/_custom_type_script = "uid://bp6f16d4fxcom"
+
 [node name="Tool" type="Control" unique_id=1696038385]
 layout_mode = 3
 anchors_preset = 15
@@ -104,7 +113,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_orpit")
-tools = Array[ExtResource("2_6fitb")]([SubResource("Resource_v3xt0"), SubResource("Resource_editor_mapas"), SubResource("Resource_xlxp6"), SubResource("Resource_jul46"), SubResource("Resource_scenes"), SubResource("Resource_assets"), SubResource("Resource_play"), SubResource("Resource_battle"), SubResource("Resource_sim"), SubResource("Resource_lab")])
+tools = Array[ExtResource("2_6fitb")]([SubResource("Resource_v3xt0"), SubResource("Resource_editor_mapas"), SubResource("Resource_datos"), SubResource("Resource_xlxp6"), SubResource("Resource_jul46"), SubResource("Resource_scenes"), SubResource("Resource_assets"), SubResource("Resource_play"), SubResource("Resource_battle"), SubResource("Resource_sim"), SubResource("Resource_lab")])
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1962096861]
 layout_mode = 1

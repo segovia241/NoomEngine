@@ -17,10 +17,25 @@ extends Resource
 @export var base_money := 0
 ## Premio fijo, en vez de calcularlo con `base_money`. 0 = calcularlo.
 @export var prize_money := 0
+## Lo que dice al verte, antes del combate (si el script no pone otro texto de inicio).
+@export_multiline var intro_text := ""
 ## Lo que dice al perder (si el script no pone otro texto de derrota).
 @export_multiline var lose_text := ""
+## Lo que dice si le hablas cuando ya está vencido (con `trainerbattle_single(TRAINER_X)` sin textos).
+@export_multiline var after_text := ""
 ## Formato del simulador ("" = el de la escena de combate; p. ej. "gen9randomdoublesbattle").
 @export var battle_format := ""
+## Combate doble (como los entrenadores de B2W2 con fight_type doble). Si `battle_format` está vacío,
+## usa DOUBLE_FORMAT.
+@export var double_battle := false
+## IA del entrenador (TRAINER_PARAM_AI_FLAGS de B2W2: include/constants/tr_ai.h). Se guarda para la
+## IA de combate; hoy el rival elige con la IA del simulador.
+@export_flags("Básica", "Evaluar ataque", "Experta", "Preparar el primer turno", "Apuntar a PS",
+	"Movimientos de fusión", "Relevo", "Estrategia en pareja", "Mirar PS", "Clima", "Acoso")
+var ai_flags := 0
+## Dificultad (0-255, el «pow» de los Pokémon de tr_tool.c): IV = dificultad × 31 / 255 en todas
+## las estadísticas de los Pokémon que no pongan sus IVs. -1 = no tocar (IV 31, el de Showdown).
+@export_range(-1, 255) var difficulty := -1
 ## Clase de B2W2 («youngster», «leader_cheren», «pkmn_trainer_rival»…: las de
 ## res://data/trainer_classes.json, que hace tools/battle/build_trainer_sprites.py desde tr_tool.c).
 ## Pone sola lo que se deje vacío aquí: el sprite y la música de «te ha visto», de combate y de
@@ -38,6 +53,12 @@ extends Resource
 ## Música al vencerle. Vacía = la de su clase (SEQ_BGM_WIN2 a WIN6), o la de victoria de entrenador.
 @export var victory_music: RpgMusicTrack
 
+## Formato de los combates dobles sin `battle_format`.
+const DOUBLE_FORMAT := "gen9randomdoublesbattle"
+## Nombres de los bits de `ai_flags` (AI_FLAG_* de B2W2, en orden).
+const AI_FLAGS: PackedStringArray = ["Básica", "Evaluar ataque", "Experta", "Preparar el primer turno",
+	"Apuntar a PS", "Movimientos de fusión", "Relevo", "Estrategia en pareja", "Mirar PS", "Clima", "Acoso"]
+
 const CLASSES_PATH := "res://data/trainer_classes.json"
 ## Donde se buscan las músicas de las clases: primero el .tres, luego el .ogg del extractor
 ## (extraido/bw2/musica/entrenadores/, con su musica.json para el bucle).
@@ -52,6 +73,37 @@ func display_name() -> String:
 	if trainer_class.is_empty():
 		return trainer_name
 	return "%s %s" % [trainer_class, trainer_name]
+
+
+## Formato del combate: el suyo, o el doble si `double_battle` ("" = el de la escena de combate).
+func effective_format() -> String:
+	if not battle_format.is_empty():
+		return battle_format
+	return DOUBLE_FORMAT if double_battle else ""
+
+
+## El equipo para el combate: `team` con los IVs de su dificultad en los Pokémon que no los ponen.
+func battle_team() -> String:
+	return TrainerData.apply_difficulty(team, difficulty)
+
+
+## Pone «IVs: n / n / n / n / n / n» (n = PartyPokemon.trainer_iv) en cada set sin línea de IVs.
+static func apply_difficulty(showdown_team: String, diff: int) -> String:
+	if diff < 0:
+		return showdown_team
+	var iv := PartyPokemon.trainer_iv(diff)
+	var out := PackedStringArray()
+	for set_text in showdown_team.strip_edges().split("\n\n", false):
+		var lines := Array(set_text.strip_edges().split("\n"))
+		if not lines.any(func(l: String) -> bool: return l.strip_edges().begins_with("IVs:")):
+			var at := lines.size()
+			for i in lines.size():
+				if String(lines[i]).strip_edges().begins_with("- "):
+					at = i
+					break
+			lines.insert(at, "IVs: %d HP / %d Atk / %d Def / %d SpA / %d SpD / %d Spe" % [iv, iv, iv, iv, iv, iv])
+		out.append("\n".join(PackedStringArray(lines)))
+	return "\n\n".join(out)
 
 
 ## Lo que da al perderlo (sin la Moneda Amuleto, que la aplica el combate).

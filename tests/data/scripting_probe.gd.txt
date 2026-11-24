@@ -277,6 +277,10 @@ func _persistence() -> void:
 # ---------------------------------------------------------------------------
 
 const CMDS := """
+script Cmds_EntrenadorDatos {
+    trainerbattle_single(TRAINER_CHICA_ANA)
+    end
+}
 script Cmds_Moves {
     checkpartymove(MOVE_EARTHQUAKE)
     copyvar(VAR_0x8005, VAR_RESULT)
@@ -459,6 +463,32 @@ func _commands() -> void:
 		if NovaScript.get_var("VAR_0x8006") == 1:
 			break
 	check(NovaScript.get_var("VAR_0x8006") == 1 and not NovaScript.fanfare_playing(), "waitfanfare espera a que acabe")
+	await frames(10)
+
+	# entrenador con las frases de sus datos (Nova > Datos > Entrenadores): trainerbattle_single(TRAINER_X)
+	var ana := NovaScript.trainer_data("TRAINER_CHICA_ANA")
+	ana.intro_text = "¡Mis datos dicen que luchemos!"
+	ana.after_text = "Ya me ganaste antes."
+	var vistos: Array = []
+	NovaScript.run(map, "user://cmds.pks", "Cmds_EntrenadorDatos")
+	await _advance(vistos, func(): return get_tree().current_scene != map)
+	check(vistos.size() > 0 and vistos[0].contains("Mis datos dicen"), "trainerbattle_single sin textos: dice su intro_text (%s)" % [vistos])
+	var combate := await _wait_battle()
+	check(combate != null and combate.trainer_lose_text == ana.lose_text, "y al perder, su lose_text")
+	if combate != null:
+		while combate.mode != 2:
+			await frames(1)
+		combate.winner = "Tú"
+		combate._finish_battle()
+		await _wait_map()
+		await frames(30)
+	check(NovaScript.trainer_defeated("TRAINER_CHICA_ANA"), "queda vencida")
+	vistos = []
+	NovaScript.run(map, "user://cmds.pks", "Cmds_EntrenadorDatos")
+	await _advance(vistos)
+	check(vistos.size() == 1 and vistos[0].contains("Ya me ganaste antes"), "vencida: dice su after_text (%s)" % [vistos])
+	ana.intro_text = ""
+	ana.after_text = ""
 	await frames(10)
 
 	# viajes
