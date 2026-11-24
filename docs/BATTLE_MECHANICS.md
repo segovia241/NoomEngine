@@ -72,7 +72,7 @@ La escena es sustituible por cualquier otra con `setup(kind, active)` y la seña
 | Primigenia | `primal_kyogre` / `primal_groudon` | Icono Primigenio (`icon_primal_*.png`) | «¡Regresión Primigenia de X!…» |
 | Ultraexplosión | `ultra_burst` | — | «¡Una luz deslumbrante emana de X!…» |
 | Movimiento Z | `zpower` | — | «¡X se rodea de su poder Z!» |
-| Dinamax/Gigamax | Hecha aquí: crece ×1,6 desde su base con destello rojo (`BattleStageView.set_dynamax`, `dynamax_scale`/`dynamax_tint`) | — | «¡X se ha dinamizado!» / «…gigamaxizado!», y al acabar «…ha vuelto a su tamaño normal!» |
+| Dinamax/Gigamax | La transición propia `DynamaxEffect` (abajo): Ball gigante, sale gigante (`BattleStageView.set_dynamax`, ×`dynamax_scale`) con nubes eléctricas; aura mientras dura y encoge al acabar | — | «¡X se ha dinamizado!» / «…gigamaxizado!», y al acabar «…ha vuelto a su tamaño normal!» |
 | Teracristalización | `rainbow_t` (destello arcoíris de Essentials) | «TERA <TIPO>» | «¡X se ha teracristalizado en tipo …!» |
 
 Showdown escribe el cambio de forma (`detailschange`) antes de la línea de la mecánica. La escena
@@ -101,6 +101,78 @@ por debajo del Pokémon y por encima de las bases (z 3), y `Delante` (`front_z`,
 Todo se ajusta en el inspector de la escena del efecto. Sin animaciones de combate (Opciones), la forma
 cambia sin transición. Prueba: `tests/test_megaevolucion.tscn`.
 
+### Transición del Dinamax y del Gigamax
+`scenes/battle/dynamax_effect.tscn` (`scripts/battle/dynamax_effect.gd`, `DynamaxEffect`), en
+`dynamax_effect_scene` de la escena de combate. Como en Espada/Escudo, paso a paso:
+
+1. **Frase del entrenador** (solo el jugador): entra la franja roja `scenes/battle/dynamax_cutin.tscn`
+   (el mismo script que la de la mega, `MegaCutin`) debajo de la caja de mensajes y dice
+   `dynamax_call_texts` (o `gigamax_call_texts` en el Gigamax), una página por texto, cada una
+   esperando a A. Se editan en el inspector de la escena de combate.
+2. **Oscurecer** (`darken`): el fondo y las bases se funden hacia rojo oscuro (`dim_color`,
+   `dim_amount`) y los demás Pokémon pasan a `others_modulate`. La caja de mensajes se oculta durante
+   toda la animación.
+3. **Recoger** (`recall`): aparece la Poké Ball del Pokémon (la suya, `_ball_of`). Él se vuelve rojo
+   (`recall_color`) y entra en ella encogiendo, siguiendo un haz de luz roja (`beam_width`).
+4. **Cargar** (`charge`): la energía roja cae hacia la Ball en rayos largos y ordenados, como en la
+   mega (`ray_*`, `energy_colors`). La Ball crece hasta `ball_grow` (×5) sacudiéndose cada vez más
+   (`ball_shake`) y la rodea un brillo rojo (`glow_color`).
+5. **Lanzar y salir gigante** (`burst`): la Ball sale hacia atrás girando y estalla (fogonazo y onda
+   roja). Sale el Pokémon gigante (`set_dynamax`): crece de golpe desde la Ball envuelto en rojo, que
+   pierde poco a poco (`red_glow`, `red_glow_time`). Sobre su cabeza se forman **nubes eléctricas
+   procedurales**: dos anillos de nubes hechas de varios puffs suaves (cuerpo `cloud_dark`, luz
+   `cloud_light` y brillo rojo por debajo `cloud_glow`) que giran despacio y suben y bajan. Las de la
+   mitad de atrás van detrás del Pokémon. Entre ellas saltan **rayos** quebrados con alguna rama, que
+   parpadean y acaban en un destello (`bolt_*`, sonido `sound_thunder`). La cámara se aleja
+   (`camera_zoom_out`) centrada en él y tiembla (`camera_shake`). Luego, «¡X se ha dinamizado!».
+6. **Volver** (`settle`): vuelve la luz y la cámara. El efecto **se queda** mientras dura el Dinamax:
+   un contorno rojo que late (`aura_*`) y nubecitas eléctricas leves sobre la cabeza (`aura_clouds`,
+   `aura_bolt_rate`).
+7. **Encoger** (`shrink`), con el «-end» del simulador (a los 3 turnos o al retirarse): la energía
+   roja lo envuelve, las nubes se deshacen, vuelve a su forma (si era Gigamax), encoge a su tamaño y
+   pierde el rojo. Luego, «¡X ha vuelto a su tamaño normal!». Si se debilita dinamizado, el aura se va
+   con él.
+
+**Gigamax:** las mismas fases con otra variante (`gigantamax`): las nubes giran en **remolino** que se
+cierra en espiral (`gmax_swirl`, `gmax_spiral`), más oscuras y rosadas (`gmax_cloud_*`), con rayos
+magenta (`gmax_bolt_color`). Showdown no manda `detailschange` para el Gigamax, solo
+`-start|…|Dynamax|Gmax`, así que la escena pone ella el sprite de `<Especie>-Gmax` bajo el estallido y
+el de la especie base al encoger.
+
+**Capas:** como la mega. `Detras` va justo por debajo del Pokémon y por encima de las bases (z 3), y
+`Delante` (`front_z`, 61) por encima de todo. Todo se ajusta en el inspector. Sin animaciones de combate
+(Opciones), o sin `dynamax_effect_scene`, crece y cambia de forma sin transición.
+
+### Reglas del Dinamax (las aplica el simulador)
+- **Una vez por combate** y por entrenador (`side.canDynamaxNow`), solo en formatos `gen8…`. No pueden
+  las Megas, Primigenios, Ultra, los que llevan Cristal Z o pueden megaevolucionar, ni las especies
+  `cannotDynamax` (Zacian, Zamazenta, Eternatus).
+- **3 turnos** (condición `dynamax`: `turns = 3`, baja en el residual). Acaba antes si se retira
+  (`onBeforeSwitchOut`).
+- **PS:** al empezar, actuales y máximos × (1,5 + 0,05 × nivel Dinamax) (0-10). Al acabar, vuelve
+  a sus PS máximos y los actuales en proporción (`getUndynamaxedHP`). El nivel sale de
+  `PartyPokemon.dynamax_level`, que se pone en el simulador en `BattleBagBridge.apply_party_state`
+  (el importador de sets no lee «Dynamax Level:»). Con 0 (sin dato) se queda el 10 de Showdown: ×2.
+  La escena actualiza los PS máximos del jugador con el `-heal … [silent]` del simulador, sin la
+  animación de curar. Si el combate acaba dinamizado, a la partida vuelven los PS sin multiplicar.
+- **Movimientos:** los de daño pasan a su Movimiento Max del mismo tipo y los de estado a
+  **Maxibarrera**. Si tiene factor Gigamax (`PartyPokemon.gigantamax` y la especie con
+  `canGigantamax`), el de su tipo pasa a su **Movimiento G-Max** (Charizard: Gigallamarada). Un
+  Pokémon con `gigantamax` cuya especie no lo tiene se dinamiza normal.
+- **Inmunidades:** no retrocede, no lo pueden arrastrar (Rugido, Remolino: `-block`) y los movimientos
+  de peso no le afectan.
+- **Menú:** con el botón activo, o ya dinamizado, el menú enseña los Movimientos Max/G-Max con su
+  nombre en español y su tipo (Maxibarrera, Normal). Showdown no tiene un campo «dinamizado»: lo es
+  si la petición trae `maxMoves` sin `canDynamax` (`BattleScene.is_dynamaxed()`). Los nombres en español
+  de los Movimientos Max y G-Max (WikiDex) están en `MAX_MOVES_ES` de `tools/rpg/build_items.py`, que
+  los añade a `data/text/moves_es.json` (Essentials no los trae).
+
+### Sprites Gigamax
+De PokemonGodotPersonal, animados, con `tools/rpg/import_animated_sprites.py --species
+charizard/gigantamax,…` → `animated/<especie>gmax/`: **Charizard, Pikachu, Eevee, Lapras, Snorlax y
+Gengar**. `build_bw2_pokemon_sprites.py` los vuelve a traer al final (en `MEGAS`). Sin hoja propia, el
+Gigamax usa la de la especie base.
+
 ### Sprites de las megas
 B2W2 no tiene megas: vienen de PokemonGodotPersonal con `tools/rpg/import_animated_sprites.py
 --species charizard/mega_x,lucario/mega` (con «especie/forma» solo se copia la forma; las hojas de B2W2
@@ -119,8 +191,8 @@ porque borra `graphics/pokemon/animated/`.
   para copiarlos cuando se importen todos los sprites. Sin sprite propio se usa el de la especie
   base.
 - **Lo que no tiene:** botón ni icono de Movimiento Z, Dinamax ni Teracristalización, ni
-  animaciones de Dinamax ni de Teracristalización. Para estas usamos el botón ACCIÓN con tinte y
-  las animaciones de la tabla.
+  animaciones de Dinamax ni de Teracristalización. Para estas usamos el botón ACCIÓN con tinte, la
+  transición propia del Dinamax (`DynamaxEffect`) y las animaciones de la tabla.
 
 ### Probarlo
 `tests/test_battle_fx.gd` monta cuatro combates, uno por mecánica:
@@ -130,6 +202,12 @@ porque borra `graphics/pokemon/animated/`.
 - `gen9randombattle`: Garchomp con Teracristal Fuego.
 
 En cada uno comprueba el botón, la elección, la señal y lo que se ve.
+
+`tests/test_dinamax.tscn` prueba la transición del Dinamax con un Charizard Gigamax y con un Lucario
+(marcado como Gigamax, pero su especie no lo tiene, así que se dinamiza normal). Comprueba la frase que
+espera a A, las fases y capas, la Ball gigante, las nubes y los rayos, la cámara, la caja oculta, el
+menú de Movimientos Max/G-Max, los PS ×2, los 3 turnos y que encoge. También que sin animaciones
+cambia sin transición.
 
 `PartyPokemon` tiene `tera_type` y `gigantamax` para el equipo del jugador. El objeto equipado
 pasa al combate aunque no esté en la mochila base (cristales Z): se usa el del Dex de combate.

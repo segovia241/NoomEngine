@@ -1,0 +1,293 @@
+extends Node
+## Dinamax y Gigamax: la transición DynamaxEffect, el menú de Movimientos Max/G-Max, los PS y los 3 turnos.
+## Ver tests/test_dinamax.gd.
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _ready() -> void:
+	await get_tree().process_frame
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	GameSettings.set_value("battle_animations", true)
+	_sprites()
+	await _dynamax("charizard", true, ["flamethrower", "roost"], true)
+	await _dynamax("lucario", true, ["aurasphere", "swordsdance"], false)
+	await _no_animations()
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func _sprites() -> void:
+	print("  -- sprites Gigamax")
+	for c in ["charizard", "pikachu", "eevee", "lapras", "snorlax", "gengar"]:
+		var sp := String(c).capitalize() + "-Gmax"
+		for back in [false, true]:
+			var p := SpeciesSprites.animated_path(sp, back)
+			check(p.contains("/%sgmax/" % c), "%s %s: %s" % [sp, "espalda" if back else "frente", p])
+	check(ItemEffects.move_name("gmaxwildfire") == "Gigallamarada" and ItemEffects.move_name("maxguard") == "Maxibarrera" and ItemEffects.move_name("maxsteelspike") == "Maximetal", "nombres en español de los Movimientos Max y G-Max")
+
+
+func _open(species: String, gmax: bool, moves: Array) -> Node:
+	PlayerData.new_game()
+	var pk := PartyPokemon.create(species, 100)
+	pk.moves = PackedStringArray(moves)
+	pk.gigantamax = gmax
+	pk.reset_pp()
+	PlayerData.current.add_to_party(pk)
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_format = "gen8randombattle"
+	battle.battle_seed = "3,4,5,6"
+	# Un rival que aguanta los 3 turnos sin hacer daño (el aleatorio puede caer o debilitarlo antes).
+	battle.wild_team = "Blissey @ Leftovers\nLevel: 100\n- Soft-Boiled\n- Splash"
+	check(battle.has_method("_choose"), "la escena de combate carga con su script (sin errores de sintaxis)")
+	battle.message_frames = 20
+	add_child(battle)
+	return battle
+
+
+func _to_menu(battle: Node, limit := 60 * 90) -> bool:
+	var t := 0
+	while battle.mode != 2 and t < limit:
+		await frames(1)
+		t += 1
+		var txt: String = battle.get_node("%MessageLabel").text
+		if txt in battle.dynamax_call_texts or txt in battle.gigamax_call_texts:
+			battle._a_pressed = true
+	return battle.mode == 2
+
+
+func _fx_of(battle: Node) -> Node:
+	for c in battle.view.world.get_children():
+		if c is DynamaxEffect and not c.is_queued_for_deletion():
+			return c
+	return null
+
+
+func _dynamax(species: String, gmax_flag: bool, moves: Array, expect_gmax: bool) -> void:
+	print("  -- %s%s" % [species, " (Gigamax)" if expect_gmax else " (Dinamax)"])
+	var battle := _open(species, gmax_flag, moves)
+	var triggered := []
+	battle.mechanic_triggered.connect(func(k, side, slot, info): triggered.append([k, side, info]))
+	if not await _to_menu(battle):
+		check(false, "%s: llega al menú" % species)
+		battle.queue_free()
+		return
+	battle._open_moves()
+	if not battle.mechanic_kinds.has("dynamax"):
+		check(false, "%s: Dinamax disponible (%s)" % [species, battle.mechanic_kinds])
+		battle.queue_free()
+		return
+	var max_before: int = int(battle.active["p1a"]["max"])
+	var names_before: Array = battle._move_entries().map(func(e): return e["text"])
+	while battle.current_mechanic() != "dynamax":
+		battle.toggle_mechanic()
+	var entries: Array = battle._move_entries()
+	var names: Array = entries.map(func(e): return e["text"])
+	var types: Array = entries.map(func(e): return e["type"])
+	print("    menú: %s -> %s %s" % [names_before, names, types])
+	if expect_gmax:
+		check(names[0] == "Gigallamarada" and names[1] == "Maxibarrera", "%s: el menú enseña el G-Max y Maxibarrera (%s)" % [species, names])
+	else:
+		check(names[0] == "Maxipuño" and names[1] == "Maxibarrera", "%s: el menú enseña los Movimientos Max (%s)" % [species, names])
+	check(types[1] == "Normal" and types[0] != "Normal", "%s: con el tipo del Movimiento Max (%s)" % [species, types])
+	battle.cursor = 0
+	battle._update_menu(RpgInput.A)
+	var label: Label = battle.get_node("%MessageLabel")
+	var box: Control = battle.get_node("%MessageBox")
+	var msgs := []
+	var call_frames := {}
+	var cut_seen := false
+	var cut_under_box := false
+	var dim_during_call := 0.0
+	var seen_fx: Node = null
+	var phases := {}
+	var layers_ok := true
+	var max_ball := 0.0
+	var rays := false
+	var red_dim := false
+	var clouds_giant := 0
+	var bolts_giant := 0
+	var min_zoom := 99.0
+	var base_zoom: float = battle.view.world.scale.x
+	var fx_frames := 0
+	var box_in_fx := 0
+	var giant_scale := 0.0
+	var gmax_sprite := false
+	var gmax_flag_fx := false
+	var t := 0
+	var texts: PackedStringArray = battle.gigamax_call_texts if expect_gmax else battle.dynamax_call_texts
+	while t < 60 * 60:
+		await frames(1)
+		t += 1
+		var txt := label.text
+		if txt in battle.dynamax_call_texts or txt in battle.gigamax_call_texts:
+			call_frames[txt] = int(call_frames.get(txt, 0)) + 1
+			if call_frames[txt] == 70:
+				battle._a_pressed = true
+			# Solo en la primera página (la última sigue en la etiqueta mientras se oscurece).
+			if txt == texts[0]:
+				dim_during_call = maxf(dim_during_call, battle.view.stage_fade().a)
+		if msgs.is_empty() or msgs[-1] != txt:
+			msgs.append(txt)
+		for c in box.get_parent().get_children():
+			if c is MegaCutin:
+				cut_seen = true
+				cut_under_box = c.get_index() < box.get_index()
+		var fx := _fx_of(battle)
+		if fx != null:
+			seen_fx = fx
+			var ph: String = fx.phase()
+			phases[ph] = int(phases.get(ph, 0)) + 1
+			gmax_flag_fx = fx.gigantamax
+			var front: Node = fx.get_node_or_null("Delante")
+			var back: Node = fx.get_node_or_null("Detras")
+			var b0: Node2D = battle.view.get_battler(0)
+			if front != null and back != null and b0 != null:
+				layers_ok = layers_ok and front.z_index > b0.z_index and back.z_index < b0.z_index and back.z_index > 3
+			max_ball = maxf(max_ball, fx.ball_scale())
+			rays = rays or (ph == "charge" and fx.rays_active())
+			var sf: Color = battle.view.stage_fade()
+			if sf.a > 0.5 and sf.r > sf.g * 3.0:
+				red_dim = true
+			# El mensaje «se ha dinamizado» sale con la caja (aún en la fase «giant»).
+			if ph in ["darken", "recall", "charge", "throw", "giant"] and not txt.contains("se ha "):
+				fx_frames += 1
+				if box.visible:
+					box_in_fx += 1
+			if ph == "giant":
+				clouds_giant = maxi(clouds_giant, fx.clouds_visible())
+				bolts_giant = maxi(bolts_giant, fx.bolts_seen())
+				min_zoom = minf(min_zoom, battle.view.world.scale.x)
+				if b0 != null:
+					giant_scale = maxf(giant_scale, b0.scale.x)
+					var spr: Sprite2D = b0.get_node_or_null("Sprite")
+					gmax_sprite = gmax_sprite or (spr != null and spr.texture != null and spr.texture.resource_path.contains("gmax"))
+			if ph == "aura":
+				break
+	print("    mensajes: ", msgs.slice(0, 8))
+	print("    fases: ", phases)
+	check(cut_seen and cut_under_box, "%s: la franja del entrenador entra debajo de la caja de mensajes" % species)
+	check(texts.size() > 0 and Array(texts).all(func(c): return int(call_frames.get(c, 0)) >= 70), "%s: la frase espera a que se pulse A (%s)" % [species, call_frames.values()])
+	check(dim_during_call < 0.01, "%s: la transición empieza al acabar la frase" % species)
+	check(seen_fx != null, "%s: DynamaxEffect en el escenario" % species)
+	for ph in ["darken", "recall", "charge", "throw", "giant", "settle"]:
+		check(phases.has(ph), "%s: fase «%s»" % [species, ph])
+	check(layers_ok, "%s: capa de delante sobre el Pokémon y la de detrás entre él y su base" % species)
+	check(red_dim, "%s: el escenario se oscurece hacia rojo" % species)
+	check(max_ball >= 3.0, "%s: la Ball crece enorme (×%.1f)" % [species, max_ball])
+	check(rays, "%s: energía roja hacia la Ball" % species)
+	check(clouds_giant > 10, "%s: nubes sobre la cabeza (%d)" % [species, clouds_giant])
+	check(bolts_giant > 0, "%s: rayos entre las nubes (%d)" % [species, bolts_giant])
+	check(min_zoom < base_zoom * 0.95, "%s: la cámara se aleja para verlo (%.2f → %.2f)" % [species, base_zoom, min_zoom])
+	check(fx_frames > 30 and box_in_fx <= 5, "%s: la caja de mensajes se oculta durante la animación (%d de %d)" % [species, box_in_fx, fx_frames])
+	check(giant_scale > battle.view.base_scale(0) * 1.4, "%s: sale gigante (×%.2f)" % [species, giant_scale])
+	check(gmax_flag_fx == expect_gmax, "%s: variante %s del efecto" % [species, "Gigamax" if expect_gmax else "Dinamax"])
+	check(gmax_sprite == expect_gmax, "%s: %s" % [species, "con la forma Gigamax" if expect_gmax else "sin forma Gigamax (su especie no la tiene)"])
+	var done := "¡%s se ha %s!" % [battle._who("p1a: " + battle.active["p1a"]["name"]), "gigamaxizado" if expect_gmax else "dinamizado"]
+	check(msgs.any(func(m): return m.contains("gigamaxizado" if expect_gmax else "se ha dinamizado")), "%s: «%s»" % [species, done])
+	check(triggered.any(func(e): return e[0] == "dynamax" and e[1] == "p1" and bool(e[2].get("gigantamax")) == expect_gmax), "%s: mechanic_triggered(dynamax, gigantamax=%s)" % [species, expect_gmax])
+	# Ya como aura.
+	await frames(10)
+	var fx2 := _fx_of(battle)
+	check(fx2 != null and fx2.phase() == "aura" and fx2.aura_on() and fx2.cloud_scale() < 0.6 and fx2.clouds_visible() > 0, "%s: mientras dura, aura roja y nubecitas leves (%s)" % [species, fx2.phase() if fx2 else "-"])
+	check(battle.view.stage_fade().a < 0.01, "%s: vuelve la luz" % species)
+	check(absf(battle.view.world.scale.x - base_zoom) < 0.02, "%s: la cámara vuelve (%.2f)" % [species, battle.view.world.scale.x])
+	var max_dyn: int = int(battle.active["p1a"]["max"])
+	check(max_dyn == max_before * 2 or absi(max_dyn - max_before * 2) <= 1, "%s: PS máximos ×2 (nivel Dinamax 10 por defecto): %d → %d" % [species, max_before, max_dyn])
+	# Turnos siguientes: el menú sigue con los Movimientos Max y a los 3 turnos encoge.
+	var shrink_seen := false
+	var end_ok := false
+	var menu_max_ok := true
+	var turns := 0
+	t = 0
+	while t < 60 * 120:
+		if battle.mode == 2:
+			battle._open_moves()
+			var nm: Array = battle._move_entries().map(func(e): return e["text"])
+			menu_max_ok = menu_max_ok and (not battle.is_dynamaxed() or nm[1] == "Maxibarrera")
+			if battle.is_dynamaxed():
+				turns += 1
+			battle.cursor = 0
+			battle._update_menu(RpgInput.A)
+		await frames(1)
+		t += 1
+		var fx := _fx_of(battle)
+		if fx != null and fx.phase() == "shrink":
+			shrink_seen = true
+		if label.text.contains("ha vuelto a su tamaño normal"):
+			end_ok = true
+		if end_ok and fx == null and battle.mode == 2:
+			break
+		if battle.mode not in [0, 2] and battle.mode != battle.Mode.MESSAGES:
+			break
+	var lg: Array = battle.runner.get_log()
+	if not end_ok:
+		print("    modo al salir: %d, t=%d" % [battle.mode, t])
+		print("    log: ", "\n    ".join(lg.slice(maxi(0, lg.size() - 40)).filter(func(l): return not String(l).begins_with("|t:|"))))
+	var i0 := -1
+	var i1 := -1
+	for i in lg.size():
+		if i0 < 0 and String(lg[i]).begins_with("|-start|p1a") and String(lg[i]).contains("Dynamax"):
+			i0 = i
+		if i0 >= 0 and i1 < 0 and String(lg[i]).begins_with("|-end|p1a") and String(lg[i]).contains("Dynamax"):
+			i1 = i
+	var turn_lines := 0
+	if i0 >= 0 and i1 > i0:
+		for i in range(i0, i1):
+			if String(lg[i]).begins_with("|turn|"):
+				turn_lines += 1
+	check(i1 > i0 and turn_lines == 2, "%s: el Dinamax dura 3 turnos (2 «turn» entre el inicio y el fin: %d)" % [species, turn_lines])
+	check(menu_max_ok and turns >= 2, "%s: dinamizado, el menú sigue con los Movimientos Max (%d turnos)" % [species, turns])
+	check(shrink_seen and end_ok, "%s: al acabar encoge envuelto en energía roja y «ha vuelto a su tamaño normal»" % species)
+	var b0: Node2D = battle.view.get_battler(0)
+	check(b0 != null and absf(b0.scale.x - battle.view.base_scale(0)) < 0.01, "%s: vuelve a su tamaño (%s)" % [species, b0.scale if b0 else "-"])
+	var spr0: Sprite2D = b0.get_node_or_null("Sprite") if b0 else null
+	check(spr0 != null and spr0.texture != null and not spr0.texture.resource_path.contains("gmax") and spr0.material == null, "%s: con su forma normal y sin el rojo (%s)" % [species, spr0.texture.resource_path if spr0 and spr0.texture else "-"])
+	check(_fx_of(battle) == null, "%s: el efecto se borra al acabar" % species)
+	check(int(battle.active["p1a"]["max"]) == max_before, "%s: PS máximos de vuelta (%d)" % [species, int(battle.active["p1a"]["max"])])
+	battle.queue_free()
+	await frames(5)
+
+
+func _no_animations() -> void:
+	print("  -- sin animaciones de combate")
+	GameSettings.set_value("battle_animations", false)
+	var battle := _open("charizard", true, ["flamethrower"])
+	if not await _to_menu(battle):
+		check(false, "sin animaciones: llega al menú")
+		battle.queue_free()
+		return
+	battle._open_moves()
+	while battle.mechanic_kinds.has("dynamax") and battle.current_mechanic() != "dynamax":
+		battle.toggle_mechanic()
+	battle.cursor = 0
+	battle._update_menu(RpgInput.A)
+	var seen_fx := false
+	var big := false
+	var gm := false
+	var t := 0
+	while t < 60 * 60 and not (big and gm):
+		await frames(1)
+		t += 1
+		if battle.get_node("%MessageLabel").text in battle.gigamax_call_texts:
+			battle._a_pressed = true
+		seen_fx = seen_fx or _fx_of(battle) != null
+		var b0: Node2D = battle.view.get_battler(0)
+		if b0 != null:
+			big = b0.scale.x > battle.view.base_scale(0) * 1.4
+			var spr: Sprite2D = b0.get_node_or_null("Sprite")
+			gm = spr != null and spr.texture != null and spr.texture.resource_path.contains("charizardgmax")
+	check(big and gm and not seen_fx, "sin animaciones: gigante y con forma Gigamax sin la transición")
+	GameSettings.set_value("battle_animations", true)
+	battle.queue_free()
+	await frames(5)

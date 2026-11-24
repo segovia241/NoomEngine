@@ -163,6 +163,10 @@ func apply_party_state() -> void:
 		var p := party[party_index_of[i]]
 		var s: PSPokemon = sim_team[i]
 		s.hp = clampi(p.hp, 0, int(s.maxhp))
+		# Nivel Dinamax (PS ×1,5 + 0,05 × nivel al dinamizar). Con 0 (sin dato) se queda el 10 de
+		# Showdown (×2). El importador de sets no lee «Dynamax Level:», así que va aquí.
+		if p.dynamax_level > 0:
+			s.dynamaxLevel = clampi(p.dynamax_level, 0, 10)
 		if not p.status.is_empty():
 			_set_status(s, p.status)
 		_pp_to_sim(p, s)
@@ -173,7 +177,8 @@ func sync_to_party() -> void:
 	for i in mini(sim_team.size(), party_index_of.size()):
 		var p := party[party_index_of[i]]
 		var s: PSPokemon = sim_team[i]
-		p.hp = int(s.hp) if not s.fainted else 0
+		# Dinamizado al acabar: los PS sin el multiplicador del Dinamax.
+		p.hp = int(s.getUndynamaxedHP()) if not s.fainted else 0
 		p.status = "" if s.fainted or s.status == null else String(s.status)
 		for slot in s.baseMoveSlots:
 			var k := p.moves.find(String(slot["id"]))

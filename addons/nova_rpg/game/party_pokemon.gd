@@ -438,7 +438,9 @@ func to_showdown_set() -> String:
 	lines.append("Happiness: %d" % happiness)
 	if not tera_type.is_empty():
 		lines.append("Tera Type: " + tera_type)
-	if gigantamax:
+	# Factor Gigamax: solo si la especie tiene forma Gigamax (Showdown lo deja al validador de equipos,
+	# que la partida no usa; sin esto, «-start|Dynamax|Gmax» saldría para cualquiera).
+	if gigantamax and sp != null and not sp.can_gigantamax.is_empty():
 		lines.append("Gigantamax: Yes")
 	var ev_parts := PackedStringArray()
 	var iv_parts := PackedStringArray()

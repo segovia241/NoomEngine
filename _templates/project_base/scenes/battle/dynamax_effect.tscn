@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/dynamax_effect.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://audio/sfx/battle/recall.ogg" id="2_recall"]
+[ext_resource type="AudioStream" path="res://audio/sfx/anim/PRSFX- ZPower2.wav" id="3_charge"]
+[ext_resource type="AudioStream" path="res://audio/sfx/anim/PRSFX- Magma Storm1.wav" id="4_burst"]
+[ext_resource type="AudioStream" path="res://audio/sfx/anim/PRSFX- Electric Terrain.wav" id="5_thunder"]
+[ext_resource type="AudioStream" path="res://audio/sfx/anim/PRSFX- ZPower3.wav" id="6_shrink"]
+
+[sub_resource type="Gradient" id="Energia"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.2, 0.25, 1, 1, 0.45, 0.4, 1, 0.85, 0.1, 0.3, 1)
+
+[node name="DynamaxEffect" type="Node2D"]
+script = ExtResource("1_script")
+energy_colors = SubResource("Energia")
+sound_recall = ExtResource("2_recall")
+sound_charge = ExtResource("3_charge")
+sound_burst = ExtResource("4_burst")
+sound_thunder = ExtResource("5_thunder")
+sound_shrink = ExtResource("6_shrink")
