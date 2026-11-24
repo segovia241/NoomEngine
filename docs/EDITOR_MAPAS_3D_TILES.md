@@ -280,3 +280,26 @@ inclinación y campo de visión) y **fondo**. Solo se escribe lo que cambia y es
 `Mapa3DBW2` lee del JSON la tabla de encuentros (`encuentros`) y el entorno (`entorno`) si la escena no los
 dice. Núcleo: `nucleo/cabecera_3d.gd` (`Cabecera3D`); diálogo: `ui/dialogo_cabecera_3d.gd`. Prueba:
 `tests/test_cabecera_3d.gd`.
+
+### Carteles y scripts .pks
+- **Carteles**: en la herramienta **Personajes**, **Añadir cartel** pone en la casilla apuntada un cartel
+  (`Personaje3DBW2.cartel`: no se ve ni se gira, estilo `cartel_0`); su **texto** se escribe en el panel
+  («Lo que dice») y el dibujo es el tile **Cartel** (o un modelo) de la casilla.
+- **Script de un NPC o un cartel**: en su panel, **Script** (el .pks del mapa, `scripts/maps3d/<zona>.pks`,
+  u otro del proyecto) y **Etiqueta** (los `script <Nombre>` del archivo). **Nueva etiqueta** añade una con
+  un ejemplo (mensaje de NPC, de cartel o de casilla) y la elige; **Editar script…** abre el .pks en Nova y
+  Guardar lo pasa por el compilador del juego (si no compila, lo dice; se guarda igual). Con etiqueta, al
+  hablarle corre el script en vez de decir el mensaje.
+- **Casillas disparadoras** (herramienta **Disparadores**, tecla 7): un rectángulo de casillas que corre una
+  etiqueta al pisarlo (`Disparador3DBW2`, nodos de «Disparadores» en la escena; como los disparadores de
+  casillas del 2D). Para que salga una vez, el script lo apunta con un flag (`if (!flag(…)) { … setflag(…) }`).
+  Poner, elegir, arrastrar, Supr, ancho y alto, y su script con el mismo selector. Cajas magenta en la vista.
+- En el juego, `ScriptMapa3DBW2` (hijo «Scripts» del campo) hace de mapa para el VM de NovaScript
+  (`PksScriptContext`, que ya no exige un `RpgMap`): caja de mensajes, jugador y objetos (con los nombres de
+  `ObjectEvent`: `facing_direction`, `freeze`, `face_player`…), tareas y teclas. Funcionan los mensajes de
+  todos los tipos, sí/no y menús, lock/release, faceplayer, flags y vars, objetos, música, sonidos, clima,
+  esperas, fundidos, warps a mapas 2D, specials y pantallas. **Aún no**: `applymovement` sobre los NPC 3D,
+  la cámara de evento, los globos y los combates de entrenador lanzados desde el script.
+- Núcleo: `nucleo/scripts_pks_3d.gd` (`ScriptsPks3D`), `nucleo/disparadores_3d.gd` (`Disparadores3D`);
+  interfaz: `ui/selector_script_3d.gd`, `ui/dialogo_script_pks.gd`, `ui/herr_disparadores_3d.gd`. Prueba:
+  `tests/test_scripts_3d.gd`.

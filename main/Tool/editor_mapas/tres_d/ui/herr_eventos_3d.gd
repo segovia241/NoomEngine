@@ -27,6 +27,9 @@ var campo_radio: SpinBox
 var campo_mensaje: TextEdit
 var campo_estilo: LineEdit
 var casilla_cartel: CheckBox
+## El script .pks que corre al hablarle (en vez del mensaje).
+var selector_script: SelectorScript3D
+var boton_anadir_cartel: Button
 var boton_anadir: Button
 var boton_borrar: Button
 var titulo: Label
@@ -92,6 +95,11 @@ func _crear_panel() -> void:
 	boton_anadir.tooltip_text = "Pone un personaje en la casilla apuntada (clic en una casilla vacía)"
 	boton_anadir.pressed.connect(func() -> void: anadir(casilla_libre))
 	add_child(boton_anadir)
+	boton_anadir_cartel = Button.new()
+	boton_anadir_cartel.text = "Añadir cartel"
+	boton_anadir_cartel.tooltip_text = "Un cartel en la casilla apuntada: lo que se lee con A delante (el dibujo es el tile Cartel o un modelo)"
+	boton_anadir_cartel.pressed.connect(func() -> void: anadir_cartel(casilla_libre))
+	add_child(boton_anadir_cartel)
 	_datos_box = VBoxContainer.new()
 	add_child(_datos_box)
 	var rejilla := GridContainer.new()
@@ -145,6 +153,9 @@ func _crear_panel() -> void:
 	campo_mensaje.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	campo_mensaje.focus_exited.connect(func() -> void: _aplicar({"mensaje": campo_mensaje.text}, "Mensaje del personaje"))
 	_datos_box.add_child(campo_mensaje)
+	selector_script = SelectorScript3D.new()
+	selector_script.cambiado.connect(func(sc: String, et: String) -> void: _aplicar({"script": sc, "etiqueta": et}, "Script del personaje"))
+	_datos_box.add_child(selector_script)
 	boton_borrar = Button.new()
 	boton_borrar.text = "Borrar personaje"
 	boton_borrar.pressed.connect(func() -> void: borrar())
@@ -179,6 +190,7 @@ func llenar() -> void:
 	_datos_box.visible = not p.is_empty()
 	titulo.text = "Personaje: %s" % elegido if not p.is_empty() else "Personajes (%d)" % Personajes3D.lista(editor.doc).size()
 	boton_anadir.text = "Añadir personaje en (%d, %d)" % [casilla_libre.x, casilla_libre.y]
+	boton_anadir_cartel.text = "Añadir cartel en (%d, %d)" % [casilla_libre.x, casilla_libre.y]
 	if not p.is_empty():
 		campo_nombre.text = p["nombre"]
 		if not graficos.has(p["graficos"]) and not str(p["graficos"]).is_empty():
@@ -195,6 +207,9 @@ func llenar() -> void:
 		campo_radio.editable = int(p["comportamiento"]) == 2
 		campo_estilo.text = p["estilo"]
 		casilla_cartel.set_pressed_no_signal(bool(p.get("cartel", false)))
+		selector_script.tipo = "cartel" if bool(p.get("cartel", false)) else "npc"
+		selector_script.base_nombre = String(p["nombre"])
+		selector_script.poner(editor.doc.raiz_abs, editor.doc.zona, String(p.get("script", "")), String(p.get("etiqueta", "")))
 		if campo_mensaje.text != p["mensaje"]:
 			campo_mensaje.text = p["mensaje"]
 	_llenando = false
@@ -239,6 +254,25 @@ func anadir(c: Vector2i) -> String:
 	if g.is_empty() and not lista.is_empty():
 		g = lista[0]
 	var cmd := Personajes3D.Crear.new(Personajes3D.nuevo(c, g))
+	if not editor.ejecutar(cmd):
+		return ""
+	elegir(cmd.creado)
+	return cmd.creado
+
+
+## Pone un cartel (personaje sin gráfico que no se gira; estilo cartel_0) en la casilla y lo elige.
+func anadir_cartel(c: Vector2i) -> String:
+	if editor.doc == null:
+		return ""
+	if not Personajes3D.en_casilla(editor.doc, c).is_empty():
+		editor.avisar("Ya hay un personaje en (%d, %d)." % [c.x, c.y], true)
+		return ""
+	var d := Personajes3D.nuevo(c, "")
+	d["nombre"] = "Cartel"
+	d["cartel"] = true
+	d["estilo"] = "cartel_0"
+	d["mensaje"] = "Lo que pone el cartel."
+	var cmd := Personajes3D.Crear.new(d)
 	if not editor.ejecutar(cmd):
 		return ""
 	elegir(cmd.creado)

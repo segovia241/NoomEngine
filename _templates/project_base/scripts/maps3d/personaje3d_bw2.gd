@@ -34,6 +34,10 @@ const ESPERAS := [32, 64, 96, 128]
 ## es el tile o el prop de su casilla. `mensaje` es lo que pone (con el estilo de cartel de
 ## data/mensajes, p. ej. «cartel_0»).
 @export var cartel := false
+## El script .pks de lo que hace al hablarle (en vez de `mensaje`): el archivo y su etiqueta
+## (ScriptMapa3DBW2; los pone el editor de mapas 3D de Nova). Vacíos: dice `mensaje`.
+@export_file("*.pks") var script_pks := ""
+@export var etiqueta := ""
 
 ## Casilla de la que sale mientras da un paso (también la ocupa).
 var origen := Vector2i.ZERO
@@ -67,6 +71,16 @@ func iniciar(m: Mapa3DBW2) -> void:
 ## ¿Está en la casilla `c` (o saliendo de ella)?
 func ocupa(c: Vector2i) -> bool:
 	return c == casilla or (moviendo and c == origen)
+
+
+## faceplayer de los scripts: se gira hacia el jugador (un cartel no).
+func face_player() -> void:
+	if not cartel and mapa != null and mapa.jugador != null:
+		var d := mapa.jugador.casilla - casilla
+		if absi(d.x) >= absi(d.y):
+			mirar_a(RpgConst.DIR_EAST if d.x > 0 else RpgConst.DIR_WEST)
+		else:
+			mirar_a(RpgConst.DIR_SOUTH if d.y > 0 else RpgConst.DIR_NORTH)
 
 
 ## Se gira hacia `dir` (p. ej. hacia el jugador al hablarle).

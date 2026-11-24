@@ -53,6 +53,8 @@ var herr_terreno: HerrTerreno3D
 var herr_eventos: HerrEventos3D
 ## Warps (herramienta Warps, 6) y su panel a la derecha.
 var herr_warps: HerrWarps3D
+## Casillas disparadoras (herramienta Disparadores, 7) y su panel.
+var herr_disparadores: HerrDisparadores3D
 ## «Mapa…»: la cabecera del mapa (nombre, cartel, música, clima, tipo, encuentros, cámara).
 var boton_cabecera: Button
 var dialogo_cabecera: DialogoCabecera3D
@@ -249,6 +251,11 @@ func _ready() -> void:
 	herr_warps.conectar(self)
 	barra_herr.fila.add_child(herr_warps.boton)
 	barra_herr.fila.move_child(herr_warps.boton, _grupo_eventos + 1)
+	herr_disparadores = HerrDisparadores3D.new()
+	derecha.add_child(herr_disparadores)
+	herr_disparadores.conectar(self)
+	barra_herr.fila.add_child(herr_disparadores.boton)
+	barra_herr.fila.move_child(herr_disparadores.boton, _grupo_eventos + 2)
 	estado = Label.new()
 	estado.text = ""
 	estado.clip_text = true
@@ -393,6 +400,7 @@ func abrir(zona: String) -> Error:
 		herramienta_tiles(HerrTiles3D.Herr.PINCEL)
 	herr_eventos.elegido = ""
 	herr_warps.elegido = -1
+	herr_disparadores.elegido = ""
 	herr_eventos.refrescar()
 	herr_eventos.llenar()
 	for i in zonas.item_count:
@@ -440,7 +448,7 @@ func herramienta(h: int) -> void:
 	vista.poner_herramienta(h)
 	var botones := {VistaMapa3D.Herramienta.COLOCAR: boton_colocar, VistaMapa3D.Herramienta.PINCEL: boton_pincel,
 			VistaMapa3D.Herramienta.GOMA: boton_goma, VistaMapa3D.Herramienta.EVENTOS: herr_eventos.boton,
-		VistaMapa3D.Herramienta.WARPS: herr_warps.boton}
+		VistaMapa3D.Herramienta.WARPS: herr_warps.boton, VistaMapa3D.Herramienta.DISPARADORES: herr_disparadores.boton}
 	(botones.get(h, boton_seleccionar) as Button).button_pressed = true
 	_actualizar_barra_pincel()
 	_panel_derecho()
@@ -455,11 +463,15 @@ func _panel_derecho() -> void:
 	var modelos := h in [VistaMapa3D.Herramienta.SELECCIONAR, VistaMapa3D.Herramienta.COLOCAR,
 			VistaMapa3D.Herramienta.PINCEL, VistaMapa3D.Herramienta.GOMA]
 	var wa := h == VistaMapa3D.Herramienta.WARPS
+	var di := h == VistaMapa3D.Herramienta.DISPARADORES
 	herr_eventos.visible = ev
 	herr_warps.visible = wa
+	herr_disparadores.visible = di
+	if di:
+		herr_disparadores.llenar()
 	paleta.visible = modelos
 	inspector.visible = modelos
-	derecha.visible = ev or modelos or wa
+	derecha.visible = ev or modelos or wa or di
 	if wa:
 		herr_warps.llenar()
 	if ev:
@@ -598,6 +610,8 @@ func atajo(k: InputEventKey) -> bool:
 				return herr_eventos.borrar()
 			if herr_warps.activo():
 				return herr_warps.borrar()
+			if herr_disparadores.activo():
+				return herr_disparadores.borrar()
 			return borrar()
 		KEY_D:
 			if ctrl:
@@ -642,6 +656,9 @@ func atajo(k: InputEventKey) -> bool:
 		KEY_6:
 			herramienta(VistaMapa3D.Herramienta.WARPS)
 			return true
+		KEY_7:
+			herramienta(VistaMapa3D.Herramienta.DISPARADORES)
+			return true
 		KEY_P:
 			herramienta_tiles(HerrTiles3D.Herr.PINCEL)
 			return true
@@ -676,6 +693,7 @@ func _al_cambiar() -> void:
 	herr_eventos.refrescar()
 	herr_eventos.llenar()
 	herr_warps.llenar()
+	herr_disparadores.llenar()
 	_llenar_inspector()
 	_actualizar()
 

@@ -45,6 +45,10 @@ var seguidores: Array[Seguidor3DBW2] = []
 var en_combate := false
 ## El suelo: hierba que se sacude, su sonido y los encuentros salvajes (Suelo3DBW2).
 var suelo: Suelo3DBW2
+## Los scripts .pks del mapa (ScriptMapa3DBW2): los de los NPC, carteles y casillas disparadoras.
+var scripts: ScriptMapa3DBW2
+## Las casillas que corren un script al pisarlas (Disparador3DBW2, hijos de «Disparadores»).
+var disparadores: Array[Disparador3DBW2] = []
 var caja: RpgMessageBox
 var menu: RpgStartMenu
 ## Botones pulsados en este fotograma y mantenidos (máscaras de RpgInput).
@@ -83,6 +87,15 @@ func iniciar(m: Mapa3DBW2) -> void:
 			if p is Personaje3DBW2:
 				personajes.append(p)
 				p.iniciar(m)
+	var nd := m.find_child("Disparadores", true, false)
+	if nd != null:
+		for d in nd.get_children():
+			if d is Disparador3DBW2:
+				disparadores.append(d)
+	scripts = ScriptMapa3DBW2.new()
+	add_child(scripts)
+	scripts.iniciar(self)
+	jugador.paso_terminado.connect(_al_pisar)
 	suelo = Suelo3DBW2.new()
 	add_child(suelo)
 	suelo.iniciar(m)
@@ -268,6 +281,7 @@ func _physics_process(_delta: float) -> void:
 	var libre := not ocupado
 	if caja.is_open():
 		caja.update(nuevas)
+	scripts.paso()
 	if menu.is_open():
 		menu.update(nuevas)
 	if libre and not jugador.moviendo and not jugador.bloqueado:
@@ -418,6 +432,27 @@ func hablar_seguidor(sg: Seguidor3DBW2) -> void:
 	_soltar()
 
 
+## El .pks de un NPC o disparador: el suyo o el del mapa (scripts/maps3d/<zona>.pks).
+func _ruta_script(ruta: String) -> String:
+	if not ruta.is_empty():
+		return ruta
+	return "res://scripts/maps3d/%s.pks" % String(mapa.info.get("zona", ""))
+
+
+## Al acabar un paso: la casilla disparadora de debajo corre su script.
+func _al_pisar(c: Vector2i, _dir: int) -> void:
+	if ocupado or scripts.ocupado() or (warps != null and warps.pasando):
+		return
+	for d in disparadores:
+		if is_instance_valid(d) and d.cubre(c) and not d.etiqueta.is_empty():
+			registro.append("disparador " + String(d.name))
+			_parar()
+			await scripts.correr(_ruta_script(d.script_pks), d.etiqueta)
+			if ocupado and not en_combate:
+				_soltar()
+			return
+
+
 # --- Parar y soltar ----------------------------------------------------------------
 
 func _parar() -> void:
@@ -468,8 +503,16 @@ func preguntar(texto: String) -> bool:
 	return si
 
 
-## Hablar con un NPC (el script estándar: lock, faceplayer, msgbox, release). Corrutina.
+## Hablar con un NPC (el script estándar: lock, faceplayer, msgbox, release). Corrutina. Con script
+## (.pks) corre su etiqueta.
 func hablar(p: Personaje3DBW2) -> void:
+	if not p.etiqueta.is_empty():
+		registro.append("script " + String(p.name))
+		_parar()
+		await scripts.correr(_ruta_script(p.script_pks), p.etiqueta, p)
+		if ocupado and not en_combate:
+			_soltar()
+		return
 	_parar()
 	registro.append("hablar " + String(p.name))
 	# Si estaba dando un paso, lo acaba antes de girarse.

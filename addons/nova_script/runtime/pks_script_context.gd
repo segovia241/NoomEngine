@@ -19,12 +19,15 @@ const MAX_OPS_PER_FRAME := 4000
 ## Profundidad máxima de call (como gScriptStack de pokeemerald: 20).
 const MAX_STACK := 20
 
-var map: RpgMap
+## El mapa: un RpgMap (2D) o el adaptador de los mapas 3D (ScriptMapa3DBW2 de la plantilla), que tiene
+## lo mismo que usan los comandos (message_box, player, objects, add_task…): por eso sin tipo.
+var map
 var program: PksProgram
 var pc := 0
 var stack: Array[int] = []
 ## Con quién se habla (lock, faceplayer, msgbox NPC); null en scripts de mapa.
-var object: ObjectEvent
+## (ObjectEvent en 2D, Personaje3DBW2 en 3D.)
+var object
 ## Resultado de compare/checkflag: 0 menor, 1 igual, 2 mayor (gScriptContext comparisonResult).
 var comparison := 1
 ## Sin esperas: los map scripts ON_LOAD / ON_TRANSITION corren enteros al instante.
@@ -43,7 +46,7 @@ var _wait: Callable
 var _finished := false
 
 
-func _init(m: RpgMap, p: PksProgram, label: String = "", obj: ObjectEvent = null) -> void:
+func _init(m, p: PksProgram, label: String = "", obj = null) -> void:
 	map = m
 	program = p
 	object = obj
@@ -53,7 +56,7 @@ func _init(m: RpgMap, p: PksProgram, label: String = "", obj: ObjectEvent = null
 
 
 ## Ejecuta el script entero ya (map scripts de carga): sin esperar a nada.
-static func run_immediate(m: RpgMap, p: PksProgram, label: String) -> PksScriptContext:
+static func run_immediate(m, p: PksProgram, label: String) -> PksScriptContext:
 	var ctx := PksScriptContext.new(m, p, label)
 	ctx.immediate = true
 	ctx.keeps_controls = false
@@ -169,7 +172,7 @@ func fail(message: String) -> void:
 # ---------------------------------------------------------------------------
 
 ## applymovement: el objeto hace esos movimientos ("walk_left"...), uno tras otro.
-func start_movement(obj: ObjectEvent, steps: Array) -> void:
+func start_movement(obj, steps: Array) -> void:
 	var actions: Array = []
 	for s in steps:
 		var a := NovaScript.movement_action(String(s))
@@ -180,7 +183,7 @@ func start_movement(obj: ObjectEvent, steps: Array) -> void:
 	movements[obj] = [actions, 0]
 
 
-func movement_finished(obj: ObjectEvent = null) -> bool:
+func movement_finished(obj = null) -> bool:
 	if obj == null:
 		return movements.is_empty()
 	return not movements.has(obj)

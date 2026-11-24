@@ -338,3 +338,49 @@ static func _vector(dir: int) -> Vector2i:
 		RpgConst.DIR_WEST: return Vector2i(-1, 0)
 		RpgConst.DIR_EAST: return Vector2i(1, 0)
 	return Vector2i.ZERO
+
+
+# --- Lo que usan los scripts .pks (ScriptMapa3DBW2): los nombres de ObjectEvent -------------------
+
+## Su número en los scripts (applymovement, removeobject…; el jugador, 255).
+var local_id := 0
+var single_movement_active := false
+
+var facing_direction: int:
+	get:
+		return direccion
+
+var current_coords: Vector2i:
+	get:
+		return casilla
+
+
+func is_standing_still() -> bool:
+	return not moviendo
+
+
+func freeze() -> void:
+	bloqueado = true
+
+
+func unfreeze() -> void:
+	bloqueado = false
+
+
+func player_freeze() -> void:
+	bloqueado = true
+
+
+func stop_avatar() -> void:
+	pass
+
+
+func clear_held_movement_if_active() -> void:
+	pass
+
+
+## Gira hacia `dir` sin moverse (turnobject).
+func object_event_turn(dir: int) -> void:
+	if dir in [RpgConst.DIR_SOUTH, RpgConst.DIR_NORTH, RpgConst.DIR_WEST, RpgConst.DIR_EAST]:
+		direccion = dir
+		_cuadro(0)

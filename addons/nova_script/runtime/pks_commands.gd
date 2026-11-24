@@ -134,7 +134,7 @@ static func register_all() -> void:
 			ctx.map.message_box.close()
 		return null
 	c["waitbuttonpress"] = func(ctx: PksScriptContext, _a: Array) -> Variant:
-		var start := ctx.map.frame_count
+		var start = ctx.map.frame_count
 		return func() -> bool: return ctx.map.frame_count > start and (ctx.map.new_keys & (RpgInput.A | RpgInput.B)) != 0
 	c["yesnobox"] = func(ctx: PksScriptContext, _a: Array) -> Variant:
 		return _choose(ctx, PackedStringArray(["Sí", "No"]), 0, true, 0, true)
@@ -176,7 +176,7 @@ static func register_all() -> void:
 		if _is_camera(_arg(a, 0)):
 			_camera_steps(ctx, ctx.program.movement(_arg(a, 1)))
 			return null
-		var o := _object(ctx, _arg(a, 0))
+		var o = _object(ctx, _arg(a, 0))
 		if o != null:
 			ctx.start_movement(o, ctx.program.movement(_arg(a, 1)))
 		return null
@@ -184,10 +184,10 @@ static func register_all() -> void:
 		var id := _arg(a, 0, "0")
 		if _is_camera(id):
 			return _wait_camera(ctx)
-		var o: ObjectEvent = null if id == "0" else _object(ctx, id)
+		var o = null if id == "0" else _object(ctx, id)
 		return func() -> bool: return ctx.movement_finished(o)
 	c["turnobject"] = func(ctx: PksScriptContext, a: Array) -> Variant:
-		var o := _object(ctx, _arg(a, 0))
+		var o = _object(ctx, _arg(a, 0))
 		if o != null:
 			var d := NovaScript.value(_arg(a, 1))
 			if o == ctx.map.player:
@@ -197,7 +197,7 @@ static func register_all() -> void:
 				o.set_held_movement(ObjectEvent.get_face_direction_movement_action(d))
 		return null
 	c["removeobject"] = func(ctx: PksScriptContext, a: Array) -> Variant:
-		var o := _object(ctx, _arg(a, 0))
+		var o = _object(ctx, _arg(a, 0))
 		if o != null and o != ctx.map.player:
 			# Como RemoveObjectEventByLocalIdAndMap: si tiene flag, se pone (no vuelve a salir).
 			if not o.event_flag.is_empty():
@@ -205,7 +205,7 @@ static func register_all() -> void:
 			ctx.map.remove_object(o)
 		return null
 	c["setobjectxy"] = func(ctx: PksScriptContext, a: Array) -> Variant:
-		var o := _object(ctx, _arg(a, 0))
+		var o = _object(ctx, _arg(a, 0))
 		if o != null:
 			o.move_to_map_coords(NovaScript.value(_arg(a, 1)), NovaScript.value(_arg(a, 2)))
 		return null
@@ -319,7 +319,7 @@ static func register_all() -> void:
 		if ok:
 			if not ctx.immediate:
 				NovaScript.play_fanfare("key_item" if it != null and it.is_key_item() else "item")
-			var o := ctx.object
+			var o = ctx.object
 			if o != null and o != ctx.map.player:
 				if not o.event_flag.is_empty():
 					NovaScript.set_flag(o.event_flag, true)
@@ -328,9 +328,9 @@ static func register_all() -> void:
 			# Como B2W2 (global_7000: PlayerSetSpecialSequence 16 + movimiento 154 mientras sale el
 			# mensaje): el jugador alza el objeto (pose «objeto», con gráficos de B2W2) y, encima, se ve
 			# su icono. Al cerrarse el mensaje, vuelve a su cuadro.
-			var pl: ObjectEvent = ctx.map.player if ctx.map != null else null
+			var pl = ctx.map.player if ctx.map != null else null
 			if pl != null and not ctx.immediate:
-				var icono := pl.mostrar_icono_encima(it.get_icon() if it != null else null)
+				var icono = pl.mostrar_icono_encima(it.get_icon() if it != null else null)
 				pl.reproducir_pose("objeto")
 				var espera := _wait_closed(ctx)
 				return func() -> bool:
@@ -512,12 +512,12 @@ static func register_all() -> void:
 		if ctx.map == null or ctx.immediate:
 			return null
 		var s := RpgSeason.current()
-		var b := ctx.map.show_season_banner(s, s)
+		var b = ctx.map.show_season_banner(s, s)
 		return func() -> bool: return b.done or not is_instance_valid(b)
 
 	# --- Sonido y esperas
 	c["delay"] = func(ctx: PksScriptContext, a: Array) -> Variant:
-		var until := ctx.map.frame_count + NovaScript.value(_arg(a, 0))
+		var until = ctx.map.frame_count + NovaScript.value(_arg(a, 0))
 		return func() -> bool: return ctx.map.frame_count >= until
 	c["playse"] = func(ctx: PksScriptContext, a: Array) -> Variant:
 		if ctx.map != null and ctx.map.field_effects != null:
@@ -595,7 +595,7 @@ static func _register_cutscene_commands(c: Dictionary) -> void:
 	# cameramoveto OBJETO, FOTOGRAMAS[, SUAVIZADO]: va a enfocar a un objeto (o al jugador) en ese
 	# tiempo (EvCameraMoveTo). No espera: camerawait.
 	c["cameramoveto"] = func(ctx: PksScriptContext, a: Array) -> Variant:
-		var o := _object(ctx, _arg(a, 0))
+		var o = _object(ctx, _arg(a, 0))
 		if o != null:
 			_camera_move(ctx, RpgEventCamera.object_point(o), a, 1)
 		return null
@@ -628,23 +628,23 @@ static func _register_cutscene_commands(c: Dictionary) -> void:
 	c["camerashake"] = func(ctx: PksScriptContext, a: Array) -> Variant:
 		if ctx.map == null or ctx.immediate:
 			return null
-		var cam := ctx.map.event_cam()
+		var cam = ctx.map.event_cam()
 		cam.shake(Vector2(NovaScript.value(_arg(a, 0)), NovaScript.value(_arg(a, 1))), NovaScript.value(_arg(a, 2, "30")))
 		return func() -> bool: return not cam.is_shaking()
 	# emote OBJETO, EMOTE_X[, ESPERAR]: un globo de emoción sobre su cabeza, con su sonido; espera a
 	# que se vaya (con FALSE, no). Es el ACMD_MARK_WAIT_* de B2W2 (ActorCmdExec con Move 75...).
 	c["emote"] = func(ctx: PksScriptContext, a: Array) -> Variant:
-		var o := _object(ctx, _arg(a, 0))
+		var o = _object(ctx, _arg(a, 0))
 		if o == null or ctx.map == null or ctx.map.field_effects == null or ctx.immediate:
 			return null
-		var e := ctx.map.field_effects.start_emotion_bubble(o, NovaScript.value(_arg(a, 1, "0")))
+		var e = ctx.map.field_effects.start_emotion_bubble(o, NovaScript.value(_arg(a, 1, "0")))
 		if a.size() > 2 and NovaScript.value(_arg(a, 2)) == 0:
 			return null
 		return func() -> bool: return not e.alive
 	# walkto OBJETO, X, Y[, EJE[, VELOCIDAD]]: anda hasta la casilla (X, Y), primero en horizontal
 	# (AXIS_X_FIRST) o en vertical (AXIS_Y_FIRST), como ActorWalkRoute. No espera: waitmovement.
 	c["walkto"] = func(ctx: PksScriptContext, a: Array) -> Variant:
-		var o := _object(ctx, _arg(a, 0))
+		var o = _object(ctx, _arg(a, 0))
 		if o != null:
 			var to := Vector2i(NovaScript.value(_arg(a, 1)), NovaScript.value(_arg(a, 2)))
 			ctx.start_movement(o, walk_route(o.current_coords, to, NovaScript.value(_arg(a, 3, "0")), NovaScript.value(_arg(a, 4, "0"))))
@@ -652,21 +652,21 @@ static func _register_cutscene_commands(c: Dictionary) -> void:
 	# approachplayer OBJETO[, VELOCIDAD]: anda hasta la casilla de al lado del jugador y le mira (lo
 	# que hace el entrenador que te ve). No espera: waitmovement.
 	c["approachplayer"] = func(ctx: PksScriptContext, a: Array) -> Variant:
-		var o := _object(ctx, _arg(a, 0))
+		var o = _object(ctx, _arg(a, 0))
 		if o != null and ctx.map != null and ctx.map.player != null and o != ctx.map.player:
 			ctx.start_movement(o, approach_route(o.current_coords, ctx.map.player.current_coords, NovaScript.value(_arg(a, 1, "0"))))
 		return null
 	# faceobject A, B: A se gira hacia B (también el jugador).
 	c["faceobject"] = func(ctx: PksScriptContext, a: Array) -> Variant:
-		var o := _object(ctx, _arg(a, 0))
-		var t := _object(ctx, _arg(a, 1))
+		var o = _object(ctx, _arg(a, 0))
+		var t = _object(ctx, _arg(a, 1))
 		if o != null and t != null and o != t:
 			_turn(ctx, o, ObjectEvent.get_direction_to_face(o.current_coords.x, o.current_coords.y, t.current_coords.x, t.current_coords.y))
 		return null
 	# faceeachother A, B: los dos se miran (ActorSetEyeToEye, con dos objetos cualesquiera).
 	c["faceeachother"] = func(ctx: PksScriptContext, a: Array) -> Variant:
-		var o := _object(ctx, _arg(a, 0))
-		var t := _object(ctx, _arg(a, 1))
+		var o = _object(ctx, _arg(a, 0))
+		var t = _object(ctx, _arg(a, 1))
 		if o != null and t != null and o != t:
 			var d := ObjectEvent.get_direction_to_face(o.current_coords.x, o.current_coords.y, t.current_coords.x, t.current_coords.y)
 			_turn(ctx, o, d)
@@ -674,13 +674,13 @@ static func _register_cutscene_commands(c: Dictionary) -> void:
 		return null
 	# hideobject / showobject OBJETO: lo oculta o lo enseña sin quitarlo (por nombre o local_id).
 	c["hideobject"] = func(ctx: PksScriptContext, a: Array) -> Variant:
-		var o := _object(ctx, _arg(a, 0))
+		var o = _object(ctx, _arg(a, 0))
 		if o != null:
 			o.invisible = true
 			o.sync_visual()
 		return null
 	c["showobject"] = func(ctx: PksScriptContext, a: Array) -> Variant:
-		var o := _object(ctx, _arg(a, 0))
+		var o = _object(ctx, _arg(a, 0))
 		if o != null:
 			o.invisible = false
 			o.sync_visual()
@@ -715,7 +715,7 @@ static func approach_route(from: Vector2i, target: Vector2i, speed: int) -> Arra
 	return out
 
 
-static func _turn(ctx: PksScriptContext, o: ObjectEvent, d: int) -> void:
+static func _turn(ctx: PksScriptContext, o, d: int) -> void:
 	if o == ctx.map.player:
 		ctx.map.player.object_event_turn(d)
 	else:
@@ -740,7 +740,7 @@ static func _camera_move(ctx: PksScriptContext, target: Vector2, a: Array, frame
 static func _wait_camera(ctx: PksScriptContext) -> Variant:
 	if ctx.map == null or ctx.immediate or ctx.map.event_camera == null:
 		return null
-	var cam := ctx.map.event_camera
+	var cam = ctx.map.event_camera
 	return func() -> bool: return not cam.is_moving()
 
 
@@ -748,7 +748,7 @@ static func _wait_camera(ctx: PksScriptContext) -> Variant:
 static func _camera_steps(ctx: PksScriptContext, steps: Array) -> void:
 	if ctx.map == null or ctx.immediate:
 		return
-	var cam := ctx.map.event_cam()
+	var cam = ctx.map.event_cam()
 	for s in steps:
 		var n := String(s)
 		if n.begins_with("delay_"):
@@ -955,7 +955,7 @@ static func _same_map(ctx: PksScriptContext, arg: String) -> bool:
 static func _set_invisible(ctx: PksScriptContext, a: Array, hide: bool) -> Variant:
 	if ctx.map == null or not _same_map(ctx, _arg(a, 1)):
 		return null
-	var o := NovaScript.find_object(ctx.map, NovaScript.value(_arg(a, 0)))
+	var o = NovaScript.find_object(ctx.map, NovaScript.value(_arg(a, 0)))
 	if o != null:
 		o.invisible = hide
 		o.sync_visual()
@@ -980,7 +980,7 @@ static func _open_screen(ctx: PksScriptContext, name: String, args: Array) -> Va
 static func _hold_until_press(ctx: PksScriptContext) -> Callable:
 	var printed_at := [-1]
 	return func() -> bool:
-		var box := ctx.map.message_box
+		var box = ctx.map.message_box
 		if box == null or not box.is_open():
 			return true
 		if printed_at[0] < 0:
@@ -1005,7 +1005,7 @@ static func _then(first: Callable, second: Variant) -> Callable:
 static func _choose(ctx: PksScriptContext, opts: PackedStringArray, cursor: int, can_cancel: bool,
 		cancel_value: int, yes_no: bool) -> Callable:
 	var box: Array = [null]
-	var start := ctx.map.frame_count
+	var start = ctx.map.frame_count
 	return func() -> bool:
 		if box[0] == null:
 			var b := PksChoiceBox.new(opts, cursor, can_cancel, cancel_value)
@@ -1028,7 +1028,7 @@ static func _choose(ctx: PksScriptContext, opts: PackedStringArray, cursor: int,
 ## lock / lockall (ScrCmd_lock: FreezeObjects_WaitForPlayerAndSelected): congela a los demás y
 ## espera a que el jugador (y con quien habla) se paren.
 static func _lock(ctx: PksScriptContext, all: bool) -> Variant:
-	var map := ctx.map
+	var map = ctx.map
 	if map == null or ctx.immediate:
 		return null
 	map.player_controls_locked = true
@@ -1049,7 +1049,7 @@ static func _lock(ctx: PksScriptContext, all: bool) -> Variant:
 		return true
 
 
-static func _object(ctx: PksScriptContext, id: String) -> ObjectEvent:
+static func _object(ctx: PksScriptContext, id: String):
 	var key: Variant = id
 	if NovaScript.constant(id) != null:
 		key = int(NovaScript.constant(id))
@@ -1057,7 +1057,7 @@ static func _object(ctx: PksScriptContext, id: String) -> ObjectEvent:
 		key = NovaScript.raw_value(id)
 	elif NovaScript.is_var_name(id):
 		key = NovaScript.get_var(id)   # applymovement(VAR_LAST_TALKED, ...) como en pokeemerald
-	var o := NovaScript.find_object(ctx.map, key)
+	var o = NovaScript.find_object(ctx.map, key)
 	if o == null:
 		ctx.fail("no hay ningún objeto «%s» en el mapa (nombre del nodo, local_id u OBJ_EVENT_ID_PLAYER)" % id)
 	return o

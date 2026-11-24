@@ -25,12 +25,14 @@ const CAMPOS := [
 	["estilo_mensaje", "estilo", ""],
 	["semilla", "semilla", 0],
 	["cartel", "cartel", false],
+	["script_pks", "script", ""],
+	["etiqueta", "etiqueta", ""],
 ]
 
 
 static func nuevo(casilla: Vector2i, graficos: String = "") -> Dictionary:
 	return {"nombre": "", "graficos": graficos, "casilla": casilla, "mirando": 1, "comportamiento": 0,
-		"radio": 2, "mensaje": "", "estilo": "", "semilla": 0, "cartel": false}
+		"radio": 2, "mensaje": "", "estilo": "", "semilla": 0, "cartel": false, "script": "", "etiqueta": ""}
 
 
 ## Los personajes de la escena, en su orden.

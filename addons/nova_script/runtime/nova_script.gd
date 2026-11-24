@@ -136,7 +136,8 @@ static func clear_cache() -> void:
 
 ## Ejecuta `label` de `path` en `map` como una tarea del mapa (ScriptContext). `object`: con
 ## quién se habla (lock/faceplayer). Devuelve el contexto (o null si no se pudo).
-static func run(map: RpgMap, path: String, label: String, object: ObjectEvent = null) -> PksScriptContext:
+## `map`: un RpgMap o el adaptador de los mapas 3D (ScriptMapa3DBW2); `object`: con quién se habla.
+static func run(map, path: String, label: String, object = null) -> PksScriptContext:
 	var p := load_program(path)
 	if not p.error.is_empty() or not p.has_label(label):
 		if p.error.is_empty():
@@ -180,7 +181,7 @@ static func run_arrival_script(map: RpgMap) -> PksScriptContext:
 
 
 ## Un objeto del mapa por su nombre de nodo, su local_id o OBJ_EVENT_ID_PLAYER.
-static func find_object(map: RpgMap, id: Variant) -> ObjectEvent:
+static func find_object(map, id: Variant):
 	if map == null:
 		return null
 	if id is String and String(id).is_empty():

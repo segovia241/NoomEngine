@@ -1,0 +1,111 @@
+extends Node
+## Sonda de test_scripts_3d (dentro del proyecto): en el mapa de ejemplo, el NPC, el cartel y la casilla
+## disparadora puestos con el editor corren sus scripts .pks.
+
+var failures := 0
+
+
+func check(cond: bool, label: String) -> void:
+	print(("  OK   " if cond else "  FAIL ") + label)
+	if not cond:
+		failures += 1
+
+
+func _press(action: String, on: bool) -> void:
+	var e := InputEventAction.new()
+	e.action = action
+	e.pressed = on
+	Input.parse_input_event(e)
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _tap(action: String) -> void:
+	_press(action, true)
+	await _frames(3)
+	_press(action, false)
+	await _frames(3)
+
+
+func _hasta(cond: Callable, n: int) -> bool:
+	for i in n:
+		if cond.call():
+			return true
+		await _frames(1)
+	return cond.call()
+
+
+func _cerrar(campo: Campo3DBW2) -> void:
+	for i in 80:
+		if not campo.caja.is_open() and not campo.scripts.ocupado():
+			return
+		await _tap("nova_a")
+
+
+func _v(a: Array) -> Vector2i:
+	return Vector2i(int(a[0]), int(a[1]))
+
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	PlayerData.new_game()
+	PlayerData.current.player_name = "Nico"
+	GameFlags.set_value("followers", 0)
+	var esp: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://scripts_esperado.json"))
+	var m := (load("res://scenes/maps3d/ejemplo_tiles.tscn") as PackedScene).instantiate() as Mapa3DBW2
+	add_child(m)
+	await _frames(3)
+	var campo := m.campo
+	var j := m.jugador
+	check(campo.scripts != null and campo.disparadores.size() == 1, "el campo tiene los scripts y la casilla disparadora")
+	# El NPC: su script (lock, faceplayer, msgbox con {PLAYER}, setflag, release).
+	var npc_c := _v(esp["npc"])
+	var npc: Personaje3DBW2 = campo.personaje_en(npc_c)
+	check(npc != null and npc.etiqueta == "EjemploTiles_Npc", "el NPC con su etiqueta")
+	j.colocar(npc_c + Vector2i(0, 1), RpgConst.DIR_NORTH)
+	await _frames(2)
+	await _tap("nova_a")
+	var abierta := await _hasta(func() -> bool: return campo.caja.is_open(), 60)
+	check(abierta and campo.registro.has("script " + String(npc.name)), "A: corre el script del NPC")
+	check(npc.direccion == RpgConst.DIR_SOUTH, "faceplayer: el NPC mira al jugador")
+	check(campo.ocupado and j.bloqueado, "lock: el jugador no se mueve mientras habla")
+	await _cerrar(campo)
+	await _frames(3)
+	check(NovaScript.get_flag("FLAG_PRUEBA_NPC_3D"), "setflag del script")
+	check(not campo.ocupado and not j.bloqueado, "release: el jugador vuelve a moverse")
+	# El cartel: MSGBOX_SIGN, sin girarse.
+	var cartel: Personaje3DBW2 = campo.personaje_en(_v(esp["cartel"]))
+	var dir_cartel := cartel.direccion
+	j.colocar(_v(esp["cartel"]) + Vector2i(0, 1), RpgConst.DIR_NORTH)
+	await _frames(2)
+	await _tap("nova_a")
+	abierta = await _hasta(func() -> bool: return campo.caja.is_open(), 60)
+	check(abierta and campo.registro.has("script " + String(cartel.name)) and cartel.direccion == dir_cartel, "A delante del cartel: corre su script (y no se gira)")
+	await _cerrar(campo)
+	await _frames(3)
+	# La casilla disparadora: una vez.
+	var cc := _v(esp["casilla"])
+	j.colocar(cc - Vector2i(1, 0), RpgConst.DIR_EAST)
+	await _frames(2)
+	_press("nova_right", true)
+	await _hasta(func() -> bool: return j.casilla == cc, 60)
+	_press("nova_right", false)
+	abierta = await _hasta(func() -> bool: return campo.caja.is_open(), 60)
+	check(abierta and campo.registro.has("disparador Disparador"), "pisar la casilla corre su script")
+	await _cerrar(campo)
+	await _frames(3)
+	check(NovaScript.get_flag("FLAG_PRUEBA_CASILLA_3D") and not campo.ocupado, "y apunta su flag")
+	_press("nova_left", true)
+	await _hasta(func() -> bool: return j.casilla == cc - Vector2i(1, 0), 60)
+	_press("nova_left", false)
+	await _hasta(func() -> bool: return not j.moviendo, 30)
+	_press("nova_right", true)
+	await _hasta(func() -> bool: return j.casilla == cc, 60)
+	_press("nova_right", false)
+	await _frames(20)
+	check(not campo.caja.is_open() and not campo.ocupado, "la segunda vez ya no dice nada")
+	print("PROBE OK" if failures == 0 else "PROBE FALLA (%d)" % failures)
+	get_tree().quit(1 if failures > 0 else 0)
