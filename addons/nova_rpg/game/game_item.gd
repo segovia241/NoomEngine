@@ -90,6 +90,24 @@ static func list_ids() -> PackedStringArray:
 	return ids
 
 
+static var _mo: Dictionary = {}
+static var _mo_leidas := false
+
+
+## ¿Lo enseña una MO del proyecto? (isPkmMoveHmMove de B2W2: esos no se olvidan al aprender otro).
+## Mira los objetos `hm*.tres` con FieldUse.HM; se lee una vez.
+static func es_movimiento_mo(move_id: String) -> bool:
+	if not _mo_leidas:
+		_mo_leidas = true
+		for f in DirAccess.get_files_at(DIR):
+			f = f.trim_suffix(".remap")
+			if f.begins_with("hm") and f.ends_with(".tres"):
+				var it := get_item(StringName(f.get_basename()))
+				if it != null and it.is_hm() and it.move != &"":
+					_mo[BattleUtils.to_id(String(it.move))] = true
+	return _mo.has(BattleUtils.to_id(move_id))
+
+
 func has_flag(flag: String) -> bool:
 	return flags.has(flag)
 

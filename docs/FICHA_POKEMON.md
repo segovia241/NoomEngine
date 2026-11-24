@@ -88,6 +88,55 @@ descripciones (de `data/resumen/textos_bw2.json`), objetivos, efectos añadidos,
 Las escenas las generó `tools/ui/build_summary_scenes.gd` (con `build_summary_scenes_runner.gd`, en un
 proyecto temporal); ahora se editan a mano o en el editor (volver a generarlas pierde los cambios).
 
+## Aprender y olvidar movimientos (modo olvidar)
+Al aprender un movimiento con cuatro, B2W2 abre la ficha en el modo `PSTATUS_MODE_FORGET_MOVE`
+(`src/ov207/p_sta_skill.c`, `PStaSkill_HandleForgetKeys`). Aquí es la opción `"olvidar"`:
+
+```gdscript
+var ficha := SummaryScreen.open_overlay(self, [pokemon], 0, {"olvidar": "surf"})
+var indice: int = await ficha.olvido_elegido   # el que se olvida (0-3) o -1 (ninguno)
+```
+- Solo la página de movimientos, sin paginador ni cambiar de Pokémon, y ya dentro de ella. Las
+  cuatro casillas se hacen más bajas (`olvidar_alto_casilla`, `olvidar_filas`) y debajo aparece la
+  quinta, `%MovNuevo`, con el movimiento nuevo; el detalle baja (`olvidar_y_detalle`).
+- El cursor empieza en el nuevo (`PLATE_NEW`). Arriba / abajo recorren 1, 2, 3, 4 y el nuevo;
+  izquierda / derecha cambian de columna. A sobre uno de los cuatro lo **marca** (borde verde) y el
+  cursor pasa al nuevo, con la ayuda «A: Olvidar»; A otra vez lo olvida y B quita la marca. A sobre
+  el nuevo, o B sin marca, es «ninguno» (-1).
+- Los de **MO** (`GameItem.es_movimiento_mo`: los que enseñan los objetos `hm*`) no se pueden elegir:
+  «Los movimientos de MO no se pueden olvidar ahora.» en el detalle. `{"olvidar_mo": true}` los
+  deja (`PSTATUS_MODE_FORGET_HM`). Acción de la página: `&"mov_olvidar"` (el índice o -1).
+- `"capa"`: la capa del `CanvasLayer` de la ficha (31 por defecto).
+
+**La secuencia entera** (`AprenderMovimiento`, `scripts/system/aprender_movimiento.gd`; la de
+`BattleClient_LearnMoveSeq` de `ov167/btl_client.c` con los textos de `move_learning.txt`):
+
+| Con hueco | «¡X aprendió Y!» |
+|---|---|
+| Con cuatro | «X quiere aprender Y.» «Pero X ya conoce cuatro movimientos.» «¿Quieres que olvide uno para aprender Y?» Sí / No |
+| Sí | la ficha en modo olvidar; elegido: «1, 2 y... ... ...», el ¡Puf! (`SEQ_SE_KON`, `audio/sfx/ui/olvidar_puf.ogg` de `tools/rpg/build_aprender_sonidos.py`), «¡Puf! X olvidó Z.», «Y...», «¡X aprendió Y!»; ninguno: vuelve a preguntar |
+| No | «¿Dejar de aprender Y?» Sí: «X no aprendió Y.»; No: vuelve a preguntar |
+
+```gdscript
+# Corrutina: true si lo aprendió. Cada pantalla pone cómo se ven los mensajes.
+var ok: bool = await AprenderMovimiento.aprender(self, pokemon, "surf", {
+	"decir": func(t): await mi_mensaje(t),            # vuelve cuando se ha leído
+	"preguntar": func(t) -> bool: return await mi_si_no(t),
+	"aprendido": func(t): ...,                        # opcional (con su fanfarria)
+	"elegir": func(p, mv) -> int: ...,                # opcional (por defecto, la ficha en modo olvidar)
+	"olvidar_mo": false,                              # opcional
+})
+var hechos := await AprenderMovimiento.aprender_varios(self, pokemon, ["ember", "smokescreen"], ui)
+```
+Ayudas: `AprenderMovimiento.si_no(host)` (Sí / No con la caja de los scripts leyendo los botones),
+`esperar(func(fin): pantalla_con_callback(fin))` (para pantallas que avisan con un Callable),
+`elegir_con_ficha(host, pokemon, mv)`; los textos se cambian en `AprenderMovimiento.textos`.
+La usan: la subida de nivel del combate (`BattleScene._ui_aprender`), la mochila (MT con cuatro y
+`r["aprender"]` de los caramelos: `BagScreen._ui_aprender`), la escena de evolución
+(`result["aprender"]` de `Evolutions.evolve`) y el tutor de los scripts (`teachmove`,
+`AprenderMovimiento.open_for_script`, registrado en `map_test.gd` como pantalla «teachmove»).
+Prueba: `tests/test_olvidar_movimiento.gd`.
+
 ## Callbacks
 ```gdscript
 var ficha := SummaryScreen.open_overlay(self, PlayerData.current.party, 0, {

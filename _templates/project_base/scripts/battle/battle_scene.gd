@@ -1259,14 +1259,21 @@ func _level_up(i: int, pk: PartyPokemon, lv: int, on_field: bool) -> void:
 		win.show_stats(after)
 		await _wait_button()
 		await win.close()
-	for mv in pk.moves_learned_at(lv):
-		if pk.knows_move(mv):
-			continue
-		if pk.moves.size() < 4:
-			pk.learn_move(mv)
-			await _show("¡%s aprendió %s!" % [pk.display_name(), ItemEffects.move_name(mv)])
-		else:
-			await _show("%s quiere aprender %s, pero ya conoce cuatro movimientos." % [pk.display_name(), ItemEffects.move_name(mv)])
+	# BattleClient_LearnMoveSeq: cada movimiento del nivel; con cuatro, olvidar uno (la ficha en modo
+	# olvidar) o desistir (AprenderMovimiento).
+	await AprenderMovimiento.aprender_varios(self, pk, Array(pk.moves_learned_at(lv)), _ui_aprender())
+
+
+## Cómo se ven en el combate los mensajes de aprender un movimiento (AprenderMovimiento): la caja del
+## combate, el Sí / No de su menú y la fanfarria (SEQ_ME_LVUP) tras «¡X aprendió Y!».
+func _ui_aprender() -> Dictionary:
+	return {
+		"decir": func(t: String) -> void: await _show(t),
+		"preguntar": func(t: String) -> bool: return await _ask_yes_no(t),
+		"aprendido": func(t: String) -> void:
+			_say(t)
+			await _fanfare(),
+	}
 
 
 ## Las características de `pk` a otro nivel (para lo que sube en cada nivel).

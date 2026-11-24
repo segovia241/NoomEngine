@@ -1,0 +1,421 @@
+extends Node
+## Olvidar un movimiento al aprender uno con cuatro, en un proyecto nuevo. Ver tests/test_olvidar_movimiento.gd.
+var fails := []
+
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func tap(action := "nova_a") -> void:
+	Input.action_press(action)
+	await frames(3)
+	Input.action_release(action)
+	await frames(3)
+
+
+## Una caja de mensajes de mentira para el tutor (la del mapa): se cierra sola a los pocos fotogramas.
+class CajaFalsa:
+	extends Node
+	var abierta := false
+	var texto := ""
+	var hold := false
+	var n := 0
+	var vistos: Array = []
+
+	func show_message(t: String, h := false, _e := "", _q: Variant = null) -> void:
+		texto = t
+		hold = h
+		abierta = true
+		n = 0
+		vistos.append(t)
+
+	func is_open() -> bool:
+		return abierta
+
+	func is_printed() -> bool:
+		return abierta
+
+	func close() -> void:
+		abierta = false
+
+	func _process(_d: float) -> void:
+		if abierta and not hold:
+			n += 1
+			if n > 4:
+				abierta = false
+
+
+class MapaFalso:
+	extends Node
+	var message_box: Node
+
+
+func _ready() -> void:
+	await get_tree().process_frame
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	PlayerData.new_game()
+	await _ficha()
+	await _secuencia()
+	_caramelo_y_evolucion()
+	await _mochila()
+	await _tutor()
+	await _combate()
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func _ficha_abierta(n: Node = null) -> SummaryScreen:
+	if n == null:
+		n = get_tree().root
+	if n is SummaryScreen and not (n as SummaryScreen).is_queued_for_deletion():
+		return n
+	for c in n.get_children():
+		var f := _ficha_abierta(c)
+		if f != null:
+			return f
+	return null
+
+
+func _charmander(moves: Array, lv := 10) -> PartyPokemon:
+	var pk := PartyPokemon.create("charmander", lv)
+	pk.moves = PackedStringArray(moves)
+	pk.move_pp = PackedInt32Array()
+	pk.pp_ups = PackedInt32Array()
+	for m in moves:
+		pk.move_pp.append(0)
+		pk.pp_ups.append(0)
+	pk.reset_pp()
+	return pk
+
+
+## La ficha en modo olvidar (PStaSkill_HandleForgetKeys).
+func _ficha() -> void:
+	print("  -- ficha en modo olvidar")
+	check(GameItem.es_movimiento_mo("surf") and GameItem.es_movimiento_mo("cut") and not GameItem.es_movimiento_mo("ember"),
+		"Surf y Corte son de MO; Ascuas no")
+	var pk := _charmander(["scratch", "growl", "ember", "surf"])
+	var f := SummaryScreen.open_overlay(self, [pk], 0, {"olvidar": "flamethrower", "con_fundidos": false})
+	await frames(3)
+	var pg := f.pagina_actual() as SummaryPageMoves
+	check(pg != null and pg.modo_olvidar() and f.modo_olvidar(), "se abre en la página de movimientos, en modo olvidar")
+	var nuevo := pg.get_node("%MovNuevo") as SummaryMoveSlot
+	check(nuevo.visible and nuevo.movimiento == "flamethrower", "quinta casilla con el movimiento nuevo")
+	check(pg.cursor == 4 and nuevo.seleccionada, "el cursor empieza en el nuevo (PLATE_NEW)")
+	check(not f.get_node("%Paginador").visible and f.interactuando, "sin paginador y ya dentro de la página")
+	check(pg.get_node("%NombreMov").text == BattleDex.get_move("flamethrower").name, "el detalle es el del nuevo")
+	var res := [null]
+	f.olvido_elegido.connect(func(i: int) -> void: res[0] = i)
+	await tap("nova_down")
+	check(pg.cursor == 0, "abajo desde el nuevo vuelve al primero")
+	await tap("nova_right")
+	check(pg.cursor == 2, "derecha pasa a la otra columna")
+	await tap("nova_left")
+	await tap()
+	check(pg.marcado == 0 and pg.cursor == 4, "A marca el primero y el cursor pasa al nuevo")
+	check(f.get_node("%Botones").pistas[0] == ["A", "Olvidar"], "la ayuda dice A: Olvidar (%s)" % [f.get_node("%Botones").pistas])
+	await tap("nova_b")
+	check(pg.marcado == -1 and pg.cursor == 0 and is_instance_valid(f), "B quita la marca (y no cierra)")
+	await tap("nova_up")
+	await tap("nova_up")
+	check(pg.cursor == 3, "arriba recorre en orden (en el 4.º: Surf)")
+	await tap()
+	check(pg.marcado == -1 and pg.get_node("%DescripcionMov").text == pg.texto_mo, "Surf es de MO: no se puede olvidar")
+	await tap("nova_up")
+	await tap()
+	await tap()
+	check(res[0] == 2, "A y A olvidan el tercero (%s)" % [res[0]])
+	await frames(4)
+	check(_ficha_abierta() == null, "y se cierra")
+	# A sobre el nuevo: ninguno.
+	f = SummaryScreen.open_overlay(self, [pk], 0, {"olvidar": "flamethrower", "con_fundidos": false})
+	res[0] = null
+	f.olvido_elegido.connect(func(i: int) -> void: res[0] = i)
+	await frames(3)
+	await tap()
+	check(res[0] == -1, "A sobre el nuevo: no olvida ninguno")
+	await frames(4)
+	f = SummaryScreen.open_overlay(self, [pk], 0, {"olvidar": "flamethrower", "con_fundidos": false})
+	res[0] = null
+	f.olvido_elegido.connect(func(i: int) -> void: res[0] = i)
+	await frames(3)
+	await tap("nova_b")
+	check(res[0] == -1, "B sin marca: no olvida ninguno")
+	await frames(4)
+	f = SummaryScreen.open_overlay(self, [pk], 0, {"olvidar": "flamethrower", "olvidar_mo": true, "con_fundidos": false})
+	res[0] = null
+	f.olvido_elegido.connect(func(i: int) -> void: res[0] = i)
+	await frames(3)
+	await tap("nova_up")
+	await tap()
+	await tap()
+	check(res[0] == 3, "con olvidar_mo, Surf sí se puede olvidar")
+	await frames(4)
+
+
+## La secuencia de AprenderMovimiento con una interfaz de mentira.
+func _secuencia() -> void:
+	print("  -- secuencia")
+	var dichos: Array = []
+	var resp: Array = []
+	var eleg: Array = []
+	var ui := {
+		"decir": func(t: String) -> void: dichos.append(t),
+		"preguntar": func(t: String) -> bool:
+			dichos.append("?" + t)
+			return bool(resp.pop_front()),
+		"elegir": func(_p: PartyPokemon, _mv: String) -> int: return int(eleg.pop_front()),
+	}
+	var n := func(id: String) -> String: return ItemEffects.move_name(id)
+	var pk := _charmander(["scratch", "growl", "ember", "smokescreen"])
+	resp.clear()
+	resp.append_array([true])
+	eleg.clear()
+	eleg.append_array([2])
+	var ok: bool = await AprenderMovimiento.aprender(self, pk, "dragonbreath", ui)
+	var esperado := ["Charmander quiere aprender %s." % n.call("dragonbreath"),
+		"Pero Charmander ya conoce cuatro movimientos.",
+		"?¿Quieres que olvide uno para aprender %s?" % n.call("dragonbreath"),
+		"1, 2 y... ... ...", "¡Puf! Charmander olvidó %s." % n.call("ember"), "Y...",
+		"¡Charmander aprendió %s!" % n.call("dragonbreath")]
+	check(ok and pk.moves[2] == "dragonbreath", "olvida el elegido y aprende el nuevo en su sitio (%s)" % [pk.moves])
+	check(dichos == esperado, "los textos de B2W2 en orden (%s)" % [dichos])
+	var puf := false
+	for c in get_children():
+		if c is AudioStreamPlayer and (c as AudioStreamPlayer).stream != null and (c as AudioStreamPlayer).stream.resource_path.ends_with("olvidar_puf.ogg"):
+			puf = true
+	check(puf, "suena el ¡Puf! (SEQ_SE_KON)")
+	# No y desistir.
+	dichos.clear()
+	resp.clear()
+	resp.append_array([false, true])
+	ok = await AprenderMovimiento.aprender(self, pk, "firefang", ui)
+	check(not ok and not pk.knows_move("firefang"), "No y «¿Dejar de aprender?» Sí: no lo aprende")
+	check(dichos.back() == "Charmander no aprendió %s." % n.call("firefang") and dichos[-2] == "?¿Dejar de aprender %s?" % n.call("firefang"),
+		"«¿Dejar de aprender X?» y «Charmander no aprendió X.» (%s)" % [dichos])
+	# No, no desistir, Sí, ninguno en la ficha, Sí y el primero.
+	dichos.clear()
+	resp.clear()
+	resp.append_array([false, false, true, true])
+	eleg.clear()
+	eleg.append_array([-1, 0])
+	ok = await AprenderMovimiento.aprender(self, pk, "firefang", ui)
+	check(ok and pk.moves[0] == "firefang", "sin elegir ninguno vuelve a preguntar; luego lo aprende (%s)" % [pk.moves])
+	check(dichos.count("Charmander quiere aprender %s." % n.call("firefang")) == 3, "pregunta tres veces")
+	# Con hueco y ya sabido.
+	dichos.clear()
+	var pk3 := _charmander(["scratch", "growl", "ember"])
+	ok = await AprenderMovimiento.aprender(self, pk3, "smokescreen", ui)
+	check(ok and pk3.moves.size() == 4 and dichos == ["¡Charmander aprendió %s!" % n.call("smokescreen")], "con hueco: «¡X aprendió Y!»")
+	check(not await AprenderMovimiento.aprender(self, pk3, "ember", ui), "uno que ya sabe: nada")
+
+
+## El nivel (6-15) en que Charmander aprende algo, y cuatro movimientos que no son ese.
+func _nivel_con_movimiento() -> Array:
+	var probe := PartyPokemon.create("charmander", 5)
+	for lv in range(6, 16):
+		var ms := probe.moves_learned_at(lv)
+		if not ms.is_empty():
+			var otros: Array = []
+			for m in ["tackle", "growl", "leer", "pound", "splash", "scratch"]:
+				if not ms.has(m) and otros.size() < 4:
+					otros.append(m)
+			return [lv, ms, otros]
+	return [0, PackedStringArray(), []]
+
+
+func _caramelo_y_evolucion() -> void:
+	print("  -- caramelo y evolución")
+	var d := _nivel_con_movimiento()
+	check(int(d[0]) > 0, "Charmander aprende algo al nivel %d (%s)" % [d[0], d[1]])
+	var pk := _charmander(d[2], int(d[0]) - 1)
+	var r := ItemEffects.use_on(GameItem.get_item(&"rarecandy"), pk)
+	check(r["ok"] and pk.level == int(d[0]), "Caramelo Raro: sube al nivel %d" % d[0])
+	check(Array(r.get("aprender", [])) == Array(d[1]) and pk.moves.size() == 4, "con cuatro, deja en «aprender» lo del nivel (%s)" % [r.get("aprender")])
+	check(not "quería aprender" in String(r["message"]), "ya no solo avisa")
+	# Evolución con cuatro: lo que aprende la nueva especie va a «aprender».
+	var ch := _charmander(["tackle", "growl", "leer", "pound"], 16)
+	var evo := Evolutions.level_up_target(ch, {})
+	var esperado: Array = []
+	for m in PartyPokemon.create("charmeleon", 16).moves_learned_at(16):
+		esperado.append(m)
+	if evo != null:
+		var res := Evolutions.evolve(ch, evo, {})
+		check(Array(res.get("aprender", [])) == esperado and ch.moves.size() == 4,
+			"evolución con cuatro: «aprender» = %s (%s)" % [esperado, res.get("aprender")])
+
+
+## La mochila: Caramelo Raro y MT con cuatro movimientos, con la ficha en modo olvidar.
+func _mochila() -> void:
+	print("  -- mochila")
+	var d := _nivel_con_movimiento()
+	var pd := PlayerData.current
+	pd.party.clear()
+	var pk := _charmander(d[2], int(d[0]) - 1)
+	pd.add_to_party(pk)
+	pd.bag.add(&"rarecandy", 1)
+	var screen := BagScreen.open_overlay(self, BagScreen.Mode.FIELD, pd)
+	await frames(3)
+	screen._use_on_pokemon(GameItem.get_item(&"rarecandy"), 0)
+	var textos := await _conducir_mochila(screen)
+	var nuevo := String(d[1][0])
+	check(pk.moves[0] == nuevo, "Caramelo Raro: olvida el primero y aprende %s (%s)" % [nuevo, pk.moves])
+	check(textos.has("1, 2 y... ... ...") and textos.has("¡Puf! Charmander olvidó %s." % ItemEffects.move_name(String(d[2][0]))),
+		"con «1, 2 y... ... ...» y «¡Puf! Charmander olvidó X.» (%s)" % [textos])
+	check(screen.state in [BagScreen.State.LIST, BagScreen.State.POCKETS], "y vuelve a la lista")
+	# MT.
+	var mt: GameItem = null
+	for id in GameItem.list_ids():
+		if id.begins_with("tm"):
+			var it := GameItem.get_item(StringName(id))
+			if it != null and it.is_machine() and not it.is_hm() and it.move != &"" and pk.can_learn(String(it.move)) and not pk.knows_move(String(it.move)):
+				mt = it
+				break
+	check(mt != null, "una MT que puede aprender (%s)" % [mt.id if mt else ""])
+	if mt != null:
+		pd.bag.add(mt.id, 1)
+		screen._use_on_pokemon(mt, 0)
+		textos = await _conducir_mochila(screen)
+		check(pk.moves[0] == BattleUtils.to_id(String(mt.move)), "MT: la aprende olvidando el primero (%s)" % [pk.moves])
+		check(textos.has("¡Charmander aprendió %s!" % ItemEffects.move_name(String(mt.move))), "«¡Charmander aprendió X!»")
+	screen.close()
+	await frames(5)
+
+
+## Pasa los mensajes de la mochila, dice Sí y en la ficha elige el primero. Devuelve los textos vistos.
+func _conducir_mochila(screen: BagScreen) -> Array:
+	var vistos: Array = []
+	var ficha_hecha := false
+	for i in 600:
+		await frames(1)
+		var t: String = screen.get_node("%MessageLabel").text
+		if screen.get_node("%MessagePanel").visible and not vistos.has(t):
+			vistos.append(t)
+		var f := _ficha_abierta()
+		if f != null:
+			if not ficha_hecha and not f._ocupada:
+				ficha_hecha = true
+				await tap("nova_down")
+				await tap()
+				await tap()
+			continue
+		if screen.state == BagScreen.State.CONFIRM:
+			await tap()   # Sí (el primero)
+		elif screen.state == BagScreen.State.MESSAGE:
+			await tap()
+		elif screen.state in [BagScreen.State.LIST, BagScreen.State.POCKETS] and i > 5:
+			break
+	return vistos
+
+
+## El tutor de los scripts (teachmove -> AprenderMovimiento.open_for_script).
+func _tutor() -> void:
+	print("  -- tutor (teachmove)")
+	NovaScript._ensure()
+	check(NovaScript.commands.has("teachmove"), "existe el comando teachmove")
+	var mapa := MapaFalso.new()
+	var caja := CajaFalsa.new()
+	mapa.message_box = caja
+	add_child(mapa)
+	mapa.add_child(caja)
+	var pk := _charmander(["scratch", "growl", "ember", "smokescreen"])
+	NovaScript.set_var("VAR_RESULT", 7)
+	var sesion := AprenderMovimiento.open_for_script(mapa, [pk, "flamethrower"])
+	var cerrado := [false]
+	sesion.connect("closed", func() -> void: cerrado[0] = true)
+	var ficha_hecha := false
+	for i in 900:
+		await frames(1)
+		if cerrado[0]:
+			break
+		var f := _ficha_abierta()
+		if f != null and not f._ocupada and not ficha_hecha:
+			ficha_hecha = true
+			await tap("nova_down")
+			await tap("nova_down")
+			await tap()
+			await tap()
+			continue
+		for c in mapa.get_children():
+			if c is PksChoiceBox:
+				await tap()   # Sí
+	check(cerrado[0], "el tutor acaba y emite closed")
+	check(pk.moves[1] == "flamethrower", "olvida el segundo y aprende Lanzallamas (%s)" % [pk.moves])
+	check(NovaScript.get_var("VAR_RESULT") == 1, "VAR_RESULT 1")
+	check(caja.vistos.has("¡Puf! Charmander olvidó %s." % ItemEffects.move_name("growl")), "mensajes en la caja del mapa (%s)" % [caja.vistos])
+	mapa.queue_free()
+	await frames(3)
+
+
+## La subida de nivel en un combate: «¿Quieres que olvide uno...?», Sí, la ficha y el ¡Puf!
+func _combate() -> void:
+	print("  -- combate")
+	var d := _nivel_con_movimiento()
+	var lv := int(d[0])
+	PlayerData.new_game()
+	var pk := _charmander(d[2], lv - 1)
+	pk.experience = GrowthRate.exp_for(GrowthRate.curve_of("charmander"), lv) - 5
+	PlayerData.current.add_to_party(pk)
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_seed = "1,2,3,4"
+	battle.encounter = 1
+	battle.wild_team = "Patrat\nLevel: 3\n- Splash"
+	GameState.return_scene = ""
+	get_tree().root.add_child(battle)
+	get_tree().current_scene = battle
+	var vistos: Array = []
+	var ficha_hecha := false
+	var preguntado := false
+	for t in 60 * 240:
+		await frames(1)
+		if not is_instance_valid(battle) or get_tree().current_scene != battle:
+			break
+		var text: String = battle.get_node("%MessageLabel").text
+		if not vistos.has(text):
+			vistos.append(text)
+		var f := _ficha_abierta()
+		if f != null:
+			if not ficha_hecha and not f._ocupada:
+				ficha_hecha = true
+				await tap("nova_down")
+				await tap()
+				await tap()
+			continue
+		if text.begins_with("¿Quieres que olvide uno"):
+			preguntado = true
+			battle.answer_choice(true)
+			continue
+		var win: Control = battle.get_node("%LevelUpWindow")
+		if (win.visible or battle.mode == 1) and t % 20 == 0:
+			await tap()
+		if battle.mode == 2:
+			var foe: PSPokemon = battle.bridge.get_battle().p2.active[0]
+			if foe != null and not foe.fainted:
+				foe.hp = 1
+			battle._choose("move 1")
+	Input.action_release("nova_a")
+	var nuevo := String(d[1][0])
+	check(pk.level == lv, "sube al nivel %d" % lv)
+	check(preguntado, "«¿Quieres que olvide uno para aprender X?» con el Sí / No del combate")
+	check(ficha_hecha, "se abre la ficha en modo olvidar")
+	check(vistos.has("1, 2 y... ... ...") and vistos.has("¡Puf! Charmander olvidó %s." % ItemEffects.move_name(String(d[2][0]))), "«1, 2 y... ... ...» y «¡Puf!...» (%s)" % [vistos])
+	check(vistos.has("¡Charmander aprendió %s!" % ItemEffects.move_name(nuevo)), "«¡Charmander aprendió X!»")
+	check(pk.moves[0] == nuevo, "lo aprende en el sitio del primero (%s)" % [pk.moves])
+	if is_instance_valid(battle):
+		battle.queue_free()
+	for i in 300:
+		await frames(1)
+		if get_tree().current_scene is RpgMap:
+			break
+	if get_tree().current_scene is RpgMap:
+		get_tree().current_scene.queue_free()
+	await frames(5)

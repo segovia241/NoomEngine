@@ -241,6 +241,15 @@ func _reveal() -> void:
 	for mv in result.get("learned", []):
 		move_learned.emit(pkmn, mv)
 		await _say(text_learned % [pkmn.display_name(), ItemEffects.move_name(mv)], true)
+	# Con cuatro movimientos: olvidar uno (la ficha en modo olvidar) o desistir (AprenderMovimiento).
+	for mv in result.get("aprender", []):
+		if await AprenderMovimiento.aprender(self, pkmn, String(mv), {
+				"decir": func(t: String) -> void: await _say(t, true),
+				"preguntar": func(t: String) -> bool:
+					_msg.text = t
+					return await AprenderMovimiento.si_no(self),
+				}):
+			move_learned.emit(pkmn, mv)
 	var shed: PartyPokemon = result.get("shedinja", null)
 	if shed != null:
 		var party: Variant = ctx.get("party_data", PlayerData.current)

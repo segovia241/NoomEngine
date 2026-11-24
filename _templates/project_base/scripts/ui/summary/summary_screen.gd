@@ -29,6 +29,12 @@ extends Control
 ## Uso:
 ##   var ficha := SummaryScreen.open_overlay(self, PlayerData.current.party, 0)
 ##   ficha.closed.connect(...)
+##
+## Elegir el movimiento que se olvida (PSTATUS_MODE_FORGET_MOVE de B2W2, al aprender uno con cuatro):
+##   var ficha := SummaryScreen.open_overlay(self, [pokemon], 0, {"olvidar": "surf"})
+##   var indice: int = await ficha.olvido_elegido   # el que se olvida, o -1 (ninguno)
+## Solo se ve la página de movimientos, con el nuevo en una quinta casilla (SummaryPageMoves); no se
+## cambia de página ni de Pokémon. {"olvidar_mo": true} deja olvidar los de MO (PSTATUS_MODE_FORGET_HM).
 
 signal closed
 signal pagina_cambiada(indice: int)
@@ -36,6 +42,8 @@ signal pokemon_cambiado(indice: int)
 ## Al entrar en una página (A) y al volver a la vista general.
 signal interaccion_cambiada(dentro: bool)
 signal accion(pagina: SummaryPage, id: StringName, datos: Variant)
+## Modo olvidar: el movimiento elegido para olvidar (o -1); se emite antes de cerrarse.
+signal olvido_elegido(indice: int)
 
 const ESCENA := "res://scenes/ui/summary/summary_screen.tscn"
 
@@ -78,6 +86,9 @@ var proveedor_datos: Callable = Callable()
 var paginas_vivas: Array[SummaryPage] = []
 ## Dentro de la página (no en la vista general).
 var interactuando := false
+## Modo olvidar: el movimiento que quiere aprender ("" = ficha normal) y lo elegido (-1 = ninguno).
+var movimiento_nuevo := ""
+var olvido := -1
 @export_group("Textos")
 @export var texto_pagina := "Página"
 @export var texto_volver := "Volver"
@@ -90,7 +101,7 @@ var _audio: AudioStreamPlayer
 static func open_overlay(host: Node, pokemon: Array, inicio := 0, opciones: Dictionary = {},
 		scene_path: String = ESCENA) -> SummaryScreen:
 	var capa := CanvasLayer.new()
-	capa.layer = 31
+	capa.layer = int(opciones.get("capa", 31))
 	host.add_child(capa)
 	var ficha: SummaryScreen = (load(scene_path) as PackedScene).instantiate()
 	capa.add_child(ficha)
@@ -100,6 +111,8 @@ static func open_overlay(host: Node, pokemon: Array, inicio := 0, opciones: Dict
 	if opciones.has("perfil"):
 		ficha.perfil = opciones["perfil"]
 	ficha.con_fundidos = bool(opciones.get("con_fundidos", ficha.con_fundidos))
+	if String(opciones.get("olvidar", "")) != "":
+		ficha.poner_modo_olvidar(String(opciones["olvidar"]), bool(opciones.get("olvidar_mo", false)))
 	ficha.open(pokemon, inicio, int(opciones.get("pagina", 0)))
 	return ficha
 
@@ -131,15 +144,37 @@ func _ready() -> void:
 		equipo.elegido.connect(ir_a_pokemon)
 
 
+## Modo olvidar (antes de `open`): la ficha se abre en la página de movimientos con `mv` como quinta
+## casilla, y ya dentro de ella.
+func poner_modo_olvidar(mv: String, con_mo := false) -> void:
+	movimiento_nuevo = mv
+	for i in paginas_vivas.size():
+		if paginas_vivas[i] is SummaryPageMoves:
+			(paginas_vivas[i] as SummaryPageMoves).poner_modo_olvidar(mv, con_mo)
+
+
+func modo_olvidar() -> bool:
+	return not movimiento_nuevo.is_empty()
+
+
 ## Abre la ficha con los Pokémon de `pokemon` empezando por `inicio`, en la página `en_pagina`.
 func open(pokemon: Array, inicio := 0, en_pagina := 0) -> void:
 	lista = pokemon
 	indice = clampi(inicio, 0, maxi(lista.size() - 1, 0))
 	pagina = clampi(en_pagina, 0, maxi(paginas_vivas.size() - 1, 0))
+	if modo_olvidar():
+		for i in paginas_vivas.size():
+			if paginas_vivas[i] is SummaryPageMoves:
+				pagina = i
+		%Paginador.visible = false
 	# Lo que ya estaba pulsado al abrir (la A del menú) no cuenta como pulsado en la ficha.
 	_previas = RpgInput.read_held()
 	_poner_pagina()
 	_poner_pokemon()
+	if modo_olvidar():
+		interactuando = true
+		pagina_actual().empezar_interaccion()
+		actualizar_botones()
 	if con_fundidos:
 		RpgMapTravel.set_black(true)
 		await get_tree().process_frame
@@ -176,6 +211,11 @@ func _process(_delta: float) -> void:
 		return
 	var pg := pagina_actual()
 	if pg == null:
+		return
+	if modo_olvidar():
+		# Todo va a la página; cuando decide, se cierra con lo elegido.
+		if not pg.entrada(nuevas):
+			terminar_olvido(int(pg.get("olvido")) if pg.get("olvido") != null else -1)
 		return
 	if interactuando:
 		# Dentro de la página: B (o que la página lo pida) vuelve a la vista general.
@@ -272,6 +312,21 @@ func cambiar_pokemon(paso: int) -> void:
 	pokemon_cambiado.emit(indice)
 
 
+## Modo olvidar: cierra la ficha con el movimiento elegido (-1 = ninguno).
+func terminar_olvido(i: int) -> void:
+	if _ocupada:
+		return
+	olvido = i
+	olvido_elegido.emit(i)
+	_ocupada = true
+	if con_fundidos:
+		await RpgMapTravel.fade(1.0, fundido_sale).finished
+	closed.emit()
+	queue_free()
+	if con_fundidos:
+		RpgMapTravel.fade(0.0, fundido_entra)
+
+
 func _poner_pagina() -> void:
 	for i in paginas_vivas.size():
 		paginas_vivas[i].visible = i == pagina
@@ -299,7 +354,10 @@ func actualizar_botones() -> void:
 	if pg == null:
 		return
 	var pistas: Array = []
-	if interactuando:
+	if modo_olvidar():
+		pistas.append_array(pg.botones_interaccion)
+		pistas.append(["B", texto_volver])
+	elif interactuando:
 		pistas.append_array(pg.botones_interaccion)
 		pistas.append(["B", texto_volver])
 	else:

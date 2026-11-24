@@ -51,7 +51,8 @@ var evolved: bool = await scene.finished
 - cambia la especie y la habilidad (mismo hueco);
 - conserva el daño recibido;
 - gasta el objeto equipado si el método lo pide;
-- enseña los movimientos de su nivel si tiene hueco;
+- enseña los movimientos de su nivel si tiene hueco; los que no caben quedan en `result["aprender"]`
+  y la escena de evolución los ofrece con `AprenderMovimiento` (olvidar uno en la ficha o desistir);
 - crea a Shedinja si corresponde.
 
 ## Escena de evolución

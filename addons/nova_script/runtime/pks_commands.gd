@@ -272,6 +272,23 @@ static func register_all() -> void:
 			pk.experience = pk.exp_at(pk.level + 1) - left
 		NovaScript.set_var("VAR_RESULT", 1 if pk != null else 0)
 		return null
+	# Nova: teachmove PUESTO, MOVIMIENTO — un tutor de movimientos: el Pokémon del equipo en ese puesto
+	# (0 = el primero) aprende el movimiento como en B2W2; con cuatro, pregunta cuál olvidar (la ficha
+	# en modo olvidar) o si desiste. VAR_RESULT 1 si lo aprendió, 0 si no. Lo hace la pantalla
+	# «teachmove» del juego (NovaScript.register_screen; AprenderMovimiento.open_for_script en la
+	# plantilla). Sin ella, lo aprende solo si hay hueco.
+	c["teachmove"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var pk := _party_mon(ctx, _arg(a, 0))
+		var mv := NovaScript.move_id(_arg(a, 1))
+		NovaScript.set_var("VAR_RESULT", 0)
+		if pk == null or mv.is_empty() or pk.knows_move(mv):
+			return null
+		if NovaScript.screens.has("teachmove") and not ctx.immediate and ctx.map != null:
+			return _open_screen(ctx, "teachmove", [pk, mv])
+		if pk.moves.size() < 4:
+			pk.learn_move(mv)
+			NovaScript.set_var("VAR_RESULT", 1)
+		return null
 	c["getpartysize"] = func(_ctx: PksScriptContext, _a: Array) -> Variant:
 		NovaScript.set_var("VAR_RESULT", PlayerData.current.party.size() if PlayerData.current != null else 0)
 		return null

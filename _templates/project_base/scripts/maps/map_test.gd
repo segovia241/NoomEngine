@@ -61,6 +61,7 @@ func _on_map_ready() -> void:
 	# «double free or corruption», código 134).
 	NovaScript.register_screen("shop", ShopScreen.open_for_script)
 	NovaScript.register_screen("pc", StorageScreen.open_for_script)
+	NovaScript.register_screen("teachmove", AprenderMovimiento.open_for_script)
 	# Los NPC Pokémon (metadato overworld_species) con su gráfico de mapa.
 	for o in objects:
 		if o.has_meta("overworld_species"):
