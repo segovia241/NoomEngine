@@ -105,6 +105,13 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 - **Transición de la megaevolución** (oscurecer, partículas que envuelven, cambio de sprite) — 50 % (`test_megaevolucion`)
   - Sprites: Mega Charizard X animado — 100 %
   - Sprites: Mega Lucario animado — 0 % (no hay hoja animada en PokemonGodotPersonal; hoy, el fijo de Essentials)
+- **Transición del Dinamax y Gigamax** (Ball gigante, nubes eléctricas, aura, encoger) — 80 % (`test_dinamax`)
+  - DynamaxEffect: oscurecer en rojo, recoger en la Ball, energía, Ball gigante, sale gigante, cámara — 100 %
+  - Nubes eléctricas procedurales con rayos; remolino magenta en el Gigamax — 100 %
+  - Aura mientras dura y encoger al acabar (3 turnos o al retirarse) — 100 %
+  - Franja del entrenador con frase que espera a A — 100 %
+  - Forma Gigamax (sprites de Charizard, Pikachu, Eevee, Lapras, Snorlax y Gengar) — 100 %
+  - Menú de Movimientos Max/G-Max en español con su tipo, PS del Dinamax en el cuadro — 100 %
   - Presentación del entrenador (franja con retrato y frase que espera a A) — 100 % (retrato provisional 64×64)
   - Retrato definitivo del entrenador — 0 %
   - Cámara según el tamaño del Pokémon — 100 %

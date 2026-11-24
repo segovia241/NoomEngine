@@ -6,7 +6,8 @@ escribe un GameItem por objeto en _templates/project_base/data/items/<id>.tres, 
 (`effect` + `effect_params`) según los ItemHandlers de Essentials (041_Items/003 y 004). Los
 iconos se dejan vacíos (se asignarán después).
 
-También escribe data/text/moves_es.json (id de Showdown -> nombre en español, de PBS/moves.txt)
+También escribe data/text/moves_es.json (id de Showdown -> nombre en español, de PBS/moves.txt
+más los Movimientos Dinamax y Gigamax de MAX_MOVES_ES)
 y data/text/abilities_es.json (lo mismo para las habilidades, de PBS/abilities.txt)
 para las MT/MO, y data/text/items_index.json (id -> [nombre, bolsillo]).
 
@@ -27,6 +28,29 @@ FIELD_USE = {"OnPokemon": 1, "Direct": 2, "TM": 3, "HM": 4, "TR": 5}
 BATTLE_USE = {"OnPokemon": 1, "OnMove": 2, "OnBattler": 3, "OnFoe": 4, "Direct": 5}
 STAT_BY_WORD = {"attack": "atk", "defense": "def", "defend": "def", "spatk": "spa", "special": "spa",
                 "spdef": "spd", "speed": "spe", "accuracy": "accuracy"}
+
+# Movimientos Dinamax y Gigamax (Espada/Escudo): Essentials no los trae en PBS/moves.txt. Nombres
+# oficiales en español (WikiDex: «Movimiento Dinamax» y «Movimiento Gigamax»).
+MAX_MOVES_ES = {
+    "maxguard": "Maxibarrera", "maxstrike": "Maxiataque", "maxflare": "Maxignición",
+    "maxgeyser": "Maxichorro", "maxovergrowth": "Maxiflora", "maxlightning": "Maxitormenta",
+    "maxhailstorm": "Maxihelada", "maxknuckle": "Maxipuño", "maxooze": "Maxiácido",
+    "maxquake": "Maxitemblor", "maxairstream": "Maxiciclón", "maxmindstorm": "Maxionda",
+    "maxflutterby": "Maxinsecto", "maxrockfall": "Maxilito", "maxphantasm": "Maxiespectro",
+    "maxwyrmwind": "Maxidraco", "maxdarkness": "Maxisombra", "maxsteelspike": "Maximetal",
+    "maxstarfall": "Maxiestela",
+    "gmaxwildfire": "Gigallamarada", "gmaxbefuddle": "Gigaestupor", "gmaxvoltcrash": "Gigatronada",
+    "gmaxgoldrush": "Gigamonedas", "gmaxchistrike": "Gigapuñición", "gmaxterror": "Gigaaparición",
+    "gmaxfoamburst": "Gigaespuma", "gmaxresonance": "Gigamelodía", "gmaxcuddle": "Gigaternura",
+    "gmaxreplenish": "Gigarreciclaje", "gmaxmalodor": "Gigapestilencia", "gmaxmeltdown": "Gigafundido",
+    "gmaxwindrage": "Gigahuracán", "gmaxgravitas": "Gigabóveda", "gmaxstonesurge": "Gigatrampa rocas",
+    "gmaxvolcalith": "Gigarroca ígnea", "gmaxtartness": "Gigacorrosión", "gmaxsweetness": "Giganéctar",
+    "gmaxsandblast": "Gigapolvareda", "gmaxstunshock": "Gigadescarga", "gmaxcentiferno": "Gigacienfuegos",
+    "gmaxsmite": "Gigacastigo", "gmaxsnooze": "Gigasopor", "gmaxfinale": "Gigacolofón",
+    "gmaxsteelsurge": "Gigatrampa acero", "gmaxdepletion": "Gigadesgaste", "gmaxvinelash": "Gigalianas",
+    "gmaxcannonade": "Gigacañonazo", "gmaxdrumsolo": "Gigarredoble", "gmaxfireball": "Gigaesfera ígnea",
+    "gmaxhydrosnipe": "Gigadisparo", "gmaxoneblow": "Gigagolpe brusco", "gmaxrapidflow": "Gigagolpe fluido",
+}
 
 # Efectos de Essentials (REBALANCED_HEALING_ITEM_AMOUNTS, Gen 7+).
 EFFECTS = {}
@@ -200,6 +224,8 @@ def main():
     moves = {}
     for mv in parse(os.path.join(SRC, "PBS", "moves.txt")):
         moves[mv["ID"].lower()] = mv.get("Name", mv["ID"])
+    for mid, nombre in MAX_MOVES_ES.items():
+        moves.setdefault(mid, nombre)
     text_dir = os.path.join(BASE, "data", "text")
     os.makedirs(text_dir, exist_ok=True)
     with open(os.path.join(text_dir, "moves_es.json"), "w", encoding="utf-8") as f:

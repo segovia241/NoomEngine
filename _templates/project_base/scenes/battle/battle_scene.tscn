@@ -57,6 +57,8 @@
 [ext_resource type="Shader" path="res://addons/nova_rpg/mensajes/texto_bw2.gdshader" id="ui_texto"]
 [ext_resource type="PackedScene" path="res://scenes/battle/mega_evolution_effect.tscn" id="mega_fx"]
 [ext_resource type="PackedScene" path="res://scenes/battle/mega_cutin.tscn" id="mega_cutin"]
+[ext_resource type="PackedScene" path="res://scenes/battle/dynamax_effect.tscn" id="dynamax_fx"]
+[ext_resource type="PackedScene" path="res://scenes/battle/dynamax_cutin.tscn" id="dynamax_cutin"]
 [sub_resource type="ShaderMaterial" id="MensajeMaterial"]
 shader = ExtResource("ui_texto")
 shader_parameter/letra = Color(1, 1, 1, 1)
@@ -116,6 +118,8 @@ sound_exp_full = ExtResource("s_exp_full")
 icon_mega = ExtResource("6_mega")
 mega_effect_scene = ExtResource("mega_fx")
 mega_cutin_scene = ExtResource("mega_cutin")
+dynamax_effect_scene = ExtResource("dynamax_fx")
+dynamax_cutin_scene = ExtResource("dynamax_cutin")
 icon_primal_groudon = ExtResource("7_groudon")
 icon_primal_kyogre = ExtResource("8_kyogre")
 sound_hit_normal = ExtResource("s_hit_normal")

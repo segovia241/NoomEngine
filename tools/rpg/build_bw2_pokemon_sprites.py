@@ -13,7 +13,8 @@ Uso:
   python3 tools/rpg/build_bw2_pokemon_sprites.py                 # las de SPECIES -> plantilla
   python3 tools/rpg/build_bw2_pokemon_sprites.py --dest PROYECTO [--todas]
 Al final trae las megas que B2W2 no tiene (MEGAS, con tools/rpg/import_animated_sprites.py desde
-PokemonGodotPersonal): Mega Charizard X animado y Mega Lucario (fijo de Essentials).
+PokemonGodotPersonal): Mega Charizard X animado y Mega Lucario (fijo de Essentials), y las formas
+Gigamax de Charizard, Pikachu, Eevee, Lapras, Snorlax y Gengar (animadas).
 Después, regenerar la plantilla (tools/battle/build_template.gd).
 """
 import argparse
@@ -34,7 +35,10 @@ DEFAULT_DEST = os.path.join(ROOT, "_templates", "project_base")
 SPECIES = ["charizard", "lucario", "eevee", "pikachu"]
 
 # Formas que B2W2 no tiene (las megas), de PokemonGodotPersonal: carpeta especie/forma.
-MEGAS = ["charizard/mega_x", "lucario/mega"]
+MEGAS = ["charizard/mega_x", "lucario/mega",
+         # Formas Gigamax (Espada/Escudo), para la transición del Dinamax.
+         "charizard/gigantamax", "pikachu/gigantamax", "eevee/gigantamax", "lapras/gigantamax",
+         "snorlax/gigantamax", "gengar/gigantamax"]
 
 # Carpetas de sprites de especie que se rehacen (overworld/ se queda).
 GENERATED = ["animated", "icons", "front", "back"]

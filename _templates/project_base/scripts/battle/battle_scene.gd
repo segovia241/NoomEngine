@@ -136,6 +136,17 @@ const LOST_MONEY_MULTIPLIERS := [2, 4, 6, 9, 12, 16, 20, 25, 30]
 @export var mega_cutin_scene: PackedScene
 @export var mega_call_texts: PackedStringArray = ["¡Presta atención a la llamada de mi corazón, Piedra Activadora!",
 	"Trasciende la evolución... ¡Mega Evolución!"]
+## Transición del Dinamax y del Gigamax (scenes/battle/dynamax_effect.tscn): recoger en la Ball, energía
+## roja, la Ball gigante, nubes eléctricas y el aura mientras dura. Vacía = solo crece (set_dynamax).
+@export var dynamax_effect_scene: PackedScene
+## Presentación del entrenador antes de dinamizar (scenes/battle/dynamax_cutin.tscn, la franja de la
+## mega en rojo) y lo que dice (una página por texto, cada una espera a A). Vacía = sin presentación.
+@export var dynamax_cutin_scene: PackedScene
+@export var dynamax_call_texts: PackedStringArray = ["¡La Maximuñequera está reuniendo la energía Dinamax!",
+	"¡Vuelve y regresa a lo grande! ¡Dinamax!"]
+## Lo que dice antes del Gigamax (vacía = la de `dynamax_call_texts`).
+@export var gigamax_call_texts: PackedStringArray = ["¡La Maximuñequera está reuniendo la energía Dinamax!",
+	"¡Despliega tu verdadero poder! ¡Gigamax!"]
 @export var icon_primal_groudon: Texture2D
 @export var icon_primal_kyogre: Texture2D
 
@@ -448,6 +459,9 @@ var _boost_group := ""
 ## Cambio de forma pendiente por puesto: Showdown escribe detailschange antes de -mega/-primal/
 ## -burst, pero en pantalla la animación va primero y la nueva forma aparece al final.
 var _forme_pending := {}
+## Dinamax: el efecto (DynamaxEffect, que se queda como aura) y la especie base de los Gigamax, por puesto.
+var _dynamax_fx := {}
+var _gmax_base := {}
 ## Clima en el campo (id de Showdown; "" sin clima): «-weather|none» no dice cuál acaba.
 var _weather := ""
 ## Experiencia: quién está en el campo (al leer el registro), quién ha combatido contra cada
@@ -1370,8 +1384,8 @@ func _take_forme(slot: int) -> void:
 
 
 ## Presentación del entrenador antes de su megaevolución (MegaCutin), debajo de la caja de mensajes.
-func _mega_cutin_in() -> MegaCutin:
-	var cut := mega_cutin_scene.instantiate() as MegaCutin
+func _mega_cutin_in(scene: PackedScene = null) -> MegaCutin:
+	var cut := (scene if scene != null else mega_cutin_scene).instantiate() as MegaCutin
 	if cut == null:
 		return null
 	var hud: Node = %MessageBox.get_parent()
@@ -1406,6 +1420,87 @@ func _mega_transform(fx: Variant, slot: int, swap: Variant) -> void:
 		await p.finished
 	if f.is_valid():
 		f.call()
+
+
+## Dinamax / Gigamax («-start|…|Dynamax[|Gmax]»): la franja del entrenador con su frase (el jugador),
+## la transición DynamaxEffect (recoger, energía, Ball gigante, sale gigante con nubes eléctricas), el
+## mensaje y vuelve la luz; el efecto se queda como aura hasta el «-end». Sin animaciones de combate (o
+## sin escena), crece sin transición.
+func _dynamax_start(ident: String, gmax: bool) -> void:
+	var side := _side_of(ident)
+	var slot := _slot_of(ident)
+	var name := _name_of(ident)
+	# Gigamax: Showdown no manda detailschange; el sprite de «<Especie>-Gmax» (sin hoja propia, el de la
+	# especie base) se pone aquí, y vuelve a la base al acabar.
+	var swap := func() -> void:
+		if not gmax:
+			return
+		var base := String(_species.get(slot, ""))
+		if base.is_empty() or base.ends_with("-Gmax"):
+			return
+		_gmax_base[slot] = base
+		view.set_battler(slot, base + "-Gmax", name)
+	var texts := gigamax_call_texts if gmax and not gigamax_call_texts.is_empty() else dynamax_call_texts
+	var animate := func() -> bool:
+		return dynamax_effect_scene != null and GameSettings.battle_animations() and view.world != null
+	if side == "p1" and dynamax_cutin_scene != null and not texts.is_empty():
+		var cut := {}
+		_anim(func() -> void:
+			if animate.call():
+				cut["node"] = await _mega_cutin_in(dynamax_cutin_scene))
+		for call_text in texts:
+			_msg_wait(String(call_text))
+		_anim(func() -> void:
+			var node: Variant = cut.get("node")
+			if node is MegaCutin and is_instance_valid(node):
+				await (node as MegaCutin).hide_out())
+	var fx := {}
+	_anim(func() -> void:
+		var old: Variant = _dynamax_fx.get(slot)
+		if old is DynamaxEffect and is_instance_valid(old):
+			old.queue_free()
+		if not animate.call():
+			swap.call()
+			await _wait_tween(view.set_dynamax(slot, true, GameSettings.battle_animations()))
+			return
+		var node := dynamax_effect_scene.instantiate() as DynamaxEffect
+		view.world.add_child(node)
+		node.setup(view, slot, gmax, _ball_of(side, name))
+		fx["node"] = node
+		_dynamax_fx[slot] = node
+		await node.begin()
+		await node.burst(swap)
+		mechanic_triggered.emit("dynamax", side, slot, {"name": name, "gigantamax": gmax}))
+	_msg(("¡%s se ha gigamaxizado!" if gmax else "¡%s se ha dinamizado!") % _who(ident))
+	_anim(func() -> void:
+		var node: Variant = fx.get("node")
+		if node is DynamaxEffect and is_instance_valid(node):
+			await (node as DynamaxEffect).settle()
+		else:
+			mechanic_triggered.emit("dynamax", side, slot, {"name": name, "gigantamax": gmax}))
+
+
+## Fin del Dinamax («-end|…|Dynamax»: a los 3 turnos o al retirarse): encoge envuelto en energía roja,
+## se van las nubes y vuelve a su forma (si era Gigamax).
+func _dynamax_end(ident: String) -> void:
+	var slot := _slot_of(ident)
+	var name := _name_of(ident)
+	var unswap := func() -> void:
+		var base: Variant = _gmax_base.get(slot)
+		_gmax_base.erase(slot)
+		if base is String and view.has_battler(slot):
+			view.set_battler(slot, base, name)
+	_anim(func() -> void:
+		var node: Variant = _dynamax_fx.get(slot)
+		_dynamax_fx.erase(slot)
+		if node is DynamaxEffect and is_instance_valid(node) and GameSettings.battle_animations():
+			await (node as DynamaxEffect).shrink(unswap)
+			return
+		if node is DynamaxEffect and is_instance_valid(node):
+			node.queue_free()
+		unswap.call()
+		await _wait_tween(view.set_dynamax(slot, false, GameSettings.battle_animations())))
+	_msg("¡%s ha vuelto a su tamaño normal!" % _who(ident))
 
 
 ## Animación común de Essentials (res://data/battle/animations/<id>.json) en la cola. Si no
@@ -1939,7 +2034,12 @@ func _parse_line(line: String) -> void:
 			var pos := _pos_of(p[2])
 			var slot := _slot_of(p[2])
 			var hp_text := p[3]
-			if p[1] == "-heal":
+			if line.contains("[silent]"):
+				# Sin animación (p. ej. los PS del Dinamax: ×1,5 + 0,05 × nivel Dinamax, y al acabar).
+				# Los PS máximos del jugador cambian: los de la línea privada son los reales.
+				if side == "p1" and hp_text.split(" ")[0].contains("/"):
+					real_max[_name_of(p[2])] = int(hp_text.split(" ")[0].split("/")[1])
+			elif p[1] == "-heal":
 				_common("use_item" if line.contains("[from] item:") else "health_up", slot, sound_heal)
 			_anim(func() -> void: await _wait_tween(_animate_hp(pos, hp_text)))
 		"-immune":
@@ -2123,11 +2223,7 @@ func _parse_line(line: String) -> void:
 			var pos := _pos_of(p[2])
 			var what := p[3] if p.size() > 3 else ""
 			if what == "Dynamax":
-				var gmax := p.size() > 4 and p[4] == "Gmax"
-				_anim(func() -> void:
-					await _wait_tween(view.set_dynamax(slot, true))
-					mechanic_triggered.emit("dynamax", side, slot, {"name": _name_of(p[2]), "gigantamax": gmax}))
-				_msg(("¡%s se ha gigamaxizado!" if gmax else "¡%s se ha dinamizado!") % _who(p[2]))
+				_dynamax_start(p[2], p.size() > 4 and p[4] == "Gmax")
 			elif what == "confusion":
 				_common("confusion", slot)
 				_msg("¡%s se encuentra confuso!" % _who(p[2]))
@@ -2138,8 +2234,7 @@ func _parse_line(line: String) -> void:
 		"-end":
 			var slot := _slot_of(p[2])
 			if p.size() > 3 and p[3] == "Dynamax":
-				_anim(func() -> void: await _wait_tween(view.set_dynamax(slot, false)))
-				_msg("¡%s ha vuelto a su tamaño normal!" % _who(p[2]))
+				_dynamax_end(p[2])
 		"-activate":
 			var slot := _slot_of(p[2])
 			var what := p[3] if p.size() > 3 else ""
@@ -2350,10 +2445,16 @@ func _move_entries() -> Array:
 			var zm: Variant = z[i] if i < z.size() else null
 			disabled = zm == null
 			mname = String(zm.get("move", mname)) if zm is Dictionary else mname
-		elif kind == "dynamax" or act.has("maxMoves") and bool(act.get("dynamaxed", false)):
+		elif kind == "dynamax" or is_dynamaxed():
+			# Movimientos Max (Maxibarrera los de estado) o G-Max, con su nombre y su tipo.
 			var mx: Array = act.get("maxMoves", {}).get("maxMoves", [])
 			if i < mx.size():
-				mname = ItemEffects.move_name(String(mx[i].get("move", "")))
+				var max_id := String(mx[i].get("move", ""))
+				mname = ItemEffects.move_name(max_id)
+				var maxdata := BattleDex.get_move(max_id)
+				if maxdata != null:
+					mtype = maxdata.get_type_name()
+				disabled = disabled or bool(mx[i].get("disabled", false))
 		var e := {"text": mname, "detail": pp, "disabled": disabled, "icon": _type_icon(mtype), "type": mtype}
 		if d.has("pp") and d.has("maxpp"):
 			e["pp"] = int(d["pp"])
@@ -2365,6 +2466,13 @@ func _move_entries() -> Array:
 # ---------------------------------------------------------------------------
 # Mecánicas: Megaevolución, Ultraexplosión, Movimientos Z, Dinamax, Teracristalización
 # ---------------------------------------------------------------------------
+
+## ¿El Pokémon del puesto actual ya está dinamizado? Showdown no lo dice con un campo: manda
+## `maxMoves` sin `canDynamax` (getMoveRequestData) mientras dura.
+func is_dynamaxed() -> bool:
+	var act := slot_request()
+	return act.has("maxMoves") and not bool(act.get("canDynamax", false))
+
 
 ## Las mecánicas que ofrece la petición de este turno, filtradas por las reglas del juego.
 func _available_mechanics() -> Array:
@@ -2753,7 +2861,7 @@ func _move_target(i: int, kind: String) -> String:
 		var z: Array = act.get("canZMove", [])
 		if i < z.size() and z[i] is Dictionary:
 			target = String(z[i].get("target", target))
-	elif kind == "dynamax" or bool(act.get("dynamaxed", false)):
+	elif kind == "dynamax" or is_dynamaxed():
 		var mx: Array = act.get("maxMoves", {}).get("maxMoves", [])
 		if i < mx.size():
 			target = String(mx[i].get("target", target))
