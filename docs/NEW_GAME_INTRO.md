@@ -40,6 +40,7 @@ con sus parámetros; la presentación los hace en orden y espera a que acabe cad
 | `IntroStepSound` | Un sonido suelto | `sound`, `bus`, `wait` |
 | `IntroStepGender` | Chico o chica (la pantalla de B2W2, `GenderSelect`) con «¿seguro?» y vuelta atrás | `question`, `confirm_questions`, `confirm`, `scene` (vacía = lista «Chico / Chica»), `close_after` |
 | `IntroStepName` | Pide el nombre, fundido a negro, pantalla de nombres, fundido de vuelta y «¿Te llamas X?» | `lines`, `question`, `max_length`, `default_name`, `confirm_question` (vacía = no pregunta), `fade_frames`, `close_gender_select`, `show_professor` |
+| `IntroStepStarter` | Elegir el Pokémon inicial: la caja de B2W2 con los tres (`EleccionInicial`), «¡X eligió a Y!» con la fanfarria y el mote (`docs/ELEGIR_INICIAL.md`) | `config` (vacío = `data/inicial/inicial.tres`), `lines`, `fade_frames`, `scene` |
 | `IntroStepScene` | Una escena tuya en ese sitio | `scene`, `method` (`run_intro_step`), `finished_signal` (`finished`), `free_after`, `above_text` |
 | `IntroStepFinish` | La música baja (60) mientras la pantalla se funde (112) y va a la escena siguiente | `music_fade_frames`, `fade_frames`, `color`, `next_scene` (vacía = la de la presentación) |
 
@@ -64,9 +65,10 @@ Si la lista no tiene `IntroStepFinish`, al acabar el último paso la presentaci�
 | 11 | el profesor se desvanece (16) | `FADE_SPRITE` |
 | 12 | chico o chica | `sScriptGender` |
 | 13 | nombre (con fundidos a negro de 48) | `sScriptAskName` / `sScriptPlayerNamed` |
-| 14 | despedida (2 páginas) | `sScriptFarewell` |
-| 15 | el profesor se desvanece (16) | `FADE_SPRITE` |
-| 16 | la música baja en 60 y la pantalla a negro en 112; al mapa | `sScriptFinish` |
+| 14 | el inicial: «¡Ta-chán!...», fundido a negro, la caja con los tres, fundido desde blanco, «¡X eligió a Y!» y el mote | el evento de `aspertia_city.s` (`callPoke3Select`) |
+| 15 | despedida (2 páginas) | `sScriptFarewell` |
+| 16 | el profesor se desvanece (16) | `FADE_SPRITE` |
+| 17 | la música baja en 60 y la pantalla a negro en 112; al mapa | `sScriptFinish` |
 
 Los tiempos van en fotogramas de la DS (60 por segundo). `speed` de la presentación los acelera
 todos (2 = el doble de rápido).

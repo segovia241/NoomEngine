@@ -199,6 +199,8 @@ clic derecho > *Create New* > *Resource* > *TrainerData*.
 | `getpartysize` | `VAR_RESULT` = Pokémon del equipo |
 | `setmonexp(PUESTO, EXP)` | **Nova:** el Pokémon de ese puesto del equipo (0 = el primero) pasa a tener esa experiencia total y su nivel |
 | `setmonexpleft(PUESTO, PUNTOS)` | **Nova:** le deja a PUNTOS de subir de nivel, sin cambiarlo (`getpartysize` + `setmonexpleft(VAR_RESULT - 1, 1)`: al último que llegó le falta 1 punto) |
+| `choosestarter` | **Nova:** la caja del Pokémon inicial de B2W2 (`docs/ELEGIR_INICIAL.md`): los tres de `data/inicial/inicial.tres`, «¡X eligió a Y!» con la fanfarria y el mote. Da el Pokémon; `VAR_RESULT` 0-2, `VAR_STARTER_MON`, `VAR_RIVAL_STARTER` (el del rival, con ventaja de tipo), `STR_VAR_1` el elegido y `STR_VAR_2` el del rival |
+| `teachmove(PUESTO, MOVE_X)` | **Nova:** tutor de movimientos: el Pokémon de ese puesto lo aprende como en B2W2 (con cuatro, «¿Quieres que olvide uno...?», la ficha en modo olvidar o desistir). `VAR_RESULT` 1 si lo aprendió. Lo hace la pantalla «teachmove» (`AprenderMovimiento.open_for_script`); sin ella, solo si hay hueco |
 | `giveitem(ITEM_X[, N])` | Lo da con «¡Has obtenido X!» (`VAR_RESULT` 1 si cupo) |
 | `finditem(ITEM_X[, N])` | Un objeto del suelo: «¡X encontró Y!», lo quita del mapa y pone su `event_flag` (si no cabe, se queda). `VAR_RESULT` 1 si lo cogió. Un objeto oculto es un ObjectEvent sin gráfico con el mismo script |
 | `pokemart(Lista)` | Abre la tienda (`ShopScreen`, COMPRAR / VENDER) con los objetos de `mart Lista { ITEM_X ... ITEM_NONE }` y espera a que se cierre |

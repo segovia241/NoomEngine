@@ -9,15 +9,15 @@ juego completo; **P3** extras de B2W2.
 **Hecho desde la primera revisión**: captura completa (fórmula de B2W2, sacudidas, «¡Ya está!», mote,
 equipo o PC, Pokédex, rechazos de la mochila y `FLAG_NO_BALLS`), perder (texto sobre negro, curar y
 al último Centro o a casa), Centro Pokémon (enfermera con `setrespawn`, PC), bordes automáticos del
-terreno 3D y Pokédex rápida.
+terreno 3D y Pokédex rápida. **Olvidar un movimiento** al aprender uno con cuatro (combate, caramelos,
+MT, evolución y tutor `teachmove`, con la ficha en modo olvidar: `docs/FICHA_POKEMON.md`) y **elegir el
+inicial** (la caja de B2W2 en la presentación o con `choosestarter`; `docs/ELEGIR_INICIAL.md`).
 
 ## A. Lo de pokebw2 que falta en NoomEngine
 
 ### Bucle básico (P1)
 | Falta | De dónde en pokebw2 |
 |---|---|
-| **Olvidar un movimiento** al aprender con cuatro (combate, MT, tutor) | `btl_client.c` (`waza_oboe`) |
-| **Elegir el inicial** en la partida nueva | `new_game.c` (ov279) |
 | **Entrenadores que te ven**: línea de visión, «!» y acercarse | `field_trainer_sight`, `ev_trainer` |
 | **Gimnasio y medallas** (`setbadge`, líder de ejemplo) y **ficha de entrenador** | `trainer_card.c`, `badge_view.c` (ov186) |
 | **Final del juego** (créditos) | `staff_roll` |

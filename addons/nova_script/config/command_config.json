@@ -63,6 +63,9 @@
     "teachmove": {
       "var_name": "VAR_RESULT"
     },
+    "choosestarter": {
+      "var_name": "VAR_RESULT"
+    },
     "choosecontestmon": {
       "var_name": "VAR_0x8004"
     },

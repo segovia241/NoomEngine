@@ -11,7 +11,7 @@ hijos** (redondeada); al cambiar un detalle, recalcula hacia arriba hasta la ra�
 Fuentes al crearlo (21/11/2026): `docs/MVP.md`, `docs/PENDIENTES.md`, `docs/EDITOR_MAPAS_DISENO.md` y
 los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 
-**Nova en total: 78 %**
+**Nova en total: 79 %**
 
 ---
 
@@ -84,7 +84,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
     - Animación de las puertas y cámara de entrada — 0 %
   - Carteles y scripts — 0 %
 
-## 2. Combate — 87 %
+## 2. Combate — 90 %
 - **Reglas (simulador de Showdown portado)** — 100 % (`docs/BATTLE_SIMULATOR.md`)
 - **IA de los rivales** — 100 %
 - **Escena individual** (presentación, cámara, animaciones, PS, mensajes) — 100 % (`docs/BATTLE_STAGE.md`)
@@ -111,9 +111,9 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Revisado a mano por el usuario — 0 %
 - **Poké Balls al sacar Pokémon** (26 de Essentials) — 100 %
 - **Experiencia, EV, subir de nivel** — 100 % (`docs/EXPERIENCE.md`)
-- **Aprender movimientos** — 50 %
+- **Aprender movimientos** — 100 %
   - Aprender con hueco libre — 100 %
-  - Olvidar uno con cuatro — 0 %
+  - Olvidar uno con cuatro (combate, caramelos, MT, evolución, tutor `teachmove`; ficha en modo olvidar; `AprenderMovimiento`) — 100 %
 - **Evolución** — 50 % (`docs/EVOLUTION.md`)
   - Escena y cancelar — 100 %
   - Métodos de nivel, objeto e intercambio — 100 %
@@ -173,7 +173,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Presentación del profesor — 100 %
   - Chico o chica — 100 %
   - Nombre — 100 %
-  - Elegir el inicial — 0 %
+  - Elegir el inicial (caja de B2W2, `ConfigInicial`, `IntroStepStarter`, `choosestarter`; `docs/ELEGIR_INICIAL.md`) — 100 %
 - **Gimnasio y medallas** (`setbadge`, líder de ejemplo) — 0 %
 - **Mapa de la región y Vuelo** — 0 %
 - **Final del juego (créditos)** — 0 %

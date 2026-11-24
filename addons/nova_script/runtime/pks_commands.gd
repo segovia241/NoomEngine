@@ -289,6 +289,17 @@ static func register_all() -> void:
 			pk.learn_move(mv)
 			NovaScript.set_var("VAR_RESULT", 1)
 		return null
+	# Nova: choosestarter — la caja del Pokémon inicial de B2W2 (callPoke3Select): los tres de
+	# data/inicial/inicial.tres (ConfigInicial), «¡X eligió a Y!» con la fanfarria y el mote. Da el
+	# Pokémon y pone VAR_RESULT (0, 1 o 2), VAR_STARTER_MON, VAR_RIVAL_STARTER, STR_VAR_1 (el elegido) y
+	# STR_VAR_2 (el del rival). Lo hace la pantalla «starter» del juego (NovaScript.register_screen;
+	# EleccionInicial.open_for_script en la plantilla).
+	c["choosestarter"] = func(ctx: PksScriptContext, _a: Array) -> Variant:
+		NovaScript.set_var("VAR_RESULT", 0)
+		if not NovaScript.screens.has("starter"):
+			ctx.fail("choosestarter: no hay pantalla «starter» (NovaScript.register_screen)")
+			return null
+		return _open_screen(ctx, "starter", [])
 	c["getpartysize"] = func(_ctx: PksScriptContext, _a: Array) -> Variant:
 		NovaScript.set_var("VAR_RESULT", PlayerData.current.party.size() if PlayerData.current != null else 0)
 		return null

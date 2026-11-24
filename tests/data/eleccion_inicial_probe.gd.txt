@@ -1,0 +1,241 @@
+extends Node
+## Elegir el Pokémon inicial, en un proyecto nuevo. Ver tests/test_eleccion_inicial.gd.
+var fails := []
+
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func tap(action := "nova_a") -> void:
+	Input.action_press(action)
+	await frames(3)
+	Input.action_release(action)
+	await frames(3)
+
+
+func click(pos: Vector2) -> void:
+	for pressed in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = pressed
+		e.position = pos
+		e.global_position = pos
+		Input.parse_input_event(e)
+		await frames(2)
+	await frames(2)
+
+
+func until(cond: Callable, max_frames := 600) -> bool:
+	for i in max_frames:
+		if cond.call():
+			return true
+		await frames(1)
+	return cond.call()
+
+
+## Una caja de mensajes de mentira (la del mapa).
+class CajaFalsa:
+	extends Node
+	var abierta := false
+	var hold := false
+	var n := 0
+	var vistos: Array = []
+
+	func show_message(t: String, h := false, _e := "", _q: Variant = null) -> void:
+		hold = h
+		abierta = true
+		n = 0
+		vistos.append(t)
+
+	func is_open() -> bool:
+		return abierta
+
+	func is_printed() -> bool:
+		return abierta
+
+	func close() -> void:
+		abierta = false
+
+	func _process(_d: float) -> void:
+		if abierta and not hold:
+			n += 1
+			if n > 4:
+				abierta = false
+
+
+class MapaFalso:
+	extends Node
+	var message_box: Node
+
+
+func _ready() -> void:
+	await get_tree().process_frame
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	PlayerData.new_game()
+	PlayerData.current.player_name = "Nate"
+	_config()
+	await _pantalla()
+	await _clic()
+	await _recibir()
+	await _script()
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func _config() -> void:
+	print("  -- ConfigInicial")
+	var c := ConfigInicial.cargar()
+	check(c.resource_path == ConfigInicial.RUTA and Array(c.especies) == ["Snivy", "Tepig", "Oshawott"] and c.nivel == 5,
+		"data/inicial/inicial.tres: Snivy, Tepig, Oshawott a nivel 5")
+	check(c.especie(0) == "snivy" and c.nombre(2) == "Oshawott" and c.tipo(0) == "Planta" and c.tipo(1) == "Fuego",
+		"especie, nombre y tipo en español")
+	check([c.indice_rival(0), c.indice_rival(1), c.indice_rival(2)] == [1, 2, 0],
+		"el rival se queda con el de ventaja: Planta -> Tepig, Fuego -> Oshawott, Agua -> Snivy")
+	var k := ConfigInicial.new()
+	k.especies = PackedStringArray(["Squirtle", "Bulbasaur", "Charmander"])
+	check([k.indice_rival(0), k.indice_rival(1), k.indice_rival(2)] == [1, 2, 0], "también con otros tres en otro orden")
+	k.rival_elige_ventaja = false
+	check(k.indice_rival(1) == 2 and k.indice_rival(2) == 0, "sin ventaja: el siguiente de la caja")
+	k.rival_especies = PackedStringArray(["Pikachu", "Eevee", "Eevee"])
+	check(k.especie_rival(0) == "pikachu" and k.especie_rival(1) == "eevee", "rival fijado a mano por elección")
+
+
+func _caja() -> EleccionInicial:
+	return get_tree().root.find_child("EleccionInicial", true, false) as EleccionInicial
+
+
+## Teclas: la caja se abre, la primera tecla elige el del medio, derecha, A, No, izquierda, A, Sí.
+func _pantalla() -> void:
+	print("  -- pantalla")
+	var e := EleccionInicial.open_overlay(self)
+	var res := [null]
+	e.elegido.connect(func(i: int) -> void: res[0] = i)
+	await frames(2)
+	check(not e._balls[0].visible and e.estado == "intro", "al abrirse, la caja aún sin Balls")
+	check(await until(func() -> bool: return e._balls[0].visible, 400), "las Balls salen con la caja abierta (PSEL_INTRO_BALLS_FRAME)")
+	check(await until(func() -> bool: return e.estado == "elegir" and not e._escribiendo, 400), "«Elige un Pokémon.»")
+	check(e._texto.text == "Elige un Pokémon." and e.eleccion == EleccionInicial.NINGUNO and not e._cursor.visible,
+		"sin elegir ninguno (modo táctil) y sin cursor")
+	await tap("nova_right")
+	check(e.eleccion == 1 and e._cursor.visible, "la primera tecla elige el del medio (wk->choice = 1)")
+	await tap("nova_right")
+	check(e.eleccion == 2, "derecha: el de la derecha")
+	await tap("nova_right")
+	check(e.eleccion == 2, "no da la vuelta")
+	check(await until(func() -> bool: return e._sitio[2] == 2 and e._sitio[1] == 0 and e._tipo.visible, 200),
+		"Oshawott salta al frente, Tepig vuelve atrás")
+	check(e._tipo.text == "Pokémon de tipo Agua\nOshawott", "«Pokémon de tipo Agua / Oshawott» (%s)" % e._tipo.text)
+	check(e._fondos[2].modulate.a > 0.9, "el fondo toma el color de la tercera Ball")
+	check(e._pokes[0].modulate.r < 0.6 and e._pokes[2].modulate.r > 0.9, "los otros se oscurecen")
+	await tap()
+	check(await until(func() -> bool: return e.estado == "preguntar" and e.find_children("*", "PksChoiceBox", false, false).size() > 0 or _hay_si_no(e), 120),
+		"A: «¿Es este el Pokémon que quieres?» con Sí / No")
+	check(e._texto.text == "¿Es este el Pokémon que quieres?", "el texto de la pregunta")
+	await tap("nova_down")
+	await tap()
+	check(await until(func() -> bool: return e.estado == "elegir" and not e._escribiendo, 120) and e._texto.text == "Elige un Pokémon.",
+		"No: «Elige un Pokémon.» y vuelve a elegir")
+	await frames(2)
+	await tap("nova_left")
+	check(e.eleccion == 1, "izquierda: Tepig")
+	await tap()
+	await until(func() -> bool: return _hay_si_no(e), 120)
+	await tap()
+	check(await until(func() -> bool: return res[0] != null, 300), "Sí: la Ball vuela y se funde")
+	check(res[0] == 1, "elegido Tepig (1)")
+	await frames(4)
+	check(_caja() == null, "y se cierra")
+
+
+func _hay_si_no(e: Node) -> bool:
+	for c in e.get_children():
+		if c is PksChoiceBox:
+			return true
+	return false
+
+
+## Con el ratón: un clic en una Ball la elige y otro en la misma pregunta.
+func _clic() -> void:
+	print("  -- clic")
+	var e := EleccionInicial.open_overlay(self)
+	var res := [null]
+	e.elegido.connect(func(i: int) -> void: res[0] = i)
+	await until(func() -> bool: return e.estado == "elegir" and not e._escribiendo, 600)
+	await click(e._pos_ball(0))
+	check(e.eleccion == 0, "clic en la primera Ball: Snivy")
+	await click(e._pos_ball(0))
+	check(await until(func() -> bool: return _hay_si_no(e), 120), "otro clic en la misma: pregunta")
+	await tap()
+	check(await until(func() -> bool: return res[0] != null, 300) and res[0] == 0, "Sí: Snivy")
+	await frames(4)
+
+
+func _recibir() -> void:
+	print("  -- recibir")
+	PlayerData.new_game()
+	PlayerData.current.player_name = "Nate"
+	var dichos: Array = []
+	var ui := {
+		"decir": func(t: String) -> void: dichos.append(t),
+		"preguntar": func(t: String) -> bool:
+			dichos.append("?" + t)
+			return false,
+	}
+	var pk: PartyPokemon = await EleccionInicial.recibir(self, ConfigInicial.cargar(), 2, ui)
+	check(pk != null and PlayerData.current.party.size() == 1 and PlayerData.current.party[0] == pk, "al equipo")
+	check(pk.species == "Oshawott" and pk.level == 5 and pk.ot_name == "Nate", "Oshawott de nivel 5 con el jugador de entrenador")
+	check(dichos == ["¡Nate eligió a Oshawott!", "?¿Quieres ponerle un mote a Oshawott?"], "textos (%s)" % [dichos])
+	check(NovaScript.get_var("VAR_STARTER_MON") == 2 and NovaScript.get_var("VAR_RIVAL_STARTER") == 0 and NovaScript.get_flag("FLAG_RECEIVED_STARTER"),
+		"VAR_STARTER_MON 2, el rival con Snivy (0) y FLAG_RECEIVED_STARTER")
+	check(PlayerData.current.pokedex.is_caught(pk.species), "en la Pokédex")
+
+
+## El comando de los scripts (choosestarter -> EleccionInicial.open_for_script).
+func _script() -> void:
+	print("  -- choosestarter")
+	NovaScript._ensure()
+	check(NovaScript.commands.has("choosestarter"), "existe el comando choosestarter")
+	PlayerData.new_game()
+	PlayerData.current.player_name = "Rosa"
+	var mapa := MapaFalso.new()
+	var caja := CajaFalsa.new()
+	mapa.message_box = caja
+	add_child(mapa)
+	mapa.add_child(caja)
+	var sesion := EleccionInicial.open_for_script(mapa, [])
+	var cerrado := [false]
+	sesion.connect("closed", func() -> void: cerrado[0] = true)
+	for i in 2400:
+		await frames(1)
+		if cerrado[0]:
+			break
+		var e := _caja()
+		if e != null and e.estado == "elegir" and not e._escribiendo:
+			await tap()   # el del medio
+			await tap()   # pregunta
+			continue
+		if e != null and _hay_si_no(e):
+			await tap()   # Sí
+			continue
+		for c in mapa.get_children():
+			if c is PksChoiceBox:
+				await tap("nova_down")   # el mote: No
+				await tap()
+	check(cerrado[0], "acaba y emite closed")
+	check(PlayerData.current.party.size() == 1 and PlayerData.current.party[0].species == "Tepig", "da a Tepig")
+	check(NovaScript.get_var("VAR_RESULT") == 1, "VAR_RESULT 1")
+	check(String(NovaScript._special_vars.get("STR_VAR_1", "")) == "Tepig" and String(NovaScript._special_vars.get("STR_VAR_2", "")) == "Oshawott",
+		"STR_VAR_1 Tepig y STR_VAR_2 (el rival) Oshawott")
+	check(caja.vistos.has("¡Rosa eligió a Tepig!"), "«¡Rosa eligió a Tepig!» en la caja del mapa (%s)" % [caja.vistos])
+	mapa.queue_free()
+	await frames(3)
