@@ -255,14 +255,92 @@ func _chica() -> void:
 	check(get_tree().current_scene == map, "y no hay combate")
 
 
-## El líder, la medalla y la MT (fase 2).
+## Pasa los mensajes con A hasta que acabe el script (o cambie la escena); apunta cada texto.
+func _advance(texts: Array, limit := 2000) -> void:
+	var last := ""
+	var wait := 0
+	for i in limit:
+		await frames(1)
+		if get_tree().current_scene != map:
+			return
+		var t := _message()
+		if not map.message_box.is_open():
+			if map.tasks.is_empty() and i > 30:
+				return
+			continue
+		# Apunta cada texto (cada página) y pasa con A (también las páginas con \\p).
+		if t != last and map.message_box.is_printed():
+			last = t
+			texts.append(t)
+		wait += 1
+		if wait % 20 == 10:
+			await tap("nova_a")
+
+
+## El líder: checkbadge / trainerbattle / setbadge con su fanfarria / la MT83 (aspertia_city_gym.s).
 func _lider() -> void:
-	pass
+	print("  -- el líder, la medalla y la MT")
+	check(not GameBadges.has(0) and PlayerData.current.badges.is_empty(), "sin medallas al empezar")
+	var lider := _npc("Lider")
+	await _place(lider.current_coords + Vector2i(0, 1), RpgConst.DIR_NORTH)
+	await tap("nova_a")
+	var texts: Array = []
+	await _advance(texts)
+	check(texts.size() > 0 and texts[-1].contains("Demos lo mejor"), "su frase antes del combate (la última página: %s)" % [texts])
+	var battle := await _wait_battle()
+	check(battle != null and battle.trainer_name == "Líder Cheren", "combate contra el líder")
+	if battle == null:
+		return
+	await _win(battle)
+	await _wait_map()
+	texts = []
+	var fanfarria := false
+	for i in 3000:
+		await frames(1)
+		if NovaScript.fanfare_playing():
+			fanfarria = true
+		var t := _message()
+		if not t.is_empty() and map.message_box.is_printed() and (texts.is_empty() or texts[-1] != t):
+			texts.append(t)
+		if map.message_box.is_open() and i % 20 == 10 and not NovaScript.fanfare_playing():
+			await tap("nova_a")
+		if map.tasks.is_empty() and not map.message_box.is_open() and i > 60:
+			break
+	var todo := "\n".join(texts)
+	check(NovaScript.trainer_defeated("TRAINER_LIDER_CHEREN") and GameBadges.has(0) and PlayerData.current.badges == [&"basic_badge"], "setbadge(BADGE_BASIC): la Medalla Básica (%s)" % [PlayerData.current.badges])
+	check(todo.contains("ha recibido la Medalla Básica") and fanfarria, "«¡Nico ha recibido la Medalla Básica de Cheren!» con la fanfarria SEQ_ME_BADGE")
+	check(PlayerData.current.bag.quantity(&"tm83") == 1 and todo.contains("MT83"), "y la MT83 de premio (%s)" % [texts])
+	check(not map.player_controls_locked, "el script acaba y suelta el control")
+	texts = []
+	await tap("nova_a")
+	await _advance(texts)
+	check(texts.size() == 1 and texts[0].contains("conseguirlas todas") and get_tree().current_scene == map, "con la medalla: checkbadge, su frase y sin combate (%s)" % [texts])
 
 
-## La ficha de entrenador (fase 2).
+## La ficha de entrenador (TrainerCardScreen), desde el menú del mapa.
 func _ficha() -> void:
-	pass
+	print("  -- la ficha de entrenador")
+	check(map.start_menu_items.has("FICHA"), "FICHA en el menú del mapa (%s)" % [map.start_menu_items])
+	PlayerData.current.money = 4321
+	var f := TrainerCardScreen.open_overlay(map)
+	await frames(5)
+	check(f.lado == 0 and f._anverso.visible and not f._reverso.visible, "abre por el anverso")
+	check(f._valores["nombre"].text == "Nico" and f._valores["dinero"].text == "4321 $" and f._valores["id"].text == "%05d" % PlayerData.current.trainer_id,
+		"nombre, dinero e ID (%s, %s)" % [f._valores["nombre"].text, f._valores["dinero"].text])
+	check(f._valores["tiempo"].text.contains(":") and f._valores["pokedex"].text.is_valid_int(), "tiempo y Pokédex (%s, %s)" % [f._valores["tiempo"].text, f._valores["pokedex"].text])
+	check((f._anverso.get_node("Entrenador") as TextureRect).texture != null, "el dibujo del jugador")
+	await tap("nova_right")
+	var minimo := 1.0
+	for i in 40:
+		await frames(1)
+		minimo = minf(minimo, f._ficha.scale.x / f._ficha.scale.y)
+	check(minimo < 0.2 and f.lado == 1 and f._reverso.visible and not f.girando, "→ la gira (se estrecha y se ensancha) al reverso")
+	check(f.medalla_visible(0) and not f.medalla_visible(1) and f._valores["medallas"].text == "1 / 8", "el reverso: la Medalla Básica y las otras en sombra (%s)" % f._valores["medallas"].text)
+	var cerrada := [false]
+	f.closed.connect(func() -> void: cerrada[0] = true)
+	await tap("nova_b")
+	await frames(5)
+	check(cerrada[0], "B la cierra")
 
 
 # --- 3D --------------------------------------------------------------------------------

@@ -11,11 +11,11 @@ hijos** (redondeada); al cambiar un detalle, recalcula hacia arriba hasta la ra�
 Fuentes al crearlo (21/11/2026): `docs/MVP.md`, `docs/PENDIENTES.md`, `docs/EDITOR_MAPAS_DISENO.md` y
 los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 
-**Nova en total: 78 %**
+**Nova en total: 82 %**
 
 ---
 
-## 1. Mundo (mapa) — 77 %
+## 1. Mundo (mapa) — 79 %
 - **Movimiento y colisiones por casillas, elevación, salientes** — 100 % (`docs/RPG_BASE.md`)
 - **NPC con tipos de movimiento** (deambular, girar, rutas, copiar) — 100 %
 - **Bicis y correr** — 100 %
@@ -48,11 +48,14 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Variocolores en el mapa — 50 % (faltan ~40 en la fuente)
 - **Repelente y Cuerda Huida** — 100 %
 - **Eventos de mapa** (cámara de evento, globos, disparadores) — 100 % (`docs/guia_claude/11_eventos_mapa.md`)
-- **Entrenadores en el mapa** — 50 %
+- **Entrenadores en el mapa** — 86 %
   - Luchar al hablarles — 100 %
   - Música de «te ha visto» — 100 %
-  - Línea de visión — 0 %
-  - «!» y acercarse — 0 %
+  - Línea de visión (al frente / a todos lados, obstáculos; `RpgTrainerSight`) — 100 %
+  - «!» y acercarse, y su script después (2D) — 100 %
+  - En los mapas 3D (`Personaje3DBW2`: entrenador y visión en el inspector) — 100 %
+  - Entrenador solo de inspector (sin script: frases de su TrainerData) — 100 %
+  - Dos que te ven a la vez (combate doble) y el escondido que salta — 0 %
 - **Movimientos de campo con requisito** (Corte, Fuerza, Golpe Roca) — 0 %
 - **Centro Pokémon** — 100 %
   - Enfermera que cura (`setrespawn`) — 100 %
@@ -140,10 +143,10 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Fundido y mensaje — 100 %
 - **Sprites de entrenador** (rival y jugador) — 90 % (la entrada al vencerle es aproximada)
 
-## 3. Pantallas y datos de la partida — 69 %
+## 3. Pantallas y datos de la partida — 82 %
 - **Título, menú de inicio, Opciones** — 100 % (`docs/START_MENU.md`)
 - **Guardar y continuar** — 100 %
-- **Menú del mapa** — 70 % (faltan POKéMON y la ficha de entrenador)
+- **Menú del mapa** — 100 % (con la FICHA de entrenador)
 - **Mochila** — 100 % (`docs/BAG.md`)
 - **PC (cajas)** — 100 % (`docs/STORAGE.md`)
 - **Pokédex** — 100 % (`docs/POKEDEX.md`; carga rápida con índice y lista virtual)
@@ -167,14 +170,19 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Estado (paralizado, dormido, envenenado, gravemente envenenado, quemado, congelado, debilitado) y Pokérus («PKRS» y la carita) en la cabecera, como B2W2 — 100 %
   - Pokérus en el Pokémon (cepa y días de B2W2, se guarda) y en DEBUG > Pokémon (dar Pokérus al elegido) — 100 %
   - Aspecto revisado por el usuario — 0 %
-- **Ficha de entrenador y medallas** — 0 %
+- **Ficha de entrenador y medallas** — 67 % (`docs/ENTRENADORES.md`)
+  - Anverso (nombre, ID, tiempo, Pokédex, dinero, dibujo del jugador) con los gráficos de B2W2 — 100 %
+  - Reverso con las medallas y giro de la ficha (FlipSeq, sonidos) — 100 %
+  - Caja de medallas en 3D (modelos de badge_view.c) — 0 %
 - **Escribir un nombre** — 100 % (`docs/NAME_INPUT.md`)
 - **Nueva partida** — 75 % (`docs/NEW_GAME_INTRO.md`)
   - Presentación del profesor — 100 %
   - Chico o chica — 100 %
   - Nombre — 100 %
   - Elegir el inicial — 0 %
-- **Gimnasio y medallas** (`setbadge`, líder de ejemplo) — 0 %
+- **Gimnasio y medallas** (`setbadge`, líder de ejemplo) — 100 % (`docs/ENTRENADORES.md`)
+  - `setbadge` / `checkbadge` / `clearbadge` y `GameBadges` — 100 %
+  - Líder de ejemplo con medalla, fanfarria y MT (Gimnasio de Prueba) — 100 %
 - **Mapa de la región y Vuelo** — 0 %
 - **Final del juego (créditos)** — 0 %
 - **Datos de la partida** (dinero, tiempo, flags, vars, Dex) — 100 %

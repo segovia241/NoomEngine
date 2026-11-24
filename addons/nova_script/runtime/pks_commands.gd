@@ -115,6 +115,22 @@ static func register_all() -> void:
 	c["cleartrainerflag"] = func(_ctx: PksScriptContext, a: Array) -> Variant:
 		NovaScript.set_trainer_defeated(_arg(a, 0), false)
 		return null
+	# Medallas (TrainerCardAddBadge / TrainerCardHasBadge de B2W2; GameBadges): setbadge(N),
+	# checkbadge(N) -> VAR_RESULT 1 si la tiene, clearbadge(N). N = 0-7 o BADGE_BASIC...
+	for k in GameBadges.constants():
+		NovaScript.register_constant(k, GameBadges.constants()[k])
+	NovaScript.fanfares["MUS_OBTAIN_BADGE"] = "res://audio/me/badge.ogg"
+	c["setbadge"] = func(_ctx: PksScriptContext, a: Array) -> Variant:
+		GameBadges.give(NovaScript.value(_arg(a, 0)))
+		return null
+	c["clearbadge"] = func(_ctx: PksScriptContext, a: Array) -> Variant:
+		GameBadges.take(NovaScript.value(_arg(a, 0)))
+		return null
+	c["checkbadge"] = func(ctx: PksScriptContext, a: Array) -> Variant:
+		var tiene := GameBadges.has(NovaScript.value(_arg(a, 0)))
+		NovaScript.set_var("VAR_RESULT", 1 if tiene else 0)
+		ctx.comparison = 1 if tiene else 0
+		return null
 
 	# --- Mensajes
 	c["msgbox"] = Callable(PksCommands, "_msgbox")

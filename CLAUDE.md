@@ -15,6 +15,11 @@ Scripts de eventos (`.pks`, el lenguaje de Poryscript; `addons/nova_script`): us
 `docs/SCRIPTING.md` y `docs/SCRIPTING_REFERENCIA.md`, proceso y cómo ampliarlo en `docs/guia_claude/05_scripting.md`. Eventos de mapa / cinemáticas
 (cámara de evento, globos, disparadores de casillas) como en B2W2: `docs/guia_claude/11_eventos_mapa.md`.
 
+Entrenadores que te ven (línea de visión, «!», acercarse; 2D `RpgTrainerSight` y 3D `Personaje3DBW2`),
+gimnasio y medallas (`setbadge` / `checkbadge`, `GameBadges`) y la ficha de entrenador de B2W2 (FICHA del
+menú, `TrainerCardScreen`, `tools/rpg/build_bw2_ficha_entrenador.py`): `docs/ENTRENADORES.md`. Prueba:
+`tests/test_entrenadores.gd`.
+
 Qué falta para un juego jugable (comparado con B2W2, por fases): `docs/MVP.md`.
 
 Extractor general de recursos de B2W2 a `extraido/bw2/` (PNG, OGG, JSON; no se versiona):

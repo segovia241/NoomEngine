@@ -9,7 +9,11 @@ juego completo; **P3** extras de B2W2.
 **Hecho desde la primera revisión**: captura completa (fórmula de B2W2, sacudidas, «¡Ya está!», mote,
 equipo o PC, Pokédex, rechazos de la mochila y `FLAG_NO_BALLS`), perder (texto sobre negro, curar y
 al último Centro o a casa), Centro Pokémon (enfermera con `setrespawn`, PC), bordes automáticos del
-terreno 3D y Pokédex rápida.
+terreno 3D y Pokédex rápida. **Entrenadores que te ven** en 2D y 3D (línea de visión, «!», música,
+acercarse; `event_trainer_eye.c`), **gimnasio y medallas** (`setbadge` / `checkbadge`, líder de ejemplo
+con medalla y MT) y **ficha de entrenador** con las medallas en el reverso (`docs/ENTRENADORES.md`).
+Queda de ellos: dos entrenadores que te ven a la vez (combate doble), el escondido que salta del
+suelo y la caja de medallas en 3D (las medallas son iconos planos).
 
 ## A. Lo de pokebw2 que falta en NoomEngine
 
@@ -18,8 +22,6 @@ terreno 3D y Pokédex rápida.
 |---|---|
 | **Olvidar un movimiento** al aprender con cuatro (combate, MT, tutor) | `btl_client.c` (`waza_oboe`) |
 | **Elegir el inicial** en la partida nueva | `new_game.c` (ov279) |
-| **Entrenadores que te ven**: línea de visión, «!» y acercarse | `field_trainer_sight`, `ev_trainer` |
-| **Gimnasio y medallas** (`setbadge`, líder de ejemplo) y **ficha de entrenador** | `trainer_card.c`, `badge_view.c` (ov186) |
 | **Final del juego** (créditos) | `staff_roll` |
 
 ### Mundo (P2)

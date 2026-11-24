@@ -341,6 +341,8 @@ Poryscript se convierten en ellos.
 | `random` | N | VAR_RESULT = 0..N-1 (con `RpgRandom`) |
 | `checktrainerflag` | TRAINER | Para `goto_if` (1 si está vencido) |
 | `settrainerflag` / `cleartrainerflag` | TRAINER | Marcar vencido / no vencido |
+| `setbadge` / `clearbadge` | N | Da / quita la medalla N (0-7 o `BADGE_*`; `GameBadges`, `PlayerData.badges`) |
+| `checkbadge` | N | VAR_RESULT = 1 si la tiene (y para `goto_if`) |
 
 ### Mensajes y elecciones
 | Comando | Argumentos | Qué hace |

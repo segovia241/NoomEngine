@@ -200,6 +200,17 @@ script. Sin script, basta con poner `trainer = TRAINER_X` en el NPC: lucha con l
 `TrainerData` (`intro_text`, `lose_text`, `after_text`). Vencido, ya no te ve. Todo en
 [`docs/ENTRENADORES.md`](ENTRENADORES.md) (también en los mapas 3D).
 
+### Medallas
+| Comando | Qué hace |
+|---|---|
+| `setbadge(N)` | Da la medalla N (`TrainerCardAddBadge` de B2W2): 0-7 o `BADGE_BASIC`, `BADGE_TOXIC`, `BADGE_INSECT`, `BADGE_BOLT`, `BADGE_QUAKE`, `BADGE_JET`, `BADGE_LEGEND`, `BADGE_WAVE` (`GameBadges`). Se ve en la FICHA del menú |
+| `checkbadge(N)` | `VAR_RESULT` = 1 si la tiene, 0 si no (`TrainerCardHasBadge`) |
+| `clearbadge(N)` | La quita |
+| `playfanfare(MUS_OBTAIN_BADGE)` + `waitfanfare` | La fanfarria de la medalla (`SEQ_ME_BADGE`, `audio/me/badge.ogg`) |
+
+El líder de ejemplo (Gimnasio de Prueba, `scripts/maps/gimnasio_prueba.pks`) lo usa todo: medalla,
+fanfarria y la MT83 de premio. `special(GetBadgeCount)` cuenta las medallas.
+
 ### Pokémon, objetos y dinero
 | Comando | Qué hace |
 |---|---|

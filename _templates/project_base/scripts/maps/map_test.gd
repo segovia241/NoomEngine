@@ -14,7 +14,7 @@ extends RpgMap
 ##     _on_battle_requested, como los de la hierba.
 ##   - Un NPC Pokémon lleva el metadato «overworld_species» (p. ej. "lucario"): su gráfico de mapa.
 ##   - La Tendera (pokemart: tienda con COMPRAR / VENDER) y dos Poké Balls en el suelo (finditem).
-##   - Start: menú con la POKéDEX, la MOCHILA, el PC, GUARDAR, la simulación de batalla (vuelve al mismo sitio al terminar)
+##   - Start: menú con la POKéDEX, la MOCHILA, la FICHA de entrenador, el PC, GUARDAR, la simulación de batalla (vuelve al mismo sitio al terminar)
 ##     y DEBUG (añadir objetos a la mochila y Pokémon al equipo).
 
 const BATTLE_SCENE := "res://scenes/battle/battle_scene.tscn"
@@ -30,6 +30,8 @@ const GIRL_GRAPHICS := "res://data/characters/player_girl.tres"
 const MENU_POKEDEX := "POKéDEX"
 const MENU_POKEMON := "POKéMON"
 const MENU_BAG := "MOCHILA"
+## La ficha de entrenador (TrainerCardScreen; en B2W2, la opción con el nombre del jugador).
+const MENU_CARD := "FICHA"
 const MENU_PC := "PC"
 const MENU_BATTLE := "SIMULACIÓN DE BATALLA"
 const MENU_SAVE := "GUARDAR"
@@ -47,7 +49,7 @@ func _on_map_ready() -> void:
 	object_interacted.connect(_on_object_interacted)
 	wild_encounter.connect(_on_wild_encounter)
 	battle_requested.connect(_on_battle_requested)
-	start_menu_items = PackedStringArray([MENU_POKEDEX, MENU_POKEMON, MENU_BAG, MENU_PC, MENU_SAVE, MENU_BATTLE, MENU_OPTIONS, MENU_DEBUG, MENU_EXIT])
+	start_menu_items = PackedStringArray([MENU_POKEDEX, MENU_POKEMON, MENU_BAG, MENU_CARD, MENU_PC, MENU_SAVE, MENU_BATTLE, MENU_OPTIONS, MENU_DEBUG, MENU_EXIT])
 	start_menu_selected.connect(_on_start_menu_selected)
 	GameState.restore_player(self)
 	# Aspecto elegido en la nueva partida (PlayerData.appearance: 0 chico, 1 chica).
@@ -101,6 +103,8 @@ func _on_start_menu_selected(_index: int, label: String) -> void:
 			_pause_for(PokedexScreen.open_overlay(self))
 		MENU_POKEMON:
 			_pause_for(PartyScreen.open_overlay(self))
+		MENU_CARD:
+			_pause_for(TrainerCardScreen.open_overlay(self))
 		MENU_PC:
 			_pause_for(StorageScreen.open_overlay(self))
 		MENU_SAVE:

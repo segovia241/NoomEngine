@@ -18,12 +18,13 @@ signal fotograma
 const MENU_POKEDEX := "POKéDEX"
 const MENU_POKEMON := "POKéMON"
 const MENU_BAG := "MOCHILA"
+const MENU_CARD := "FICHA"
 const MENU_PC := "PC"
 const MENU_SAVE := "GUARDAR"
 const MENU_OPTIONS := "OPCIONES"
 const MENU_DEBUG := "DEBUG"
 const MENU_EXIT := "SALIR"
-const MENU := [MENU_POKEDEX, MENU_POKEMON, MENU_BAG, MENU_PC, MENU_SAVE, MENU_OPTIONS, MENU_DEBUG, MENU_EXIT]
+const MENU := [MENU_POKEDEX, MENU_POKEMON, MENU_BAG, MENU_CARD, MENU_PC, MENU_SAVE, MENU_OPTIONS, MENU_DEBUG, MENU_EXIT]
 ## Flag de la partida (PlayerData.flags) con el que se guarda que el jugador surfeaba.
 const FLAG_SURF := "mapa3d_surfeando"
 const TEXTO_SURF := "El agua es de un azul intenso.\n¿Quieres usar Surf?"
@@ -729,6 +730,8 @@ func _on_menu_elegido(_i: int, opcion: String) -> void:
 		MENU_POKEMON:
 			# La lista del equipo (PartyScreen); al cerrarla, la fila de seguidores se rehace (_soltar).
 			_abrir_pantalla(PartyScreen.open_overlay(self))
+		MENU_CARD:
+			_abrir_pantalla(TrainerCardScreen.open_overlay(self))
 		MENU_PC:
 			_abrir_pantalla(StorageScreen.open_overlay(self))
 		MENU_SAVE:

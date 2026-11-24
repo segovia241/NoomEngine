@@ -18,6 +18,9 @@
     "checkitem": {
       "var_name": "VAR_RESULT"
     },
+    "checkbadge": {
+      "var_name": "VAR_RESULT"
+    },
     "checkitemtype": {
       "var_name": "VAR_RESULT"
     },
