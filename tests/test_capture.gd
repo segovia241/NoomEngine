@@ -3,8 +3,8 @@ extends Node
 ## B2W2 (CaptureCalc: ratios de captura, Balls, estados, punto fijo, captura crítica, sacudidas con
 ## un PRNG dado), la animación (Ball en el suelo o el Pokémon que vuelve), la captura segura con la
 ## Master Ball desde la mochila del combate (mensajes, Pokédex, mote, Ball guardada, B_OUTCOME_CAUGHT),
-## el equipo lleno -> PC, el fallo con la semilla del combate (el turno sigue) y la Ball que no se
-## gasta contra un entrenador.
+## el equipo lleno -> PC, el fallo con la semilla del combate (el turno sigue) y la Ball contra un
+## entrenador (SC_BALL_THROW_TRAINER: la desvía con su animación, mensaje 0x43, no se gasta).
 ##   godot --headless --path . res://tests/test_capture.tscn
 
 var failures := 0

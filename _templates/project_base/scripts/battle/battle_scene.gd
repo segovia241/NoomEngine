@@ -2647,6 +2647,11 @@ func _open_bag() -> void:
 		if result.get("flee", false):
 			_flee()
 			return
+		if result.get("deflected", false):
+			# Contra un entrenador: la desvía (SC_BALL_THROW_TRAINER) y se gasta el turno.
+			await _deflect_ball(item, result.get("target"))
+			_slot_chosen("pass")
+			return
 		if result.has("capture"):
 			# Si se escapa, el turno sigue (la Ball gastó la acción); si no, se acaba el combate.
 			if not await _capture(item, result["capture"]):
@@ -2904,6 +2909,22 @@ func _flee(text := BattleEscape.ESCAPED_TEXT) -> void:
 # ---------------------------------------------------------------------------
 # Captura
 # ---------------------------------------------------------------------------
+
+## Ball contra un entrenador (BattleClient_ScBallThrowTrainer de pokebw2): «¡X ha usado Poké Ball!»
+## (0x21), el entrenador la desvía (BattleStageView.deflect_ball, efecto 0x23d) y el mensaje 0x43.
+## La Ball no se gasta.
+func _deflect_ball(item: GameItem, target: Variant) -> void:
+	_menu_panel.visible = false
+	mode = Mode.MESSAGES
+	_refresh_action_button()
+	_queue_busy = true
+	var pd := PlayerData.current
+	await _show(ball_used_text % [pd.player_name if pd != null else "Jugador", item.name])
+	var slot := _slot_of(String(target.toString())) if target is PSPokemon else 1
+	await view.deflect_ball(slot, item.id, _play, {"throw": sound_throw, "hit": sound_ball_hit})
+	await _show(BattleBagBridge.BALL_DEFLECTED)
+	_queue_busy = false
+
 
 ## Lanza la Ball (el resultado ya lo calculó BattleBagBridge.throw_ball): mensaje, animación y, si
 ## se escapa, el mensaje según las sacudidas (BattleClient_ScBallThrow). Si lo atrapa, termina el

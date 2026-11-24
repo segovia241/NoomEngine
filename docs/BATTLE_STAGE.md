@@ -257,8 +257,13 @@ está lleno, «¡X se ha enviado a la Caja N del PC!». Va al equipo o al PC con
 (que lo marca como capturado en la Pokédex), con la Ball en `PartyPokemon.poke_ball`, y el combate
 termina con `B_OUTCOME_CAUGHT` (7) para los scripts y la señal `pokemon_caught(pokemon, where)`.
 
-Contra un entrenador la Ball se bloquea y **no se gasta** (en pokebw2 solo se resta si `ThrowBall`
-devuelve TRUE).
+**Contra un entrenador** (`SC_BALL_THROW_TRAINER`, `BattleClient_ScBallThrowTrainer` de pokebw2): «¡X ha
+usado Poké Ball!», la Ball vuela hacia su Pokémon y sale rebotada (`BattleStageView.deflect_ball`, el
+efecto 0x23d, `res/battle/animations/effects/012.s`: 27 fotogramas de ida con `sound_throw`, el golpe
+con `sound_ball_hit` y 16 de rebote, a 30 por segundo) y «¡El Entrenador ha bloqueado la Poké Ball!
+¡No seas ladrón!» (0x43, `BattleBagBridge.BALL_DEFLECTED`). Se gasta el turno y la Ball **no se
+gasta** (en pokebw2 solo se resta si `ThrowBall` devuelve TRUE). El puente lo dice con
+`deflected: true` en lo que devuelve `use_item`.
 
 **Desde código:** `BattleBagBridge.throw_ball(item)` hace el intento; `catch_handler` lo cambia por
 uno propio; `capture_context` añade datos a la fórmula y `wild_party` da los PartyPokemon de los

@@ -84,7 +84,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
     - Animación de las puertas y cámara de entrada — 0 %
   - Carteles y scripts — 0 %
 
-## 2. Combate — 88 %
+## 2. Combate — 89 %
 - **Reglas (simulador de Showdown portado)** — 100 % (`docs/BATTLE_SIMULATOR.md`)
 - **IA de los rivales** — 100 %
 - **Escena individual** (presentación, cámara, animaciones, PS, mensajes) — 100 % (`docs/BATTLE_STAGE.md`)
@@ -125,13 +125,13 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Contra entrenadores no se puede huir (aviso de B2W2, otra vez el menú) — 100 %
   - Objetos de huida bloqueados contra entrenadores — 100 %
   - Huida de salvajes con la fórmula de B2W2 (velocidades e intentos), Bola de Humo/Fuga y atrapamiento (Sombra Trampa, Trampa Arena, Imán, Mal de Ojo/Bloqueo, ataques que atrapan, Arraigo) — 100 % (`BattleEscape`, `test_huida`)
-- **Captura** — 83 %
+- **Captura** — 100 %
   - Fórmula — 100 % (CheckBallCapture de pokebw2)
   - Sacudidas y animación — 100 %
   - Mensaje y mote — 100 %
   - Al equipo o al PC, y a la Pokédex — 100 %
   - La mochila rechaza la Ball (PC lleno, dos salvajes, fuera de la vista) y `FLAG_NO_BALLS` / `no_balls` — 100 %
-  - El entrenador desvía la Ball con su animación (SC_BALL_THROW_TRAINER) — 0 % (hoy solo el mensaje)
+  - El entrenador desvía la Ball con su animación (SC_BALL_THROW_TRAINER: efecto 0x23d, mensaje 0x43, gasta el turno) — 100 % (`BattleStageView.deflect_ball`, `test_capture`)
 - **Final del combate** (mensajes, premio, música de victoria, fundido) — 100 %
 - **Perder** — 100 %
   - Dinero perdido — 100 %

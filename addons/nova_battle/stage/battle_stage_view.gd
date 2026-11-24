@@ -771,6 +771,67 @@ func capture(index: int, ball: StringName, shakes: int, caught: bool, critical: 
 	await _wait_or_null(reveal(index, 10 * f))
 
 
+## Fotogramas por segundo de los guiones de efectos de B2W2 (btlv_effvm) que se replican aquí.
+const EFFVM_FPS := 30.0
+
+
+## El entrenador desvía la Ball lanzada a su Pokémon del puesto `index` (SC_BALL_THROW_TRAINER de
+## pokebw2: BtlvEffect_StartEffect23D, guion res/battle/animations/effects/012.s):
+##   la Ball sale de abajo a la izquierda hacia el Pokémon (EmitterMoveFromOrtho, suena SEQ_SE_NAGERU:
+##   `throw`) y a los 27 fotogramas choca (SEQ_SE_KON: `hit`); sale rebotada hacia arriba y atrás y
+##   cae fuera de la vista en 16 fotogramas. El Pokémon no se mueve.
+## `sounds`: {"throw", "hit"} -> AudioStream. `play_sound`: func(AudioStream). Esperar con `await`.
+func deflect_ball(index: int, ball: StringName, play_sound: Callable = Callable(), sounds: Dictionary = {}) -> void:
+	var b: Node2D = _battlers.get(index)
+	if b == null or world == null or not is_inside_tree():
+		return
+	var f := 1.0 / EFFVM_FPS
+	var snd := func(key: String) -> void:
+		var st: AudioStream = sounds.get(key)
+		if play_sound.is_valid() and st != null:
+			play_sound.call(st)
+	var ball_id := BallBurst.resolve(ball)
+	var spr := Sprite2D.new()
+	spr.name = "DeflectedBall"
+	spr.texture = BallBurst.texture(ball_id)
+	spr.hframes = BallBurst.frame_count(spr.texture)
+	spr.z_index = 50
+	spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	world.add_child(spr, true)
+	var frames := spr.hframes
+	# Ida: la misma parábola que el lanzamiento de la captura, hasta el centro del Pokémon.
+	var start := Vector2(-6, 230)
+	var hit := b.position + Vector2(0, -40)
+	var mid_y := hit.y - 34.0
+	var qa := 2.0 * start.y - 4.0 * mid_y + 2.0 * hit.y
+	var qb := 4.0 * mid_y - 3.0 * start.y - hit.y
+	spr.position = start
+	snd.call("throw")
+	var tw := create_tween()
+	tw.tween_method(func(t: float) -> void:
+		spr.position = Vector2(lerpf(start.x, hit.x, t), qa * t * t + qb * t + start.y)
+		spr.frame = int(frames * t) % frames
+		spr.rotation = -TAU * 3.0 * t, 0.0, 1.0, 27 * f)
+	await tw.finished
+	if not is_instance_valid(spr):
+		return
+	snd.call("hit")
+	# Vuelta: rebota hacia arriba y hacia atrás (a la izquierda) y cae girando al revés, apagándose.
+	var away := hit + Vector2(-56, 70)
+	var top := hit.y - 40.0
+	var ra := 2.0 * hit.y - 4.0 * top + 2.0 * away.y
+	var rb := 4.0 * top - 3.0 * hit.y - away.y
+	var back := create_tween()
+	back.tween_method(func(t: float) -> void:
+		spr.position = Vector2(lerpf(hit.x, away.x, t), ra * t * t + rb * t + hit.y)
+		spr.frame = int(frames * (1.0 - t) * 2.0) % frames
+		spr.rotation = TAU * 1.5 * t
+		spr.modulate.a = 1.0 if t < 0.6 else 1.0 - (t - 0.6) / 0.4, 0.0, 1.0, 16 * f)
+	await back.finished
+	if is_instance_valid(spr):
+		spr.queue_free()
+
+
 ## Quita la Ball que quedó en el suelo tras una captura.
 func clear_capture_ball() -> void:
 	if capture_ball != null and is_instance_valid(capture_ball):

@@ -40,6 +40,8 @@ var escape_attempts := 0
 const BALL_BOXES_FULL := "¡No queda sitio en el PC!"
 const BALL_TWO_TARGETS := "¡No es posible! ¡No se puede apuntar\ncuando hay dos Pokémon!"
 const BALL_HIDDEN := "¡No es posible! ¡No se puede apuntar\na un Pokémon que no está a la vista!"
+## Mensaje 0x43 (TrainerBlockedBallDont, res/text/system/0017.txt) tras desviar la Ball.
+const BALL_DEFLECTED := "¡El Entrenador ha bloqueado la Poké Ball!\n¡No seas ladrón!"
 const BALL_BLOCKED := "¡No se pueden usar Poké Balls\npor el aparato que ha creado Ghechis!"
 
 var runner: PSBattleRunner
@@ -247,9 +249,10 @@ func use_item(item: GameItem, party_index: int = -1, move_index: int = -1) -> Di
 		&"poke_ball":
 			# ThrowBall (pokebw2 btl_server_flow_sub.c): contra un entrenador la Ball no se gasta
 			# (solo se resta si ThrowBall devuelve TRUE, que es en los combates salvajes).
+			# El entrenador la desvía (SC_BALL_THROW_TRAINER): la escena hace la animación y el mensaje
+			# (BALL_DEFLECTED); la mochila se cierra sin mensaje. Se gasta el turno.
 			if not wild:
-				return {"ok": true, "consume": false,
-					"message": "Has usado %s.\n¡El Entrenador ha bloqueado la Poké Ball!\n¡No seas ladrón!" % item.name}
+				return {"ok": true, "consume": false, "message": "", "deflected": true, "target": capture_target()}
 			if catch_handler.is_valid():
 				return catch_handler.call(item)
 			return throw_ball(item)

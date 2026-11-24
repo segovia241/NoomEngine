@@ -10,7 +10,7 @@ juego completo; **P3** extras de B2W2.
 equipo o PC, Pokédex, rechazos de la mochila y `FLAG_NO_BALLS`), perder (texto sobre negro, curar y
 al último Centro o a casa), Centro Pokémon (enfermera con `setrespawn`, PC), bordes automáticos del
 terreno 3D y Pokédex rápida; huida de salvajes como B2W2 (fórmula de velocidad, Bola de Humo / Fuga,
-atrapamiento).
+atrapamiento) y el entrenador que desvía la Ball con su animación.
 
 ## A. Lo de pokebw2 que falta en NoomEngine
 
@@ -38,7 +38,6 @@ atrapamiento).
   (Ciudad Hiún, su acceso, Ruta 19 y Floccesy): faltan el resto de Teselia.
 
 ### Combate (P2)
-- El entrenador que desvía la Ball con su animación (`SC_BALL_THROW_TRAINER`; hoy solo el mensaje).
 - Perder sin volver al Centro (combates de evento) y la reverencia de la enfermera.
 - Evolución: métodos de contador y de evento, movimientos de evolución.
 - Combates triples y rotación (el cuadro de PS ya sirve para triples).

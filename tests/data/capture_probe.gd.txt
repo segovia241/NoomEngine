@@ -171,18 +171,39 @@ func _throw(battle: Node, ball: StringName, nick: String, until_map := true) -> 
 
 
 func _trainer_blocks() -> void:
-	print("  -- contra un entrenador")
+	print("  -- contra un entrenador (SC_BALL_THROW_TRAINER)")
 	PlayerData.new_game()
 	var pk := PartyPokemon.create("groudon", 50)
+	pk.moves = PackedStringArray(["bulkup"])
+	pk.reset_pp()
 	PlayerData.current.add_to_party(pk)
-	var battle := _open(0, "Patrat\nLevel: 2\n- Tackle", "1,2,3,4")
+	PlayerData.current.bag.add(&"pokeball", 3)
+	var battle := _open(0, "Patrat\nLevel: 2\n- Splash", "1,2,3,4")
 	check(await _wait_main(battle), "menú del combate")
 	var r: Dictionary = battle.bridge.use_item(GameItem.get_item(&"pokeball"))
-	check(r["ok"] and String(r["message"]).contains("bloqueado") and not r["consume"],
-		"la Ball se bloquea y no se gasta (ThrowBall devuelve FALSE)")
-	check(not r.has("capture"), "sin intento de captura")
+	check(r["ok"] and r.get("deflected", false) and not r["consume"] and String(r["message"]).is_empty(),
+		"la Ball se desvía y no se gasta (ThrowBall devuelve FALSE)")
+	check(not r.has("capture") and r.get("target") is PSPokemon, "sin intento de captura, con el Pokémon al que iba")
+	# Desde la mochila, como el jugador: mensaje, animación del desvío, mensaje 0x43 y turno gastado.
+	var turn_before := int(battle.runner.stream.battle.turn)
+	var saw_ball := [false]
+	var watch := func() -> void:
+		if is_instance_valid(battle) and battle.view.world.get_node_or_null("DeflectedBall") != null:
+			saw_ball[0] = true
+	get_tree().process_frame.connect(watch)
+	var seen := await _throw(battle, &"pokeball", "", false)
+	get_tree().process_frame.disconnect(watch)
+	print("  mensajes: ", seen["msgs"])
+	var msgs := "\n".join(seen["msgs"])
+	check(msgs.contains("ha usado Poké Ball"), "«¡X ha usado Poké Ball!» (0x21)")
+	check(saw_ball[0], "la Ball vuela y sale rebotada (efecto 0x23d)")
+	check(msgs.contains(BattleBagBridge.BALL_DEFLECTED), "«¡El Entrenador ha bloqueado la Poké Ball! ¡No seas ladrón!» (0x43)")
+	check(seen["main"], "vuelve al menú: el combate sigue")
+	check(int(battle.runner.stream.battle.turn) == turn_before + 1, "gasta el turno (%d -> %d)" % [turn_before, int(battle.runner.stream.battle.turn)])
+	check(PlayerData.current.bag.quantity(&"pokeball") == 3, "la Poké Ball no se gasta")
+	check(battle.view.world.get_node_or_null("DeflectedBall") == null, "no queda Ball en la escena")
 	battle.queue_free()
-	await frames(2)
+	await frames(30)
 
 
 ## BTL_SETUP_FLAG_NO_BALLS (la bandera FLAG_NO_BALLS de los scripts o battle.no_balls) y el PC
