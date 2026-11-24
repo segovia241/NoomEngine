@@ -349,3 +349,19 @@ script MapTest_EventScript_Vecinos {
     releaseall
     end
 }
+
+// El guía del gimnasio: lleva al Gimnasio de Prueba (scenes/maps/gimnasio_prueba.tscn), con
+// entrenadores que te ven y un líder que da la medalla (docs/ENTRENADORES.md).
+script MapTest_EventScript_GuiaGimnasio {
+    lock
+    faceplayer
+    msgbox("¡Hola! Aquí al lado está el Gimnasio de Prueba.\n¿Quieres entrar?", MSGBOX_YESNO)
+    if (var(VAR_RESULT) == YES) {
+        closemessage
+        warp(MAP_GIMNASIO_PRUEBA, 6, 16)
+    } else {
+        msgbox("¡Vuelve cuando estés preparado!")
+    }
+    release
+    end
+}

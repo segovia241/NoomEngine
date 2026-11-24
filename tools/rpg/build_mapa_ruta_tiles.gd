@@ -142,6 +142,10 @@ func _personajes(h: Historial3D) -> void:
 			"mensaje": "¡En la hierba alta salen Pokémon salvajes! Ten cuidado, {nombre}."},
 		{"nombre": "Cientifico", "graficos": g % "scientist_m", "casilla": Vector2i(17, 11), "mirando": 1, "comportamiento": 1,
 			"mensaje": "Esta ruta no usa ningún trozo de B2W2: todo son tiles 3D pintados en Nova."},
+		# Entrenador que te ve (docs/ENTRENADORES.md): mira al oeste, al camino de piedra de la casa.
+		{"nombre": "EntrenadorGuay", "graficos": g % "ace_trainer_m", "casilla": Vector2i(17, 17), "mirando": 3,
+			"entrenador": "TRAINER_GUAY_SAUL", "vision_tipo": 1, "vision": 3,
+			"mensaje": "Desde aquí vigilo el camino de la casa. ¡Buen combate!"},
 		{"nombre": "Cartel", "casilla": Vector2i(21, 39), "cartel": true, "estilo": "cartel_0",
 			"mensaje": "RUTA DE TESELIA\nHecha solo con tiles 3D."},
 		{"nombre": "CartelRio", "casilla": Vector2i(10, 22), "cartel": true, "estilo": "cartel_0",

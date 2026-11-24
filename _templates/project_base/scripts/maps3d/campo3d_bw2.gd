@@ -32,6 +32,15 @@ const TEXTO_USA_SURF := "¡%s ha usado Surf!"
 const TEXTO_SEGUIDOR := "%s parece contento de ir contigo."
 ## Música de los combates contra entrenadores (la de map_test).
 const MUSICA_ENTRENADOR := "res://data/music/battle_trainer.tres"
+## El «!» de los entrenadores que te ven (el globo de B2W2, el mismo que en el 2D).
+const GLOBO_EXCLAMACION := "res://graphics/field_effects/emotion_bubble_exclamation.png"
+## Centro del globo sobre los pies: 6 píxeles por encima de la cabeza de un sprite de 32
+## (RpgFieldEffects.EMOTION_ABOVE_HEAD); el globo mide 16.
+const GLOBO_ALTURA := 30
+
+## Entrenador 3D con el que se ha empezado un combate: al volver, si se ganó, queda vencido
+## (NovaScript.set_trainer_defeated). Sobrevive al cambio de escena del combate.
+static var entrenador_pendiente := ""
 
 var mapa: Mapa3DBW2
 var jugador: Jugador3DBW2
@@ -57,6 +66,8 @@ var registro: PackedStringArray = []
 var _previas := 0
 var _pantalla: Node
 var _eleccion: PksChoiceBox
+## El «!» en marcha sobre un entrenador: [Billboard3DBW2, personaje, fotograma].
+var _globo: Array = []
 
 
 ## Lo crea Mapa3DBW2 al final de su _ready (con el terreno, la cámara y el jugador ya puestos).
@@ -91,6 +102,8 @@ func iniciar(m: Mapa3DBW2) -> void:
 		suelo.seguir(p, false)
 	suelo.encuentro.connect(combate_salvaje)
 	_volver_al_sitio_guardado()
+	_tras_combate_entrenador()
+	jugador.paso_terminado.connect(func(_c: Vector2i, _d: int) -> void: comprobar_vista())
 	jugador.paso_empezado.connect(func(desde: Vector2i, _hacia: Vector2i, _dir: int) -> void: _mover_seguidor(0, desde))
 	jugador.colocado.connect(func(_c: Vector2i) -> void: colocar_seguidores())
 	refrescar_seguidores()
@@ -270,7 +283,7 @@ func _physics_process(_delta: float) -> void:
 		caja.update(nuevas)
 	if menu.is_open():
 		menu.update(nuevas)
-	if libre and not jugador.moviendo and not jugador.bloqueado:
+	if libre and not jugador.moviendo and not jugador.bloqueado and not comprobar_vista():
 		_entrada_del_jugador()
 	fotograma.emit()
 
@@ -311,6 +324,7 @@ func _process(_delta: float) -> void:
 		if is_instance_valid(p):
 			p.ajustar_a_pantalla(mapa.camara, alto, jugador.escala_pantalla)
 	surf.ajustar_a_pantalla(mapa.camara, alto, jugador.escala_pantalla)
+	_colocar_globo(alto)
 	for sg in seguidores:
 		if is_instance_valid(sg):
 			# Mientras se hace Surf, ocultos (salen al volver a tierra, _mover_seguidor).
@@ -477,6 +491,18 @@ func hablar(p: Personaje3DBW2) -> void:
 		await fotograma
 	if not p.cartel:
 		p.mirar_a(_opuesta(jugador.direccion))
+	# Un entrenador sin vencer lucha (trainerbattle_single al hablarle).
+	if not p.entrenador.is_empty() and not NovaScript.trainer_defeated(p.entrenador) \
+			and NovaScript.trainer_data(p.entrenador) != null:
+		await _luchar(p)
+		return
+	if not p.entrenador.is_empty() and p.mensaje.is_empty():
+		var td := NovaScript.trainer_data(p.entrenador)
+		if td != null:
+			var despues := td.after_text if not td.after_text.is_empty() else td.lose_text
+			await mensaje(despues.replace("{nombre}", _nombre_jugador()), p, p.estilo_mensaje)
+			_soltar()
+			return
 	var texto := p.mensaje if not p.mensaje.is_empty() else "…"
 	await mensaje(texto.replace("{nombre}", _nombre_jugador()), p, p.estilo_mensaje)
 	_soltar()
@@ -493,6 +519,151 @@ static func _opuesta(dir: int) -> int:
 
 static func _nombre_jugador() -> String:
 	return PlayerData.current.player_name if PlayerData.current != null else ""
+
+
+# --- Entrenadores que te ven (RpgTrainerSight en el 2D) ---------------------------------
+
+## EventTrainerEye_FindClashActor: el primer entrenador que ve al jugador y no está vencido:
+## {personaje, distancia, dir} o {}. Las cuentas de la línea de visión son las del 2D.
+func entrenador_que_te_ve() -> Dictionary:
+	if jugador == null or not RpgTrainerSight._can_battle():
+		return {}
+	for p in personajes:
+		if not is_instance_valid(p) or p.cartel or p.entrenador.is_empty() or p.vision <= 0 or p.moviendo:
+			continue
+		if p.vision_tipo == Personaje3DBW2.Vision.NINGUNA or NovaScript.trainer_defeated(p.entrenador):
+			continue
+		var dirs := RpgTrainerSight.ALL_DIRS if p.vision_tipo == Personaje3DBW2.Vision.TODAS else PackedInt32Array([p.direccion])
+		for dir in dirs:
+			var dist := RpgTrainerSight.line_of_sight(dir, p.vision, p.casilla, jugador.casilla)
+			if dist > 0 and not _camino_cortado(p, dir, dist):
+				return {"personaje": p, "distancia": dist, "dir": dir}
+	return {}
+
+
+## EventTrainerEye_CheckPathObstacle: las casillas entre el entrenador y el jugador, libres.
+func _camino_cortado(p: Personaje3DBW2, dir: int, dist: int) -> bool:
+	var v := Jugador3DBW2._vector(dir)
+	var c := p.casilla
+	for i in dist - 1:
+		if not mapa.puede_pasar(c, c + v):
+			return true
+		c += v
+	return false
+
+
+## Con el campo libre (al acabar un paso o quieto): si un entrenador te ve, empieza su evento.
+func comprobar_vista() -> bool:
+	if ocupado or en_combate or jugador == null:
+		return false
+	var visto := entrenador_que_te_ve()
+	if visto.is_empty():
+		return false
+	_parar()
+	_te_ve(visto["personaje"], int(visto["distancia"]), int(visto["dir"]))
+	return true
+
+
+## El evento del entrenador que te ve (EVENT_TRAINER_EYE_ROUTINES de B2W2, con los tiempos a 60 fps):
+## su música de «te ha visto», se gira, el «!» con su sonido, 30 fotogramas, anda hasta ti, 8
+## fotogramas, te giras hacia él, dice su frase y lucha. Corrutina.
+func _te_ve(p: Personaje3DBW2, dist: int, dir: int) -> void:
+	registro.append("te ve " + String(p.name))
+	_musica_encuentro(p)
+	while p.moviendo or jugador.moviendo:
+		await fotograma
+	p.mirar_a(dir)
+	await _exclamacion(p)
+	for i in RpgTrainerSight.WAIT_AFTER_EMOTE:
+		await fotograma
+	for i in dist - 1:
+		p.intentar_paso(dir, true)
+		registro.append("paso " + String(p.name))
+		while p.moviendo:
+			await fotograma
+	for i in RpgTrainerSight.WAIT_BEFORE_TURN:
+		await fotograma
+	var hacia := _opuesta(dir)
+	if jugador.direccion != hacia:
+		jugador.direccion = hacia
+		jugador._cuadro(0)
+	await _luchar(p)
+
+
+## TrainerBGMPlayPush: la música de «te ha visto» de su clase.
+func _musica_encuentro(p: Personaje3DBW2) -> void:
+	var td := NovaScript.trainer_data(p.entrenador)
+	var musica := td.encounter_track() if td != null else null
+	if musica == null:
+		return
+	var ahora := RpgMusic.current()
+	if ahora == null or ahora.stream != musica.stream:
+		RpgMusic.play(musica, get_tree(), 0.0)
+	registro.append("música " + musica.resource_path.get_file().get_basename())
+
+
+## El «!» sobre su cabeza, con su sonido (FldeffEmotionBubble de B2W2: el saltito y 30 fotogramas
+## quieto; RpgFieldEffects.EMOTION_HOP / EMOTION_WAIT). Corrutina: espera a que se vaya.
+func _exclamacion(p: Personaje3DBW2) -> void:
+	registro.append("! " + String(p.name))
+	var sonido: String = RpgFieldEffects.EMOTION_SOUNDS[RpgFieldEffects.EMOTION_EXCLAMATION]
+	if ResourceLoader.exists(sonido):
+		var a := AudioStreamPlayer.new()
+		a.bus = &"SFX"
+		a.stream = load(sonido)
+		add_child(a)
+		a.finished.connect(a.queue_free)
+		a.play()
+	if not ResourceLoader.exists(GLOBO_EXCLAMACION):
+		return
+	var b := Billboard3DBW2.new(load(GLOBO_EXCLAMACION), Vector2i(16, 16))
+	b.ancla = Vector2(0.5, 0.5)
+	b.name = "Exclamacion"
+	mapa.add_child(b)
+	_globo = [b, p, 0]
+	var total: int = RpgFieldEffects.EMOTION_HOP.size() * 2 + RpgFieldEffects.EMOTION_WAIT
+	while _globo.size() > 0 and int(_globo[2]) < total:
+		await fotograma
+		_globo[2] = int(_globo[2]) + 1
+	b.queue_free()
+	_globo = []
+
+
+func _colocar_globo(alto: float) -> void:
+	if _globo.is_empty() or not is_instance_valid(_globo[0]) or not is_instance_valid(_globo[1]):
+		return
+	var p: Personaje3DBW2 = _globo[1]
+	var t: int = int(_globo[2]) / 2
+	var salto: int = RpgFieldEffects.EMOTION_HOP[t] if t < RpgFieldEffects.EMOTION_HOP.size() else 0
+	(_globo[0] as Billboard3DBW2).colocar(mapa.camara, alto, p.global_position + Vector3.UP * p.elevacion,
+		Jugador3DBW2.ADELANTO + 0.05, jugador.escala_pantalla, GLOBO_ALTURA + salto)
+
+
+## La frase de antes del combate y el combate (trainerbattle_single). Corrutina.
+func _luchar(p: Personaje3DBW2) -> void:
+	var td := NovaScript.trainer_data(p.entrenador)
+	if td == null:
+		push_error("Campo3DBW2: no hay datos del entrenador %s" % p.entrenador)
+		_soltar()
+		return
+	_musica_encuentro(p)
+	var intro := td.intro_text if not td.intro_text.is_empty() else RpgTrainerSight.DEFAULT_INTRO
+	await mensaje(intro.replace("{nombre}", _nombre_jugador()), p, p.estilo_mensaje)
+	entrenador_pendiente = p.entrenador
+	NovaScript.battle_outcome = 0
+	_combate_entrenador({"kind": "trainer", "trainer": p.entrenador, "name": td.display_name(), "team": td.team,
+		"prize": td.prize(), "lose_text": td.lose_text, "format": td.battle_format, "sprite": td.battle_sprite(),
+		"battle_music": td.battle_track(), "win_music": td.victory_track()})
+
+
+## Al volver de un combate contra un entrenador 3D: si se ganó, queda vencido (TrainerFlagSet).
+func _tras_combate_entrenador() -> void:
+	if entrenador_pendiente.is_empty():
+		return
+	if NovaScript.battle_outcome == NovaScript.OUTCOME_WON:
+		NovaScript.set_trainer_defeated(entrenador_pendiente, true)
+		registro.append("vencido " + entrenador_pendiente)
+	entrenador_pendiente = ""
 
 
 # --- Surf ---------------------------------------------------------------------------

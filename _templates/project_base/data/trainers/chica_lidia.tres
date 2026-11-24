@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TrainerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/trainer_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trainer_class = "Chica"
+trainer_name = "Lidia"
+team = "Lillipup
+Level: 9
+- Tackle
+- Leer
+- Bite
+
+Purrloin
+Level: 9
+- Scratch
+- Growl"
+intro_text = "¡Te estaba esperando! ¡Nadie llega hasta el líder sin pasar por mí!"
+lose_text = "¡Ay! ¡Qué rápido ha sido!"
+after_text = "El líder usa Pokémon de tipo Normal. ¡Pero es muy listo!"
+class_id = "lass"

@@ -579,7 +579,7 @@ func step() -> void:
 		player.update_transition_state()
 		var input := player.get_field_input(new_keys, held_keys)
 		if not player_controls_locked:
-			if process_player_field_input(input) or try_coord_event(input) or try_warp(input) or try_wild_encounter(input):
+			if process_player_field_input(input) or try_coord_event(input) or try_trainer_sight(input) or try_warp(input) or try_wild_encounter(input):
 				player_controls_locked = true
 			else:
 				player.player_step(input["dpad_direction"], new_keys, held_keys)
@@ -644,6 +644,11 @@ func open_start_menu() -> void:
 func _start_object_interaction(obj: ObjectEvent) -> void:
 	if not obj.script_label.is_empty() and _run_object_script(obj):
 		return
+	# Entrenador sin script (solo `trainer`): el script que se genera con su TrainerData.
+	if obj.script_label.is_empty() and not obj.trainer.is_empty():
+		var s := RpgTrainerSight.builtin_script(obj.trainer)
+		if not s.is_empty() and run_trainer_script(obj, s[0], s[1]) != null:
+			return
 	add_task(InteractionScript.new(self, obj))
 
 
@@ -1224,6 +1229,27 @@ func _run_object_script(obj: ObjectEvent) -> bool:
 	NovaScript.set_var("VAR_LAST_TALKED", obj.local_id)
 	NovaScript.set_var("VAR_FACING", player.facing_direction if player != null else 0)
 	return NovaScript.run(self, path, label, obj) != null
+
+
+## EventTrainerEye_CheckAll de B2W2 (fieldmap_event.c): con el jugador libre, al acabar un paso o
+## quieto, si un entrenador le ve se acerca y lucha (RpgTrainerSight).
+func try_trainer_sight(input: Dictionary) -> bool:
+	if player == null or not tasks.is_empty():
+		return false
+	if not input.get("took_step", false) and not player.is_standing_still():
+		return false
+	var found := RpgTrainerSight.find_trainer(self)
+	if found.is_empty():
+		return false
+	RpgTrainerSight.start(self, found)
+	return true
+
+
+## Corre el script de un entrenador (el suyo o el generado), con VAR_LAST_TALKED como al hablarle.
+func run_trainer_script(obj: ObjectEvent, path: String, label: String) -> PksScriptContext:
+	NovaScript.set_var("VAR_LAST_TALKED", obj.local_id)
+	NovaScript.set_var("VAR_FACING", player.facing_direction if player != null else 0)
+	return NovaScript.run(self, path, label, obj)
 
 
 ## La cámara de evento (RpgEventCamera), creada al pedirla.

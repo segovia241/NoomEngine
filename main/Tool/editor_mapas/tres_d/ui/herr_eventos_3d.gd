@@ -26,6 +26,9 @@ var lista_comportamiento: OptionButton
 var campo_radio: SpinBox
 var campo_mensaje: TextEdit
 var campo_estilo: LineEdit
+var campo_entrenador: LineEdit
+var lista_vision: OptionButton
+var campo_vision: SpinBox
 var casilla_cartel: CheckBox
 var boton_anadir: Button
 var boton_borrar: Button
@@ -136,6 +139,21 @@ func _crear_panel() -> void:
 	casilla_cartel.tooltip_text = "No se ve ni se gira: es lo que se lee delante del cartel (el dibujo es el tile o el modelo de la casilla). Estilo: cartel_0…cartel_3"
 	casilla_cartel.toggled.connect(func(si: bool) -> void: _aplicar({"cartel": si}, "Cartel"))
 	_fila(rejilla, "Cartel", casilla_cartel)
+	campo_entrenador = LineEdit.new()
+	campo_entrenador.placeholder_text = "TRAINER_X"
+	campo_entrenador.tooltip_text = "Entrenador (data/trainers/x.tres = TRAINER_X): lucha al hablarle o al verte, con sus frases"
+	campo_entrenador.text_submitted.connect(func(_t: String) -> void: _aplicar({"entrenador": campo_entrenador.text.strip_edges()}, "Entrenador"))
+	campo_entrenador.focus_exited.connect(func() -> void: _aplicar({"entrenador": campo_entrenador.text.strip_edges()}, "Entrenador"))
+	_fila(rejilla, "Entrenador", campo_entrenador)
+	lista_vision = OptionButton.new()
+	for v: String in Personajes3D.VISIONES:
+		lista_vision.add_item(v)
+	lista_vision.item_selected.connect(func(i: int) -> void: _aplicar({"vision_tipo": i}, "Visión del entrenador"))
+	_fila(rejilla, "Te ve", lista_vision)
+	campo_vision = _numero(0, 15)
+	campo_vision.tooltip_text = "Casillas que ve el entrenador"
+	campo_vision.value_changed.connect(func(v: float) -> void: _aplicar({"vision": int(v)}, "Alcance de la visión"))
+	_fila(rejilla, "Alcance", campo_vision)
 	var et := Label.new()
 	et.text = "Lo que dice (una línea en blanco separa páginas; {nombre} = el jugador)"
 	et.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -195,6 +213,9 @@ func llenar() -> void:
 		campo_radio.editable = int(p["comportamiento"]) == 2
 		campo_estilo.text = p["estilo"]
 		casilla_cartel.set_pressed_no_signal(bool(p.get("cartel", false)))
+		campo_entrenador.text = str(p.get("entrenador", ""))
+		lista_vision.select(int(p.get("vision_tipo", 0)))
+		campo_vision.set_value_no_signal(int(p.get("vision", 0)))
 		if campo_mensaje.text != p["mensaje"]:
 			campo_mensaje.text = p["mensaje"]
 	_llenando = false

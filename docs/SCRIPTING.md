@@ -192,6 +192,14 @@ Tienen los nombres y argumentos de pokeemerald (`asm/macros/event.inc`), salvo d
 equipo (texto de Showdown), premio, frase de derrota y formato. Se crean desde el FileSystem:
 clic derecho > *Create New* > *Resource* > *TrainerData*.
 
+**Entrenadores que te ven** (como B2W2, `event_trainer_eye.c`): en el NPC, `trainer_type`
+(`NORMAL` mira al frente, `TODAS_DIRECCIONES` a los cuatro lados) y `trainer_range` (casillas). Al
+verte suena su música de «te ha visto», sale el «!», viene hasta ti y corre **su mismo script**
+(`lock`, `faceplayer`, `trainerbattle_single…`): el entrenador es el del primer `trainerbattle_*` de su
+script. Sin script, basta con poner `trainer = TRAINER_X` en el NPC: lucha con las frases de su
+`TrainerData` (`intro_text`, `lose_text`, `after_text`). Vencido, ya no te ve. Todo en
+[`docs/ENTRENADORES.md`](ENTRENADORES.md) (también en los mapas 3D).
+
 ### Pokémon, objetos y dinero
 | Comando | Qué hace |
 |---|---|

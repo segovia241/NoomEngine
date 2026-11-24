@@ -42,6 +42,7 @@ enum { RUNFOLLOW_ANY, RUNFOLLOW_NORTH_SOUTH, RUNFOLLOW_EAST_WEST, RUNFOLLOW_NORT
 	RUNFOLLOW_NORTH_EAST_WEST, RUNFOLLOW_SOUTH_EAST_WEST }
 const TRAINER_TYPE_NONE := 0
 const TRAINER_TYPE_NORMAL := 1
+const TRAINER_TYPE_ALL_DIRECTIONS := 2
 const TRAINER_TYPE_BURIED := 3
 
 ## Jump: sJumpInitDisplacements / sJumpDisplacements / sJumpY_* (por tipo)
@@ -78,8 +79,17 @@ const STEP_PIXELS: Array = [
 @export_range(0, 15) var range_x: int = 0
 @export_range(0, 15) var range_y: int = 0
 @export_range(0, 15) var elevation: int = 3
-@export var trainer_type: int = TRAINER_TYPE_NONE
-@export var trainer_range: int = 0
+## Entrenador que te ve (TRAINER_TYPE_* de pokeemerald; EvType_GetSightType de B2W2): NORMAL mira
+## solo hacia donde está mirando (TRAINER_SIGHT_FACING), TODAS_DIRECCIONES a los cuatro lados
+## (TRAINER_SIGHT_ALL_DIRS) y ESCONDIDO es el de pokeemerald (mira al frente). Con visión, al verte se
+## acerca con el «!» y corre su script (RpgTrainerSight, docs/ENTRENADORES.md).
+@export_enum("NINGUNO:0", "NORMAL:1", "TODAS_DIRECCIONES:2", "ESCONDIDO:3") var trainer_type: int = TRAINER_TYPE_NONE
+## Casillas que ve (GetActorUserParam(actor, 0) en B2W2).
+@export_range(0, 15) var trainer_range: int = 0
+## Entrenador (TRAINER_X = data/trainers/x.tres) cuando no tiene script: se le habla o te ve y lucha
+## con las frases de su TrainerData (intro_text, lose_text, after_text). Con script_label, el
+## entrenador es el del primer trainerbattle de su script y esto no hace falta.
+@export var trainer := ""
 ## Texto que dice al hablarle con A (msgbox). Vacío = solo emite RpgMap.object_interacted.
 @export_multiline var message: String = ""
 ## Número del objeto en el mapa (local id de pokeemerald): applymovement(2, ...), removeobject(2).

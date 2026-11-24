@@ -35,6 +35,19 @@ const ESPERAS := [32, 64, 96, 128]
 ## data/mensajes, p. ej. «cartel_0»).
 @export var cartel := false
 
+## Cómo ve un entrenador al jugador (EvType_GetSightType de B2W2): NINGUNA, AL_FRENTE (hacia donde
+## mira, TRAINER_SIGHT_FACING) o TODAS (los cuatro lados, TRAINER_SIGHT_ALL_DIRS).
+enum Vision { NINGUNA, AL_FRENTE, TODAS }
+@export_group("Entrenador")
+## Entrenador (TRAINER_X = data/trainers/x.tres): al hablarle lucha con las frases de su TrainerData
+## (intro_text, lose_text); ya vencido dice `mensaje` (o su after_text). Vacío = no es entrenador.
+@export var entrenador := ""
+## Si te ve, se acerca con el «!» y lucha (Campo3DBW2, como RpgTrainerSight del mapa 2D).
+@export var vision_tipo := Vision.NINGUNA
+## Casillas que ve.
+@export_range(0, 15) var vision := 0
+@export_group("")
+
 ## Casilla de la que sale mientras da un paso (también la ocupa).
 var origen := Vector2i.ZERO
 var _rng := RandomNumberGenerator.new()

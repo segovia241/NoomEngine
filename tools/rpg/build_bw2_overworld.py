@@ -44,6 +44,7 @@ RES = os.path.join(BASE, "data", "characters", "bw2")
 NPCS = {
     "youngster": ("youngster", "Joven (OBJ_CODE_YOUNGSTER)"),
     "lass": ("lass", "Chica (OBJ_CODE_LASS)"),
+    "ace_trainer_m": ("ace_trainer_m", "Entrenador Guay (OBJ_CODE_ACE_TRAINER_M; el líder del gimnasio de ejemplo)"),
     "hiker": ("hiker", "Montañero (OBJ_CODE_HIKER)"),
     "nurse": ("nurse", "Enfermera del Centro Pokémon (OBJ_CODE_NURSE)"),
     "clerk_m": ("clerk_m_67", "Dependiente (OBJ_CODE_CLERK_M_67)"),

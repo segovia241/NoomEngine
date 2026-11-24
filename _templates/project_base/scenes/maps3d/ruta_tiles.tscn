@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/maps3d/mapa3d_bw2.gd" id="1"]
 [ext_resource type="Script" path="res://addons/nova_tiles3d/capa_tiles_3d.gd" id="2"]
@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://data/characters/bw2/lass.tres" id="5_nova"]
 [ext_resource type="Resource" path="res://data/characters/bw2/youngster.tres" id="6_nova"]
 [ext_resource type="Resource" path="res://data/characters/bw2/scientist_m.tres" id="7_nova"]
+[ext_resource type="Resource" path="res://data/characters/bw2/ace_trainer_m.tres" id="8_nova"]
 
 [node name="RutaTiles3D" type="Node3D"]
 script = ExtResource("1")
@@ -44,6 +45,16 @@ graficos = ExtResource("7_nova")
 en_casilla = Vector2i(17, 11)
 comportamiento = 1
 mensaje = "Esta ruta no usa ningún trozo de B2W2: todo son tiles 3D pintados en Nova."
+
+[node name="EntrenadorGuay" type="Node3D" parent="Personajes"]
+script = ExtResource("3_nova")
+graficos = ExtResource("8_nova")
+en_casilla = Vector2i(17, 17)
+mirando = 3
+mensaje = "Desde aquí vigilo el camino de la casa. ¡Buen combate!"
+entrenador = "TRAINER_GUAY_SAUL"
+vision_tipo = 1
+vision = 3
 
 [node name="Cartel" type="Node3D" parent="Personajes"]
 script = ExtResource("3_nova")

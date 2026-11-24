@@ -1,0 +1,340 @@
+extends Node
+## Sonda de tests/test_entrenadores.gd (dentro del proyecto): entrenadores que te ven en el Gimnasio de
+## Prueba (2D) y en la Ruta de Teselia (3D), jugados con teclas forzadas, y el líder con su medalla.
+var fails := []
+var map: RpgMap
+## Lo que se ve en cada fotograma mientras un entrenador se acerca (ver _sample).
+var s := {}
+
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func tap(action: String) -> void:
+	Input.action_press(action)
+	await frames(3)
+	Input.action_release(action)
+	await frames(3)
+
+
+func _ready() -> void:
+	get_parent().remove_child.call_deferred(self)
+	get_tree().root.add_child.call_deferred(self)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	GameFlags.set_value("followers", 0)
+	PlayerData.new_game()
+	PlayerData.current.player_name = "Nico"
+	PlayerData.current.add_to_party(PartyPokemon.create("eevee", 30))
+	get_tree().change_scene_to_file("res://scenes/maps/gimnasio_prueba.tscn")
+	await _wait_map()
+	if map == null:
+		return _end()
+	_line_of_sight()
+	await _colegial()
+	await _chica()
+	await _lider()
+	await _ficha()
+	await _tres_d()
+	_end()
+
+
+func _end() -> void:
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func _wait_map() -> void:
+	map = null
+	for i in 1500:
+		await frames(1)
+		var m := get_tree().current_scene as RpgMap
+		if m != null and m.player != null and not RpgMapTravel.is_black() and i > 20:
+			await frames(10)
+			map = m
+			return
+	check(false, "el mapa carga")
+
+
+func _wait_battle() -> Node:
+	for i in 1500:
+		await frames(1)
+		var cur := get_tree().current_scene
+		if cur != null and cur.scene_file_path.ends_with("battle_scene.tscn"):
+			return cur
+	return null
+
+
+## Gana el combate en curso (como test_scripting).
+func _win(battle: Node) -> void:
+	for i in 3000:
+		if battle.mode == 2:
+			break
+		await frames(1)
+	battle.winner = "Tú"
+	battle._finish_battle()
+
+
+func _npc(name: String) -> ObjectEvent:
+	return map.get_node_or_null("Objects/" + name) as ObjectEvent
+
+
+func _message() -> String:
+	return map.message_box._label.text if map.message_box != null and map.message_box.is_open() else ""
+
+
+func _music() -> String:
+	var t := RpgMusic.current()
+	return t.resource_path.get_file().get_basename() if t != null else ""
+
+
+func _place(t: Vector2i, dir: int) -> void:
+	map.forced_held_keys = -1
+	await frames(3)
+	map.player.move_to_map_coords(t.x, t.y)
+	map.player.object_event_turn(dir)
+	await frames(3)
+
+
+## Apunta lo que pasa en este fotograma (el acercamiento y el script del entrenador).
+func _sample(trainer: ObjectEvent) -> void:
+	var m := get_tree().current_scene as RpgMap
+	if m == null or m != map or not is_instance_valid(trainer):
+		return
+	for t in m.tasks:
+		if t is RpgTrainerSight.Approach:
+			s["approach"] = true
+			s["log"] = (t as RpgTrainerSight.Approach).log
+	if m.field_effects != null:
+		for e in m.field_effects.emotion_bubbles(trainer):
+			var tex: String = e.node.texture.resource_path.get_file().get_basename() if e.node.texture else "?"
+			if not s["bubbles"].has(tex):
+				s["bubbles"].append(tex)
+	s["music"][_music()] = true
+	if not s.has("first_text") and not _message().is_empty():
+		s["first_text"] = true
+		s["coords_at_text"] = trainer.current_coords
+		s["player_dir_at_text"] = m.player.facing_direction
+		s["trainer_dir_at_text"] = trainer.facing_direction
+
+
+## Anda hacia `key` hasta que un entrenador te vea; luego pasa los mensajes hasta el combate.
+func _walk_into_sight(key: int, trainer: ObjectEvent) -> Array:
+	s = {"bubbles": [], "music": {}, "log": PackedStringArray()}
+	var texts: Array = []
+	map.forced_held_keys = key
+	for i in 120:
+		await frames(1)
+		_sample(trainer)
+		if map.player_controls_locked:
+			break
+	map.forced_held_keys = -1
+	var last := ""
+	var wait := 0
+	for i in 1500:
+		await frames(1)
+		if get_tree().current_scene != map:
+			break
+		_sample(trainer)
+		var t := _message()
+		if t.is_empty() or not map.message_box.is_printed():
+			continue
+		if t != last:
+			last = t
+			texts.append(t)
+			wait = 0
+		# Pasa el mensaje con A (otra vez si no se cerró).
+		wait += 1
+		if wait % 20 == 10:
+			await tap("nova_a")
+	return texts
+
+
+## Las cuentas de la línea de visión (EventTrainerEye_CalcLineOfSight_*) y de quién es cada entrenador.
+func _line_of_sight() -> void:
+	print("  -- línea de visión")
+	var LOS := RpgTrainerSight
+	check(LOS.line_of_sight(RpgConst.DIR_EAST, 4, Vector2i(2, 12), Vector2i(6, 12)) == 4, "al este, a 4 casillas: le ve")
+	check(LOS.line_of_sight(RpgConst.DIR_EAST, 4, Vector2i(2, 12), Vector2i(7, 12)) == -1, "a 5 casillas: no")
+	check(LOS.line_of_sight(RpgConst.DIR_WEST, 4, Vector2i(2, 12), Vector2i(1, 12)) == 1 and LOS.line_of_sight(RpgConst.DIR_EAST, 4, Vector2i(2, 12), Vector2i(1, 12)) == -1, "solo hacia donde mira")
+	check(LOS.line_of_sight(RpgConst.DIR_NORTH, 3, Vector2i(5, 5), Vector2i(5, 2)) == 3 and LOS.line_of_sight(RpgConst.DIR_SOUTH, 3, Vector2i(5, 5), Vector2i(6, 7)) == -1, "arriba y abajo, en su columna")
+	check(LOS.sight_dirs(ObjectEvent.TRAINER_TYPE_ALL_DIRECTIONS, 1).size() == 4 and LOS.sight_dirs(ObjectEvent.TRAINER_TYPE_NORMAL, 3) == PackedInt32Array([3]), "al frente o a los cuatro lados")
+	var col := _npc("Colegial")
+	var chica := _npc("Chica")
+	check(col.trainer_type == ObjectEvent.TRAINER_TYPE_NORMAL and col.trainer_range == 4 and LOS.trainer_of(map, col) == "TRAINER_COLEGIAL_PABLO", "el Colegial: su entrenador sale del trainerbattle de su script")
+	check(chica.trainer_type == ObjectEvent.TRAINER_TYPE_ALL_DIRECTIONS and LOS.trainer_of(map, chica) == "TRAINER_CHICA_LIDIA", "la Chica: solo inspector (`trainer`)")
+	var gen := LOS.builtin_script("TRAINER_CHICA_LIDIA")
+	check(gen.size() == 2 and NovaScript.has_program(gen[0]) and NovaScript.load_program(gen[0]).error.is_empty(), "su script generado compila (%s)" % [gen])
+	check(LOS.find_trainer(map).is_empty(), "en la entrada no te ve nadie")
+
+
+func _colegial() -> void:
+	print("  -- el Colegial (con script) te ve")
+	var col := _npc("Colegial")
+	# Con algo en medio no te ve: el guía, entre él y la casilla (6, 12).
+	var guia := _npc("Guia")
+	var guia_antes := guia.current_coords
+	guia.move_to_map_coords(4, 12)
+	await _place(Vector2i(6, 12), RpgConst.DIR_NORTH)
+	check(RpgTrainerSight.find_trainer(map).is_empty(), "con alguien en medio, no te ve")
+	await _place(Vector2i(6, 13), RpgConst.DIR_NORTH)
+	guia.move_to_map_coords(guia_antes.x, guia_antes.y)
+	await frames(3)
+	check(not map.player_controls_locked, "fuera de su vista se anda libre")
+	var texts := await _walk_into_sight(RpgInput.UP, col)
+	check(s.get("approach", false), "te ve al pisar su fila: empieza el acercamiento (RpgTrainerSight.Approach)")
+	check(s["music"].has("trainer_eye_01"), "suena su música de «te ha visto» (eye_01 del colegial): %s" % [s["music"].keys()])
+	check(s["bubbles"].has("emotion_bubble_exclamation"), "el «!» sobre su cabeza (%s)" % [s["bubbles"]])
+	var log: PackedStringArray = s["log"]
+	check(log.count("step") == 3 and log.has("turn_player") and log.has("script"), "anda 3 casillas hasta ti, te giras y corre su script (%s)" % [log])
+	check(s.get("coords_at_text") == Vector2i(5, 12), "dice su frase a tu lado (%s)" % [s.get("coords_at_text")])
+	check(s.get("player_dir_at_text") == RpgConst.DIR_WEST and s.get("trainer_dir_at_text") == RpgConst.DIR_EAST, "os miráis")
+	check(texts.size() > 0 and texts[0].contains("Alto ahí"), "su frase del trainerbattle (%s)" % [texts])
+	var battle := await _wait_battle()
+	check(battle != null and battle.trainer_name == "Colegial Pablo", "combate contra el Colegial Pablo")
+	if battle == null:
+		return
+	await _win(battle)
+	await _wait_map()
+	await frames(30)
+	check(NovaScript.trainer_defeated("TRAINER_COLEGIAL_PABLO"), "al ganar queda vencido (TrainerFlagSet)")
+	check(map.tasks.is_empty() and not map.player_controls_locked, "y se suelta el control")
+	await _place(Vector2i(6, 13), RpgConst.DIR_NORTH)
+	map.forced_held_keys = RpgInput.UP
+	for i in 40:
+		await frames(1)
+		if map.player.current_coords.y <= 11:
+			break
+	map.forced_held_keys = -1
+	await frames(20)
+	check(map.player.current_coords.y <= 11 and not map.player_controls_locked, "vencido: ya no te ve (%s)" % map.player.current_coords)
+
+
+func _chica() -> void:
+	print("  -- la Chica (solo inspector) te ve")
+	var chica := _npc("Chica")
+	await _place(Vector2i(6, 9), RpgConst.DIR_NORTH)
+	var texts := await _walk_into_sight(RpgInput.UP, chica)
+	check(s.get("approach", false) and s["music"].has("trainer_eye_02"), "te ve y suena su música (eye_02 de la chica): %s" % [s["music"].keys()])
+	check(texts.size() > 0 and texts[0].contains("Te estaba esperando"), "su frase es el intro_text de su TrainerData (%s)" % [texts])
+	var battle := await _wait_battle()
+	check(battle != null and battle.trainer_name == "Chica Lidia" and battle.trainer_lose_text == "¡Ay! ¡Qué rápido ha sido!", "combate con su texto de derrota")
+	if battle == null:
+		return
+	await _win(battle)
+	await _wait_map()
+	await frames(30)
+	check(NovaScript.trainer_defeated("TRAINER_CHICA_LIDIA"), "vencida")
+	# Hablarle: su frase de después (after_text), sin combate.
+	chica = _npc("Chica")
+	await _place(chica.current_coords - Vector2i(1, 0), RpgConst.DIR_EAST)
+	await tap("nova_a")
+	var seen := ""
+	for i in 200:
+		await frames(1)
+		if map.message_box.is_open() and map.message_box.is_printed():
+			seen = _message()
+			break
+	check(seen.contains("tipo Normal"), "vencida, dice su after_text (%s)" % seen)
+	for i in 10:
+		if not map.message_box.is_open():
+			break
+		await tap("nova_a")
+	await frames(10)
+	check(get_tree().current_scene == map, "y no hay combate")
+
+
+## El líder, la medalla y la MT (fase 2).
+func _lider() -> void:
+	pass
+
+
+## La ficha de entrenador (fase 2).
+func _ficha() -> void:
+	pass
+
+
+# --- 3D --------------------------------------------------------------------------------
+
+func _en3d(zona: String) -> Mapa3DBW2:
+	var m := get_tree().current_scene as Mapa3DBW2
+	if m == null or String(m.info.get("zona", "")) != zona or m.campo == null or m.campo.warps == null:
+		return null
+	return m if not m.campo.warps.pasando and not RpgMapTravel.is_black() else null
+
+
+func _hasta(cond: Callable, n: int) -> bool:
+	for i in n:
+		if cond.call():
+			return true
+		await frames(1)
+	return cond.call()
+
+
+func _tres_d() -> void:
+	print("  -- el entrenador 3D (Ruta de Teselia)")
+	get_tree().change_scene_to_file("res://scenes/maps3d/ruta_tiles.tscn")
+	await _hasta(func() -> bool: return _en3d("ruta_tiles") != null, 600)
+	var m := _en3d("ruta_tiles")
+	check(m != null, "la ruta 3D carga")
+	if m == null:
+		return
+	m.encuentros_activos = false
+	var campo := m.campo
+	var p := m.get_node("Personajes/EntrenadorGuay") as Personaje3DBW2
+	check(p != null and p.entrenador == "TRAINER_GUAY_SAUL" and p.vision_tipo == Personaje3DBW2.Vision.AL_FRENTE and p.vision == 3, "el entrenador 3D con visión (inspector)")
+	if p == null:
+		return
+	var j := m.jugador
+	j.colocar(Vector2i(14, 15), RpgConst.DIR_SOUTH)
+	await frames(5)
+	check(campo.entrenador_que_te_ve().is_empty() and not campo.ocupado, "fuera de su vista, nada")
+	# Anda hacia abajo hasta su fila (17): te ve a 3 casillas.
+	Input.action_press("nova_down")
+	await _hasta(func() -> bool: return campo.ocupado, 120)
+	Input.action_release("nova_down")
+	var vio := await _hasta(func() -> bool: return "te ve EntrenadorGuay" in campo.registro, 60)
+	check(vio and j.casilla == Vector2i(14, 17), "te ve al llegar a su fila (%s)" % j.casilla)
+	var globo := await _hasta(func() -> bool: return m.find_child("Exclamacion", true, false) != null, 30)
+	check(globo and "! EntrenadorGuay" in campo.registro, "el «!» sobre su cabeza")
+	# Su música de «te ha visto» (la de su clase, si el juego la tiene: la del Entrenador Guay no está en la plantilla).
+	var td := NovaScript.trainer_data("TRAINER_GUAY_SAUL")
+	var con_musica := td.encounter_track() != null
+	check(Array(campo.registro).any(func(r: String) -> bool: return r.begins_with("música ")) == con_musica, "su música de «te ha visto», si la tiene (%s)" % [campo.registro])
+	await _hasta(func() -> bool: return campo.caja.is_open(), 600)
+	check(p.casilla == Vector2i(15, 17) and campo.registro.count("paso EntrenadorGuay") == 2, "anda 2 casillas hasta ti (%s)" % p.casilla)
+	check(j.direccion == RpgConst.DIR_EAST and p.direccion == RpgConst.DIR_WEST, "os miráis")
+	var antes := get_tree().current_scene
+	for i in 40:
+		if get_tree().current_scene != antes:
+			break
+		if campo.caja.is_open():
+			Input.action_press("nova_a")
+			await frames(3)
+			Input.action_release("nova_a")
+		await frames(5)
+	var battle := await _wait_battle()
+	check(battle != null and battle.trainer_name == "Entrenador Guay Saúl", "combate contra él")
+	if battle == null:
+		return
+	await _win(battle)
+	await _hasta(func() -> bool: return _en3d("ruta_tiles") != null, 900)
+	m = _en3d("ruta_tiles")
+	check(m != null and NovaScript.trainer_defeated("TRAINER_GUAY_SAUL"), "vuelve a la ruta y queda vencido")
+	if m == null:
+		return
+	await frames(10)
+	m.jugador.colocar(Vector2i(14, 17), RpgConst.DIR_NORTH)
+	await frames(10)
+	check(m.campo.entrenador_que_te_ve().is_empty() and not m.campo.ocupado, "vencido: ya no te ve")

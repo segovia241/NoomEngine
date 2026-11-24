@@ -17,8 +17,13 @@ extends Resource
 @export var base_money := 0
 ## Premio fijo, en vez de calcularlo con `base_money`. 0 = calcularlo.
 @export var prize_money := 0
+## Lo que dice al verte o al hablarle, antes del combate (si no tiene script; con script, el
+## INTRO de su trainerbattle). Vacío = «¡Nuestras miradas se han cruzado! ¡A luchar!».
+@export_multiline var intro_text := ""
 ## Lo que dice al perder (si el script no pone otro texto de derrota).
 @export_multiline var lose_text := ""
+## Lo que dice si le hablas ya vencido (si no tiene script). Vacío = lose_text.
+@export_multiline var after_text := ""
 ## Formato del simulador ("" = el de la escena de combate; p. ej. "gen9randomdoublesbattle").
 @export var battle_format := ""
 ## Clase de B2W2 («youngster», «leader_cheren», «pkmn_trainer_rival»…: las de

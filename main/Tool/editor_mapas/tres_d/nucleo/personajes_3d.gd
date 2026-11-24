@@ -7,12 +7,15 @@ extends RefCounted
 ##
 ## Un personaje: {nombre, graficos (res:// de un RpgObjectGraphics, data/characters/…), casilla
 ## (Vector2i del mundo), mirando (1 abajo, 2 arriba, 3 izquierda, 4 derecha), comportamiento (0 quieto,
-## 1 mirar alrededor, 2 deambular), radio, mensaje, estilo, semilla}.
+## 1 mirar alrededor, 2 deambular), radio, mensaje, estilo, semilla, entrenador (TRAINER_X), vision_tipo
+## (0 sin visión, 1 al frente, 2 a todos lados) y vision (casillas)}.
 
 const NODO := "Personajes"
 const SCRIPT := "res://scripts/maps3d/personaje3d_bw2.gd"
 const CARPETA_GRAFICOS := "data/characters"
 const COMPORTAMIENTOS := ["Quieto", "Mirar alrededor", "Deambular"]
+## Personaje3DBW2.Vision: cómo ve un entrenador al jugador.
+const VISIONES := ["Sin visión", "Al frente", "A todos lados"]
 ## mirando -> [nombre, fila de la hoja (andar arriba, abajo, izquierda, derecha)].
 const DIRECCIONES := {1: ["Abajo", 1], 2: ["Arriba", 0], 3: ["Izquierda", 2], 4: ["Derecha", 3]}
 ## Propiedad de la escena, clave del diccionario y valor por defecto (el de Personaje3DBW2).
@@ -25,12 +28,16 @@ const CAMPOS := [
 	["estilo_mensaje", "estilo", ""],
 	["semilla", "semilla", 0],
 	["cartel", "cartel", false],
+	["entrenador", "entrenador", ""],
+	["vision_tipo", "vision_tipo", 0],
+	["vision", "vision", 0],
 ]
 
 
 static func nuevo(casilla: Vector2i, graficos: String = "") -> Dictionary:
 	return {"nombre": "", "graficos": graficos, "casilla": casilla, "mirando": 1, "comportamiento": 0,
-		"radio": 2, "mensaje": "", "estilo": "", "semilla": 0, "cartel": false}
+		"radio": 2, "mensaje": "", "estilo": "", "semilla": 0, "cartel": false, "entrenador": "", "vision_tipo": 0,
+		"vision": 0}
 
 
 ## Los personajes de la escena, en su orden.

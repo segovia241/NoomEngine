@@ -164,7 +164,7 @@ o `_templates/project_base/`** hay que regenerar la plantilla antes de las prueb
 Está en `docs/PENDIENTES.md` («Scripts»). Lo siguiente útil:
 - **`warp` / `warpsilent`:** con `RpgMapTravel.pending` y `go_through`.
 - **`pokemart`:** con el `mart` del programa (`PksProgram.mart(label)`) y la mochila.
-- **`trainerbattle_double` y los demás tipos:** el entrenador que te ve y viene (`trainer_type`
-  y `trainer_range` del `ObjectEvent` ya existen).
+- **`trainerbattle_double` y los demás tipos.** El entrenador que te ve y viene ya está
+  (`RpgTrainerSight`, docs/ENTRENADORES.md): falta que dos que te ven a la vez luchen juntos.
 - **Un importador de editor** (`EditorImportPlugin`) que compile los `.pks` al importar. Hoy se
   compilan al cargarlos y se guardan en caché.

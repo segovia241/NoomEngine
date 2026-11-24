@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TrainerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/trainer_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trainer_class = "Entrenador Guay"
+trainer_name = "Saúl"
+team = "Herdier
+Level: 12
+- Tackle
+- Bite
+- Take Down"
+intro_text = "¡Te he visto venir por el camino! ¡Veamos de qué eres capaz!"
+lose_text = "¡Vaya! Esta ruta de tiles tiene buenos entrenadores."
+after_text = "Desde aquí vigilo el camino de la casa. ¡Buen combate!"
+class_id = "ace_trainer_m"

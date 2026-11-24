@@ -25,8 +25,9 @@ static func de(e: EventoDoc) -> Array[CampoEvento]:
 			r.append(campo(&"script_label", "Script", C.ETIQUETA_PKS, "", "Etiqueta del .pks del mapa que se ejecuta al hablarle"))
 			r.append(campo(&"message", "Mensaje", C.TEXTO_LARGO, "", "Texto que dice si no tiene script"))
 			r.append(campo(&"event_flag", "Flag", C.FLAG, "", "Si la flag está puesta, el objeto no aparece"))
-			r.append(campo(&"trainer_type", "Entrenador", C.ENUM, 0, "", ["Ninguno:0", "Normal:1", "Enterrado:3"]))
+			r.append(campo(&"trainer_type", "Te ve", C.ENUM, 0, "Entrenador que te ve: al frente o a los cuatro lados", ["Ninguno:0", "Al frente:1", "A todos lados:2", "Enterrado:3"]))
 			r.append(campo(&"trainer_range", "Visión", C.ENTERO, 0, "Casillas que ve el entrenador", [], "", 0, 15))
+			r.append(campo(&"trainer", "Entrenador", C.TEXTO, "", "TRAINER_X si no tiene script: lucha con las frases de su TrainerData"))
 		&"RpgWarp":
 			r.append(campo(&"id", "Id", C.TEXTO, &"door", "Nombre del warp (lo nombran target_warp de otros mapas)"))
 			r.append(campo(&"kind", "Tipo", C.ENUM, 0, "", ["Puerta:0", "Flecha:1", "Paso:2", "Ninguno:3"]))

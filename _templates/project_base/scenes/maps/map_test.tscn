@@ -279,6 +279,14 @@ movement_type = 9
 local_id = 14
 script_label = "MapTest_EventScript_Vecinos"
 
+[node name="GuiaGimnasio" type="Node2D" parent="Objects"]
+position = Vector2(672, 320)
+script = ExtResource("10_kunct")
+graphics = ExtResource("12_hxoo6")
+movement_type = 9
+local_id = 15
+script_label = "MapTest_EventScript_GuiaGimnasio"
+
 [node name="Eventos" type="Node2D" parent="."]
 
 [node name="DisparadorVigilante" type="Node2D" parent="Eventos"]

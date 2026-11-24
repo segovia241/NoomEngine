@@ -145,6 +145,79 @@
    }
   }
  },
+ "ace_trainer_m": {
+  "pokebw2": "ace_trainer_m",
+  "que": "Entrenador Guay (OBJ_CODE_ACE_TRAINER_M; el líder del gimnasio de ejemplo)",
+  "celda": 32,
+  "fotogramas": 7,
+  "animacion_bw2": 2,
+  "genero": "GENDER_MALE",
+  "hojas": {
+   "andar": {
+    "archivo": "andar.png",
+    "columnas": 3,
+    "filas": 4,
+    "celdas": [
+     [
+      [
+       0,
+       false
+      ],
+      [
+       1,
+       false
+      ],
+      [
+       1,
+       true
+      ]
+     ],
+     [
+      [
+       2,
+       false
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       3,
+       true
+      ]
+     ],
+     [
+      [
+       4,
+       false
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       false
+      ]
+     ],
+     [
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       true
+      ],
+      [
+       6,
+       true
+      ]
+     ]
+    ]
+   }
+  }
+ },
  "hiker": {
   "pokebw2": "hiker",
   "que": "Montañero (OBJ_CODE_HIKER)",

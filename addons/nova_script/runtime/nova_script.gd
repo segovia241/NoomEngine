@@ -129,6 +129,23 @@ static func load_program(path: String, reload := false) -> PksProgram:
 	return p
 
 
+## ¿Está ya compilado (en la caché) el programa de `path`?
+static func has_program(path: String) -> bool:
+	return _programs.has(path)
+
+
+## Compila un programa desde un texto y lo guarda en la caché con la ruta `path` (que no tiene por qué
+## existir): así se ejecuta y se retoma tras un combate como uno de archivo. Lo usan los entrenadores
+## configurados solo en el inspector (RpgTrainerSight.builtin_script).
+static func add_program(path: String, source: String) -> PksProgram:
+	_ensure()
+	var p := PksProgram.from_source(source, path)
+	if not p.error.is_empty():
+		push_error("NovaScript: " + p.error)
+	_programs[path] = p
+	return p
+
+
 ## Olvida los programas compilados (para recargar los .pks cambiados).
 static func clear_cache() -> void:
 	_programs.clear()

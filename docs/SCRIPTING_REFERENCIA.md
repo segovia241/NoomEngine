@@ -234,12 +234,15 @@ pasando a minúsculas y quitando los `_`:
 | `trainer_class`, `trainer_name` | «Joven» + «Teo» = «Joven Teo» (lo que dice el combate) |
 | `team` | Su equipo, en el formato de exportación de Showdown (el mismo texto que exporta Showdown) |
 | `prize_money` | Dinero que da al perder |
+| `intro_text` | Lo que dice antes del combate si no tiene script (entrenador solo de inspector; docs/ENTRENADORES.md) |
 | `lose_text` | Lo que dice al perder, si el script no da otro texto |
+| `after_text` | Lo que dice vencido, si no tiene script (vacío = `lose_text`) |
 | `battle_format` | Formato del simulador (vacío = el de la escena de combate) |
 
 **Vencido o no:** se guarda como `trainer:TRAINER_X` en `PlayerData.flags`. Se consulta con
 `defeated(TRAINER_X)`, `checktrainerflag` o `NovaScript.trainer_defeated`, y se cambia con
-`settrainerflag` / `cleartrainerflag`.
+`settrainerflag` / `cleartrainerflag`. Un vencido ya no te ve (entrenadores con visión:
+`trainer_type` y `trainer_range` del NPC, `RpgTrainerSight`; docs/ENTRENADORES.md).
 
 ## 7. Clima
 

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="TrainerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/nova_rpg/game/trainer_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+trainer_class = "Líder"
+trainer_name = "Cheren"
+team = "Patrat
+Level: 11
+- Bite
+- Leer
+- Tackle
+- Work Up
+
+Lillipup
+Level: 13
+- Work Up
+- Bite
+- Leer
+- Tackle"
+lose_text = "Ya veo... Has sacado lo mejor de tus Pokémon."
+class_id = "leader_cheren"
