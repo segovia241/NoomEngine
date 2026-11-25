@@ -1064,3 +1064,9 @@ Medido en los trozos de B2W2: escalera con bordillo de 11 y peldaños de `c12_st
 > hay 2 puntos que revisar, la esquina y la otra parte que marqué / revisa ahí (la esquina de la meseta junto a la escalera)
 
 Esquina en diagonal donde un labio metido se junta con un talud (triángulo de labio + pared en diagonal, sin el pico marrón); el labio sigue junto a la escalera que llega arriba y 4 casillas a ras de la plaza; el rellano de una sola casilla lleva pared de obra. Pasan test_tiles3d, test_ruta_tiles3d, test_editor_mapas_3d y test_nuevo_mapa_3d.
+
+## 238 · 2026-11-25 07:10 · resuelto
+
+> el tile bajo esa barandilla, también a su otro lado (el rellano)
+
+`MallaTiles3D._rellano`: en los rellanos el bordillo es de 11 a cada lado (como en la escalera) y el resto lleva el suelo de dentro; antes la losa ocupaba la casilla entera. Pasan las cuatro pruebas de tiles.

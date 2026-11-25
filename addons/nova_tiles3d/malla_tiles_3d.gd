@@ -122,7 +122,7 @@ static func _casilla(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2
 		_escalera(g, r, ts, c, t, p, dir_rampa, tx)
 	elif inclinada:
 		_quad_tapa(g, _sup(g, str(t.get("tapa", "")), true, fot, fps), p, 0.0, tx)
-	else:
+	elif not _rellano(g, r, ts, c, t, p, tx):
 		_poligono_tapa(_sup(g, str(t.get("tapa", "")), true, fot, fps), poli, luces, 0.0, tx)
 	if not inclinada:
 		for capa: Variant in t.get("capas", []):
@@ -221,6 +221,67 @@ static func _escalera(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector
 				_vertice(s, v, Vector2((ESCALON_FASE + d / paso) * tam_e.x, minf(lejos / ancho_e * tam_e.y, tam_e.y - 0.5)), LUZ_TAPA)
 			else:
 				_vertice(s, v, (Vector2(v.z, v.x) if dir % 2 == 0 else Vector2(v.x, v.z)) * tx, LUZ_TAPA)
+
+
+## El rellano de una escalera de obra: la casilla llana que sigue (arriba o abajo) a un peldaño del borde de
+## la escalera lleva por ese costado el mismo bordillo (`bordillo_ancho`), y el resto con el suelo de la
+## casilla de dentro, como en B2W2 (la losa no ocupa la casilla entera). Devuelve si la ha dibujado.
+static func _rellano(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, t: Dictionary, p: Array, tx: float) -> bool:
+	var bordillo := str(t.get("bordillo", ""))
+	var kb := float(t.get("bordillo_ancho", 0.0))
+	if ts == null or bordillo.is_empty() or kb <= 0.0 or kb >= TILE:
+		return false
+	var fuera := Vector2i.ZERO
+	for l in 4:
+		var hacia: Vector2i = RejillaTiles3D.LADOS[l][0]
+		var v: Vector2i = c + hacia
+		if not r.celdas.has(v):
+			continue
+		var sv := int(r.celdas[v][1])
+		var dv := RejillaTiles3D.rampa(sv)
+		if dv == 0 or not RejillaTiles3D.escalera(sv) or str(ts.tile(RejillaTiles3D.id_de(sv)).get("bordillo", "")).is_empty():
+			continue
+		var sube: Vector2i = RejillaTiles3D.LADOS[dv - 1][0]
+		if sube != hacia and sube != -hacia:
+			continue
+		var lat := Vector2i(hacia.y, hacia.x)
+		var a_mas := _peldano(r, v + lat, dv)
+		var a_menos := _peldano(r, v - lat, dv)
+		if a_mas == a_menos:
+			continue   # en medio de la escalera (o una escalera de una casilla de ancho)
+		fuera = -lat if a_mas else lat
+		break
+	if fuera == Vector2i.ZERO:
+		return false
+	var dentro: Vector2i = c - fuera
+	var tapa := str(t.get("tapa", ""))
+	if r.celdas.has(dentro) and RejillaTiles3D.rampa(int(r.celdas[dentro][1])) == 0:
+		tapa = str(ts.tile(r.suelo_en(dentro)).get("tapa", tapa))
+	var y: float = (p[0] as Vector3).y
+	var x0: float = (p[0] as Vector3).x
+	var z0: float = (p[0] as Vector3).z
+	# El bordillo [b0, b1] y el resto [r0, r1] a lo ancho (x si la escalera va por z).
+	var en_x := fuera.x != 0
+	var o := x0 if en_x else z0
+	var b0 := o + TILE - kb if fuera.x + fuera.y > 0 else o
+	var r0 := o if fuera.x + fuera.y > 0 else o + kb
+	var tex_b := ts.textura(bordillo)
+	var tam := Vector2(tex_b.get_size()) if tex_b != null else Vector2(16, 16)
+	for tramo: Array in [[b0, b0 + kb, true], [r0, r0 + TILE - kb, false]]:
+		var s := _sup(g, bordillo if bool(tramo[2]) else tapa, true, 1, 0.0)
+		var q: Array = []
+		if en_x:
+			q = [Vector3(tramo[0], y, z0), Vector3(tramo[1], y, z0), Vector3(tramo[1], y, z0 + TILE), Vector3(tramo[0], y, z0 + TILE)]
+		else:
+			q = [Vector3(x0, y, tramo[0]), Vector3(x0 + TILE, y, tramo[0]), Vector3(x0 + TILE, y, tramo[1]), Vector3(x0, y, tramo[1])]
+		for k in [0, 1, 2, 0, 2, 3]:
+			var v: Vector3 = q[k]
+			if bool(tramo[2]):
+				var ancho := (v.x if en_x else v.z) - b0
+				_vertice(s, v, Vector2((v.z if en_x else v.x) / (2.0 * TILE) * tam.x, ancho / kb * tam.y), LUZ_TAPA)
+			else:
+				_vertice(s, v, Vector2(v.x, v.z) * tx, LUZ_TAPA)
+	return true
 
 
 ## ¿Es el lado `l` de `c` el costado de una escalera? El de un peldaño (los lados que no son ni la subida ni

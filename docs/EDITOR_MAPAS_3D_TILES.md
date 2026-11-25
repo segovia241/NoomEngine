@@ -310,6 +310,8 @@ acantilados 75-79 %, agua 73 %, escalera 71 %, plaza 70 %, llegada 67 %).
   desde los costados (`escalon_ancho`: 30); a cada lado, un `bordillo` (`C12_tile05`) de `bordillo_ancho`
   (11) en las casillas del borde. Las casillas de las barandillas también son peldaño (llevan el bordillo).
   El muro de sus costados (y el de sus rellanos) es esa losa gris, no la roca de la plaza.
+  En los rellanos (`_rellano`), la casilla llana que sigue a un peldaño del borde lleva el mismo bordillo
+  por ese costado y el resto con el suelo de la casilla de dentro.
 - **La obra sobre un acantilado** (el canto sur de la plaza): debajo va el canto natural del tileset (labio
   de hierba, pared, pie), si el canto sigue más de una casilla; si no, su pared de obra.
 - **El labio metido** sigue junto a una cuesta o escalera que llega arriba y, a ras de una obra a su misma
