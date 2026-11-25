@@ -49,6 +49,10 @@ PREFIJO_DATOS = "hiun"
 # Fuera queda la nieve (kisetu_yuki: 106 piezas que solo tienen dibujo con las texturas de invierno, y los
 # mapas 3D usan siempre el mismo juego de texturas).
 FAMILIAS = [
+    # Los árboles, donde están en B2W2: los sueltos son todos el mismo modelo; los bosquecillos, que B2W2
+    # dibuja con capas de copa compartidas, salen enteros (una pieza por bosquecillo).
+    ("arbol", "Árbol o bosquecillo de Ciudad Hiún", ["ki02c", "ki03ax", "ki03bx", "ki03dx"]),
+    ("arbol_monte", "Árbol de monte", ["C12_ki01", "C12_ki02"]),
     ("farola", "Farola de Ciudad Hiún", ["C12_ight", "C12_l_hikari"]),
     ("barandilla", "Barandilla de la plaza de Ciudad Hiún", ["c12_tesuri", "c12_tesuri02"]),
     ("jardinera", "Jardinera de Ciudad Hiún", ["C12_kadan01", "C12_kadan02", "c12_flower"]),

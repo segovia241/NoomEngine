@@ -7,7 +7,7 @@ extends SceneTree
 ##   - la altura de B2W2 (el agua, 8 más arriba: los tiles la hunden 8, RejillaTiles3D.HUNDIDO_AGUA);
 ##   - el tile, por la textura del suelo de B2W2 (TILES) y su tipo (hierba alta, agua);
 ##   - rampas donde el desnivel con la vecina es de 16 (y escaleras en los escalones de B2W2);
-##   - los árboles de B2W2 (sus modelos: «Árbol de Hiún» y «Árbol de monte») en las casillas de árbol; lo demás que bloquea, con la colisión pintada;
+##   - lo que bloquea, con la colisión pintada; los árboles van con el decorado, en su sitio exacto;
 ##   - el decorado que B2W2 hornea en los trozos (barandillas, farolas, banco, jardineras, vallas, piedras,
 ##     calcas, fondo), como props: sus modelos los saca tools/rpg/build_bw2_decorado.py;
 ##   - los props de Ciudad Hiún (casas, gimnasio, Centro Pokémon, puerta, rocas, carteles, cielo): en B2W2
@@ -146,7 +146,6 @@ func _casilla(c: Vector2i, d: Array) -> void:
 	var clase := tipo & 0xffff if not fuera else 0
 	var flags := (tipo >> 16) & 0xffff if not fuera else FLAG_COLISION
 	var textura := str(d[4])
-	var arbol := str(d[5]) if d[5] is String else ("arbol" if bool(d[5]) else "")
 	var calca := str(d[6]) if d.size() > 6 else ""
 	var nombre := str(TILES.get(textura, "Hierba"))
 	if not fuera and clase in CLASES_AGUA:
@@ -160,27 +159,11 @@ func _casilla(c: Vector2i, d: Array) -> void:
 		altura += int(RejillaTiles3D.HUNDIDO_AGUA)
 	r.pintar(c, t[nombre])
 	r.poner_altura(c, altura)
-	var ancla := str(d[9]).get_slice("@", 0) if d.size() > 9 else ""
-	# Bajo un árbol, si no se pisa, el suelo va a la altura donde está plantado.
-	if cubiertas.has(c) and flags & FLAG_COLISION != 0 and nombre != "Lago":
-		r.poner_altura(c, int(cubiertas[c]))
-	if not ancla.is_empty():
-		r.pintar(c, t["Árbol de monte" if ancla == "arbol_monte" else "Árbol de Hiún"])
 	if flags & FLAG_COLISION == 0 or nombre == "Lago":
 		return
-	# Lo que bloquea: árbol (uno cada dos casillas, como los de B2W2, que ocupan 2 × 2) o edificio.
-	if not arbol.is_empty():
-		# Árbol sin tronco propio (la copa de un bosquecillo): uno cada dos casillas si la suya no es de
-		# la huella de un árbol con ancla (en un bosque se solapan, como en B2W2); las otras, con su colisión.
-		var libre := not cubiertas.has(c)
-		if not ancla.is_empty():
-			pass
-		elif libre and posmod(c.x, 2) == 0 and posmod(c.y, 2) == 0:
-			r.pintar(c, t["Árbol de monte" if arbol == "arbol_monte" else "Árbol de Hiún"])
-		else:
-			r.colisiones[c] = 1
-	else:
-		r.colisiones[c] = 1
+	# Lo que bloquea lleva la colisión pintada. Los árboles no se pintan como tiles: van donde están en
+	# B2W2, sacados de sus trozos (familias «arbol» y «arbol_monte» del decorado).
+	r.colisiones[c] = 1
 
 
 ## Las casillas que en B2W2 son la cara de un acantilado (bloquean, lo más alto que se ve es una cuesta y su

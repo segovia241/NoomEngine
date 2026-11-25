@@ -1047,6 +1047,8 @@ En B2W2 la escalera de la plaza es una sola cuesta de 32 en dos casillas con c12
 
 Análisis con 4 agentes (geometría de B2W2, implementación, capturas, texturas) y reescritura de los bordes de MallaTiles3D: labio tumbado, pared vertical por paños con la textura estirada, pie `gake01a`, cuesta baja `gake01a2`, labio hacia dentro donde el pie se pisa o es obra, esquinas en diagonal, orillas en cuesta, sin luz por vértice, tiras recortadas en vertical. hiun_tiles: caras de acantilado como pie y altura vista en todas las casillas. Igualdad media 61,4 % → 67,5 %.
 
-## 235 · 2026-11-25 04:32 · pendiente
+## 235 · 2026-11-25 04:32 · resuelto
 
 > después: posiciones de los árboles, bordes de las escaleras, elevaciones más inclinadas y pulidas arriba, tonos de las elevaciones; luego capturas y porcentaje de fidelidad
+
+Árboles sacados de los trozos con el decorado, en su sitio exacto (ya no se deducen por casilla); bordes, tonos y forma de las elevaciones, con la reescritura de los bordes (prompt 234). Igualdad media 67,5 % → 76,1 % (plaza 46 → 70 %, llegada 50 → 67 %, escalera 58 → 71 %).

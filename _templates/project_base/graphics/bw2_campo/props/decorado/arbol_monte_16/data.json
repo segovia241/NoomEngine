@@ -1,0 +1,16 @@
+{
+ "nombre": "arbol_monte_16",
+ "descripcion": "Árbol de monte",
+ "familia": "arbol_monte",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "C12_ki02"
+ ],
+ "triangulos": 2,
+ "tamano": [
+  36.81,
+  0.0,
+  36.81
+ ]
+}

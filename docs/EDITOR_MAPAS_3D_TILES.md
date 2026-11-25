@@ -298,6 +298,12 @@ Con el decorado, las escaleras como cuestas de B2W2 y los cantos de la plaza con
 hierba alta 62 %, escalera 56 %, llegada 45 %, plaza 44 %). Con los bordes como B2W2, 67,5 % (acantilado 2 80 %,
 hierba alta 79 %, agua 70 %, acantilado 64 %, escalera 58 %, llegada 50 %, plaza 46 %).
 
+**Los árboles, con el decorado** (25/11): `build_bw2_decorado.py` saca también los árboles (familias `arbol` y
+`arbol_monte`): los sueltos son un mismo modelo y cada bosquecillo —que B2W2 dibuja con capas de copa
+compartidas— sale entero, todos en su sitio exacto (670 piezas, 286 modelos en total). `hiun_tiles` ya no
+pinta árboles como tiles (solo su colisión). Igualdad media: 76,1 % (bosque 92 %, hierba alta 84 %,
+acantilados 75-79 %, agua 73 %, escalera 71 %, plaza 70 %, llegada 67 %).
+
 ### Cómo ampliarlo
 - **Un tile nuevo** sin interfaz: `GeneradorTiles3D.anadir_suelo(ts, {...})` / `anadir_objeto` y
   `ts.guardar()`; con interfaz, «Nuevo tile…». Un campo nuevo del tile se lee en `MallaTiles3D._casilla`

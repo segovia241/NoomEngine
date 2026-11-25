@@ -1,0 +1,16 @@
+{
+ "nombre": "arbol_32",
+ "descripcion": "Árbol o bosquecillo de Ciudad Hiún",
+ "familia": "arbol",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "ki03bx"
+ ],
+ "triangulos": 6,
+ "tamano": [
+  128.0,
+  0.0,
+  64.0
+ ]
+}
