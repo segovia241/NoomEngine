@@ -1,6 +1,8 @@
 # Port del simulador de Pokémon Showdown a GDScript nativo
 
 Objetivo: replicar la lógica de combate de `pokemon-showdown/sim` en Godot, sin
+
+Para llevar el sistema a otro proyecto, recortarlo o refactorizarlo: `docs/EXPORTAR_COMBATE.md`.
 Node, usando `Callable` para los callbacks de movimientos, habilidades, objetos
 y condiciones. Código en `addons/nova_battle/`.
 

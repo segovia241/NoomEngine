@@ -1160,3 +1160,15 @@ Solo apareció ahí (el script de capturas lo teletransporta). Comprobado en el 
 > corregir eso, no debería suceder, mira cómo está cuadrado (el saliente de la Ruta 101)
 
 El escalón bajo (menos de 32, con pie que se pisa) va ahora en talud dentro de la casilla, con las esquinas que sobresalen cortadas en diagonal y los rincones cerrados con su pieza (`_talud_bajo`, `_rincon_bajo`). Ciudad Hiún no cambia (83,2 %). Pasan las pruebas de tiles y la del terreno editable.
+
+## 254 · 2026-11-25 13:00 · resuelto
+
+> revisa el sistema de showdown, compáralo con el implementado en NoomEngine (solo lectura): ¿está todo nativo en Godot o incompleto, y qué falta?
+
+El simulador está entero y nativo (sim, datos, callbacks, 50 mods, validador, estado; mismo commit de Showdown, `965a535`). Falta: `sim/dex-text.ts`/`data/text` (no transpilados), comandos del flujo (`editbattle`, `chat`, `eval`, `request*`...), muchos mensajes del log en `battle_scene.gd`, una IA de entrenadores y los combates rotatorios.
+
+## 255 · 2026-11-25 13:10 · resuelto
+
+> documenta cómo llevar el sistema de combate a otro proyecto de Godot o mejorarlo, para que otra IA lo refactorice (solo individuales, dobles y todas las mecánicas)
+
+`docs/EXPORTAR_COMBATE.md`: capas del sistema, reglas (Showdown como fuente de verdad, no editar lo generado, determinismo, protocolo), opción A (copiar tal cual), B (recortar desde el transpilador), C (refactor con fachada y pruebas diferenciales), qué rehacer de la capa del juego, lo incompleto y una lista de comprobación.
