@@ -1,0 +1,16 @@
+{
+ "nombre": "piedra_00",
+ "descripcion": "Piedras del río",
+ "familia": "piedra",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "C12_isi01"
+ ],
+ "triangulos": 24,
+ "tamano": [
+  19.5,
+  8.31,
+  18.25
+ ]
+}

@@ -60,9 +60,10 @@ func _init() -> void:
 	suelo.call("Camino de piedra", {"tapa": _t("michi02b"), "borde": [[_t("michi02a"), 8]]})
 	suelo.call("Sendero", {"tapa": _t("michi03b"), "borde": [[_t("michi03a"), 6]]})
 	suelo.call("Arena", {"tapa": _t("sea_jimen", "shared_dansa01a_102"), "tipo": Tileset3D.TIPO_ARENA, "cornisa": _t("gake1_2")})
-	# Las baldosas de Ciudad Hiún, de obra: bordillo de piedra (C12_tile04) en los escalones de 8, muro gris
-	# (C12_kabe01) en los desniveles altos y los peldaños blancos (c12_step) en sus escaleras.
-	var obra := {"cornisa": _t("C12_tile04"), "pared": _t("C12_kabe01"), "escalon": _peldanos(_t("c12_step"))}
+	# Las baldosas de Ciudad Hiún, de obra, con lo que usa B2W2 en sus cantos: la losa gris (C12_tile05, la
+	# de los lados de las escaleras y el canto de la plaza) arriba, la roca de la plaza (c12_gake01: la plaza
+	# se apoya en un acantilado, no en un muro) debajo, y los peldaños blancos (c12_step) en sus escaleras.
+	var obra := {"cornisa": _t("C12_tile05"), "pared": _t("c12_gake01"), "escalon": _peldanos(_t("c12_step"))}
 	suelo.call("Baldosa", {"tapa": _t("C12_tile"), "borde": [[_t("C12_tile04"), 4]]}.merged(obra))
 	# Las otras baldosas de la plaza de Ciudad Hiún (sin borde: van juntas).
 	for par in [["Baldosa gris", "C12_tile02"], ["Baldosa clara", "C12_tile03"], ["Baldosa de plaza", "C12_tile05"], ["Baldosa oscura", "C12_tile07"], ["Baldosa lisa", "C12_tile06"]]:

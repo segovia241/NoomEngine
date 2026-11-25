@@ -1,0 +1,16 @@
+{
+ "nombre": "escalon_05",
+ "descripcion": "Escalón y remates del suelo",
+ "familia": "escalon",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "gake1_0"
+ ],
+ "triangulos": 1,
+ "tamano": [
+  8.12,
+  5.12,
+  8.72
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "nombre": "hojas_00",
+ "descripcion": "Flores u hojas de temporada",
+ "familia": "hojas",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "kisetu_hana"
+ ],
+ "triangulos": 12,
+ "tamano": [
+  96.0,
+  0.0,
+  16.0
+ ]
+}

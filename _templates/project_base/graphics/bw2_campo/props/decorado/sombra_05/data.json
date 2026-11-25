@@ -1,0 +1,16 @@
+{
+ "nombre": "sombra_05",
+ "descripcion": "Sombra horneada",
+ "familia": "sombra",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "kage_out"
+ ],
+ "triangulos": 6,
+ "tamano": [
+  46.28,
+  0.0,
+  186.48
+ ]
+}

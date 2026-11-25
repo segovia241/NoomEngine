@@ -273,6 +273,19 @@ casilla). Sale solo cuando la casilla del pie bloquea (en B2W2 nunca se pisa) y 
 si no, la pared es vertical como antes. Con eso la igualdad media sube a 55,4 % (hierba alta 57 %,
 acantilado 2 63 %).
 
+**El decorado de los trozos** (`tools/rpg/build_bw2_decorado.py`): en B2W2 las barandillas, farolas, el banco,
+las jardineras, las vallas, las piedras, las calcas del suelo (sombras, matas de hierba, desgaste del camino) y
+el fondo (montañas, bruma, borde del bosque) van dentro del modelo de cada trozo, no son props. El script junta
+los triángulos de esos materiales (por familias), los separa en piezas (los que comparten vértices) y junta
+las piezas iguales —también giradas— en un solo modelo: de Ciudad Hiún salen 229 piezas con 131 modelos
+(`graphics/bw2_campo/props/decorado/<familia>_<NN>/model.glb`, carpeta «decorado» del catálogo del editor) y
+dónde va cada una (`tools/rpg/datos/hiun_decorado.json`). `hiun_tiles` las pone como props. La nieve
+(`kisetu_yuki`) queda fuera: solo tiene dibujo con las texturas de invierno.
+
+Con el decorado, las escaleras como cuestas de B2W2 y los cantos de la plaza con sus texturas (losa gris
+`C12_tile05` y roca `c12_gake01`), la igualdad media es 61,4 % (bosque 94 %, agua 69 %, acantilados 59-63 %,
+hierba alta 62 %, escalera 56 %, llegada 45 %, plaza 44 %).
+
 ### Cómo ampliarlo
 - **Un tile nuevo** sin interfaz: `GeneradorTiles3D.anadir_suelo(ts, {...})` / `anadir_objeto` y
   `ts.guardar()`; con interfaz, «Nuevo tile…». Un campo nuevo del tile se lee en `MallaTiles3D._casilla`

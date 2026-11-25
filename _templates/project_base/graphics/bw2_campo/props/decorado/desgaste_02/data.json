@@ -1,0 +1,16 @@
+{
+ "nombre": "desgaste_02",
+ "descripcion": "Desgaste del camino",
+ "familia": "desgaste",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "michi_hage02"
+ ],
+ "triangulos": 2,
+ "tamano": [
+  45.34,
+  0.0,
+  45.34
+ ]
+}

@@ -8,6 +8,8 @@ extends SceneTree
 ##   - el tile, por la textura del suelo de B2W2 (TILES) y su tipo (hierba alta, agua);
 ##   - rampas donde el desnivel con la vecina es de 16 (y escaleras en los escalones de B2W2);
 ##   - los árboles de B2W2 (sus modelos: «Árbol de Hiún» y «Árbol de monte») en las casillas de árbol; lo demás que bloquea, con la colisión pintada;
+##   - el decorado que B2W2 hornea en los trozos (barandillas, farolas, banco, jardineras, vallas, piedras,
+##     calcas, fondo), como props: sus modelos los saca tools/rpg/build_bw2_decorado.py;
 ##   - los props de Ciudad Hiún (casas, gimnasio, Centro Pokémon, puerta, rocas, carteles, cielo): en B2W2
 ##     no son parte del suelo sino modelos sueltos, y un mapa de tiles los lleva igual (Props).
 ## La casilla (x, z) de B2W2 es la (x - ORIGEN.x, z - ORIGEN.y) de este mapa.
@@ -17,6 +19,8 @@ const BASE := "res://_templates/project_base"
 const ZONA := "hiun_tiles"
 const TILESET := "res://data/tiles3d/teselia.json"
 const DATOS := "res://tools/rpg/datos/hiun_casillas.json"
+const DECORADO := "res://tools/rpg/datos/hiun_decorado.json"
+const ALZA_DECORADO := 0.1
 const ORIGEN := Vector2i(32, 672)
 const ANCHO := 64
 const ALTO := 96
@@ -33,7 +37,6 @@ const TILES := {
 	"C12_tile": "Baldosa", "C12_tile04": "Baldosa", "C12_tile02": "Baldosa gris", "C12_tile06": "Baldosa lisa",
 	"C12_tile06_b": "Baldosa lisa", "C12_tile03": "Baldosa clara", "C12_tile05": "Baldosa de plaza",
 	"C12_tile07": "Baldosa oscura",
-	"C12_saien01": "Flores", "C12_saien02": "Flores", "C12_saien03": "Flores",
 	"ike01": "Lago",
 }
 ## Clases de casilla de B2W2 (los 16 bits de abajo del tipo).
@@ -99,6 +102,22 @@ func _init() -> void:
 		tp.origin -= mover
 		if doc.anadir(str(p["nombre"]), str(p["modelo"]), tp).is_empty():
 			push_error(doc.error)
+	# El decorado que en B2W2 va dentro de los trozos (barandillas, farolas, banco, jardineras, vallas,
+	# piedras, calcas del suelo, fondo): sus modelos y dónde va cada uno (build_bw2_decorado.py). Un pelo
+	# por encima (ALZA_DECORADO) para que lo que va a ras del suelo no pelee con la tapa de los tiles.
+	var decorado: Variant = JSON.parse_string(FileAccess.get_file_as_string(DECORADO))
+	var puestos := 0
+	if decorado is Array:
+		for p: Dictionary in decorado:
+			var pos: Array = p["posicion"]
+			var td := Transform3D(Basis(Vector3.UP, PI / 2.0 * int(p["giro"])),
+					Vector3(float(pos[0]), float(pos[1]) + ALZA_DECORADO, float(pos[2])) - mover)
+			var nombre := doc.nombre_libre(str(p["modelo"]).get_base_dir().get_file())
+			if doc.anadir(nombre, str(p["modelo"]), td).is_empty():
+				push_error(doc.error)
+			else:
+				puestos += 1
+	print("Decorado: %d piezas" % puestos)
 	doc.info["llegada"] = [LLEGADA.x - ORIGEN.x, LLEGADA.y - ORIGEN.y]
 	# Lo mismo que Ciudad Hiún: cartel, icono y animaciones de patrón.
 	var datos_hiun := original.info
@@ -165,7 +184,7 @@ func _casilla(c: Vector2i, d: Array) -> void:
 ## Las cuestas y escaleras de B2W2: una casilla cuyo centro queda a media altura (8 sobre un múltiplo de 16)
 ## entre una vecina más alta y la de enfrente más baja es una pendiente de 16 por casilla (las escaleras de
 ## la plaza bajan 32 en dos casillas). Se pone su base 8 más abajo y una rampa hacia la alta; con la textura
-## de escalones de B2W2, escalera. Las casillas bloqueadas de los lados bajan igual (medido: como bloques llanos se parece menos).
+## de escalones de B2W2, escalera.
 func _cuestas(casillas: Dictionary) -> void:
 	for c: Vector2i in casillas:
 		var d: Array = casillas[c]
@@ -173,6 +192,10 @@ func _cuestas(casillas: Dictionary) -> void:
 			continue
 		var h := float(d[2])
 		if not is_equal_approx(fposmod(h, 16.0), 8.0):
+			continue
+		# Una casilla bloqueada con suelo llano a la vista (junto a la escalera: el monte o el bosque de
+		# abajo) no es cuesta: va a esa altura.
+		if (int(d[3]) >> 16) & FLAG_COLISION and d.size() > 8 and float(d[8]) >= 0.0:
 			continue
 		for dir in range(1, 5):
 			var paso: Vector2i = RejillaTiles3D.LADOS[dir - 1][0]

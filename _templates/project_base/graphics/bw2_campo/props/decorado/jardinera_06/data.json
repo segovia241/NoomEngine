@@ -1,0 +1,16 @@
+{
+ "nombre": "jardinera_06",
+ "descripcion": "Jardinera de Ciudad Hiún",
+ "familia": "jardinera",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "c12_flower"
+ ],
+ "triangulos": 4,
+ "tamano": [
+  29.81,
+  9.22,
+  4.31
+ ]
+}

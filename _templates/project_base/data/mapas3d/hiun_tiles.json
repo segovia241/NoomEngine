@@ -264,6 +264,820 @@
 				10497,
 				10497
 			]
+		},
+		"res://graphics/bw2_campo/props/decorado/farola_00/model.glb": {
+			"C12_ight": [
+				10497,
+				10497
+			],
+			"C12_l_hikari": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/farola_01/model.glb": {
+			"C12_ight": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/farola_02/model.glb": {
+			"C12_ight": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_00/model.glb": {
+			"c12_tesuri02": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_01/model.glb": {
+			"c12_tesuri02": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_02/model.glb": {
+			"c12_tesuri02": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_03/model.glb": {
+			"c12_tesuri02": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_04/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_05/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_06/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_07/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_08/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_09/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_10/model.glb": {
+			"c12_tesuri02": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_11/model.glb": {
+			"c12_tesuri02": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_12/model.glb": {
+			"c12_tesuri02": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_13/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_14/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_15/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_16/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_17/model.glb": {
+			"c12_tesuri02": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_18/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_19/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_20/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_21/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_22/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_23/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_24/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_25/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_26/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_27/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/barandilla_28/model.glb": {
+			"c12_tesuri": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/jardinera_00/model.glb": {
+			"C12_kadan01": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/jardinera_01/model.glb": {
+			"C12_kadan01": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/jardinera_02/model.glb": {
+			"C12_kadan01": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/jardinera_03/model.glb": {
+			"C12_kadan02": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/jardinera_04/model.glb": {
+			"C12_kadan02": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/jardinera_05/model.glb": {
+			"c12_flower": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/jardinera_06/model.glb": {
+			"c12_flower": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/banco_00/model.glb": {
+			"nagaisu": [
+				33071,
+				33071
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/valla_00/model.glb": {
+			"out_65_saku": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/valla_01/model.glb": {
+			"C12_saku02": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/valla_02/model.glb": {
+			"C12_saku01": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/valla_03/model.glb": {
+			"saku01a": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/valla_04/model.glb": {
+			"saku01a": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/valla_05/model.glb": {
+			"saku01a": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/valla_06/model.glb": {
+			"out_65_saku": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/valla_07/model.glb": {
+			"out_65_saku": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/valla_08/model.glb": {
+			"out_65_saku": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/valla_09/model.glb": {
+			"saku01a": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/valla_10/model.glb": {
+			"saku01a": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/valla_11/model.glb": {
+			"saku01a": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/valla_12/model.glb": {
+			"C12_saku01": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/valla_13/model.glb": {
+			"saku01a": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/valla_14/model.glb": {
+			"saku01a": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/valla_15/model.glb": {
+			"saku01a": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/poste_00/model.glb": {
+			"c12_post01": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/poste_01/model.glb": {
+			"c12_post01": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/piedra_00/model.glb": {
+			"C12_isi01": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/piedra_01/model.glb": {
+			"C12_isi01": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/piedra_02/model.glb": {
+			"C12_isi02": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/piedra_03/model.glb": {
+			"C12_isi02": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/piedra_04/model.glb": {
+			"C12_isi03": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/huerto_00/model.glb": {
+			"C12_saien01": [
+				10497,
+				10497
+			],
+			"C12_saien02": [
+				10497,
+				10497
+			],
+			"C12_saien03": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/huerto_01/model.glb": {
+			"C12_saien05": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/huerto_02/model.glb": {
+			"C12_saien04": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/huerto_03/model.glb": {
+			"C12_saien05": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/huerto_04/model.glb": {
+			"C12_saien05": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/fondo_00/model.glb": {
+			"c12_air": [
+				10497,
+				33648
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/fondo_01/model.glb": {
+			"C12_yama002": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/fondo_02/model.glb": {
+			"C12_mori_hasi": [
+				10497,
+				10497
+			],
+			"C12_yama002": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/fondo_03/model.glb": {
+			"C12_mori_hasi": [
+				10497,
+				10497
+			],
+			"C12_yama002": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/fondo_04/model.glb": {
+			"C12_mori_hasi": [
+				10497,
+				10497
+			],
+			"C12_yama002": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/fondo_05/model.glb": {
+			"C12_yama001": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/fondo_06/model.glb": {
+			"C12_yama003": [
+				10497,
+				10497
+			],
+			"C12_yama004": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/fondo_07/model.glb": {
+			"mizu_sita2": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/fondo_08/model.glb": {
+			"C12_yama001": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/fondo_09/model.glb": {
+			"mizu_sita2": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_00/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_01/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_02/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_03/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_04/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_05/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_06/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_07/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_08/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_09/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_10/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_11/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_12/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_13/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_14/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_15/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_16/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_17/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_18/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/sombra_19/model.glb": {
+			"kage_out": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/mata_00/model.glb": {
+			"ue_grass00": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/mata_01/model.glb": {
+			"ue_grass00": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/mata_02/model.glb": {
+			"ue_grass00": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/mata_03/model.glb": {
+			"ue_grass00": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/mata_04/model.glb": {
+			"ue_grass00": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/mata_05/model.glb": {
+			"ue_grass00": [
+				33071,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/mata_06/model.glb": {
+			"ue_grass01": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/hojas_00/model.glb": {
+			"kisetu_hana": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/hojas_01/model.glb": {
+			"kisetu_hana": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/hojas_02/model.glb": {
+			"kisetu_hana": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/hojas_03/model.glb": {
+			"kisetu_hana": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/hojas_04/model.glb": {
+			"kisetu_hana": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/hojas_05/model.glb": {
+			"kisetu_hana": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/hojas_06/model.glb": {
+			"kisetu_hana": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/desgaste_00/model.glb": {
+			"michi_hage": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/desgaste_01/model.glb": {
+			"michi_hage": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/desgaste_02/model.glb": {
+			"michi_hage02": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/desgaste_03/model.glb": {
+			"michi_hage": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/desgaste_04/model.glb": {
+			"michi_hibi": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/desgaste_05/model.glb": {
+			"michi_isi": [
+				33071,
+				33071
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/desgaste_06/model.glb": {
+			"michi_hibi": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/desgaste_07/model.glb": {
+			"michi_hage02": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/desgaste_08/model.glb": {
+			"michi_hibi": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/suelo_bosque_00/model.glb": {
+			"t02_ki_sita": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/suelo_bosque_01/model.glb": {
+			"t02_ki_sita": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/suelo_bosque_02/model.glb": {
+			"t02_ki_sita": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/escalon_00/model.glb": {
+			"dansa01a": [
+				10497,
+				33071
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/escalon_01/model.glb": {
+			"out_65_dan_2": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/escalon_02/model.glb": {
+			"gake1_0": [
+				10497,
+				33071
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/escalon_03/model.glb": {
+			"gake1_0": [
+				10497,
+				33071
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/escalon_04/model.glb": {
+			"gake1_0": [
+				10497,
+				33071
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/escalon_05/model.glb": {
+			"gake1_0": [
+				10497,
+				33071
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/escalon_06/model.glb": {
+			"gake1_0": [
+				10497,
+				33071
+			]
 		}
 	},
 	"warps": [],

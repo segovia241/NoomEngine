@@ -1,0 +1,16 @@
+{
+ "nombre": "suelo_bosque_00",
+ "descripcion": "Suelo bajo los árboles",
+ "familia": "suelo_bosque",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "t02_ki_sita"
+ ],
+ "triangulos": 9,
+ "tamano": [
+  96.0,
+  0.0,
+  256.0
+ ]
+}

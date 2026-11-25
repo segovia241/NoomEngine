@@ -242,7 +242,7 @@
 		{
 			"nombre": "Baldosa de plaza",
 			"clase": "suelo",
-			"tapa": "baldosa_de_plaza.png",
+			"tapa": "baldosa_cornisa.png",
 			"pared": "baldosa_pared.png",
 			"cornisa": "baldosa_cornisa.png",
 			"escalon": "baldosa_escalon.png",

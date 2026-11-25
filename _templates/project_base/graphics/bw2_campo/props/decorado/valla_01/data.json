@@ -1,0 +1,16 @@
+{
+ "nombre": "valla_01",
+ "descripcion": "Valla de madera",
+ "familia": "valla",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "C12_saku02"
+ ],
+ "triangulos": 10,
+ "tamano": [
+  5.0,
+  15.17,
+  5.0
+ ]
+}

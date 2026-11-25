@@ -1,0 +1,16 @@
+{
+ "nombre": "banco_00",
+ "descripcion": "Banco de Ciudad Hiún",
+ "familia": "banco",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "nagaisu"
+ ],
+ "triangulos": 18,
+ "tamano": [
+  24.0,
+  13.0,
+  11.0
+ ]
+}

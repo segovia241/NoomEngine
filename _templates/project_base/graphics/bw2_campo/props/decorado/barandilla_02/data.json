@@ -1,0 +1,16 @@
+{
+ "nombre": "barandilla_02",
+ "descripcion": "Barandilla de la plaza de Ciudad Hiún",
+ "familia": "barandilla",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "c12_tesuri02"
+ ],
+ "triangulos": 6,
+ "tamano": [
+  4.0,
+  48.0,
+  53.0
+ ]
+}

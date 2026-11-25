@@ -43,13 +43,18 @@ func _ready() -> void:
 	var area := {}   # casilla -> {textura: votos}
 	var arboles := {}
 	# No son suelo: la capa de aire (c12_air) y los halos de las farolas (C12_l_hikari, C12_ight).
-	const NO_SUELO := ["c12_air", "C12_l_hikari", "C12_ight"]
+	# Tampoco el decorado que va encima del suelo (tools/rpg/build_bw2_decorado.py lo saca como modelos):
+	# farolas, barandillas (su pasamanos es llano), jardineras, banco, vallas, poste, piedras y el fondo.
+	const NO_SUELO := ["c12_air", "C12_l_hikari", "C12_ight", "c12_tesuri", "c12_tesuri02", "C12_kadan01",
+			"C12_kadan02", "c12_flower", "nagaisu", "saku01a", "out_65_saku", "C12_saku01", "C12_saku02",
+			"c12_post01", "C12_isi01", "C12_isi02", "C12_isi03", "C12_yama001", "C12_yama002", "C12_yama003",
+			"C12_yama004", "C12_mori_hasi", "mizu_sita2"]
 	const CALCAS := ["kage_out", "ue_grass00", "ue_grass01", "shore01", "kusa_ec3", "hana01_1", "kisetu_hana", "kisetu_yuki"]
 	var calcas := {}   # casilla -> {calca: votos}
 	var techos := {}   # casilla -> altura más alta de lo que hay encima del terreno (tejados)
 	var fuera := {}    # casilla fuera del terreno -> {y, votos: {textura: n}}
 	var troncos := {}   # esquina de casillas -> {n, cual, pie}: triángulos de tronco que la votan
-	var vistos := {}   # casilla -> {altura y redondeada: votos} del suelo que se ve (para las que bloquean)
+	var vistos := {}   # casilla -> {punto de muestra: [altura de lo más alto que se ve, ¿llano?]}
 	var muestras := [Vector2(8, 8), Vector2(4, 4), Vector2(12, 4), Vector2(4, 12), Vector2(12, 12)]
 	for mi: MeshInstance3D in m.get_node("Trozos").find_children("*", "MeshInstance3D", true, false):
 		if mi.mesh == null:
@@ -112,12 +117,15 @@ func _ready() -> void:
 							var y := a.y - (nn.x * (q.x - a.x) + nn.z * (q.y - a.z)) / nn.y
 							var t := m.terreno_base_en(Vector3(q.x, 0, q.y))
 							var cas := Vector2i(cx, cz)
-							# Solo suelo llano: ni el labio (gake1_*) ni los taludes de los acantilados.
-							if absf(nor.normalized().y) > 0.97 and not nombre in CALCAS and not nombre.begins_with("gake1_"):
-								var vy := snappedf(y, 8.0)
+							# Lo más alto que se ve en cada punto de muestra (sin calcas): su altura y si es llano
+							# (ni el labio gake1_* ni un talud o una cuesta).
+							if not nombre in CALCAS:
+								var clave := "%d,%d" % [int(mu.x), int(mu.y)]
 								if not vistos.has(cas):
 									vistos[cas] = {}
-								vistos[cas][vy] = int(vistos[cas].get(vy, 0)) + 1
+								var ant: Array = vistos[cas].get(clave, [-INF, false])
+								if y > float(ant[0]):
+									vistos[cas][clave] = [y, absf(nn.y) > 0.97 and not nombre.begins_with("gake1_")]
 							if t.is_empty():
 								# Fuera del terreno (lo que B2W2 dibuja alrededor: bosque, suelo): el suelo
 								# más bajo que se ve, con su altura.
@@ -174,12 +182,22 @@ func _ready() -> void:
 				# Altura del suelo que se ve (la más votada; con empate, la más alta): en las casillas que
 				# bloquean, el terreno de B2W2 no tiene por qué coincidir con lo dibujado.
 				var vista := -1.0
-				var mv := 0
-				for vy in vistos.get(cas, {}):
-					var n: int = vistos[cas][vy]
-					if n > mv or (n == mv and float(vy) > vista):
-						mv = n
-						vista = float(vy)
+				var planos := {}
+				var inclinados := 0
+				for clave in vistos.get(cas, {}):
+					var par: Array = vistos[cas][clave]
+					if bool(par[1]):
+						var vy := snappedf(float(par[0]), 8.0)
+						planos[vy] = int(planos.get(vy, 0)) + 1
+					else:
+						inclinados += 1
+				# Con una cuesta o un talud encima en la mitad de los puntos o más, no hay suelo llano a la vista.
+				if inclinados * 2 < (vistos.get(cas, {}) as Dictionary).size():
+					var mv := 0
+					for vy in planos:
+						if int(planos[vy]) > mv or (int(planos[vy]) == mv and float(vy) > vista):
+							mv = int(planos[vy])
+							vista = float(vy)
 				out.append([cas.x, cas.y, snappedf(float(t["altura"]), 0.5), int(t["tipo"]), mejor, arboles.get(cas, ""), cal, techo, vista, anclas.get(cas, "")])
 	# Lo que hay fuera del terreno: [x, z, altura, -1 (sin tipo: no se pisa), textura, árbol, "", -1].
 	for cas: Vector2i in fuera:

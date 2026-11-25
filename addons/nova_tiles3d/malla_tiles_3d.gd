@@ -308,7 +308,7 @@ static func _paredes(g: Dictionary, r: RejillaTiles3D, c: Vector2i, poli: Array,
 		var qb: Dictionary = poli[(i + 1) % n]
 		var a: Vector3 = qa["v"]
 		var b: Vector3 = qb["v"]
-		var e := {"a": a, "b": b, "talud": 0.0}
+		var e := {"a": a, "b": b, "talud": 0.0, "lado": -1}
 		var pie: Vector2i
 		if int(qa["k"]) == int(qb["k"]):
 			# El chaflán de la esquina k: baja hasta la más alta de las tres vecinas de esa esquina.
@@ -325,6 +325,7 @@ static func _paredes(g: Dictionary, r: RejillaTiles3D, c: Vector2i, poli: Array,
 		else:
 			var l := int(qa["k"])
 			var lado: Array = RejillaTiles3D.LADOS[l]
+			e["lado"] = l
 			pie = c + lado[0]
 			var o: Array = RejillaTiles3D.LADOS[(l + 2) % 4]
 			var na: Variant = r.esquina(pie, o[2])
@@ -346,9 +347,58 @@ static func _paredes(g: Dictionary, r: RejillaTiles3D, c: Vector2i, poli: Array,
 		if float(e["talud"]) <= 0.0:
 			_cara(g, e["a"], e["b"], e["ba"], e["bb"], e["eje_x"], e["luz"], pared, cornisa, tx)
 			continue
-		var oa := _inglete(e, aristas[(i - 1 + n) % n])
-		var ob := _inglete(e, aristas[(i + 1) % n])
+		var ant: Dictionary = aristas[(i - 1 + n) % n]
+		var sig: Dictionary = aristas[(i + 1) % n]
+		var oa := _inglete(e, ant)
+		var ob := _inglete(e, sig)
 		_cara_talud(g, e["a"], e["b"], oa, ob, e["ba"], e["eje_x"], e["luz"], pared, cornisa, tx)
+		# Donde el talud acaba (la pared sigue vertical, o no sigue), su costado se cierra.
+		var l := int(e["lado"])
+		if l < 0:
+			continue
+		for punta: Array in [[ant, e["a"], oa, (l + 3) % 4], [sig, e["b"], ob, (l + 1) % 4]]:
+			var otra: Dictionary = punta[0]
+			if float(otra["talud"]) > 0.0:
+				continue
+			# Si la arista de al lado es otro lado de la casilla (esquina sin chaflán), el talud puede seguir
+			# en la casilla vecina a lo largo de la pared.
+			if int(otra["lado"]) >= 0 and _talud_lado(r, c + (RejillaTiles3D.LADOS[int(punta[3])][0] as Vector2i), l):
+				continue
+			_costado_talud(g, punta[1], punta[2], e["ba"], e["eje_x"], float(e["luz"]) * 0.9, pared, not cornisa.is_empty(), tx)
+
+
+## ¿Va en talud la pared del lado `l` de la casilla `c`? (lo mismo que decide _paredes para ese lado).
+static func _talud_lado(r: RejillaTiles3D, c: Vector2i, l: int) -> bool:
+	if not r.celdas.has(c):
+		return false
+	var lado: Array = RejillaTiles3D.LADOS[l]
+	var pie: Vector2i = c + lado[0]
+	if not r.celdas.has(pie) or not r.bloquea(pie):
+		return false
+	var e := r.esquinas(c)
+	var a: float = e[lado[1]]
+	var b: float = e[lado[2]]
+	var o: Array = RejillaTiles3D.LADOS[(l + 2) % 4]
+	var na := minf(a, float(r.esquina(pie, o[2])))
+	var nb := minf(b, float(r.esquina(pie, o[1])))
+	return is_equal_approx(a, b) and is_equal_approx(na, nb) and a - na >= TALUD
+
+
+## El costado de un talud en su punta `v` (arriba): el perfil del labio y de la pared hasta `abajo`.
+static func _costado_talud(g: Dictionary, v: Vector3, o: Vector3, abajo: float, eje_x: bool, luz: float, pared: String, con_labio: bool, tx: float) -> void:
+	var pie_dentro := Vector3(v.x, abajo, v.z)
+	var pie_fuera := Vector3(v.x + o.x, abajo, v.z + o.z)
+	var perfil: Array = [v]
+	if con_labio:
+		var f := TALUD_LABIO / TALUD
+		perfil.append(Vector3(v.x + o.x * f, v.y - TALUD_CAIDA, v.z + o.z * f))
+	perfil.append(pie_fuera)
+	perfil.append(pie_dentro)
+	var s := _sup(g, pared, true, 1, 0.0)
+	for i in range(1, perfil.size() - 1):
+		for q: Vector3 in [perfil[0], perfil[i], perfil[i + 1]]:
+			# El costado mira a lo largo de la pared: su textura va por el otro eje.
+			_vertice(s, q, Vector2(q.z if eje_x else q.x, -q.y) * tx, luz)
 
 
 ## Lo que avanza el pie del talud de la arista `e` en el vértice que comparte con `otra`: a lo largo de su

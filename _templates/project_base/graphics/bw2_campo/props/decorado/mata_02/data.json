@@ -1,0 +1,16 @@
+{
+ "nombre": "mata_02",
+ "descripcion": "Mata de hierba",
+ "familia": "mata",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "ue_grass00"
+ ],
+ "triangulos": 4,
+ "tamano": [
+  32.0,
+  0.0,
+  32.0
+ ]
+}

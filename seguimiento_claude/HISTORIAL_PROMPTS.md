@@ -1034,3 +1034,9 @@ Acantilados en talud como B2W2 (labio de 8 que baja 4 + pared hasta una casilla,
 > ahora la escalera
 
 En B2W2 la escalera de la plaza es una sola cuesta de 32 en dos casillas con c12_step. hiun_tiles: cuestas y escaleras desde las alturas a media casilla de B2W2 (`_cuestas`), a todo lo ancho; peldaños con el perfil de c12_step a lo largo de la cuesta; tile «Baldosa lisa» (C12_tile06) para los rellanos. Vista escalera 36,7 % → 49,3 %; media 57,0 %. Falta: barandillas y farolas (van en los trozos, c12_tesuri).
+
+## 233 · 2026-11-25 04:00 · resuelto
+
+> extrae lo que falte para replicar
+
+`tools/rpg/build_bw2_decorado.py`: el decorado horneado en los trozos de B2W2 (farolas, barandillas, banco, jardineras, vallas, poste, piedras, huerto, calcas del suelo y fondo) como modelos sueltos: 229 piezas, 131 modelos (carpeta «decorado» del catálogo) y sus posiciones; `hiun_tiles` los coloca como props. Además: altura vista = lo más alto que se ve en cada casilla, cantos de la plaza con C12_tile05 y c12_gake01, costados de los taludes cerrados. Igualdad media 57,0 % → 61,4 % (escalera 49 → 56 %, plaza 36 → 44 %, acantilado 50 → 59 %). Pasan test_tiles3d, test_ruta_tiles3d, test_editor_mapas_3d (con el decorado) y test_nuevo_mapa_3d.

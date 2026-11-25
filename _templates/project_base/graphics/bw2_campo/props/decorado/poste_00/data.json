@@ -1,0 +1,16 @@
+{
+ "nombre": "poste_00",
+ "descripcion": "Poste de Ciudad Hiún",
+ "familia": "poste",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "c12_post01"
+ ],
+ "triangulos": 17,
+ "tamano": [
+  9.0,
+  12.0,
+  11.3
+ ]
+}

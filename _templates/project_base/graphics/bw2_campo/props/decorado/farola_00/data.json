@@ -1,0 +1,17 @@
+{
+ "nombre": "farola_00",
+ "descripcion": "Farola de Ciudad Hiún",
+ "familia": "farola",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "C12_ight",
+  "C12_l_hikari"
+ ],
+ "triangulos": 120,
+ "tamano": [
+  11.62,
+  18.03,
+  11.62
+ ]
+}

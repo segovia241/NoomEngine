@@ -114,6 +114,18 @@ func _nucleo() -> void:
 	var cat0 := CatalogoModelos3D.de(_proj, false)
 	check(cat0.por_ruta(CASA).get("categoria", "") == "aspertia_city" and cat0.por_ruta(fuente).get("categoria", "") == "mobiliario", "categoría = carpeta (aspertia_city, mobiliario)")
 	check(cat0.categorias().has("naturaleza") and cat0.categorias().has("puertas"), "carpetas naturaleza y puertas")
+	# El decorado que B2W2 hornea en los trozos (tools/rpg/build_bw2_decorado.py): farolas, barandillas,
+	# banco, jardineras… como modelos sueltos de la carpeta «decorado», que se instancian con sus mallas.
+	var decorado := cat0.filtrar("decorado", "")
+	var familias := {}
+	for d: Dictionary in decorado:
+		familias[String(d["nombre"]).rsplit("_", true, 1)[0]] = true
+	check(decorado.size() >= 100 and ["farola", "barandilla", "banco", "jardinera", "valla", "sombra", "mata", "fondo"].all(func(f: String) -> bool: return familias.has(f)),
+			"carpeta «decorado»: %d modelos de las familias %s" % [decorado.size(), familias.keys()])
+	var farola := ModeloGlb.instanciar(_proj.path_join("graphics/bw2_campo/props/decorado/farola_00/model.glb"))
+	check(farola != null and not farola.find_children("*", "MeshInstance3D", true, false).is_empty(), "farola_00 se carga con su malla")
+	if farola != null:
+		farola.free()
 	# La biblioteca de Nova (extraido/bw2/mapas3d, si está extraída): al traer un modelo se copia al
 	# proyecto con sus texturas.
 	var catb := CatalogoModelos3D.de(_proj)

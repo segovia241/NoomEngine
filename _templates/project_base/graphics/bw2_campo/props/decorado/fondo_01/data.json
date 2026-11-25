@@ -1,0 +1,16 @@
+{
+ "nombre": "fondo_01",
+ "descripcion": "Fondo de Ciudad Hiún (montañas, bruma, borde del bosque, agua de abajo)",
+ "familia": "fondo",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "C12_yama002"
+ ],
+ "triangulos": 14,
+ "tamano": [
+  919.0,
+  53.69,
+  0.0
+ ]
+}

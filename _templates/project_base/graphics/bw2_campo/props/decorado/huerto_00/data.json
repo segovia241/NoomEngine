@@ -1,0 +1,18 @@
+{
+ "nombre": "huerto_00",
+ "descripcion": "Huerto de Ciudad Hiún",
+ "familia": "huerto",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "C12_saien01",
+  "C12_saien02",
+  "C12_saien03"
+ ],
+ "triangulos": 16,
+ "tamano": [
+  52.0,
+  0.0,
+  82.0
+ ]
+}
