@@ -168,7 +168,10 @@ func _ready() -> void:
 	if tiles != null:
 		tiles.leer()
 		var hechos_tiles := {}
-		tiles.preparar_modelo = func(n: Node) -> void: _materiales_ds_de(n, {}, hechos_tiles)
+		# Con el modo de repetición de cada material del modelo (espejo, recorte), como los props: sin él,
+		# las texturas en espejo (el portal de las casas de B2W2) se ven mal.
+		var rep_tiles: Dictionary = info.get("repeticion", {})
+		tiles.preparar_modelo = func(n: Node) -> void: _materiales_ds_de(n, rep_tiles.get(n.scene_file_path, {}), hechos_tiles)
 		tiles.construir(_altura_bajo_tiles)
 	# Flores, orillas, espuma y cascadas animadas (paquete de patrones del área; AnimacionesPatronBW2).
 	if info.has("animacion_patron"):

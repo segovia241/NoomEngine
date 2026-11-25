@@ -211,6 +211,13 @@ func guardar() -> Error:
 		if not rep.has(m):
 			rep[m] = ModeloGlb.repeticion(ModeloGlb.leer_json(a_abs(m)))
 			cambio = true
+	# También los modelos de los tiles de objeto («modelo»: árboles, casas, puertas…) que el mapa tiene pintados.
+	if terreno != null and terreno.tiles != null and terreno.tiles.tileset != null:
+		for d: Dictionary in MallaTiles3D.modelos(terreno.tiles, terreno.tiles.tileset):
+			var m := str(d["modelo"])
+			if not rep.has(m) and FileAccess.file_exists(a_abs(m)):
+				rep[m] = ModeloGlb.repeticion(ModeloGlb.leer_json(a_abs(m)))
+				cambio = true
 	# Los modelos con `tipo_casilla` en su data.json (la hierba alta…) ponen ese tipo en su casilla
 	# en el juego (Mapa3DBW2.tipos_de_props).
 	var tipos: Dictionary = info.get("tipo_casilla_modelos", {})
