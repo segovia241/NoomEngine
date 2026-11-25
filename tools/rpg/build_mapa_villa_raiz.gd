@@ -116,11 +116,9 @@ func _init() -> void:
 			var salida := y < MARGEN and (x - MARGEN) in SALIDA
 			if not dentro and not salida:
 				arboles[Vector2i(x, y)] = true
+	# Cada árbol bloquea solo sus cuatro casillas (la huella de su tile).
 	for c: Vector2i in arboles:
 		r.pintar(c, t["Árbol de Hiún"])
-		for v: Vector2i in [c, c + Vector2i(1, 0), c + Vector2i(0, 1), c + Vector2i(1, 1)]:
-			if r.celdas.has(v):
-				r.colisiones[v] = 1
 	_remasterizar(m, lado)
 	# Los edificios (su caja en planta bloquea, menos el escalón del porche delante de la puerta) y los carteles.
 	for e: Dictionary in EDIFICIOS:

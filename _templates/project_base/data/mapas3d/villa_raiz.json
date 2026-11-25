@@ -30,10 +30,148 @@
 	"planos": [],
 	"trozos": [],
 	"props": [],
-	"repeticion": {},
+	"repeticion": {
+		"res://graphics/bw2_campo/props/naturaleza/arbol/model.glb": {
+			"ki02c": [
+				10497,
+				10497
+			],
+			"ki03ax": [
+				10497,
+				33071
+			],
+			"ki03bx": [
+				10497,
+				10497
+			],
+			"ki03dx": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/farola_entera/model.glb": {
+			"C12_ight": [
+				10497,
+				10497
+			],
+			"C12_l_hikari": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/aspertia_city/c12_build_01/model.glb": {
+			"c12_b_01_bera": [
+				10497,
+				10497
+			],
+			"c12_b_01_ento": [
+				33648,
+				33648
+			],
+			"c12_b_01_kabe": [
+				10497,
+				10497
+			],
+			"c12_b_01_tes": [
+				10497,
+				10497
+			],
+			"c12_b_01_yane": [
+				10497,
+				33648
+			],
+			"h_kage": [
+				10497,
+				10497
+			],
+			"h_mado": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/puertas/door_c12_01/model.glb": {
+			"door_t1_01_lm1": [
+				33071,
+				33071
+			],
+			"h_mado_lm1": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/buzon_entero/model.glb": {
+			"c12_post01": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/banco_00/model.glb": {
+			"nagaisu": [
+				33071,
+				33071
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/carteles/sign01/model.glb": {
+			"h_kage_1": [
+				10497,
+				10497
+			],
+			"sign01a_1": [
+				33071,
+				33071
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/compartidos/t06_house_02/model.glb": {
+			"h_kage": [
+				10497,
+				10497
+			],
+			"h_mado": [
+				10497,
+				10497
+			],
+			"t06_h_02_a": [
+				10497,
+				10497
+			],
+			"t06_h_02_b": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/rocas/rock_01/model.glb": {
+			"rock01_lm1": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/puertas/door_normal01/model.glb": {
+			"door_n_01": [
+				33071,
+				33071
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/carteles/sign03/model.glb": {
+			"h_kage_lm1": [
+				10497,
+				10497
+			],
+			"sign03a_lm1": [
+				33648,
+				33648
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/rocas/rock_02/model.glb": {
+			"rock01": [
+				10497,
+				10497
+			]
+		}
+	},
 	"warps": [],
 	"clima": "CLEAR",
 	"animacion_patron": 0.0,
 	"efecto_transicion": 0,
-	"icono_nombre": 11.0
+	"icono_nombre": 11.0,
+	"tipo_casilla_modelos": {}
 }

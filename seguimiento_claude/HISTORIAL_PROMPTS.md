@@ -1118,3 +1118,9 @@ El buzón era solo la caja (en B2W2 la caja y el poste son piezas sueltas) y que
 > esquina de la puerta de la casa, corregir
 
 La puerta estaba colocada a ojo: medido el hueco en el modelo de cada casa (azul: x -17..1, marco z 18-23; ladrillo: x -1..17, marco z 11-17) y puesta ahí (`PUERTA_AZUL`, `PUERTA_MADERA`). La zona oscura que queda sobre el dintel es la textura del propio modelo de B2W2 (`c12_b_01_ento`: el interior del portal); no se ha tocado.
+
+## 247 · 2026-11-25 11:40 · resuelto
+
+> termina eso (la esquina de la puerta) y pule un poco más el sistema; commits y push
+
+La mancha negra del dintel era un fallo del sistema: los modelos puestos como tiles no recibían el modo de repetición de sus texturas (el portal de la casa va en espejo). Ahora `Mapa3DDoc.guardar` lo apunta también para los modelos de los tiles y el juego lo usa. Además: un objeto «modelo» que bloquea ocupa toda su huella (sin pintar colisiones) y Villa Raíz tiene comprobaciones en `test_ruta_tiles3d`. Pasan las cuatro pruebas de tiles.

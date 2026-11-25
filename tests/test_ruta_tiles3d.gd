@@ -31,6 +31,7 @@ func _ready() -> void:
 		_proj = manager.project_path
 		_tileset()
 		_mapa()
+		_villa_raiz()
 		_juego()
 	ModeloGlb.vaciar_cache()
 	Tileset3D.vaciar_cache()
@@ -65,6 +66,39 @@ func _tileset() -> void:
 	for agua in ["Lago", "Río", "Mar"]:
 		check(int(nombres[agua].get("fotogramas", 1)) == 4 and nombres[agua].has("borde") and (int(nombres[agua]["tipo"]) >> 16) & Tileset3D.FLAG_AGUA != 0, "%s: animada, con orilla y de Surf" % agua)
 	check(nombres["Pared de casa"]["forma"] == "bloque" and float(nombres["Pared de casa"]["alto"]) == 32.0, "la casa: bloques de 32 de alto con fachada y tejado de B2W2")
+
+
+## Villa Raíz (tools/rpg/build_mapa_villa_raiz.gd): el pueblo de Esmeralda hecho solo con tiles 3D.
+func _villa_raiz() -> void:
+	print("  -- Villa Raíz (solo tiles 3D)")
+	check(Mapa3DDoc.zonas(_proj).has("villa_raiz"), "Villa Raíz está en los mapas 3D")
+	var doc := Mapa3DDoc.abrir(_proj, "villa_raiz")
+	if doc == null or not doc.error.is_empty():
+		check(false, "se abre Villa Raíz")
+		return
+	var r := doc.terreno.tiles
+	check(r.celdas.size() == 32 * 32 and doc.props().is_empty() and doc.trozos().is_empty(), "32 × 32 casillas de tiles, sin props ni trozos")
+	var cuenta := {}
+	for c: Vector2i in r.celdas:
+		var ob := r.objeto_en(c)
+		if ob > 0:
+			var n := str(r.tileset.tile(ob)["nombre"])
+			cuenta[n] = int(cuenta.get(n, 0)) + 1
+	check(int(cuenta.get("Casa de tejado azul", 0)) == 2 and int(cuenta.get("Casa de ladrillo", 0)) == 1, "dos casas iguales y el laboratorio, como tiles")
+	check(int(cuenta.get("Puerta azul", 0)) == 2 and int(cuenta.get("Puerta de madera", 0)) == 1, "cada una con su puerta")
+	check(int(cuenta.get("Buzón", 0)) == 2 and int(cuenta.get("Farola", 0)) >= 1 and int(cuenta.get("Árbol de Hiún", 0)) > 100, "buzones, farolas y el bosque %s" % [cuenta])
+	# El árbol de 2 × 2 de la esquina del mapa bloquea sus cuatro casillas sin colisión pintada.
+	var huella := true
+	for v in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]:
+		huella = huella and r.bloquea(v) and r.colision_en(v) < 0
+	check(huella, "un árbol de 2 × 2 bloquea toda su huella")
+	var llegada: Array = doc.info.get("llegada", [0, 0])
+	check(not r.bloquea(Vector2i(int(llegada[0]), int(llegada[1]))), "la llegada (delante de la casa) se pisa")
+	check(r.bloquea(Vector2i(11, 14)) and not r.bloquea(Vector2i(11, 15)), "la puerta bloquea y el escalón del porche se pisa")
+	# Los modelos de los tiles llevan su modo de repetición (el portal de la casa va en espejo).
+	var rep: Dictionary = doc.info.get("repeticion", {})
+	var casa := "res://graphics/bw2_campo/props/exterior/aspertia_city/c12_build_01/model.glb"
+	check(rep.has(casa) and (rep[casa] as Dictionary).get("c12_b_01_ento", [0, 0])[0] == 33648, "los modelos de los tiles guardan su modo de repetición")
 
 
 func _mapa() -> void:

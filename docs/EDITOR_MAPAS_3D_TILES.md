@@ -352,6 +352,11 @@ casilla de la puerta), las rocas de B2W2 («Peñasco», «Piedra») y la «Farol
 modelos compuestos (`COMPUESTOS` en `build_bw2_decorado.py`: la caja con su poste; el pie, el farol y el halo),
 porque en B2W2 son piezas sueltas y un tile lleva un solo modelo. Un objeto «modelo» puede llevar
 `desplazamiento` [x, y, z] desde el centro de su huella (así encaja la puerta en su marco).
+Dos cosas del sistema que salieron de este mapa: un objeto «modelo» que bloquea ocupa toda su `huella`
+(`RejillaTiles3D._bajo_modelo`: un árbol de 2 × 2 bloquea sus cuatro casillas sin pintar colisiones), y los
+modelos de los tiles guardan su modo de repetición en el JSON del mapa como los props (`Mapa3DDoc.guardar`;
+sin él, las texturas en espejo —el portal de la casa— salían mal en el juego).
+Prueba: `tests/test_ruta_tiles3d.gd` («Villa Raíz»).
 No tiene interiores (las puertas no llevan warp) ni la salida a otro mapa. Capturas:
 `docs/screenshots/villa_raiz/` (`esmeralda.png`, el original; `villa_raiz.png`, el resultado).
 

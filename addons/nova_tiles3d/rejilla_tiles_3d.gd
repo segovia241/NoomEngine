@@ -306,7 +306,29 @@ func tipo_en(c: Vector2i) -> int:
 			t = to
 		if bool(tileset.tile(ob).get("bloquea", false)):
 			t |= Tileset3D.FLAG_COLISION << 16
+	if tileset != null and _bajo_modelo(c):
+		t |= Tileset3D.FLAG_COLISION << 16
 	return t
+
+
+## Huella máxima de un objeto «modelo» que se mira al buscar quién ocupa una casilla.
+const HUELLA_MAX := 4
+
+
+## ¿Cae `c` dentro de la huella de un objeto «modelo» que bloquea, pintado en otra casilla? (un árbol de
+## 2 × 2 se pinta en su casilla del noroeste y ocupa las cuatro).
+func _bajo_modelo(c: Vector2i) -> bool:
+	for dz in HUELLA_MAX:
+		for dx in HUELLA_MAX:
+			if dx == 0 and dz == 0:
+				continue
+			var ob := objeto_en(c - Vector2i(dx, dz))
+			if ob <= 0 or not tileset.tiene(ob):
+				continue
+			var t := tileset.tile(ob)
+			if str(t.get("forma", "")) == "modelo" and bool(t.get("bloquea", false)) and int(t.get("huella", 1)) > maxi(dx, dz):
+				return true
+	return false
 
 
 ## {"altura", "tipo", "normal"} bajo el punto; vacío si la casilla no es de la rejilla.
