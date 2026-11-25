@@ -8,6 +8,7 @@
 #   NOVA_JOBS=3          pruebas a la vez como máximo
 #   NOVA_MEM_MIN_MB=2500 solo arranca otra si quedan al menos estos MB disponibles (MemAvailable)
 #   NOVA_TIMEOUT=1500    segundos por prueba
+#   NOVA_MEM_MAX=5G      RAM máxima por prueba (tests/godot_limitado.sh); NOVA_NICE=10 prioridad de CPU
 #
 # Cada prueba corre igual que en run_all.sh (mismo comando, su propio proyecto en NovaTemp.dir()):
 # solo cambia cuántas van a la vez. Las de SERIE (abren puertos, la app Nova o tocan la plantilla)
@@ -32,7 +33,7 @@ mem_libre_mb() { awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo; }
 
 correr() {  # $1 = prueba; escribe <prueba>.log y <prueba>.res («rc segundos»)
 	local t=$1 ini=$SECONDS
-	timeout "$TMO" godot --headless --path . "res://tests/$t.tscn" > "$LOGS/$t.log" 2>&1
+	timeout "$TMO" tests/godot_limitado.sh --headless --path . "res://tests/$t.tscn" > "$LOGS/$t.log" 2>&1
 	echo "$? $((SECONDS - ini))" > "$LOGS/$t.res"
 }
 

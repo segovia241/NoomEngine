@@ -79,7 +79,7 @@ func _mega(species: String, item: StringName, moves: Array, sprite_id: String) -
 		check(false, "%s: mega disponible (%s)" % [species, battle.mechanic_kinds])
 		battle.queue_free()
 		return
-	while battle.current_mechanic() != "mega":
+	while battle.mechanic_kinds.has("mega") and battle.current_mechanic() != "mega":
 		battle.toggle_mechanic()
 	battle.cursor = 0
 	battle._update_menu(RpgInput.A)

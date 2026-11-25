@@ -112,7 +112,7 @@ func _dynamax(species: String, gmax_flag: bool, moves: Array, expect_gmax: bool)
 		return
 	var max_before: int = int(battle.active["p1a"]["max"])
 	var names_before: Array = battle._move_entries().map(func(e): return e["text"])
-	while battle.current_mechanic() != "dynamax":
+	while battle.mechanic_kinds.has("dynamax") and battle.current_mechanic() != "dynamax":
 		battle.toggle_mechanic()
 	var entries: Array = battle._move_entries()
 	var names: Array = entries.map(func(e): return e["text"])

@@ -974,3 +974,15 @@ Rama `claude-flags-mecanicas`: `MecanicasCombate` (0 no / 1 normal / 2 forzada),
 > corrige el menú debug > la sección de combate, se sale de pantalla
 
 Combate con dos subpestañas (Equipos y Mecánicas) para caber en 640 × 360.
+
+## 223 · 2026-11-25 01:10 · pendiente
+
+> (sesión colgada por falta de RAM) Dinamax/Gigamax en cualquier generación junto con la Tera; un Pokémon no combina las dos; casilla «Factor Gigamax» en DEBUG > Combate
+
+Sin commitear en `claude-summary-bw2` (battle_scene.gd, debug_menu.gd, mecanicas_combate_probe). Falla: en gen 9 forzado no se ofrece el Dinamax (`["tera"]`).
+
+## 224 · 2026-11-25 01:35 · resuelto
+
+> revisar en qué quedó; se consume demasiada memoria y CPU, buscar alternativas
+
+Causa del cuelgue: un bucle sin fin en la prueba (`while current_mechanic() != "dynamax": toggle_mechanic()` cuando el Dinamax no se ofrece) subió godot a 10,7 GB y el kernel lo mató (OOM). Bucles acotados en todas las sondas y `tests/godot_limitado.sh` (tope de RAM con systemd-run, `NOVA_MEM_MAX=5G`, sin swap, `nice 10`) en run_all.sh y run_paralelo.sh.

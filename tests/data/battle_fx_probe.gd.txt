@@ -144,7 +144,7 @@ func dobles_tera() -> void:
 	check(battle.mode == 2 and battle.choice_slot == 0, "dobles: menú del primer Pokémon")
 	battle._open_moves()
 	check(battle.mechanic_kinds.has("tera"), "dobles: tera disponible (%s)" % [battle.mechanic_kinds])
-	while battle.current_mechanic() != "tera":
+	while battle.mechanic_kinds.has("tera") and battle.current_mechanic() != "tera":
 		battle.toggle_mechanic()
 	battle.cursor = 0
 	battle._update_menu(RpgInput.A)   # Lanzallamas: pide objetivo
@@ -195,7 +195,7 @@ func mech(format: String, species: String, item: StringName, moves: Array, tera:
 	if not battle.mechanic_kinds.has(kind):
 		battle.queue_free()
 		return
-	while battle.current_mechanic() != kind:
+	while battle.mechanic_kinds.has(kind) and battle.current_mechanic() != kind:
 		battle.toggle_mechanic()
 	check(battle.get_node("%ActionButton").visible and battle.get_node("%ActionButton").active, "%s: botón de acción activo" % kind)
 	if kind == "zmove":
