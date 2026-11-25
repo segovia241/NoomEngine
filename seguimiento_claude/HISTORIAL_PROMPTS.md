@@ -1076,3 +1076,15 @@ Esquina en diagonal donde un labio metido se junta con un talud (triángulo de l
 > corregir ahí (el bloque de hierba y roca junto a la barandilla izquierda del rellano)
 
 El rellano entre dos tramos de escalera lleva su muro de obra gris también cuando da a un acantilado (`MallaTiles3D._entre_tramos`); antes le salía el canto natural (labio de hierba y roca) pegado a la barandilla. Media de las 8 vistas 80,5 %. Pasan las cuatro pruebas de tiles.
+
+## 240 · 2026-11-25 08:00 · resuelto
+
+> vuelve a tomar capturas de todo el mapa nuevo comparándolo con el original
+
+Recorrido en rejilla (36 puntos; 23 vistas con contenido): media 77,1 %. Lo que más difiere: el agua, la orilla del estanque del norte, el camino y la hierba alta de la ruta.
+
+## 241 · 2026-11-25 08:20 · resuelto
+
+> en la primera ruta hay varias cosas que corregir; en el pueblo, el piso: sus bordes no coinciden
+
+El camino de tierra y el pavimento del pueblo no siguen las casillas en B2W2: van como calcas del suelo sacadas de los trozos (familias `camino` y `pavimento` del decorado) encima de los tiles. Hierba alta a la altura del terreno (sin reborde). Recorrido 77,1 % → 83,3 % (pueblo 74-85 % → 95-97 %); 8 vistas 80,5 % → 83,4 %. Pasan las cuatro pruebas de tiles.

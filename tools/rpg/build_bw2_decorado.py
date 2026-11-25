@@ -69,6 +69,12 @@ FAMILIAS = [
     ("desgaste", "Desgaste del camino", ["michi_hage", "michi_hage02", "michi_hibi", "michi_isi"]),
     ("suelo_bosque", "Suelo bajo los árboles", ["t02_ki_sita"]),
     ("escalon", "Escalón y remates del suelo", ["dansa01a", "out_65_dan_2", "gake1_0"]),
+    # Suelos cuyos bordes no caen en las líneas de casilla (los tiles no los pueden seguir): van como
+    # calcas encima de los tiles, que quedan debajo para la altura, la colisión y la edición.
+    ("camino", "Camino de tierra (calca del suelo, con su borde)", ["michi01a", "michi01b"]),
+    ("pavimento", "Pavimento de Ciudad Hiún (calca del suelo)",
+     ["C12_tile", "C12_tile02", "C12_tile02_b", "C12_tile03", "C12_tile04", "C12_tile06", "C12_tile06_b",
+      "C12_tile07", "C12_tile07_b"]),
 ]
 
 

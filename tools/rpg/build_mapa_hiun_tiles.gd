@@ -30,8 +30,10 @@ const LLEGADA := Vector2i(34, 719)
 const TILES := {
 	"grass01ax": "Hierba", "gake1_1": "Hierba", "saku01a": "Hierba", "out_65_saku": "Hierba",
 	"kusa_ec2": "Hierba alta",
-	"michi01a": "Camino", "michi01b": "Camino", "michi_hibi": "Camino", "michi_hage": "Camino",
-	"michi_hage02": "Camino", "michi_isi": "Camino",
+	# El camino de tierra va como calca (familia «camino» del decorado: su borde no sigue las casillas);
+	# debajo, hierba.
+	"michi01a": "Hierba", "michi01b": "Hierba", "michi_hibi": "Hierba", "michi_hage": "Hierba",
+	"michi_hage02": "Hierba", "michi_isi": "Hierba",
 	"out65_zimen1": "Tierra", "out_65_dan_2": "Tierra",
 	"kaidan01a": "Camino de piedra", "c12_step": "Baldosa gris",
 	"C12_tile": "Baldosa", "C12_tile04": "Baldosa", "C12_tile02": "Baldosa gris", "C12_tile06": "Baldosa lisa",
@@ -154,6 +156,10 @@ func _casilla(c: Vector2i, d: Array) -> void:
 		nombre = "Hierba alta"
 	elif nombre == "Hierba" and calca in ["hana01_1", "kisetu_hana"]:
 		nombre = "Flores"
+	if nombre == "Hierba alta" and not fuera:
+		# Las capas de la hierba alta de B2W2 (kusa_ec*) van por encima del suelo: la casilla está a la
+		# altura del terreno, no a la de esas capas (si no, sale un escalón alrededor).
+		altura = snappedi(int(round(float(d[2]))), 8)
 	if nombre == "Lago":
 		# Los tiles hunden el agua 8: se sube 8 para que quede a la altura de B2W2.
 		altura += int(RejillaTiles3D.HUNDIDO_AGUA)

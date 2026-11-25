@@ -1,0 +1,17 @@
+{
+ "nombre": "camino_01",
+ "descripcion": "Camino de tierra (calca del suelo, con su borde)",
+ "familia": "camino",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "michi01a",
+  "michi01b"
+ ],
+ "triangulos": 36,
+ "tamano": [
+  96.0,
+  0.0,
+  144.0
+ ]
+}

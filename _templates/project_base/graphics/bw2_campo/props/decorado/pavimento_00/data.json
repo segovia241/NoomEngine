@@ -1,0 +1,20 @@
+{
+ "nombre": "pavimento_00",
+ "descripcion": "Pavimento de Ciudad Hiún (calca del suelo)",
+ "familia": "pavimento",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "C12_tile",
+  "C12_tile02",
+  "C12_tile02_b",
+  "C12_tile03",
+  "C12_tile04"
+ ],
+ "triangulos": 440,
+ "tamano": [
+  416.0,
+  0.0,
+  880.0
+ ]
+}

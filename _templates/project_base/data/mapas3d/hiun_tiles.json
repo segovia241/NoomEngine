@@ -2016,6 +2016,92 @@
 				10497,
 				33071
 			]
+		},
+		"res://graphics/bw2_campo/props/decorado/camino_00/model.glb": {
+			"michi01a": [
+				10497,
+				33071
+			],
+			"michi01b": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/camino_01/model.glb": {
+			"michi01a": [
+				10497,
+				33071
+			],
+			"michi01b": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/camino_02/model.glb": {
+			"michi01a": [
+				10497,
+				33071
+			],
+			"michi01b": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/pavimento_00/model.glb": {
+			"C12_tile": [
+				10497,
+				10497
+			],
+			"C12_tile02": [
+				10497,
+				10497
+			],
+			"C12_tile02_b": [
+				10497,
+				10497
+			],
+			"C12_tile03": [
+				10497,
+				10497
+			],
+			"C12_tile04": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/pavimento_01/model.glb": {
+			"C12_tile06_b": [
+				10497,
+				10497
+			],
+			"C12_tile07": [
+				10497,
+				10497
+			],
+			"C12_tile07_b": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/pavimento_02/model.glb": {
+			"C12_tile06": [
+				10497,
+				10497
+			],
+			"C12_tile06_b": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/decorado/pavimento_03/model.glb": {
+			"C12_tile06": [
+				10497,
+				10497
+			],
+			"C12_tile06_b": [
+				10497,
+				10497
+			]
 		}
 	},
 	"warps": [],

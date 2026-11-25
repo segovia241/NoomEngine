@@ -323,6 +323,14 @@ acantilados 75-79 %, agua 73 %, escalera 71 %, plaza 70 %, llegada 67 %).
 Igualdad media: 80,3 % (bosque 92 %, hierba alta 84 %, llegada 83 %, plaza 82 %, acantilados 75-79 %,
 escalera 76 %, agua 73 %); las vistas nuevas del rellano y de debajo de la plaza, 82 %.
 
+**Suelos que no siguen las casillas, como calcas** (25/11): el camino de tierra de la ruta (`michi01a/b`: su
+borde va en diagonal y redondeado) y el pavimento del pueblo (`C12_tile*`: sus franjas quedan a 3-6 de las
+líneas de casilla) no se pueden seguir con tiles de 16. `build_bw2_decorado.py` los saca como calcas del
+suelo (familias `camino` y `pavimento`, 7 piezas) que `hiun_tiles` pone encima de los tiles; los tiles
+siguen debajo (altura, colisión, edición) y bajo el camino hay hierba. La hierba alta va a la altura del
+terreno (sus capas `kusa_ec*` no son suelo). Igualdad media de las 8 vistas: 83,4 %; en el recorrido en
+rejilla de todo el mapa (23 vistas con contenido), 77,1 % → 83,3 % (pueblo 95-97 %).
+
 ### Cómo ampliarlo
 - **Un tile nuevo** sin interfaz: `GeneradorTiles3D.anadir_suelo(ts, {...})` / `anadir_objeto` y
   `ts.guardar()`; con interfaz, «Nuevo tile…». Un campo nuevo del tile se lee en `MallaTiles3D._casilla`
