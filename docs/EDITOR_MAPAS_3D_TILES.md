@@ -360,6 +360,23 @@ Prueba: `tests/test_ruta_tiles3d.gd` («Villa Raíz»).
 No tiene interiores (las puertas no llevan warp) ni la salida a otro mapa. Capturas:
 `docs/screenshots/villa_raiz/` (`esmeralda.png`, el original; `villa_raiz.png`, el resultado).
 
+### Ruta 101: la primera ruta de Esmeralda, con relieve y estanques (25/11/2026)
+
+`tools/rpg/build_mapa_ruta_101.gd` genera `ruta_101` como Villa Raíz: el diseño se lee de pokeemerald
+(`data/layouts/Route101/map.bin`) y va solo con tiles 3D. Hierba alta (0x00D → «Hierba alta»), árboles, el
+cartel de la ruta y los dos chicos, en su casilla. Lo que cambia para que parezca B2W2:
+
+- **Los salientes son relieve.** Todo lo que queda al norte del saliente grande está un piso (16) más alto,
+  con su canto, y se sube por una cuesta de 7 casillas al este (por donde en Esmeralda se rodea). No se
+  salta: el escalón no se cruza. El saliente corto del sur es una loma de «Montaña» que bloquea.
+- **Los claros de hierba clara son estanques** de agua nativa (30 casillas, con su misma forma; la orilla
+  la redondea `AguaTiles3D`); el claro de la salida norte, un camino de tierra.
+- Flores, rocas y el bosque de alrededor sobre un escalón, abierto al norte (Pueblo Escaso, sin mapa) y al
+  sur: warp de ida y vuelta con Villa Raíz por las mismas columnas.
+
+No tiene encuentros en la hierba alta todavía. Capturas: `docs/screenshots/ruta_101/`. Prueba:
+`tests/test_ruta_tiles3d.gd` («Ruta 101»).
+
 ### Agua con shader: la capa de agua nativa (25/11/2026)
 
 `addons/nova_tiles3d/agua_tiles_3d.gd` (`AguaTiles3D`) y `reflejo_agua_3d.gd` (`ReflejoAgua3D`). Un tile de

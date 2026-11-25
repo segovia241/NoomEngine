@@ -1,0 +1,93 @@
+{
+	"zona": "ruta_101",
+	"nombre": "Ruta 101",
+	"fuente": "Nova (editor de mapas 3D, mapa nuevo)",
+	"casilla": 16.0,
+	"trozo": 512.0,
+	"camara": {
+		"distancia": 237.0,
+		"pitch": 9688.0,
+		"yaw": 0.0,
+		"fov": 3640.0,
+		"cerca": 1.0,
+		"lejos": 1024.0,
+		"objetivo": [
+			0.0,
+			4.0,
+			0.0
+		]
+	},
+	"fondo": [
+		0.5161,
+		0.7742,
+		0.9677
+	],
+	"llegada": [
+		16,
+		29
+	],
+	"exterior": true,
+	"planos": [],
+	"trozos": [],
+	"props": [],
+	"repeticion": {
+		"res://graphics/bw2_campo/props/naturaleza/arbol/model.glb": {
+			"ki02c": [
+				10497,
+				10497
+			],
+			"ki03ax": [
+				10497,
+				33071
+			],
+			"ki03bx": [
+				10497,
+				10497
+			],
+			"ki03dx": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/rocas/rock_02/model.glb": {
+			"rock01": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/carteles/sign01/model.glb": {
+			"h_kage_1": [
+				10497,
+				10497
+			],
+			"sign01a_1": [
+				33071,
+				33071
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/rocas/rock_01/model.glb": {
+			"rock01_lm1": [
+				10497,
+				10497
+			]
+		}
+	},
+	"warps": [
+		{
+			"casilla": [
+				16,
+				31
+			],
+			"ancho": 2,
+			"alto": 1,
+			"zona": "villa_raiz",
+			"warp": 0,
+			"direccion": 1,
+			"tipo": "ninguno"
+		}
+	],
+	"clima": "CLEAR",
+	"animacion_patron": 0.0,
+	"efecto_transicion": 0,
+	"tipo_casilla_modelos": {}
+}

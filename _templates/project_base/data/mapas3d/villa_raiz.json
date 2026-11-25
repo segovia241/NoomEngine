@@ -168,7 +168,20 @@
 			]
 		}
 	},
-	"warps": [],
+	"warps": [
+		{
+			"casilla": [
+				16,
+				0
+			],
+			"ancho": 2,
+			"alto": 1,
+			"zona": "ruta_101",
+			"warp": 0,
+			"direccion": 2,
+			"tipo": "ninguno"
+		}
+	],
 	"clima": "CLEAR",
 	"animacion_patron": 0.0,
 	"efecto_transicion": 0,

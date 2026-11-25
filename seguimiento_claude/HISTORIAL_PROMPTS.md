@@ -1142,3 +1142,15 @@ La capa de agua redondea su orilla: distancia a la orilla «abierta» con un rad
 > hazlo en cruz; los bordes siguen viéndose cuadrados; el agua debe moverse y reflejar
 
 El hoyo lo dibuja la capa de agua (talud de tierra redondo y hierba en las esquinas; los tiles no ponen canto contra el agua nativa). Estanque en cruz. Ondas que avanzan, espuma que va y viene, y reflejo plano de la escena (`ReflejoAgua3D`: cámara espejo en un SubViewport; el suelo en su capa de dibujo). Los personajes no se reflejan. Pasan las cuatro pruebas de tiles.
+
+## 251 · 2026-11-25 15:00 · resuelto
+
+> el personaje encima del estanque: ¿colisiones bien o solo apareció ahí?
+
+Solo apareció ahí (el script de capturas lo teletransporta). Comprobado en el juego: 0 pasos tierra→agua permitidos en las 21 casillas y, andando, no entra.
+
+## 252 · 2026-11-25 15:30 · resuelto
+
+> prueba a hacer la primera ruta remasterizada de pokeemerald, colocando otros estanques
+
+`tools/rpg/build_mapa_ruta_101.gd` → `ruta_101`: la Ruta 101 leída de pokeemerald, con los salientes como relieve (piso de 16 y cuesta), los claros como estanques de agua nativa (30 casillas), loma, flores, bosque y warp de ida y vuelta con Villa Raíz. Pasan las cuatro pruebas de tiles (con comprobaciones de la ruta).

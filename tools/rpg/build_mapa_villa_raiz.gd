@@ -142,6 +142,9 @@ func _init() -> void:
 	_personajes(h, m)
 	doc.info["llegada"] = [LLEGADA.x + MARGEN, LLEGADA.y + MARGEN]
 	doc.info["efecto_transicion"] = 0
+	# La salida del norte lleva a la Ruta 101 (build_mapa_ruta_101.gd), que trae la vuelta.
+	doc.poner_warps([{"casilla": [SALIDA[0] + MARGEN, 0], "ancho": 2, "alto": 1, "zona": "ruta_101", "warp": 0,
+			"direccion": 2, "tipo": "ninguno"}])
 	# La cámara, el cielo y el clima de un pueblo de B2W2 (los de Ciudad Hiún).
 	var hiun := Mapa3DDoc.abrir(raiz, "aspertia_city")
 	if hiun != null:

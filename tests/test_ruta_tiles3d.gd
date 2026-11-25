@@ -32,6 +32,7 @@ func _ready() -> void:
 		_tileset()
 		_mapa()
 		_villa_raiz()
+		_ruta_101()
 		_juego()
 	ModeloGlb.vaciar_cache()
 	Tileset3D.vaciar_cache()
@@ -139,6 +140,42 @@ func _villa_raiz() -> void:
 	var rep: Dictionary = doc.info.get("repeticion", {})
 	var casa := "res://graphics/bw2_campo/props/exterior/aspertia_city/c12_build_01/model.glb"
 	check(rep.has(casa) and (rep[casa] as Dictionary).get("c12_b_01_ento", [0, 0])[0] == 33648, "los modelos de los tiles guardan su modo de repetición")
+
+
+## La Ruta 101 (tools/rpg/build_mapa_ruta_101.gd): la primera ruta de Esmeralda, con relieve y estanques.
+func _ruta_101() -> void:
+	print("  -- Ruta 101 (solo tiles 3D)")
+	check(Mapa3DDoc.zonas(_proj).has("ruta_101"), "la Ruta 101 está en los mapas 3D")
+	var doc := Mapa3DDoc.abrir(_proj, "ruta_101")
+	if doc == null or not doc.error.is_empty():
+		check(false, "se abre la Ruta 101")
+		return
+	var r := doc.terreno.tiles
+	check(r.celdas.size() == 32 * 32 and doc.props().is_empty(), "32 × 32 casillas de tiles, sin props")
+	var agua := 0
+	var hierba_alta := 0
+	var cuesta := 0
+	for c: Vector2i in r.celdas:
+		if AguaTiles3D.es_nativa(r, r.tileset, c):
+			agua += 1
+		elif str(r.tileset.tile(r.suelo_en(c))["nombre"]) == "Hierba alta":
+			hierba_alta += 1
+		if RejillaTiles3D.rampa(int(r.celdas[c][1])) > 0:
+			cuesta += 1
+	check(agua == 30 and hierba_alta > 60, "los claros de Esmeralda son estanques (%d casillas) y hay hierba alta (%d)" % [agua, hierba_alta])
+	# El saliente es relieve: arriba (fila 5 de Esmeralda) a 16, abajo (fila 7) a 0, y no se cruza; se sube por la cuesta.
+	check(r.altura_de(Vector2i(14, 11)) == 16 and r.altura_de(Vector2i(14, 13)) == 0 and not r.permite_paso(Vector2i(14, 12), Vector2i(14, 11)),
+			"el saliente grande es un escalón de 16 que no se cruza")
+	check(cuesta == 7 and r.permite_paso(Vector2i(22, 12), Vector2i(22, 11)), "y se sube por la cuesta del este (%d casillas)" % cuesta)
+	check(r.bloquea(Vector2i(15, 19)) and r.altura_de(Vector2i(15, 19)) == 16, "el saliente corto es una loma que bloquea")
+	# Ida y vuelta con Villa Raíz.
+	var ida: Array = doc.warps()
+	var villa := Mapa3DDoc.abrir(_proj, "villa_raiz")
+	var vuelta: Array = villa.warps() if villa != null else []
+	check(ida.size() == 1 and str(ida[0]["zona"]) == "villa_raiz" and vuelta.size() == 1 and str(vuelta[0]["zona"]) == "ruta_101",
+			"la salida del sur lleva a Villa Raíz y la del norte de Villa Raíz, aquí")
+	if ida.size() == 1 and vuelta.size() == 1:
+		check(int(ida[0]["casilla"][0]) == int(vuelta[0]["casilla"][0]) and int(ida[0]["ancho"]) == int(vuelta[0]["ancho"]), "por las mismas columnas")
 
 
 func _mapa() -> void:
