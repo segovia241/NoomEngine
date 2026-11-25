@@ -14,7 +14,7 @@
 				2,
 				3,
 				4,
-				15
+				16
 			]
 		},
 		{
@@ -38,7 +38,7 @@
 				2,
 				3,
 				4,
-				15
+				16
 			]
 		},
 		{
@@ -60,7 +60,7 @@
 				2,
 				3,
 				4,
-				15
+				16
 			]
 		},
 		{
@@ -74,7 +74,7 @@
 				2,
 				3,
 				4,
-				15
+				16
 			]
 		},
 		{
@@ -92,11 +92,12 @@
 				7,
 				8,
 				9,
-				14,
+				15,
 				10,
 				11,
 				12,
-				13
+				13,
+				14
 			]
 		},
 		{
@@ -113,11 +114,12 @@
 				7,
 				8,
 				9,
-				14,
+				15,
 				10,
 				11,
 				12,
-				13
+				13,
+				14
 			]
 		},
 		{
@@ -134,11 +136,12 @@
 				7,
 				8,
 				9,
-				14,
+				15,
 				10,
 				11,
 				12,
-				13
+				13,
+				14
 			]
 		},
 		{
@@ -154,11 +157,12 @@
 				7,
 				8,
 				9,
-				14,
+				15,
 				10,
 				11,
 				12,
-				13
+				13,
+				14
 			]
 		},
 		{
@@ -178,11 +182,12 @@
 				7,
 				8,
 				9,
-				14,
+				15,
 				10,
 				11,
 				12,
-				13
+				13,
+				14
 			],
 			"esquinas_rectas": true
 		},
@@ -201,11 +206,12 @@
 				7,
 				8,
 				9,
-				14,
+				15,
 				10,
 				11,
 				12,
-				13
+				13,
+				14
 			],
 			"esquinas_rectas": true
 		},
@@ -224,11 +230,12 @@
 				7,
 				8,
 				9,
-				14,
+				15,
 				10,
 				11,
 				12,
-				13
+				13,
+				14
 			],
 			"esquinas_rectas": true
 		},
@@ -247,11 +254,12 @@
 				7,
 				8,
 				9,
-				14,
+				15,
 				10,
 				11,
 				12,
-				13
+				13,
+				14
 			],
 			"esquinas_rectas": true
 		},
@@ -270,11 +278,36 @@
 				7,
 				8,
 				9,
-				14,
+				15,
 				10,
 				11,
 				12,
-				13
+				13,
+				14
+			],
+			"esquinas_rectas": true
+		},
+		{
+			"nombre": "Baldosa lisa",
+			"clase": "suelo",
+			"tapa": "baldosa_lisa.png",
+			"pared": "baldosa_pared.png",
+			"cornisa": "baldosa_cornisa.png",
+			"escalon": "baldosa_escalon.png",
+			"tipo": 8388608,
+			"id": 14,
+			"une_con": [
+				5,
+				6,
+				7,
+				8,
+				9,
+				15,
+				10,
+				11,
+				12,
+				13,
+				14
 			],
 			"esquinas_rectas": true
 		},
@@ -284,18 +317,19 @@
 			"tapa": "puente.png",
 			"cornisa": "puente_cornisa.png",
 			"tipo": 8388608,
-			"id": 14,
+			"id": 15,
 			"une_con": [
 				5,
 				6,
 				7,
 				8,
 				9,
-				14,
+				15,
 				10,
 				11,
 				12,
-				13
+				13,
+				14
 			],
 			"esquinas_rectas": true
 		},
@@ -306,13 +340,13 @@
 			"pared": "_pared.png",
 			"cornisa": "_cornisa.png",
 			"tipo": 8388608,
-			"id": 15,
+			"id": 16,
 			"une_con": [
 				1,
 				2,
 				3,
 				4,
-				15
+				16
 			]
 		},
 		{
@@ -320,7 +354,7 @@
 			"clase": "suelo",
 			"tapa": "roca.png",
 			"tipo": 8454145,
-			"id": 16
+			"id": 17
 		},
 		{
 			"nombre": "Lago",
@@ -331,11 +365,11 @@
 			"borde": "lago_borde47.png",
 			"piezas": 47,
 			"tipo": 5636157,
-			"id": 17,
+			"id": 18,
 			"une_con": [
-				17,
 				18,
-				19
+				19,
+				20
 			]
 		},
 		{
@@ -347,11 +381,11 @@
 			"borde": "lago_borde47.png",
 			"piezas": 47,
 			"tipo": 5636157,
-			"id": 18,
+			"id": 19,
 			"une_con": [
-				17,
 				18,
-				19
+				19,
+				20
 			]
 		},
 		{
@@ -363,11 +397,11 @@
 			"borde": "mar_borde47.png",
 			"piezas": 47,
 			"tipo": 5636157,
-			"id": 19,
+			"id": 20,
 			"une_con": [
-				17,
 				18,
-				19
+				19,
+				20
 			]
 		},
 		{
@@ -376,7 +410,7 @@
 			"forma": "cruz",
 			"bloquea": true,
 			"sprite": "arbol.png",
-			"id": 20
+			"id": 21
 		},
 		{
 			"nombre": "Árbol de Hiún",
@@ -386,7 +420,7 @@
 			"modelo": "res://graphics/bw2_campo/props/naturaleza/arbol/model.glb",
 			"huella": 2,
 			"sprite": "arbol_de_hiun.png",
-			"id": 21
+			"id": 22
 		},
 		{
 			"nombre": "Árbol de monte",
@@ -396,7 +430,7 @@
 			"modelo": "res://graphics/bw2_campo/props/naturaleza/arbol_monte/model.glb",
 			"huella": 2,
 			"sprite": "arbol.png",
-			"id": 22
+			"id": 23
 		},
 		{
 			"nombre": "Árbol redondo",
@@ -404,7 +438,7 @@
 			"forma": "cruz",
 			"bloquea": true,
 			"sprite": "arbol_de_hiun.png",
-			"id": 23
+			"id": 24
 		},
 		{
 			"nombre": "Pino",
@@ -412,7 +446,7 @@
 			"forma": "cruz",
 			"bloquea": true,
 			"sprite": "pino.png",
-			"id": 24
+			"id": 25
 		},
 		{
 			"nombre": "Pino alto",
@@ -420,7 +454,7 @@
 			"forma": "cruz",
 			"bloquea": true,
 			"sprite": "pino_alto.png",
-			"id": 25
+			"id": 26
 		},
 		{
 			"nombre": "Arbusto",
@@ -429,7 +463,7 @@
 			"bloquea": true,
 			"sprite": "arbusto.png",
 			"alto": 20.0,
-			"id": 26
+			"id": 27
 		},
 		{
 			"nombre": "Flores rosas",
@@ -438,7 +472,7 @@
 			"bloquea": false,
 			"sprite": "flores_rosas.png",
 			"alto": 12.0,
-			"id": 27
+			"id": 28
 		},
 		{
 			"nombre": "Valla",
@@ -447,7 +481,7 @@
 			"bloquea": true,
 			"sprite": "valla.png",
 			"alto": 16.0,
-			"id": 28
+			"id": 29
 		},
 		{
 			"nombre": "Roca grande",
@@ -456,7 +490,7 @@
 			"bloquea": true,
 			"sprite": "roca_grande.png",
 			"alto": 18.0,
-			"id": 29
+			"id": 30
 		},
 		{
 			"nombre": "Peña",
@@ -467,7 +501,7 @@
 			"tapa": "roca.png",
 			"pared": "_pared.png",
 			"alto": 16.0,
-			"id": 30
+			"id": 31
 		},
 		{
 			"nombre": "Cartel",
@@ -476,7 +510,7 @@
 			"bloquea": true,
 			"sprite": "cartel.png",
 			"alto": 16.0,
-			"id": 31
+			"id": 32
 		},
 		{
 			"nombre": "Pared de casa",
@@ -487,7 +521,7 @@
 			"tapa": "pared_de_casa_tapa.png",
 			"pared": "pared_de_casa.png",
 			"alto": 32.0,
-			"id": 32
+			"id": 33
 		},
 		{
 			"nombre": "Puerta de casa",
@@ -498,7 +532,7 @@
 			"tapa": "pared_de_casa_tapa.png",
 			"pared": "puerta_de_casa.png",
 			"alto": 32.0,
-			"id": 33
+			"id": 34
 		}
 	],
 	"pared": "_pared.png",

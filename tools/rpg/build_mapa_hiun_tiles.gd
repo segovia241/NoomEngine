@@ -30,8 +30,8 @@ const TILES := {
 	"michi_hage02": "Camino", "michi_isi": "Camino",
 	"out65_zimen1": "Sendero",
 	"kaidan01a": "Camino de piedra", "c12_step": "Baldosa gris",
-	"C12_tile": "Baldosa", "C12_tile04": "Baldosa", "C12_tile02": "Baldosa gris", "C12_tile06": "Baldosa gris",
-	"C12_tile06_b": "Baldosa gris", "C12_tile03": "Baldosa clara", "C12_tile05": "Baldosa de plaza",
+	"C12_tile": "Baldosa", "C12_tile04": "Baldosa", "C12_tile02": "Baldosa gris", "C12_tile06": "Baldosa lisa",
+	"C12_tile06_b": "Baldosa lisa", "C12_tile03": "Baldosa clara", "C12_tile05": "Baldosa de plaza",
 	"C12_tile07": "Baldosa oscura",
 	"C12_saien01": "Flores", "C12_saien02": "Flores", "C12_saien03": "Flores",
 	"ike01": "Lago",
@@ -45,6 +45,8 @@ const ESCALONES := ["kaidan01a", "c12_step"]
 
 var r: RejillaTiles3D
 var t := {}
+## Casillas que ya son cuesta o escalera (_cuestas).
+var hechas := {}
 ## Casillas dentro de la huella de un árbol con ancla.
 var cubiertas := {}
 
@@ -84,6 +86,7 @@ func _init() -> void:
 				cubiertas[v] = pie
 	for c: Vector2i in casillas:
 		_casilla(c, casillas[c])
+	_cuestas(casillas)
 	_rampas(casillas)
 
 	var original := Mapa3DDoc.abrir(raiz, "aspertia_city")
@@ -159,6 +162,41 @@ func _casilla(c: Vector2i, d: Array) -> void:
 		r.colisiones[c] = 1
 
 
+## Las cuestas y escaleras de B2W2: una casilla cuyo centro queda a media altura (8 sobre un múltiplo de 16)
+## entre una vecina más alta y la de enfrente más baja es una pendiente de 16 por casilla (las escaleras de
+## la plaza bajan 32 en dos casillas). Se pone su base 8 más abajo y una rampa hacia la alta; con la textura
+## de escalones de B2W2, escalera. Las casillas bloqueadas de los lados bajan igual (medido: como bloques llanos se parece menos).
+func _cuestas(casillas: Dictionary) -> void:
+	for c: Vector2i in casillas:
+		var d: Array = casillas[c]
+		if int(d[3]) < 0 or not r.celdas.has(c) or r.tileset.clase(r.suelo_en(c)) == Tileset3D.CLASE_AGUA:
+			continue
+		var h := float(d[2])
+		if not is_equal_approx(fposmod(h, 16.0), 8.0):
+			continue
+		for dir in range(1, 5):
+			var paso: Vector2i = RejillaTiles3D.LADOS[dir - 1][0]
+			if not casillas.has(c + paso) or not casillas.has(c - paso):
+				continue
+			if float(casillas[c + paso][2]) > h and float(casillas[c - paso][2]) < h:
+				r.poner_altura(c, int(h) - 8)
+				r.poner_rampa(c, dir, str(d[4]) in ESCALONES)
+				hechas[c] = dir
+				break
+	# Una escalera lo es a todo lo ancho: las casillas que se pisan al lado de un peldaño, también.
+	for vuelta in 3:
+		for c: Vector2i in hechas:
+			var suelo := int(r.celdas[c][1])
+			if RejillaTiles3D.escalera(suelo) or r.bloquea(c):
+				continue
+			var dir := int(hechas[c])
+			var lateral: Vector2i = RejillaTiles3D.LADOS[dir % 4][0]
+			for v: Vector2i in [c + lateral, c - lateral]:
+				if hechas.has(v) and int(hechas[v]) == dir and RejillaTiles3D.escalera(int(r.celdas[v][1])):
+					r.poner_rampa(c, dir, true)
+					break
+
+
 ## Rampas donde una casilla queda por debajo de una vecina (16, la cuesta de B2W2; u 8 en los escalones de
 ## B2W2) y la de enfrente no está más alta. En los escalones, escalera.
 func _rampas(casillas: Dictionary) -> void:
@@ -174,7 +212,7 @@ func _rampas(casillas: Dictionary) -> void:
 			if not r.celdas.has(arriba) or r.tileset.clase(r.suelo_en(arriba)) == Tileset3D.CLASE_AGUA:
 				continue
 			var sube := r.altura_de(arriba) - h
-			if not (sube == 16 or (escalon and sube == 8)) or (r.celdas.has(atras) and r.altura_de(atras) > h):
+			if sube != 16 or hechas.has(c) or hechas.has(arriba) or (r.celdas.has(atras) and r.altura_de(atras) > h):
 				continue
 			if r.bloquea(c) or r.bloquea(arriba):
 				continue

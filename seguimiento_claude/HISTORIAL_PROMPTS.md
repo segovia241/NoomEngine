@@ -1028,3 +1028,9 @@ Agua hundida 8 con talud (cornisa), esquinas redondeadas en el autotile y achafl
 > los árboles quedan en un 88 %; seguir con la zona marcada (el acantilado junto a las rocas, vista «hierba alta»)
 
 Acantilados en talud como B2W2 (labio de 8 que baja 4 + pared hasta una casilla, si la del pie bloquea); la hierba alta era la clase 4, no la 2 (sobraba en esa zona); la altura vista ya no cuenta labios ni taludes. Igualdad media 53,7 % → 55,4 % (esa vista 50,5 → 57,1 %; acantilado 2 55 → 63 %).
+
+## 232 · 2026-11-25 03:45 · en curso
+
+> ahora la escalera
+
+En B2W2 la escalera de la plaza es una sola cuesta de 32 en dos casillas con c12_step. hiun_tiles: cuestas y escaleras desde las alturas a media casilla de B2W2 (`_cuestas`), a todo lo ancho; peldaños con el perfil de c12_step a lo largo de la cuesta; tile «Baldosa lisa» (C12_tile06) para los rellanos. Vista escalera 36,7 % → 49,3 %; media 57,0 %. Falta: barandillas y farolas (van en los trozos, c12_tesuri).

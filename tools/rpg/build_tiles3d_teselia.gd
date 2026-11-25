@@ -62,10 +62,10 @@ func _init() -> void:
 	suelo.call("Arena", {"tapa": _t("sea_jimen", "shared_dansa01a_102"), "tipo": Tileset3D.TIPO_ARENA, "cornisa": _t("gake1_2")})
 	# Las baldosas de Ciudad Hiún, de obra: bordillo de piedra (C12_tile04) en los escalones de 8, muro gris
 	# (C12_kabe01) en los desniveles altos y los peldaños blancos (c12_step) en sus escaleras.
-	var obra := {"cornisa": _t("C12_tile04"), "pared": _t("C12_kabe01"), "escalon": _t("c12_step")}
+	var obra := {"cornisa": _t("C12_tile04"), "pared": _t("C12_kabe01"), "escalon": _peldanos(_t("c12_step"))}
 	suelo.call("Baldosa", {"tapa": _t("C12_tile"), "borde": [[_t("C12_tile04"), 4]]}.merged(obra))
 	# Las otras baldosas de la plaza de Ciudad Hiún (sin borde: van juntas).
-	for par in [["Baldosa gris", "C12_tile02"], ["Baldosa clara", "C12_tile03"], ["Baldosa de plaza", "C12_tile05"], ["Baldosa oscura", "C12_tile07"]]:
+	for par in [["Baldosa gris", "C12_tile02"], ["Baldosa clara", "C12_tile03"], ["Baldosa de plaza", "C12_tile05"], ["Baldosa oscura", "C12_tile07"], ["Baldosa lisa", "C12_tile06"]]:
 		suelo.call(par[0], {"tapa": _t(par[1])}.merged(obra))
 	suelo.call("Puente", {"tapa": _t("hashi01a"), "cornisa": _viga_puente()})
 	suelo.call("Montaña", {"tapa": _t("yamagrs01"), "pared": _t("yamagake01"), "cornisa": _t("gake1_1")})
@@ -80,7 +80,7 @@ func _init() -> void:
 	var verdes := [ids["Hierba"], ids["Hierba alta"], ids["Flores"], ids["Hierba del bosque"], ids["Montaña"]]
 	var aguas := [ids["Lago"], ids["Río"], ids["Mar"]]
 	var caminos := [ids["Camino"], ids["Camino de piedra"], ids["Sendero"], ids["Arena"], ids["Baldosa"], ids["Puente"],
-			ids["Baldosa gris"], ids["Baldosa clara"], ids["Baldosa de plaza"], ids["Baldosa oscura"]]
+			ids["Baldosa gris"], ids["Baldosa clara"], ids["Baldosa de plaza"], ids["Baldosa oscura"], ids["Baldosa lisa"]]
 	for grupo: Array in [verdes, aguas, caminos]:
 		for id: int in grupo:
 			ts.tiles[id]["une_con"] = grupo
@@ -107,7 +107,7 @@ func _init() -> void:
 	objeto.call("Puerta de casa", {"sprite": props.path_join("door_n_01.png"), "forma": "bloque", "bloquea": true,
 			"alto": 32.0, "pared": props.path_join("door_n_01.png"), "tapa": props.path_join("c12_b_01_yane.png")})
 	# Los puentes y las baldosas son de obra: sus esquinas no se achaflanan ni se redondean.
-	for n in ["Puente", "Baldosa", "Baldosa gris", "Baldosa clara", "Baldosa de plaza", "Baldosa oscura"]:
+	for n in ["Puente", "Baldosa", "Baldosa gris", "Baldosa clara", "Baldosa de plaza", "Baldosa oscura", "Baldosa lisa"]:
 		ts.tiles[ids[n]]["esquinas_rectas"] = true
 	var err := ts.guardar()
 	var fallos := ids.keys().filter(func(k: String) -> bool: return int(ids[k]) == 0)
@@ -135,6 +135,20 @@ func _cartel() -> Image:
 		img.blit_rect(madera, Rect2i(0, 0, 2, 8), Vector2i(x0, 16))
 	img.blit_rect(tablero, Rect2i(0, 0, 24, 16), Vector2i(0, 0))
 	return img
+
+
+## Los peldaños de las escaleras de obra: el perfil de c12_step (sus 16 texels a lo ancho son dos peldaños)
+## puesto a lo largo de la cuesta, como lo usa B2W2 (cuatro peldaños en las dos casillas de una escalera),
+## igual a todo lo ancho.
+func _peldanos(ruta: String) -> Image:
+	var img := Image.load_from_file(ruta)
+	img.convert(Image.FORMAT_RGBA8)
+	var fila := img.get_height() - 4
+	var out := Image.create_empty(16, img.get_width(), false, Image.FORMAT_RGBA8)
+	for y in out.get_height():
+		for x in 16:
+			out.set_pixel(x, y, img.get_pixel(y, fila))
+	return out
 
 
 ## La viga del lado del puente (la columna de la izquierda de hashi01a, tumbada): su cornisa sobre el agua.
