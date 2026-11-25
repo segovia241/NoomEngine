@@ -372,9 +372,14 @@ la textura del tile: la dibuja UNA malla aparte con un shader de Godot (`spatial
 - espuma en la orilla, con el borde roto y una resaca que respira;
 - todo cuantizado a «texels» (`texel`, 1 por unidad) para que se vea pixelado como el resto del mapa.
 
-La malla lleva en el color de cada vértice lo cerca que está de la orilla (1 en el borde con tierra, 0 a
-1,5 casillas): con eso el shader pone la espuma y aclara el agua, sin texturas ni lectura de profundidad
-(funciona en el renderizador de compatibilidad). La tapa del tile queda debajo, de fondo (arena), y se
+La malla (4 × 4 cuadros por casilla) lleva en el color de cada vértice dos distancias: lo cerca que está de
+la tierra (aclara el agua) y la distancia a la **orilla redondeada**. La orilla no sigue el cuadrado de las
+casillas: es el agua «abierta» con un radio (`radio` en el campo `agua`, 10 por defecto; el Estanque, 20),
+contando que la tierra llega hasta el final de su labio; las esquinas salen en arco y lo que queda fuera es
+playa de arena mojada (`color_playa`, `color_playa_mojada`). Un entrante estrecho de un estanque ancho es
+playa; un canal de una casilla conserva la orilla de las casillas. Con eso el shader pone la espuma, sin
+texturas ni lectura de profundidad (funciona en el renderizador de compatibilidad). El canto de tierra de
+alrededor sigue siendo el de los tiles (recto, con sus esquinas en diagonal). La tapa del tile queda debajo, de fondo (arena), y se
 transparenta junto a la orilla (`opacidad`). Los parámetros van en el campo `agua` del tile
 (`color_hondo`, `color_claro`, `color_nubes`, `color_brillo`, `color_espuma` como "#rrggbb" o [r, g, b];
 `texel`, `velocidad`, `nubes`, `espuma`, `opacidad`). El juego (`CapaTiles3D.construir`) y el editor

@@ -102,7 +102,7 @@ func _villa_raiz() -> void:
 			agua += 1
 	var nodos := AguaTiles3D.nodos(r, r.tileset)
 	var mi: MeshInstance3D = nodos[0] if not nodos.is_empty() else null
-	check(agua > 10 and nodos.size() == 1 and mi.mesh.get_faces().size() == agua * 8 * 3 and mi.material_override is ShaderMaterial,
+	check(agua > 10 and nodos.size() == 1 and mi.mesh.get_faces().size() == agua * AguaTiles3D.PARTES * AguaTiles3D.PARTES * 2 * 3 and mi.material_override is ShaderMaterial,
 			"el estanque (%d casillas) se dibuja con el agua nativa: una malla con su shader" % agua)
 	var id_agua := r.suelo_en(Vector2i(21, 21))
 	check(str(r.tileset.tile(id_agua).get("borde", "")).is_empty() and (r.tileset.tipo(id_agua) >> 16) & Tileset3D.FLAG_AGUA != 0, "y sigue siendo un tile de agua (Surf)")
@@ -112,7 +112,11 @@ func _villa_raiz() -> void:
 	for col in colores:
 		hay_orilla = hay_orilla or col.r > 0.99
 		hay_centro = hay_centro or col.r < 0.4
+	var hay_playa := false
+	for col in colores:
+		hay_playa = hay_playa or col.g < 0.45
 	check(hay_orilla and hay_centro, "con la orilla marcada en los vértices (espuma al borde, agua honda al centro)")
+	check(hay_playa, "y la orilla redondeada: en las esquinas queda playa")
 	for n: Node in nodos:
 		n.free()
 	# Los modelos de los tiles llevan su modo de repetición (el portal de la casa va en espejo).

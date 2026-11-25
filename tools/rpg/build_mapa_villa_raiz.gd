@@ -54,8 +54,8 @@ const CAMINOS := [
 	[Vector2i(5, 10), Vector2i(5, 10)], [Vector2i(14, 10), Vector2i(14, 10)],   # de cada porche a la calle
 	[Vector2i(7, 17), Vector2i(11, 18)],         # al laboratorio
 ]
-## El estanque (agua nativa: AguaTiles3D), de forma irregular: rectángulos que se suman.
-const ESTANQUE := [[Vector2i(13, 15), Vector2i(17, 16)], [Vector2i(14, 14), Vector2i(16, 14)], [Vector2i(14, 17), Vector2i(16, 17)]]
+## El estanque (agua nativa: AguaTiles3D redondea su orilla): rectángulos que se suman.
+const ESTANQUE := [[Vector2i(13, 14), Vector2i(17, 17)]]
 const JARDIN := [Vector2i(0, 13), Vector2i(1, 15)]
 const OBJETOS := [
 	["Banco", Vector2i(13, 13)], ["Banco", Vector2i(8, 13)],

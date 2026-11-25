@@ -691,7 +691,8 @@
 			"tapa": "arena.png",
 			"agua_nativa": true,
 			"agua": {
-				"opacidad": 0.6
+				"opacidad": 0.6,
+				"radio": 20.0
 			},
 			"tipo": 5636157,
 			"id": 47

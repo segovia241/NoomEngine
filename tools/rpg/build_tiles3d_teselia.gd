@@ -144,7 +144,7 @@ func _init() -> void:
 	# Agua nativa: la superficie no es la textura del tile sino un shader de Godot (AguaTiles3D): ondas,
 	# reflejo de nubes, brillos y espuma en la orilla. La tapa (arena) queda de fondo bajo el agua.
 	suelo.call("Estanque", {"tapa": _t("sea_jimen", "shared_dansa01a_102"), "agua_nativa": true,
-			"agua": {"opacidad": 0.6}}, true)
+			"agua": {"opacidad": 0.6, "radio": 20.0}}, true)
 	objeto.call("Peñasco", {"forma": "modelo", "modelo": ext % "rocas/rock_01", "huella": 1, "sprite": _t("gake01a"), "bloquea": true})
 	objeto.call("Piedra", {"forma": "modelo", "modelo": ext % "rocas/rock_02", "huella": 1, "sprite": _t("gake01a"), "bloquea": true})
 	var err := ts.guardar()

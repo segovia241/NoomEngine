@@ -1130,3 +1130,9 @@ La mancha negra del dintel era un fallo del sistema: los modelos puestos como ti
 > nueva rama: manejar el agua con shaders, una capa de agua nativa de Godot (ya no tiles para ese caso), y ponerla a ver cómo queda
 
 Rama `claude-agua-shader`. `AguaTiles3D`: los tiles de agua con `agua_nativa` se dibujan con una malla aparte y un shader (ondas, reflejo de nubes, brillos, espuma en la orilla por color de vértice). Tile «Estanque» en Teselia; el estanque de Villa Raíz lo usa, con forma menos cuadrada. Juego y editor. Pasan las cuatro pruebas de tiles (con comprobaciones del agua nativa).
+
+## 249 · 2026-11-25 13:10 · resuelto
+
+> los bordes se ven muy cuadrados (el estanque con agua nativa)
+
+La capa de agua redondea su orilla: distancia a la orilla «abierta» con un radio (por tile) en el color de vértice, playa de arena fuera de ella, espuma sobre la línea curva. Estanque de Villa Raíz: rectángulo de 5 × 4 con radio 20 (sale ovalado). El canto de tierra sigue siendo el de los tiles. Pasan las cuatro pruebas de tiles.

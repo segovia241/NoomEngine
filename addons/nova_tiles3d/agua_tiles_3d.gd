@@ -6,9 +6,14 @@ extends RefCounted
 ## y espuma en la orilla. La casilla sigue siendo un tile (se pinta igual, es de Surf, tiene su altura y su
 ## canto): solo cambia cómo se dibuja la superficie. La usan el juego (CapaTiles3D) y el editor: lo mismo.
 ##
-## La malla: cada casilla de agua, en 2 × 2 cuadros, a la altura del agua (RejillaTiles3D.altura_real). En el
-## color de cada vértice (canal rojo) va lo cerca que está de la orilla: 1 en el borde con tierra, 0 a
-## ORILLA casillas o más; el shader pone ahí la espuma y aclara el agua (poco fondo).
+## La malla: cada casilla de agua, en PARTES × PARTES cuadros, a la altura del agua (RejillaTiles3D.altura_real).
+## En el color de cada vértice van dos distancias que el shader interpola:
+##   - rojo: lo cerca que está de la tierra (1 en el borde, 0 a ORILLA casillas o más): aclara el agua;
+##   - verde: la distancia a la ORILLA REDONDEADA (0,5 = la línea del agua; más = agua adentro; menos = playa).
+##     La orilla no sigue el cuadrado de las casillas: es el agua «abierta» con un radio RADIO (los puntos a
+##     menos de RADIO de alguno que esté a RADIO o más de la tierra), así que las esquinas salen en arco y en
+##     ellas queda una playita de arena mojada. Donde el agua es más estrecha que eso (un canal de una
+##     casilla), la orilla es la de las casillas.
 ## Los parámetros del shader (colores, velocidad…) salen del campo `agua` del tile, si lo trae.
 
 const TILE := 16.0
@@ -16,6 +21,10 @@ const TILE := 16.0
 const ORILLA := 1.5
 ## Lo que el agua nativa queda por encima de la superficie del tile (sin pelea de profundidad con su fondo).
 const ALZA := 0.05
+## Cuadros por lado en cada casilla y radio (en unidades) con el que se redondea la orilla si el tile no dice
+## otro (`radio` en su campo `agua`).
+const PARTES := 4
+const RADIO := 10.0
 
 const SHADER := """
 shader_type spatial;
@@ -27,6 +36,11 @@ uniform vec3 color_claro : source_color = vec3(0.55, 0.82, 0.93);
 uniform vec3 color_nubes : source_color = vec3(0.86, 0.95, 0.99);
 uniform vec3 color_brillo : source_color = vec3(1.0, 1.0, 1.0);
 uniform vec3 color_espuma : source_color = vec3(0.93, 0.98, 1.0);
+// La playa de las esquinas (arena mojada) y su borde oscuro junto al agua.
+uniform vec3 color_playa : source_color = vec3(0.80, 0.72, 0.52);
+uniform vec3 color_playa_mojada : source_color = vec3(0.62, 0.58, 0.46);
+// Radio del redondeo de la orilla (el de la malla: AguaTiles3D.RADIO).
+uniform float radio = 10.0;
 // Tamaño del «texel» del agua en unidades del mundo (1 = como las texturas de B2W2: se ve pixelada).
 uniform float texel = 1.0;
 uniform float velocidad = 1.0;
@@ -59,6 +73,8 @@ void fragment() {
 	vec2 p = floor(mundo.xz / texel) * texel;
 	float t = TIME * velocidad;
 	float orilla = COLOR.r;
+	// Distancia (en unidades) a la orilla redondeada: positiva, agua; negativa, playa.
+	float dentro = (COLOR.g - 0.5) * 2.0 * radio + (ruido(p * 0.3) - 0.5) * 1.2;
 	// Ondas: dos capas de ruido que se cruzan.
 	float ondas = ruido(p * 0.11 + vec2(t * 0.35, t * 0.12)) * 0.6 + ruido(p * 0.23 - vec2(t * 0.22, -t * 0.3)) * 0.4;
 	vec3 c = mix(color_hondo, color_claro, clamp(orilla * 0.75 + (ondas - 0.5) * 0.35, 0.0, 1.0));
@@ -71,12 +87,18 @@ void fragment() {
 	float chispa = step(0.93, fase) * step(0.5, fract(t * 0.35 + fase * 7.0));
 	c = mix(c, color_brillo, chispa * 0.8);
 	// Espuma: una franja en la orilla que respira, con el borde roto por el ruido.
-	float borde = orilla + (ruido(p * 0.35 + vec2(t * 0.5, 0.0)) - 0.5) * 0.22 + sin(t * 1.3) * 0.04;
-	float linea = step(0.86, borde) * espuma;
-	float resaca = step(0.62, borde) * (1.0 - step(0.70, borde)) * espuma * 0.6;
+	float vaiven = sin(t * 1.3) * 0.5;
+	float linea = (1.0 - step(1.6 + vaiven, dentro)) * espuma;
+	float resaca = step(3.4 + vaiven, dentro) * (1.0 - step(4.4 + vaiven, dentro)) * espuma * 0.6;
 	c = mix(c, color_espuma, max(linea, resaca));
+	float alfa = mix(1.0, opacidad, orilla * (1.0 - max(linea, resaca)));
+	// La playa: fuera de la orilla redondeada, arena (más oscura, mojada, junto al agua).
+	if (dentro < 0.0) {
+		c = mix(color_playa_mojada, color_playa, step(dentro, -2.0));
+		alfa = 1.0;
+	}
 	ALBEDO = c;
-	ALPHA = mix(1.0, opacidad, orilla * (1.0 - max(linea, resaca)));
+	ALPHA = alfa;
 }
 """
 
@@ -92,6 +114,13 @@ static func es_nativa(r: RejillaTiles3D, ts: Tileset3D, c: Vector2i) -> bool:
 	return ts.clase(id) == Tileset3D.CLASE_AGUA and bool(ts.tile(id).get("agua_nativa", false))
 
 
+## El radio con el que se redondea la orilla del agua del tile `id`: `radio` en su campo `agua`, o RADIO.
+static func radio_de(ts: Tileset3D, id: int) -> float:
+	var t: Dictionary = ts.tile(id) if ts != null else {}
+	var params: Dictionary = t.get("agua", {}) if t.get("agua", {}) is Dictionary else {}
+	return maxf(1.0, float(params.get("radio", RADIO)))
+
+
 ## Las mallas del agua nativa: una por tile de agua distinto, {id del tile: ArrayMesh} (vacío si no hay).
 static func mallas(r: RejillaTiles3D, ts: Tileset3D) -> Dictionary:
 	var por_tile := {}
@@ -103,50 +132,80 @@ static func mallas(r: RejillaTiles3D, ts: Tileset3D) -> Dictionary:
 			(por_tile[id] as Array).append(c)
 	var out := {}
 	for id: int in por_tile:
-		out[id] = _malla(r, ts, por_tile[id])
+		out[id] = _malla(r, ts, por_tile[id], radio_de(ts, id))
 	return out
 
 
-## Lo cerca de la orilla (0..1) que está el punto (x, z) en medias casillas: 1 si toca una casilla que no es
-## agua, y baja hasta 0 a ORILLA casillas.
-static func _orilla(r: RejillaTiles3D, ts: Tileset3D, mx: int, mz: int, cache: Dictionary) -> float:
+## Distancia (en unidades) del punto de muestra (mx, mz) (en 1/PARTES de casilla) a la tierra más cercana
+## (una casilla que no es agua, con el labio de su canto, que tapa el borde del agua), hasta `tope`.
+static func _a_tierra(r: RejillaTiles3D, ts: Tileset3D, mx: int, mz: int, tope: float, cache: Dictionary) -> float:
 	var k := Vector2i(mx, mz)
 	if cache.has(k):
 		return cache[k]
-	var mejor := ORILLA
-	var alcance := ceili(ORILLA) + 1
-	var pos := Vector2(mx, mz) * 0.5
+	var pos := Vector2(mx, mz) / float(PARTES)
 	var base := Vector2i(floori(pos.x), floori(pos.y))
+	var alcance := ceili(tope / TILE) + 1
+	var mejor := tope
 	for dz in range(-alcance, alcance + 1):
 		for dx in range(-alcance, alcance + 1):
 			var v := base + Vector2i(dx, dz)
 			if r.celdas.has(v) and ts.clase(r.suelo_en(v)) == Tileset3D.CLASE_AGUA:
 				continue
-			# Distancia del punto al rectángulo de la casilla de tierra (en casillas).
-			var cx := clampf(pos.x, v.x, v.x + 1.0)
-			var cz := clampf(pos.y, v.y, v.y + 1.0)
-			mejor = minf(mejor, pos.distance_to(Vector2(cx, cz)))
-	var valor := 1.0 - clampf(mejor / ORILLA, 0.0, 1.0)
+			var cerca := Vector2(clampf(pos.x, v.x, v.x + 1.0), clampf(pos.y, v.y, v.y + 1.0))
+			mejor = minf(mejor, pos.distance_to(cerca) * TILE)
+	# La tierra llega hasta el final de su labio (MallaTiles3D.LABIO): el agua se ve desde ahí.
+	mejor = maxf(0.0, mejor - MallaTiles3D.LABIO)
+	cache[k] = mejor
+	return mejor
+
+
+## Distancia con signo (en unidades) a la orilla redondeada: el agua «abierta» con RADIO. Positiva dentro del
+## agua, negativa en la playa de las esquinas y de los entrantes estrechos. Si cerca no hay agua lo bastante
+## ancha (un canal de una casilla), la orilla es la de las casillas.
+static func _a_orilla(r: RejillaTiles3D, ts: Tileset3D, mx: int, mz: int, radio: float, tierra: Dictionary, cache: Dictionary) -> float:
+	var k := Vector2i(mx, mz)
+	if cache.has(k):
+		return cache[k]
+	var paso := TILE / PARTES
+	var tope := radio * 2.0
+	var d := _a_tierra(r, ts, mx, mz, tope, tierra)
+	var valor := d
+	if d < radio:
+		# El punto más cercano que está a radio o más de la tierra.
+		# (se busca hasta 3 × radio: los entrantes estrechos de un estanque ancho son playa, no charcos sueltos)
+		var n := ceili(radio * 3.0 / paso)
+		var mejor := INF
+		for dz in range(-n, n + 1):
+			for dx in range(-n, n + 1):
+				var lejos := Vector2(dx, dz).length() * paso
+				if lejos >= mejor:
+					continue
+				if _a_tierra(r, ts, mx + dx, mz + dz, tope, tierra) >= radio - 0.01:
+					mejor = lejos
+		valor = radio - mejor if mejor < INF else d
 	cache[k] = valor
 	return valor
 
 
-static func _malla(r: RejillaTiles3D, ts: Tileset3D, casillas: Array) -> ArrayMesh:
+static func _malla(r: RejillaTiles3D, ts: Tileset3D, casillas: Array, radio: float) -> ArrayMesh:
 	var v := PackedVector3Array()
 	var col := PackedColorArray()
-	var cache := {}
+	var tierra := {}
+	var orillas := {}
+	var paso := TILE / PARTES
 	for c: Vector2i in casillas:
 		var y := r.altura_real(c) + ALZA
-		for sz in 2:
-			for sx in 2:
-				var mx := c.x * 2 + sx
-				var mz := c.y * 2 + sz
+		for sz in PARTES:
+			for sx in PARTES:
+				var mx := c.x * PARTES + sx
+				var mz := c.y * PARTES + sz
 				var q := [Vector2i(mx, mz), Vector2i(mx + 1, mz), Vector2i(mx + 1, mz + 1), Vector2i(mx, mz + 1)]
 				for i: int in [0, 1, 2, 0, 2, 3]:
 					var m: Vector2i = q[i]
-					v.append(Vector3(m.x * TILE / 2.0, y, m.y * TILE / 2.0))
-					var o := _orilla(r, ts, m.x, m.y, cache)
-					col.append(Color(o, o, o))
+					v.append(Vector3(m.x * paso, y, m.y * paso))
+					var cerca := 1.0 - clampf(_a_tierra(r, ts, m.x, m.y, radio * 2.0, tierra) / (ORILLA * TILE), 0.0, 1.0)
+					var dentro := clampf(_a_orilla(r, ts, m.x, m.y, radio, tierra, orillas) / radio * 0.5 + 0.5, 0.0, 1.0)
+					col.append(Color(cerca, dentro, 0.0))
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = v
@@ -177,6 +236,7 @@ static func material(ts: Tileset3D, id: int) -> ShaderMaterial:
 		elif valor is Array and (valor as Array).size() >= 3:
 			valor = Color(float(valor[0]), float(valor[1]), float(valor[2]))
 		mat.set_shader_parameter(k, valor)
+	mat.set_shader_parameter("radio", radio_de(ts, id))
 	_materiales[clave] = mat
 	return mat
 
