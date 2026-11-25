@@ -3,7 +3,7 @@ extends SceneTree
 ## Teselia, casilla a casilla, para comparar con el mapa original (aspertia_city, hecho con los trozos
 ## de B2W2) desde la misma casilla y la misma cámara (docs/EDITOR_MAPAS_3D_TILES.md, «Ciudad Hiún con
 ## tiles»). Los datos salen de los trozos de B2W2 con tools/rpg/extraer_casillas_bw2_probe.gd.txt
-## (tools/rpg/datos/hiun_casillas.json: [x, z, altura, tipo, textura del suelo, árbol, calca, tejado, altura vista]):
+## (tools/rpg/datos/hiun_casillas.json: [x, z, altura, tipo, textura del suelo, árbol, calca, tejado, altura vista, ancla]):
 ##   - la altura de B2W2 (el agua, 8 más arriba: los tiles la hunden 8, RejillaTiles3D.HUNDIDO_AGUA);
 ##   - el tile, por la textura del suelo de B2W2 (TILES) y su tipo (hierba alta, agua);
 ##   - rampas donde el desnivel con la vecina es de 16 (y escaleras en los escalones de B2W2);
@@ -45,6 +45,8 @@ const ESCALONES := ["kaidan01a", "c12_step"]
 
 var r: RejillaTiles3D
 var t := {}
+## Casillas dentro de la huella de un árbol con ancla.
+var cubiertas := {}
 
 
 func _init() -> void:
@@ -72,6 +74,14 @@ func _init() -> void:
 	for c: Vector2i in r.celdas.keys():
 		if not casillas.has(c):
 			r.quitar(c)
+	# Los árboles van donde están en B2W2 (el ancla: la casilla del noroeste de su huella de 2 × 2).
+	for c: Vector2i in casillas:
+		var d: Array = casillas[c]
+		if d.size() > 9 and not str(d[9]).is_empty():
+			# El pie del tronco (el modelo empieza 3 por encima de su origen), a múltiplos de 8.
+			var pie := snappedi(int(str(d[9]).get_slice("@", 1)) - 3, 8)
+			for v in [c, c + Vector2i(1, 0), c + Vector2i(0, 1), c + Vector2i(1, 1)]:
+				cubiertas[v] = pie
 	for c: Vector2i in casillas:
 		_casilla(c, casillas[c])
 	_rampas(casillas)
@@ -126,12 +136,22 @@ func _casilla(c: Vector2i, d: Array) -> void:
 		altura += int(RejillaTiles3D.HUNDIDO_AGUA)
 	r.pintar(c, t[nombre])
 	r.poner_altura(c, altura)
+	var ancla := str(d[9]).get_slice("@", 0) if d.size() > 9 else ""
+	# Bajo un árbol, si no se pisa, el suelo va a la altura donde está plantado.
+	if cubiertas.has(c) and flags & FLAG_COLISION != 0 and nombre != "Lago":
+		r.poner_altura(c, int(cubiertas[c]))
+	if not ancla.is_empty():
+		r.pintar(c, t["Árbol de monte" if ancla == "arbol_monte" else "Árbol de Hiún"])
 	if flags & FLAG_COLISION == 0 or nombre == "Lago":
 		return
 	# Lo que bloquea: árbol (uno cada dos casillas, como los de B2W2, que ocupan 2 × 2) o edificio.
 	if not arbol.is_empty():
-		# El modelo del árbol de B2W2 ocupa 2 × 2: uno cada dos casillas; las otras, con su colisión.
-		if posmod(c.x, 2) == 0 and posmod(c.y, 2) == 0:
+		# Árbol sin tronco propio (la copa de un bosquecillo): uno cada dos casillas si la suya no es de
+		# la huella de un árbol con ancla (en un bosque se solapan, como en B2W2); las otras, con su colisión.
+		var libre := not cubiertas.has(c)
+		if not ancla.is_empty():
+			pass
+		elif libre and posmod(c.x, 2) == 0 and posmod(c.y, 2) == 0:
 			r.pintar(c, t["Árbol de monte" if arbol == "arbol_monte" else "Árbol de Hiún"])
 		else:
 			r.colisiones[c] = 1

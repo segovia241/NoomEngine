@@ -263,8 +263,8 @@ casillas). Los árboles de B2W2 («Árbol de Hiún», «Árbol de monte») son s
 (`build_bw2_naturaleza.py`), de 2 × 2 casillas: se pintan como cualquier tile y se ven igual que en B2W2.
 `MallaTiles3D.modelos` los lista; los ponen `CapaTiles3D` (juego) y `HerrTiles3D` (Nova).
 
-Igualdad el 25/11: media 52,1 % (bosque 92 %, agua 61 %, acantilados 47-55 %, hierba alta 51 %, llegada,
-plaza y escalera 36-39 %). Lo que falta, por orden: barandillas, farolas y bancos (van en los trozos, no son
+Igualdad el 25/11: media 53,7 % (bosque 92 %, agua 67 %, acantilados 48-55 %, hierba alta 51 %, llegada,
+plaza y escalera 37-42 %). Los árboles van en el sitio y a la altura de su tronco en B2W2 (el «ancla»). Lo que falta, por orden: barandillas, farolas y bancos (van en los trozos, no son
 props), la pared de roca con sus salientes, las calcas (sombra `kage_out`, orla `ue_grass`), los peldaños.
 
 ### Cómo ampliarlo

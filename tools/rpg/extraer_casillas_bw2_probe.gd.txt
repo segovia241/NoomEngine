@@ -1,7 +1,7 @@
 extends Node
 ## Extrae, casilla a casilla, un mapa 3D de B2W2 recreado con sus trozos (tools/rpg/build_bw2_mapa3d.py) para
 ## rehacerlo con tiles 3D (tools/rpg/build_mapa_hiun_tiles.gd): [x, z, altura, tipo de B2W2, textura del
-## suelo, árbol ("arbol", "arbol_monte" o ""), calca, tejado (altura de lo más alto encima del terreno; -1 si no hay), altura del suelo que se ve (-1 si no hay)]. La textura es la que más cubre la casilla (cinco puntos por casilla) en los
+## suelo, árbol ("arbol", "arbol_monte" o ""), calca, tejado (altura de lo más alto encima del terreno; -1 si no hay), altura del suelo que se ve (-1 si no hay), ancla (el árbol cuya huella de 2 × 2 empieza en esta casilla, o "")]. La textura es la que más cubre la casilla (cinco puntos por casilla) en los
 ## triángulos que miran arriba a la altura del terreno; las calcas (sombras, orlas, flores) van aparte.
 ## Corre dentro de un proyecto hecho con la plantilla (los modelos .glb tienen que estar importados):
 ##   copiar este archivo como res://extraer.gd del proyecto, una escena con un Node y este script, y
@@ -48,6 +48,7 @@ func _ready() -> void:
 	var calcas := {}   # casilla -> {calca: votos}
 	var techos := {}   # casilla -> altura más alta de lo que hay encima del terreno (tejados)
 	var fuera := {}    # casilla fuera del terreno -> {y, votos: {textura: n}}
+	var troncos := {}   # esquina de casillas -> {n, cual, pie}: triángulos de tronco que la votan
 	var vistos := {}   # casilla -> {altura y redondeada: votos} del suelo que se ve (para las que bloquean)
 	var muestras := [Vector2(8, 8), Vector2(4, 4), Vector2(12, 4), Vector2(4, 12), Vector2(12, 12)]
 	for mi: MeshInstance3D in m.get_node("Trozos").find_children("*", "MeshInstance3D", true, false):
@@ -79,6 +80,17 @@ func _ready() -> void:
 					var cas_arbol: Array = [Mapa3DBW2.casilla_de((a + b + c) / 3.0)]
 					if nor.length() > 0.01 and absf(nor.normalized().y) > 0.7:
 						cas_arbol = _cubiertas(a, b, c, muestras)
+					elif nor.length() > 0.01 and absf(nor.normalized().y) < 0.3:
+						# Los dos planos cruzados del tronco: su centro es el sitio exacto del árbol.
+						# Los árboles de B2W2 están plantados en esquinas de casilla: cada triángulo vota a
+						# la esquina más cercana a su centro (queda a menos de 6 del centro del árbol).
+						var cen := (a + b + c) / 3.0
+						var k := Vector2i(roundi(cen.x / 16.0), roundi(cen.z / 16.0))
+						var pie := minf(a.y, minf(b.y, c.y))
+						if not troncos.has(k):
+							troncos[k] = {"n": 0, "cual": cual, "pie": pie}
+						troncos[k]["n"] += 1
+						troncos[k]["pie"] = minf(float(troncos[k]["pie"]), pie)
 					for ca: Vector2i in cas_arbol:
 						if not arboles.has(ca) or cual == "arbol":
 							arboles[ca] = cual
@@ -124,6 +136,16 @@ func _ready() -> void:
 							if not dic.has(cas):
 								dic[cas] = {}
 							dic[cas][nombre] = int(dic[cas].get(nombre, 0)) + 1
+	# El ancla de cada árbol: la casilla del noroeste de su huella de 2 × 2 (su centro cae en la esquina
+	# de casillas más cercana).
+	var anclas := {}
+	for k: Vector2i in troncos:
+		var tr: Dictionary = troncos[k]
+		if int(tr["n"]) < 2:
+			continue   # un triángulo suelto: de un árbol que no está en una esquina
+		# «árbol@altura»: la altura del suelo donde está plantado (el pie de su tronco).
+		anclas[k - Vector2i(1, 1)] = "%s@%d" % [tr["cual"], roundi(float(tr["pie"]))]
+	print("TRONCOS ", troncos.size(), " ANCLAS ", anclas.size())
 	var out := []
 	var trozo := int(Mapa3DBW2.TROZO / Mapa3DBW2.TILE)
 	var cuenta := {}
@@ -157,7 +179,7 @@ func _ready() -> void:
 					if n > mv or (n == mv and float(vy) > vista):
 						mv = n
 						vista = float(vy)
-				out.append([cas.x, cas.y, snappedf(float(t["altura"]), 0.5), int(t["tipo"]), mejor, arboles.get(cas, ""), cal, techo, vista])
+				out.append([cas.x, cas.y, snappedf(float(t["altura"]), 0.5), int(t["tipo"]), mejor, arboles.get(cas, ""), cal, techo, vista, anclas.get(cas, "")])
 	# Lo que hay fuera del terreno: [x, z, altura, -1 (sin tipo: no se pisa), textura, árbol, "", -1].
 	for cas: Vector2i in fuera:
 		var mejor := ""
@@ -166,7 +188,7 @@ func _ready() -> void:
 			if int(fuera[cas]["votos"][nombre]) > ma:
 				ma = int(fuera[cas]["votos"][nombre])
 				mejor = nombre
-		out.append([cas.x, cas.y, snappedf(float(fuera[cas]["y"]), 0.5), -1, mejor, arboles.get(cas, ""), "", -1.0, -1.0])
+		out.append([cas.x, cas.y, snappedf(float(fuera[cas]["y"]), 0.5), -1, mejor, arboles.get(cas, ""), "", -1.0, -1.0, anclas.get(cas, "")])
 	var f := FileAccess.open(OUT, FileAccess.WRITE)
 	f.store_string(JSON.stringify(out))
 	f.close()
