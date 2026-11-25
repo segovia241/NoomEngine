@@ -15,6 +15,11 @@ B2W2 con la Piedra Eterna y el lugar, contadores, eventos y movimientos de evolu
 MT, evolución y tutor `teachmove`, con la ficha en modo olvidar: `docs/FICHA_POKEMON.md`) y **elegir el
 inicial** (la caja de B2W2 en la presentación o con `choosestarter`; `docs/ELEGIR_INICIAL.md`).
 
+> **Hecho en ramas sin fusionar** (no rehacer; ver `seguimiento_claude/RAMAS_PENDIENTES.md`): línea de visión,
+> gimnasio, medallas y ficha de entrenador (`claude-entrenadores-gimnasio`); pestaña Datos de Nova, B3
+> (`claude-nova-datos`); warps, carteles, scripts, tiles y cabecera del editor 3D, parte de B5
+> (`claude-editor-3d-fase2`, con la 2.4 sin verificar).
+
 ## A. Lo de pokebw2 que falta en NoomEngine
 
 ### Bucle básico (P1)

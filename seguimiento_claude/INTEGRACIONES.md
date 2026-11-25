@@ -51,8 +51,8 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 - **Entrenadores en el mapa** — 50 %
   - Luchar al hablarles — 100 %
   - Música de «te ha visto» — 100 %
-  - Línea de visión — 0 %
-  - «!» y acercarse — 0 %
+  - Línea de visión — 0 % (hecho en la rama `claude-entrenadores-gimnasio`, sin fusionar: `RAMAS_PENDIENTES.md`)
+  - «!» y acercarse — 0 % (hecho en la rama `claude-entrenadores-gimnasio`, sin fusionar: `RAMAS_PENDIENTES.md`)
 - **Movimientos de campo con requisito** (Corte, Fuerza, Golpe Roca) — 0 %
 - **Centro Pokémon** — 100 %
   - Enfermera que cura (`setrespawn`) — 100 %
@@ -175,14 +175,14 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Estado (paralizado, dormido, envenenado, gravemente envenenado, quemado, congelado, debilitado) y Pokérus («PKRS» y la carita) en la cabecera, como B2W2 — 100 %
   - Pokérus en el Pokémon (cepa y días de B2W2, se guarda) y en DEBUG > Pokémon (dar Pokérus al elegido) — 100 %
   - Aspecto revisado por el usuario — 0 %
-- **Ficha de entrenador y medallas** — 0 %
+- **Ficha de entrenador y medallas** — 0 % (hecho en la rama `claude-entrenadores-gimnasio`, sin fusionar: `RAMAS_PENDIENTES.md`)
 - **Escribir un nombre** — 100 % (`docs/NAME_INPUT.md`)
 - **Nueva partida** — 100 % (`docs/NEW_GAME_INTRO.md`)
   - Presentación del profesor — 100 %
   - Chico o chica — 100 %
   - Nombre — 100 %
   - Elegir el inicial (caja de B2W2, `ConfigInicial`, `IntroStepStarter`, `choosestarter`; `docs/ELEGIR_INICIAL.md`) — 100 %
-- **Gimnasio y medallas** (`setbadge`, líder de ejemplo) — 0 %
+- **Gimnasio y medallas** (`setbadge`, líder de ejemplo) — 0 % (hecho en la rama `claude-entrenadores-gimnasio`, sin fusionar: `RAMAS_PENDIENTES.md`)
 - **Mapa de la región y Vuelo** — 0 %
 - **Final del juego (créditos)** — 0 %
 - **Datos de la partida** (dinero, tiempo, flags, vars, Dex) — 100 %
@@ -273,4 +273,4 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Objetos de varias casillas y billboards que miran a la cámara — 0 %
   - Importar atlas de autotile ya hechos — 0 %
   - Tiles encima de un mapa con trozos de B2W2 (funciona, sin prueba propia) — 50 %
-- **Editores de entrenadores, encuentros y tiendas** — 30 % (se editan en el inspector de Godot; sin pestaña propia)
+- **Editores de entrenadores, encuentros y tiendas** — 30 % (se editan en el inspector de Godot; la pestaña Datos está hecha en la rama `claude-nova-datos`, sin fusionar: `RAMAS_PENDIENTES.md`)

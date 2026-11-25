@@ -937,6 +937,26 @@ Formato de cada entrada: `## N · AAAA-MM-DD HH:MM · estado`, y el prompt citad
 
 Reporte: `seguimiento_claude/REPORTE_2026-11-24.md`.
 
-## 216 · 2026-11-24 22:58 · pendiente
+## 216 · 2026-11-24 22:58 · resuelto
 
 > vamos a primero fusionar rama por rama, abres cada que termines bien una integración para poder visualizarlo
+
+## 217 · 2026-11-25 00:08 · resuelto
+
+> unicamente las ramas validadas al 100%
+
+## 218 · 2026-11-25 00:08 · resuelto
+
+> en paralelo, buscar una manera de que las pruebas se hagan más rápido sin consumir mucha RAM ni swap, sin romper integridad (tardan ~40 min)
+
+Lanzador en paralelo con puerta de memoria: `tests/run_paralelo.sh`.
+
+## 219 · 2026-11-25 00:08 · resuelto
+
+> cuando termine lo último, dejar lo otro aparte como pendiente; si por accidente se pide lo que ya está hecho, advertir que existe y se puede verificar
+
+`seguimiento_claude/RAMAS_PENDIENTES.md` y la regla en `CLAUDE.md`.
+
+## 220 · 2026-11-25 00:08 · pendiente
+
+> pausar la shell, dejar limpia la rama actual y crear otra sin cambios pendientes (quitar los cambios del usuario, dejar los de Claude); en la nueva rama integrar el Dinamax con un script de pruebas mejorado, que el actual tarda mucho
