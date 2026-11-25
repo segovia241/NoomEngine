@@ -306,6 +306,31 @@ static func _costado_escalera(r: RejillaTiles3D, c: Vector2i, l: int) -> bool:
 	return false
 
 
+## ¿Es el lado `l` de la casilla llana `c` el costado de un rellano entre dos tramos de escalera? Siguiendo
+## ese costado en los dos sentidos por casillas llanas a su altura se llega a un peldaño por cada lado.
+static func _entre_tramos(r: RejillaTiles3D, c: Vector2i, l: int) -> bool:
+	var hacia: Vector2i = RejillaTiles3D.LADOS[l][0]
+	var largo := Vector2i(hacia.y, hacia.x)
+	var h := r.altura_real(c)
+	for sentido: int in [1, -1]:
+		var llega := false
+		for i in range(1, 9):
+			var v: Vector2i = c + largo * sentido * i
+			if not r.celdas.has(v):
+				break
+			var sv := int(r.celdas[v][1])
+			var dv := RejillaTiles3D.rampa(sv)
+			if dv > 0:
+				var sube: Vector2i = RejillaTiles3D.LADOS[dv - 1][0]
+				llega = RejillaTiles3D.escalera(sv) and sube.x * hacia.x + sube.y * hacia.y == 0
+				break
+			if not is_equal_approx(r.altura_real(v), h):
+				break
+		if not llega:
+			return false
+	return true
+
+
 ## El muro del costado de una escalera de obra (bajo la barandilla): la losa del bordillo, entera de arriba
 ## abajo y una vez por casilla a lo largo, como en B2W2 (no la roca de la pared).
 static func _muro_escalera(g: Dictionary, ts: Tileset3D, png: String, a: Vector3, b: Vector3, ba: float, bb: float, eje_x: bool) -> void:
@@ -382,7 +407,8 @@ static func _lado(r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, l: int, seguir 
 		# tileset (labio de hierba, pared de roca y pie), como en B2W2; si no, su pared de obra.
 		# Solo si el canto sigue en alguna casilla de al lado: un saliente de una sola casilla (el rellano
 		# de una escalera) lleva su pared de obra.
-		if talud and not ts.cornisa.is_empty():
+		# El costado de un rellano entre dos tramos de escalera tampoco: lleva su muro de obra (_muro_escalera).
+		if talud and not ts.cornisa.is_empty() and not _entre_tramos(r, c, l):
 			var largo := Vector2i(dir.y, dir.x)
 			for v: Vector2i in [c + largo, c - largo]:
 				if r.celdas.has(v) and r.celdas.has(v + dir) and RejillaTiles3D.rampa(int(r.celdas[v][1])) == 0 \

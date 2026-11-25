@@ -1070,3 +1070,9 @@ Esquina en diagonal donde un labio metido se junta con un talud (triángulo de l
 > el tile bajo esa barandilla, también a su otro lado (el rellano)
 
 `MallaTiles3D._rellano`: en los rellanos el bordillo es de 11 a cada lado (como en la escalera) y el resto lleva el suelo de dentro; antes la losa ocupaba la casilla entera. Pasan las cuatro pruebas de tiles.
+
+## 239 · 2026-11-25 07:30 · resuelto
+
+> corregir ahí (el bloque de hierba y roca junto a la barandilla izquierda del rellano)
+
+El rellano entre dos tramos de escalera lleva su muro de obra gris también cuando da a un acantilado (`MallaTiles3D._entre_tramos`); antes le salía el canto natural (labio de hierba y roca) pegado a la barandilla. Media de las 8 vistas 80,5 %. Pasan las cuatro pruebas de tiles.
