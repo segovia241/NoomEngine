@@ -18,6 +18,10 @@ const CAMPOS := 5
 const DESNIVEL_MAX := 8.0
 ## Lo que baja la pared junto a una celda vacía.
 const FALDON := 16.0
+## Lo que queda el agua por debajo de la altura de su casilla (como B2W2: el río de Floccesy está a 24 con
+## el suelo a 32). Entre el agua y el suelo sale la cornisa de 8 (talud de tierra con la hierba dentada).
+## Un tile de agua lo cambia con `hundido` (0: a ras del suelo).
+const HUNDIDO_AGUA := 8.0
 const SIN_TIPO := 0xffffffff
 ## Lados: dirección de la vecina y las dos esquinas de la casilla en ese lado (0 NO, 1 NE, 2 SE, 3 SO).
 const LADOS := [[Vector2i(0, -1), 0, 1], [Vector2i(1, 0), 1, 2], [Vector2i(0, 1), 2, 3], [Vector2i(-1, 0), 3, 0]]
@@ -114,6 +118,22 @@ func objeto_en(c: Vector2i) -> int:
 
 func altura_de(c: Vector2i) -> int:
 	return int(celdas[c][0]) if celdas.has(c) else 0
+
+
+## Lo que se hunde la superficie de la casilla bajo su altura: el agua (HUNDIDO_AGUA o el `hundido` del
+## tile), 0 el resto.
+func hundido(c: Vector2i) -> float:
+	if tileset == null or not celdas.has(c):
+		return 0.0
+	var id := suelo_en(c)
+	if tileset.clase(id) != Tileset3D.CLASE_AGUA:
+		return 0.0
+	return float(tileset.tile(id).get("hundido", HUNDIDO_AGUA))
+
+
+## La altura a la que se ve y se pisa la casilla (la de la rejilla menos lo hundido).
+func altura_real(c: Vector2i) -> float:
+	return float(altura_de(c)) - hundido(c)
 
 
 # --- Cambios (pinceles del editor) ------------------------------------------------------------------
@@ -252,7 +272,7 @@ func subida(c: Vector2i) -> float:
 
 ## Altura de las cuatro esquinas de la tapa (NO, NE, SE, SO).
 func esquinas(c: Vector2i) -> PackedFloat32Array:
-	var h := float(celdas[c][0])
+	var h := float(celdas[c][0]) - hundido(c)
 	var e := PackedFloat32Array([h, h, h, h])
 	var d := rampa(int(celdas[c][1]))
 	var s := subida(c)
@@ -295,7 +315,7 @@ func terreno_en(pos: Vector3) -> Dictionary:
 	if not celdas.has(c):
 		return {}
 	var dato: Array = celdas[c]
-	var h := float(dato[0])
+	var h := float(dato[0]) - hundido(c)
 	var d := rampa(int(dato[1]))
 	var s := subida(c)
 	var normal := Vector3.UP
@@ -346,13 +366,14 @@ func permite_paso(desde: Vector2i, hacia: Vector2i) -> bool:
 
 ## ¿La vecina `v` es «igual» a `c` para el autotile (no pone borde en ese lado)?
 ##   - una celda vacía (el borde del mapa: allí va la pared que baja) sí;
-##   - una vecina más baja sí: en el canto de una meseta ya está la cornisa de la pared, sin pieza de
-##     borde encima (si no, el camino o el agua de arriba sacaban su borde en el canto);
+##   - una vecina más baja sí (también el agua, que está hundida): en el canto de una meseta ya está la
+##     cornisa de la pared, sin pieza de borde encima (si no, el camino o el agua de arriba sacaban su
+##     borde en el canto);
 ##   - si no (a la misma altura, más alta o una rampa), lo que diga el tile: el mismo o de `une_con`.
 func igual_para_borde(c: Vector2i, v: Vector2i) -> bool:
 	if not celdas.has(v):
 		return true
 	var rampas := rampa(int(celdas[v][1])) != 0 or rampa(int(celdas[c][1])) != 0
-	if not rampas and altura_de(v) < altura_de(c):
+	if not rampas and altura_real(v) < altura_real(c):
 		return true
 	return tileset == null or tileset.une(suelo_en(c), suelo_en(v))

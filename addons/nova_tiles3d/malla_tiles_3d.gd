@@ -17,6 +17,15 @@ const CORNISA := 8.0
 ## de B2W2 mira hacia el norte: las del sur se ven de frente).
 const LUZ_TAPA := 1.0
 const LUZ_LADOS := [0.62, 0.78, 0.9, 0.78]
+## Sombra horneada (color de vértice), como B2W2: el suelo junto al pie de una pared más alta y el pie de
+## las paredes salen más oscuros.
+const LUZ_RINCON := 0.78
+const LUZ_PIE := 0.72
+## La sombra bajo los árboles (objetos en cruz que bloquean): las esquinas de su casilla.
+const LUZ_ARBOL := 0.8
+## Corte a 45° de las esquinas de fuera de los acantilados y de las orillas (unidades): B2W2 no tiene
+## esquinas en ángulo recto.
+const CHAFLAN := 6.0
 
 
 ## Las mallas por bloque: Vector2i(bloque) -> ArrayMesh. Con `solo` (Vector2i -> true), solo esos bloques.
@@ -76,28 +85,148 @@ static func _casilla(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2
 	var inclinada := dir_rampa > 0 and r.subida(c) > 0.0
 	var fot := maxi(1, int(t.get("fotogramas", 1)))
 	var fps := float(t.get("fps", 0.0))
+	# Las esquinas de fuera de una meseta (o del suelo junto al agua) van achaflanadas: el contorno de la
+	# tapa es un polígono con dos puntos donde había una esquina; cada punto lleva la esquina de la que
+	# sale (para la luz) y su posición.
+	var chaflanes: Array = []
+	for k in 4:
+		chaflanes.append(not inclinada and _chaflan(r, c, k))
+	var poli := _contorno(p, chaflanes)
+	var luces := _luces(r, c)
 	if inclinada and RejillaTiles3D.escalera(suelo):
 		var esc: String = str(t.get("escalon", ts.escalon if ts != null else ""))
 		_quad_tapa(g, _sup(g, esc, true, 1, 0.0), p, 0.0, tx, dir_rampa % 2 == 0)
-	else:
+	elif inclinada:
 		_quad_tapa(g, _sup(g, str(t.get("tapa", "")), true, fot, fps), p, 0.0, tx)
+	else:
+		_poligono_tapa(_sup(g, str(t.get("tapa", "")), true, fot, fps), poli, luces, 0.0, tx)
 	if not inclinada:
 		for capa: Variant in t.get("capas", []):
 			if capa is Array and (capa as Array).size() >= 2:
 				# [png, altura] o [png, altura, fotogramas, fps]: una capa animada (las flores).
 				var fc := int(capa[2]) if (capa as Array).size() > 2 else 1
 				var vc := float(capa[3]) if (capa as Array).size() > 3 else 0.0
-				_quad_tapa(g, _sup(g, str(capa[0]), true, fc, vc), p, float(capa[1]), tx)
+				_poligono_tapa(_sup(g, str(capa[0]), true, fc, vc), poli, luces, float(capa[1]), tx)
 		var borde := str(t.get("borde", ""))
 		if not borde.is_empty():
-			_borde(g, r, ts, c, p, borde, int(t.get("piezas", 47)))
+			_borde(g, r, ts, c, poli, luces, borde, int(t.get("piezas", 47)))
 	var pared := str(t.get("pared", ts.pared if ts != null else ""))
 	var cornisa := str(t.get("cornisa", ts.cornisa if ts != null else ""))
 	for l in RejillaTiles3D.LADOS.size():
-		_pared(g, r, c, l, p, pared, cornisa, tx)
+		var lado: Array = RejillaTiles3D.LADOS[l]
+		# Con chaflán en una punta del lado, la pared empieza (o acaba) en el corte.
+		var ta: Vector3 = _punto(poli, int(lado[1]), true)
+		var tb: Vector3 = _punto(poli, int(lado[2]), false)
+		_pared(g, r, c, l, ta, tb, pared, cornisa, tx)
+	for k in 4:
+		if chaflanes[k]:
+			_pared_chaflan(g, r, ts, c, k, poli, pared, cornisa, tx)
+		elif not inclinada:
+			_rincon(g, r, ts, c, k, p, tx)
 	var ob := int(dato[2])
 	if ob & 0xffff > 0 and ts != null and ts.tiene(ob & 0xffff):
 		_objeto(g, ts, ob & 0xffff, (ob >> 16) & 0x3, c, (e[0] + e[1] + e[2] + e[3]) / 4.0)
+
+
+## ¿Va achaflanada la esquina `k` (0 NO, 1 NE, 2 SE, 3 SO) de `c`? Si la casilla y las tres vecinas de esa
+## esquina (los dos lados y la diagonal) existen sin rampa y las tres quedan al menos 8 más bajas: es la
+## esquina de fuera de una meseta o de una orilla.
+static func _chaflan(r: RejillaTiles3D, c: Vector2i, k: int) -> bool:
+	if RejillaTiles3D.rampa(int(r.celdas[c][1])) != 0 or _rectas(r, c):
+		return false
+	var d1: Vector2i = RejillaTiles3D.LADOS[(k + 3) % 4][0]
+	var d2: Vector2i = RejillaTiles3D.LADOS[k][0]
+	var h := r.altura_real(c)
+	for v: Vector2i in [c + d1, c + d2, c + d1 + d2]:
+		if not r.celdas.has(v) or RejillaTiles3D.rampa(int(r.celdas[v][1])) != 0:
+			return false
+		if h - r.altura_real(v) < RejillaTiles3D.DESNIVEL_MAX:
+			return false
+	return true
+
+
+## El rincón de la esquina `k` de una casilla baja rodeada por las tres vecinas de esa esquina más altas
+## (a la misma altura, sin rampas): el rincón de un lago o el pie de un acantilado en «L». Como B2W2, no
+## queda en ángulo recto: un triángulo de la tapa de la vecina en diagonal, a su altura, tapa la esquina, con
+## su cara inclinada (y su cornisa) bajando hasta la casilla. Es el chaflán visto desde abajo.
+static func _rincon(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, k: int, p: Array, tx: float) -> void:
+	var d1: Vector2i = RejillaTiles3D.LADOS[(k + 3) % 4][0]
+	var d2: Vector2i = RejillaTiles3D.LADOS[k][0]
+	var vs: Array = [c + d1, c + d2, c + d1 + d2]
+	var h := r.altura_real(c)
+	var arriba := NAN
+	for v: Vector2i in vs:
+		if not r.celdas.has(v) or RejillaTiles3D.rampa(int(r.celdas[v][1])) != 0 or _rectas(r, v):
+			return
+		# Las tres de la misma familia (`une`): no se mezclan la orilla y un puente en un rincón.
+		if r.tileset != null and not r.tileset.une(r.suelo_en(v), r.suelo_en(vs[2])):
+			return
+		var hv := r.altura_real(v)
+		if hv - h < RejillaTiles3D.DESNIVEL_MAX or (not is_nan(arriba) and not is_equal_approx(hv, arriba)):
+			return
+		arriba = hv
+	var esq: Vector3 = p[k]
+	var ant: Vector3 = p[(k + 3) % 4]
+	var sig: Vector3 = p[(k + 1) % 4]
+	var a := esq + (ant - esq).normalized() * CHAFLAN
+	var b := esq + (sig - esq).normalized() * CHAFLAN
+	var diag: Vector2i = vs[2]
+	var tv := ts.tile(RejillaTiles3D.id_de(int(r.celdas[diag][1]))) if ts != null else {}
+	var png := str(tv.get("tapa", ""))
+	if not png.is_empty():
+		var st := _sup(g, png, true, maxi(1, int(tv.get("fotogramas", 1))), float(tv.get("fps", 0.0)))
+		for v: Vector3 in [Vector3(a.x, arriba, a.z), Vector3(esq.x, arriba, esq.z), Vector3(b.x, arriba, b.z)]:
+			_vertice(st, v, Vector2(v.x, v.z) * tx, LUZ_TAPA)
+	# La cara inclinada, de b a a (mira hacia dentro de la casilla), con la pared y la cornisa de la vecina.
+	var pared := str(tv.get("pared", ts.pared if ts != null else ""))
+	var cornisa := str(tv.get("cornisa", ts.cornisa if ts != null else ""))
+	var luz := (float(LUZ_LADOS[(k + 1) % 4]) + float(LUZ_LADOS[(k + 2) % 4])) / 2.0
+	_cara(g, Vector3(b.x, arriba, b.z), Vector3(a.x, arriba, a.z), h, h, true, luz, pared, cornisa, tx)
+
+
+## El contorno de la tapa: [{"v": Vector3, "k": esquina, "de": -1 corte hacia la anterior / 0 la esquina /
+## 1 corte hacia la siguiente}], en el orden NO, NE, SE, SO.
+static func _contorno(p: Array, chaflanes: Array) -> Array:
+	var out := []
+	for k in 4:
+		var v: Vector3 = p[k]
+		if not chaflanes[k]:
+			out.append({"v": v, "k": k, "de": 0})
+			continue
+		var ant: Vector3 = p[(k + 3) % 4]
+		var sig: Vector3 = p[(k + 1) % 4]
+		out.append({"v": v + (ant - v).normalized() * CHAFLAN, "k": k, "de": -1})
+		out.append({"v": v + (sig - v).normalized() * CHAFLAN, "k": k, "de": 1})
+	return out
+
+
+## El punto del contorno en la esquina `k` para la pared que empieza (`inicio`) o acaba ahí.
+static func _punto(poli: Array, k: int, inicio: bool) -> Vector3:
+	for q: Dictionary in poli:
+		if int(q["k"]) != k:
+			continue
+		if int(q["de"]) == 0 or (inicio and int(q["de"]) == 1) or (not inicio and int(q["de"]) == -1):
+			return q["v"]
+	return Vector3.ZERO
+
+
+## La luz de cada esquina de la tapa: más oscura si alguna de las casillas que tocan esa esquina queda
+## más alta (el rincón al pie de una pared).
+static func _luces(r: RejillaTiles3D, c: Vector2i) -> Array:
+	var out := []
+	var h := r.altura_real(c)
+	for k in 4:
+		var d1: Vector2i = RejillaTiles3D.LADOS[(k + 3) % 4][0]
+		var d2: Vector2i = RejillaTiles3D.LADOS[k][0]
+		var luz := LUZ_TAPA
+		for v: Vector2i in [c + d1, c + d2, c + d1 + d2]:
+			if r.celdas.has(v) and r.altura_real(v) - h >= RejillaTiles3D.DESNIVEL_MAX and RejillaTiles3D.rampa(int(r.celdas[v][1])) == 0:
+				luz = LUZ_RINCON
+		for v: Vector2i in [c, c + d1, c + d2, c + d1 + d2]:
+			if _arbol(r, v) and is_equal_approx(r.altura_real(v), h):
+				luz = minf(luz, LUZ_ARBOL)
+		out.append(luz)
+	return out
 
 
 ## La superficie de un PNG (se crea al usarla).
@@ -123,8 +252,30 @@ static func _quad_tapa(g: Dictionary, s: Dictionary, p: Array, alto: float, tx: 
 		_vertice(s, v, uv * tx, LUZ_TAPA)
 
 
+## ¿Pide el tile de `c` esquinas en ángulo recto? (`esquinas_rectas` en el JSON: puentes, baldosas…).
+static func _rectas(r: RejillaTiles3D, c: Vector2i) -> bool:
+	return r.tileset != null and r.celdas.has(c) and bool(r.tileset.tile(r.suelo_en(c)).get("esquinas_rectas", false))
+
+
+## ¿Hay un árbol en `c`? (un objeto en cruz que bloquea: árboles, pinos, arbustos).
+static func _arbol(r: RejillaTiles3D, c: Vector2i) -> bool:
+	var ob := r.objeto_en(c)
+	if ob <= 0 or r.tileset == null or not r.tileset.tiene(ob):
+		return false
+	var t := r.tileset.tile(ob)
+	return str(t.get("forma", "cruz")) == "cruz" and bool(t.get("bloquea", false))
+
+
+## Tapa plana con el contorno `poli` (en abanico; es convexo), uv del mundo y la luz de cada esquina.
+static func _poligono_tapa(s: Dictionary, poli: Array, luces: Array, alto: float, tx: float) -> void:
+	for i in range(1, poli.size() - 1):
+		for q: Dictionary in [poli[0], poli[i], poli[i + 1]]:
+			var v: Vector3 = (q["v"] as Vector3) + Vector3(0, alto, 0)
+			_vertice(s, v, Vector2(v.x, v.z) * tx, float(luces[int(q["k"])]))
+
+
 ## La pieza de borde del autotile (si alguna vecina es distinta), un poco por encima de la tapa.
-static func _borde(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, p: Array, png: String, piezas: int) -> void:
+static func _borde(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, poli: Array, luces: Array, png: String, piezas: int) -> void:
 	var m := Autotile3D.mascara_de(c, func(v: Vector2i) -> bool: return r.igual_para_borde(c, v))
 	if Autotile3D.reducir(m) == 0xff or (piezas == 16 and m & 0x55 == 0x55):
 		return
@@ -135,33 +286,72 @@ static func _borde(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i,
 	var lado := TILE * tx
 	var o := Vector2(Autotile3D.celda(i, piezas)) * lado
 	var d := 0.001
-	var uvs := [o + Vector2(d, d), o + Vector2(lado - d, d), o + Vector2(lado - d, lado - d), o + Vector2(d, lado - d)]
 	var s := _sup(g, png, false, 1, 0.0)
-	for k in [0, 1, 2, 0, 2, 3]:
-		_vertice(s, (p[k] as Vector3) + Vector3(0, ALZA, 0), uvs[k], LUZ_TAPA)
+	var esquina := Vector2(c.x * TILE, c.y * TILE)
+	for j in range(1, poli.size() - 1):
+		for q: Dictionary in [poli[0], poli[j], poli[j + 1]]:
+			var v: Vector3 = q["v"]
+			var local := ((Vector2(v.x, v.z) - esquina) / TILE).clamp(Vector2(d, d), Vector2(1.0 - d, 1.0 - d))
+			_vertice(s, v + Vector3(0, ALZA, 0), o + local * lado, float(luces[int(q["k"])]))
 
 
-## Pared del lado `l` de `c` si la vecina queda más baja (o es vacío: baja FALDON), con la cornisa arriba.
-static func _pared(g: Dictionary, r: RejillaTiles3D, c: Vector2i, l: int, p: Array, pared: String, cornisa: String, tx: float) -> void:
+## Pared del lado `l` de `c` (de `ta` a `tb`, arriba) si la vecina queda más baja (o es vacío: baja
+## FALDON), con la cornisa arriba.
+static func _pared(g: Dictionary, r: RejillaTiles3D, c: Vector2i, l: int, ta: Vector3, tb: Vector3, pared: String, cornisa: String, tx: float) -> void:
 	var lado: Array = RejillaTiles3D.LADOS[l]
 	var vecina: Vector2i = c + lado[0]
 	var o: Array = RejillaTiles3D.LADOS[(l + 2) % 4]
-	var ta: Vector3 = p[lado[1]]
-	var tb: Vector3 = p[lado[2]]
 	var na: Variant = r.esquina(vecina, o[2])
 	var nb: Variant = r.esquina(vecina, o[1])
 	var ba := minf(ta.y, float(na) if na != null else ta.y - RejillaTiles3D.FALDON)
 	var bb := minf(tb.y, float(nb) if nb != null else tb.y - RejillaTiles3D.FALDON)
+	_cara(g, ta, tb, ba, bb, (lado[0] as Vector2i).y != 0, LUZ_LADOS[l], pared, cornisa, tx)
+
+
+## Una cara de pared de ta-tb (arriba) hasta ba y bb (abajo), con la cornisa en lo alto si cabe.
+static func _cara(g: Dictionary, ta: Vector3, tb: Vector3, ba: float, bb: float, eje_x: bool, luz: float, pared: String, cornisa: String, tx: float) -> void:
 	if ta.y - ba < 0.01 and tb.y - bb < 0.01:
 		return
-	var eje_x: bool = (lado[0] as Vector2i).y != 0
-	var luz: float = LUZ_LADOS[l]
 	if not cornisa.is_empty() and is_equal_approx(ta.y, tb.y) and ta.y - maxf(ba, bb) >= CORNISA:
 		var corte := ta.y - CORNISA
 		_quad_pared(_sup(g, cornisa, true, 1, 0.0), ta, tb, corte, corte, eje_x, ta.y, tx, luz)
 		ta.y = corte
 		tb.y = corte
 	_quad_pared(_sup(g, pared, true, 1, 0.0), ta, tb, ba, bb, eje_x, NAN, tx, luz)
+
+
+## La cara a 45° del chaflán de la esquina `k` y el suelo que deja al descubierto abajo (con la tapa de la
+## vecina en diagonal, a su altura).
+static func _pared_chaflan(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, k: int, poli: Array, pared: String, cornisa: String, tx: float) -> void:
+	var a := Vector3.ZERO
+	var b := Vector3.ZERO
+	var esq := Vector3.ZERO
+	for q: Dictionary in poli:
+		if int(q["k"]) == k:
+			if int(q["de"]) == -1:
+				a = q["v"]
+			else:
+				b = q["v"]
+	var d1: Vector2i = RejillaTiles3D.LADOS[(k + 3) % 4][0]
+	var d2: Vector2i = RejillaTiles3D.LADOS[k][0]
+	var diag := c + d1 + d2
+	var abajo := maxf(r.altura_real(c + d1), maxf(r.altura_real(c + d2), r.altura_real(diag)))
+	# Luz entre la de los dos lados que junta.
+	var luz := (float(LUZ_LADOS[(k + 3) % 4]) + float(LUZ_LADOS[k])) / 2.0
+	# uv a lo largo: la diagonal se mide en x (vale para las dos direcciones; la textura se repite).
+	_cara(g, a, b, abajo, abajo, true, luz, pared, cornisa, tx)
+	# El suelo del rincón cortado, con la tapa de la vecina en diagonal (o la de un lado).
+	var vecina := diag
+	var tv := ts.tile(RejillaTiles3D.id_de(r.suelo_en(vecina))) if ts != null else {}
+	var png := str(tv.get("tapa", ""))
+	if png.is_empty():
+		return
+	var x := float(c.x + (1 if k in [1, 2] else 0)) * TILE
+	var z := float(c.y + (1 if k in [2, 3] else 0)) * TILE
+	esq = Vector3(x, abajo, z)
+	var s := _sup(g, png, true, maxi(1, int(tv.get("fotogramas", 1))), float(tv.get("fps", 0.0)))
+	for v: Vector3 in [Vector3(a.x, abajo, a.z), esq, Vector3(b.x, abajo, b.z)]:
+		_vertice(s, v, Vector2(v.x, v.z) * tx, LUZ_RINCON)
 
 
 ## Pared de ta-tb (arriba) a las alturas ba y bb (abajo). uv: a lo largo y hacia abajo, en texels;
@@ -174,11 +364,15 @@ static func _quad_pared(s: Dictionary, ta: Vector3, tb: Vector3, ba: float, bb: 
 		tris.append([ta, tb, b_bb])
 	if ta.y - ba > 0.01:
 		tris.append([ta, b_bb, a_ba])
+	var abajo := minf(ba, bb)
+	var alto := maxf(ta.y, tb.y) - abajo
 	for t: Array in tris:
 		for v: Vector3 in t:
 			var u := v.x if eje_x else v.z
 			var w := (arriba - v.y) if not is_nan(arriba) else -v.y
-			_vertice(s, v, Vector2(u, w) * tx, luz)
+			# El pie de la pared más oscuro (en las paredes altas; la cornisa sola no).
+			var f := clampf((v.y - abajo) / maxf(alto, 0.01), 0.0, 1.0) if is_nan(arriba) and alto > CORNISA else 1.0
+			_vertice(s, v, Vector2(u, w) * tx, luz * lerpf(LUZ_PIE, 1.0, f))
 
 
 ## El objeto de la casilla: cruz (dos planos cruzados), plano (uno, girado con `giro`) o bloque (una

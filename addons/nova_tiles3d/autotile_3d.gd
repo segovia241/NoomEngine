@@ -10,8 +10,8 @@ extends RefCounted
 ## El atlas de piezas lo genera `generar_atlas` desde una o varias imágenes de borde: la tira del borde
 ## norte, con la fila 0 en el borde (tocando a la vecina distinta) y las de abajo hacia dentro. Cada píxel
 ## de la pieza toma la fila de su distancia al borde más cercano (los lados distintos y, en las esquinas
-## de dentro, la esquina), así las esquinas de fuera salen a inglete y las de dentro redondeadas en
-## cuadrado, sin huecos entre casillas vecinas. Lo que no es borde queda transparente: la pieza va
+## de dentro, la esquina). Las esquinas salen redondeadas, como en B2W2: las de fuera con un arco del
+## ancho del borde y las de dentro con un cuarto de círculo, sin escalones ni huecos entre casillas. Lo que no es borde queda transparente: la pieza va
 ## encima de la tapa (que se pinta en coordenadas del mundo).
 
 const N := 1
@@ -125,7 +125,7 @@ static func generar_pieza(capas: Array, celda_px: int, m: int) -> Image:
 				var ds := ult - y
 				var dw := x
 				var de := ult - x
-				var mejor := 1 << 30
+				var mejor := float(1 << 30)
 				var largo := 0
 				# Lados distintos: la distancia a ese lado; a lo largo, la coordenada del lado.
 				if m & N == 0 and dn < mejor:
@@ -140,16 +140,27 @@ static func generar_pieza(capas: Array, celda_px: int, m: int) -> Image:
 				if m & E == 0 and de < mejor:
 					mejor = de
 					largo = y
-				# Esquinas de dentro (los dos lados iguales, la diagonal distinta): distancia a la esquina.
-				for esq: Array in [[NE, N, E, dn, de, y], [SE, S, E, ds, de, y], [SO, S, O, ds, dw, y], [NO, N, O, dn, dw, y]]:
-					if m & int(esq[1]) and m & int(esq[2]) and m & int(esq[0]) == 0:
-						var d := maxi(int(esq[3]), int(esq[4]))
+				for esq: Array in [[NE, N, E, dn, de], [SE, S, E, ds, de], [SO, S, O, ds, dw], [NO, N, O, dn, dw]]:
+					var a := int(esq[3])
+					var b := int(esq[4])
+					var lado_a := m & int(esq[1]) != 0
+					var lado_b := m & int(esq[2]) != 0
+					if not lado_a and not lado_b and a < ancho and b < ancho:
+						# Esquina de fuera (los dos lados distintos): redondeada, un arco de radio `ancho`
+						# (lo de fuera del arco toma la fila del borde, la 0: el color de la vecina).
+						var arco := Vector2(ancho - b - 0.5, ancho - a - 0.5).length()
+						mejor = maxf(0.0, ancho - arco)
+						largo = x if a >= b else y
+					elif lado_a and lado_b and m & int(esq[0]) == 0:
+						# Esquina de dentro (los dos lados iguales, la diagonal distinta): un cuarto de
+						# círculo alrededor de la esquina, no un cuadrado (sin escalón).
+						var d := Vector2(a + 0.5, b + 0.5).length() - 0.5
 						if d < mejor:
 							mejor = d
-							largo = x if int(esq[3]) >= int(esq[4]) else y
+							largo = x if a >= b else y
 				if mejor >= ancho:
 					continue
-				var fila := clampi(int(float(mejor) * bh / ancho), 0, bh - 1)
+				var fila := clampi(int(mejor * bh / ancho), 0, bh - 1)
 				var col := posmod(largo, bw)
 				var c := borde.get_pixel(col, fila)
 				if c.a <= 0.0:

@@ -89,7 +89,9 @@ func _autotile() -> void:
 	var m := 0xff & ~Autotile3D.NE
 	var ci := Autotile3D.celda(Autotile3D.pieza(m)) * 16
 	var rincon := atlas.get_region(Rect2i(ci, Vector2i(16, 16)))
-	check(rincon.get_pixel(15, 0).a > 0.9 and rincon.get_pixel(12, 3).a > 0.9 and rincon.get_pixel(11, 3).a == 0.0 and rincon.get_pixel(0, 0).a == 0.0, "esquina de dentro: solo el rincón NE (4 × 4)")
+	# Redondeado (un cuarto de círculo de radio 4, como B2W2), no un cuadrado de 4 × 4: el píxel de la
+	# diagonal (12, 3) queda fuera; los de los cantos (12, 0) y (15, 3), dentro.
+	check(rincon.get_pixel(15, 0).a > 0.9 and rincon.get_pixel(12, 0).a > 0.9 and rincon.get_pixel(15, 3).a > 0.9 and rincon.get_pixel(12, 3).a == 0.0 and rincon.get_pixel(11, 3).a == 0.0 and rincon.get_pixel(0, 0).a == 0.0, "esquina de dentro: solo el rincón NE, redondeado")
 
 
 # --- Generador ----------------------------------------------------------------------------------------

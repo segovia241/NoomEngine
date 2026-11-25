@@ -3,8 +3,8 @@ extends SceneTree
 ## SOLO con el sistema de tiles 3D y las herramientas del editor de mapas 3D (NuevoMapa3D.crear_con_tiles,
 ## RejillaTiles3D: rectángulo, pincel, subir, rampa, escalera, objetos; Personajes3D para los NPC y los
 ## carteles; Mapa3DDoc para los warps), sin trozos de B2W2, sin capa de terreno y sin modelos: el bosque
-## que cierra la ruta, un río con su puente, un lago con playa (Surf), una montaña de dos pisos con rampa y
-## escalera, caminos, hierba alta (encuentros), flores, una casa, vallas, rocas, NPC, carteles y la salida
+## que cierra la ruta, un río con su puente, un lago con playa (Surf), una montaña de dos pisos (48 y 80,
+## como los acantilados de B2W2) con rampa y escalera, caminos, hierba alta (encuentros), flores, una casa, vallas, rocas, NPC, carteles y la salida
 ## al sur hacia el mapa de ejemplo (ejemplo_tiles), que trae la vuelta. Usa el tileset Teselia
 ## (tools/rpg/build_tiles3d_teselia.gd). Sale en DEBUG > Mapas 3D. docs/EDITOR_MAPAS_3D_TILES.md,
 ## «Mapa de demostración».
@@ -19,6 +19,9 @@ const ALTO := 44
 const SALIDA := Vector2i(22, 43)
 const LLEGADA := Vector2i(22, 40)
 const DESTINO := "ejemplo_tiles"
+## Los dos pisos de la montaña (alturas de los acantilados de B2W2).
+const PISO_1 := 48
+const PISO_2 := 80
 
 var r: RejillaTiles3D
 var t := {}
@@ -65,9 +68,16 @@ func altura(a: Vector2i, b: Vector2i, h: int) -> void:
 		r.poner_altura(c, h)
 
 
-func rampa(c: Vector2i, suelo: String, escalones := false) -> void:
-	r.pintar(c, t[suelo])
-	r.poner_rampa(c, r.direccion_rampa(c), escalones)
+## Rampa (o escalera) de `ancho` casillas hacia el norte que sube de `desde` a `hasta`: una casilla por
+## cada 16, empezando en `c` (la de abajo) y metida hacia el norte.
+func subida(c: Vector2i, ancho: int, desde: int, hasta: int, suelo: String, escalones: bool) -> void:
+	var n := (hasta - desde) / 16
+	for i in n:
+		for x in ancho:
+			var cc := c + Vector2i(x, -i)
+			r.pintar(cc, t[suelo])
+			r.poner_altura(cc, desde + 16 * i)
+			r.poner_rampa(cc, 1, escalones)
 
 
 func _pintar() -> void:
@@ -78,26 +88,25 @@ func _pintar() -> void:
 				continue
 			r.pintar(c, t["Hierba del bosque"])
 			r.pintar(c, t["Pino alto"] if (c.x + c.y) % 2 == 0 else t["Árbol redondo"])
-	# La montaña del noreste: un piso a 16 y otro a 32, con rampa al sur y escalera al segundo piso.
+	# La montaña del noreste, con las alturas de B2W2 (sus acantilados miden 48 y 80): un piso a 48 y otro a
+	# 80. Se sube por rampas de una casilla por cada 16 metidas en la montaña (al sur, al primer piso) y
+	# por una escalera de dos casillas al segundo.
 	rect(Vector2i(26, 2), Vector2i(45, 14), "Montaña")
-	altura(Vector2i(26, 2), Vector2i(45, 14), 16)
-	altura(Vector2i(33, 4), Vector2i(41, 9), 32)
-	rect(Vector2i(26, 8), Vector2i(31, 12), "Hierba alta")
+	altura(Vector2i(26, 2), Vector2i(45, 14), PISO_1)
+	altura(Vector2i(33, 4), Vector2i(41, 8), PISO_2)
+	rect(Vector2i(26, 7), Vector2i(28, 11), "Hierba alta")
 	for c in [Vector2i(27, 4), Vector2i(43, 13), Vector2i(35, 12), Vector2i(44, 3)]:
 		r.pintar(c, t["Peña"])
 	for c in [Vector2i(42, 5), Vector2i(43, 7), Vector2i(29, 3)]:
 		r.pintar(c, t["Pino"])
-	rampa(Vector2i(29, 15), "Camino")
-	rampa(Vector2i(30, 15), "Camino")
-	rampa(Vector2i(37, 10), "Camino de piedra", true)
+	subida(Vector2i(29, 15), 2, 0, PISO_1, "Camino", false)
+	subida(Vector2i(37, 10), 1, PISO_1, PISO_2, "Camino de piedra", true)
 	# El río del oeste, de norte a sur, con su puente.
 	rect(Vector2i(6, 2), Vector2i(8, ALTO - 3), "Río")
 	rect(Vector2i(6, 20), Vector2i(8, 21), "Puente")
-	# El lago del sureste con su playa (esquinas redondeadas).
+	# El lago del sureste con su playa (las esquinas las redondea el autotile).
 	rect(Vector2i(29, 26), Vector2i(42, 38), "Arena")
 	rect(Vector2i(30, 27), Vector2i(41, 37), "Lago")
-	for c in [Vector2i(30, 27), Vector2i(41, 27), Vector2i(30, 37), Vector2i(41, 37), Vector2i(31, 27), Vector2i(30, 28)]:
-		r.pintar(c, t["Arena"])
 	r.pintar(Vector2i(36, 32), t["Roca grande"])
 	r.pintar(Vector2i(37, 32), t["Roca"])
 	# Caminos: de la salida al norte, al puente y a la rampa de la montaña.

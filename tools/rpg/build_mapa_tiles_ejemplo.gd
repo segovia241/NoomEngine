@@ -33,23 +33,26 @@ func _init() -> void:
 	var rect := func(a: Vector2i, b: Vector2i, id: int) -> void:
 		for c in RejillaTiles3D.rectangulo(a, b):
 			r.pintar(c, id)
-	# El lago: arena alrededor y agua dentro, con las esquinas redondeadas.
+	# El lago: arena alrededor y agua dentro (las esquinas las redondea el autotile).
 	rect.call(Vector2i(2, 12), Vector2i(11, 21), t["Arena"])
 	rect.call(Vector2i(3, 13), Vector2i(10, 20), t["Agua"])
-	for c in [Vector2i(3, 13), Vector2i(10, 13), Vector2i(3, 20), Vector2i(10, 20), Vector2i(4, 13), Vector2i(3, 14)]:
-		r.pintar(c, t["Arena"])
 	rect.call(Vector2i(11, 16), Vector2i(12, 17), t["Agua"])   # una cala hacia el camino
-	# La montaña: un piso a 16 y otro a 32, con su rampa al sur y una escalera al segundo piso.
+	# La montaña, con las alturas de los acantilados de B2W2: un piso a 48 y otro a 80. Se sube por una
+	# rampa de tres casillas (una por cada 16) metida en la montaña y por una escalera de dos al segundo.
 	for c in RejillaTiles3D.rectangulo(Vector2i(16, 2), Vector2i(25, 9)):
 		r.pintar(c, t["Montaña"])
-		r.poner_altura(c, 16)
-	for c in RejillaTiles3D.rectangulo(Vector2i(19, 3), Vector2i(23, 6)):
-		r.poner_altura(c, 32)
-	for c in [Vector2i(18, 10), Vector2i(19, 10)]:
-		r.pintar(c, t["Camino"])
-		r.poner_rampa(c, r.direccion_rampa(c), false)
-	r.pintar(Vector2i(21, 7), t["Camino"])
-	r.poner_rampa(Vector2i(21, 7), r.direccion_rampa(Vector2i(21, 7)), true)
+		r.poner_altura(c, 48)
+	for c in RejillaTiles3D.rectangulo(Vector2i(19, 3), Vector2i(23, 5)):
+		r.poner_altura(c, 80)
+	var subida := func(c: Vector2i, ancho: int, desde: int, hasta: int, escalones: bool) -> void:
+		for i in (hasta - desde) / 16:
+			for x in ancho:
+				var cc := c + Vector2i(x, -i)
+				r.pintar(cc, t["Camino"])
+				r.poner_altura(cc, desde + 16 * i)
+				r.poner_rampa(cc, 1, escalones)
+	subida.call(Vector2i(18, 10), 2, 0, 48, false)
+	subida.call(Vector2i(21, 7), 1, 48, 80, true)
 	# El camino: de la llegada a la rampa y bajando hacia el lago.
 	rect.call(Vector2i(13, 11), Vector2i(20, 12), t["Camino"])
 	rect.call(Vector2i(13, 13), Vector2i(14, ALTO - 1), t["Camino"])

@@ -230,6 +230,24 @@ leer el cartel, surfear y el warp de ida y vuelta).
 Los bordes del autotile ya **no salen en el canto de una meseta**: una vecina más baja (o el borde del
 mapa) cuenta como igual (`RejillaTiles3D.igual_para_borde`); allí ya está la cornisa de la pared.
 
+### Calidad como B2W2 (25/11/2026)
+Comparado con capturas de los mapas de B2W2 (Ruta 19, Ciudad Hiún, Floccesy) desde la misma cámara; todo
+sale solo al pintar, sin pasos nuevos en el editor:
+- **Agua hundida**: el agua queda `RejillaTiles3D.HUNDIDO_AGUA` (8) por debajo de la altura de su casilla
+  (`hundido` en el tile lo cambia; 0 = a ras). Es altura real (se pisa y se surfea ahí, como en B2W2:
+  suelo a 32, agua a 24). Entre el suelo y el agua sale la cornisa de 8 del tile de al lado: hierba dentada
+  sobre tierra (`gake1_1`), arena (`gake1_2`) o la viga del puente.
+- **Esquinas redondeadas**: el autotile genera las esquinas de fuera con un arco y las de dentro con un
+  cuarto de círculo (`Autotile3D.generar_pieza`). En la malla, las esquinas de fuera de mesetas y orillas
+  van achaflanadas (`MallaTiles3D.CHAFLAN`) y los rincones se rellenan (`_rincon`). Un tile de obra puede
+  pedir esquinas rectas con `"esquinas_rectas": true` (Puente, Baldosa).
+- **Sombras horneadas** (color de vértice): el suelo al pie de una pared, el pie de las paredes y el suelo
+  bajo los árboles salen más oscuros.
+- **Alturas de B2W2**: sus acantilados miden 48-80, no 16. Los mapas de ejemplo usan 48 y 80, con rampas de
+  una casilla por cada 16 metidas en la montaña.
+
+Capturas: `docs/screenshots/mapas_tiles/`.
+
 ### Cómo ampliarlo
 - **Un tile nuevo** sin interfaz: `GeneradorTiles3D.anadir_suelo(ts, {...})` / `anadir_objeto` y
   `ts.guardar()`; con interfaz, «Nuevo tile…». Un campo nuevo del tile se lee en `MallaTiles3D._casilla`

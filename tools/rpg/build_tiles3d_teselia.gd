@@ -58,13 +58,13 @@ func _init() -> void:
 	suelo.call("Camino", {"tapa": _t("michi01b"), "borde": [[_t("michi01a"), 8]], "cornisa": _t("gake1_3")})
 	suelo.call("Camino de piedra", {"tapa": _t("michi02b"), "borde": [[_t("michi02a"), 8]]})
 	suelo.call("Sendero", {"tapa": _t("michi03b"), "borde": [[_t("michi03a"), 6]]})
-	suelo.call("Arena", {"tapa": _t("sea_jimen", "shared_dansa01a_102"), "tipo": Tileset3D.TIPO_ARENA})
+	suelo.call("Arena", {"tapa": _t("sea_jimen", "shared_dansa01a_102"), "tipo": Tileset3D.TIPO_ARENA, "cornisa": _t("gake1_2")})
 	suelo.call("Baldosa", {"tapa": _t("C12_tile"), "borde": [[_t("C12_tile04"), 4]]})
-	suelo.call("Puente", {"tapa": _t("hashi01a")})
+	suelo.call("Puente", {"tapa": _t("hashi01a"), "cornisa": _viga_puente()})
 	suelo.call("Montaña", {"tapa": _t("yamagrs01"), "pared": _t("yamagake01"), "cornisa": _t("gake1_1")})
 	suelo.call("Roca", {"tapa": _t("gake01a"), "tipo": Tileset3D.TIPO_BLOQUEA})
 	# Aguas (Surf): animadas desplazando la textura, con su orilla (autotile de 47).
-	var orilla := [[_t("kawa_fuchi.1"), 6], [_t("shore01"), 4]]
+	var orilla := [[_t("kawa_fuchi.1"), 8]]
 	suelo.call("Lago", {"tapa": _t("ike01"), "desplazar": 4, "fps": 3.0, "borde": orilla}, true)
 	suelo.call("Río", {"tapa": _t("kawa01b"), "desplazar": 4, "fps": 6.0, "borde": orilla}, true)
 	suelo.call("Mar", {"tapa": _t("sea_mizu1"), "desplazar": 4, "fps": 3.0, "borde": [[_t("sea_zanami2"), 6]]}, true)
@@ -92,6 +92,9 @@ func _init() -> void:
 			"alto": 32.0, "pared": props.path_join("c12_b_01_kabe.png"), "tapa": props.path_join("c12_b_01_yane.png")})
 	objeto.call("Puerta de casa", {"sprite": props.path_join("door_n_01.png"), "forma": "bloque", "bloquea": true,
 			"alto": 32.0, "pared": props.path_join("door_n_01.png"), "tapa": props.path_join("c12_b_01_yane.png")})
+	# Los puentes y las baldosas son de obra: sus esquinas no se achaflanan ni se redondean.
+	for n in ["Puente", "Baldosa"]:
+		ts.tiles[ids[n]]["esquinas_rectas"] = true
 	var err := ts.guardar()
 	var fallos := ids.keys().filter(func(k: String) -> bool: return int(ids[k]) == 0)
 	print("Tileset Teselia: %d tiles en %s (%s)%s" % [ts.orden.size(), ts.ruta, error_string(err),
@@ -118,6 +121,15 @@ func _cartel() -> Image:
 		img.blit_rect(madera, Rect2i(0, 0, 2, 8), Vector2i(x0, 16))
 	img.blit_rect(tablero, Rect2i(0, 0, 24, 16), Vector2i(0, 0))
 	return img
+
+
+## La viga del lado del puente (la columna de la izquierda de hashi01a, tumbada): su cornisa sobre el agua.
+func _viga_puente() -> Image:
+	var img := Image.load_from_file(_t("hashi01a"))
+	img.convert(Image.FORMAT_RGBA8)
+	var viga := img.get_region(Rect2i(0, 0, 8, 16))
+	viga.rotate_90(COUNTERCLOCKWISE)
+	return viga
 
 
 ## La carpeta de pokebw2: POKEBW2, o la primera «pokebw2» con res/field subiendo desde el repositorio.

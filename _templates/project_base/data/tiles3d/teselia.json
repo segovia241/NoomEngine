@@ -133,6 +133,7 @@
 			"nombre": "Arena",
 			"clase": "suelo",
 			"tapa": "arena.png",
+			"cornisa": "arena_cornisa.png",
 			"tipo": 8388619,
 			"id": 8,
 			"une_con": [
@@ -159,12 +160,14 @@
 				8,
 				9,
 				10
-			]
+			],
+			"esquinas_rectas": true
 		},
 		{
 			"nombre": "Puente",
 			"clase": "suelo",
 			"tapa": "puente.png",
+			"cornisa": "puente_cornisa.png",
 			"tipo": 8388608,
 			"id": 10,
 			"une_con": [
@@ -174,7 +177,8 @@
 				8,
 				9,
 				10
-			]
+			],
+			"esquinas_rectas": true
 		},
 		{
 			"nombre": "Montaña",
