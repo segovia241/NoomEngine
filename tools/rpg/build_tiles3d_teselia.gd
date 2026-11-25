@@ -141,6 +141,10 @@ func _init() -> void:
 	objeto.call("Puerta azul", {"forma": "modelo", "modelo": ext % "puertas/door_c12_01", "huella": 1, "sprite": icono, "bloquea": true, "desplazamiento": PUERTA_AZUL})
 	objeto.call("Puerta de madera", {"forma": "modelo", "modelo": ext % "puertas/door_normal01", "huella": 1, "sprite": icono, "bloquea": true, "desplazamiento": PUERTA_MADERA})
 	objeto.call("Farola", {"forma": "modelo", "modelo": dec % "farola_entera", "huella": 1, "sprite": _cartel(), "bloquea": true})
+	# Agua nativa: la superficie no es la textura del tile sino un shader de Godot (AguaTiles3D): ondas,
+	# reflejo de nubes, brillos y espuma en la orilla. La tapa (arena) queda de fondo bajo el agua.
+	suelo.call("Estanque", {"tapa": _t("sea_jimen", "shared_dansa01a_102"), "agua_nativa": true,
+			"agua": {"opacidad": 0.6}}, true)
 	objeto.call("Peñasco", {"forma": "modelo", "modelo": ext % "rocas/rock_01", "huella": 1, "sprite": _t("gake01a"), "bloquea": true})
 	objeto.call("Piedra", {"forma": "modelo", "modelo": ext % "rocas/rock_02", "huella": 1, "sprite": _t("gake01a"), "bloquea": true})
 	var err := ts.guardar()

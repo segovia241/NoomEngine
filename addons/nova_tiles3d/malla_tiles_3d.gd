@@ -131,7 +131,8 @@ static func _casilla(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2
 				var fc := int(capa[2]) if (capa as Array).size() > 2 else 1
 				var vc := float(capa[3]) if (capa as Array).size() > 3 else 0.0
 				_poligono_tapa(_sup(g, str(capa[0]), true, fc, vc), poli, luces, float(capa[1]), tx)
-		var borde := str(t.get("borde", ""))
+		# El agua nativa (AguaTiles3D) pone su propia orilla: la tapa del tile queda de fondo, sin borde.
+		var borde := str(t.get("borde", "")) if not bool(t.get("agua_nativa", false)) else ""
 		if not borde.is_empty():
 			_borde(g, r, ts, c, poli, luces, borde, int(t.get("piezas", 47)))
 	_bordes(g, r, ts, c, p, poli, lados, _texturas_borde(ts, t), tx)

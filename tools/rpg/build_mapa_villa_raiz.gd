@@ -42,7 +42,7 @@ const EDIFICIOS := [
 const CARTELES := [
 	{"nombre": "BuzonJugador", "casilla": Vector2i(3, 9), "tile": "Buzón", "mensaje": "Casa de {nombre}."},
 	{"nombre": "BuzonRival", "casilla": Vector2i(12, 9), "tile": "Buzón", "mensaje": "Casa de los vecinos."},
-	{"nombre": "CartelPueblo", "casilla": Vector2i(15, 13), "tile": "Cartel de madera",
+	{"nombre": "CartelPueblo", "casilla": Vector2i(16, 12), "tile": "Cartel de madera",
 		"mensaje": "VILLA RAÍZ\nUn pueblo que no se tiñe de ningún color."},
 	{"nombre": "CartelLaboratorio", "casilla": Vector2i(6, 17), "tile": "Letrero", "mensaje": "LABORATORIO POKéMON\ndel PROFESOR."},
 ]
@@ -54,17 +54,18 @@ const CAMINOS := [
 	[Vector2i(5, 10), Vector2i(5, 10)], [Vector2i(14, 10), Vector2i(14, 10)],   # de cada porche a la calle
 	[Vector2i(7, 17), Vector2i(11, 18)],         # al laboratorio
 ]
-const ESTANQUE := [Vector2i(13, 15), Vector2i(17, 17)]
+## El estanque (agua nativa: AguaTiles3D), de forma irregular: rectángulos que se suman.
+const ESTANQUE := [[Vector2i(13, 15), Vector2i(17, 16)], [Vector2i(14, 14), Vector2i(16, 14)], [Vector2i(14, 17), Vector2i(16, 17)]]
 const JARDIN := [Vector2i(0, 13), Vector2i(1, 15)]
 const OBJETOS := [
 	["Banco", Vector2i(13, 13)], ["Banco", Vector2i(8, 13)],
 	["Farola", Vector2i(9, 10)], ["Farola", Vector2i(12, 13)], ["Farola", Vector2i(9, 16)], ["Farola", Vector2i(12, 3)],
-	["Peñasco", Vector2i(18, 14)], ["Piedra", Vector2i(12, 17)], ["Piedra", Vector2i(2, 18)],
+	["Peñasco", Vector2i(18, 13)], ["Piedra", Vector2i(12, 17)], ["Piedra", Vector2i(2, 18)],
 ]
 ## Macizos de flores (tile «Flores») que acompañan a los bancos, las casas y el estanque.
 const MACIZOS := [
 	[Vector2i(14, 13), Vector2i(14, 13)], [Vector2i(7, 13), Vector2i(7, 13)], [Vector2i(9, 13), Vector2i(9, 13)],
-	[Vector2i(2, 3), Vector2i(3, 3)], [Vector2i(16, 3), Vector2i(17, 3)], [Vector2i(18, 15), Vector2i(18, 17)],
+	[Vector2i(2, 3), Vector2i(3, 3)], [Vector2i(16, 3), Vector2i(17, 3)],
 ]
 ## Alto del escalón sobre el que queda el bosque de alrededor.
 const ESCALON := 16
@@ -164,7 +165,8 @@ func _rect(a: Vector2i, b: Vector2i, m: Vector2i, nombre: String) -> void:
 func _remasterizar(m: Vector2i, lado: int) -> void:
 	for par: Array in CAMINOS:
 		_rect(par[0], par[1], m, "Camino")
-	_rect(ESTANQUE[0], ESTANQUE[1], m, "Lago")
+	for par: Array in ESTANQUE:
+		_rect(par[0], par[1], m, "Estanque")
 	_rect(JARDIN[0], JARDIN[1], m, "Flores")
 	for par: Array in MACIZOS:
 		_rect(par[0], par[1], m, "Flores")

@@ -360,6 +360,29 @@ Prueba: `tests/test_ruta_tiles3d.gd` («Villa Raíz»).
 No tiene interiores (las puertas no llevan warp) ni la salida a otro mapa. Capturas:
 `docs/screenshots/villa_raiz/` (`esmeralda.png`, el original; `villa_raiz.png`, el resultado).
 
+### Agua con shader: la capa de agua nativa (25/11/2026)
+
+`addons/nova_tiles3d/agua_tiles_3d.gd` (`AguaTiles3D`). Un tile de agua con `"agua_nativa": true` se sigue
+pintando como cualquier tile (es de Surf, tiene su altura y su canto con labio), pero su superficie ya no es
+la textura del tile: la dibuja UNA malla aparte con un shader de Godot (`spatial`, sin luces):
+
+- ondas (dos capas de ruido que se cruzan) entre un color hondo y otro claro;
+- reflejo de nubes que pasa despacio (manchas grandes, como el agua de B2W2);
+- brillos: rayitas horizontales que aparecen y desaparecen;
+- espuma en la orilla, con el borde roto y una resaca que respira;
+- todo cuantizado a «texels» (`texel`, 1 por unidad) para que se vea pixelado como el resto del mapa.
+
+La malla lleva en el color de cada vértice lo cerca que está de la orilla (1 en el borde con tierra, 0 a
+1,5 casillas): con eso el shader pone la espuma y aclara el agua, sin texturas ni lectura de profundidad
+(funciona en el renderizador de compatibilidad). La tapa del tile queda debajo, de fondo (arena), y se
+transparenta junto a la orilla (`opacidad`). Los parámetros van en el campo `agua` del tile
+(`color_hondo`, `color_claro`, `color_nubes`, `color_brillo`, `color_espuma` como "#rrggbb" o [r, g, b];
+`texel`, `velocidad`, `nubes`, `espuma`, `opacidad`). El juego (`CapaTiles3D.construir`) y el editor
+(`herr_tiles_3d`) cuelgan los mismos nodos (`AguaTiles3D.nodos`).
+
+De momento lo usa el tile «Estanque» de Teselia (el estanque de Villa Raíz); «Lago», «Río» y «Mar» siguen
+siendo tiles con textura. Capturas: `docs/screenshots/agua_nativa/`. Prueba: `tests/test_ruta_tiles3d.gd`.
+
 ### Cómo ampliarlo
 - **Un tile nuevo** sin interfaz: `GeneradorTiles3D.anadir_suelo(ts, {...})` / `anadir_objeto` y
   `ts.guardar()`; con interfaz, «Nuevo tile…». Un campo nuevo del tile se lee en `MallaTiles3D._casilla`

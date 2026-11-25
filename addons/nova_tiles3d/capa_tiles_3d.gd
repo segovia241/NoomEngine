@@ -69,7 +69,7 @@ func construir(base: Callable = Callable()) -> void:
 		leer()
 	rejilla.altura_base = base
 	for n in get_children():
-		if n.has_meta("malla_tiles") or n.has_meta("modelo_tiles"):
+		if n.has_meta("malla_tiles") or n.has_meta("modelo_tiles") or n.has_meta("agua_tiles"):
 			remove_child(n)
 			n.free()
 	var mallas := MallaTiles3D.mallas(rejilla, juego)
@@ -81,6 +81,9 @@ func construir(base: Callable = Callable()) -> void:
 		mi.mesh = mallas[b]
 		mi.set_meta("malla_tiles", true)
 		add_child(mi)
+	# El agua nativa (AguaTiles3D): la superficie de los tiles de agua con `agua_nativa`, con su shader.
+	for agua: MeshInstance3D in AguaTiles3D.nodos(rejilla, juego):
+		add_child(agua)
 	# Los objetos que son modelos .glb (árboles de B2W2…), uno por casilla, en su huella.
 	var i := 0
 	for m: Dictionary in MallaTiles3D.modelos(rejilla, juego):

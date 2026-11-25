@@ -180,6 +180,11 @@ static func anadir_suelo(ts: Tileset3D, opciones: Dictionary, agua: bool = false
 			capas.append([guardar_png(ts, im, base + "_capa%d" % capas.size()), float(capa[1])])
 	if not capas.is_empty():
 		tile["capas"] = capas
+	# Agua nativa (AguaTiles3D): la superficie la dibuja un shader; `agua`, sus parámetros.
+	if agua and bool(opciones.get("agua_nativa", false)):
+		tile["agua_nativa"] = true
+		if opciones.get("agua") is Dictionary:
+			tile["agua"] = opciones["agua"]
 	tile["tipo"] = int(opciones.get("tipo", Tileset3D.TIPO_AGUA if agua else Tileset3D.TIPO_SUELO))
 	return ts.anadir(tile)
 

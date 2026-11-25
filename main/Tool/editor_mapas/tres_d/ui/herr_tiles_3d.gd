@@ -269,6 +269,13 @@ func _dibujar(r: RejillaTiles3D, bloques: Dictionary) -> void:
 			_mallas.add_child(mi)
 		mi.mesh = mallas[b]
 	_dibujar_modelos(r)
+	# El agua nativa (AguaTiles3D), igual que en el juego.
+	for n in _mallas.get_children():
+		if n.has_meta("agua_tiles"):
+			n.free()
+	if r.tileset != null:
+		for agua: MeshInstance3D in AguaTiles3D.nodos(r, r.tileset):
+			_mallas.add_child(agua)
 	_dibujar_bordes(r)
 
 

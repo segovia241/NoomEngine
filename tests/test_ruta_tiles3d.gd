@@ -95,6 +95,26 @@ func _villa_raiz() -> void:
 	var llegada: Array = doc.info.get("llegada", [0, 0])
 	check(not r.bloquea(Vector2i(int(llegada[0]), int(llegada[1]))), "la llegada (delante de la casa) se pisa")
 	check(r.bloquea(Vector2i(11, 14)) and not r.bloquea(Vector2i(11, 15)), "la puerta bloquea y el escalón del porche se pisa")
+	# El estanque es agua nativa: se pinta como tile (Surf, canto) pero su superficie es una malla con shader.
+	var agua := 0
+	for c: Vector2i in r.celdas:
+		if AguaTiles3D.es_nativa(r, r.tileset, c):
+			agua += 1
+	var nodos := AguaTiles3D.nodos(r, r.tileset)
+	var mi: MeshInstance3D = nodos[0] if not nodos.is_empty() else null
+	check(agua > 10 and nodos.size() == 1 and mi.mesh.get_faces().size() == agua * 8 * 3 and mi.material_override is ShaderMaterial,
+			"el estanque (%d casillas) se dibuja con el agua nativa: una malla con su shader" % agua)
+	var id_agua := r.suelo_en(Vector2i(21, 21))
+	check(str(r.tileset.tile(id_agua).get("borde", "")).is_empty() and (r.tileset.tipo(id_agua) >> 16) & Tileset3D.FLAG_AGUA != 0, "y sigue siendo un tile de agua (Surf)")
+	var colores: PackedColorArray = mi.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR] if mi != null else PackedColorArray()
+	var hay_orilla := false
+	var hay_centro := false
+	for col in colores:
+		hay_orilla = hay_orilla or col.r > 0.99
+		hay_centro = hay_centro or col.r < 0.4
+	check(hay_orilla and hay_centro, "con la orilla marcada en los vértices (espuma al borde, agua honda al centro)")
+	for n: Node in nodos:
+		n.free()
 	# Los modelos de los tiles llevan su modo de repetición (el portal de la casa va en espejo).
 	var rep: Dictionary = doc.info.get("repeticion", {})
 	var casa := "res://graphics/bw2_campo/props/exterior/aspertia_city/c12_build_01/model.glb"

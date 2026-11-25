@@ -1124,3 +1124,9 @@ La puerta estaba colocada a ojo: medido el hueco en el modelo de cada casa (azul
 > termina eso (la esquina de la puerta) y pule un poco más el sistema; commits y push
 
 La mancha negra del dintel era un fallo del sistema: los modelos puestos como tiles no recibían el modo de repetición de sus texturas (el portal de la casa va en espejo). Ahora `Mapa3DDoc.guardar` lo apunta también para los modelos de los tiles y el juego lo usa. Además: un objeto «modelo» que bloquea ocupa toda su huella (sin pintar colisiones) y Villa Raíz tiene comprobaciones en `test_ruta_tiles3d`. Pasan las cuatro pruebas de tiles.
+
+## 248 · 2026-11-25 12:30 · resuelto
+
+> nueva rama: manejar el agua con shaders, una capa de agua nativa de Godot (ya no tiles para ese caso), y ponerla a ver cómo queda
+
+Rama `claude-agua-shader`. `AguaTiles3D`: los tiles de agua con `agua_nativa` se dibujan con una malla aparte y un shader (ondas, reflejo de nubes, brillos, espuma en la orilla por color de vértice). Tile «Estanque» en Teselia; el estanque de Villa Raíz lo usa, con forma menos cuadrada. Juego y editor. Pasan las cuatro pruebas de tiles (con comprobaciones del agua nativa).

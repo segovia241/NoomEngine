@@ -686,6 +686,17 @@
 			"id": 46
 		},
 		{
+			"nombre": "Estanque",
+			"clase": "agua",
+			"tapa": "arena.png",
+			"agua_nativa": true,
+			"agua": {
+				"opacidad": 0.6
+			},
+			"tipo": 5636157,
+			"id": 47
+		},
+		{
 			"nombre": "Peñasco",
 			"clase": "objeto",
 			"forma": "modelo",
@@ -693,7 +704,7 @@
 			"modelo": "res://graphics/bw2_campo/props/exterior/rocas/rock_01/model.glb",
 			"huella": 1,
 			"sprite": "_pie.png",
-			"id": 47
+			"id": 48
 		},
 		{
 			"nombre": "Piedra",
@@ -703,7 +714,7 @@
 			"modelo": "res://graphics/bw2_campo/props/exterior/rocas/rock_02/model.glb",
 			"huella": 1,
 			"sprite": "_pie.png",
-			"id": 48
+			"id": 49
 		}
 	],
 	"pared": "_pared.png",
