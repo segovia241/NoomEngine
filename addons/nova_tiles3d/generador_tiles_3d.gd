@@ -26,8 +26,9 @@ static func nuevo_tileset(raiz_abs: String, nombre: String, titulo: String = "")
 
 
 ## Pared, cornisa y escalón del tileset (para los tiles que no traen los suyos): rutas o Image.
-static func poner_por_defecto(ts: Tileset3D, pared: Variant, cornisa: Variant = null, escalon: Variant = null) -> void:
-	for par in [["pared", pared], ["cornisa", cornisa], ["escalon", escalon]]:
+static func poner_por_defecto(ts: Tileset3D, pared: Variant, cornisa: Variant = null, escalon: Variant = null,
+		pie: Variant = null, pared_baja: Variant = null) -> void:
+	for par in [["pared", pared], ["cornisa", cornisa], ["escalon", escalon], ["pie", pie], ["pared_baja", pared_baja]]:
 		var im := imagen(par[1])
 		if im != null:
 			ts.set(par[0], guardar_png(ts, im, "_" + str(par[0])))
@@ -157,7 +158,7 @@ static func anadir_suelo(ts: Tileset3D, opciones: Dictionary, agua: bool = false
 		tile["piezas"] = piezas
 	if opciones.has("une_con"):
 		tile["une_con"] = opciones["une_con"]
-	for campo in ["pared", "cornisa", "escalon"]:
+	for campo in ["pared", "cornisa", "escalon", "pie", "pared_baja"]:
 		var im := imagen(opciones.get(campo))
 		if im != null:
 			tile[campo] = guardar_png(ts, im, base + "_" + campo)

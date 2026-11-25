@@ -1040,3 +1040,13 @@ En B2W2 la escalera de la plaza es una sola cuesta de 32 en dos casillas con c12
 > extrae lo que falte para replicar
 
 `tools/rpg/build_bw2_decorado.py`: el decorado horneado en los trozos de B2W2 (farolas, barandillas, banco, jardineras, vallas, poste, piedras, huerto, calcas del suelo y fondo) como modelos sueltos: 229 piezas, 131 modelos (carpeta «decorado» del catálogo) y sus posiciones; `hiun_tiles` los coloca como props. Además: altura vista = lo más alto que se ve en cada casilla, cantos de la plaza con C12_tile05 y c12_gake01, costados de los taludes cerrados. Igualdad media 57,0 % → 61,4 % (escalera 49 → 56 %, plaza 36 → 44 %, acantilado 50 → 59 %). Pasan test_tiles3d, test_ruta_tiles3d, test_editor_mapas_3d (con el decorado) y test_nuevo_mapa_3d.
+
+## 234 · 2026-11-25 04:30 · resuelto
+
+> corrige bordes (la meseta junto a la escalera)
+
+Análisis con 4 agentes (geometría de B2W2, implementación, capturas, texturas) y reescritura de los bordes de MallaTiles3D: labio tumbado, pared vertical por paños con la textura estirada, pie `gake01a`, cuesta baja `gake01a2`, labio hacia dentro donde el pie se pisa o es obra, esquinas en diagonal, orillas en cuesta, sin luz por vértice, tiras recortadas en vertical. hiun_tiles: caras de acantilado como pie y altura vista en todas las casillas. Igualdad media 61,4 % → 67,5 %.
+
+## 235 · 2026-11-25 04:32 · pendiente
+
+> después: posiciones de los árboles, bordes de las escaleras, elevaciones más inclinadas y pulidas arriba, tonos de las elevaciones; luego capturas y porcentaje de fidelidad

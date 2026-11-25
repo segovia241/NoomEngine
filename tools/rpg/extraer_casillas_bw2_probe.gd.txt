@@ -123,9 +123,9 @@ func _ready() -> void:
 								var clave := "%d,%d" % [int(mu.x), int(mu.y)]
 								if not vistos.has(cas):
 									vistos[cas] = {}
-								var ant: Array = vistos[cas].get(clave, [-INF, false])
+								var ant: Array = vistos[cas].get(clave, [-INF, false, ""])
 								if y > float(ant[0]):
-									vistos[cas][clave] = [y, absf(nn.y) > 0.97 and not nombre.begins_with("gake1_")]
+									vistos[cas][clave] = [y, absf(nn.y) > 0.97 and not nombre.begins_with("gake1_"), nombre]
 							if t.is_empty():
 								# Fuera del terreno (lo que B2W2 dibuja alrededor: bosque, suelo): el suelo
 								# más bajo que se ve, con su altura.
@@ -198,6 +198,18 @@ func _ready() -> void:
 						if int(planos[vy]) > mv or (int(planos[vy]) == mv and float(vy) > vista):
 							mv = int(planos[vy])
 							vista = float(vy)
+				# Si el suelo que se ve no está a la altura del terreno, su textura es la de ese suelo.
+				if vista >= 0.0 and (mejor.is_empty() or absf(vista - float(t["altura"])) > 6.0):
+					var votos := {}
+					for clave in vistos.get(cas, {}):
+						var par: Array = vistos[cas][clave]
+						if bool(par[1]) and is_equal_approx(snappedf(float(par[0]), 8.0), vista):
+							votos[par[2]] = int(votos.get(par[2], 0)) + 1
+					var mt := 0
+					for nombre in votos:
+						if int(votos[nombre]) > mt:
+							mt = int(votos[nombre])
+							mejor = nombre
 				out.append([cas.x, cas.y, snappedf(float(t["altura"]), 0.5), int(t["tipo"]), mejor, arboles.get(cas, ""), cal, techo, vista, anclas.get(cas, "")])
 	# Lo que hay fuera del terreno: [x, z, altura, -1 (sin tipo: no se pisa), textura, árbol, "", -1].
 	for cas: Vector2i in fuera:

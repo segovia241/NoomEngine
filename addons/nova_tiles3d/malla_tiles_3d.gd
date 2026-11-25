@@ -13,26 +13,34 @@ const BLOQUE := 16
 const ALZA := 0.125
 ## Alto de la cornisa (la tira de arriba de la pared: la hierba que asoma por el borde).
 const CORNISA := 8.0
-## Luz de las caras (color de vértice): tapas, y paredes que miran al norte, este, sur y oeste (la cámara
-## de B2W2 mira hacia el norte: las del sur se ven de frente).
+## Luz de las caras (color de vértice). En B2W2 todos los vértices son blancos: la sombra va pintada en las
+## texturas (y en las calcas de sombra), así que las caras no se oscurecen.
 const LUZ_TAPA := 1.0
-const LUZ_LADOS := [0.62, 0.78, 0.9, 0.78]
-## Sombra horneada (color de vértice), como B2W2: el suelo junto al pie de una pared más alta y el pie de
-## las paredes salen más oscuros.
-const LUZ_RINCON := 0.78
-const LUZ_PIE := 0.72
-## La sombra bajo los árboles (objetos en cruz que bloquean): las esquinas de su casilla.
-const LUZ_ARBOL := 0.8
-## Corte a 45° de las esquinas de fuera de los acantilados y de las orillas (unidades): B2W2 no tiene
-## esquinas en ángulo recto.
-const CHAFLAN := 6.0
-## Talud de los acantilados, como B2W2: sus paredes no son verticales. Desde el canto, la cornisa (el labio
-## de hierba) avanza TALUD_LABIO y baja TALUD_CAIDA; luego la pared baja hasta el suelo avanzando hasta
-## TALUD (una casilla). Ocupa la casilla del pie, así que solo sale si esa casilla bloquea (en B2W2 la del
-## pie de un acantilado nunca se pisa) y el desnivel es de 16 o más.
-const TALUD := 16.0
-const TALUD_LABIO := 8.0
-const TALUD_CAIDA := 4.0
+const LUZ_LADOS := [1.0, 1.0, 1.0, 1.0]
+## Cómo se resuelve cada lado de una casilla que queda más alta que su vecina (el «pie»), como B2W2:
+##   VERTICAL  la pared de siempre, con la cornisa de pie arriba (obra, rampas, tiles sin cornisa);
+##   FUERA     el canto de un acantilado cuya casilla del pie no se pisa: el LABIO (la cornisa tumbada)
+##             avanza LABIO y baja LABIO_CAIDA; debajo, con 32 o más de desnivel, la pared VERTICAL a
+##             LABIO del canto y el PIE (cuesta de roca que avanza hasta PIE_AVANCE en los últimos
+##             PIE_ALTO); con menos, una sola cuesta (pared baja) hasta PIE_AVANCE;
+##   DENTRO    lo mismo cuando el pie se pisa o es de obra (no se puede invadir): el labio va metido
+##             LABIO dentro de la casilla y la pared, vertical, en el límite de la casilla;
+##   AGUA      la orilla: el labio avanza LABIO y baja hasta el agua.
+const SIN_BORDE := 0
+const VERTICAL := 1
+const FUERA := 2
+const DENTRO := 3
+const AGUA := 4
+const LABIO := 8.0
+const LABIO_CAIDA := 4.0
+const PIE_AVANCE := 16.0
+const PIE_ALTO := 16.0
+## Desnivel desde el que hay pared vertical y pie (por debajo, una sola cuesta).
+const PARED_ALTA := 32.0
+## Alto de cada paño de la pared: la textura entera se estira a un paño (en B2W2, 32 filas en 53,5).
+const PANO := 53.5
+## Por debajo de este alto, el muro bajo el labio usa la textura de pared baja entera.
+const MURO_BAJO := 28.0
 
 
 ## Las mallas por bloque: Vector2i(bloque) -> ArrayMesh. Con `solo` (Vector2i -> true), solo esos bloques.
@@ -92,14 +100,19 @@ static func _casilla(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2
 	var inclinada := dir_rampa > 0 and r.subida(c) > 0.0
 	var fot := maxi(1, int(t.get("fotogramas", 1)))
 	var fps := float(t.get("fps", 0.0))
-	# Las esquinas de fuera de una meseta (o del suelo junto al agua) van achaflanadas: el contorno de la
-	# tapa es un polígono con dos puntos donde había una esquina; cada punto lleva la esquina de la que
-	# sale (para la luz) y su posición.
-	var chaflanes: Array = []
+	# Cómo va cada lado (SIN_BORDE, VERTICAL, FUERA, DENTRO, AGUA) y el contorno de la tapa: cada esquina
+	# se mete LABIO hacia dentro por los lados con el labio DENTRO.
+	var lados: Array = []
+	for l in 4:
+		lados.append(_lado(r, ts, c, l))
+	var poli: Array = []
 	for k in 4:
-		chaflanes.append(not inclinada and _chaflan(r, c, k))
-	var poli := _contorno(p, chaflanes)
-	var luces := _luces(r, c)
+		var v: Vector3 = p[k]
+		for l: int in [(k + 3) % 4, k]:
+			if int(lados[l]["modo"]) == DENTRO:
+				v -= (lados[l]["n"] as Vector3) * LABIO
+		poli.append({"v": v, "k": k})
+	var luces := [LUZ_TAPA, LUZ_TAPA, LUZ_TAPA, LUZ_TAPA]
 	if inclinada and RejillaTiles3D.escalera(suelo):
 		var esc: String = str(t.get("escalon", ts.escalon if ts != null else ""))
 		_quad_tapa(g, _sup(g, esc, true, 1, 0.0), p, 0.0, tx, dir_rampa % 2 == 0)
@@ -117,125 +130,68 @@ static func _casilla(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2
 		var borde := str(t.get("borde", ""))
 		if not borde.is_empty():
 			_borde(g, r, ts, c, poli, luces, borde, int(t.get("piezas", 47)))
-	var pared := str(t.get("pared", ts.pared if ts != null else ""))
-	var cornisa := str(t.get("cornisa", ts.cornisa if ts != null else ""))
-	_paredes(g, r, c, poli, pared, cornisa, tx)
-	for k in 4:
-		if chaflanes[k]:
-			_pared_chaflan(g, r, ts, c, k, poli, pared, cornisa, tx)
-		elif not inclinada:
-			_rincon(g, r, ts, c, k, p, tx)
+	_bordes(g, r, ts, c, p, poli, lados, _texturas_borde(ts, t), tx)
 	var ob := int(dato[2])
 	if ob & 0xffff > 0 and ts != null and ts.tiene(ob & 0xffff):
 		_objeto(g, ts, ob & 0xffff, (ob >> 16) & 0x3, c, (e[0] + e[1] + e[2] + e[3]) / 4.0)
 
 
-## ¿Va achaflanada la esquina `k` (0 NO, 1 NE, 2 SE, 3 SO) de `c`? Si la casilla y las tres vecinas de esa
-## esquina (los dos lados y la diagonal) existen sin rampa y las tres quedan al menos 8 más bajas: es la
-## esquina de fuera de una meseta o de una orilla.
-static func _chaflan(r: RejillaTiles3D, c: Vector2i, k: int) -> bool:
-	if RejillaTiles3D.rampa(int(r.celdas[c][1])) != 0 or _rectas(r, c):
-		return false
-	var d1: Vector2i = RejillaTiles3D.LADOS[(k + 3) % 4][0]
-	var d2: Vector2i = RejillaTiles3D.LADOS[k][0]
-	var h := r.altura_real(c)
-	for v: Vector2i in [c + d1, c + d2, c + d1 + d2]:
-		if not r.celdas.has(v) or RejillaTiles3D.rampa(int(r.celdas[v][1])) != 0:
-			return false
-		if h - r.altura_real(v) < RejillaTiles3D.DESNIVEL_MAX:
-			return false
-	return true
+## Las texturas del borde de un tile (las suyas o las del tileset): pared, cornisa (el labio), pie (la
+## cuesta de roca al pie de las paredes altas) y pared baja (la cuesta de los escalones de 16).
+static func _texturas_borde(ts: Tileset3D, t: Dictionary) -> Dictionary:
+	var pared := str(t.get("pared", ts.pared if ts != null else ""))
+	var pie := str(t.get("pie", ts.pie if ts != null else ""))
+	var baja := str(t.get("pared_baja", ts.pared_baja if ts != null else ""))
+	return {"pared": pared, "cornisa": str(t.get("cornisa", ts.cornisa if ts != null else "")),
+			"pie": pie if not pie.is_empty() else pared, "baja": baja if not baja.is_empty() else pared}
 
 
-## El rincón de la esquina `k` de una casilla baja rodeada por las tres vecinas de esa esquina más altas
-## (a la misma altura, sin rampas): el rincón de un lago o el pie de un acantilado en «L». Como B2W2, no
-## queda en ángulo recto: un triángulo de la tapa de la vecina en diagonal, a su altura, tapa la esquina, con
-## su cara inclinada (y su cornisa) bajando hasta la casilla. Es el chaflán visto desde abajo.
-static func _rincon(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, k: int, p: Array, tx: float) -> void:
-	var d1: Vector2i = RejillaTiles3D.LADOS[(k + 3) % 4][0]
-	var d2: Vector2i = RejillaTiles3D.LADOS[k][0]
-	var vs: Array = [c + d1, c + d2, c + d1 + d2]
-	var h := r.altura_real(c)
-	var arriba := NAN
-	for v: Vector2i in vs:
-		if not r.celdas.has(v) or RejillaTiles3D.rampa(int(r.celdas[v][1])) != 0 or _rectas(r, v):
-			return
-		# Las tres de la misma familia (`une`): no se mezclan la orilla y un puente en un rincón.
-		if r.tileset != null and not r.tileset.une(r.suelo_en(v), r.suelo_en(vs[2])):
-			return
-		var hv := r.altura_real(v)
-		if hv - h < RejillaTiles3D.DESNIVEL_MAX or (not is_nan(arriba) and not is_equal_approx(hv, arriba)):
-			return
-		arriba = hv
-	var esq: Vector3 = p[k]
-	var ant: Vector3 = p[(k + 3) % 4]
-	var sig: Vector3 = p[(k + 1) % 4]
-	var a := esq + (ant - esq).normalized() * CHAFLAN
-	var b := esq + (sig - esq).normalized() * CHAFLAN
-	var diag: Vector2i = vs[2]
-	var tv := ts.tile(RejillaTiles3D.id_de(int(r.celdas[diag][1]))) if ts != null else {}
-	var png := str(tv.get("tapa", ""))
-	if not png.is_empty():
-		var st := _sup(g, png, true, maxi(1, int(tv.get("fotogramas", 1))), float(tv.get("fps", 0.0)))
-		for v: Vector3 in [Vector3(a.x, arriba, a.z), Vector3(esq.x, arriba, esq.z), Vector3(b.x, arriba, b.z)]:
-			_vertice(st, v, Vector2(v.x, v.z) * tx, LUZ_TAPA)
-	# La cara inclinada, de b a a (mira hacia dentro de la casilla), con la pared y la cornisa de la vecina.
-	var pared := str(tv.get("pared", ts.pared if ts != null else ""))
-	var cornisa := str(tv.get("cornisa", ts.cornisa if ts != null else ""))
-	var luz := (float(LUZ_LADOS[(k + 1) % 4]) + float(LUZ_LADOS[(k + 2) % 4])) / 2.0
-	_cara(g, Vector3(b.x, arriba, b.z), Vector3(a.x, arriba, a.z), h, h, true, luz, pared, cornisa, tx)
-
-
-## El contorno de la tapa: [{"v": Vector3, "k": esquina, "de": -1 corte hacia la anterior / 0 la esquina /
-## 1 corte hacia la siguiente}], en el orden NO, NE, SE, SO.
-static func _contorno(p: Array, chaflanes: Array) -> Array:
-	var out := []
-	for k in 4:
-		var v: Vector3 = p[k]
-		if not chaflanes[k]:
-			out.append({"v": v, "k": k, "de": 0})
-			continue
-		var ant: Vector3 = p[(k + 3) % 4]
-		var sig: Vector3 = p[(k + 1) % 4]
-		out.append({"v": v + (ant - v).normalized() * CHAFLAN, "k": k, "de": -1})
-		out.append({"v": v + (sig - v).normalized() * CHAFLAN, "k": k, "de": 1})
-	return out
-
-
-## El punto del contorno en la esquina `k` para la pared que empieza (`inicio`) o acaba ahí.
-static func _punto(poli: Array, k: int, inicio: bool) -> Vector3:
-	for q: Dictionary in poli:
-		if int(q["k"]) != k:
-			continue
-		if int(q["de"]) == 0 or (inicio and int(q["de"]) == 1) or (not inicio and int(q["de"]) == -1):
-			return q["v"]
-	return Vector3.ZERO
-
-
-## La luz de cada esquina de la tapa: más oscura si alguna de las casillas que tocan esa esquina queda
-## más alta (el rincón al pie de una pared).
-static func _luces(r: RejillaTiles3D, c: Vector2i) -> Array:
-	var out := []
-	var h := r.altura_real(c)
-	for k in 4:
-		var d1: Vector2i = RejillaTiles3D.LADOS[(k + 3) % 4][0]
-		var d2: Vector2i = RejillaTiles3D.LADOS[k][0]
-		var luz := LUZ_TAPA
-		for v: Vector2i in [c + d1, c + d2, c + d1 + d2]:
-			if r.celdas.has(v) and r.altura_real(v) - h >= RejillaTiles3D.DESNIVEL_MAX and RejillaTiles3D.rampa(int(r.celdas[v][1])) == 0:
-				luz = LUZ_RINCON
-		for v: Vector2i in [c, c + d1, c + d2, c + d1 + d2]:
-			if _arbol(r, v) and is_equal_approx(r.altura_real(v), h):
-				luz = minf(luz, LUZ_ARBOL)
-		out.append(luz)
-	return out
+## El lado `l` de la casilla `c`: {"n" normal hacia fuera, "eje_x", "ya"/"yb" alturas de sus dos esquinas,
+## "ba"/"bb" alturas de abajo, "modo"}. El modo solo depende de la rejilla: el juego y el editor deciden igual.
+static func _lado(r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, l: int) -> Dictionary:
+	var lado: Array = RejillaTiles3D.LADOS[l]
+	var dir: Vector2i = lado[0]
+	var pie: Vector2i = c + dir
+	var e := r.esquinas(c)
+	var ya: float = e[lado[1]]
+	var yb: float = e[lado[2]]
+	var o: Array = RejillaTiles3D.LADOS[(l + 2) % 4]
+	var na: Variant = r.esquina(pie, o[2])
+	var nb: Variant = r.esquina(pie, o[1])
+	var ba := minf(ya, float(na) if na != null else ya - RejillaTiles3D.FALDON)
+	var bb := minf(yb, float(nb) if nb != null else yb - RejillaTiles3D.FALDON)
+	var d := {"n": Vector3(dir.x, 0, dir.y), "eje_x": dir.y != 0, "ya": ya, "yb": yb, "ba": ba, "bb": bb, "modo": SIN_BORDE}
+	if ya - ba < 0.01 and yb - bb < 0.01:
+		return d
+	d["modo"] = VERTICAL
+	if ts == null:
+		return d
+	var suelo := int(r.celdas[c][1])
+	var t := ts.tile(RejillaTiles3D.id_de(suelo))
+	var cornisa := str(t.get("cornisa", ts.cornisa))
+	if cornisa.is_empty() or RejillaTiles3D.rampa(suelo) != 0 or bool(t.get("esquinas_rectas", false)) \
+			or ts.clase(RejillaTiles3D.id_de(suelo)) == Tileset3D.CLASE_AGUA or not is_equal_approx(ya, yb):
+		return d
+	var caida := ya - maxf(ba, bb)
+	var llano := is_equal_approx(ba, bb)
+	var hay_pie := r.celdas.has(pie)
+	var pie_agua := hay_pie and ts.clase(r.suelo_en(pie)) == Tileset3D.CLASE_AGUA
+	if pie_agua and llano and caida >= LABIO_CAIDA and caida <= LABIO + 0.01:
+		d["modo"] = AGUA
+	elif hay_pie and llano and caida >= PIE_ALTO and not pie_agua and r.bloquea(pie) \
+			and RejillaTiles3D.rampa(int(r.celdas[pie][1])) == 0 and not _rectas(r, pie):
+		d["modo"] = FUERA
+	elif caida >= LABIO:
+		d["modo"] = DENTRO
+	return d
 
 
 ## La superficie de un PNG (se crea al usarla).
-static func _sup(g: Dictionary, png: String, repetir: bool, fotogramas: int, fps: float) -> Dictionary:
-	var clave := "%s|%s|%d|%s" % [png, "r" if repetir else "c", fotogramas, fps]
+## `solo_h`: se repite a lo largo y se recorta en vertical (las tiras de borde de B2W2: labio, pie, paños).
+static func _sup(g: Dictionary, png: String, repetir: bool, fotogramas: int, fps: float, solo_h := false) -> Dictionary:
+	var clave := "%s|%s|%d|%s" % [png, "h" if solo_h else ("r" if repetir else "c"), fotogramas, fps]
 	if not g.has(clave):
-		g[clave] = {"png": png, "repetir": repetir, "fotogramas": fotogramas, "fps": fps, "v": [], "uv": [], "col": []}
+		g[clave] = {"png": png, "repetir": repetir, "solo_h": solo_h, "fotogramas": fotogramas, "fps": fps, "v": [], "uv": [], "col": []}
 	return g[clave]
 
 
@@ -297,155 +253,190 @@ static func _borde(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i,
 			_vertice(s, v + Vector3(0, ALZA, 0), o + local * lado, float(luces[int(q["k"])]))
 
 
-## Las paredes de la casilla, por las aristas de su contorno (los cuatro lados y los chaflanes): vertical
-## con su cornisa, o en talud (TALUD) si la casilla del pie bloquea. En las esquinas, los taludes de dos
-## aristas seguidas se juntan a inglete.
-static func _paredes(g: Dictionary, r: RejillaTiles3D, c: Vector2i, poli: Array, pared: String, cornisa: String, tx: float) -> void:
-	var n := poli.size()
-	var aristas: Array = []
-	for i in n:
-		var qa: Dictionary = poli[i]
-		var qb: Dictionary = poli[(i + 1) % n]
-		var a: Vector3 = qa["v"]
-		var b: Vector3 = qb["v"]
-		var e := {"a": a, "b": b, "talud": 0.0, "lado": -1}
-		var pie: Vector2i
-		if int(qa["k"]) == int(qb["k"]):
-			# El chaflán de la esquina k: baja hasta la más alta de las tres vecinas de esa esquina.
-			var k := int(qa["k"])
-			var d1: Vector2i = RejillaTiles3D.LADOS[(k + 3) % 4][0]
-			var d2: Vector2i = RejillaTiles3D.LADOS[k][0]
-			pie = c + d1 + d2
-			var abajo := maxf(r.altura_real(c + d1), maxf(r.altura_real(c + d2), r.altura_real(pie)))
-			e["ba"] = abajo
-			e["bb"] = abajo
-			e["n"] = (Vector3(d1.x, 0, d1.y) + Vector3(d2.x, 0, d2.y)).normalized()
-			e["luz"] = (float(LUZ_LADOS[(k + 3) % 4]) + float(LUZ_LADOS[k])) / 2.0
-			e["eje_x"] = true
-		else:
-			var l := int(qa["k"])
-			var lado: Array = RejillaTiles3D.LADOS[l]
-			e["lado"] = l
-			pie = c + lado[0]
-			var o: Array = RejillaTiles3D.LADOS[(l + 2) % 4]
-			var na: Variant = r.esquina(pie, o[2])
-			var nb: Variant = r.esquina(pie, o[1])
-			e["ba"] = minf(a.y, float(na) if na != null else a.y - RejillaTiles3D.FALDON)
-			e["bb"] = minf(b.y, float(nb) if nb != null else b.y - RejillaTiles3D.FALDON)
-			e["n"] = Vector3((lado[0] as Vector2i).x, 0, (lado[0] as Vector2i).y)
-			e["luz"] = LUZ_LADOS[l]
-			e["eje_x"] = (lado[0] as Vector2i).y != 0
-		e["hay"] = a.y - float(e["ba"]) > 0.01 or b.y - float(e["bb"]) > 0.01
-		if e["hay"] and is_equal_approx(a.y, b.y) and is_equal_approx(float(e["ba"]), float(e["bb"])) \
-				and a.y - float(e["ba"]) >= TALUD and r.celdas.has(pie) and r.bloquea(pie):
-			e["talud"] = TALUD
-		aristas.append(e)
-	for i in n:
-		var e: Dictionary = aristas[i]
-		if not e["hay"]:
-			continue
-		if float(e["talud"]) <= 0.0:
-			_cara(g, e["a"], e["b"], e["ba"], e["bb"], e["eje_x"], e["luz"], pared, cornisa, tx)
-			continue
-		var ant: Dictionary = aristas[(i - 1 + n) % n]
-		var sig: Dictionary = aristas[(i + 1) % n]
-		var oa := _inglete(e, ant)
-		var ob := _inglete(e, sig)
-		_cara_talud(g, e["a"], e["b"], oa, ob, e["ba"], e["eje_x"], e["luz"], pared, cornisa, tx)
-		# Donde el talud acaba (la pared sigue vertical, o no sigue), su costado se cierra.
-		var l := int(e["lado"])
-		if l < 0:
-			continue
-		for punta: Array in [[ant, e["a"], oa, (l + 3) % 4], [sig, e["b"], ob, (l + 1) % 4]]:
-			var otra: Dictionary = punta[0]
-			if float(otra["talud"]) > 0.0:
-				continue
-			# Si la arista de al lado es otro lado de la casilla (esquina sin chaflán), el talud puede seguir
-			# en la casilla vecina a lo largo de la pared.
-			if int(otra["lado"]) >= 0 and _talud_lado(r, c + (RejillaTiles3D.LADOS[int(punta[3])][0] as Vector2i), l):
-				continue
-			_costado_talud(g, punta[1], punta[2], e["ba"], e["eje_x"], float(e["luz"]) * 0.9, pared, not cornisa.is_empty(), tx)
+## Los bordes de la casilla: por cada lado, su pared según el modo (_lado), y las esquinas de fuera donde
+## se juntan dos lados en talud (en diagonal, como B2W2) o dos orillas.
+static func _bordes(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, p: Array, poli: Array, lados: Array, tex: Dictionary, tx: float) -> void:
+	for l in 4:
+		var d: Dictionary = lados[l]
+		var a: Vector3 = p[l]
+		var b: Vector3 = p[(l + 1) % 4]
+		var n: Vector3 = d["n"]
+		var eje_x: bool = d["eje_x"]
+		match int(d["modo"]):
+			VERTICAL:
+				_cara(g, a, b, d["ba"], d["bb"], eje_x, 1.0, tex["pared"], tex["cornisa"], tx)
+			AGUA:
+				var caida: float = a.y - float(d["ba"])
+				_tira(g, ts, tex["cornisa"], a, b, a + n * LABIO - Vector3(0, caida, 0), b + n * LABIO - Vector3(0, caida, 0), eje_x, tx)
+			DENTRO:
+				var ta: Vector3 = poli[l]["v"]
+				var tb: Vector3 = poli[(l + 1) % 4]["v"]
+				var ea := a - Vector3(0, minf(LABIO_CAIDA, a.y - float(d["ba"])), 0)
+				var eb := b - Vector3(0, minf(LABIO_CAIDA, b.y - float(d["bb"])), 0)
+				_tira(g, ts, tex["cornisa"], ta, tb, ea, eb, eje_x, tx)
+				_muro(g, ts, tex, ea, eb, d["ba"], d["bb"], eje_x, tx)
+				# Donde el labio acaba sin doblar la esquina, su costado (un triángulo) se cierra.
+				for punta: Array in [[a, ta, ea, (l + 3) % 4], [b, tb, eb, (l + 1) % 4]]:
+					var la := int(punta[3])
+					if int(lados[la]["modo"]) == DENTRO or _sigue(r, ts, c, l, la, DENTRO, a.y, d["ba"]):
+						continue
+					var s := _sup(g, tex["pared"], true, 1, 0.0)
+					for q: Vector3 in [punta[0], punta[1], punta[2]]:
+						_vertice(s, q, Vector2(q.z if eje_x else q.x, -q.y) * tx, 1.0)
+			FUERA:
+				_talud(g, r, ts, c, l, a, b, d, lados, tex, tx)
+	for k in 4:
+		var d1: Dictionary = lados[(k + 3) % 4]
+		var d2: Dictionary = lados[k]
+		var esq: Vector3 = p[k]
+		if int(d1["modo"]) == FUERA and int(d2["modo"]) == FUERA and is_equal_approx(float(d1["bb"]), float(d2["ba"])):
+			_esquina_talud(g, ts, esq, d1["n"], d2["n"], d2["ba"], tex, tx)
+		elif int(d1["modo"]) == AGUA and int(d2["modo"]) == AGUA:
+			var caida: float = esq.y - float(d2["ba"])
+			var filas := _filas(ts, tex["cornisa"])
+			var s := _sup(g, tex["cornisa"], true, 1, 0.0, true)
+			_vertice(s, esq, Vector2(8.0 * tx, 0.0), 1.0)
+			_vertice(s, esq + (d1["n"] as Vector3) * LABIO - Vector3(0, caida, 0), Vector2(0.0, filas), 1.0)
+			_vertice(s, esq + (d2["n"] as Vector3) * LABIO - Vector3(0, caida, 0), Vector2(16.0 * tx, filas), 1.0)
 
 
-## ¿Va en talud la pared del lado `l` de la casilla `c`? (lo mismo que decide _paredes para ese lado).
-static func _talud_lado(r: RejillaTiles3D, c: Vector2i, l: int) -> bool:
-	if not r.celdas.has(c):
+## ¿Sigue el borde del lado `l` de `c` en la casilla de al lado (la del lado `la`), con el mismo modo y las
+## mismas alturas? Entonces no hace falta cerrar el costado.
+static func _sigue(r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, l: int, la: int, modo: int, arriba: float, abajo: float) -> bool:
+	var vecina: Vector2i = c + (RejillaTiles3D.LADOS[la][0] as Vector2i)
+	if not r.celdas.has(vecina):
 		return false
-	var lado: Array = RejillaTiles3D.LADOS[l]
-	var pie: Vector2i = c + lado[0]
-	if not r.celdas.has(pie) or not r.bloquea(pie):
-		return false
-	var e := r.esquinas(c)
-	var a: float = e[lado[1]]
-	var b: float = e[lado[2]]
-	var o: Array = RejillaTiles3D.LADOS[(l + 2) % 4]
-	var na := minf(a, float(r.esquina(pie, o[2])))
-	var nb := minf(b, float(r.esquina(pie, o[1])))
-	return is_equal_approx(a, b) and is_equal_approx(na, nb) and a - na >= TALUD
+	var d := _lado(r, ts, vecina, l)
+	return int(d["modo"]) == modo and is_equal_approx(float(d["ya"]), arriba) and is_equal_approx(float(d["ba"]), abajo) \
+			and is_equal_approx(float(d["yb"]), arriba)
 
 
-## El costado de un talud en su punta `v` (arriba): el perfil del labio y de la pared hasta `abajo`.
-static func _costado_talud(g: Dictionary, v: Vector3, o: Vector3, abajo: float, eje_x: bool, luz: float, pared: String, con_labio: bool, tx: float) -> void:
-	var pie_dentro := Vector3(v.x, abajo, v.z)
-	var pie_fuera := Vector3(v.x + o.x, abajo, v.z + o.z)
-	var perfil: Array = [v]
-	if con_labio:
-		var f := TALUD_LABIO / TALUD
-		perfil.append(Vector3(v.x + o.x * f, v.y - TALUD_CAIDA, v.z + o.z * f))
-	perfil.append(pie_fuera)
-	perfil.append(pie_dentro)
-	var s := _sup(g, pared, true, 1, 0.0)
-	for i in range(1, perfil.size() - 1):
-		for q: Vector3 in [perfil[0], perfil[i], perfil[i + 1]]:
-			# El costado mira a lo largo de la pared: su textura va por el otro eje.
-			_vertice(s, q, Vector2(q.z if eje_x else q.x, -q.y) * tx, luz)
+## Filas (texels de alto) de una textura; 8 si no se puede cargar.
+static func _filas(ts: Tileset3D, png: String) -> float:
+	var tex: Texture2D = ts.textura(png) if ts != null and not png.is_empty() else null
+	return float(tex.get_height()) if tex != null else 8.0
 
 
-## Lo que avanza el pie del talud de la arista `e` en el vértice que comparte con `otra`: a lo largo de su
-## normal, o a inglete si la otra también va en talud (los dos planos se cortan ahí).
-static func _inglete(e: Dictionary, otra: Dictionary) -> Vector3:
-	var n1: Vector3 = e["n"]
-	if float(otra["talud"]) <= 0.0:
-		return n1 * float(e["talud"])
-	var n2: Vector3 = otra["n"]
-	return (n1 + n2) * (float(e["talud"]) / (1.0 + n1.dot(n2)))
-
-
-## Una cara en talud desde a-b (arriba): el labio (cornisa) avanza la mitad y baja TALUD_CAIDA; la pared
-## sigue hasta `abajo` en a + oa y b + ob.
-static func _cara_talud(g: Dictionary, a: Vector3, b: Vector3, oa: Vector3, ob: Vector3, abajo: float, eje_x: bool, luz: float, pared: String, cornisa: String, tx: float) -> void:
-	var a2 := Vector3(a.x + oa.x, abajo, a.z + oa.z)
-	var b2 := Vector3(b.x + ob.x, abajo, b.z + ob.z)
-	if not cornisa.is_empty():
-		var f := TALUD_LABIO / TALUD
-		var a1 := Vector3(a.x + oa.x * f, a.y - TALUD_CAIDA, a.z + oa.z * f)
-		var b1 := Vector3(b.x + ob.x * f, b.y - TALUD_CAIDA, b.z + ob.z * f)
-		var sc := _sup(g, cornisa, true, 1, 0.0)
-		for par: Array in [[a, 0.0], [b, 0.0], [b1, CORNISA], [a, 0.0], [b1, CORNISA], [a1, CORNISA]]:
-			var v: Vector3 = par[0]
-			_vertice(sc, v, Vector2(v.x if eje_x else v.z, float(par[1])) * tx, LUZ_TAPA)
-		a = a1
-		b = b1
-	var sp := _sup(g, pared, true, 1, 0.0)
-	for par: Array in [[a, 1.0], [b, 1.0], [b2, LUZ_PIE], [a, 1.0], [b2, LUZ_PIE], [a2, LUZ_PIE]]:
+## Una tira entre el borde de arriba (ta-tb) y el de abajo (ba-bb) con la textura ENTERA de arriba abajo
+## (v = 0 arriba, sus filas abajo; recortada en vertical) y repetida a lo largo a 1 texel por unidad, con la
+## repetición en las líneas de casilla: como van el labio, el pie y los paños de pared en B2W2.
+static func _tira(g: Dictionary, ts: Tileset3D, png: String, ta: Vector3, tb: Vector3, ba: Vector3, bb: Vector3, eje_x: bool, tx: float) -> void:
+	if png.is_empty():
+		return
+	var filas := _filas(ts, png)
+	var s := _sup(g, png, true, 1, 0.0, true)
+	for par: Array in [[ta, 0.0], [tb, 0.0], [bb, filas], [ta, 0.0], [bb, filas], [ba, filas]]:
 		var v: Vector3 = par[0]
-		_vertice(sp, v, Vector2(v.x if eje_x else v.z, -v.y) * tx, luz * float(par[1]))
+		_vertice(s, v, Vector2((v.x if eje_x else v.z) * tx, float(par[1])), 1.0)
 
 
-## Pared del lado `l` de `c` (de `ta` a `tb`, arriba) si la vecina queda más baja (o es vacío: baja
-## FALDON), con la cornisa arriba.
-static func _pared(g: Dictionary, r: RejillaTiles3D, c: Vector2i, l: int, ta: Vector3, tb: Vector3, pared: String, cornisa: String, tx: float) -> void:
-	var lado: Array = RejillaTiles3D.LADOS[l]
-	var vecina: Vector2i = c + lado[0]
-	var o: Array = RejillaTiles3D.LADOS[(l + 2) % 4]
-	var na: Variant = r.esquina(vecina, o[2])
-	var nb: Variant = r.esquina(vecina, o[1])
-	var ba := minf(ta.y, float(na) if na != null else ta.y - RejillaTiles3D.FALDON)
-	var bb := minf(tb.y, float(nb) if nb != null else tb.y - RejillaTiles3D.FALDON)
-	_cara(g, ta, tb, ba, bb, (lado[0] as Vector2i).y != 0, LUZ_LADOS[l], pared, cornisa, tx)
+## La pared vertical de a-b (arriba) hasta `abajo`, en paños iguales de unos PANO de alto, cada uno con la
+## textura entera estirada.
+static func _panos(g: Dictionary, ts: Tileset3D, png: String, a: Vector3, b: Vector3, abajo: float, eje_x: bool, tx: float) -> void:
+	var alto := a.y - abajo
+	if alto < 0.01:
+		return
+	var n := maxi(1, roundi(alto / PANO))
+	for i in n:
+		var y0 := a.y - alto * i / n
+		var y1 := a.y - alto * (i + 1) / n
+		_tira(g, ts, png, Vector3(a.x, y0, a.z), Vector3(b.x, y0, b.z), Vector3(a.x, y1, a.z), Vector3(b.x, y1, b.z), eje_x, tx)
 
 
-## Una cara de pared de ta-tb (arriba) hasta ba y bb (abajo), con la cornisa en lo alto si cabe.
+## El muro vertical bajo un labio metido (de ea-eb hasta ba/bb): bajo, la pared baja entera; alto, por
+## paños; si no es un rectángulo (el pie es una rampa), la pared en coordenadas del mundo.
+static func _muro(g: Dictionary, ts: Tileset3D, tex: Dictionary, ea: Vector3, eb: Vector3, ba: float, bb: float, eje_x: bool, tx: float) -> void:
+	if not is_equal_approx(ea.y, eb.y) or not is_equal_approx(ba, bb):
+		_quad_pared(_sup(g, tex["pared"], true, 1, 0.0), ea, eb, ba, bb, eje_x, NAN, tx, 1.0)
+		return
+	var alto := ea.y - ba
+	if alto < 0.01:
+		return
+	if alto < MURO_BAJO:
+		_tira(g, ts, tex["baja"], ea, eb, Vector3(ea.x, ba, ea.z), Vector3(eb.x, ba, eb.z), eje_x, tx)
+	else:
+		_panos(g, ts, tex["pared"], ea, eb, ba, eje_x, tx)
+
+
+## El lado `l` en talud (FUERA): labio, y pared vertical + pie (o la cuesta baja); y sus costados donde acaba.
+static func _talud(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, l: int, a: Vector3, b: Vector3, d: Dictionary, lados: Array, tex: Dictionary, tx: float) -> void:
+	var n: Vector3 = d["n"]
+	var eje_x: bool = d["eje_x"]
+	var abajo: float = d["ba"]
+	var alta := a.y - abajo >= PARED_ALTA
+	var a1 := a + n * LABIO - Vector3(0, LABIO_CAIDA, 0)
+	var b1 := b + n * LABIO - Vector3(0, LABIO_CAIDA, 0)
+	var a3 := Vector3(a.x, abajo, a.z) + n * PIE_AVANCE
+	var b3 := Vector3(b.x, abajo, b.z) + n * PIE_AVANCE
+	_tira(g, ts, tex["cornisa"], a, b, a1, b1, eje_x, tx)
+	if alta:
+		var y_pie := abajo + PIE_ALTO
+		_panos(g, ts, tex["pared"], a1, b1, y_pie, eje_x, tx)
+		_tira(g, ts, tex["pie"], Vector3(a1.x, y_pie, a1.z), Vector3(b1.x, y_pie, b1.z), a3, b3, eje_x, tx)
+	else:
+		_tira(g, ts, tex["baja"], a1, b1, a3, b3, eje_x, tx)
+	for punta: Array in [[a, (l + 3) % 4, true], [b, (l + 1) % 4, false]]:
+		var la := int(punta[1])
+		var otro: Dictionary = lados[la]
+		# La esquina de fuera con otro talud la pone _esquina_talud; si el talud sigue en la vecina, nada.
+		var abajo_otro: float = otro["bb"] if bool(punta[2]) else otro["ba"]
+		if int(otro["modo"]) == FUERA and is_equal_approx(abajo_otro, abajo):
+			continue
+		if int(otro["modo"]) == SIN_BORDE and _sigue(r, ts, c, l, la, FUERA, a.y, abajo):
+			continue
+		var v: Vector3 = punta[0]
+		var perfil: Array = [v, v + n * LABIO - Vector3(0, LABIO_CAIDA, 0)]
+		if alta:
+			perfil.append(Vector3(v.x, abajo + PIE_ALTO, v.z) + n * LABIO)
+		perfil.append(Vector3(v.x, abajo, v.z) + n * PIE_AVANCE)
+		perfil.append(Vector3(v.x, abajo, v.z))
+		var s := _sup(g, tex["pared"], true, 1, 0.0)
+		for i in range(1, perfil.size() - 1):
+			for q: Vector3 in [perfil[0], perfil[i], perfil[i + 1]]:
+				_vertice(s, q, Vector2(q.z if eje_x else q.x, -q.y) * tx, 1.0)
+
+
+## La esquina de fuera donde se juntan dos taludes (normales n1 y n2), en diagonal como B2W2: un triángulo
+## de labio, la pared sobre la diagonal y el pie (o la cuesta baja) en abanico.
+static func _esquina_talud(g: Dictionary, ts: Tileset3D, esq: Vector3, n1: Vector3, n2: Vector3, abajo: float, tex: Dictionary, tx: float) -> void:
+	var p1 := esq + n1 * LABIO - Vector3(0, LABIO_CAIDA, 0)
+	var p2 := esq + n2 * LABIO - Vector3(0, LABIO_CAIDA, 0)
+	var ancho := 16.0 * tx
+	var sl := _sup(g, tex["cornisa"], true, 1, 0.0, true)
+	var fl := _filas(ts, tex["cornisa"])
+	_vertice(sl, esq, Vector2(ancho / 2.0, 0.0), 1.0)
+	_vertice(sl, p1, Vector2(0.0, fl), 1.0)
+	_vertice(sl, p2, Vector2(ancho, fl), 1.0)
+	var alta := esq.y - abajo >= PARED_ALTA
+	var q1 := p1
+	var q2 := p2
+	if alta:
+		var y_pie := abajo + PIE_ALTO
+		var alto := p1.y - y_pie
+		var n := maxi(1, roundi(alto / PANO))
+		var sp := _sup(g, tex["pared"], true, 1, 0.0, true)
+		var fp := _filas(ts, tex["pared"])
+		for i in n:
+			var y0 := p1.y - alto * i / n
+			var y1 := p1.y - alto * (i + 1) / n
+			for par: Array in [[p1, y0, 0.0, 0.0], [p2, y0, ancho, 0.0], [p2, y1, ancho, fp], [p1, y0, 0.0, 0.0], [p2, y1, ancho, fp], [p1, y1, 0.0, fp]]:
+				var v: Vector3 = par[0]
+				_vertice(sp, Vector3(v.x, float(par[1]), v.z), Vector2(float(par[2]), float(par[3])), 1.0)
+		q1 = Vector3(p1.x, y_pie, p1.z)
+		q2 = Vector3(p2.x, y_pie, p2.z)
+	var png: String = tex["pie"] if alta else tex["baja"]
+	var sb := _sup(g, png, true, 1, 0.0, true)
+	var fb := _filas(ts, png)
+	var base := Vector3(esq.x, abajo, esq.z)
+	var b1 := base + n1 * PIE_AVANCE
+	var bm := base + (n1 + n2) * 11.0
+	var b2 := base + n2 * PIE_AVANCE
+	for par: Array in [[q1, 0.0, 0.0], [b1, 0.0, fb], [bm, ancho / 2.0, fb], [q1, 0.0, 0.0], [bm, ancho / 2.0, fb], [q2, ancho, 0.0],
+			[q2, ancho, 0.0], [bm, ancho / 2.0, fb], [b2, ancho, fb]]:
+		_vertice(sb, par[0], Vector2(float(par[1]), float(par[2])), 1.0)
+
+
+## Una cara de pared vertical de ta-tb (arriba) hasta ba y bb (abajo), con la cornisa de pie en lo alto si cabe.
 static func _cara(g: Dictionary, ta: Vector3, tb: Vector3, ba: float, bb: float, eje_x: bool, luz: float, pared: String, cornisa: String, tx: float) -> void:
 	if ta.y - ba < 0.01 and tb.y - bb < 0.01:
 		return
@@ -455,40 +446,6 @@ static func _cara(g: Dictionary, ta: Vector3, tb: Vector3, ba: float, bb: float,
 		ta.y = corte
 		tb.y = corte
 	_quad_pared(_sup(g, pared, true, 1, 0.0), ta, tb, ba, bb, eje_x, NAN, tx, luz)
-
-
-## La cara a 45° del chaflán de la esquina `k` y el suelo que deja al descubierto abajo (con la tapa de la
-## vecina en diagonal, a su altura).
-static func _pared_chaflan(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, k: int, poli: Array, pared: String, cornisa: String, tx: float) -> void:
-	var a := Vector3.ZERO
-	var b := Vector3.ZERO
-	var esq := Vector3.ZERO
-	for q: Dictionary in poli:
-		if int(q["k"]) == k:
-			if int(q["de"]) == -1:
-				a = q["v"]
-			else:
-				b = q["v"]
-	var d1: Vector2i = RejillaTiles3D.LADOS[(k + 3) % 4][0]
-	var d2: Vector2i = RejillaTiles3D.LADOS[k][0]
-	var diag := c + d1 + d2
-	var abajo := maxf(r.altura_real(c + d1), maxf(r.altura_real(c + d2), r.altura_real(diag)))
-	# Luz entre la de los dos lados que junta.
-	var luz := (float(LUZ_LADOS[(k + 3) % 4]) + float(LUZ_LADOS[k])) / 2.0
-	# uv a lo largo: la diagonal se mide en x (vale para las dos direcciones; la textura se repite).
-	# (la cara del corte la pone _paredes)
-	# El suelo del rincón cortado, con la tapa de la vecina en diagonal (o la de un lado).
-	var vecina := diag
-	var tv := ts.tile(RejillaTiles3D.id_de(r.suelo_en(vecina))) if ts != null else {}
-	var png := str(tv.get("tapa", ""))
-	if png.is_empty():
-		return
-	var x := float(c.x + (1 if k in [1, 2] else 0)) * TILE
-	var z := float(c.y + (1 if k in [2, 3] else 0)) * TILE
-	esq = Vector3(x, abajo, z)
-	var s := _sup(g, png, true, maxi(1, int(tv.get("fotogramas", 1))), float(tv.get("fps", 0.0)))
-	for v: Vector3 in [Vector3(a.x, abajo, a.z), esq, Vector3(b.x, abajo, b.z)]:
-		_vertice(s, v, Vector2(v.x, v.z) * tx, LUZ_RINCON)
 
 
 ## Pared de ta-tb (arriba) a las alturas ba y bb (abajo). uv: a lo largo y hacia abajo, en texels;
@@ -501,15 +458,11 @@ static func _quad_pared(s: Dictionary, ta: Vector3, tb: Vector3, ba: float, bb: 
 		tris.append([ta, tb, b_bb])
 	if ta.y - ba > 0.01:
 		tris.append([ta, b_bb, a_ba])
-	var abajo := minf(ba, bb)
-	var alto := maxf(ta.y, tb.y) - abajo
 	for t: Array in tris:
 		for v: Vector3 in t:
 			var u := v.x if eje_x else v.z
 			var w := (arriba - v.y) if not is_nan(arriba) else -v.y
-			# El pie de la pared más oscuro (en las paredes altas; la cornisa sola no).
-			var f := clampf((v.y - abajo) / maxf(alto, 0.01), 0.0, 1.0) if is_nan(arriba) and alto > CORNISA else 1.0
-			_vertice(s, v, Vector2(u, w) * tx, luz * lerpf(LUZ_PIE, 1.0, f))
+			_vertice(s, v, Vector2(u, w) * tx, luz)
 
 
 ## El objeto de la casilla: cruz (dos planos cruzados), plano (uno, girado con `giro`) o bloque (una
@@ -602,7 +555,7 @@ static func malla_de(g: Dictionary, ts: Tileset3D) -> ArrayMesh:
 		arrays[Mesh.ARRAY_TEX_UV] = uv
 		arrays[Mesh.ARRAY_COLOR] = PackedColorArray(s["col"])
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		var mat := MaterialTiles3D.material(tex, bool(s["repetir"]), fot, float(s["fps"]))
+		var mat := MaterialTiles3D.material(tex, bool(s["repetir"]), fot, float(s["fps"]), bool(s.get("solo_h", false)))
 		mesh.surface_set_material(mesh.get_surface_count() - 1, mat)
 		mesh.surface_set_name(mesh.get_surface_count() - 1, str(s["png"]))
 	return mesh

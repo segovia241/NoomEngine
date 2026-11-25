@@ -352,7 +352,7 @@
 		{
 			"nombre": "Roca",
 			"clase": "suelo",
-			"tapa": "roca.png",
+			"tapa": "_pie.png",
 			"tipo": 8454145,
 			"id": 17
 		},
@@ -497,8 +497,8 @@
 			"clase": "objeto",
 			"forma": "bloque",
 			"bloquea": true,
-			"sprite": "roca.png",
-			"tapa": "roca.png",
+			"sprite": "_pie.png",
+			"tapa": "_pie.png",
 			"pared": "_pared.png",
 			"alto": 16.0,
 			"id": 31
@@ -537,5 +537,7 @@
 	],
 	"pared": "_pared.png",
 	"cornisa": "_cornisa.png",
-	"escalon": "_escalon.png"
+	"escalon": "_escalon.png",
+	"pie": "_pie.png",
+	"pared_baja": "_pared_baja.png"
 }

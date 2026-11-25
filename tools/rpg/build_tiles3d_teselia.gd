@@ -39,7 +39,8 @@ func _init() -> void:
 		for f in DirAccess.get_files_at(carpeta):
 			DirAccess.remove_absolute(carpeta.path_join(f))
 	var ts := GeneradorTiles3D.nuevo_tileset(raiz, NOMBRE, "Teselia (B2W2)")
-	GeneradorTiles3D.poner_por_defecto(ts, _t("yamagake01"), _t("gake1_1"), _t("kaidan01a"))
+	# Los bordes como B2W2: pared yamagake01, labio gake1_1, pie gake01a y cuesta baja gake01a2.
+	GeneradorTiles3D.poner_por_defecto(ts, _t("yamagake01"), _t("gake1_1"), _t("kaidan01a"), _t("gake01a"), _t("gake01a2"))
 	var ids := {}
 	var suelo := func(nombre: String, op: Dictionary, agua := false) -> void:
 		op["nombre"] = nombre

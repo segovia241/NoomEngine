@@ -46,6 +46,10 @@ var texels := 1.0
 var pared := ""
 var cornisa := ""
 var escalon := ""
+## El pie de las paredes altas (la cuesta de roca de abajo) y la pared baja (la cuesta de los escalones
+## de 16): MallaTiles3D, modos FUERA y DENTRO. Sin ellas se usa la pared.
+var pie := ""
+var pared_baja := ""
 ## id -> Dictionary del tile, en el orden del JSON (`orden`).
 var tiles: Dictionary = {}
 var orden: Array[int] = []
@@ -89,6 +93,8 @@ func desde(d: Dictionary) -> void:
 	pared = str(d.get("pared", ""))
 	cornisa = str(d.get("cornisa", ""))
 	escalon = str(d.get("escalon", ""))
+	pie = str(d.get("pie", ""))
+	pared_baja = str(d.get("pared_baja", ""))
 	tiles.clear()
 	orden.clear()
 	for tile: Variant in d.get("tiles", []):
@@ -103,7 +109,7 @@ func a_diccionario() -> Dictionary:
 	for id in orden:
 		lista.append(tiles[id])
 	var d := {"nombre": nombre, "carpeta": carpeta, "texels": texels, "tiles": lista}
-	for campo in ["pared", "cornisa", "escalon"]:
+	for campo in ["pared", "cornisa", "escalon", "pie", "pared_baja"]:
 		if not str(get(campo)).is_empty():
 			d[campo] = get(campo)
 	return d

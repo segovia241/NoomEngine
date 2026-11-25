@@ -89,6 +89,7 @@ func _init() -> void:
 				cubiertas[v] = pie
 	for c: Vector2i in casillas:
 		_casilla(c, casillas[c])
+	_pies(casillas)
 	_cuestas(casillas)
 	_rampas(casillas)
 
@@ -135,8 +136,9 @@ func _init() -> void:
 
 func _casilla(c: Vector2i, d: Array) -> void:
 	var altura := snappedi(int(round(float(d[2]))), 8)
-	# Las que bloquean: a la altura del suelo que se ve (su terreno de B2W2 no tiene por qué coincidir).
-	if int(d[3]) >= 0 and (int(d[3]) >> 16) & FLAG_COLISION and d.size() > 8 and float(d[8]) >= 0.0:
+	# A la altura del suelo que se ve: el terreno de B2W2 (por donde se anda) no siempre coincide con lo
+	# dibujado (las casillas que bloquean, y algunas que se pisan: z=680-681 de Ciudad Hiún).
+	if int(d[3]) >= 0 and d.size() > 8 and float(d[8]) >= 0.0:
 		altura = snappedi(int(round(float(d[8]))), 8)
 	var tipo := int(d[3])
 	# Fuera del terreno de B2W2 (tipo -1): lo que se ve alrededor, que no se pisa.
@@ -179,6 +181,32 @@ func _casilla(c: Vector2i, d: Array) -> void:
 			r.colisiones[c] = 1
 	else:
 		r.colisiones[c] = 1
+
+
+## Las casillas que en B2W2 son la cara de un acantilado (bloquean, lo más alto que se ve es una cuesta y su
+## suelo es el labio gake1_* o no tienen suelo llano): no son meseta sino su PIE. Van a la altura de su vecina más baja, para que el
+## talud de la meseta caiga sobre ellas, donde B2W2 tiene el labio y la pared.
+func _es_cara(d: Array) -> bool:
+	var tex := str(d[4])
+	return (tex.begins_with("gake1_") or tex.is_empty()) and d.size() > 8 and float(d[8]) < 0.0 and int(d[3]) >= 0 \
+			and (int(d[3]) >> 16) & FLAG_COLISION != 0 and not (int(d[3]) & 0xffff) in CLASES_AGUA
+
+
+func _pies(casillas: Dictionary) -> void:
+	var cambios := {}
+	for c: Vector2i in casillas:
+		var d: Array = casillas[c]
+		if int(d[3]) < 0 or (int(d[3]) >> 16) & FLAG_COLISION == 0 or not _es_cara(d):
+			continue
+		var baja := r.altura_de(c)
+		for l in 4:
+			var v: Vector2i = c + (RejillaTiles3D.LADOS[l][0] as Vector2i)
+			if r.celdas.has(v) and not (casillas.has(v) and _es_cara(casillas[v])):
+				baja = mini(baja, int(r.altura_real(v)))
+		if baja < r.altura_de(c):
+			cambios[c] = baja
+	for c: Vector2i in cambios:
+		r.poner_altura(c, int(cambios[c]))
 
 
 ## Las cuestas y escaleras de B2W2: una casilla cuyo centro queda a media altura (8 sobre un múltiplo de 16)

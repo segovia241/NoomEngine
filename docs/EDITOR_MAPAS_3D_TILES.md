@@ -267,11 +267,22 @@ Igualdad el 25/11: media 53,7 % (bosque 92 %, agua 67 %, acantilados 48-55 %, hi
 plaza y escalera 37-42 %). Los árboles van en el sitio y a la altura de su tronco en B2W2 (el «ancla»). Lo que falta, por orden: barandillas, farolas y bancos (van en los trozos, no son
 props), la pared de roca con sus salientes, las calcas (sombra `kage_out`, orla `ue_grass`), los peldaños.
 
-**Acantilados en talud** (`MallaTiles3D.TALUD`): en B2W2 las paredes no son verticales. Desde el canto, el
-labio de hierba (cornisa) avanza 8 y baja 4, y la pared sigue hasta el suelo avanzando hasta 16 (una
-casilla). Sale solo cuando la casilla del pie bloquea (en B2W2 nunca se pisa) y el desnivel es de 16 o más;
-si no, la pared es vertical como antes. Con eso la igualdad media sube a 55,4 % (hierba alta 57 %,
-acantilado 2 63 %).
+**Los bordes como B2W2** (`MallaTiles3D._lado` decide el modo de cada lado más alto que su vecina, el «pie»;
+medido en los modelos de B2W2):
+- **FUERA** (el pie bloquea, no es rampa ni obra, desnivel ≥ 16): el **labio** (la cornisa `gake1_1` tumbada)
+  avanza 8 y baja 4; con 32 o más de desnivel, la **pared vertical** a 8 del canto, en paños de ~53,5 con la
+  textura entera estirada, y el **pie** (`pie`: `gake01a`, cuesta que avanza hasta 16 en los últimos 16);
+  con menos, una sola cuesta (`pared_baja`: `gake01a2`). Las esquinas de fuera van en diagonal (un triángulo
+  de labio, la pared sobre la diagonal y el pie en abanico).
+- **DENTRO** (el pie se pisa o es de obra): el labio va metido 8 dentro de la casilla (la tapa se encoge) y
+  la pared, vertical, en el límite. Así es el canto de la meseta junto a la escalera de la plaza.
+- **AGUA**: la orilla; el labio avanza 8 y baja hasta el agua.
+- **VERTICAL**: la pared de siempre con la cornisa de pie (obra con `esquinas_rectas`, rampas, sin cornisa).
+Las tiras de borde van como en B2W2: 1 texel por unidad a lo largo, la textura entera de arriba abajo y
+recortada en vertical (`_tira`, material `solo_h`). No hay luz por vértice (en B2W2 todos los vértices son
+blancos: la sombra está pintada en las texturas y en las calcas). Campos nuevos del tileset y de cada tile:
+`pie` y `pared_baja`. En `hiun_tiles`, las casillas que son cara de acantilado en B2W2 se pintan como pie y
+todas van a la altura del suelo que se ve.
 
 **El decorado de los trozos** (`tools/rpg/build_bw2_decorado.py`): en B2W2 las barandillas, farolas, el banco,
 las jardineras, las vallas, las piedras, las calcas del suelo (sombras, matas de hierba, desgaste del camino) y
@@ -284,7 +295,8 @@ dónde va cada una (`tools/rpg/datos/hiun_decorado.json`). `hiun_tiles` las pone
 
 Con el decorado, las escaleras como cuestas de B2W2 y los cantos de la plaza con sus texturas (losa gris
 `C12_tile05` y roca `c12_gake01`), la igualdad media es 61,4 % (bosque 94 %, agua 69 %, acantilados 59-63 %,
-hierba alta 62 %, escalera 56 %, llegada 45 %, plaza 44 %).
+hierba alta 62 %, escalera 56 %, llegada 45 %, plaza 44 %). Con los bordes como B2W2, 67,5 % (acantilado 2 80 %,
+hierba alta 79 %, agua 70 %, acantilado 64 %, escalera 58 %, llegada 50 %, plaza 46 %).
 
 ### Cómo ampliarlo
 - **Un tile nuevo** sin interfaz: `GeneradorTiles3D.anadir_suelo(ts, {...})` / `anadir_objeto` y
