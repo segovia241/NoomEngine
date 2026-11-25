@@ -620,7 +620,7 @@
 			"clase": "objeto",
 			"forma": "modelo",
 			"bloquea": true,
-			"modelo": "res://graphics/bw2_campo/props/decorado/poste_00/model.glb",
+			"modelo": "res://graphics/bw2_campo/props/decorado/buzon_entero/model.glb",
 			"huella": 1,
 			"sprite": "cartel.png",
 			"id": 41
@@ -676,6 +676,16 @@
 			"id": 45
 		},
 		{
+			"nombre": "Farola",
+			"clase": "objeto",
+			"forma": "modelo",
+			"bloquea": true,
+			"modelo": "res://graphics/bw2_campo/props/decorado/farola_entera/model.glb",
+			"huella": 1,
+			"sprite": "cartel.png",
+			"id": 46
+		},
+		{
 			"nombre": "Peñasco",
 			"clase": "objeto",
 			"forma": "modelo",
@@ -683,7 +693,7 @@
 			"modelo": "res://graphics/bw2_campo/props/exterior/rocas/rock_01/model.glb",
 			"huella": 1,
 			"sprite": "_pie.png",
-			"id": 46
+			"id": 47
 		},
 		{
 			"nombre": "Piedra",
@@ -693,7 +703,7 @@
 			"modelo": "res://graphics/bw2_campo/props/exterior/rocas/rock_02/model.glb",
 			"huella": 1,
 			"sprite": "_pie.png",
-			"id": 47
+			"id": 48
 		}
 	],
 	"pared": "_pared.png",

@@ -58,11 +58,12 @@ const ESTANQUE := [Vector2i(13, 15), Vector2i(17, 17)]
 const JARDIN := [Vector2i(0, 13), Vector2i(1, 15)]
 const OBJETOS := [
 	["Banco", Vector2i(13, 13)], ["Banco", Vector2i(8, 13)],
+	["Farola", Vector2i(9, 10)], ["Farola", Vector2i(12, 13)], ["Farola", Vector2i(9, 16)], ["Farola", Vector2i(12, 3)],
 	["Peñasco", Vector2i(18, 14)], ["Piedra", Vector2i(12, 17)], ["Piedra", Vector2i(2, 18)],
 ]
 ## Macizos de flores (tile «Flores») que acompañan a los bancos, las casas y el estanque.
 const MACIZOS := [
-	[Vector2i(14, 13), Vector2i(14, 13)], [Vector2i(12, 13), Vector2i(12, 13)], [Vector2i(7, 13), Vector2i(7, 13)], [Vector2i(9, 13), Vector2i(9, 13)],
+	[Vector2i(14, 13), Vector2i(14, 13)], [Vector2i(7, 13), Vector2i(7, 13)], [Vector2i(9, 13), Vector2i(9, 13)],
 	[Vector2i(2, 3), Vector2i(3, 3)], [Vector2i(16, 3), Vector2i(17, 3)], [Vector2i(18, 15), Vector2i(18, 17)],
 ]
 ## Alto del escalón sobre el que queda el bosque de alrededor.

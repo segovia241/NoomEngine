@@ -131,13 +131,14 @@ func _init() -> void:
 	objeto.call("Casa de ladrillo", {"forma": "modelo", "modelo": ext % "compartidos/t06_house_02", "huella": 2, "sprite": icono, "bloquea": true})
 	objeto.call("Cartel de madera", {"forma": "modelo", "modelo": ext % "carteles/sign01", "huella": 1, "sprite": _cartel(), "bloquea": true})
 	objeto.call("Letrero", {"forma": "modelo", "modelo": ext % "carteles/sign03", "huella": 1, "sprite": _cartel(), "bloquea": true})
-	objeto.call("Buzón", {"forma": "modelo", "modelo": dec % "poste_00", "huella": 1, "sprite": _cartel(), "bloquea": true})
+	objeto.call("Buzón", {"forma": "modelo", "modelo": dec % "buzon_entero", "huella": 1, "sprite": _cartel(), "bloquea": true})
 	objeto.call("Banco", {"forma": "modelo", "modelo": dec % "banco_00", "huella": 1, "sprite": _t("fence_01"), "bloquea": true})
 	objeto.call("Jardinera", {"forma": "modelo", "modelo": dec % "jardinera_02", "huella": 1, "sprite": _t("fence_01"), "bloquea": true})
 	# Las puertas de esas casas (en B2W2 son un modelo aparte, con la bisagra en su origen): se pintan en la
 	# casilla de la puerta y `desplazamiento` las lleva a su marco.
 	objeto.call("Puerta azul", {"forma": "modelo", "modelo": ext % "puertas/door_c12_01", "huella": 1, "sprite": icono, "bloquea": true, "desplazamiento": PUERTA_AZUL})
 	objeto.call("Puerta de madera", {"forma": "modelo", "modelo": ext % "puertas/door_normal01", "huella": 1, "sprite": icono, "bloquea": true, "desplazamiento": PUERTA_MADERA})
+	objeto.call("Farola", {"forma": "modelo", "modelo": dec % "farola_entera", "huella": 1, "sprite": _cartel(), "bloquea": true})
 	objeto.call("Peñasco", {"forma": "modelo", "modelo": ext % "rocas/rock_01", "huella": 1, "sprite": _t("gake01a"), "bloquea": true})
 	objeto.call("Piedra", {"forma": "modelo", "modelo": ext % "rocas/rock_02", "huella": 1, "sprite": _t("gake01a"), "bloquea": true})
 	var err := ts.guardar()

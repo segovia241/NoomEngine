@@ -78,6 +78,13 @@ FAMILIAS = [
 ]
 
 
+# Compuestos: (nombre del modelo, descripción, familia de la que se juntan las piezas de un mismo sitio).
+COMPUESTOS = [
+    ("buzon_entero", "Buzón de Ciudad Hiún (caja y poste)", "poste"),
+    ("farola_entera", "Farola de Ciudad Hiún (pie, farol y halo)", "farola"),
+]
+
+
 def trozos_de(zona: str) -> list[dict]:
     datos = json.loads((nat.PLANTILLA / "data" / "mapas3d" / f"{zona}.json").read_text())
     return [{"nombre": t["nombre"], "centro": t["centro"]} for t in datos["trozos"]]
@@ -293,6 +300,21 @@ def main() -> int:
             n_puestos += 1
         total_modelos += len(modelos)
         print(f"  {familia}: {len(lista)} triángulos, {n_puestos} piezas, {len(modelos)} modelos distintos")
+    # Modelos compuestos: las piezas de una familia que están en el mismo sitio (la caja del buzón y su
+    # poste, la farola con su pie y su halo), juntas en un solo modelo para ponerlo como un tile de objeto.
+    # No se colocan en el mapa (allí ya van sus piezas).
+    for nombre, descripcion, familia in COMPUESTOS:
+        mats = next(m for f, _, m in FAMILIAS if f == familia)
+        grupos = piezas([t for m in mats for t in tris.get(m, [])])
+        if not grupos:
+            continue
+        grupos.sort(key=origen_de)
+        base = origen_de(grupos[0])
+        junta = [t for g in grupos if abs(origen_de(g)[0] - base[0]) < 10 and abs(origen_de(g)[2] - base[2]) < 10 for t in g]
+        if not solo_contar:
+            escribir(nombre, descripcion, familia, junta, origen_de(junta), info)
+        total_modelos += 1
+        print(f"  {nombre}: {len(junta)} triángulos (compuesto de «{familia}»)")
     print(f"Decorado de {ZONA}: {total_modelos} modelos, {len(colocados)} piezas colocadas")
     if not solo_contar:
         DATOS.mkdir(parents=True, exist_ok=True)

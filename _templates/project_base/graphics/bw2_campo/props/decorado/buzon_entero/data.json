@@ -1,0 +1,16 @@
+{
+ "nombre": "buzon_entero",
+ "descripcion": "Buzón de Ciudad Hiún (caja y poste)",
+ "familia": "poste",
+ "celda": 8,
+ "fuente": "pokebw2 res/field/maps/models (trozos de aspertia_city)",
+ "materiales": [
+  "c12_post01"
+ ],
+ "triangulos": 23,
+ "tamano": [
+  9.0,
+  24.69,
+  11.3
+ ]
+}

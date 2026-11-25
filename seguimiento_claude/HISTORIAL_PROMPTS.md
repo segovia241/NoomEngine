@@ -1106,3 +1106,9 @@ Villa Raíz solo con tiles 3D: casas de tejado azul, laboratorio de ladrillo, ca
 > varias cosas por arreglar (arbustos, buzón, banco, roca plana y los huecos de las puertas de las casas)
 
 Villa Raíz: puertas de B2W2 en las casas y el laboratorio (tiles «Puerta azul» y «Puerta de madera», con `desplazamiento`), rocas en 3D («Peñasco», «Piedra») en vez del sprite plano, fuera los arbustos (macizos de flores en su lugar), buzones junto a la casa. Pasan las cuatro pruebas de tiles.
+
+## 245 · 2026-11-25 10:30 · resuelto
+
+> los buzones siguen mal
+
+El buzón era solo la caja (en B2W2 la caja y el poste son piezas sueltas) y quedaba tirada en el suelo. `build_bw2_decorado.py` hace ahora modelos compuestos (`buzon_entero`, `farola_entera`); el tile «Buzón» usa el entero y hay tile «Farola» (cuatro en Villa Raíz). Pasan las cuatro pruebas de tiles.
