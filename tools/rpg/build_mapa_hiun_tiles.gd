@@ -32,7 +32,7 @@ const TILES := {
 	"kusa_ec2": "Hierba alta",
 	"michi01a": "Camino", "michi01b": "Camino", "michi_hibi": "Camino", "michi_hage": "Camino",
 	"michi_hage02": "Camino", "michi_isi": "Camino",
-	"out65_zimen1": "Sendero",
+	"out65_zimen1": "Tierra", "out_65_dan_2": "Tierra",
 	"kaidan01a": "Camino de piedra", "c12_step": "Baldosa gris",
 	"C12_tile": "Baldosa", "C12_tile04": "Baldosa", "C12_tile02": "Baldosa gris", "C12_tile06": "Baldosa lisa",
 	"C12_tile06_b": "Baldosa lisa", "C12_tile03": "Baldosa clara", "C12_tile05": "Baldosa de plaza",
@@ -138,7 +138,7 @@ func _casilla(c: Vector2i, d: Array) -> void:
 	var altura := snappedi(int(round(float(d[2]))), 8)
 	# A la altura del suelo que se ve: el terreno de B2W2 (por donde se anda) no siempre coincide con lo
 	# dibujado (las casillas que bloquean, y algunas que se pisan: z=680-681 de Ciudad Hiún).
-	if int(d[3]) >= 0 and d.size() > 8 and float(d[8]) >= 0.0:
+	if d.size() > 8 and float(d[8]) >= 0.0:
 		altura = snappedi(int(round(float(d[8]))), 8)
 	var tipo := int(d[3])
 	# Fuera del terreno de B2W2 (tipo -1): lo que se ve alrededor, que no se pisa.
@@ -221,7 +221,9 @@ func _cuestas(casillas: Dictionary) -> void:
 	for vuelta in 3:
 		for c: Vector2i in hechas:
 			var suelo := int(r.celdas[c][1])
-			if RejillaTiles3D.escalera(suelo) or r.bloquea(c):
+			# Lo que bloquea no es peldaño, salvo la losa de los costados (bajo las barandillas): es el
+			# bordillo de la escalera.
+			if RejillaTiles3D.escalera(suelo) or (r.bloquea(c) and not str(casillas[c][4]).begins_with("C12_tile")):
 				continue
 			var dir := int(hechas[c])
 			var lateral: Vector2i = RejillaTiles3D.LADOS[dir % 4][0]

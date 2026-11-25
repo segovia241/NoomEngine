@@ -64,7 +64,10 @@ func _init() -> void:
 	# Las baldosas de Ciudad Hiún, de obra, con lo que usa B2W2 en sus cantos: la losa gris (C12_tile05, la
 	# de los lados de las escaleras y el canto de la plaza) arriba, la roca de la plaza (c12_gake01: la plaza
 	# se apoya en un acantilado, no en un muro) debajo, y los peldaños blancos (c12_step) en sus escaleras.
-	var obra := {"cornisa": _t("C12_tile05"), "pared": _t("c12_gake01"), "escalon": _peldanos(_t("c12_step"))}
+	# Las escaleras, con las medidas de B2W2: dos peldaños (un ancho de c12_step) cada 12,15 en planta, su alto
+	# cada 30 a lo ancho, y un bordillo de 11 con la losa gris a cada lado (y en el muro de sus costados).
+	var obra := {"cornisa": _t("C12_tile05"), "pared": _t("c12_gake01"), "escalon": _t("c12_step"),
+			"escalon_paso": 12.15, "escalon_ancho": 30.0, "bordillo": _t("C12_tile05"), "bordillo_ancho": 11.0}
 	suelo.call("Baldosa", {"tapa": _t("C12_tile"), "borde": [[_t("C12_tile04"), 4]]}.merged(obra))
 	# Las otras baldosas de la plaza de Ciudad Hiún (sin borde: van juntas).
 	for par in [["Baldosa gris", "C12_tile02"], ["Baldosa clara", "C12_tile03"], ["Baldosa de plaza", "C12_tile05"], ["Baldosa oscura", "C12_tile07"], ["Baldosa lisa", "C12_tile06"]]:
@@ -111,6 +114,8 @@ func _init() -> void:
 	# Los puentes y las baldosas son de obra: sus esquinas no se achaflanan ni se redondean.
 	for n in ["Puente", "Baldosa", "Baldosa gris", "Baldosa clara", "Baldosa de plaza", "Baldosa oscura", "Baldosa lisa"]:
 		ts.tiles[ids[n]]["esquinas_rectas"] = true
+	# Al final (para no mover los ids de los mapas ya hechos): la tierra de los huertos de Ciudad Hiún.
+	suelo.call("Tierra", {"tapa": _t("out65_zimen1")})
 	var err := ts.guardar()
 	var fallos := ids.keys().filter(func(k: String) -> bool: return int(ids[k]) == 0)
 	print("Tileset Teselia: %d tiles en %s (%s)%s" % [ts.orden.size(), ts.ruta, error_string(err),
@@ -137,20 +142,6 @@ func _cartel() -> Image:
 		img.blit_rect(madera, Rect2i(0, 0, 2, 8), Vector2i(x0, 16))
 	img.blit_rect(tablero, Rect2i(0, 0, 24, 16), Vector2i(0, 0))
 	return img
-
-
-## Los peldaños de las escaleras de obra: el perfil de c12_step (sus 16 texels a lo ancho son dos peldaños)
-## puesto a lo largo de la cuesta, como lo usa B2W2 (cuatro peldaños en las dos casillas de una escalera),
-## igual a todo lo ancho.
-func _peldanos(ruta: String) -> Image:
-	var img := Image.load_from_file(ruta)
-	img.convert(Image.FORMAT_RGBA8)
-	var fila := img.get_height() - 4
-	var out := Image.create_empty(16, img.get_width(), false, Image.FORMAT_RGBA8)
-	for y in out.get_height():
-		for x in 16:
-			out.set_pixel(x, y, img.get_pixel(y, fila))
-	return out
 
 
 ## La viga del lado del puente (la columna de la izquierda de hashi01a, tumbada): su cornisa sobre el agua.

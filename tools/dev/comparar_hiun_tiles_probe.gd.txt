@@ -4,7 +4,7 @@ var OUT := OS.get_environment("NOVA_SALIDA")
 const ORIGEN := Vector2i(32, 672)
 const PUNTOS := {"llegada": Vector2i(36, 719), "plaza": Vector2i(36, 716), "bosque": Vector2i(60, 716),
 	"agua": Vector2i(68, 688), "hierba_alta": Vector2i(66, 674), "acantilado": Vector2i(50, 684),
-	"acantilado2": Vector2i(86, 675), "escalera": Vector2i(37, 722)}
+	"acantilado2": Vector2i(86, 675), "escalera": Vector2i(37, 722), "rellano": Vector2i(37, 720), "bajo_plaza": Vector2i(37, 727)}
 
 func _frames(n: int) -> void:
 	for i in n:

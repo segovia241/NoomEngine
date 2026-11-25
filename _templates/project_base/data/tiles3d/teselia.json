@@ -174,6 +174,10 @@
 			"pared": "baldosa_pared.png",
 			"cornisa": "baldosa_cornisa.png",
 			"escalon": "baldosa_escalon.png",
+			"bordillo": "baldosa_cornisa.png",
+			"escalon_paso": 12.15,
+			"escalon_ancho": 30.0,
+			"bordillo_ancho": 11.0,
 			"tipo": 8388608,
 			"id": 9,
 			"une_con": [
@@ -198,6 +202,10 @@
 			"pared": "baldosa_pared.png",
 			"cornisa": "baldosa_cornisa.png",
 			"escalon": "baldosa_escalon.png",
+			"bordillo": "baldosa_cornisa.png",
+			"escalon_paso": 12.15,
+			"escalon_ancho": 30.0,
+			"bordillo_ancho": 11.0,
 			"tipo": 8388608,
 			"id": 10,
 			"une_con": [
@@ -222,6 +230,10 @@
 			"pared": "baldosa_pared.png",
 			"cornisa": "baldosa_cornisa.png",
 			"escalon": "baldosa_escalon.png",
+			"bordillo": "baldosa_cornisa.png",
+			"escalon_paso": 12.15,
+			"escalon_ancho": 30.0,
+			"bordillo_ancho": 11.0,
 			"tipo": 8388608,
 			"id": 11,
 			"une_con": [
@@ -246,6 +258,10 @@
 			"pared": "baldosa_pared.png",
 			"cornisa": "baldosa_cornisa.png",
 			"escalon": "baldosa_escalon.png",
+			"bordillo": "baldosa_cornisa.png",
+			"escalon_paso": 12.15,
+			"escalon_ancho": 30.0,
+			"bordillo_ancho": 11.0,
 			"tipo": 8388608,
 			"id": 12,
 			"une_con": [
@@ -270,6 +286,10 @@
 			"pared": "baldosa_pared.png",
 			"cornisa": "baldosa_cornisa.png",
 			"escalon": "baldosa_escalon.png",
+			"bordillo": "baldosa_cornisa.png",
+			"escalon_paso": 12.15,
+			"escalon_ancho": 30.0,
+			"bordillo_ancho": 11.0,
 			"tipo": 8388608,
 			"id": 13,
 			"une_con": [
@@ -294,6 +314,10 @@
 			"pared": "baldosa_pared.png",
 			"cornisa": "baldosa_cornisa.png",
 			"escalon": "baldosa_escalon.png",
+			"bordillo": "baldosa_cornisa.png",
+			"escalon_paso": 12.15,
+			"escalon_ancho": 30.0,
+			"bordillo_ancho": 11.0,
 			"tipo": 8388608,
 			"id": 14,
 			"une_con": [
@@ -533,6 +557,13 @@
 			"pared": "puerta_de_casa.png",
 			"alto": 32.0,
 			"id": 34
+		},
+		{
+			"nombre": "Tierra",
+			"clase": "suelo",
+			"tapa": "tierra.png",
+			"tipo": 8388608,
+			"id": 35
 		}
 	],
 	"pared": "_pared.png",

@@ -1052,3 +1052,15 @@ Análisis con 4 agentes (geometría de B2W2, implementación, capturas, texturas
 > después: posiciones de los árboles, bordes de las escaleras, elevaciones más inclinadas y pulidas arriba, tonos de las elevaciones; luego capturas y porcentaje de fidelidad
 
 Árboles sacados de los trozos con el decorado, en su sitio exacto (ya no se deducen por casilla); bordes, tonos y forma de las elevaciones, con la reescritura de los bordes (prompt 234). Igualdad media 67,5 % → 76,1 % (plaza 46 → 70 %, llegada 50 → 67 %, escalera 58 → 71 %).
+
+## 236 · 2026-11-25 06:30 · resuelto
+
+> los bordes superiores de la elevación y debajo de las barandas de las escaleras hay que corregir (imagen del rellano)
+
+Medido en los trozos de B2W2: escalera con bordillo de 11 y peldaños de `c12_step` cada 12,15 (`_escalera`), muro gris bajo las barandillas (`C12_tile05`, no roca), canto natural (labio de hierba) bajo la obra que se asoma a un acantilado, labio metido que sigue junto a la plaza, alturas vistas también fuera del terreno, tile «Tierra». Igualdad media 76,1 % → 80,3 % (rellano 67 → 82 %, llegada 67 → 83 %, plaza 70 → 82 %).
+
+## 237 · 2026-11-25 06:50 · resuelto
+
+> hay 2 puntos que revisar, la esquina y la otra parte que marqué / revisa ahí (la esquina de la meseta junto a la escalera)
+
+Esquina en diagonal donde un labio metido se junta con un talud (triángulo de labio + pared en diagonal, sin el pico marrón); el labio sigue junto a la escalera que llega arriba y 4 casillas a ras de la plaza; el rellano de una sola casilla lleva pared de obra. Pasan test_tiles3d, test_ruta_tiles3d, test_editor_mapas_3d y test_nuevo_mapa_3d.

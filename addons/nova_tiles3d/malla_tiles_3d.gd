@@ -41,6 +41,11 @@ const PARED_ALTA := 32.0
 const PANO := 53.5
 ## Por debajo de este alto, el muro bajo el labio usa la textura de pared baja entera.
 const MURO_BAJO := 28.0
+## Cuántas casillas sigue el labio metido de una meseta a lo largo de la obra que tiene al lado a su misma
+## altura (en B2W2 el labio de la meseta de Ciudad Hiún sigue tres casillas y media junto a la plaza; aquí, casillas enteras).
+const LABIO_SIGUE := 4
+## Desfase de los peldaños (en anchos de textura) desde lo alto de la escalera, como en B2W2.
+const ESCALON_FASE := 0.9
 
 
 ## Las mallas por bloque: Vector2i(bloque) -> ArrayMesh. Con `solo` (Vector2i -> true), solo esos bloques.
@@ -114,8 +119,7 @@ static func _casilla(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2
 		poli.append({"v": v, "k": k})
 	var luces := [LUZ_TAPA, LUZ_TAPA, LUZ_TAPA, LUZ_TAPA]
 	if inclinada and RejillaTiles3D.escalera(suelo):
-		var esc: String = str(t.get("escalon", ts.escalon if ts != null else ""))
-		_quad_tapa(g, _sup(g, esc, true, 1, 0.0), p, 0.0, tx, dir_rampa % 2 == 0)
+		_escalera(g, r, ts, c, t, p, dir_rampa, tx)
 	elif inclinada:
 		_quad_tapa(g, _sup(g, str(t.get("tapa", "")), true, fot, fps), p, 0.0, tx)
 	else:
@@ -136,6 +140,130 @@ static func _casilla(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2
 		_objeto(g, ts, ob & 0xffff, (ob >> 16) & 0x3, c, (e[0] + e[1] + e[2] + e[3]) / 4.0)
 
 
+## ¿Es `v` un peldaño de una escalera que sube hacia `dir`?
+static func _peldano(r: RejillaTiles3D, v: Vector2i, dir: int) -> bool:
+	if not r.celdas.has(v):
+		return false
+	var s := int(r.celdas[v][1])
+	return RejillaTiles3D.rampa(s) == dir and RejillaTiles3D.escalera(s) and r.subida(v) > 0.0
+
+
+## La tapa de un peldaño de escalera. Sin más datos, la textura de escalones en coordenadas del mundo. Como
+## B2W2 (escaleras de obra de Ciudad Hiún), con los campos del tile:
+##   `escalon_paso`    lo que avanza en planta un ancho de la textura de peldaños (su U va cuesta abajo desde
+##                     lo alto de la escalera); a lo ancho (V) va en espejo desde los dos costados, un alto
+##                     de textura cada `escalon_ancho`;
+##   `bordillo` y `bordillo_ancho`: la losa de los costados (bajo las barandillas), en las casillas del
+##                     borde de la escalera; los peldaños ocupan lo que queda entre los dos bordillos.
+static func _escalera(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, t: Dictionary, p: Array, dir: int, tx: float) -> void:
+	var esc: String = str(t.get("escalon", ts.escalon if ts != null else ""))
+	var paso := float(t.get("escalon_paso", 0.0))
+	var bordillo := str(t.get("bordillo", ""))
+	var kb := float(t.get("bordillo_ancho", 0.0)) if not bordillo.is_empty() else 0.0
+	if paso <= 0.0 and kb <= 0.0:
+		_quad_tapa(g, _sup(g, esc, true, 1, 0.0), p, 0.0, tx, dir % 2 == 0)
+		return
+	var sube: Vector2i = RejillaTiles3D.LADOS[dir - 1][0]
+	var en_x := sube.x == 0   # la escalera sube por z: lo ancho es x
+	var lat := Vector2i(1, 0) if en_x else Vector2i(0, 1)
+	var antes := 0
+	while antes < 64 and _peldano(r, c - lat * (antes + 1), dir):
+		antes += 1
+	var despues := 0
+	while despues < 64 and _peldano(r, c + lat * (despues + 1), dir):
+		despues += 1
+	var arriba := 0
+	while arriba < 64 and _peldano(r, c + sube * (arriba + 1), dir):
+		arriba += 1
+	var cima: Vector2i = c + sube * arriba
+	var ancho := (antes + despues + 1) * TILE
+	var l0 := antes * TILE
+	var cortes: Array = [l0, l0 + TILE]
+	for x: float in [kb, ancho - kb, ancho / 2.0]:
+		if x > l0 + 0.01 and x < l0 + TILE - 0.01:
+			cortes.append(x)
+	cortes.sort()
+	var tex_e: Texture2D = ts.textura(esc) if ts != null and not esc.is_empty() else null
+	var tam_e := Vector2(tex_e.get_size()) if tex_e != null else Vector2(16, 16)
+	var tex_b: Texture2D = ts.textura(bordillo) if ts != null and not bordillo.is_empty() else null
+	var tam_b := Vector2(tex_b.get_size()) if tex_b != null else Vector2(16, 16)
+	for i in cortes.size() - 1:
+		var u0: float = cortes[i]
+		var u1: float = cortes[i + 1]
+		var s0 := (u0 - l0) / TILE
+		var s1 := (u1 - l0) / TILE
+		# Las cuatro esquinas del tramo, en el orden de la casilla (NO, NE, SE, SO), con su posición a lo ancho.
+		var q: Array = []
+		if en_x:
+			q = [[(p[0] as Vector3).lerp(p[1], s0), u0], [(p[0] as Vector3).lerp(p[1], s1), u1],
+					[(p[3] as Vector3).lerp(p[2], s1), u1], [(p[3] as Vector3).lerp(p[2], s0), u0]]
+		else:
+			q = [[(p[0] as Vector3).lerp(p[3], s0), u0], [(p[1] as Vector3).lerp(p[2], s0), u0],
+					[(p[1] as Vector3).lerp(p[2], s1), u1], [(p[0] as Vector3).lerp(p[3], s1), u1]]
+		var es_bordillo := kb > 0.0 and (u1 <= kb + 0.01 or u0 >= ancho - kb - 0.01)
+		var s := _sup(g, bordillo if es_bordillo else esc, true, 1, 0.0)
+		for k in [0, 1, 2, 0, 2, 3]:
+			var v: Vector3 = q[k][0]
+			var u: float = q[k][1]
+			# Lo que se ha bajado en planta desde lo alto de la escalera.
+			var d := 0.0
+			match dir:
+				1: d = v.z - cima.y * TILE
+				2: d = (cima.x + 1) * TILE - v.x
+				3: d = (cima.y + 1) * TILE - v.z
+				4: d = v.x - cima.x * TILE
+			if es_bordillo:
+				var dentro := u if u1 <= kb + 0.01 else u - (ancho - kb)
+				_vertice(s, v, Vector2(d / TILE * tam_b.x, dentro / kb * tam_b.y), LUZ_TAPA)
+			elif paso > 0.0:
+				var lejos := minf(u - kb, ancho - kb - u)
+				var ancho_e := float(t.get("escalon_ancho", tam_e.y))
+				_vertice(s, v, Vector2((ESCALON_FASE + d / paso) * tam_e.x, minf(lejos / ancho_e * tam_e.y, tam_e.y - 0.5)), LUZ_TAPA)
+			else:
+				_vertice(s, v, (Vector2(v.z, v.x) if dir % 2 == 0 else Vector2(v.x, v.z)) * tx, LUZ_TAPA)
+
+
+## ¿Es el lado `l` de `c` el costado de una escalera? El de un peldaño (los lados que no son ni la subida ni
+## la bajada) o el de un rellano llano que sigue a un peldaño por ese mismo costado.
+static func _costado_escalera(r: RejillaTiles3D, c: Vector2i, l: int) -> bool:
+	var suelo := int(r.celdas[c][1])
+	var hacia: Vector2i = RejillaTiles3D.LADOS[l][0]
+	var dir := RejillaTiles3D.rampa(suelo)
+	if dir > 0:
+		var sube: Vector2i = RejillaTiles3D.LADOS[dir - 1][0]
+		return RejillaTiles3D.escalera(suelo) and sube.x * hacia.x + sube.y * hacia.y == 0
+	var largo := Vector2i(hacia.y, hacia.x)
+	for v: Vector2i in [c + largo, c - largo]:
+		if not r.celdas.has(v):
+			continue
+		var sv := int(r.celdas[v][1])
+		var dv := RejillaTiles3D.rampa(sv)
+		if dv > 0 and RejillaTiles3D.escalera(sv):
+			var sube: Vector2i = RejillaTiles3D.LADOS[dv - 1][0]
+			if sube.x * hacia.x + sube.y * hacia.y == 0:
+				return true
+	return false
+
+
+## El muro del costado de una escalera de obra (bajo la barandilla): la losa del bordillo, entera de arriba
+## abajo y una vez por casilla a lo largo, como en B2W2 (no la roca de la pared).
+static func _muro_escalera(g: Dictionary, ts: Tileset3D, png: String, a: Vector3, b: Vector3, ba: float, bb: float, eje_x: bool) -> void:
+	var tex: Texture2D = ts.textura(png) if ts != null else null
+	var tam := Vector2(tex.get_size()) if tex != null else Vector2(16, 16)
+	var s := _sup(g, png, true, 1, 0.0)
+	var a0 := Vector3(a.x, ba, a.z)
+	var b0 := Vector3(b.x, bb, b.z)
+	var tris: Array = []
+	if b.y - bb > 0.01:
+		tris.append([[a, 0.0], [b, 0.0], [b0, tam.y]])
+	if a.y - ba > 0.01:
+		tris.append([[a, 0.0], [b0, tam.y], [a0, tam.y]])
+	for tri: Array in tris:
+		for par: Array in tri:
+			var v: Vector3 = par[0]
+			_vertice(s, v, Vector2((v.x if eje_x else v.z) / TILE * tam.x, float(par[1])), 1.0)
+
+
 ## Las texturas del borde de un tile (las suyas o las del tileset): pared, cornisa (el labio), pie (la
 ## cuesta de roca al pie de las paredes altas) y pared baja (la cuesta de los escalones de 16).
 static func _texturas_borde(ts: Tileset3D, t: Dictionary) -> Dictionary:
@@ -143,12 +271,14 @@ static func _texturas_borde(ts: Tileset3D, t: Dictionary) -> Dictionary:
 	var pie := str(t.get("pie", ts.pie if ts != null else ""))
 	var baja := str(t.get("pared_baja", ts.pared_baja if ts != null else ""))
 	return {"pared": pared, "cornisa": str(t.get("cornisa", ts.cornisa if ts != null else "")),
-			"pie": pie if not pie.is_empty() else pared, "baja": baja if not baja.is_empty() else pared}
+			"pie": pie if not pie.is_empty() else pared, "baja": baja if not baja.is_empty() else pared,
+			"bordillo": str(t.get("bordillo", ""))}
 
 
 ## El lado `l` de la casilla `c`: {"n" normal hacia fuera, "eje_x", "ya"/"yb" alturas de sus dos esquinas,
 ## "ba"/"bb" alturas de abajo, "modo"}. El modo solo depende de la rejilla: el juego y el editor deciden igual.
-static func _lado(r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, l: int) -> Dictionary:
+## `seguir`: mirar también si el labio de las casillas de al lado sigue por aquí (LABIO_SIGUE).
+static func _lado(r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, l: int, seguir := true) -> Dictionary:
 	var lado: Array = RejillaTiles3D.LADOS[l]
 	var dir: Vector2i = lado[0]
 	var pie: Vector2i = c + dir
@@ -161,29 +291,71 @@ static func _lado(r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, l: int) -> Dict
 	var ba := minf(ya, float(na) if na != null else ya - RejillaTiles3D.FALDON)
 	var bb := minf(yb, float(nb) if nb != null else yb - RejillaTiles3D.FALDON)
 	var d := {"n": Vector3(dir.x, 0, dir.y), "eje_x": dir.y != 0, "ya": ya, "yb": yb, "ba": ba, "bb": bb, "modo": SIN_BORDE}
+	var suelo := int(r.celdas[c][1])
+	var t := ts.tile(RejillaTiles3D.id_de(suelo)) if ts != null else {}
+	var obra := bool(t.get("esquinas_rectas", false))
+	var cornisa := str(t.get("cornisa", ts.cornisa)) if ts != null else ""
+	var con_labio := not cornisa.is_empty() and RejillaTiles3D.rampa(suelo) == 0 and not obra \
+			and ts.clase(RejillaTiles3D.id_de(suelo)) != Tileset3D.CLASE_AGUA
 	if ya - ba < 0.01 and yb - bb < 0.01:
+		# A ras de una obra (la plaza): el labio metido de la meseta sigue unas casillas a lo largo de ella.
+		if seguir and con_labio and is_equal_approx(ya, yb) and _rectas(r, pie) \
+				and RejillaTiles3D.rampa(int(r.celdas[pie][1])) == 0 and _labio_al_lado(r, ts, c, l, ya):
+			d["modo"] = DENTRO
+			d["ras"] = true
 		return d
 	d["modo"] = VERTICAL
 	if ts == null:
 		return d
-	var suelo := int(r.celdas[c][1])
-	var t := ts.tile(RejillaTiles3D.id_de(suelo))
-	var cornisa := str(t.get("cornisa", ts.cornisa))
-	if cornisa.is_empty() or RejillaTiles3D.rampa(suelo) != 0 or bool(t.get("esquinas_rectas", false)) \
+	if cornisa.is_empty() or RejillaTiles3D.rampa(suelo) != 0 \
 			or ts.clase(RejillaTiles3D.id_de(suelo)) == Tileset3D.CLASE_AGUA or not is_equal_approx(ya, yb):
 		return d
 	var caida := ya - maxf(ba, bb)
 	var llano := is_equal_approx(ba, bb)
 	var hay_pie := r.celdas.has(pie)
 	var pie_agua := hay_pie and ts.clase(r.suelo_en(pie)) == Tileset3D.CLASE_AGUA
+	var talud := hay_pie and llano and caida >= PIE_ALTO and not pie_agua and r.bloquea(pie) \
+			and RejillaTiles3D.rampa(int(r.celdas[pie][1])) == 0 and not _rectas(r, pie)
+	if obra:
+		# La obra que se asoma a un acantilado (la plaza de Ciudad Hiún): debajo va el canto natural del
+		# tileset (labio de hierba, pared de roca y pie), como en B2W2; si no, su pared de obra.
+		# Solo si el canto sigue en alguna casilla de al lado: un saliente de una sola casilla (el rellano
+		# de una escalera) lleva su pared de obra.
+		if talud and not ts.cornisa.is_empty():
+			var largo := Vector2i(dir.y, dir.x)
+			for v: Vector2i in [c + largo, c - largo]:
+				if r.celdas.has(v) and r.celdas.has(v + dir) and RejillaTiles3D.rampa(int(r.celdas[v][1])) == 0 \
+						and is_equal_approx(r.altura_real(v), ya) and ya - r.altura_real(v + dir) >= PIE_ALTO:
+					d["modo"] = FUERA
+					d["natural"] = true
+					break
+		return d
 	if pie_agua and llano and caida >= LABIO_CAIDA and caida <= LABIO + 0.01:
 		d["modo"] = AGUA
-	elif hay_pie and llano and caida >= PIE_ALTO and not pie_agua and r.bloquea(pie) \
-			and RejillaTiles3D.rampa(int(r.celdas[pie][1])) == 0 and not _rectas(r, pie):
+	elif talud:
 		d["modo"] = FUERA
-	elif caida >= LABIO:
+	elif ya - minf(ba, bb) >= LABIO:
+		# También junto a una cuesta o una escalera que llega arriba: el labio sigue hasta el final.
 		d["modo"] = DENTRO
 	return d
+
+
+## ¿Tiene labio metido (DENTRO, con desnivel de verdad) por el lado `l` alguna de las LABIO_SIGUE casillas que
+## siguen a `c` a lo largo de ese lado, a la misma altura y todas a ras de una obra hasta llegar a ella?
+static func _labio_al_lado(r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, l: int, altura: float) -> bool:
+	var hacia: Vector2i = RejillaTiles3D.LADOS[l][0]
+	var largo := Vector2i(hacia.y, hacia.x)
+	for sentido: int in [1, -1]:
+		for i in range(1, LABIO_SIGUE + 1):
+			var v: Vector2i = c + largo * sentido * i
+			if not r.celdas.has(v) or not is_equal_approx(r.altura_real(v), altura):
+				break
+			var d := _lado(r, ts, v, l, false)
+			if int(d["modo"]) == DENTRO:
+				return true
+			if int(d["modo"]) != SIN_BORDE or not _rectas(r, v + hacia):
+				break
+	return false
 
 
 ## La superficie de un PNG (se crea al usarla).
@@ -262,35 +434,56 @@ static func _bordes(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i
 		var b: Vector3 = p[(l + 1) % 4]
 		var n: Vector3 = d["n"]
 		var eje_x: bool = d["eje_x"]
+		# El canto natural de una obra sobre un acantilado: con las texturas del tileset.
+		var tl: Dictionary = _texturas_borde(ts, {}) if bool(d.get("natural", false)) else tex
 		match int(d["modo"]):
 			VERTICAL:
-				_cara(g, a, b, d["ba"], d["bb"], eje_x, 1.0, tex["pared"], tex["cornisa"], tx)
+				if not str(tex["bordillo"]).is_empty() and _costado_escalera(r, c, l):
+					_muro_escalera(g, ts, tex["bordillo"], a, b, d["ba"], d["bb"], eje_x)
+				else:
+					_cara(g, a, b, d["ba"], d["bb"], eje_x, 1.0, tex["pared"], tex["cornisa"], tx)
 			AGUA:
 				var caida: float = a.y - float(d["ba"])
 				_tira(g, ts, tex["cornisa"], a, b, a + n * LABIO - Vector3(0, caida, 0), b + n * LABIO - Vector3(0, caida, 0), eje_x, tx)
 			DENTRO:
 				var ta: Vector3 = poli[l]["v"]
 				var tb: Vector3 = poli[(l + 1) % 4]["v"]
-				var ea := a - Vector3(0, minf(LABIO_CAIDA, a.y - float(d["ba"])), 0)
-				var eb := b - Vector3(0, minf(LABIO_CAIDA, b.y - float(d["bb"])), 0)
+				var ras := bool(d.get("ras", false))
+				var ea := a - Vector3(0, LABIO_CAIDA if ras else minf(LABIO_CAIDA, a.y - float(d["ba"])), 0)
+				var eb := b - Vector3(0, LABIO_CAIDA if ras else minf(LABIO_CAIDA, b.y - float(d["bb"])), 0)
 				_tira(g, ts, tex["cornisa"], ta, tb, ea, eb, eje_x, tx)
-				_muro(g, ts, tex, ea, eb, d["ba"], d["bb"], eje_x, tx)
+				if ras:
+					# A ras de la obra: el labio baja por debajo de ella; el escalón que queda se cierra.
+					var sr := _sup(g, tex["pared"], true, 1, 0.0)
+					for q: Vector3 in [a, ea, eb, a, eb, b, a, eb, ea, a, b, eb]:
+						_vertice(sr, q, Vector2(q.x if eje_x else q.z, -q.y) * tx, 1.0)
+				else:
+					_muro(g, ts, tex, ea, eb, d["ba"], d["bb"], eje_x, tx)
 				# Donde el labio acaba sin doblar la esquina, su costado (un triángulo) se cierra.
 				for punta: Array in [[a, ta, ea, (l + 3) % 4], [b, tb, eb, (l + 1) % 4]]:
 					var la := int(punta[3])
-					if int(lados[la]["modo"]) == DENTRO or _sigue(r, ts, c, l, la, DENTRO, a.y, d["ba"]):
+					# Con otro labio metido o un talud (que pone la esquina en diagonal), no hay costado.
+					if int(lados[la]["modo"]) in [DENTRO, FUERA] or _sigue(r, ts, c, l, la, DENTRO, a.y, d["ba"]):
 						continue
 					var s := _sup(g, tex["pared"], true, 1, 0.0)
 					for q: Vector3 in [punta[0], punta[1], punta[2]]:
 						_vertice(s, q, Vector2(q.z if eje_x else q.x, -q.y) * tx, 1.0)
 			FUERA:
-				_talud(g, r, ts, c, l, a, b, d, lados, tex, tx)
+				# Donde el lado de al lado lleva el labio metido, el talud empieza LABIO más adentro: la
+				# esquina va en diagonal (_talud), como en B2W2.
+				var fa := a
+				var fb := b
+				if int(lados[(l + 3) % 4]["modo"]) == DENTRO:
+					fa -= (lados[(l + 3) % 4]["n"] as Vector3) * LABIO
+				if int(lados[(l + 1) % 4]["modo"]) == DENTRO:
+					fb -= (lados[(l + 1) % 4]["n"] as Vector3) * LABIO
+				_talud(g, r, ts, c, l, fa, fb, d, lados, tl, tx)
 	for k in 4:
 		var d1: Dictionary = lados[(k + 3) % 4]
 		var d2: Dictionary = lados[k]
 		var esq: Vector3 = p[k]
 		if int(d1["modo"]) == FUERA and int(d2["modo"]) == FUERA and is_equal_approx(float(d1["bb"]), float(d2["ba"])):
-			_esquina_talud(g, ts, esq, d1["n"], d2["n"], d2["ba"], tex, tx)
+			_esquina_talud(g, ts, esq, d1["n"], d2["n"], d2["ba"], _texturas_borde(ts, {}) if bool(d2.get("natural", false)) else tex, tx)
 		elif int(d1["modo"]) == AGUA and int(d2["modo"]) == AGUA:
 			var caida: float = esq.y - float(d2["ba"])
 			var filas := _filas(ts, tex["cornisa"])
@@ -307,8 +500,9 @@ static func _sigue(r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, l: int, la: in
 	if not r.celdas.has(vecina):
 		return false
 	var d := _lado(r, ts, vecina, l)
-	return int(d["modo"]) == modo and is_equal_approx(float(d["ya"]), arriba) and is_equal_approx(float(d["ba"]), abajo) \
-			and is_equal_approx(float(d["yb"]), arriba)
+	# El labio metido sigue igual sea cual sea el desnivel de debajo (también a ras de una obra).
+	return int(d["modo"]) == modo and is_equal_approx(float(d["ya"]), arriba) and is_equal_approx(float(d["yb"]), arriba) \
+			and (modo == DENTRO or is_equal_approx(float(d["ba"]), abajo))
 
 
 ## Filas (texels de alto) de una textura; 8 si no se puede cargar.
@@ -385,6 +579,35 @@ static func _talud(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i,
 		if int(otro["modo"]) == SIN_BORDE and _sigue(r, ts, c, l, la, FUERA, a.y, abajo):
 			continue
 		var v: Vector3 = punta[0]
+		if int(otro["modo"]) == DENTRO:
+			# Esquina con un labio metido: un triángulo de labio y la pared en diagonal entre el canto del
+			# lado metido y la pared de este talud; el pie se cierra recto.
+			var e: Vector3 = v + (otro["n"] as Vector3) * LABIO - Vector3(0, LABIO_CAIDA, 0)
+			var v1 := v + n * LABIO - Vector3(0, LABIO_CAIDA, 0)
+			var fl := _filas(ts, tex["cornisa"])
+			var sl := _sup(g, tex["cornisa"], true, 1, 0.0, true)
+			for par: Array in [[v, 8.0 * tx, 0.0], [e, 0.0, fl], [v1, 16.0 * tx, fl], [v, 8.0 * tx, 0.0], [v1, 16.0 * tx, fl], [e, 0.0, fl]]:
+				_vertice(sl, par[0], Vector2(float(par[1]), float(par[2])), 1.0)
+			# La pared en diagonal, por paños con la textura entera (como las demás paredes).
+			var sd := _sup(g, tex["pared"], true, 1, 0.0, true)
+			var fp := _filas(ts, tex["pared"])
+			var e0 := Vector3(e.x, abajo, e.z)
+			var v0 := Vector3(v1.x, abajo, v1.z)
+			var alto_d := e.y - abajo
+			var np := maxi(1, roundi(alto_d / PANO))
+			for i in np:
+				var y0 := e.y - alto_d * i / np
+				var y1 := e.y - alto_d * (i + 1) / np
+				for par: Array in [[e, y0, 0.0, 0.0], [v1, y0, 16.0 * tx, 0.0], [v1, y1, 16.0 * tx, fp], [e, y0, 0.0, 0.0], [v1, y1, 16.0 * tx, fp], [e, y1, 0.0, fp],
+						[e, y0, 0.0, 0.0], [v1, y1, 16.0 * tx, fp], [v1, y0, 16.0 * tx, 0.0], [e, y0, 0.0, 0.0], [e, y1, 0.0, fp], [v1, y1, 16.0 * tx, fp]]:
+					var q: Vector3 = par[0]
+					_vertice(sd, Vector3(q.x, float(par[1]), q.z), Vector2(float(par[2]), float(par[3])), 1.0)
+			var sp := _sup(g, tex["pared"], true, 1, 0.0)
+			var pie_alto := PIE_ALTO if alta else v1.y - abajo
+			for q: Vector3 in [Vector3(v1.x, abajo + pie_alto, v1.z), Vector3(v.x, abajo, v.z) + n * PIE_AVANCE, v0,
+					Vector3(v1.x, abajo + pie_alto, v1.z), v0, Vector3(v.x, abajo, v.z) + n * PIE_AVANCE]:
+				_vertice(sp, q, Vector2(q.z if eje_x else q.x, -q.y) * tx, 1.0)
+			continue
 		var perfil: Array = [v, v + n * LABIO - Vector3(0, LABIO_CAIDA, 0)]
 		if alta:
 			perfil.append(Vector3(v.x, abajo + PIE_ALTO, v.z) + n * LABIO)

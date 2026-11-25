@@ -25,6 +25,40 @@ func _cubiertas(a: Vector3, b: Vector3, c: Vector3, muestras: Array) -> Array:
 	return out
 
 
+## La altura del suelo llano que se ve en una casilla ({punto de muestra: [altura, ¿llano?, textura]}) y su
+## textura: la más votada (con empate, la más alta); [-1, ""] si la mitad de los puntos o más son cuesta.
+func _vista(puntos: Dictionary) -> Array:
+	var planos := {}
+	var inclinados := 0
+	for clave in puntos:
+		var par: Array = puntos[clave]
+		if bool(par[1]):
+			var vy := snappedf(float(par[0]), 8.0)
+			planos[vy] = int(planos.get(vy, 0)) + 1
+		else:
+			inclinados += 1
+	var vista := -1.0
+	if puntos.is_empty() or inclinados * 2 >= puntos.size():
+		return [vista, ""]
+	var mv := 0
+	for vy in planos:
+		if int(planos[vy]) > mv or (int(planos[vy]) == mv and float(vy) > vista):
+			mv = int(planos[vy])
+			vista = float(vy)
+	var votos := {}
+	for clave in puntos:
+		var par: Array = puntos[clave]
+		if bool(par[1]) and is_equal_approx(snappedf(float(par[0]), 8.0), vista):
+			votos[par[2]] = int(votos.get(par[2], 0)) + 1
+	var mejor := ""
+	var mt := 0
+	for nombre in votos:
+		if int(votos[nombre]) > mt:
+			mt = int(votos[nombre])
+			mejor = nombre
+	return [vista, mejor]
+
+
 func _ready() -> void:
 	RpgInput.ensure_actions()
 	PlayerData.new_game()
@@ -219,7 +253,11 @@ func _ready() -> void:
 			if int(fuera[cas]["votos"][nombre]) > ma:
 				ma = int(fuera[cas]["votos"][nombre])
 				mejor = nombre
-		out.append([cas.x, cas.y, snappedf(float(fuera[cas]["y"]), 0.5), -1, mejor, arboles.get(cas, ""), "", -1.0, -1.0, anclas.get(cas, "")])
+		# Lo más alto llano que se ve (como dentro del terreno): fuera también hay mesetas sobre el suelo de abajo.
+		var vf := _vista(vistos.get(cas, {}))
+		if float(vf[0]) >= 0.0 and not str(vf[1]).is_empty():
+			mejor = str(vf[1])
+		out.append([cas.x, cas.y, snappedf(float(fuera[cas]["y"]), 0.5), -1, mejor, arboles.get(cas, ""), "", -1.0, float(vf[0]), anclas.get(cas, "")])
 	var f := FileAccess.open(OUT, FileAccess.WRITE)
 	f.store_string(JSON.stringify(out))
 	f.close()

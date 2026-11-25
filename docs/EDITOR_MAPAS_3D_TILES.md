@@ -304,6 +304,23 @@ compartidas— sale entero, todos en su sitio exacto (670 piezas, 286 modelos en
 pinta árboles como tiles (solo su colisión). Igualdad media: 76,1 % (bosque 92 %, hierba alta 84 %,
 acantilados 75-79 %, agua 73 %, escalera 71 %, plaza 70 %, llegada 67 %).
 
+**Escaleras y cantos de la plaza** (25/11), medidos en los trozos de B2W2:
+- **Escalera de obra** (`MallaTiles3D._escalera`): los peldaños (`escalon`: `c12_step`, dos peldaños por ancho
+  de textura) avanzan un ancho cada `escalon_paso` (12,15) desde lo alto de la escalera y van en espejo
+  desde los costados (`escalon_ancho`: 30); a cada lado, un `bordillo` (`C12_tile05`) de `bordillo_ancho`
+  (11) en las casillas del borde. Las casillas de las barandillas también son peldaño (llevan el bordillo).
+  El muro de sus costados (y el de sus rellanos) es esa losa gris, no la roca de la plaza.
+- **La obra sobre un acantilado** (el canto sur de la plaza): debajo va el canto natural del tileset (labio
+  de hierba, pared, pie), si el canto sigue más de una casilla; si no, su pared de obra.
+- **El labio metido** sigue junto a una cuesta o escalera que llega arriba y, a ras de una obra a su misma
+  altura, `LABIO_SIGUE` (4) casillas más; donde un lado con el labio metido se junta con un talud, la esquina
+  va en diagonal (triángulo de labio y pared en diagonal).
+- Fuera del terreno de B2W2 las casillas también van a la altura del suelo que se ve (antes, al más bajo),
+  y la tierra de los huertos tiene su tile («Tierra», al final del tileset).
+
+Igualdad media: 80,3 % (bosque 92 %, hierba alta 84 %, llegada 83 %, plaza 82 %, acantilados 75-79 %,
+escalera 76 %, agua 73 %); las vistas nuevas del rellano y de debajo de la plaza, 82 %.
+
 ### Cómo ampliarlo
 - **Un tile nuevo** sin interfaz: `GeneradorTiles3D.anadir_suelo(ts, {...})` / `anadir_objeto` y
   `ts.guardar()`; con interfaz, «Nuevo tile…». Un campo nuevo del tile se lee en `MallaTiles3D._casilla`

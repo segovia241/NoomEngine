@@ -124,7 +124,8 @@ static func tira(fotogramas: Array) -> Image:
 ##   tapa (ruta o Image; o `fotogramas_png`: lista de rutas/Image para agua animada; o `desplazar`:
 ##   número de fotogramas generados desplazando la tapa), fps, borde (ruta/Image o lista de
 ##   [ruta/Image, ancho en texels]: capas del borde, la última encima), piezas (47 o 16), une_con,
-##   pared, cornisa, escalon (los peldaños de sus escaleras), capas ([[ruta/Image, altura]]; con una lista de imágenes en vez de una, la capa
+##   pared, cornisa, escalon (los peldaños de sus escaleras; con `escalon_paso` y `escalon_ancho`, puestos como
+##   B2W2), bordillo y bordillo_ancho (la losa de los costados de sus escaleras), capas ([[ruta/Image, altura]]; con una lista de imágenes en vez de una, la capa
 ##   se anima con esos fotogramas: [[[f1, f2, …], altura, fps]], las flores de B2W2), tipo, nombre.
 ## Devuelve el id (0 si falla, con `error`).
 static func anadir_suelo(ts: Tileset3D, opciones: Dictionary, agua: bool = false) -> int:
@@ -158,10 +159,14 @@ static func anadir_suelo(ts: Tileset3D, opciones: Dictionary, agua: bool = false
 		tile["piezas"] = piezas
 	if opciones.has("une_con"):
 		tile["une_con"] = opciones["une_con"]
-	for campo in ["pared", "cornisa", "escalon", "pie", "pared_baja"]:
+	for campo in ["pared", "cornisa", "escalon", "pie", "pared_baja", "bordillo"]:
 		var im := imagen(opciones.get(campo))
 		if im != null:
 			tile[campo] = guardar_png(ts, im, base + "_" + campo)
+	# Las escaleras como B2W2 (MallaTiles3D._escalera): medidas de los peldaños y del bordillo.
+	for campo in ["escalon_paso", "escalon_ancho", "bordillo_ancho"]:
+		if opciones.has(campo):
+			tile[campo] = float(opciones[campo])
 	var capas := []
 	for capa: Variant in opciones.get("capas", []):
 		if capa[0] is Array:
