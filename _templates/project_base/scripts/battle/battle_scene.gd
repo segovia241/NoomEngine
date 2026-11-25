@@ -122,8 +122,9 @@ const LOST_MONEY_MULTIPLIERS := [2, 4, 6, 9, 12, 16, 20, 25, 30]
 @export var use_party_screen := true
 ## Segundos de los fundidos de esa lista (b_plist_main.c: 6 fotogramas).
 @export var party_screen_fade := 6.0 / 60.0
-## Exigir el objeto clave en la mochila (solo si ese objeto existe en data/items).
-@export var require_key_items := false
+## Objeto clave de cada mecánica cuando su flag está en modo normal (MecanicasCombate: 0 no, 1
+## normal, 2 forzada; DEBUG > Combate o `setvar(VAR_MECANICA_*)` en los .pks). Los `allow_*` de
+## arriba la quitan en esta escena pase lo que pase.
 @export var key_items: Dictionary = {"mega": "megaring", "ultra": "zring", "zmove": "zring",
 	"dynamax": "dynamaxband", "tera": "teraorb"}
 ## Iconos del cuadro de PS tras la mecánica.
@@ -2133,6 +2134,8 @@ func _parse_line(line: String) -> void:
 			var pos := _pos_of(p[2])
 			var slot := _slot_of(p[2])
 			var tera_type := p[3]
+			if side == "p1":
+				MecanicasCombate.usada("tera")   # modo normal: se gasta la carga del Teraorbe
 			_common("rainbow_t", slot)
 			_anim(func() -> void:
 				active[pos]["tera"] = tera_type
@@ -2509,12 +2512,9 @@ func _available_mechanics() -> Array:
 
 
 func _mechanic_allowed(kind: String) -> bool:
-	if require_key_items:
-		var base := "mega" if kind.begins_with("mega") else kind
-		var item: String = key_items.get(base, "")
-		if not item.is_empty() and GameItem.get_item(StringName(item)) != null \
-				and not PlayerData.current.bag.has(StringName(item)):
-			return false
+	# Flags de las mecánicas: modo, objeto clave, zona Dinamax y carga del Teraorbe.
+	if not MecanicasCombate.permitida(kind, key_items):
+		return false
 	if mechanic_filter.is_valid() and not mechanic_filter.call(kind, request):
 		return false
 	return true

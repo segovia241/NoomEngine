@@ -94,6 +94,10 @@ const DEFAULT_LAYER_PRIORITIES: PackedInt32Array = [3, 2, 1]
 ## Nosepass), "MossRock" (Leafeon) o "IceRock" (Glaceon), como las zonas de B2W2 (Cueva Electrolito,
 ## Bosque Azulejo, Monte Tuerca: EVOLVE_ELEC_ZONES, EVOLVE_MOSSROCK_ZONES, EVOLVE_ICEROCK_ZONES).
 @export var evolution_flags: PackedStringArray = []
+## Zona Dinamax (Espada y Escudo: estadios, guaridas, la Liga): con el flag «mecanica_dynamax» en
+## modo normal, solo aquí se puede dinamizar (MecanicasCombate). Un script también puede ponerla
+## para un combate con `setflag(FLAG_ZONA_DINAMAX)`.
+@export var dynamax_zone := false
 ## Escena del cartel (vacío = res://scenes/ui/map_name_popup.tscn si existe).
 @export var name_popup_scene: PackedScene
 ## Música del mapa (RpgMusicTrack). Vacío = sigue la que suene.
@@ -1109,6 +1113,7 @@ func _fade_in_after_load(seconds: float) -> void:
 func show_place_name(force: bool = false) -> void:
 	Evolutions.location = map_name
 	Evolutions.location_flags = evolution_flags
+	MecanicasCombate.zona_dinamax_mapa = dynamax_zone
 	var continuing := RpgMapTravel.continuing
 	RpgMapTravel.continuing = false
 	if map_name.is_empty() or not show_map_name:

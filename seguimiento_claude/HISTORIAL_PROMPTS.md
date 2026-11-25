@@ -957,6 +957,14 @@ Lanzador en paralelo con puerta de memoria: `tests/run_paralelo.sh`.
 
 `seguimiento_claude/RAMAS_PENDIENTES.md` y la regla en `CLAUDE.md`.
 
-## 220 · 2026-11-25 00:08 · pendiente
+## 220 · 2026-11-25 00:08 · resuelto
 
 > pausar la shell, dejar limpia la rama actual y crear otra sin cambios pendientes (quitar los cambios del usuario, dejar los de Claude); en la nueva rama integrar el Dinamax con un script de pruebas mejorado, que el actual tarda mucho
+
+Rama `claude-pruebas-rapidas`: test_dinamax con sus tres partes a la vez (102 s → 58 s).
+
+## 221 · 2026-11-25 00:54 · resuelto
+
+> en el menú debug, sección combate, flags de combate que se puedan usar con pks: usar o no cada mecánica (ligadas a objetos que debemos poseer; Dinamax/Tera según la zona u otra condición), que se puedan forzar; no más de una mecánica a menos que Showdown lo permita
+
+Rama `claude-flags-mecanicas`: `MecanicasCombate` (0 no / 1 normal / 2 forzada), objetos clave, zona Dinamax, carga del Teraorbe, `VAR_MECANICA_*`, DEBUG > Combate. Prueba `test_mecanicas_combate`; `test_bag` validada a mano por el usuario.

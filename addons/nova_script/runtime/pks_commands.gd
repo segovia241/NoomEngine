@@ -566,7 +566,12 @@ static func register_all() -> void:
 		return _special(ctx, _arg(a, 1), _arg(a, 0))
 	NovaScript.specials["HealPlayerParty"] = func(_ctx: PksScriptContext) -> Variant:
 		if PlayerData.current != null:
-			PlayerData.current.heal_party()
+			PlayerData.current.heal_party()   # también recarga el Teraorbe
+		return null
+	# Recarga el Teraorbe sin curar (cristales de Teracristal, un NPC…). En modo normal se gasta al
+	# teracristalizar (FLAG_TERAORBE_SIN_CARGA).
+	NovaScript.specials["RecargarTeraorbe"] = func(_ctx: PksScriptContext) -> Variant:
+		MecanicasCombate.recargar_teraorbe()
 		return null
 	# El PC (las cajas: la pantalla «pc» que registra el mapa, StorageScreen en la plantilla). Espera a
 	# que se cierre.

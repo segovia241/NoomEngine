@@ -1,0 +1,219 @@
+extends Node
+## Flags de las mecánicas de combate (MecanicasCombate). Ver tests/test_mecanicas_combate.gd.
+var fails := []
+
+func check(c: bool, label: String) -> void:
+	print(("  OK   " if c else "  FAIL ") + label)
+	if not c: fails.append(label)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _ready() -> void:
+	await get_tree().process_frame
+	RpgInput.ensure_actions()
+	NovaLanguage.ensure()
+	GameSettings.ensure()
+	GameSettings.set_value("language", "es")
+	_reglas()
+	_pks()
+	await _debug()
+	await _combate_dinamax()
+	await _combate_tera()
+	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func _todas(m: int) -> void:
+	for k in MecanicasCombate.FLAGS:
+		MecanicasCombate.set_modo(k, m)
+
+
+func _reglas() -> void:
+	print("  -- reglas")
+	PlayerData.new_game()
+	MecanicasCombate.zona_dinamax_mapa = false
+	for k in MecanicasCombate.FLAGS:
+		check(MecanicasCombate.modo(k) == MecanicasCombate.Modo.NORMAL, "%s: normal por defecto" % k)
+	for id in ["megaring", "zring", "dynamaxband", "teraorb"]:
+		var it := GameItem.get_item(StringName(id))
+		check(it != null and it.pocket == 8 and not it.consumable, "objeto clave %s en data/items (%s)" % [id, it.name if it else "-"])
+	# Normal sin objetos: nada.
+	check(MecanicasCombate.motivo("mega") == "falta Mega Aro", "normal sin Mega Aro: «%s»" % MecanicasCombate.motivo("mega"))
+	check(MecanicasCombate.motivo("megax") == "falta Mega Aro", "megax cuenta como mega")
+	check(MecanicasCombate.motivo("zmove") == "falta Pulsera Z" and MecanicasCombate.motivo("ultra") == "falta Pulsera Z", "Z y Ultraexplosión piden la Pulsera Z")
+	check(MecanicasCombate.motivo("dynamax") == "falta Maximuñequera", "Dinamax pide la Maximuñequera")
+	check(MecanicasCombate.motivo("tera") == "falta Teraorbe", "Tera pide el Teraorbe")
+	# Con el objeto.
+	PlayerData.current.bag.add(&"megaring", 1)
+	check(MecanicasCombate.permitida("mega"), "con el Mega Aro, sí")
+	# Desactivada aunque se tenga el objeto; forzada sin él.
+	MecanicasCombate.set_modo("mega", MecanicasCombate.Modo.NO)
+	check(MecanicasCombate.motivo("mega") == "Megaevolución desactivada", "modo 0: desactivada (%s)" % MecanicasCombate.motivo("mega"))
+	MecanicasCombate.set_modo("zmove", MecanicasCombate.Modo.FORZADA)
+	check(MecanicasCombate.permitida("zmove"), "modo 2: forzada sin la Pulsera Z")
+	# Dinamax: objeto y zona.
+	PlayerData.current.bag.add(&"dynamaxband", 1)
+	check(MecanicasCombate.motivo("dynamax") == "fuera de una zona Dinamax", "Dinamax con la Maximuñequera fuera de zona: no")
+	NovaScript.set_flag(MecanicasCombate.FLAG_ZONA_DINAMAX, true)
+	check(MecanicasCombate.permitida("dynamax"), "con FLAG_ZONA_DINAMAX, sí")
+	NovaScript.set_flag(MecanicasCombate.FLAG_ZONA_DINAMAX, false)
+	MecanicasCombate.zona_dinamax_mapa = true
+	check(MecanicasCombate.permitida("dynamax"), "en un mapa con zona Dinamax, sí")
+	MecanicasCombate.zona_dinamax_mapa = false
+	MecanicasCombate.set_modo("dynamax", MecanicasCombate.Modo.FORZADA)
+	check(MecanicasCombate.permitida("dynamax"), "Dinamax forzado: fuera de zona también")
+	var mapa := RpgMap.new()
+	check("dynamax_zone" in mapa and mapa.dynamax_zone == false, "RpgMap.dynamax_zone (no por defecto)")
+	mapa.free()
+	# Tera: carga.
+	PlayerData.current.bag.add(&"teraorb", 1)
+	check(MecanicasCombate.permitida("tera") and MecanicasCombate.teraorbe_cargado(), "Teraorbe cargado: sí")
+	MecanicasCombate.usada("tera")
+	check(MecanicasCombate.motivo("tera") == "Teraorbe sin carga", "tras teracristalizar, sin carga")
+	PlayerData.current.heal_party()
+	check(MecanicasCombate.teraorbe_cargado(), "curar el equipo lo recarga")
+	MecanicasCombate.usada("tera")
+	NovaScript._ensure()   # registra los comandos y especiales de los .pks
+	check(NovaScript.specials.has("RecargarTeraorbe"), "special RecargarTeraorbe registrado")
+	if NovaScript.specials.has("RecargarTeraorbe"):
+		NovaScript.specials["RecargarTeraorbe"].call(null)
+	check(MecanicasCombate.teraorbe_cargado(), "special(RecargarTeraorbe) lo recarga")
+	MecanicasCombate.set_modo("tera", MecanicasCombate.Modo.FORZADA)
+	MecanicasCombate.usada("tera")
+	check(MecanicasCombate.teraorbe_cargado(), "forzada: teracristalizar no gasta la carga")
+	# Los modos se guardan con la partida.
+	MecanicasCombate.set_modo("tera", MecanicasCombate.Modo.NO)
+	var pd := PlayerData.from_dict(PlayerData.current.to_dict())
+	check(int(pd.flags.get(GameFlags.PREFIX + "mecanica_tera", -1)) == 0, "el modo va en la partida")
+	_todas(MecanicasCombate.Modo.NORMAL)
+
+
+func _pks() -> void:
+	print("  -- .pks")
+	PlayerData.new_game()
+	NovaScript.set_var("VAR_MECANICA_DINAMAX", 2)
+	check(MecanicasCombate.modo("dynamax") == 2 and GameFlags.value("mecanica_dynamax") == 2, "setvar(VAR_MECANICA_DINAMAX, 2) fuerza el Dinamax")
+	check(NovaScript.get_var("VAR_MECANICA_DINAMAX") == 2, "y se lee con la misma var")
+	NovaScript.set_var("VAR_MECANICA_MEGA", 0)
+	NovaScript.set_var("VAR_MECANICA_Z", 0)
+	NovaScript.set_var("VAR_MECANICA_ULTRA", 0)
+	NovaScript.set_var("VAR_MECANICA_TERA", 0)
+	check(not MecanicasCombate.permitida("mega") and not MecanicasCombate.permitida("zmove") and not MecanicasCombate.permitida("ultra") and not MecanicasCombate.permitida("tera"), "VAR_MECANICA_MEGA / Z / ULTRA / TERA a 0 las quitan")
+	NovaScript.set_var("VAR_MECANICA_TERA", 7)
+	check(MecanicasCombate.modo("tera") == 2, "un valor fuera de rango se queda en 2")
+	check(not PlayerData.current.flags.has(NovaScript.VAR_KEY + "VAR_MECANICA_TERA"), "no se guarda aparte como var normal")
+	_todas(MecanicasCombate.Modo.NORMAL)
+
+
+func _debug() -> void:
+	print("  -- DEBUG > Combate")
+	PlayerData.new_game()
+	var menu: Control = DebugMenu.open_overlay(self)
+	await frames(2)
+	var col := menu.find_child("Mecanicas", true, false)
+	check(col != null, "columna «Mecánicas» en la pestaña Combate")
+	if col == null:
+		return
+	var o: OptionButton = col.find_child("Mecanica_dynamax", true, false)
+	check(o != null and o.item_count == 3 and o.selected == 1, "selector del Dinamax: No / Normal / Forzada, en Normal")
+	if o != null:
+		o.select(2)
+		o.item_selected.emit(2)
+		check(MecanicasCombate.modo("dynamax") == 2, "elegir «Forzada» cambia el flag")
+	var est: Label = null
+	for c in col.get_children():
+		if c is Label and c.text.contains("Teracristalización:"):
+			est = c
+	check(est != null and est.text.contains("Dinamax: sí") and est.text.contains("Teracristalización: no, falta Teraorbe"), "dice qué se ofrecerá y por qué no (%s)" % [est.text.replace("\n", " | ") if est else "-"])
+	menu.close()
+	await frames(2)
+	_todas(MecanicasCombate.Modo.NORMAL)
+
+
+func _abrir(species: String, formato: String, moves: Array, tera := "") -> Node:
+	PlayerData.new_game()
+	var pk := PartyPokemon.create(species, 100)
+	pk.moves = PackedStringArray(moves)
+	if not tera.is_empty():
+		pk.tera_type = tera
+	pk.reset_pp()
+	PlayerData.current.add_to_party(pk)
+	var battle: Node = load("res://scenes/battle/battle_scene.tscn").instantiate()
+	battle.battle_format = formato
+	battle.battle_seed = "3,4,5,6"
+	battle.wild_team = "Blissey @ Leftovers\nLevel: 100\n- Soft-Boiled\n- Splash"
+	battle.message_frames = 20
+	return battle
+
+
+func _al_menu(battle: Node) -> bool:
+	var t := 0
+	while battle.mode != 2 and t < 60 * 90:
+		await frames(1)
+		t += 1
+	return battle.mode == 2
+
+
+func _combate_dinamax() -> void:
+	print("  -- combate: Dinamax")
+	var battle := _abrir("lucario", "gen8randombattle", ["aurasphere"])
+	_todas(MecanicasCombate.Modo.NORMAL)
+	add_child(battle)
+	if not await _al_menu(battle):
+		check(false, "Dinamax: llega al menú")
+		battle.queue_free()
+		return
+	battle._open_moves()
+	check(not battle.mechanic_kinds.has("dynamax"), "normal, sin Maximuñequera: no se ofrece (%s)" % [battle.mechanic_kinds])
+	PlayerData.current.bag.add(&"dynamaxband", 1)
+	battle.mechanic_kinds = battle._available_mechanics()
+	check(not battle.mechanic_kinds.has("dynamax"), "con ella, fuera de zona: tampoco (%s)" % [battle.mechanic_kinds])
+	NovaScript.set_flag(MecanicasCombate.FLAG_ZONA_DINAMAX, true)
+	battle.mechanic_kinds = battle._available_mechanics()
+	check(battle.mechanic_kinds.has("dynamax"), "en zona Dinamax: sí (%s)" % [battle.mechanic_kinds])
+	NovaScript.set_flag(MecanicasCombate.FLAG_ZONA_DINAMAX, false)
+	MecanicasCombate.set_modo("dynamax", MecanicasCombate.Modo.NO)
+	battle.mechanic_kinds = battle._available_mechanics()
+	check(not battle.mechanic_kinds.has("dynamax"), "modo 0: no")
+	MecanicasCombate.set_modo("dynamax", MecanicasCombate.Modo.FORZADA)
+	battle.mechanic_kinds = battle._available_mechanics()
+	check(battle.mechanic_kinds.has("dynamax"), "modo 2 sin zona: sí")
+	battle.allow_dynamax = false
+	battle.mechanic_kinds = battle._available_mechanics()
+	check(not battle.mechanic_kinds.has("dynamax"), "allow_dynamax de la escena lo quita aunque esté forzado")
+	battle.queue_free()
+	await frames(5)
+	_todas(MecanicasCombate.Modo.NORMAL)
+
+
+func _combate_tera() -> void:
+	print("  -- combate: Teracristalización")
+	var battle := _abrir("charizard", "gen9randombattle", ["flamethrower"], "Fire")
+	PlayerData.current.bag.add(&"teraorb", 1)
+	MecanicasCombate.recargar_teraorbe()
+	_todas(MecanicasCombate.Modo.NORMAL)
+	add_child(battle)
+	if not await _al_menu(battle):
+		check(false, "Tera: llega al menú")
+		battle.queue_free()
+		return
+	battle._open_moves()
+	check(battle.mechanic_kinds.has("tera") and not battle.mechanic_kinds.has("dynamax"), "normal con Teraorbe cargado: Tera sí, Dinamax no en gen 9 (%s)" % [battle.mechanic_kinds])
+	while battle.current_mechanic() != "tera":
+		battle.toggle_mechanic()
+	battle.cursor = 0
+	battle._update_menu(RpgInput.A)
+	var t := 0
+	while MecanicasCombate.teraorbe_cargado() and t < 60 * 60:
+		await frames(1)
+		t += 1
+		if battle.get_node("%MessageLabel").text != "" and t % 30 == 0:
+			battle._a_pressed = true
+	check(not MecanicasCombate.teraorbe_cargado(), "al teracristalizar se gasta la carga (FLAG_TERAORBE_SIN_CARGA)")
+	battle.queue_free()
+	await frames(5)
+	PlayerData.current.heal_party()
+	check(MecanicasCombate.teraorbe_cargado(), "y el Centro Pokémon la recarga")

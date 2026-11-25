@@ -149,6 +149,21 @@ nombran**. Uno que nunca se ha puesto vale «no».
 | `VAR_LAST_TALKED` | Memoria | Local Id del último NPC con quien se habló |
 | `VAR_FACING` | Memoria | Dirección del jugador al hablar (`DIR_*`) |
 | `0x4000`–`0x40FF` | Se guardan como `var:VAR_0x40XX` | Las vars de pokeemerald por número |
+| `VAR_MECANICA_MEGA`, `_ULTRA`, `_Z`, `_DINAMAX`, `_TERA` | Son los flags del juego «mecanica_*» (los de DEBUG > Combate) | **Siempre** (van en la partida) |
+
+**Mecánicas de combate** (`docs/BATTLE_MECHANICS.md`, «Flags de las mecánicas»): las `VAR_MECANICA_*`
+valen **0** desactivada, **1** normal (pide su objeto clave; el Dinamax, además, una zona Dinamax y
+la Tera, el Teraorbe con carga) y **2** forzada (sin objeto, zona ni carga). Un combate de evento:
+
+```
+setvar(VAR_MECANICA_DINAMAX, 2)    // el líder del estadio: Dinamax sí o sí
+setflag(FLAG_ZONA_DINAMAX)         // o: cuenta como zona Dinamax solo este combate
+trainerbattle_single(TRAINER_LIDER, "¡Dinamiza!", "Has ganado.")
+setvar(VAR_MECANICA_DINAMAX, 1)
+clearflag(FLAG_ZONA_DINAMAX)
+```
+`FLAG_TERAORBE_SIN_CARGA` está puesto cuando el Teraorbe está gastado (lo quitan `HealPlayerParty` y
+`special(RecargarTeraorbe)`).
 
 **Leer:** `var(VAR_X) >= 3` en condiciones, `switch (var(VAR_X))`, `compare`, cualquier
 argumento numérico.
@@ -479,7 +494,8 @@ siguiente (sección 11).
 
 | Especial | Qué hace |
 |---|---|
-| `HealPlayerParty` | Cura el equipo |
+| `HealPlayerParty` | Cura el equipo y recarga el Teraorbe |
+| `RecargarTeraorbe` | Recarga el Teraorbe sin curar (cristales de Teracristal, un NPC…) |
 | `ShowPokemonStorageSystemPC` | Abre el PC (pantalla «pc» del mapa) y espera a que se cierre |
 | `GetBadgeCount` | Número de medallas |
 | `GetBattleOutcome` | Devuelve el último `B_OUTCOME_*` |

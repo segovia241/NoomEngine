@@ -25,6 +25,13 @@ static var defs := {
 		"Evolución por nivel en mitad del combate (si no, al terminar)"],
 	"evolution_cancel": ["nova_rpg/evolution/can_cancel", true, "Poder cancelar una evolución por nivel con B"],
 	"battle_camera": ["nova_battle/camera/enabled", true, "Cámara dinámica de combate"],
+	# Mecánicas de combate (DEBUG > Combate; en los .pks, VAR_MECANICA_*): 0 no, 1 normal (objeto clave,
+	# zona Dinamax, Teraorbe con carga), 2 forzada. Ver MecanicasCombate.
+	"mecanica_mega": ["nova_battle/mechanics/mega", 1, "Megaevolución (0 no, 1 con Mega Aro, 2 forzada)", 0, 2],
+	"mecanica_ultra": ["nova_battle/mechanics/ultra_burst", 1, "Ultraexplosión (0 no, 1 con Pulsera Z, 2 forzada)", 0, 2],
+	"mecanica_zmove": ["nova_battle/mechanics/z_moves", 1, "Movimientos Z (0 no, 1 con Pulsera Z, 2 forzados)", 0, 2],
+	"mecanica_dynamax": ["nova_battle/mechanics/dynamax", 1, "Dinamax (0 no, 1 con Maximuñequera en zona Dinamax, 2 forzado)", 0, 2],
+	"mecanica_tera": ["nova_battle/mechanics/terastal", 1, "Teracristalización (0 no, 1 con Teraorbe cargado, 2 forzada)", 0, 2],
 	"followers": ["nova_rpg/overworld/followers", 1, "Pokémon del equipo que te siguen por el mapa", 0, 6],
 	"camera_b2w2": ["nova_rpg/overworld/camera_b2w2", true, "Cámara del mapa como B2W2 (cerca y con perspectiva)"],
 	"surf_sin_pokemon": ["nova_rpg/overworld/surf_without_pokemon", false,

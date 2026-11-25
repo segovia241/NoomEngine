@@ -33,7 +33,7 @@ func _ready() -> void:
 	RpgInput.ensure_actions()
 	# 1. Objetos
 	var ids := GameItem.list_ids()
-	check(ids.size() == 790, "790 objetos (%d)" % ids.size())
+	check(ids.size() == 793, "793 objetos (%d)" % ids.size())   # 790 de Essentials + Pulsera Z, Maximuñequera y Teraorbe (build_items.py EXTRA_ITEMS)
 	var potion := GameItem.get_item(&"potion")
 	check(potion != null and potion.name == "Poción" and potion.pocket == 2 and potion.effect == &"heal_hp", "Poción")
 	var tm := GameItem.get_item(&"tm24")

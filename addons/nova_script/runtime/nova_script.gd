@@ -450,6 +450,10 @@ static func _is_special_var(key: String) -> bool:
 
 static func get_var(name: String) -> int:
 	var key := _var_key(name)
+	# Las VAR_MECANICA_* son los flags de las mecánicas de combate (GameFlags «mecanica_*», los mismos
+	# de DEBUG > Combate): 0 no, 1 normal, 2 forzada. Ver MecanicasCombate.
+	if MecanicasCombate.VARS.has(key):
+		return GameFlags.value(MecanicasCombate.VARS[key])
 	if key.begins_with("VAR_TEMP_"):
 		return int(_temp_vars.get(key, 0))
 	if _is_special_var(key):
@@ -461,6 +465,9 @@ static func get_var(name: String) -> int:
 static func set_var(name: String, v: int) -> void:
 	var key := _var_key(name)
 	v &= 0xFFFF   # u16, como en pokeemerald
+	if MecanicasCombate.VARS.has(key):
+		GameFlags.set_value(MecanicasCombate.VARS[key], v)
+		return
 	if key.begins_with("VAR_TEMP_"):
 		_temp_vars[key] = v
 	elif _is_special_var(key):

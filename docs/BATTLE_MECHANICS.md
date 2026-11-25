@@ -52,10 +52,9 @@ abajo. Se personaliza desde el inspector del botón:
 La escena es sustituible por cualquier otra con `setup(kind, active)` y la señal `pressed`.
 
 ### Reglas y callbacks (en `BattleScene`)
-- **Exports:** `allow_mega`, `allow_ultra_burst`, `allow_zmove`, `allow_dynamax`, `allow_tera`.
-- **Objeto clave:** `require_key_items` exige el objeto de `key_items` (`megaring`, `zring`,
-  `dynamaxband`, `teraorb`) en la mochila. Solo cuenta si ese objeto existe en `data/items`; de
-  momento, en la base solo existe el Mega Aro.
+- **Exports:** `allow_mega`, `allow_ultra_burst`, `allow_zmove`, `allow_dynamax`, `allow_tera`
+  (quitan la mecánica en esa escena, pase lo que pase con los flags).
+- **Flags de las mecánicas** (abajo): el modo de cada una y su objeto clave (`key_items`).
 - **`mechanic_filter: Callable`:** `func(kind: String, request: Dictionary) -> bool`, para reglas
   propias. Por ejemplo, permitir el Dinamax solo en estadios:
   `battle.mechanic_filter = func(k, rq): return k != "dynamax" or en_estadio`.
@@ -64,6 +63,40 @@ La escena es sustituible por cualquier otra con `setup(kind, active)` y la seña
   - `mechanic_toggled(kind, active)`.
   - `mechanic_triggered(kind, side, slot, info)`: cuando ocurre en el combate, de cualquier lado,
     con `kind` = `mega`, `primal`, `ultra`, `zmove`, `dynamax` o `tera`.
+
+### Flags de las mecánicas (`MecanicasCombate`)
+Cada mecánica tiene un flag del juego con tres modos. Se cambia en **DEBUG > Combate** (columna
+«Mecánicas»: No / Normal / Forzada, la zona Dinamax, la carga del Teraorbe, «Dar objetos clave» y qué
+se ofrecerá y por qué no), en los `.pks` con `setvar(VAR_MECANICA_*, modo)` (`docs/SCRIPTING_REFERENCIA.md`
+§4) o en GDScript con `MecanicasCombate.set_modo("dynamax", 2)`. Va en la partida; el valor por defecto
+es la propiedad del proyecto `nova_battle/mechanics/*` (1 si no está).
+
+| Flag (GameFlags) | Var de los .pks | 1 = normal pide |
+|---|---|---|
+| `mecanica_mega` | `VAR_MECANICA_MEGA` | Mega Aro (`megaring`) |
+| `mecanica_ultra` | `VAR_MECANICA_ULTRA` | Pulsera Z (`zring`) |
+| `mecanica_zmove` | `VAR_MECANICA_Z` | Pulsera Z (`zring`) |
+| `mecanica_dynamax` | `VAR_MECANICA_DINAMAX` | Maximuñequera (`dynamaxband`) **y** zona Dinamax |
+| `mecanica_tera` | `VAR_MECANICA_TERA` | Teraorbe (`teraorb`) **con carga** |
+
+- **0 = desactivada**, **1 = normal** (como en los juegos), **2 = forzada** (sin objeto, zona ni carga).
+- **Zona Dinamax** (Espada y Escudo: solo en estadios, guaridas y la Liga): `RpgMap.dynamax_zone` en los
+  mapas 2D (grupo «Lugar»), `"zona_dinamax": true` en el JSON de un mapa 3D, o `setflag(FLAG_ZONA_DINAMAX)`
+  desde un script para un combate.
+- **Carga del Teraorbe** (Escarlata y Púrpura): en modo normal, teracristalizar la gasta
+  (`FLAG_TERAORBE_SIN_CARGA`); la recargan curar el equipo (`PlayerData.heal_party`: Centro Pokémon,
+  `HealPlayerParty`, volver a casa tras perder) y `special(RecargarTeraorbe)`.
+- **Lo que decide Showdown, siempre**: que el Pokémon pueda (Megapiedra, Cristal Z, especie, `teraType`,
+  generación: la Tera solo en gen 9), una vez por combate y lado cada mecánica, y que un Pokémon no
+  combine dos (no se dinamiza un Mega, un Primigenio, un Ultra ni uno con Cristal Z o que pueda
+  megaevolucionar; no teracristaliza con Cristal Z o si puede megaevolucionar). Varias distintas en un
+  mismo combate con Pokémon distintos, sí, como en National Dex.
+- Solo filtran lo que se ofrece al **jugador**: el rival hoy no usa mecánicas (su bot va con
+  probabilidad 0).
+- Los objetos clave que Essentials no trae (Pulsera Z, Maximuñequera, Teraorbe) los añade
+  `tools/rpg/build_items.py` (`EXTRA_ITEMS`); aún sin icono.
+- Prueba: `tests/test_mecanicas_combate.gd`. Las pruebas de las animaciones (mega, Dinamax, dobles,
+  efectos) las ponen todas en forzada.
 
 ### Qué se ve
 | Mecánica | Animación | Cuadro de PS | Mensaje |

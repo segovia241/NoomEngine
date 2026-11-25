@@ -16,6 +16,10 @@ func frames(n: int) -> void:
 func _ready() -> void:
 	await get_tree().process_frame
 	RpgInput.ensure_actions()
+	# Esta sonda prueba las mecánicas y sus animaciones, no sus requisitos (MecanicasCombate: objeto
+	# clave, zona Dinamax, Teraorbe): todas forzadas.
+	for k in MecanicasCombate.FLAGS:
+		MecanicasCombate.set_modo(k, MecanicasCombate.Modo.FORZADA)
 	NovaLanguage.ensure()
 	GameSettings.ensure()
 	GameSettings.set_value("language", "es")

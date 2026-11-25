@@ -15,6 +15,10 @@ func check(cond: bool, label: String) -> void:
 
 func _ready() -> void:
 	RpgInput.ensure_actions()
+	# Esta sonda prueba las mecánicas y sus animaciones, no sus requisitos (MecanicasCombate: objeto
+	# clave, zona Dinamax, Teraorbe): todas forzadas.
+	for k in MecanicasCombate.FLAGS:
+		MecanicasCombate.set_modo(k, MecanicasCombate.Modo.FORZADA)
 	# Más deprisa: los mensajes y animaciones cuentan fotogramas de física.
 	Engine.physics_ticks_per_second = 240
 	Engine.max_physics_steps_per_frame = 16

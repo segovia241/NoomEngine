@@ -102,6 +102,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Revisado a mano por el usuario — 0 %
 - **Mensajes y daño del clima como en B2W2** — 100 % (prueba `test_climas_combate`)
 - **Megaevolución, Z, Dinamax, Tera** — 100 % (`docs/BATTLE_MECHANICS.md`)
+- **Flags de las mecánicas** (0 no / 1 normal / 2 forzada; objeto clave, zona Dinamax, carga del Teraorbe; DEBUG > Combate y `VAR_MECANICA_*`) — 100 % (`test_mecanicas_combate`)
 - **Transición de la megaevolución** (oscurecer, partículas que envuelven, cambio de sprite) — 50 % (`test_megaevolucion`)
   - Sprites: Mega Charizard X animado — 100 %
   - Sprites: Mega Lucario animado — 0 % (no hay hoja animada en PokemonGodotPersonal; hoy, el fijo de Essentials)

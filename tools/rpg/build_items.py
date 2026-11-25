@@ -52,6 +52,20 @@ MAX_MOVES_ES = {
     "gmaxhydrosnipe": "Gigadisparo", "gmaxoneblow": "Gigagolpe brusco", "gmaxrapidflow": "Gigagolpe fluido",
 }
 
+# Objetos clave de las mecánicas de combate que Essentials no trae (el Mega Aro sí). Los pide
+# MecanicasCombate en modo normal; nombres oficiales en español.
+EXTRA_ITEMS = [
+    {"ID": "ZRING", "Name": "Pulsera Z", "NamePlural": "Pulseras Z", "Pocket": "8", "Price": "0",
+     "Description": "Pulsera que permite usar movimientos Z si el Pokémon lleva un cristal Z.",
+     "Flags": "KeyItem,ZRing"},
+    {"ID": "DYNAMAXBAND", "Name": "Maximuñequera", "NamePlural": "Maximuñequeras", "Pocket": "8",
+     "Price": "0", "Description": "Muñequera que permite dinamizar a los Pokémon en las zonas Dinamax.",
+     "Flags": "KeyItem,DynamaxBand"},
+    {"ID": "TERAORB", "Name": "Teraorbe", "NamePlural": "Teraorbes", "Pocket": "8", "Price": "0",
+     "Description": "Orbe que permite teracristalizar a un Pokémon. Se recarga en los Centros Pokémon.",
+     "Flags": "KeyItem,TeraOrb"},
+]
+
 # Efectos de Essentials (REBALANCED_HEALING_ITEM_AMOUNTS, Gen 7+).
 EFFECTS = {}
 
@@ -174,6 +188,8 @@ def effect_for(iid, it, flags):
 
 def main():
     items = parse(os.path.join(SRC, "PBS", "items.txt"))
+    known = {it["ID"].lower() for it in items}
+    items += [it for it in EXTRA_ITEMS if it["ID"].lower() not in known]
     out_dir = os.path.join(BASE, "data", "items")
     shutil.rmtree(out_dir, ignore_errors=True)
     os.makedirs(out_dir)

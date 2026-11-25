@@ -135,6 +135,9 @@ func able_count() -> int:
 func heal_party() -> void:
 	for p in party:
 		p.heal_full()
+	# Curar el equipo (Centro Pokémon, HealPlayerParty, volver a casa) recarga el Teraorbe, como en
+	# Escarlata y Púrpura.
+	flags.erase(NovaScript.FLAG_KEY + MecanicasCombate.FLAG_TERAORBE_SIN_CARGA)
 	party_changed.emit()
 
 

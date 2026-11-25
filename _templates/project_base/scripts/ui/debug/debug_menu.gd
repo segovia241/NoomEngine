@@ -559,7 +559,82 @@ func _build_battle_tab() -> Control:
 	_battle_double_check.toggled.connect(func(on: bool) -> void: battle_double = on)
 	right.add_child(_battle_double_check)
 	_button(right, "Comenzar combate", start_battle).theme_type_variation = GameTheme.BOTON_PRINCIPAL
+	tab.add_child(_build_mecanicas())
 	return tab
+
+
+## Flags de las mecánicas de combate (MecanicasCombate): un selector No / Normal / Forzada por
+## mecánica, la zona Dinamax y la carga del Teraorbe. Son los mismos que VAR_MECANICA_* de los .pks.
+var _mecanica_opts := {}
+var _mecanica_estado: Label
+var _zona_dinamax_check: CheckBox
+var _teraorbe_check: CheckBox
+
+
+func _build_mecanicas() -> Control:
+	var col := VBoxContainer.new()
+	col.name = "Mecanicas"
+	col.custom_minimum_size = Vector2(210, 0)
+	var t := Label.new()
+	t.text = "Mecánicas"
+	col.add_child(t)
+	for k in MecanicasCombate.FLAGS:
+		var row := HBoxContainer.new()
+		col.add_child(row)
+		var l := Label.new()
+		l.text = MecanicasCombate.NOMBRES[k]
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(l)
+		var o := OptionButton.new()
+		o.name = "Mecanica_" + k
+		for txt in ["No", "Normal", "Forzada"]:
+			o.add_item(txt)
+		o.item_selected.connect(func(i: int) -> void:
+			MecanicasCombate.set_modo(k, i)
+			_refresh_mecanicas())
+		row.add_child(o)
+		_mecanica_opts[k] = o
+	_zona_dinamax_check = CheckBox.new()
+	_zona_dinamax_check.text = "Zona Dinamax (FLAG_ZONA_DINAMAX)"
+	_zona_dinamax_check.toggled.connect(func(on: bool) -> void:
+		NovaScript.set_flag(MecanicasCombate.FLAG_ZONA_DINAMAX, on)
+		_refresh_mecanicas())
+	col.add_child(_zona_dinamax_check)
+	_teraorbe_check = CheckBox.new()
+	_teraorbe_check.text = "Teraorbe con carga"
+	_teraorbe_check.toggled.connect(func(on: bool) -> void:
+		NovaScript.set_flag(MecanicasCombate.FLAG_TERAORBE_SIN_CARGA, not on)
+		_refresh_mecanicas())
+	col.add_child(_teraorbe_check)
+	var row2 := HBoxContainer.new()
+	col.add_child(row2)
+	_button(row2, "Dar objetos clave", func() -> void:
+		for id in ["megaring", "zring", "dynamaxband", "teraorb"]:
+			if GameItem.get_item(StringName(id)) != null and not data.bag.has(StringName(id)):
+				data.bag.add(StringName(id), 1)
+		_refresh_mecanicas())
+	_mecanica_estado = Label.new()
+	_mecanica_estado.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_mecanica_estado.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.add_child(_mecanica_estado)
+	_refresh_mecanicas()
+	return col
+
+
+## Pone los selectores como están los flags y dice, por mecánica, si se ofrecerá y por qué no.
+func _refresh_mecanicas() -> void:
+	if _mecanica_estado == null:
+		return
+	var lines: PackedStringArray = []
+	for k in _mecanica_opts:
+		(_mecanica_opts[k] as OptionButton).set_block_signals(true)
+		(_mecanica_opts[k] as OptionButton).selected = MecanicasCombate.modo(k)
+		(_mecanica_opts[k] as OptionButton).set_block_signals(false)
+		var m := MecanicasCombate.motivo(k)
+		lines.append("%s: %s" % [MecanicasCombate.NOMBRES[k], "sí (si el Pokémon puede)" if m.is_empty() else "no, " + m])
+	_zona_dinamax_check.set_pressed_no_signal(NovaScript.get_flag(MecanicasCombate.FLAG_ZONA_DINAMAX))
+	_teraorbe_check.set_pressed_no_signal(MecanicasCombate.teraorbe_cargado())
+	_mecanica_estado.text = "\n".join(lines)
 
 
 func _fill_battle_species() -> void:
@@ -804,7 +879,7 @@ var _flag_box: VBoxContainer
 
 
 func _fill_flags() -> void:
-	_fill_flag_list(_flag_box, func(n: String) -> bool: return not n.begins_with("shader_") and not n.begins_with("weather_") and not n.begins_with("season_"))
+	_fill_flag_list(_flag_box, func(n: String) -> bool: return not n.begins_with("shader_") and not n.begins_with("weather_") and not n.begins_with("season_") and not n.begins_with("mecanica_"))
 
 
 # --- Shaders ----------------------------------------------------------------

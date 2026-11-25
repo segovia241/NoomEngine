@@ -13,6 +13,10 @@ func frames(n: int) -> void:
 
 func _ready() -> void:
 	RpgInput.ensure_actions()
+	# Esta sonda prueba las mecánicas y sus animaciones, no sus requisitos (MecanicasCombate: objeto
+	# clave, zona Dinamax, Teraorbe): todas forzadas.
+	for k in MecanicasCombate.FLAGS:
+		MecanicasCombate.set_modo(k, MecanicasCombate.Modo.FORZADA)
 	# 1. Animaciones
 	check(BattleAnimPlayer.exists("stat_up") and BattleAnimPlayer.exists("paralysis") and BattleAnimPlayer.exists("mega_evolution"), "animaciones comunes exportadas")
 	var prev: Node = load("res://scenes/battle/battle_stage_preview.tscn").instantiate()

@@ -177,6 +177,8 @@ func _ready() -> void:
 	_tipos_de_props()
 	if efectos_suelo == null and ResourceLoader.exists(EFECTOS_POR_DEFECTO):
 		efectos_suelo = load(EFECTOS_POR_DEFECTO)
+	# Zona Dinamax («zona_dinamax» del JSON del mapa; como RpgMap.dynamax_zone en los 2D).
+	MecanicasCombate.zona_dinamax_mapa = bool(info.get("zona_dinamax", false))
 	# Los interiores (área sin «exterior»): la transición de los combates de entrenador de interior.
 	if not bool(info.get("exterior", true)) and entorno == "ground":
 		entorno = "indoor"

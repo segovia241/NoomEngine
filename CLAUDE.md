@@ -21,6 +21,11 @@ Scripts de eventos (`.pks`, el lenguaje de Poryscript; `addons/nova_script`): us
 
 Qué falta para un juego jugable (comparado con B2W2, por fases): `docs/MVP.md`.
 
+Flags de las mecánicas de combate (Mega, Ultraexplosión, Z, Dinamax, Tera: 0 no, 1 normal con objeto
+clave / zona Dinamax / Teraorbe con carga, 2 forzada; DEBUG > Combate y `VAR_MECANICA_*` en los .pks):
+`MecanicasCombate` (`addons/nova_rpg/game/mecanicas_combate.gd`), `docs/BATTLE_MECHANICS.md`. Prueba:
+`tests/test_mecanicas_combate.gd`. Pruebas más rápidas en paralelo con poca RAM: `tests/run_paralelo.sh`.
+
 Extractor general de recursos de B2W2 a `extraido/bw2/` (PNG, OGG, JSON; no se versiona):
 `tools/extract/extract_bw2.py` (`docs/EXTRACTOR_BW2.md`). De momento: sprites de entrenador animados y
 su música, y los sprites del mapa (overworld) en el orden de Nova (`docs/guia_claude/13_sprites_overworld.md`;
