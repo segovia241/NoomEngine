@@ -124,8 +124,8 @@ func _debug() -> void:
 		o.item_selected.emit(2)
 		check(MecanicasCombate.modo("dynamax") == 2, "elegir «Forzada» cambia el flag")
 	var est: Label = null
-	for c in col.get_children():
-		if c is Label and c.text.contains("Teracristalización:"):
+	for c in col.find_children("*", "Label", true, false):
+		if c.text.contains("Teracristalización:"):
 			est = c
 	check(est != null and est.text.contains("Dinamax: sí") and est.text.contains("Teracristalización: no, falta Teraorbe"), "dice qué se ofrecerá y por qué no (%s)" % [est.text.replace("\n", " | ") if est else "-"])
 	menu.close()

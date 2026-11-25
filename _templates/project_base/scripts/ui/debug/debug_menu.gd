@@ -475,9 +475,20 @@ var _battle_name: LineEdit
 
 ## Pestaña Combate: una lista de especies (buscar, nivel) que se añade a tu equipo (el de la
 ## partida) o al del rival, las dos listas y «Comenzar combate».
+## Pestaña Combate: dos subpestañas para que quepa en 640 × 360: «Equipos» (especies, mi equipo y el
+## rival) y «Mecánicas» (los flags de MecanicasCombate).
 func _build_battle_tab() -> Control:
+	var wrap := TabContainer.new()
+	wrap.name = "Combate"
+	wrap.add_child(_build_battle_teams())
+	wrap.add_child(_build_mecanicas())
+	wrap.set_tab_title(1, "Mecánicas")   # el nodo se llama «Mecanicas» (sin tilde, para buscarlo)
+	return wrap
+
+
+func _build_battle_teams() -> Control:
 	var tab := HBoxContainer.new()
-	tab.name = "Combate"
+	tab.name = "Equipos"
 	var left := VBoxContainer.new()
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tab.add_child(left)
@@ -559,7 +570,6 @@ func _build_battle_tab() -> Control:
 	_battle_double_check.toggled.connect(func(on: bool) -> void: battle_double = on)
 	right.add_child(_battle_double_check)
 	_button(right, "Comenzar combate", start_battle).theme_type_variation = GameTheme.BOTON_PRINCIPAL
-	tab.add_child(_build_mecanicas())
 	return tab
 
 
@@ -572,30 +582,34 @@ var _teraorbe_check: CheckBox
 
 
 func _build_mecanicas() -> Control:
+	# Página «Mecánicas»: a la izquierda un selector por mecánica, la zona Dinamax, la carga del
+	# Teraorbe y «Dar objetos clave»; a la derecha, qué se ofrecerá en combate y por qué no.
+	var page := HBoxContainer.new()
+	page.name = "Mecanicas"
 	var col := VBoxContainer.new()
-	col.name = "Mecanicas"
-	col.custom_minimum_size = Vector2(210, 0)
-	var t := Label.new()
-	t.text = "Mecánicas"
-	col.add_child(t)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	page.add_child(col)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	col.add_child(grid)
 	for k in MecanicasCombate.FLAGS:
-		var row := HBoxContainer.new()
-		col.add_child(row)
 		var l := Label.new()
 		l.text = MecanicasCombate.NOMBRES[k]
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(l)
+		grid.add_child(l)
 		var o := OptionButton.new()
 		o.name = "Mecanica_" + k
 		for txt in ["No", "Normal", "Forzada"]:
 			o.add_item(txt)
+		o.custom_minimum_size = Vector2(96, 0)
 		o.item_selected.connect(func(i: int) -> void:
 			MecanicasCombate.set_modo(k, i)
 			_refresh_mecanicas())
-		row.add_child(o)
+		grid.add_child(o)
 		_mecanica_opts[k] = o
 	_zona_dinamax_check = CheckBox.new()
-	_zona_dinamax_check.text = "Zona Dinamax (FLAG_ZONA_DINAMAX)"
+	_zona_dinamax_check.text = "Zona Dinamax"
+	_zona_dinamax_check.tooltip_text = "FLAG_ZONA_DINAMAX: cuenta como zona Dinamax aunque el mapa no lo sea"
 	_zona_dinamax_check.toggled.connect(func(on: bool) -> void:
 		NovaScript.set_flag(MecanicasCombate.FLAG_ZONA_DINAMAX, on)
 		_refresh_mecanicas())
@@ -613,12 +627,18 @@ func _build_mecanicas() -> Control:
 			if GameItem.get_item(StringName(id)) != null and not data.bag.has(StringName(id)):
 				data.bag.add(StringName(id), 1)
 		_refresh_mecanicas())
+	var right := VBoxContainer.new()
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	page.add_child(right)
+	var t := Label.new()
+	t.text = "En el combate se ofrecerá:"
+	right.add_child(t)
 	_mecanica_estado = Label.new()
 	_mecanica_estado.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_mecanica_estado.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	col.add_child(_mecanica_estado)
+	right.add_child(_mecanica_estado)
 	_refresh_mecanicas()
-	return col
+	return page
 
 
 ## Pone los selectores como están los flags y dice, por mecánica, si se ofrecerá y por qué no.

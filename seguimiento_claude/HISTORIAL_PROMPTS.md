@@ -968,3 +968,9 @@ Rama `claude-pruebas-rapidas`: test_dinamax con sus tres partes a la vez (102 s 
 > en el menú debug, sección combate, flags de combate que se puedan usar con pks: usar o no cada mecánica (ligadas a objetos que debemos poseer; Dinamax/Tera según la zona u otra condición), que se puedan forzar; no más de una mecánica a menos que Showdown lo permita
 
 Rama `claude-flags-mecanicas`: `MecanicasCombate` (0 no / 1 normal / 2 forzada), objetos clave, zona Dinamax, carga del Teraorbe, `VAR_MECANICA_*`, DEBUG > Combate. Prueba `test_mecanicas_combate`; `test_bag` validada a mano por el usuario.
+
+## 222 · 2026-11-25 01:07 · resuelto
+
+> corrige el menú debug > la sección de combate, se sale de pantalla
+
+Combate con dos subpestañas (Equipos y Mecánicas) para caber en 640 × 360.
