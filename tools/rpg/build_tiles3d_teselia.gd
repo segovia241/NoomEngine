@@ -116,6 +116,20 @@ func _init() -> void:
 		ts.tiles[ids[n]]["esquinas_rectas"] = true
 	# Al final (para no mover los ids de los mapas ya hechos): la tierra de los huertos de Ciudad Hiún.
 	suelo.call("Tierra", {"tapa": _t("out65_zimen1")})
+	# Edificios y mobiliario de B2W2 como objetos «modelo» (se pintan como cualquier tile; Villa Raíz los usa).
+	# La huella de las casas es 2: su origen cae en la esquina sureste de la casilla pintada, y la puerta, una
+	# casilla al sur (a su izquierda en la casa de tejado azul; en su misma columna en las de Arenisca).
+	var ext := "res://graphics/bw2_campo/props/exterior/%s/model.glb"
+	var dec := "res://graphics/bw2_campo/props/decorado/%s/model.glb"
+	var icono := props.path_join("c12_b_01_kabe.png")
+	objeto.call("Casa de tejado azul", {"forma": "modelo", "modelo": ext % "aspertia_city/c12_build_01", "huella": 2, "sprite": icono, "bloquea": true})
+	objeto.call("Casa de Arenisca", {"forma": "modelo", "modelo": ext % "compartidos/t06_house_01", "huella": 2, "sprite": icono, "bloquea": true})
+	objeto.call("Casa de ladrillo", {"forma": "modelo", "modelo": ext % "compartidos/t06_house_02", "huella": 2, "sprite": icono, "bloquea": true})
+	objeto.call("Cartel de madera", {"forma": "modelo", "modelo": ext % "carteles/sign01", "huella": 1, "sprite": _cartel(), "bloquea": true})
+	objeto.call("Letrero", {"forma": "modelo", "modelo": ext % "carteles/sign03", "huella": 1, "sprite": _cartel(), "bloquea": true})
+	objeto.call("Buzón", {"forma": "modelo", "modelo": dec % "poste_00", "huella": 1, "sprite": _cartel(), "bloquea": true})
+	objeto.call("Banco", {"forma": "modelo", "modelo": dec % "banco_00", "huella": 1, "sprite": _t("fence_01"), "bloquea": true})
+	objeto.call("Jardinera", {"forma": "modelo", "modelo": dec % "jardinera_02", "huella": 1, "sprite": _t("fence_01"), "bloquea": true})
 	var err := ts.guardar()
 	var fallos := ids.keys().filter(func(k: String) -> bool: return int(ids[k]) == 0)
 	print("Tileset Teselia: %d tiles en %s (%s)%s" % [ts.orden.size(), ts.ruta, error_string(err),

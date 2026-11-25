@@ -564,6 +564,86 @@
 			"tapa": "tierra.png",
 			"tipo": 8388608,
 			"id": 35
+		},
+		{
+			"nombre": "Casa de tejado azul",
+			"clase": "objeto",
+			"forma": "modelo",
+			"bloquea": true,
+			"modelo": "res://graphics/bw2_campo/props/exterior/aspertia_city/c12_build_01/model.glb",
+			"huella": 2,
+			"sprite": "pared_de_casa.png",
+			"id": 36
+		},
+		{
+			"nombre": "Casa de Arenisca",
+			"clase": "objeto",
+			"forma": "modelo",
+			"bloquea": true,
+			"modelo": "res://graphics/bw2_campo/props/exterior/compartidos/t06_house_01/model.glb",
+			"huella": 2,
+			"sprite": "pared_de_casa.png",
+			"id": 37
+		},
+		{
+			"nombre": "Casa de ladrillo",
+			"clase": "objeto",
+			"forma": "modelo",
+			"bloquea": true,
+			"modelo": "res://graphics/bw2_campo/props/exterior/compartidos/t06_house_02/model.glb",
+			"huella": 2,
+			"sprite": "pared_de_casa.png",
+			"id": 38
+		},
+		{
+			"nombre": "Cartel de madera",
+			"clase": "objeto",
+			"forma": "modelo",
+			"bloquea": true,
+			"modelo": "res://graphics/bw2_campo/props/exterior/carteles/sign01/model.glb",
+			"huella": 1,
+			"sprite": "cartel.png",
+			"id": 39
+		},
+		{
+			"nombre": "Letrero",
+			"clase": "objeto",
+			"forma": "modelo",
+			"bloquea": true,
+			"modelo": "res://graphics/bw2_campo/props/exterior/carteles/sign03/model.glb",
+			"huella": 1,
+			"sprite": "cartel.png",
+			"id": 40
+		},
+		{
+			"nombre": "Buzón",
+			"clase": "objeto",
+			"forma": "modelo",
+			"bloquea": true,
+			"modelo": "res://graphics/bw2_campo/props/decorado/poste_00/model.glb",
+			"huella": 1,
+			"sprite": "cartel.png",
+			"id": 41
+		},
+		{
+			"nombre": "Banco",
+			"clase": "objeto",
+			"forma": "modelo",
+			"bloquea": true,
+			"modelo": "res://graphics/bw2_campo/props/decorado/banco_00/model.glb",
+			"huella": 1,
+			"sprite": "valla.png",
+			"id": 42
+		},
+		{
+			"nombre": "Jardinera",
+			"clase": "objeto",
+			"forma": "modelo",
+			"bloquea": true,
+			"modelo": "res://graphics/bw2_campo/props/decorado/jardinera_02/model.glb",
+			"huella": 1,
+			"sprite": "valla.png",
+			"id": 43
 		}
 	],
 	"pared": "_pared.png",

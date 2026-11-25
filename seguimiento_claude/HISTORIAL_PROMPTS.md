@@ -1094,3 +1094,9 @@ El camino de tierra y el pavimento del pueblo no siguen las casillas en B2W2: va
 > commitear y abrir nueva rama; ver el diseño del primer pueblo de pokeemerald e intentar recrearlo con el estilo remasterizado de B2W2
 
 Rama `claude-villa-raiz-bw2`. `tools/rpg/build_mapa_villa_raiz.gd` → mapa `villa_raiz`: Littleroot Town leído de pokeemerald (map.bin) y rehecho con tiles 3D de Teselia y modelos de B2W2 (casas de Pueblo Arenisca, carteles, árboles de Hiún, flores, 3 vecinos, bosque alrededor). Sin interiores ni salida a otro mapa. Pasan test_tiles3d y test_nuevo_mapa_3d.
+
+## 243 · 2026-11-25 09:40 · resuelto
+
+> cambia las 2 casas por otra, decora mejor el mapa, coloca buenos caminos, remasteriza bien, todo con los tiles 3D
+
+Villa Raíz solo con tiles 3D: casas de tejado azul, laboratorio de ladrillo, calles de tierra, estanque, jardín, bancos, arbustos, rocas y el bosque sobre un escalón de 16. Tiles de objeto «modelo» nuevos en Teselia (casas, cartel, letrero, buzón, banco, jardinera), al final del tileset. Pasan las cuatro pruebas de tiles.

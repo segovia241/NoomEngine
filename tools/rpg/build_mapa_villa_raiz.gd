@@ -30,23 +30,41 @@ const M_ARENA := 0x201
 const M_ARBOL := [0x1D4, 0x1D6]
 ## La salida al norte (columnas de Esmeralda) y la llegada (delante de la casa del jugador).
 const SALIDA := [10, 11]
-const LLEGADA := Vector2i(5, 9)
-const PROPS := "res://graphics/bw2_campo/props/exterior/"
-## Edificios: modelo, casilla de la puerta en Esmeralda y caja del modelo en planta (x0, z0, x1, z1 desde
-## su origen). La puerta de estas casas queda una casilla al sur de su origen (así están en Pueblo Arenisca).
+const LLEGADA := Vector2i(5, 10)
+## Edificios (tiles de objeto «modelo»): tile, casilla de la puerta en Esmeralda, columnas que hay de la puerta
+## al origen del modelo y su caja en planta desde ese origen (x0, z0, x1, z1): lo que bloquea.
 const EDIFICIOS := [
-	{"nombre": "CasaJugador", "modelo": "compartidos/t06_house_01", "puerta": Vector2i(5, 8), "caja": [-30, -43, 54, 34]},
-	{"nombre": "CasaRival", "modelo": "compartidos/t06_house_01", "puerta": Vector2i(14, 8), "caja": [-30, -43, 54, 34]},
-	{"nombre": "Laboratorio", "modelo": "compartidos/t06_house_02", "puerta": Vector2i(7, 16), "caja": [-35, -40, 58, 29]},
+	{"tile": "Casa de tejado azul", "puerta": Vector2i(5, 8), "dx": 1, "caja": [-34, -58, 56, 45]},
+	{"tile": "Casa de tejado azul", "puerta": Vector2i(14, 8), "dx": 1, "caja": [-34, -58, 56, 45]},
+	{"tile": "Casa de ladrillo", "puerta": Vector2i(7, 16), "dx": 0, "caja": [-35, -40, 58, 29]},
 ]
-## Carteles: casilla (de Esmeralda, movida donde la casa de B2W2 es más ancha), modelo y texto.
+## Carteles y buzones: casilla (la de Esmeralda, o al lado donde la casa de B2W2 es más ancha), tile y texto.
 const CARTELES := [
-	{"nombre": "BuzonJugador", "casilla": Vector2i(2, 9), "modelo": "carteles/sign03", "mensaje": "Casa de {nombre}."},
-	{"nombre": "BuzonRival", "casilla": Vector2i(11, 9), "modelo": "carteles/sign03", "mensaje": "Casa de los vecinos."},
-	{"nombre": "CartelPueblo", "casilla": Vector2i(15, 13), "modelo": "carteles/sign01",
+	{"nombre": "BuzonJugador", "casilla": Vector2i(3, 10), "tile": "Buzón", "mensaje": "Casa de {nombre}."},
+	{"nombre": "BuzonRival", "casilla": Vector2i(12, 10), "tile": "Buzón", "mensaje": "Casa de los vecinos."},
+	{"nombre": "CartelPueblo", "casilla": Vector2i(15, 13), "tile": "Cartel de madera",
 		"mensaje": "VILLA RAÍZ\nUn pueblo que no se tiñe de ningún color."},
-	{"nombre": "CartelLaboratorio", "casilla": Vector2i(6, 17), "modelo": "carteles/sign03", "mensaje": "LABORATORIO POKéMON\ndel PROFESOR."},
+	{"nombre": "CartelLaboratorio", "casilla": Vector2i(6, 17), "tile": "Letrero", "mensaje": "LABORATORIO POKéMON\ndel PROFESOR."},
 ]
+## La remasterización (lo que Esmeralda no tiene), en casillas de Esmeralda: caminos de tierra de dos casillas,
+## un estanque, un jardín de flores, bancos, arbustos y rocas; y el bosque de alrededor, sobre un escalón.
+const CAMINOS := [
+	[Vector2i(10, -MARGEN), Vector2i(11, 18)],   # la calle del norte (hacia la Ruta 101) al sur
+	[Vector2i(4, 11), Vector2i(15, 12)],         # la calle de las casas
+	[Vector2i(5, 10), Vector2i(5, 10)], [Vector2i(14, 10), Vector2i(14, 10)],   # de cada porche a la calle
+	[Vector2i(7, 17), Vector2i(11, 18)],         # al laboratorio
+]
+const ESTANQUE := [Vector2i(13, 15), Vector2i(17, 17)]
+const JARDIN := [Vector2i(0, 13), Vector2i(1, 15)]
+const OBJETOS := [
+	["Banco", Vector2i(13, 13)], ["Banco", Vector2i(9, 14)],
+	["Jardinera", Vector2i(8, 19)], ["Jardinera", Vector2i(12, 19)],
+	["Arbusto", Vector2i(2, 4)], ["Arbusto", Vector2i(17, 4)], ["Arbusto", Vector2i(9, 9)], ["Arbusto", Vector2i(12, 14)],
+	["Arbusto", Vector2i(2, 18)], ["Roca grande", Vector2i(18, 14)],
+	["Flores rosas", Vector2i(8, 13)], ["Flores rosas", Vector2i(17, 18)], ["Flores rosas", Vector2i(13, 4)], ["Flores rosas", Vector2i(7, 3)],
+]
+## Alto del escalón sobre el que queda el bosque de alrededor.
+const ESCALON := 16
 
 var r: RejillaTiles3D
 var t := {}
@@ -100,29 +118,23 @@ func _init() -> void:
 		for v: Vector2i in [c, c + Vector2i(1, 0), c + Vector2i(0, 1), c + Vector2i(1, 1)]:
 			if r.celdas.has(v):
 				r.colisiones[v] = 1
-	# La salida a la Ruta 101: hierba alta al fondo del pasillo del norte.
-	for y in range(0, MARGEN - 2):
-		for x: int in SALIDA:
-			r.pintar(Vector2i(x + MARGEN, y), t["Hierba alta"])
-	var h := Historial3D.new(doc)
-	# Los edificios (su caja en planta bloquea) y los carteles.
+	_remasterizar(m, lado)
+	# Los edificios (su caja en planta bloquea, menos el escalón del porche delante de la puerta) y los carteles.
 	for e: Dictionary in EDIFICIOS:
 		var puerta: Vector2i = (e["puerta"] as Vector2i) + m
-		var origen := Vector3(puerta.x * TILE, 0.0, (puerta.y - 1) * TILE)
+		var ancla := puerta + Vector2i(int(e["dx"]) - 1, -2)
+		var origen := Vector2((ancla.x + 1) * TILE, (ancla.y + 1) * TILE)
 		var caja: Array = e["caja"]
 		for c: Vector2i in r.celdas:
 			var cx := (c.x + 0.5) * TILE - origen.x
-			var cz := (c.y + 0.5) * TILE - origen.z
-			if cx > float(caja[0]) and cx < float(caja[2]) and cz > float(caja[1]) and cz < float(caja[3]):
+			var cz := (c.y + 0.5) * TILE - origen.y
+			if cx > float(caja[0]) and cx < float(caja[2]) and cz > float(caja[1]) and cz < float(caja[3]) \
+					and not (c.x == puerta.x and c.y > puerta.y):
 				r.colisiones[c] = 1
-		if doc.anadir(str(e["nombre"]), PROPS + str(e["modelo"]) + "/model.glb", Transform3D(Basis(), origen)).is_empty():
-			push_error(doc.error)
+		r.pintar(ancla, t[str(e["tile"])])
 	for d: Dictionary in CARTELES:
-		var c: Vector2i = (d["casilla"] as Vector2i) + m
-		r.colisiones[c] = 1
-		if doc.anadir(str(d["nombre"]), PROPS + str(d["modelo"]) + "/model.glb",
-				Transform3D(Basis(), Vector3((c.x + 0.5) * TILE, 0.0, (c.y + 0.5) * TILE))).is_empty():
-			push_error(doc.error)
+		r.pintar((d["casilla"] as Vector2i) + m, t[str(d["tile"])])
+	var h := Historial3D.new(doc)
 	h.ejecutar(ComandoTiles3D.new(r, "Villa Raíz"))
 	_personajes(h, m)
 	doc.info["llegada"] = [LLEGADA.x + MARGEN, LLEGADA.y + MARGEN]
@@ -141,15 +153,35 @@ func _init() -> void:
 	quit(0)
 
 
+func _rect(a: Vector2i, b: Vector2i, m: Vector2i, nombre: String) -> void:
+	for c in RejillaTiles3D.rectangulo(a + m, b + m):
+		if r.celdas.has(c):
+			r.pintar(c, t[nombre])
+
+
+func _remasterizar(m: Vector2i, lado: int) -> void:
+	for par: Array in CAMINOS:
+		_rect(par[0], par[1], m, "Camino")
+	_rect(ESTANQUE[0], ESTANQUE[1], m, "Lago")
+	_rect(JARDIN[0], JARDIN[1], m, "Flores")
+	for o: Array in OBJETOS:
+		r.pintar((o[1] as Vector2i) + m, t[str(o[0])])
+	# El bosque de alrededor, un escalón por encima del pueblo (menos la salida del norte).
+	for c: Vector2i in r.celdas:
+		var dentro := c.x >= MARGEN and c.x < MARGEN + LADO and c.y >= MARGEN and c.y < MARGEN + LADO
+		if not dentro and not (c.y < MARGEN and (c.x - MARGEN) in SALIDA):
+			r.poner_altura(c, ESCALON)
+
+
 func _personajes(h: Historial3D, m: Vector2i) -> void:
 	var g := "res://data/characters/bw2/%s.tres"
 	var lista: Array = [
 		{"nombre": "Nina", "graficos": g % "lass", "casilla": Vector2i(16, 10), "mirando": 1,
 			"mensaje": "¡Si sales a la hierba alta sin un Pokémon, te pueden atacar los salvajes!"},
-		{"nombre": "Vecino", "graficos": g % "hiker", "casilla": Vector2i(12, 13), "mirando": 1, "comportamiento": 1,
+		{"nombre": "Vecino", "graficos": g % "hiker", "casilla": Vector2i(8, 14), "mirando": 1, "comportamiento": 1,
 			"mensaje": "En el laboratorio del PROFESOR investigan a los Pokémon.\n\nÉl casi nunca está: siempre anda por el campo."},
-		{"nombre": "Chico", "graficos": g % "youngster", "casilla": Vector2i(14, 17), "mirando": 1,
-			"mensaje": "Este pueblo es el de Pokémon Esmeralda, rehecho con los tiles 3D y los modelos de B2W2."},
+		{"nombre": "Chico", "graficos": g % "youngster", "casilla": Vector2i(12, 16), "mirando": 2,
+			"mensaje": "Este pueblo es el de Pokémon Esmeralda, rehecho solo con tiles 3D al estilo de B2W2."},
 	]
 	for d: Dictionary in CARTELES:
 		lista.append({"nombre": str(d["nombre"]) + "Texto", "casilla": d["casilla"], "cartel": true, "estilo": "cartel_0", "mensaje": d["mensaje"]})
