@@ -360,6 +360,15 @@ Prueba: `tests/test_ruta_tiles3d.gd` («Villa Raíz»).
 No tiene interiores (las puertas no llevan warp) ni la salida a otro mapa. Capturas:
 `docs/screenshots/villa_raiz/` (`esmeralda.png`, el original; `villa_raiz.png`, el resultado).
 
+### El escalón bajo, en talud (25/11/2026)
+
+Un desnivel de menos de 32 cuyo pie se pisa (los salientes de la Ruta 101) salía como una caja: labio y pared
+vertical, con las esquinas a 90°. Ahora va en talud dentro de la casilla (`MallaTiles3D._talud_bajo`): la tapa
+acaba `BAJO_TAPA` (10) antes del borde, el labio baja hasta `BAJO_LABIO` (5) y una cuesta con la pared baja
+llega al pie en el borde. Las esquinas que sobresalen se cortan en diagonal (`BAJO_CHAFLAN`) y en los
+rincones la casilla de la esquina corta su tapa en diagonal y pone la pieza que une los dos taludes
+(`_rincon_bajo`). Los desniveles de 32 o más siguen como estaban.
+
 ### Ruta 101: la primera ruta de Esmeralda, con relieve y estanques (25/11/2026)
 
 `tools/rpg/build_mapa_ruta_101.gd` genera `ruta_101` como Villa Raíz: el diseño se lee de pokeemerald

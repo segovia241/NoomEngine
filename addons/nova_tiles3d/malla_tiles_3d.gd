@@ -44,6 +44,13 @@ const MURO_BAJO := 28.0
 ## Cuántas casillas sigue el labio metido de una meseta a lo largo de la obra que tiene al lado a su misma
 ## altura (en B2W2 el labio de la meseta de Ciudad Hiún sigue tres casillas y media junto a la plaza; aquí, casillas enteras).
 const LABIO_SIGUE := 4
+## El escalón BAJO (menos de PARED_ALTA) cuyo pie se pisa: en talud dentro de la casilla, no en caja. La tapa
+## acaba BAJO_TAPA antes del borde, el labio baja LABIO_CAIDA hasta BAJO_LABIO del borde, y de ahí una cuesta
+## (la pared baja) llega al pie en el borde. Las esquinas que sobresalen se cortan BAJO_CHAFLAN en diagonal y
+## los rincones se cierran con su pieza en diagonal (_rincon_bajo).
+const BAJO_TAPA := 10.0
+const BAJO_LABIO := 5.0
+const BAJO_CHAFLAN := 6.0
 ## Desfase de los peldaños (en anchos de textura) desde lo alto de la escalera, como en B2W2.
 const ESCALON_FASE := 0.9
 
@@ -115,27 +122,52 @@ static func _casilla(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2
 		var v: Vector3 = p[k]
 		for l: int in [(k + 3) % 4, k]:
 			if int(lados[l]["modo"]) == DENTRO:
-				v -= (lados[l]["n"] as Vector3) * LABIO
+				v -= (lados[l]["n"] as Vector3) * float(lados[l].get("meter", LABIO))
 		poli.append({"v": v, "k": k})
+	# El contorno de la tapa: el de arriba, con los rincones de los escalones bajos cortados en diagonal.
+	var contorno: Array = []
+	var rincones := {}
+	for k in 4:
+		var pie := _rincon_bajo(r, ts, c, k, lados) if not inclinada and ts != null else NAN
+		if is_nan(pie):
+			contorno.append(poli[k])
+			continue
+		rincones[k] = pie
+		var n1: Vector3 = lados[(k + 3) % 4]["n"]
+		var n2: Vector3 = lados[k]["n"]
+		contorno.append({"v": (p[k] as Vector3) - n2 * BAJO_TAPA, "k": k})
+		contorno.append({"v": (p[k] as Vector3) - n1 * BAJO_TAPA, "k": k})
 	var luces := [LUZ_TAPA, LUZ_TAPA, LUZ_TAPA, LUZ_TAPA]
 	if inclinada and RejillaTiles3D.escalera(suelo):
 		_escalera(g, r, ts, c, t, p, dir_rampa, tx)
 	elif inclinada:
 		_quad_tapa(g, _sup(g, str(t.get("tapa", "")), true, fot, fps), p, 0.0, tx)
 	elif not _rellano(g, r, ts, c, t, p, tx):
-		_poligono_tapa(_sup(g, str(t.get("tapa", "")), true, fot, fps), poli, luces, 0.0, tx)
+		_poligono_tapa(_sup(g, str(t.get("tapa", "")), true, fot, fps), contorno, luces, 0.0, tx)
 	if not inclinada:
 		for capa: Variant in t.get("capas", []):
 			if capa is Array and (capa as Array).size() >= 2:
 				# [png, altura] o [png, altura, fotogramas, fps]: una capa animada (las flores).
 				var fc := int(capa[2]) if (capa as Array).size() > 2 else 1
 				var vc := float(capa[3]) if (capa as Array).size() > 3 else 0.0
-				_poligono_tapa(_sup(g, str(capa[0]), true, fc, vc), poli, luces, float(capa[1]), tx)
+				_poligono_tapa(_sup(g, str(capa[0]), true, fc, vc), contorno, luces, float(capa[1]), tx)
 		# El agua nativa (AguaTiles3D) pone su propia orilla: la tapa del tile queda de fondo, sin borde.
 		var borde := str(t.get("borde", "")) if not bool(t.get("agua_nativa", false)) else ""
 		if not borde.is_empty():
-			_borde(g, r, ts, c, poli, luces, borde, int(t.get("piezas", 47)))
-	_bordes(g, r, ts, c, p, poli, lados, _texturas_borde(ts, t), tx)
+			_borde(g, r, ts, c, contorno, luces, borde, int(t.get("piezas", 47)))
+	var tex_borde := _texturas_borde(ts, t)
+	_bordes(g, r, ts, c, p, poli, lados, tex_borde, tx)
+	# Las piezas de los rincones de los escalones bajos: labio y cuesta en diagonal, hasta el pie.
+	for k: int in rincones:
+		var n1: Vector3 = lados[(k + 3) % 4]["n"]
+		var n2: Vector3 = lados[k]["n"]
+		var esq: Vector3 = p[k]
+		var baja := Vector3(0, LABIO_CAIDA, 0)
+		var m1 := esq - n2 * BAJO_LABIO - baja
+		var m2 := esq - n1 * BAJO_LABIO - baja
+		_tira(g, ts, tex_borde["cornisa"], esq - n2 * BAJO_TAPA, esq - n1 * BAJO_TAPA, m1, m2, true, tx)
+		var fondo := Vector3(esq.x, float(rincones[k]), esq.z)
+		_tira(g, ts, tex_borde["baja"], m1, m2, fondo, fondo, true, tx)
 	var ob := int(dato[2])
 	if ob & 0xffff > 0 and ts != null and ts.tiene(ob & 0xffff):
 		_objeto(g, ts, ob & 0xffff, (ob >> 16) & 0x3, c, (e[0] + e[1] + e[2] + e[3]) / 4.0)
@@ -430,7 +462,50 @@ static func _lado(r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, l: int, seguir 
 	elif ya - minf(ba, bb) >= LABIO:
 		# También junto a una cuesta o una escalera que llega arriba: el labio sigue hasta el final.
 		d["modo"] = DENTRO
+		if llano and caida >= LABIO and caida < PARED_ALTA:
+			d["bajo"] = true
+			d["meter"] = BAJO_TAPA
 	return d
+
+
+## ¿Es el lado `d` un escalón bajo en talud (DENTRO con `bajo`)?
+static func _bajo(d: Dictionary) -> bool:
+	return int(d["modo"]) == DENTRO and bool(d.get("bajo", false))
+
+
+## El rincón de un escalón bajo en la esquina `k` de `c`: la casilla no tiene desnivel por los dos lados de
+## esa esquina, pero la de su diagonal está más baja y las dos vecinas llevan ahí su talud. Devuelve la altura
+## del pie, o NAN si no hay rincón. La casilla corta entonces esa esquina en diagonal y pone la pieza que une
+## los dos taludes.
+static func _rincon_bajo(r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, k: int, lados: Array = []) -> float:
+	var s1 := (k + 3) % 4
+	var s2 := k
+	var n1: Vector2i = RejillaTiles3D.LADOS[s1][0]
+	var n2: Vector2i = RejillaTiles3D.LADOS[s2][0]
+	if not r.celdas.has(c) or not r.celdas.has(c + n1) or not r.celdas.has(c + n2):
+		return NAN
+	var mio1: Dictionary = lados[s1] if lados.size() == 4 else _lado(r, ts, c, s1)
+	var mio2: Dictionary = lados[s2] if lados.size() == 4 else _lado(r, ts, c, s2)
+	if int(mio1["modo"]) != SIN_BORDE or int(mio2["modo"]) != SIN_BORDE or RejillaTiles3D.rampa(int(r.celdas[c][1])) != 0:
+		return NAN
+	var da := _lado(r, ts, c + n1, s2)
+	var db := _lado(r, ts, c + n2, s1)
+	var alto := r.altura_real(c)
+	if not _bajo(da) or not _bajo(db) or not is_equal_approx(float(da["ya"]), alto) or not is_equal_approx(float(db["ya"]), alto) \
+			or not is_equal_approx(float(da["ba"]), float(db["ba"])):
+		return NAN
+	return float(da["ba"])
+
+
+## ¿Hay un rincón de escalón bajo (_rincon_bajo) en la casilla `c` cuya esquina cae en el punto `punto`?
+static func _rincon_en(r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, punto: Vector3) -> bool:
+	if not r.celdas.has(c):
+		return false
+	for k in 4:
+		var esq := Vector2(c.x + (1 if k in [1, 2] else 0), c.y + (1 if k in [2, 3] else 0)) * TILE
+		if is_equal_approx(esq.x, punto.x) and is_equal_approx(esq.y, punto.z):
+			return not is_nan(_rincon_bajo(r, ts, c, k))
+	return false
 
 
 ## ¿Tiene labio metido (DENTRO, con desnivel de verdad) por el lado `l` alguna de las LABIO_SIGUE casillas que
@@ -541,6 +616,9 @@ static func _bordes(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i
 			DENTRO:
 				var ta: Vector3 = poli[l]["v"]
 				var tb: Vector3 = poli[(l + 1) % 4]["v"]
+				if _bajo(d):
+					_talud_bajo(g, r, ts, c, l, a, b, ta, tb, d, lados, tex, tx)
+					continue
 				var ras := bool(d.get("ras", false))
 				var ea := a - Vector3(0, LABIO_CAIDA if ras else minf(LABIO_CAIDA, a.y - float(d["ba"])), 0)
 				var eb := b - Vector3(0, LABIO_CAIDA if ras else minf(LABIO_CAIDA, b.y - float(d["bb"])), 0)
@@ -575,7 +653,15 @@ static func _bordes(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i
 		var d1: Dictionary = lados[(k + 3) % 4]
 		var d2: Dictionary = lados[k]
 		var esq: Vector3 = p[k]
-		if int(d1["modo"]) == FUERA and int(d2["modo"]) == FUERA and is_equal_approx(float(d1["bb"]), float(d2["ba"])):
+		if _bajo(d1) and _bajo(d2) and is_equal_approx(float(d1["bb"]), float(d2["ba"])):
+			# Dos escalones bajos: la esquina, cortada en diagonal (un triángulo de cuesta hasta el pie).
+			var n1: Vector3 = d1["n"]
+			var n2: Vector3 = d2["n"]
+			var arriba := esq - (n1 + n2) * BAJO_LABIO - Vector3(0, LABIO_CAIDA, 0)
+			var pie1 := Vector3(esq.x, float(d2["ba"]), esq.z) - n2 * BAJO_CHAFLAN
+			var pie2 := Vector3(esq.x, float(d2["ba"]), esq.z) - n1 * BAJO_CHAFLAN
+			_tira(g, ts, tex["baja"], arriba, arriba, pie1, pie2, true, tx)
+		elif int(d1["modo"]) == FUERA and int(d2["modo"]) == FUERA and is_equal_approx(float(d1["bb"]), float(d2["ba"])):
 			_esquina_talud(g, ts, esq, d1["n"], d2["n"], d2["ba"], _texturas_borde(ts, {}) if bool(d2.get("natural", false)) else tex, tx)
 		elif int(d1["modo"]) == AGUA and int(d2["modo"]) == AGUA:
 			var caida: float = esq.y - float(d2["ba"])
@@ -584,6 +670,42 @@ static func _bordes(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i
 			_vertice(s, esq, Vector2(8.0 * tx, 0.0), 1.0)
 			_vertice(s, esq + (d1["n"] as Vector3) * LABIO - Vector3(0, caida, 0), Vector2(0.0, filas), 1.0)
 			_vertice(s, esq + (d2["n"] as Vector3) * LABIO - Vector3(0, caida, 0), Vector2(16.0 * tx, filas), 1.0)
+
+
+## El lado `l` en escalón bajo (DENTRO con `bajo`): el labio de la tapa (ta-tb) hasta BAJO_LABIO del borde y la
+## cuesta hasta el pie, en el borde. En las esquinas que sobresalen (el lado de al lado también es escalón
+## bajo) se cortan en diagonal: la esquina la pone _bordes. Donde acaba sin doblar, se cierra su costado (salvo
+## que la casilla de al lado ponga ahí su rincón).
+static func _talud_bajo(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, l: int, a: Vector3, b: Vector3, ta: Vector3, tb: Vector3, d: Dictionary, lados: Array, tex: Dictionary, tx: float) -> void:
+	var n: Vector3 = d["n"]
+	var eje_x: bool = d["eje_x"]
+	var pie: float = d["ba"]
+	var baja := Vector3(0, LABIO_CAIDA, 0)
+	var la := a - n * BAJO_LABIO - baja
+	var lb := b - n * BAJO_LABIO - baja
+	var pa := Vector3(a.x, pie, a.z)
+	var pb := Vector3(b.x, pie, b.z)
+	var otro_a: Dictionary = lados[(l + 3) % 4]
+	var otro_b: Dictionary = lados[(l + 1) % 4]
+	if _bajo(otro_a):
+		la -= (otro_a["n"] as Vector3) * BAJO_LABIO
+		pa -= (otro_a["n"] as Vector3) * BAJO_CHAFLAN
+	if _bajo(otro_b):
+		lb -= (otro_b["n"] as Vector3) * BAJO_LABIO
+		pb -= (otro_b["n"] as Vector3) * BAJO_CHAFLAN
+	_tira(g, ts, tex["cornisa"], ta, tb, la, lb, eje_x, tx)
+	_tira(g, ts, tex["baja"], la, lb, pa, pb, eje_x, tx)
+	for punta: Array in [[a, ta, la, pa, otro_a, (l + 3) % 4], [b, tb, lb, pb, otro_b, (l + 1) % 4]]:
+		var otro: Dictionary = punta[4]
+		var lado_otro := int(punta[5])
+		if int(otro["modo"]) in [DENTRO, FUERA] or _sigue(r, ts, c, l, lado_otro, DENTRO, a.y, pie):
+			continue
+		var vecina: Vector2i = c + (RejillaTiles3D.LADOS[lado_otro][0] as Vector2i)
+		if _rincon_en(r, ts, vecina, punta[0]):
+			continue
+		var s := _sup(g, tex["pared"], true, 1, 0.0)
+		for q: Vector3 in [punta[0], punta[1], punta[2], punta[0], punta[2], punta[3]]:
+			_vertice(s, q, Vector2(q.z if eje_x else q.x, -q.y) * tx, 1.0)
 
 
 ## ¿Sigue el borde del lado `l` de `c` en la casilla de al lado (la del lado `la`), con el mismo modo y las

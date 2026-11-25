@@ -168,6 +168,21 @@ func _ruta_101() -> void:
 			"el saliente grande es un escalón de 16 que no se cruza")
 	check(cuesta == 7 and r.permite_paso(Vector2i(22, 12), Vector2i(22, 11)), "y se sube por la cuesta del este (%d casillas)" % cuesta)
 	check(r.bloquea(Vector2i(15, 19)) and r.altura_de(Vector2i(15, 19)) == 16, "el saliente corto es una loma que bloquea")
+	# El escalón bajo va en talud (no en caja), con la esquina que sobresale y el rincón en diagonal.
+	var lado_sur := MallaTiles3D._lado(r, r.tileset, Vector2i(14, 11), 2)
+	check(MallaTiles3D._bajo(lado_sur) and is_equal_approx(float(lado_sur["meter"]), MallaTiles3D.BAJO_TAPA), "el escalón de 16 es un talud dentro de la casilla")
+	var rincones := 0
+	var esquinas := 0
+	for c: Vector2i in r.celdas:
+		var ls: Array = []
+		for l in 4:
+			ls.append(MallaTiles3D._lado(r, r.tileset, c, l))
+		for k in 4:
+			if not is_nan(MallaTiles3D._rincon_bajo(r, r.tileset, c, k, ls)):
+				rincones += 1
+			if MallaTiles3D._bajo(ls[(k + 3) % 4]) and MallaTiles3D._bajo(ls[k]):
+				esquinas += 1
+	check(rincones >= 1 and esquinas >= 1, "con rincones (%d) y esquinas (%d) en diagonal" % [rincones, esquinas])
 	# Ida y vuelta con Villa Raíz.
 	var ida: Array = doc.warps()
 	var villa := Mapa3DDoc.abrir(_proj, "villa_raiz")

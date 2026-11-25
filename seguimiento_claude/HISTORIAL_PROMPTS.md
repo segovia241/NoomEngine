@@ -1154,3 +1154,9 @@ Solo apareció ahí (el script de capturas lo teletransporta). Comprobado en el 
 > prueba a hacer la primera ruta remasterizada de pokeemerald, colocando otros estanques
 
 `tools/rpg/build_mapa_ruta_101.gd` → `ruta_101`: la Ruta 101 leída de pokeemerald, con los salientes como relieve (piso de 16 y cuesta), los claros como estanques de agua nativa (30 casillas), loma, flores, bosque y warp de ida y vuelta con Villa Raíz. Pasan las cuatro pruebas de tiles (con comprobaciones de la ruta).
+
+## 253 · 2026-11-25 16:10 · resuelto
+
+> corregir eso, no debería suceder, mira cómo está cuadrado (el saliente de la Ruta 101)
+
+El escalón bajo (menos de 32, con pie que se pisa) va ahora en talud dentro de la casilla, con las esquinas que sobresalen cortadas en diagonal y los rincones cerrados con su pieza (`_talud_bajo`, `_rincon_bajo`). Ciudad Hiún no cambia (83,2 %). Pasan las pruebas de tiles y la del terreno editable.
