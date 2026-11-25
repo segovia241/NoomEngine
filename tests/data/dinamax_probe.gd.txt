@@ -223,6 +223,17 @@ func _dynamax(species: String, gmax_flag: bool, moves: Array, expect_gmax: bool)
 	await frames(10)
 	var fx2 := _fx_of(battle)
 	check(fx2 != null and fx2.phase() == "aura" and fx2.aura_on() and fx2.cloud_scale() < 0.6 and fx2.clouds_visible() > 0, "%s: mientras dura, aura roja y nubecitas leves (%s)" % [species, fx2.phase() if fx2 else "-"])
+	if fx2 != null:
+		# El aura va justo encima de su Pokémon (en dobles, el compañero de delante la tapa) y el contorno
+		# solo lee el cuadro de la hoja que se ve (sin píxeles del cuadro vecino ni del borde contrario).
+		var bz: int = battle.view.get_battler(0).z_index
+		var fuv: Vector4 = (fx2._ghost.material as ShaderMaterial).get_shader_parameter("frame_uv")
+		check(fx2._aura_layer.z_index == bz + 1, "%s: aura en z %d, justo encima del Pokémon (z %d)" % [species, fx2._aura_layer.z_index, bz])
+		var spr := battle.view.get_battler(0).get_node("Sprite") as Sprite2D
+		var ts := spr.texture.get_size()
+		var cell := spr.region_rect if spr.region_enabled else Rect2(Vector2(spr.frame % spr.hframes, spr.frame / spr.hframes) * ts / Vector2(spr.hframes, spr.vframes), ts / Vector2(spr.hframes, spr.vframes))
+		var want := Vector4(cell.position.x / ts.x, cell.position.y / ts.y, cell.end.x / ts.x, cell.end.y / ts.y)
+		check(fuv.is_equal_approx(want), "%s: el contorno se limita al cuadro de la hoja (%s; cuadro %s de %dx%d)" % [species, fuv, want, spr.hframes, spr.vframes])
 	check(battle.view.stage_fade().a < 0.01, "%s: vuelve la luz" % species)
 	check(absf(battle.view.world.scale.x - base_zoom) < 0.02, "%s: la cámara vuelve (%.2f)" % [species, battle.view.world.scale.x])
 	var max_dyn: int = int(battle.active["p1a"]["max"])

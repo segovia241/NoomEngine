@@ -992,3 +992,15 @@ Causa del cuelgue: un bucle sin fin en la prueba (`while current_mechanic() != "
 > volver a correr una prueba vigilando la RAM; continuar con el Dinamax
 
 Pico de 1,1-1,5 GB por prueba (antes 10,7 GB por el bucle). Dinamax en gen 9 arreglado (prompt 223).
+
+## 226 · 2026-11-25 01:45 · resuelto
+
+> crear la rama nueva donde seguiremos trabajando
+
+`claude-desarrollo-1125` (desde `claude-summary-bw2`).
+
+## 227 · 2026-11-25 01:50 · resuelto
+
+> el borde rojizo del Dinamax: lo que sobresale por la izquierda sale por la derecha (y arriba/abajo); en dobles el aura se pone encima del compañero
+
+`DynamaxEffect`: el shader del aura solo lee el cuadro de la hoja que se ve y agranda el rectángulo para que la luz salga del sprite; el aura va en z del Pokémon + 1 (antes en la capa de delante de todo). Capturas `docs/screenshots/dinamax_aura_antes.png` / `_despues.png`. test_dinamax pasa.

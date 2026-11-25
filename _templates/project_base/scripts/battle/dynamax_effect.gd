@@ -169,6 +169,7 @@ var _front: Node2D
 var _ball: Sprite2D
 var _ball_glow: Sprite2D
 var _ghost: Sprite2D
+var _aura_layer: Node2D
 var _dimmed: Array = []
 var _sfx: AudioStreamPlayer
 var _sfx_thunder: AudioStreamPlayer
@@ -196,14 +197,16 @@ func setup(stage_view: BattleStageView, battler_slot: int, gmax := false, ball: 
 	_front = _layer("Delante", front_z)
 	_back.draw.connect(_draw_layer.bind(_back, false))
 	_front.draw.connect(_draw_layer.bind(_front, true))
-	# Aura: una copia del sprite por delante con un contorno de luz roja (suma luz).
+	# Aura: una copia del sprite justo encima de él (z + 1, no delante de todo) con un contorno de luz
+	# roja (suma luz). Así, en dobles, el compañero que está por delante tapa el aura como tapa al Pokémon.
+	_aura_layer = _layer("CapaAura", bz + 1)
 	_ghost = Sprite2D.new()
 	_ghost.name = "Aura"
 	var sm := ShaderMaterial.new()
 	sm.shader = _aura_shader()
 	_ghost.material = sm
 	_ghost.visible = false
-	_front.add_child(_ghost)
+	_aura_layer.add_child(_ghost)
 	_make_puffs()
 	_sfx = AudioStreamPlayer.new()
 	_sfx.bus = &"SFX"
@@ -702,7 +705,23 @@ func _sync_ghost(b: Node2D) -> void:
 	_ghost.region_enabled = spr.region_enabled
 	_ghost.region_rect = spr.region_rect
 	_ghost.global_transform = spr.global_transform
+	_aura_layer.z_index = b.z_index + 1
 	var m := _ghost.material as ShaderMaterial
+	# El cuadro de la hoja que se ve (en UV) y el rectángulo del cuadro en local: el shader solo lee
+	# dentro del cuadro (si no, el contorno coge píxeles del cuadro vecino o del borde contrario) y
+	# agranda el rectángulo para que la luz pueda salir del sprite.
+	var tex_size := spr.texture.get_size() if spr.texture != null else Vector2.ONE
+	var cell: Rect2
+	if spr.region_enabled:
+		cell = spr.region_rect
+	else:
+		var fs := tex_size / Vector2(maxi(1, spr.hframes), maxi(1, spr.vframes))
+		cell = Rect2(Vector2(spr.frame % maxi(1, spr.hframes), spr.frame / maxi(1, spr.hframes)) * fs, fs)
+	m.set_shader_parameter("frame_uv", Vector4(cell.position.x / tex_size.x, cell.position.y / tex_size.y,
+			cell.end.x / tex_size.x, cell.end.y / tex_size.y))
+	var quad_pos := spr.offset - (cell.size * 0.5 if spr.centered else Vector2.ZERO)
+	m.set_shader_parameter("quad_center", quad_pos + cell.size * 0.5)
+	m.set_shader_parameter("flip_x", -1.0 if spr.flip_h else 1.0)
 	var pulse := 0.65 + 0.35 * sin(_t * TAU * aura_pulse)
 	m.set_shader_parameter("glow", gmax_bolt_color.lerp(aura_color, 0.5) if gigantamax else aura_color)
 	m.set_shader_parameter("amount", _aura * pulse * b.modulate.a)
@@ -766,13 +785,28 @@ render_mode blend_add;
 uniform vec4 glow : source_color = vec4(1.0, 0.15, 0.2, 1.0);
 uniform float amount = 0.0;
 uniform float width = 3.0;
+uniform vec4 frame_uv = vec4(0.0, 0.0, 1.0, 1.0);
+uniform vec2 quad_center = vec2(0.0);
+uniform float flip_x = 1.0;
+float alpha_in_frame(sampler2D tex, vec2 uv) {
+	if (uv.x < frame_uv.x || uv.y < frame_uv.y || uv.x > frame_uv.z || uv.y > frame_uv.w) {
+		return 0.0;
+	}
+	return texture(tex, uv).a;
+}
+void vertex() {
+	vec2 dir = sign(VERTEX - quad_center);
+	float margin = ceil(width) + 1.0;
+	VERTEX += dir * margin;
+	UV += vec2(dir.x * flip_x, dir.y) * margin * TEXTURE_PIXEL_SIZE;
+}
 void fragment() {
-	vec4 c = texture(TEXTURE, UV);
+	vec4 c = vec4(texture(TEXTURE, UV).rgb, alpha_in_frame(TEXTURE, UV));
 	vec2 px = TEXTURE_PIXEL_SIZE * width;
 	float a = 0.0;
 	for (int i = 0; i < 12; i++) {
 		float ang = float(i) * 0.5236;
-		a = max(a, texture(TEXTURE, UV + vec2(cos(ang), sin(ang)) * px).a);
+		a = max(a, alpha_in_frame(TEXTURE, UV + vec2(cos(ang), sin(ang)) * px));
 	}
 	float edge = clamp(a - c.a, 0.0, 1.0);
 	COLOR = vec4(glow.rgb * edge * amount + glow.rgb * c.a * amount * 0.12, 1.0);
