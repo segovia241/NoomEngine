@@ -1004,3 +1004,9 @@ Pico de 1,1-1,5 GB por prueba (antes 10,7 GB por el bucle). Dinamax en gen 9 arr
 > el borde rojizo del Dinamax: lo que sobresale por la izquierda sale por la derecha (y arriba/abajo); en dobles el aura se pone encima del compañero
 
 `DynamaxEffect`: el shader del aura solo lee el cuadro de la hoja que se ve y agranda el rectángulo para que la luz salga del sprite; el aura va en z del Pokémon + 1 (antes en la capa de delante de todo). Capturas `docs/screenshots/dinamax_aura_antes.png` / `_despues.png`. test_dinamax pasa.
+
+## 228 · 2026-11-25 02:20 · resuelto (diagnóstico)
+
+> rama nueva para los mapas: lo generado no queda como B2W2 (montañas, bordes entre pasto y agua); generar algo rápido, sacar capturas y deducir qué difiere
+
+Rama `claude-mapas-bw2`. Capturas con la cámara del juego en Ruta 19 / Ciudad Hiún / Floccesy (trozos de B2W2) frente a `ruta_tiles` y `ejemplo_tiles`, con alturas medidas. Diferencias: acantilados de 80 en B2W2 frente a 16; agua de B2W2 8 por debajo del suelo con orilla 0x41 y talud (a ras en lo generado); esquinas del autotile en escalera y borde sin la orla dentada de la hierba; sin sombras horneadas. Página: https://claude.ai/artifact/XdunX6ipd2PF6MivP1EPaJ
