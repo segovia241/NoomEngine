@@ -268,7 +268,28 @@ func _dibujar(r: RejillaTiles3D, bloques: Dictionary) -> void:
 			mi.name = nombre
 			_mallas.add_child(mi)
 		mi.mesh = mallas[b]
+	_dibujar_modelos(r)
 	_dibujar_bordes(r)
+
+
+## Los objetos que son modelos .glb (árboles de B2W2…), cargados del disco como los props (ModeloGlb).
+func _dibujar_modelos(r: RejillaTiles3D) -> void:
+	for n in _mallas.get_children():
+		if n.has_meta("modelo_tiles"):
+			n.free()
+	if r.tileset == null:
+		return
+	var i := 0
+	for m: Dictionary in MallaTiles3D.modelos(r, r.tileset):
+		var n := ModeloGlb.instanciar(r.tileset.a_abs(str(m["modelo"])))
+		if n == null:
+			continue
+		n.name = "Modelo_%d" % i
+		i += 1
+		n.position = m["posicion"]
+		n.rotation.y = -PI / 2.0 * int(m["giro"])
+		n.set_meta("modelo_tiles", true)
+		_mallas.add_child(n)
 
 
 ## Bordes que no se cruzan andando (desniveles y lados de las rampas), en rojo dentro de «Colisiones».

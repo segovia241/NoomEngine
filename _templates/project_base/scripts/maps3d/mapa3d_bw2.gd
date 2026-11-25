@@ -167,6 +167,8 @@ func _ready() -> void:
 	tiles = get_node_or_null("Tiles3D") as CapaTiles3D
 	if tiles != null:
 		tiles.leer()
+		var hechos_tiles := {}
+		tiles.preparar_modelo = func(n: Node) -> void: _materiales_ds_de(n, {}, hechos_tiles)
 		tiles.construir(_altura_bajo_tiles)
 	# Flores, orillas, espuma y cascadas animadas (paquete de patrones del área; AnimacionesPatronBW2).
 	if info.has("animacion_patron"):
@@ -662,18 +664,23 @@ func preparar_materiales() -> void:
 		if nodo == null:
 			continue
 		for inst in nodo.get_children():
-			var modos: Dictionary = repeticion.get(inst.scene_file_path, {})
-			for mi: MeshInstance3D in inst.find_children("*", "MeshInstance3D", true, false):
-				if mi.mesh == null:
-					continue
-				for s in mi.mesh.get_surface_count():
-					var m := mi.mesh.surface_get_material(s) as BaseMaterial3D
-					if m == null:
-						continue
-					if not hechos.has(m):
-						var w: Array = modos.get(m.resource_name, [REPETIR, REPETIR])
-						hechos[m] = material_ds(m, int(w[0]), int(w[1]))
-					mi.set_surface_override_material(s, hechos[m])
+			_materiales_ds_de(inst, repeticion.get(inst.scene_file_path, {}), hechos)
+
+
+## Pone el material de la DS a las mallas de `inst` (`modos`: el modo de repetición de cada material;
+## `hechos`: los ya convertidos, para compartirlos).
+func _materiales_ds_de(inst: Node, modos: Dictionary, hechos: Dictionary) -> void:
+	for mi: MeshInstance3D in inst.find_children("*", "MeshInstance3D", true, false):
+		if mi.mesh == null:
+			continue
+		for s in mi.mesh.get_surface_count():
+			var m := mi.mesh.surface_get_material(s) as BaseMaterial3D
+			if m == null:
+				continue
+			if not hechos.has(m):
+				var w: Array = modos.get(m.resource_name, [REPETIR, REPETIR])
+				hechos[m] = material_ds(m, int(w[0]), int(w[1]))
+			mi.set_surface_override_material(s, hechos[m])
 
 
 ## Material como lo dibuja la DS: el texel exacto (sin filtrar) con el modo de repetición de cada eje

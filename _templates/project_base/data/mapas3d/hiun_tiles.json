@@ -1,0 +1,278 @@
+{
+	"zona": "hiun_tiles",
+	"nombre": "Ciudad Hiún (tiles)",
+	"fuente": "Nova (editor de mapas 3D, mapa nuevo)",
+	"casilla": 16.0,
+	"trozo": 512.0,
+	"camara": {
+		"distancia": 237.0,
+		"pitch": 9688.0,
+		"yaw": 0.0,
+		"fov": 3640.0,
+		"cerca": 1.0,
+		"lejos": 1024.0,
+		"objetivo": [
+			0.0,
+			4.0,
+			0.0
+		]
+	},
+	"fondo": [
+		0.5161,
+		0.7742,
+		0.9677
+	],
+	"llegada": [
+		2,
+		47
+	],
+	"exterior": true,
+	"planos": [],
+	"trozos": [],
+	"props": [],
+	"repeticion": {
+		"res://graphics/bw2_campo/props/exterior/carteles/sign04/model.glb": {
+			"h_kage_1": [
+				10497,
+				10497
+			],
+			"sign04a_1": [
+				33071,
+				33071
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/cielo/c12_cloud01/model.glb": {
+			"C12_sky02_1": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/cielo/c12_sky/model.glb": {
+			"c12_sky_1": [
+				10497,
+				10497
+			],
+			"c12_sky_2": [
+				10497,
+				10497
+			],
+			"pk_l_hoshi_1": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/rocas/rock_01/model.glb": {
+			"rock01_lm1": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/carteles/sign01/model.glb": {
+			"h_kage_1": [
+				10497,
+				10497
+			],
+			"sign01a_1": [
+				33071,
+				33071
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/rocas/rock_02/model.glb": {
+			"rock01": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/vallas/gate_01/model.glb": {
+			"gate_1_lm1": [
+				33071,
+				33071
+			],
+			"gate_4_lm1": [
+				10497,
+				33071
+			],
+			"h_kage_lm1": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/carteles/sign03/model.glb": {
+			"h_kage_lm1": [
+				10497,
+				10497
+			],
+			"sign03a_lm1": [
+				33648,
+				33648
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/comunes/out_dust01/model.glb": {
+			"h_test_lm1": [
+				10497,
+				10497
+			],
+			"lambert3": [
+				10497,
+				10497
+			],
+			"lambert4": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/aspertia_city/c12_house_01/model.glb": {
+			"c12_h_01_r_a": [
+				10497,
+				10497
+			],
+			"c12_h_01_r_b": [
+				10497,
+				10497
+			],
+			"h_kage": [
+				10497,
+				10497
+			],
+			"h_mado": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/aspertia_city/c12_house_02/model.glb": {
+			"c12_h_02_a": [
+				33648,
+				10497
+			],
+			"c12_h_02_b": [
+				33648,
+				10497
+			],
+			"h_kage": [
+				10497,
+				10497
+			],
+			"h_mado": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/mobiliario/pc_01/model.glb": {
+			"h_kage": [
+				10497,
+				10497
+			],
+			"pc_kabe02": [
+				33071,
+				33071
+			],
+			"pc_win1": [
+				10497,
+				33071
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/arboles/plant_01/model.glb": {
+			"h_kage_lm1": [
+				10497,
+				10497
+			],
+			"plant_tex2_lm1": [
+				33071,
+				33071
+			],
+			"plant_tex4_lm1": [
+				10497,
+				33071
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/carteles/sign02/model.glb": {
+			"h_kage_lm1": [
+				10497,
+				10497
+			],
+			"sign02a_lm1": [
+				33071,
+				33071
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/aspertia_city/c12_build_01/model.glb": {
+			"c12_b_01_bera": [
+				10497,
+				10497
+			],
+			"c12_b_01_ento": [
+				33648,
+				33648
+			],
+			"c12_b_01_kabe": [
+				10497,
+				10497
+			],
+			"c12_b_01_tes": [
+				10497,
+				10497
+			],
+			"c12_b_01_yane": [
+				10497,
+				33648
+			],
+			"h_kage": [
+				10497,
+				10497
+			],
+			"h_mado": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/aspertia_city/c12_gym_01/model.glb": {
+			"c12_gym_01": [
+				33648,
+				33648
+			],
+			"c12_gym_02": [
+				10497,
+				10497
+			],
+			"c12_gym_03": [
+				33648,
+				10497
+			],
+			"h_kage": [
+				10497,
+				10497
+			],
+			"h_mado": [
+				10497,
+				10497
+			],
+			"hata_1": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/naturaleza/hierba_alta/model.glb": {
+			"kusa_ec1": [
+				10497,
+				10497
+			],
+			"kusa_ec2": [
+				10497,
+				10497
+			],
+			"kusa_ec3": [
+				10497,
+				10497
+			]
+		}
+	},
+	"warps": [],
+	"clima": "CLEAR",
+	"animacion_patron": 0.0,
+	"cartel": 1.0,
+	"icono_nombre": 11.0,
+	"efecto_transicion": 0,
+	"tipo_casilla_modelos": {
+		"res://graphics/bw2_campo/props/naturaleza/hierba_alta/model.glb": 2359300
+	}
+}

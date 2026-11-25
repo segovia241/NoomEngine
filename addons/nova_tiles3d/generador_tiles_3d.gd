@@ -123,7 +123,7 @@ static func tira(fotogramas: Array) -> Image:
 ##   tapa (ruta o Image; o `fotogramas_png`: lista de rutas/Image para agua animada; o `desplazar`:
 ##   número de fotogramas generados desplazando la tapa), fps, borde (ruta/Image o lista de
 ##   [ruta/Image, ancho en texels]: capas del borde, la última encima), piezas (47 o 16), une_con,
-##   pared, cornisa, capas ([[ruta/Image, altura]]; con una lista de imágenes en vez de una, la capa
+##   pared, cornisa, escalon (los peldaños de sus escaleras), capas ([[ruta/Image, altura]]; con una lista de imágenes en vez de una, la capa
 ##   se anima con esos fotogramas: [[[f1, f2, …], altura, fps]], las flores de B2W2), tipo, nombre.
 ## Devuelve el id (0 si falla, con `error`).
 static func anadir_suelo(ts: Tileset3D, opciones: Dictionary, agua: bool = false) -> int:
@@ -157,7 +157,7 @@ static func anadir_suelo(ts: Tileset3D, opciones: Dictionary, agua: bool = false
 		tile["piezas"] = piezas
 	if opciones.has("une_con"):
 		tile["une_con"] = opciones["une_con"]
-	for campo in ["pared", "cornisa"]:
+	for campo in ["pared", "cornisa", "escalon"]:
 		var im := imagen(opciones.get(campo))
 		if im != null:
 			tile[campo] = guardar_png(ts, im, base + "_" + campo)
@@ -193,7 +193,8 @@ static func _capas_borde(borde: Variant, celda: int) -> Array:
 	return out
 
 
-## Añade un objeto: `opciones` sprite (ruta/Image), forma ("cruz", "plano", "bloque"), alto, bloquea,
+## Añade un objeto: `opciones` sprite (ruta/Image), forma ("cruz", "plano", "bloque" o "modelo": entonces
+## `modelo`, un .glb res:// del proyecto, y `huella` en casillas; el sprite es el icono), alto, bloquea,
 ## tipo, tapa y pared (el bloque; si no, el sprite), nombre. Devuelve el id (0 si falla).
 static func anadir_objeto(ts: Tileset3D, opciones: Dictionary) -> int:
 	error = ""
@@ -204,11 +205,21 @@ static func anadir_objeto(ts: Tileset3D, opciones: Dictionary) -> int:
 		forma = "cruz"
 	var tile := {"nombre": nombre, "clase": Tileset3D.CLASE_OBJETO, "forma": forma,
 			"bloquea": bool(opciones.get("bloquea", forma != "cruz"))}
+	if forma == "modelo":
+		# Un modelo .glb del proyecto (res://): árboles de B2W2 y otros modelos de varias casillas.
+		var ruta := str(opciones.get("modelo", ""))
+		if not ruta.begins_with("res://"):
+			error = "Falta el modelo del objeto (.glb del proyecto, res://)."
+			return 0
+		tile["modelo"] = ruta
+		tile["huella"] = maxi(1, int(opciones.get("huella", 1)))
 	var spr := imagen(opciones.get("sprite"))
-	if spr == null:
+	if spr == null and forma != "modelo":
 		error = "Falta el sprite del objeto (PNG)."
 		return 0
-	tile["sprite"] = guardar_png(ts, spr, base)
+	if spr != null:
+		# En un modelo, el sprite es solo el icono de la paleta.
+		tile["sprite"] = guardar_png(ts, spr, base)
 	for campo in ["tapa", "pared"]:
 		var im := imagen(opciones.get(campo))
 		if im != null:

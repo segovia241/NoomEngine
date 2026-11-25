@@ -1,0 +1,178 @@
+extends Node
+## Extrae, casilla a casilla, un mapa 3D de B2W2 recreado con sus trozos (tools/rpg/build_bw2_mapa3d.py) para
+## rehacerlo con tiles 3D (tools/rpg/build_mapa_hiun_tiles.gd): [x, z, altura, tipo de B2W2, textura del
+## suelo, árbol ("arbol", "arbol_monte" o ""), calca, tejado (altura de lo más alto encima del terreno; -1 si no hay), altura del suelo que se ve (-1 si no hay)]. La textura es la que más cubre la casilla (cinco puntos por casilla) en los
+## triángulos que miran arriba a la altura del terreno; las calcas (sombras, orlas, flores) van aparte.
+## Corre dentro de un proyecto hecho con la plantilla (los modelos .glb tienen que estar importados):
+##   copiar este archivo como res://extraer.gd del proyecto, una escena con un Node y este script, y
+##   NOVA_ZONA=aspertia_city NOVA_SALIDA=/ruta/hiun_casillas.json godot --headless --path <proyecto> res://extraer.tscn
+## El resultado de Ciudad Hiún está en tools/rpg/datos/hiun_casillas.json.
+var ZONA := OS.get_environment("NOVA_ZONA") if OS.get_environment("NOVA_ZONA") != "" else "aspertia_city"
+var OUT := OS.get_environment("NOVA_SALIDA")
+
+## Las casillas que cubre el triángulo a-b-c (alguno de sus puntos de muestra cae dentro, en planta).
+func _cubiertas(a: Vector3, b: Vector3, c: Vector3, muestras: Array) -> Array:
+	var tri := PackedVector2Array([Vector2(a.x, a.z), Vector2(b.x, b.z), Vector2(c.x, c.z)])
+	var lo := Vector2(minf(a.x, minf(b.x, c.x)), minf(a.z, minf(b.z, c.z)))
+	var hi := Vector2(maxf(a.x, maxf(b.x, c.x)), maxf(a.z, maxf(b.z, c.z)))
+	var out := []
+	for cz in range(floori(lo.y / 16.0), floori(hi.y / 16.0) + 1):
+		for cx in range(floori(lo.x / 16.0), floori(hi.x / 16.0) + 1):
+			for mu: Vector2 in muestras:
+				if Geometry2D.is_point_in_polygon(Vector2(cx * 16.0, cz * 16.0) + mu, tri):
+					out.append(Vector2i(cx, cz))
+					break
+	return out
+
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	PlayerData.new_game()
+	await get_tree().process_frame
+	var hueco := Node.new()
+	get_tree().root.add_child(hueco)
+	get_tree().current_scene = hueco
+	get_tree().change_scene_to_file("res://scenes/maps3d/%s.tscn" % ZONA)
+	var m: Mapa3DBW2 = null
+	for i in 600:
+		m = get_tree().current_scene as Mapa3DBW2
+		if m != null and m.campo != null:
+			break
+		await get_tree().process_frame
+	await get_tree().process_frame
+	var area := {}   # casilla -> {textura: votos}
+	var arboles := {}
+	# No son suelo: la capa de aire (c12_air) y los halos de las farolas (C12_l_hikari, C12_ight).
+	const NO_SUELO := ["c12_air", "C12_l_hikari", "C12_ight"]
+	const CALCAS := ["kage_out", "ue_grass00", "ue_grass01", "shore01", "kusa_ec3", "hana01_1", "kisetu_hana", "kisetu_yuki"]
+	var calcas := {}   # casilla -> {calca: votos}
+	var techos := {}   # casilla -> altura más alta de lo que hay encima del terreno (tejados)
+	var fuera := {}    # casilla fuera del terreno -> {y, votos: {textura: n}}
+	var vistos := {}   # casilla -> {altura y redondeada: votos} del suelo que se ve (para las que bloquean)
+	var muestras := [Vector2(8, 8), Vector2(4, 4), Vector2(12, 4), Vector2(4, 12), Vector2(12, 12)]
+	for mi: MeshInstance3D in m.get_node("Trozos").find_children("*", "MeshInstance3D", true, false):
+		if mi.mesh == null:
+			continue
+		var xf := mi.global_transform
+		for s in mi.mesh.get_surface_count():
+			var mat := mi.mesh.surface_get_material(s)
+			var nombre := mat.resource_name if mat != null else ""
+			var arr := mi.mesh.surface_get_arrays(s)
+			var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+			var n := idx.size() if not idx.is_empty() else v.size()
+			# Árboles y bosque: ki00…ki03, C12_ki01/02, t02_ki_sita, y las copas del bosque (mori01a/s).
+			var bajo := nombre.to_lower()
+			var es_arbol := bajo.begins_with("ki0") or bajo.contains("_ki") or bajo.begins_with("mori")
+			if nombre in NO_SUELO:
+				continue
+			for i in range(0, n, 3):
+				var a := xf * v[idx[i] if not idx.is_empty() else i]
+				var b := xf * v[idx[i + 1] if not idx.is_empty() else i + 1]
+				var c := xf * v[idx[i + 2] if not idx.is_empty() else i + 2]
+				var nor := (b - a).cross(c - a)
+				if es_arbol:
+					# Qué árbol: el del bosquecillo (ki03/ki02c, copas mori) o el de monte (C12_ki). Las
+					# capas horizontales (sombra y copas) se rasterizan: un bosquecillo entero es una capa
+					# grande con la textura cada 32 unidades.
+					var cual := "arbol_monte" if bajo.begins_with("c12_ki") else "arbol"
+					var cas_arbol: Array = [Mapa3DBW2.casilla_de((a + b + c) / 3.0)]
+					if nor.length() > 0.01 and absf(nor.normalized().y) > 0.7:
+						cas_arbol = _cubiertas(a, b, c, muestras)
+					for ca: Vector2i in cas_arbol:
+						if not arboles.has(ca) or cual == "arbol":
+							arboles[ca] = cual
+					continue
+				if nor.length() < 0.01 or absf(nor.normalized().y) < 0.3:
+					continue
+				var tejado := absf(nor.normalized().y) < 0.7
+				var lo := Vector2(minf(a.x, minf(b.x, c.x)), minf(a.z, minf(b.z, c.z)))
+				var hi := Vector2(maxf(a.x, maxf(b.x, c.x)), maxf(a.z, maxf(b.z, c.z)))
+				for cz in range(floori(lo.y / 16.0), floori(hi.y / 16.0) + 1):
+					for cx in range(floori(lo.x / 16.0), floori(hi.x / 16.0) + 1):
+						for mu: Vector2 in muestras:
+							var q := Vector2(cx * 16.0, cz * 16.0) + mu
+							var bc := Geometry2D.is_point_in_polygon(q, PackedVector2Array([Vector2(a.x, a.z), Vector2(b.x, b.z), Vector2(c.x, c.z)]))
+							if not bc:
+								continue
+							# Altura del triángulo en q (plano).
+							var nn := nor.normalized()
+							var y := a.y - (nn.x * (q.x - a.x) + nn.z * (q.y - a.z)) / nn.y
+							var t := m.terreno_base_en(Vector3(q.x, 0, q.y))
+							var cas := Vector2i(cx, cz)
+							if not tejado and not nombre in CALCAS:
+								var vy := snappedf(y, 8.0)
+								if not vistos.has(cas):
+									vistos[cas] = {}
+								vistos[cas][vy] = int(vistos[cas].get(vy, 0)) + 1
+							if t.is_empty():
+								# Fuera del terreno (lo que B2W2 dibuja alrededor: bosque, suelo): el suelo
+								# más bajo que se ve, con su altura.
+								if not tejado and not nombre in CALCAS:
+									var f: Dictionary = fuera.get(cas, {})
+									if f.is_empty() or y < float(f["y"]) - 4.0:
+										fuera[cas] = {"y": y, "votos": {nombre: 1}}
+									elif absf(y - float(f["y"])) <= 4.0:
+										f["votos"][nombre] = int(f["votos"].get(nombre, 0)) + 1
+								continue
+							if y - float(t["altura"]) > 12.0:
+								techos[cas] = maxf(float(techos.get(cas, -INF)), y)
+								continue
+							if tejado or absf(float(t["altura"]) - y) > 6.0:
+								continue
+							var dic := calcas if nombre in CALCAS else area
+							if not dic.has(cas):
+								dic[cas] = {}
+							dic[cas][nombre] = int(dic[cas].get(nombre, 0)) + 1
+	var out := []
+	var trozo := int(Mapa3DBW2.TROZO / Mapa3DBW2.TILE)
+	var cuenta := {}
+	for k in m.trozos.keys():
+		for y in trozo:
+			for x in trozo:
+				var cas := Vector2i(k.x * trozo + x, k.y * trozo + y)
+				var t := m.terreno_base_en(Mapa3DBW2.centro_casilla(cas))
+				if t.is_empty():
+					continue
+				var mejor := ""
+				var ma := 0.0
+				for nombre in area.get(cas, {}):
+					if float(area[cas][nombre]) > ma:
+						ma = float(area[cas][nombre])
+						mejor = nombre
+				cuenta[mejor] = int(cuenta.get(mejor, 0)) + 1
+				var cal := ""
+				var mc := 0
+				for nombre in calcas.get(cas, {}):
+					if calcas[cas][nombre] > mc:
+						mc = calcas[cas][nombre]
+						cal = nombre
+				var techo := snappedf(float(techos[cas]), 0.5) if techos.has(cas) else -1.0
+				# Altura del suelo que se ve (la más votada; con empate, la más alta): en las casillas que
+				# bloquean, el terreno de B2W2 no tiene por qué coincidir con lo dibujado.
+				var vista := -1.0
+				var mv := 0
+				for vy in vistos.get(cas, {}):
+					var n: int = vistos[cas][vy]
+					if n > mv or (n == mv and float(vy) > vista):
+						mv = n
+						vista = float(vy)
+				out.append([cas.x, cas.y, snappedf(float(t["altura"]), 0.5), int(t["tipo"]), mejor, arboles.get(cas, ""), cal, techo, vista])
+	# Lo que hay fuera del terreno: [x, z, altura, -1 (sin tipo: no se pisa), textura, árbol, "", -1].
+	for cas: Vector2i in fuera:
+		var mejor := ""
+		var ma := 0
+		for nombre in fuera[cas]["votos"]:
+			if int(fuera[cas]["votos"][nombre]) > ma:
+				ma = int(fuera[cas]["votos"][nombre])
+				mejor = nombre
+		out.append([cas.x, cas.y, snappedf(float(fuera[cas]["y"]), 0.5), -1, mejor, arboles.get(cas, ""), "", -1.0, -1.0])
+	var f := FileAccess.open(OUT, FileAccess.WRITE)
+	f.store_string(JSON.stringify(out))
+	f.close()
+	var orden := cuenta.keys()
+	orden.sort_custom(func(a, b): return cuenta[a] > cuenta[b])
+	for k in orden:
+		print("TEX ", k, " ", cuenta[k])
+	print("CASILLAS ", out.size(), " ARBOLES ", arboles.size())
+	get_tree().quit()

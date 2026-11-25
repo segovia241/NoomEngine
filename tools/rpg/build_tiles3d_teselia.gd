@@ -19,6 +19,7 @@ extends SceneTree
 const BASE := "res://_templates/project_base"
 const NOMBRE := "teselia"
 const PATRONES := "graphics/bw2_campo/mapas/animaciones_patron/0"
+const NATURALEZA := "res://graphics/bw2_campo/props/naturaleza/%s/model.glb"
 
 var tex := ""
 var props := ""
@@ -59,7 +60,13 @@ func _init() -> void:
 	suelo.call("Camino de piedra", {"tapa": _t("michi02b"), "borde": [[_t("michi02a"), 8]]})
 	suelo.call("Sendero", {"tapa": _t("michi03b"), "borde": [[_t("michi03a"), 6]]})
 	suelo.call("Arena", {"tapa": _t("sea_jimen", "shared_dansa01a_102"), "tipo": Tileset3D.TIPO_ARENA, "cornisa": _t("gake1_2")})
-	suelo.call("Baldosa", {"tapa": _t("C12_tile"), "borde": [[_t("C12_tile04"), 4]]})
+	# Las baldosas de Ciudad Hiún, de obra: bordillo de piedra (C12_tile04) en los escalones de 8, muro gris
+	# (C12_kabe01) en los desniveles altos y los peldaños blancos (c12_step) en sus escaleras.
+	var obra := {"cornisa": _t("C12_tile04"), "pared": _t("C12_kabe01"), "escalon": _t("c12_step")}
+	suelo.call("Baldosa", {"tapa": _t("C12_tile"), "borde": [[_t("C12_tile04"), 4]]}.merged(obra))
+	# Las otras baldosas de la plaza de Ciudad Hiún (sin borde: van juntas).
+	for par in [["Baldosa gris", "C12_tile02"], ["Baldosa clara", "C12_tile03"], ["Baldosa de plaza", "C12_tile05"], ["Baldosa oscura", "C12_tile07"]]:
+		suelo.call(par[0], {"tapa": _t(par[1])}.merged(obra))
 	suelo.call("Puente", {"tapa": _t("hashi01a"), "cornisa": _viga_puente()})
 	suelo.call("Montaña", {"tapa": _t("yamagrs01"), "pared": _t("yamagake01"), "cornisa": _t("gake1_1")})
 	suelo.call("Roca", {"tapa": _t("gake01a"), "tipo": Tileset3D.TIPO_BLOQUEA})
@@ -72,12 +79,19 @@ func _init() -> void:
 	# caminos entre sí y con el puente.
 	var verdes := [ids["Hierba"], ids["Hierba alta"], ids["Flores"], ids["Hierba del bosque"], ids["Montaña"]]
 	var aguas := [ids["Lago"], ids["Río"], ids["Mar"]]
-	var caminos := [ids["Camino"], ids["Camino de piedra"], ids["Sendero"], ids["Arena"], ids["Baldosa"], ids["Puente"]]
+	var caminos := [ids["Camino"], ids["Camino de piedra"], ids["Sendero"], ids["Arena"], ids["Baldosa"], ids["Puente"],
+			ids["Baldosa gris"], ids["Baldosa clara"], ids["Baldosa de plaza"], ids["Baldosa oscura"]]
 	for grupo: Array in [verdes, aguas, caminos]:
 		for id: int in grupo:
 			ts.tiles[id]["une_con"] = grupo
 	# Objetos.
 	objeto.call("Árbol", {"sprite": _t("C12_ki01"), "forma": "cruz", "bloquea": true})
+	# Los árboles de Ciudad Hiún como en B2W2: sus modelos 3D recortados de los trozos
+	# (tools/rpg/build_bw2_naturaleza.py), de 2 × 2 casillas. El sprite es el icono de la paleta.
+	objeto.call("Árbol de Hiún", {"forma": "modelo", "modelo": NATURALEZA % "arbol", "huella": 2,
+			"sprite": _t("ki03ax"), "bloquea": true})
+	objeto.call("Árbol de monte", {"forma": "modelo", "modelo": NATURALEZA % "arbol_monte", "huella": 2,
+			"sprite": _t("C12_ki01"), "bloquea": true})
 	objeto.call("Árbol redondo", {"sprite": _t("ki03ax"), "forma": "cruz", "bloquea": true})
 	objeto.call("Pino", {"sprite": _t("ki02ax"), "forma": "cruz", "bloquea": true})
 	objeto.call("Pino alto", {"sprite": _t("ki00a2", "lostlorn_forest"), "forma": "cruz", "bloquea": true})
@@ -93,7 +107,7 @@ func _init() -> void:
 	objeto.call("Puerta de casa", {"sprite": props.path_join("door_n_01.png"), "forma": "bloque", "bloquea": true,
 			"alto": 32.0, "pared": props.path_join("door_n_01.png"), "tapa": props.path_join("c12_b_01_yane.png")})
 	# Los puentes y las baldosas son de obra: sus esquinas no se achaflanan ni se redondean.
-	for n in ["Puente", "Baldosa"]:
+	for n in ["Puente", "Baldosa", "Baldosa gris", "Baldosa clara", "Baldosa de plaza", "Baldosa oscura"]:
 		ts.tiles[ids[n]]["esquinas_rectas"] = true
 	var err := ts.guardar()
 	var fallos := ids.keys().filter(func(k: String) -> bool: return int(ids[k]) == 0)

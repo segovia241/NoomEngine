@@ -32,6 +32,8 @@ var rejilla: RejillaTiles3D
 var juego: Tileset3D
 ## Altura del terreno de debajo (trozos o capa de terreno) bajo un punto, o null; la pone el mapa.
 var altura_base: Callable
+## Lo que se hace con cada modelo recién puesto (Node3D): el juego le pone el material de la DS.
+var preparar_modelo: Callable
 var _pendiente := false
 
 
@@ -67,7 +69,7 @@ func construir(base: Callable = Callable()) -> void:
 		leer()
 	rejilla.altura_base = base
 	for n in get_children():
-		if n.has_meta("malla_tiles"):
+		if n.has_meta("malla_tiles") or n.has_meta("modelo_tiles"):
 			remove_child(n)
 			n.free()
 	var mallas := MallaTiles3D.mallas(rejilla, juego)
@@ -79,6 +81,21 @@ func construir(base: Callable = Callable()) -> void:
 		mi.mesh = mallas[b]
 		mi.set_meta("malla_tiles", true)
 		add_child(mi)
+	# Los objetos que son modelos .glb (árboles de B2W2…), uno por casilla, en su huella.
+	var i := 0
+	for m: Dictionary in MallaTiles3D.modelos(rejilla, juego):
+		var escena := load(str(m["modelo"])) as PackedScene if ResourceLoader.exists(str(m["modelo"])) else null
+		if escena == null:
+			continue
+		var n := escena.instantiate() as Node3D
+		n.name = "Modelo_%d" % i
+		i += 1
+		n.position = m["posicion"]
+		n.rotation.y = -PI / 2.0 * int(m["giro"])
+		n.set_meta("modelo_tiles", true)
+		add_child(n)
+		if preparar_modelo.is_valid():
+			preparar_modelo.call(n)
 
 
 func tiene(c: Vector2i) -> bool:

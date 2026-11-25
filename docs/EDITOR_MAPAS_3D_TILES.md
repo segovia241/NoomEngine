@@ -248,6 +248,25 @@ sale solo al pintar, sin pasos nuevos en el editor:
 
 Capturas: `docs/screenshots/mapas_tiles/`.
 
+### Ciudad Hiún con tiles: la comparación con B2W2 (25/11/2026)
+`hiun_tiles` («Ciudad Hiún (tiles)», DEBUG > Mapas 3D) es Ciudad Hiún rehecha solo con tiles, casilla a
+casilla, para medir cuánto se parece al original (`aspertia_city`, con los trozos de B2W2):
+- `tools/rpg/extraer_casillas_bw2_probe.gd.txt` saca de los trozos, por casilla, altura, tipo, textura del
+  suelo, árbol, calca y lo que se ve fuera del terreno → `tools/rpg/datos/hiun_casillas.json`.
+- `tools/rpg/build_mapa_hiun_tiles.gd` lo pinta con el tileset Teselia y copia los props (casas, gimnasio,
+  farolas no: van en los trozos).
+- `tools/dev/comparar_hiun_tiles_probe.gd.txt` captura los dos mapas desde las mismas casillas; la igualdad
+  es el SSIM de cada par (ffmpeg), en %. Pares en `docs/screenshots/hiun_tiles/`.
+
+**Objetos con forma `modelo`**: un tile objeto puede ser un `.glb` del proyecto (`modelo`, `huella` en
+casillas). Los árboles de B2W2 («Árbol de Hiún», «Árbol de monte») son sus modelos recortados de los trozos
+(`build_bw2_naturaleza.py`), de 2 × 2 casillas: se pintan como cualquier tile y se ven igual que en B2W2.
+`MallaTiles3D.modelos` los lista; los ponen `CapaTiles3D` (juego) y `HerrTiles3D` (Nova).
+
+Igualdad el 25/11: media 52,1 % (bosque 92 %, agua 61 %, acantilados 47-55 %, hierba alta 51 %, llegada,
+plaza y escalera 36-39 %). Lo que falta, por orden: barandillas, farolas y bancos (van en los trozos, no son
+props), la pared de roca con sus salientes, las calcas (sombra `kage_out`, orla `ue_grass`), los peldaños.
+
 ### Cómo ampliarlo
 - **Un tile nuevo** sin interfaz: `GeneradorTiles3D.anadir_suelo(ts, {...})` / `anadir_objeto` y
   `ts.guardar()`; con interfaz, «Nuevo tile…». Un campo nuevo del tile se lee en `MallaTiles3D._casilla`

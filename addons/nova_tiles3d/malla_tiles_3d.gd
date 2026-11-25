@@ -380,6 +380,8 @@ static func _quad_pared(s: Dictionary, ta: Vector3, tb: Vector3, ba: float, bb: 
 static func _objeto(g: Dictionary, ts: Tileset3D, id: int, giro: int, c: Vector2i, h: float) -> void:
 	var t := ts.tile(id)
 	var forma := str(t.get("forma", "cruz"))
+	if forma == "modelo":
+		return   # un modelo .glb: lo pone la capa (modelos()), no va en la malla
 	var cx := (c.x + 0.5) * TILE
 	var cz := (c.y + 0.5) * TILE
 	if forma == "bloque":
@@ -415,6 +417,30 @@ static func _objeto(g: Dictionary, ts: Tileset3D, id: int, giro: int, c: Vector2
 		var uv := [Vector2(0, 0), Vector2(tam.x, 0), tam, Vector2(0, tam.y)]
 		for i in [0, 1, 2, 0, 2, 3]:
 			_vertice(s, q[i], uv[i], LUZ_TAPA)
+
+
+## Los objetos con forma «modelo» (un .glb, como los árboles de B2W2 recortados de sus trozos): por cada
+## casilla que tenga uno, {"modelo": ruta res://, "posicion": Vector3, "giro": cuartos de vuelta}. El
+## modelo se centra en su huella (`huella` casillas desde la casilla hacia el sureste: 2 = el árbol de
+## 2 × 2 de B2W2) y se apoya a la altura de la casilla. Lo usan el juego (CapaTiles3D) y el editor.
+static func modelos(r: RejillaTiles3D, ts: Tileset3D) -> Array:
+	var out := []
+	if ts == null:
+		return out
+	for c: Vector2i in r.celdas:
+		var ob := int(r.celdas[c][2])
+		var id := ob & 0xffff
+		if id <= 0 or not ts.tiene(id):
+			continue
+		var t := ts.tile(id)
+		if str(t.get("forma", "")) != "modelo" or str(t.get("modelo", "")).is_empty():
+			continue
+		var huella := maxi(1, int(t.get("huella", 1)))
+		var e := r.esquinas(c)
+		var h := (e[0] + e[1] + e[2] + e[3]) / 4.0
+		out.append({"modelo": str(t["modelo"]), "giro": (ob >> 16) & 0x3,
+				"posicion": Vector3((c.x + huella / 2.0) * TILE, h, (c.y + huella / 2.0) * TILE)})
+	return out
 
 
 ## ArrayMesh con una superficie por PNG (en orden de clave) y su material.

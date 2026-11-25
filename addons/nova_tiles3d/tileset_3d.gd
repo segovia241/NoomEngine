@@ -18,7 +18,7 @@ const CARPETA_GRAFICOS := "graphics/tiles3d"
 const CLASE_SUELO := "suelo"
 const CLASE_AGUA := "agua"
 const CLASE_OBJETO := "objeto"
-const FORMAS := ["cruz", "plano", "bloque"]
+const FORMAS := ["cruz", "plano", "bloque", "modelo"]
 
 ## Tipos de casilla de B2W2 con nombre (los de Ciudad Hiún, como TerrenoEditableBW2.MATERIALES).
 const TIPO_SUELO := 0x800000

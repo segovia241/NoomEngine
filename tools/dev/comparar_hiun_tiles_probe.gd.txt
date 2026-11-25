@@ -1,0 +1,56 @@
+extends Node
+## Capturas de Ciudad Hiún de B2W2 (aspertia_city) y su copia con tiles (hiun_tiles) desde la misma casilla.
+var OUT := OS.get_environment("NOVA_SALIDA")
+const ORIGEN := Vector2i(32, 672)
+const PUNTOS := {"llegada": Vector2i(36, 719), "plaza": Vector2i(36, 716), "bosque": Vector2i(60, 716),
+	"agua": Vector2i(68, 688), "hierba_alta": Vector2i(66, 674), "acantilado": Vector2i(50, 684),
+	"acantilado2": Vector2i(86, 675), "escalera": Vector2i(37, 722)}
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+func _en(zona: String) -> Mapa3DBW2:
+	var m := get_tree().current_scene as Mapa3DBW2
+	if m == null or String(m.info.get("zona", "")) != zona or m.campo == null or m.campo.warps == null:
+		return null
+	return m if not m.campo.warps.pasando and not RpgMapTravel.is_black() else null
+
+func _ready() -> void:
+	RpgInput.ensure_actions()
+	PlayerData.new_game()
+	GameFlags.set_value("followers", 0)
+	await _frames(2)
+	var hueco := Node.new()
+	get_tree().root.add_child(hueco)
+	get_tree().current_scene = hueco
+	for par in [["aspertia_city", Vector2i.ZERO, "bw2"], ["hiun_tiles", ORIGEN, "tiles"]]:
+		get_tree().change_scene_to_file("res://scenes/maps3d/%s.tscn" % par[0])
+		var m: Mapa3DBW2 = null
+		for i in 900:
+			m = _en(par[0])
+			if m != null:
+				break
+			await _frames(1)
+		if m == null:
+			print("NO CARGA ", par[0])
+			continue
+		m.encuentros_activos = false
+		var niebla := OS.get_environment("NIEBLA")
+		if par[2] == "tiles" and niebla != "":
+			var p := niebla.split(",")
+			for e: Environment in [m.camara.environment]:
+				e.fog_enabled = true
+				e.fog_mode = Environment.FOG_MODE_EXPONENTIAL
+				e.fog_density = float(p[0])
+				e.fog_light_color = Color(float(p[1]), float(p[2]), float(p[3]))
+				e.fog_sky_affect = 0.0
+				print("NIEBLA ", niebla)
+		await _frames(60)
+		for n in PUNTOS:
+			m.jugador.colocar(PUNTOS[n] - par[1], RpgConst.DIR_NORTH)
+			await _frames(20)
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(OUT.path_join("%s_%s.png" % [n, par[2]]))
+		print("CAPTURAS ", par[0])
+	get_tree().quit()
