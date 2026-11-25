@@ -54,17 +54,17 @@ const CAMINOS := [
 	[Vector2i(5, 10), Vector2i(5, 10)], [Vector2i(14, 10), Vector2i(14, 10)],   # de cada porche a la calle
 	[Vector2i(7, 17), Vector2i(11, 18)],         # al laboratorio
 ]
-## El estanque (agua nativa: AguaTiles3D redondea su orilla): rectángulos que se suman.
-const ESTANQUE := [[Vector2i(13, 14), Vector2i(17, 17)]]
+## El estanque (agua nativa: AguaTiles3D redondea su orilla y su hoyo), en cruz: rectángulos que se suman.
+const ESTANQUE := [[Vector2i(12, 15), Vector2i(16, 17)], [Vector2i(13, 14), Vector2i(15, 18)]]
 const JARDIN := [Vector2i(0, 13), Vector2i(1, 15)]
 const OBJETOS := [
-	["Banco", Vector2i(13, 13)], ["Banco", Vector2i(8, 13)],
-	["Farola", Vector2i(9, 10)], ["Farola", Vector2i(12, 13)], ["Farola", Vector2i(9, 16)], ["Farola", Vector2i(12, 3)],
-	["Peñasco", Vector2i(18, 13)], ["Piedra", Vector2i(12, 17)], ["Piedra", Vector2i(2, 18)],
+	["Banco", Vector2i(12, 13)], ["Banco", Vector2i(8, 13)],
+	["Farola", Vector2i(9, 10)], ["Farola", Vector2i(13, 13)], ["Farola", Vector2i(9, 16)], ["Farola", Vector2i(12, 3)],
+	["Peñasco", Vector2i(18, 13)], ["Piedra", Vector2i(12, 19)], ["Piedra", Vector2i(2, 18)],
 ]
 ## Macizos de flores (tile «Flores») que acompañan a los bancos, las casas y el estanque.
 const MACIZOS := [
-	[Vector2i(14, 13), Vector2i(14, 13)], [Vector2i(7, 13), Vector2i(7, 13)], [Vector2i(9, 13), Vector2i(9, 13)],
+	[Vector2i(11, 14), Vector2i(11, 14)], [Vector2i(7, 13), Vector2i(7, 13)], [Vector2i(9, 13), Vector2i(9, 13)],
 	[Vector2i(2, 3), Vector2i(3, 3)], [Vector2i(16, 3), Vector2i(17, 3)],
 ]
 ## Alto del escalón sobre el que queda el bosque de alrededor.
@@ -186,7 +186,7 @@ func _personajes(h: Historial3D, m: Vector2i) -> void:
 			"mensaje": "¡Si sales a la hierba alta sin un Pokémon, te pueden atacar los salvajes!"},
 		{"nombre": "Vecino", "graficos": g % "hiker", "casilla": Vector2i(9, 15), "mirando": 1, "comportamiento": 1,
 			"mensaje": "En el laboratorio del PROFESOR investigan a los Pokémon.\n\nÉl casi nunca está: siempre anda por el campo."},
-		{"nombre": "Chico", "graficos": g % "youngster", "casilla": Vector2i(12, 16), "mirando": 2,
+		{"nombre": "Chico", "graficos": g % "youngster", "casilla": Vector2i(17, 15), "mirando": 4,
 			"mensaje": "Este pueblo es el de Pokémon Esmeralda, rehecho solo con tiles 3D al estilo de B2W2."},
 	]
 	for d: Dictionary in CARTELES:

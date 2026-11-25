@@ -1136,3 +1136,9 @@ Rama `claude-agua-shader`. `AguaTiles3D`: los tiles de agua con `agua_nativa` se
 > los bordes se ven muy cuadrados (el estanque con agua nativa)
 
 La capa de agua redondea su orilla: distancia a la orilla «abierta» con un radio (por tile) en el color de vértice, playa de arena fuera de ella, espuma sobre la línea curva. Estanque de Villa Raíz: rectángulo de 5 × 4 con radio 20 (sale ovalado). El canto de tierra sigue siendo el de los tiles. Pasan las cuatro pruebas de tiles.
+
+## 250 · 2026-11-25 14:20 · resuelto
+
+> hazlo en cruz; los bordes siguen viéndose cuadrados; el agua debe moverse y reflejar
+
+El hoyo lo dibuja la capa de agua (talud de tierra redondo y hierba en las esquinas; los tiles no ponen canto contra el agua nativa). Estanque en cruz. Ondas que avanzan, espuma que va y viene, y reflejo plano de la escena (`ReflejoAgua3D`: cámara espejo en un SubViewport; el suelo en su capa de dibujo). Los personajes no se reflejan. Pasan las cuatro pruebas de tiles.

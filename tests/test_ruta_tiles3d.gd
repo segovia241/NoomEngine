@@ -116,7 +116,23 @@ func _villa_raiz() -> void:
 	for col in colores:
 		hay_playa = hay_playa or col.g < 0.45
 	check(hay_orilla and hay_centro, "con la orilla marcada en los vértices (espuma al borde, agua honda al centro)")
-	check(hay_playa, "y la orilla redondeada: en las esquinas queda playa")
+	check(hay_playa, "y la orilla redondeada: fuera del agua, talud y hierba")
+	# El hoyo lo pone el agua: la malla sube del agua al suelo, y la tierra de al lado no pone canto.
+	var ys := {}
+	for v: Vector3 in (mi.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array):
+		ys[snappedf(v.y, 0.5)] = true
+	check(ys.has(-8.0) and ys.has(0.0), "la malla va del agua (-8) al suelo (0): el talud es suyo")
+	var sin_canto := true
+	for c: Vector2i in r.celdas:
+		if AguaTiles3D.es_nativa(r, r.tileset, c):
+			continue
+		for l in 4:
+			if AguaTiles3D.es_nativa(r, r.tileset, c + (RejillaTiles3D.LADOS[l][0] as Vector2i)):
+				sin_canto = sin_canto and int(MallaTiles3D._lado(r, r.tileset, c, l)["modo"]) == MallaTiles3D.SIN_BORDE
+	check(sin_canto, "la tierra de alrededor no pone canto contra el agua nativa")
+	check(float(mi.get_meta("agua_reflejo", 0.0)) > 0.0 and mi.layers == 1, "pide el reflejo de la escena")
+	var espejo := ReflejoAgua3D.espejo(Transform3D(Basis.IDENTITY.rotated(Vector3.RIGHT, -1.0), Vector3(10, 50, 20)), -8.0)
+	check(is_equal_approx(espejo.origin.y, -66.0) and espejo.basis.determinant() > 0.0 and espejo.basis.z.y < 0.0, "la cámara espejo: bajo el agua, a derechas y mirando arriba")
 	for n: Node in nodos:
 		n.free()
 	# Los modelos de los tiles llevan su modo de repetición (el portal de la casa va en espejo).

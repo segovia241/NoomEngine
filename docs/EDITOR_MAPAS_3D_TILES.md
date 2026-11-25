@@ -362,31 +362,36 @@ No tiene interiores (las puertas no llevan warp) ni la salida a otro mapa. Captu
 
 ### Agua con shader: la capa de agua nativa (25/11/2026)
 
-`addons/nova_tiles3d/agua_tiles_3d.gd` (`AguaTiles3D`). Un tile de agua con `"agua_nativa": true` se sigue
-pintando como cualquier tile (es de Surf, tiene su altura y su canto con labio), pero su superficie ya no es
-la textura del tile: la dibuja UNA malla aparte con un shader de Godot (`spatial`, sin luces):
+`addons/nova_tiles3d/agua_tiles_3d.gd` (`AguaTiles3D`) y `reflejo_agua_3d.gd` (`ReflejoAgua3D`). Un tile de
+agua con `"agua_nativa": true` se sigue pintando como cualquier tile (es de Surf, tiene su altura), pero ni su
+superficie ni su orilla las dibujan los tiles: las pone UNA malla aparte con un shader de Godot (`spatial`,
+sin luces), igual en el juego (`CapaTiles3D.construir`) y en el editor (`herr_tiles_3d`).
 
-- ondas (dos capas de ruido que se cruzan) entre un color hondo y otro claro;
-- reflejo de nubes que pasa despacio (manchas grandes, como el agua de B2W2);
-- brillos: rayitas horizontales que aparecen y desaparecen;
-- espuma en la orilla, con el borde roto y una resaca que respira;
-- todo cuantizado a «texels» (`texel`, 1 por unidad) para que se vea pixelado como el resto del mapa.
+**La orilla es redonda.** El agua es la zona «abierta» con un radio (`radio` en el campo `agua` del tile, 10
+por defecto): los puntos a menos de ese radio de alguno que esté a radio + `TALUD` (8) o más de la tierra.
+Alrededor, un talud de tierra sube del agua al suelo, y lo que queda entre el talud y las casillas (las
+esquinas) se rellena de hierba a la altura del suelo, con la textura del suelo de al lado. Los tiles de
+tierra no ponen canto contra el agua nativa (`MallaTiles3D._lado`). Un entrante estrecho de un estanque
+ancho es orilla; un canal de una casilla conserva la orilla de las casillas. La malla (4 × 4 cuadros por
+casilla) lleva ese perfil en la altura y, en el color de cada vértice, lo cerca que está de la tierra y la
+distancia con signo a la orilla del agua; el shader las interpola (sin texturas de profundidad: funciona en
+el renderizador de compatibilidad).
 
-La malla (4 × 4 cuadros por casilla) lleva en el color de cada vértice dos distancias: lo cerca que está de
-la tierra (aclara el agua) y la distancia a la **orilla redondeada**. La orilla no sigue el cuadrado de las
-casillas: es el agua «abierta» con un radio (`radio` en el campo `agua`, 10 por defecto; el Estanque, 20),
-contando que la tierra llega hasta el final de su labio; las esquinas salen en arco y lo que queda fuera es
-playa de arena mojada (`color_playa`, `color_playa_mojada`). Un entrante estrecho de un estanque ancho es
-playa; un canal de una casilla conserva la orilla de las casillas. Con eso el shader pone la espuma, sin
-texturas ni lectura de profundidad (funciona en el renderizador de compatibilidad). El canto de tierra de
-alrededor sigue siendo el de los tiles (recto, con sus esquinas en diagonal). La tapa del tile queda debajo, de fondo (arena), y se
-transparenta junto a la orilla (`opacidad`). Los parámetros van en el campo `agua` del tile
-(`color_hondo`, `color_claro`, `color_nubes`, `color_brillo`, `color_espuma` como "#rrggbb" o [r, g, b];
-`texel`, `velocidad`, `nubes`, `espuma`, `opacidad`). El juego (`CapaTiles3D.construir`) y el editor
-(`herr_tiles_3d`) cuelgan los mismos nodos (`AguaTiles3D.nodos`).
+**El shader:** ondas que avanzan (dos ruidos que se cruzan y una ondulación), brillos, espuma que va y
+viene en la orilla y una resaca que se aleja de ella, el talud (tierra seca y mojada) y la hierba con el
+borde dentado; todo cuantizado a «texels» (`texel`). Parámetros en el campo `agua` del tile: `color_hondo`,
+`color_claro`, `color_nubes`, `color_brillo`, `color_espuma`, `color_tierra`, `color_tierra_mojada` ("#rrggbb"
+o [r, g, b]); `texel`, `velocidad`, `nubes`, `espuma`, `radio`, `reflejo`.
 
-De momento lo usa el tile «Estanque» de Teselia (el estanque de Villa Raíz); «Lago», «Río» y «Mar» siguen
-siendo tiles con textura. Capturas: `docs/screenshots/agua_nativa/`. Prueba: `tests/test_ruta_tiles3d.gd`.
+**El reflejo** (`reflejo` > 0, solo en el juego): `ReflejoAgua3D` dibuja la escena con una cámara espejo de
+la del juego respecto al plano del agua en un SubViewport a media resolución, y el shader lo muestrea por
+pantalla, temblando con las ondas. Es un reflejo plano de verdad (farolas, árboles, casas, cielo). El suelo
+de los tiles y el agua van en su propia capa de dibujo (`CAPA_SUELO`), que la cámara espejo no mira (desde
+debajo lo taparía todo). Sin reflejo (o en el editor), nubes que pasan. Los personajes no se reflejan (sus
+sprites miran a la cámara del juego). Vale para un plano de agua por mapa.
+
+De momento lo usa el tile «Estanque» de Teselia (el estanque en cruz de Villa Raíz); «Lago», «Río» y «Mar»
+siguen siendo tiles con textura. Capturas: `docs/screenshots/agua_nativa/`. Prueba: `tests/test_ruta_tiles3d.gd`.
 
 ### Cómo ampliarlo
 - **Un tile nuevo** sin interfaz: `GeneradorTiles3D.anadir_suelo(ts, {...})` / `anadir_objeto` y

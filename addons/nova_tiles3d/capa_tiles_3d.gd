@@ -79,11 +79,29 @@ func construir(base: Callable = Callable()) -> void:
 		var mi := MeshInstance3D.new()
 		mi.name = "Bloque_%d_%d" % [b.x, b.y]
 		mi.mesh = mallas[b]
+		# El suelo va en su propia capa de dibujo: el reflejo del agua (ReflejoAgua3D) mira desde debajo y
+		# no debe verlo (taparía todo).
+		mi.layers = ReflejoAgua3D.CAPA_SUELO
 		mi.set_meta("malla_tiles", true)
 		add_child(mi)
 	# El agua nativa (AguaTiles3D): la superficie de los tiles de agua con `agua_nativa`, con su shader.
+	# En el juego, además, el reflejo de la escena (ReflejoAgua3D) para las que lo piden (`reflejo`).
+	var espejo: ReflejoAgua3D = null
 	for agua: MeshInstance3D in AguaTiles3D.nodos(rejilla, juego):
+		agua.layers = ReflejoAgua3D.CAPA_SUELO
 		add_child(agua)
+		var cuanto := float(agua.get_meta("agua_reflejo", 0.0))
+		if cuanto <= 0.0 or Engine.is_editor_hint():
+			continue
+		if espejo == null:
+			espejo = ReflejoAgua3D.new()
+			espejo.name = "ReflejoAgua"
+			espejo.altura = float(agua.get_meta("agua_altura", 0.0)) + position.y
+			espejo.set_meta("agua_tiles", true)
+		if is_equal_approx(espejo.altura, float(agua.get_meta("agua_altura", 0.0)) + position.y):
+			espejo.materiales[agua.material_override] = cuanto
+	if espejo != null:
+		add_child(espejo)
 	# Los objetos que son modelos .glb (árboles de B2W2…), uno por casilla, en su huella.
 	var i := 0
 	for m: Dictionary in MallaTiles3D.modelos(rejilla, juego):

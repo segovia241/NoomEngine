@@ -1,54 +1,60 @@
 class_name AguaTiles3D
 extends RefCounted
 ## El agua «nativa» de un mapa por tiles (docs/EDITOR_MAPAS_3D_TILES.md, «Agua con shader»): las casillas
-## cuyo tile de agua lleva `"agua_nativa": true` no se dibujan con la textura del tile (MallaTiles3D las
-## salta) sino con UNA malla aparte y un shader de Godot: ondas y reflejos de nubes que se mueven, brillos,
-## y espuma en la orilla. La casilla sigue siendo un tile (se pinta igual, es de Surf, tiene su altura y su
-## canto): solo cambia cómo se dibuja la superficie. La usan el juego (CapaTiles3D) y el editor: lo mismo.
+## cuyo tile de agua lleva `"agua_nativa": true` se siguen pintando como tiles (son de Surf, tienen su
+## altura), pero ni su superficie ni su orilla las dibujan los tiles: las pone UNA malla aparte con un shader
+## de Godot. La usan el juego (CapaTiles3D) y el editor: lo mismo.
 ##
-## La malla: cada casilla de agua, en PARTES × PARTES cuadros, a la altura del agua (RejillaTiles3D.altura_real).
-## En el color de cada vértice van dos distancias que el shader interpola:
-##   - rojo: lo cerca que está de la tierra (1 en el borde, 0 a ORILLA casillas o más): aclara el agua;
-##   - verde: la distancia a la ORILLA REDONDEADA (0,5 = la línea del agua; más = agua adentro; menos = playa).
-##     La orilla no sigue el cuadrado de las casillas: es el agua «abierta» con un radio RADIO (los puntos a
-##     menos de RADIO de alguno que esté a RADIO o más de la tierra), así que las esquinas salen en arco y en
-##     ellas queda una playita de arena mojada. Donde el agua es más estrecha que eso (un canal de una
-##     casilla), la orilla es la de las casillas.
-## Los parámetros del shader (colores, velocidad…) salen del campo `agua` del tile, si lo trae.
+## La orilla es REDONDA, no la de las casillas. El agua es la zona «abierta» con un radio (`radio` en el campo
+## `agua` del tile): los puntos a menos de ese radio de alguno que esté a radio + TALUD o más de la tierra.
+## Alrededor, un TALUD de tierra sube del agua a la altura del suelo, y lo que queda entre el talud y las
+## casillas de tierra (las esquinas) se rellena de hierba a la altura del suelo: el hoyo sale redondeado. Los
+## tiles de tierra no ponen canto contra el agua nativa (MallaTiles3D._lado).
+##
+## La malla: cada casilla de agua en PARTES × PARTES cuadros. Su altura sigue ese perfil (agua, talud,
+## suelo) y en el color de cada vértice van dos distancias que el shader interpola:
+##   - rojo: lo cerca que está de la tierra (1 en el borde, 0 a ORILLA casillas): aclara el agua;
+##   - verde: la distancia con signo a la orilla del agua (0,5 = la orilla; más, agua; menos, talud y hierba).
+## El shader: ondas que avanzan, reflejo (el de la escena si hay ReflejoAgua3D; si no, nubes), brillos,
+## espuma que va y viene en la orilla, el talud de tierra y la hierba (la textura del suelo de al lado).
 
 const TILE := 16.0
-## Casillas desde la orilla en las que el agua se aclara.
+## Casillas desde la tierra en las que el agua se aclara.
 const ORILLA := 1.5
-## Lo que el agua nativa queda por encima de la superficie del tile (sin pelea de profundidad con su fondo).
+## Lo que la malla queda por encima de la tapa del tile (sin pelea de profundidad con su fondo).
 const ALZA := 0.05
-## Cuadros por lado en cada casilla y radio (en unidades) con el que se redondea la orilla si el tile no dice
-## otro (`radio` en su campo `agua`).
+## Cuadros por lado en cada casilla.
 const PARTES := 4
+## Radio (en unidades) con el que se redondea la orilla si el tile no dice otro, y ancho del talud de tierra.
 const RADIO := 10.0
+const TALUD := 8.0
 
 const SHADER := """
 shader_type spatial;
-render_mode unshaded, cull_back, depth_draw_opaque;
+render_mode unshaded, cull_back;
 
-// Colores: lo hondo, lo poco hondo (junto a la orilla), los reflejos de nubes, los brillos y la espuma.
-uniform vec3 color_hondo : source_color = vec3(0.30, 0.62, 0.86);
-uniform vec3 color_claro : source_color = vec3(0.55, 0.82, 0.93);
+uniform vec3 color_hondo : source_color = vec3(0.24, 0.55, 0.82);
+uniform vec3 color_claro : source_color = vec3(0.50, 0.80, 0.93);
 uniform vec3 color_nubes : source_color = vec3(0.86, 0.95, 0.99);
 uniform vec3 color_brillo : source_color = vec3(1.0, 1.0, 1.0);
 uniform vec3 color_espuma : source_color = vec3(0.93, 0.98, 1.0);
-// La playa de las esquinas (arena mojada) y su borde oscuro junto al agua.
-uniform vec3 color_playa : source_color = vec3(0.80, 0.72, 0.52);
-uniform vec3 color_playa_mojada : source_color = vec3(0.62, 0.58, 0.46);
-// Radio del redondeo de la orilla (el de la malla: AguaTiles3D.RADIO).
-uniform float radio = 10.0;
-// Tamaño del «texel» del agua en unidades del mundo (1 = como las texturas de B2W2: se ve pixelada).
+// El talud: tierra seca arriba y mojada junto al agua.
+uniform vec3 color_tierra : source_color = vec3(0.66, 0.50, 0.26);
+uniform vec3 color_tierra_mojada : source_color = vec3(0.45, 0.36, 0.22);
+// La hierba de alrededor (la textura del suelo de al lado, en coordenadas del mundo).
+uniform sampler2D hierba : source_color, filter_nearest, repeat_enable;
+uniform vec2 hierba_tam = vec2(16.0, 16.0);
+// Tamaño del «texel» del agua en unidades del mundo (1 = como las texturas de B2W2).
 uniform float texel = 1.0;
 uniform float velocidad = 1.0;
-// Cuánto reflejo de nubes (0 nada) y cuánta espuma en la orilla (0 nada).
-uniform float nubes = 0.55;
+uniform float nubes = 0.45;
 uniform float espuma = 1.0;
-// Transparencia del agua junto a la orilla (deja ver el fondo): 1 opaca.
-uniform float opacidad = 1.0;
+// Reflejo de la escena (ReflejoAgua3D): la vista desde debajo del agua y cuánto se mezcla.
+uniform sampler2D reflejo : source_color, filter_linear, repeat_disable;
+uniform float reflexion = 0.0;
+// Radio del redondeo y ancho del talud (los de la malla).
+uniform float radio = 10.0;
+uniform float talud = 8.0;
 
 varying vec3 mundo;
 
@@ -56,7 +62,6 @@ float azar(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
 }
 
-// Ruido de valores suave (0..1).
 float ruido(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);
@@ -69,36 +74,49 @@ void vertex() {
 }
 
 void fragment() {
-	// Posición cuantizada: el agua se dibuja en «texels» como el resto del mapa.
 	vec2 p = floor(mundo.xz / texel) * texel;
 	float t = TIME * velocidad;
-	float orilla = COLOR.r;
-	// Distancia (en unidades) a la orilla redondeada: positiva, agua; negativa, playa.
-	float dentro = (COLOR.g - 0.5) * 2.0 * radio + (ruido(p * 0.3) - 0.5) * 1.2;
-	// Ondas: dos capas de ruido que se cruzan.
-	float ondas = ruido(p * 0.11 + vec2(t * 0.35, t * 0.12)) * 0.6 + ruido(p * 0.23 - vec2(t * 0.22, -t * 0.3)) * 0.4;
-	vec3 c = mix(color_hondo, color_claro, clamp(orilla * 0.75 + (ondas - 0.5) * 0.35, 0.0, 1.0));
-	// Reflejo de nubes: manchas grandes que pasan despacio.
-	float cielo = ruido(p * 0.035 + vec2(t * 0.06, t * 0.025)) * 0.65 + ruido(p * 0.08 + vec2(t * 0.09, -t * 0.02)) * 0.35;
-	c = mix(c, color_nubes, smoothstep(0.52, 0.72, cielo) * nubes * (1.0 - orilla * 0.5));
-	// Brillos: rayitas horizontales cortas que aparecen y desaparecen (como las del agua de B2W2).
-	vec2 celda = floor(vec2(p.x / 6.0 + floor(p.y / 2.0) * 0.37, p.y / 2.0));
-	float fase = azar(celda);
-	float chispa = step(0.93, fase) * step(0.5, fract(t * 0.35 + fase * 7.0));
-	c = mix(c, color_brillo, chispa * 0.8);
-	// Espuma: una franja en la orilla que respira, con el borde roto por el ruido.
-	float vaiven = sin(t * 1.3) * 0.5;
-	float linea = (1.0 - step(1.6 + vaiven, dentro)) * espuma;
-	float resaca = step(3.4 + vaiven, dentro) * (1.0 - step(4.4 + vaiven, dentro)) * espuma * 0.6;
-	c = mix(c, color_espuma, max(linea, resaca));
-	float alfa = mix(1.0, opacidad, orilla * (1.0 - max(linea, resaca)));
-	// La playa: fuera de la orilla redondeada, arena (más oscura, mojada, junto al agua).
-	if (dentro < 0.0) {
-		c = mix(color_playa_mojada, color_playa, step(dentro, -2.0));
-		alfa = 1.0;
+	float cerca = COLOR.r;
+	// Distancia (en unidades) a la orilla del agua: positiva, agua; negativa, talud y hierba.
+	float dentro = (COLOR.g - 0.5) * 2.0 * radio;
+	float roto = (ruido(p * 0.45) - 0.5) * 1.6;
+	vec3 c;
+	if (dentro + roto * 0.4 > 0.0) {
+		// --- Agua. Ondas: dos capas de ruido que se cruzan y una ondulación que avanza.
+		float o1 = ruido(p * 0.13 + vec2(t * 0.9, t * 0.35));
+		float o2 = ruido(p * 0.27 - vec2(t * 0.6, -t * 0.8));
+		float ondas = o1 * 0.6 + o2 * 0.4;
+		float cresta = sin((p.x * 0.35 + p.y * 0.8) + ondas * 5.0 - t * 2.2) * 0.5 + 0.5;
+		c = mix(color_hondo, color_claro, clamp(cerca * 0.7 + (ondas - 0.5) * 0.5 + smoothstep(0.75, 1.0, cresta) * 0.18, 0.0, 1.0));
+		// Reflejo: la escena vista desde debajo del agua, que tiembla con las ondas; sin ella, nubes que pasan.
+		vec2 temblor = vec2(ondas - 0.5, o2 - 0.5) * 0.012 + vec2(sin(p.y * 0.6 + t * 2.5), 0.0) * 0.0025;
+		vec3 espejo = texture(reflejo, vec2(1.0 - SCREEN_UV.x, SCREEN_UV.y) + temblor).rgb;
+		float cielo = ruido(p * 0.035 + vec2(t * 0.10, t * 0.04)) * 0.65 + ruido(p * 0.08 + vec2(t * 0.16, -t * 0.03)) * 0.35;
+		vec3 con_nubes = mix(c, color_nubes, smoothstep(0.52, 0.72, cielo) * nubes);
+		c = mix(con_nubes, mix(c, espejo, 0.85), reflexion);
+		// Brillos: rayitas horizontales que aparecen y desaparecen.
+		vec2 celda = floor(vec2(p.x / 6.0 + floor(p.y / 2.0) * 0.37, p.y / 2.0));
+		float fase = azar(celda);
+		float chispa = step(0.92, fase) * step(0.5, fract(t * 0.5 + fase * 7.0));
+		c = mix(c, color_brillo, chispa * 0.75);
+		// Espuma: la orilla, que va y viene, y una resaca que se aleja de ella.
+		float vaiven = sin(t * 1.6 + ruido(p * 0.2) * 3.0) * 0.9;
+		float linea = 1.0 - step(1.8 + vaiven + roto * 0.5, dentro);
+		float viaja = fract(dentro / 9.0 - t * 0.22);
+		float resaca = step(0.86, viaja) * (1.0 - smoothstep(4.0, 11.0, dentro)) * step(0.35, ruido(p * 0.3 + t * 0.2));
+		c = mix(c, color_espuma, max(linea, resaca * 0.65) * espuma);
+	} else {
+		// --- Talud y hierba. `sube`: 0 junto al agua, 1 arriba del talud.
+		float sube = clamp(-dentro / talud, 0.0, 1.0);
+		vec3 tierra = mix(color_tierra_mojada, color_tierra, smoothstep(0.1, 0.45, sube + roto * 0.05));
+		tierra *= 0.92 + 0.16 * step(0.5, ruido(p * 0.8));
+		vec3 verde = texture(hierba, mundo.xz / hierba_tam).rgb;
+		// La hierba cuelga un poco sobre el talud, con el borde dentado, y le hace sombra.
+		float borde = sube + roto * 0.14 + (step(0.5, fract(p.x * 0.25 + p.y * 0.125)) - 0.5) * 0.12;
+		c = mix(tierra, verde * 0.72, step(0.74, borde));
+		c = mix(c, verde, step(0.84, borde));
 	}
 	ALBEDO = c;
-	ALPHA = alfa;
 }
 """
 
@@ -114,15 +132,19 @@ static func es_nativa(r: RejillaTiles3D, ts: Tileset3D, c: Vector2i) -> bool:
 	return ts.clase(id) == Tileset3D.CLASE_AGUA and bool(ts.tile(id).get("agua_nativa", false))
 
 
+## Los parámetros del agua del tile `id` (su campo `agua`).
+static func parametros(ts: Tileset3D, id: int) -> Dictionary:
+	var t: Dictionary = ts.tile(id) if ts != null else {}
+	return t.get("agua", {}) if t.get("agua", {}) is Dictionary else {}
+
+
 ## El radio con el que se redondea la orilla del agua del tile `id`: `radio` en su campo `agua`, o RADIO.
 static func radio_de(ts: Tileset3D, id: int) -> float:
-	var t: Dictionary = ts.tile(id) if ts != null else {}
-	var params: Dictionary = t.get("agua", {}) if t.get("agua", {}) is Dictionary else {}
-	return maxf(1.0, float(params.get("radio", RADIO)))
+	return maxf(1.0, float(parametros(ts, id).get("radio", RADIO)))
 
 
-## Las mallas del agua nativa: una por tile de agua distinto, {id del tile: ArrayMesh} (vacío si no hay).
-static func mallas(r: RejillaTiles3D, ts: Tileset3D) -> Dictionary:
+## Las casillas de agua nativa por tile: {id del tile: [casillas]}.
+static func casillas(r: RejillaTiles3D, ts: Tileset3D) -> Dictionary:
 	var por_tile := {}
 	for c: Vector2i in r.celdas:
 		if es_nativa(r, ts, c):
@@ -130,14 +152,11 @@ static func mallas(r: RejillaTiles3D, ts: Tileset3D) -> Dictionary:
 			if not por_tile.has(id):
 				por_tile[id] = []
 			(por_tile[id] as Array).append(c)
-	var out := {}
-	for id: int in por_tile:
-		out[id] = _malla(r, ts, por_tile[id], radio_de(ts, id))
-	return out
+	return por_tile
 
 
 ## Distancia (en unidades) del punto de muestra (mx, mz) (en 1/PARTES de casilla) a la tierra más cercana
-## (una casilla que no es agua, con el labio de su canto, que tapa el borde del agua), hasta `tope`.
+## (una casilla que no es agua), hasta `tope`.
 static func _a_tierra(r: RejillaTiles3D, ts: Tileset3D, mx: int, mz: int, tope: float, cache: Dictionary) -> float:
 	var k := Vector2i(mx, mz)
 	if cache.has(k):
@@ -153,48 +172,52 @@ static func _a_tierra(r: RejillaTiles3D, ts: Tileset3D, mx: int, mz: int, tope: 
 				continue
 			var cerca := Vector2(clampf(pos.x, v.x, v.x + 1.0), clampf(pos.y, v.y, v.y + 1.0))
 			mejor = minf(mejor, pos.distance_to(cerca) * TILE)
-	# La tierra llega hasta el final de su labio (MallaTiles3D.LABIO): el agua se ve desde ahí.
-	mejor = maxf(0.0, mejor - MallaTiles3D.LABIO)
 	cache[k] = mejor
 	return mejor
 
 
-## Distancia con signo (en unidades) a la orilla redondeada: el agua «abierta» con RADIO. Positiva dentro del
-## agua, negativa en la playa de las esquinas y de los entrantes estrechos. Si cerca no hay agua lo bastante
-## ancha (un canal de una casilla), la orilla es la de las casillas.
+## Distancia con signo (en unidades) a la orilla del agua: el agua es la zona «abierta» con `radio`, TALUD
+## más adentro que la tierra. Positiva dentro del agua; negativa en el talud (hasta -TALUD) y en la hierba
+## de las esquinas (menos). Si cerca no hay agua lo bastante ancha (un canal de una casilla), la orilla
+## es la de las casillas (TALUD adentro).
 static func _a_orilla(r: RejillaTiles3D, ts: Tileset3D, mx: int, mz: int, radio: float, tierra: Dictionary, cache: Dictionary) -> float:
 	var k := Vector2i(mx, mz)
 	if cache.has(k):
 		return cache[k]
 	var paso := TILE / PARTES
-	var tope := radio * 2.0
+	var hondo := radio + TALUD
+	var tope := hondo * 2.0
 	var d := _a_tierra(r, ts, mx, mz, tope, tierra)
-	var valor := d
-	if d < radio:
-		# El punto más cercano que está a radio o más de la tierra.
-		# (se busca hasta 3 × radio: los entrantes estrechos de un estanque ancho son playa, no charcos sueltos)
-		var n := ceili(radio * 3.0 / paso)
+	var valor := d - TALUD
+	if d < hondo:
+		# El punto más cercano que está a radio + TALUD o más de la tierra (se busca hasta 3 veces eso: los
+		# entrantes estrechos de un estanque ancho son orilla, no charcos sueltos).
+		var n := ceili(hondo * 3.0 / paso)
 		var mejor := INF
 		for dz in range(-n, n + 1):
 			for dx in range(-n, n + 1):
 				var lejos := Vector2(dx, dz).length() * paso
 				if lejos >= mejor:
 					continue
-				if _a_tierra(r, ts, mx + dx, mz + dz, tope, tierra) >= radio - 0.01:
+				if _a_tierra(r, ts, mx + dx, mz + dz, tope, tierra) >= hondo - 0.01:
 					mejor = lejos
-		valor = radio - mejor if mejor < INF else d
+		if mejor < INF:
+			valor = radio - mejor
 	cache[k] = valor
 	return valor
 
 
-static func _malla(r: RejillaTiles3D, ts: Tileset3D, casillas: Array, radio: float) -> ArrayMesh:
+## La malla de unas casillas de agua (con su orilla): el perfil en la altura y las distancias en el color.
+static func malla(r: RejillaTiles3D, ts: Tileset3D, celdas_agua: Array, radio: float) -> ArrayMesh:
 	var v := PackedVector3Array()
 	var col := PackedColorArray()
 	var tierra := {}
 	var orillas := {}
 	var paso := TILE / PARTES
-	for c: Vector2i in casillas:
+	var tope := (radio + TALUD) * 2.0
+	for c: Vector2i in celdas_agua:
 		var y := r.altura_real(c) + ALZA
+		var sube := r.hundido(c)
 		for sz in PARTES:
 			for sx in PARTES:
 				var mx := c.x * PARTES + sx
@@ -202,10 +225,11 @@ static func _malla(r: RejillaTiles3D, ts: Tileset3D, casillas: Array, radio: flo
 				var q := [Vector2i(mx, mz), Vector2i(mx + 1, mz), Vector2i(mx + 1, mz + 1), Vector2i(mx, mz + 1)]
 				for i: int in [0, 1, 2, 0, 2, 3]:
 					var m: Vector2i = q[i]
-					v.append(Vector3(m.x * paso, y, m.y * paso))
-					var cerca := 1.0 - clampf(_a_tierra(r, ts, m.x, m.y, radio * 2.0, tierra) / (ORILLA * TILE), 0.0, 1.0)
-					var dentro := clampf(_a_orilla(r, ts, m.x, m.y, radio, tierra, orillas) / radio * 0.5 + 0.5, 0.0, 1.0)
-					col.append(Color(cerca, dentro, 0.0))
+					var dentro := _a_orilla(r, ts, m.x, m.y, radio, tierra, orillas)
+					# El perfil: agua llana, talud que sube TALUD de ancho, y arriba el suelo.
+					v.append(Vector3(m.x * paso, y + sube * clampf(-dentro / TALUD, 0.0, 1.0), m.y * paso))
+					var cerca := 1.0 - clampf(_a_tierra(r, ts, m.x, m.y, tope, tierra) / (ORILLA * TILE), 0.0, 1.0)
+					col.append(Color(cerca, clampf(dentro / radio * 0.5 + 0.5, 0.0, 1.0), 0.0))
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = v
@@ -215,12 +239,26 @@ static func _malla(r: RejillaTiles3D, ts: Tileset3D, casillas: Array, radio: flo
 	return mesh
 
 
+## La textura del suelo que rodea esas casillas de agua (la tapa de la primera casilla de tierra vecina): la
+## hierba con la que se rellenan las esquinas del hoyo.
+static func _tapa_vecina(r: RejillaTiles3D, ts: Tileset3D, celdas_agua: Array) -> Texture2D:
+	for c: Vector2i in celdas_agua:
+		for lado: Array in RejillaTiles3D.LADOS:
+			var v: Vector2i = c + (lado[0] as Vector2i)
+			if r.celdas.has(v) and ts.clase(r.suelo_en(v)) != Tileset3D.CLASE_AGUA:
+				var tapa := str(ts.tile(r.suelo_en(v)).get("tapa", ""))
+				var tex := ts.textura(tapa) if not tapa.is_empty() else null
+				if tex != null:
+					return tex
+	return null
+
+
 ## El material del agua de un tile: el shader con los parámetros de su campo `agua` (colores como
-## [r, g, b] o "#rrggbb"; números tal cual). Se comparte entre los mapas.
-static func material(ts: Tileset3D, id: int) -> ShaderMaterial:
+## [r, g, b] o "#rrggbb"; números tal cual) y la textura del suelo de alrededor. Se comparte.
+static func material(ts: Tileset3D, id: int, hierba: Texture2D = null) -> ShaderMaterial:
 	var t: Dictionary = ts.tile(id) if ts != null else {}
-	var params: Dictionary = t.get("agua", {}) if t.get("agua", {}) is Dictionary else {}
-	var clave := "%s|%d|%s" % [ts.ruta if ts != null else "", id, JSON.stringify(params)]
+	var params := parametros(ts, id)
+	var clave := "%s|%d|%s|%s" % [ts.ruta if ts != null else "", id, JSON.stringify(params), hierba.resource_path if hierba != null else ""]
 	if _materiales.has(clave):
 		return _materiales[clave]
 	if _shader == null:
@@ -230,6 +268,8 @@ static func material(ts: Tileset3D, id: int) -> ShaderMaterial:
 	mat.shader = _shader
 	mat.resource_name = str(t.get("nombre", "Agua"))
 	for k: String in params:
+		if k in ["radio", "reflejo"]:
+			continue
 		var valor: Variant = params[k]
 		if valor is String:
 			valor = Color.from_string(valor, Color.WHITE)
@@ -237,23 +277,30 @@ static func material(ts: Tileset3D, id: int) -> ShaderMaterial:
 			valor = Color(float(valor[0]), float(valor[1]), float(valor[2]))
 		mat.set_shader_parameter(k, valor)
 	mat.set_shader_parameter("radio", radio_de(ts, id))
+	mat.set_shader_parameter("talud", TALUD)
+	if hierba != null:
+		mat.set_shader_parameter("hierba", hierba)
+		mat.set_shader_parameter("hierba_tam", Vector2(hierba.get_size()) / (ts.texels if ts != null else 1.0))
 	_materiales[clave] = mat
 	return mat
 
 
 ## Los nodos del agua nativa (un MeshInstance3D por tile de agua), listos para colgar: con la meta
-## `agua_tiles` para poder quitarlos al rehacer.
+## `agua_tiles` para poder quitarlos al rehacer, `agua_altura` (la del agua) y `agua_reflejo` (cuánto refleja
+## la escena: `reflejo` en el campo `agua` del tile; lo usa ReflejoAgua3D).
 static func nodos(r: RejillaTiles3D, ts: Tileset3D) -> Array:
 	var out := []
-	var ms := mallas(r, ts)
-	var ids: Array = ms.keys()
+	var por_tile := casillas(r, ts)
+	var ids: Array = por_tile.keys()
 	ids.sort()
 	for id: int in ids:
 		var mi := MeshInstance3D.new()
 		mi.name = "Agua_%d" % id
-		mi.mesh = ms[id]
-		mi.material_override = material(ts, id)
+		mi.mesh = malla(r, ts, por_tile[id], radio_de(ts, id))
+		mi.material_override = material(ts, id, _tapa_vecina(r, ts, por_tile[id]))
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.set_meta("agua_tiles", true)
+		mi.set_meta("agua_altura", r.altura_real(por_tile[id][0]) + ALZA)
+		mi.set_meta("agua_reflejo", float(parametros(ts, id).get("reflejo", 0.0)))
 		out.append(mi)
 	return out

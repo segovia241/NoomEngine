@@ -375,6 +375,11 @@ static func _lado(r: RejillaTiles3D, ts: Tileset3D, c: Vector2i, l: int, seguir 
 	var o: Array = RejillaTiles3D.LADOS[(l + 2) % 4]
 	var na: Variant = r.esquina(pie, o[2])
 	var nb: Variant = r.esquina(pie, o[1])
+	# Contra el agua nativa no hay canto: su orilla (redonda) la pone AguaTiles3D hasta la altura del suelo.
+	# Solo queda pared si esta casilla está más alta que ese suelo.
+	if ts != null and AguaTiles3D.es_nativa(r, ts, pie):
+		na = float(na) + r.hundido(pie)
+		nb = float(nb) + r.hundido(pie)
 	var ba := minf(ya, float(na) if na != null else ya - RejillaTiles3D.FALDON)
 	var bb := minf(yb, float(nb) if nb != null else yb - RejillaTiles3D.FALDON)
 	var d := {"n": Vector3(dir.x, 0, dir.y), "eje_x": dir.y != 0, "ya": ya, "yb": yb, "ba": ba, "bb": bb, "modo": SIN_BORDE}
