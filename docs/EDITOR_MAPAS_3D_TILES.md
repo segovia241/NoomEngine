@@ -331,6 +331,18 @@ siguen debajo (altura, colisión, edición) y bajo el camino hay hierba. La hier
 terreno (sus capas `kusa_ec*` no son suelo). Igualdad media de las 8 vistas: 83,4 %; en el recorrido en
 rejilla de todo el mapa (23 vistas con contenido), 77,1 % → 83,3 % (pueblo 95-97 %).
 
+### Villa Raíz: un pueblo de Esmeralda con el aspecto de B2W2 (25/11/2026)
+
+`tools/rpg/build_mapa_villa_raiz.gd` genera `villa_raiz` (DEBUG > Mapas 3D): Littleroot Town de pokeemerald
+rehecho con tiles 3D y modelos de B2W2. El diseño se lee del mapa de pokeemerald
+(`data/layouts/LittlerootTown/map.bin`, 20 × 20 bloques) y cada cosa va en su misma casilla: hierba, flores
+(metatile 0x004 → tile «Flores»), los parches de arena de las puertas (0x201 → «Camino»), cada árbol de 2 × 2
+(→ «Árbol de Hiún»), las dos casas y el laboratorio (casas de Pueblo Arenisca: `t06_house_01` y la de
+ladrillo con el letrero, `t06_house_02`, con la puerta en la casilla de Esmeralda), carteles de B2W2 que se
+leen y los tres vecinos. Alrededor, un bosque de 6 casillas abierto al norte (la Ruta 101, con hierba alta).
+No tiene interiores (las puertas no llevan warp) ni la salida a otro mapa. Capturas:
+`docs/screenshots/villa_raiz/` (`esmeralda.png`, el original; `villa_raiz.png`, el resultado).
+
 ### Cómo ampliarlo
 - **Un tile nuevo** sin interfaz: `GeneradorTiles3D.anadir_suelo(ts, {...})` / `anadir_objeto` y
   `ts.guardar()`; con interfaz, «Nuevo tile…». Un campo nuevo del tile se lee en `MallaTiles3D._casilla`

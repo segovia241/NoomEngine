@@ -1088,3 +1088,9 @@ Recorrido en rejilla (36 puntos; 23 vistas con contenido): media 77,1 %. Lo que 
 > en la primera ruta hay varias cosas que corregir; en el pueblo, el piso: sus bordes no coinciden
 
 El camino de tierra y el pavimento del pueblo no siguen las casillas en B2W2: van como calcas del suelo sacadas de los trozos (familias `camino` y `pavimento` del decorado) encima de los tiles. Hierba alta a la altura del terreno (sin reborde). Recorrido 77,1 % → 83,3 % (pueblo 74-85 % → 95-97 %); 8 vistas 80,5 % → 83,4 %. Pasan las cuatro pruebas de tiles.
+
+## 242 · 2026-11-25 09:00 · resuelto
+
+> commitear y abrir nueva rama; ver el diseño del primer pueblo de pokeemerald e intentar recrearlo con el estilo remasterizado de B2W2
+
+Rama `claude-villa-raiz-bw2`. `tools/rpg/build_mapa_villa_raiz.gd` → mapa `villa_raiz`: Littleroot Town leído de pokeemerald (map.bin) y rehecho con tiles 3D de Teselia y modelos de B2W2 (casas de Pueblo Arenisca, carteles, árboles de Hiún, flores, 3 vecinos, bosque alrededor). Sin interiores ni salida a otro mapa. Pasan test_tiles3d y test_nuevo_mapa_3d.

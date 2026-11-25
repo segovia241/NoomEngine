@@ -1,0 +1,97 @@
+{
+	"zona": "villa_raiz",
+	"nombre": "Villa Raíz",
+	"fuente": "Nova (editor de mapas 3D, mapa nuevo)",
+	"casilla": 16.0,
+	"trozo": 512.0,
+	"camara": {
+		"distancia": 237.0,
+		"pitch": 9688.0,
+		"yaw": 0.0,
+		"fov": 3640.0,
+		"cerca": 1.0,
+		"lejos": 1024.0,
+		"objetivo": [
+			0.0,
+			4.0,
+			0.0
+		]
+	},
+	"fondo": [
+		0.5161,
+		0.7742,
+		0.9677
+	],
+	"llegada": [
+		11,
+		15
+	],
+	"exterior": true,
+	"planos": [],
+	"trozos": [],
+	"props": [],
+	"repeticion": {
+		"res://graphics/bw2_campo/props/exterior/compartidos/t06_house_01/model.glb": {
+			"h_kage": [
+				10497,
+				10497
+			],
+			"h_mado": [
+				10497,
+				10497
+			],
+			"t06_h_01_a": [
+				10497,
+				33648
+			],
+			"t06_h_01_b": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/compartidos/t06_house_02/model.glb": {
+			"h_kage": [
+				10497,
+				10497
+			],
+			"h_mado": [
+				10497,
+				10497
+			],
+			"t06_h_02_a": [
+				10497,
+				10497
+			],
+			"t06_h_02_b": [
+				10497,
+				10497
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/carteles/sign03/model.glb": {
+			"h_kage_lm1": [
+				10497,
+				10497
+			],
+			"sign03a_lm1": [
+				33648,
+				33648
+			]
+		},
+		"res://graphics/bw2_campo/props/exterior/carteles/sign01/model.glb": {
+			"h_kage_1": [
+				10497,
+				10497
+			],
+			"sign01a_1": [
+				33071,
+				33071
+			]
+		}
+	},
+	"warps": [],
+	"clima": "CLEAR",
+	"animacion_patron": 0.0,
+	"efecto_transicion": 0,
+	"icono_nombre": 11.0,
+	"tipo_casilla_modelos": {}
+}
