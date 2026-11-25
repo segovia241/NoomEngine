@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://b7c8vslyk5x6b"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_5lex8"]
+[ext_resource type="Script" uid="uid://bjbeulxap0d0a" path="res://combate/dex/moves/clearsmog.gd" id="2_blvxp"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_w5t2i"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://combate/dex_data/types/poison.tres" id="4_tbtjx"]
+
+[resource]
+script = ExtResource("2_blvxp")
+type = ExtResource("4_tbtjx")
+category = "Special"
+base_power = 50
+accuracy = 0
+always_hits = true
+pp = 15
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"clearsmog"
+name = "Clear Smog"
+num = 499
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

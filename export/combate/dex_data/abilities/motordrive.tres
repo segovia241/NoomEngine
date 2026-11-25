@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dta0ckdocofdi"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_dwpdm"]
+[ext_resource type="Script" uid="uid://b8jcbv213el2v" path="res://combate/dex/abilities/motordrive.gd" id="2_2g8a5"]
+
+[resource]
+script = ExtResource("2_2g8a5")
+rating = 3.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"motordrive"
+name = "Motor Drive"
+num = 78
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

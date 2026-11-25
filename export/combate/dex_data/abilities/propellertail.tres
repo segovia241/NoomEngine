@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3 uid="uid://ice8xy4ebe5c"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_35slb"]
+[ext_resource type="Script" uid="uid://bkwnchchydt1t" path="res://combate/dex/abilities/propellertail.gd" id="2_fhknh"]
+
+[resource]
+script = ExtResource("2_fhknh")
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyMovePriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"propellertail"
+name = "Propeller Tail"
+num = 239
+raw_keys = PackedStringArray("onModifyMovePriority", "flags", "name", "rating", "num")

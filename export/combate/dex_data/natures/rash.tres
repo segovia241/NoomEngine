@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BattleNature" format=3 uid="uid://cquytw61q00rr"]
+
+[ext_resource type="Script" uid="uid://cr0djrhcr8bt4" path="res://combate/data/battle_nature.gd" id="1_7ycva"]
+
+[resource]
+script = ExtResource("1_7ycva")
+plus = "spa"
+minus = "spd"
+id = &"rash"
+name = "Rash"
+raw_keys = PackedStringArray("name", "plus", "minus")

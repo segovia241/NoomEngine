@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dm1j24o5wf42v"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_ypag6"]
+[ext_resource type="Script" uid="uid://dlbyncaem0um3" path="res://combate/dex/abilities/grimneigh.gd" id="2_c83if"]
+
+[resource]
+script = ExtResource("2_c83if")
+rating = 3.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"grimneigh"
+name = "Grim Neigh"
+num = 265
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

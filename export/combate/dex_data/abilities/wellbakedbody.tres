@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://g4mjvsrjirf8"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_bq3xo"]
+[ext_resource type="Script" uid="uid://2tksnqcc3yse" path="res://combate/dex/abilities/wellbakedbody.gd" id="2_noodt"]
+
+[resource]
+script = ExtResource("2_noodt")
+rating = 3.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"wellbakedbody"
+name = "Well-Baked Body"
+num = 273
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

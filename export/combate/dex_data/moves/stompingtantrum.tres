@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://d24ytfry3btl8"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_lirfi"]
+[ext_resource type="Script" uid="uid://3g7u2823ay0u" path="res://combate/dex/moves/stompingtantrum.gd" id="2_1twlt"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_2ywuj"]
+[ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://combate/dex_data/types/ground.tres" id="4_lnlwo"]
+
+[resource]
+script = ExtResource("2_1twlt")
+type = ExtResource("4_lnlwo")
+category = "Physical"
+base_power = 75
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"stompingtantrum"
+name = "Stomping Tantrum"
+num = 707
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

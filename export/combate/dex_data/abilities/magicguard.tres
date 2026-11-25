@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://b7s1w0apxqtun"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_k2ytc"]
+[ext_resource type="Script" uid="uid://bt2c5igcsrbn8" path="res://combate/dex/abilities/magicguard.gd" id="2_jwsvx"]
+
+[resource]
+script = ExtResource("2_jwsvx")
+rating = 4.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"magicguard"
+name = "Magic Guard"
+num = 98
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

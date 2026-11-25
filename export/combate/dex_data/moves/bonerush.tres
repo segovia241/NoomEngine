@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://d201bpwaxdyj2"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_8uh01"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_j0uh6"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_4v673"]
+[ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://combate/dex_data/types/ground.tres" id="4_dqou8"]
+
+[resource]
+script = ExtResource("2_j0uh6")
+type = ExtResource("4_dqou8")
+category = "Physical"
+base_power = 25
+accuracy = 90
+pp = 10
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array(2, 5)
+z_move_power = 140
+has_z_move_data = true
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"bonerush"
+name = "Bone Rush"
+num = 198
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "multihit", "target", "type", "zMove", "maxMove", "contestType")

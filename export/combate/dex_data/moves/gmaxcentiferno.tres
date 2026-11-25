@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3 uid="uid://c8i07snsfbum8"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_hkgce"]
+[ext_resource type="Script" uid="uid://d0ujnfc8r04k4" path="res://combate/dex/moves/gmaxcentiferno.gd" id="2_6ul1h"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_dfxgw"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://combate/dex_data/types/fire.tres" id="4_ys2cj"]
+
+[sub_resource type="Resource" id="Resource_srciv"]
+script = ExtResource("3_dfxgw")
+
+[resource]
+script = ExtResource("2_6ul1h")
+type = ExtResource("4_ys2cj")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_srciv")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+max_pokemon = "Centiskorch"
+pending_callbacks = PackedStringArray()
+id = &"gmaxcentiferno"
+name = "G-Max Centiferno"
+num = 1000
+is_nonstandard = "Gmax"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

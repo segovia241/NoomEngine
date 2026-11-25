@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://lc1msoh1oukg"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_atohu"]
+[ext_resource type="Script" uid="uid://r05sc5em5ng" path="res://combate/dex/items/blacksludge.gd" id="2_bhgi2"]
+
+[resource]
+script = ExtResource("2_bhgi2")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 5,
+&"onResidualSubOrder": 4
+})
+pending_callbacks = PackedStringArray()
+id = &"blacksludge"
+name = "Black Sludge"
+num = 281
+gen = 4
+extra = {
+"spritenum": 34.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onResidualOrder", "onResidualSubOrder", "num", "gen")

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://byxrhtfckfgqw"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_shoeo"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_d4fj3"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_njxi0"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://combate/dex_data/types/flying.tres" id="4_li5bd"]
+
+[resource]
+script = ExtResource("2_d4fj3")
+type = ExtResource("4_li5bd")
+category = "Physical"
+base_power = 35
+pp = 35
+target = "any"
+flags = PackedStringArray("contact", "protect", "mirror", "distance", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"peck"
+name = "Peck"
+num = 64
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "distance", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

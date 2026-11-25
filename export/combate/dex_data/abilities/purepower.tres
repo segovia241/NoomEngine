@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://ccu3cry2sl0oi"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_ttb2f"]
+[ext_resource type="Script" uid="uid://bid7gra0x0fgv" path="res://combate/dex/abilities/purepower.gd" id="2_tjelv"]
+
+[resource]
+script = ExtResource("2_tjelv")
+rating = 5.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 5
+})
+pending_callbacks = PackedStringArray()
+id = &"purepower"
+name = "Pure Power"
+num = 74
+raw_keys = PackedStringArray("onModifyAtkPriority", "flags", "name", "rating", "num")

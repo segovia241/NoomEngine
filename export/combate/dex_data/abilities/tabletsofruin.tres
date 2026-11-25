@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dss2wc8gjq7fl"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_2rhkb"]
+[ext_resource type="Script" uid="uid://cxsh5mckjhm15" path="res://combate/dex/abilities/tabletsofruin.gd" id="2_dbgak"]
+
+[resource]
+script = ExtResource("2_dbgak")
+rating = 4.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"tabletsofruin"
+name = "Tablets of Ruin"
+num = 284
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://mksxhpq0pjpt"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_20icx"]
+[ext_resource type="Script" uid="uid://bouwv5re070fq" path="res://combate/dex/items/swampertite.gd" id="2_lm54o"]
+
+[resource]
+script = ExtResource("2_lm54o")
+mega_stone = Dictionary[String, String]({
+"Swampert": "Swampert-Mega"
+})
+item_user = PackedStringArray("Swampert")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"swampertite"
+name = "Swampertite"
+num = 752
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 612.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

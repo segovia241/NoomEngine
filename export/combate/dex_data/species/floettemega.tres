@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b5ytlb7ra102v"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="1_vs0gi"]
+[ext_resource type="Resource" uid="uid://v3cracq6j1ru" path="res://combate/dex_data/abilities/fairyaura.tres" id="2_ddyuc"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="3_p00rj"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://combate/data/battle_species.gd" id="4_bpu3x"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://combate/data/battle_type.gd" id="5_k1dig"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://combate/dex_data/types/fairy.tres" id="6_t2dsy"]
+
+[resource]
+script = ExtResource("4_bpu3x")
+types = Array[ExtResource("5_k1dig")]([ExtResource("6_t2dsy")])
+base_stats = Dictionary[String, int]({
+"atk": 85,
+"def": 87,
+"hp": 74,
+"spa": 155,
+"spd": 148,
+"spe": 102
+})
+abilities = Dictionary[String, ExtResource("1_vs0gi")]({
+"0": ExtResource("2_ddyuc")
+})
+weight_kg = 100.8
+height_m = 0.2
+color = "White"
+gender = "F"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Floette"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Floettite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"floettemega"
+name = "Floette-Mega"
+num = 670
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"battleOnly": "Floette-Eternal"
+}
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "battleOnly", "gen")

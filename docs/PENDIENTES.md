@@ -2,6 +2,15 @@
 
 Cosas que faltan o que quedaron a medias. Al resolver una, se borra de aquí.
 
+## Motor de combate (Showdown transpilado)
+- **`test_battle_native` no pasa entero** (visto el 2026-11-25, con el código generado igual que en HEAD):
+  580/586. Fallan `fmt_gen91v1factory_001/002` (línea 15: el equipo de 1v1 Factory sale distinto;
+  `PSPRNG.sample` recibe un String en vez de un Array en `random1v1FactorySet`) y
+  `fmt_gen9superstaffbrosultimate_001/002` (línea 20). `fmt_gen9trademarked_*` entra en una recursión
+  infinita (`_pokemon_getAbility_2` de `mod_trademarked_scripts.gd`) hasta que el tope de RAM mata la
+  prueba, así que la batería entera no llega al final: hay que pasarla por grupos con el filtro.
+  Son formatos de equipos aleatorios y mods; la exportación del combate (`export/combate`) no los lleva.
+
 ## Evolución
 - **Movimientos de evolución exclusivos:** no se enseñan; solo los de su nivel.
 - **Métodos de contador y evento:** el juego tiene que darles valor; hasta entonces no se cumplen

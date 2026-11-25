@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://c8e7khkh1v32f"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_hm20e"]
+[ext_resource type="Script" uid="uid://cusjseqhlwcmy" path="res://combate/dex/items/staraptite.gd" id="2_sq3y6"]
+
+[resource]
+script = ExtResource("2_sq3y6")
+mega_stone = Dictionary[String, String]({
+"Staraptor": "Staraptor-Mega"
+})
+item_user = PackedStringArray("Staraptor")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"staraptite"
+name = "Staraptite"
+num = 2639
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 500.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

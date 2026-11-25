@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://dpaat67cf1af"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_bb2ad"]
+[ext_resource type="Script" uid="uid://3uoclaotfdrd" path="res://combate/dex/abilities/overgrow.gd" id="2_63dc0"]
+
+[resource]
+script = ExtResource("2_63dc0")
+rating = 2.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 5,
+&"onModifySpAPriority": 5
+})
+pending_callbacks = PackedStringArray()
+id = &"overgrow"
+name = "Overgrow"
+num = 65
+raw_keys = PackedStringArray("onModifyAtkPriority", "onModifySpAPriority", "flags", "name", "rating", "num")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://drtls5hkngd7r"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_xyx6b"]
+[ext_resource type="Script" uid="uid://gv7ojmmd4k2x" path="res://combate/dex/abilities/solidrock.gd" id="2_wthvb"]
+
+[resource]
+script = ExtResource("2_wthvb")
+rating = 3.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"solidrock"
+name = "Solid Rock"
+num = 116
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3 uid="uid://b66ueelcf6imi"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_0lkmx"]
+[ext_resource type="Script" uid="uid://bq44xfakilqul" path="res://combate/dex/items/psychicgem.gd" id="2_7y276"]
+
+[resource]
+script = ExtResource("2_7y276")
+is_gem = true
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"psychicgem"
+name = "Psychic Gem"
+num = 557
+gen = 5
+is_nonstandard = "Past"
+extra = {
+"spritenum": 369.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "isGem", "num", "gen", "isNonstandard")

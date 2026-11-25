@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cq2bvg17yktuh"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="1_idry5"]
+[ext_resource type="Resource" uid="uid://cs4bji0s8npvv" path="res://combate/dex_data/abilities/piercingdrill.tres" id="2_5rj1f"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="3_hf363"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://combate/data/battle_species.gd" id="4_mef81"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://combate/data/battle_type.gd" id="5_qi40k"]
+[ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://combate/dex_data/types/ground.tres" id="6_fvqyj"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://combate/dex_data/types/steel.tres" id="7_15olv"]
+
+[resource]
+script = ExtResource("4_mef81")
+types = Array[ExtResource("5_qi40k")]([ExtResource("6_fvqyj"), ExtResource("7_15olv")])
+base_stats = Dictionary[String, int]({
+"atk": 165,
+"def": 100,
+"hp": 110,
+"spa": 65,
+"spd": 65,
+"spe": 103
+})
+abilities = Dictionary[String, ExtResource("1_idry5")]({
+"0": ExtResource("2_5rj1f")
+})
+weight_kg = 60.0
+height_m = 0.9
+color = "Gray"
+egg_groups = PackedStringArray("Field")
+tags = PackedStringArray()
+base_species = "Excadrill"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Excadrite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"excadrillmega"
+name = "Excadrill-Mega"
+num = 530
+gen = 9
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

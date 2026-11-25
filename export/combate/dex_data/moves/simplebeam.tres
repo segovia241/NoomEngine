@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://dvxawp5b3dqga"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_348ut"]
+[ext_resource type="Script" uid="uid://b0453blthetfy" path="res://combate/dex/moves/simplebeam.gd" id="2_lsv1e"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_2q5jp"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://combate/dex_data/types/normal.tres" id="4_kiwuq"]
+
+[resource]
+script = ExtResource("2_lsv1e")
+type = ExtResource("4_kiwuq")
+pp = 15
+flags = PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spa": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"simplebeam"
+name = "Simple Beam"
+num = 493
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

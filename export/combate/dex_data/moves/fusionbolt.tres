@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3 uid="uid://yiu7qk7s1o64"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_82vmh"]
+[ext_resource type="Script" uid="uid://dfc2476d4d6lg" path="res://combate/dex/moves/fusionbolt.gd" id="2_fb74y"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_o7lmn"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://combate/dex_data/types/electric.tres" id="4_4rc2e"]
+
+[resource]
+script = ExtResource("2_fb74y")
+type = ExtResource("4_4rc2e")
+category = "Physical"
+base_power = 100
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"fusionbolt"
+name = "Fusion Bolt"
+num = 559
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

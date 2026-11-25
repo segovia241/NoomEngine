@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://brxsuevl0g8d5"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_jf8w7"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_ukh2x"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_ky2cc"]
+[ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://combate/dex_data/types/ground.tres" id="4_mkejj"]
+
+[resource]
+script = ExtResource("2_ukh2x")
+type = ExtResource("4_mkejj")
+pp = 15
+flags = PackedStringArray("protect", "reflectable", "mirror", "metronome")
+boosts = Dictionary[String, int]({
+"accuracy": -1
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"evasion": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"sandattack"
+name = "Sand Attack"
+num = 28
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "boosts", "target", "type", "zMove", "contestType")

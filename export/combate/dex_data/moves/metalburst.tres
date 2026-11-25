@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://cgf5so82ky01p"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_2kxwq"]
+[ext_resource type="Script" uid="uid://bbotpy7vap5om" path="res://combate/dex/moves/metalburst.gd" id="2_i2rs8"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_m07bu"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://combate/dex_data/types/steel.tres" id="4_niv3u"]
+
+[resource]
+script = ExtResource("2_i2rs8")
+type = ExtResource("4_niv3u")
+category = "Physical"
+pp = 10
+target = "scripted"
+flags = PackedStringArray("protect", "mirror", "metronome", "failmefirst")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"metalburst"
+name = "Metal Burst"
+num = 368
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome", "failmefirst")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

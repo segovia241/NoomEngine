@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bk7bu53pds2yv"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_wlng2"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_odv3w"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_mlgag"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://combate/dex_data/types/dark.tres" id="4_qtlqh"]
+
+[resource]
+script = ExtResource("2_odv3w")
+type = ExtResource("4_qtlqh")
+pp = 15
+flags = PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome")
+boosts = Dictionary[String, int]({
+"spa": 1
+})
+volatile_status = "confusion"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spd": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"flatter"
+name = "Flatter"
+num = 260
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "boosts", "target", "type", "zMove", "contestType")

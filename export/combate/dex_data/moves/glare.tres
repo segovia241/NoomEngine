@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b5b5d2rocti2t"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_t1nig"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_sy0lk"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_xm8uq"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://combate/dex_data/types/normal.tres" id="4_jrlok"]
+
+[resource]
+script = ExtResource("2_sy0lk")
+type = ExtResource("4_jrlok")
+pp = 30
+flags = PackedStringArray("protect", "reflectable", "mirror", "metronome")
+status = "par"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spd": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"glare"
+name = "Glare"
+num = 137
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "status", "target", "type", "zMove", "contestType")

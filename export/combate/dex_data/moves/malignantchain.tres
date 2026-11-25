@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cdsa3h604ejhu"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_2xhlg"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_sf721"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_t6mio"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://combate/dex_data/types/poison.tres" id="4_ycsmo"]
+
+[sub_resource type="Resource" id="Resource_a7mqn"]
+script = ExtResource("3_t6mio")
+chance = 50
+status = "tox"
+
+[resource]
+script = ExtResource("2_sf721")
+type = ExtResource("4_ycsmo")
+category = "Special"
+base_power = 100
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_t6mio")]([SubResource("Resource_a7mqn")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"malignantchain"
+name = "Malignant Chain"
+num = 919
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

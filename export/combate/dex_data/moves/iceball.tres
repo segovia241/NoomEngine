@@ -1,0 +1,43 @@
+[gd_resource type="Resource" format=3 uid="uid://bgr3w47q85x56"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_elcpy"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://combate/data/battle_condition.gd" id="2_2ta8c"]
+[ext_resource type="Script" uid="uid://chtlqsrmd4l87" path="res://combate/dex/moves/iceball.gd" id="3_xebyc"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="4_1w5ov"]
+[ext_resource type="Resource" uid="uid://dat4geo2ajbv8" path="res://combate/dex_data/types/ice.tres" id="5_e5tjd"]
+
+[sub_resource type="Resource" id="Resource_olays"]
+script = ExtResource("2_2ta8c")
+duration = 1
+event_constants = Dictionary[StringName, Variant]({
+&"onLockMove": "iceball"
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onLockMove")
+
+[resource]
+script = ExtResource("3_xebyc")
+type = ExtResource("5_e5tjd")
+category = "Physical"
+base_power = 30
+accuracy = 90
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror", "metronome", "failinstruct", "bullet", "noparentalbond")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_olays")
+pending_callbacks = PackedStringArray()
+id = &"iceball"
+name = "Ice Ball"
+num = 301
+is_nonstandard = "Past"
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onLockMove"),
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "failinstruct", "bullet", "noparentalbond")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "condition", "target", "type", "contestType")

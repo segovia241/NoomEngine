@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://b3yi2c2p220ly"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_pccgr"]
+[ext_resource type="Script" uid="uid://ma4rlsddi218" path="res://combate/dex/abilities/parentalbond.gd" id="2_gklrd"]
+
+[resource]
+script = ExtResource("2_gklrd")
+rating = 4.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"parentalbond"
+name = "Parental Bond"
+num = 185
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

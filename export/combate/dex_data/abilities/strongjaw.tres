@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://dyht8rigp70ra"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_p20eo"]
+[ext_resource type="Script" uid="uid://3e8r317u8vl2" path="res://combate/dex/abilities/strongjaw.gd" id="2_701cu"]
+
+[resource]
+script = ExtResource("2_701cu")
+rating = 3.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 19
+})
+pending_callbacks = PackedStringArray()
+id = &"strongjaw"
+name = "Strong Jaw"
+num = 173
+raw_keys = PackedStringArray("onBasePowerPriority", "flags", "name", "rating", "num")

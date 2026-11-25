@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://w8gybr8b3sah"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_dmxsi"]
+[ext_resource type="Script" uid="uid://cvbjge6rf7ejb" path="res://combate/dex/items/hardstone.gd" id="2_bdidy"]
+
+[resource]
+script = ExtResource("2_bdidy")
+fling = {
+"basePower": 100.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"hardstone"
+name = "Hard Stone"
+num = 238
+gen = 2
+extra = {
+"spritenum": 187.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen")

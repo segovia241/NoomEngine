@@ -1,0 +1,34 @@
+[gd_resource type="Resource" format=3 uid="uid://c6bow7yjh31c8"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_58j7d"]
+[ext_resource type="Script" uid="uid://dt2mjkqsjjxec" path="res://combate/dex/moves/triplekick.gd" id="2_oi4ov"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_75psc"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://combate/dex_data/types/fighting.tres" id="4_4tfju"]
+
+[resource]
+script = ExtResource("2_oi4ov")
+type = ExtResource("4_4tfju")
+category = "Physical"
+base_power = 10
+accuracy = 90
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array(3)
+z_move_power = 120
+has_z_move_data = true
+max_move_power = 80
+pending_callbacks = PackedStringArray()
+id = &"triplekick"
+name = "Triple Kick"
+num = 167
+extra = {
+"contestType": "Cool",
+"multiaccuracy": true
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "multihit", "multiaccuracy", "target", "type", "zMove", "maxMove", "contestType")

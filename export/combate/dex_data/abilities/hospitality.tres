@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3 uid="uid://dfp3u4d5j31ag"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_tujlh"]
+[ext_resource type="Script" uid="uid://y7543sp81e4u" path="res://combate/dex/abilities/hospitality.gd" id="2_g8n8d"]
+
+[resource]
+script = ExtResource("2_g8n8d")
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onSwitchInPriority": -2
+})
+pending_callbacks = PackedStringArray()
+id = &"hospitality"
+name = "Hospitality"
+num = 299
+raw_keys = PackedStringArray("onSwitchInPriority", "flags", "name", "rating", "num")

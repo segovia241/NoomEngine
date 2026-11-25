@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3 uid="uid://rbmjji04ny12"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_hmx5n"]
+[ext_resource type="Script" uid="uid://cqgva3ch5xrkn" path="res://combate/dex/abilities/receiver.gd" id="2_aassp"]
+
+[resource]
+script = ExtResource("2_aassp")
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace")
+pending_callbacks = PackedStringArray()
+id = &"receiver"
+name = "Receiver"
+num = 222
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

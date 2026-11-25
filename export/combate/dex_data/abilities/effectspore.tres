@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://c8kxf6jbxudxn"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_uo1bx"]
+[ext_resource type="Script" uid="uid://dkwtp0m1se4na" path="res://combate/dex/abilities/effectspore.gd" id="2_2usb0"]
+
+[resource]
+script = ExtResource("2_2usb0")
+rating = 2.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"effectspore"
+name = "Effect Spore"
+num = 27
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

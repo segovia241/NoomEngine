@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://d5yj0dvyth2r"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_616xg"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_3hpf4"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_mxoq2"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://combate/dex_data/types/water.tres" id="4_ke3ph"]
+
+[resource]
+script = ExtResource("2_3hpf4")
+type = ExtResource("4_ke3ph")
+accuracy = 0
+always_hits = true
+target = "all"
+flags = PackedStringArray("metronome")
+weather = "RainDance"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"spe": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"raindance"
+name = "Rain Dance"
+num = 240
+extra = {
+"contestType": "Beautiful"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "weather", "target", "type", "zMove", "contestType")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://d1axddgp63vf6"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_1bbpx"]
+[ext_resource type="Script" uid="uid://t77l4v4fo862" path="res://combate/dex/items/chimechite.gd" id="2_3x231"]
+
+[resource]
+script = ExtResource("2_3x231")
+mega_stone = Dictionary[String, String]({
+"Chimecho": "Chimecho-Mega"
+})
+item_user = PackedStringArray("Chimecho")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"chimechite"
+name = "Chimechite"
+num = 2637
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 498.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

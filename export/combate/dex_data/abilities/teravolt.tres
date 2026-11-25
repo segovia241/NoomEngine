@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://c2xdg42rdl8av"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_2n7e0"]
+[ext_resource type="Script" uid="uid://caswagsxtkdwq" path="res://combate/dex/abilities/teravolt.gd" id="2_dspgb"]
+
+[resource]
+script = ExtResource("2_dspgb")
+rating = 3.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"teravolt"
+name = "Teravolt"
+num = 164
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

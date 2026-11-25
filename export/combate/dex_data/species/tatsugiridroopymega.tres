@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://la1qmj83002x"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="1_ctslf"]
+[ext_resource type="Resource" uid="uid://b4amcythlkr3c" path="res://combate/dex_data/abilities/commander.tres" id="2_yhka6"]
+[ext_resource type="Resource" uid="uid://c4ory3iv5syi7" path="res://combate/dex_data/abilities/stormdrain.tres" id="3_kmhsd"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="4_xf8is"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://combate/data/battle_species.gd" id="5_kxdbk"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://combate/data/battle_type.gd" id="6_ljgx2"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://combate/dex_data/types/dragon.tres" id="7_mxanr"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://combate/dex_data/types/water.tres" id="8_x13vs"]
+
+[resource]
+script = ExtResource("5_kxdbk")
+types = Array[ExtResource("6_ljgx2")]([ExtResource("7_mxanr"), ExtResource("8_x13vs")])
+base_stats = Dictionary[String, int]({
+"atk": 65,
+"def": 90,
+"hp": 68,
+"spa": 135,
+"spd": 125,
+"spe": 92
+})
+abilities = Dictionary[String, ExtResource("1_ctslf")]({
+"0": ExtResource("2_yhka6"),
+"H": ExtResource("3_kmhsd")
+})
+weight_kg = 24.0
+height_m = 0.3
+color = "Pink"
+egg_groups = PackedStringArray("Water 2")
+tags = PackedStringArray()
+base_species = "Tatsugiri"
+forme = "Droopy-Mega"
+other_formes = PackedStringArray()
+required_item = "Tatsugirinite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"tatsugiridroopymega"
+name = "Tatsugiri-Droopy-Mega"
+num = 978
+is_nonstandard = "Future"
+extra = {
+"battleOnly": "Tatsugiri-Droopy"
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "battleOnly")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://b4d4t86xarth7"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_4sdm2"]
+[ext_resource type="Script" uid="uid://bnjslqxq0p56c" path="res://combate/dex/abilities/neuroforce.gd" id="2_5su5n"]
+
+[resource]
+script = ExtResource("2_5su5n")
+rating = 2.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"neuroforce"
+name = "Neuroforce"
+num = 233
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

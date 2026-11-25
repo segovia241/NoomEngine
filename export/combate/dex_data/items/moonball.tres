@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://e34tovgfcxhv"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_16abk"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://combate/data/battle_item.gd" id="2_gk8sb"]
+
+[resource]
+script = ExtResource("2_gk8sb")
+is_pokeball = true
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"moonball"
+name = "Moon Ball"
+num = 498
+gen = 2
+extra = {
+"spritenum": 294.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "num", "gen", "isPokeball")

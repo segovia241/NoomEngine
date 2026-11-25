@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bleiil8n6jbw7"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_l60vl"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_wvthy"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_2u6qe"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://combate/dex_data/types/bug.tres" id="4_xnssc"]
+
+[resource]
+script = ExtResource("2_wvthy")
+type = ExtResource("4_xnssc")
+category = "Special"
+base_power = 20
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+volatile_status = "partiallytrapped"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"infestation"
+name = "Infestation"
+num = 611
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "volatileStatus", "target", "type", "contestType")

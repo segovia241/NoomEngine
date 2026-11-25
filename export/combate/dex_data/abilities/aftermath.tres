@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://bt6s8tj3yrrhn"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_au3pu"]
+[ext_resource type="Script" uid="uid://b4dhu63x2ydl3" path="res://combate/dex/abilities/aftermath.gd" id="2_x6kqs"]
+
+[resource]
+script = ExtResource("2_x6kqs")
+rating = 2.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onDamagingHitOrder": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"aftermath"
+name = "Aftermath"
+num = 106
+raw_keys = PackedStringArray("onDamagingHitOrder", "flags", "name", "rating", "num")

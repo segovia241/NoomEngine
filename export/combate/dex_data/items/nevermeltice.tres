@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://b12fk71c6mh4l"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_hgfd0"]
+[ext_resource type="Script" uid="uid://dj84e08snw1sx" path="res://combate/dex/items/nevermeltice.gd" id="2_7pymf"]
+
+[resource]
+script = ExtResource("2_7pymf")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"nevermeltice"
+name = "Never-Melt Ice"
+num = 246
+gen = 2
+extra = {
+"spritenum": 305.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen")

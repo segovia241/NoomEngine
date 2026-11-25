@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dkyyd840k5832"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_op5jr"]
+[ext_resource type="Script" uid="uid://dm1quadh3kbw2" path="res://combate/dex/abilities/lingeringaroma.gd" id="2_tiwv2"]
+
+[resource]
+script = ExtResource("2_tiwv2")
+rating = 2.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"lingeringaroma"
+name = "Lingering Aroma"
+num = 268
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

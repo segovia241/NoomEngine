@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ck231qqo7a2dp"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_e7yv3"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_ah681"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_p27s7"]
+[ext_resource type="Resource" uid="uid://bbjyng05ygfyt" path="res://combate/dex_data/types/rock.tres" id="4_u8k4n"]
+
+[sub_resource type="Resource" id="Resource_43ps1"]
+script = ExtResource("3_p27s7")
+volatile_status = "mustrecharge"
+
+[resource]
+script = ExtResource("2_ah681")
+type = ExtResource("4_u8k4n")
+category = "Physical"
+base_power = 150
+accuracy = 90
+flags = PackedStringArray("recharge", "protect", "mirror", "metronome", "bullet")
+self_effect = SubResource("Resource_43ps1")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"rockwrecker"
+name = "Rock Wrecker"
+num = 439
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("recharge", "protect", "mirror", "metronome", "bullet")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "target", "type", "contestType")

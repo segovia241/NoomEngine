@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3 uid="uid://b3l8nwfg44vnp"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_pl5j7"]
+[ext_resource type="Script" uid="uid://bq2et7td8sssd" path="res://combate/dex/abilities/firemane.gd" id="2_6b5qk"]
+
+[resource]
+script = ExtResource("2_6b5qk")
+rating = 3.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 5,
+&"onModifySpAPriority": 5
+})
+pending_callbacks = PackedStringArray()
+id = &"firemane"
+name = "Fire Mane"
+num = 316
+is_nonstandard = "Future"
+raw_keys = PackedStringArray("isNonstandard", "onModifyAtkPriority", "onModifySpAPriority", "flags", "name", "rating", "num")

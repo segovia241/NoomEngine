@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3 uid="uid://dtpjdu2gn2mqo"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_ev68q"]
+[ext_resource type="Script" uid="uid://c1vrdnqkimnuq" path="res://combate/dex/moves/wakeupslap.gd" id="2_gfyxk"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_thre8"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://combate/dex_data/types/fighting.tres" id="4_bj4ti"]
+
+[resource]
+script = ExtResource("2_gfyxk")
+type = ExtResource("4_bj4ti")
+category = "Physical"
+base_power = 70
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"wakeupslap"
+name = "Wake-Up Slap"
+num = 358
+is_nonstandard = "Past"
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "contestType")

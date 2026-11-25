@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://cm3p3bu3h0tlw"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_peg5m"]
+[ext_resource type="Script" uid="uid://cveioks8ifdfv" path="res://combate/dex/abilities/libero.gd" id="2_4i8l2"]
+
+[resource]
+script = ExtResource("2_4i8l2")
+rating = 4.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"libero"
+name = "Libero"
+num = 236
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

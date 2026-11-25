@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://5cfw06gmaqdp"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_nnouk"]
+[ext_resource type="Script" uid="uid://6c30skr62lc7" path="res://combate/dex/items/aerodactylite.gd" id="2_0llaf"]
+
+[resource]
+script = ExtResource("2_0llaf")
+mega_stone = Dictionary[String, String]({
+"Aerodactyl": "Aerodactyl-Mega"
+})
+item_user = PackedStringArray("Aerodactyl")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"aerodactylite"
+name = "Aerodactylite"
+num = 672
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 577.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

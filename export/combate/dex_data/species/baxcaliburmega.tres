@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://pmg6142vocwc"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="1_kproc"]
+[ext_resource type="Resource" uid="uid://dnrrbd2mrvq4w" path="res://combate/dex_data/abilities/thermalexchange.tres" id="2_2osf4"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="3_j06fb"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://combate/data/battle_species.gd" id="4_6c03q"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://combate/data/battle_type.gd" id="5_anjej"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://combate/dex_data/types/dragon.tres" id="6_x4ufb"]
+[ext_resource type="Resource" uid="uid://dat4geo2ajbv8" path="res://combate/dex_data/types/ice.tres" id="7_se6nt"]
+
+[resource]
+script = ExtResource("4_6c03q")
+types = Array[ExtResource("5_anjej")]([ExtResource("6_x4ufb"), ExtResource("7_se6nt")])
+base_stats = Dictionary[String, int]({
+"atk": 175,
+"def": 117,
+"hp": 115,
+"spa": 105,
+"spd": 101,
+"spe": 87
+})
+abilities = Dictionary[String, ExtResource("1_kproc")]({
+"0": ExtResource("2_2osf4")
+})
+weight_kg = 315.0
+height_m = 2.1
+color = "Blue"
+egg_groups = PackedStringArray("Dragon", "Mineral")
+tags = PackedStringArray()
+base_species = "Baxcalibur"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Baxcalibrite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"baxcaliburmega"
+name = "Baxcalibur-Mega"
+num = 998
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

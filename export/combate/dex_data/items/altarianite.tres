@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://do5s7i46uunys"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_t4pbg"]
+[ext_resource type="Script" uid="uid://cs7m4qoorqrkk" path="res://combate/dex/items/altarianite.gd" id="2_gujry"]
+
+[resource]
+script = ExtResource("2_gujry")
+mega_stone = Dictionary[String, String]({
+"Altaria": "Altaria-Mega"
+})
+item_user = PackedStringArray("Altaria")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"altarianite"
+name = "Altarianite"
+num = 755
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 615.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

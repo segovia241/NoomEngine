@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://cx2e5xvj7io3u"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_ihgsq"]
+[ext_resource type="Script" uid="uid://byfe8h86qij02" path="res://combate/dex/abilities/innerfocus.gd" id="2_a2564"]
+
+[resource]
+script = ExtResource("2_a2564")
+rating = 1.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"innerfocus"
+name = "Inner Focus"
+num = 39
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

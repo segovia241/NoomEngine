@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://pe5fbcpan3br"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_0wiov"]
+[ext_resource type="Script" uid="uid://xsqne4xwl1ne" path="res://combate/dex/abilities/icebody.gd" id="2_v7edv"]
+
+[resource]
+script = ExtResource("2_v7edv")
+rating = 1.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"icebody"
+name = "Ice Body"
+num = 115
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

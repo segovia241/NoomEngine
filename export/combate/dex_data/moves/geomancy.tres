@@ -1,0 +1,46 @@
+[gd_resource type="Resource" format=3 uid="uid://c6wbx6dreidqw"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_dlgvs"]
+[ext_resource type="Script" uid="uid://c8im7ks58bb34" path="res://combate/dex/moves/geomancy.gd" id="2_ktplg"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_tdxgm"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://combate/dex_data/types/fairy.tres" id="4_rvsu2"]
+
+[resource]
+script = ExtResource("2_ktplg")
+type = ExtResource("4_rvsu2")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "self"
+flags = PackedStringArray("charge", "nonsky", "metronome", "nosleeptalk", "failinstruct")
+boosts = Dictionary[String, int]({
+"spa": 2,
+"spd": 2,
+"spe": 2
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"atk": 1,
+"def": 1,
+"spa": 1,
+"spd": 1,
+"spe": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"geomancy"
+name = "Geomancy"
+num = 601
+is_nonstandard = "Past"
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"boosts": PackedStringArray("spa", "spd", "spe"),
+"flags": PackedStringArray("charge", "nonsky", "metronome", "nosleeptalk", "failinstruct"),
+"zMove.boost": PackedStringArray("atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "boosts", "target", "type", "zMove", "contestType")

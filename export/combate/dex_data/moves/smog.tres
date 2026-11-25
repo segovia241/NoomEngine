@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://bjfoeq86lwhch"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_usjrf"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_lfnbc"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_6db5d"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://combate/dex_data/types/poison.tres" id="4_lmbyw"]
+
+[sub_resource type="Resource" id="Resource_q7wqh"]
+script = ExtResource("3_6db5d")
+chance = 40
+status = "psn"
+
+[resource]
+script = ExtResource("2_lfnbc")
+type = ExtResource("4_lmbyw")
+category = "Special"
+base_power = 30
+accuracy = 70
+pp = 20
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_6db5d")]([SubResource("Resource_q7wqh")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"smog"
+name = "Smog"
+num = 123
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "status")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

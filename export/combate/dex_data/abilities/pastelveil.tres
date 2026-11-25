@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://cj5nt1dbp65y1"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_n4olc"]
+[ext_resource type="Script" uid="uid://b33nsjlcq1wak" path="res://combate/dex/abilities/pastelveil.gd" id="2_8c16c"]
+
+[resource]
+script = ExtResource("2_8c16c")
+rating = 2.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"pastelveil"
+name = "Pastel Veil"
+num = 257
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

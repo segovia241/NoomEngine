@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://vb8sqqim6dkb"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_lkrc1"]
+[ext_resource type="Script" uid="uid://d4g3hxshy1udg" path="res://combate/dex/items/adamantorb.gd" id="2_cw2on"]
+
+[resource]
+script = ExtResource("2_cw2on")
+fling = {
+"basePower": 60.0
+}
+item_user = PackedStringArray("Dialga")
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"adamantorb"
+name = "Adamant Orb"
+num = 135
+gen = 4
+extra = {
+"spritenum": 4.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "itemUser", "num", "gen")

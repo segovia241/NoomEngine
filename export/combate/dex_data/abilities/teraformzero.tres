@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://brt1el6m8ceap"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_7b1fs"]
+[ext_resource type="Script" uid="uid://cp866xed72b1f" path="res://combate/dex/abilities/teraformzero.gd" id="2_ytmfv"]
+
+[resource]
+script = ExtResource("2_ytmfv")
+rating = 3.0
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap")
+pending_callbacks = PackedStringArray()
+id = &"teraformzero"
+name = "Teraform Zero"
+num = 309
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

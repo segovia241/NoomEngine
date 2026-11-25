@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3 uid="uid://dc81jtqg1t5aq"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_hynpb"]
+[ext_resource type="Script" uid="uid://fwk1dr6lfmtm" path="res://combate/dex/abilities/dragonize.gd" id="2_4f55e"]
+
+[resource]
+script = ExtResource("2_4f55e")
+rating = 4.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 23,
+&"onModifyTypePriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"dragonize"
+name = "Dragonize"
+num = 312
+is_nonstandard = "Future"
+raw_keys = PackedStringArray("isNonstandard", "onModifyTypePriority", "onBasePowerPriority", "flags", "name", "rating", "num")

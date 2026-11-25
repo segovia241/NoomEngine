@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bho142revt860"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="1_2nben"]
+[ext_resource type="Resource" uid="uid://ccu3cry2sl0oi" path="res://combate/dex_data/abilities/purepower.tres" id="2_1m6t3"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="3_eqx4k"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://combate/data/battle_species.gd" id="4_4lut3"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://combate/data/battle_type.gd" id="5_l1uio"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://combate/dex_data/types/fighting.tres" id="6_rhr1o"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://combate/dex_data/types/psychic.tres" id="7_53i3r"]
+
+[resource]
+script = ExtResource("4_4lut3")
+types = Array[ExtResource("5_l1uio")]([ExtResource("6_rhr1o"), ExtResource("7_53i3r")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 85,
+"hp": 60,
+"spa": 80,
+"spd": 85,
+"spe": 100
+})
+abilities = Dictionary[String, ExtResource("1_2nben")]({
+"0": ExtResource("2_1m6t3")
+})
+weight_kg = 31.5
+height_m = 1.3
+color = "Red"
+egg_groups = PackedStringArray("Human-Like")
+tags = PackedStringArray()
+base_species = "Medicham"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Medichamite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "UUBL"
+pending_callbacks = PackedStringArray()
+id = &"medichammega"
+name = "Medicham-Mega"
+num = 308
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem")

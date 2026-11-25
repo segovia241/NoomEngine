@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3 uid="uid://du0deu7b40n3g"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_1g7uv"]
+[ext_resource type="Script" uid="uid://dwwark623ukp3" path="res://combate/dex/moves/gmaxfoamburst.gd" id="2_q5m1e"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_0psvf"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://combate/dex_data/types/water.tres" id="4_jfai4"]
+
+[sub_resource type="Resource" id="Resource_ao60y"]
+script = ExtResource("3_0psvf")
+
+[resource]
+script = ExtResource("2_q5m1e")
+type = ExtResource("4_jfai4")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_ao60y")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+max_pokemon = "Kingler"
+pending_callbacks = PackedStringArray()
+id = &"gmaxfoamburst"
+name = "G-Max Foam Burst"
+num = 1000
+is_nonstandard = "Gmax"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

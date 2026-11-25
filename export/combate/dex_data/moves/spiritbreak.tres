@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://btr08g4gopbwk"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_653vt"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_ucyky"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_w7ikv"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://combate/dex_data/types/fairy.tres" id="4_prgx5"]
+
+[sub_resource type="Resource" id="Resource_fpy0f"]
+script = ExtResource("3_w7ikv")
+chance = 100
+boosts = Dictionary[String, int]({
+"spa": -1
+})
+
+[resource]
+script = ExtResource("2_ucyky")
+type = ExtResource("4_prgx5")
+category = "Physical"
+base_power = 75
+pp = 15
+flags = PackedStringArray("contact", "protect", "mirror")
+secondaries = Array[ExtResource("3_w7ikv")]([SubResource("Resource_fpy0f")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"spiritbreak"
+name = "Spirit Break"
+num = 789
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror"),
+"secondary": PackedStringArray("chance", "boosts")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

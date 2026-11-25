@@ -1,0 +1,45 @@
+[gd_resource type="Resource" format=3 uid="uid://bfambh7v88itd"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_7abjk"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://combate/data/battle_condition.gd" id="2_sapqg"]
+[ext_resource type="Script" uid="uid://b15slfdjw7v63" path="res://combate/dex/moves/rage.gd" id="3_sk154"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="4_ifrdx"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://combate/dex_data/types/normal.tres" id="5_wm32y"]
+
+[sub_resource type="Resource" id="Resource_efpum"]
+script = ExtResource("2_sapqg")
+event_priorities = Dictionary[StringName, int]({
+&"onBeforeMovePriority": 100
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("onBeforeMovePriority")
+
+[sub_resource type="Resource" id="Resource_hilxg"]
+script = ExtResource("4_ifrdx")
+volatile_status = "rage"
+
+[resource]
+script = ExtResource("3_sk154")
+type = ExtResource("5_wm32y")
+category = "Physical"
+base_power = 20
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+self_effect = SubResource("Resource_hilxg")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_efpum")
+pending_callbacks = PackedStringArray()
+id = &"rage"
+name = "Rage"
+num = 99
+is_nonstandard = "Past"
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "self", "condition", "target", "type", "contestType")

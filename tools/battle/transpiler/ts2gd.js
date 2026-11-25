@@ -5,6 +5,11 @@
 // es dinámico). Ver docs/BATTLE_PORT.md.
 //
 // Uso: node ts2gd.js [--ps ../../../../pokemon-showdown]
+//      node ts2gd.js --perfil exportar --out <carpeta> [--raiz res://combate]
+// El perfil «exportar» (docs/EXPORTAR_COMBATE.md, opción B) genera en <carpeta> un motor recortado a
+// gen9customgame y gen9doublescustomgame, sin generadores de equipos aleatorios, sin mods, sin validador
+// y sin guardado a mitad de combate, con las rutas res:// cambiadas a <raiz>. Sin --perfil, la salida de
+// Nova (addons/nova_battle) no cambia.
 'use strict';
 const ts = require('typescript');
 const fs = require('fs');
@@ -14,13 +19,34 @@ const args = {};
 for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^--/, '')] = process.argv[i + 1];
 const PS = path.resolve(args.ps || path.join(__dirname, '../../../../pokemon-showdown'));
 const ROOT = path.resolve(__dirname, '../../..');
-const OUT_SIM = path.join(ROOT, 'addons/nova_battle/sim/ps');
-const OUT_DEX = path.join(ROOT, 'addons/nova_battle/dex');
+// Perfil de exportación (ver la cabecera).
+if (args.perfil && args.perfil !== 'exportar') throw new Error('Perfil desconocido: ' + args.perfil);
+const EXPORT = args.perfil === 'exportar';
+if (EXPORT && !args.out) throw new Error('--perfil exportar necesita --out <carpeta>');
+const EXPORT_OUT = EXPORT ? path.resolve(args.out) : null;
+const EXPORT_ROOT = (args.raiz || 'res://combate').replace(/\/+$/, '');
+// Formatos que quedan en la exportación.
+const EXPORT_FORMATS = new Set(['gen9customgame', 'gen9doublescustomgame']);
+// Archivos de Showdown que no entran en la exportación.
+const EXPORT_SKIP_FILES = /^(data\/random-battles\/|data\/mods\/[^/]+\/random-teams\.ts$|sim\/team-validator\.ts$|sim\/state\.ts$)/;
+// Rutas de Nova -> rutas de la exportación (por orden: la más larga primero).
+const EXPORT_PATHS = [
+	['res://addons/nova_battle/', EXPORT_ROOT + '/'],
+	['res://data/dex_mods', EXPORT_ROOT + '/dex_mods'],
+	['res://data/dex', EXPORT_ROOT + '/dex_data'],
+	['res://tools/battle/data/gen9/', EXPORT_ROOT + '/build_order/'],
+];
+function relocate(text) {
+	for (const [a, b] of EXPORT_PATHS) text = text.split(a).join(b);
+	return text;
+}
+const OUT_SIM = EXPORT ? path.join(EXPORT_OUT, 'sim/ps') : path.join(ROOT, 'addons/nova_battle/sim/ps');
+const OUT_DEX = EXPORT ? path.join(EXPORT_OUT, 'dex') : path.join(ROOT, 'addons/nova_battle/dex');
 
 // ---------------------------------------------------------------------------
 // Qué se transpila
 // ---------------------------------------------------------------------------
-const SIM_FILES = [
+const SIM_FILES_ALL = [
 	'sim/dex-data.ts', 'sim/dex-abilities.ts', 'sim/dex-items.ts', 'sim/dex-moves.ts', 'sim/dex-species.ts',
 	'sim/dex-conditions.ts', 'sim/dex-formats.ts', 'sim/dex.ts', 'sim/field.ts', 'sim/side.ts', 'sim/pokemon.ts',
 	'sim/battle-queue.ts', 'sim/battle-actions.ts', 'sim/battle.ts', 'sim/teams.ts',
@@ -35,8 +61,9 @@ const SIM_FILES = [
 	// Resto de generadores (data/random-battles/<mod>/teams.ts)
 	...fs.readdirSync(path.join(PS, 'data/random-battles')).filter(d => !/^gen[1-9]$/.test(d) && fs.existsSync(path.join(PS, 'data/random-battles', d, 'teams.ts'))).sort().map(d => `data/random-battles/${d}/teams.ts`),
 ];
+const SIM_FILES = EXPORT ? SIM_FILES_ALL.filter(f => !EXPORT_SKIP_FILES.test(f)) : SIM_FILES_ALL;
 // JSON que se cargan con require(): se copian a addons/nova_battle/data/showdown/<ruta>.
-const REQUIRED_JSON_DIR = path.join(ROOT, 'addons/nova_battle/data/showdown');
+const REQUIRED_JSON_DIR = EXPORT ? path.join(EXPORT_OUT, 'data/showdown') : path.join(ROOT, 'addons/nova_battle/data/showdown');
 // Tablas de datos: archivo -> carpeta de resources / clase base del script por entrada.
 const DATA_FILES = {
 	'data/moves.ts': { table: 'moves', base: 'BattleMove' },
@@ -55,7 +82,8 @@ const MODULE_DATA_FILES = {
 // métodos del simulador. Se portan como módulos de datos (los learnsets los usa el
 // validador de equipos).
 // Todos los mods de data/mods (generaciones, juegos concretos y formatos especiales).
-const MODS = fs.readdirSync(path.join(PS, 'data/mods')).filter(m => fs.statSync(path.join(PS, 'data/mods', m)).isDirectory()).sort();
+// En la exportación, ninguno: gen9 es el Dex base.
+const MODS = EXPORT ? [] : fs.readdirSync(path.join(PS, 'data/mods')).filter(m => fs.statSync(path.join(PS, 'data/mods', m)).isDirectory()).sort();
 const MOD_FILES = { abilities: 'Abilities', conditions: 'Conditions', items: 'Items', moves: 'Moves', pokedex: 'Pokedex',
 	'formats-data': 'FormatsData', typechart: 'TypeChart', rulesets: 'Rulesets', scripts: 'Scripts', natures: 'Natures',
 	learnsets: 'Learnsets' };
@@ -80,6 +108,8 @@ const OVERRIDABLE = new Set(['Battle', 'Pokemon', 'Side', 'Field', 'BattleAction
 const SKIP_MEMBERS = new Set([
 	'ModdedDex.loadTextFile', 'ModdedDex.loadTextData',
 	'Battle.inspect',
+	// Exportación: sin sim/state.ts (guardar a mitad de combate)
+	...(EXPORT ? ['Battle.toJSON', 'Battle.fromJSON', 'Side.toJSON', 'Pokemon.toJSON', 'Field.toJSON'] : []),
 ]);
 
 // Palabras que no pueden ser identificadores en GDScript (o chocan con nativos).
@@ -2361,7 +2391,9 @@ function emitModuleData(file, className) {
 				}
 				table.push(`static var ${d.name.text}: Dictionary = {`, ...entries, '}', '');
 			} else if (ts.isArrayLiteralExpression(init)) {
-				table.push(`static var ${d.name.text}: Array = [`, ...init.elements.map(e => `${IND}${dataExpr(e, 'f')},`), ']', '');
+				let elements = init.elements;
+				if (EXPORT && file === 'config/formats.ts') elements = elements.filter(exportedFormat);
+				table.push(`static var ${d.name.text}: Array = [`, ...elements.map(e => `${IND}${dataExpr(e, 'f')},`), ']', '');
 			}
 		}
 	}
@@ -2376,7 +2408,16 @@ function emitModuleData(file, className) {
 // ---------------------------------------------------------------------------
 function writeFile(p, content) {
 	fs.mkdirSync(path.dirname(p), { recursive: true });
-	fs.writeFileSync(p, content);
+	fs.writeFileSync(p, EXPORT ? relocate(content) : content);
+}
+
+// Exportación: ¿es este elemento de config/formats.ts uno de EXPORT_FORMATS? (las secciones no)
+function exportedFormat(node) {
+	node = skipParens(node);
+	if (!ts.isObjectLiteralExpression(node)) return false;
+	const name = node.properties.find(p => ts.isPropertyAssignment(p) && p.name && p.name.text === 'name');
+	if (!name || !ts.isStringLiteralLike(name.initializer)) return false;
+	return EXPORT_FORMATS.has(name.initializer.text.toLowerCase().replace(/[^a-z0-9]+/g, ''));
 }
 
 function main() {
@@ -2430,7 +2471,9 @@ function main() {
 			`${IND}if _paths.is_empty():`, `${IND}${IND}for c in ProjectSettings.get_global_class_list():`,
 			`${IND}${IND}${IND}_paths[String(c["class"])] = c["path"]`, `${IND}return load(_paths[name])`, ''];
 		const rq = ['class_name PSRequireRegistry', 'extends RefCounted', '## GENERADO por ts2gd.js: módulos de Showdown disponibles para JS.require().',
-			...LAZY_CLS, 'static func module(path: String) -> Variant:', `${IND}match path:`];
+			...LAZY_CLS, 'static func module(path: String) -> Variant:'];
+		const rqHead = rq.length;
+		rq.push(`${IND}match path:`);
 		const byFile = new Map();
 		for (const info of classes.values()) {
 			if (!info.file.startsWith('data/random-battles/') && !/^data\/mods\/[^/]+\/random-teams\.ts$/.test(info.file)) continue;
@@ -2445,11 +2488,14 @@ function main() {
 			const entries = [`"default": _cls(${lit(defInfo.gdName)})`, ...infos.map(i => `${lit(i.name)}: _cls(${lit(i.gdName)})`)];
 			rq.push(`${IND}${IND}${lit(file.replace(/\.ts$/, ''))}: return {${entries.join(', ')}}`);
 		}
+		if (rq.length === rqHead + 1) rq.pop();   // sin módulos (exportación): sin match vacío
 		rq.push(`${IND}return null`);
 		writeFile(path.join(OUT_SIM, 'require_registry.gd'), rq.join('\n') + '\n');
 		// PSModsRegistry: mod -> tipo de dato -> tabla
 		const reg = ['class_name PSModsRegistry', 'extends RefCounted', '## GENERADO por ts2gd.js: tablas de datos de cada mod de Showdown portado.', '',
-			`const MODS: Array = [${MODS.map(m => lit(m)).join(', ')}]`, ...LAZY_CLS, 'static func table(mod: String, data_type: String) -> Variant:', `${IND}match [mod, data_type]:`];
+			`const MODS: Array = [${MODS.map(m => lit(m)).join(', ')}]`, ...LAZY_CLS, 'static func table(mod: String, data_type: String) -> Variant:'];
+		const regHead = reg.length;
+		reg.push(`${IND}match [mod, data_type]:`);
 		for (const [file, cls] of Object.entries(MODULE_DATA_FILES)) {
 			const m = /^data\/mods\/([^/]+)\/([^/]+)\.ts$/.exec(file);
 			if (!m) continue;
@@ -2459,11 +2505,16 @@ function main() {
 				.sort((a, b) => (b === MOD_FILES[m[2]]) - (a === MOD_FILES[m[2]]))[0];   // el export con el nombre de la tabla
 			reg.push(`${IND}${IND}[${lit(m[1])}, ${lit(MOD_FILES[m[2]])}]: return _cls(${lit(cls)}).get(${lit(exp)})`);
 		}
+		if (reg.length === regHead + 1) reg.pop();   // sin mods (exportación): sin match vacío
 		reg.push(`${IND}return null`);
 		writeFile(path.join(OUT_SIM, 'mods', 'mods_registry.gd'), reg.join('\n') + '\n');
 	}
-	fs.writeFileSync(path.join(__dirname, 'warnings.txt'), warnings.join('\n') + '\n');
-	console.log(`clases: ${count}, scripts de datos: ${dataCount}, avisos: ${warnings.length} (warnings.txt)`);
+	if (EXPORT) {
+		if (warnings.length) console.log(warnings.join('\n'));
+	} else {
+		fs.writeFileSync(path.join(__dirname, 'warnings.txt'), warnings.join('\n') + '\n');
+	}
+	console.log(`clases: ${count}, scripts de datos: ${dataCount}, avisos: ${warnings.length}${EXPORT ? '' : ' (warnings.txt)'}`);
 }
 
 main();

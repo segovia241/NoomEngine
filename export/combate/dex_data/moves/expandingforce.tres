@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3 uid="uid://xw8wti21ak4h"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_twqvl"]
+[ext_resource type="Script" uid="uid://bg4wnuyks7f3q" path="res://combate/dex/moves/expandingforce.gd" id="2_hfmjt"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_gkmmp"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://combate/dex_data/types/psychic.tres" id="4_dua4f"]
+
+[resource]
+script = ExtResource("2_hfmjt")
+type = ExtResource("4_dua4f")
+category = "Special"
+base_power = 80
+pp = 10
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"expandingforce"
+name = "Expanding Force"
+num = 797
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

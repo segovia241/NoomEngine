@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3 uid="uid://cidi4q0j25nv2"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_axldu"]
+[ext_resource type="Script" uid="uid://bu4h3tc21mnsu" path="res://combate/dex/moves/fusionflare.gd" id="2_mj0em"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_37lwk"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://combate/dex_data/types/fire.tres" id="4_8qqr0"]
+
+[resource]
+script = ExtResource("2_mj0em")
+type = ExtResource("4_8qqr0")
+category = "Special"
+base_power = 100
+flags = PackedStringArray("protect", "mirror", "defrost", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"fusionflare"
+name = "Fusion Flare"
+num = 558
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "defrost", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

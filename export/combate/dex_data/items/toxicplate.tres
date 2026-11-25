@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3 uid="uid://dx2v233nv8tje"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_lfoyy"]
+[ext_resource type="Script" uid="uid://cls2mq75hakbh" path="res://combate/dex/items/toxicplate.gd" id="2_yqhau"]
+
+[resource]
+script = ExtResource("2_yqhau")
+item_user = PackedStringArray()
+forced_forme = "Arceus-Poison"
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"toxicplate"
+name = "Toxic Plate"
+num = 304
+gen = 4
+extra = {
+"onPlate": "Poison",
+"spritenum": 516.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onPlate", "onBasePowerPriority", "forcedForme", "num", "gen")

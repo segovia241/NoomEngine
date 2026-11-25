@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://ba6e6xex4ee7d"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_q6611"]
+[ext_resource type="Script" uid="uid://cdhlgx284hrjs" path="res://combate/dex/moves/photongeyser.gd" id="2_x8t03"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_tquf2"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://combate/dex_data/types/psychic.tres" id="4_lwppy"]
+
+[resource]
+script = ExtResource("2_x8t03")
+type = ExtResource("4_lwppy")
+category = "Special"
+base_power = 100
+flags = PackedStringArray("protect", "mirror")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"photongeyser"
+name = "Photon Geyser"
+num = 722
+extra = {
+"contestType": "Cool",
+"ignoreAbility": true
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "ignoreAbility", "target", "type", "contestType")

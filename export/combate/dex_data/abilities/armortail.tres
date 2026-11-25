@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://7mxeo24d22ar"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_hbugx"]
+[ext_resource type="Script" uid="uid://ijmp5k0lapoq" path="res://combate/dex/abilities/armortail.gd" id="2_06yny"]
+
+[resource]
+script = ExtResource("2_06yny")
+rating = 2.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"armortail"
+name = "Armor Tail"
+num = 296
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

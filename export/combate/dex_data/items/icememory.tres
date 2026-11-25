@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://ejdbans68n7a"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_ws08e"]
+[ext_resource type="Script" uid="uid://dvdx5alwfohac" path="res://combate/dex/items/icememory.gd" id="2_l2aph"]
+
+[resource]
+script = ExtResource("2_l2aph")
+item_user = PackedStringArray("Silvally-Ice")
+forced_forme = "Silvally-Ice"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"icememory"
+name = "Ice Memory"
+num = 917
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Ice",
+"spritenum": 681.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

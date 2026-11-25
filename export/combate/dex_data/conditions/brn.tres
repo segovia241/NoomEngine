@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3 uid="uid://brw2y5n4tn2ij"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_le0wt"]
+[ext_resource type="Script" uid="uid://dygmlo4jiuad" path="res://combate/dex/conditions/brn.gd" id="2_iaa7m"]
+
+[resource]
+script = ExtResource("2_iaa7m")
+effect_type = "Status"
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 10
+})
+pending_callbacks = PackedStringArray()
+id = &"brn"
+name = "brn"
+raw_keys = PackedStringArray("name", "effectType", "onResidualOrder")

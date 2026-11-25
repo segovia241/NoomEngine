@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://blilq8uyaf7on"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_ym70g"]
+[ext_resource type="Script" uid="uid://cm1fwh623kw1n" path="res://combate/dex/items/shellbell.gd" id="2_p40cp"]
+
+[resource]
+script = ExtResource("2_p40cp")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onAfterMoveSecondarySelfPriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"shellbell"
+name = "Shell Bell"
+num = 253
+gen = 3
+extra = {
+"spritenum": 438.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onAfterMoveSecondarySelfPriority", "num", "gen")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3 uid="uid://b72lwbuvuscgw"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_1ldwm"]
+[ext_resource type="Script" uid="uid://bhmmkd7prtgfe" path="res://combate/dex/conditions/stall.gd" id="2_sn3ra"]
+
+[resource]
+script = ExtResource("2_sn3ra")
+duration = 2
+counter_max = 729
+pending_callbacks = PackedStringArray()
+id = &"stall"
+name = "stall"
+raw_keys = PackedStringArray("name", "duration", "counterMax")

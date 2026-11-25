@@ -1,0 +1,44 @@
+[gd_resource type="Resource" format=3 uid="uid://02m86dxrwmip"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_0raus"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://combate/data/battle_condition.gd" id="2_0pbyc"]
+[ext_resource type="Script" uid="uid://bp77hj2duqkvl" path="res://combate/dex/moves/firepledge.gd" id="3_jw2sp"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="4_b47fe"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://combate/dex_data/types/fire.tres" id="5_e1x2f"]
+
+[sub_resource type="Resource" id="Resource_xila6"]
+script = ExtResource("2_0pbyc")
+duration = 4
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 5,
+&"onResidualSubOrder": 1,
+&"onSideResidualOrder": 26,
+&"onSideResidualSubOrder": 8
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onResidualOrder", "onResidualSubOrder", "onSideResidualOrder", "onSideResidualSubOrder")
+
+[resource]
+script = ExtResource("3_jw2sp")
+type = ExtResource("5_e1x2f")
+category = "Special"
+base_power = 80
+pp = 10
+flags = PackedStringArray("protect", "mirror", "nonsky", "metronome", "pledgecombo")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_xila6")
+pending_callbacks = PackedStringArray()
+id = &"firepledge"
+name = "Fire Pledge"
+num = 519
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onResidualOrder", "onResidualSubOrder", "onSideResidualOrder", "onSideResidualSubOrder"),
+"flags": PackedStringArray("protect", "mirror", "nonsky", "metronome", "pledgecombo")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "condition", "target", "type", "contestType")

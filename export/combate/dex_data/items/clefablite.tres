@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://c78oefhp2vc23"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_12u8j"]
+[ext_resource type="Script" uid="uid://i0k7qvxpaose" path="res://combate/dex/items/clefablite.gd" id="2_yhsem"]
+
+[resource]
+script = ExtResource("2_yhsem")
+mega_stone = Dictionary[String, String]({
+"Clefable": "Clefable-Mega"
+})
+item_user = PackedStringArray("Clefable")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"clefablite"
+name = "Clefablite"
+num = 2559
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 544.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

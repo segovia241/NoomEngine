@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://ccmkfacjgmalm"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_edw5t"]
+[ext_resource type="Script" uid="uid://dop7cf2uxqp6j" path="res://combate/dex/moves/metronome.gd" id="2_nc7vo"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_1bxjv"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://combate/dex_data/types/normal.tres" id="4_53kf7"]
+
+[resource]
+script = ExtResource("2_nc7vo")
+type = ExtResource("4_53kf7")
+accuracy = 0
+always_hits = true
+pp = 10
+target = "self"
+flags = PackedStringArray("failencore", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"metronome"
+name = "Metronome"
+num = 118
+extra = {
+"callsMove": true,
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("failencore", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "callsMove", "target", "type", "contestType")

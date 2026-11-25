@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bqy1ft18it08n"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_o7kd3"]
+[ext_resource type="Script" uid="uid://c6nq48qylokrv" path="res://combate/dex/abilities/merciless.gd" id="2_xie3s"]
+
+[resource]
+script = ExtResource("2_xie3s")
+rating = 1.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"merciless"
+name = "Merciless"
+num = 196
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

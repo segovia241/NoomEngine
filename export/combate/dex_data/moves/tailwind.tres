@@ -1,0 +1,46 @@
+[gd_resource type="Resource" format=3 uid="uid://3smqdyeqks25"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_1cx8w"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://combate/data/battle_condition.gd" id="2_bpq05"]
+[ext_resource type="Script" uid="uid://fw5srxmctbmv" path="res://combate/dex/moves/tailwind.gd" id="3_n04go"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="4_w847s"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://combate/dex_data/types/flying.tres" id="5_q7k5w"]
+
+[sub_resource type="Resource" id="Resource_cqkyp"]
+script = ExtResource("2_bpq05")
+duration = 4
+event_priorities = Dictionary[StringName, int]({
+&"onSideResidualOrder": 26,
+&"onSideResidualSubOrder": 5
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onSideResidualOrder", "onSideResidualSubOrder")
+
+[resource]
+script = ExtResource("3_n04go")
+type = ExtResource("5_q7k5w")
+accuracy = 0
+always_hits = true
+pp = 15
+target = "allySide"
+flags = PackedStringArray("snatch", "metronome", "wind")
+side_condition = "tailwind"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_cqkyp")
+z_move_effect = "crit2"
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"tailwind"
+name = "Tailwind"
+num = 366
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onSideResidualOrder", "onSideResidualSubOrder"),
+"flags": PackedStringArray("snatch", "metronome", "wind")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "sideCondition", "condition", "target", "type", "zMove", "contestType")

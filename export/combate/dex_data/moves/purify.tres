@@ -1,0 +1,39 @@
+[gd_resource type="Resource" format=3 uid="uid://8xkynopkr4oc"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_aaxkm"]
+[ext_resource type="Script" uid="uid://bg7g2s250qjhg" path="res://combate/dex/moves/purify.gd" id="2_8jfj8"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_ddvrr"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://combate/dex_data/types/poison.tres" id="4_bcwnd"]
+
+[resource]
+script = ExtResource("2_8jfj8")
+type = ExtResource("4_bcwnd")
+accuracy = 0
+always_hits = true
+pp = 20
+flags = PackedStringArray("protect", "reflectable", "heal", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"atk": 1,
+"def": 1,
+"spa": 1,
+"spd": 1,
+"spe": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"purify"
+name = "Purify"
+num = 685
+is_nonstandard = "Past"
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "heal", "metronome"),
+"zMove.boost": PackedStringArray("atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

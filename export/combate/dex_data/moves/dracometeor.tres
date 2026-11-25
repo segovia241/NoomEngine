@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cy5c6vdetfo8w"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_5s7jt"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_ssmpb"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_mi0sp"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://combate/dex_data/types/dragon.tres" id="4_ytsr5"]
+
+[sub_resource type="Resource" id="Resource_dj1wq"]
+script = ExtResource("3_mi0sp")
+boosts = Dictionary[String, int]({
+"spa": -2
+})
+
+[resource]
+script = ExtResource("2_ssmpb")
+type = ExtResource("4_ytsr5")
+category = "Special"
+base_power = 130
+accuracy = 90
+flags = PackedStringArray("protect", "mirror", "metronome")
+self_effect = SubResource("Resource_dj1wq")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"dracometeor"
+name = "Draco Meteor"
+num = 434
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "target", "type", "contestType")

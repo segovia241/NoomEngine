@@ -1,0 +1,50 @@
+[gd_resource type="Resource" format=3 uid="uid://dhaq2vn0o5r7k"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_hrwnt"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://combate/data/battle_condition.gd" id="2_6es0a"]
+[ext_resource type="Script" uid="uid://c4x5f4qniutgx" path="res://combate/dex/moves/mudsport.gd" id="3_02ghc"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="4_m44pg"]
+[ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://combate/dex_data/types/ground.tres" id="5_uwmht"]
+
+[sub_resource type="Resource" id="Resource_t6u70"]
+script = ExtResource("2_6es0a")
+duration = 5
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 1,
+&"onFieldResidualOrder": 27,
+&"onFieldResidualSubOrder": 4
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onBasePowerPriority", "onFieldResidualOrder", "onFieldResidualSubOrder")
+
+[resource]
+script = ExtResource("3_02ghc")
+type = ExtResource("5_uwmht")
+accuracy = 0
+always_hits = true
+pp = 15
+target = "all"
+flags = PackedStringArray("nonsky", "metronome")
+pseudo_weather = "mudsport"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_t6u70")
+z_move_boosts = Dictionary[String, int]({
+"spd": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"mudsport"
+name = "Mud Sport"
+num = 300
+is_nonstandard = "Past"
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onBasePowerPriority", "onFieldResidualOrder", "onFieldResidualSubOrder"),
+"flags": PackedStringArray("nonsky", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "pseudoWeather", "condition", "target", "type", "zMove", "contestType")

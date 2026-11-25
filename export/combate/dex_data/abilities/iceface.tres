@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://f4at17xp3aps"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_08lx1"]
+[ext_resource type="Script" uid="uid://b6152efxd24pb" path="res://combate/dex/abilities/iceface.gd" id="2_r36r0"]
+
+[resource]
+script = ExtResource("2_r36r0")
+rating = 3.0
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress", "breakable", "notransform")
+event_priorities = Dictionary[StringName, int]({
+&"onDamagePriority": 1,
+&"onSwitchInPriority": -2
+})
+pending_callbacks = PackedStringArray()
+id = &"iceface"
+name = "Ice Face"
+num = 248
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress", "breakable", "notransform")
+}
+raw_keys = PackedStringArray("onSwitchInPriority", "onDamagePriority", "flags", "name", "rating", "num")

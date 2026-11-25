@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://dnrphgj4bd8gv"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_7vp4p"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_xvy32"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_cfnb2"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://combate/dex_data/types/fairy.tres" id="4_xlc1x"]
+
+[sub_resource type="Resource" id="Resource_jaequ"]
+script = ExtResource("3_cfnb2")
+boosts = Dictionary[String, int]({
+"spa": -2
+})
+
+[resource]
+script = ExtResource("2_xvy32")
+type = ExtResource("4_xlc1x")
+category = "Special"
+base_power = 130
+accuracy = 90
+flags = PackedStringArray("protect", "mirror")
+self_effect = SubResource("Resource_jaequ")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"fleurcannon"
+name = "Fleur Cannon"
+num = 705
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "target", "type", "contestType")

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://dv6cdrx3nvrb1"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_tbg4f"]
+[ext_resource type="Script" uid="uid://486xubxiaf08" path="res://combate/dex/abilities/sandforce.gd" id="2_astxc"]
+
+[resource]
+script = ExtResource("2_astxc")
+rating = 2.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 21
+})
+pending_callbacks = PackedStringArray()
+id = &"sandforce"
+name = "Sand Force"
+num = 159
+raw_keys = PackedStringArray("onBasePowerPriority", "flags", "name", "rating", "num")

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3 uid="uid://btysj87cuawpx"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_xavsj"]
+[ext_resource type="Script" uid="uid://ctw7evlf7vw76" path="res://combate/dex/items/rockgem.gd" id="2_fp6oq"]
+
+[resource]
+script = ExtResource("2_fp6oq")
+is_gem = true
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"rockgem"
+name = "Rock Gem"
+num = 559
+gen = 5
+is_nonstandard = "Past"
+extra = {
+"spritenum": 415.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "isGem", "num", "gen", "isNonstandard")

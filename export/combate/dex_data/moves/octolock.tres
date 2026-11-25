@@ -1,0 +1,36 @@
+[gd_resource type="Resource" format=3 uid="uid://c1tndp5r7xbfi"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_gwb7p"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://combate/data/battle_condition.gd" id="2_v6iux"]
+[ext_resource type="Script" uid="uid://dpy1cx7eneln6" path="res://combate/dex/moves/octolock.gd" id="3_3k21f"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="4_ydwuu"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://combate/dex_data/types/fighting.tres" id="5_lbv7d"]
+
+[sub_resource type="Resource" id="Resource_y8kph"]
+script = ExtResource("2_v6iux")
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 14
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("onResidualOrder")
+
+[resource]
+script = ExtResource("3_3k21f")
+type = ExtResource("5_lbv7d")
+pp = 15
+flags = PackedStringArray("protect", "mirror", "metronome")
+volatile_status = "octolock"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_y8kph")
+pending_callbacks = PackedStringArray()
+id = &"octolock"
+name = "Octolock"
+num = 753
+is_nonstandard = "Past"
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type")

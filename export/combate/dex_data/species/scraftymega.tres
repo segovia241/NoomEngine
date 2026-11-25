@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ctuahwkn7nlmq"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="1_mt7bs"]
+[ext_resource type="Resource" uid="uid://ld5juuyyxftq" path="res://combate/dex_data/abilities/intimidate.tres" id="2_ayoti"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="3_fiw4p"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://combate/data/battle_species.gd" id="4_j4xbo"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://combate/data/battle_type.gd" id="5_pk1em"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://combate/dex_data/types/dark.tres" id="6_y2ftq"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://combate/dex_data/types/fighting.tres" id="7_pdk0k"]
+
+[resource]
+script = ExtResource("4_j4xbo")
+types = Array[ExtResource("5_pk1em")]([ExtResource("6_y2ftq"), ExtResource("7_pdk0k")])
+base_stats = Dictionary[String, int]({
+"atk": 130,
+"def": 135,
+"hp": 65,
+"spa": 55,
+"spd": 135,
+"spe": 68
+})
+abilities = Dictionary[String, ExtResource("1_mt7bs")]({
+"0": ExtResource("2_ayoti")
+})
+weight_kg = 31.0
+height_m = 1.1
+color = "Red"
+egg_groups = PackedStringArray("Field", "Dragon")
+tags = PackedStringArray()
+base_species = "Scrafty"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Scraftinite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"scraftymega"
+name = "Scrafty-Mega"
+num = 560
+gen = 9
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

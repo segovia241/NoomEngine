@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3 uid="uid://kjuqblkqpg61"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_4sgf8"]
+[ext_resource type="Script" uid="uid://yjg5ex4iosls" path="res://combate/dex/moves/belch.gd" id="2_pvtwr"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_3t4ll"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://combate/dex_data/types/poison.tres" id="4_tx2ta"]
+
+[resource]
+script = ExtResource("2_pvtwr")
+type = ExtResource("4_tx2ta")
+category = "Special"
+base_power = 120
+accuracy = 90
+pp = 10
+flags = PackedStringArray("protect", "failmefirst", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"belch"
+name = "Belch"
+num = 562
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "failmefirst", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

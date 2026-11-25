@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3 uid="uid://bh4a8t865paey"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_4fdmm"]
+[ext_resource type="Script" uid="uid://bid7es1yin7dv" path="res://combate/dex/moves/lastrespects.gd" id="2_rcgb5"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_34te0"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://combate/dex_data/types/ghost.tres" id="4_vw0pp"]
+
+[resource]
+script = ExtResource("2_rcgb5")
+type = ExtResource("4_vw0pp")
+category = "Physical"
+base_power = 50
+pp = 10
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"lastrespects"
+name = "Last Respects"
+num = 854
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

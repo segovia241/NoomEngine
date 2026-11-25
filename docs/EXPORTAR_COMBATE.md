@@ -161,6 +161,37 @@ referencias colgando que solo fallan en ejecución. Recorta en el transpilador y
    empaquetados en su `inputLog`, así que siguen sirviendo aunque el motor recortado no sepa
    generarlos.
 
+### La exportación ya montada (`export/combate/`)
+
+Todo lo anterior, más la fachada de la opción C (paso 1), está automatizado:
+
+```
+python3 tools/battle/exportar_combate.py [--out export/combate] [--raiz res://combate]
+```
+
+- **Motor y callbacks:** `node tools/battle/transpiler/ts2gd.js --perfil exportar --out <carpeta> --raiz <res://...>`.
+  Genera solo los dos formatos, sin mods, sin generadores de equipos, sin validador y sin `state.ts`
+  (también quita los `toJSON` que lo usan). Cambia las rutas `res://` de Nova por las de la exportación.
+  Sin `--perfil`, la salida de Nova no cambia.
+- **Combates de referencia:** `node tools/battle/gen_mech_fixtures.js --gen9 1 --out <carpeta>`.
+  Genera las mismas mecánicas que los `mech_*` de Nova, pero en `gen9customgame` y
+  `gen9doublescustomgame`, porque los de Nova son de gen 7, gen 8 y Champions. Usa la regla `+Past`
+  (Mega Rayquaza) y el Dinamax permitido en gen 9, como hace la fachada.
+- **Fuentes de lo escrito a mano para la exportación:** `tools/battle/exportar/` (con `.gdignore`):
+  - `engine/`: la fachada, en inglés y sin comentarios.
+  - `tests/`: pruebas y rendimiento.
+  - `example/`: el ejemplo.
+  - `build/`: el índice del Dex y el manifiesto.
+  - `RENDIMIENTO.md`.
+- **Índice y manifiesto:** el script importa la carpeta en un proyecto de paso
+  (`~/.cache/nova_pruebas/combate_exportacion_paso`), compila todos los scripts, genera
+  `dex_data/index.res` con las rutas definitivas y escribe `MANIFIESTO.md`.
+- **Para que Nova no la importe:** `export/` lleva `.gdignore`, porque la copia tiene los mismos
+  `class_name` que `addons/nova_battle`.
+
+Qué hay dentro, rutas, clases y qué se quitó: `export/combate/MANIFIESTO.md`. Medidas:
+`export/combate/RENDIMIENTO.md`.
+
 ## 5. Opción C: refactorizar (para una IA que lo rehaga más limpio)
 
 El código generado es correcto pero no es GDScript idiomático: va lleno de `JS.getp`,

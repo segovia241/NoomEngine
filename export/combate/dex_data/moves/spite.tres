@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://brrxkwc5q6v0v"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_dohgl"]
+[ext_resource type="Script" uid="uid://d3t27tsw67jj5" path="res://combate/dex/moves/spite.gd" id="2_b41yt"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_o23v6"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://combate/dex_data/types/ghost.tres" id="4_0at8u"]
+
+[resource]
+script = ExtResource("2_b41yt")
+type = ExtResource("4_0at8u")
+pp = 10
+flags = PackedStringArray("protect", "reflectable", "mirror", "bypasssub", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_effect = "heal"
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"spite"
+name = "Spite"
+num = 180
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "bypasssub", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://us78n8nivvb6"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_e817n"]
+[ext_resource type="Script" uid="uid://bwkb5xf16aad0" path="res://combate/dex/abilities/angershell.gd" id="2_usjrx"]
+
+[resource]
+script = ExtResource("2_usjrx")
+rating = 3.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"angershell"
+name = "Anger Shell"
+num = 271
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

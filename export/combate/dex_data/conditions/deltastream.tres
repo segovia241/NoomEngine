@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3 uid="uid://c5ymwqj6m2nud"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_rueyr"]
+[ext_resource type="Script" uid="uid://begkegfy5cvag" path="res://combate/dex/conditions/deltastream.gd" id="2_orbpq"]
+
+[resource]
+script = ExtResource("2_orbpq")
+effect_type = "Weather"
+event_priorities = Dictionary[StringName, int]({
+&"onEffectivenessPriority": -1,
+&"onFieldResidualOrder": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"deltastream"
+name = "DeltaStream"
+raw_keys = PackedStringArray("name", "effectType", "duration", "onEffectivenessPriority", "onFieldResidualOrder")

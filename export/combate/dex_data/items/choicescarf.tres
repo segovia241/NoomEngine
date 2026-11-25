@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://cnhjjcw3252r6"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_6v8d4"]
+[ext_resource type="Script" uid="uid://bteqthug0hpeb" path="res://combate/dex/items/choicescarf.gd" id="2_ljtpm"]
+
+[resource]
+script = ExtResource("2_ljtpm")
+is_choice = true
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"choicescarf"
+name = "Choice Scarf"
+num = 287
+gen = 4
+extra = {
+"spritenum": 69.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "isChoice", "num", "gen")

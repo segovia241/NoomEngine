@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://v3cracq6j1ru"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_hm3jo"]
+[ext_resource type="Script" uid="uid://b7m1lnsg6q2v" path="res://combate/dex/abilities/fairyaura.gd" id="2_e3o20"]
+
+[resource]
+script = ExtResource("2_e3o20")
+rating = 3.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onAnyBasePowerPriority": 20
+})
+pending_callbacks = PackedStringArray()
+id = &"fairyaura"
+name = "Fairy Aura"
+num = 187
+raw_keys = PackedStringArray("onAnyBasePowerPriority", "flags", "name", "rating", "num")

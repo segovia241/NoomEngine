@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://x8h6rkwurdrc"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_fj2xl"]
+[ext_resource type="Script" uid="uid://cb5y1ekrwkdbt" path="res://combate/dex/abilities/shielddust.gd" id="2_vxrgu"]
+
+[resource]
+script = ExtResource("2_vxrgu")
+rating = 2.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"shielddust"
+name = "Shield Dust"
+num = 19
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

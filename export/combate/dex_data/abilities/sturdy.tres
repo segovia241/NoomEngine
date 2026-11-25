@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://bypwb1fq5hth3"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_jygyd"]
+[ext_resource type="Script" uid="uid://dbgq1db1tuku5" path="res://combate/dex/abilities/sturdy.gd" id="2_iaf3r"]
+
+[resource]
+script = ExtResource("2_iaf3r")
+rating = 3.0
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onDamagePriority": -30
+})
+pending_callbacks = PackedStringArray()
+id = &"sturdy"
+name = "Sturdy"
+num = 5
+raw_keys = PackedStringArray("onDamagePriority", "flags", "name", "rating", "num")

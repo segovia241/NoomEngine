@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3 uid="uid://d0hetxkor2qco"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_6oq6t"]
+[ext_resource type="Script" uid="uid://dvqnh57kyjert" path="res://combate/dex/moves/lowkick.gd" id="2_mycev"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_qixq8"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://combate/dex_data/types/fighting.tres" id="4_kiaev"]
+
+[resource]
+script = ExtResource("2_mycev")
+type = ExtResource("4_kiaev")
+category = "Physical"
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 160
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"lowkick"
+name = "Low Kick"
+num = 67
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

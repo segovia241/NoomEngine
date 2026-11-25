@@ -1,0 +1,36 @@
+[gd_resource type="Resource" format=3 uid="uid://coiu13hqs52jb"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_sxwm5"]
+[ext_resource type="Script" uid="uid://wshbhqw7iiba" path="res://combate/dex/moves/autotomize.gd" id="2_f4qoh"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_8okrq"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://combate/dex_data/types/steel.tres" id="4_g6uge"]
+
+[resource]
+script = ExtResource("2_f4qoh")
+type = ExtResource("4_g6uge")
+accuracy = 0
+always_hits = true
+pp = 15
+target = "self"
+flags = PackedStringArray("snatch", "metronome")
+boosts = Dictionary[String, int]({
+"spe": 2
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_effect = "clearnegativeboost"
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"autotomize"
+name = "Autotomize"
+num = 475
+is_nonstandard = "Past"
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "boosts", "target", "type", "zMove", "contestType")

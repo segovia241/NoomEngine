@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://dae7wbrh8flps"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_usslr"]
+[ext_resource type="Script" uid="uid://bbthcsy10suuo" path="res://combate/dex/abilities/imposter.gd" id="2_vaowy"]
+
+[resource]
+script = ExtResource("2_vaowy")
+rating = 5.0
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace")
+pending_callbacks = PackedStringArray()
+id = &"imposter"
+name = "Imposter"
+num = 150
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

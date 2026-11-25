@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://d4myxh0vc1dgn"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_cefmf"]
+[ext_resource type="Script" uid="uid://bt37w4gfsnndc" path="res://combate/dex/items/dragonmemory.gd" id="2_lk7rw"]
+
+[resource]
+script = ExtResource("2_lk7rw")
+item_user = PackedStringArray("Silvally-Dragon")
+forced_forme = "Silvally-Dragon"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"dragonmemory"
+name = "Dragon Memory"
+num = 918
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Dragon",
+"spritenum": 682.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

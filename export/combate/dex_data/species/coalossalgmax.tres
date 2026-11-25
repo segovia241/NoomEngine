@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://d3vfs2nqut07v"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="1_60wwj"]
+[ext_resource type="Resource" uid="uid://du203tj3mwsmr" path="res://combate/dex_data/abilities/steamengine.tres" id="2_453p8"]
+[ext_resource type="Resource" uid="uid://cycp5ody5y1od" path="res://combate/dex_data/abilities/flamebody.tres" id="3_xlq4b"]
+[ext_resource type="Resource" uid="uid://d4g5m0lnibkfn" path="res://combate/dex_data/abilities/flashfire.tres" id="4_3pvqn"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="5_xgpoa"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://combate/data/battle_species.gd" id="6_s8co6"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://combate/data/battle_type.gd" id="7_qd4d5"]
+[ext_resource type="Resource" uid="uid://bbjyng05ygfyt" path="res://combate/dex_data/types/rock.tres" id="8_w6x8q"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://combate/dex_data/types/fire.tres" id="9_vo8dg"]
+
+[resource]
+script = ExtResource("6_s8co6")
+types = Array[ExtResource("7_qd4d5")]([ExtResource("8_w6x8q"), ExtResource("9_vo8dg")])
+base_stats = Dictionary[String, int]({
+"atk": 80,
+"def": 120,
+"hp": 110,
+"spa": 80,
+"spd": 90,
+"spe": 30
+})
+abilities = Dictionary[String, ExtResource("1_60wwj")]({
+"0": ExtResource("2_453p8"),
+"1": ExtResource("3_xlq4b"),
+"H": ExtResource("4_3pvqn")
+})
+height_m = 42.0
+color = "Black"
+egg_groups = PackedStringArray("Mineral")
+tags = PackedStringArray()
+base_species = "Coalossal"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Coalossal"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"coalossalgmax"
+name = "Coalossal-Gmax"
+num = 839
+is_nonstandard = "Past"
+extra = {
+"placeholderFor": "Coalossal"
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://dnrs3bfnxnjtc"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_oeara"]
+[ext_resource type="Script" uid="uid://c0u1gf3rmvpea" path="res://combate/dex/items/burndrive.gd" id="2_x1ipa"]
+
+[resource]
+script = ExtResource("2_x1ipa")
+item_user = PackedStringArray("Genesect-Burn")
+forced_forme = "Genesect-Burn"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"burndrive"
+name = "Burn Drive"
+num = 118
+gen = 5
+is_nonstandard = "Past"
+extra = {
+"onDrive": "Fire",
+"spritenum": 54.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onDrive", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

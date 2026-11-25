@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://b1nawwmqt8174"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_ypwuj"]
+[ext_resource type="Script" uid="uid://d0bttw44g5e5e" path="res://combate/dex/moves/naturepower.gd" id="2_ktumk"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_hi0q0"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://combate/dex_data/types/normal.tres" id="4_eijh3"]
+
+[resource]
+script = ExtResource("2_ktumk")
+type = ExtResource("4_eijh3")
+accuracy = 0
+always_hits = true
+pp = 20
+flags = PackedStringArray("failencore", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"naturepower"
+name = "Nature Power"
+num = 267
+is_nonstandard = "Past"
+extra = {
+"callsMove": true,
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("failencore", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "callsMove", "target", "type", "contestType")

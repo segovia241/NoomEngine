@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://wttyl3hs7yy3"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_l72ab"]
+[ext_resource type="Script" uid="uid://bys5waiwvfa4" path="res://combate/dex/abilities/tanglinghair.gd" id="2_yf8nn"]
+
+[resource]
+script = ExtResource("2_yf8nn")
+rating = 2.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"tanglinghair"
+name = "Tangling Hair"
+num = 221
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

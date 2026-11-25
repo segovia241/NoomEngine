@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://bt4ew83oliggt"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_3y21k"]
+[ext_resource type="Script" uid="uid://c287sleonicau" path="res://combate/dex/moves/waterspout.gd" id="2_b4u6c"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_1jd0v"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://combate/dex_data/types/water.tres" id="4_go8km"]
+
+[resource]
+script = ExtResource("2_b4u6c")
+type = ExtResource("4_go8km")
+category = "Special"
+base_power = 150
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"waterspout"
+name = "Water Spout"
+num = 323
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://fe286sybjn8r"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_mjqyt"]
+[ext_resource type="Script" uid="uid://kvljfmewxsm3" path="res://combate/dex/abilities/multiscale.gd" id="2_wvsfh"]
+
+[resource]
+script = ExtResource("2_wvsfh")
+rating = 3.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"multiscale"
+name = "Multiscale"
+num = 136
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

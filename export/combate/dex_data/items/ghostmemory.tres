@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://bebbuf3fqgo7m"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_716xw"]
+[ext_resource type="Script" uid="uid://b3j88c0myoi6d" path="res://combate/dex/items/ghostmemory.gd" id="2_1oj0u"]
+
+[resource]
+script = ExtResource("2_1oj0u")
+item_user = PackedStringArray("Silvally-Ghost")
+forced_forme = "Silvally-Ghost"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"ghostmemory"
+name = "Ghost Memory"
+num = 910
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Ghost",
+"spritenum": 674.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

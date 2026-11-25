@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dghs70lwc6xix"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_dudke"]
+[ext_resource type="Script" uid="uid://bw8fgo2tt27sc" path="res://combate/dex/abilities/wimpout.gd" id="2_3nn1c"]
+
+[resource]
+script = ExtResource("2_3nn1c")
+rating = 1.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"wimpout"
+name = "Wimp Out"
+num = 193
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

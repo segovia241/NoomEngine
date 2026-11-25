@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://caoodcppvi8qn"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="1_xh3tq"]
+[ext_resource type="Resource" uid="uid://btxdpnvew4ppk" path="res://combate/dex_data/abilities/auraguard.tres" id="2_bqrxe"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="3_e1do6"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://combate/data/battle_species.gd" id="4_gxf30"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://combate/data/battle_type.gd" id="5_j3wjm"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://combate/dex_data/types/fighting.tres" id="6_ndfyr"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://combate/dex_data/types/steel.tres" id="7_jampy"]
+
+[resource]
+script = ExtResource("4_gxf30")
+types = Array[ExtResource("5_j3wjm")]([ExtResource("6_ndfyr"), ExtResource("7_jampy")])
+base_stats = Dictionary[String, int]({
+"atk": 100,
+"def": 70,
+"hp": 70,
+"spa": 164,
+"spd": 70,
+"spe": 151
+})
+abilities = Dictionary[String, ExtResource("1_xh3tq")]({
+"0": ExtResource("2_bqrxe")
+})
+weight_kg = 49.4
+height_m = 1.3
+color = "Gray"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Field", "Human-Like")
+tags = PackedStringArray()
+base_species = "Lucario"
+forme = "Mega-Z"
+other_formes = PackedStringArray()
+required_item = "Lucarionite Z"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"lucariomegaz"
+name = "Lucario-Mega-Z"
+num = 448
+gen = 9
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

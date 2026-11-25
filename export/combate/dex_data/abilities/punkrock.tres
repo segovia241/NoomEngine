@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://dwtxhuiawp3v5"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_6gkco"]
+[ext_resource type="Script" uid="uid://combi11gl0xq8" path="res://combate/dex/abilities/punkrock.gd" id="2_vvo7x"]
+
+[resource]
+script = ExtResource("2_vvo7x")
+rating = 3.5
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 7
+})
+pending_callbacks = PackedStringArray()
+id = &"punkrock"
+name = "Punk Rock"
+num = 244
+raw_keys = PackedStringArray("onBasePowerPriority", "flags", "name", "rating", "num")

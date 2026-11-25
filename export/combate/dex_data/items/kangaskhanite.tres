@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://ib33kr4f5vfg"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_6h2t3"]
+[ext_resource type="Script" uid="uid://8a2gf0xkjxa7" path="res://combate/dex/items/kangaskhanite.gd" id="2_0t6ml"]
+
+[resource]
+script = ExtResource("2_0t6ml")
+mega_stone = Dictionary[String, String]({
+"Kangaskhan": "Kangaskhan-Mega"
+})
+item_user = PackedStringArray("Kangaskhan")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"kangaskhanite"
+name = "Kangaskhanite"
+num = 675
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 592.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

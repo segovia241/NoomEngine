@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://bhrtg01f6t1up"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_6oaq1"]
+[ext_resource type="Script" uid="uid://d2oeof0ogcthg" path="res://combate/dex/moves/hardpress.gd" id="2_8j646"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_oxrhv"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://combate/dex_data/types/steel.tres" id="4_ilqne"]
+
+[resource]
+script = ExtResource("2_8j646")
+type = ExtResource("4_ilqne")
+category = "Physical"
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"hardpress"
+name = "Hard Press"
+num = 912
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

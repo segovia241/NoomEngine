@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://7j5smfjrxyev"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_gpjwj"]
+[ext_resource type="Script" uid="uid://bx6xvrg6ey1wi" path="res://combate/dex/moves/present.gd" id="2_d2k8q"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_xl6jq"]
+[ext_resource type="Resource" uid="uid://ds78itv3eme54" path="res://combate/dex_data/types/normal.tres" id="4_bsolh"]
+
+[resource]
+script = ExtResource("2_d2k8q")
+type = ExtResource("4_bsolh")
+category = "Physical"
+accuracy = 90
+pp = 15
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"present"
+name = "Present"
+num = 217
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

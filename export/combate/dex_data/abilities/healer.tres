@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://bduyi1ypeivcb"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_ks7hj"]
+[ext_resource type="Script" uid="uid://c0jm4pknr0uja" path="res://combate/dex/abilities/healer.gd" id="2_7pfft"]
+
+[resource]
+script = ExtResource("2_7pfft")
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 5,
+&"onResidualSubOrder": 3
+})
+pending_callbacks = PackedStringArray()
+id = &"healer"
+name = "Healer"
+num = 131
+raw_keys = PackedStringArray("onResidualOrder", "onResidualSubOrder", "flags", "name", "rating", "num")

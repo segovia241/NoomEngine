@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bjlssomha3wu5"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_024l8"]
+[ext_resource type="Script" uid="uid://cpuckxrnmhu5a" path="res://combate/dex/abilities/voltabsorb.gd" id="2_prinp"]
+
+[resource]
+script = ExtResource("2_prinp")
+rating = 3.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"voltabsorb"
+name = "Volt Absorb"
+num = 10
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

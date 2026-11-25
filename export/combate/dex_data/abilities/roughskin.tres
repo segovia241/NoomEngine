@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://dlmdchpy0klja"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_i6y82"]
+[ext_resource type="Script" uid="uid://cp25ijgtiollc" path="res://combate/dex/abilities/roughskin.gd" id="2_xqi1n"]
+
+[resource]
+script = ExtResource("2_xqi1n")
+rating = 2.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onDamagingHitOrder": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"roughskin"
+name = "Rough Skin"
+num = 24
+raw_keys = PackedStringArray("onDamagingHitOrder", "flags", "name", "rating", "num")

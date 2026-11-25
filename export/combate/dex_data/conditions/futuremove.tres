@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://b7kc7q6rfo1ym"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_5ubvg"]
+[ext_resource type="Script" uid="uid://cqg6r0ahw5lvw" path="res://combate/dex/conditions/futuremove.gd" id="2_xjxgj"]
+
+[resource]
+script = ExtResource("2_xjxgj")
+event_priorities = Dictionary[StringName, int]({
+&"onResidualOrder": 3
+})
+pending_callbacks = PackedStringArray()
+id = &"futuremove"
+name = "futuremove"
+raw_keys = PackedStringArray("name", "onResidualOrder")

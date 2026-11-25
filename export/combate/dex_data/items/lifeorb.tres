@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://c01s2w4kr87su"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_v66a2"]
+[ext_resource type="Script" uid="uid://c8x4pwv5w8fbe" path="res://combate/dex/items/lifeorb.gd" id="2_n127p"]
+
+[resource]
+script = ExtResource("2_n127p")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"lifeorb"
+name = "Life Orb"
+num = 270
+gen = 4
+extra = {
+"spritenum": 249.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

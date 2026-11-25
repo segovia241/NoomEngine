@@ -1,0 +1,47 @@
+[gd_resource type="Resource" format=3 uid="uid://cr845spxqyoe5"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_5urqs"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://combate/data/battle_condition.gd" id="2_xmt7k"]
+[ext_resource type="Script" uid="uid://j55me2dbhhca" path="res://combate/dex/moves/electrify.gd" id="3_odkpw"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="4_2uxmb"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://combate/dex_data/types/electric.tres" id="5_yvb40"]
+
+[sub_resource type="Resource" id="Resource_h7nv2"]
+script = ExtResource("2_xmt7k")
+duration = 1
+event_priorities = Dictionary[StringName, int]({
+&"onModifyTypePriority": -2
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onModifyTypePriority")
+
+[resource]
+script = ExtResource("3_odkpw")
+type = ExtResource("5_yvb40")
+accuracy = 0
+always_hits = true
+pp = 20
+flags = PackedStringArray("protect", "mirror", "allyanim", "metronome")
+volatile_status = "electrify"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_h7nv2")
+z_move_boosts = Dictionary[String, int]({
+"spa": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"electrify"
+name = "Electrify"
+num = 582
+is_nonstandard = "Past"
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onModifyTypePriority"),
+"flags": PackedStringArray("protect", "mirror", "allyanim", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "volatileStatus", "condition", "target", "type", "zMove", "contestType")

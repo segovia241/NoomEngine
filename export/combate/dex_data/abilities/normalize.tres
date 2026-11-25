@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://c8qq4stpn6vlw"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_j7y04"]
+[ext_resource type="Script" uid="uid://gjh4h7utansd" path="res://combate/dex/abilities/normalize.gd" id="2_0auxw"]
+
+[resource]
+script = ExtResource("2_0auxw")
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 23,
+&"onModifyTypePriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"normalize"
+name = "Normalize"
+num = 96
+raw_keys = PackedStringArray("onModifyTypePriority", "onBasePowerPriority", "flags", "name", "rating", "num")

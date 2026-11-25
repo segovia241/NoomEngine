@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://cb3nwy7ypxfu3"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_fn0lq"]
+[ext_resource type="Script" uid="uid://cd4p66ikvicx2" path="res://combate/dex/abilities/intrepidsword.gd" id="2_qwhip"]
+
+[resource]
+script = ExtResource("2_qwhip")
+rating = 4.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"intrepidsword"
+name = "Intrepid Sword"
+num = 234
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

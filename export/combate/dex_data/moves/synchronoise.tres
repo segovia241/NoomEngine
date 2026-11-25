@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://djthjg2t4lwhx"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_r6yod"]
+[ext_resource type="Script" uid="uid://cmn5vfwt18yhy" path="res://combate/dex/moves/synchronoise.gd" id="2_johk3"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_kc5xw"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://combate/dex_data/types/psychic.tres" id="4_c6ei8"]
+
+[resource]
+script = ExtResource("2_johk3")
+type = ExtResource("4_c6ei8")
+category = "Special"
+base_power = 120
+pp = 10
+target = "allAdjacent"
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"synchronoise"
+name = "Synchronoise"
+num = 485
+is_nonstandard = "Past"
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "contestType")

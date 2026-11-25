@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://dm0u3afnpmetu"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="1_lcq2q"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="2_hy57i"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://combate/data/battle_species.gd" id="3_kgvfj"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://combate/data/battle_type.gd" id="4_ljvpv"]
+
+[resource]
+script = ExtResource("3_kgvfj")
+color = "Red"
+egg_groups = PackedStringArray()
+tags = PackedStringArray()
+base_species = "Minior"
+forme = "Orange"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"miniororange"
+name = "Minior-Orange"
+extra = {
+"isCosmeticForme": true
+}
+raw_keys = PackedStringArray("isCosmeticForme", "name", "baseSpecies", "forme", "color")

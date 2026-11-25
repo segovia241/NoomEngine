@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3 uid="uid://b6x6vayr1lsnt"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_o6uuo"]
+[ext_resource type="Script" uid="uid://blmitn1556qpn" path="res://combate/dex/moves/temperflare.gd" id="2_rh1p4"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_5ee8n"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://combate/dex_data/types/fire.tres" id="4_itmcq"]
+
+[resource]
+script = ExtResource("2_rh1p4")
+type = ExtResource("4_itmcq")
+category = "Physical"
+base_power = 75
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"temperflare"
+name = "Temper Flare"
+num = 915
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

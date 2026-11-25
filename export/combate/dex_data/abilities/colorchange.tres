@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3 uid="uid://bhgoxt0s2swwd"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_jd8tt"]
+[ext_resource type="Script" uid="uid://c3l1thw2f2v5j" path="res://combate/dex/abilities/colorchange.gd" id="2_227wx"]
+
+[resource]
+script = ExtResource("2_227wx")
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"colorchange"
+name = "Color Change"
+num = 16
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

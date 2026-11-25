@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://c12ya6dwahkte"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_5see3"]
+[ext_resource type="Script" uid="uid://l1pi38m7p3o6" path="res://combate/dex/items/poweranklet.gd" id="2_0o0et"]
+
+[resource]
+script = ExtResource("2_0o0et")
+ignore_klutz = true
+fling = {
+"basePower": 70.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"poweranklet"
+name = "Power Anklet"
+num = 293
+gen = 4
+extra = {
+"spritenum": 354.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "ignoreKlutz", "fling", "num", "gen")

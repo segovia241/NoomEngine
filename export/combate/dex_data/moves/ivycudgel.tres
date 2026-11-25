@@ -1,0 +1,27 @@
+[gd_resource type="Resource" format=3 uid="uid://bqlowlmkkkuw5"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_ikefk"]
+[ext_resource type="Script" uid="uid://rrc7eafc4k4u" path="res://combate/dex/moves/ivycudgel.gd" id="2_8g8sd"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_rcm7y"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://combate/dex_data/types/grass.tres" id="4_aokfh"]
+
+[resource]
+script = ExtResource("2_8g8sd")
+type = ExtResource("4_aokfh")
+category = "Physical"
+base_power = 100
+pp = 10
+flags = PackedStringArray("protect", "mirror", "metronome")
+crit_ratio = 2
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"ivycudgel"
+name = "Ivy Cudgel"
+num = 904
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "critRatio", "target", "type")

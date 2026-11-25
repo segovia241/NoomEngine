@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://u71sc4ghte1f"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_rjp2q"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_2oov8"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_aa4xf"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://combate/dex_data/types/electric.tres" id="4_dhypd"]
+
+[resource]
+script = ExtResource("2_2oov8")
+type = ExtResource("4_dhypd")
+category = "Special"
+base_power = 80
+pp = 10
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror", "sound", "bypasssub")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"overdrive"
+name = "Overdrive"
+num = 786
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "sound", "bypasssub")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

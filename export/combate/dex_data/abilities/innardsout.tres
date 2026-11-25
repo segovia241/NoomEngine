@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://bt5e4gqgb76he"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_wr1hg"]
+[ext_resource type="Script" uid="uid://wpx5ju62kpro" path="res://combate/dex/abilities/innardsout.gd" id="2_c8h0r"]
+
+[resource]
+script = ExtResource("2_c8h0r")
+rating = 4.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onDamagingHitOrder": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"innardsout"
+name = "Innards Out"
+num = 215
+raw_keys = PackedStringArray("onDamagingHitOrder", "flags", "name", "rating", "num")

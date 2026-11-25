@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://b44qaj6n6w3y1"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_886hq"]
+[ext_resource type="Script" uid="uid://2bsnw5a5c25y" path="res://combate/dex/items/silverpowder.gd" id="2_8sflj"]
+
+[resource]
+script = ExtResource("2_8sflj")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"silverpowder"
+name = "Silver Powder"
+num = 222
+gen = 2
+extra = {
+"spritenum": 447.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen")

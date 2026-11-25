@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dnrrbd2mrvq4w"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_mlebc"]
+[ext_resource type="Script" uid="uid://b5haosjaquo5f" path="res://combate/dex/abilities/thermalexchange.gd" id="2_lhke7"]
+
+[resource]
+script = ExtResource("2_lhke7")
+rating = 2.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"thermalexchange"
+name = "Thermal Exchange"
+num = 270
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dcbo7t3rr2nl8"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_bxufd"]
+[ext_resource type="Script" uid="uid://d06s6rce3b3v8" path="res://combate/dex/abilities/slushrush.gd" id="2_ehqia"]
+
+[resource]
+script = ExtResource("2_ehqia")
+rating = 3.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"slushrush"
+name = "Slush Rush"
+num = 202
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

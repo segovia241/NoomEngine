@@ -1172,3 +1172,16 @@ El simulador está entero y nativo (sim, datos, callbacks, 50 mods, validador, e
 > documenta cómo llevar el sistema de combate a otro proyecto de Godot o mejorarlo, para que otra IA lo refactorice (solo individuales, dobles y todas las mecánicas)
 
 `docs/EXPORTAR_COMBATE.md`: capas del sistema, reglas (Showdown como fuente de verdad, no editar lo generado, determinismo, protocolo), opción A (copiar tal cual), B (recortar desde el transpilador), C (refactor con fachada y pruebas diferenciales), qué rehacer de la capa del juego, lo incompleto y una lista de comprobación.
+
+## 256 · 2026-11-25 15:40 · resuelto
+
+> prepara una exportación del sistema de combate para Tessera (opción B + fachada): GDScript nativo, cero dependencias, solo individuales y dobles con todas las mecánicas; pruebas diferenciales, MANIFIESTO, RENDIMIENTO, ejemplo y comprobación en un proyecto vacío. (Después: «implementa el Mega Rayquaza también».)
+
+`export/combate/`, montado con `python3 tools/battle/exportar_combate.py`:
+- Motor recortado con `ts2gd.js --perfil exportar`: solo `gen9customgame` y `gen9doublescustomgame`, sin mods, sin generadores, sin validador y sin `state`.
+- Fachada `BattleEngine`/`BattleRequest`/`BattleEvent`/`BattleAI`/`RandomBattleAI`, con Dinamax en gen 9 y Mega Rayquaza (regla `+Past`).
+- 524 combates de referencia (singles_ y doubles_ de Nova y 444 `mech_` regenerados en gen 9 con `gen_mech_fixtures.js --gen9`).
+
+En un proyecto vacío solo con la carpeta: compilan 1.175 scripts, 524/524 combates idénticos a Showdown y el ejemplo funciona. Importar tarda 4,2 s y el primer combate en frío 3,9 s. Por turno, 57 ms en individual y 156 ms en doble.
+
+La generación normal de Nova sale idéntica. `test_battle_native` de Nova da 580/586: los fallos (1v1 Factory, SSB, recursión en Trademarked) ya estaban; apuntados en PENDIENTES.

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://b5fudavsat7gt"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_3v6wh"]
+[ext_resource type="Script" uid="uid://dgqwqoqhsk8dw" path="res://combate/dex/moves/psywave.gd" id="2_j6jqx"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_dbjws"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://combate/dex_data/types/psychic.tres" id="4_smki8"]
+
+[resource]
+script = ExtResource("2_j6jqx")
+type = ExtResource("4_smki8")
+category = "Special"
+pp = 15
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"psywave"
+name = "Psywave"
+num = 149
+is_nonstandard = "Past"
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "contestType")

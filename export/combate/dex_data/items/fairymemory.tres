@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://dnpt6pm8li3gg"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_71en5"]
+[ext_resource type="Script" uid="uid://dobqm1b86n7un" path="res://combate/dex/items/fairymemory.gd" id="2_6halx"]
+
+[resource]
+script = ExtResource("2_6halx")
+item_user = PackedStringArray("Silvally-Fairy")
+forced_forme = "Silvally-Fairy"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"fairymemory"
+name = "Fairy Memory"
+num = 920
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Fairy",
+"spritenum": 684.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

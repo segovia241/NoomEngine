@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://bka8hajgb74xw"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_gmup1"]
+[ext_resource type="Script" uid="uid://c6nviq0gneryd" path="res://combate/dex/items/watermemory.gd" id="2_bqg34"]
+
+[resource]
+script = ExtResource("2_bqg34")
+item_user = PackedStringArray("Silvally-Water")
+forced_forme = "Silvally-Water"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"watermemory"
+name = "Water Memory"
+num = 913
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Water",
+"spritenum": 677.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

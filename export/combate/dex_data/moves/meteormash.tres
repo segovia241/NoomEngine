@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b7vgr626k7kjj"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_jie5m"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_fevxg"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_2ynua"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://combate/dex_data/types/steel.tres" id="4_kq47p"]
+
+[sub_resource type="Resource" id="Resource_ikaav"]
+script = ExtResource("3_2ynua")
+chance = 20
+self_boosts = Dictionary[String, int]({
+"atk": 1
+})
+
+[resource]
+script = ExtResource("2_fevxg")
+type = ExtResource("4_kq47p")
+category = "Physical"
+base_power = 90
+accuracy = 90
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "punch", "metronome")
+secondaries = Array[ExtResource("3_2ynua")]([SubResource("Resource_ikaav")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"meteormash"
+name = "Meteor Mash"
+num = 309
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "punch", "metronome"),
+"secondary": PackedStringArray("chance", "self")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

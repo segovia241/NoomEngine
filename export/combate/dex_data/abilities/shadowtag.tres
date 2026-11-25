@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dpu0w00856sig"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_m066j"]
+[ext_resource type="Script" uid="uid://trig2jbhtdsj" path="res://combate/dex/abilities/shadowtag.gd" id="2_qlgt4"]
+
+[resource]
+script = ExtResource("2_qlgt4")
+rating = 5.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"shadowtag"
+name = "Shadow Tag"
+num = 23
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

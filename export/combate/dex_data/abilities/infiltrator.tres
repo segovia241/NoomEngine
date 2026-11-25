@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://doyqyu7mggf03"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_2b4nw"]
+[ext_resource type="Script" uid="uid://bde81upp0ym4x" path="res://combate/dex/abilities/infiltrator.gd" id="2_c480k"]
+
+[resource]
+script = ExtResource("2_c480k")
+rating = 2.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"infiltrator"
+name = "Infiltrator"
+num = 151
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

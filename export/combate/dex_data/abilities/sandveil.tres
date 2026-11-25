@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://gvvv5f2da0iv"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_qihg0"]
+[ext_resource type="Script" uid="uid://cpp4tk3jhjl6r" path="res://combate/dex/abilities/sandveil.gd" id="2_tayvl"]
+
+[resource]
+script = ExtResource("2_tayvl")
+rating = 1.5
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAccuracyPriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"sandveil"
+name = "Sand Veil"
+num = 8
+raw_keys = PackedStringArray("onModifyAccuracyPriority", "flags", "name", "rating", "num")

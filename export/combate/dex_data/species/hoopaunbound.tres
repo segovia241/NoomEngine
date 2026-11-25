@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://bw5qyapw24gc6"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="1_8k2oi"]
+[ext_resource type="Resource" uid="uid://b74dm1mstxyhi" path="res://combate/dex_data/abilities/magician.tres" id="2_1nawy"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="3_ixhk6"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://combate/data/battle_species.gd" id="4_inci8"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://combate/data/battle_type.gd" id="5_qmb76"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://combate/dex_data/types/psychic.tres" id="6_80s3t"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://combate/dex_data/types/dark.tres" id="7_viw76"]
+
+[resource]
+script = ExtResource("4_inci8")
+types = Array[ExtResource("5_qmb76")]([ExtResource("6_80s3t"), ExtResource("7_viw76")])
+base_stats = Dictionary[String, int]({
+"atk": 160,
+"def": 60,
+"hp": 80,
+"spa": 170,
+"spd": 130,
+"spe": 80
+})
+abilities = Dictionary[String, ExtResource("1_8k2oi")]({
+"0": ExtResource("2_1nawy")
+})
+weight_kg = 490.0
+height_m = 6.5
+color = "Purple"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Hoopa"
+forme = "Unbound"
+other_formes = PackedStringArray()
+changes_from = "Hoopa"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "UUBL"
+doubles_tier = "DUU"
+nat_dex_tier = "UUBL"
+learnset_data = {
+"eventOnly": true
+}
+pending_callbacks = PackedStringArray()
+id = &"hoopaunbound"
+name = "Hoopa-Unbound"
+num = 720
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom")

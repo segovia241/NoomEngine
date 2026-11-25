@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3 uid="uid://bi3cr4g3svbrj"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_70jau"]
+[ext_resource type="Script" uid="uid://d4bygf5qnsmks" path="res://combate/dex/moves/incinerate.gd" id="2_kbos2"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_rnadh"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://combate/dex_data/types/fire.tres" id="4_x0tos"]
+
+[resource]
+script = ExtResource("2_kbos2")
+type = ExtResource("4_x0tos")
+category = "Special"
+base_power = 60
+pp = 15
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"incinerate"
+name = "Incinerate"
+num = 510
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

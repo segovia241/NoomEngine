@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3 uid="uid://bkaahoayild8m"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_kt1ys"]
+[ext_resource type="Script" uid="uid://u1u4vg4oyxkw" path="res://combate/dex/moves/direclaw.gd" id="2_p4ykv"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_m16mt"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://combate/dex_data/types/poison.tres" id="4_vrmxu"]
+
+[sub_resource type="Resource" id="Resource_m84t8"]
+script = ExtResource("3_m16mt")
+chance = 50
+
+[resource]
+script = ExtResource("2_p4ykv")
+type = ExtResource("4_vrmxu")
+category = "Physical"
+base_power = 80
+pp = 15
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_m16mt")]([SubResource("Resource_m84t8")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"direclaw"
+name = "Dire Claw"
+num = 827
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3 uid="uid://cub004erppq0e"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_5xt7r"]
+[ext_resource type="Script" uid="uid://5alcri8w8v8e" path="res://combate/dex/moves/upperhand.gd" id="2_fm2hg"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_iw4d0"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://combate/dex_data/types/fighting.tres" id="4_ab7qk"]
+
+[sub_resource type="Resource" id="Resource_g76mj"]
+script = ExtResource("3_iw4d0")
+chance = 100
+volatile_status = "flinch"
+
+[resource]
+script = ExtResource("2_fm2hg")
+type = ExtResource("4_ab7qk")
+category = "Physical"
+base_power = 65
+pp = 15
+priority = 3
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_iw4d0")]([SubResource("Resource_g76mj")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"upperhand"
+name = "Upper Hand"
+num = 918
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://drxpw4jl8edgt"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_2yruw"]
+[ext_resource type="Script" uid="uid://r1n6eyl7i3gd" path="res://combate/dex/items/abilityshield.gd" id="2_bjobb"]
+
+[resource]
+script = ExtResource("2_bjobb")
+ignore_klutz = true
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"abilityshield"
+name = "Ability Shield"
+num = 1881
+gen = 9
+extra = {
+"spritenum": 746.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "ignoreKlutz", "num", "gen")

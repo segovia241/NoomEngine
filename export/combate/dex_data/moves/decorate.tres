@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://quxq4nejm211"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_nu8ho"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_hc6km"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_2pmsp"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://combate/dex_data/types/fairy.tres" id="4_543gy"]
+
+[resource]
+script = ExtResource("2_hc6km")
+type = ExtResource("4_543gy")
+accuracy = 0
+always_hits = true
+pp = 15
+flags = PackedStringArray("allyanim")
+boosts = Dictionary[String, int]({
+"atk": 2,
+"spa": 2
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"decorate"
+name = "Decorate"
+num = 777
+key_order = {
+"boosts": PackedStringArray("atk", "spa")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "boosts", "target", "type")

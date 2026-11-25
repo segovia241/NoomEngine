@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c0dwa2qm18nsr"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_tvmp8"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_sjpc4"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_b4pdy"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://combate/dex_data/types/water.tres" id="4_5y828"]
+
+[resource]
+script = ExtResource("2_sjpc4")
+type = ExtResource("4_5y828")
+category = "Special"
+base_power = 80
+pp = 15
+flags = PackedStringArray("protect", "mirror", "defrost", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"hydrosteam"
+name = "Hydro Steam"
+num = 876
+extra = {
+"thawsTarget": true
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "defrost", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "thawsTarget", "target", "type")

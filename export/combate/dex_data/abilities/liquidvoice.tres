@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://hlhqr0ocqcop"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_lx2mi"]
+[ext_resource type="Script" uid="uid://wcch2t35gyyn" path="res://combate/dex/abilities/liquidvoice.gd" id="2_ljgr5"]
+
+[resource]
+script = ExtResource("2_ljgr5")
+rating = 1.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyTypePriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"liquidvoice"
+name = "Liquid Voice"
+num = 204
+raw_keys = PackedStringArray("onModifyTypePriority", "flags", "name", "rating", "num")

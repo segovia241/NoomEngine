@@ -1,0 +1,27 @@
+[gd_resource type="Resource" format=3 uid="uid://c0c1o6hhgoaod"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_o33la"]
+[ext_resource type="Script" uid="uid://dhl6dc3wffa6n" path="res://combate/dex/moves/fishiousrend.gd" id="2_eeqd4"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_10p4k"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://combate/dex_data/types/water.tres" id="4_wx4hf"]
+
+[resource]
+script = ExtResource("2_eeqd4")
+type = ExtResource("4_wx4hf")
+category = "Physical"
+base_power = 85
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome", "bite")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"fishiousrend"
+name = "Fishious Rend"
+num = 755
+is_nonstandard = "Past"
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "bite")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type")

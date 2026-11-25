@@ -6,12 +6,24 @@
 // P1 usa la mecánica en el primer turno; después ambos lados eligen "default".
 //   node tools/battle/gen_mech_fixtures.js  -> tests/fixtures/battles/mech_*.json
 // test_battle_native los reproduce en el motor nativo y compara el log línea a línea.
+//
+// Modo gen 9 (la exportación del combate, docs/EXPORTAR_COMBATE.md): todos los casos en
+// gen9customgame y además en gen9doublescustomgame (mech_doubles_*), con el Dinamax permitido
+// fuera de gen 8 como lo hace Nova (dynamaxUsed = false y canDynamaxNow = !dynamaxUsed en los dos
+// lados, antes de la primera petición de movimientos) y con la regla «+Past» (formato
+// «gen9customgame@@@+Past»), que es la que deja a Mega Rayquaza megaevolucionar en gen 9 (Showdown:
+// BattleActions.canMegaEvo). Escribe en --out, no en las pruebas de Nova:
+//   node tools/battle/gen_mech_fixtures.js --gen9 1 --out <carpeta>
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const PS = path.resolve(path.join(__dirname, '../../../pokemon-showdown'));
 const { BattleStream, Teams, Dex } = require(path.join(PS, 'dist/sim'));
-const OUT = path.join(__dirname, '../../tests/fixtures/battles');
+const args = {};
+for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^--/, '')] = process.argv[i + 1];
+const GEN9 = !!args.gen9;
+if (GEN9 && !args.out) throw new Error('--gen9 necesita --out <carpeta>');
+const OUT = GEN9 ? path.resolve(args.out) : path.join(__dirname, '../../tests/fixtures/battles');
 
 const FOE = {
 	7: 'Blissey\nAbility: Natural Cure\n- Soft-Boiled\n- Seismic Toss\n- Toxic\n- Protect',
@@ -36,17 +48,23 @@ function ability(dex, species) {
 	return s.abilities['0'] || 'No Ability';
 }
 
-function run(format, seed, p1Team, choice, marker) {
+function run(format, seed, p1Team, choice, marker, foeTeam = null) {
 	const stream = new BattleStream();
 	const inputs = [
 		`>start ${JSON.stringify({ formatid: format, seed })}`,
 		`>player p1 ${JSON.stringify({ name: 'P1', team: Teams.pack(Teams.import(p1Team)) })}`,
-		`>player p2 ${JSON.stringify({ name: 'P2', team: Teams.pack(Teams.import(FOE[Dex.formats.get(format).gen] || FOE[9])) })}`,
+		`>player p2 ${JSON.stringify({ name: 'P2', team: Teams.pack(Teams.import(foeTeam || FOE[Dex.formats.get(format).gen] || FOE[9])) })}`,
 	];
 	let errored = false;
 	stream.pushMessage = (type, data) => { if (type === 'sideupdate' && data.includes('|error|')) errored = true; };
 	for (const l of inputs) stream._writeLines(l);
 	const battle = stream.battle;
+	if (GEN9) {
+		for (const side of battle.sides) {
+			side.dynamaxUsed = false;
+			side.canDynamaxNow = function () { return !this.dynamaxUsed; };
+		}
+	}
 	let used = false;
 	for (let step = 0; step < 40 && !battle.ended && battle.turn <= 4; step++) {
 		let progressed = false;
@@ -72,11 +90,14 @@ function run(format, seed, p1Team, choice, marker) {
 	}
 	const log = battle.log;
 	if (marker && !log.some(l => marker.test(l))) return { error: `no aparece ${marker}` };
-	return { format, seed, inputLog: inputs, rejected: [], log, turns: battle.turn, winner: battle.winner };
+	const r = { format, seed, inputLog: inputs, rejected: [], log, turns: battle.turn, winner: battle.winner };
+	if (GEN9) r.options = { dynamax: true, mega_rayquaza: true };
+	return r;
 }
 
 const cases = [];
-const add = (kind, id, format, team, choice, marker) => cases.push({ kind, id, format, team, choice, marker });
+const GEN9_RULES = '@@@+Past';
+const add = (kind, id, format, team, choice, marker) => cases.push({ kind, id, format: GEN9 ? 'gen9customgame' + GEN9_RULES : format, team, choice, marker });
 
 // --- Mega Evolución y Regresión Primigenia ---
 for (const it of Dex.items.all()) {
@@ -137,8 +158,31 @@ for (const [sp, mask, tera] of [['Ogerpon', null, 'Grass'], ['Ogerpon-Wellspring
 }
 add('tera', 'terapagos', 'gen9customgame', 'Terapagos\nAbility: Tera Shift\nTera Type: Stellar\n- Tera Starstorm\n- Protect', 'move 1 terastallize', /^\|-terastallize\|/);
 
+// Dobles (modo gen 9): el mismo Pokémon con un compañero que se protege, contra dos Blissey. Al
+// Pokémon de la mecánica se le da objetivo (el rival de la izquierda) si su movimiento lo necesita.
+const NEEDS_TARGET = new Set(['normal', 'any', 'adjacentFoe']);
+const ALLY_TARGET = new Set(['adjacentAlly', 'adjacentAllyOrSelf']);
+function doublesChoice(c) {
+	const dex = Dex.forFormat(Dex.formats.get('gen9doublescustomgame'));
+	const m = /^move (\d)(?: (mega|zmove|ultra|dynamax|terastallize))?$/.exec(c.choice);
+	if (!m) return null;
+	const moveName = c.team.split('\n').filter(l => l.startsWith('- '))[Number(m[1]) - 1].slice(2);
+	const move = dex.moves.get(moveName);
+	let target = move.target;
+	if (m[2] === 'zmove' && move.category !== 'Status') target = 'normal';
+	// Movimiento Z exclusivo (Extreme Evoboost, Clangorous Soulblaze...): su propio objetivo.
+	const item = dex.items.get((c.team.split('\n')[0].split(' @ ')[1] || '').trim());
+	if (m[2] === 'zmove' && typeof item.zMove === 'string') target = dex.moves.get(item.zMove).target;
+	if (m[2] === 'dynamax') target = move.category === 'Status' ? 'self' : 'adjacentFoe';
+	if (ALLY_TARGET.has(target)) return null;
+	return `move ${m[1]}${NEEDS_TARGET.has(target) ? ' 1' : ''}${m[2] ? ' ' + m[2] : ''}, move 1`;
+}
+const DOUBLES_ALLY = 'Mew\nAbility: Synchronize\n- Protect';
+const DOUBLES_FOE = `${FOE[9]}\n\n${FOE[9]}`;
+
 let ok = 0;
 const fails = [];
+fs.mkdirSync(OUT, { recursive: true });
 for (const f of fs.readdirSync(OUT)) if (f.startsWith('mech_')) fs.unlinkSync(path.join(OUT, f));
 cases.forEach((c, i) => {
 	const seed = `${i + 1},${i * 3 + 2},${i * 5 + 3},${i * 7 + 4}`;
@@ -148,7 +192,19 @@ cases.forEach((c, i) => {
 	fs.writeFileSync(path.join(OUT, `mech_${c.kind}_${c.id}.json`), JSON.stringify(r));
 	ok++;
 });
+if (GEN9) {
+	cases.forEach((c, i) => {
+		const seed = `${i + 2},${i * 3 + 5},${i * 5 + 7},${i * 7 + 11}`;
+		const choice = doublesChoice(c);
+		if (!choice) { fails.push(`doubles/${c.kind}/${c.id}: sin elección de dobles`); return; }
+		let r;
+		try { r = run('gen9doublescustomgame' + GEN9_RULES, seed, `${c.team}\n\n${DOUBLES_ALLY}`, choice, c.marker, DOUBLES_FOE); } catch (e) { r = { error: String(e).slice(0, 200) }; }
+		if (r.error) { fails.push(`doubles/${c.kind}/${c.id}: ${r.error}`); return; }
+		fs.writeFileSync(path.join(OUT, `mech_doubles_${c.kind}_${c.id}.json`), JSON.stringify(r));
+		ok++;
+	});
+}
 const byKind = {};
 for (const c of cases) byKind[c.kind] = (byKind[c.kind] || 0) + 1;
-console.log(`${ok}/${cases.length} combates de mecánicas`, byKind);
+console.log(`${ok}/${cases.length * (GEN9 ? 2 : 1)} combates de mecánicas`, byKind);
 if (fails.length) console.log('Sin fixture:\n  ' + fails.join('\n  '));

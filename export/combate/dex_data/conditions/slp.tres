@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3 uid="uid://1e6rseyfs1r0"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_fot0k"]
+[ext_resource type="Script" uid="uid://ci22dn7j4rmxf" path="res://combate/dex/conditions/slp.gd" id="2_55445"]
+
+[resource]
+script = ExtResource("2_55445")
+effect_type = "Status"
+event_priorities = Dictionary[StringName, int]({
+&"onBeforeMovePriority": 10
+})
+pending_callbacks = PackedStringArray()
+id = &"slp"
+name = "slp"
+raw_keys = PackedStringArray("name", "effectType", "onBeforeMovePriority")

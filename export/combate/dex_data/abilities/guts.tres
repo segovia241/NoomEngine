@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://jqv0wbetux84"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_xbxcs"]
+[ext_resource type="Script" uid="uid://btpm3iq2j0x3y" path="res://combate/dex/abilities/guts.gd" id="2_qp4x3"]
+
+[resource]
+script = ExtResource("2_qp4x3")
+rating = 3.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 5
+})
+pending_callbacks = PackedStringArray()
+id = &"guts"
+name = "Guts"
+num = 62
+raw_keys = PackedStringArray("onModifyAtkPriority", "flags", "name", "rating", "num")

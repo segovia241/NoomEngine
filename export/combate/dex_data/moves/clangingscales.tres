@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://gyyv21sgwsb3"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_hirlk"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_6j5cp"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_olbso"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://combate/dex_data/types/dragon.tres" id="4_lk4vb"]
+
+[resource]
+script = ExtResource("2_6j5cp")
+type = ExtResource("4_lk4vb")
+category = "Special"
+base_power = 110
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror", "sound", "bypasssub", "metronome")
+self_boost = Dictionary[String, int]({
+"def": -1
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"clangingscales"
+name = "Clanging Scales"
+num = 691
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "sound", "bypasssub", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "selfBoost", "target", "type", "contestType")

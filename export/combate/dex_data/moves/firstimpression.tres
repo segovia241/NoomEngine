@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3 uid="uid://x8k2lmlclod8"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_nedmf"]
+[ext_resource type="Script" uid="uid://led16v47kuaq" path="res://combate/dex/moves/firstimpression.gd" id="2_w6q72"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_kj5g1"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://combate/dex_data/types/bug.tres" id="4_5wkvk"]
+
+[resource]
+script = ExtResource("2_w6q72")
+type = ExtResource("4_5wkvk")
+category = "Physical"
+base_power = 90
+pp = 10
+priority = 2
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"firstimpression"
+name = "First Impression"
+num = 660
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

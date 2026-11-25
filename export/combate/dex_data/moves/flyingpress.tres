@@ -1,0 +1,33 @@
+[gd_resource type="Resource" format=3 uid="uid://cng5l663prcxp"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_juixo"]
+[ext_resource type="Script" uid="uid://c1g5mcdq3y3ca" path="res://combate/dex/moves/flyingpress.gd" id="2_6w3kl"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_8ayox"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://combate/dex_data/types/fighting.tres" id="4_u2upm"]
+
+[resource]
+script = ExtResource("2_6w3kl")
+type = ExtResource("4_u2upm")
+category = "Physical"
+base_power = 100
+accuracy = 95
+pp = 10
+target = "any"
+flags = PackedStringArray("contact", "protect", "mirror", "gravity", "distance", "nonsky", "metronome", "minimize")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 170
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"flyingpress"
+name = "Flying Press"
+num = 560
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "gravity", "distance", "nonsky", "metronome", "minimize")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "flags", "priority", "target", "type", "zMove", "contestType")

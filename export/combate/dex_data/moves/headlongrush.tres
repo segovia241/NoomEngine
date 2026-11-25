@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://c78nrvys5wfoc"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_fxcty"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_lmslr"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_jkfce"]
+[ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://combate/dex_data/types/ground.tres" id="4_j3eks"]
+
+[sub_resource type="Resource" id="Resource_doleg"]
+script = ExtResource("3_jkfce")
+boosts = Dictionary[String, int]({
+"def": -1,
+"spd": -1
+})
+
+[resource]
+script = ExtResource("2_lmslr")
+type = ExtResource("4_j3eks")
+category = "Physical"
+base_power = 120
+flags = PackedStringArray("contact", "protect", "mirror", "punch", "metronome")
+self_effect = SubResource("Resource_doleg")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"headlongrush"
+name = "Headlong Rush"
+num = 838
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "punch", "metronome"),
+"self.boosts": PackedStringArray("def", "spd")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "target", "type")

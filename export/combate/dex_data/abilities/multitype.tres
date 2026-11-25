@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dgmtc8off8mdu"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_wrjo1"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="2_vvjff"]
+
+[resource]
+script = ExtResource("2_vvjff")
+rating = 4.0
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
+pending_callbacks = PackedStringArray()
+id = &"multitype"
+name = "Multitype"
+num = 121
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "cantsuppress")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

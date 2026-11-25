@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dsrrukokq4bee"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_hb8rn"]
+[ext_resource type="Script" uid="uid://cbt1nf27qv4bt" path="res://combate/dex/abilities/dauntlessshield.gd" id="2_aclfa"]
+
+[resource]
+script = ExtResource("2_aclfa")
+rating = 3.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"dauntlessshield"
+name = "Dauntless Shield"
+num = 235
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bdt35w6htpfwp"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_0kthr"]
+[ext_resource type="Script" uid="uid://dklumbudcc2dl" path="res://combate/dex/abilities/mummy.gd" id="2_ly5hw"]
+
+[resource]
+script = ExtResource("2_ly5hw")
+rating = 2.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"mummy"
+name = "Mummy"
+num = 152
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

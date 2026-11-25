@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://jdwax7sbytbw"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_dr1ow"]
+[ext_resource type="Script" uid="uid://c7ma6pfpe3cch" path="res://combate/dex/items/focusband.gd" id="2_bxu4g"]
+
+[resource]
+script = ExtResource("2_bxu4g")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onDamagePriority": -40
+})
+pending_callbacks = PackedStringArray()
+id = &"focusband"
+name = "Focus Band"
+num = 230
+gen = 2
+extra = {
+"spritenum": 150.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onDamagePriority", "num", "gen")

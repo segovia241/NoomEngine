@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://dslar5e3asa8u"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_miuex"]
+[ext_resource type="Script" uid="uid://ddax8gfxuymqp" path="res://combate/dex/moves/grassyglide.gd" id="2_a4w5s"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_2u0i8"]
+[ext_resource type="Resource" uid="uid://dts444t2v8ol3" path="res://combate/dex_data/types/grass.tres" id="4_dlbm1"]
+
+[resource]
+script = ExtResource("2_a4w5s")
+type = ExtResource("4_dlbm1")
+category = "Physical"
+base_power = 55
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"grassyglide"
+name = "Grassy Glide"
+num = 803
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

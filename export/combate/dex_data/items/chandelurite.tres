@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://ciemdhe81e7ve"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_krcch"]
+[ext_resource type="Script" uid="uid://2xyhogt61ilr" path="res://combate/dex/items/chandelurite.gd" id="2_437x5"]
+
+[resource]
+script = ExtResource("2_437x5")
+mega_stone = Dictionary[String, String]({
+"Chandelure": "Chandelure-Mega"
+})
+item_user = PackedStringArray("Chandelure")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"chandelurite"
+name = "Chandelurite"
+num = 2574
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 557.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

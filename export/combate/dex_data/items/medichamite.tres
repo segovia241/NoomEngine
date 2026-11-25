@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://bw1yahgo0mnkf"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_s8prf"]
+[ext_resource type="Script" uid="uid://dseg45mb7scff" path="res://combate/dex/items/medichamite.gd" id="2_yitg5"]
+
+[resource]
+script = ExtResource("2_yitg5")
+mega_stone = Dictionary[String, String]({
+"Medicham": "Medicham-Mega"
+})
+item_user = PackedStringArray("Medicham")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"medichamite"
+name = "Medichamite"
+num = 665
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 599.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

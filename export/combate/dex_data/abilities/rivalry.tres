@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3 uid="uid://c6hdnwerptg3q"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_m5k0t"]
+[ext_resource type="Script" uid="uid://c7v0rnf2x16a5" path="res://combate/dex/abilities/rivalry.gd" id="2_chovj"]
+
+[resource]
+script = ExtResource("2_chovj")
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 24
+})
+pending_callbacks = PackedStringArray()
+id = &"rivalry"
+name = "Rivalry"
+num = 79
+raw_keys = PackedStringArray("onBasePowerPriority", "flags", "name", "rating", "num")

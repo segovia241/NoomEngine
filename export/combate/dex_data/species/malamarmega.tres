@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://b823pj7gc1kra"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="1_ugwwd"]
+[ext_resource type="Resource" uid="uid://f2f41nq0mmr7" path="res://combate/dex_data/abilities/contrary.tres" id="2_p41gl"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="3_yg3yq"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://combate/data/battle_species.gd" id="4_fhhj5"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://combate/data/battle_type.gd" id="5_4kxkm"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://combate/dex_data/types/dark.tres" id="6_4gj2f"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://combate/dex_data/types/psychic.tres" id="7_bdqum"]
+
+[resource]
+script = ExtResource("4_fhhj5")
+types = Array[ExtResource("5_4kxkm")]([ExtResource("6_4gj2f"), ExtResource("7_bdqum")])
+base_stats = Dictionary[String, int]({
+"atk": 102,
+"def": 88,
+"hp": 86,
+"spa": 98,
+"spd": 120,
+"spe": 88
+})
+abilities = Dictionary[String, ExtResource("1_ugwwd")]({
+"0": ExtResource("2_p41gl")
+})
+weight_kg = 69.8
+height_m = 2.9
+color = "Blue"
+egg_groups = PackedStringArray("Water 1", "Water 2")
+tags = PackedStringArray()
+base_species = "Malamar"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Malamarite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"malamarmega"
+name = "Malamar-Mega"
+num = 687
+gen = 9
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

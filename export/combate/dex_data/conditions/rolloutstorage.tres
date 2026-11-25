@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3 uid="uid://cc1jkagc5fdpv"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_otblf"]
+[ext_resource type="Script" uid="uid://foeehx0mkkui" path="res://combate/dex/conditions/rolloutstorage.gd" id="2_j7fo2"]
+
+[resource]
+script = ExtResource("2_j7fo2")
+duration = 2
+pending_callbacks = PackedStringArray()
+id = &"rolloutstorage"
+name = "rolloutstorage"
+raw_keys = PackedStringArray("name", "duration")

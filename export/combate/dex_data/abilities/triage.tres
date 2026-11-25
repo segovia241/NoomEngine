@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dr130iajs5dkk"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_ves7s"]
+[ext_resource type="Script" uid="uid://chexcy5awy8ah" path="res://combate/dex/abilities/triage.gd" id="2_vlme5"]
+
+[resource]
+script = ExtResource("2_vlme5")
+rating = 3.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"triage"
+name = "Triage"
+num = 205
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

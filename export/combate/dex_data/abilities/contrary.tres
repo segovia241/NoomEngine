@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://f2f41nq0mmr7"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_erchr"]
+[ext_resource type="Script" uid="uid://drux2cwevbxt7" path="res://combate/dex/abilities/contrary.gd" id="2_tqvtt"]
+
+[resource]
+script = ExtResource("2_tqvtt")
+rating = 4.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"contrary"
+name = "Contrary"
+num = 126
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

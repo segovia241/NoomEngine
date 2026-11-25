@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://c5c4o14sn2xr0"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="1_csbjo"]
+[ext_resource type="Resource" uid="uid://dwtxhuiawp3v5" path="res://combate/dex_data/abilities/punkrock.tres" id="2_7l14v"]
+[ext_resource type="Resource" uid="uid://dptbjhq3j575e" path="res://combate/dex_data/abilities/minus.tres" id="3_xgqkb"]
+[ext_resource type="Resource" uid="uid://besptjhmr35cj" path="res://combate/dex_data/abilities/technician.tres" id="4_utrbj"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="5_jwndf"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://combate/data/battle_species.gd" id="6_gcqgh"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://combate/data/battle_type.gd" id="7_bv04h"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://combate/dex_data/types/electric.tres" id="8_unitn"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://combate/dex_data/types/poison.tres" id="9_jc30n"]
+
+[resource]
+script = ExtResource("6_gcqgh")
+types = Array[ExtResource("7_bv04h")]([ExtResource("8_unitn"), ExtResource("9_jc30n")])
+base_stats = Dictionary[String, int]({
+"atk": 98,
+"def": 70,
+"hp": 75,
+"spa": 114,
+"spd": 70,
+"spe": 75
+})
+abilities = Dictionary[String, ExtResource("1_csbjo")]({
+"0": ExtResource("2_7l14v"),
+"1": ExtResource("3_xgqkb"),
+"H": ExtResource("4_utrbj")
+})
+height_m = 24.0
+color = "Purple"
+egg_groups = PackedStringArray("Human-Like")
+tags = PackedStringArray()
+base_species = "Toxtricity"
+forme = "Low-Key-Gmax"
+other_formes = PackedStringArray()
+changes_from = "Toxtricity-Low-Key"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"toxtricitylowkeygmax"
+name = "Toxtricity-Low-Key-Gmax"
+num = 849
+is_nonstandard = "Past"
+extra = {
+"battleOnly": "Toxtricity-Low-Key",
+"placeholderFor": "Toxtricity-Low-Key"
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "battleOnly", "changesFrom", "placeholderFor")

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://biwmthua540hr"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_nhkmj"]
+[ext_resource type="Script" uid="uid://crh7qxq42kptv" path="res://combate/dex/abilities/gorillatactics.gd" id="2_w8c2j"]
+
+[resource]
+script = ExtResource("2_w8c2j")
+rating = 4.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"gorillatactics"
+name = "Gorilla Tactics"
+num = 255
+raw_keys = PackedStringArray("onModifyAtkPriority", "flags", "name", "rating", "num")

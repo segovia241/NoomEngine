@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3 uid="uid://c7rlgw2xh22f6"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_nwh43"]
+[ext_resource type="Script" uid="uid://rduerrb2ipbt" path="res://combate/dex/conditions/lockedmove.gd" id="2_jqlxo"]
+
+[resource]
+script = ExtResource("2_jqlxo")
+duration = 2
+pending_callbacks = PackedStringArray()
+id = &"lockedmove"
+name = "lockedmove"
+raw_keys = PackedStringArray("name", "duration")

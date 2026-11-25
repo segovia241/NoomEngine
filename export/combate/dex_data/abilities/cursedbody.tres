@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://btqv5ytj01ao5"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_bdyk2"]
+[ext_resource type="Script" uid="uid://dp0e8m13oryt3" path="res://combate/dex/abilities/cursedbody.gd" id="2_fed2b"]
+
+[resource]
+script = ExtResource("2_fed2b")
+rating = 2.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"cursedbody"
+name = "Cursed Body"
+num = 130
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

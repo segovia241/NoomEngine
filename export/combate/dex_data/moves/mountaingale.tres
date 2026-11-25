@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cxtmiojvr515x"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_320kh"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_ymyfc"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_6nckg"]
+[ext_resource type="Resource" uid="uid://dat4geo2ajbv8" path="res://combate/dex_data/types/ice.tres" id="4_ge60s"]
+
+[sub_resource type="Resource" id="Resource_5of86"]
+script = ExtResource("3_6nckg")
+chance = 30
+volatile_status = "flinch"
+
+[resource]
+script = ExtResource("2_ymyfc")
+type = ExtResource("4_ge60s")
+category = "Physical"
+base_power = 100
+accuracy = 85
+pp = 10
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_6nckg")]([SubResource("Resource_5of86")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"mountaingale"
+name = "Mountain Gale"
+num = 836
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type")

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://cajssnlf58gfk"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_wxmfb"]
+[ext_resource type="Script" uid="uid://r4k47kulro4w" path="res://combate/dex/items/grassmemory.gd" id="2_7rf2i"]
+
+[resource]
+script = ExtResource("2_7rf2i")
+item_user = PackedStringArray("Silvally-Grass")
+forced_forme = "Silvally-Grass"
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"grassmemory"
+name = "Grass Memory"
+num = 914
+gen = 7
+is_nonstandard = "Past"
+extra = {
+"onMemory": "Grass",
+"spritenum": 678.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "onMemory", "forcedForme", "itemUser", "num", "gen", "isNonstandard")

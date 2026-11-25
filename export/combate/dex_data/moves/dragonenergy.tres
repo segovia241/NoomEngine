@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3 uid="uid://djgelhhg7ipbi"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_8vxi0"]
+[ext_resource type="Script" uid="uid://co7j2qq6063bg" path="res://combate/dex/moves/dragonenergy.gd" id="2_oce3s"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_byiso"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://combate/dex_data/types/dragon.tres" id="4_dorn8"]
+
+[resource]
+script = ExtResource("2_oce3s")
+type = ExtResource("4_dorn8")
+category = "Special"
+base_power = 150
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"dragonenergy"
+name = "Dragon Energy"
+num = 820
+key_order = {
+"flags": PackedStringArray("protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

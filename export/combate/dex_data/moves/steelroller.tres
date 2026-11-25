@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://sjk3jjs8nt67"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_at2bm"]
+[ext_resource type="Script" uid="uid://batn3typwnnla" path="res://combate/dex/moves/steelroller.gd" id="2_kskpk"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_vck41"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://combate/dex_data/types/steel.tres" id="4_g6of2"]
+
+[resource]
+script = ExtResource("2_kskpk")
+type = ExtResource("4_g6of2")
+category = "Physical"
+base_power = 130
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"steelroller"
+name = "Steel Roller"
+num = 798
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

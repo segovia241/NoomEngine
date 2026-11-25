@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://dfxiqsc0mvlxb"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_tl1sf"]
+[ext_resource type="Script" uid="uid://sx04mchxpyah" path="res://combate/dex/abilities/soundproof.gd" id="2_ng28j"]
+
+[resource]
+script = ExtResource("2_ng28j")
+rating = 2.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"soundproof"
+name = "Soundproof"
+num = 43
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

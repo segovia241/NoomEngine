@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://cfaa1wmahuqcx"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_cb8q3"]
+[ext_resource type="Script" uid="uid://dywtubl05r817" path="res://combate/dex/items/zygardite.gd" id="2_mpwxh"]
+
+[resource]
+script = ExtResource("2_mpwxh")
+mega_stone = Dictionary[String, String]({
+"Zygarde-Complete": "Zygarde-Mega"
+})
+item_user = PackedStringArray("Zygarde-Complete")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"zygardite"
+name = "Zygardite"
+num = 2584
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 568.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

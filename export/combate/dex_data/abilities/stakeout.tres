@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://ddm33ngqn33dx"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_yq3ky"]
+[ext_resource type="Script" uid="uid://ytlc7mmp6fl4" path="res://combate/dex/abilities/stakeout.gd" id="2_5m6tk"]
+
+[resource]
+script = ExtResource("2_5m6tk")
+rating = 4.5
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 5,
+&"onModifySpAPriority": 5
+})
+pending_callbacks = PackedStringArray()
+id = &"stakeout"
+name = "Stakeout"
+num = 198
+raw_keys = PackedStringArray("onModifyAtkPriority", "onModifySpAPriority", "flags", "name", "rating", "num")

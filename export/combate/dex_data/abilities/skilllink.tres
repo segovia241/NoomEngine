@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bms2o5wsfneat"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_esktf"]
+[ext_resource type="Script" uid="uid://bkx40lllg3tti" path="res://combate/dex/abilities/skilllink.gd" id="2_tgv8a"]
+
+[resource]
+script = ExtResource("2_tgv8a")
+rating = 3.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"skilllink"
+name = "Skill Link"
+num = 92
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

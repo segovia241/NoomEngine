@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cbudu12r3w3nc"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="1_pfxdv"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="2_sot0r"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://combate/data/battle_species.gd" id="3_0qjwr"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://combate/data/battle_type.gd" id="4_raiy4"]
+
+[resource]
+script = ExtResource("3_0qjwr")
+color = "Yellow"
+egg_groups = PackedStringArray()
+tags = PackedStringArray()
+base_species = "Alcremie"
+forme = "Rainbow-Swirl"
+other_formes = PackedStringArray()
+required_items = PackedStringArray()
+evos = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"alcremierainbowswirl"
+name = "Alcremie-Rainbow-Swirl"
+extra = {
+"isCosmeticForme": true
+}
+raw_keys = PackedStringArray("isCosmeticForme", "name", "baseSpecies", "forme", "color")

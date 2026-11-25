@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bfymo4fu0m4b3"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_ine7j"]
+[ext_resource type="Script" uid="uid://dullkouolrhei" path="res://combate/dex/abilities/insomnia.gd" id="2_i3wi1"]
+
+[resource]
+script = ExtResource("2_i3wi1")
+rating = 1.5
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"insomnia"
+name = "Insomnia"
+num = 15
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

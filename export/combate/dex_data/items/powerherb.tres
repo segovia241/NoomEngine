@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://cchytnph5lxwa"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_gl0lm"]
+[ext_resource type="Script" uid="uid://5tcydonpst6x" path="res://combate/dex/items/powerherb.gd" id="2_e1dme"]
+
+[resource]
+script = ExtResource("2_e1dme")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"powerherb"
+name = "Power Herb"
+num = 271
+gen = 4
+extra = {
+"spritenum": 358.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

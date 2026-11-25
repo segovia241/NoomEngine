@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3 uid="uid://iagf22xir7bb"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_2ouhi"]
+[ext_resource type="Script" uid="uid://x4jhrnv487dm" path="res://combate/dex/conditions/zamazenta.gd" id="2_shbah"]
+
+[resource]
+script = ExtResource("2_shbah")
+pending_callbacks = PackedStringArray()
+id = &"zamazenta"
+name = "Zamazenta"
+raw_keys = PackedStringArray("name")

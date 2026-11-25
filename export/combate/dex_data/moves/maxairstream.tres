@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3 uid="uid://cx2oynx5b2vcn"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_jcloc"]
+[ext_resource type="Script" uid="uid://cy16w6mq1mst5" path="res://combate/dex/moves/maxairstream.gd" id="2_51gra"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_m7hgt"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://combate/dex_data/types/flying.tres" id="4_s67o2"]
+
+[sub_resource type="Resource" id="Resource_fwv5q"]
+script = ExtResource("3_m7hgt")
+
+[resource]
+script = ExtResource("2_51gra")
+type = ExtResource("4_s67o2")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+pp = 10
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_fwv5q")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+pending_callbacks = PackedStringArray()
+id = &"maxairstream"
+name = "Max Airstream"
+num = 766
+is_nonstandard = "Past"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://cycp5ody5y1od"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_vk8dj"]
+[ext_resource type="Script" uid="uid://cu4s58g6hsupb" path="res://combate/dex/abilities/flamebody.gd" id="2_01g53"]
+
+[resource]
+script = ExtResource("2_01g53")
+rating = 2.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"flamebody"
+name = "Flame Body"
+num = 49
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

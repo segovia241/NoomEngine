@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3 uid="uid://cu40jsgfqupbj"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_xlsya"]
+[ext_resource type="Script" uid="uid://barm1ge6qy1hc" path="res://combate/dex/moves/orderup.gd" id="2_3ivxx"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_5pllp"]
+[ext_resource type="Resource" uid="uid://inbsnt41ualq" path="res://combate/dex_data/types/dragon.tres" id="4_8wx6j"]
+
+[resource]
+script = ExtResource("2_3ivxx")
+type = ExtResource("4_8wx6j")
+category = "Physical"
+base_power = 80
+pp = 10
+flags = PackedStringArray("protect")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"orderup"
+name = "Order Up"
+num = 856
+extra = {
+"hasSheerForceBoost": true
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "hasSheerForceBoost", "target", "type")

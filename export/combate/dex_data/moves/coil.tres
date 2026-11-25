@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://gcvwdr77bcxs"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_viwti"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_ahm4m"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_feiby"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://combate/dex_data/types/poison.tres" id="4_4b1xa"]
+
+[resource]
+script = ExtResource("2_ahm4m")
+type = ExtResource("4_4b1xa")
+accuracy = 0
+always_hits = true
+pp = 20
+target = "self"
+flags = PackedStringArray("snatch", "metronome")
+boosts = Dictionary[String, int]({
+"accuracy": 1,
+"atk": 1,
+"def": 1
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_effect = "clearnegativeboost"
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"coil"
+name = "Coil"
+num = 489
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"boosts": PackedStringArray("atk", "def", "accuracy"),
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "boosts", "target", "type", "zMove", "contestType")

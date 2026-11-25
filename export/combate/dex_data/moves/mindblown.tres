@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://dlfg3pc02t7qp"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_j6gpj"]
+[ext_resource type="Script" uid="uid://cximsmoggpam5" path="res://combate/dex/moves/mindblown.gd" id="2_8l7ju"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_oqg7o"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://combate/dex_data/types/fire.tres" id="4_f1ckp"]
+
+[resource]
+script = ExtResource("2_8l7ju")
+type = ExtResource("4_f1ckp")
+category = "Special"
+base_power = 150
+target = "allAdjacent"
+flags = PackedStringArray("protect", "mirror")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"mindblown"
+name = "Mind Blown"
+num = 720
+is_nonstandard = "Past"
+extra = {
+"contestType": "Cool",
+"mindBlownRecoil": true
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "mindBlownRecoil", "target", "type", "contestType")

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://dv2pd0057nm3g"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_ofgxq"]
+[ext_resource type="Script" uid="uid://crmprg0qaxskk" path="res://combate/dex/moves/brine.gd" id="2_7vcyi"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_6d7of"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://combate/dex_data/types/water.tres" id="4_hnngy"]
+
+[resource]
+script = ExtResource("2_7vcyi")
+type = ExtResource("4_hnngy")
+category = "Special"
+base_power = 65
+pp = 10
+flags = PackedStringArray("protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"brine"
+name = "Brine"
+num = 362
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

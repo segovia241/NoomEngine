@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://lmj5hhj0mrag"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_b2yna"]
+[ext_resource type="Script" uid="uid://wtyu5m37d6nv" path="res://combate/dex/items/scolipite.gd" id="2_7ay3r"]
+
+[resource]
+script = ExtResource("2_7ay3r")
+mega_stone = Dictionary[String, String]({
+"Scolipede": "Scolipede-Mega"
+})
+item_user = PackedStringArray("Scolipede")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"scolipite"
+name = "Scolipite"
+num = 2571
+gen = 9
+is_nonstandard = "Future"
+extra = {
+"spritenum": 554.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

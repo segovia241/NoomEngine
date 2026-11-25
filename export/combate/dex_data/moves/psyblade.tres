@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3 uid="uid://bn2340syrf80u"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_78td7"]
+[ext_resource type="Script" uid="uid://bpp75u8bowcub" path="res://combate/dex/moves/psyblade.gd" id="2_22pia"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_jlkpq"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://combate/dex_data/types/psychic.tres" id="4_ekn6d"]
+
+[resource]
+script = ExtResource("2_22pia")
+type = ExtResource("4_ekn6d")
+category = "Physical"
+base_power = 80
+pp = 15
+flags = PackedStringArray("contact", "protect", "mirror", "metronome", "slicing")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"psyblade"
+name = "Psyblade"
+num = 875
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "slicing")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://ba464yx6o333r"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_56ehx"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_4oopr"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_0kv0o"]
+[ext_resource type="Resource" uid="uid://bbjyng05ygfyt" path="res://combate/dex_data/types/rock.tres" id="4_53qud"]
+
+[sub_resource type="Resource" id="Resource_6xxsb"]
+script = ExtResource("3_0kv0o")
+chance = 10
+self_boosts = Dictionary[String, int]({
+"atk": 1,
+"def": 1,
+"spa": 1,
+"spd": 1,
+"spe": 1
+})
+
+[resource]
+script = ExtResource("2_4oopr")
+type = ExtResource("4_53qud")
+category = "Special"
+base_power = 60
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_0kv0o")]([SubResource("Resource_6xxsb")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"ancientpower"
+name = "Ancient Power"
+num = 246
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "self"),
+"secondary.self.boosts": PackedStringArray("atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

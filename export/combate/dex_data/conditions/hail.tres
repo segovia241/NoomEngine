@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3 uid="uid://dxhnl8kkics8u"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_xt2ki"]
+[ext_resource type="Script" uid="uid://dq2b4yqgd5p7n" path="res://combate/dex/conditions/hail.gd" id="2_00ypm"]
+
+[resource]
+script = ExtResource("2_00ypm")
+duration = 5
+effect_type = "Weather"
+event_priorities = Dictionary[StringName, int]({
+&"onFieldResidualOrder": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"hail"
+name = "Hail"
+raw_keys = PackedStringArray("name", "effectType", "duration", "onFieldResidualOrder")

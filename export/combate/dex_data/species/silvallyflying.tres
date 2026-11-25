@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://jl42ct41mdr3"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="1_vghui"]
+[ext_resource type="Resource" uid="uid://dlmf213aiyoxm" path="res://combate/dex_data/abilities/rkssystem.tres" id="2_plmnt"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="3_8afl2"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://combate/data/battle_species.gd" id="4_m41cr"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://combate/data/battle_type.gd" id="5_u4ouy"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://combate/dex_data/types/flying.tres" id="6_qmw84"]
+
+[resource]
+script = ExtResource("4_m41cr")
+types = Array[ExtResource("5_u4ouy")]([ExtResource("6_qmw84")])
+base_stats = Dictionary[String, int]({
+"atk": 95,
+"def": 95,
+"hp": 95,
+"spa": 95,
+"spd": 95,
+"spe": 95
+})
+abilities = Dictionary[String, ExtResource("1_vghui")]({
+"0": ExtResource("2_plmnt")
+})
+weight_kg = 100.5
+height_m = 2.3
+color = "Gray"
+gender = "N"
+egg_groups = PackedStringArray("Undiscovered")
+tags = PackedStringArray()
+base_species = "Silvally"
+forme = "Flying"
+other_formes = PackedStringArray()
+changes_from = "Silvally"
+required_item = "Flying Memory"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+nat_dex_tier = "RU"
+pending_callbacks = PackedStringArray()
+id = &"silvallyflying"
+name = "Silvally-Flying"
+num = 773
+is_nonstandard = "Past"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "changesFrom")

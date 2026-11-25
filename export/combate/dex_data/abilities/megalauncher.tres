@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://cyxeej78exe7p"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_n0mc6"]
+[ext_resource type="Script" uid="uid://cfs6c34hxmd4l" path="res://combate/dex/abilities/megalauncher.gd" id="2_umvj7"]
+
+[resource]
+script = ExtResource("2_umvj7")
+rating = 3.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 19
+})
+pending_callbacks = PackedStringArray()
+id = &"megalauncher"
+name = "Mega Launcher"
+num = 178
+raw_keys = PackedStringArray("onBasePowerPriority", "flags", "name", "rating", "num")

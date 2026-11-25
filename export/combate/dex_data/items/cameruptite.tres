@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://bmfkbvxapdg54"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_ajlou"]
+[ext_resource type="Script" uid="uid://dubu8mpefupxm" path="res://combate/dex/items/cameruptite.gd" id="2_odoki"]
+
+[resource]
+script = ExtResource("2_odoki")
+mega_stone = Dictionary[String, String]({
+"Camerupt": "Camerupt-Mega"
+})
+item_user = PackedStringArray("Camerupt")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"cameruptite"
+name = "Cameruptite"
+num = 767
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 625.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

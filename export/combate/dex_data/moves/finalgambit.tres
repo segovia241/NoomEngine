@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3 uid="uid://2vogdfcbeg4u"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_vghyi"]
+[ext_resource type="Script" uid="uid://csb30hadsekm4" path="res://combate/dex/moves/finalgambit.gd" id="2_7xqr4"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_n55ou"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://combate/dex_data/types/fighting.tres" id="4_umo2r"]
+
+[resource]
+script = ExtResource("2_7xqr4")
+type = ExtResource("4_umo2r")
+category = "Special"
+flags = PackedStringArray("protect", "metronome", "noparentalbond")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+selfdestruct = "ifHit"
+z_move_power = 180
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"finalgambit"
+name = "Final Gambit"
+num = 515
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("protect", "metronome", "noparentalbond")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "selfdestruct", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

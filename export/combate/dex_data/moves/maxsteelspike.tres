@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3 uid="uid://db86fg7pher8a"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_ofvpn"]
+[ext_resource type="Script" uid="uid://x5p4vwwsue31" path="res://combate/dex/moves/maxsteelspike.gd" id="2_l0yhp"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_hnqs2"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://combate/dex_data/types/steel.tres" id="4_jdb35"]
+
+[sub_resource type="Resource" id="Resource_it4gr"]
+script = ExtResource("3_hnqs2")
+
+[resource]
+script = ExtResource("2_l0yhp")
+type = ExtResource("4_jdb35")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+pp = 10
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_it4gr")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+pending_callbacks = PackedStringArray()
+id = &"maxsteelspike"
+name = "Max Steelspike"
+num = 774
+is_nonstandard = "Past"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

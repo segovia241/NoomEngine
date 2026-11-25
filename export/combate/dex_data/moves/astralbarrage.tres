@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://md4i0bswo8n1"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_fl4kv"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_03sgr"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_vn6vc"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://combate/dex_data/types/ghost.tres" id="4_mrmkq"]
+
+[resource]
+script = ExtResource("2_03sgr")
+type = ExtResource("4_mrmkq")
+category = "Special"
+base_power = 120
+target = "allAdjacentFoes"
+flags = PackedStringArray("protect", "mirror")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"astralbarrage"
+name = "Astral Barrage"
+num = 825
+key_order = {
+"flags": PackedStringArray("protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

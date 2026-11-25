@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://ctalq7tkfa7kn"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="1_o8eqj"]
+[ext_resource type="Resource" uid="uid://bt323aywb062w" path="res://combate/dex_data/abilities/sandspit.tres" id="2_3rrvp"]
+[ext_resource type="Resource" uid="uid://b6bq6h1vtgscx" path="res://combate/dex_data/abilities/shedskin.tres" id="3_fklpa"]
+[ext_resource type="Resource" uid="uid://gvvv5f2da0iv" path="res://combate/dex_data/abilities/sandveil.tres" id="4_bfswi"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="5_d5qu0"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://combate/data/battle_species.gd" id="6_34xif"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://combate/data/battle_type.gd" id="7_c7nlc"]
+[ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://combate/dex_data/types/ground.tres" id="8_kw6cd"]
+
+[resource]
+script = ExtResource("6_34xif")
+types = Array[ExtResource("7_c7nlc")]([ExtResource("8_kw6cd")])
+base_stats = Dictionary[String, int]({
+"atk": 107,
+"def": 125,
+"hp": 72,
+"spa": 65,
+"spd": 70,
+"spe": 71
+})
+abilities = Dictionary[String, ExtResource("1_o8eqj")]({
+"0": ExtResource("2_3rrvp"),
+"1": ExtResource("3_fklpa"),
+"H": ExtResource("4_bfswi")
+})
+height_m = 22.0
+color = "Green"
+egg_groups = PackedStringArray("Field", "Dragon")
+tags = PackedStringArray()
+base_species = "Sandaconda"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Sandaconda"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"sandacondagmax"
+name = "Sandaconda-Gmax"
+num = 844
+is_nonstandard = "Past"
+extra = {
+"placeholderFor": "Sandaconda"
+}
+key_order = {
+"abilities": PackedStringArray("0", "1", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

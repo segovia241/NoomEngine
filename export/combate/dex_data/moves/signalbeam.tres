@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://cvp576om8m788"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_n413t"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_w6ck4"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_5xarw"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://combate/dex_data/types/bug.tres" id="4_w1sy6"]
+
+[sub_resource type="Resource" id="Resource_1opb8"]
+script = ExtResource("3_5xarw")
+chance = 10
+volatile_status = "confusion"
+
+[resource]
+script = ExtResource("2_w6ck4")
+type = ExtResource("4_w1sy6")
+category = "Special"
+base_power = 75
+pp = 15
+flags = PackedStringArray("protect", "mirror", "metronome")
+secondaries = Array[ExtResource("3_5xarw")]([SubResource("Resource_1opb8")])
+single_secondary = true
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"signalbeam"
+name = "Signal Beam"
+num = 324
+is_nonstandard = "Past"
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "mirror", "metronome"),
+"secondary": PackedStringArray("chance", "volatileStatus")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "secondary", "target", "type", "contestType")

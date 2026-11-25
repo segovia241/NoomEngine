@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://cpqa0bq8xvk6m"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_q2xt6"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://combate/data/battle_item.gd" id="2_n0epr"]
+
+[resource]
+script = ExtResource("2_n0epr")
+is_berry = true
+natural_gift_power = 90
+natural_gift_type = "Fighting"
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_constants = Dictionary[StringName, Variant]({
+&"onEat": false
+})
+pending_callbacks = PackedStringArray()
+id = &"kelpsyberry"
+name = "Kelpsy Berry"
+num = 170
+gen = 3
+extra = {
+"spritenum": 235.0
+}
+key_order = {
+"naturalGift": PackedStringArray("basePower", "type")
+}
+raw_keys = PackedStringArray("name", "spritenum", "isBerry", "naturalGift", "onEat", "num", "gen")

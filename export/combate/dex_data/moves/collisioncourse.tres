@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3 uid="uid://c0jg71tsmtdph"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_tpuy4"]
+[ext_resource type="Script" uid="uid://bbc0u8m6bbi84" path="res://combate/dex/moves/collisioncourse.gd" id="2_f5v2s"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_b17t7"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://combate/dex_data/types/fighting.tres" id="4_2o3t6"]
+
+[resource]
+script = ExtResource("2_f5v2s")
+type = ExtResource("4_2o3t6")
+category = "Physical"
+base_power = 100
+flags = PackedStringArray("contact", "protect", "mirror")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"collisioncourse"
+name = "Collision Course"
+num = 878
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

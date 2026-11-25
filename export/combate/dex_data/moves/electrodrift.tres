@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3 uid="uid://cnnk4gs7v064t"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_if8q5"]
+[ext_resource type="Script" uid="uid://dyc0xkbnof2g7" path="res://combate/dex/moves/electrodrift.gd" id="2_k3mp2"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_5dvid"]
+[ext_resource type="Resource" uid="uid://dt67wfucee8b3" path="res://combate/dex_data/types/electric.tres" id="4_jgjd1"]
+
+[resource]
+script = ExtResource("2_k3mp2")
+type = ExtResource("4_jgjd1")
+category = "Special"
+base_power = 100
+flags = PackedStringArray("contact", "protect", "mirror")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"electrodrift"
+name = "Electro Drift"
+num = 879
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "contestType")

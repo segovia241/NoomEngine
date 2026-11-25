@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://ds3y26r6qyj4t"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_e2ooi"]
+[ext_resource type="Script" uid="uid://bl3giqsxjvyf1" path="res://combate/dex/abilities/tangledfeet.gd" id="2_uivab"]
+
+[resource]
+script = ExtResource("2_uivab")
+rating = 1.0
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAccuracyPriority": -1
+})
+pending_callbacks = PackedStringArray()
+id = &"tangledfeet"
+name = "Tangled Feet"
+num = 77
+raw_keys = PackedStringArray("onModifyAccuracyPriority", "flags", "name", "rating", "num")

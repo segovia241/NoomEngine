@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://du0px8x0jul0j"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_t4l61"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_0txfc"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_sbslk"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://combate/dex_data/types/bug.tres" id="4_2giho"]
+
+[resource]
+script = ExtResource("2_0txfc")
+type = ExtResource("4_2giho")
+category = "Physical"
+base_power = 70
+pp = 20
+flags = PackedStringArray("contact", "protect", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+self_switch = "true"
+pending_callbacks = PackedStringArray()
+id = &"uturn"
+name = "U-turn"
+num = 369
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "selfSwitch", "target", "type", "contestType")

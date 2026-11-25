@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://bjqhxeen3taf4"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_msmp3"]
+[ext_resource type="Script" uid="uid://du4brvesbij78" path="res://combate/dex/abilities/wonderskin.gd" id="2_mdcxb"]
+
+[resource]
+script = ExtResource("2_mdcxb")
+rating = 2.0
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAccuracyPriority": 10
+})
+pending_callbacks = PackedStringArray()
+id = &"wonderskin"
+name = "Wonder Skin"
+num = 147
+raw_keys = PackedStringArray("onModifyAccuracyPriority", "flags", "name", "rating", "num")

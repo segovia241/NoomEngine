@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://cr40gcgve65wa"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_211lk"]
+[ext_resource type="Script" uid="uid://b4grwkl4mh4n5" path="res://combate/dex/abilities/darkaura.gd" id="2_gcmsr"]
+
+[resource]
+script = ExtResource("2_gcmsr")
+rating = 3.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onAnyBasePowerPriority": 20
+})
+pending_callbacks = PackedStringArray()
+id = &"darkaura"
+name = "Dark Aura"
+num = 186
+raw_keys = PackedStringArray("onAnyBasePowerPriority", "flags", "name", "rating", "num")

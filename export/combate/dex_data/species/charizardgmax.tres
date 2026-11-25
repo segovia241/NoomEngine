@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://d3ea84v0gcmls"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="1_0u4hn"]
+[ext_resource type="Resource" uid="uid://bwmjru1nbkglp" path="res://combate/dex_data/abilities/blaze.tres" id="2_3u63i"]
+[ext_resource type="Resource" uid="uid://djm455y4vpv5q" path="res://combate/dex_data/abilities/solarpower.tres" id="3_qqrnu"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="4_i3uog"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://combate/data/battle_species.gd" id="5_o3yoo"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://combate/data/battle_type.gd" id="6_gb23o"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://combate/dex_data/types/fire.tres" id="7_wpuob"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://combate/dex_data/types/flying.tres" id="8_m7s0m"]
+
+[resource]
+script = ExtResource("5_o3yoo")
+types = Array[ExtResource("6_gb23o")]([ExtResource("7_wpuob"), ExtResource("8_m7s0m")])
+base_stats = Dictionary[String, int]({
+"atk": 84,
+"def": 78,
+"hp": 78,
+"spa": 109,
+"spd": 85,
+"spe": 100
+})
+abilities = Dictionary[String, ExtResource("1_0u4hn")]({
+"0": ExtResource("2_3u63i"),
+"H": ExtResource("3_qqrnu")
+})
+height_m = 28.0
+color = "Red"
+gender_ratio = Dictionary[String, float]({
+"F": 0.125,
+"M": 0.875
+})
+egg_groups = PackedStringArray("Monster", "Dragon")
+tags = PackedStringArray()
+base_species = "Charizard"
+forme = "Gmax"
+other_formes = PackedStringArray()
+changes_from = "Charizard"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"charizardgmax"
+name = "Charizard-Gmax"
+num = 6
+is_nonstandard = "Past"
+extra = {
+"placeholderFor": "Charizard"
+}
+key_order = {
+"abilities": PackedStringArray("0", "H"),
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe"),
+"genderRatio": PackedStringArray("M", "F")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "genderRatio", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "changesFrom", "placeholderFor")

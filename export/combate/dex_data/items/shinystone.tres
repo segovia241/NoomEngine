@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleItem" format=3 uid="uid://ddoiyqk2l516b"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_hyrrq"]
+[ext_resource type="Script" uid="uid://b54bc24hrq6wq" path="res://combate/data/battle_item.gd" id="2_7p8qq"]
+
+[resource]
+script = ExtResource("2_7p8qq")
+fling = {
+"basePower": 80.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"shinystone"
+name = "Shiny Stone"
+num = 107
+gen = 4
+extra = {
+"spritenum": 439.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3 uid="uid://d4g5m0lnibkfn"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_xm7vy"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://combate/data/battle_condition.gd" id="2_v7hdg"]
+[ext_resource type="Script" uid="uid://behgg3i6ywl8m" path="res://combate/dex/abilities/flashfire.gd" id="3_tt30p"]
+
+[sub_resource type="Resource" id="Resource_midho"]
+script = ExtResource("2_v7hdg")
+no_copy = true
+event_priorities = Dictionary[StringName, int]({
+&"onModifyAtkPriority": 5,
+&"onModifySpAPriority": 5
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("noCopy", "onModifyAtkPriority", "onModifySpAPriority")
+
+[resource]
+script = ExtResource("3_tt30p")
+rating = 3.5
+flags = PackedStringArray("breakable")
+condition = SubResource("Resource_midho")
+pending_callbacks = PackedStringArray()
+id = &"flashfire"
+name = "Flash Fire"
+num = 18
+key_order = {
+"condition": PackedStringArray("noCopy", "onModifyAtkPriority", "onModifySpAPriority")
+}
+raw_keys = PackedStringArray("condition", "flags", "name", "rating", "num")

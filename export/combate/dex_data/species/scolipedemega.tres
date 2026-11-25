@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cljurlc1git04"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="1_qyqbn"]
+[ext_resource type="Resource" uid="uid://gtmnrcjt8yvl" path="res://combate/dex_data/abilities/shellarmor.tres" id="2_vyb64"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="3_qlj27"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://combate/data/battle_species.gd" id="4_cktde"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://combate/data/battle_type.gd" id="5_novpu"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://combate/dex_data/types/bug.tres" id="6_2tiu4"]
+[ext_resource type="Resource" uid="uid://bke7pe1601jci" path="res://combate/dex_data/types/poison.tres" id="7_ne7u8"]
+
+[resource]
+script = ExtResource("4_cktde")
+types = Array[ExtResource("5_novpu")]([ExtResource("6_2tiu4"), ExtResource("7_ne7u8")])
+base_stats = Dictionary[String, int]({
+"atk": 140,
+"def": 149,
+"hp": 60,
+"spa": 75,
+"spd": 99,
+"spe": 62
+})
+abilities = Dictionary[String, ExtResource("1_qyqbn")]({
+"0": ExtResource("2_vyb64")
+})
+weight_kg = 230.5
+height_m = 3.2
+color = "Red"
+egg_groups = PackedStringArray("Bug")
+tags = PackedStringArray()
+base_species = "Scolipede"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Scolipite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"scolipedemega"
+name = "Scolipede-Mega"
+num = 545
+gen = 9
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

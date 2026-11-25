@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3 uid="uid://biufew38twjr"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_qh24y"]
+[ext_resource type="Script" uid="uid://ccdluaw7dknoa" path="res://combate/dex/moves/jawlock.gd" id="2_ixqyk"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_ib8v5"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://combate/dex_data/types/dark.tres" id="4_c6e52"]
+
+[resource]
+script = ExtResource("2_ixqyk")
+type = ExtResource("4_c6e52")
+category = "Physical"
+base_power = 80
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "metronome", "bite")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"jawlock"
+name = "Jaw Lock"
+num = 746
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "metronome", "bite")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://by4pcb3rjqq0o"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_8b37r"]
+[ext_resource type="Script" uid="uid://ovp5sn4hpt4c" path="res://combate/dex/abilities/arenatrap.gd" id="2_822lt"]
+
+[resource]
+script = ExtResource("2_822lt")
+rating = 5.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"arenatrap"
+name = "Arena Trap"
+num = 71
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

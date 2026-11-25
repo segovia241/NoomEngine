@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://cmxlaweiew557"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_cydyg"]
+[ext_resource type="Script" uid="uid://bh5s1cluaicg7" path="res://combate/dex/abilities/turboblaze.gd" id="2_6ap4f"]
+
+[resource]
+script = ExtResource("2_6ap4f")
+rating = 3.0
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"turboblaze"
+name = "Turboblaze"
+num = 163
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

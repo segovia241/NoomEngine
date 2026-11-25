@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://cr4c0sgydjmpe"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_x6321"]
+[ext_resource type="Script" uid="uid://t7nffhomvpw7" path="res://combate/dex/abilities/beadsofruin.gd" id="2_0go0k"]
+
+[resource]
+script = ExtResource("2_0go0k")
+rating = 4.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"beadsofruin"
+name = "Beads of Ruin"
+num = 284
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

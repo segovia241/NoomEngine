@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3 uid="uid://cehw8w8bmkj6j"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_57k26"]
+[ext_resource type="Script" uid="uid://2ulqhktdluep" path="res://combate/dex/conditions/healreplacement.gd" id="2_eat8d"]
+
+[resource]
+script = ExtResource("2_eat8d")
+pending_callbacks = PackedStringArray()
+id = &"healreplacement"
+name = "healreplacement"
+raw_keys = PackedStringArray("name")

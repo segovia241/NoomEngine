@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3 uid="uid://lm52ph28hadr"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_wcjmn"]
+[ext_resource type="Script" uid="uid://4nc3gnnomkna" path="res://combate/dex/abilities/stalwart.gd" id="2_m7qtt"]
+
+[resource]
+script = ExtResource("2_m7qtt")
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onModifyMovePriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"stalwart"
+name = "Stalwart"
+num = 242
+raw_keys = PackedStringArray("onModifyMovePriority", "flags", "name", "rating", "num")

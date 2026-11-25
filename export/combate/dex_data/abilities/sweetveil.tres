@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bbpjv1is36elk"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_voh6n"]
+[ext_resource type="Script" uid="uid://qjuoimaagv43" path="res://combate/dex/abilities/sweetveil.gd" id="2_0nevd"]
+
+[resource]
+script = ExtResource("2_0nevd")
+rating = 2.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"sweetveil"
+name = "Sweet Veil"
+num = 175
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

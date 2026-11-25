@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://obvmtmb7kk02"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_ltqfh"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_c5ify"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_eqerb"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://combate/dex_data/types/fire.tres" id="4_jsx18"]
+
+[sub_resource type="Resource" id="Resource_cmn0j"]
+script = ExtResource("3_eqerb")
+boosts = Dictionary[String, int]({
+"def": -1,
+"spd": -1
+})
+
+[resource]
+script = ExtResource("2_c5ify")
+type = ExtResource("4_jsx18")
+category = "Special"
+base_power = 120
+flags = PackedStringArray("protect", "mirror")
+self_effect = SubResource("Resource_cmn0j")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"armorcannon"
+name = "Armor Cannon"
+num = 890
+key_order = {
+"flags": PackedStringArray("protect", "mirror"),
+"self.boosts": PackedStringArray("def", "spd")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "target", "type")

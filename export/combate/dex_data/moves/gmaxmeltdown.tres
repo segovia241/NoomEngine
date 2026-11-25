@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3 uid="uid://do3kqdrv3vno7"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_o5g8e"]
+[ext_resource type="Script" uid="uid://cl2xjw850qgn8" path="res://combate/dex/moves/gmaxmeltdown.gd" id="2_ikqky"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_odrs0"]
+[ext_resource type="Resource" uid="uid://bbbjo3hanrdgy" path="res://combate/dex_data/types/steel.tres" id="4_cgply"]
+
+[sub_resource type="Resource" id="Resource_ue4r7"]
+script = ExtResource("3_odrs0")
+
+[resource]
+script = ExtResource("2_ikqky")
+type = ExtResource("4_cgply")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_ue4r7")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+max_pokemon = "Melmetal"
+pending_callbacks = PackedStringArray()
+id = &"gmaxmeltdown"
+name = "G-Max Meltdown"
+num = 1000
+is_nonstandard = "Gmax"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

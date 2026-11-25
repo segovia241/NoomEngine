@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://0570yis17dhs"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_n3yew"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_dkrdh"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_k0u2x"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://combate/dex_data/types/psychic.tres" id="4_xk44n"]
+
+[sub_resource type="Resource" id="Resource_b8yjn"]
+script = ExtResource("3_k0u2x")
+volatile_status = "mustrecharge"
+
+[resource]
+script = ExtResource("2_dkrdh")
+type = ExtResource("4_xk44n")
+category = "Special"
+base_power = 160
+pp = 10
+flags = PackedStringArray("recharge", "protect", "mirror", "metronome")
+self_effect = SubResource("Resource_b8yjn")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"prismaticlaser"
+name = "Prismatic Laser"
+num = 711
+extra = {
+"contestType": "Cool"
+}
+key_order = {
+"flags": PackedStringArray("recharge", "protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "self", "target", "type", "contestType")

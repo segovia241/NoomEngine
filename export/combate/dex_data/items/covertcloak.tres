@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://vsi4h4jipbq2"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_m53fr"]
+[ext_resource type="Script" uid="uid://cwr4mhuy10q2d" path="res://combate/dex/items/covertcloak.gd" id="2_u5cod"]
+
+[resource]
+script = ExtResource("2_u5cod")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"covertcloak"
+name = "Covert Cloak"
+num = 1885
+gen = 9
+extra = {
+"spritenum": 750.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

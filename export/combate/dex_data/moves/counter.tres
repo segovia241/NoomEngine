@@ -1,0 +1,44 @@
+[gd_resource type="Resource" format=3 uid="uid://c4l1jsuj0hvcm"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_cbocb"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://combate/data/battle_condition.gd" id="2_2j1em"]
+[ext_resource type="Script" uid="uid://bapjjoaco8400" path="res://combate/dex/moves/counter.gd" id="3_fgjgg"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="4_80v30"]
+[ext_resource type="Resource" uid="uid://caxf1jhfi0usp" path="res://combate/dex_data/types/fighting.tres" id="5_7jey5"]
+
+[sub_resource type="Resource" id="Resource_jkyw0"]
+script = ExtResource("2_2j1em")
+duration = 1
+no_copy = true
+event_priorities = Dictionary[StringName, int]({
+&"onRedirectTargetPriority": -1
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "noCopy", "onRedirectTargetPriority")
+
+[resource]
+script = ExtResource("3_fgjgg")
+type = ExtResource("5_7jey5")
+category = "Physical"
+pp = 20
+priority = -5
+target = "scripted"
+flags = PackedStringArray("contact", "protect", "failmefirst", "noassist", "failcopycat")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_jkyw0")
+max_move_power = 75
+pending_callbacks = PackedStringArray()
+id = &"counter"
+name = "Counter"
+num = 68
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"condition": PackedStringArray("duration", "noCopy", "onRedirectTargetPriority"),
+"flags": PackedStringArray("contact", "protect", "failmefirst", "noassist", "failcopycat")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "condition", "target", "type", "maxMove", "contestType")

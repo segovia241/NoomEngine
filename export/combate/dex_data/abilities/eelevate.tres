@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3 uid="uid://c0i6w8wvpou76"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_ahsrd"]
+[ext_resource type="Script" uid="uid://4s0f4386cevf" path="res://combate/dex/abilities/eelevate.gd" id="2_c1vxh"]
+
+[resource]
+script = ExtResource("2_c1vxh")
+rating = 4.0
+flags = PackedStringArray("breakable")
+pending_callbacks = PackedStringArray()
+id = &"eelevate"
+name = "Eelevate"
+num = 313
+is_nonstandard = "Future"
+raw_keys = PackedStringArray("isNonstandard", "flags", "name", "rating", "num")

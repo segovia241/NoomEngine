@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BattleSpecies" format=3 uid="uid://cyix4wqfk2nor"]
+
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="1_755v0"]
+[ext_resource type="Resource" uid="uid://dhca6ryvg8h4j" path="res://combate/dex_data/abilities/unseenfist.tres" id="2_fuofo"]
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="3_quig0"]
+[ext_resource type="Script" uid="uid://dqy6bkjfjx57n" path="res://combate/data/battle_species.gd" id="4_vienl"]
+[ext_resource type="Script" uid="uid://bjesq6e32nran" path="res://combate/data/battle_type.gd" id="5_4t4yv"]
+[ext_resource type="Resource" uid="uid://bsd2ywo3esgku" path="res://combate/dex_data/types/ground.tres" id="6_6ywk3"]
+[ext_resource type="Resource" uid="uid://bu3l3xmidghn4" path="res://combate/dex_data/types/ghost.tres" id="7_pq2p5"]
+
+[resource]
+script = ExtResource("4_vienl")
+types = Array[ExtResource("5_4t4yv")]([ExtResource("6_6ywk3"), ExtResource("7_pq2p5")])
+base_stats = Dictionary[String, int]({
+"atk": 159,
+"def": 105,
+"hp": 89,
+"spa": 70,
+"spd": 105,
+"spe": 55
+})
+abilities = Dictionary[String, ExtResource("1_755v0")]({
+"0": ExtResource("2_fuofo")
+})
+weight_kg = 330.0
+height_m = 4.0
+color = "Green"
+gender = "N"
+egg_groups = PackedStringArray("Mineral")
+tags = PackedStringArray()
+base_species = "Golurk"
+forme = "Mega"
+other_formes = PackedStringArray()
+required_item = "Golurkite"
+required_items = PackedStringArray()
+evos = PackedStringArray()
+tier = "Illegal"
+pending_callbacks = PackedStringArray()
+id = &"golurkmega"
+name = "Golurk-Mega"
+num = 623
+gen = 9
+is_nonstandard = "Future"
+key_order = {
+"baseStats": PackedStringArray("hp", "atk", "def", "spa", "spd", "spe")
+}
+raw_keys = PackedStringArray("num", "name", "baseSpecies", "forme", "types", "gender", "baseStats", "abilities", "heightm", "weightkg", "color", "eggGroups", "requiredItem", "gen")

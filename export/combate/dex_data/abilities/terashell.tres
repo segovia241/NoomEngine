@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BattleAbility" format=3 uid="uid://dngw7pohxt04u"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_k3bwg"]
+[ext_resource type="Script" uid="uid://bpneq5a13v7w8" path="res://combate/data/battle_ability.gd" id="2_m3l4h"]
+
+[resource]
+script = ExtResource("2_m3l4h")
+rating = 3.5
+flags = PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "breakable")
+pending_callbacks = PackedStringArray()
+id = &"terashell"
+name = "Tera Shell"
+num = 308
+key_order = {
+"flags": PackedStringArray("failroleplay", "noreceiver", "noentrain", "notrace", "failskillswap", "breakable")
+}
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

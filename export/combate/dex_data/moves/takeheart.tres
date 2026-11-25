@@ -1,0 +1,27 @@
+[gd_resource type="Resource" format=3 uid="uid://cxuk0cmqaktx1"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_50pht"]
+[ext_resource type="Script" uid="uid://cd76i1rsp31br" path="res://combate/dex/moves/takeheart.gd" id="2_42cgh"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_4l6v0"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://combate/dex_data/types/psychic.tres" id="4_88c6d"]
+
+[resource]
+script = ExtResource("2_42cgh")
+type = ExtResource("4_88c6d")
+accuracy = 0
+always_hits = true
+pp = 15
+target = "self"
+flags = PackedStringArray("snatch", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"takeheart"
+name = "Take Heart"
+num = 850
+key_order = {
+"flags": PackedStringArray("snatch", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

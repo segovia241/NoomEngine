@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3 uid="uid://ngjxapqxrjtp"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_of5cp"]
+[ext_resource type="Script" uid="uid://cjpoqug0bvwst" path="res://combate/dex/moves/gmaxfinale.gd" id="2_ysweg"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_08bnu"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://combate/dex_data/types/fairy.tres" id="4_ldjhb"]
+
+[sub_resource type="Resource" id="Resource_np5ei"]
+script = ExtResource("3_08bnu")
+
+[resource]
+script = ExtResource("2_ysweg")
+type = ExtResource("4_ldjhb")
+category = "Physical"
+base_power = 10
+accuracy = 0
+always_hits = true
+target = "adjacentFoe"
+flags = PackedStringArray()
+self_effect = SubResource("Resource_np5ei")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+is_max = true
+max_pokemon = "Alcremie"
+pending_callbacks = PackedStringArray()
+id = &"gmaxfinale"
+name = "G-Max Finale"
+num = 1000
+is_nonstandard = "Gmax"
+extra = {
+"contestType": "Cool"
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "isMax", "self", "target", "type", "contestType")

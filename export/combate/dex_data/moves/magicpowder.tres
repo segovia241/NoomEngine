@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://bdn1xp07eys4p"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_qyafc"]
+[ext_resource type="Script" uid="uid://eqqtavba53wg" path="res://combate/dex/moves/magicpowder.gd" id="2_xtl0u"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_tv1mq"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://combate/dex_data/types/psychic.tres" id="4_hwob3"]
+
+[resource]
+script = ExtResource("2_xtl0u")
+type = ExtResource("4_hwob3")
+pp = 20
+flags = PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome", "powder")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"magicpowder"
+name = "Magic Powder"
+num = 750
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "allyanim", "metronome", "powder")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type")

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://d4j2emgjvdlc8"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_40hw4"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_1y003"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_nkold"]
+[ext_resource type="Resource" uid="uid://jlykqpyyjipe" path="res://combate/dex_data/types/dark.tres" id="4_v0nu6"]
+
+[resource]
+script = ExtResource("2_1y003")
+type = ExtResource("4_v0nu6")
+pp = 10
+flags = PackedStringArray("protect", "mirror", "metronome")
+boosts = Dictionary[String, int]({
+"atk": -2,
+"spa": -2
+})
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+selfdestruct = "ifHit"
+z_move_effect = "healreplacement"
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"memento"
+name = "Memento"
+num = 262
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"boosts": PackedStringArray("atk", "spa"),
+"flags": PackedStringArray("protect", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "boosts", "selfdestruct", "target", "type", "zMove", "contestType")

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3 uid="uid://c0s37m6kpnlnl"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_t6i5d"]
+[ext_resource type="Script" uid="uid://cl80c2r24bojt" path="res://combate/dex/items/oddincense.gd" id="2_xqq7l"]
+
+[resource]
+script = ExtResource("2_xqq7l")
+fling = {
+"basePower": 10.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 15
+})
+pending_callbacks = PackedStringArray()
+id = &"oddincense"
+name = "Odd Incense"
+num = 314
+gen = 4
+is_nonstandard = "Past"
+extra = {
+"spritenum": 312.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "onBasePowerPriority", "num", "gen", "isNonstandard")

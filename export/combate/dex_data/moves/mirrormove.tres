@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3 uid="uid://dnvuk6wtdecuw"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_4wbak"]
+[ext_resource type="Script" uid="uid://ceu2rwg04xdxk" path="res://combate/dex/moves/mirrormove.gd" id="2_vu2j7"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_h0p1h"]
+[ext_resource type="Resource" uid="uid://bemljx43qiue0" path="res://combate/dex_data/types/flying.tres" id="4_452ml"]
+
+[resource]
+script = ExtResource("2_vu2j7")
+type = ExtResource("4_452ml")
+accuracy = 0
+always_hits = true
+pp = 20
+flags = PackedStringArray("failencore", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"atk": 2
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"mirrormove"
+name = "Mirror Move"
+num = 119
+is_nonstandard = "Past"
+extra = {
+"callsMove": true,
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("failencore", "nosleeptalk", "noassist", "failcopycat", "failmimic", "failinstruct")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "callsMove", "target", "type", "zMove", "contestType")

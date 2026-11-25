@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3 uid="uid://codif8y51fpd"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_h7gj5"]
+[ext_resource type="Script" uid="uid://bafegjkmxiwk7" path="res://combate/dex/abilities/heavymetal.gd" id="2_uhixn"]
+
+[resource]
+script = ExtResource("2_uhixn")
+flags = PackedStringArray("breakable")
+event_priorities = Dictionary[StringName, int]({
+&"onModifyWeightPriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"heavymetal"
+name = "Heavy Metal"
+num = 134
+raw_keys = PackedStringArray("onModifyWeightPriority", "flags", "name", "rating", "num")

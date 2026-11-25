@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bs41fimu0huap"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_31ulw"]
+[ext_resource type="Script" uid="uid://cjo1x4kn5bspl" path="res://combate/dex/abilities/toxicchain.gd" id="2_kunab"]
+
+[resource]
+script = ExtResource("2_kunab")
+rating = 4.5
+flags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"toxicchain"
+name = "Toxic Chain"
+num = 305
+raw_keys = PackedStringArray("flags", "name", "rating", "num")

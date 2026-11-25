@@ -1,0 +1,50 @@
+[gd_resource type="Resource" format=3 uid="uid://dfxjcdynfeopu"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_jv12q"]
+[ext_resource type="Script" uid="uid://cnglolbvi7txx" path="res://combate/data/battle_condition.gd" id="2_lnkj7"]
+[ext_resource type="Script" uid="uid://cmtll0cqo2moa" path="res://combate/dex/moves/watersport.gd" id="3_58kbm"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="4_5gdww"]
+[ext_resource type="Resource" uid="uid://e4d6l2ttrlh8" path="res://combate/dex_data/types/water.tres" id="5_jsl1w"]
+
+[sub_resource type="Resource" id="Resource_do23e"]
+script = ExtResource("2_lnkj7")
+duration = 5
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 1,
+&"onFieldResidualOrder": 27,
+&"onFieldResidualSubOrder": 3
+})
+pending_callbacks = PackedStringArray()
+raw_keys = PackedStringArray("duration", "onBasePowerPriority", "onFieldResidualOrder", "onFieldResidualSubOrder")
+
+[resource]
+script = ExtResource("3_58kbm")
+type = ExtResource("5_jsl1w")
+accuracy = 0
+always_hits = true
+pp = 15
+target = "all"
+flags = PackedStringArray("nonsky", "metronome")
+pseudo_weather = "watersport"
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+condition = SubResource("Resource_do23e")
+z_move_boosts = Dictionary[String, int]({
+"spd": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"watersport"
+name = "Water Sport"
+num = 346
+is_nonstandard = "Past"
+extra = {
+"contestType": "Cute"
+}
+key_order = {
+"condition": PackedStringArray("duration", "onBasePowerPriority", "onFieldResidualOrder", "onFieldResidualSubOrder"),
+"flags": PackedStringArray("nonsky", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "pseudoWeather", "condition", "target", "type", "zMove", "contestType")

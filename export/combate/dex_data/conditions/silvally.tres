@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://w4aohrbw5mhd"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_r54mo"]
+[ext_resource type="Script" uid="uid://clmf32dll1loo" path="res://combate/dex/conditions/silvally.gd" id="2_2gi3q"]
+
+[resource]
+script = ExtResource("2_2gi3q")
+event_priorities = Dictionary[StringName, int]({
+&"onTypePriority": 1
+})
+pending_callbacks = PackedStringArray()
+id = &"silvally"
+name = "Silvally"
+raw_keys = PackedStringArray("name", "onTypePriority")

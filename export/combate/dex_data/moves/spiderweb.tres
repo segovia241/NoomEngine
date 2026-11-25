@@ -1,0 +1,34 @@
+[gd_resource type="Resource" format=3 uid="uid://cv68de4r2x0mw"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_sogh6"]
+[ext_resource type="Script" uid="uid://b00lqbplrlamx" path="res://combate/dex/moves/spiderweb.gd" id="2_dla6y"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_hvdfb"]
+[ext_resource type="Resource" uid="uid://b8sarfx3n0oo1" path="res://combate/dex_data/types/bug.tres" id="4_xm6w0"]
+
+[resource]
+script = ExtResource("2_dla6y")
+type = ExtResource("4_xm6w0")
+accuracy = 0
+always_hits = true
+pp = 10
+flags = PackedStringArray("protect", "reflectable", "mirror", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_boosts = Dictionary[String, int]({
+"def": 1
+})
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"spiderweb"
+name = "Spider Web"
+num = 169
+is_nonstandard = "Past"
+extra = {
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "mirror", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "isNonstandard", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

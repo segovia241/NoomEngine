@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://dcge6lpp8p2t7"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_gdduw"]
+[ext_resource type="Script" uid="uid://dk4tpunhtotdl" path="res://combate/dex/moves/floralhealing.gd" id="2_lkow3"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_4m8gu"]
+[ext_resource type="Resource" uid="uid://cqm16db5sn3pd" path="res://combate/dex_data/types/fairy.tres" id="4_whcoh"]
+
+[resource]
+script = ExtResource("2_lkow3")
+type = ExtResource("4_whcoh")
+accuracy = 0
+always_hits = true
+pp = 10
+flags = PackedStringArray("protect", "reflectable", "heal", "allyanim", "metronome")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_effect = "clearnegativeboost"
+has_z_move_data = true
+pending_callbacks = PackedStringArray()
+id = &"floralhealing"
+name = "Floral Healing"
+num = 666
+extra = {
+"contestType": "Beautiful"
+}
+key_order = {
+"flags": PackedStringArray("protect", "reflectable", "heal", "allyanim", "metronome")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "contestType")

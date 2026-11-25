@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3 uid="uid://c5f1pgfyqt27j"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_penrt"]
+[ext_resource type="Script" uid="uid://tnb4y6h06neu" path="res://combate/dex/moves/heatcrash.gd" id="2_k0llx"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_ivlws"]
+[ext_resource type="Resource" uid="uid://c0p0fybjufyqo" path="res://combate/dex_data/types/fire.tres" id="4_pv0cg"]
+
+[resource]
+script = ExtResource("2_k0llx")
+type = ExtResource("4_pv0cg")
+category = "Physical"
+pp = 10
+flags = PackedStringArray("contact", "protect", "mirror", "nonsky", "metronome", "minimize")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+z_move_power = 160
+has_z_move_data = true
+max_move_power = 130
+pending_callbacks = PackedStringArray()
+id = &"heatcrash"
+name = "Heat Crash"
+num = 535
+extra = {
+"contestType": "Tough"
+}
+key_order = {
+"flags": PackedStringArray("contact", "protect", "mirror", "nonsky", "metronome", "minimize")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "target", "type", "zMove", "maxMove", "contestType")

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BattleMove" format=3 uid="uid://b8qxcjex4bkoh"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_tbn7o"]
+[ext_resource type="Script" uid="uid://bs0s35ba2fvd" path="res://combate/data/battle_move.gd" id="2_bcox2"]
+[ext_resource type="Script" uid="uid://dcjgxbt3wv6up" path="res://combate/data/battle_secondary.gd" id="3_5pgvl"]
+[ext_resource type="Resource" uid="uid://dw4klbcoglbdy" path="res://combate/dex_data/types/psychic.tres" id="4_javc6"]
+
+[resource]
+script = ExtResource("2_bcox2")
+type = ExtResource("4_javc6")
+category = "Special"
+base_power = 80
+accuracy = 0
+always_hits = true
+flags = PackedStringArray("mirror", "bypasssub")
+drain = PackedInt32Array()
+recoil = PackedInt32Array()
+heal = PackedInt32Array()
+multihit = PackedInt32Array()
+pending_callbacks = PackedStringArray()
+id = &"hyperspacehole"
+name = "Hyperspace Hole"
+num = 593
+extra = {
+"breaksProtect": true,
+"contestType": "Clever"
+}
+key_order = {
+"flags": PackedStringArray("mirror", "bypasssub")
+}
+raw_keys = PackedStringArray("num", "accuracy", "basePower", "category", "name", "pp", "priority", "flags", "breaksProtect", "target", "type", "contestType")

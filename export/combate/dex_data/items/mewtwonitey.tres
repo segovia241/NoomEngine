@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3 uid="uid://cphkonwoodo5n"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_lapb0"]
+[ext_resource type="Script" uid="uid://brh1b21c2pfdq" path="res://combate/dex/items/mewtwonitey.gd" id="2_8gamu"]
+
+[resource]
+script = ExtResource("2_8gamu")
+mega_stone = Dictionary[String, String]({
+"Mewtwo": "Mewtwo-Mega-Y"
+})
+item_user = PackedStringArray("Mewtwo")
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"mewtwonitey"
+name = "Mewtwonite Y"
+num = 663
+gen = 6
+is_nonstandard = "Past"
+extra = {
+"spritenum": 601.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "megaStone", "itemUser", "num", "gen", "isNonstandard")

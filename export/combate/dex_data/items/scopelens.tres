@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://bohrg5ag0l603"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_rfxxi"]
+[ext_resource type="Script" uid="uid://14idl8tdy0ln" path="res://combate/dex/items/scopelens.gd" id="2_57jkf"]
+
+[resource]
+script = ExtResource("2_57jkf")
+fling = {
+"basePower": 30.0
+}
+item_user = PackedStringArray()
+tags = PackedStringArray()
+pending_callbacks = PackedStringArray()
+id = &"scopelens"
+name = "Scope Lens"
+num = 232
+gen = 2
+extra = {
+"spritenum": 429.0
+}
+raw_keys = PackedStringArray("name", "spritenum", "fling", "num", "gen")

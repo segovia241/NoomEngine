@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://dtkaa12lvjh5a"]
+
+[ext_resource type="Script" uid="uid://tkn5lovl66x" path="res://combate/effects/battle_effect.gd" id="1_h8bwq"]
+[ext_resource type="Script" uid="uid://bet51oawfqfub" path="res://combate/dex/abilities/ironfist.gd" id="2_vmnty"]
+
+[resource]
+script = ExtResource("2_vmnty")
+rating = 3.0
+flags = PackedStringArray()
+event_priorities = Dictionary[StringName, int]({
+&"onBasePowerPriority": 23
+})
+pending_callbacks = PackedStringArray()
+id = &"ironfist"
+name = "Iron Fist"
+num = 89
+raw_keys = PackedStringArray("onBasePowerPriority", "flags", "name", "rating", "num")
