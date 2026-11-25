@@ -566,13 +566,8 @@ func _use_on_pokemon(it: GameItem, index: int, move_index: int = -1, replace_ind
 	else:
 		r = ItemEffects.use_on(it, p, ctx, move_index, replace_index)
 	if r.get("needs_replace", false):
-		var move := ItemEffects.move_name(it.move)
-		_message(r["message"], func() -> void:
-			_ask_confirm("¿Quieres que olvide un movimiento para aprender %s?" % move, func(yes: bool) -> void:
-				if yes:
-					_pick_move(p, "¿Qué movimiento debería olvidar?", func(m: int) -> void: _use_on_pokemon(it, index, -1, m))
-				else:
-					_message("%s no ha aprendido %s." % [p.display_name(), move])))
+		# MT con cuatro movimientos: la secuencia de B2W2 (olvidar uno en la ficha o desistir).
+		_aprender_mt(it, index)
 		return
 	if not r["ok"]:
 		_play(sound_error)
@@ -587,6 +582,12 @@ func _use_on_pokemon(it: GameItem, index: int, move_index: int = -1, replace_ind
 		return
 	item_used.emit(it, index, r)
 	var evo: Evolution = r.get("evolve", null)
+	var pendientes: Array = r.get("aprender", [])
+	if not pendientes.is_empty():
+		# Caramelo con movimientos que no caben: tras los mensajes, aprender (u olvidar) cada uno y
+		# luego la evolución si toca.
+		_aprender_pendientes(p, r, pendientes, evo)
+		return
 	if evo != null:
 		# Piedra evolutiva, Caramelo Raro...: primero los mensajes y luego la escena de evolución.
 		var after := func() -> void:
@@ -603,6 +604,51 @@ func _use_on_pokemon(it: GameItem, index: int, move_index: int = -1, replace_ind
 			_message(r["message"], after)
 		return
 	_message(r["message"])
+
+
+## Cómo se ven en la mochila los mensajes de aprender un movimiento (AprenderMovimiento): su caja de
+## mensajes, su Sí / No y la ficha en modo olvidar (la mochila no lee botones mientras está abierta).
+func _ui_aprender() -> Dictionary:
+	return {
+		"decir": func(t: String) -> void:
+			await AprenderMovimiento.esperar(func(fin: Callable) -> void: _message(t, fin)),
+		"preguntar": func(t: String) -> bool:
+			return bool(await AprenderMovimiento.esperar(func(fin: Callable) -> void: _ask_confirm(t, fin))),
+		"elegir": func(p: PartyPokemon, mv: String) -> int:
+			_hide_popups()
+			state = State.CLOSED
+			var i := await AprenderMovimiento.elegir_con_ficha(self, p, mv)
+			_prev = RpgInput.read_held()
+			state = State.MESSAGE
+			return i,
+	}
+
+
+## Una MT sobre un Pokémon con cuatro movimientos.
+func _aprender_mt(it: GameItem, index: int) -> void:
+	var p := data.party[index]
+	if await AprenderMovimiento.aprender(self, p, String(it.move), _ui_aprender()):
+		if it.consumable:
+			data.bag.remove(it.id)
+		item_used.emit(it, index, {"ok": true, "consume": it.consumable, "message": ""})
+	_back_to_list()
+
+
+## Tras un caramelo: su mensaje, los movimientos pendientes y la evolución (o volver a la lista).
+func _aprender_pendientes(p: PartyPokemon, r: Dictionary, pendientes: Array, evo: Evolution) -> void:
+	if not String(r.get("message", "")).is_empty():
+		await AprenderMovimiento.esperar(func(fin: Callable) -> void: _message(r["message"], fin))
+	await AprenderMovimiento.aprender_varios(self, p, pendientes, _ui_aprender())
+	if evo == null:
+		_back_to_list()
+		return
+	_hide_popups()
+	var scene := EvolutionScene.open_overlay(self, p, evo, {"party": data.party, "bag": data.bag,
+		"party_data": data}, 0)
+	scene.finished.connect(func(_ok: bool) -> void:
+		_prev = RpgInput.read_held()
+		_back_to_list(), CONNECT_ONE_SHOT)
+	state = State.CLOSED
 
 
 func _use_in_battle(it: GameItem) -> void:

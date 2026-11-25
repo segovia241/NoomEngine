@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://scripts/system/new_game_intro/steps/intro_step_finish.gd" id="10_finish"]
 [ext_resource type="Resource" path="res://data/music/nuvema_town.tres" id="11_track"]
 [ext_resource type="Script" path="res://scripts/system/new_game_intro/steps/new_game_intro_step.gd" id="12_step"]
+[ext_resource type="Script" path="res://scripts/system/new_game_intro/steps/intro_step_starter.gd" id="13_starter"]
 
 [sub_resource type="Resource" id="s01_professor"]
 script = ExtResource("6_professor")
@@ -84,6 +85,10 @@ script = ExtResource("8_gender")
 [sub_resource type="Resource" id="s14_name"]
 script = ExtResource("9_name")
 
+[sub_resource type="Resource" id="s14b_starter"]
+script = ExtResource("13_starter")
+note = "Elegir el inicial (data/inicial/inicial.tres)"
+
 [sub_resource type="Resource" id="s15_bye"]
 script = ExtResource("5_message")
 note = "Despedida"
@@ -104,4 +109,4 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_intro")
-steps = Array[ExtResource("12_step")]([SubResource("s01_professor"), SubResource("s02_fade"), SubResource("s03_music"), SubResource("s04_wait"), SubResource("s05_hello"), SubResource("s06_move"), SubResource("s07_pokemon"), SubResource("s08_about"), SubResource("s09_retire"), SubResource("s10_back"), SubResource("s11_you"), SubResource("s12_leave"), SubResource("s13_gender"), SubResource("s14_name"), SubResource("s15_bye"), SubResource("s16_leave"), SubResource("s17_finish")])
+steps = Array[ExtResource("12_step")]([SubResource("s01_professor"), SubResource("s02_fade"), SubResource("s03_music"), SubResource("s04_wait"), SubResource("s05_hello"), SubResource("s06_move"), SubResource("s07_pokemon"), SubResource("s08_about"), SubResource("s09_retire"), SubResource("s10_back"), SubResource("s11_you"), SubResource("s12_leave"), SubResource("s13_gender"), SubResource("s14_name"), SubResource("s14b_starter"), SubResource("s15_bye"), SubResource("s16_leave"), SubResource("s17_finish")])

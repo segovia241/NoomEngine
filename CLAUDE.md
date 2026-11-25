@@ -61,7 +61,9 @@ Tilesets y mapas de Pokémon Esmeralda (pokeemerald) a mapas de Nova: `tools/eme
 
 Presentación de nueva partida (la escena del profesor, secuencia de pasos editable en el inspector):
 `docs/NEW_GAME_INTRO.md`; cómo es en B2W2 y qué se replicó: `docs/guia_claude/12_presentacion_profesor.md`.
-Prueba: `tests/test_new_game_intro.gd`.
+Prueba: `tests/test_new_game_intro.gd`. Elegir el Pokémon inicial (la caja de B2W2, configurable en
+`data/inicial/inicial.tres`, paso `IntroStepStarter` y comando `choosestarter`): `docs/ELEGIR_INICIAL.md`,
+`tools/rpg/build_bw2_inicial.py`. Prueba: `tests/test_eleccion_inicial.gd`.
 
 Jugar el juego dentro de la ventana de Nova (pestaña «Jugar», addon `addons/nova_embed`, transmisión
 de fotogramas por TCP local): `docs/JUGAR_EN_NOVA.md` (uso, protocolo, cómo se esconde la ventana real,

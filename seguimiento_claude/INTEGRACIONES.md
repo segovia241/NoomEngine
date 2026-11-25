@@ -11,7 +11,7 @@ hijos** (redondeada); al cambiar un detalle, recalcula hacia arriba hasta la ra�
 Fuentes al crearlo (21/11/2026): `docs/MVP.md`, `docs/PENDIENTES.md`, `docs/EDITOR_MAPAS_DISENO.md` y
 los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
 
-**Nova en total: 80 %**
+**Nova en total: 81 %**
 
 ---
 
@@ -84,7 +84,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
     - Animación de las puertas y cámara de entrada — 0 %
   - Carteles y scripts — 0 %
 
-## 2. Combate — 92 %
+## 2. Combate — 94 %
 - **Reglas (simulador de Showdown portado)** — 100 % (`docs/BATTLE_SIMULATOR.md`)
 - **IA de los rivales** — 100 %
 - **Escena individual** (presentación, cámara, animaciones, PS, mensajes) — 100 % (`docs/BATTLE_STAGE.md`)
@@ -118,9 +118,9 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Revisado a mano por el usuario — 0 %
 - **Poké Balls al sacar Pokémon** (26 de Essentials) — 100 %
 - **Experiencia, EV, subir de nivel** — 100 % (`docs/EXPERIENCE.md`)
-- **Aprender movimientos** — 50 %
+- **Aprender movimientos** — 100 %
   - Aprender con hueco libre — 100 %
-  - Olvidar uno con cuatro — 0 %
+  - Olvidar uno con cuatro (combate, caramelos, MT, evolución, tutor `teachmove`; ficha en modo olvidar; `AprenderMovimiento`) — 100 %
 - **Evolución** — 100 % (`docs/EVOLUTION.md`)
   - Escena y cancelar — 100 %
   - Métodos de nivel, objeto e intercambio — 100 %
@@ -148,7 +148,7 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Fundido y mensaje — 100 %
 - **Sprites de entrenador** (rival y jugador) — 90 % (la entrada al vencerle es aproximada)
 
-## 3. Pantallas y datos de la partida — 69 %
+## 3. Pantallas y datos de la partida — 71 %
 - **Título, menú de inicio, Opciones** — 100 % (`docs/START_MENU.md`)
 - **Guardar y continuar** — 100 %
 - **Menú del mapa** — 70 % (faltan POKéMON y la ficha de entrenador)
@@ -177,11 +177,11 @@ los commits de `master`. Cómo mantenerlo: `seguimiento_claude/README.md`.
   - Aspecto revisado por el usuario — 0 %
 - **Ficha de entrenador y medallas** — 0 %
 - **Escribir un nombre** — 100 % (`docs/NAME_INPUT.md`)
-- **Nueva partida** — 75 % (`docs/NEW_GAME_INTRO.md`)
+- **Nueva partida** — 100 % (`docs/NEW_GAME_INTRO.md`)
   - Presentación del profesor — 100 %
   - Chico o chica — 100 %
   - Nombre — 100 %
-  - Elegir el inicial — 0 %
+  - Elegir el inicial (caja de B2W2, `ConfigInicial`, `IntroStepStarter`, `choosestarter`; `docs/ELEGIR_INICIAL.md`) — 100 %
 - **Gimnasio y medallas** (`setbadge`, líder de ejemplo) — 0 %
 - **Mapa de la región y Vuelo** — 0 %
 - **Final del juego (créditos)** — 0 %

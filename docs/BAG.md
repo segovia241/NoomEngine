@@ -103,11 +103,14 @@ dar, y al elegir Pokémon aparece APTO / NO APTO / APRENDIDO.
   - `ev_up` / `ev_down` (stat, amount)
   - `ev_reset`
   - `mint` (nature)
-  - `level_up`: sube de nivel, aprende movimientos si hay hueco y evoluciona por nivel
+  - `level_up`: sube de nivel, aprende movimientos si hay hueco (los que no caben quedan en
+    `r["aprender"]` y la mochila los ofrece con `AprenderMovimiento`: olvidar uno o desistir) y
+    evoluciona por nivel (también `exp_candy`)
   - `exp_candy`
   - `ability_capsule`, `ability_patch`
   - `evolution_item`, con las evoluciones del Dex
-  - las MT/MO/DT, por `field_use`: si ya sabe 4 movimientos, pregunta cuál olvidar
+  - las MT/MO/DT, por `field_use`: si ya sabe 4 movimientos (`needs_replace`), la mochila hace la
+    secuencia de B2W2 (`AprenderMovimiento`: la ficha en modo olvidar, «1, 2 y... ¡Puf!»)
 - **Directos:** `repel` (steps), `escape_rope`, `bicycle`, `field_hook`.
 - **Solo en combate:** `x_item` (stat, stages), `dire_hit`, `guard_spec` (Neblina),
   `escape_battle`, `poke_flute`, `poke_ball`.

@@ -83,8 +83,8 @@ var evolved: bool = await scene.finished
 - conserva el daño recibido;
 - gasta el objeto equipado si el método lo pide;
 - enseña sus **movimientos de evolución** (los de «nivel 0» de los datos, desde la Gen 7) y los de
-  su nivel actual (en B2W2, solo estos), si tiene hueco; los que no caben quedan en
-  `result["not_learned"]` (para olvidar uno cuando exista);
+  su nivel actual (en B2W2, solo estos), si tiene hueco; los que no caben quedan en `result["aprender"]`
+  y la escena de evolución los ofrece con `AprenderMovimiento` (olvidar uno en la ficha o desistir);
 - gasta los contadores del método (y las monedas de `LevelCoins`);
 - crea a Shedinja si corresponde.
 

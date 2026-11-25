@@ -83,7 +83,7 @@ La columna «pokebw2» dice de dónde sale cada sistema en B2W2.
 | Megaevolución, Z, Dinamax, Tera | ✅ | — | `BATTLE_MECHANICS.md` (extra sobre B2W2) |
 | Poké Balls al sacar Pokémon | ✅ | — | De Essentials, 26 Balls |
 | Experiencia, EV, subir de nivel | ✅ | `btl_server_flow.c` | `EXPERIENCE.md` |
-| Aprender movimientos al subir | 🟡 | `waza_oboe` / `btl_client.c` | Con 4 movimientos solo avisa: **no deja olvidar uno** |
+| Aprender movimientos al subir | ✅ | `waza_oboe` / `btl_client.c` | Con 4: olvidar uno en la ficha (modo olvidar) o desistir (`AprenderMovimiento`, `FICHA_POKEMON.md`); también caramelos, MT, evolución y tutor (`teachmove`) |
 | Evolución (escena, cancelar, métodos) | 🟡 | `evolution_demo*.c` (ov284) | Faltan movimientos de evolución y métodos de contador (`EVOLUTION.md`) |
 | Mochila en combate | ✅ | `b_bag*.c` (ov286) | |
 | Cambiar de Pokémon, huir | ✅ | `b_plist*.c` (ov287) | |
@@ -105,7 +105,7 @@ La columna «pokebw2» dice de dónde sale cada sistema en B2W2.
 | **Ficha de un Pokémon** (stats, movimientos, habilidad) | ❌ | `p_status.c`, `p_sta_*.c` (ov207) | |
 | Ficha de entrenador, medallas | ❌ | `trainer_card.c`, `badge_view.c` (ov186) | `PlayerData.badges` existe |
 | Escribir un nombre (jugador, mote) | ✅ | `name_input*.c` (ov280) | `NameInputScreen` con los gráficos, teclados, táctil y sonidos de B2W2 (`docs/NAME_INPUT.md`); `open_pokemon` para el mote al capturar |
-| Nueva partida: presentación, profesor, inicial | 🟡 | `new_game.c` (ov279), `intro*.c` (ov294) | `NewGameIntro` (secuencia de pasos, `NEW_GAME_INTRO.md`): el profesor se presenta y saca a su Pokémon, chico o chica con la pantalla de B2W2 (`GenderSelect`, cruceta o toque) y nombre. Falta elegir el inicial |
+| Nueva partida: presentación, profesor, inicial | ✅ | `new_game.c` (ov279), `intro*.c` (ov294) | `NewGameIntro` (secuencia de pasos, `NEW_GAME_INTRO.md`): el profesor se presenta y saca a su Pokémon, chico o chica con la pantalla de B2W2 (`GenderSelect`, cruceta o toque) y nombre; el inicial con la caja de B2W2 (`EleccionInicial`, `docs/ELEGIR_INICIAL.md`) |
 | Mapa de la región / Vuelo | ❌ | `townmap*.c` (ov144), `event_fly.c` | |
 | Datos de la partida: dinero, tiempo, flags, vars, Dex | ✅ | `savedata` | `PlayerData` |
 
@@ -132,7 +132,7 @@ en pokebw2 (y en pokeemerald si allí es más simple).
    hierba oscura y captura crítica (`CaptureCalc`), las sacudidas con la animación de Essentials
    (`PokeballThrowCapture`), «¡Ya está! ¡X atrapado!», la Pokédex, el mote (`NameInputScreen`), al
    equipo o al PC con su Ball y `B_OUTCOME_CAUGHT` (`docs/BATTLE_STAGE.md`, *Captura*).
-2. **Olvidar un movimiento** al aprender uno con cuatro (`btl_client.c`, la secuencia de
+2. ✅ **Olvidar un movimiento** al aprender uno con cuatro (`btl_client.c`, la secuencia de
    `waza_oboe`): «¿Olvidar uno?», elegir y «1, 2 y… ¡ya está!». Sirve también en el mapa (MT,
    tutor).
 3. ✅ **Perder** (`event_battle_lose.c`, `battle_lose_message.c`, `respawn_zone.c`): hecho con
@@ -221,9 +221,9 @@ en pokebw2 (y en pokeemerald si allí es más simple).
       «¿seguro?» y vuelta atrás; gráficos de `tools/rpg/build_gender_select.py`,
       `docs/guia_claude/07_eleccion_genero.md`) y nombre;
     - NUEVA PARTIDA va a la presentación y esta al mapa de inicio.
-    - Falta el inicial (punto 16).
-16. **Elegir el inicial** (`psel.c`, ov316): pantalla de tres Balls o un script con `multichoice` y
-    `givemon`.
+    - el inicial (punto 16).
+16. ✅ **Elegir el inicial** (`psel.c`, ov316): la caja con las tres Balls (`EleccionInicial`), en la
+    presentación (`IntroStepStarter`) o con `choosestarter`; el rival con ventaja (`docs/ELEGIR_INICIAL.md`).
 17. **Medallas y gimnasio de ejemplo:**
     - `PlayerData.badges` desde los scripts (comando `setbadge` / `checkbadge`, o flags);
     - un líder (`TrainerData` + script);

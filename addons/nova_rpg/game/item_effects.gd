@@ -217,17 +217,19 @@ static func use_on(item: GameItem, pkmn: PartyPokemon, ctx: Context = Context.FI
 			pkmn.hp = mini(pkmn.hp, pkmn.max_hp())
 			return _result(true, "Ha cambiado la naturaleza de %s." % name)
 		&"level_up":
-			var msg := _level_to(pkmn, pkmn.level + int(a.get("levels", 1)))
-			return _with_level_evolution(_result(true, msg), pkmn)
+			var pend := []
+			var msg := _level_to(pkmn, pkmn.level + int(a.get("levels", 1)), pend)
+			return _with_learn(_with_level_evolution(_result(true, msg), pkmn), pend)
 		&"exp_candy":
 			var lvl := pkmn.level
 			pkmn.add_exp(int(a.get("exp", 100)))
 			var msg := "%s ha ganado %d puntos de experiencia." % [name, int(a.get("exp", 100))]
+			var pend := []
 			if pkmn.level > lvl:
 				var target := pkmn.level
 				pkmn.level = lvl
-				msg += "\n" + _level_to(pkmn, target)
-			return _with_level_evolution(_result(true, msg), pkmn)
+				msg += "\n" + _level_to(pkmn, target, pend)
+			return _with_learn(_with_level_evolution(_result(true, msg), pkmn), pend)
 		&"ability_capsule":
 			var sp := pkmn.get_species()
 			pkmn.ability_slot = "1" if pkmn.ability_slot == "0" else "0"
@@ -350,9 +352,17 @@ static func _heal_amount(args: Dictionary, pkmn: PartyPokemon) -> int:
 	return int(args.get("amount", 20))
 
 
-## Sube de nivel (Caramelo Raro): aprende los movimientos nuevos si hay hueco y evoluciona por
-## nivel si toca. Devuelve los mensajes.
-static func _level_to(pkmn: PartyPokemon, target: int) -> String:
+## Tras subir de nivel con un objeto: r["aprender"] con los movimientos que no cabían (cuatro ya
+## sabidos); quien usa el objeto los ofrece con AprenderMovimiento (olvidar uno o desistir).
+static func _with_learn(r: Dictionary, pendientes: Array) -> Dictionary:
+	if not pendientes.is_empty():
+		r["aprender"] = pendientes
+	return r
+
+
+## Sube de nivel (Caramelo Raro): aprende los movimientos nuevos si hay hueco (los que no caben van a
+## `pendientes`, en orden) y evoluciona por nivel si toca. Devuelve los mensajes.
+static func _level_to(pkmn: PartyPokemon, target: int, pendientes: Array = []) -> String:
 	var lines := PackedStringArray()
 	var name := pkmn.display_name()
 	while pkmn.level < mini(target, PartyPokemon.MAX_LEVEL):
@@ -362,11 +372,11 @@ static func _level_to(pkmn: PartyPokemon, target: int) -> String:
 		for mv in _moves_at_level(sp, pkmn.level):
 			if pkmn.knows_move(mv):
 				continue
-			if pkmn.moves.size() < 4:
+			if pkmn.moves.size() < 4 and pendientes.is_empty():
 				pkmn.learn_move(mv)
 				lines.append("¡%s ha aprendido %s!" % [name, move_name(mv)])
-			else:
-				lines.append("%s quería aprender %s, pero ya conoce cuatro movimientos." % [name, move_name(mv)])
+			elif not pendientes.has(mv):
+				pendientes.append(mv)
 	return "\n".join(lines)
 
 

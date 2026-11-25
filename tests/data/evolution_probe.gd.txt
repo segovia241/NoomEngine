@@ -191,7 +191,7 @@ func _b2w2_y_contadores() -> void:
 	var full := PartyPokemon.create("pawmo", 25)
 	full.moves = PackedStringArray(["thundershock", "quickattack", "nuzzle", "dig"])
 	var res2 := Evolutions.evolve(full, pe)
-	check(Array(res2["not_learned"]).has(expected[0]) and full.moves.size() == 4, "con cuatro movimientos quedan en not_learned (%s)" % [res2["not_learned"]])
+	check(Array(res2["aprender"]).has(expected[0]) and full.moves.size() == 4, "con cuatro movimientos quedan en aprender (%s)" % [res2["aprender"]])
 	var st := PartyPokemon.create("stantler", 30)
 	Evolutions.count(st, "move:psyshieldbash", 19)
 	check(Evolutions.level_up_target(st) == null, "Stantler con 19 Asalto Barrera, aún no")

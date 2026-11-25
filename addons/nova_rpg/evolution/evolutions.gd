@@ -321,7 +321,7 @@ static func _knows_type(p: PartyPokemon, type_name: String) -> bool:
 
 
 ## Aplica la evolución. Devuelve {"from", "into", "learned": [ids], "shedinja": PartyPokemon o null,
-## "consumed_item": id}. ctx: party y bag para Shedinja.
+## "consumed_item": id} y, si hay movimientos que no caben, "aprender": [ids]. ctx: party y bag para Shedinja.
 static func evolve(p: PartyPokemon, e: Evolution, ctx: Dictionary = {}) -> Dictionary:
 	var result := {"from": p.species, "into": e.into, "learned": [], "shedinja": null, "consumed_item": ""}
 	var target := BattleDex.get_species(e.into)
@@ -359,8 +359,9 @@ static func evolve(p: PartyPokemon, e: Evolution, ctx: Dictionary = {}) -> Dicti
 				pd.set("coins", maxi(0, int(pd.get("coins")) - cost))
 	# Movimientos al evolucionar: los de evolución de la nueva especie («nivel 0» de los datos, desde
 	# la Gen 7) y los de su nivel actual (en B2W2, solo estos; el demo de evolución los enseña
-	# después). Sin hueco quedan en "not_learned", para olvidar uno.
-	result["not_learned"] = []
+	# después). Los que no caben (cuatro ya sabidos) van a "aprender": la escena de evolución los
+	# ofrece con AprenderMovimiento (olvidar uno o desistir), como B2W2 tras evolucionar.
+	result["aprender"] = []
 	var to_learn := p.moves_learned_at(0)
 	for mv in p.moves_learned_at(p.level):
 		if not to_learn.has(mv):
@@ -372,7 +373,7 @@ static func evolve(p: PartyPokemon, e: Evolution, ctx: Dictionary = {}) -> Dicti
 			p.learn_move(mv)
 			result["learned"].append(mv)
 		else:
-			result["not_learned"].append(mv)
+			result["aprender"].append(mv)
 	# Ninjask: si el árbol tiene Shedinja, aparece con hueco en el equipo y una Poké Ball.
 	if e.method == "Ninjask":
 		var tree := EvolutionTree.for_species(e.species)

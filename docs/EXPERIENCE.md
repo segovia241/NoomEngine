@@ -89,7 +89,11 @@ debilitó!» (rival):
      que ha subido cada una («PS máx. +2»…);
    - A o B: pasa a los valores nuevos;
    - A o B: se cierra;
-   - aprende los movimientos de ese nivel si tiene hueco. Si ya sabe cuatro, se avisa.
+   - los movimientos de ese nivel, como `BattleClient_LearnMoveSeq` de B2W2 (`AprenderMovimiento`,
+     ver *Aprender y olvidar movimientos* en `FICHA_POKEMON.md`): con hueco, «¡X aprendió Y!» con la
+     fanfarria; con cuatro, «¿Quieres que olvide uno para aprender Y?» con el Sí / No del combate, la
+     ficha en modo olvidar y «1, 2 y... ... ...», ¡Puf! (`SEQ_SE_KON`), «¡Puf! X olvidó Z.», «Y...»; o
+     «¿Dejar de aprender Y?» y «X no aprendió Y.».
 4. **Después del último nivel,** la barra sigue desde 0 hasta lo que sobra.
 5. «¡Tus otros Pokémon también ganaron puntos de experiencia!» si los hay. Los que no están en el
    campo y suben de nivel tienen su mensaje, su fanfarria y su ventana, sin la barra ni el efecto
@@ -136,7 +140,6 @@ hay a quién dársela.
 ## Qué falta
 - **Movimientos aprendidos en combate:** se guardan en la partida, pero el Pokémon no los puede
   usar hasta el siguiente combate.
-- **Si ya conoce cuatro movimientos:** no se pregunta cuál olvidar; solo se avisa.
 - **Experiencia al capturar** (Gen 6+): no hay captura todavía. `_award_exp(nombre)` de la escena
   de combate sirve para darla.
 - **Pokémon de otro entrenador** (×1,5, o ×1,7 de otro idioma) **y afecto** (×1,2): `PartyPokemon`

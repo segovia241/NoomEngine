@@ -106,11 +106,19 @@ func _run(intro: NewGameIntro, touch: bool, next: String, extra: Callable = Call
 		await _shoot(intro)
 		var ns: NameInputScreen = null
 		var cb: PksChoiceBox = null
+		var caja_inicial: EleccionInicial = null
 		for c in intro.get_children():
 			if c is NameInputScreen:
 				ns = c
 			elif c is PksChoiceBox:
 				cb = c
+			elif c is CanvasLayer and c.get_child_count() > 0 and c.get_child(0) is EleccionInicial:
+				caja_inicial = c.get_child(0)
+		if caja_inicial != null:
+			# La caja del inicial: la primera tecla elige el del medio, A pregunta y A dice que sí.
+			res["inicial_vista"] = true
+			await tap("nova_a")
+			continue
 		var gs := intro.gender_select
 		if ns != null:
 			ns.press(RpgInput.A)
@@ -182,11 +190,15 @@ func _default_buttons() -> void:
 	var fr: Array = r["frames"]
 	print("    eventos: ", ev.filter(func(e): return not String(e).begins_with("paso")))
 	check(r["done"], "la presentación termina")
+	check(r.get("inicial_vista", false), "abre la caja del inicial (IntroStepStarter)")
+	var eq := PlayerData.current.party
+	check(eq.size() == 1 and eq[0].species == "Tepig" and eq[0].level == 5, "recibe a Tepig de nivel 5 (%s)" % [eq.map(func(p): return "%s %d" % [p.species, p.level])])
+	check(NovaScript.get_var("VAR_STARTER_MON") == 1 and NovaScript.get_var("VAR_RIVAL_STARTER") == 2, "VAR_STARTER_MON 1 y el rival con Oshawott (VAR_RIVAL_STARTER 2)")
 	check(_in_order(ev, ["paso 0", "fundido desde negro", "música nuvema_town", "paso 4: mensaje",
 		"paso 5: profesor se mueve", "sonido intro_throw", "sonido intro_land", "sonido intro_burst",
 		"destello de la Ball", "destello blanco", "sonido intro_appear", "grito eevee", "paso 8: retirar Pokémon",
 		"paso 11: profesor se va", "elección de aspecto abierta", "aspecto: otra vez", "aspecto 1",
-		"fundido a negro", "pantalla de nombre", "nombre A", "fundido desde negro", "paso 14: mensaje",
+		"fundido a negro", "pantalla de nombre", "nombre A", "fundido desde negro", "inicial tepig", "fundido desde blanco", "paso 15: mensaje",
 		"bajar música", "fundido a negro", "fin"]), "música, sonidos y efectos en el orden de B2W2")
 	# Tiempos de sScriptPokemon: NAGERU → 60 → KON → 26 → BOWA2.
 	var t0 := _find(ev, "sonido intro_throw")
@@ -297,7 +309,7 @@ func _queue_shot(intro: NewGameIntro, t: String) -> void:
 		return
 	var names := {"paso 4: mensaje": ["01_saludo", 40], "sonido intro_throw": ["02_lanza", 30],
 		"destello de la Ball": ["03_destello", 6], "grito eevee": ["04_pokemon", 10],
-		"elección de aspecto abierta": ["05_aspecto", 20], "paso 14: mensaje": ["06_despedida", 8],
+		"elección de aspecto abierta": ["05_aspecto", 20], "paso 15: mensaje": ["06_despedida", 8],
 		"fin": ["07_fin", 0]}
 	if names.has(t) and not _shots.has(names[t][0]):
 		_shots[names[t][0]] = Engine.get_physics_frames() + int(names[t][1])
