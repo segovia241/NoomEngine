@@ -19,12 +19,31 @@ func _ready() -> void:
 	GameSettings.ensure()
 	GameSettings.set_value("language", "es")
 	GameSettings.set_value("battle_animations", true)
-	_sprites()
-	await _dynamax("charizard", true, ["flamethrower", "roost"], true)
-	await _dynamax("lucario", true, ["aurasphere", "swordsdance"], false)
-	await _no_animations()
+	# Las tres partes son independientes (cada una abre su combate y no guarda nada en disco), así que
+	# tests/test_dinamax.gd las corre a la vez en procesos separados: `-- --parte=charizard|lucario|
+	# sin_animaciones`. Sin --parte se corren todas seguidas, como antes.
+	var parte := _parte()
+	if not parte in PARTES:
+		check(false, "parte conocida (%s; hay %s)" % [parte, PARTES])
+	if parte in ["todo", "charizard"]:
+		_sprites()
+		await _dynamax("charizard", true, ["flamethrower", "roost"], true)
+	if parte in ["todo", "lucario"]:
+		await _dynamax("lucario", true, ["aurasphere", "swordsdance"], false)
+	if parte in ["todo", "sin_animaciones"]:
+		await _no_animations()
 	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
 	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+const PARTES := ["todo", "charizard", "lucario", "sin_animaciones"]
+
+
+func _parte() -> String:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--parte="):
+			return a.substr(8)
+	return "todo"
 
 
 func _sprites() -> void:

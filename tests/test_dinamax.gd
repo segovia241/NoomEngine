@@ -5,6 +5,9 @@ extends Node
 ## la forma Gigamax de Charizard, el menú de Movimientos Max/G-Max en español con su tipo, los PS ×2 y
 ## los 3 turnos; sin animaciones de combate, cambia sin transición.
 ##   godot --headless --path . res://tests/test_dinamax.tscn
+## Las tres partes de la sonda (Charizard Gigamax, Lucario Dinamax y sin animaciones) son
+## independientes: se corren a la vez en tres procesos sobre el mismo proyecto (~3 × 400 MB), y la
+## prueba tarda lo que la más larga. NOVA_DINAMAX_SERIE=1 las corre en un solo proceso, como antes.
 
 var failures := 0
 
@@ -32,13 +35,24 @@ func _ready() -> void:
 	var exe := OS.get_executable_path()
 	var out: Array = []
 	OS.execute("timeout", ["300", exe, "--headless", "--import", "--path", proj], out, true)
-	out = []
-	var code := OS.execute("timeout", ["900", exe, "--headless", "--path", proj, "res://probe.tscn"], out, true)
-	var text := "".join(out)
-	for line in text.split("\n"):
-		if line.begins_with("  OK") or line.begins_with("  FAIL") or line.begins_with("PROBE") or line.begins_with("  --") or line.begins_with("    ") or "SCRIPT ERROR" in line or "Parse Error" in line:
-			print("    ", line.left(400))
-	check(code == 0 and "PROBE OK" in text, "prueba dentro del proyecto (código %d)" % code)
+	var partes := ["todo"] if OS.get_environment("NOVA_DINAMAX_SERIE") != "" else ["charizard", "lucario", "sin_animaciones"]
+	var pids := {}
+	for parte in partes:
+		var log := base.path_join("parte_%s.log" % parte)
+		var cmd := "timeout 900 '%s' --headless --path '%s' res://probe.tscn -- --parte=%s > '%s' 2>&1; echo $? > '%s.rc'" % [exe, proj, parte, log, log]
+		pids[parte] = OS.create_process("sh", ["-c", cmd])
+		check(pids[parte] > 0, "lanza la parte «%s»" % parte)
+	while pids.values().any(func(pid): return pid > 0 and OS.is_process_running(pid)):
+		await get_tree().create_timer(0.5).timeout
+	for parte in partes:
+		var log := base.path_join("parte_%s.log" % parte)
+		var text := FileAccess.get_file_as_string(log)
+		var rc := FileAccess.get_file_as_string(log + ".rc").strip_edges()
+		print("  == parte «%s»" % parte)
+		for line in text.split("\n"):
+			if line.begins_with("  OK") or line.begins_with("  FAIL") or line.begins_with("PROBE") or line.begins_with("  --") or line.begins_with("    ") or "SCRIPT ERROR" in line or "Parse Error" in line:
+				print("    ", line.left(400))
+		check(rc == "0" and "PROBE OK" in text and not "SCRIPT ERROR" in text, "parte «%s» dentro del proyecto (código %s)" % [parte, rc])
 	if OS.get_environment("NOVA_KEEP") == "": _remove_recursive(base)
 	print("\nRESULTADO: %s (%d fallos)" % ["PASA" if failures == 0 else "FALLA", failures])
 	get_tree().quit(1 if failures > 0 else 0)
