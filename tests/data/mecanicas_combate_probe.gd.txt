@@ -22,6 +22,7 @@ func _ready() -> void:
 	await _debug()
 	await _combate_dinamax()
 	await _combate_tera()
+	await _gen9_dinamax_y_tera()
 	print("PROBE ", "OK" if fails.is_empty() else "FAIL", " ", fails)
 	get_tree().quit(0 if fails.is_empty() else 1)
 
@@ -202,7 +203,7 @@ func _combate_tera() -> void:
 		return
 	battle._open_moves()
 	check(battle.mechanic_kinds.has("tera") and not battle.mechanic_kinds.has("dynamax"), "normal con Teraorbe cargado: Tera sí, Dinamax no en gen 9 (%s)" % [battle.mechanic_kinds])
-	while battle.current_mechanic() != "tera":
+	while battle.mechanic_kinds.has("tera") and battle.current_mechanic() != "tera":
 		battle.toggle_mechanic()
 	battle.cursor = 0
 	battle._update_menu(RpgInput.A)
@@ -217,3 +218,69 @@ func _combate_tera() -> void:
 	await frames(5)
 	PlayerData.current.heal_party()
 	check(MecanicasCombate.teraorbe_cargado(), "y el Centro Pokémon la recarga")
+
+
+## Las mecánicas activas valen en cualquier generación: el Dinamax (solo gen 8 en Showdown) también en
+## un combate de gen 9, con la Tera; un mismo Pokémon no combina las dos.
+func _gen9_dinamax_y_tera() -> void:
+	print("  -- gen 9: Dinamax/Gigamax y Tera")
+	_todas(MecanicasCombate.Modo.FORZADA)
+	var battle := _abrir("charizard", "gen9randombattle", ["flamethrower", "roost"], "Fire")
+	PlayerData.current.party[0].gigantamax = true
+	add_child(battle)
+	if not await _al_menu(battle):
+		check(false, "gen 9: llega al menú")
+		battle.queue_free()
+		return
+	battle._open_moves()
+	check(battle.mechanic_kinds.has("dynamax") and battle.mechanic_kinds.has("tera"), "gen 9 forzado: Dinamax y Tera disponibles (%s)" % [battle.mechanic_kinds])
+	while battle.mechanic_kinds.has("dynamax") and battle.current_mechanic() != "dynamax":
+		battle.toggle_mechanic()
+	battle.cursor = 0
+	battle._update_menu(RpgInput.A)
+	var t := 0
+	var log_text := ""
+	while t < 60 * 90:
+		await frames(1)
+		t += 1
+		var txt: String = battle.get_node("%MessageLabel").text
+		if txt in battle.dynamax_call_texts or txt in battle.gigamax_call_texts or t % 30 == 0:
+			battle._a_pressed = true
+		log_text = "\n".join(battle.runner.get_log())
+		if battle.mode == 2 and log_text.contains("|-start|p1a") and log_text.contains("Dynamax"):
+			break
+	check(log_text.contains("Dynamax") and log_text.contains("|-start|p1a"), "gen 9: se dinamiza en el simulador")
+	check(log_text.contains("Charizard-Gmax") or log_text.contains("Gmax"), "con su forma Gigamax (factor Gigamax)")
+	check(not log_text.contains("|error|"), "sin errores del simulador")
+	if battle.mode == 2:
+		battle._open_moves()
+		check(battle.is_dynamaxed() and not battle.mechanic_kinds.has("tera"), "dinamizado no puede teracristalizar (%s)" % [battle.mechanic_kinds])
+	battle.queue_free()
+	await frames(5)
+	# Al revés: teracristalizado ya no se dinamiza.
+	battle = _abrir("lucario", "gen9randombattle", ["aurasphere"], "Fighting")
+	add_child(battle)
+	if not await _al_menu(battle):
+		check(false, "gen 9 (Tera): llega al menú")
+		battle.queue_free()
+		return
+	battle._open_moves()
+	while battle.mechanic_kinds.has("tera") and battle.current_mechanic() != "tera":
+		battle.toggle_mechanic()
+	battle.cursor = 0
+	battle._update_menu(RpgInput.A)
+	t = 0
+	while t < 60 * 90:
+		await frames(1)
+		t += 1
+		if t % 30 == 0:
+			battle._a_pressed = true
+		if battle.mode == 2 and "\n".join(battle.runner.get_log()).contains("|-terastallize|p1a"):
+			break
+	check(battle.mode == 2, "tras teracristalizar, menú del turno siguiente")
+	if battle.mode == 2:
+		battle._open_moves()
+		check(not battle.mechanic_kinds.has("dynamax"), "teracristalizado no puede dinamizarse (%s)" % [battle.mechanic_kinds])
+	battle.queue_free()
+	await frames(5)
+	_todas(MecanicasCombate.Modo.NORMAL)

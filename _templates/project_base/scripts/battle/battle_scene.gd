@@ -1043,6 +1043,7 @@ func _init_battle(seed: String, r: PSBattleRunner) -> void:
 		foe_team = trainer_team
 	r.start(battle_format, seed, {"p1": "\n\n".join(team), "p2": foe_team}, {"p1": "Tú", "p2": "Rival"})
 	r.run_steps(2)   # >start y >player p1: ya existen los Pokémon del jugador
+	_mecanicas_en_el_sim(r)
 	bridge = BattleBagBridge.new(r, party if not team.is_empty() else ([] as Array[PartyPokemon]), indices)
 	# Contra salvajes la mochila deja lanzar Poké Balls (y la Cuerda Huida); contra entrenadores no.
 	bridge.wild = encounter == Encounter.WILD
@@ -1055,6 +1056,24 @@ func _init_battle(seed: String, r: PSBattleRunner) -> void:
 	var parts := seed.split(",")
 	r.set_bot("p2", "%s,%s,%s,%s" % [parts[3], parts[2], parts[1], parts[0]])
 	r.run()
+
+
+## Las mecánicas activas (MecanicasCombate) en cualquier generación. El simulador de Showdown solo deja
+## dinamizar en gen 8 (Side.canDynamaxNow): para el jugador se quita esa condición salvo que el flag del
+## Dinamax esté en 0 (el objeto clave y la zona los filtra _mechanic_allowed). La Tera solo existe en
+## gen 9 (Side.chooseMove la rechaza fuera), por eso los combates van en gen 9 por defecto; Mega,
+## Ultraexplosión y Z no dependen de la generación. Showdown sigue decidiendo si el Pokémon puede.
+func _mecanicas_en_el_sim(r: PSBattleRunner) -> void:
+	var b: Variant = r.stream.battle if r.stream != null else null
+	if b == null or b.p1 == null:
+		return
+	var side: Variant = b.p1
+	# Fuera de gen 8 Showdown crea el lado con el Dinamax ya gastado (Side: dynamaxUsed = gen !== 8).
+	side.dynamaxUsed = false
+	side._dyn["canDynamaxNow"] = func() -> bool:
+		if MecanicasCombate.modo("dynamax") == MecanicasCombate.Modo.NO:
+			return false
+		return not side.dynamaxUsed
 
 
 func _on_lines(lines: PackedStringArray) -> void:
@@ -2503,6 +2522,15 @@ func _available_mechanics() -> Array:
 	if act.get("canZMove", null) is Array and allow_zmove: out.append("zmove")
 	if act.get("canDynamax", false) and allow_dynamax: out.append("dynamax")
 	if act.get("canTerastallize", null) and allow_tera: out.append("tera")
+	# Un mismo Pokémon no combina Dinamax y Tera (Showdown nunca tuvo las dos en una generación):
+	# dinamizado no teracristaliza y teracristalizado no se dinamiza.
+	var mons: Array = request.get("side", {}).get("pokemon", [])
+	var tera_ya: bool = choice_slot < mons.size() and mons[choice_slot] is Dictionary \
+			and not String(mons[choice_slot].get("terastallized", "")).is_empty()
+	if is_dynamaxed():
+		out.erase("tera")
+	if tera_ya:
+		out.erase("dynamax")
 	# Cada mecánica, una vez por lado: si otro Pokémon ya la eligió este turno, este no puede.
 	var used := {}
 	for c in _slot_choices:

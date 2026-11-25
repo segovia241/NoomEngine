@@ -509,6 +509,10 @@ func _build_battle_teams() -> Control:
 	_battle_level.max_value = 100
 	_battle_level.value = 30
 	lrow.add_child(_battle_level)
+	_battle_gmax = CheckBox.new()
+	_battle_gmax.text = "Factor Gigamax"
+	_battle_gmax.tooltip_text = "Al añadirlo a tu equipo: con el Dinamax sale en su forma Gigamax (si la especie la tiene)"
+	lrow.add_child(_battle_gmax)
 	var addrow := HBoxContainer.new()
 	left.add_child(addrow)
 	_button(addrow, "→ Mi equipo", _battle_add_mine)
@@ -576,6 +580,7 @@ func _build_battle_teams() -> Control:
 ## Flags de las mecánicas de combate (MecanicasCombate): un selector No / Normal / Forzada por
 ## mecánica, la zona Dinamax y la carga del Teraorbe. Son los mismos que VAR_MECANICA_* de los .pks.
 var _mecanica_opts := {}
+var _battle_gmax: CheckBox
 var _mecanica_estado: Label
 var _zona_dinamax_check: CheckBox
 var _teraorbe_check: CheckBox
@@ -700,10 +705,12 @@ func _battle_add_mine() -> void:
 		_say("Tu equipo está lleno.")
 		return
 	var p := PartyPokemon.create(sp, int(_battle_level.value))
+	if p != null and _battle_gmax != null:
+		p.gigantamax = _battle_gmax.button_pressed
 	if p == null or not data.add_to_party(p):
 		_say("No se pudo añadir.")
 		return
-	_say("A tu equipo: %s Nv.%d." % [p.display_name(), p.level])
+	_say("A tu equipo: %s Nv.%d%s." % [p.display_name(), p.level, " (Gigamax)" if p.gigantamax else ""])
 	_fill_battle_lists()
 	_refresh_party()
 
