@@ -267,6 +267,12 @@ Igualdad el 25/11: media 53,7 % (bosque 92 %, agua 67 %, acantilados 48-55 %, hi
 plaza y escalera 37-42 %). Los árboles van en el sitio y a la altura de su tronco en B2W2 (el «ancla»). Lo que falta, por orden: barandillas, farolas y bancos (van en los trozos, no son
 props), la pared de roca con sus salientes, las calcas (sombra `kage_out`, orla `ue_grass`), los peldaños.
 
+**Acantilados en talud** (`MallaTiles3D.TALUD`): en B2W2 las paredes no son verticales. Desde el canto, el
+labio de hierba (cornisa) avanza 8 y baja 4, y la pared sigue hasta el suelo avanzando hasta 16 (una
+casilla). Sale solo cuando la casilla del pie bloquea (en B2W2 nunca se pisa) y el desnivel es de 16 o más;
+si no, la pared es vertical como antes. Con eso la igualdad media sube a 55,4 % (hierba alta 57 %,
+acantilado 2 63 %).
+
 ### Cómo ampliarlo
 - **Un tile nuevo** sin interfaz: `GeneradorTiles3D.anadir_suelo(ts, {...})` / `anadir_objeto` y
   `ts.guardar()`; con interfaz, «Nuevo tile…». Un campo nuevo del tile se lee en `MallaTiles3D._casilla`

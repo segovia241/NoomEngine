@@ -112,7 +112,8 @@ func _ready() -> void:
 							var y := a.y - (nn.x * (q.x - a.x) + nn.z * (q.y - a.z)) / nn.y
 							var t := m.terreno_base_en(Vector3(q.x, 0, q.y))
 							var cas := Vector2i(cx, cz)
-							if not tejado and not nombre in CALCAS:
+							# Solo suelo llano: ni el labio (gake1_*) ni los taludes de los acantilados.
+							if absf(nor.normalized().y) > 0.97 and not nombre in CALCAS and not nombre.begins_with("gake1_"):
 								var vy := snappedf(y, 8.0)
 								if not vistos.has(cas):
 									vistos[cas] = {}

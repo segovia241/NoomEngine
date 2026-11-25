@@ -26,6 +26,13 @@ const LUZ_ARBOL := 0.8
 ## Corte a 45° de las esquinas de fuera de los acantilados y de las orillas (unidades): B2W2 no tiene
 ## esquinas en ángulo recto.
 const CHAFLAN := 6.0
+## Talud de los acantilados, como B2W2: sus paredes no son verticales. Desde el canto, la cornisa (el labio
+## de hierba) avanza TALUD_LABIO y baja TALUD_CAIDA; luego la pared baja hasta el suelo avanzando hasta
+## TALUD (una casilla). Ocupa la casilla del pie, así que solo sale si esa casilla bloquea (en B2W2 la del
+## pie de un acantilado nunca se pisa) y el desnivel es de 16 o más.
+const TALUD := 16.0
+const TALUD_LABIO := 8.0
+const TALUD_CAIDA := 4.0
 
 
 ## Las mallas por bloque: Vector2i(bloque) -> ArrayMesh. Con `solo` (Vector2i -> true), solo esos bloques.
@@ -112,12 +119,7 @@ static func _casilla(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2
 			_borde(g, r, ts, c, poli, luces, borde, int(t.get("piezas", 47)))
 	var pared := str(t.get("pared", ts.pared if ts != null else ""))
 	var cornisa := str(t.get("cornisa", ts.cornisa if ts != null else ""))
-	for l in RejillaTiles3D.LADOS.size():
-		var lado: Array = RejillaTiles3D.LADOS[l]
-		# Con chaflán en una punta del lado, la pared empieza (o acaba) en el corte.
-		var ta: Vector3 = _punto(poli, int(lado[1]), true)
-		var tb: Vector3 = _punto(poli, int(lado[2]), false)
-		_pared(g, r, c, l, ta, tb, pared, cornisa, tx)
+	_paredes(g, r, c, poli, pared, cornisa, tx)
 	for k in 4:
 		if chaflanes[k]:
 			_pared_chaflan(g, r, ts, c, k, poli, pared, cornisa, tx)
@@ -295,6 +297,91 @@ static func _borde(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: Vector2i,
 			_vertice(s, v + Vector3(0, ALZA, 0), o + local * lado, float(luces[int(q["k"])]))
 
 
+## Las paredes de la casilla, por las aristas de su contorno (los cuatro lados y los chaflanes): vertical
+## con su cornisa, o en talud (TALUD) si la casilla del pie bloquea. En las esquinas, los taludes de dos
+## aristas seguidas se juntan a inglete.
+static func _paredes(g: Dictionary, r: RejillaTiles3D, c: Vector2i, poli: Array, pared: String, cornisa: String, tx: float) -> void:
+	var n := poli.size()
+	var aristas: Array = []
+	for i in n:
+		var qa: Dictionary = poli[i]
+		var qb: Dictionary = poli[(i + 1) % n]
+		var a: Vector3 = qa["v"]
+		var b: Vector3 = qb["v"]
+		var e := {"a": a, "b": b, "talud": 0.0}
+		var pie: Vector2i
+		if int(qa["k"]) == int(qb["k"]):
+			# El chaflán de la esquina k: baja hasta la más alta de las tres vecinas de esa esquina.
+			var k := int(qa["k"])
+			var d1: Vector2i = RejillaTiles3D.LADOS[(k + 3) % 4][0]
+			var d2: Vector2i = RejillaTiles3D.LADOS[k][0]
+			pie = c + d1 + d2
+			var abajo := maxf(r.altura_real(c + d1), maxf(r.altura_real(c + d2), r.altura_real(pie)))
+			e["ba"] = abajo
+			e["bb"] = abajo
+			e["n"] = (Vector3(d1.x, 0, d1.y) + Vector3(d2.x, 0, d2.y)).normalized()
+			e["luz"] = (float(LUZ_LADOS[(k + 3) % 4]) + float(LUZ_LADOS[k])) / 2.0
+			e["eje_x"] = true
+		else:
+			var l := int(qa["k"])
+			var lado: Array = RejillaTiles3D.LADOS[l]
+			pie = c + lado[0]
+			var o: Array = RejillaTiles3D.LADOS[(l + 2) % 4]
+			var na: Variant = r.esquina(pie, o[2])
+			var nb: Variant = r.esquina(pie, o[1])
+			e["ba"] = minf(a.y, float(na) if na != null else a.y - RejillaTiles3D.FALDON)
+			e["bb"] = minf(b.y, float(nb) if nb != null else b.y - RejillaTiles3D.FALDON)
+			e["n"] = Vector3((lado[0] as Vector2i).x, 0, (lado[0] as Vector2i).y)
+			e["luz"] = LUZ_LADOS[l]
+			e["eje_x"] = (lado[0] as Vector2i).y != 0
+		e["hay"] = a.y - float(e["ba"]) > 0.01 or b.y - float(e["bb"]) > 0.01
+		if e["hay"] and is_equal_approx(a.y, b.y) and is_equal_approx(float(e["ba"]), float(e["bb"])) \
+				and a.y - float(e["ba"]) >= TALUD and r.celdas.has(pie) and r.bloquea(pie):
+			e["talud"] = TALUD
+		aristas.append(e)
+	for i in n:
+		var e: Dictionary = aristas[i]
+		if not e["hay"]:
+			continue
+		if float(e["talud"]) <= 0.0:
+			_cara(g, e["a"], e["b"], e["ba"], e["bb"], e["eje_x"], e["luz"], pared, cornisa, tx)
+			continue
+		var oa := _inglete(e, aristas[(i - 1 + n) % n])
+		var ob := _inglete(e, aristas[(i + 1) % n])
+		_cara_talud(g, e["a"], e["b"], oa, ob, e["ba"], e["eje_x"], e["luz"], pared, cornisa, tx)
+
+
+## Lo que avanza el pie del talud de la arista `e` en el vértice que comparte con `otra`: a lo largo de su
+## normal, o a inglete si la otra también va en talud (los dos planos se cortan ahí).
+static func _inglete(e: Dictionary, otra: Dictionary) -> Vector3:
+	var n1: Vector3 = e["n"]
+	if float(otra["talud"]) <= 0.0:
+		return n1 * float(e["talud"])
+	var n2: Vector3 = otra["n"]
+	return (n1 + n2) * (float(e["talud"]) / (1.0 + n1.dot(n2)))
+
+
+## Una cara en talud desde a-b (arriba): el labio (cornisa) avanza la mitad y baja TALUD_CAIDA; la pared
+## sigue hasta `abajo` en a + oa y b + ob.
+static func _cara_talud(g: Dictionary, a: Vector3, b: Vector3, oa: Vector3, ob: Vector3, abajo: float, eje_x: bool, luz: float, pared: String, cornisa: String, tx: float) -> void:
+	var a2 := Vector3(a.x + oa.x, abajo, a.z + oa.z)
+	var b2 := Vector3(b.x + ob.x, abajo, b.z + ob.z)
+	if not cornisa.is_empty():
+		var f := TALUD_LABIO / TALUD
+		var a1 := Vector3(a.x + oa.x * f, a.y - TALUD_CAIDA, a.z + oa.z * f)
+		var b1 := Vector3(b.x + ob.x * f, b.y - TALUD_CAIDA, b.z + ob.z * f)
+		var sc := _sup(g, cornisa, true, 1, 0.0)
+		for par: Array in [[a, 0.0], [b, 0.0], [b1, CORNISA], [a, 0.0], [b1, CORNISA], [a1, CORNISA]]:
+			var v: Vector3 = par[0]
+			_vertice(sc, v, Vector2(v.x if eje_x else v.z, float(par[1])) * tx, LUZ_TAPA)
+		a = a1
+		b = b1
+	var sp := _sup(g, pared, true, 1, 0.0)
+	for par: Array in [[a, 1.0], [b, 1.0], [b2, LUZ_PIE], [a, 1.0], [b2, LUZ_PIE], [a2, LUZ_PIE]]:
+		var v: Vector3 = par[0]
+		_vertice(sp, v, Vector2(v.x if eje_x else v.z, -v.y) * tx, luz * float(par[1]))
+
+
 ## Pared del lado `l` de `c` (de `ta` a `tb`, arriba) si la vecina queda más baja (o es vacío: baja
 ## FALDON), con la cornisa arriba.
 static func _pared(g: Dictionary, r: RejillaTiles3D, c: Vector2i, l: int, ta: Vector3, tb: Vector3, pared: String, cornisa: String, tx: float) -> void:
@@ -339,7 +426,7 @@ static func _pared_chaflan(g: Dictionary, r: RejillaTiles3D, ts: Tileset3D, c: V
 	# Luz entre la de los dos lados que junta.
 	var luz := (float(LUZ_LADOS[(k + 3) % 4]) + float(LUZ_LADOS[k])) / 2.0
 	# uv a lo largo: la diagonal se mide en x (vale para las dos direcciones; la textura se repite).
-	_cara(g, a, b, abajo, abajo, true, luz, pared, cornisa, tx)
+	# (la cara del corte la pone _paredes)
 	# El suelo del rincón cortado, con la tapa de la vecina en diagonal (o la de un lado).
 	var vecina := diag
 	var tv := ts.tile(RejillaTiles3D.id_de(r.suelo_en(vecina))) if ts != null else {}

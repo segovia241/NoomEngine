@@ -37,7 +37,7 @@ const TILES := {
 	"ike01": "Lago",
 }
 ## Clases de casilla de B2W2 (los 16 bits de abajo del tipo).
-const CLASE_HIERBA_ALTA := 2
+const CLASE_HIERBA_ALTA := 4
 const CLASES_AGUA := [0x3d, 0x41]
 const FLAG_COLISION := 0x1
 ## Texturas de los escalones de B2W2: allí van escaleras (también en desniveles de 8).

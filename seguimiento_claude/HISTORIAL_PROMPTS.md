@@ -1022,3 +1022,9 @@ Agua hundida 8 con talud (cornisa), esquinas redondeadas en el autotile y achafl
 > recrear el primer mapa de B2W2 con tiles y usarlo de comparación; el objetivo de las capturas es la máxima igualdad; (probar la lista de nodos de Godot; sin niebla: el original no tiene); primero, que los árboles se vean igual
 
 `hiun_tiles` (Ciudad Hiún con tiles) + extractor por casilla + comparación con SSIM. Objetos con forma `modelo` (.glb): los árboles son los modelos de B2W2. Igualdad media 38,5 % → 53,7 % (bosque 92 %, agua 67 %); árboles en el sitio y la altura de su tronco. La niebla se descartó. Falta: barandillas y farolas, pared de roca, calcas, peldaños.
+
+## 231 · 2026-11-25 03:30 · resuelto
+
+> los árboles quedan en un 88 %; seguir con la zona marcada (el acantilado junto a las rocas, vista «hierba alta»)
+
+Acantilados en talud como B2W2 (labio de 8 que baja 4 + pared hasta una casilla, si la del pie bloquea); la hierba alta era la clase 4, no la 2 (sobraba en esa zona); la altura vista ya no cuenta labios ni taludes. Igualdad media 53,7 % → 55,4 % (esa vista 50,5 → 57,1 %; acantilado 2 55 → 63 %).
