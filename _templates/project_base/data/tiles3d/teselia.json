@@ -644,6 +644,56 @@
 			"huella": 1,
 			"sprite": "valla.png",
 			"id": 43
+		},
+		{
+			"nombre": "Puerta azul",
+			"clase": "objeto",
+			"forma": "modelo",
+			"bloquea": true,
+			"modelo": "res://graphics/bw2_campo/props/exterior/puertas/door_c12_01/model.glb",
+			"huella": 1,
+			"desplazamiento": [
+				7,
+				0,
+				-9
+			],
+			"sprite": "pared_de_casa.png",
+			"id": 44
+		},
+		{
+			"nombre": "Puerta de madera",
+			"clase": "objeto",
+			"forma": "modelo",
+			"bloquea": true,
+			"modelo": "res://graphics/bw2_campo/props/exterior/puertas/door_normal01/model.glb",
+			"huella": 1,
+			"desplazamiento": [
+				8,
+				0,
+				-8
+			],
+			"sprite": "pared_de_casa.png",
+			"id": 45
+		},
+		{
+			"nombre": "Peñasco",
+			"clase": "objeto",
+			"forma": "modelo",
+			"bloquea": true,
+			"modelo": "res://graphics/bw2_campo/props/exterior/rocas/rock_01/model.glb",
+			"huella": 1,
+			"sprite": "_pie.png",
+			"id": 46
+		},
+		{
+			"nombre": "Piedra",
+			"clase": "objeto",
+			"forma": "modelo",
+			"bloquea": true,
+			"modelo": "res://graphics/bw2_campo/props/exterior/rocas/rock_02/model.glb",
+			"huella": 1,
+			"sprite": "_pie.png",
+			"id": 47
 		}
 	],
 	"pared": "_pared.png",

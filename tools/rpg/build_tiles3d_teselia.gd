@@ -25,6 +25,10 @@ var tex := ""
 var props := ""
 
 
+## Dónde va cada puerta respecto al centro de su casilla (x, y, z).
+const PUERTA_AZUL := [7, 0, -9]
+const PUERTA_MADERA := [8, 0, -8]
+
 func _init() -> void:
 	var bw2 := _pokebw2()
 	if bw2.is_empty():
@@ -130,6 +134,12 @@ func _init() -> void:
 	objeto.call("Buzón", {"forma": "modelo", "modelo": dec % "poste_00", "huella": 1, "sprite": _cartel(), "bloquea": true})
 	objeto.call("Banco", {"forma": "modelo", "modelo": dec % "banco_00", "huella": 1, "sprite": _t("fence_01"), "bloquea": true})
 	objeto.call("Jardinera", {"forma": "modelo", "modelo": dec % "jardinera_02", "huella": 1, "sprite": _t("fence_01"), "bloquea": true})
+	# Las puertas de esas casas (en B2W2 son un modelo aparte, con la bisagra en su origen): se pintan en la
+	# casilla de la puerta y `desplazamiento` las lleva a su marco.
+	objeto.call("Puerta azul", {"forma": "modelo", "modelo": ext % "puertas/door_c12_01", "huella": 1, "sprite": icono, "bloquea": true, "desplazamiento": PUERTA_AZUL})
+	objeto.call("Puerta de madera", {"forma": "modelo", "modelo": ext % "puertas/door_normal01", "huella": 1, "sprite": icono, "bloquea": true, "desplazamiento": PUERTA_MADERA})
+	objeto.call("Peñasco", {"forma": "modelo", "modelo": ext % "rocas/rock_01", "huella": 1, "sprite": _t("gake01a"), "bloquea": true})
+	objeto.call("Piedra", {"forma": "modelo", "modelo": ext % "rocas/rock_02", "huella": 1, "sprite": _t("gake01a"), "bloquea": true})
 	var err := ts.guardar()
 	var fallos := ids.keys().filter(func(k: String) -> bool: return int(ids[k]) == 0)
 	print("Tileset Teselia: %d tiles en %s (%s)%s" % [ts.orden.size(), ts.ruta, error_string(err),

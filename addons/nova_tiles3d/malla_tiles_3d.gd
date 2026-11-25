@@ -838,8 +838,11 @@ static func modelos(r: RejillaTiles3D, ts: Tileset3D) -> Array:
 		var huella := maxi(1, int(t.get("huella", 1)))
 		var e := r.esquinas(c)
 		var h := (e[0] + e[1] + e[2] + e[3]) / 4.0
+		# `desplazamiento` [x, y, z]: lo que se mueve el modelo desde el centro de su huella (una puerta en su
+		# marco, un buzón pegado a la pared).
+		var d: Array = t.get("desplazamiento", [0, 0, 0])
 		out.append({"modelo": str(t["modelo"]), "giro": (ob >> 16) & 0x3,
-				"posicion": Vector3((c.x + huella / 2.0) * TILE, h, (c.y + huella / 2.0) * TILE)})
+				"posicion": Vector3((c.x + huella / 2.0) * TILE + float(d[0]), h + float(d[1]), (c.y + huella / 2.0) * TILE + float(d[2]))})
 	return out
 
 

@@ -1100,3 +1100,9 @@ Rama `claude-villa-raiz-bw2`. `tools/rpg/build_mapa_villa_raiz.gd` → mapa `vil
 > cambia las 2 casas por otra, decora mejor el mapa, coloca buenos caminos, remasteriza bien, todo con los tiles 3D
 
 Villa Raíz solo con tiles 3D: casas de tejado azul, laboratorio de ladrillo, calles de tierra, estanque, jardín, bancos, arbustos, rocas y el bosque sobre un escalón de 16. Tiles de objeto «modelo» nuevos en Teselia (casas, cartel, letrero, buzón, banco, jardinera), al final del tileset. Pasan las cuatro pruebas de tiles.
+
+## 244 · 2026-11-25 10:10 · resuelto
+
+> varias cosas por arreglar (arbustos, buzón, banco, roca plana y los huecos de las puertas de las casas)
+
+Villa Raíz: puertas de B2W2 en las casas y el laboratorio (tiles «Puerta azul» y «Puerta de madera», con `desplazamiento`), rocas en 3D («Peñasco», «Piedra») en vez del sprite plano, fuera los arbustos (macizos de flores en su lugar), buzones junto a la casa. Pasan las cuatro pruebas de tiles.

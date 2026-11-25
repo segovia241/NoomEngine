@@ -219,6 +219,8 @@ static func anadir_objeto(ts: Tileset3D, opciones: Dictionary) -> int:
 			return 0
 		tile["modelo"] = ruta
 		tile["huella"] = maxi(1, int(opciones.get("huella", 1)))
+		if opciones.has("desplazamiento"):
+			tile["desplazamiento"] = opciones["desplazamiento"]
 	var spr := imagen(opciones.get("sprite"))
 	if spr == null and forma != "modelo":
 		error = "Falta el sprite del objeto (PNG)."

@@ -34,14 +34,14 @@ const LLEGADA := Vector2i(5, 10)
 ## Edificios (tiles de objeto «modelo»): tile, casilla de la puerta en Esmeralda, columnas que hay de la puerta
 ## al origen del modelo y su caja en planta desde ese origen (x0, z0, x1, z1): lo que bloquea.
 const EDIFICIOS := [
-	{"tile": "Casa de tejado azul", "puerta": Vector2i(5, 8), "dx": 1, "caja": [-34, -58, 56, 45]},
-	{"tile": "Casa de tejado azul", "puerta": Vector2i(14, 8), "dx": 1, "caja": [-34, -58, 56, 45]},
-	{"tile": "Casa de ladrillo", "puerta": Vector2i(7, 16), "dx": 0, "caja": [-35, -40, 58, 29]},
+	{"tile": "Casa de tejado azul", "puerta": Vector2i(5, 8), "dx": 1, "caja": [-34, -58, 56, 45], "hoja": "Puerta azul"},
+	{"tile": "Casa de tejado azul", "puerta": Vector2i(14, 8), "dx": 1, "caja": [-34, -58, 56, 45], "hoja": "Puerta azul"},
+	{"tile": "Casa de ladrillo", "puerta": Vector2i(7, 16), "dx": 0, "caja": [-35, -40, 58, 29], "hoja": "Puerta de madera"},
 ]
 ## Carteles y buzones: casilla (la de Esmeralda, o al lado donde la casa de B2W2 es más ancha), tile y texto.
 const CARTELES := [
-	{"nombre": "BuzonJugador", "casilla": Vector2i(3, 10), "tile": "Buzón", "mensaje": "Casa de {nombre}."},
-	{"nombre": "BuzonRival", "casilla": Vector2i(12, 10), "tile": "Buzón", "mensaje": "Casa de los vecinos."},
+	{"nombre": "BuzonJugador", "casilla": Vector2i(3, 9), "tile": "Buzón", "mensaje": "Casa de {nombre}."},
+	{"nombre": "BuzonRival", "casilla": Vector2i(12, 9), "tile": "Buzón", "mensaje": "Casa de los vecinos."},
 	{"nombre": "CartelPueblo", "casilla": Vector2i(15, 13), "tile": "Cartel de madera",
 		"mensaje": "VILLA RAÍZ\nUn pueblo que no se tiñe de ningún color."},
 	{"nombre": "CartelLaboratorio", "casilla": Vector2i(6, 17), "tile": "Letrero", "mensaje": "LABORATORIO POKéMON\ndel PROFESOR."},
@@ -57,11 +57,13 @@ const CAMINOS := [
 const ESTANQUE := [Vector2i(13, 15), Vector2i(17, 17)]
 const JARDIN := [Vector2i(0, 13), Vector2i(1, 15)]
 const OBJETOS := [
-	["Banco", Vector2i(13, 13)], ["Banco", Vector2i(9, 14)],
-	["Jardinera", Vector2i(8, 19)], ["Jardinera", Vector2i(12, 19)],
-	["Arbusto", Vector2i(2, 4)], ["Arbusto", Vector2i(17, 4)], ["Arbusto", Vector2i(9, 9)], ["Arbusto", Vector2i(12, 14)],
-	["Arbusto", Vector2i(2, 18)], ["Roca grande", Vector2i(18, 14)],
-	["Flores rosas", Vector2i(8, 13)], ["Flores rosas", Vector2i(17, 18)], ["Flores rosas", Vector2i(13, 4)], ["Flores rosas", Vector2i(7, 3)],
+	["Banco", Vector2i(13, 13)], ["Banco", Vector2i(8, 13)],
+	["Peñasco", Vector2i(18, 14)], ["Piedra", Vector2i(12, 17)], ["Piedra", Vector2i(2, 18)],
+]
+## Macizos de flores (tile «Flores») que acompañan a los bancos, las casas y el estanque.
+const MACIZOS := [
+	[Vector2i(14, 13), Vector2i(14, 13)], [Vector2i(12, 13), Vector2i(12, 13)], [Vector2i(7, 13), Vector2i(7, 13)], [Vector2i(9, 13), Vector2i(9, 13)],
+	[Vector2i(2, 3), Vector2i(3, 3)], [Vector2i(16, 3), Vector2i(17, 3)], [Vector2i(18, 15), Vector2i(18, 17)],
 ]
 ## Alto del escalón sobre el que queda el bosque de alrededor.
 const ESCALON := 16
@@ -132,6 +134,7 @@ func _init() -> void:
 					and not (c.x == puerta.x and c.y > puerta.y):
 				r.colisiones[c] = 1
 		r.pintar(ancla, t[str(e["tile"])])
+		r.pintar(puerta, t[str(e["hoja"])])
 	for d: Dictionary in CARTELES:
 		r.pintar((d["casilla"] as Vector2i) + m, t[str(d["tile"])])
 	var h := Historial3D.new(doc)
@@ -164,6 +167,8 @@ func _remasterizar(m: Vector2i, lado: int) -> void:
 		_rect(par[0], par[1], m, "Camino")
 	_rect(ESTANQUE[0], ESTANQUE[1], m, "Lago")
 	_rect(JARDIN[0], JARDIN[1], m, "Flores")
+	for par: Array in MACIZOS:
+		_rect(par[0], par[1], m, "Flores")
 	for o: Array in OBJETOS:
 		r.pintar((o[1] as Vector2i) + m, t[str(o[0])])
 	# El bosque de alrededor, un escalón por encima del pueblo (menos la salida del norte).
@@ -178,7 +183,7 @@ func _personajes(h: Historial3D, m: Vector2i) -> void:
 	var lista: Array = [
 		{"nombre": "Nina", "graficos": g % "lass", "casilla": Vector2i(16, 10), "mirando": 1,
 			"mensaje": "¡Si sales a la hierba alta sin un Pokémon, te pueden atacar los salvajes!"},
-		{"nombre": "Vecino", "graficos": g % "hiker", "casilla": Vector2i(8, 14), "mirando": 1, "comportamiento": 1,
+		{"nombre": "Vecino", "graficos": g % "hiker", "casilla": Vector2i(9, 15), "mirando": 1, "comportamiento": 1,
 			"mensaje": "En el laboratorio del PROFESOR investigan a los Pokémon.\n\nÉl casi nunca está: siempre anda por el campo."},
 		{"nombre": "Chico", "graficos": g % "youngster", "casilla": Vector2i(12, 16), "mirando": 2,
 			"mensaje": "Este pueblo es el de Pokémon Esmeralda, rehecho solo con tiles 3D al estilo de B2W2."},

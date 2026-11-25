@@ -346,7 +346,10 @@ laboratorio, un estanque con su orilla hundida, un jardín de flores, bancos, ar
 alrededor (6 casillas) sobre un escalón de 16 con su labio de hierba, abierto al norte (la Ruta 101).
 
 Para que todo se pinte como tiles, Teselia trae (al final) objetos «modelo» nuevos: «Casa de tejado azul»,
-«Casa de Arenisca», «Casa de ladrillo», «Cartel de madera», «Letrero», «Buzón», «Banco» y «Jardinera».
+«Casa de Arenisca», «Casa de ladrillo», «Cartel de madera», «Letrero», «Buzón», «Banco», «Jardinera», las
+puertas («Puerta azul», «Puerta de madera»: en B2W2 la puerta es un modelo aparte de la casa; se pinta en la
+casilla de la puerta) y las rocas de B2W2 («Peñasco», «Piedra»). Un objeto «modelo» puede llevar
+`desplazamiento` [x, y, z] desde el centro de su huella (así encaja la puerta en su marco).
 No tiene interiores (las puertas no llevan warp) ni la salida a otro mapa. Capturas:
 `docs/screenshots/villa_raiz/` (`esmeralda.png`, el original; `villa_raiz.png`, el resultado).
 
