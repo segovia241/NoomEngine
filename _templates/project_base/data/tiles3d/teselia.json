@@ -653,9 +653,9 @@
 			"modelo": "res://graphics/bw2_campo/props/exterior/puertas/door_c12_01/model.glb",
 			"huella": 1,
 			"desplazamiento": [
-				7,
+				8,
 				0,
-				-9
+				-4
 			],
 			"sprite": "pared_de_casa.png",
 			"id": 44
@@ -668,9 +668,9 @@
 			"modelo": "res://graphics/bw2_campo/props/exterior/puertas/door_normal01/model.glb",
 			"huella": 1,
 			"desplazamiento": [
-				8,
+				9,
 				0,
-				-8
+				-11
 			],
 			"sprite": "pared_de_casa.png",
 			"id": 45

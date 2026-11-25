@@ -1112,3 +1112,9 @@ Villa Raíz: puertas de B2W2 en las casas y el laboratorio (tiles «Puerta azul�
 > los buzones siguen mal
 
 El buzón era solo la caja (en B2W2 la caja y el poste son piezas sueltas) y quedaba tirada en el suelo. `build_bw2_decorado.py` hace ahora modelos compuestos (`buzon_entero`, `farola_entera`); el tile «Buzón» usa el entero y hay tile «Farola» (cuatro en Villa Raíz). Pasan las cuatro pruebas de tiles.
+
+## 246 · 2026-11-25 11:00 · resuelto
+
+> esquina de la puerta de la casa, corregir
+
+La puerta estaba colocada a ojo: medido el hueco en el modelo de cada casa (azul: x -17..1, marco z 18-23; ladrillo: x -1..17, marco z 11-17) y puesta ahí (`PUERTA_AZUL`, `PUERTA_MADERA`). La zona oscura que queda sobre el dintel es la textura del propio modelo de B2W2 (`c12_b_01_ento`: el interior del portal); no se ha tocado.

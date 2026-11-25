@@ -25,9 +25,11 @@ var tex := ""
 var props := ""
 
 
-## Dónde va cada puerta respecto al centro de su casilla (x, y, z).
-const PUERTA_AZUL := [7, 0, -9]
-const PUERTA_MADERA := [8, 0, -8]
+## Dónde va cada puerta respecto al centro de su casilla (x, y, z), medido en el hueco del modelo de su casa:
+## el de la casa de tejado azul va de x = -17 a 1 desde el origen de la casa, con el marco en z = 18-23; el
+## de la casa de ladrillo, de x = -1 a 17, con el marco en z = 11-17 (la bisagra de la puerta es su origen).
+const PUERTA_AZUL := [8, 0, -4]
+const PUERTA_MADERA := [9, 0, -11]
 
 func _init() -> void:
 	var bw2 := _pokebw2()
